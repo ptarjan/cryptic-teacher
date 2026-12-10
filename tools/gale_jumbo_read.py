@@ -86,6 +86,10 @@ DOC_ID = re.compile(r"[A-Z]{2,6}\d{9,10}")
 WINDOW_DAYS = 35
 #: The share of a solution grid's cells that must be block or light as the puzzle's grid has them.
 FIT = 0.97
+#: Bumped when solution_box judges the fit otherwise, so the pages refused for want of the puzzle's blocks are judged again.
+#: FIT_FIX 1: a tie between two grids of the puzzle's blocks (the Cryptic's and the Times2's under one heading each) is told apart
+#: by a title set beside the grid as well as over it (951, 1054, 896: refused as tied, though filed whole at version 3).
+FIT_FIX = 1
 
 
 def figure(text):
@@ -837,13 +841,13 @@ NO_BLOCKS = "no solution page has the puzzle's blocks"
 
 def stale_reading(last):
     """Whether the solved row `last` ({} when none) was made by an older reading than SOLVED_VERSION's. A row
-    refused for want of a page with the puzzle's blocks (NO_BLOCKS) is not stale: that fit is judged before any
-    cell is read, so a newer cell reader cannot change it; only a solution page it has not tried can (the
-    callers' tried-set test). Every such refusal was read again at each bump and refused again (SOLVED_VERSION 4:
-    36 of 36)."""
-    if last.get("version") == SOLVED_VERSION:
-        return False
-    return not str(last.get("refused") or "").startswith(NO_BLOCKS) or not last.get("version")
+    refused for want of a page with the puzzle's blocks (NO_BLOCKS) is not stale at a newer cell reader: that fit is
+    judged before any cell is read, so only a solution page it has not tried (the callers' tried-set test) or a
+    better judging of the fit (FIT_FIX) can change it. Every such refusal was read again at each bump and refused
+    again (SOLVED_VERSION 4: 36 of 36)."""
+    if str(last.get("refused") or "").startswith(NO_BLOCKS) and last.get("version"):
+        return last.get("fitFix", 0) < FIT_FIX
+    return last.get("version") != SOLVED_VERSION
 
 
 def plan_solutions(store=STORE, solutions=SOLUTIONS, docs=DOCS):
@@ -936,7 +940,7 @@ SOLUTION_TIE = 0.02
 TIE_FIX = 1
 TIE_FILE = ROOT / "tools" / "data" / "jumbo_solution_ties.json"
 _TIE_NUMBERS = None
-CONCISE_HEAD = re.compile(r"\b(?:t2|times\s?2|concise|quick)\b", re.IGNORECASE)
+CONCISE_HEAD = re.compile(r"\b(?:t2|times\s?2|concise|quick)\b|times\?", re.IGNORECASE)
 
 
 def tie_numbers():
@@ -968,8 +972,14 @@ def told_apart(tied, pages):
         words = gl.page_words(img, gl.image_key(img))
         lh = gl.line_height(words)
         box = f[2]
+        # A Times page sets the title either over the grid or beside it, level with its top edge ("Solution to Cryptic Jumbo
+        # 951" to the right of its grid, 951 and 1054): the words just right of the box, up to a width of it or to the next
+        # tied grid's left edge on that row, are its heading too.
+        right = min([box[2] + (box[2] - box[0])]
+                    + [g[2][0] - lh for g in tied if g[1] == f[1] and g[2][0] >= box[2] and g[2][1] < box[3] and g[2][3] > box[1]])
         text = " ".join(w[4] for w in sorted(words, key=lambda w: (w[1], w[0]))
-                        if box[1] - 4 * lh <= w[3] <= box[1] + lh / 2 and box[0] - 2 * lh <= w[0] <= box[2])
+                        if (box[1] - 4 * lh <= w[3] <= box[1] + lh / 2 and box[0] - 2 * lh <= w[0] <= box[2])
+                        or (box[1] - lh <= w[1] <= box[1] + 3 * lh and box[2] <= w[0] < right))
         heads.append((f, text))
     plain = [f for f, t in heads if not CONCISE_HEAD.search(t)]
     if len(plain) == 1:
@@ -1055,7 +1065,7 @@ def solve_unit(rel, store=STORE, solutions=SOLUTIONS, docs=DOCS):
     todo = [x for x in names if x not in (last.get("tried") or ())] if not stale_reading(last) and not retake else names
     if not todo:
         return "current"
-    verdict = {"number": n, "version": SOLVED_VERSION, "tieFix": TIE_FIX}
+    verdict = {"number": n, "version": SOLVED_VERSION, "tieFix": TIE_FIX, "fitFix": FIT_FIX}
     target = puzzle_path(SERIES, n)
     old = read_puzzle_file(target) if target.exists() else None
     if old is None or (old.get("source") or {}).get("acquiredBy") != TOOL:

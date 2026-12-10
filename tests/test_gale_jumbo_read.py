@@ -220,6 +220,13 @@ check("a page whose blocks are not the puzzle's is refused", (None, True), (new,
 v, new = gj.solve_puzzle(puzzle(), ["a.pdf"], sols, store, lambda *a: None, reader({"1-across": "CAT"}))
 check("no grid on any page is refused", None, new)
 check("the solved version moved for the square-patch grid search", True, gj.SOLVED_VERSION >= 3)
+no_blocks = {"version": gj.SOLVED_VERSION, "refused": gj.NO_BLOCKS + " (best 0.91)"}
+check("a no-blocks refusal judged before FIT_FIX is judged again", True, gj.stale_reading(no_blocks))
+check("a no-blocks refusal at this FIT_FIX stands at this version", False, gj.stale_reading(dict(no_blocks, fitFix=gj.FIT_FIX)))
+check("any other refusal at this version stands", False, gj.stale_reading({"version": gj.SOLVED_VERSION, "refused": "no answer read"}))
+check("a row of an older version is stale", True, gj.stale_reading({"version": gj.SOLVED_VERSION - 1, "refused": "no answer read"}))
+check("a Times2 heading read with a ? for the 2 is a Times2's", (True, False),
+      (bool(gj.CONCISE_HEAD.search("Solution to Times? Jumbo 951")), bool(gj.CONCISE_HEAD.search("Solution to Cryptic Jumbo 951"))))
 # A Times page's grid is ~38% of its width: page_grids may offer only a photo or text block (both
 # "lattices"); the square patches of ink are offered too, and the block fit judges them.
 _pg, _gs = gj.gi.page_grids, gj.fa.grids_on
