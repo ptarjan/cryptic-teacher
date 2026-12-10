@@ -1219,6 +1219,12 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
             **(puzzle.get("solutions") or {})}
         if "annotatedBy" not in puzzle and old.get("annotatedBy"):
             puzzle["annotatedBy"] = old["annotatedBy"]
+    # A light the paper printed is no second-solve's or re-solve's: the print settles what those records doubted, so a
+    # re-read that brings printed answers to a model-solved puzzle is written, not refused whole by provenance.check.
+    if isinstance((puzzle.get("solutions") or {}).get("printed"), dict):
+        puzzle = {**puzzle, "solutions": {k: (dict(v) if isinstance(v, dict) else v)
+                                          for k, v in puzzle["solutions"].items()}}
+        provenance.drop_second_looks(puzzle)
     # The arrival date only ever moves earlier. A writer's puzzle can carry a
     # later one (a cache copy stamped the day it was read), and a puzzle
     # deleted and filed again has no file on disk, only its committed copy.

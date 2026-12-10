@@ -856,6 +856,28 @@ def check_answer_detail(puzzle):
     return findings
 
 
+def drop_second_looks(puzzle, taken=None):
+    """Take the lights `taken` (default: every light solutions.printed lists) out of `puzzle`'s solutions.looked and
+    solutions.reopened, in place: check() refuses a second-solve (or a re-solve ticket) on a light whose answer the
+    paper printed, and the print settles what that record doubted. write_puzzle_file does it for every filer, so a
+    re-read that brings printed answers to a model-solved puzzle is written, not refused whole (tools/nation_key.py
+    and tools/mark_printed_from_readings.py did it by hand). Returns the lights dropped."""
+    sol = puzzle.get("solutions") or {}
+    if taken is None:
+        printed = sol.get("printed")
+        taken = printed if isinstance(printed, dict) else ()
+    dropped = set()
+    for field in ("looked", "reopened"):
+        held = sol.get(field)
+        if isinstance(held, dict):
+            for lid in taken:
+                if held.pop(lid, None) is not None:
+                    dropped.add(lid)
+            if not held:
+                del sol[field]
+    return dropped
+
+
 def with_solution_detail(puzzle, detail):
     """The puzzle with its solution detail replaced by `detail` ({} drops it).
 

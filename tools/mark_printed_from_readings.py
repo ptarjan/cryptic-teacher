@@ -48,17 +48,8 @@ def print_only(reading):
 
 
 def drop_second_looks(old, taken):
-    """Take the lights `taken` (now the print's) out of solutions.looked and solutions.reopened, as tools/nation_key.py
-    does for the lights a printed key answers: provenance.check refuses a second-solve (or a re-solve ticket) on a
-    light whose answer the paper printed, and the print settles what that record doubted."""
-    sol = old.get("solutions") or {}
-    for field in ("looked", "reopened"):
-        held = sol.get(field)
-        if isinstance(held, dict):
-            for lid in taken:
-                held.pop(lid, None)
-            if not held:
-                del sol[field]
+    """Take the lights `taken` out of solutions.looked and solutions.reopened (provenance.drop_second_looks)."""
+    provenance.drop_second_looks(old, taken)
 
 
 def mark(old, reading):
