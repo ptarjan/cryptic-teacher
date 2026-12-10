@@ -3445,16 +3445,21 @@ _ZONE_RIVALS = {}
 
 
 def zone_fits(gray, grid, rivals):
-    """(block agreement of the framed solution image `gray` with `grid`, [with each rival image's grid]), or None
-    when no frame is found. The lattice is the one between the frame's outer rules (lattice(tight=True)), the zone
-    being the grid and little else: 0.98-1.0 for the right grid where the loose fit reads 0.48-0.52. `rivals` are
-    image files of the other puzzles printed in the window; a rival's grid is read once a process."""
-    def agreement(g):
+    """((block agreement of the framed solution image `gray` with `grid`, whether the lattice is surely `grid`'s
+    (blocks_sure), [(the same pair for each rival image's grid)])), or None when no frame is found. The lattice is
+    the one between the frame's outer rules (lattice(tight=True)), the zone being the grid and little else. The
+    agreement alone is 0.98-1.0 for the right grid of a light print, but a heavy print inks letters in a score of
+    lights, which read as blocks (12-10: 1988 and 1985 prints, agreement 0.81 and 0.95, every held block found):
+    blocks_sure is the rule the reader already holds for that. `rivals` are image files of the other puzzles
+    printed in the window; a rival's grid is read once a process."""
+    def fit(g):
         try:
-            return block_agreement(gray, g, lattice(gray, len(g), tight=True))
+            lat = lattice(gray, len(g), tight=True)
+            got = block_agreement(gray, g, lat)
+            return got, blocks_sure(gray, g, lat, got)
         except ValueError:
             return None
-    mine = agreement(grid)
+    mine = fit(grid)
     if mine is None:
         return None
     rival = []
@@ -3463,7 +3468,7 @@ def zone_fits(gray, grid, rivals):
             _ZONE_RIVALS[image] = trove_grid.read_grid(image)[0]
         g = _ZONE_RIVALS[image]
         if g and len(g) == len(grid) and g != list(grid):
-            got = agreement(g)
+            got = fit(g)
             if got is not None:
                 rival.append(got)
     return mine, rival
@@ -3494,8 +3499,8 @@ def zone_names(heading, title):
 
 def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None):
     """((zone image path, host article dir), None, missing) for a puzzle article whose solution is a grid printed in
-    a later crossword article (solution_zones) that reaches SURE_BLOCKS of its blocks (the framed lattice reads 0.98-1.0 for the right grid, 0.6-0.85 for another 15x15) and beats every other puzzle
-    printed in the host's window by PAIR_MARGIN (the pairing find_solution asks of a Solution article); else
+    a later crossword article (solution_zones) whose framed lattice is surely its blocks' (zone_fits: blocks_sure) while no other
+    puzzle printed in the host's window is (a Solution article's pairing, find_solution, asks PAIR_MIN and PAIR_MARGIN of loose fits); else
     (None, why, how many zone images the hosts in the window lack)."""
     articles = articles if articles is not None else _articles(cache)
     puzzle_dir = Path(puzzle_dir)
@@ -3517,13 +3522,13 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None):
             fit = zone_fits(gray, grid, [])
             if fit is None:
                 continue
-            tried.append(fit[0])
-            if fit[0] < SURE_BLOCKS or not zone_filled(gray, grid):
+            tried.append(fit[0][0])
+            if not fit[0][1] or not zone_filled(gray, grid):
                 continue
             window = [p / "grid.jpg" for pday, p, p_sol in articles
                       if not (p_sol or p == puzzle_dir or not 0 <= (sday - pday).days <= ZONE_WINDOW)]
             mine, rivals = zone_fits(gray, grid, window)
-            if all(mine - r >= PAIR_MARGIN for r in rivals):
+            if not any(sure for _, sure in rivals):
                 return (path, d), None, missing
     if not tried:
         return None, "no solution zone in the cache for it", missing
