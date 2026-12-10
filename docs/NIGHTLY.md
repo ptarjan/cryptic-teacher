@@ -120,8 +120,12 @@ solved that the run will not annotate.
   It writes nothing unless every entry is answered, every answer has the length
   the grid needs, and all crossing letters agree (around 60 on a 15x15 grid).
 - The answers are marked with a `solutions` detail (`model`, `date`, `check`)
-  in the file and `solutionsUnofficial` in the index. The site says so
-  wherever it shows them.
+  in the file and `solutionsUnofficial` in the index (`true`, `"prize"` for a
+  recent puzzle awaiting its key, `"few"` for one or two answers ours;
+  `provenance.unverified`). The site says so wherever it shows them: the prize
+  wording only for `"prize"`, otherwise that we have not found the paper's
+  printed solution, with "N of M" from the shim's `printedAnswers` where some
+  are printed.
 - The puzzle keeps being re-fetched. When the official key lands, it replaces
   the model's answers and prints a `BLIND SOLVE GRADED` line with the score. The
   annotation of any clue the model got wrong is thrown away, so the queue

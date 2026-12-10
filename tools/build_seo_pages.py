@@ -709,6 +709,27 @@ def page_row(meta):
     return row
 
 
+def unverified_note(paper, ours, detail):
+    """The sentence under a page whose answers a model solved (provenance.unverified):
+    the prize wording only for a recent puzzle awaiting the paper's key, else that we
+    have not found the printed solution, with how many of the answers a source confirms."""
+    n, k = ours["printed"], ours["ours"]
+    if ours["kind"] == "prize":
+        return (f"This is a recent {esc(paper)} prize crossword: readers send in their solutions to win a prize, "
+                "so the paper publishes the answers about a week later. Until it does, these answers are our "
+                "own solve. Every one fits the letters it shares with the answers crossing it, but the paper "
+                "has not confirmed them. When the official answers come out, this page switches to them.")
+    if n:
+        who = f"{esc(detail['blog'])}'s write-up gives" if detail.get("blog") else "The paper's own answers confirm"
+        who = who[0].upper() + who[1:]
+        return (f"{who} {n} of {n + k} answers. The other {'one is' if k == 1 else f'{k} are'} our own solve: "
+                f"{'it fits' if k == 1 else 'they fit'} the letters shared with the answers crossing "
+                f"{'it' if k == 1 else 'them'}, but nothing has confirmed {'it' if k == 1 else 'them'}.")
+    return (f"We haven't found the printed solution for this {esc(paper)} crossword, so these answers are our own "
+            "solve. Every one fits the letters it shares with the answers crossing it, but none has been "
+            "confirmed by the paper. Treat them as very likely right, not certain.")
+
+
 def puzzle_page(puz, meta, prev_p, next_p):
     row = page_row(meta)
     del meta  # every read of the index row goes through page_row()
@@ -850,7 +871,8 @@ def puzzle_page(puz, meta, prev_p, next_p):
     # below are a machine's — right or wrong, and searchable either way, so the
     # claim gets qualified in the page itself rather than only in the data.
     detail = provenance.solution_detail(puz)
-    if "model" in detail and detail.get("officialKey") == "never":
+    ours = provenance.unverified(puz)
+    if ours and ours["kind"] == "never":
         # A reprint no job can fetch a key for. Promising official answers "as
         # soon as those appear" would be a promise nothing keeps: the book prints
         # its solutions only as answer-grid images, and it names no puzzle
@@ -861,13 +883,9 @@ def puzzle_page(puz, meta, prev_p, next_p):
             f"an official list of answers. The book that reprinted this {paper} crossword prints "
             "its solutions only as pictures of filled-in grids, with no puzzle number or date to "
             "match them by. Treat these answers as very likely right, not certain.</p>")
-    elif "model" in detail:
-        body.append(
-            f'<p class="unofficial-note">This is a {paper} prize crossword: readers send in '
-            "their solutions to win a prize, so the paper publishes the answers later. Until it "
-            "does, these answers are our own solve. Every one fits the letters it shares with "
-            "the answers crossing it, but the paper has not confirmed them. When the official "
-            "answers come out, this page switches to them.</p>")
+    elif ours:
+        # Worded as the app's unverifiedNote() is (app-picker.js).
+        body.append(f'<p class="unofficial-note">{unverified_note(paper, ours, detail)}</p>')
     if annotated:
         body.append(
             "<p>Every clue is below with its answer and how it works, each behind a <em>Reveal answer</em> tap. A cryptic clue has two "
@@ -1035,7 +1053,7 @@ def hub_row(p, note=None):
              else '<span class="badge auto">answers only</span>')
     # Same coverage axis as the hints badge, same neutral colour — see
     # sourceBadge() in app.js.
-    ours = ('<span class="badge auto">unverified answers</span>'
+    ours = (f'<span class="badge auto">{"a few unverified answers" if p["solutionsUnofficial"] == "few" else "unverified answers"}</span>'
             if p.get("solutionsUnofficial") else "")
     if note is not None:
         hints, ours = (f'<span class="badge feature">{esc(note)}</span>' if note else ""), ""
@@ -1165,8 +1183,9 @@ BADGE_KEY = ("<strong>full hints</strong>: every clue explained. "
              "<strong>hints via</strong> a blog: definitions and wordplay marked up from that "
              "blog's write-up, our own explanations not written yet. "
              "<strong>answers only</strong>: answers now, no explanations yet. "
-             "<strong>unverified answers</strong>: our own solve, not yet confirmed by the "
-             "paper. Difficulty runs <strong>gentle</strong>, <strong>moderate</strong>, "
+             "<strong>unverified answers</strong>: our own solve, not confirmed by the "
+             "paper (a recent prize puzzle's are confirmed when the paper prints its key); "
+             "<strong>a few unverified answers</strong>: all but one or two confirmed. Difficulty runs <strong>gentle</strong>, <strong>moderate</strong>, "
              f'<strong>tough</strong>, <strong>brutal</strong> (<a href="{BASE}/difficulty/">'
              'how difficulty is rated</a>). What solvers said makes some puzzles '
              "<strong>loved</strong>, <strong>liked</strong>, <strong>average</strong> or <strong>mixed</strong> "

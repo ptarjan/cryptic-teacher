@@ -84,10 +84,35 @@
   // Shares the coverage axis (neutral) with the hints badge on purpose: both
   // answer "what has this site actually got for this puzzle", and the badge
   // colour rule in style.css is one colour per axis, not per badge.
+  //
+  // The index says which kind of unverified in solutionsUnofficial: true (an
+  // older puzzle whose printed solution we haven't found), "prize" (a recent
+  // puzzle whose paper prints its key later) or "few" (one or two answers
+  // ours beside a printed rest; tools/provenance.py unverified()). The page's
+  // own note (unverifiedNote) says the same in full where a phone can read it,
+  // and tools/build_seo_pages.py words the crawlable page's note alike.
+  function unverifiedWords(kind) {
+    if (kind === "prize") return "This is a recent prize puzzle: the paper publishes its answers about a week after the puzzle. These are our own answers until then. They fit every crossing, but the paper hasn't confirmed them.";
+    if (kind === "few") return "Nearly every answer comes from a published solution. The last one or two are our own: they fit the crossings, but nothing confirms them.";
+    return "We haven't found this paper's printed solution, so these answers are our own solve. They fit every crossing, but aren't confirmed.";
+  }
   function sourceBadge(p) {
     return p.solutionsUnofficial
-      ? `<span class="badge auto" title="The paper hasn't published its answers yet. These are our own answers: they fit every crossing, but nobody has confirmed them.">unverified answers</span>`
+      ? `<span class="badge auto" title="${esc(unverifiedWords(p.solutionsUnofficial))}">${p.solutionsUnofficial === "few" ? "a few unverified answers" : "unverified answers"}</span>`
       : "";
+  }
+  // The same, as a line under the puzzle's title, which a tap or a glance reads
+  // (a hover title is invisible on a phone). `printed` is how many answers the
+  // paper's (or blog's) own solution gives, from the shim's printedAnswers.
+  function unverifiedNote(meta, puzzle) {
+    const kind = meta.solutionsUnofficial;
+    if (!kind) return "";
+    const total = (puzzle.entries || []).filter((e) => e.solution).length;
+    const printed = puzzle.printedAnswers || 0;
+    const from = puzzle.printedFrom ? `${puzzle.printedFrom}'s write-up` : "the paper's own answers";
+    if (kind === "prize") return unverifiedWords("prize") + " When its answers come out, this page switches to them.";
+    if (printed) return `${from[0].toUpperCase() + from.slice(1)} confirm${puzzle.printedFrom ? "s" : ""} ${printed} of ${total}; the other ${total - printed} ${total - printed === 1 ? "is" : "are"} our own solve. ${total - printed === 1 ? "It fits" : "They fit"} the crossings but ${total - printed === 1 ? "isn't" : "aren't"} confirmed.`;
+    return unverifiedWords(true);
   }
 
   // Every series says what it is. There is no default: a row with no chip reads
@@ -1254,6 +1279,8 @@
     // paper prints them: some answers are defined by nothing else.
     $("puzzle-preamble").textContent = P.preamble || "";
     $("puzzle-preamble").classList.toggle("hidden", !P.preamble);
+    $("puzzle-unverified").textContent = unverifiedNote(meta, P);
+    $("puzzle-unverified").classList.toggle("hidden", !meta.solutionsUnofficial);
     $("puzzle-style").classList.toggle("hidden", meta.style !== "straight");
     const reprinted = reprintNote(id);
     $("puzzle-reprint").textContent = reprinted;

@@ -703,6 +703,65 @@ def model_answers(puzzle):
             if entry_id(e) not in done}
 
 
+#: At most this many answers of ours, beside printed ones, and the puzzle is "mostly verified".
+FEW_UNVERIFIED = 2
+
+
+def unverified(puzzle):
+    """What a reader is told about the answers a model solved, or None when none
+    of the answers on the grid is ours (no model solve, or every light it filled is
+    one the paper or a blog printed).
+
+    {"kind", "printed", "ours"}: `printed` the answered lights a source printed
+    (printed_answers), `ours` the other answered lights. `kind` is
+      "prize"  a recent puzzle of a paper that still prints its key later: the
+               nightly refresh is still asking (fetch_puzzle.still_worth_refreshing);
+      "never"  a series no key is ever printed for (series.official_key);
+      "few"    ours is one or two answers beside a printed rest;
+      "scan"   anything else: an older puzzle whose printed solution we have not found.
+    The index's solutionsUnofficial is True, or "prize" / "few" for those two kinds
+    (index_kind), and the shim's printedAnswers / printedFrom carry the counts and
+    the blog to the puzzle page."""
+    detail = solution_detail(puzzle)
+    if "model" not in detail:
+        return None
+    printed = {k for k in printed_answers(puzzle) if k}
+    ours = [entry_id(e) for e in puzzle.get("entries") or []
+            if (e.get("solution") or "").strip() and entry_id(e) not in printed]
+    if not ours:
+        return None
+    n = len(printed & {entry_id(e) for e in puzzle.get("entries") or [] if (e.get("solution") or "").strip()})
+    if detail.get("officialKey") == "never":
+        kind = "never"
+    else:
+        from fetch_puzzle import still_worth_refreshing
+        if still_worth_refreshing(puzzle) and not n:
+            kind = "prize"
+        elif n and len(ours) <= FEW_UNVERIFIED:
+            kind = "few"
+        else:
+            kind = "scan"
+    return {"kind": kind, "printed": n, "ours": len(ours)}
+
+
+def index_kind(puzzle):
+    """The index row's solutionsUnofficial: False where no answer is ours, "prize" or
+    "few" for those kinds of unverified (the badge words them differently), else True."""
+    u = unverified(puzzle)
+    return False if u is None else u["kind"] if u["kind"] in ("prize", "few") else True
+
+
+def shim_facts(puzzle):
+    """What the browser's copy of the puzzle holds of unverified(): printedAnswers (how many
+    answers a source printed) and printedFrom (the blog, when a write-up printed them), only
+    where some are printed and some are ours. {} otherwise."""
+    u = unverified(puzzle)
+    if not (u and u["printed"]):
+        return {}
+    blog = (puzzle.get("solutions") or {}).get("blog")
+    return {"printedAnswers": u["printed"], **({"printedFrom": blog} if blog else {})}
+
+
 def key_corrected(pid, printed):
     """`printed` with SOURCE_ANSWER_WRONG's letters in place of the key's
     misprints: a misprint is not the answer the paper meant, and a row added

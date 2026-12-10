@@ -938,6 +938,10 @@ def browser_puzzle(puzzle):
     tests/test_shim_format.py holds a puzzle's shim to that view."""
     import annotation
     out = {k: v for k, v in with_blog_facts(annotation.view_puzzle(puzzle)).items() if k not in SHIM_DROP}
+    # Where a model's solve sits beside printed answers, the page says how many are
+    # printed (and a blog's name when a write-up printed them): the shim drops
+    # `solutions`, so these two are all the app has of it. Written only then.
+    out.update(provenance.shim_facts(puzzle))
     # The index row's `annotated`, stamped so the browser never re-derives it
     # (app-boot fastOpen draws from this file before the index has the row).
     out["annotated"] = puzzle_is_annotated(puzzle)
@@ -3568,7 +3572,9 @@ def index_row(path):
         # entitled to know whose answer they lost to. A blog's write-up
         # (timesforthetimes, fifteensquared) is a published solve that
         # anyone can look up, so it is not ours and is not badged.
-        "solutionsUnofficial": "model" in provenance.solution_detail(p),
+        # False, True, or "prize" / "few" where the badge words it differently
+        # (provenance.index_kind); the other counts reach the puzzle page by its shim.
+        "solutionsUnofficial": provenance.index_kind(p),
         # What is unusual about the puzzle (tools/puzzle_tags.py), written only
         # where something is, like `clues`. reindex() adds "big-grid", which
         # needs the whole series, from `area`, and drops `area`.
