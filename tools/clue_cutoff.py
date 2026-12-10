@@ -255,6 +255,25 @@ def suspects(puzzle):
     return {eid: why for eid, why in raw_suspects(puzzle).items() if (puzzle["id"], eid) not in skip}
 
 
+_SPELT_OPEN = re.compile(r"\(\s*(?:two|three|four|five|six|seven|eight)\b", re.I)
+
+
+def spliced_lights(puzzle):
+    """{entry id: why} of the clues whose text closes on a spelled word count with a neighbour's words inside it
+    (file_archive_org_puzzles.count_spliced): OCR spliced pieces of the clues beside it. Nothing is stored: the
+    finding goes when the text is mended. The (large) module is imported only for a text that could match."""
+    out = {}
+    for e in puzzle.get("entries", ()):
+        clue = e.get("clue") if isinstance(e.get("clue"), dict) else {}
+        text = clue.get("text") or ""
+        if _SPELT_OPEN.search(text):
+            import file_archive_org_puzzles as fa
+            why = fa.count_spliced(text, clue.get("enumeration"))
+            if why:
+                out[f"{e.get('number')}-{e.get('direction')}"] = why
+    return out
+
+
 def puzzle_row(path):
     """What gate keeps per puzzle file: its id, the raw suspects, whether its
     source is OCR'd, and the held text of each suspect light."""
@@ -263,9 +282,10 @@ def puzzle_row(path):
     import provenance
     puzzle = json.loads(path.read_text(encoding="utf-8"))
     found = raw_suspects(puzzle)
+    spliced = spliced_lights(puzzle)
     texts = {f"{e['number']}-{e['direction']}": e["clue"].get("text") for e in puzzle.get("entries", ())
-             if isinstance(e.get("clue"), dict) and f"{e.get('number')}-{e.get('direction')}" in found}
-    return {"id": puzzle["id"], "found": found, "texts": texts,
+             if isinstance(e.get("clue"), dict) and f"{e.get('number')}-{e.get('direction')}" in {**found, **spliced}}
+    return {"id": puzzle["id"], "found": found, "spliced": spliced, "texts": texts,
             "ocr": (puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS}
 
 
@@ -325,7 +345,8 @@ def gate(pids, read=None, log=None):
                 if row is None:  # queued, then renamed or removed: skip it
                     continue
                 found = {k: v for k, v in row["found"].items() if (pid, k) not in skip}
-                ocr, shown = row["ocr"], [(eid, row["texts"].get(eid, "")) for eid in found]
+                spliced = row.get("spliced", {})
+                ocr, shown = row["ocr"], [(eid, row["texts"].get(eid, "")) for eid in {**found, **spliced}]
                 puzzle = {"id": pid, "entries": ()}
             else:
                 try:
@@ -333,12 +354,15 @@ def gate(pids, read=None, log=None):
                 except (OSError, ValueError, KeyError):
                     continue
                 found = suspects(puzzle)
+                spliced = spliced_lights(puzzle)
                 ocr = (puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
                 shown = [(eid, next((e["clue"].get("text") for e in puzzle["entries"]
-                                     if f"{e['number']}-{e['direction']}" == eid), "")) for eid in found]
-            if not found:
+                                     if f"{e['number']}-{e['direction']}" == eid), "")) for eid in {**found, **spliced}]
+            if not found and not spliced:
                 continue
             flagged[pid] = found
+            if spliced:  # the whole puzzle waits (prereset_plan.doubt_holds); the reread is asked, a mended text lifts it
+                flagged[pid] = {**found, "*": "a neighbouring clue's words are spliced into " + ", ".join(spliced)}
             if ocr:
                 scan_queue.request_reread(puzzle if read else _reload(paths[pid]), shown, ["clueCutShort"])
             elif log:
