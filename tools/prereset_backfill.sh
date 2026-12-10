@@ -542,7 +542,8 @@ TRACK_JOB="${TRACK_JOB:-$(python3 "$REPO/tools/local_config.py" household_dir)/t
 PRERESET_LOG="${PRERESET_LOG:-}"
 PRERESET_LOG="${PRERESET_LOG/#\~/$HOME}"  # the plugin's env is not ~-expanded
 if [ -n "${HOUSEHOLD_ROOM:-}" ] && [ -x "$TRACK_JOB" ]; then
-  "$TRACK_JOB" ${PRERESET_LOG:+--log "$PRERESET_LOG"} "$HOUSEHOLD_ROOM" "$$" "Hint burn" \
+  # --quiet: an empty queue ends a burn many times a day; its alarms and the plugin cover a death
+  "$TRACK_JOB" --quiet --brief ${PRERESET_LOG:+--log "$PRERESET_LOG"} "$HOUSEHOLD_ROOM" "$$" "Hint burn" \
     "python3 '$REPO/tools/burn_log.py' --progress '$RUN_LOG'" >/dev/null 2>&1 \
     || echo "track-job.sh failed (rc=$?); the burn runs without a status lane"
 fi
