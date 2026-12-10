@@ -38,7 +38,7 @@ RESERVE = max(2, math.ceil(float(os.environ.get("CT_IDLE_MIN") or 1)))
 COUNT_FOR = 2.0
 CORES_DIR = Path(os.environ.get("CT_OCR_CORES_DIR") or Path.home() / ".cache" / "corpus_queue" / "ocr_cores")
 
-_STATE = {"unit": None, "pid": None, "count": (0.0, 0), "off": False}
+_STATE = {"unit": None, "pid": None, "count": (0.0, 0), "off": False, "spare": (0.0, None)}
 _LOCK = threading.Lock()
 #: .busy on a thread already reading a group for run_groups: its batch is not split again.
 _LOCAL = threading.local()
@@ -65,11 +65,80 @@ def _open(name, create):
     return os.open(CORES_DIR / name, flags, 0o644)
 
 
-def _cores():
+def _usable():
+    """The cores this process was let run on before a scan pinned itself to one (pin_scan calls set_cpus): the
+    set at import, which a taskset on the whole queue (quiet mode) narrows as it should."""
     try:
-        return len(os.sched_getaffinity(0))
+        return frozenset(os.sched_getaffinity(0))
     except (AttributeError, OSError):
-        return os.cpu_count() or 1
+        return frozenset(range(os.cpu_count() or 1))
+
+
+_ALL = _usable()
+
+
+def set_cpus(cpus):
+    """The cores the box's tokens are counted over (a scan's pin_scan, before it pins itself to one)."""
+    global _ALL
+    if cpus:
+        _ALL = frozenset(cpus)
+
+
+def _cores():
+    return len(_ALL)
+
+
+#: Where edition_queue.spread_cpu's scans hold the core each is pinned to (an flock per core, held while it runs).
+SCAN_LOCK = "ct_scan_cpu_{}.lock"
+
+
+def spare_cpus():
+    """The cores no pinned scan holds (every usable core when none is pinned, or the locks cannot be read): where
+    an extra thread runs, so it does not take the core another scan's one thread has. Reused COUNT_FOR seconds."""
+    at, got = _STATE["spare"]
+    if got is not None and time.monotonic() - at < COUNT_FOR:
+        return got
+    import fcntl
+    import tempfile
+    held = set()
+    for cpu in _ALL:
+        try:
+            fd = os.open(os.path.join(tempfile.gettempdir(), SCAN_LOCK.format(cpu)), os.O_RDONLY | getattr(os, "O_CLOEXEC", 0))
+        except OSError:
+            continue
+        try:
+            fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            fcntl.flock(fd, fcntl.LOCK_UN)
+        except OSError:
+            held.add(cpu)
+        finally:
+            os.close(fd)
+    got = frozenset(_ALL - held) or _ALL
+    _STATE["spare"] = (time.monotonic(), got)
+    return got
+
+
+class wide:
+    """On the calling thread, the cores an extra thread may use (spare_cpus) while the block runs, then the
+    affinity it had. A scan is pinned to one core (edition_queue.pin_scan) and its threads inherit that: its
+    extra threads, which hold tokens for idle cores, would all queue on the one core. Affinity is per thread
+    on Linux, so the caller's own thread stays where it is. A no-op where affinity cannot be set."""
+
+    def __enter__(self):
+        self.was = None
+        try:
+            self.was = os.sched_getaffinity(0)
+            os.sched_setaffinity(0, spare_cpus())
+        except (AttributeError, OSError):
+            self.was = None
+        return self
+
+    def __exit__(self, *exc):
+        if self.was is not None:
+            try:
+                os.sched_setaffinity(0, self.was)
+            except OSError:
+                pass
 
 
 def _claim_unit():
@@ -161,10 +230,14 @@ def run_groups(read, img_list, batch_num, extra):
     done = {"elapse": 0.0, "err": None}
     lock = threading.Lock()
 
-    def work():
+    def work(spread=False):
         was, _LOCAL.busy = getattr(_LOCAL, "busy", False), True
         try:
-            turns()
+            if spread:
+                with wide():
+                    turns()
+            else:
+                turns()
         finally:
             _LOCAL.busy = was
 
@@ -185,7 +258,7 @@ def run_groups(read, img_list, batch_num, extra):
                     res[i] = one
                 done["elapse"] += elapse
 
-    threads = [threading.Thread(target=work, daemon=True) for _ in range(min(extra, len(parts) - 1))]
+    threads = [threading.Thread(target=work, args=(True,), daemon=True) for _ in range(min(extra, len(parts) - 1))]
     for t in threads:
         t.start()
     work()
@@ -204,7 +277,10 @@ def run_rows(run, batch, extra):
     import numpy as np
     parts = np.array_split(batch, min(extra + 1, len(batch)))
     with ThreadPoolExecutor(max(1, len(parts) - 1)) as pool:
-        others = [pool.submit(run, part) for part in parts[1:]]
+        def spread(part):
+            with wide():
+                return run(part)
+        others = [pool.submit(spread, part) for part in parts[1:]]
         out = [run(parts[0])] + [o.result() for o in others]
     return [np.concatenate(column) for column in zip(*out)]
 
@@ -273,11 +349,56 @@ def install_detector():
     cls.__call__ = call
 
 
+#: glibc's largest M_MMAP_THRESHOLD (HEAP_MAX_SIZE / 2) and the M_TRIM_THRESHOLD kept with it, in bytes.
+BIG_BLOCK = 32 << 20
+BIG_TRIM = 128 << 20
+
+
+def raise_thresholds():
+    """malloc's mmap threshold to BIG_BLOCK (glibc), its trim threshold to BIG_TRIM; False where mallopt is not there.
+    ocr_clues.frugal_memory sets both to 1 MB, so every feature map of a detector or recogniser run (a few MB each) is
+    its own mmap, zeroed by the kernel as the run touches it and unmapped as it ends: a scan spent 79 s of its 193 s
+    of CPU in the kernel's page faults (27M of them; 12-10, GaleTelegraph1964 page, 219 s alone on a core), and one
+    1300 x 1700 clue crop at 74-94 s with 45-52 s of it system time took 39 s with 2 s of it at these values, its peak
+    resident size 747 MB against 688. Blocks up to BIG_BLOCK come from the heap and are reused; what the heap holds
+    free is handed back by mem_frugal's trim thread every few seconds (a unit's own), so a unit does not keep the
+    largest block it freed. A sizing: no word or key moves."""
+    try:
+        import ctypes
+        libc = ctypes.CDLL("libc.so.6")
+        libc.mallopt(-3, BIG_BLOCK)  # M_MMAP_THRESHOLD
+        libc.mallopt(-1, BIG_TRIM)  # M_TRIM_THRESHOLD
+        return True
+    except (OSError, AttributeError):
+        return False
+
+
+def install_blocks():
+    """Have every onnxruntime session RapidOCR makes raise the thresholds first (raise_thresholds), once: its sessions
+    are made after ocr_clues.frugal_memory has set them low, which this overrides. CT_BIG_BLOCKS=0 leaves them."""
+    if os.environ.get("CT_BIG_BLOCKS") == "0":
+        return
+    try:
+        from rapidocr_onnxruntime.utils import infer_engine
+    except ImportError:
+        return
+    made = infer_engine.OrtInferSession._init_sess_opts
+    if getattr(made, "big_blocks", False):
+        return
+
+    def opts(config):
+        raise_thresholds()
+        return made(config)
+    opts.big_blocks = True
+    infer_engine.OrtInferSession._init_sess_opts = staticmethod(opts)
+
+
 def install():
     """Wrap rapidocr_onnxruntime's TextRecognizer.__call__ once (a no-op where
     it is missing)."""
     if not sys.platform.startswith("linux"):
         return
+    install_blocks()
     text_recognize = sys.modules.get(TARGET)
     if text_recognize is None:
         try:

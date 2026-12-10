@@ -409,6 +409,10 @@ def pin_scan():
     os.environ["OMP_NUM_THREADS"] = os.environ["OCR_THREADS"] = "1"
     try:
         cpus = sorted(os.sched_getaffinity(0))
+        # The pinned scan's extra recogniser threads (ocr_parallel tokens) run off its core: the box's cores are counted
+        # as before the pin, and a thread holding a token takes a core no scan is pinned to (ocr_parallel.wide).
+        import ocr_parallel
+        ocr_parallel.set_cpus(cpus)
         if scan_cap() > 1 and "OCR_SCAN_CPU" not in os.environ:
             cpu = spread_cpu(cpus)
         else:

@@ -12,6 +12,7 @@ import os
 import sys
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
@@ -193,5 +194,78 @@ if sys.platform.startswith("linux"):
         import rapidocr_onnxruntime.ch_ppocr_rec.text_recognize as tr
         check("patched as it loads", True, hasattr(tr.TextRecognizer.__call__, "parallel_original"))
         sys.path.remove(tmp)
+
+
+# A scan pinned to one core (edition_queue.pin_scan) still counts the box's cores as before the pin (set_cpus), and its extra
+# threads run on the cores no pinned scan holds (spare_cpus, by the scans' ct_scan_cpu_<n>.lock flocks) and give the
+# affinity back: affinity is per thread, so the caller's own stays on its core.
+if sys.platform.startswith("linux") and hasattr(os, "sched_getaffinity"):
+    import fcntl
+    mine = os.sched_getaffinity(0)
+    if len(mine) >= 3:
+        keep = sorted(mine)
+        P.set_cpus(keep)
+        check("cores counted as set", len(keep), P._cores())
+        tmpdir = tempfile.mkdtemp()
+        import tempfile as _tf
+        was_tmp = _tf.tempdir
+        _tf.tempdir = tmpdir
+        held_fds = []
+        for cpu in keep[:2]:
+            fd = os.open(os.path.join(tmpdir, P.SCAN_LOCK.format(cpu)), os.O_CREAT | os.O_RDWR, 0o666)
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            held_fds.append(fd)
+        P._STATE["spare"] = (0.0, None)
+        check("spare cores leave out the pinned scans'", set(keep[2:]), set(P.spare_cpus()))
+        os.sched_setaffinity(0, {keep[0]})
+        seen_affinity = []
+
+        def probe(images):
+            seen_affinity.append(os.sched_getaffinity(0))
+            time.sleep(0.2)
+            return [("w", 1.0) for _ in images], 0.1
+
+        P.run_groups(probe, imgs, 6, 2)
+        check("extra threads read off the pinned core", True, any(a == set(keep[2:]) for a in seen_affinity))
+        check("the caller's thread keeps its core", {keep[0]}, os.sched_getaffinity(0))
+        with P.wide():
+            inside = os.sched_getaffinity(0)
+        check("wide(): spare cores inside, the pin after", ({*keep[2:]}, {keep[0]}), (inside, os.sched_getaffinity(0)))
+        os.sched_setaffinity(0, mine)
+        for fd in held_fds:
+            os.close(fd)
+        _tf.tempdir = was_tmp
+        P.set_cpus(mine)
+        P._STATE["spare"] = (0.0, None)
+
+
+# install_blocks(): each onnxruntime session's options raise malloc's thresholds first, once, the options as they were.
+if sys.platform.startswith("linux"):
+    import types
+    utils = types.ModuleType("rapidocr_onnxruntime.utils")
+    infer = types.ModuleType("rapidocr_onnxruntime.utils.infer_engine")
+
+    class Ort:
+        @staticmethod
+        def _init_sess_opts(config):
+            return ("opts", config)
+
+    infer.OrtInferSession = Ort
+    utils.infer_engine = infer
+    for name, mod in (("rapidocr_onnxruntime.utils", utils), ("rapidocr_onnxruntime.utils.infer_engine", infer)):
+        sys.modules[name] = mod
+    raised = []
+    P.raise_thresholds = lambda: raised.append(1)
+    P.install_blocks()
+    P.install_blocks()
+    check("session options unchanged", ("opts", 3), Ort._init_sess_opts(3))
+    check("thresholds raised once a session, wrapped once", [1], raised)
+    os.environ["CT_BIG_BLOCKS"] = "0"
+    Ort._init_sess_opts = staticmethod(lambda config: ("opts", config))
+    P.install_blocks()
+    del os.environ["CT_BIG_BLOCKS"]
+    raised.clear()
+    Ort._init_sess_opts(1)
+    check("CT_BIG_BLOCKS=0 leaves them", [], raised)
 
 sys.exit(1 if fails else 0)
