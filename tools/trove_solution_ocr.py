@@ -1129,10 +1129,14 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
         _keep_framed(crop_key, clat if sure else None)
         # On disk too (grid_ocr_cache.keep_framing): a later unit whose reading solved() kept frames nothing.
         grid_ocr_cache.keep_framing(disk, clat if sure else None, sure and clat[0] is gray)
+    # The lights a check below drops stay dropped (corroborated_reads takes none of them again).
+    refused = set()
     if bounded and blocks < SURE_BLOCKS:
         seen = blocks_read(lat[0], lat[1:], len(grid))
+        before = set(accepted)
         accepted = {key: w for key, w in accepted.items()
                     if bounded_light(lts[key], key[1], seen, w, [p.get(key, ()) for p in printeds])}
+        refused |= before - set(accepted)
     more, probs = {}, None
     if classify and sure and prove:
         # A print the classifier was not trained on (`prove`): it reads this grid only where its own top letters
@@ -1157,6 +1161,7 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
             _CELL_PROBS_SEEN["last"] = ((crop_key, dict(probs)), *_CELL_PROBS_SEEN.get("last", ())[:CROP_FRAMED_KEPT - 1])
             grid_ocr_cache.keep_probs(disk, probs)
         dropped = vetoed(lts, accepted, probs)
+        refused |= set(dropped)
         accepted = {k: w for k, w in accepted.items() if k not in dropped}
         more = classified_reads(lts, accepted, probs)
         accepted.update(more)
@@ -1177,6 +1182,19 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
             named = unlisted_reads(lts, accepted, probs, enums)
             accepted.update(named)
             stats["unlisted"] = len(named)
+    left = [key for key in lts if key not in accepted and key not in refused]
+    if sure and left:
+        # The cell classifier is a second vote wherever the recogniser's reading of a light leaves a cell open,
+        # trusted() or not (corroborated_reads): where the print is not one it was trained on only these cells'
+        # letters are asked of it.
+        if probs is None:
+            g, ys, xs = clat
+            vote = classified({rc: glyph(g, ys, xs, *rc) for key in left for rc in lts[key]})
+        else:
+            vote = probs
+        found = corroborated_reads(lts, accepted, every, printeds, vote, enums, refused)
+        accepted.update(found)
+        stats = {**stats, "corroborated": len(found)}
     stats = {**stats, "blocks": blocks, "accepted": len(accepted), "lattices": len(reads)}
     short = [key for key in lts if key not in accepted]
     if enums is not None and classify and sure and 0 < len(short) <= STRIP_MAX:
@@ -1880,6 +1898,93 @@ def piece_listed(word, multi):
         return listed(word)
     w = word.lower()
     return w in SHORT_WORDS or (len(w) == 3 and w in wordnet())
+
+
+def enum_split_word(word, enum):
+    """Whether `word` is the run-together of the words of enumeration `enum` ("3,5"): two or more pieces, each a
+    word by piece_listed (a lemma or inflection, or for a short piece one of SHORT_WORDS or WordNet's
+    three-letter lemmas) and no name cmudict alone lists. known() refuses a run-together piece of three letters
+    or fewer (ODD + ONE, ODD + DATES), the light's own count says where it breaks; a word with one piece is
+    known() or nothing (NUPTIAIS). Only a check of a word every cell of which was read: no letter comes from it."""
+    sizes = pieces_of(enum, len(word))
+    if len(sizes) < 2:
+        return False
+    at = 0
+    for size in sizes:
+        piece = word[at:at + size]
+        at += size
+        if not piece_listed(piece, True) or name_only(piece):
+            return False
+    return True
+
+
+#: A light none of the rules above accepts is taken by corroborated_reads where the recogniser read the light
+#: whole as exactly its word, a word by answer() or its enumeration (enum_split_word), and each cell the recogniser did
+#: not read surely (or that holds a clue number, which can read as a letter) is also the cell classifier's top
+#: letter: two readers name each letter, the dictionary only checks the word. The classifier need not be
+#: trusted() (a print it was not trained on reads right in about 58% of the cells of 4,000 sure ones: FT, 29
+#: grids), it is a vote on one cell, not a decoder. No other word the recogniser read whole may fit the letters
+#: held and read surely (the classifier would then pick between two readings: 18% wrong, against 0.7% when none).
+
+
+def corroborated_light(cells, held, sure, probs, wholes, enum, numbered):
+    """The word corroborated_reads takes on `cells`, or None. `held`: letters of accepted crossings, `sure`:
+    the recogniser's sure letters, `probs` the classifier's, `wholes` the words it read the light as whole,
+    `numbered` the cells with a clue number."""
+    if not wholes:
+        return None
+    word, fixed = [], []
+    for rc in cells:
+        top = AZ[int(np.argmax(probs[rc]))] if rc in probs else None
+        if rc in held:
+            ch = held[rc]
+            if rc in sure and sure[rc] != ch and rc not in numbered:
+                return None
+            fixed.append(True)
+        elif rc in sure and (rc not in numbered or rc not in probs or probs[rc][AZ.index(sure[rc])] >= CLASS_FLOOR):
+            ch = sure[rc]
+            fixed.append(True)
+        elif top is None or (rc in sure and sure[rc] != top):
+            return None
+        else:
+            ch = top
+            fixed.append(False)
+        word.append(ch)
+    word = "".join(word)
+    if word not in wholes:
+        return None
+
+    def worded(w):
+        # A word read whole by the recogniser and checked by the dictionary: known(), the enumeration's own words
+        # or a listed() word that is no surname only cmudict holds.
+        return answer(w, wholes) or enum_split_word(w, enum) or (listed(w) and not name_only(w))
+    if not worded(word):
+        return None
+    for w in wholes:
+        if w != word and len(w) == len(word) and all(not f or a == b for f, a, b in zip(fixed, w, word)) and worded(w):
+            return None
+    return word
+
+
+def corroborated_reads(lts, accepted, sure, printeds, probs, enums=None, refused=()):
+    """{key: word} for lights not `accepted` (nor in `refused`: dropped by a check) that corroborated_light takes,
+    one at a time: its letters hold for its crossings. `probs` is the classifier's {cell: 26 probabilities}
+    (a cell not in it has no second vote), `enums` {key: enumeration}."""
+    have, out = dict(accepted), {}
+    numbered = {cells[0] for cells in lts.values()}
+    enums = enums or {}
+    while True:
+        held = {rc: ch for k, w in have.items() for rc, ch in zip(lts[k], w)}
+        for key, cells in lts.items():
+            if key in have or key in refused:
+                continue
+            wholes = set().union(*(p.get(key, ()) for p in printeds))
+            word = corroborated_light(cells, held, sure, probs, wholes, enums.get(key), numbered)
+            if word:
+                have[key] = out[key] = word
+                break
+        else:
+            return out
 
 
 def fit_rivals(word, cells, probs, held):
