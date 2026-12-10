@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 9 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 9 answers the paper printed",
   "printed": {
    "1-down": "HUSTON",
    "2-down": "LOLITA",
@@ -29,8 +29,23 @@
    "22-down": "ONICE",
    "24-across": "CRISIS",
    "26-across": "SILVER"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "HALFINCH",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "TAKENOTE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -50,7 +65,29 @@
      }
     ]
    },
-   "solution": "HALFINCH"
+   "solution": "HALFINCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appropriate",
+      "at": 0,
+      "meaning": "a verb here: to take something that is not yours, in rhyming slang for 'pinch'"
+     },
+     {
+      "text": "measure",
+      "at": 12,
+      "meaning": "a short length on a ruler, a little over a centimetre"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Appropriate' reads as an adjective but is the verb, to steal. The answer is Cockney rhyming slang: it rhymes with 'pinch', British slang for steal.",
+     "definitionFit": "Rhyming slang for pinch, so it means to steal; it is also 1.27 centimetres on a ruler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Appropriate"
+    }
+   }
   },
   {
    "number": 1,
@@ -64,7 +101,57 @@
     "text": "Film director flitting south, then north",
     "enumeration": "6"
    },
-   "solution": "HUSTON"
+   "solution": "HUSTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film director",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 30,
+       "note": "then says what comes next in order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "flitting",
+         "at": 14,
+         "note": "flitting means darting about, so the letters move around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "south",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "north",
+       "at": 35,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A movie-maker darts down the country and then back up.",
+     "walkthrough": "'South' looks like an abbreviation to match 'north', but 'flitting' rearranges the whole word into HUSTO.",
+     "definitionFit": "John, who made The Maltese Falcon and The African Queen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "south"
+    }
+   }
   },
   {
    "number": 2,
@@ -78,7 +165,59 @@
     "text": "Largely coarse reading matter: a book by Nabokov",
     "enumeration": "6"
    },
-   "solution": "LOLITA"
+   "solution": "LOLITA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "book by Nabokov",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Largely",
+         "at": 0,
+         "note": "largely means for the most part, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coarse",
+         "at": 8,
+         "gives": "LOW",
+         "note": "coarse or vulgar is low"
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      },
+      {
+       "words": "reading matter",
+       "at": 15,
+       "gives": "LIT",
+       "note": "lit is short for literature"
+      },
+      {
+       "words": "a",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Nabokov novel is dismissed as mostly crude stuff.",
+     "walkthrough": "'Largely' cuts LOW to LO, and the 'a' that seems to belong to 'book' is a piece of the wordplay.",
+     "definitionFit": "Nabokov's notorious 1955 novel, narrated by Humbert Humbert."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -92,7 +231,40 @@
     "text": "Princess anticipates eating non-stop",
     "enumeration": "9"
    },
-   "solution": "INCESSANT"
+   "solution": "INCESSANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "non-stop",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "eating",
+       "at": 21,
+       "note": "what has been eaten is inside the eater, so look within the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Princess anticipates",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal lady looks forward to an endless feast.",
+     "walkthrough": "'Eating non-stop' reads as a binge, but the phrase splits: 'eating' says the words before it have swallowed the answer.",
+     "definitionFit": "Going on without a break, like ceaseless rain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eating"
+    }
+   }
   },
   {
    "number": 4,
@@ -105,6 +277,45 @@
    "clue": {
     "text": "Result if game's finally abandoned",
     "enumeration": "11"
+   },
+   "solution": "CONSEQUENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "finally abandoned",
+       "at": 17,
+       "note": "what comes finally is the last letter, and abandoned means it is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "game's",
+       "at": 10,
+       "gives": "CONSEQUENCES",
+       "note": "Consequences is a parlour game in which players write a story line by line"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final score of a match that is called off.",
+     "walkthrough": "'Result' and 'game' suggest sport, but the game is Consequences, a paper-and-pencil party game; 'finally abandoned' drops its last S.",
+     "definitionFit": "What follows from an action is its outcome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game's"
+    }
    }
   },
   {
@@ -124,6 +335,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PASTIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no longer any good",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "drinking",
+       "at": 13,
+       "note": "drinking means swallowing, so one piece takes the other inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little point",
+       "at": 0,
+       "gives": "PT",
+       "note": "'little' asks for the short form of 'point', PT"
+      },
+      {
+       "words": "wine",
+       "at": 22,
+       "gives": "ASTI",
+       "note": "Asti is a sparkling Italian wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no use opening a bottle that has gone off.",
+     "walkthrough": "'Little point' sounds like 'not much use', but 'little' calls for an abbreviation; 'drinking' then puts the wine inside.",
+     "definitionFit": "Someone too old to perform as they once did is said to be this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -137,6 +390,54 @@
    "clue": {
     "text": "Acknowledge wife has left a Scottish town",
     "enumeration": "5"
+   },
+   "solution": "ALLOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish town",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "has left",
+         "at": 17,
+         "note": "something that has left is gone, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Acknowledge",
+         "at": 0,
+         "gives": "ALLOW",
+         "note": "to acknowledge or admit a point is to allow it"
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A husband admits that his spouse has moved out of a place in Scotland.",
+     "walkthrough": "The 'a' looks like part of 'a Scottish town', but it supplies a letter once 'has left' takes the W from ALLOW.",
+     "definitionFit": "A town in Clackmannanshire, on the River Forth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -156,6 +457,58 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TWOTIMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love rat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "carelessly",
+         "at": 9,
+         "note": "carelessly means without order, so the letters fall in a jumble"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wrote it",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "maiden",
+       "at": 35,
+       "gives": "M",
+       "note": "M is the cricket abbreviation for a maiden over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheating man put indiscreet words about a girl on paper.",
+     "walkthrough": "'About' reads as 'concerning' but means 'around': TWOTIER, the anagram of WROTE IT made by 'carelessly', goes round M.",
+     "definitionFit": "A tabloid term for someone who cheats on a lover."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -175,6 +528,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKENOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observe",
+      "at": 0,
+      "meaning": "to pay attention to something"
+     },
+     {
+      "text": "what money thief might do",
+      "at": 8,
+      "meaning": "steal a piece of paper currency"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half is literal: paper money comes as banknotes, and a thief helps himself to one.",
+     "definitionFit": "To observe is to pay attention, and a thief after cash could make off with a fiver."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -188,6 +564,53 @@
    "clue": {
     "text": "Synthetic material's ridiculous-sounding shape",
     "enumeration": "8"
+   },
+   "solution": "SILICONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Synthetic material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "SILI",
+       "indicators": [
+        {
+         "text": "sounding",
+         "at": 32,
+         "note": "sounding means a word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ridiculous",
+         "at": 21,
+         "gives": "SILLY",
+         "note": "ridiculous means silly"
+        }
+       ]
+      },
+      {
+       "words": "shape",
+       "at": 41,
+       "gives": "CONE",
+       "note": "a cone is a solid shape with a point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man-made fabric has a shape with a laughable name.",
+     "walkthrough": "The hyphen ties 'sounding' to 'ridiculous', so only that word is heard; the shape is spelt normally.",
+     "definitionFit": "A man-made polymer used in sealants, bakeware and implants."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -201,6 +624,39 @@
    "clue": {
     "text": "Aviation pioneer installed in special cockpit",
     "enumeration": "6"
+   },
+   "solution": "ALCOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aviation pioneer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "installed in",
+       "at": 17,
+       "note": "something installed in a place is found within it, so look inside the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "special cockpit",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An early flier sits at the controls of an unusual plane.",
+     "walkthrough": "John Alcock, with Arthur Brown, made the first non-stop transatlantic flight in 1919.",
+     "definitionFit": "Sir John, the British airman who flew the Atlantic non-stop with Brown in 1919."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -215,7 +671,48 @@
     "text": "This explorer would have change of heart in fertile parts of desert",
     "enumeration": "5"
    },
-   "solution": "OATES"
+   "solution": "OATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This explorer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "would have change of heart in",
+       "at": 14,
+       "note": "a word's heart is its middle letter, and here that letter becomes a different one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fertile parts of desert",
+       "at": 44,
+       "gives": "OASES",
+       "note": "oases are the green, watered places in a desert"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller crossing the sands would think again on reaching greenery.",
+     "walkthrough": "'Change of heart' swaps the middle S for a T. Captain Oates went to the South Pole, about as far from a desert oasis as he could get.",
+     "definitionFit": "Captain Lawrence, of Scott's Antarctic party, who walked out into the blizzard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,6 +725,58 @@
    "clue": {
     "text": "Emerging issue mother identified in European country",
     "enumeration": "9"
+   },
+   "solution": "EMANATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emerging issue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "identified in",
+       "at": 22,
+       "note": "something identified in a place is found there, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "European",
+         "at": 36,
+         "gives": "E"
+        },
+        {
+         "words": "country",
+         "at": 45,
+         "gives": "NATION",
+         "note": "a country is a nation"
+        }
+       ]
+      },
+      {
+       "words": "mother",
+       "at": 15,
+       "gives": "MA",
+       "note": "ma is a short word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new problem comes to light when a mother is traced abroad.",
+     "walkthrough": "'Issue' next to 'mother' suggests a child, but it means something issuing out. 'European country' splits into two pieces.",
+     "definitionFit": "Something that issues or flows out from a source, such as a gas or a smell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
    }
   },
   {
@@ -247,6 +796,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AMERICANPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US film",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 12,
+         "note": "to sort is to arrange, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "marine epic",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Hollywood movie tells a grand story of the sea.",
+     "walkthrough": "'A sort of' sounds like 'a kind of', but the A joins the letters that 'sort of' rearranges. The film has nothing to do with the sea.",
+     "definitionFit": "The 1999 Hollywood teen comedy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
    }
   },
   {
@@ -266,6 +860,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ACUTEACCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an",
+       "at": 9,
+       "gives": "A",
+       "note": "the indefinite article, in its shorter form"
+      },
+      {
+       "words": "endearing",
+       "at": 12,
+       "gives": "CUTE",
+       "note": "endearing means cute"
+      },
+      {
+       "words": "way of speaking",
+       "at": 22,
+       "gives": "ACCENT",
+       "note": "an accent is a way of speaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Mark talks in a charming voice.",
+     "walkthrough": "'Mark' looks like a man's name but is a mark written over a letter, as in café.",
+     "definitionFit": "The sloping stroke written above a letter, as over the e of café."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mark"
+    }
    }
   },
   {
@@ -279,6 +915,61 @@
    "clue": {
     "text": "Soldier taking prisoners to underground room, say",
     "enumeration": "9"
+   },
+   "solution": "CONSCRIPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 8,
+       "note": "taking means having something along with it, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prisoners",
+       "at": 15,
+       "gives": "CONS",
+       "note": "cons are convicts, people in prison"
+      },
+      {
+       "op": "homophone",
+       "spelt": "CRIPT",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 46,
+         "note": "say means speak it, so go by the ear and not the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "underground room",
+         "at": 28,
+         "gives": "CRYPT",
+         "note": "a crypt is a chamber beneath a church"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man leads captives down to a cellar.",
+     "walkthrough": "'Say' looks like 'for example', but it tells you to speak CRYPT and spell what you hear.",
+     "definitionFit": "Someone compelled by law to serve in the army."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -293,7 +984,48 @@
     "text": "Pays for loved ones to entertain unspecified number",
     "enumeration": "8"
    },
-   "solution": "FINANCES"
+   "solution": "FINANCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pays for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to entertain",
+       "at": 20,
+       "note": "to entertain guests is to have them in, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "loved ones",
+       "at": 9,
+       "gives": "FIANCES",
+       "note": "fiancés are loved ones engaged to be married"
+      },
+      {
+       "words": "unspecified number",
+       "at": 33,
+       "gives": "N",
+       "note": "n stands for any number in mathematics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone foots the bill for family to host a party of unknown size.",
+     "walkthrough": "'Pays for loved ones' reads together, but it splits after 'for'; 'to entertain' puts the N inside.",
+     "definitionFit": "Funds a project or purchase, as a verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entertain"
+    }
+   }
   },
   {
    "number": 17,
@@ -307,7 +1039,53 @@
     "text": "Fellow doctor attends ailing creature",
     "enumeration": "8"
    },
-   "solution": "MANDRILL"
+   "solution": "MANDRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "creature",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "attends",
+       "at": 14,
+       "note": "to attend someone is to be beside them, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fellow",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      },
+      {
+       "words": "doctor",
+       "at": 7,
+       "gives": "DR"
+      },
+      {
+       "words": "ailing",
+       "at": 22,
+       "gives": "ILL",
+       "note": "ailing means ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colleague in medicine treats a sick animal.",
+     "walkthrough": "'Fellow doctor' reads as a colleague, but the words are two separate pieces.",
+     "definitionFit": "A large West African monkey with a brightly coloured face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fellow"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,6 +1098,43 @@
    "clue": {
     "text": "Mental strain, it's said, produces lack of concentration",
     "enumeration": "11"
+   },
+   "solution": "INATTENTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lack of concentration",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INATTENTION",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 15,
+       "note": "it's said means the words are spoken, so go by the ear and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mental strain",
+       "at": 0,
+       "gives": "INNERTENSION",
+       "note": "strain inside the mind is inner tension"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stress reportedly makes it hard to focus.",
+     "walkthrough": "'It's said' looks like 'people say', but it means spoken: in British speech 'inner' ends without an r sound, so the two match.",
+     "definitionFit": "Failing to concentrate is not paying heed to what is going on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
    }
   },
   {
@@ -333,6 +1148,46 @@
    "clue": {
     "text": "Shady spot in East London dock area?",
     "enumeration": "6"
+   },
+   "solution": "ARBOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shady spot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in East London",
+       "at": 11,
+       "note": "Cockneys of that part of the city drop the aitch at the start of a word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dock area",
+       "at": 26,
+       "gives": "HARBOUR",
+       "note": "a harbour is where ships dock"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a dodgy place down by the Thames wharves.",
+     "walkthrough": "'Shady' suggests crime, but this shade comes from leaves. 'In East London' means a Cockney accent, which drops the H from HARBOUR.",
+     "definitionFit": "A garden shelter covered by climbing plants or trees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Shady"
+    }
    }
   },
   {
@@ -346,6 +1201,38 @@
    "clue": {
     "text": "Personal assistant, unfairly exploited, took a break",
     "enumeration": "6"
+   },
+   "solution": "PAUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "took a break",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Personal assistant",
+       "at": 0,
+       "gives": "PA"
+      },
+      {
+       "words": "unfairly exploited",
+       "at": 20,
+       "gives": "USED",
+       "note": "someone unfairly exploited has been used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overworked secretary stopped for a rest.",
+     "definitionFit": "Stopped for a short while before going on."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -359,6 +1246,40 @@
    "clue": {
     "text": "Adam or Ned, potentially stars",
     "enumeration": "9"
+   },
+   "solution": "ANDROMEDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stars",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "potentially",
+       "at": 13,
+       "note": "potentially says what the letters could become once rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Adam or Ned",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two lads, Adam and Ned, might become celebrities.",
+     "walkthrough": "'Stars' suggests celebrities, but these are in the night sky; 'potentially' rearranges all three words before it.",
+     "definitionFit": "A constellation, and also a galaxy, of the northern sky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stars"
+    }
    }
   },
   {
@@ -379,7 +1300,30 @@
      }
     ]
    },
-   "solution": "ONICE"
+   "solution": "ONICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Postponed",
+      "at": 0,
+      "meaning": "put off and held in reserve until later"
+     },
+     {
+      "text": "as Torvill and Dean performance was",
+      "at": 11,
+      "meaning": "the pair were skaters, so this tells where they danced"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Torvill and Dean are the British skaters who won Olympic gold in 1984 dancing to Ravel's Boléro.",
+     "definitionFit": "A plan put off is kept in cold storage, and the skating pair danced at a frozen rink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Postponed"
+    }
+   }
   },
   {
    "number": 23,
@@ -392,6 +1336,47 @@
    "clue": {
     "text": "Woman taking transport to city in USA",
     "enumeration": "5"
+   },
+   "solution": "CARLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 6,
+       "note": "taking means having something along with it, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "transport",
+       "at": 13,
+       "gives": "CAR",
+       "note": "a car is a form of transport"
+      },
+      {
+       "words": "city in USA",
+       "at": 26,
+       "gives": "LA",
+       "note": "LA is Los Angeles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady travels by vehicle to an American city.",
+     "walkthrough": "The city in the USA is only two letters of the answer, not the whole of it; the woman is.",
+     "definitionFit": "A female first name, as in the singer Bruni."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -406,7 +1391,50 @@
     "text": "Councillor is repeatedly called for in emergency",
     "enumeration": "6"
    },
-   "solution": "CRISIS"
+   "solution": "CRISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "emergency",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Councillor",
+       "at": 0,
+       "gives": "CR"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "repeatedly called for",
+         "at": 14,
+         "note": "something called for repeatedly is wanted more than once, so it is written twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local politician is always summoned when disaster strikes.",
+     "walkthrough": "'Is' looks like the verb of the sentence, but 'repeatedly called for' has it written twice.",
+     "definitionFit": "A time of sudden danger needing urgent action."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 25,
@@ -419,6 +1447,69 @@
    "clue": {
     "text": "Fruit crop: it's ruined after start of autumn",
     "enumeration": "8"
+   },
+   "solution": "APRICOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 24,
+       "note": "after says this part follows the other one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 30,
+         "note": "the start of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "autumn",
+         "at": 39
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruined",
+         "at": 17,
+         "note": "ruined means spoiled or wrecked, so the letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crop: it's",
+         "at": 6,
+         "gives": "CROPITS",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The orchard's harvest is spoiled once autumn begins.",
+     "walkthrough": "'Ruined' is the anagram signal, making PRICOTS from CROP and IT'S; 'after' puts that behind the 'start of' autumn.",
+     "definitionFit": "Orange-fleshed relatives of the peach; 'fruit' can stand for one or many."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -433,7 +1524,28 @@
     "text": "Pirate, and what he might have stolen?",
     "enumeration": "6"
    },
-   "solution": "SILVER"
+   "solution": "SILVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pirate",
+      "at": 0,
+      "meaning": "Long John, the one-legged seafarer of Treasure Island"
+     },
+     {
+      "text": "what he might have stolen",
+      "at": 12,
+      "meaning": "precious metal, as in a chest of coins"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The pirate is a particular one, from Stevenson's Treasure Island, and his name is also a kind of loot.",
+     "definitionFit": "Long John is the villain of Treasure Island, and the precious metal is typical plunder."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -446,6 +1558,47 @@
    "clue": {
     "text": "Standing round street, looked harassed",
     "enumeration": "8"
+   },
+   "solution": "PESTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harassed",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Standing round",
+       "at": 0,
+       "note": "standing round something means being on both sides of it, so one piece encloses the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "looked",
+       "at": 23,
+       "gives": "PEERED",
+       "note": "to have looked hard is to have peered"
+      },
+      {
+       "words": "street",
+       "at": 15,
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loitering on the road seemed stressed.",
+     "walkthrough": "'Looked harassed' reads as one phrase, but it splits: 'looked' is wordplay, and 'harassed' is a past-tense verb.",
+     "definitionFit": "Both mean kept bothering someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "looked"
+    }
    }
   }
  ]
