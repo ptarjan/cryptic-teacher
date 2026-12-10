@@ -176,6 +176,18 @@ warns = hm.check_preamble(p)
 check("device without messages is counted", True, warns)
 check("ratchet counts it once", True, v.count_backlog(warns)["messages"] == 1 or [])
 check("with messages nothing is counted", False, hm.check_preamble(puzzle(entries(), MSG)))
+# genius-211: "each of these six letters" refers back to the letters, no message is read off them, and the
+# preamble's reading grants a letter step: nothing is owed. A preamble that says the letters spell still is.
+BACKREF = ("In six clues their wordplay element contains surplus letters, to be ignored. In a further six "
+           "clues more recent versions of each of these six letters are lacking from their wordplay.")
+GRANT = [{"grants": ["letterStep"], "count": 6, "letters": "any", "words": "surplus letters, to be ignored"}]
+back = puzzle(entries(hidden=False), preamble=BACKREF)
+check("back-reference without a grant is still counted", True, hm.check_preamble(back))
+back["preambleGrants"] = GRANT
+check("back-reference with a letter-step grant owes no messages", False, hm.check_preamble(back))
+spelled = puzzle(entries(hidden=False), preamble=BACKREF + " These letters spell a word.")
+spelled["preambleGrants"] = GRANT
+check("a preamble that says the letters spell is still owed messages", True, hm.check_preamble(spelled))
 for text in ["Seven solutions, not defined, are linked.",
              "Answers lose a letter before entry.",
              "Erratum: 12 across should read (5).",

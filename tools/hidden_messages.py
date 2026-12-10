@@ -352,6 +352,23 @@ def names_device(preamble):
     return bool(device_kinds(preamble))
 
 
+#: Words that say the letters are read together, as against READ_TOGETHER's "these six letters", which
+#: only refers back to letters the preamble has just named (genius-211: "more recent versions of each of
+#: these six letters are lacking from their wordplay"; the blog: no final message).
+SAYS_SPELLED = re.compile(r"\bin\s+(clue\s+)?order\b|\bclue\s+by\s+clue\b|\bfirst\s+letters\b"
+                          r"|\bthese\s+(spell|form|give|generate|indicate|suggest|can)\b"
+                          r"|\b(spell|spells|spelt|spelled)\b|\bsuperfluous\s+material\b", re.I)
+
+
+def names_no_message(puzzle):
+    """Whether the preamble only refers back to its letters and no message is read off them: its
+    reading (`preambleGrants`) grants a letter step, and nothing in it says the letters spell or follow
+    an order. Such a puzzle is asked for no `messages`: a backfill told to add them for genius-211
+    (ETA, BETA... "BETA MU TAU ETA NU CHI") invented a phrase and withdrew the puzzle."""
+    steps = any("letterStep" in (g.get("grants") or []) for g in puzzle.get("preambleGrants") or [])
+    return steps and not SAYS_SPELLED.search(puzzle.get("preamble") or "")
+
+
 def check_preamble(puzzle):
     """The warning the ratchet counts (BACKLOG_MARKERS "messages"): a preamble
     naming a hidden-letter device, and no `messages`. Prefixed `puzzle:` so the
@@ -359,7 +376,7 @@ def check_preamble(puzzle):
     if puzzle.get("messages") or not any(e.get("annotation") for e in puzzle["entries"]):
         return []
     kinds = device_kinds(puzzle.get("preamble"))
-    if not kinds:
+    if not kinds or names_no_message(puzzle):
         return []
     return [(f"puzzle: the preamble names a hidden-letter device ({', '.join(kinds)}), "
              f"and the puzzle has no messages. Give each clue's letter as its "
