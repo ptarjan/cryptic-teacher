@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "STEPDAUGHTER",
    "2-down": "TEAROSE",
@@ -48,6 +48,9 @@
    "28-across": "KINDERGARTEN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,41 @@
     "text": "Snow White, for example to become the guard's pet",
     "enumeration": "12"
    },
-   "solution": "STEPDAUGHTER"
+   "solution": "STEPDAUGHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snow White, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to become",
+       "at": 24,
+       "note": "to become something is to change form, so the letters that follow are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the guard's pet",
+       "at": 34,
+       "note": "twelve letters, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Snow White is about to be adopted as the favourite of a sentry.",
+     "walkthrough": "'to become' is the anagram signal. The definition is one example of a family relation: think of who the wicked Queen is to Snow White.",
+     "definitionFit": "In the fairy tale the wicked Queen marries Snow White's father, so the girl is a child by his earlier marriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "become"
+    }
+   }
   },
   {
    "number": 2,
@@ -81,7 +118,11 @@
      }
     ]
    },
-   "solution": "TEAROSE"
+   "solution": "TEAROSE",
+   "annotationWithheld": {
+    "why": "Held as \"Charrier's transcription in the garden?\" for TEA-ROSE: the word 'Charrier's' looks like an OCR misread (char = TEA), and no wordplay accounts for ROSE; no scan to read.",
+    "clue": "Charrier's transcription in the garden?"
+   }
   },
   {
    "number": 3,
@@ -92,10 +133,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Serenity of' Bunthorne's bride",
+    "text": "Serenity of Bunthorne's bride",
     "enumeration": "8"
    },
-   "solution": "PATIENCE"
+   "solution": "PATIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serenity",
+      "at": 0,
+      "meaning": "calm endurance, not getting ruffled by delay or trouble"
+     },
+     {
+      "text": "Bunthorne's bride",
+      "at": 12,
+      "meaning": "the subtitle of an 1881 Gilbert and Sullivan comic opera; its main title is the heroine's name"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half needs Gilbert and Sullivan: Bunthorne is the affected poet in their comic opera, and 'Bunthorne's Bride' is its subtitle.",
+     "definitionFit": "The virtue of waiting calmly is a kind of serenity, and the Gilbert and Sullivan opera subtitled 'Bunthorne's Bride' bears the milkmaid heroine's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bride"
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +172,48 @@
     "text": "Air of constable, say, crowned with gold",
     "enumeration": "4"
    },
-   "solution": "AURA"
+   "solution": "AURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "crowned with",
+       "at": 23,
+       "note": "a crown sits on top, so in a down clue one piece goes above the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gold",
+       "at": 36,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      },
+      {
+       "words": "constable, say",
+       "at": 7,
+       "gives": "RA",
+       "note": "John Constable was a painter and a Royal Academician, RA; 'say' marks him as an example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman has a certain manner, as if wearing a golden crown.",
+     "walkthrough": "The constable is no policeman but John Constable, the English landscape painter, with his capital letter removed. 'crowned with' puts the gold on top.",
+     "definitionFit": "Both words name the distinctive atmosphere a person seems to give off, as in an air of mystery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "constable"
+    }
+   }
   },
   {
    "number": 5,
@@ -123,7 +227,41 @@
     "text": "Saturday's freeman of the city niggles awa clumsily",
     "enumeration": "10"
    },
-   "solution": "GLASWEGIAN"
+   "solution": "GLASWEGIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saturday's freeman of the city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "clumsily",
+       "at": 43,
+       "note": "something done clumsily comes out in disorder, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "niggles awa",
+       "at": 31,
+       "note": "ten letters, taken as written; 'awa' is Scots for away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone given the freedom of the city each Saturday goes on grumbling awkwardly in a Scots accent.",
+     "walkthrough": "The definition nods to Will Fyffe's music-hall song 'I Belong to Glasgow': after a couple of drinks on a Saturday, Glasgow belongs to the singer. 'clumsily' is the anagram signal.",
+     "definitionFit": "In the song 'I Belong to Glasgow', a tipsy local feels on Saturday night that the whole town belongs to them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "freeman"
+    }
+   }
   },
   {
    "number": 6,
@@ -137,7 +275,58 @@
     "text": "Boy finds it rising like the sea",
     "enumeration": "5"
    },
-   "solution": "TIDAL"
+   "solution": "TIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like the sea",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising",
+       "at": 13,
+       "note": "in a down clue, rising means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "finds",
+         "at": 4,
+         "note": "to find something is to come upon it, so one piece meets the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Boy",
+         "at": 0,
+         "gives": "LAD",
+         "note": "a boy is a lad"
+        },
+        {
+         "words": "it",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad discovers something swelling up like the ocean.",
+     "walkthrough": "'finds' sets LAD next to IT, and 'rising' reads the whole run upwards in the grid.",
+     "definitionFit": "The sea ebbs and flows under the pull of the moon, so it can be described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 7,
@@ -148,10 +337,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "To' revoke at table means some serene guesswork",
+    "text": "To revoke at table means some serene guesswork",
     "enumeration": "7"
    },
-   "solution": "RENEGUE"
+   "solution": "RENEGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To revoke at table",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 25,
+       "note": "some says that only part of the words that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "serene guesswork",
+       "at": 30,
+       "gives": "RENEGUE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Failing to follow suit at cards calls for a bit of calm guessing.",
+     "walkthrough": "'means' is only the equals sign between the two halves. 'some' is the hidden-word signal, and the table is a card table.",
+     "definitionFit": "A card player who fails to follow suit when able to is said to revoke; this is an old variant spelling of renege."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revoke"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +389,41 @@
     "text": "Tom's train-seat troublesome? See this official",
     "enumeration": "13"
    },
-   "solution": "STATIONMASTER"
+   "solution": "STATIONMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See this official",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "troublesome",
+       "at": 17,
+       "note": "something troublesome is out of order, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tom's train-seat",
+       "at": 0,
+       "note": "thirteen letters, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If Tom has a problem with a railway seat, this is the person to complain to.",
+     "walkthrough": "'troublesome' is the anagram signal. The surface helps too: a passenger with a seat problem would go to this very person.",
+     "definitionFit": "The person in charge of a railway stop is the officer a passenger would go to with a complaint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "troublesome"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,7 +443,30 @@
      }
     ]
    },
-   "solution": "LETTERPERFECT"
+   "solution": "LETTERPERFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pat",
+      "at": 0,
+      "meaning": "known by heart, as when a speech is learned off pat"
+     },
+     {
+      "text": "the ideal landlord?",
+      "at": 5,
+      "meaning": "one who rents property out, and does it without a flaw"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Pat' reads as a person's name, but it means word for word, as in 'off pat'. A landlord lets rooms, and the adjective here comes after the noun.",
+     "definitionFit": "To have lines off pat is to know them exactly; and a landlord is a person who lets, here a flawless one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pat"
+    }
+   }
   },
   {
    "number": 10,
@@ -199,7 +480,34 @@
     "text": "Archers tower of strength?",
     "enumeration": "7"
    },
-   "solution": "TRACTOR"
+   "solution": "TRACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Archers tower of strength?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Archers tower of strength?",
+       "at": 0,
+       "note": "The Archers is BBC radio's long-running farming soap, and a tower can be a thing that tows"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface is a castle full of bowmen. The Archers is a British radio soap about farming folk, and 'tower' rhymes with 'mower': something powerful that tows.",
+     "definitionFit": "On a farm like the one in The Archers, this strong vehicle does the towing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tower"
+    }
+   }
   },
   {
    "number": 11,
@@ -213,7 +521,41 @@
     "text": "Moderately slow piece, this article by Italian poet",
     "enumeration": "7"
    },
-   "solution": "ANDANTE"
+   "solution": "ANDANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moderately slow piece",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "this article",
+       "at": 23,
+       "gives": "AN",
+       "note": "an is the indefinite article in grammar"
+      },
+      {
+       "words": "Italian poet",
+       "at": 39,
+       "gives": "DANTE",
+       "note": "Dante wrote the Divine Comedy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper article by a poet from Italy drags a little.",
+     "walkthrough": "The article is grammatical rather than journalistic, and the 'piece' is a piece of music.",
+     "definitionFit": "In music, this Italian tempo marking means at a walking pace, and a movement played so takes the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 12,
@@ -227,7 +569,46 @@
     "text": "Figure of speech for poet, right? Possibly!",
     "enumeration": "5"
    },
-   "solution": "TROPE"
+   "solution": "TROPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure of speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 34,
+       "note": "possibly means it could be otherwise, so the letters may be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poet",
+       "at": 21,
+       "note": "taken as written"
+      },
+      {
+       "words": "right",
+       "at": 27,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking whether a metaphor would suit a poet, and getting a vague answer.",
+     "walkthrough": "'Possibly' is the anagram signal, and it covers the R of 'right' along with the poet.",
+     "definitionFit": "Metaphor and irony are examples: words used in a sense other than the literal one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 13,
@@ -241,7 +622,33 @@
     "text": "Wagner's divine crepuscule",
     "enumeration": "8"
    },
-   "solution": "TWILIGHT"
+   "solution": "TWILIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wagner's divine crepuscule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wagner's divine crepuscule",
+       "at": 0,
+       "note": "the last opera of Wagner's Ring cycle is Götterdämmerung, about the dusk of the gods"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'divine' points to gods, not to something lovely: Wagner's Götterdämmerung in its English title. 'Crepuscule' is a rare word for dusk.",
+     "definitionFit": "Crepuscule is dusk, and the English title of Wagner's Götterdämmerung uses this word of the gods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divine"
+    }
+   }
   },
   {
    "number": 14,
@@ -255,7 +662,42 @@
     "text": "Ball made square, oddly",
     "enumeration": "10"
    },
-   "solution": "MASQUERADE"
+   "solution": "MASQUERADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ball",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly",
+       "at": 18,
+       "note": "oddly means in a strange way, so the letters fall in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "made square",
+       "at": 5,
+       "note": "ten letters, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strangely, somebody has manufactured a ball with corners.",
+     "walkthrough": "'oddly' is the anagram signal, not a call for alternate letters. The ball is for dancing.",
+     "definitionFit": "A dance at which the guests wear disguises is one kind of ball."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Ball"
+    }
+   }
   },
   {
    "number": 15,
@@ -269,7 +711,41 @@
     "text": "Quote too much for delivery-price",
     "enumeration": "10"
    },
-   "solution": "OVERCHARGE"
+   "solution": "OVERCHARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quote too much",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "delivery",
+       "at": 19,
+       "gives": "OVER",
+       "note": "an over in cricket is a set of six deliveries, or balls bowled"
+      },
+      {
+       "words": "price",
+       "at": 28,
+       "gives": "CHARGE",
+       "note": "a price is a charge, what one asks to be paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm asks an excessive sum for bringing the goods.",
+     "walkthrough": "The delivery is bowled, not brought by van: in cricket an over is a spell of six balls.",
+     "definitionFit": "To quote a figure that is too high is to ask more money than is fair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "delivery"
+    }
+   }
   },
   {
    "number": 16,
@@ -283,7 +759,29 @@
     "text": "Don, a northern river?",
     "enumeration": "4"
    },
-   "solution": "WEAR"
+   "solution": "WEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don",
+      "at": 0,
+      "meaning": "to don clothes is to put them on"
+     },
+     {
+      "text": "a northern river?",
+      "at": 5,
+      "meaning": "a river in north-east England that flows through Durham to Sunderland"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Don is itself a northern river, in Yorkshire, but here it is the verb for dressing. The river is the one through Durham and Sunderland in north-east England.",
+     "definitionFit": "To don clothes is to have them on the body, and the river of this name flows through Durham."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Don"
+    }
+   }
   },
   {
    "number": 17,
@@ -303,7 +801,34 @@
      }
     ]
    },
-   "solution": "GASMETER"
+   "solution": "GASMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument for people with consumption?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Instrument for people with consumption?",
+       "at": 0,
+       "note": "consumption is not the old name for tuberculosis but the fuel a household uses"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface is a doctor's device for tuberculosis, once called consumption. Here the consumption is of household fuel, and the instrument measures it.",
+     "definitionFit": "It is a measuring device that records how much fuel a household consumes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "consumption"
+    }
+   }
   },
   {
    "number": 18,
@@ -317,7 +842,29 @@
     "text": "Night noises in sheds",
     "enumeration": "4"
    },
-   "solution": "MEWS"
+   "solution": "MEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Night noises",
+      "at": 0,
+      "meaning": "the cries of cats out after dark"
+     },
+     {
+      "text": "sheds",
+      "at": 16,
+      "meaning": "a verb: what a hawk does with its feathers when it moults"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'sheds' reads as garden huts, but it is a verb here: an old falconry word for a hawk moulting its feathers.",
+     "definitionFit": "Cats out at night make these cries, and in falconry a hawk that moults, shedding feathers, is said to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sheds"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,7 +878,59 @@
     "text": "Led astray in Chinese vessel, marriage results",
     "enumeration": "7"
    },
-   "solution": "WEDLOCK"
+   "solution": "WEDLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marriage",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chinese vessel",
+       "at": 14,
+       "gives": "WOCK",
+       "note": "the round-bottomed Chinese cooking pan, in the spelling with a C before the K"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "astray",
+         "at": 4,
+         "note": "astray means off the right path, so the letters wander out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Led",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is lured aboard a Chinese ship and ends up with a spouse.",
+     "walkthrough": "The vessel is a cooking pan, not a junk, and the setter needs it spelt with a C. 'astray' turns LED into EDL, and 'in' puts that inside.",
+     "definitionFit": "This is the formal word for the state of being married, as in 'born out of' it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 20,
@@ -344,6 +943,48 @@
    "clue": {
     "text": "Beryl getting jolly on water",
     "enumeration": "10"
+   },
+   "solution": "AQUAMARINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beryl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "one piece is set on the end of another, so it comes after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "water",
+       "at": 23,
+       "gives": "AQUA",
+       "note": "aqua is Latin for water"
+      },
+      {
+       "words": "jolly",
+       "at": 14,
+       "gives": "MARINE",
+       "note": "a jolly is old naval slang for a Royal Marine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Beryl becomes merry during a boat trip.",
+     "walkthrough": "Beryl is a gem, not a woman, and 'jolly' is a noun: naval slang for a Royal Marine. 'on' puts that after the water.",
+     "definitionFit": "This blue-green gemstone is a variety of the mineral beryl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jolly"
+    }
    }
   },
   {
@@ -358,7 +999,43 @@
     "text": "US doctor appointed after another, say",
     "enumeration": "7"
    },
-   "solution": "INTERNE"
+   "solution": "INTERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US doctor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INTERNE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 35,
+       "note": "say means speak it, so a phrase is taken as it sounds rather than as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "appointed after another",
+       "at": 10,
+       "gives": "INTURN",
+       "note": "people appointed one after another are appointed in turn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American hospital takes on a second physician.",
+     "walkthrough": "'say' looks like 'for example' but is the homophone signal. The definition wants an American trainee, in a spelling with a final E.",
+     "definitionFit": "In American hospitals this is a junior medic in training, here in an older spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 22,
@@ -372,7 +1049,40 @@
     "text": "Circumvent team action",
     "enumeration": "8"
    },
-   "solution": "SIDESTEP"
+   "solution": "SIDESTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Circumvent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "team",
+       "at": 11,
+       "gives": "SIDE",
+       "note": "a side is a sports team"
+      },
+      {
+       "words": "action",
+       "at": 16,
+       "gives": "STEP",
+       "note": "a step is an action taken, as in taking the first step"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody finds a way round what the group is doing.",
+     "definitionFit": "To circumvent a problem is to dodge round it, which is what this verb means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "team"
+    }
+   }
   },
   {
    "number": 23,
@@ -386,7 +1096,41 @@
     "text": "Foreign coins for a descendant",
     "enumeration": "5"
    },
-   "solution": "SCION"
+   "solution": "SCION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a descendant",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Foreign",
+       "at": 0,
+       "note": "foreign means strange or unfamiliar, so the letters take an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coins",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has left overseas currency to a grandchild.",
+     "walkthrough": "'Foreign' is the anagram signal, so no overseas currency is needed.",
+     "definitionFit": "The word means a young member of a family, especially a noble one, and so an heir or offspring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Foreign"
+    }
+   }
   },
   {
    "number": 24,
@@ -400,7 +1144,59 @@
     "text": "Subject of bad fit going to doctor",
     "enumeration": "5"
    },
-   "solution": "MOTIF"
+   "solution": "MOTIF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 19,
+       "note": "going to something is joining it, so one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 28,
+       "gives": "MO",
+       "note": "MO is a Medical Officer, an army doctor"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bad",
+         "at": 11,
+         "note": "bad means faulty, so the letters are not in their right order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fit",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient who has had a nasty seizure is off to see the GP.",
+     "walkthrough": "'bad' turns FIT into TIF, and 'going to' joins that to the doctor, who comes first. 'Subject' is a theme, not a patient.",
+     "definitionFit": "Both can mean a theme, the recurring idea in a work of music or art."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
+   }
   },
   {
    "number": 25,
@@ -411,10 +1207,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Composer almost entirely -submerged",
+    "text": "Composer almost entirely submerged",
     "enumeration": "4"
    },
-   "solution": "BERG"
+   "solution": "BERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0,
+      "meaning": "Alban, the Austrian who wrote the operas Wozzeck and Lulu"
+     },
+     {
+      "text": "almost entirely submerged",
+      "at": 9,
+      "meaning": "describes a floating mass of ice, about nine tenths of it under water"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half describes the thing rather than naming it: something of which only the tip shows above the sea.",
+     "definitionFit": "Alban, of Wozzeck fame, is the composer; a mass of floating ice has nearly all its bulk under the sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "submerged"
+    }
+   }
   },
   {
    "number": 26,
@@ -425,10 +1243,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Works to turn on-Beethoven's third 'taking in his fourth\"",
+    "text": "Works to turn on — Beethoven's third taking in his fourth",
     "enumeration": "7"
    },
-   "solution": "EROTICA"
+   "solution": "EROTICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Works to turn on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking in",
+       "at": 37,
+       "note": "to take something in is to hold it inside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beethoven's third",
+       "at": 19,
+       "gives": "EROICA",
+       "note": "Beethoven's Third Symphony is the Eroica"
+      },
+      {
+       "words": "his fourth",
+       "at": 47,
+       "gives": "T",
+       "note": "T is the fourth letter of Beethoven"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Music to put on the stereo: Beethoven's Third Symphony, with the Fourth as well.",
+     "walkthrough": "The third is a symphony but the fourth is only a letter of the composer's name. 'taking in' puts it inside, and 'turn on' means arouse.",
+     "definitionFit": "Books and pictures meant to arouse sexual desire are works designed to turn people on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fourth"
+    }
+   }
   },
   {
    "number": 27,
@@ -442,7 +1302,52 @@
     "text": "Kind of fever to come in with Olympic finalists",
     "enumeration": "7"
    },
-   "solution": "ENTERIC"
+   "solution": "ENTERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of fever",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to come in",
+       "at": 14,
+       "gives": "ENTER",
+       "note": "to come in is to enter"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finalists",
+         "at": 38,
+         "note": "finalists are those at the end, so the closing letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Olympic",
+         "at": 30,
+         "note": "its closing two letters are I and C"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Excitement arrives along with the athletes competing for gold.",
+     "walkthrough": "The finalists are letters rather than athletes: the last two of 'Olympic'.",
+     "definitionFit": "Typhoid is also called by this name, because it affects the intestines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finalists"
+    }
+   }
   },
   {
    "number": 28,
@@ -456,7 +1361,42 @@
     "text": "Where people take issue over danger in trek",
     "enumeration": "12"
    },
-   "solution": "KINDERGARTEN"
+   "solution": "KINDERGARTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where people take issue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 24,
+       "note": "over can mean done afresh, so the letters are set out again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "danger in trek",
+       "at": 29,
+       "note": "twelve letters, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place where people argue about how risky a long hike is.",
+     "walkthrough": "'issue' is the trick: it means children, so people take their issue there every morning. 'over' is the anagram signal.",
+     "definitionFit": "Issue means offspring, and parents take their small offspring to this nursery school."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "issue"
+    }
+   }
   }
  ]
 }
