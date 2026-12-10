@@ -3379,15 +3379,23 @@ def zone_dirs(aid, cache=CACHE):
 
 def full_zone(aid, index, cache=CACHE):
     """The full-scale cut zone<index>_full.png of article `aid`'s zone `index`, in the first of zone_dirs that holds it:
-    only an image a readable solution_full.json there lists (any other zone*_full.png is a rejected crop), else None."""
+    only an image a readable solution_full.json there lists (any other zone*_full.png is a rejected crop), else None.
+    The json is written last, so it is the whole of what was fetched; its "images" are paths relative to its own dir,
+    some "../<other id>/zone<N>_full.png" (the same crop shared): resolved, and refused unless the file stands inside
+    that dir's root (trove-solutions, or the clue zones' dir)."""
     name = f"zone{index}_full.png"
     for where in zone_dirs(aid, cache):
         try:
             listed = json.loads((where / "solution_full.json").read_text()).get("images") or ()
         except (OSError, ValueError, AttributeError):
             continue
-        if name in listed and (where / name).exists():
-            return where / name
+        root = where.parent.resolve()
+        for entry in listed:
+            if not isinstance(entry, str) or Path(entry).name != name:
+                continue
+            path = (where / entry).resolve()
+            if root in path.parents and path.is_file():
+                return path
     return None
 
 
@@ -3461,6 +3469,22 @@ def zone_fits(gray, grid, rivals):
     return mine, rival
 
 
+#: A light of a solution grid holds a letter, so its paper share is under this; an unfilled grid's lights hold at most a clue
+#: number's corner (measured 12-10: filled grids' lights 0.35-0.83 at the median, blank puzzle grids' 0.95-1.0).
+FILLED_PAPER = 0.9
+
+
+def zone_filled(gray, grid):
+    """Whether the framed solution image `gray` has letters in `grid`'s lights: over half of them hold ink (an unfilled
+    grid, listed by mistake, is the puzzle again: it yields no answers, not guesses)."""
+    try:
+        paper = cell_paper(gray, lattice(gray, len(grid), tight=True), len(grid))
+    except ValueError:
+        return False
+    lights = [p for (r, c), p in paper.items() if grid[r][c] != "#" and p is not None]
+    return bool(lights) and sum(p < FILLED_PAPER for p in lights) * 2 > len(lights)
+
+
 def zone_names(heading, title):
     """Whether article title `title` holds every word the heading names ("australian cryptic" names an
     "Australian cryptic 1368"; a bare "solution" names any)."""
@@ -3494,7 +3518,7 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None):
             if fit is None:
                 continue
             tried.append(fit[0])
-            if fit[0] < SURE_BLOCKS:
+            if fit[0] < SURE_BLOCKS or not zone_filled(gray, grid):
                 continue
             window = [p / "grid.jpg" for pday, p, p_sol in articles
                       if not (p_sol or p == puzzle_dir or not 0 <= (sday - pday).days <= ZONE_WINDOW)]
