@@ -3344,6 +3344,161 @@ def find_solution(puzzle_dir, grid, day, cache=CACHE, articles=None):
     return None, f"no solution grid matches its blocks (best {max(tried, key=lambda t: t[0])[0]:.2f})"
 
 
+# ------------------------------------------------------------ the next page's printed solution
+
+#: How far a solution zone is enlarged before it is read. tools/fetch_trove.py cuts a page's text zones at
+#: ZONE_WIDTH (~220 px): a 15x15 solution grid is ~16 px a cell, where the grid images the reader was built on
+#: are ~40+. The first zone read (12-10, Canberra Times 27 Dec 1985, article 118181561) gave 19 of 30 lights
+#: at 3x, 12 at 2x. It is the cached zone alone that is enlarged: no page is fetched again.
+ZONE_UPSCALE = 3
+#: "Yesterday's solution", "Yesterday's Australian cryptic": the Canberra Times from 1982 prints one under a grid in
+#: the next day's crossword article; the words between "Yesterday's" and the noun are what names the puzzle.
+YESTERDAY_HEADING = re.compile(r"yesterday.?s\s+((?:[a-z]+\s+){0,3}?)(solutions?|cryptic|crossword|quick|puzzle)\b", re.I)
+#: Words of such a heading that name no puzzle.
+HEADING_PLAIN = {"solution", "solutions", "crossword", "puzzle", "the", "and"}
+#: The days before an article the pairing looks back over: find_solution's own.
+ZONE_WINDOW = 9
+
+
+def zone_heading(ocr):
+    """The words of an article's "Yesterday's ..." heading that name a puzzle (lowercase; () for a bare "Yesterday's
+    solution"), or None when it prints none."""
+    m = YESTERDAY_HEADING.search(re.sub(r"\s+", " ", ocr))
+    if not m:
+        return None
+    words = (m.group(1) + " " + m.group(2)).lower().split()
+    return tuple(w for w in words if w not in HEADING_PLAIN)
+
+
+def solution_zones(d, cache=CACHE):
+    """([(zone image path, the heading's naming words)], how many such zones' images are not cached) of article
+    dir `d`: its square zones other than the puzzle's own grid (the solution grid a crossword article prints under
+    "Yesterday's solution"), cut by fetch_trove.fetch_zones into <cache>-clues/<id>/zone<N>.png (N the zone's place
+    in meta.json), when the article prints such a heading. Square as fetch_trove.grid_zone takes a grid: 300 px
+    wide, 3:4 to 4:3."""
+    try:
+        meta = json.loads((d / "meta.json").read_text())
+        heading = zone_heading((d / "ocr.txt").read_text(encoding="utf-8", errors="replace"))
+    except (OSError, ValueError):
+        return [], 0
+    if heading is None:
+        return [], 0
+    where = Path(cache).parent / f"{Path(cache).name}-clues" / d.name
+    found, missing = [], 0
+    for i, z in enumerate(meta.get("zones") or ()):
+        if z == meta.get("grid") or z["w"] < 300 or not 0.75 <= z["w"] / z["h"] <= 1.33:
+            continue
+        if (where / f"zone{i}.png").exists():
+            found.append((where / f"zone{i}.png", heading))
+        else:
+            missing += 1
+    return found, missing
+
+
+def zone_gray(path):
+    """The zone image at ZONE_UPSCALE, as the gray array the readers take."""
+    im = Image.open(path).convert("L")
+    return np.asarray(im.resize((im.width * ZONE_UPSCALE, im.height * ZONE_UPSCALE), Image.LANCZOS))
+
+
+_ZONE_RIVALS = {}
+
+
+def zone_fits(gray, grid, rivals):
+    """(block agreement of the framed solution image `gray` with `grid`, [with each rival image's grid]), or None
+    when no frame is found. The lattice is the one between the frame's outer rules (lattice(tight=True)), the zone
+    being the grid and little else: 0.98-1.0 for the right grid where the loose fit reads 0.48-0.52. `rivals` are
+    image files of the other puzzles printed in the window; a rival's grid is read once a process."""
+    def agreement(g):
+        try:
+            return block_agreement(gray, g, lattice(gray, len(g), tight=True))
+        except ValueError:
+            return None
+    mine = agreement(grid)
+    if mine is None:
+        return None
+    rival = []
+    for image in rivals:
+        if image not in _ZONE_RIVALS:
+            _ZONE_RIVALS[image] = trove_grid.read_grid(image)[0]
+        g = _ZONE_RIVALS[image]
+        if g and len(g) == len(grid) and g != list(grid):
+            got = agreement(g)
+            if got is not None:
+                rival.append(got)
+    return mine, rival
+
+
+def zone_names(heading, title):
+    """Whether article title `title` holds every word the heading names ("australian cryptic" names an
+    "Australian cryptic 1368"; a bare "solution" names any)."""
+    low = title.lower()
+    return all(w in low for w in heading)
+
+
+def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None):
+    """((zone image path, host article dir), None, missing) for a puzzle article whose solution is a grid printed in
+    a later crossword article (solution_zones) that reaches PAIR_MIN of its blocks and beats every other puzzle
+    printed in the host's window by PAIR_MARGIN (the pairing find_solution asks of a Solution article); else
+    (None, why, how many zone images the hosts in the window lack)."""
+    articles = articles if articles is not None else _articles(cache)
+    puzzle_dir = Path(puzzle_dir)
+    try:
+        title = json.loads((puzzle_dir / "meta.json").read_text()).get("title", "")
+    except (OSError, ValueError):
+        title = ""
+    tried, missing = [], 0
+    for sday, d, is_solution in sorted(articles, key=lambda a: a[0]):
+        lag = (sday - day).days
+        if is_solution or d == puzzle_dir or not 1 <= lag <= ZONE_WINDOW:
+            continue
+        zones, lacking = solution_zones(d, cache)
+        missing += lacking
+        for path, heading in zones:
+            if not zone_names(heading, title):
+                continue
+            gray = zone_gray(path)
+            fit = zone_fits(gray, grid, [])
+            if fit is None:
+                continue
+            tried.append(fit[0])
+            if fit[0] < PAIR_MIN:
+                continue
+            window = [p / "grid.jpg" for pday, p, p_sol in articles
+                      if not (p_sol or p == puzzle_dir or not 0 <= (sday - pday).days <= ZONE_WINDOW)]
+            mine, rivals = zone_fits(gray, grid, window)
+            if all(mine - r >= PAIR_MARGIN for r in rivals):
+                return (path, d), None, missing
+    if not tried:
+        return None, "no solution zone in the cache for it", missing
+    return None, f"no solution zone matches its blocks (best {max(tried):.2f})", missing
+
+
+def read_zone_answers(path, grid):
+    """(accepted {(number, direction): word}, stats) of the solution zone image at `path`, read at ZONE_UPSCALE on
+    the framed lattice (read_answers' `tight`): on the desktop when tools/ocr_remote.py can (one of older code
+    refuses the keyword, so it is read here), else here in a local_slot(): read_answers_anywhere's route."""
+    import io
+    import ocr_remote
+    buf = io.BytesIO()
+    Image.fromarray(zone_gray(path)).save(buf, format="PNG")
+    data = buf.getvalue()
+    corpus = "\n".join(sorted(corpus_words()))
+    key = hashlib.sha1(corpus.encode()).hexdigest()
+    rows = ["".join(r) for r in grid]
+    got = ocr_remote.call("solution_answers", rows, key, data=data, tight=True)
+    if got is not None and got[0].get("need"):
+        got = ocr_remote.call("solution_answers", rows, key, corpus, data=data, tight=True)
+    if got is None or "accepted" not in got[0]:
+        with ocr_remote.local_slot():
+            why = available()
+            if why:
+                raise RuntimeError(why)
+            return read_answers(io.BytesIO(data), grid, tight=True)
+    found, stats = got[0]["accepted"], got[0]["stats"]
+    return {(n, d): a for n, d, a in found}, stats
+
+
 def answers_for(puzzle_dir, grid, day, cache=CACHE, articles=None):
     """({"<n>-<direction>": answer}, info) for a puzzle article: the accepted
     reads of its paired solution grid. Empty when anything is missing."""
@@ -3352,7 +3507,13 @@ def answers_for(puzzle_dir, grid, day, cache=CACHE, articles=None):
         return {}, {"ocr": why}
     sol, why = find_solution(Path(puzzle_dir), grid, day, cache, articles)
     if sol is None:
-        return {}, {"ocr": why}
+        # No Solution article: from 1982 the paper prints the solution as a grid in the next crossword article.
+        zone, zwhy, missing = find_solution_zone(Path(puzzle_dir), grid, day, cache, articles)
+        if zone is None:
+            return {}, {"ocr": why, "zone": zwhy, **({"zoneMissing": missing} if missing else {})}
+        accepted, stats = read_zone_answers(zone[0], grid)
+        return ({f"{n}-{d}": a for (n, d), a in accepted.items()},
+                {"ocr": f"solution zone of article {zone[1].name}", "zoneHost": zone[1].name, **stats})
     accepted, stats = read_answers_anywhere(sol / "grid.jpg", grid)
     return ({f"{n}-{d}": a for (n, d), a in accepted.items()},
             {"ocr": f"solution article {sol.name}", **stats})
@@ -3395,7 +3556,7 @@ def read_answers_anywhere(image, grid):
 _REMOTE_CORPUS = None
 
 
-def answers_there(data, grid, key, corpus=None):
+def answers_there(data, grid, key, corpus=None, tight=False):
     """({"accepted": [[number, direction, word]], "stats"}, b"") of
     read_answers(the image in `data`, grid) run on the desktop (CALLS), where
     there is no git checkout of the corpus: the client's corpus_words()
@@ -3408,7 +3569,7 @@ def answers_there(data, grid, key, corpus=None):
         _REMOTE_CORPUS = key
     if _REMOTE_CORPUS != key:
         return {"need": True}, b""
-    accepted, stats = read_answers(io.BytesIO(data), grid)
+    accepted, stats = read_answers(io.BytesIO(data), grid, tight=tight)
     return {"accepted": [[n, d, a] for (n, d), a in accepted.items()], "stats": stats}, b""
 
 
@@ -3467,7 +3628,7 @@ def fill_corpus(cache=CACHE, write=True, ledger=None):
                 except puzzle_integrity.RefusedWrite as e:
                     print(f"{p['id']}: skipped, {e}")
                     continue
-            if info.get("ocr", "").startswith("solution article"):
+            if info.get("ocr", "").startswith(("solution article", "solution zone")):
                 done[p["id"]] = {"id": p["id"], "filled": n, **info}
         total += n
     if write:

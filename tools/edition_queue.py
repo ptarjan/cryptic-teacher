@@ -1612,6 +1612,8 @@ def evidence_reason(reason):
             or reason == fa.LOST_WRITE
             # A title its scan found whose read gave no verdict, its puzzle unheld (fa.unread_titles): unread.
             or reason == fa.UNREAD_TITLES
+            # A filed Canberra puzzle short of answers, its next crossword page's solution grid unread (ftp.SOLUTION_ZONE_READ): once.
+            or reason == ftp.SOLUTION_ZONE_READ
             # A solution host of an unanswered Times puzzle read before loose_bands read the heading over a
             # near-square solution grid (the 1940s'): once (fa.host_rescan_reason); a scan, kept as a host's.
             or reason == fa.HOST_GRID_RESCAN
@@ -4100,7 +4102,7 @@ SUPPLY_LIKELY = frozenset(fa.LIKELY) - {fa.LIKELY[3]}
 CORRECTS_HELD = frozenset((fa.RENUMBERED, *fix_reasons.of("corrects")))
 #: The reasons of rereads that read or link a filed puzzle's answers: the answers-only solution rereads (fa.SOLUTION_FIXES, which
 #: ends with the registry's solution_fix) and the registry's heading and winners reads (fix_reasons "solution").
-SOLUTION_REASONS = frozenset(fa.SOLUTION_FIXES) | frozenset(fix_reasons.of("solution"))
+SOLUTION_REASONS = frozenset(fa.SOLUTION_FIXES) | frozenset(fix_reasons.of("solution")) | {ftp.SOLUTION_ZONE_READ}
 #: The Listener pool's fetched solution editions (Jumbo, TLS): answers only, CPU.
 SOLUTION_PREFIXES = (gale_jumbo_read.SOLUTION_PREFIX, gale_tls_read.SOLUTION_PREFIX)
 

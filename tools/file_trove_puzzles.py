@@ -103,7 +103,7 @@ import series as series_meta
 import trove_grid
 import trove_solution_ocr
 import vlm_reader as vlm
-from fetch_puzzle import puzzle_path, source_clue, write_puzzle_file
+from fetch_puzzle import puzzle_path, read_puzzle_file, source_clue, write_puzzle_file
 from file_penguin_puzzle import separators
 from groups import entry_id, join_shared
 from clue_text import SEE_RE, see_number
@@ -1890,6 +1890,18 @@ REREAD_CAUSES = {"clues-dont-parse": "2026-10-06T13:33:44+00:00",
                     for cause in ("no-grid", "rebuilt-grid-disagrees", "lights-without-clue")}}
 
 
+#: A filed puzzle still short of answers is read again for the solution the paper prints as a grid in the NEXT day's
+#: crossword article ("Yesterday's solution": trove_solution_ocr.find_solution_zone), which find_solution, pairing only
+#: separate Solution articles, never looked at: answers only (zone_unit), no clue vote and no VLM. A read that tried
+#: it (a full read's consider, or zone_unit) leaves `zoneAt` on its ledger row, so the reason is given once.
+SOLUTION_ZONE_READ = "solution printed in the next crossword page's grid, read since"
+
+
+def answers_short(puzzle):
+    """Whether a filed puzzle has an entry without its solution (a dir_cache.derived function)."""
+    return any(not e.get("solution") for e in puzzle.get("entries") or ())
+
+
 #: When rekey_unchanged stopped re-keying zones-not-fetched rows whose clue
 #: columns had arrived: such a row read before then, its zones cached now, is
 #: due (ZONES_ARRIVED), once.
@@ -1897,13 +1909,14 @@ ZONES_FETCHED_FIX = "2026-11-15T12:00:00+00:00"
 ZONES_ARRIVED = "zones-not-fetched cured since"
 
 
-def due_reason(row, inputs, vlm_up, reread=None, zones=None):
+def due_reason(row, inputs, vlm_up, reread=None, zones=None, short=False):
     """Why an article's ledger `row` is read again, or None: never read, its
     `inputs` (input_hash) moved, read refused zones-not-fetched before
     ZONES_FETCHED_FIX with the clue columns (`zones`, zones_of(cache)) cached
     since, read without the VLM that now answers (unless its verdict came before the VLM, decided_before_vlm), its
     cause cured since it was read (REREAD_CAUSES), or last read before
-    `reread` (a datetime: the explicit --reread)."""
+    `reread` (a datetime: the explicit --reread), or a filed puzzle `short` of answers whose read
+    never tried the next page's solution grid (SOLUTION_ZONE_READ)."""
     if not row or "inputs" not in row:
         return "never read"
     if row["inputs"] != inputs:
@@ -1919,6 +1932,8 @@ def due_reason(row, inputs, vlm_up, reread=None, zones=None):
         return f"{row['cause']} cured since"
     if reread and scan_queue.read_before(row, reread):
         return "--reread"
+    if short and row.get("id") and "zoneAt" not in row:
+        return SOLUTION_ZONE_READ
     return None
 
 
@@ -2001,6 +2016,7 @@ def consider(d, taken):
     answers, info = trove_solution_ocr.answers_for(d, grid, day, d.parent)
     verdict["answersRead"] = trove_solution_ocr.fill(puzzle, answers)
     verdict["answersFrom"] = info.get("ocr")
+    verdict["zoneAt"] = scan_queue.now()
     if puzzle["id"] in taken and taken[puzzle["id"]] != meta["id"]:
         refuse(verdict, "id-taken", f"{puzzle['id']} is article {taken[puzzle['id']]}'s")
         return verdict, None, None
@@ -2129,7 +2145,7 @@ def settle(d, got, taken, files, write, puzzles, seen_by):
 #: then a re-read that can change what it filed, then --reread's whole-corpus
 #: one. Every reason due_reason gives is named here.
 RANKS = {"never read": 1, "annotation asked": 1, "inputs changed": 2, "read without the VLM": 2,
-         **{f"{c} cured since": 2 for c in REREAD_CAUSES}, ZONES_ARRIVED: 2, "--reread": 3}
+         **{f"{c} cured since": 2 for c in REREAD_CAUSES}, ZONES_ARRIVED: 2, SOLUTION_ZONE_READ: 2, "--reread": 3}
 _DATES = {}
 #: {article id: its meta.json title} from the SSD manifest, loaded once a process.
 _TITLES = {}
@@ -2183,13 +2199,50 @@ def plan(cache=CACHE, reread=None, asked=(), ledger=None, puzzles=None):
     due = {}
     for d in article_dirs(cache):
         why = "annotation asked" if d.name in asked else due_reason(known.get(d.name), inputs_of(d, files.get(d.name)),
-                                                                     seen_by, reread, zones_of(cache))
+                                                                     seen_by, reread, zones_of(cache),
+                                                                     short=short_held(files.get(d.name)))
         if why:
             due[d] = why
     queue = sorted(sorted(due, key=article_date, reverse=True), key=lambda d: RANKS[due[d]])
     return [{"rel": d.name, "reason": due[d], "rank": RANKS[due[d]], "force": due[d] == "annotation asked",
              **({"detail": f"last read refused as {known[d.name].get('cause')}"} if due[d].endswith(" cured since") else {}),
              "date": article_date(d), "needs": []} for d in queue]
+
+
+def short_held(path):
+    """Whether the file at `path` (a puzzle this filer wrote) is short of answers; False for no file."""
+    try:
+        return bool(path) and dir_cache.derived(path, answers_short)
+    except OSError:
+        return False
+
+
+def zone_unit(d, row, path, ledger):
+    """Read article `d`'s filed puzzle (file `path`, ledger `row`) for the solution grid its next crossword page prints
+    and fill the answers it takes (trove_solution_ocr.answers_for, every check it has), as improves() allows: answers
+    only, the row's `inputs` and `readAt` left as they were. Returns the unit's outcome."""
+    import file_archive_org_puzzles as fa  # it imports this module
+    if trove_solution_ocr.installed():
+        return "held"
+    puzzle = read_puzzle_file(path)
+    verdict, info, n = {}, {}, 0
+    try:
+        answers, info = trove_solution_ocr.answers_for(d, trove_solution_ocr.puzzle_grid(puzzle),
+                                                       datetime.date.fromisoformat(puzzle["date"]), d.parent)
+        n = trove_solution_ocr.fill(puzzle, answers)
+        if n and fa.improves(puzzle, path, TOOL):
+            scan_queue.file_puzzle(write_puzzle_file, TOOL, path, puzzle, verdict)
+    except vlm.Down:
+        raise
+    except Exception as e:  # one bad zone is a verdict, not a crash (consider_article)
+        verdict["zoneError"] = f"{type(e).__name__}: {e}"[:200]
+    got = {"answersRead": n, "answersFrom": info.get("ocr"), "zoneAt": scan_queue.now()}
+    for k in ("zoneHost", "zone", "zoneMissing"):
+        if info.get(k):
+            got[k] = info[k]
+    scan_queue.append(ledger, [{**row, **got, **{k: v for k, v in verdict.items() if k.startswith(("zone", "refused", "wrote"))}}])
+    print(f"{time.strftime('%H:%M:%S')} zone {d.name}: {n} answers; {info.get('ocr')}", file=sys.stderr, flush=True)
+    return "read"
 
 
 def read_unit(aid, cache=CACHE, puzzles=None, reread=None, force=False, ledger=None):
@@ -2207,9 +2260,13 @@ def read_unit(aid, cache=CACHE, puzzles=None, reread=None, force=False, ledger=N
         known = scan_queue.ledger_rows(ledger, "article")
         files = held_files(puzzles)
         seen_by = vlm.version() if vlm.reachable() else None
-        if not force and not due_reason(known.get(aid), inputs_of(d, files.get(aid)), seen_by, reread, zones_of(Path(cache))):
+        why = due_reason(known.get(aid), inputs_of(d, files.get(aid)), seen_by, reread, zones_of(Path(cache)),
+                         short=short_held(files.get(aid)))
+        if not force and not why:
             print(f"{time.strftime('%H:%M:%S')} {aid}: not due any more", file=sys.stderr, flush=True)
             return "current"
+        if not force and why == SOLUTION_ZONE_READ:
+            return zone_unit(d, known[aid], files[aid], ledger)
         taken = {row["id"]: a for a, row in known.items() if row.get("id")} | {p.stem: a for a, p in files.items()}
         set_taken(taken)
         got = consider_article(d)
