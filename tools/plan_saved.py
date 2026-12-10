@@ -13,9 +13,12 @@ only_evidence, so edition_queue's own code is not part of it) is written to ~/.c
 
 A later pass takes the saved plan when the code identity and the request are the same, it is under MAX_AGE old, and
 either the stamp is the same, or only what the queue's own units move differs: its ledger grew (the scans and reads the
-rows appended since record are left out of the reused plan), its sister ledgers, or the held puzzle folders. Anything else (a
-manifest, a scan or solution key, the VLM, an asked edition) plans afresh. Every failure to read or write a file is a
-plain miss: the paper is planned as before. CT_PLAN_SAVED=0 turns it all off.
+rows appended since record are left out of the reused plan), its sister ledgers, or the held puzzle folders. The asked set
+(the editions annotation asked to have read again) moves the same way: an edition leaves it when its read lands, so an
+asked set that only lost editions the ledger shows read since is the same plan with those units out, and one that gained
+an edition already planned as a first read is the same plan too (asked_blocked). Anything else (a manifest, a scan or
+solution key, the VLM, any other asked edition) plans afresh. Every failure to read or write a file is a plain miss: the
+paper is planned as before. CT_PLAN_SAVED=0 turns it all off. why_not() says why the last reuse() refused, for the log.
 
 The held listing's version (stamp[3]) counts a process's listings, so it means nothing across processes: it is never
 compared here (the folders' stats, stamp[4], say what it says)."""
@@ -40,6 +43,13 @@ MAX_AGE = float(os.environ.get("CT_PLAN_SAVED_MAX_AGE", "7200"))
 #: version, is a per-process counter: ignored altogether.
 MOVES = (0, 1, 4)
 PER_PROCESS = (3,)
+#: Index of the asked set (a frozenset of editions) in fa._plan_stamp's tuple; reuse() judges it apart from the rest.
+ASKED = 9
+#: The reasons of an edition's first read: fa._plan_paper_fresh leaves them as they are for an asked edition, so asking
+#: an edition planned for one of these moves no unit.
+FIRST_READS = ("never read", "never read (Gale fetch)", "just laid out")
+#: Why the last reuse() refused (one text, or empty): read through why_not().
+_MISS = []
 #: How much of the ledger's end is hashed to know it is the same file, appended to.
 TAIL = 4096
 #: Module names the planner does not reach that fa imports at its top: fetchers and filers of other sources.
@@ -206,37 +216,77 @@ def _ends_line(ledger, size):
         return False
 
 
+def why_not():
+    """Why the last reuse() gave None, in a few words ("" when it did not refuse)."""
+    return _MISS[0] if _MISS else ""
+
+
+def _miss(why):
+    _MISS[:] = [why]
+    return None
+
+
+def asked_blocked(then, now, gone, reads):
+    """None when the asked set `now` may stand in for `then` (the one the saved plan was made with), else why not.
+    `gone` is _appended's {edition: read since}, `reads` the saved plan's read units. An edition that left the set must
+    show a read since (a request closes when its source is read after it). One that joined must be a first read the plan
+    already holds, not read since: fa gives an asked first read no reason of its own."""
+    for e in sorted(then - now):
+        if not gone.get(e):
+            return f"asked edition {e} left the set with no read since"
+    first = {u.get("rel") for u in reads if u.get("reason") in FIRST_READS}
+    for e in sorted(now - then):
+        if e in gone or e not in first:
+            return f"edition {e} newly asked"
+    return None
+
+
 def reuse(paper_key, cache, reread, asked, stamp, now=None, code=None):
-    """(scans, reads, planned dirs, note) of the saved plan of `paper_key` when it stands, else None. The scans and
-    reads the ledger rows appended since record are left out; `note` says what was done."""
-    if not enabled() or stamp is None:
-        return None
+    """(scans, reads, planned dirs, note) of the saved plan of `paper_key` when it stands, else None (why_not() says why).
+    The scans and reads the ledger rows appended since record are left out; `note` says what was done."""
+    _MISS[:] = []
+    if not enabled():
+        return _miss("CT_PLAN_SAVED=0")
+    if stamp is None:
+        return _miss("no stamp")
     try:
         rec = load(paper_key)
-        if rec is None or rec["code"] != (code or identity()) or not rec["code"]:
-            return None
-        if rec["req"] != _request(cache, paper_key, reread, asked):
-            return None
+        if rec is None:
+            return _miss("none saved")
+        if rec["code"] != (code or identity()) or not rec["code"]:
+            return _miss("made by other code")
+        if tuple(rec["req"][:3]) != _request(cache, paper_key, reread, ())[:3]:
+            return _miss("another request")
         age = (time.time() if now is None else now) - rec["at"]
         if not 0 <= age < MAX_AGE:
-            return None
+            return _miss(f"{age / 60:.0f} min old")
         old = rec["stamp"]
         if old is None or len(old) != len(stamp):
-            return None
-        differ = [i for i in range(len(stamp)) if i not in PER_PROCESS and old[i] != stamp[i]]
+            return _miss("stamp of another shape")
+        then, asked_now = frozenset(rec["req"][3]), frozenset(asked)
+        moved = then != asked_now
+        if moved and (len(stamp) <= ASKED or old[ASKED] != then or stamp[ASKED] != asked_now):
+            return _miss("asked set not as stamped")
+        differ = [i for i in range(len(stamp)) if i not in PER_PROCESS and not (moved and i == ASKED) and old[i] != stamp[i]]
         if any(i not in MOVES for i in differ):
-            return None
+            return _miss("stamp part " + ", ".join(str(i) for i in differ if i not in MOVES) + " moved")
         scans, reads = rec["scans"], rec["reads"]
         note = f"{paper_key}: saved plan of {age / 60:.0f} min ago taken ({len(scans)} scans, {len(reads)} reads)"
-        if differ:
+        gone = None
+        if differ or moved:
             gone = _appended(rec)
             if gone is None:
-                return None
-            if gone:
-                before = len(scans) + len(reads)
-                scans = [u for u in scans if u["rel"] not in gone]
-                reads = [u for u in reads if not gone.get(u["rel"])]
-                note += f", {before - len(scans) - len(reads)} units of {len(gone)} edition rows appended since left out"
+                return _miss("ledger is not the saved file grown")
+        if moved:
+            why = asked_blocked(then, asked_now, gone, reads)
+            if why:
+                return _miss(why)
+            note += f", asked set moved by {len(then - asked_now)} reads since and {len(asked_now - then)} first reads"
+        if gone:
+            before = len(scans) + len(reads)
+            scans = [u for u in scans if u["rel"] not in gone]
+            reads = [u for u in reads if not gone.get(u["rel"])]
+            note += f", {before - len(scans) - len(reads)} units of {len(gone)} edition rows appended since left out"
         return list(scans), list(reads), rec.get("dirs"), note
-    except Exception:
-        return None
+    except Exception as e:
+        return _miss(f"{type(e).__name__} reading the saved plan")

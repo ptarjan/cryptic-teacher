@@ -131,5 +131,44 @@ else:
 check("an unpicklable plan: save says no", False, plan_saved.save("u", tmp, None, (), st2, ledger, [lambda: 1], reads, dirs, code=CODE))
 check("... and left no file", False, (plan_saved.dir_() / "u.pickle").exists())
 
+# --- the asked set moved by the queue's own reads: the same plan with those units out
+def asked_stamp(asked):
+    s = stamp_of()
+    return s[:9] + (frozenset(asked),) + s[10:]
+reads2 = [{"kind": "read", "rel": "item/a", "reason": "annotation asked"}, {"kind": "read", "rel": "item/b", "reason": "never read"},
+          {"kind": "read", "rel": "item/c", "reason": "refused x before its fix"}]
+def fresh(asked):
+    ledger.write_text(row("item/a") + row("item/b") + row("item/c"))
+    return plan_saved.save("ask", tmp, None, asked, asked_stamp(asked), ledger, scans, reads2, dirs, code=CODE)
+check("asked: saved", True, fresh(("item/a",)))
+got = plan_saved.reuse("ask", tmp, None, ("item/a",), asked_stamp(("item/a",)), code=CODE)
+check("the same asked set: whole", 3, len(got[1]) if got else None)
+check("... and nothing to explain", "", plan_saved.why_not())
+check("an asked edition gone from the set with no read since: a miss", None,
+      plan_saved.reuse("ask", tmp, None, (), asked_stamp(()), code=CODE))
+check("... and the log can say why", True, "item/a" in plan_saved.why_not() and "no read since" in plan_saved.why_not())
+with open(ledger, "a") as f:
+    f.write(row("item/a", 1, read="2999-01-01T00:00:00+00:00"))
+got = plan_saved.reuse("ask", tmp, None, (), asked_stamp(()), code=CODE)
+check("an asked edition read since leaves the set: taken, its unit out", ["item/b", "item/c"], [r["rel"] for r in got[1]] if got else None)
+check("... the note says so", True, bool(got) and "asked set moved" in got[3])
+check("... a stamp whose asked part is not the set given: a miss", None,
+      plan_saved.reuse("ask", tmp, None, (), asked_stamp(("item/a",)), code=CODE))
+fresh(("item/a",))
+got = plan_saved.reuse("ask", tmp, None, ("item/a", "item/b"), asked_stamp(("item/a", "item/b")), code=CODE)
+check("a first read newly asked changes nothing: taken whole", 3, len(got[1]) if got else None)
+check("a newly asked edition planned for another reason: a miss", None,
+      plan_saved.reuse("ask", tmp, None, ("item/a", "item/c"), asked_stamp(("item/a", "item/c")), code=CODE))
+check("... and the log says which", True, "item/c" in plan_saved.why_not())
+check("a newly asked edition not planned at all: a miss", None,
+      plan_saved.reuse("ask", tmp, None, ("item/a", "item/zz"), asked_stamp(("item/a", "item/zz")), code=CODE))
+with open(ledger, "a") as f:
+    f.write(row("item/b", 1, read="2999-01-01T00:00:00+00:00"))
+check("a first read newly asked but read since: a miss", None,
+      plan_saved.reuse("ask", tmp, None, ("item/a", "item/b"), asked_stamp(("item/a", "item/b")), code=CODE))
+check("another stamp part moving with the asked set: a miss", None,
+      plan_saved.reuse("ask", tmp, None, (), asked_stamp(())[:6] + ("k2",) + asked_stamp(())[7:], code=CODE))
+check("a refusal for no saved file is told too", "none saved", (plan_saved.reuse("nothing", tmp, None, (), st0, code=CODE), plan_saved.why_not())[1])
+
 print("test_plan_saved: " + ("failed" if fails else "all passed"))
 sys.exit(1 if fails else 0)

@@ -2046,6 +2046,8 @@ def saved_paper_plan(key, cache, reread, asked, stamps, out=None):
             if out is not None:
                 out.append(note)
             return sc, rd
+    if out is not None and plan_saved.why_not() not in ("", "none saved", "CT_PLAN_SAVED=0"):
+        out.append(f"{key}: saved plan not taken ({plan_saved.why_not()}); planned afresh")
     sc, rd = fa.plan(paper, cache, reread=reread, asked=asked)
     try:
         plan_saved.save(key, cache, reread, asked, stamp, fa.ledger_of(cache, paper), sc, rd,
