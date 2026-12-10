@@ -3289,20 +3289,42 @@ def ordered_by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=fro
     return fixes + solution + new + listener_order + [u for u in others if id(u) not in first]
 
 
+def fresh_worse(fresh, planned, counts=None):
+    """The `fresh` units whose paper-decade's first reads measure below those of the first never-read unit in `planned`
+    (arrange_first_reads puts the best group first); a scout or a LAST_PAPERS unit leads by no yield. None when the
+    plan holds no such unit. `counts`: first_reads.valid_counts' (the live tally when None)."""
+    if not fresh:
+        return []
+    lead = next((u for u in planned if u.get("reason") in ("never read", "never scanned") and not u.get("scout")
+                 and not u.get("heldPuzzles") and u.get("paper") not in LAST_PAPERS
+                 and u.get("paper") not in newest_first_papers() and u.get("paper") != "times"), None)
+    if lead is None:
+        return []
+    counts = FIRST_READS_TALLY.counts(plan_saved.tally_identity()) if counts is None else counts
+    best = first_reads.share(counts, first_reads.group_of(lead["rel"]))
+    return [u for u in fresh if first_reads.share(counts, first_reads.group_of(u["rel"])) < best]
+
+
 def fresh_turns(fresh, planned):
     """The queue's order for the units just laid out (`fresh`, fresh()'s) and the plan's (`planned`) of one kind.
     11-10: a fetch laid out ~100 Gale Sunday Telegraph editions an hour (CPU-only reads, no VLM asks), and
     fresh units stood ahead of the whole plan, so they held the 4 scan slots and most read slots all night:
     0 Gale Telegraph scans in 300 starts, 15,000 Telegraph/6,700 Independent/5,400 FT never-scanned units
     waited and the VLM got 2-30 asks per 10 min. The named papers' fresh units (the Times') still go first;
-    the other papers' fresh units take turns by paper, then alternate one for one with the plan."""
+    the other papers' fresh units take turns by paper, then alternate one for one with the plan.
+    12-10: a fetch of 1963 Telegraphs (a third of their first reads file) held every never-read slot for half an hour while
+    740 Independents (80%) waited, and new puzzles fell from 100 an hour to 51: a fresh unit whose paper-decade's first
+    reads file less often than the plan's leading never-read page's (first_reads.share) waits behind the plan, where the
+    next plan places it among the never-read pages."""
     named = newest_first_papers()
     head = [u for u in fresh if u.get("paper") in named]
     by_paper = {}
     low = [u for u in fresh if no_ask_sunday(u)]
     fresh = [u for u in fresh if not no_ask_sunday(u)]
+    worse = {id(u) for u in fresh_worse([u for u in fresh if u.get("paper") not in named], planned)}
+    low += [u for u in fresh if id(u) in worse]
     for u in fresh:
-        if u.get("paper") not in named:
+        if u.get("paper") not in named and id(u) not in worse:
             by_paper.setdefault(u.get("paper"), []).append(u)
     queues = list(by_paper.values())
     rest = [q[i] for i in range(max(map(len, queues), default=0)) for q in queues if i < len(q)]

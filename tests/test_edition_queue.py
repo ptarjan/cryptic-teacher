@@ -4820,6 +4820,15 @@ _fs.feeder_scan = lambda v: eq._SlotBalancer.feeder_scan(_fs, v)
 check("fed: a feeder scan is never fed while feeders have the never-read slots", False,
       eq._RankPicker.fed(types.SimpleNamespace(vlm_full=False, feeder_scan=_fs.feeder_scan), _ss("w")))
 
+# fresh_worse: fresh units whose paper-decade files less often than the plan's leading never-read unit's wait behind the plan
+_fw = {"GaleTelegraph 1960s": [20, 60], "GaleIndependent 1990s": [48, 60]}
+_fu = lambda rel, paper: {"rel": rel, "paper": paper, "reason": "never read"}
+_t63, _i95 = _fu("GaleTelegraph1960UKEnglish/1963-01-06", "telegraph"), _fu("GaleIndependent1990UKEnglish/1995-01-06", "galeindependent")
+_lead = [_i95]
+check("fresh_worse: a decade filing less often than the plan's lead goes behind", [_t63], eq.fresh_worse([_t63, _i95], _lead, _fw))
+check("fresh_worse: an empty plan holds nothing back", [], eq.fresh_worse([_t63, _i95], [], _fw))
+check("fresh_worse: unmeasured decades hold nothing back", [], eq.fresh_worse([_t63, _i95], _lead, {}))
+
 # ci-part-end
 print("FAILS", fails)
 
