@@ -1896,8 +1896,7 @@ REREAD_CAUSES = {"clues-dont-parse": "2026-10-06T13:33:44+00:00",
 #: it (a full read's consider, or zone_unit) leaves `zoneAt` on its ledger row, so the reason is given once, except that
 #: a row read from the small zone image (`zoneFull` unset) is due again once the bigger cut (<zone>_full.png,
 #: trove_solution_ocr.full_zone, kept in trove-solutions/<id> or trove-clues/<id>) exists, or its pairs.tsv row is new or
-#: changed (pair_moved: the row's `zonePair` is the pair that read saw), or the rule that took its host changed
-#: (zone_rule_moved): zone_marks.
+#: changed (pair_moved: the row's `zonePair` is the pair that read saw): zone_marks.
 SOLUTION_ZONE_READ = "solution printed in the next crossword page's grid, read since"
 
 
@@ -1929,19 +1928,6 @@ def pair_moved(row):
     images other than its last zone read saw (trove_solution_ocr.pair_seen): a new pair, a changed one, or a new crop."""
     pair = trove_solution_ocr.pair_seen(row.get("id"), CACHE)
     return bool(pair) and pair != row.get("zonePair")
-
-
-#: The zone rule zone_window changed: a zone read before this (its `zoneAt`) took a host a few days later than the next
-#: day's for a grid shape the paper repeats (canberra-880916, 870706, 880502 and 5 more held another day's answers), and
-#: refused a puzzle whose solution fits it as surely as another day's grid does (860819, 891009, 891130, 851114). A short
-#: puzzle read before is due once (zone_rule_moved). Set to the push minute plus ~25 min: old code keeps reading till it reloads.
-ZONE_WINDOW_FIX = "2026-12-11T00:00:00+00:00"
-
-
-def zone_rule_moved(row):
-    """Whether the zone read `row` last made (its `zoneAt`) came before ZONE_WINDOW_FIX."""
-    at = row.get("zoneAt")
-    return bool(at) and scan_queue.when(at) < scan_queue.when(ZONE_WINDOW_FIX)
 
 
 def bigger_zone_arrived(row):
@@ -1985,8 +1971,7 @@ def due_reason(row, inputs, vlm_up, reread=None, zones=None, short=False):
         return f"{row['cause']} cured since"
     if reread and scan_queue.read_before(row, reread):
         return "--reread"
-    if short and row.get("id") and ("zoneAt" not in row or bigger_zone_arrived(row) or pair_moved(row)
-                                    or zone_rule_moved(row)):
+    if short and row.get("id") and ("zoneAt" not in row or bigger_zone_arrived(row) or pair_moved(row)):
         return SOLUTION_ZONE_READ
     return None
 
