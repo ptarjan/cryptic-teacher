@@ -22,6 +22,7 @@ paper is planned as before. CT_PLAN_SAVED=0 turns it all off. why_not() says why
 
 The held listing's version (stamp[3]) counts a process's listings, so it means nothing across processes: it is never
 compared here (the folders' stats, stamp[4], say what it says)."""
+import ast
 import datetime
 import hashlib
 import os
@@ -57,6 +58,7 @@ SKIP = re.compile(r"^(fetch_|file_(?!archive_org_puzzles$)|daily_fetch$|http_fet
 
 TOOLS = Path(__file__).resolve().parent
 _ID = []
+_FILES_ID = []
 
 
 def enabled():
@@ -96,13 +98,99 @@ def code_files(tools=TOOLS):
     return [tools / f"{m}.py" for m in sorted(seen)] + sorted((tools / "reasons").glob("*.py"))
 
 
-def code_identity(tools=TOOLS):
-    """A hash of code_files' bytes, taken once a process (at import of edition_queue, with the code it loaded)."""
+def files_identity(tools=TOOLS):
+    """A hash of code_files' bytes: any edit of fa, of what it imports at its top or of a reason moves it."""
     h = hashlib.sha1(f"plan_saved {VERSION}".encode())
     for p in code_files(tools):
         h.update(p.name.encode() + b"\0")
         h.update(hashlib.sha1(p.read_bytes()).digest())
     return h.hexdigest()
+
+
+#: The fa definitions a plan starts from: fa.plan, and by name everything it uses (code_reach.reach).
+ROOTS = ("plan",)
+FA = "file_archive_org_puzzles"
+#: Statements of a module's top level that code_reach follows by name (definitions, assignments, imports: reach hashes the
+#: ones the plan uses). Any other (a module-level if, try, loop, call) runs at import whatever the plan names, so the
+#: identity holds all of them.
+_DEFS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Import, ast.ImportFrom)
+
+
+def _reason_facts(tools, mods):
+    """(the fa names, the other tools modules) the registered reasons use: every `fa.X` (any alias of fa), every
+    `from fa import X`, every tools module they import or read through fa (`fa.scan_queue`). A reason's due() is the
+    planner's code too, and fix_reasons.registered() loads it by file name, so no import reaches it. Raises for what it
+    cannot tell (a star import, a file that does not parse): the identity then falls back to the files'."""
+    names, modules = set(), {"fix_reasons"}
+    for path in sorted((tools / "reasons").glob("*.py")):
+        tree = ast.parse(path.read_bytes())
+        aliases = {FA}
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Import):
+                for a in n.names:
+                    top = a.name.split(".")[0]
+                    if top == FA:
+                        aliases.add(a.asname or a.name)
+                    elif top in mods:
+                        modules.add(top)
+            elif isinstance(n, ast.ImportFrom) and n.module and not n.level:
+                top = n.module.split(".")[0]
+                if top == FA:
+                    if any(a.name == "*" for a in n.names):
+                        raise ValueError(f"{path.name}: star import of {FA}")
+                    names.update(a.name for a in n.names)
+                elif top in mods:
+                    modules.add(top)
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in aliases:
+                names.add(n.attr)
+    modules |= {n for n in names if n in mods}
+    return names - modules, modules
+
+
+def _top_level(tools):
+    """A hash of fa's module-level statements that are not definitions (code_reach follows definitions by name only)."""
+    import code_reach
+
+    def answer():
+        body = code_reach._parsed(tools / f"{FA}.py").tree.body
+        keep = [ast.dump(n) for i, n in enumerate(body)
+                if not isinstance(n, _DEFS) and not (i == 0 and isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant))]
+        return hashlib.sha1("\n".join(keep).encode()).hexdigest()
+    return code_reach._kept(["plan_saved.top", FA], answer)
+
+
+def reach_identity(tools=TOOLS):
+    """A hash of the code a plan is made of and no more: the definitions fa.plan reaches by name (code_reach.key: across
+    this repo's modules, a def's syntax tree with comments and docstrings left out), those the registered reasons name, fa's
+    own module-level statements, the registry and each reason file's bytes, and whole the other modules a reason loads.
+    An edit of the reader (read_page, scan, a filer's own helpers) moves none of it: the plan's inputs it changes are in
+    the stamp (the scan and solution keys) already. Raises when `tools` is not the tree code_reach reads, or on any
+    doubt (reason_facts): the caller falls back to files_identity."""
+    import code_reach
+    if Path(tools).resolve() != Path(code_reach.TOOLS).resolve():
+        raise ValueError("not code_reach's tree")
+    mods = {p.stem for p in Path(tools).glob("*.py")}
+    names, modules = _reason_facts(Path(tools), mods)
+    h = hashlib.sha1(f"plan_saved {VERSION} reach".encode())
+    h.update(code_reach.key(FA, sorted(set(ROOTS) | names)).encode())
+    h.update(_top_level(Path(tools)).encode())
+    for m in sorted(modules):
+        h.update(m.encode() + b"\0" + hashlib.sha1((Path(tools) / f"{m}.py").read_bytes()).digest())
+    for p in sorted((Path(tools) / "reasons").glob("*.py")):
+        h.update(p.name.encode() + b"\0" + hashlib.sha1(p.read_bytes()).digest())
+    return h.hexdigest()
+
+
+def code_identity(tools=TOOLS):
+    """What a saved plan's code is: reach_identity, or files_identity when that cannot be worked out (or CT_PLAN_IDENTITY=files).
+    The two never equal, so a record made under one is never taken under the other. Taken once a process."""
+    if os.environ.get("CT_PLAN_IDENTITY", "reach") != "files":
+        try:
+            return reach_identity(tools)
+        except Exception:
+            pass
+    return files_identity(tools)
 
 
 def identity():
@@ -113,6 +201,17 @@ def identity():
         except Exception:
             _ID.append("")
     return _ID[0]
+
+
+def tally_identity():
+    """files_identity once a process: what the first-read tallies are kept under (a yield measured with other reader code is
+    not this code's), unchanged by the narrower plan identity."""
+    if not _FILES_ID:
+        try:
+            _FILES_ID.append(files_identity())
+        except Exception:
+            _FILES_ID.append("")
+    return _FILES_ID[0]
 
 
 def _path(paper_key):

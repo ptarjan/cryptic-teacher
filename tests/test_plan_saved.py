@@ -170,5 +170,64 @@ check("another stamp part moving with the asked set: a miss", None,
       plan_saved.reuse("ask", tmp, None, (), asked_stamp(())[:6] + ("k2",) + asked_stamp(())[7:], code=CODE))
 check("a refusal for no saved file is told too", "none saved", (plan_saved.reuse("nothing", tmp, None, (), st0, code=CODE), plan_saved.why_not())[1])
 
+# --- the narrower identity: the definitions a plan reaches, the reasons' files, fa's module-level statements
+import code_reach
+real = code_reach.TOOLS, code_reach.STORE
+reach_tools = tmp / "reach_tools"
+(reach_tools / "reasons").mkdir(parents=True)
+code_reach.TOOLS, code_reach.STORE = reach_tools, tmp / "reach_store"
+FA_TEXT = ("import helper\nimport fix_reasons\n\nLIMIT = 3\nUNUSED = 1\n\n"
+           "def plan(paper):\n    return helper.rank(paper) + LIMIT + fix_reasons.due(paper)\n\n"
+           "def read_page(x):\n    return x + 1\n\n"
+           "def reason_helper(row):\n    return 1\n\n"
+           "def reason_unused():\n    return 2\n\n"
+           "if LIMIT:\n    LATE = 2\n")
+REASON_TEXT = ("import file_archive_org_puzzles as fa\nfrom fix_reasons import Reason\n\n"
+               "def due(row):\n    return fa.reason_helper(row)\n\nREASON = Reason('a', rank=1, due=due)\n")
+def put(rel, text):
+    (reach_tools / rel).write_text(text)
+put("file_archive_org_puzzles.py", FA_TEXT)
+put("helper.py", "def rank(p):\n    return 1\n\ndef other():\n    return 2\n")
+put("fix_reasons.py", "def due(p):\n    return 0\n")
+put("edition_queue.py", "import file_archive_org_puzzles\n")
+put("reasons/20261201_0000_a.py", REASON_TEXT)
+r0 = plan_saved.reach_identity(reach_tools)
+check("the reach identity is stable and is not the files'", (True, True), (r0 == plan_saved.reach_identity(reach_tools), r0 != plan_saved.files_identity(reach_tools)))
+check("code_identity is the reach identity for code_reach's own tree", r0, plan_saved.code_identity(reach_tools))
+check("... and the files' for another tree (the fake one above)", plan_saved.files_identity(fake), plan_saved.code_identity(fake))
+def moved(rel, old, new):
+    """Whether replacing `old` by `new` in file `rel` (fa by default) moves the reach identity; the file is put back."""
+    path = reach_tools / rel
+    before = path.read_text()
+    assert old in before, (rel, old)
+    path.write_text(before.replace(old, new))
+    try:
+        return plan_saved.reach_identity(reach_tools) != r0
+    finally:
+        path.write_text(before)
+FA = "file_archive_org_puzzles.py"
+check("an edit of a reader function the plan does not reach moves nothing", False, moved(FA, "return x + 1", "return x + 2"))
+check("... nor of a constant it does not name", False, moved(FA, "UNUSED = 1", "UNUSED = 2"))
+check("... nor a comment or a docstring added to a function it does reach", False,
+      moved(FA, "def plan(paper):\n", "def plan(paper):\n    '''doc'''\n    # a comment\n"))
+check("... nor of a function of another module it does not call", False, moved("helper.py", "return 2", "return 3"))
+check("... nor of a reason helper no reason names", False, moved(FA, "def reason_unused():\n    return 2", "def reason_unused():\n    return 3"))
+check("an edit of a function the plan reaches moves it", True, moved(FA, "+ LIMIT +", "+ LIMIT + 1 +"))
+check("... a constant it names", True, moved(FA, "LIMIT = 3", "LIMIT = 4"))
+check("... a function of another module it calls", True, moved("helper.py", "return 1", "return 5"))
+check("an edit of what a reason names moves it", True, moved(FA, "def reason_helper(row):\n    return 1", "def reason_helper(row):\n    return 9"))
+check("a module-level statement of fa that runs at import moves it", True, moved(FA, "LATE = 2", "LATE = 3"))
+check("a reason file's bytes move it", True, moved("reasons/20261201_0000_a.py", "rank=1", "rank=2"))
+check("... a new reason file", True, (put("reasons/20261202_0000_b.py", REASON_TEXT.replace("'a'", "'b'")), plan_saved.reach_identity(reach_tools) != r0)[1])
+(reach_tools / "reasons" / "20261202_0000_b.py").unlink()
+check("... and the tree put back is the same identity", r0, plan_saved.reach_identity(reach_tools))
+put("reasons/20261203_0000_c.py", "from file_archive_org_puzzles import *\n")
+check("a reason with a star import is a doubt: the files' identity stands in", plan_saved.files_identity(reach_tools), plan_saved.code_identity(reach_tools))
+(reach_tools / "reasons" / "20261203_0000_c.py").unlink()
+os.environ["CT_PLAN_IDENTITY"] = "files"
+check("CT_PLAN_IDENTITY=files: the files' identity", plan_saved.files_identity(reach_tools), plan_saved.code_identity(reach_tools))
+os.environ.pop("CT_PLAN_IDENTITY")
+code_reach.TOOLS, code_reach.STORE = real
+
 print("test_plan_saved: " + ("failed" if fails else "all passed"))
 sys.exit(1 if fails else 0)

@@ -701,8 +701,10 @@ import vlm_reader
 
 # vlm_asks.log read once, then by its appended lines (a plan pass parsed it whole ~45 times, ~900 MB).
 ask_log_fold.install(fa)
-# The planner's code identity (plan_saved.code_files) as this process loaded it, before a later pull moves the files.
+# The planner's code identity (plan_saved.reach_identity: what fa.plan reaches and the reasons) and the files' one the first-read
+# tallies are kept under (plan_saved.code_files), as this process loaded them, before a later pull moves the files.
 plan_saved.identity()
+plan_saved.tally_identity()
 
 #: Modules the queue process reaches only through lazy imports of the blog filers' paths (clues_only's
 #: _blog_build, ft_puzzles, ...) and never runs: it starts units, it reads no blog post. Loaded, they were in
@@ -1009,7 +1011,7 @@ def arrange_first_reads(planned, out=None):
     CT_NEWEST_FIRST papers keep their own order; any failure leaves the plan as it was."""
     scans, reads = planned[0], planned[1]
     try:
-        counts = FIRST_READS_TALLY.counts(plan_saved.identity())
+        counts = FIRST_READS_TALLY.counts(plan_saved.tally_identity())
         first_reads.warm_shapes([u["rel"] for u in reads if first_reads.is_first_read(u)], fetch_ao.downloads.ARCHIVE_ORG)
         new, scouts, held = first_reads.arrange(reads, counts, newest_first_papers() | {"times"}, LAST_PAPERS)
         if scouts or held:
@@ -5666,7 +5668,7 @@ class _Children:
                     else "deferred: VLM spool full" if rc == EXITS["vlm"] and full_end else "deferred (the VLM is down)"}.get(rc, f"failed (rc={rc})")
             if rc == 0 and unit["kind"] in ("scan", "read"):
                 _, new = BANDS.reaped_yield(unit, pid, time.monotonic() - t0)
-                FIRST_READS_TALLY.note(unit, new, plan_saved.identity())  # a first read that left no tally wrote nothing new
+                FIRST_READS_TALLY.note(unit, new, plan_saved.tally_identity())  # a first read that left no tally wrote nothing new
             elif unit["kind"] in ("scan", "read"):
                 BANDS.dropped(pid)
                 if (unit["kind"] == "read" and not media_retry
@@ -5674,7 +5676,7 @@ class _Children:
                     # A failed or killed read spent its unit time and wrote nothing: its class pays for it.
                     CLASS_YIELD.note(unit, 0, time.monotonic() - t0)
                     if rc not in (3, 4, 5, 7):  # not "busy", "held", "source down", "disk full": those say nothing of the page
-                        FIRST_READS_TALLY.note(unit, 0, plan_saved.identity())
+                        FIRST_READS_TALLY.note(unit, 0, plan_saved.tally_identity())
             if unit["kind"] == "fetch":
                 self.fetch_ended(unit, rc)
             self.outcomes[what.split(" ")[0]] = self.outcomes.get(what.split(" ")[0], 0) + 1
@@ -5699,7 +5701,7 @@ class _Children:
                 if unit["kind"] in ("scan", "read"):
                     # Its exit code is not ours to read; its yield tally (if it left one) is, so units handed
                     # over at a reload (most long reads) count for their band, reason and class too.
-                    FIRST_READS_TALLY.note(unit, BANDS.reaped_yield(unit, pid, time.monotonic() - t0)[1], plan_saved.identity())
+                    FIRST_READS_TALLY.note(unit, BANDS.reaped_yield(unit, pid, time.monotonic() - t0)[1], plan_saved.tally_identity())
                 log(f"end {unit['kind']} {unit['rel']}: ended (taken over) in {time.monotonic() - t0:.0f}s")
 
     def limit_of(self, unit):
