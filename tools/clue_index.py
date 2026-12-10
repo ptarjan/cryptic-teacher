@@ -44,6 +44,7 @@ REPRINTS = {
         (("book-11069", "times-23096"), "Times Cryptic Crossword Book 13 No 69, reprinting the Times of 2005-10-01 (the book's OCR garbles four clues)"),
         (("book-11001", "times-22892"), "Times Cryptic Crossword Book 13 No 1, reprinting the Times of 2005-02-05"),
         (("book-11051", "times-23058"), "Times Cryptic Crossword Book 13 No 51, reprinting the Times of 2005-08-18 (the two OCRs differ in five clues)"),
+        (("book-11057", "times-23064"), "Times Cryptic Crossword Book 13 No 57, reprinting the Times of 2005-08-25 (the two OCRs differ in one clue)"),
         (("book-40043", "times-13339"), "75 Years of the Times Crossword vol 1 No 43, reprinting the Times of 1973-03-26"),
         (("book-38031", "times-22448"), "Times Crossword Book 11 No 31, reprinting the Times of 2003-09-04"),
         (("book-38072", "times-22528"), "Times Crossword Book 11 No 72, reprinting the Times of 2003-12-06 (the book's OCR truncates one clue)"),
