@@ -25316,6 +25316,11 @@ SQUARE_MIN, SQUARE_MAX = 0.85, 1.18
 #: A box this far from square (wide over tall) either way holds the grid and something joined
 #: to it; the grid is the square part of it (squares()).
 SQUARE_FAR = (0.6, 1.7)
+#: How tall a box (width over height) may be for squares() to cut the grid's width off its top: a grid with
+#: a caption, a photo or a column of text under it is taller than 1.7x its width. The 12-10 audit of the
+#: Telegraph's unanswered puzzles: 142 solution grids refused "the ink under the heading is 3NNx5NN", every one
+#: 0.4-0.6 wide over tall; the cut is read like any other square, so it stands only by its blocks (SOLUTION_BLOCKS).
+SQUARE_TALL_FLOOR = 0.4
 #: How far from square, in pixels, a box must be for squares() to cut it.
 SQUARE_SLACK = 8
 
@@ -25330,7 +25335,7 @@ def squares(crop, box, above=False, at=None):
     import numpy as np
     x0, y0, x1, y1 = box
     bw, bh = x1 - x0, y1 - y0
-    if abs(bw - bh) <= SQUARE_SLACK or not (SQUARE_FAR[0] <= bw / max(bh, 1) <= SQUARE_FAR[1]):
+    if abs(bw - bh) <= SQUARE_SLACK or not (SQUARE_TALL_FLOOR if bw < bh else SQUARE_FAR[0]) <= bw / max(bh, 1) <= SQUARE_FAR[1]:
         return []
     if bw < bh:
         return [(x0, y1 - bw, x1, y1) if above else (x0, y0, x1, y0 + bw)]
@@ -27041,6 +27046,8 @@ _SOLUTION_PINS = {# wordnet() inflects consonant + y by -ies, no possessive lemm
                 # letters of a light that is the run-together of its enumeration's words, ODD + DATES): a short grid reads otherwise,
                 # due once as SECOND_VOTE (second_vote_stale reads a kept short reading again); every other reading stands.
                 "d923c6c5a48968cd": "432a5818529a9b11",
+                # squares() cuts a tall ink box down to its width from SQUARE_TALL_FLOOR: only a grid every box was refused for is read, no kept reading moves (due once as the TALL_INK reason).
+                "61c1636713d983ab": "432a5818529a9b11",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
                 "3bf9664e2bb31cf2": "432a5818529a9b11",
                 # NATION_ANCHORS moved to nation_anchors.py and run to 1969-12: a Nation title's expected number, no paper's reading.
@@ -27638,6 +27645,8 @@ _SOLVED_PINS = {# wordnet() inflects consonant + y by -ies (softy_stale reads a 
                 "e95aa964dcc39025": "a3a5f0012035b095",
                 # corroborated_reads, enum_split_word: only a short grid reads otherwise (second_vote_stale, SECOND_VOTE).
                 "5418ef30b2e78943": "7b8626d90cfd4f57",
+                # squares(): a tall ink box (SQUARE_TALL_FLOOR) is cut to its width: a refused grid only, no kept reading moves.
+                "c9d647748a757af1": "7b8626d90cfd4f57",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
                 "6320a99751c063f0": "a3a5f0012035b095",
                 # NATION_ANCHORS moved to nation_anchors.py and run to 1969-12: a Nation title's expected number, no paper's reading.
