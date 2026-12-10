@@ -4034,7 +4034,7 @@ def small_first(queue, pinned, rows, small):
                      if series_of.get(pid) == name and pid not in taken]
 
 
-REQUESTS = REPO / "tools" / "data" / "burn_requests.json"
+REQUESTS = Path(os.environ.get("BURN_REQUESTS") or REPO / "tools" / "data" / "burn_requests.json")
 
 
 def requested(rows, path=None):

@@ -6236,8 +6236,8 @@ def rapid_lines(img, grid, which, cache_path, third=None, margin=40, above=None,
         box = (gx1 + 5, max(0, gy0 - rise_of(right)), right[0], min(img.height, right[1]))
     cached = read_cache(cache_path)
     others = []
-    if GROW.get() and isinstance(cached, dict):
-        box = grown_window(box, cached, (img.width, img.height), GROW.get())
+    if GROW_STEP.get() and isinstance(cached, dict):
+        box = grown_window(box, cached, (img.width, img.height), GROW_STEP.get())
         for o in [cached, *(cached.get("more") or ())]:
             if tuple(o.get("box") or ()) == box:
                 grow_note(which, box, [tuple(w) for w in o.get("words") or ()], (img.width, img.height))
@@ -6274,7 +6274,7 @@ def rapid_lines(img, grid, which, cache_path, third=None, margin=40, above=None,
     words = [(x0 + box[0], y0 + box[1], x1 + box[0], y1 + box[1], t)
              for x0, y0, x1, y1, t in read_words(crop, which)]
     write_cache(cache_path, {"box": box, "words": words, **({"more": others} if others else {})})
-    if GROW.get():
+    if GROW_STEP.get():
         grow_note(which, box, words, (img.width, img.height))
     return [[w] for w in words]
 
@@ -6289,7 +6289,7 @@ def rapid_lines(img, grid, which, cache_path, third=None, margin=40, above=None,
 #: again from that window moved out at those edges by the window's own measure (window_grown: the print's height under, a clue
 #: number's width and its space left, a line's width right, `step` times), kept only if _read_best scores it better. A grown
 #: window that still touches an edge the page has room beyond is read once more, a step further (GROWN says so).
-GROW = contextvars.ContextVar("GROW", default=0)
+GROW_STEP = contextvars.ContextVar("GROW_STEP", default=0)
 GROWN = {}
 
 
@@ -23056,12 +23056,12 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     step = alt[1] if alt and alt[0] == "grow" else 0
     if step:
         GROWN.clear()
-    token = GROW.set(step)
+    token = GROW_STEP.set(step)
     try:
         with prize_route(d, hit):
             return _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent, defer)
     finally:
-        GROW.reset(token)
+        GROW_STEP.reset(token)
 
 
 def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=False):

@@ -157,6 +157,12 @@ json.dump({"puzzles": [
      **({"clues": c} if c else {})}
     for i, d, s, c in rows]}, open(sys.argv[1], "w"))
 EOF
+# Cold solves are held but for the hand requests (prereset_plan.cold_hold), so every row here is one.
+python3 - "$sand/puzzles/index.json" "$sand/requests.json" <<'EOF'
+import json, sys
+json.dump([p["id"] for p in json.load(open(sys.argv[1]))["puzzles"]], open(sys.argv[2], "w"))
+EOF
+export BURN_REQUESTS="$sand/requests.json"
 run() (  # the block itself against the sandbox; the skip note goes to $sand/note
   cd "$sand" && SOLVE_MAX=${1:-5} solve_blocked="ct-tried ct-answered" \
     eval "$pick" 2>"$sand/note" && printf '%s\n' "$unsolved"
