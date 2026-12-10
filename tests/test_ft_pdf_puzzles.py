@@ -312,10 +312,10 @@ check("a PDF of another number is refused wrong-number",
 check("a puzzle with no date is refused undated, before it is built",
       F.assemble(13412, pdf, None, None, URL, "live")[1].cause, "undated")
 real_backsolve, real_build = F.backsolve, FBP.build
-F.backsolve = lambda clues, answers: (None, RG.NoGrid("several-fit", "2 grids fit the clue list"))
+F.backsolve = lambda *_: (None, RG.NoGrid("several-fit", "2 grids fit the clue list"))
 check("no vector grid and several backsolved fits: backsolve-several-fit",
       F.assemble(13412, dict(pdf, grid=None), None, DAY, URL, "live")[1].cause, "backsolve-several-fit")
-F.backsolve = lambda c, a: (None, RG.NoGrid("budget", "the search ran out of budget"))
+F.backsolve = lambda *_: (None, RG.NoGrid("budget", "the search ran out of budget"))
 check("a misread grid whose backsolve ran out of budget: backsolve-budget",
       F.assemble(13412, dict(pdf, grid=["#...."] + GRID[1:]), None, DAY, URL, "live")[1].cause, "backsolve-budget")
 F.backsolve = real_backsolve
