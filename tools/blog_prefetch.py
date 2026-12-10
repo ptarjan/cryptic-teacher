@@ -42,6 +42,8 @@ HOSTS = {
     "bigdave44.com": (fetch_wp_blog.BLOGS["bigdave44"].api, "Big Dave's Crossword Blog"),
     "fifteensquared.net": ("https://fifteensquared.net/wp-json/wp/v2/", "Fifteensquared"),
 }
+#: Hosts whose post titles may print the number with a thousands comma.
+COMMA_HOSTS = {"fifteensquared.net"}
 #: Series fifteensquared blogs that tools/series.py gives no blog (annotate_check.FIFTEENSQUARED).
 FIFTEENSQUARED = {"cryptic", "quiptic", "everyman", "independent", "indysunday", "cyclops"}
 
@@ -105,6 +107,17 @@ def _get(url):
         return json.load(r)
 
 
+def search_terms(host, number):
+    """What to ask the blog's search for, in order, until a post is found.
+    fifteensquared prints some titles "14,227" (FT, Guardian, i) and some "14227";
+    WordPress search treats the comma as part of the token, so it needs the quoted
+    comma form as well as the bare number. Other blogs print the bare number."""
+    terms = [number]
+    if host in COMMA_HOSTS and len(number) > 3:
+        terms.append('"' + f"{int(number):,}" + '"')
+    return terms
+
+
 def find_post(puzzle, get=_get):
     """(host, post dict, comments list) for the puzzle's write-up, or None. Raises on a network error."""
     host = host_of(puzzle)
@@ -117,8 +130,12 @@ def find_post(puzzle, get=_get):
         when = date.fromisoformat(str(puzzle.get("date"))[:10])
     except ValueError:
         when = None
-    q = urllib.parse.urlencode({"search": number, "per_page": 20, "_fields": "id,date,link,title,content"})
-    posts = [p for p in get(api + "posts?" + q) if titled(p, s, number) and (not when or in_window(p, when))]
+    posts = []
+    for term in search_terms(host, number):
+        q = urllib.parse.urlencode({"search": term, "per_page": 20, "_fields": "id,date,link,title,content"})
+        posts = [p for p in get(api + "posts?" + q) if titled(p, s, number) and (not when or in_window(p, when))]
+        if posts:
+            break
     if not posts:
         return None
     post = min(posts, key=lambda p: p.get("date", ""))
@@ -135,9 +152,14 @@ def _path(pid):
     return DIR / f"{pid}.json"
 
 
+#: Misses recorded by an older lookup (before the comma search) live in "misses.json" and are
+#: ignored, not deleted: bump this name when the lookup learns something that makes a miss stale.
+MISS_FILE = "misses-v2.json"
+
+
 def _misses():
     try:
-        return json.loads((DIR / "misses.json").read_text(encoding="utf-8"))
+        return json.loads((DIR / MISS_FILE).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
 
@@ -156,7 +178,7 @@ def _miss(pid, today):
     DIR.mkdir(parents=True, exist_ok=True)
     misses = _misses()
     misses[pid] = today.isoformat()
-    (DIR / "misses.json").write_text(json.dumps(misses), encoding="utf-8")
+    (DIR / MISS_FILE).write_text(json.dumps(misses), encoding="utf-8")
 
 
 def prefetch(puzzle, get=_get, today=None):
