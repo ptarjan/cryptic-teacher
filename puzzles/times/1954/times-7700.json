@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,11 @@
     "text": "Samuel, though equipped, for high speed, seems unprogressive.",
     "enumeration": "6"
    },
-   "solution": "JETSAM"
+   "solution": "JETSAM",
+   "annotationWithheld": {
+    "why": "'Samuel, though equipped for high speed, seems unprogressive': 'Samuel' gives SAM and 'equipped for high speed' JET, but 'seems unprogressive' does not define JETSAM (a noun) and is no wordplay, so the clue has no sound definition",
+    "clue": "Samuel, though equipped, for high speed, seems unprogressive."
+   }
   },
   {
    "number": 1,
@@ -41,10 +48,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "A' handicap of fifty years",
+    "text": "A handicap of fifty years",
     "enumeration": "7"
    },
-   "solution": "JUBILEE"
+   "solution": "JUBILEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A handicap",
+      "at": 0,
+      "meaning": "a horse race with weights adjusted, long run at Kempton Park"
+     },
+     {
+      "text": "of fifty years",
+      "at": 11,
+      "meaning": "the celebration of a half-century"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The handicap is a horse race, named for Queen Victoria's celebrations and run at Kempton Park near London.",
+     "definitionFit": "A well-known British handicap horse race has this name, and so does a fiftieth anniversary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "handicap"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,10 +84,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "It follows art on 0 the up-grade",
+    "text": "It follows art on the up-grade",
     "enumeration": "5"
    },
-   "solution": "TRAIT"
+   "solution": "TRAIT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 3,
+       "note": "what follows comes next, so one piece stands below another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on the up-grade",
+         "at": 15,
+         "note": "going up a slope: in a down light, letters that climb read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art",
+         "at": 11,
+         "gives": "ART",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "It",
+       "at": 0,
+       "gives": "IT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something comes along in the wake of an improving art scene.",
+     "walkthrough": "The clue has no definition: every word is an instruction for building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "It"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,10 +145,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Suitable name fora a frogman",
+    "text": "Suitable name for a frogman",
     "enumeration": "7"
    },
-   "solution": "ANTHONY"
+   "solution": "ANTHONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable name for a frogman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable name for a frogman",
+       "at": 0,
+       "note": "not a diver: think of the nursery song about the frog who would a-wooing go, and the man named in its refrain"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The nursery song 'A frog he would a-wooing go' has the refrain 'Heigh ho! says Anthony Rowley'.",
+     "definitionFit": "Mr Rowley's first name in the refrain of the frog's nursery song suits a man linked with frogs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "frogman"
+    }
+   }
   },
   {
    "number": 4,
@@ -83,10 +186,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "Study, the search and achieve it",
+    "text": "Study the search and achieve it",
     "enumeration": "8"
    },
-   "solution": "CONQUEST"
+   "solution": "CONQUEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "achieve it",
+      "at": 21,
+      "note": "'it' stands for the thing a victor achieves, a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn"
+      },
+      {
+       "words": "the search",
+       "at": 6,
+       "gives": "QUEST",
+       "note": "a quest is a long search"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to a seeker: look carefully into the hunt and you will succeed.",
+     "walkthrough": "'it' in the definition is the answer itself: the thing a victor achieves.",
+     "definitionFit": "A conqueror's victory is what is won, so 'it' is the thing achieved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Study"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,10 +235,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Jealous in honour, sudden and quick in \" (As You Like It)",
+    "text": "\"Jealous in honour, sudden and quick in —\" (As You Like It)",
     "enumeration": "7"
    },
-   "solution": "QUARREL"
+   "solution": "QUARREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jealous in honour, sudden and quick in",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jealous in honour, sudden and quick in",
+       "at": 1,
+       "note": "a quotation to complete: the soldier, in the seven ages of man, is quick to start a dispute"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A missing-word quotation: the soldier in Jaques's 'All the world's a stage' speech.",
+     "definitionFit": "Jaques says the touchy soldier is swift to pick a fight."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -111,10 +274,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "It could be' a: bit Lee put, round ninety",
+    "text": "It could be a bit Lee put round ninety",
     "enumeration": "9"
    },
-   "solution": "EXCITABLE"
+   "solution": "EXCITABLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put round",
+       "at": 22,
+       "note": "what is put round something encloses it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "It could be",
+         "at": 0,
+         "note": "says the solution is one possible arrangement of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a bit Lee",
+         "at": 12,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "ninety",
+       "at": 32,
+       "gives": "XC",
+       "note": "ninety in Roman numerals is XC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Lee shared out a scrap among ninety people.",
+     "walkthrough": "The clue has no definition; 'It' is just the solution being described."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +337,11 @@
     "text": "All strung-up with a promise to: pay:?",
     "enumeration": "7"
    },
-   "solution": "TRUSSED"
+   "solution": "TRUSSED",
+   "annotationWithheld": {
+    "why": "'All strung-up—with a promise to pay?': 'All strung-up' defines TRUSSED, but 'with a promise to pay' points to 'trust' by sound and the clue has no homophone indicator",
+    "clue": "All strung-up with a promise to: pay:?"
+   }
   },
   {
    "number": 8,
@@ -142,7 +355,34 @@
     "text": "One can have a hand in them at most bazaars",
     "enumeration": "8"
    },
-   "solution": "BRANTUBS"
+   "solution": "BRANTUBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can have a hand in them at most bazaars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can have a hand in them at most bazaars",
+       "at": 0,
+       "note": "to have a hand in something usually means to be involved, but here the hand literally goes in, feeling for a prize"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bazaar is a charity sale; the British lucky dip there is a barrel of husks with small presents buried in it.",
+     "definitionFit": "At a charity sale children plunge a hand into these barrels of husks to pull out a buried prize."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +402,34 @@
      }
     ]
    },
-   "solution": "BRAINSTORM"
+   "solution": "BRAINSTORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Causing, when prolonged, permanent waves just above ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Causing, when prolonged, permanent waves just above ?",
+       "at": 0,
+       "note": "permanent waves suggest hair, which lies just above the place where this mental upheaval rages"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A permanent wave is a hairdo; the fancy is that a tempest inside the head would ruffle the hair 'just above'.",
+     "definitionFit": "A mental tempest would stir up waves, and hair is what lies just above the mind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waves"
+    }
+   }
   },
   {
    "number": 10,
@@ -173,10 +440,47 @@
    },
    "length": 6,
    "clue": {
-    "text": "Dynastic urge, to a fellow to use gum.",
+    "text": "Dynastic urge to a fellow to use gum",
     "enumeration": "6"
    },
-   "solution": "MANCHU"
+   "solution": "MANCHU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dynastic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MANCHU",
+     "indicators": [
+      {
+       "text": "urge to",
+       "at": 9,
+       "note": "an urge here is an exhortation spoken to someone, so it is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fellow to use gum",
+       "at": 17,
+       "gives": "MANCHEW",
+       "note": "a fellow is a man, and to use gum is to chew it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some hereditary compulsion makes a chap chew gum.",
+     "walkthrough": "'urge' is not a craving but a spoken exhortation, so only the sound counts.",
+     "definitionFit": "The last imperial house of China, the Qing, came from this people, and so gives its name to that line of rulers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "urge"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +494,32 @@
     "text": "Of whom Romeo probably made his last purchase",
     "enumeration": "10"
    },
-   "solution": "APOTHECARY"
+   "solution": "APOTHECARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of whom Romeo probably made his last purchase",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of whom Romeo probably made his last purchase",
+       "at": 0,
+       "note": "'of whom' means 'from whom': Romeo's last purchase was poison, from a dealer in drugs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Romeo and Juliet, Romeo buys poison in Mantua before returning to die at Juliet's tomb.",
+     "definitionFit": "Shakespeare's hero buys his fatal poison from a poor druggist in Mantua."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -201,10 +530,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "There's much. to follow in a game",
+    "text": "There's much to follow in a game",
     "enumeration": "5"
    },
-   "solution": "LOTTO"
+   "solution": "LOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a game",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 16,
+       "note": "what follows comes next, so one piece is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "There's much",
+       "at": 0,
+       "gives": "LOT",
+       "note": "where there is much there is a lot"
+      },
+      {
+       "words": "to",
+       "at": 13,
+       "gives": "TO",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spectator finds plenty going on in a match.",
+     "walkthrough": "'to follow' reads as one verb, but 'to' is itself the thing that follows.",
+     "definitionFit": "It is a form of bingo, played by covering numbers on a card as they are drawn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 13,
@@ -215,10 +585,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "As Mrs. Malaprop might have said, two'11 cure a 'orrid. 'eadache",
+    "text": "As Mrs. Malaprop might have said, two'll cure a 'orrid 'eadache",
     "enumeration": "9"
    },
-   "solution": "ASPIRATES"
+   "solution": "ASPIRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As Mrs. Malaprop might have said, two'll cure a 'orrid 'eadache",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As Mrs. Malaprop might have said, two'll cure a 'orrid 'eadache",
+       "at": 0,
+       "note": "Mrs. Malaprop muddles similar words, so a headache pill becomes the term for the breathed sound missing twice from the last two words"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Mrs. Malaprop, in Sheridan's The Rivals, misuses words: she means aspirins. What 'orrid 'eadache actually lacks is two aitches.",
+     "definitionFit": "Aitches are breathed sounds, and restoring two of them mends the dropped ones in \"'orrid 'eadache\"."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cure"
+    }
+   }
   },
   {
    "number": 14,
@@ -229,10 +626,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "The: sentry lost: his head, making this possible",
+    "text": "The sentry lost his head, making this possible",
     "enumeration": "5"
    },
-   "solution": "ENTRY"
+   "solution": "ENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making this possible",
+      "at": 26,
+      "note": "'this' stands for the noun wanted: what becomes possible"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost his head",
+       "at": 11,
+       "note": "to lose a head is to drop what comes first, so an opening letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The sentry",
+       "at": 0,
+       "gives": "SENTRY",
+       "note": "the guard's own word, taken as written"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guard panicked, and so the enemy could get in.",
+     "walkthrough": "The definition leans on the story: once the guard fails, 'this' is what becomes possible.",
+     "definitionFit": "With the guard out of action, getting in is what has become possible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,7 +689,33 @@
      }
     ]
    },
-   "solution": "TEATABLES"
+   "solution": "TEATABLES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram, the plainest instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A steel bat",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: it is simply letters to rearrange."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -263,10 +726,33 @@
    },
    "length": 9,
    "clue": {
-    "text": "Anything but one of +roses in' Oxford",
+    "text": "Anything but one of roses in Oxford",
     "enumeration": "9"
    },
-   "solution": "NETTLEBED"
+   "solution": "NETTLEBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anything but one of roses",
+      "at": 0,
+      "meaning": "'one' is the sort of bed an easy life is said to be; this one stings"
+     },
+     {
+      "text": "in Oxford",
+      "at": 26,
+      "meaning": "a village in the county of Oxford"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The proverbial 'bed of roses' is an easy life; here 'one' stands for the bed. 'Oxford' is the county, Oxfordshire.",
+     "definitionFit": "A patch of stinging weeds is the opposite of a bed of roses, and it is also the name of an Oxfordshire village."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 17,
@@ -277,10 +763,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "\"'He. traces ' the steam-engine always back 'to the' (Disraeli):",
+    "text": "\"He traces the steam-engine always back to the —\" (Disraeli)",
     "enumeration": "9"
    },
-   "solution": "TEAKETTLE"
+   "solution": "TEAKETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He traces the steam-engine always back to the",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He traces the steam-engine always back to the",
+       "at": 1,
+       "note": "a quotation to complete: the household vessel whose steam is said to have inspired James Watt"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A missing-word quotation, from Disraeli's gibe at Sir Robert Peel's plodding speeches.",
+     "definitionFit": "Legend says James Watt conceived his engine watching boiling water lift a lid, so a tedious history would start there."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -294,7 +805,33 @@
     "text": "Speed the plough, this will help",
     "enumeration": "7"
    },
-   "solution": "TRACTOR"
+   "solution": "TRACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speed the plough, this will help",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Speed the plough, this will help",
+       "at": 0,
+       "note": "'God speed the plough' is an old wish for farmers; here it is taken literally, as making the thing go faster"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Speed the plough' is an old toast and a play title; take it literally and ask what pulls one quickly.",
+     "definitionFit": "The farm vehicle pulls a plough far faster than a horse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Speed"
+    }
+   }
   },
   {
    "number": 18,
@@ -308,7 +845,32 @@
     "text": "She keeps the poets busy",
     "enumeration": "7"
    },
-   "solution": "EUTERPE"
+   "solution": "EUTERPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She keeps the poets busy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She keeps the poets busy",
+       "at": 0,
+       "note": "a goddess who inspires verse: one of the nine Muses"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Of the nine Greek Muses, she has charge of music and lyric verse.",
+     "definitionFit": "She is the Greek Muse of lyric poetry, whose inspiration sets poets to work."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -322,7 +884,34 @@
     "text": "Hardly the house to offer a warm welcome",
     "enumeration": "5"
    },
-   "solution": "BLEAK"
+   "solution": "BLEAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardly the house to offer a warm welcome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hardly the house to offer a warm welcome",
+       "at": 0,
+       "note": "the house is the title of a Dickens novel, whose first word suggests cold and cheerlessness"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The house is in a Dickens title, and its name promises the reverse of warmth.",
+     "definitionFit": "Dickens's novel has a house so named, and the adjective means cold and cheerless."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +925,34 @@
     "text": "Rupert Brooke found one in hot water",
     "enumeration": "7"
    },
-   "solution": "BENISON"
+   "solution": "BENISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rupert Brooke found one in hot water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rupert Brooke found one in hot water",
+       "at": 0,
+       "note": "not trouble but a bath: his poem The Great Lover counts hot water among his blessings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'in hot water' suggests trouble, but Brooke's poem 'The Great Lover' lists hot water among the things he loves.",
+     "definitionFit": "Brooke's 'The Great Lover' praises hot water as a blessing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 20,
@@ -347,10 +963,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Where to meet the. Minotaur",
+    "text": "Where to meet the Minotaur",
     "enumeration": "7"
    },
-   "solution": "KNOSSOS"
+   "solution": "KNOSSOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to meet the Minotaur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to meet the Minotaur",
+       "at": 0,
+       "note": "the site in Crete of King Minos's palace and its labyrinth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bull-headed monster lived in the labyrinth of King Minos of Crete.",
+     "definitionFit": "The labyrinth that housed the monster was at this Cretan palace of King Minos."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1005,46 @@
     "text": "Swinburne's work might have a Croatian rendering",
     "enumeration": "9"
    },
-   "solution": "ANACTORIA"
+   "solution": "ANACTORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swinburne's work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might have",
+       "at": 17,
+       "note": "suggests a possible version, so the letters may be put differently"
+      },
+      {
+       "text": "rendering",
+       "at": 39,
+       "note": "a rendering is a version, so the letters take another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Croatian",
+       "at": 28,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Victorian poet's writing might be translated in the Balkans.",
+     "walkthrough": "'rendering' suggests translation, but the letters themselves are re-rendered.",
+     "definitionFit": "It is a dramatic monologue in Swinburne's Poems and Ballads (1866), spoken by Sappho."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rendering"
+    }
+   }
   },
   {
    "number": 22,
@@ -375,10 +1055,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "A void game ending in 'zero",
+    "text": "A void game ending in zero",
     "enumeration": "5"
    },
-   "solution": "NULLO"
+   "solution": "NULLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A void",
+       "at": 0,
+       "gives": "NULL",
+       "note": "something void has no legal force: it is null"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ending in",
+         "at": 12,
+         "note": "the last letter of the word it picks from"
+        }
+       ],
+       "parts": [
+        {
+         "words": "zero",
+         "at": 22,
+         "note": "the last piece is zero, the figure that looks like a letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An abandoned match finishes without a score.",
+     "walkthrough": "'void game' reads as one idea, but the words part: 'void' builds and 'game' defines.",
+     "definitionFit": "In some card games it is a bid to take no tricks at all, and the hand so played."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "void"
+    }
+   }
   },
   {
    "number": 23,
@@ -392,7 +1117,33 @@
     "text": "25 could hardly grow by this stream",
     "enumeration": "5"
    },
-   "solution": "LETHE"
+   "solution": "LETHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "25 could hardly grow by this stream",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "25 could hardly grow by this stream",
+       "at": 0,
+       "note": "25 is a flower whose common name asks to be remembered; the stream in Hades takes memory away"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "25 is the forget-me-not, out of place beside a river that brings oblivion.",
+     "definitionFit": "Drinking from this river of Hades brought forgetfulness, no place for a forget-me-not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -403,10 +1154,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Door-keepers on the' roof",
+    "text": "Door-keepers on the roof",
     "enumeration": "6"
    },
-   "solution": "TILERS"
+   "solution": "TILERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Door-keepers",
+      "at": 0,
+      "meaning": "the officers who guard the entrance of a Masonic lodge"
+     },
+     {
+      "text": "on the roof",
+      "at": 13,
+      "meaning": "the workmen you would find up there, laying slates and the like"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Freemasons have a special name for the officer guarding the lodge door.",
+     "definitionFit": "Masonic lodges give this title to their door guards, and roofers who lay fired-clay slabs work up on top of houses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Door-keepers"
+    }
+   }
   },
   {
    "number": 25,
@@ -417,10 +1190,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "You must remember this' \"plant",
+    "text": "You must remember this plant",
     "enumeration": "8"
    },
-   "solution": "MYOSOTIS"
+   "solution": "MYOSOTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You must remember this plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You must remember this plant",
+       "at": 0,
+       "note": "the common name of the plant is a plea to be remembered"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The plant's everyday name is forget-me-not, so remembering it is an order.",
+     "definitionFit": "This is the botanical name of the forget-me-not, whose common name demands to be remembered."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "remember"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,10 +1231,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "Romantic prince of abyssinia",
+    "text": "Romantic prince of Abyssinia",
     "enumeration": "8"
    },
-   "solution": "RASSELAS"
+   "solution": "RASSELAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Romantic prince of Abyssinia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Romantic prince of Abyssinia",
+       "at": 0,
+       "note": "the hero of a prose romance by Dr Johnson, whose subtitle calls him the Prince of Abissinia"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Romantic' means belonging to a romance, a fictional tale: Samuel Johnson's, of 1759.",
+     "definitionFit": "Samuel Johnson's 1759 tale follows this royal hero as he leaves the Happy Valley to seek contentment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Romantic"
+    }
+   }
   },
   {
    "number": 27,
@@ -445,10 +1271,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Abyssinia (8) in, broad brimmed hats and russet' + \" cloaks' (Longfellow)",
+    "text": "\"— in broad-brimmed hats and russet cloaks\" (Longfellow)",
     "enumeration": "6"
    },
-   "solution": "ANGELS"
+   "solution": "ANGELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in broad-brimmed hats and russet cloaks",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "in broad-brimmed hats and russet cloaks",
+       "at": 3,
+       "note": "a quotation to complete: heavenly visitors dressed by an old painter like Dutch countryfolk"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A missing-word quotation from Longfellow; the plain country dress is comic on heavenly beings.",
+     "definitionFit": "Longfellow's line puts heavenly messengers in homely country dress."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
