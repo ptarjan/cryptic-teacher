@@ -15,8 +15,49 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 64 crossings, 0 conflicts, 2-down left blank (its definition is mid-clue)",
+  "partial": [
+   "2-down"
+  ],
+  "looked": {
+   "1-across": {
+    "answer": "DECIDED",
+    "sure": 88,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "DEPOSED",
+    "sure": 98,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "TOOTING",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "SHORTSTOP",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "STAFF",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "TWIST",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +70,29 @@
    "clue": {
     "text": "Determined to be resolute",
     "enumeration": "7"
+   },
+   "solution": "DECIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Determined",
+      "at": 0,
+      "meaning": "a past tense here: settled or found out, as in 'the judge determined the case'"
+     },
+     {
+      "text": "resolute",
+      "at": 17,
+      "meaning": "an adjective: firm and unwavering, as in 'a person of strong views'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two definitions look like the same adjective twice; reading 'Determined' as a verb separates them.",
+     "definitionFit": "To settle a matter is to determine it, and someone with firm, unmistakable opinions is resolute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Determined"
+    }
    }
   },
   {
@@ -42,6 +106,29 @@
    "clue": {
     "text": "Bore witness when removed from office",
     "enumeration": "7"
+   },
+   "solution": "DEPOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bore witness",
+      "at": 0,
+      "meaning": "gave sworn evidence, usually in writing"
+     },
+     {
+      "text": "removed from office",
+      "at": 18,
+      "meaning": "thrown out of a position of power, like a toppled king"
+     }
+    ],
+    "explanation": {
+     "surface": "A sacked official gives evidence.",
+     "definitionFit": "To depose is to testify on oath, and also to oust someone from power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bore"
+    }
    }
   },
   {
@@ -54,6 +141,10 @@
    "length": 9,
    "clue": {
     "text": "Orchestral ensemble associated with journalist"
+   },
+   "annotationWithheld": {
+    "why": "Clue as held: 'Orchestral ensemble associated with journalist'. CONSORT + ED gives CONSORTED, but its definition 'associated' stands mid-clue and is refused, so the answer is left blank.",
+    "clue": "Orchestral ensemble associated with journalist"
    }
   },
   {
@@ -67,6 +158,48 @@
    "clue": {
     "text": "Old continental coin — one found in tube",
     "enumeration": "5"
+   },
+   "solution": "DUCAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old continental coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 27,
+       "note": "a thing found in another lies inside it, so one piece is placed within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tube",
+       "at": 36,
+       "gives": "DUCT",
+       "note": "a duct is a tube or channel"
+      },
+      {
+       "words": "one",
+       "at": 23,
+       "gives": "A",
+       "note": "a is the indefinite article, meaning one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone discovers an antique European coin inside a pipe or the London Underground.",
+     "walkthrough": "'one' seems to refer back to the coin; it is just the letter A.",
+     "definitionFit": "It was a gold or silver piece used across Europe, as in The Merchant of Venice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tube"
+    }
    }
   },
   {
@@ -80,6 +213,63 @@
    "clue": {
     "text": "A debt incurred over island liable to be disputed",
     "enumeration": "9"
+   },
+   "solution": "DEBATABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "liable to be disputed",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "incurred",
+         "at": 7,
+         "note": "brought about or brought on, so the letters are worked into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A debt",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 16,
+         "note": "turned over, so what it points at is read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "island",
+         "at": 21,
+         "gives": "ELBA",
+         "note": "Elba is the Mediterranean island of Napoleon's exile"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money owed for buying an island may be contested.",
+     "walkthrough": "'incurred' is an unusual anagram signal, making DEBAT from A DEBT; 'over' turns ELBA into ABLE.",
+     "definitionFit": "A point open to argument can be disputed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -93,6 +283,31 @@
    "clue": {
     "text": "Sound of music common in this part of London?",
     "enumeration": "7"
+   },
+   "solution": "TOOTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound of music",
+      "at": 0,
+      "meaning": "the noise of a horn or trumpet being blown"
+     },
+     {
+      "text": "common in this part of London?",
+      "at": 15,
+      "meaning": "a common is open public parkland, and this south London district has a well-known one"
+     }
+    ],
+    "explanation": {
+     "surface": "Is the film musical often heard in some district of the capital?",
+     "walkthrough": "'common' is a noun, a piece of public open land: this south London district has a famous one, with a lido. The film The Sound of Music is a decoy.",
+     "definitionFit": "Blowing a horn makes a tooting noise, and Tooting is a south London district known for its common."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "common"
+    }
    }
   },
   {
@@ -106,6 +321,60 @@
    "clue": {
     "text": "Body of soldiers turning up nothing in harbour",
     "enumeration": "5"
+   },
+   "solution": "TROOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Body of soldiers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turning up",
+       "at": 17,
+       "note": "in a down entry, turning upwards means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 36,
+         "note": "one piece is placed within the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "harbour",
+         "at": 39,
+         "gives": "PORT",
+         "note": "a port is a harbour"
+        },
+        {
+         "words": "nothing",
+         "at": 28,
+         "gives": "O",
+         "note": "O looks like a zero"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military unit searches a dock and finds nothing.",
+     "walkthrough": "'turning up' looks like 'discovering', but it reverses POORT, the result of putting O inside PORT.",
+     "definitionFit": "It is a military unit, especially of cavalry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
    }
   },
   {
@@ -119,6 +388,58 @@
    "clue": {
     "text": "Tyrant finding reporters in poor form",
     "enumeration": "9"
+   },
+   "solution": "OPPRESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tyrant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "form",
+         "at": 33,
+         "note": "to form is to shape, so the letters are moulded afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poor",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "reporters",
+       "at": 15,
+       "gives": "PRESS",
+       "note": "journalists collectively are the press"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dictator discovers that the journalists are not at their best.",
+     "walkthrough": "'poor form' splits: 'form' reshapes POOR into OPOR, and 'in' puts PRESS inside it.",
+     "definitionFit": "A tyrant rules cruelly, keeping people down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -132,6 +453,41 @@
    "clue": {
     "text": "Paint-roller not suitable",
     "enumeration": "5"
+   },
+   "solution": "INAPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not suitable",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "roller",
+       "at": 6,
+       "note": "something that rolls tumbles over and over, so the letters are tumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Paint",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The decorator's tool is wrong for the job.",
+     "walkthrough": "The hyphen hides the split: a 'roller' of PAINT is the anagram.",
+     "definitionFit": "Something inappropriate for its purpose is unsuitable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "roller"
+    }
    }
   },
   {
@@ -145,6 +501,62 @@
    "clue": {
     "text": "Danger posed by egghead with small bomb",
     "enumeration": "7"
+   },
+   "solution": "GRENADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small bomb",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "posed",
+         "at": 7,
+         "note": "to pose is to put into a chosen position, so the letters are placed anew"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Danger",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 19,
+         "note": "the head of the word 'egg' is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "egg",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An intellectual carrying an explosive threatens everyone.",
+     "walkthrough": "'posed' arranges DANGER into GRENAD, and 'egghead' is split: the head of 'egg' is E.",
+     "definitionFit": "It is an explosive small enough to be thrown by hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "egghead"
+    }
    }
   },
   {
@@ -158,6 +570,39 @@
    "clue": {
     "text": "Help an ice skater's fear to some extent",
     "enumeration": "5"
+   },
+   "solution": "PANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fear",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to some extent",
+       "at": 26,
+       "note": "only a certain amount is wanted, so just a stretch of the letters is used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Help an ice skater's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is asked to ease a nervous skater's fright a little.",
+     "definitionFit": "Sudden overwhelming fright is what both words name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Help"
+    }
    }
   },
   {
@@ -177,6 +622,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BOOKPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in volume",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Reserve",
+       "at": 0,
+       "gives": "BOOK",
+       "note": "to reserve a table or a seat is to book it"
+      },
+      {
+       "words": "silver",
+       "at": 8,
+       "gives": "PLATE",
+       "note": "household silverware is called plate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stock of silver turns up in large quantity.",
+     "walkthrough": "'volume' looks like a quantity, and 'in' looks like a container signal with AG for silver; but the last three words simply tell you where the thing is stuck.",
+     "definitionFit": "It is the owner's label pasted inside the front cover of a volume."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "volume"
+    }
    }
   },
   {
@@ -196,6 +676,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SHORTSTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stay of limited duration",
+      "at": 0,
+      "meaning": "a brief halt or visit, taken as two plain words"
+     },
+     {
+      "text": "at baseball",
+      "at": 25,
+      "meaning": "a fielding position in the game, between second and third base"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone drops in on a ball game for only a little while.",
+     "walkthrough": "The baseball half only tells you where the term is used: it is an infield position.",
+     "definitionFit": "A brief halt is a short stop, and baseball's shortstop fields between second and third base."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stay"
+    }
    }
   },
   {
@@ -209,6 +713,40 @@
    "clue": {
     "text": "Something out of the usual run in next race",
     "enumeration": "5"
+   },
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something out of the usual run",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in says the letters wanted sit inside the words that come after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "next race",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner may try something unusual at the coming meeting.",
+     "walkthrough": "'run' seems to belong with the race; it also nods to cricket, where an extra is a run not scored off the bat.",
+     "definitionFit": "An addition beyond what is ordinary; in cricket, a run not scored by hitting the ball."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -222,6 +760,60 @@
    "clue": {
     "text": "Put off by animal swallowing cat's tail",
     "enumeration": "5"
+   },
+   "solution": "DETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowing",
+       "at": 18,
+       "note": "whatever swallows something has it inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "animal",
+       "at": 11,
+       "gives": "DEER",
+       "note": "a deer is an antlered animal"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "tail",
+         "at": 35,
+         "note": "the tail is the hindmost part, so the final letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cat's",
+         "at": 29,
+         "gives": "CAT",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is repelled by a beast eating part of a cat.",
+     "definitionFit": "To discourage someone from acting is to put them off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Put"
+    }
    }
   },
   {
@@ -235,6 +827,48 @@
    "clue": {
     "text": "Strengthen check on police perhaps",
     "enumeration": "9"
+   },
+   "solution": "REINFORCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strengthen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "one piece rests against the next, so they are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "check",
+       "at": 11,
+       "gives": "REIN",
+       "note": "to check a horse or an impulse is to rein it in"
+      },
+      {
+       "words": "police perhaps",
+       "at": 20,
+       "gives": "FORCE",
+       "note": "the police are an example of a force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officers of the law should be more closely supervised.",
+     "walkthrough": "'perhaps' warns that police are only one example of a FORCE; 'on' joins it to REIN.",
+     "definitionFit": "To add support to something makes it stronger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "check"
+    }
    }
   },
   {
@@ -248,6 +882,58 @@
    "clue": {
     "text": "Sulphur most unexpectedly found in salt water",
     "enumeration": "9"
+   },
+   "solution": "BRIMSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sulphur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 26,
+       "note": "a thing found in another lies inside it, so one piece is placed within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "salt water",
+       "at": 35,
+       "gives": "BRINE",
+       "note": "brine is salty water"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unexpectedly",
+         "at": 13,
+         "note": "in a way not foreseen, so the letters do not come in their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "most",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist is surprised to detect an element in the sea.",
+     "walkthrough": "'unexpectedly' turns MOST into MSTO, which 'found in' puts inside BRINE.",
+     "definitionFit": "It is the old name for the element, as in 'fire and brimstone'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "most"
+    }
    }
   },
   {
@@ -261,6 +947,48 @@
    "clue": {
     "text": "Rude about five becoming bankrupt",
     "enumeration": "9"
+   },
+   "solution": "INSOLVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bankrupt",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rude",
+       "at": 0,
+       "gives": "INSOLENT",
+       "note": "insolent means rude or disrespectful"
+      },
+      {
+       "words": "five",
+       "at": 11,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is offensive about several people going bust.",
+     "walkthrough": "'about' looks like 'concerning', but it wraps INSOLENT around V.",
+     "definitionFit": "A person or firm unable to pay debts is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -274,6 +1002,41 @@
    "clue": {
     "text": "Imposes excessive strain through open questions",
     "enumeration": "9"
+   },
+   "solution": "OVERTASKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imposes excessive strain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "open",
+       "at": 33,
+       "gives": "OVERT",
+       "note": "overt means open, not concealed"
+      },
+      {
+       "words": "questions",
+       "at": 38,
+       "gives": "ASKS",
+       "note": "as a verb, questions means asks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An interviewer wears people out with broad enquiries.",
+     "walkthrough": "'open questions' is a phrase to split, and 'questions' is a verb.",
+     "definitionFit": "Giving someone too much work puts undue pressure on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "questions"
+    }
    }
   },
   {
@@ -287,6 +1050,51 @@
    "clue": {
     "text": "Erratic behaviour of soldier theologian in letter",
     "enumeration": "9"
+   },
+   "solution": "GIDDINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Erratic behaviour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soldier",
+       "at": 21,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      },
+      {
+       "words": "theologian",
+       "at": 29,
+       "gives": "DD",
+       "note": "DD is Doctor of Divinity, a theologian's degree"
+      },
+      {
+       "words": "in",
+       "at": 40
+      },
+      {
+       "words": "letter",
+       "at": 43,
+       "gives": "ESS",
+       "note": "the name of the letter S, spelt out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Correspondence reveals a religious military man acting strangely.",
+     "walkthrough": "'in' looks like a container signal but just gives its own two letters.",
+     "definitionFit": "Someone giddy is flighty and unsteady in conduct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -300,6 +1108,46 @@
    "clue": {
     "text": "Action dictated by courtesy sure to get misconstrued",
     "enumeration": "7"
+   },
+   "solution": "GESTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Action dictated by courtesy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misconstrued",
+       "at": 40,
+       "note": "wrongly put together, so the letters come out in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sure",
+       "at": 28,
+       "note": "taken as written"
+      },
+      {
+       "words": "get",
+       "at": 36,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A polite act is bound to be taken the wrong way.",
+     "walkthrough": "'to' is only a join: the anagram uses SURE and GET.",
+     "definitionFit": "Something done for politeness, as in 'a nice gesture'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
    }
   },
   {
@@ -313,6 +1161,53 @@
    "clue": {
     "text": "Girl takes soldier before magistrate",
     "enumeration": "5"
+   },
+   "solution": "REEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "magistrate",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 5,
+       "note": "one piece acquires another, so the two are joined together"
+      },
+      {
+       "text": "before",
+       "at": 19,
+       "note": "tells you which piece has to stand in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldier",
+       "at": 11,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, the British Army's sappers"
+      },
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "EVE",
+       "note": "Eve is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman hauls a serviceman into court.",
+     "walkthrough": "'before' seems to mean 'in front of the magistrate', but it fixes the order: the soldier precedes the girl.",
+     "definitionFit": "Historically an English local official, the chief magistrate of a town or district."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -324,8 +1219,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Puts up with nudes wander Ingroundabout",
+    "text": "Puts up with nudes wandering round about",
     "enumeration": "7"
+   },
+   "solution": "ENDURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts up with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 29,
+       "note": "what goes round something encloses it, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wandering",
+         "at": 19,
+         "note": "straying from place to place, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nudes",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "about",
+       "at": 35,
+       "gives": "RE",
+       "note": "re means about or concerning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tolerates naked people strolling in the area.",
+     "walkthrough": "'wandering' turns NUDES into ENDUS, and 'round' wraps that about RE.",
+     "definitionFit": "To bear something unpleasant without giving way is to put up with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -339,6 +1288,34 @@
    "clue": {
     "text": "Note-taking employees?",
     "enumeration": "5"
+   },
+   "solution": "STAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Note-taking employees?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Note-taking employees?",
+       "at": 0,
+       "note": "the notes may be musical ones, and the thing that takes them is a set of printed lines; the word also covers a workforce"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The employees seem to be secretaries, but the notes are musical: they are written on the five lines that share the workforce's name.",
+     "definitionFit": "A firm's workers are its staff, and musical notes are placed on a staff, also called a stave."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Note-taking"
+    }
    }
   },
   {
@@ -352,6 +1329,58 @@
    "clue": {
     "text": "Make bad deal involving Dutch capital",
     "enumeration": "5"
+   },
+   "solution": "ADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make bad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 14,
+       "note": "in its old sense, to involve is to entangle or twist together, so the letters get tangled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deal",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 30,
+         "note": "the first letter of the word it picks from"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dutch",
+         "at": 24,
+         "note": "the capital letter that begins the word 'Dutch'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A negotiator strikes a poor bargain with money from the Netherlands.",
+     "walkthrough": "'capital' is neither Amsterdam nor money but the big D of 'Dutch'; 'involving' tangles it with DEAL.",
+     "definitionFit": "When an egg goes rotten it addles, so the verb means to spoil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -365,6 +1394,40 @@
    "clue": {
     "text": "Bore related to Turner",
     "enumeration": "9"
+   },
+   "solution": "TOLERATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Turner",
+       "at": 16,
+       "note": "someone who turns things round, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "related to",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tedious person claims kinship with the famous painter.",
+     "walkthrough": "The capital T suggests the painter, but a turner turns letters. 'Bore' is the past tense of 'bear'.",
+     "definitionFit": "Bore is the past tense of bear, meaning put up with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bore"
+    }
    }
   },
   {
@@ -378,6 +1441,27 @@
    "clue": {
     "text": "Tobacco swindle",
     "enumeration": "5"
+   },
+   "solution": "TWIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tobacco",
+      "at": 0,
+      "meaning": "leaves wound into a roll or cord for smoking or chewing"
+     },
+     {
+      "text": "swindle",
+      "at": 8,
+      "meaning": "British slang for a cheat or a fraud"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Leaf wound into a cord for smoking is called twist, and in British slang a twist is a fraud."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -389,8 +1473,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Play about the French mon arch",
+    "text": "Play about the French monarch",
     "enumeration": "5"
+   },
+   "solution": "RULER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "monarch",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Play",
+       "at": 0,
+       "gives": "RUR",
+       "note": "R.U.R. is Karel Capek's 1920 play, which introduced the word 'robot'"
+      },
+      {
+       "words": "the French",
+       "at": 11,
+       "gives": "LE",
+       "note": "le is the French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drama tells the story of some King Louis.",
+     "walkthrough": "'French' belongs with 'the', not the monarch. 'about' puts RUR, the Capek robot play, around LE.",
+     "definitionFit": "A king or queen governs a country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -404,6 +1530,40 @@
    "clue": {
     "text": "Inner duel set up by stress",
     "enumeration": "9"
+   },
+   "solution": "UNDERLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stress",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "set up",
+       "at": 11,
+       "note": "to set up is to arrange, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inner duel",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pressure leaves someone fighting with themselves.",
+     "walkthrough": "'stress' looks like mental strain but is a verb, to emphasise.",
+     "definitionFit": "Both are verbs meaning emphasise, as with a line drawn beneath a word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stress"
+    }
    }
   },
   {
@@ -417,6 +1577,42 @@
    "clue": {
     "text": "It intensifies light part of novella's eroticism",
     "enumeration": "5"
+   },
+   "solution": "LASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It intensifies light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 21,
+       "note": "part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "novella's eroticism",
+       "at": 29,
+       "gives": "LASER",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something heightens the mildly racy side of a short book.",
+     "walkthrough": "'light' reads as an adjective with 'part', but it is a noun: the rays.",
+     "definitionFit": "The device amplifies light into a concentrated beam; its name is an acronym beginning 'light amplification'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -430,6 +1626,51 @@
    "clue": {
     "text": "Always set out to achieve the pinnacle",
     "enumeration": "7"
+   },
+   "solution": "EVEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the pinnacle",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "EVER",
+       "note": "ever means at all times"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 11,
+         "note": "out of place, so the letters leave their normal order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ambitious person constantly aims for the very top.",
+     "walkthrough": "'set out' reads as one verb, but splits: 'out' rearranges SET into EST. The pinnacle is literal, the world's highest.",
+     "definitionFit": "It is the highest mountain on Earth, hence the ultimate peak."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -443,6 +1684,58 @@
    "clue": {
     "text": "Pushes forward to get head start in business arrangements",
     "enumeration": "7"
+   },
+   "solution": "THRUSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pushes forward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "business arrangements",
+       "at": 36,
+       "gives": "TRUSTS",
+       "note": "trusts are groups of companies combined to control a market"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 27,
+         "note": "the start of something is where it begins, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "head",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An entrepreneur presses on to gain an early commercial advantage.",
+     "walkthrough": "'head start' reads as an advantage, but means the start of the word 'head'.",
+     "definitionFit": "Each describes shoving something ahead with force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   }
  ]
