@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if grep -q '\\[run-complete [a-z0-9-]*\\]'; then echo '{\"continue\": false, \"stopReason\": \"the check is clean\"}'; fi"
+          }
+        ]
+      }
+    ]
+  }
+}

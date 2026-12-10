@@ -1798,9 +1798,24 @@ sync_attempt() {
 # origin's (git diff --quiet over all its paths); one that still differs keeps
 # the commit, and push_puzzle_commit.sh publishes the others of it regardless
 # of one conflicting (see partial_replay there), so nothing is lost.
+#
+# A commit the waiting batch holds already (--sync-target) is passed over: each sync offered all of
+# them again, one fetch from GitHub each (12-09: 57 commits, 75 s with nothing launching, at each
+# of 65 reloads and syncs). The last is still offered, so a batch whose flusher died gets another.
+# A batch origin moved under names no sync target until the first offer has replayed it: asked again then.
 publish_commits() {
-  local c paths failed=0
-  for c in $(git cherry origin/master "$1" | sed -n 's/^+ //p'); do
+  local c paths failed=0 list last held="" due=""
+  list=$(git cherry origin/master "$1" | sed -n 's/^+ //p')
+  last=$(tail -n 1 <<<"$list")
+  for c in $list; do
+    if [ -z "$held" ]; then
+      held=$(tools/push_puzzle_commit.sh --sync-target 2>/dev/null) || held=""
+      [ "$held" != "$(git rev-parse origin/master)" ] || held=""
+      [ -z "$held" ] || due=" $(git cherry "$held" "$1" | sed -n 's/^+ //p' | tr '\n' ' ')"
+    fi
+    if [ -n "$held" ] && [ "$c" != "$last" ]; then
+      case "$due" in *" $c "*) ;; *) continue ;; esac
+    fi
     tools/push_puzzle_commit.sh "$c" && continue
     paths=$(git diff-tree --no-commit-id --name-only -r "$c" -- 'puzzles/*.json')
     if [ -n "$paths" ] && git diff --quiet origin/master "$c" -- $paths; then

@@ -301,6 +301,18 @@ solve=$(prefix_args guardian-2 "$stub/fill2")
 check "a keyed run and a cold solve of another puzzle send identical prompt flags" \
   "$([ -n "$keyed" ] && [ "$keyed" = "$solve" ] && echo same || diff <(echo "$keyed") <(echo "$solve"))" "same"
 
+check "a run of one puzzle ends at its clean check" \
+  "$(grep -A1 -x -- --settings <<<"$keyed" | tail -1)" "tools/annotate_run_settings.json"
+printf 'times-1\ntimes-2\n' >"$stub/sid-times-1.bag"
+check "a bag does not: it has a next puzzle" "$(prefix_args times-1 "" | grep -cx -- --settings)" "0"
+rm -f "$stub/sid-times-1.bag"
+# The hook reads the whole tool event on stdin and speaks only of the line annotate_check prints.
+ends=$(python3 -c 'import json; print(json.load(open("tools/annotate_run_settings.json"))["hooks"]["PostToolUse"][0]["hooks"][0]["command"])')
+line=$(python3 -c 'import sys; sys.path.insert(0, "tools"); import annotate_check as a; print(a.RUN_COMPLETE % "times-1")')
+check "the hook stops the run on annotate_check's last line" \
+  "$(echo "{\"tool_response\":{\"stdout\":\"ok\\n$line\"}}" | bash -c "$ends" | python3 -c 'import json,sys; print(json.load(sys.stdin)["continue"])')" "False"
+check "and says nothing after any other command" "$(echo '{"tool_response":{"stdout":"1 error"}}' | bash -c "$ends")" ""
+
 echo "what a run reads first is in its task, so it spends no turn on it"
 # shellcheck disable=SC2329  # its stubs are called by the sourced worker
 task_of() (   # id fill task

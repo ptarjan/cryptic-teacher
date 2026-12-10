@@ -215,4 +215,25 @@ sync_tree >"$t/out" 2>&1; rc=$?
 ids=$(ids_of $V)
 check "the tree's run settled two rows of its puzzle: they stay settled" '[ "$rc" -eq 0 ] && ! has "$ids" 26d && ! has "$ids" 27d'
 check "and a row origin added meanwhile still arrives" 'has "$ids" 2a'
+
+# 12-09: each sync offered every commit the waiting batch held to the pusher again, a fetch from
+# GitHub each, so a reload with 57 held stood still for over a minute.
+cd "$t/b"; git fetch -q origin master; g reset -q --hard origin/master
+export PUSH_BATCH_SECS=3600 PUSH_BATCH_FLUSHER=0
+date +%s >"$(git rev-parse --git-common-dir)/push_batch.last"
+held() { echo "$1" > "puzzles/x/1/h-$1.json"; g add "puzzles/x/1/h-$1.json"; g commit -qm "held-$1"; }
+for n in 1 2 3; do held $n; tools/push_puzzle_commit.sh HEAD; done
+held 4
+tools/push_puzzle_commit.sh() {
+  [ "$1" = --sync-target ] || git log -1 --format=%s "$1" >>"$t/offered"
+  bash "$here/push_puzzle_commit.sh" "$@" 2>/dev/null
+}
+in_batch() { git log --reverse --format=%s origin/master..refs/push-batch/tip | tr '\n' ' '; }
+sync_attempt >"$t/out" 2>&1
+check "a sync offers only the commit the batch lacks" '[ "$(tr "\n" " " <"$t/offered")" = "held-4 " ]'
+check "and the batch then holds them all" '[ "$(in_batch)" = "held-1 held-2 held-3 held-4 " ]'
+cd "$t/m"; g pull -q origin master 2>/dev/null; echo x > other.txt; g add other.txt; g commit -qm other; g push -q origin HEAD:master
+cd "$t/b"; : >"$t/offered"; sync_attempt >"$t/out" 2>&1
+check "a batch origin moved under is replayed by the first offer, and the last re-arms its flusher" \
+  '[ "$(tr "\n" " " <"$t/offered")" = "held-1 held-4 " ] && [ "$(in_batch)" = "held-1 held-2 held-3 held-4 " ]'
 exit $fail

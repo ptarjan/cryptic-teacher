@@ -547,6 +547,16 @@ say("wrong_direction_renamed", AC.fix_directions(wrong, pending) == ["21-down ->
     and json.loads(pending.read_text())["21-across"] == {"def": "church"})
 pending.write_text(json.dumps({"1-across": None, "21-across": {"def": "c"}, "21-down": {"def": "d"}}))
 say("wrong_direction_kept_when_taken", AC.fix_directions(wrong, pending) == [])
+# A null for a clue the puzzle has not got says nothing: dropped. Hints under such a key are not.
+pending.write_text(json.dumps({"1-across": None, "21-across": {"def": "c"}, "21-down": None, "9-down": {"def": "d"}}))
+say("stray_null_dropped", AC.fix_directions(wrong, pending) == ["21-down (null, dropped)"]
+    and list(json.loads(pending.read_text())) == ["1-across", "21-across", "9-down"])
+# A run is complete (and is stopped) only when its file leaves no clue null.
+say("half_written_not_complete", not AC.all_written(wrong, pending))
+pending.write_text(json.dumps({"1-across": {"def": "a"}, "21-across": {"def": "c"}}))
+say("all_written_complete", AC.all_written(wrong, pending))
+pending.unlink()
+say("no_file_not_complete", not AC.all_written(wrong, pending))
 # The derived abbreviation gloss names an answer that is itself a word of it.
 import annotation as ANN
 gl = [b["note"] for b in ANN.unname_derived_block_text(

@@ -304,7 +304,7 @@ worker_with_view() {   # task file...
 # Returns the CLI's exit status (124 when a timeout WORKER_WRAP fired).
 worker_annotate() {   # id log sidfile task [note] [fill]
   local id="$1" log="$2" sidfile="$3" prompt="$4" note="${5:-}" fill="${6:-}"
-  local sid="" kind="" sess=() tools="Read,Write,Edit,Bash(python3 *),Bash(node *)" bag m how packet
+  local sid="" kind="" sess=() ends=() tools="Read,Write,Edit,Bash(python3 *),Bash(node *)" bag m how packet
   [ -s "$sidfile" ] && read -r sid kind _ <"$sidfile"
   if [ -n "$note" ] && session_here "$sid"; then
     sess=(--resume "$sid")
@@ -315,6 +315,10 @@ worker_annotate() {   # id log sidfile task [note] [fill]
     [ -s "${sidfile%.sid}.bag" ] && bag=$(cat "${sidfile%.sid}.bag")
     worker_forget "$sidfile"
     [ "$bag" = "$id" ] || printf '%s\n' "$bag" >"${sidfile%.sid}.bag"
+    # A run of one puzzle ends at its clean check, with no turn to say so (annotate_check.RUN_COMPLETE):
+    # a hook, which is no part of the cached prefix. A bag goes on to its next puzzle, and a resumed
+    # conversation may have been sent back for something that check does not see.
+    [ "$bag" != "$id" ] || ends=(--settings "$(dirname "${BASH_SOURCE[0]}")/annotate_run_settings.json")
     kind=""
     # The blog post is fetched by code, so a stuck run reads it instead of searching
     # (tools/blog_prefetch.py: one lookup, short timeout, a miss is remembered, never fails).
@@ -329,7 +333,7 @@ worker_annotate() {   # id log sidfile task [note] [fill]
       packet=$(python3 tools/solve_packet.py "$id" 2>/dev/null) || packet=""
       if [ -n "$packet" ] && [ "${#packet}" -lt 60000 ]; then
         how="Follow the solve method below exactly"
-        packet=$'\n\n'"The solve method (tools/solve_prompt.md):"$'\n\n'"$(<tools/solve_prompt.md)"$'\n\n'"The output of tools/solve_packet.py $id:"$'\n\n'"$packet"
+        packet=$'\n\n'"The solve method (tools/solve_prompt.md):"$'\n\n'"$(<tools/solve_prompt.md)"$'\n\n'"The output of tools/solve_packet.py $id (to see a clue or a crossing again, run it again: a search of puzzles/ is refused):"$'\n\n'"$packet"
       else
         packet=""
       fi
@@ -356,6 +360,7 @@ worker_annotate() {   # id log sidfile task [note] [fill]
     --exclude-dynamic-system-prompt-sections \
     --tools Read,Write,Edit,Bash,WebSearch,WebFetch \
     --disable-slash-commands \
+    "${ends[@]}" \
     --model "$WORKER_MODEL" \
     --effort "$WORKER_EFFORT" \
     --allowedTools "$tools" \

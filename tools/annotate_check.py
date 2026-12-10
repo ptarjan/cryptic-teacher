@@ -122,6 +122,10 @@ ROOT = TOOLS.parent
 # Printed under a clean report: the run's whole remaining job is one line.
 STOP_NOW = ("Stop now: end your turn with one short line (a cold solve: its "
             "confidence line). No summary, no review, no further pass.")
+# And the line under that one that ends the run with no further turn: puzzle_worker.sh gives a solo
+# run a PostToolUse hook (tools/annotate_run_settings.json) that stops it on these words. That turn only
+# said "ok", and to say it wrote every hint of the run to the prompt cache: 10% of the burn's spend, 12-09.
+RUN_COMPLETE = "[run-complete %s]"
 
 
 def run(args):
@@ -1113,7 +1117,8 @@ def two_values_refusal(pending):
 
 def fix_directions(path, pending):
     """Rename each key naming a clue in the wrong direction (`21-down` in a puzzle
-    whose only 21 is across); returns ["21-down -> 21-across"].
+    whose only 21 is across), and drop each null keyed by no clue of the puzzle;
+    returns ["21-down -> 21-across", "5-down (null, dropped)"].
 
     Done only when the key is no clue of the puzzle, its other direction is one
     that has no annotation yet, and the two are the only possible reading: the
@@ -1129,6 +1134,11 @@ def fix_directions(path, pending):
     ids |= set(groups.leader_of(entries))
     ids |= {cid for cid, _, _, _ in groups.also_clues(entries)}
     flip = {"across": "down", "down": "across"}
+    # A null for a clue the puzzle has not got ("21-down": null beside 21-across) says nothing, and
+    # refused the whole file (46 runs, 12-09).
+    stray = [k for k, v in ann.items() if v is None and k not in ids and re.fullmatch(r"\d+-(across|down)", k)]
+    for key in stray:
+        del ann[key]
     renamed = {}
     for key in ann:
         num, _, direction = key.partition("-")
@@ -1136,7 +1146,7 @@ def fix_directions(path, pending):
         if key not in ids and num.isdigit() and other in ids and ann.get(other) is None \
                 and other not in renamed.values():
             renamed[key] = other
-    if renamed:
+    if renamed or stray:
         mended = {}
         for k, v in ann.items():
             if k in renamed:
@@ -1144,7 +1154,7 @@ def fix_directions(path, pending):
             elif not (v is None and k in renamed.values()):    # its null placeholder
                 mended[k] = v
         write_pending(pending, mended)
-    return [f"{k} -> {v}" for k, v in renamed.items()]
+    return [f"{k} -> {v}" for k, v in renamed.items()] + [f"{k} (null, dropped)" for k in stray]
 
 
 def fill_missing(path, pending):
@@ -1638,6 +1648,17 @@ def wrote(pending):
         return set()
 
 
+def all_written(path, pending):
+    """Whether the run's annotations file holds every clue it was asked for: there is one, and no
+    entry in it is null (not done yet) but a linked answer's other lights, which always are. A clean
+    check of a half-written file (a redo, whose other clues keep their old hints) is not the end."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+        return bool(ann) and set(ann) - wrote(pending) <= set(groups.leader_of(read_puzzle_file(path)["entries"]))
+    except (ValueError, OSError, TypeError):
+        return False
+
+
 def unflagged(pending):
     """entry id -> the annotation.ASKED_FLAGS its new annotation does not answer, for each clue
     the run wrote in the model's shape."""
@@ -2039,7 +2060,7 @@ def main(argv):
             print(f"definitionFit relation labels dropped in {pending.name}: {', '.join(fl)}\n")
         flipped = fix_directions(path, pending)
         if flipped:
-            print(f"keys naming a clue in the wrong direction, renamed in {pending.name}: "
+            print(f"keys naming no clue of this puzzle, mended in {pending.name}: "
                   f"{', '.join(flipped)}\n")
         filled = fill_missing(path, pending)
         if filled:
@@ -2192,6 +2213,8 @@ def main(argv):
         # Runs kept going after a clean check, re-reading and summarising,
         # ~3-4% of the burn's spend (10-08..12): said here, where they look.
         print(STOP_NOW)
+        if all_written(path, pending):
+            print(RUN_COMPLETE % stem)
     if counts and not advisory and not waits:
         # Two callers: the annotate run, which hands over tools/_ann_<ID>.json,
         # and the field backfills, which edit the puzzle in place. Naming a file

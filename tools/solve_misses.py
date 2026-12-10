@@ -104,7 +104,11 @@ def record(pid, eid, verdict, note):
 
 def keep_log(pid, src):
     LOGS.mkdir(exist_ok=True)
-    shutil.copyfile(src, LOGS / f"{pid}.log")
+    kept = LOGS / f"{pid}.log"
+    if Path(src).stat().st_size:
+        shutil.copyfile(src, kept)
+    else:    # the run ended at its clean check and said nothing (annotate_check.RUN_COMPLETE)
+        kept.unlink(missing_ok=True)
     cutoff = time.time() - LOG_DAYS * 86400
     for old in LOGS.glob("*.log"):
         if old.stat().st_mtime < cutoff:
