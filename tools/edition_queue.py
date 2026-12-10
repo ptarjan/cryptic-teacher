@@ -6335,6 +6335,10 @@ class _RankPicker:
                 log(f"vlm feed: no VLM-asking read ready ({len(self.queued)} asks spooled, target {vlm_feed_target()}); "
                     f"{fill_scans} scan(s) they wait on start ahead of the queue")
         self.fill_scan_logged[0] = fill_scans
+
+    def pool_before_fills(self):
+        """Work out fed()'s pool now when fills start ahead of the queue. After set_caps: ready_reads asks this pass's gates
+        (12-10 05:27: asked before the first set_caps, no never_live yet, and the queue died on its start)."""
         if self.fill and self.free.get("scan", 0) > 0 and not self.vlm_full:
             # The fill reads start ahead of the queue: the pool fed() asks about is the one before they begin,
             # else a scan no read waits on is "not fed" the moment they take the last read slot and starts
@@ -6826,6 +6830,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
             self.count_reasons()
             self.feed_gpu()
             self.set_caps()
+            self.pool_before_fills()
             self.skip_idle_walk()
             self.walk()
             self.log_walk_bounds()
