@@ -15,8 +15,49 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 62 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
+  "printed": {
+   "1-across": "INSOLUBLE",
+   "2-down": "SIMPLETON",
+   "3-down": "LANKIER",
+   "4-down": "BATTLEAXE",
+   "5-down": "ELAND",
+   "6-across": "VICE",
+   "6-down": "VERTIGO",
+   "7-down": "CASTE",
+   "9-across": "COMINGTOACRISIS",
+   "10-across": "ILLWILL",
+   "11-across": "DRIVEIN",
+   "12-across": "ENTER",
+   "14-down": "POSTWOMAN",
+   "15-down": "EYELASHES",
+   "19-across": "ARRIVED",
+   "20-down": "ROAST",
+   "21-down": "DITCH",
+   "22-across": "WELFARE",
+   "23-across": "DRAUGHTSMANSHIP",
+   "24-across": "STUD",
+   "25-across": "HANGERSON"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "APPROVEOF",
+    "sure": 93,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "OWNERLESS",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +71,31 @@
     "text": "Sand in water is but this clue isn't",
     "enumeration": "9"
    },
-   "solution": "INSOLUBLE"
+   "solution": "INSOLUBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sand in water is",
+      "at": 0,
+      "meaning": "grains stirred into a glass of water never dissolve"
+     },
+     {
+      "text": "this clue isn't",
+      "at": 21,
+      "meaning": "the setter promises that the puzzle in front of you can be worked out"
+     }
+    ],
+    "explanation": {
+     "surface": "A boast comparing a clue with sand that will not dissolve.",
+     "walkthrough": "The same adjective covers what cannot be dissolved and what cannot be solved; the clue says sand is one and the clue itself is not the other.",
+     "definitionFit": "Sand will not dissolve in water, and a clue that can be worked out is the opposite of unsolvable."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clue"
+    }
+   }
   },
   {
    "number": 1,
@@ -41,7 +106,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Have preference fur ramps to ' parts of hospitals",
+    "text": "Have preference for ramp to parts of hospitals",
     "enumeration": "7,7",
     "separators": [
      {
@@ -49,6 +114,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INCLINETOWARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have preference for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ramp",
+       "at": 20,
+       "gives": "INCLINE",
+       "note": "a ramp is an incline, a sloping surface"
+      },
+      {
+       "words": "to",
+       "at": 25,
+       "gives": "TO",
+       "note": "taken as written"
+      },
+      {
+       "words": "parts of hospitals",
+       "at": 28,
+       "gives": "WARDS",
+       "note": "wards are the sections of a hospital where patients stay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would rather reach the sickrooms by a slope than by stairs.",
+     "walkthrough": "The last two pieces, separate in the clue, run together into a single word.",
+     "definitionFit": "To lean to one choice is to favour it over others."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -63,7 +168,53 @@
     "text": "Weak person, unaffected but not getting up",
     "enumeration": "9"
    },
-   "solution": "SIMPLETON"
+   "solution": "SIMPLETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weak person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unaffected",
+       "at": 13,
+       "gives": "SIMPLE",
+       "note": "unaffected means simple, without airs"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "getting up",
+         "at": 32,
+         "note": "rising in a down clue means reading upwards, from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 28,
+         "gives": "NOT",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feeble sort shows no ill effects, yet stays in bed.",
+     "walkthrough": "'not getting up' reads as staying in bed; in fact 'getting up' turns NOT into TON.",
+     "definitionFit": "The weakness is of mind: a foolish, easily fooled person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unaffected"
+    }
+   }
   },
   {
    "number": 3,
@@ -74,10 +225,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "One who is taller and thinner — and limper, that is right",
+    "text": "One who is taller and thinner — and limp, that is right",
     "enumeration": "7"
    },
-   "solution": "LANKIER"
+   "solution": "LANKIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who is taller and thinner",
+      "at": 0,
+      "note": "the answer is the adjective describing such a person, not a noun for them"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "limp",
+       "at": 36,
+       "gives": "LANK",
+       "note": "limp hair is lank"
+      },
+      {
+       "words": "that is",
+       "at": 42,
+       "gives": "IE",
+       "note": "i.e. stands for the Latin for that is"
+      },
+      {
+       "words": "right",
+       "at": 50,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees with a description of a tall, skinny, droopy person.",
+     "walkthrough": "'that is right' sounds like agreement, but splits into two abbreviations.",
+     "definitionFit": "A lanky person is tall and thin, so this is the comparative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 4,
@@ -97,7 +288,30 @@
      }
     ]
    },
-   "solution": "BATTLEAXE"
+   "solution": "BATTLEAXE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old weapon wielded",
+      "at": 0,
+      "meaning": "a heavy chopping blade swung by medieval soldiers"
+     },
+     {
+      "text": "formidable female",
+      "at": 22,
+      "meaning": "slang for a fierce, domineering older woman"
+     }
+    ],
+    "explanation": {
+     "surface": "A fearsome woman swings an ancient weapon.",
+     "walkthrough": "The medieval arm gave its name, in slang, to a fierce and bossy woman.",
+     "definitionFit": "It is a medieval chopping weapon, and slang for a fierce, domineering woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wielded"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +325,40 @@
     "text": "Type of antelope from eastern country",
     "enumeration": "5"
    },
-   "solution": "ELAND"
+   "solution": "ELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of antelope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "eastern",
+       "at": 22,
+       "gives": "E"
+      },
+      {
+       "words": "country",
+       "at": 30,
+       "gives": "LAND",
+       "note": "a land is a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grazing animal comes from somewhere in the Orient.",
+     "walkthrough": "The animal is really African; 'eastern' gives only a letter.",
+     "definitionFit": "It is a large spiral-horned grazing animal of Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eastern"
+    }
+   }
   },
   {
    "number": 6,
@@ -122,10 +369,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Gripping lull — it's an immoral habit",
+    "text": "Gripping tool — it's an immoral habit",
     "enumeration": "4"
    },
-   "solution": "VICE"
+   "solution": "VICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gripping tool",
+      "at": 0,
+      "meaning": "a workbench clamp with jaws that hold an object still"
+     },
+     {
+      "text": "immoral habit",
+      "at": 24,
+      "meaning": "a moral failing such as gambling or greed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The workbench clamp has this spelling in Britain; Americans spell it with an S.",
+     "definitionFit": "The bench clamp with two jaws and the wicked habit share one British spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gripping"
+    }
+   }
   },
   {
    "number": 6,
@@ -136,10 +405,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "I gu green before giddiness",
+    "text": "I go green before giddiness",
     "enumeration": "7"
    },
-   "solution": "VERTIGO"
+   "solution": "VERTIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "giddiness",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 11,
+       "note": "one piece is placed ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "green",
+       "at": 5,
+       "gives": "VERT",
+       "note": "vert is green in heraldry and in French"
+      },
+      {
+       "words": "I go",
+       "at": 0,
+       "gives": "IGO",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns a sickly colour just as a dizzy spell comes on.",
+     "walkthrough": "'before' puts the heraldic colour first, ahead of the words that open the clue.",
+     "definitionFit": "It is the dizzy sensation that the world is spinning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 7,
@@ -153,7 +463,48 @@
     "text": "Social class of actors going to the east",
     "enumeration": "5"
    },
-   "solution": "CASTE"
+   "solution": "CASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Social class",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 23,
+       "note": "one piece travels up to the next and joins on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "actors",
+       "at": 16,
+       "gives": "CAST",
+       "note": "the actors in a play are its cast"
+      },
+      {
+       "words": "the east",
+       "at": 32,
+       "gives": "E",
+       "note": "E is short for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre company heading for the Orient has a certain standing.",
+     "walkthrough": "'going to' simply joins the compass point after the actors.",
+     "definitionFit": "It is a hereditary rank in society, as in Hindu tradition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "east"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,6 +527,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "USINGFORCEUPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Physically compelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "employing",
+       "at": 25,
+       "gives": "USING",
+       "note": "employing means using"
+      },
+      {
+       "words": "police",
+       "at": 35,
+       "gives": "FORCE",
+       "note": "the police are known as the force"
+      },
+      {
+       "words": "on",
+       "at": 42,
+       "gives": "UPON",
+       "note": "upon is a longer way to say on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choice between bodily coercion and setting officers to work.",
+     "walkthrough": "'employing' suggests hiring officers, but here it means making use of.",
+     "definitionFit": "To make someone do a thing by bodily strength rather than persuasion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "employing"
+    }
    }
   },
   {
@@ -204,7 +596,46 @@
      }
     ]
    },
-   "solution": "COMINGTOACRISIS"
+   "solution": "COMINGTOACRISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approaching a turning point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "reviving",
+       "at": 31,
+       "gives": "COMINGTO",
+       "note": "someone reviving after a faint is coming to"
+      },
+      {
+       "words": "a",
+       "at": 40,
+       "gives": "A"
+      },
+      {
+       "words": "decisive moment",
+       "at": 42,
+       "gives": "CRISIS",
+       "note": "a crisis is a decisive moment, when things go one way or the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nears a watershed, or else brings back some critical instant.",
+     "walkthrough": "'reviving' is what a person does on waking from a faint, so it takes no object here.",
+     "definitionFit": "A crisis is a point where matters must turn for better or worse, and this is drawing near to one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reviving"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +655,64 @@
      }
     ]
    },
-   "solution": "ILLWILL"
+   "solution": "ILLWILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enmity",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before and after",
+       "at": 5,
+       "note": "one piece stands on both sides of another, so it is written twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sick",
+       "at": 0,
+       "gives": "ILL",
+       "note": "sick means ill"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 22,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "work",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "Sick",
+       "at": 0,
+       "gives": "ILL",
+       "note": "the same word, ill, is used a second time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone unwell both before and after beginning a job causes bad feeling.",
+     "walkthrough": "'before and after' makes the one word for 'Sick' serve on each side of the W that 'start of' takes.",
+     "definitionFit": "Both name hostile feeling towards another person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sick"
+    }
+   }
   },
   {
    "number": 11,
@@ -244,7 +732,40 @@
      }
     ]
    },
-   "solution": "DRIVEIN"
+   "solution": "DRIVEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "convenient parking",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 8,
+       "note": "something arranged is put into a new order, so the letters are too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Diviner",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A water-finder has been booked to make leaving the car easy.",
+     "walkthrough": "'arranged' looks like a booking made for someone; it is the anagram signal.",
+     "definitionFit": "At such a cinema or restaurant customers are served in their cars, so there is no hunt for a space."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arranged"
+    }
+   }
   },
   {
    "number": 12,
@@ -255,10 +776,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "In in and record",
+    "text": "Go in and record",
     "enumeration": "5"
    },
-   "solution": "ENTER"
+   "solution": "ENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go in",
+      "at": 0,
+      "meaning": "to pass through a door into a place"
+     },
+     {
+      "text": "record",
+      "at": 10,
+      "meaning": "to write an item in a ledger or log"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to step inside and make a recording.",
+     "definitionFit": "To go through a door, and to write something in a book or log, are two senses of one verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 13,
@@ -277,6 +820,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "APPROVEOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ratify",
+      "at": 0,
+      "meaning": "to give formal consent to something"
+     },
+     {
+      "text": "be pleased with",
+      "at": 11,
+      "meaning": "to think well of somebody or something"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone signs an agreement and is happy about it.",
+     "walkthrough": "The first sense is formal consent; the second is simply a good opinion.",
+     "definitionFit": "Giving official consent to a thing and having a good opinion of it are two senses of the phrase."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -291,7 +857,47 @@
     "text": "Station warrant officer and soldier providing letter-carrier",
     "enumeration": "9"
    },
-   "solution": "POSTWOMAN"
+   "solution": "POSTWOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "letter-carrier",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Station",
+       "at": 0,
+       "gives": "POST",
+       "note": "a post is a place where someone is stationed"
+      },
+      {
+       "words": "warrant officer",
+       "at": 8,
+       "gives": "WO",
+       "note": "WO is the army abbreviation for warrant officer"
+      },
+      {
+       "words": "soldier",
+       "at": 28,
+       "gives": "MAN",
+       "note": "a man is an ordinary soldier, as in officers and men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two military men at a base lay on someone to take the mail.",
+     "walkthrough": "The military pieces hide a civilian with a mailbag.",
+     "definitionFit": "She delivers the mail from door to door."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Station"
+    }
+   }
   },
   {
    "number": 15,
@@ -305,7 +911,42 @@
     "text": "Closely observe whips — female ones are often false",
     "enumeration": "9"
    },
-   "solution": "EYELASHES"
+   "solution": "EYELASHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "female ones are often false",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Closely observe",
+       "at": 0,
+       "gives": "EYE",
+       "note": "to eye something is to watch it closely"
+      },
+      {
+       "words": "whips",
+       "at": 16,
+       "gives": "LASHES",
+       "note": "lashes are whips, or strokes of one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning to watch party disciplinarians, since the women among them are treacherous.",
+     "walkthrough": "'whips' suggests the MPs who enforce party discipline in Parliament, and 'false' seems to mean disloyal; it means artificial.",
+     "definitionFit": "Women often wear artificial ones, glued on as make-up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "false"
+    }
+   }
   },
   {
    "number": 16,
@@ -316,8 +957,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Could 'be' lust but not possessed",
+    "text": "Could be lost but not possessed",
     "enumeration": "9"
+   },
+   "solution": "OWNERLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could be lost but not possessed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could be lost but not possessed",
+       "at": 0,
+       "note": "think of a stray thing in a lost property office that nobody can claim as theirs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A riddle about something that can go astray yet can never be held.",
+     "walkthrough": "'possessed' hints at demons, but it means simply having someone it belongs to.",
+     "definitionFit": "A stray item that belongs to nobody may well be lost property, and nobody possesses it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "possessed"
+    }
    }
   },
   {
@@ -331,6 +1000,48 @@
    "clue": {
     "text": "Stormed round state and destroyed",
     "enumeration": "7"
+   },
+   "solution": "RAVAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "destroyed",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 8,
+       "note": "one piece goes on both sides of another, encircling it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stormed",
+       "at": 0,
+       "gives": "RAGED",
+       "note": "stormed means raged, was violently angry"
+      },
+      {
+       "words": "state",
+       "at": 14,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for Virginia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army sweeps through a country leaving ruin behind.",
+     "walkthrough": "'round' looks like a tour of the state but is the container, wrapping its abbreviation.",
+     "definitionFit": "Land or a city so treated is laid waste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -344,6 +1055,48 @@
    "clue": {
     "text": "Weapon for oriental in box",
     "enumeration": "5"
+   },
+   "solution": "SPEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "box",
+       "at": 23,
+       "gives": "SPAR",
+       "note": "to box in practice is to spar"
+      },
+      {
+       "words": "oriental",
+       "at": 11,
+       "gives": "E",
+       "note": "E is short for eastern, which oriental means"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arms are packed in a crate for someone from the East.",
+     "walkthrough": "'box' looks like a crate but is the boxer's verb; 'in' places the E inside it.",
+     "definitionFit": "A pointed shaft for throwing or thrusting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "box"
+    }
    }
   },
   {
@@ -357,6 +1110,11 @@
    "clue": {
     "text": "License to stop speaking?",
     "enumeration": "7"
+   },
+   "solution": "SILENCE",
+   "annotationWithheld": {
+    "why": "'License to stop speaking?': the answer is an anagram of 'License' defined by 'stop speaking', but the clue as held has no word to indicate the anagram",
+    "clue": "License to stop speaking?"
    }
   },
   {
@@ -371,7 +1129,57 @@
     "text": "Came in a Rolls-Royce before four with editor",
     "enumeration": "7"
    },
-   "solution": "ARRIVED"
+   "solution": "ARRIVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Came in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 22,
+       "note": "one piece stands ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "Rolls-Royce",
+       "at": 10,
+       "gives": "RR",
+       "note": "RR is the badge on the luxury British car"
+      },
+      {
+       "words": "four",
+       "at": 29,
+       "gives": "IV",
+       "note": "IV is four in Roman numerals"
+      },
+      {
+       "words": "editor",
+       "at": 39,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turned up in a luxury car before four o'clock, with a newspaper boss.",
+     "walkthrough": "'in' belongs to the definition, not to the car; 'before' just sets the order.",
+     "definitionFit": "A train or visitor that came in has reached its destination."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "four"
+    }
+   }
   },
   {
    "number": 20,
@@ -385,7 +1193,40 @@
     "text": "Cook in right type of oven",
     "enumeration": "5"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "right",
+       "at": 8,
+       "gives": "R"
+      },
+      {
+       "words": "type of oven",
+       "at": 14,
+       "gives": "OAST",
+       "note": "an oast is a kiln for drying hops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to a chef on picking a suitable stove.",
+     "walkthrough": "'right' looks like 'suitable', but is only an abbreviation; the oven is the Kentish kind that dries hops for beer.",
+     "definitionFit": "It is one way to prepare meat, with dry heat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 21,
@@ -399,7 +1240,30 @@
     "text": "Land in the sea or by the roadside",
     "enumeration": "5"
    },
-   "solution": "DITCH"
+   "solution": "DITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land in the sea",
+      "at": 0,
+      "meaning": "what a pilot does when forced down on water"
+     },
+     {
+      "text": "by the roadside",
+      "at": 19,
+      "meaning": "where you find a long drainage channel"
+     }
+    ],
+    "explanation": {
+     "surface": "Some ground lies either offshore or at the edge of a highway.",
+     "walkthrough": "'Land' looks like a noun, perhaps an island, but is the pilot's verb.",
+     "definitionFit": "To bring an aircraft down on water; also the drainage channel found beside a road."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Land"
+    }
+   }
   },
   {
    "number": 22,
@@ -413,7 +1277,44 @@
     "text": "We left food for prosperity.",
     "enumeration": "7"
    },
-   "solution": "WELFARE"
+   "solution": "WELFARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prosperity",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "We",
+       "at": 0
+      },
+      {
+       "words": "left",
+       "at": 3,
+       "gives": "L"
+      },
+      {
+       "words": "food",
+       "at": 8,
+       "gives": "FARE",
+       "note": "fare is the food on offer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People gave up eating in order to grow rich.",
+     "walkthrough": "'left' looks like a verb, but it is only the abbreviation for the direction.",
+     "definitionFit": "Both mean a state of faring well, in health and fortune."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 23,
@@ -427,7 +1328,41 @@
     "text": "The skill of drawing a piece on board vessel",
     "enumeration": "15"
    },
-   "solution": "DRAUGHTSMANSHIP"
+   "solution": "DRAUGHTSMANSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The skill of drawing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a piece on board",
+       "at": 21,
+       "gives": "DRAUGHTSMAN",
+       "note": "a draughtsman is a counter in draughts, the British name for checkers"
+      },
+      {
+       "words": "vessel",
+       "at": 38,
+       "gives": "SHIP",
+       "note": "a ship is a seagoing vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shows artistic talent in sketching a gun aboard a ship.",
+     "walkthrough": "'on board vessel' suggests life at sea, but the board is the one for draughts, known in America as checkers.",
+     "definitionFit": "It is the craft of someone who makes plans and sketches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 24,
@@ -441,7 +1376,30 @@
     "text": "Collar fastener for a collection of horses",
     "enumeration": "4"
    },
-   "solution": "STUD"
+   "solution": "STUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collar fastener",
+      "at": 0,
+      "meaning": "a small button-like pin for a detachable shirt collar"
+     },
+     {
+      "text": "a collection of horses",
+      "at": 20,
+      "meaning": "animals kept together for breeding"
+     }
+    ],
+    "explanation": {
+     "surface": "A strap does up the collars on a whole stable.",
+     "walkthrough": "The horses make 'Collar' look like harness, but it belongs to a formal shirt.",
+     "definitionFit": "It is the pin for a detachable shirt collar, and a group of horses kept for breeding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Collar"
+    }
+   }
   },
   {
    "number": 25,
@@ -461,7 +1419,30 @@
      }
     ]
    },
-   "solution": "HANGERSON"
+   "solution": "HANGERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sycophants",
+      "at": 0,
+      "meaning": "flatterers who attach themselves to someone important"
+     },
+     {
+      "text": "passengers without seats",
+      "at": 16,
+      "meaning": "standing travellers who must grip a strap or rail"
+     }
+    ],
+    "explanation": {
+     "surface": "Flatterers are likened to travellers left standing.",
+     "walkthrough": "The second half takes the phrase literally, for people clutching straps on a crowded bus or train.",
+     "definitionFit": "Flatterers cling to the powerful, and standing passengers cling to the straps."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
