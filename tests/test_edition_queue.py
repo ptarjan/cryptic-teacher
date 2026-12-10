@@ -3767,6 +3767,22 @@ check("gpu_fill: low-ask solution rereads ranked first do not fill, the never-re
 _rc_old = os.environ.pop("CT_REASON_CAP", None)
 check("shallow_bar: the feed target by default (CT_VLM_SHALLOW raises it), never under it",
       (4, 20), (vlm_reader.shallow_bar(4), vlm_reader.shallow_bar(20)))
+# 12-10: a read behind 4-13 asks ended deferred and ran its OCR again (73 s) while the idle GPU answered an ask every
+# ~6 s: the wait is allowed when the drainer's measured pace answers the whole spool within RERUN_SECONDS.
+_log = Path(os.environ["CT_VLM_ASK_LOG"])
+_log_old = _log.read_text() if _log.exists() else None
+_log.write_text("".join(f"10:00:{s:02d} vlm ask galeft/x read abc why=w\n" for s in range(0, 60, 6)))
+check("drain_gap: the median seconds between the drainer's last asks", 6.0, vlm_reader.drain_gap(now=1e6))
+check("drain_gap: stands for ten seconds", 6.0, vlm_reader.drain_gap(now=1e6 + 5))
+_log.write_text("".join(f"10:{m:02d}:00 vlm ask galeft/x read abc why=w\n" for m in range(0, 10)))
+check("drain_gap: gaps longer than an idle spool's are no pace", None, vlm_reader.drain_gap(now=2e6))
+_log.write_text("".join(f"23:59:{s:02d} vlm ask galeft/x read abc\n" for s in range(40, 60, 4)) + "00:00:00 vlm ask galeft/x read abc\n")
+check("drain_gap: across midnight", 4.0, vlm_reader.drain_gap(now=3e6))
+if _log_old is None:
+    _log.unlink()
+else:
+    _log.write_text(_log_old)
+vlm_reader._GAP[:] = [float("-inf"), None]
 check("low_yield_cap: a low-yield reason runs at a third of the cap, at least 1; others and cap 0 unchanged",
       (2, 1, 6, 0, 6),
       (eq.low_yield_cap("never read (Gale fetch)", 6), eq.low_yield_cap("never read (Gale fetch)", 2),

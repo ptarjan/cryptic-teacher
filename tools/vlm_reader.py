@@ -855,11 +855,58 @@ def shallow_bar(target=None):
         return max(target, SHALLOW)
 
 
+#: What a deferred read's second run costs (seconds of CPU): the finishing runs of 42 first reads that ended
+#: deferred (spooled) on 12-10 12:00-15:30 took 73 s on average (median 56 s) against 272 s for the deferred first
+#: runs, which went on to the end of the read without the answers. A read waits for its asks, burning no CPU,
+#: when the drainer is measured to answer them in less than that (drain_gap).
+RERUN_SECONDS = 60
+#: How many of the drainer's last asks the gap is taken over, and the longest gap that is a drain's (a longer one
+#: is the spool being empty, which says nothing of how fast the server answers).
+GAP_ASKS = 16
+GAP_MAX = 60
+_GAP = [float("-inf"), None]
+
+
+def drain_gap(now=None):
+    """The median seconds between the drainer's last asks in vlm_asks.log (those under GAP_MAX apart), or None
+    when the log says nothing. The server answers a backlog at this pace; 12-10 (GPU idle, asks 3.5 a minute,
+    median 6 s apart) the old count of 4 sent reads behind 4-13 asks to run their OCR again for 73 s when the
+    drainer would have answered them in 25-80 s. Read at most every 10 s a process."""
+    now = time.monotonic() if now is None else now
+    if now - _GAP[0] < 10:
+        return _GAP[1]
+    _GAP[0] = now
+    _GAP[1] = None
+    try:
+        p = Path(os.path.expanduser(os.environ.get("CT_VLM_ASK_LOG") or "~/.cache/corpus_queue/vlm_asks.log"))
+        with open(p, "rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - 4096))
+            lines = f.read().decode("utf-8", "replace").splitlines()[-GAP_ASKS:]
+        at = []
+        for line in lines:
+            m = re.match(r"(\d\d):(\d\d):(\d\d) vlm ask ", line)
+            if m:
+                at.append(int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3]))
+        gaps = sorted(g for g in ((b - a) % 86400 for a, b in zip(at, at[1:])) if g <= GAP_MAX)
+        if len(gaps) >= 4:
+            _GAP[1] = max(1.0, float(gaps[len(gaps) // 2]))
+    except OSError:
+        pass
+    return _GAP[1]
+
+
 def spool_shallow(keys):
     """Whether the spool's asks other than `keys` are below shallow_bar(): the drainer comes to
-    `keys` within about a minute, sooner than this read would run again from its OCR."""
+    `keys` within about a minute, sooner than this read would run again from its OCR. Or deeper, when
+    the drainer's measured pace (drain_gap) answers them all, `keys` included, within RERUN_SECONDS: the
+    wait costs no CPU and the second run would cost that much."""
     mine = set(keys)
-    return len([k for k in spooled() if k not in mine]) < shallow_bar()
+    others = len([k for k in spooled() if k not in mine])
+    if others < shallow_bar():
+        return True
+    gap = drain_gap()
+    return gap is not None and (others + len(mine)) * gap <= RERUN_SECONDS
 
 
 def answered(key):
