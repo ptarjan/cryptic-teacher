@@ -6380,8 +6380,8 @@ def window_measure(words):
 
 
 def window_touch(box, words):
-    """The edges ("L", "R", "B") of window `box` that its `words` run to, no room beside or under them for one more character
-    (window_measure's) or line: the window cut the print there."""
+    """The edges ("L", "R", "B", "T") of window `box` that its `words` run to, no room beside, under or over them for one more
+    character (window_measure's) or line: the window cut the print there."""
     words = [w for w in words if len(w) >= 5]
     if len(words) < 2:
         return set()
@@ -6393,6 +6393,8 @@ def window_touch(box, words):
         out.add("R")
     if box[3] - max(w[3] for w in words) < line:
         out.add("B")
+    if min(w[1] for w in words) - box[1] < line:
+        out.add("T")  # GROW_TOP: no room for another line above; the lists run on over the window's top
     return out
 
 
@@ -6411,7 +6413,9 @@ def window_grown(box, words, size, step):
         x1 = min(size[0], int(x1 + step * max(column, line)))
     if "B" in touch:
         y1 = min(size[1], int(y1 + step * max(extent, line)))
-    room = {e for e, ok in (("L", x0 > 0), ("R", x1 < size[0]), ("B", y1 < size[1])) if e in touch and ok}
+    if "T" in touch:
+        y0 = max(0, int(y0 - step * max(extent, line)))  # GROW_TOP: over by the print's height too
+    room = {e for e, ok in (("L", x0 > 0), ("R", x1 < size[0]), ("B", y1 < size[1]), ("T", y0 > 0)) if e in touch and ok}
     return (x0, y0, x1, y1), room
 
 
