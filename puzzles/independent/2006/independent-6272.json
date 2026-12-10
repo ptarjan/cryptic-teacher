@@ -15,8 +15,45 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "27 entries, 56 crossings, 0 conflicts, agrees with the 7 answers the paper printed",
+  "printed": {
+   "1-across": "FRIEND",
+   "2-down": "RETRO",
+   "3-down": "EXACTOR",
+   "13-down": "ALEXANDRA",
+   "16-down": "DYNASTY",
+   "18-across": "FAWN",
+   "22-across": "ODESSA"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "DITCH",
+    "sure": 99,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "RATTRAPS",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "NEAT",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "TURNOVER",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +67,47 @@
     "text": "About noon, cooked for mate",
     "enumeration": "6"
    },
-   "solution": "FRIEND"
+   "solution": "FRIEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mate",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 0,
+       "note": "about can mean around, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cooked",
+       "at": 12,
+       "gives": "FRIED",
+       "note": "fried is one way of being cooked"
+      },
+      {
+       "words": "noon",
+       "at": 6,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Around midday, somebody made lunch for a pal.",
+     "walkthrough": "'About' looks like 'approximately' beside a time of day; it means 'surrounding'.",
+     "definitionFit": "Both are everyday words for a pal, mate being the British one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +121,41 @@
     "text": "Part of secret room reminiscent of the past",
     "enumeration": "5"
    },
-   "solution": "RETRO"
+   "solution": "RETRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reminiscent of the past",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "Part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "secret room",
+       "at": 8,
+       "gives": "RETRO",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A corner of a concealed chamber calls bygone days to mind.",
+     "definitionFit": "A style that imitates earlier fashions, such as 1960s decor, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +169,36 @@
     "text": "Demanding sort, one no longer having a part to play",
     "enumeration": "7"
    },
-   "solution": "EXACTOR"
+   "solution": "EXACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demanding sort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "EX ACTOR",
+     "parts": [
+      {
+       "words": "one no longer having a part to play",
+       "at": 16,
+       "note": "a former performer, who has no more stage roles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A difficult person has lost any useful role in affairs.",
+     "walkthrough": "The 'part to play' is a theatrical role, so the person has left the stage.",
+     "definitionFit": "To exact is to demand and obtain, as with a payment, so this person insists on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 4,
@@ -71,6 +211,28 @@
    "clue": {
     "text": "Get rid of drainage channel",
     "enumeration": "5"
+   },
+   "solution": "DITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get rid of",
+      "at": 0,
+      "meaning": "a verb: to dump or abandon"
+     },
+     {
+      "text": "drainage channel",
+      "at": 11,
+      "meaning": "a noun: a trench beside a road or field that carries water away"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface is one command, with 'drainage channel' as its object; it is really a verb followed by a noun.",
+     "definitionFit": "As a verb it is to dump something; as a noun it is a trench dug to carry water off."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -90,6 +252,29 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "RATTRAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bicycle components",
+      "at": 0,
+      "meaning": "a kind of pedal with toothed metal edges to grip the shoe"
+     },
+     {
+      "text": "that might have been useful to the Pied Piper",
+      "at": 19,
+      "meaning": "devices for catching the vermin he was hired to clear from Hamelin"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Pied Piper of Hamelin lured vermin away with music; these devices would have done the job for him.",
+     "definitionFit": "Toothed metal pedals go by this name, and the literal devices would catch the rodents plaguing Hamelin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -109,6 +294,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RUSSIANROULETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "risky gamble",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 18,
+       "note": "involved can mean tangled or complicated, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "USA-run lotteries",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Taking part in American state draws was a dangerous bet.",
+     "walkthrough": "'involved' looks like 'entailed', but signals that USA-RUN LOTTERIES is rearranged.",
+     "definitionFit": "Firing a revolver at your own head with one chamber loaded is a deadly game of chance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
    }
   },
   {
@@ -128,6 +348,69 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TABLEWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vino",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 29,
+       "note": "after says which part comes later in the word"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "small portion of",
+         "at": 35,
+         "note": "a small portion is just a little bit, so take only the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this",
+         "at": 52
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "could get squiffy",
+         "at": 11,
+         "note": "squiffy is British slang for tipsy, so the letters reel about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "In Elba we",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On a Mediterranean island, a little glass of the local plonk would make us tipsy.",
+     "walkthrough": "'could get squiffy' rearranges IN ELBA WE into ABLEWINE, placed 'after' the T of 'this'.",
+     "definitionFit": "Vino is slang for an ordinary, inexpensive bottle drunk with a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "squiffy"
+    }
    }
   },
   {
@@ -141,6 +424,57 @@
    "clue": {
     "text": "Vitamin A not present in Oriental stew",
     "enumeration": "7"
+   },
+   "solution": "RETINOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vitamin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stew",
+       "at": 34,
+       "note": "a stew is a mixed-up jumble, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not present in",
+         "at": 10,
+         "note": "if something is not present, it is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Oriental",
+         "at": 25,
+         "note": "taken as written"
+        },
+        {
+         "words": "A",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Asian casserole lacks a certain nutrient.",
+     "walkthrough": "'not present in' takes the A from ORIENTAL and 'stew' rearranges ORIENTL. Neatly, the answer is vitamin A itself, though the A is needed for the wordplay.",
+     "definitionFit": "It is the chemical name of a vitamin, the one found in liver and egg yolk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stew"
+    }
    }
   },
   {
@@ -154,6 +488,69 @@
    "clue": {
     "text": "Country folk initially excited when looking into food cupboard",
     "enumeration": "9"
+   },
+   "solution": "PEASANTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country folk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "looking into",
+       "at": 36,
+       "note": "looking into suggests being inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "food cupboard",
+       "at": 49,
+       "gives": "PANTRY",
+       "note": "a pantry is a cupboard or small room for food"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 13,
+           "note": "initially means at the start, so take the opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "excited",
+           "at": 23
+          }
+         ]
+        },
+        {
+         "words": "when",
+         "at": 31,
+         "gives": "AS",
+         "note": "as can mean when, as in 'as I was leaving'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hungry rustics get a thrill at first from opening the larder.",
+     "walkthrough": "'initially' picks the E of 'excited', and 'looking into' puts E and AS inside the larder.",
+     "definitionFit": "A collective noun for small farmers and labourers living off the land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -167,6 +564,62 @@
    "clue": {
     "text": "Continent Stalin destroyed after a short time",
     "enumeration": "8"
+   },
+   "solution": "ATLANTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 27,
+       "note": "after says which part comes later in the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 33
+      },
+      {
+       "words": "short time",
+       "at": 35,
+       "gives": "T",
+       "note": "T is a short form of time"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "destroyed",
+         "at": 17,
+         "note": "something destroyed is broken up, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stalin",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Within a brief period, a Soviet dictator lays waste to a whole landmass.",
+     "walkthrough": "The surface suggests Europe or Asia, but this landmass is legendary; 'destroyed' is the anagram signal and 'after' puts its result last.",
+     "definitionFit": "This legendary landmass was said to have sunk beneath the ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Continent"
+    }
    }
   },
   {
@@ -180,6 +633,48 @@
    "clue": {
     "text": "Elizabeth and Raymond meet in shop",
     "enumeration": "6"
+   },
+   "solution": "BETRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shop",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meet",
+       "at": 22,
+       "note": "two things that meet come together, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Elizabeth",
+       "at": 0,
+       "gives": "BET",
+       "note": "Bet is a pet form of Elizabeth"
+      },
+      {
+       "words": "Raymond",
+       "at": 14,
+       "gives": "RAY",
+       "note": "Ray is the short form of Raymond"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people bump into each other in a store.",
+     "walkthrough": "'shop' looks like a store, but it is the British slang verb for informing on someone.",
+     "definitionFit": "To inform on someone to the police is, in British slang, to sell them out this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shop"
+    }
    }
   },
   {
@@ -199,6 +694,59 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "POSTCHAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of coach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "after",
+       "at": 26,
+       "gives": "POST",
+       "note": "post is a prefix meaning after"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "gets in",
+         "at": 18,
+         "note": "getting in means entering, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the hunt",
+         "at": 32,
+         "gives": "CHASE",
+         "note": "the chase is another name for hunting"
+        },
+        {
+         "words": "one",
+         "at": 14,
+         "gives": "I",
+         "note": "I is the Roman numeral one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tired riders climb into a certain carriage when the hunting is over.",
+     "walkthrough": "'gets in' reads as boarding the coach, but it is the insertion: the numeral enters the hunting word.",
+     "definitionFit": "It was a hired horse-drawn carriage used for fast travel between staging points."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gets"
+    }
    }
   },
   {
@@ -212,6 +760,29 @@
    "clue": {
     "text": "Cool? That's how some drinks are served",
     "enumeration": "4"
+   },
+   "solution": "NEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cool",
+      "at": 0,
+      "meaning": "slang approval, as in 'great!' or 'nifty'"
+     },
+     {
+      "text": "how some drinks are served",
+      "at": 13,
+      "meaning": "undiluted, with no mixer, water or ice"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Cool?' suggests a chilled drink, pointing to ICED; here it is slang for excellent.",
+     "definitionFit": "As slang it means excellent, and a whisky poured with nothing added is ordered by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cool"
+    }
    }
   },
   {
@@ -231,6 +802,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AFRICANVIOLETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bloomers",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Continental",
+       "at": 0,
+       "gives": "AFRICAN",
+       "note": "of one particular continent"
+      },
+      {
+       "words": "woman's",
+       "at": 12,
+       "gives": "VIOLETS",
+       "note": "Violet is a woman's name, here with its possessive S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A European lady's roomy underwear.",
+     "walkthrough": "'Continental' usually means European to a British reader, and 'bloomers' are old-fashioned baggy knickers; here they are things that bloom.",
+     "definitionFit": "They are popular flowering houseplants, so they bloom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloomers"
+    }
    }
   },
   {
@@ -245,7 +852,58 @@
     "text": "Princess accompanied by soldiers, following a rule of old",
     "enumeration": "9"
    },
-   "solution": "ALEXANDRA"
+   "solution": "ALEXANDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Princess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 34,
+       "note": "following says which part comes later in the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 44
+      },
+      {
+       "words": "rule of old",
+       "at": 46,
+       "gives": "LEX",
+       "note": "lex is the Latin, ancient Rome's word, for law"
+      },
+      {
+       "words": "accompanied by",
+       "at": 9,
+       "gives": "AND",
+       "note": "and joins one thing with another"
+      },
+      {
+       "words": "soldiers",
+       "at": 24,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, a British Army regiment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal with a military escort keeps up an ancient custom.",
+     "walkthrough": "'following' puts the second half of the wordplay behind A and the Latin law.",
+     "definitionFit": "A British royal, cousin of Queen Elizabeth II, has this name and title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
+   }
   },
   {
    "number": 14,
@@ -258,6 +916,57 @@
    "clue": {
     "text": "Roasted duck, skinned and shredded: filling for this?",
     "enumeration": "9"
+   },
+   "solution": "CROUSTADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "filling for this",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shredded",
+       "at": 26,
+       "note": "shredded means torn to bits, so the letters are scattered and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roasted",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "skinned",
+         "at": 14,
+         "note": "to skin something is to strip its outside, so the outer letters go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "duck",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook wonders whether crispy shredded duck could be used to stuff something.",
+     "walkthrough": "'skinned' strips 'duck' to UC, and 'shredded' rearranges that with ROASTED. The wordplay also suggests what might go in the dish, and 'this' is the dish.",
+     "definitionFit": "The 'this' is a crisp case of pastry or fried bread, made to hold a savoury mixture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "skinned"
+    }
    }
   },
   {
@@ -281,6 +990,64 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SENDTOCOVENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Banish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "near",
+       "at": 28,
+       "note": "near means next to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 41,
+         "note": "possibly suggests another arrangement of the letters could be made"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ostend",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "witches",
+       "at": 7,
+       "gives": "COVEN",
+       "note": "a coven is a group of witches"
+      },
+      {
+       "words": "put on trial",
+       "at": 15,
+       "gives": "TRY",
+       "note": "to try someone is to put them on trial in court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to expel women accused of sorcery at a Belgian seaside town.",
+     "walkthrough": "'possibly' rearranges OSTEND into SENDTO, and 'near' sets it beside the rest.",
+     "definitionFit": "The British idiom, naming a Midlands city, means to ostracise someone by refusing to speak to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "near"
+    }
    }
   },
   {
@@ -295,7 +1062,51 @@
     "text": "Extremely dreary and unpleasant TV series of the 80s",
     "enumeration": "7"
    },
-   "solution": "DYNASTY"
+   "solution": "DYNASTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "TV series of the 80s",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "Extremely",
+         "at": 0,
+         "note": "extremes are the ends, so take the first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dreary",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "unpleasant",
+       "at": 21,
+       "gives": "NASTY",
+       "note": "nasty means unpleasant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic pans a miserable old television show.",
+     "walkthrough": "'Extremely' looks like 'very', but points to the first and last letters of 'dreary', DY.",
+     "definitionFit": "The glossy American soap about the oil-rich Carrington family ran from 1981 to 1989."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Extremely"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,6 +1119,48 @@
    "clue": {
     "text": "Writer depicted main character wearing smart jacket",
     "enumeration": "7"
+   },
+   "solution": "THEROUX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wearing",
+       "at": 31,
+       "note": "someone wearing a thing is inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "smart jacket",
+       "at": 39,
+       "gives": "TUX",
+       "note": "tux is short for tuxedo, a dinner jacket"
+      },
+      {
+       "words": "depicted main character",
+       "at": 7,
+       "gives": "HERO",
+       "note": "the hero is the main character portrayed in a story"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist described the protagonist in evening dress.",
+     "walkthrough": "'wearing' puts the protagonist inside the dinner jacket.",
+     "definitionFit": "Paul, the American novelist and travel author of The Great Railway Bazaar, has this surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wearing"
+    }
    }
   },
   {
@@ -322,7 +1175,47 @@
     "text": "Bristly growth on female creature",
     "enumeration": "4"
    },
-   "solution": "FAWN"
+   "solution": "FAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "creature",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "on means attached to, so one piece is added to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "female",
+       "at": 18,
+       "gives": "F"
+      },
+      {
+       "words": "Bristly growth",
+       "at": 0,
+       "gives": "AWN",
+       "note": "an awn is the bristle on an ear of barley or other grass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady beast has sprouted some stiff whiskers.",
+     "walkthrough": "'on' attaches the botanical bristle to the F.",
+     "definitionFit": "A young deer is one example of an animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "growth"
+    }
+   }
   },
   {
    "number": 19,
@@ -341,6 +1234,55 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SALSAVERDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's saucy",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dance",
+       "at": 0,
+       "gives": "SALSA",
+       "note": "salsa is a Latin American dance"
+      },
+      {
+       "op": "homophone",
+       "spelt": "VERDE",
+       "indicators": [
+        {
+         "text": "do you say",
+         "at": 21,
+         "note": "saying something means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "musician",
+         "at": 11,
+         "gives": "VERDI",
+         "note": "Giuseppe Verdi, the Italian opera composer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is cheekily invited to dance with a band member.",
+     "walkthrough": "'do you say' applies only to the composer. 'saucy' looks like 'cheeky', but is literal.",
+     "definitionFit": "This green Italian or Mexican condiment is poured over food, so it is literally a sauce."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "saucy"
+    }
    }
   },
   {
@@ -354,6 +1296,41 @@
    "clue": {
     "text": "Hanging creates some embarrassment",
     "enumeration": "5"
+   },
+   "solution": "ARRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hanging",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 16,
+       "note": "some means only a part, so a run of letters is taken from within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "embarrassment",
+       "at": 21,
+       "note": "the run sits in the middle of this word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An execution leaves the authorities rather red-faced.",
+     "walkthrough": "'Hanging' suggests the gallows, but it is something hung on a wall.",
+     "definitionFit": "It is a tapestry hung on a wall, like the one Polonius hides behind in Hamlet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hanging"
+    }
    }
   },
   {
@@ -367,6 +1344,53 @@
    "clue": {
     "text": "Maradona, say, is to leave for good, having chalked up own goal",
     "enumeration": "5"
+   },
+   "solution": "DIEGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maradona, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "leave for good",
+       "at": 21,
+       "gives": "DIE",
+       "note": "to die is to depart permanently"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "chalked up",
+         "at": 44,
+         "note": "in a down entry, up means the letters are written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "own goal",
+         "at": 55,
+         "gives": "OG",
+         "note": "OG is the football abbreviation for an own goal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Argentine football star quits permanently after putting the ball in the wrong net.",
+     "walkthrough": "'chalked up' looks like 'scored', but in a down clue it writes OG upwards, as GO.",
+     "definitionFit": "It is the first name of the Argentine footballer, who is one example of a man called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chalked"
+    }
    }
   },
   {
@@ -381,7 +1405,40 @@
     "text": "Port with many lines to South Africa",
     "enumeration": "6"
    },
-   "solution": "ODESSA"
+   "solution": "ODESSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many lines",
+       "at": 10,
+       "gives": "ODES",
+       "note": "odes are poems, each made up of lines of verse"
+      },
+      {
+       "words": "South Africa",
+       "at": 24,
+       "gives": "SA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harbour from which several shipping companies sail to Cape Town.",
+     "walkthrough": "The 'lines' look like shipping companies but are verse.",
+     "definitionFit": "It is a Ukrainian city with a major harbour on the Black Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,6 +1451,28 @@
    "clue": {
     "text": "See next page for rate at which goods are sold",
     "enumeration": "8"
+   },
+   "solution": "TURNOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See next page",
+      "at": 0,
+      "meaning": "the instruction printed at the foot of a sheet, often shortened to PTO"
+     },
+     {
+      "text": "rate at which goods are sold",
+      "at": 18,
+      "meaning": "the business measure of how fast stock is shifted and replaced"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface is one instruction to a reader; split it at 'for'. The first half needs two words, the second only one.",
+     "definitionFit": "As two words it tells a reader to flip the sheet; as one it is how quickly a business shifts its stock."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -407,6 +1486,68 @@
    "clue": {
     "text": "Cupbearer ultimately serving any alcoholic drink, from what we hear",
     "enumeration": "8"
+   },
+   "solution": "GANYMEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cupbearer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ultimately",
+         "at": 10,
+         "note": "ultimately means in the end, so take the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "serving",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "any",
+       "at": 29
+      },
+      {
+       "op": "homophone",
+       "spelt": "MEDE",
+       "indicators": [
+        {
+         "text": "from what we hear",
+         "at": 50,
+         "note": "hearing means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "alcoholic drink",
+         "at": 33,
+         "gives": "MEAD",
+         "note": "mead is an alcoholic drink made from honey"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a wine waiter ends up pouring every sort of booze.",
+     "walkthrough": "'from what we hear' covers only the drink; 'ultimately' takes the G of 'serving'.",
+     "definitionFit": "In Greek myth he was the beautiful Trojan boy carried off to pour the gods' wine on Olympus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ultimately"
+    }
    }
   },
   {
@@ -420,6 +1561,48 @@
    "clue": {
     "text": "Gravedigger determined to fix cross",
     "enumeration": "6"
+   },
+   "solution": "SEXTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gravedigger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "fix",
+       "at": 26,
+       "note": "to fix something is to hold it fast, so one piece grips another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "determined",
+       "at": 12,
+       "gives": "SETON",
+       "note": "to be set on doing something is to be determined to do it"
+      },
+      {
+       "words": "cross",
+       "at": 30,
+       "gives": "X",
+       "note": "X is a cross-shaped mark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchyard worker is resolved to mend a broken headstone.",
+     "walkthrough": "'fix' looks like 'repair', but means 'hold in place', so SET ON grips the X.",
+     "definitionFit": "This church officer looks after the building and churchyard, and traditionally dug the graves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fix"
+    }
    }
   }
  ]
