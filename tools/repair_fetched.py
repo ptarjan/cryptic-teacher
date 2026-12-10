@@ -2571,8 +2571,7 @@ def repair_annotated_mends(apply_it=False, paths=None, request=True):
     if paths is None:
         paths = puzzle_paths.puzzle_files("times")
     out = {"mended": [], "answers": [], "asked": [], "left": [], "refused": [], "requests": 0}
-    rows = sharded_table.load(CLUE_TABLE)
-    rows_added = False
+    rows, added = sharded_table.load(CLUE_TABLE), {}
     for path in paths:
         if path.parent.name.isdigit() and path.parent.name >= ANNOTATED_BEFORE:
             continue
@@ -2653,8 +2652,7 @@ def repair_annotated_mends(apply_it=False, paths=None, request=True):
                                        for lid in {r[1] for r in mended + took}]
                     mended, took = [], []
         if mended:
-            rows.update(new_rows)
-            rows_added = True
+            added.update(new_rows)
         out["mended"] += mended
         out["answers"] += took
         ask = {lid: note for lid, note in asks.items() if lid not in {r[1] for r in mended}}
@@ -2664,8 +2662,8 @@ def repair_annotated_mends(apply_it=False, paths=None, request=True):
             clues = [(lid, by_lid[lid]["clue"]["text"]) for lid in sorted(ask)]
             if scan_queue.request_reread(held, clues, ["annotatorNote"]):
                 out["requests"] += 1
-    if apply_it and rows_added:
-        sharded_table.save(CLUE_TABLE, rows)
+    if apply_it:
+        sharded_table.update(CLUE_TABLE, added)
     return out
 
 

@@ -2097,12 +2097,15 @@ sync_tree() {
   local lock out
   SYNC_ONTO=$(tools/push_puzzle_commit.sh --sync-target 2>/dev/null) || SYNC_ONTO=origin/master
   lock=$(git rev-parse --git-path ct-index.lock 2>/dev/null) || lock=""
-  # Rewrites the index for seconds: in turn with the runs' stage and commit.
+  # Rewrites the index for seconds: in turn with the runs' stage and commit. The files too, so the move
+  # holds the correction tables' lock (tools/sharded_table.py locked): a row a run filed between git's
+  # look at a shard and its write would go. Not the merge after it, which takes that lock itself.
   if [ -z "$lock" ]; then
     out=$(git reset -q --keep "$SYNC_ONTO" 2>&1) && { merge_edited_data; return 0; }
   else
     out=$( ( exec 7>"$lock" && flock -w 300 7 && {
-      { git reset -q --keep "$SYNC_ONTO" 2>/dev/null || sync_tree_around_dirty; } && merge_edited_data
+      ( [ ! -d tools/data ] || { exec 6<tools/data && flock -w 300 6; } || exit 1
+        { git reset -q --keep "$SYNC_ONTO" 2>/dev/null || sync_tree_around_dirty; } 6<&- ) && merge_edited_data
     } ) 2>&1) && { [ -z "$out" ] || printf '%s\n' "$out"; return 0; }
   fi
   printf '%s\n' "$out"

@@ -100,7 +100,7 @@ def blind_typos(puzzle, wrong, held=None, data=None):
     data = data or sharded_table.DATA
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     was = {entry_id(e): e for e in (held or {}).get("entries", [])}
-    rows, filed, standing = None, [], []
+    rows, filed, standing = {}, [], []
     for eid, mine, theirs in wrong:
         entry = by_id[eid]
         ann = entry.get("annotation") or (was.get(eid) or {}).get("annotation")
@@ -115,20 +115,19 @@ def blind_typos(puzzle, wrong, held=None, data=None):
         why = (f"The published key has {theirs_letters}, but the stored {op} wordplay spells {ours} "
                f"letter for letter and cannot spell {theirs_letters}; letter(s) {cells} of the "
                f"answer are held by no crossing light.")
-        rows = sharded_table.load("source_answer_wrong", data) if rows is None else rows
         file_row(puzzle["id"], entry, theirs_letters, ours, why, rows)
         entry["annotation"] = ann
         filed.append((eid, mine, theirs))
         print(f"  published typo {eid}: answer is {ours}, the key printed {theirs_letters}")
     if filed:
-        sharded_table.save("source_answer_wrong", rows, data)
+        sharded_table.update("source_answer_wrong", rows, data)
         if held and held.get("annotatedBy") and not puzzle.get("annotatedBy"):
             puzzle["annotatedBy"] = held["annotatedBy"]
     return filed, standing
 
 
 def file_row(puzzle_id, entry, served, corrected, why, rows):
-    """File the claim: the row into `rows` (the table, saved by the caller) and
+    """File the claim: the row into `rows` (the caller's, for sharded_table.update) and
     this process's SOURCE_ANSWER_WRONG, the corrected letters into `entry`'s
     grid. Returns the row."""
     row = [served, corrected, why.strip()]

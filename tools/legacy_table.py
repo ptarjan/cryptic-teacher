@@ -85,7 +85,7 @@ def fold_stray(name):
     rows = sharded_table.load(name)
     new = {k: v for k, v in filed.items() if k not in rows}
     if new:
-        sharded_table.save(name, {**rows, **new})
+        sharded_table.update(name, new)
         print(f"legacy_table: {len(new)} rows of a stray {rel} moved into its shards")
 
 

@@ -356,10 +356,10 @@ def answer_typos(puzzle, raw, fill, sources=None):
 def file_typos(puzzle, typos):
     """File what answer_typos accepted: the corrected letters into the grid
     and the rows of source_answer_wrong, through answer_typo.file_row as
-    annotate_check does. Returns the table, for the caller to save once the
-    puzzle file is written."""
+    annotate_check does. Returns those rows, for the caller to file
+    (sharded_table.update) once the puzzle file is written."""
     by_id = {entry_id(e): e for e in puzzle["entries"]}
-    rows = sharded_table.load("source_answer_wrong")
+    rows = {}
     for eid, (served, fixed, why) in typos.items():
         answer_typo.file_row(puzzle["id"], by_id[eid], served, fixed, why, rows)
     return rows
@@ -1007,7 +1007,7 @@ def main():
             print_view(puzzle["id"])
         return
     if answer_rows is not None:
-        sharded_table.save("source_answer_wrong", answer_rows)
+        sharded_table.update("source_answer_wrong", answer_rows)
         print(f"filed {', '.join(typos)} as the paper's misprint (source_answer_wrong)")
     print(f"wrote {len(puzzle['entries'])} solutions into {path} (marked unofficial)")
     if args.view:

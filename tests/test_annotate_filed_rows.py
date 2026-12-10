@@ -73,6 +73,24 @@ try:
     check("this process sees the rows", F.corrected_clue("times-18749", a) == mended
           and V.SETTER_ERROR[("times-18749", b)][1] == "FUMBLER")
 
+    # Siblings filing at the same moment, in this shard and another, keep their rows
+    # (12-10: times-20993's, filed within a second of times-20927's, were gone by its next check).
+    siblings = {"times-18001/1-across": ["s", "p", "why"], "times-22317/99-down": ["s", "p", "why"]}
+
+    class Sibling(dict):
+        def __setitem__(self, key, row):   # file_rows sets it once its tables are read, before they are written
+            super().__setitem__(key, row)
+            AC.sharded_table.update("source_clue_wrong", siblings, data)
+    real, F.SOURCE_CLUE_WRONG = F.SOURCE_CLUE_WRONG, Sibling(F.SOURCE_CLUE_WRONG)
+    try:
+        pending.write_text(json.dumps({**ann, a: {**ann[a], "printedClue": [mended, "OCR misread: the OCR read test words"]}}))
+        filed, err = AC.file_rows(path, pending, data)
+    finally:
+        F.SOURCE_CLUE_WRONG = real
+    now = AC.sharded_table.load("source_clue_wrong", data)
+    check("a sibling's rows filed meanwhile stay", err is None and len(filed) == 1
+          and f"times-18749/{a}" in now and all(now.get(k) == v for k, v in siblings.items()))
+
     # A re-run keeps what the source served, not the mended text.
     ann[a]["printedClue"] = ["Printed words, a reword", "OCR misread: the OCR read test words"]
     pending.write_text(json.dumps(ann))

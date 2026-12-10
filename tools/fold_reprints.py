@@ -116,7 +116,7 @@ def rekey(pairs):
         before = sharded_table.load(name)
         rows = json.loads(sub(json.dumps(before)), object_pairs_hook=unique_keys)
         moved = {sub(json.dumps(k))[1:-1] for k in before if k.split("/", 1)[0] in pairs}
-        sharded_table.save(name, shown_rows(rows, moved))
+        sharded_table.update(name, sharded_table.changes(before, shown_rows(rows, moved)))
     ninas = root / "tools" / "data" / "ninas.json"
     ninas.write_text(dump_lines(json.loads(sub(ninas.read_text(encoding="utf-8")))),
                      encoding="utf-8")

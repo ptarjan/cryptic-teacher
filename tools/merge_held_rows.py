@@ -187,23 +187,47 @@ def idle_from_head(head, merged, busy):
     return out + [r for rows in mine.values() for r in rows]
 
 
+#: Merges of one file tried unlocked before one with the tables' lock held throughout.
+TRIES = 3
+
+
 def merge_file(path):
-    """Merge the keyed file `path`'s working copy with HEAD's; True when it changed."""
-    head = git("show", f"HEAD:{path}")
-    work = Path(path).read_text() if Path(path).is_file() else None
+    """Merge the keyed file `path`'s working copy with HEAD's; True when it changed.
+
+    The merge reads up to HISTORY versions, and runs file rows in the copy meanwhile: a merge
+    of the copy as it had been, put over it, took those rows out (times-22276, 12-10). So it is
+    put there under the tables' lock and only over the copy it merged; else it is done again."""
+    import sharded_table
+    for _ in range(TRIES):
+        work, merged = merge_text(path)
+        if merged is None:
+            return False
+        with sharded_table.locked():
+            if text_of(path) == work:
+                replace(Path(path), merged)
+                return True
+    with sharded_table.locked():
+        _, merged = merge_text(path)
+        if merged is not None:
+            replace(Path(path), merged)
+        return merged is not None
+
+
+def text_of(path):
+    return Path(path).read_text() if Path(path).is_file() else None
+
+
+def merge_text(path):
+    """(`path`'s working copy, that merged with HEAD's); the merge is None when it changes nothing."""
+    head, work = git("show", f"HEAD:{path}"), text_of(path)
     if head is None or work is None:
-        return False
+        return work, None
     h, w = parse(head), parse(work)
     if h is None or w is None:
         print(f"merge_held_rows: {path} does not parse; left as it is", file=sys.stderr)
-        return False
-    if h == w:
-        return False
-    merged = three_way(path, head, work)
-    if merged is None or parse(merged) == w:
-        return False
-    replace(Path(path), merged)
-    return True
+        return work, None
+    merged = None if h == w else three_way(path, head, work)
+    return work, None if merged is None or parse(merged) == w else merged
 
 
 def three_way(path, head, work):

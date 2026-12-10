@@ -322,9 +322,14 @@ def stage(*pids):
 
 
 def _guard(rel):
-    """The queue's lock around a read-modify-write of a LIST_RELS file."""
+    """The lock around a read-modify-write of `rel`: the queue's for a LIST_RELS file, the
+    tables' for one of theirs, where a sibling's check files rows meanwhile."""
+    if rel == REL:
+        return contextlib.nullcontext()
+    if not is_list(rel):
+        return sharded_table.locked(TOOLS / "data")
     import shape_queue
-    return shape_queue.locked() if is_list(rel) else contextlib.nullcontext()
+    return shape_queue.locked()
 
 
 def _write(rel, path, text):

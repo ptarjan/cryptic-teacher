@@ -48,10 +48,8 @@ def main(argv):
         _, row = fix(puzzle, eid, text, why)
     except ValueError as err:
         raise SystemExit(str(err))
-    rows = sharded_table.load(TABLE)
-    rows[f"{pid}/{eid}"] = row
     fetcher.write_puzzle_file(path, puzzle)
-    sharded_table.save(TABLE, rows)
+    sharded_table.update(TABLE, {f"{pid}/{eid}": row})
     print(f"{pid} {eid}: {text!r}")
 
 

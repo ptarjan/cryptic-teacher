@@ -18,11 +18,21 @@ row goes and a merge never sees one row in two files. Every shard is a flat
 object keyed "puzzle id/entry id", one row per line (json_merge.dump_lines), and
 merged per key by .gitattributes' json-keys driver.
 
-load(name) is the whole table, save(name, rows) writes only the shards whose
-rows changed and deletes a shard left empty. For a table not sharded they read
-and write the one file tools/data/<name>.json, so a caller needs not know.
+load(name) is the whole table; update(name, {key: row, or None to drop it}) changes
+those rows and no others. For a table not sharded they read and write the one
+file tools/data/<name>.json, so a caller needs not know.
+
+The burn runs 20-odd puzzles in one tree, each filing rows of these tables, so a
+writer never puts back a whole table it read earlier: that took out every row a
+sibling, in any shard, had filed since the read (12-10: times-23246, 20993, 24375:
+one check said "filed", the next "clue changed under an annotation"). update()
+reads, changes and writes under locked(), which every other read-then-write of
+these files takes too (tools/own_rows.py, merge_held_rows.py, the burn's sync).
+save(name, rows) replaces the whole table: for re-cutting shards, and tests.
 """
+import contextlib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -105,9 +115,54 @@ def split(rows):
     return out
 
 
+@contextlib.contextmanager
+def locked(data=None):
+    """Exclusive hold on every table of the folder `data`, for a read-then-write. The
+    lock is on the folder itself: nothing to create or ignore, the same for every
+    process in the tree whatever its TMPDIR, and a shell takes it too (`exec 6<tools/data
+    && flock 6`). Not re-entrant: never call update() or save() inside it."""
+    try:
+        import fcntl   # POSIX only: the desktop's OCR code runs on Windows
+    except ImportError:
+        yield
+        return
+    data = Path(data or DATA)
+    data.mkdir(parents=True, exist_ok=True)
+    fd = os.open(data, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
+
+
+def update(name, changed, data=None):
+    """Set each key of `changed` in table `name` to its row, or drop it where that is
+    None; every other row stays as the files have it now. Returns the paths written."""
+    if not changed:
+        return []
+    with locked(data):
+        rows = load(name, data)
+        rows.update(changed)
+        return _save(name, {k: v for k, v in rows.items() if v is not None}, data)
+
+
+def changes(before, after):
+    """What update() takes to turn the rows `before` into `after`."""
+    return {**{k: None for k in before if k not in after},
+            **{k: v for k, v in after.items() if k not in before or before[k] != v}}
+
+
 def save(name, rows, data=None):
-    """Write table `name` as `rows`: a shard whose rows are unchanged is not
-    touched, a shard with none left is removed. Returns the paths written."""
+    """Replace the whole of table `name` by `rows`, whatever it holds now. A writer
+    of some rows calls update()."""
+    with locked(data):
+        return _save(name, rows, data)
+
+
+def _save(name, rows, data):
+    """Write table `name` as `rows`, the lock held: a shard whose rows are unchanged is
+    not touched, a shard with none left is removed. Returns the paths written."""
     from json_merge import dump_lines, write_atomic
     data = Path(data or DATA)
     if not sharded(name):
@@ -120,9 +175,8 @@ def save(name, rows, data=None):
     written = []
     for shard, part in wanted.items():
         p = d / f"{shard}.json"
-        text = dump_lines(part)
-        if not p.exists() or p.read_text(encoding="utf-8") != text:
-            write_atomic(p, text)
+        if not p.exists() or _read(p) != part:
+            write_atomic(p, dump_lines(part))
             written.append(p)
     for p in d.glob("*.json"):
         if p.stem not in wanted:

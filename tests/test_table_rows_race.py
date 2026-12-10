@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+# A row filed in a shared correction table stays there whatever a sibling writes.
+#
+#     python3 tests/test_table_rows_race.py
+#
+# The burn runs many puzzles in one tree, each filing rows of source_clue_wrong,
+# source_answer_wrong, setter_error and blog_disagree. A writer that read a table, and wrote it
+# back whole, took out the rows filed in between, in its own shard and every other
+# (12-10: times-23246, 20993, 22276, 24375: filed, then "clue changed under an annotation").
+# tests/test_annotate_filed_rows.py holds annotate_check's own filing to it.
+import _path  # puts tools/ on sys.path
+import multiprocessing
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import threading
+from pathlib import Path
+
+import discard_clue_rows
+import merge_held_rows
+import own_rows
+import sharded_table
+
+TOOLS = Path(sharded_table.__file__).resolve().parent
+fails = 0
+
+
+def check(name, ok):
+    global fails
+    print(("  ok: " if ok else "  FAIL: ") + name)
+    fails += not ok
+
+
+ROW = ["as served", "as printed", "why"]
+#: What a sibling files meanwhile: one in the writer's shard, one in another.
+SIBLING = {"times-20927/1-across": ROW, "times-22317/7-down": ROW}
+
+
+def seed(data):
+    sharded_table.save("source_clue_wrong", {"times-20993/3-down": ROW, "times-20100/1-across": ROW}, data)
+
+
+def held(data, name="source_clue_wrong"):
+    return set(sharded_table.load(name, data))
+
+
+def file_many(name, data, start, n):
+    start.wait()
+    for i in range(10):
+        sharded_table.update(name, {f"times-{20000 + 400 * n + i}/1-across": ROW}, data)
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    # Every process files ten rows at once, in a sharded table and a one-file one.
+    for name in ("source_clue_wrong", "setter_error"):
+        ctx = multiprocessing.get_context("fork")
+        start = ctx.Barrier(6)
+        procs = [ctx.Process(target=file_many, args=(name, Path(tmp), start, n)) for n in range(6)]
+        for p in procs:
+            p.start()
+        for p in procs:
+            p.join()
+        check(f"six puzzles filing at once in {name} lose no row", len(held(tmp, name)) == 60)
+
+with tempfile.TemporaryDirectory() as tmp:
+    seed(tmp)
+    sharded_table.update("source_clue_wrong", {"times-20993/3-down": None, **SIBLING}, tmp)
+    check("update() drops a row given as None and leaves the others",
+          held(tmp) == {"times-20100/1-across", *SIBLING})
+    check("changes() is what turns one table into another",
+          sharded_table.changes({"a": 1, "b": 2, "c": 3}, {"a": 1, "b": 4, "d": 5}) == {"c": None, "b": 4, "d": 5})
+
+# A discarded run's rows go; a row filed while they were being judged does not.
+with tempfile.TemporaryDirectory() as tmp:
+    seed(tmp)
+    real = discard_clue_rows.shown_texts
+
+    def shown_texts(pid):
+        sharded_table.update("source_clue_wrong", SIBLING, tmp)
+        return {}
+    discard_clue_rows.shown_texts = shown_texts
+    try:
+        gone = discard_clue_rows.drop_unshown("times-20993", tmp)
+    finally:
+        discard_clue_rows.shown_texts = real
+    check("a discard takes its own puzzle's row and no sibling's",
+          gone == ["3-down"] and held(tmp) == {"times-20100/1-across", *SIBLING})
+
+with tempfile.TemporaryDirectory() as tmp:
+    tree = Path(tmp)
+    data = tree / "tools" / "data"
+    shard = "tools/data/source_clue_wrong/times-20.json"
+
+    def git(*args):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=tree, check=True,
+                       capture_output=True)
+    sharded_table.save("source_clue_wrong", {"times-20100/1-across": ROW}, data)
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-qm", "base")
+
+    # own_rows revert: a sibling filing while it works waits its turn.
+    seed(data)
+    threads = []
+    real = own_rows._head, own_rows.TOOLS, own_rows.FETCHER, own_rows.splice, own_rows.git, own_rows._lists
+
+    def head(rel):
+        if rel == shard:
+            threads.append(threading.Thread(target=sharded_table.update, args=("source_clue_wrong", SIBLING, data)))
+            threads[-1].start()
+            threads[-1].join(0.5)   # done by then only when nothing holds it off
+        return real[0](rel)
+    own_rows._head, own_rows.TOOLS, own_rows.FETCHER = head, tree / "tools", Path(__file__)
+    own_rows.splice, own_rows._lists = (lambda base, donor, pid: base), (lambda *pids: ())
+    own_rows.git = lambda *args, **kw: "{}"   # fetch_puzzle.py's and setter_error.json's text at HEAD
+    (data / "setter_error.json").write_text("{}")
+    try:
+        own_rows.revert("times-20993")
+    finally:
+        own_rows._head, own_rows.TOOLS, own_rows.FETCHER, own_rows.splice, own_rows.git, own_rows._lists = real
+    for t in threads:
+        t.join()
+    check("a revert takes its own puzzle's row and no sibling's",
+          len(threads) == 1 and held(data) == {"times-20100/1-across", *SIBLING})
+
+    # The sync's merge of origin's rows into a copy the runs go on filing in.
+    sharded_table.save("source_clue_wrong", {"times-20100/1-across": ROW, "times-20200/2-down": ROW}, data)
+    git("commit", "-qam", "origin's new row")
+    sharded_table.save("source_clue_wrong", {"times-20100/1-across": ROW, "times-20993/3-down": ROW}, data)
+    real, merges = merge_held_rows.three_way, []
+
+    def three_way(path, head, work):
+        merged = real(path, head, work)
+        if not merges:
+            sharded_table.update("source_clue_wrong", SIBLING, data)
+        merges.append(path)
+        return merged
+    merge_held_rows.three_way = three_way
+    was, cwd, sharded_table.DATA = sharded_table.DATA, os.getcwd(), data
+    os.chdir(tree)
+    try:
+        merge_held_rows.merge_file(shard)
+    finally:
+        os.chdir(cwd)
+        sharded_table.DATA = was
+        merge_held_rows.three_way = real
+    check("a row filed while a sync merges its shard stays, and the merge is done over it",
+          len(merges) == 2 and held(data) == {"times-20100/1-across", "times-20200/2-down", "times-20993/3-down", *SIBLING})
+
+# save() puts back a whole table as it was read: no tool calls it.
+callers = [p.name for p in sorted(TOOLS.glob("*.py")) if p.name != "sharded_table.py"
+           and re.search(r"\bsharded_table\.save\(", p.read_text(encoding="utf-8"))]
+check(f"every tool files rows through sharded_table.update {callers or ''}", not callers)
+
+sys.exit(1 if fails else 0)

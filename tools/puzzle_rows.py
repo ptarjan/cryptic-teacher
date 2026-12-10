@@ -47,10 +47,11 @@ def load_table(name, root=ROOT):
     return sharded_table.load(name, Path(root) / "tools" / "data")
 
 
-def save_table(name, rows, root=ROOT):
-    """Write the table; returns the files changed (shards: only those that moved)."""
+def update_table(name, before, after, root=ROOT):
+    """Write what `after` changes of the rows `before`; returns the files changed (shards: only
+    those that moved)."""
     import sharded_table
-    return sharded_table.save(name, rows, Path(root) / "tools" / "data")
+    return sharded_table.update(name, sharded_table.changes(before, after), Path(root) / "tools" / "data")
 
 
 def key_id(key):
@@ -87,7 +88,7 @@ def retire(old, new=None, root=ROOT):
                 if moved not in rows:
                     out[moved] = value
         if changed:
-            written += save_table(name, out, root)
+            written += update_table(name, rows, out, root)
     light = Path(root) / LIGHT_TABLE
     if light.exists() and old in light_ids(light.read_text(encoding="utf-8")):
         print(f"puzzle_rows: SOURCE_LIGHT_WRONG in {LIGHT_TABLE} keys {old}; "

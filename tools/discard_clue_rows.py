@@ -44,14 +44,12 @@ def drop_unshown(pid, data_dir=DATA):
     rows = sharded_table.load(TABLE, data_dir)
     shown = shown_texts(pid)
     gone = []
-    for key, (served, printed, why) in list(rows.items()):
+    for key, (served, printed, why) in rows.items():
         row_pid, eid = key.split("/", 1)
         if row_pid == pid and (eid not in shown or validate_committed.clue_row_disk_problems(
                 shown[eid], served, printed, why)):
             gone.append(eid)
-            del rows[key]
-    if gone:
-        sharded_table.save(TABLE, rows, data_dir)
+    sharded_table.update(TABLE, {f"{pid}/{eid}": None for eid in gone}, data_dir)
     return gone
 
 

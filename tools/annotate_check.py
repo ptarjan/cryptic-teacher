@@ -991,13 +991,12 @@ def file_rows(path, pending, data=DATA):
         return [], "\n  also ".join(wrong)
     tables = {}
     for field, eid, v in wants:
-        name = FILED[field][0]
-        rows = tables.setdefault(name, sharded_table.load(name, data))
+        rows = tables.setdefault(FILED[field][0], {})   # this run's own, never a sibling's
         key = f"{puzzle['id']}/{eid}"
         row = [x.strip() for x in v]
         if field == "printedClue":
-            shown = clue_as_shown(rows.get(key), by_id[eid], committed)
-            row =["" if validate_annotations.is_blank_clue(shown) else shown] + row
+            shown = clue_as_shown(clue_rows.get(key), by_id[eid], committed)
+            row = ["" if validate_annotations.is_blank_clue(shown) else shown] + row
             fetch_puzzle.SOURCE_CLUE_WRONG[(puzzle["id"], eid)] = tuple(row)
         elif field == "answerTypo":
             answer_typo.file_row(puzzle["id"], by_id[eid], served[eid], fixes[eid], row[1], rows)
@@ -1011,7 +1010,7 @@ def file_rows(path, pending, data=DATA):
         rows[key] = row
         del ann[eid][field]
     for name, rows in tables.items():
-        sharded_table.save(name, rows, data)
+        sharded_table.update(name, rows, data)
     if fixes:
         fetch_puzzle.write_puzzle_file(path, puzzle)
     write_pending(pending, ann)

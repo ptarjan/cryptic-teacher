@@ -157,9 +157,7 @@ def keep_ours(pid, eid, fields, why):
         return f"no puzzle {pid}"
     if eid not in {entry_id(e) for e in read_puzzle_view(path)["entries"]}:
         return f"{eid}: not an entry of {pid}"
-    rows = sharded_table.load(TABLE_NAME)
-    rows[f"{pid}/{eid}"] = [fields, why.strip()]
-    sharded_table.save(TABLE_NAME, rows)
+    sharded_table.update(TABLE_NAME, {f"{pid}/{eid}": [fields, why.strip()]})
     V.BLOG_DISAGREE[(pid, eid)] = (fields, why.strip())  # this process's checks see it at once
     return None
 
