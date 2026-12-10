@@ -146,6 +146,23 @@ check("a clue read onto a second light stays on the one its count fills",
 blog = scan("Poet moving unhurriedly (37)", enumeration="7")
 blog["source"]["retrievedFrom"] = "blog"
 check("a blog's second count is left alone", fetch_puzzle.mend_left_counts(blog), blog)
+# A puzzle a page reader has just built names no channel (provenance.stamp gives it after the mend runs), so the
+# writer's own generator is the channel: a first read ending "()" or "(0)" was refused whole by the SHAPE gate
+# (12-10: independent-2008, 2041, 2042, 2050, telegraph-14407, sundaytimes-597, independent-1997).
+fresh = scan("The French coach is about to pass through ()")
+del fresh["source"]
+check("a fresh page's count is cut by its generator's channel",
+      fetch_puzzle.mend_left_counts(fresh, "tools/file_archive_org_puzzles.py")["entries"][0]["clue"],
+      {"text": "The French coach is about to pass through"})
+check("with no generator and no channel it is left alone", fetch_puzzle.mend_left_counts(fresh), fresh)
+fresh = scan("A quarter should come to nothing (0)")
+del fresh["source"]
+check("a count of nothing is cut too",
+      fetch_puzzle.mend_left_counts(fresh, "tools/file_archive_org_puzzles.py")["entries"][0]["clue"],
+      {"text": "A quarter should come to nothing"})
+blog = scan("Poet moving unhurriedly (37)", enumeration="7")
+del blog["source"]
+check("a blog tool's fresh puzzle is left alone", fetch_puzzle.mend_left_counts(blog, "tools/fetch_puzzle.py"), blog)
 left = copy.deepcopy(puzzle)
 left["source"] = {**left.get("source", {}), "retrievedFrom": "newspaper"}
 left["entries"][0]["clue"]["text"] += " (3)"

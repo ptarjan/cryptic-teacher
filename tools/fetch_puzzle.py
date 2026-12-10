@@ -1203,7 +1203,8 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     puzzle = quotes.straighten(puzzle)
     puzzle = drop_stale_annotations(puzzle, *written)
     # The count a scan reader left on a clue's words goes; no filer's reading keeps it (enumeration.left_count).
-    puzzle = mend_left_counts(puzzle)
+    # A puzzle built fresh from a page names no channel yet (provenance.stamp gives it below): the generator's is the one.
+    puzzle = mend_left_counts(puzzle, generator)
     # A puzzle built fresh from a page names only its url; the file's own
     # source says when it was acquired, and re-fetching it does not change
     # that. The old answers' origin is carried under whatever solutions the
@@ -2642,7 +2643,7 @@ def left_count_totals(puzzle, e):
     return {t for t in (e.get("length"), group) if t}
 
 
-def mend_left_counts(puzzle):
+def mend_left_counts(puzzle, generator=None):
     """`puzzle` with the count a scan reader left on a clue's words taken off (enumeration.left_count), for
     an OCR channel's clue only: a scan's clue ends at its own count, which has its own key. Whatever the count's
     misreading (a comma lost: "(74)" for "7,4"; a digit: "(37)"; its tail: "(6,2,7,5,2,)"; nothing: "()"), it is
@@ -2651,8 +2652,13 @@ def mend_left_counts(puzzle):
     quoting words the cut took goes, as drop_stale_annotations drops one. A clue the cut leaves the same as
     another of its list is the other's, read onto this light with the other's count ("Penman penned (4)" on a
     light of eight): it is filed missing, to be read again. Run on every write, any filer; the same rule
-    puzzle_integrity's SHAPE check refuses by."""
-    if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+    puzzle_integrity's SHAPE check refuses by. A puzzle built fresh from a page has no source.retrievedFrom until
+    provenance.stamp (after this runs in write_puzzle_file), so `generator`'s channel stands for it (12-10: a first read
+    ending "... ()" was refused whole by the SHAPE check this mend is for: independent-2008, 2041, 2042, 2050)."""
+    channel = (puzzle.get("source") or {}).get("retrievedFrom")
+    if channel is None and generator:
+        channel = provenance.channel_of(generator)
+    if channel not in provenance.OCR_CHANNELS:
         return puzzle
     entries = puzzle.get("entries") or []
     lights = {x.get("number") for x in entries}
