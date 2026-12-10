@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "CAPABILITY",
+    "sure": 98,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "COLD",
+    "sure": 95,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "PARSONAGE",
+    "sure": 98,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "STOP",
+    "sure": 93,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "STARCAST",
+    "sure": 85,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "HOSTAGES",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "SPIDERSWEB",
+    "sure": 95,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "PLAYERS",
+    "sure": 97,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "RELEASE",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "HYDRA",
+    "sure": 99,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "WELL",
+    "sure": 92,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "WHITEWASH",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "DEUCE",
+    "sure": 98,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "BEERBARREL",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +107,30 @@
    "clue": {
     "text": "Brown old gardener displays skill",
     "enumeration": "10"
+   },
+   "solution": "CAPABILITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brown old gardener",
+      "at": 0,
+      "meaning": "the nickname of Lancelot Brown, the 18th-century English landscape gardener"
+     },
+     {
+      "text": "skill",
+      "at": 28,
+      "meaning": "the power or talent to do something"
+     }
+    ],
+    "explanation": {
+     "surface": "A sun-tanned elderly gardener shows how good they are at the job.",
+     "walkthrough": "'Brown' looks like a colour but is a surname: Lancelot Brown laid out the parks of many English country houses and is always known by his nickname.",
+     "definitionFit": "The landscape designer Lancelot Brown was nicknamed this for seeing potential in estates, and the same word means competence or talent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brown"
+    }
    }
   },
   {
@@ -42,6 +144,30 @@
    "clue": {
     "text": "A condition of low degree that causes many a blow",
     "enumeration": "4"
+   },
+   "solution": "COLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A condition of low degree",
+      "at": 0,
+      "meaning": "the degrees are those on a thermometer, and few of them"
+     },
+     {
+      "text": "that causes many a blow",
+      "at": 26,
+      "meaning": "the blows are of the nose, into a handkerchief"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Low degree' suggests humble rank and 'blow' a punch; one is a temperature, the other is what you do to a streaming nose.",
+     "definitionFit": "Low temperature is one sense, and the sniffly illness that has you blowing your nose is the other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -55,6 +181,34 @@
    "clue": {
     "text": "Living quarters!",
     "enumeration": "9"
+   },
+   "solution": "PARSONAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Living quarters!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Living quarters!",
+       "at": 0,
+       "note": "a living is also a church post with an income, so these are the quarters that come with it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the Church of England a 'living' is a clergyman's paid post, and a house comes with it.",
+     "definitionFit": "A vicar or rector's post is called a living, and this is the house provided for its holder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Living"
+    }
    }
   },
   {
@@ -68,6 +222,59 @@
    "clue": {
     "text": "Eat a pound up first, and make a sheepish complaint",
     "enumeration": "5"
+   },
+   "solution": "BLEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make a sheepish complaint",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 15,
+       "note": "what it follows in the clue is to be placed at the start"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 12,
+         "note": "in a down clue, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a pound",
+         "at": 4,
+         "gives": "LB",
+         "note": "lb is the abbreviation for a pound in weight"
+        }
+       ]
+      },
+      {
+       "words": "Eat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner gobbles a whole pound of food before grumbling shyly about it.",
+     "walkthrough": "The pound is the weight, not the money: 'up' turns LB into BL, and 'first' puts it before EAT.",
+     "definitionFit": "Sheep make this plaintive cry, so the complaint is sheepish in the literal sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sheepish"
+    }
    }
   },
   {
@@ -81,6 +288,57 @@
    "clue": {
     "text": "Go up into the limes to find china-town",
     "enumeration": "7"
+   },
+   "solution": "LIMOGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "china-town",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 6,
+       "note": "one piece is to be placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "limes",
+       "at": 15
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 3,
+         "note": "in a down clue, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Go",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone climbs among the lime trees to look for the Chinese quarter.",
+     "walkthrough": "'up' turns GO into OG and 'into' puts it inside LIMES. The town has nothing to do with China the country: it makes porcelain.",
+     "definitionFit": "This French city is famous for its porcelain, so it is a town of china."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "china-town"
+    }
    }
   },
   {
@@ -94,6 +352,44 @@
    "clue": {
     "text": "Pronounced trust in some bonds",
     "enumeration": "7"
+   },
+   "solution": "TRUSSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in some bonds",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TRUSSED",
+     "indicators": [
+      {
+       "text": "Pronounced",
+       "at": 0,
+       "note": "pronounced means spoken, so a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trust",
+       "at": 11,
+       "gives": "TRUST",
+       "note": "the word itself is the one to be said"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor has marked confidence in certain government securities.",
+     "walkthrough": "'Pronounced' looks like 'marked' but signals the sound of TRUST; the bonds are ropes, not investments.",
+     "definitionFit": "Someone tied up, like a chicken for the oven, is held in bonds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bonds"
+    }
    }
   },
   {
@@ -107,6 +403,30 @@
    "clue": {
     "text": "Stay for a period in America",
     "enumeration": "4"
+   },
+   "solution": "STOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stay",
+      "at": 0,
+      "meaning": "to remain somewhere, as at a hotel for the night"
+     },
+     {
+      "text": "a period in America",
+      "at": 9,
+      "meaning": "Americans call the dot at the end of a sentence a period; the British put 'full' before their word for it"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone spends a spell of time in the United States.",
+     "walkthrough": "The period is punctuation, not a length of time: it is what Americans call the British full point.",
+     "definitionFit": "To stay at a place is to lodge there, and the American period is Britain's full mark ending a sentence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "period"
+    }
    }
   },
   {
@@ -120,6 +440,56 @@
    "clue": {
     "text": "Silent cat climbs over it",
     "enumeration": "5"
+   },
+   "solution": "TACIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 18,
+       "note": "in a down clue, over means placed above"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbs",
+         "at": 11,
+         "note": "in a down clue, climbing means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cat",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat scrambles noiselessly over an obstacle.",
+     "walkthrough": "'climbs' turns CAT into TAC, and 'over' puts it above IT in the down column.",
+     "definitionFit": "A silent agreement is one understood without being spoken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -131,8 +501,44 @@
    },
    "length": 10,
    "clue": {
-    "text": "Her pen lies but the com composition is gripping",
+    "text": "Her pen lies but the composition is gripping",
     "enumeration": "10"
+   },
+   "solution": "PREHENSILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gripping",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "but the composition",
+       "at": 13,
+       "note": "a composition is something put together, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Her pen lies",
+       "at": 0,
+       "note": "these letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "She writes untruths, but the story is enthralling.",
+     "walkthrough": "'gripping' is meant literally, as a monkey's tail grips a branch, not as a thrilling read.",
+     "definitionFit": "Describes a tail or limb able to grasp and hold things."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gripping"
+    }
    }
   },
   {
@@ -152,6 +558,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STARCAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horoscope",
+      "at": 0,
+      "meaning": "a chart drawn up by an astrologer is said to be cast, from heavenly bodies"
+     },
+     {
+      "text": "that promises first- class drama",
+      "at": 10,
+      "meaning": "a line-up of famous actors should mean a fine play"
+     }
+    ],
+    "explanation": {
+     "surface": "An astrologer's chart foretells thrilling events ahead.",
+     "walkthrough": "An astrologer casts a horoscope from the heavens, and celebrated actors make up the second sense.",
+     "definitionFit": "Astrologers cast horoscopes from the stars, and a company made up of leading actors ought to give an excellent play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drama"
+    }
    }
   },
   {
@@ -165,6 +596,40 @@
    "clue": {
     "text": "A big change from lager",
     "enumeration": "5"
+   },
+   "solution": "LARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "big",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change from",
+       "at": 6,
+       "note": "a change means the letters are altered in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lager",
+       "at": 18,
+       "note": "these letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker tries something very different from the usual beer.",
+     "definitionFit": "Both are everyday adjectives for great size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -178,6 +643,60 @@
    "clue": {
     "text": "A facial adornment must have nothing in to ache",
     "enumeration": "9"
+   },
+   "solution": "MOUSTACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A facial adornment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "have",
+         "at": 24,
+         "note": "to have something in is to contain it"
+        },
+        {
+         "text": "in",
+         "at": 37,
+         "note": "with the earlier verb, this shows one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "must",
+         "at": 19
+        },
+        {
+         "words": "nothing",
+         "at": 29,
+         "gives": "O",
+         "note": "nothing is the figure zero, which looks like the letter O"
+        }
+       ]
+      },
+      {
+       "words": "ache",
+       "at": 43
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something worn on the face should be empty if it is to hurt.",
+     "walkthrough": "'must' looks like a plain verb but is a piece of the wordplay: 'have ... in' opens it up to take O, giving MOUST.",
+     "definitionFit": "Hair grown on the upper lip is worn as decoration for the face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "must"
+    }
    }
   },
   {
@@ -191,6 +710,34 @@
    "clue": {
     "text": "They are held to be living pledges",
     "enumeration": "8"
+   },
+   "solution": "HOSTAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are held to be living pledges",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are held to be living pledges",
+       "at": 0,
+       "note": "'held' is meant as kept prisoner, and the pledges are people given as security"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'held to be' reads as 'considered to be', but these people are physically held.",
+     "definitionFit": "Captives kept as security until terms are met are human pledges, and they are held."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "held"
+    }
    }
   },
   {
@@ -202,8 +749,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Heart broken while still young, vet old",
+    "text": "Heart broken while still young, yet old",
     "enumeration": "5"
+   },
+   "solution": "RATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "while still young, yet old",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 6,
+       "note": "something broken is in pieces, so the letters come apart and are reassembled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heart",
+       "at": 0,
+       "note": "these letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster crossed in love feels aged before their time.",
+     "walkthrough": "'yet old' tells you the word itself is antique: Milton writes of 'the rathe primrose', the one that blooms early.",
+     "definitionFit": "An archaic word for early, as in early in life or the season: young in meaning but old as a word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -223,6 +805,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SPIDERSWEB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flying net-work!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flying net-work!",
+       "at": 0,
+       "note": "split the second word at its hyphen: it is a piece of net made to catch things that fly"
+      }
+     ]
+    },
+    "spelling": "SPIDER'S WEB",
+    "explanation": {
+     "walkthrough": "'Flying' suggests an airline's routes, but the hyphen points to a real net, and the fliers are insects.",
+     "definitionFit": "This fine mesh, spun to trap flying insects, is net made by an eight-legged worker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flying"
+    }
    }
   },
   {
@@ -236,6 +847,34 @@
    "clue": {
     "text": "Did they act as no gentlemen?",
     "enumeration": "7"
+   },
+   "solution": "PLAYERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did they act as no gentlemen?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did they act as no gentlemen?",
+       "at": 0,
+       "note": "to act is to perform on stage, and in cricket the Gentlemen (amateurs) met a team of paid men"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "English cricket staged a yearly match between the amateurs, called Gentlemen, and the professionals, until 1962. The professionals' name also means actors.",
+     "definitionFit": "Stage actors have this name, and so did the professional cricketers who were the Gentlemen's opponents."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gentlemen"
+    }
    }
   },
   {
@@ -249,6 +888,60 @@
    "clue": {
     "text": "In the end she follows me and is caught",
     "enumeration": "8"
+   },
+   "solution": "ENMESHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "caught",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one part is to be placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "end",
+       "at": 7
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "follows",
+         "at": 15,
+         "note": "one piece comes after another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 23
+        },
+        {
+         "words": "she",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman trails the speaker and is finally captured.",
+     "walkthrough": "'In the end' looks like 'finally', but read it literally: 'follows' sets SHE after ME, and the two go inside END.",
+     "definitionFit": "Something tangled in a net is trapped or caught."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -262,6 +955,51 @@
    "clue": {
     "text": "Specific measures require a card returned to a Naval vessel",
     "enumeration": "7"
+   },
+   "solution": "DRACHMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Specific measures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 33,
+         "note": "returned means sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "card",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "Naval vessel",
+       "at": 47,
+       "gives": "HMS",
+       "note": "HMS, Her (or His) Majesty's Ship, begins the name of a Royal Navy vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Special steps call for a card to be sent back to a warship.",
+     "walkthrough": "The 'measures' are units, not steps taken. 'returned' turns CARD into DRAC.",
+     "definitionFit": "These are units of weight, an eighth of an ounce in the old apothecaries' system."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measures"
+    }
    }
   },
   {
@@ -275,6 +1013,68 @@
    "clue": {
     "text": "Does he speak of a painter discovered in a hunger disturbance?",
     "enumeration": "9"
+   },
+   "solution": "HARANGUER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "discovered in",
+       "at": 27,
+       "note": "to be discovered in something is to be found inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbance",
+         "at": 50,
+         "note": "a disturbance upsets the order of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hunger",
+         "at": 43,
+         "note": "these letters are the raw material"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 17
+        },
+        {
+         "words": "painter",
+         "at": 19,
+         "gives": "RA",
+         "note": "RA is Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker tells of an artist found among rioters demanding food.",
+     "walkthrough": "'disturbance' rearranges HUNGER as HNGUER, and 'discovered in' puts A + RA inside it.",
+     "definitionFit": "One who lectures a crowd loudly and at length certainly does speak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disturbance"
+    }
    }
   },
   {
@@ -288,6 +1088,41 @@
    "clue": {
     "text": "Penny pipe-cleaner for the opium-smoker?",
     "enumeration": "7"
+   },
+   "solution": "DREAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the opium-smoker",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Penny",
+       "at": 0,
+       "gives": "D",
+       "note": "d, from the Latin denarius, was the sign for a penny in Britain's old money"
+      },
+      {
+       "words": "pipe-cleaner",
+       "at": 6,
+       "gives": "REAMER",
+       "note": "a reamer scrapes the carbon out of a tobacco pipe's bowl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An opium addict is offered a cheap tool to clean the pipe.",
+     "walkthrough": "Before 1971 a British penny was written 'd', from the Roman denarius.",
+     "definitionFit": "Opium brings on visions, so its smoker drifts off into reveries."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Penny"
+    }
    }
   },
   {
@@ -301,6 +1136,29 @@
    "clue": {
     "text": "Press announcement eagerly awaited by the prisoner",
     "enumeration": "7"
+   },
+   "solution": "RELEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Press announcement",
+      "at": 0,
+      "meaning": "a statement issued to the newspapers"
+     },
+     {
+      "text": "eagerly awaited by the prisoner",
+      "at": 19,
+      "meaning": "being set free, which is what a convict longs for"
+     }
+    ],
+    "explanation": {
+     "surface": "A convict can hardly wait to read a statement in the newspapers.",
+     "definitionFit": "An official statement handed to journalists, and also a convict's longed-for freeing from jail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -314,6 +1172,56 @@
    "clue": {
     "text": "After nearly all of a side",
     "enumeration": "7"
+   },
+   "solution": "LATERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of a side",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "After",
+       "at": 0,
+       "gives": "LATER",
+       "note": "after means later, at a subsequent time"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly",
+         "at": 6,
+         "note": "nearly means not quite complete, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 13,
+         "gives": "ALL",
+         "note": "the word itself, to be used in part"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is in pursuit of most members of a team.",
+     "walkthrough": "'nearly' cuts ALL to AL. 'of a side' seems to finish the phrase 'nearly all of a side', but it stands alone.",
+     "definitionFit": "This adjective means relating to the side, as in a sideways pass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
    }
   },
   {
@@ -327,6 +1235,46 @@
    "clue": {
     "text": "Hide her under the trench",
     "enumeration": "7"
+   },
+   "solution": "LEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 9,
+       "note": "in a down clue, under means placed below"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trench",
+       "at": 19,
+       "gives": "LEAT",
+       "note": "a leat is a trench or channel that carries water to a mill"
+      },
+      {
+       "words": "her",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman must be concealed beneath a dug-out ditch.",
+     "walkthrough": "'Hide' looks like a verb, but it is an animal's skin. 'under' puts HER below LEAT, a West Country word for a mill's water channel.",
+     "definitionFit": "Tanned animal skin, or hide, is used for shoes and bags."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hide"
+    }
    }
   },
   {
@@ -340,6 +1288,40 @@
    "clue": {
     "text": "Runs to create a scare",
     "enumeration": "5"
+   },
+   "solution": "RACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Runs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to create",
+       "at": 5,
+       "note": "to create is to make something new, here by rearranging letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scare",
+       "at": 17,
+       "note": "these letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dashes about in order to spread panic.",
+     "definitionFit": "Someone who sprints in a contest goes at speed on foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "create"
+    }
    }
   },
   {
@@ -353,6 +1335,11 @@
    "clue": {
     "text": "Colonel inhales in a Middle East city",
     "enumeration": "5"
+   },
+   "solution": "CAIRO",
+   "annotationWithheld": {
+    "why": "Colonel inhales in a Middle East city: CO (commanding officer) round AIR, but 'inhales' must be both the container indicator and the only word giving AIR",
+    "clue": "Colonel inhales in a Middle East city"
    }
   },
   {
@@ -366,6 +1353,46 @@
    "clue": {
     "text": "Feeling with which one may behold a space-monster!",
     "enumeration": "8"
+   },
+   "solution": "LOATHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feeling with which one may",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "behold",
+       "at": 27,
+       "gives": "LO",
+       "note": "lo is an old exclamation meaning behold"
+      },
+      {
+       "words": "a",
+       "at": 34
+      },
+      {
+       "words": "space-monster",
+       "at": 36,
+       "gives": "THING",
+       "note": "a nameless alien horror is a Thing, as in the 1951 film The Thing from Another World"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone imagines the emotion of setting eyes on an alien beast.",
+     "walkthrough": "The wordplay words complete the definition's thought: it is the emotion with which you would look at such a beast.",
+     "definitionFit": "Intense disgust is the emotion you would have on seeing an alien horror."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "behold"
+    }
    }
   },
   {
@@ -379,6 +1406,34 @@
    "clue": {
     "text": "Heracles and Iolaus managed to head it off",
     "enumeration": "5"
+   },
+   "solution": "HYDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heracles and Iolaus managed to head it off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heracles and Iolaus managed to head it off",
+       "at": 0,
+       "note": "'head it off' is meant literally: they took the heads off a monster"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'head it off' usually means intercept. In the myth Heracles cut off the monster's many heads while Iolaus seared the necks to stop more growing.",
+     "definitionFit": "Heracles, helped by his nephew Iolaus, killed this many-headed water serpent by removing its heads."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -392,6 +1447,29 @@
    "clue": {
     "text": "Fit a spring",
     "enumeration": "4"
+   },
+   "solution": "WELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fit",
+      "at": 0,
+      "meaning": "in good health"
+     },
+     {
+      "text": "a spring",
+      "at": 4,
+      "meaning": "a source of water rising from the ground"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Fit a spring' sounds like a mechanic's job, but 'Fit' means healthy and the spring is of water.",
+     "definitionFit": "Healthy is one sense, and a place where water rises from the ground is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
    }
   },
   {
@@ -405,6 +1483,31 @@
    "clue": {
     "text": "Gloss over the promise of the detergent manufacturer",
     "enumeration": "9"
+   },
+   "solution": "WHITEWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gloss over",
+      "at": 0,
+      "meaning": "to cover up faults or misdeeds"
+     },
+     {
+      "text": "the promise of the detergent manufacturer",
+      "at": 11,
+      "meaning": "advertisements for soap powder always claim spotless laundry"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone skates past a soap company's advertising claim.",
+     "walkthrough": "Split the second sense in two: soap-powder advertisements promise laundry of the purest colour.",
+     "definitionFit": "To cover up wrongdoing is one sense; split in two, it is the spotless laundry that soap powder advertisements guarantee."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Gloss"
+    }
    }
   },
   {
@@ -418,6 +1521,31 @@
    "clue": {
     "text": "No advantage to anyone but the devil!",
     "enumeration": "5"
+   },
+   "solution": "DEUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No advantage to anyone",
+      "at": 0,
+      "meaning": "advantage is a tennis score, and at forty-all neither player has it"
+     },
+     {
+      "text": "the devil",
+      "at": 27,
+      "meaning": "a mild old oath, as in 'what the devil'"
+     }
+    ],
+    "explanation": {
+     "surface": "Nobody profits from something except Satan.",
+     "walkthrough": "'advantage' is a tennis term: at forty-all neither side has it yet.",
+     "definitionFit": "At forty-all in tennis neither player holds the advantage, and the same word stands for Satan in mild oaths."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "advantage"
+    }
    }
   },
   {
@@ -431,6 +1559,41 @@
    "clue": {
     "text": "The second line of seats or the front?",
     "enumeration": "4"
+   },
+   "solution": "BROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the front",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The second",
+       "at": 0,
+       "gives": "B",
+       "note": "B is second in the alphabet, as A is first"
+      },
+      {
+       "words": "line of seats",
+       "at": 11,
+       "gives": "ROW",
+       "note": "a row is a line of seats in a theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatregoer wonders whether to sit in the second line of seats or the first.",
+     "walkthrough": "'the front' seems to offer a better seat, but it is the front of the head: the forehead.",
+     "definitionFit": "The forehead, or the projecting edge of a hill, is its front part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
    }
   },
   {
@@ -450,6 +1613,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BEERBARREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps it is held in stock by the publican",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Perhaps it is held in stock by the publican",
+       "at": 0,
+       "note": "a pub landlord keeps it in the cellar; on a gun, part of this would also be held in a stock"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A publican runs a pub. 'stock' is the landlord's store of drink, with a nod to the wooden stock of a gun.",
+     "definitionFit": "A pub landlord keeps ale in the cellar in large casks like this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stock"
+    }
    }
   }
  ]
