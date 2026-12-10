@@ -4753,18 +4753,18 @@ check("scans_by_first_reads: no waiting read leaves the order", _sc, eq.scans_by
 _fs = types.SimpleNamespace(feeder_cap=None, feeders=frozenset(), feeders_live=0, plain_live=0, scan_base=3, scout_live=0, fill_keys=set(),
                             tried=set(), busy=set(), waits=lambda v: v["rel"] == "wait", units_running=lambda: [],
                             read_cands=[(_nr("a"), "ka"), (_nr("wait"), "kw")])
-_fs.feeder_scan = lambda v: eq._RankPicker.feeder_scan(_fs, v)
-check("scan share: no feeder room, the plain share applies", False, eq._RankPicker.scan_share_held(_fs, _ss("z"), "kz"))
+_fs.feeder_scan = lambda v: eq._SlotBalancer.feeder_scan(_fs, v)
+check("scan share: no feeder room, the plain share applies", False, eq._SlotBalancer.scan_share_held(_fs, _ss("z"), "kz"))
 _fs.feeder_cap, _fs.feeders = 2, frozenset({("telegraph", "w")})
 check("scan share: a feeder scan is held only at the never-read slots left", [False, True],
-      [eq._RankPicker.scan_share_held(_fs, _ss("w"), "kw"), (_fs.__setattr__("feeders_live", 2), eq._RankPicker.scan_share_held(_fs, _ss("w"), "kw"))[1]])
+      [eq._SlotBalancer.scan_share_held(_fs, _ss("w"), "kw"), (_fs.__setattr__("feeders_live", 2), eq._SlotBalancer.scan_share_held(_fs, _ss("w"), "kw"))[1]])
 _fs.plain_live = 3
-check("scan share: another scan keeps to the scan share while feeders run", True, eq._RankPicker.scan_share_held(_fs, _ss("z"), "kz"))
-check("scan share: a fill's scan has its own room", False, (_fs.fill_keys.add("kz"), eq._RankPicker.scan_share_held(_fs, _ss("z"), "kz"))[1])
+check("scan share: another scan keeps to the scan share while feeders run", True, eq._SlotBalancer.scan_share_held(_fs, _ss("z"), "kz"))
+check("scan share: a fill's scan has its own room", False, (_fs.fill_keys.add("kz"), eq._SlotBalancer.scan_share_held(_fs, _ss("z"), "kz"))[1])
 check("scout cap: a scout unit waits while one runs", [False, True, False],
-      [eq._RankPicker.scout_held(_fs, _ss("s", scout=True)), (_fs.__setattr__("scout_live", 1), eq._RankPicker.scout_held(_fs, _ss("s", scout=True)))[1],
-       eq._RankPicker.scout_held(_fs, _ss("z"))])
-_fs.feeder_scan = lambda v: eq._RankPicker.feeder_scan(_fs, v)
+      [eq._SlotBalancer.scout_held(_fs, _ss("s", scout=True)), (_fs.__setattr__("scout_live", 1), eq._SlotBalancer.scout_held(_fs, _ss("s", scout=True)))[1],
+       eq._SlotBalancer.scout_held(_fs, _ss("z"))])
+_fs.feeder_scan = lambda v: eq._SlotBalancer.feeder_scan(_fs, v)
 check("fed: a feeder scan is never fed while feeders have the never-read slots", False,
       eq._RankPicker.fed(types.SimpleNamespace(vlm_full=False, feeder_scan=_fs.feeder_scan), _ss("w")))
 

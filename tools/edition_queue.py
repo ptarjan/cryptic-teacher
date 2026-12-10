@@ -2757,7 +2757,7 @@ def scans_by_first_reads(scans, reads):
     out = list(scans)
     for i, s in zip(slots, mine):
         out[i] = s
-    return out
+    return scans if out == scans else out
 
 
 def listener_stamp_reread(unit):

@@ -7962,6 +7962,8 @@ lead = ({(1, "across"): "CAT"}, {"cellsSure": 7, "blocks": 1.0}, {(0, 0): "C", (
 other = ({(1, "across"): "COT", (1, "down"): "COB", (3, "across"): "BED", (2, "down"): "TOR"},
          {"cellsSure": 5, "blocks": 1.0}, {}, {})
 real_framings, real_lattice = tso.framings, tso.read_lattice
+real_cells = tso.glyph, tso.classified, tso.corroborated_reads
+tso.glyph, tso.classified, tso.corroborated_reads = lambda *a: None, lambda cells: {}, lambda *a: {}
 tso.framings = lambda gray, grid: [("o", 0, 0), ("l", 0, 0)]
 tso.read_lattice = lambda g, ys, xs, grid: {"o": other, "l": lead}[g]
 try:
@@ -7988,6 +7990,7 @@ check("a leader's sure misread spelling no word does not veto another lattice's 
       "BED", framed({(2, 0): "B", (2, 1): "Q", (2, 2): "D"}))
 check("a leader's sure letter spelling another word leaves the light unread",
       None, framed({(2, 0): "B", (2, 1): "E", (2, 2): "G"}))
+tso.glyph, tso.classified, tso.corroborated_reads = real_cells
 # grid_ocr_cache: read_lights' recogniser outputs are kept on disk by their cells, rendering and
 # model, per crop file: a fresh process (memo cleared) reads the same cells off disk, exactly
 # (float32 probabilities), the recogniser never run; other cells are read. 10-26: every reader
