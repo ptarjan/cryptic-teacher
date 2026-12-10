@@ -13,8 +13,10 @@ seeing it. The rule (no paper or year named):
           ((ok + 1) / (n + 2): an unmeasured group 0.5), best first, date order kept inside a group. The papers
           keep their turns (each slot of the old order keeps its paper), so only the order inside a paper moves,
           and every group stays reachable behind the others.
-  age     a filed first read counts for OK_HOURS, a failed one only for FAIL_HOURS and only under the code identity
-          (plan_saved.identity) it was read with: a landed fix, or some hours, give a failing group fresh scouts.
+  age     a filed first read counts for OK_HOURS, a failed one only for FAIL_HOURS: a failing group gets fresh scouts
+          every day. 12-10: failures stood 6 hours and only under one code identity, so 16 groups each owed 20 scouts
+          (and their ~7 scans each) several times a day, every never-read slot and scan went to scouts, and new
+          puzzles fell from 37 a half hour to 9.
 
 Pure parts: group_of, valid_counts, arrange. The tally (Tally) is a small json file next to class_yield_new_puzzles.json.
 
@@ -33,12 +35,12 @@ import time
 from pathlib import Path
 
 #: A group is scouted until it has this many first reads with an outcome (and only when it has more unread pages).
-TARGET = 20
+TARGET = 5
 #: Pages of one group scouted per plan pass.
 BATCH = 4
-#: How long a filed first read still counts, and a failed one (under the code it was read with).
+#: How long a filed first read still counts, and a failed one.
 OK_HOURS = 72
-FAIL_HOURS = 6
+FAIL_HOURS = 24
 #: Tally rows kept per group.
 KEEP = 60
 REASON = "never read"
@@ -124,11 +126,11 @@ def is_first_read(u):
 
 def valid_counts(rows, now, code):
     """{group: [filed, outcomes]} of the tally `rows` ([when, group, ok, code]) that still stand: a filed one
-    for OK_HOURS, a failed one for FAIL_HOURS and only when read under `code`."""
+    for OK_HOURS, a failed one for FAIL_HOURS, whatever code (`code`) read it."""
     out = {}
-    for when, g, ok, c, *_ in rows:
+    for when, g, ok, *_ in rows:
         age = now - when
-        if ok and age <= OK_HOURS * 3600 or (not ok and age <= FAIL_HOURS * 3600 and c == code):
+        if ok and age <= OK_HOURS * 3600 or (not ok and age <= FAIL_HOURS * 3600):
             n = out.setdefault(g, [0, 0])
             n[0] += 1 if ok else 0
             n[1] += 1

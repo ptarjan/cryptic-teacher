@@ -4,9 +4,11 @@
 #     python3 tests/test_first_reads.py
 #
 # Pure: units are dicts, the tally rows are lists. Each paper keeps its turns; unit kinds other than
-# never-read reads keep their places; a failure of an older code or past FAIL_HOURS no longer counts.
+# never-read reads keep their places; a failure past FAIL_HOURS no longer counts.
 import _path  # puts tools/ on sys.path
 import first_reads as F
+
+F.TARGET = 20  # the pages below are laid out for groups of this size
 
 fails = []
 
@@ -43,10 +45,9 @@ NOW, CODE = 1_000_000.0, "c1"
 rows = [[NOW - 60, "GaleTelegraph 1950s", 0, CODE]] * 9 + [[NOW - 60, "GaleTelegraph 1960s", 1, CODE]] * 12
 counts = F.valid_counts(rows, NOW, CODE)
 check("valid_counts", counts == {"GaleTelegraph 1950s": [0, 9], "GaleTelegraph 1960s": [12, 12]}, counts)
-check("a failure of an older code is dropped, a filed one kept",
-      F.valid_counts(rows, NOW, "c2") == {"GaleTelegraph 1960s": [12, 12]})
-check("a failure past FAIL_HOURS is dropped", F.valid_counts([[NOW - 7 * 3600, "g", 0, CODE]], NOW, CODE) == {})
-check("a filed one past FAIL_HOURS stands", F.valid_counts([[NOW - 7 * 3600, "g", 1, CODE]], NOW, CODE) == {"g": [1, 1]})
+check("a failure of an older code still counts", F.valid_counts(rows, NOW, "c2") == counts)
+check("a failure past FAIL_HOURS is dropped", F.valid_counts([[NOW - (F.FAIL_HOURS + 1) * 3600, "g", 0, CODE]], NOW, CODE) == {})
+check("a filed one past FAIL_HOURS stands", F.valid_counts([[NOW - (F.FAIL_HOURS + 1) * 3600, "g", 1, CODE]], NOW, CODE) == {"g": [1, 1]})
 
 out, scouts, held = F.arrange(reads, counts)
 check("same units", sorted(map(id, out)) == sorted(map(id, reads)) and len(out) == len(reads))
