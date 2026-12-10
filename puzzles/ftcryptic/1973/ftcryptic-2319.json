@@ -15,8 +15,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "CHANNEL",
+    "sure": 93,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "ADVANCED",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "DISRESPECTFUL",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "INSTALMENTPLAN",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "PATIENT",
+    "sure": 99,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "FORBEAR",
+    "sure": 96,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "CHARTER",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "TELSTAR",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "ASFITASAFIDDLE",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "TEASE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +87,48 @@
    "clue": {
     "text": "Formula that is fully developed round Fleet Street area",
     "enumeration": "6"
+   },
+   "solution": "RECIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formula",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 32,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fully developed",
+       "at": 16,
+       "gives": "RIPE",
+       "note": "fruit that is fully developed is ripe"
+      },
+      {
+       "words": "Fleet Street area",
+       "at": 38,
+       "gives": "EC",
+       "note": "Fleet Street, once the home of London's newspapers, is in the EC (East Central) postal district"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some finished scheme is in use all over London's newspaper quarter.",
+     "walkthrough": "'round' puts EC inside RIPE. EC is the London postcode area for the City, where Fleet Street lies.",
+     "definitionFit": "Both are a set of instructions or ingredients for making something, as in a formula for success."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -42,6 +142,42 @@
    "clue": {
     "text": "Audibly regretted being uncultured",
     "enumeration": "4"
+   },
+   "solution": "RUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uncultured",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RUDE",
+     "indicators": [
+      {
+       "text": "Audibly",
+       "at": 0,
+       "note": "audibly means so as to be heard, so go by the sound and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "regretted",
+       "at": 8,
+       "gives": "RUED",
+       "note": "to have rued something is to have regretted it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sighs out loud over their own lack of refinement.",
+     "definitionFit": "Both can mean rough and unrefined, as in rude peasants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Audibly"
+    }
    }
   },
   {
@@ -55,6 +191,27 @@
    "clue": {
     "text": "Direct into streams in the gutter",
     "enumeration": "7"
+   },
+   "solution": "CHANNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Direct into streams",
+      "at": 0,
+      "meaning": "to guide something along particular courses"
+     },
+     {
+      "text": "the gutter",
+      "at": 23,
+      "meaning": "a trough that carries water away"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is to guide along a course; as a noun it is a trough for running water."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -68,6 +225,60 @@
    "clue": {
     "text": "I take ten pence without change of heart",
     "enumeration": "9"
+   },
+   "solution": "PENITENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "change of heart",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 17,
+       "note": "without in its old sense of outside, the opposite of within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pence",
+       "at": 11
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "take",
+         "at": 2,
+         "note": "one piece takes the next along after it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "words": "ten",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pockets a small coin and feels no remorse at all.",
+     "walkthrough": "'without' means outside, so PENCE goes round I and TEN. It looks like part of the definition, 'without change of heart', which would be the opposite.",
+     "definitionFit": "Feeling sorry for past wrongs and turning from them is a moral conversion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -81,6 +292,27 @@
    "clue": {
     "text": "Made progress, being precocious",
     "enumeration": "8"
+   },
+   "solution": "ADVANCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made progress",
+      "at": 0,
+      "meaning": "moved forward or got on, as a past-tense verb"
+     },
+     {
+      "text": "precocious",
+      "at": 21,
+      "meaning": "ahead of one's years, as an adjective describing a bright child"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is moved forward; as an adjective it describes a child developed beyond their age."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -94,6 +326,33 @@
    "clue": {
     "text": "Impudent, insolent and irreverent",
     "enumeration": "13"
+   },
+   "solution": "DISRESPECTFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impudent",
+      "at": 0,
+      "meaning": "cheeky, lacking proper regard for others"
+     },
+     {
+      "text": "insolent",
+      "at": 10,
+      "meaning": "offensively bold towards one's betters"
+     },
+     {
+      "text": "irreverent",
+      "at": 23,
+      "meaning": "showing no regard for what is held sacred"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "There is no trick: the clue is three synonyms in a row.",
+     "definitionFit": "All three adjectives describe someone who fails to show due honour or courtesy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -107,6 +366,50 @@
    "clue": {
     "text": "The scope for a doctor who's with it",
     "enumeration": "5"
+   },
+   "solution": "AMBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The scope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 29,
+       "note": "with sets one piece alongside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "doctor",
+       "at": 16,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a British doctor's degree"
+      },
+      {
+       "words": "it",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opportunities open to a trendy medic.",
+     "walkthrough": "'with it' is sixties slang for fashionable, but here it just adds the word IT. MB is a British medical degree.",
+     "definitionFit": "Both mean the extent or range that something covers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
    }
   },
   {
@@ -120,6 +423,41 @@
    "clue": {
     "text": "Only a proper fool makes a daily falsehood",
     "enumeration": "7"
+   },
+   "solution": "CHARLIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only a proper fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a daily",
+       "at": 25,
+       "gives": "CHAR",
+       "note": "in Britain a daily is a cleaner who comes in each day, also called a char"
+      },
+      {
+       "words": "falsehood",
+       "at": 33,
+       "gives": "LIE",
+       "note": "a lie is a falsehood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody but an idiot would tell an untruth every day.",
+     "walkthrough": "'daily' is a noun here: British slang for a domestic cleaner, or charwoman.",
+     "definitionFit": "'A proper Charlie' is British slang for an utter idiot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "daily"
+    }
    }
   },
   {
@@ -133,6 +471,53 @@
    "clue": {
     "text": "Put up a list and took note of the charge",
     "enumeration": "9"
+   },
+   "solution": "DETONATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the charge",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Put up",
+       "at": 0,
+       "note": "in a down entry, put up means written from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a list",
+         "at": 7,
+         "gives": "ROTA",
+         "note": "a rota is a list of people's turns of duty"
+        },
+        {
+         "words": "took note",
+         "at": 18,
+         "gives": "NOTED",
+         "note": "noted is took note"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clerk pins up a notice and writes down the fee.",
+     "walkthrough": "'Put up' sends ROTA and NOTED upwards together, giving DETONATOR. The charge is explosive, not a fee.",
+     "definitionFit": "It is the small explosive device that sets off the main blast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -146,6 +531,11 @@
    "clue": {
     "text": "down",
     "enumeration": "9"
+   },
+   "solution": "DIAGNOSIS",
+   "annotationWithheld": {
+    "why": "The clue is held only as 'down', a stray fragment of the column; the real clue text is missing, so no definition or wordplay can be read.",
+    "clue": "down"
    }
   },
   {
@@ -165,6 +555,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SALADDRESSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sauce",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "South African",
+       "at": 0,
+       "gives": "SA"
+      },
+      {
+       "words": "boy",
+       "at": 14,
+       "gives": "LAD",
+       "note": "a lad is a boy"
+      },
+      {
+       "words": "putting clothes on",
+       "at": 18,
+       "gives": "DRESSING",
+       "note": "dressing is putting clothes on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster from Cape Town gets dressed, and somebody finds it cheeky.",
+     "walkthrough": "'sauce' reads as cheek, but it is the edible kind.",
+     "definitionFit": "It is poured over lettuce and the like, such as vinaigrette."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sauce"
+    }
    }
   },
   {
@@ -178,6 +608,42 @@
    "clue": {
     "text": "Be a saint or a brutal person",
     "enumeration": "5"
+   },
+   "solution": "BEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a brutal person",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Be",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 3
+      },
+      {
+       "words": "saint",
+       "at": 5,
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stark moral choice: live in holiness or live as a thug.",
+     "walkthrough": "The surface offers two opposites, but the holy one spells out the cruel one.",
+     "definitionFit": "Someone cruel and savage is likened to a wild animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "saint"
+    }
    }
   },
   {
@@ -197,6 +663,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INSTALMENTPLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Method of payment",
+      "at": 0,
+      "meaning": "a way to buy now and pay in regular portions"
+     },
+     {
+      "text": "never repeated",
+      "at": 18,
+      "meaning": "say 'never' twice: the never-never is British slang for hire purchase"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'never repeated' is not 'done only once': it is the word 'never' said twice. Buying 'on the never-never' is British slang for paying bit by bit.",
+     "definitionFit": "It spreads a price over regular sums; the never-never is British slang for that same arrangement."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "repeated"
+    }
    }
   },
   {
@@ -210,6 +700,48 @@
    "clue": {
     "text": "Radical, accepting a row, ruled again",
     "enumeration": "7"
+   },
+   "solution": "RELINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ruled again",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 9,
+       "note": "accepting means taking in, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Radical",
+       "at": 0,
+       "gives": "RED",
+       "note": "a political radical on the left is a red"
+      },
+      {
+       "words": "a row",
+       "at": 19,
+       "gives": "LINE",
+       "note": "a row of things is a line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firebrand, reconciled to some quarrelling, came back to power.",
+     "walkthrough": "'accepting' puts LINE inside RED. The row is a rank, not a quarrel, and the ruling is done on paper.",
+     "definitionFit": "To rule paper is to draw straight strokes on it, and the prefix says it was done afresh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ruled"
+    }
    }
   },
   {
@@ -223,6 +755,66 @@
    "clue": {
     "text": "Bent referee raced round team leader",
     "enumeration": "9"
+   },
+   "solution": "REFRACTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "referee",
+       "at": 5,
+       "gives": "REF"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 19,
+         "note": "round means surrounding, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "raced",
+         "at": 13
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 30,
+           "note": "a leader is at the front, so take the initial letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "team",
+           "at": 25
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A corrupt match official ran circles about the captain.",
+     "walkthrough": "'leader' takes T from 'team', and 'round' wraps RACED about it. 'Bent' is not corrupt, nor an anagram signal: it is what happens to light.",
+     "definitionFit": "Light passing from air into water is turned from its path in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bent"
+    }
    }
   },
   {
@@ -236,6 +828,28 @@
    "clue": {
     "text": "Long-suffering person receiving treatment",
     "enumeration": "7"
+   },
+   "solution": "PATIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long-suffering",
+      "at": 0,
+      "meaning": "putting up with trouble calmly, an adjective"
+     },
+     {
+      "text": "person receiving treatment",
+      "at": 15,
+      "meaning": "someone under a doctor's care, a noun"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one phrase about a chronic invalid; split it after 'Long-suffering'.",
+     "definitionFit": "The adjective means enduring without complaint; the noun is someone in a doctor's care."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -247,7 +861,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Rent on canals may make one 5. weep",
+    "text": "Rent on canals may make one weep",
     "enumeration": "4,5",
     "separators": [
      {
@@ -255,6 +869,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TEARDUCTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may make one weep",
+      "at": 15,
+      "note": "a plural noun, described here by what the things do"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "on joins one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rent",
+       "at": 0,
+       "gives": "TEAR",
+       "note": "a rent is a rip in cloth"
+      },
+      {
+       "words": "canals",
+       "at": 8,
+       "gives": "DUCTS",
+       "note": "in the body, canals are channels or ducts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mooring fees on the waterways are high enough to bring a boat owner to sobs.",
+     "walkthrough": "'Rent' is a rip, not a payment. The definition says what the answer does rather than naming it.",
+     "definitionFit": "These passages carry the fluid to the eyes when we cry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rent"
+    }
    }
   },
   {
@@ -268,6 +925,28 @@
    "clue": {
     "text": "Have pity on an ancestor",
     "enumeration": "7"
+   },
+   "solution": "FORBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have pity on",
+      "at": 0,
+      "meaning": "be lenient with, or hold back from harming"
+     },
+     {
+      "text": "an ancestor",
+      "at": 13,
+      "meaning": "someone from whom one is descended, in a less usual spelling"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The ancestor is more often spelt with an extra E, but dictionaries allow this form too.",
+     "definitionFit": "The verb means to show mercy by holding back; the noun is a variant spelling of a word for a forefather."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -281,6 +960,58 @@
    "clue": {
     "text": "Speak about finance initially and increase the amount of currency",
     "enumeration": "7"
+   },
+   "solution": "REFLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "increase the amount of currency",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about means around, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Speak",
+       "at": 0,
+       "gives": "RELATE",
+       "note": "to relate a story is to speak it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 20,
+         "note": "initially means at the start, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "finance",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician opens with the economy and then promises to print more money.",
+     "walkthrough": "'initially' takes F from 'finance', and 'about' puts RELATE around it.",
+     "definitionFit": "Governments do this to a sluggish economy by expanding the supply of money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -294,6 +1025,27 @@
    "clue": {
     "text": "Formal contract to hire transport",
     "enumeration": "7"
+   },
+   "solution": "CHARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formal contract",
+      "at": 0,
+      "meaning": "a written document granting rights or setting terms"
+     },
+     {
+      "text": "hire transport",
+      "at": 19,
+      "meaning": "to book a whole ship, plane or coach for one's own use"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The noun is a formal written deed; the verb is to book a whole plane, ship or coach."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -305,8 +1057,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "A source of celestial com- 7.00 munications",
+    "text": "A source of celestial communications",
     "enumeration": "7"
+   },
+   "solution": "TELSTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A source of celestial communications",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A source of celestial communications",
+       "at": 0,
+       "note": "the messages come from the sky but not from heaven: think of hardware put into orbit in 1962"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Messages are arriving from heaven, perhaps by way of an angel.",
+     "walkthrough": "'celestial' hints at the divine, but these messages were television and telephone signals relayed from orbit.",
+     "definitionFit": "It was the 1962 satellite that relayed the first live transatlantic television."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "celestial"
+    }
    }
   },
   {
@@ -338,6 +1118,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASFITASAFIDDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In fine fettle although highly-strung",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In fine fettle although highly-strung",
+       "at": 0,
+       "note": "a simile for good health that compares a person to an instrument with taut strings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'highly-strung' suggests nerves, but here it is the literal strings of the instrument in the simile.",
+     "definitionFit": "The saying means in excellent health, and its violin is certainly strung."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "highly-strung"
+    }
    }
   },
   {
@@ -351,6 +1159,40 @@
    "clue": {
     "text": "A lock in a fortress",
     "enumeration": "5"
+   },
+   "solution": "TRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says the letters sit inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fortress",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere in the castle a door is bolted.",
+     "walkthrough": "The lock is of hair, not on a door.",
+     "definitionFit": "Each is a length of hair, particularly a long one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lock"
+    }
    }
   },
   {
@@ -364,6 +1206,43 @@
    "clue": {
     "text": "One who changes colour and sounds dreadful",
     "enumeration": "4"
+   },
+   "solution": "DYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who changes colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DYER",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 27,
+       "note": "sounds tells you to go by the ear and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dreadful",
+       "at": 34,
+       "gives": "DIRE",
+       "note": "dire means dreadful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns pale or green and makes a terrible noise.",
+     "walkthrough": "The one who changes colour does it to cloth, not to their own face.",
+     "definitionFit": "Someone in this trade tints cloth or hair a new shade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
    }
   },
   {
@@ -377,6 +1256,29 @@
    "clue": {
     "text": "Open out the fibres of a rag",
     "enumeration": "5"
+   },
+   "solution": "TEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Open out the fibres of",
+      "at": 0,
+      "meaning": "to comb or pull apart wool or similar material"
+     },
+     {
+      "text": "a rag",
+      "at": 23,
+      "meaning": "a bit of playful mockery, from ragging someone"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The rag looks like a scrap of cloth to be unpicked; it is the mocking kind.",
+     "definitionFit": "One sense is to comb wool apart; the other is playful mockery, as in ragging someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rag"
+    }
    }
   },
   {
@@ -390,6 +1292,68 @@
    "clue": {
     "text": "Being wicked I placed a pound in the city unlawfully",
     "enumeration": "9"
+   },
+   "solution": "ILLICITLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unlawfully",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wicked",
+       "at": 6,
+       "gives": "ILL",
+       "note": "ill can mean evil, as in ill deeds"
+      },
+      {
+       "words": "I",
+       "at": 13
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "placed",
+         "at": 15,
+         "note": "with the later 'in', it says one piece is put within another"
+        },
+        {
+         "text": "in",
+         "at": 30,
+         "note": "in shows that one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the city",
+         "at": 33,
+         "gives": "CITY",
+         "note": "city, taken straight from the clue"
+        },
+        {
+         "words": "a pound",
+         "at": 22,
+         "gives": "L",
+         "note": "L is the pound sign's letter, from the Latin libra"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crook confesses to a shady investment in London's financial district.",
+     "walkthrough": "'placed' and 'in' together put L inside CITY.",
+     "definitionFit": "Anything done in a way the law forbids is done in this manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "placed"
+    }
    }
   },
   {
@@ -403,6 +1367,49 @@
    "clue": {
     "text": "Come into line before time-it's beastly deportment",
     "enumeration": "8"
+   },
+   "solution": "DRESSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beastly deportment",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 15,
+       "note": "before says which piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Come into line",
+       "at": 0,
+       "gives": "DRESS",
+       "note": "soldiers told to dress form a straight line, as in 'dress right'"
+      },
+      {
+       "words": "time",
+       "at": 22,
+       "gives": "AGE",
+       "note": "an age is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to fall in early is denounced as awful behaviour.",
+     "walkthrough": "'Come into line' is a parade-ground command. 'beastly' is literal: the one with the fine deportment is a horse.",
+     "definitionFit": "It is the training of a horse in poise and carriage, so the deportment belongs to a beast."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beastly"
+    }
    }
   },
   {
@@ -416,6 +1423,40 @@
    "clue": {
     "text": "Money-lender makes upper classes more certain",
     "enumeration": "6"
+   },
+   "solution": "USURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money-lender",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "upper classes",
+       "at": 19,
+       "gives": "U",
+       "note": "U is the label for upper-class speech and manners"
+      },
+      {
+       "words": "more certain",
+       "at": 33,
+       "gives": "SURER",
+       "note": "surer is more certain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financier gives the gentry greater confidence.",
+     "walkthrough": "U, for upper-class, comes from Nancy Mitford's popular 1950s division of English manners into U and non-U.",
+     "definitionFit": "It names someone who lends cash at interest, especially at an extortionate rate."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
