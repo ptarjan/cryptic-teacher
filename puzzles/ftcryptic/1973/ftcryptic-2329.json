@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "PRESS",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "SHOWONESCOLOURS",
+    "sure": 97,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "PRACTICAL",
+    "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "PRESENT",
+    "sure": 99,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "TAXINGTHEMEMORY",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "LITTERED",
+    "sure": 95,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "TAILORESS",
+    "sure": 96,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "HANDICAP",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "DREAMER",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +82,35 @@
    "clue": {
     "text": "Cram papers in extractor",
     "enumeration": "5"
+   },
+   "solution": "PRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cram",
+      "at": 0,
+      "meaning": "to push or squeeze things tightly"
+     },
+     {
+      "text": "papers",
+      "at": 5,
+      "meaning": "newspapers taken together"
+     },
+     {
+      "text": "extractor",
+      "at": 15,
+      "meaning": "a machine that squeezes juice from grapes or oil from olives"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone stuffs documents into an extraction machine.",
+     "walkthrough": "Three definitions in a row, though the clue reads as one action.",
+     "definitionFit": "To cram is to squeeze in, newspapers are collectively named after the printing machine, and a wine-making machine squeezes out juice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "papers"
+    }
    }
   },
   {
@@ -42,6 +124,64 @@
    "clue": {
     "text": "Courteous like the police changing a cent for tourist leader",
     "enumeration": "6"
+   },
+   "solution": "POLITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Courteous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "changing",
+       "at": 26,
+       "note": "changing one thing for another is an exchange, so one letter replaces another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "like the police",
+       "at": 10,
+       "gives": "POLICE",
+       "note": "the word police is the starting point"
+      },
+      {
+       "words": "a cent",
+       "at": 35,
+       "gives": "C",
+       "note": "C is the abbreviation for cent"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 54,
+         "note": "the leader is the one in front, so take an opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tourist",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-mannered person, like an obliging constable, gives small change to a tour guide.",
+     "walkthrough": "'Changing' looks like swapping money; it swaps a letter. 'Tourist leader' is the letter T, not a guide.",
+     "definitionFit": "Both describe a person with good manners."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -55,6 +195,45 @@
    "clue": {
     "text": "Relation, losing his head in wild spirits",
     "enumeration": "7"
+   },
+   "solution": "ELATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wild spirits",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing his head",
+       "at": 10,
+       "note": "the head is the first letter, and losing it means removing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Relation",
+       "at": 0
+      },
+      {
+       "gives": "R",
+       "note": "the first letter, the head that is lost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family member panics and goes wild.",
+     "walkthrough": "'Losing his head' reads as panicking, but it beheads a word of the clue.",
+     "definitionFit": "Being in soaring high spirits is great joy or exhilaration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -78,6 +257,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHOWONESCOLOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come out into the open",
+      "at": 0,
+      "meaning": "reveal openly which side you are on"
+     },
+     {
+      "text": "signal with flags",
+      "at": 27,
+      "meaning": "a ship or regiment raises its flags to identify itself"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone steps out of hiding and waves flags as a signal.",
+     "walkthrough": "Flags are known as colours in the army and navy, so the idiom for revealing your allegiance can be taken literally.",
+     "definitionFit": "The idiom means to reveal your true views, and a ship displaying its flags does so literally."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -91,6 +293,28 @@
    "clue": {
     "text": "Type of examination that is realistic",
     "enumeration": "9"
+   },
+   "solution": "PRACTICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of examination",
+      "at": 0,
+      "meaning": "a test of hands-on skill, such as in a school laboratory"
+     },
+     {
+      "text": "that is realistic",
+      "at": 20,
+      "meaning": "sensible about what can really be done"
+     }
+    ],
+    "explanation": {
+     "surface": "An exam that is true to life.",
+     "definitionFit": "A hands-on science test goes by this name, and a down-to-earth, workable plan is described by the same word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -104,6 +328,34 @@
    "clue": {
     "text": "Introduce a gift now",
     "enumeration": "7"
+   },
+   "solution": "PRESENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Introduce",
+      "at": 0,
+      "meaning": "to bring one person before another formally"
+     },
+     {
+      "text": "a gift",
+      "at": 10,
+      "meaning": "something given, as at a birthday"
+     },
+     {
+      "text": "now",
+      "at": 17,
+      "meaning": "at this very time"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to bring out a gift at once.",
+     "walkthrough": "Three definitions in a row: a verb stressed on its second half, then two nouns stressed on the first.",
+     "definitionFit": "A host brings on a guest, a birthday brings something in wrapping paper, and the current moment shares the same word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -117,6 +369,62 @@
    "clue": {
     "text": "Awakened us to a point by applying a rod externally",
     "enumeration": "7"
+   },
+   "solution": "AROUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Awakened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "by applying",
+       "at": 23,
+       "note": "to apply something is to put it on the surface of another thing"
+      },
+      {
+       "text": "externally",
+       "at": 41,
+       "note": "externally means on the outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rod",
+       "at": 35,
+       "gives": "AROD",
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "us",
+         "at": 9
+        },
+        {
+         "words": "a point",
+         "at": 15,
+         "gives": "E",
+         "note": "E is east, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody used a stick to get us out of our slumber.",
+     "walkthrough": "'By applying' and 'externally' together put A ROD round the outside. The 'point' is of the compass.",
+     "definitionFit": "To stir someone from sleep is to wake them up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -140,6 +448,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAXINGTHEMEMORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trying to recall what the Chancellor isn't doing yet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trying to recall what the Chancellor isn't doing yet",
+       "at": 0,
+       "note": "the Chancellor, Britain's finance minister, puts levies on almost everything, but has not yet got to the power of recollection"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone struggles to remember a thing the finance minister has not started.",
+     "walkthrough": "The Chancellor of the Exchequer sets Britain's taxes. Straining to remember uses the same verb, and so far nobody has been charged for it.",
+     "definitionFit": "Straining to remember makes heavy demands on the mind, the one thing the finance minister has not put a levy on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Chancellor"
+    }
    }
   },
   {
@@ -153,6 +490,43 @@
    "clue": {
     "text": "One who diddles the cat is audible",
     "enumeration": "7"
+   },
+   "solution": "CHEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who diddles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CHEATER",
+     "indicators": [
+      {
+       "text": "is audible",
+       "at": 24,
+       "note": "audible means it can be heard, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the cat",
+       "at": 16,
+       "gives": "CHEETAH",
+       "note": "a cheetah is a fast wild cat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody who swindles a pet can be heard.",
+     "walkthrough": "'Diddles the cat' reads as verb and object, but the definition stops before the cat.",
+     "definitionFit": "To diddle is informal British English for to swindle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cat"
+    }
    }
   },
   {
@@ -166,6 +540,31 @@
    "clue": {
     "text": "Made an untidy mess and brooded",
     "enumeration": "8"
+   },
+   "solution": "LITTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made an untidy mess",
+      "at": 0,
+      "meaning": "dropped rubbish all over the place"
+     },
+     {
+      "text": "brooded",
+      "at": 24,
+      "meaning": "produced a brood of young, as an animal does"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone left the place in chaos and then sulked about it.",
+     "walkthrough": "'Brooded' suggests sulking, but the sense is giving birth to several young.",
+     "definitionFit": "Dropping rubbish makes a mess, and an animal giving birth to several young at once has produced a brood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "brooded"
+    }
    }
   },
   {
@@ -193,6 +592,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEADONETOEXPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inspire hope",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Metal",
+       "at": 0,
+       "gives": "LEAD",
+       "note": "lead is a heavy metal"
+      },
+      {
+       "words": "unit",
+       "at": 6,
+       "gives": "ONE",
+       "note": "a unit is a single one"
+      },
+      {
+       "words": "to",
+       "at": 11
+      },
+      {
+       "words": "anticipate",
+       "at": 14,
+       "gives": "EXPECT",
+       "note": "to anticipate something is to expect it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metalworking outfit is to look ahead and give people hope.",
+     "walkthrough": "'Metal unit' looks like one thing, but it is two pieces: the metal, then the number.",
+     "definitionFit": "Giving people grounds to think something good is coming raises their hopes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unit"
+    }
    }
   },
   {
@@ -206,6 +650,35 @@
    "clue": {
     "text": "Is her work fitting and suitable?",
     "enumeration": "9"
+   },
+   "solution": "TAILORESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is her work fitting and suitable?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is her work fitting and suitable?",
+       "at": 0,
+       "note": "'fitting' is trying clothes on a customer, and 'suitable' hints at making suits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a woman's job is appropriate for her.",
+     "walkthrough": "'Fitting' and 'suitable' look like two words for appropriate; both belong to the dressmaking trade.",
+     "definitionFit": "A woman who makes clothes does fittings for her customers and turns out suits."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suitable"
+    }
    }
   },
   {
@@ -219,6 +692,40 @@
    "clue": {
     "text": "Saltpetre features in it repeatedly",
     "enumeration": "5"
+   },
+   "solution": "NITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saltpetre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "features",
+       "at": 10,
+       "note": "to feature is to have something as a part, so the neighbouring text contains the letters wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in it repeatedly",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemical keeps turning up in some substance.",
+     "walkthrough": "'In' looks like part of the instruction 'features in', but it supplies the first letter.",
+     "definitionFit": "Both are names for potassium nitrate, the salt used in gunpowder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -232,6 +739,36 @@
    "clue": {
     "text": "Having the mind set on camping",
     "enumeration": "6"
+   },
+   "solution": "INTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having the mind set",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN TENT",
+     "parts": [
+      {
+       "words": "on camping",
+       "at": 20,
+       "note": "someone on a camping trip sleeps under canvas, which two short words can say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is determined to spend the holiday under canvas.",
+     "walkthrough": "'Set on camping' reads as determined to camp; split the clue after 'set' and camping says where you are sleeping.",
+     "definitionFit": "Someone with a fixed purpose, firmly resolved, has their mind set."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "camping"
+    }
    }
   },
   {
@@ -245,6 +782,54 @@
    "clue": {
     "text": "Cleanse and prevent germs entering initially",
     "enumeration": "7"
+   },
+   "solution": "DETERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cleanse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "prevent",
+       "at": 12,
+       "gives": "DETER",
+       "note": "to deter is to discourage or prevent"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 35,
+         "note": "initially means at the start, so only opening letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "germs",
+         "at": 20
+        },
+        {
+         "words": "entering",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wash a wound so that no germs get in to begin with.",
+     "definitionFit": "It is the verb behind the cleaning product detergent, meaning to wash or wipe clean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -258,6 +843,34 @@
    "clue": {
     "text": "A burden to carry round the golf course",
     "enumeration": "8"
+   },
+   "solution": "HANDICAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A burden to carry round the golf course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A burden to carry round the golf course",
+       "at": 0,
+       "note": "not the bag of clubs, but the number of strokes that goes with a player to even up the match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer or their helper lugs heavy clubs round all the holes.",
+     "walkthrough": "The obvious burden on a golf course is a bag of clubs; this one is a number beside the player's name.",
+     "definitionFit": "Any disadvantage is a burden, and a golfer takes this allowance of strokes into every round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carry"
+    }
    }
   },
   {
@@ -271,6 +884,48 @@
    "clue": {
     "text": "Quotes dictator in notes",
     "enumeration": "7"
+   },
+   "solution": "ADDUCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quotes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "notes",
+       "at": 19,
+       "gives": "ADS",
+       "note": "ads are short printed notices"
+      },
+      {
+       "words": "dictator",
+       "at": 7,
+       "gives": "DUCE",
+       "note": "Duce (leader) was the title of the Italian dictator Mussolini"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer cites a tyrant's words in some jottings.",
+     "walkthrough": "'Quotes dictator' reads as verb and object; the first word alone is the definition, and the dictator is Mussolini, known as Il Duce.",
+     "definitionFit": "To cite something as evidence or as an example in an argument is to quote it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -284,6 +939,31 @@
    "clue": {
     "text": "A romantic castle builder",
     "enumeration": "7"
+   },
+   "solution": "DREAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A romantic",
+      "at": 0,
+      "meaning": "an idealist with unrealistic hopes"
+     },
+     {
+      "text": "castle builder",
+      "at": 11,
+      "meaning": "someone who builds castles in the air, meaning impossible plans"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone puts up picturesque fortresses.",
+     "walkthrough": "The castles are not stone: building castles in the air is an idiom for fantasising.",
+     "definitionFit": "An idealist lives on fantasies, and someone lost in fantasies builds castles in the air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "castle"
+    }
    }
   },
   {
@@ -297,6 +977,57 @@
    "clue": {
     "text": "Most dull and could be low In the south-east on the way",
     "enumeration": "7"
+   },
+   "solution": "SLOWEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most dull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "In",
+         "at": 27,
+         "note": "one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the south-east",
+         "at": 30,
+         "gives": "SE",
+         "note": "SE is the abbreviation for south-east"
+        },
+        {
+         "words": "low",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "the way",
+       "at": 48,
+       "gives": "ST",
+       "note": "ST is short for street, a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dreary weather could come with a low arriving over south-east England.",
+     "walkthrough": "'Dull' and 'low' suggest a weather forecast; here dull means not quick-witted.",
+     "definitionFit": "Dull can mean not quick to understand, so the dullest pupil takes longest to learn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dull"
+    }
    }
   },
   {
@@ -310,6 +1041,36 @@
    "clue": {
     "text": "Alternating motion to visualise now and then",
     "enumeration": "6"
+   },
+   "solution": "SEESAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alternating motion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SEE SAW",
+     "parts": [
+      {
+       "words": "visualise now and then",
+       "at": 22,
+       "note": "take the verb in the present tense for now, and in the past tense for then"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone occasionally pictures a thing swinging back and forth.",
+     "walkthrough": "'Now and then' reads as occasionally, but it asks for a present tense followed by a past tense.",
+     "definitionFit": "The playground plank goes up and down by turns, and its name is used for any such movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "then"
+    }
    }
   },
   {
@@ -323,6 +1084,41 @@
    "clue": {
     "text": "The sound of paces in the plains",
     "enumeration": "7"
+   },
+   "solution": "STEPPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the plains",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STEPPES",
+     "indicators": [
+      {
+       "text": "The sound of",
+       "at": 0,
+       "note": "a word is taken by what the ear hears, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "paces",
+       "at": 13,
+       "gives": "STEPS",
+       "note": "paces are steps taken in walking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Footsteps can be heard out on the grasslands.",
+     "definitionFit": "The vast treeless grasslands of Russia and Central Asia are flat plains."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -336,6 +1132,51 @@
    "clue": {
     "text": "One with unusual greed irritated",
     "enumeration": "7"
+   },
+   "solution": "ANGERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irritated",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "AN",
+       "note": "the indefinite article an means one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 9,
+         "note": "unusual means out of the normal order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "greed",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remarkably grasping person annoyed people.",
+     "walkthrough": "'One with unusual greed' reads as a miser, but 'unusual' is the anagram signal.",
+     "definitionFit": "Both mean made cross or annoyed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unusual"
+    }
    }
   },
   {
@@ -349,6 +1190,48 @@
    "clue": {
     "text": "Friend grips outside of wheel — It's fundamental",
     "enumeration": "6"
+   },
+   "solution": "PRIMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fundamental",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grips",
+       "at": 7,
+       "note": "to grip is to hold tightly, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Friend",
+       "at": 0,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      },
+      {
+       "words": "outside of wheel",
+       "at": 13,
+       "gives": "RIM",
+       "note": "the rim is the outer edge of a wheel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A companion clutches the edge of a wheel, which matters a great deal.",
+     "walkthrough": "'Outside of wheel' looks like the letters W and L, but it is the outer part of a real wheel.",
+     "definitionFit": "Both describe something basic or original, from which all else comes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -362,6 +1245,47 @@
    "clue": {
     "text": "Live in a valley bordering the west",
     "enumeration": "5"
+   },
+   "solution": "DWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Live",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bordering",
+       "at": 17,
+       "note": "a border runs round the outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a valley",
+       "at": 8,
+       "gives": "DELL",
+       "note": "a dell is a small wooded valley"
+      },
+      {
+       "words": "the west",
+       "at": 27,
+       "gives": "W",
+       "note": "W is the abbreviation for west"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a home in a valley near the west country.",
+     "definitionFit": "Both verbs mean to have one's home in a place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bordering"
+    }
    }
   },
   {
@@ -375,6 +1299,58 @@
    "clue": {
     "text": "Impatient but agree to change after a spell of bowling",
     "enumeration": "9"
+   },
+   "solution": "OVEREAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impatient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 30,
+       "note": "what comes after follows the other piece in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a spell of bowling",
+       "at": 36,
+       "gives": "OVER",
+       "note": "in cricket an over is a set of six balls bowled in a row"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to change",
+         "at": 20,
+         "note": "changing something gives it a new form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "agree",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A restless bowler consents to a switch when their stint is done.",
+     "walkthrough": "'Agree to change' reads as consent, but 'to change' is the anagram signal. 'After' puts the result behind the cricket term for six balls bowled in succession.",
+     "definitionFit": "Being too keen for something to happen makes a person unable to wait."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agree"
+    }
    }
   },
   {
@@ -394,6 +1370,63 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COMPUTERPROGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it is instrumental in giving instructions",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little competition",
+       "at": 0,
+       "gives": "COMP",
+       "note": "comp is a short form of competition"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "it may be",
+         "at": 19,
+         "note": "it may be says the letters could take another form, so they are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "true",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "for",
+       "at": 35,
+       "gives": "PRO",
+       "note": "pro means in favour of"
+      },
+      {
+       "words": "the mass",
+       "at": 39,
+       "gives": "GRAM",
+       "note": "a gram is a unit of mass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Few rivals challenge a church service that guides the faithful.",
+     "walkthrough": "'It may be' signals the anagram of TRUE, making UTER. 'Little' means shortened, and 'mass' is a weight unit, not a church service.",
+     "definitionFit": "Software is a set of coded commands telling a machine what to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mass"
+    }
    }
   },
   {
@@ -407,6 +1440,51 @@
    "clue": {
     "text": "Value a location on Sunday? They're suckers!",
     "enumeration": "9"
+   },
+   "solution": "PARASITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're suckers",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Value",
+       "at": 0,
+       "gives": "PAR",
+       "note": "par is the face value of a share or bond"
+      },
+      {
+       "words": "a",
+       "at": 6
+      },
+      {
+       "words": "location",
+       "at": 8,
+       "gives": "SITE",
+       "note": "a site is a place"
+      },
+      {
+       "words": "Sunday",
+       "at": 20,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gullible people are asked to price a property at the weekend.",
+     "walkthrough": "'Suckers' suggests people who are easily fooled, but here the word is literal.",
+     "definitionFit": "Fleas, ticks and leeches live by drawing blood from their hosts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suckers"
+    }
    }
   },
   {
@@ -420,6 +1498,58 @@
    "clue": {
     "text": "Tyrolean trill or melody arranged to exclude Frenchman",
     "enumeration": "5"
+   },
+   "solution": "YODEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tyrolean trill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 25,
+       "note": "arranged means put into a new order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to exclude",
+         "at": 34,
+         "note": "to exclude is to leave out, so something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "melody",
+         "at": 18
+        },
+        {
+         "words": "Frenchman",
+         "at": 45,
+         "gives": "M",
+         "note": "M is short for Monsieur"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Alpine tune is adapted so that a French singer has no part.",
+     "walkthrough": "'To exclude' removes M (Monsieur) from MELODY, leaving ELODY, and 'arranged' signals the anagram.",
+     "definitionFit": "Singers in the Austrian Alps make this warbling call, flipping quickly between normal voice and falsetto."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arranged"
+    }
    }
   }
  ]
