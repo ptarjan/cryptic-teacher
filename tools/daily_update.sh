@@ -1285,13 +1285,19 @@ if readable:
 # reprints, so they go last within their series' place.
 import clues_only
 from pathlib import Path
-from prereset_plan import small_series, requested
+from prereset_plan import small_series, requested, cold_hold, refresh_release
 from fetch_puzzle import clue_index
 small = small_series()
-# Cold solves are held (owner 12-10, prereset_plan.cold_hold): the nightly offers only the hand requests
-# (tools/data/burn_requests.json) for a solve; every other answerless puzzle waits for its solution.
-tried = set(tried) | {i for i in unsolved_ids | {r["id"] for r in clues_only.solvable(Path("clues_only"), index=clue_index())}
-                      if i not in set(requested([]))}
+# Cold solves are held (owner 12-10, prereset_plan.cold_hold, the burn's own gate): the nightly offers only the hand
+# requests (tools/data/burn_requests.json) and the puzzles solutions_wanted.released lets go (no solution source
+# exists, its page was read or its fetch tried for a bounded time, a recent prize puzzle whose key is not out);
+# every other answerless puzzle waits for its solution.
+_by_id = {p["id"]: p for p in idx["puzzles"]}
+_clues_only = [{"id": r["id"], "hasSolutions": False, **{k: r[k] for k in ("date", "year") if k in r}}
+               for r in clues_only.solvable(Path("clues_only"), index=clue_index())]
+_waiting = [_by_id[i] for i in unsolved_ids] + _clues_only
+refresh_release([r for r in _waiting if r["id"] not in set(requested([]))])  # re-evaluates the release when the last evaluation is 6 hours old
+tried = set(tried) | cold_hold(_waiting, requested([]))
 cutoff = datetime.date.today() - datetime.timedelta(days=2)
 # A puzzle that is not a cryptic (`style`, tools/puzzle_style.py) goes last.
 straight = {p["id"] for p in idx["puzzles"] if p.get("style")}

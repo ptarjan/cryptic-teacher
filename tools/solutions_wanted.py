@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""Where the printed solution of each held (cold-solve-held) puzzle is, and when a held puzzle is let go.
+
+Owner 12-10: hold cold solving, help get the solutions we need, cold solve only when a solution is not
+there. prereset_plan.cold_hold keeps every answerless puzzle waiting; this module says which of them stop
+waiting (released), the one function the burn (cold_hold) and the nightly picker (daily_update.sh) share.
+
+Each held puzzle gets the edition that prints its solution (its paper's lag: solution_serving.host_dates;
+the Canberra Times' "Solution" article from Trove's index) and a status:
+
+  a  the solution page is not downloaded (Gale: not laid out; Trove: no solution article in the index)
+  b  downloaded, never read (no ledger row for that edition)
+  c  read, and the puzzle still has no answers (the reader took none: #cryptic-desktop diagnoses)
+  n  no source exists: a series no key is printed for, a date Gale holds no issue or crossword for, or
+     a year outside the archive. (A series with no host rule yet, e.g. the Listener, is "a", not "n".)
+
+Release rule (released):
+  * a recent puzzle (fetch_puzzle.still_worth_refreshing: inside the 90-day refresh window) is always
+    cold-solvable: a prize puzzle's key is not printed yet, so no solution exists.
+  * n: released at once.
+  * c: released when the edition was read, no reread of it is pending (a registered fix reason or an open
+    request keeps it waiting: `pending`), it has stood in c for C_DAYS (7) and it is past C_NOT_BEFORE
+    (12-17, a week after the hold began: #cryptic-desktop's reader fixes land first).
+  * b: released after B_DAYS (21) in b: nobody has read the downloaded page by then.
+  * a: released after A_DAYS (45) in a: the fetch has had that long (a fetch that finds no issue or no
+    crossword turns the host into n at once).
+  Days are counted from the day the puzzle was first seen in its current status (a status change, a
+  fetch landing or a reread, starts the count again), kept in STATE. refresh() re-evaluates; the burn's
+  run start and the nightly call it, and released() only reads what it left, so a launch guard is cheap.
+
+    python3 tools/solutions_wanted.py --tsv PATH   # classify the held puzzles, refresh the release state, write PATH
+    python3 tools/solutions_wanted.py --self-test
+"""
+import datetime
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+STATE = Path.home() / ".cache" / "cold_release.json"
+HOLD_SINCE = datetime.date(2026, 12, 10)
+C_DAYS, B_DAYS, A_DAYS = 7, 21, 45
+C_NOT_BEFORE = HOLD_SINCE + datetime.timedelta(days=7)
+#: Series no solution is printed for anywhere we could read (blog-keyed, book reprints, clues-only copies).
+SOURCELESS = {"book", "cryptic", "genius", "iosconcise", "toughie", "nation", "cyclops", "azed"}
+#: series -> Gale product whose later issue prints its solution (solution_serving.host_dates gives the dates).
+GALE = {"times": "TTDA", "telegraph": "TGRH", "ftcryptic": "FTHA", "independent": "INDA",
+        "sundaytel": "TGRH", "sundaytimes": "STHA", "beelzebub": "INDA", "indysunday": "INDA"}
+#: The ledger family of a series' editions (family()).
+FAMILY = {"beelzebub": "indysunday"}
+TROVE = Path("/Volumes/Media/cryptic-setter-data/trove")
+
+
+def family(item):
+    """The series family an edition item (ledger key's folder) belongs to, or None."""
+    s = item.lower()
+    for key, fam in (("sundaytimes", "sundaytimes"), ("sundaytelegraph", "sundaytel"),
+                     ("independentsunday", "indysunday"), ("independent", "independent"),
+                     ("telegraph", "telegraph"), ("financialtimes", "ftcryptic"), ("galeft", "ftcryptic"),
+                     ("galetimes", "times"), ("newsuk", "times"), ("per_times", "times"), ("galetls", "tls")):
+        if key in s:
+            return fam
+    return None
+
+
+def host_dates(series, day):
+    """[date] of the editions that may print the `series` puzzle of `day`, likeliest first."""
+    import file_archive_org_puzzles as fa
+    import solution_serving
+    if series == fa.SERIES:
+        return list(fa.host_days(day))
+    lags = solution_serving.LAGS.get(series, {}).get(day.weekday(), solution_serving.NEXT_ISSUE)
+    if series == "ftcryptic" and day.year >= 1995 and day.weekday() not in (0, 5, 6):
+        lags = solution_serving.NEXT_ISSUE
+    if series in ("beelzebub", "indysunday"):
+        lags = (7,)
+    return [day + datetime.timedelta(days=k) for k in lags]
+
+
+def facts():
+    """What the classifier reads off disk: the laid-out editions, the ledger's read editions, Gale's cached
+    lookups and Trove's index. Loaded once (tens of seconds); the cache file means a caller loads it once a day."""
+    import gale_docs
+    import gale_inbox
+    laid = set(gale_inbox.editions())
+    read = set()
+    for key in gale_inbox.ledger_summary():
+        item, _, rest = key.partition("/")
+        fam = family(item)
+        if fam:
+            read.add((fam, rest[:10]))
+    docs = {k: v.get("why") for k, v in gale_docs.load().items() if v.get("why")}
+    return {"laid": laid, "read": read, "docs": docs}
+
+
+def trove_facts():
+    """({date: [(article id, title)]} of the Canberra index's solution-titled hits, {article ids the Trove ledger holds})."""
+    import scan_queue
+    sols = {}
+    for path in sorted((TROVE / "index").glob("*.jsonl")):
+        for line in open(path, encoding="utf-8"):
+            h = json.loads(line)
+            if re.search(r"olution", h.get("title") or "") and not re.search(r"quiz", h["title"], re.I):
+                day = datetime.datetime.strptime(h["date"], "%A %d %B %Y").date()
+                sols.setdefault(day, []).append((str(h["id"]), h["title"]))
+    done = {str(a) for a in scan_queue._kept(scan_queue.LEDGERS["trove"], trove=True)}
+    return sols, done
+
+
+def gale_status(series, host, fx):
+    """(status, edition, why) of one Gale host date."""
+    import gale_inbox
+    prod = GALE[series]
+    if prod == "TTDA":
+        item, years = gale_inbox.ITEM.format(host.year), gale_inbox.YEARS
+    else:
+        other = gale_inbox.other_of(prod, host)
+        item, years = other.item.format(host.year), other.years
+    edition = f"{item}/{host.isoformat()}"
+    if host.year not in years:
+        return "n", edition, f"Gale {prod} holds no {host.year}"
+    fam = FAMILY.get(series, series)
+    if (fam, host.isoformat()) in fx["read"]:
+        return "c", edition, "edition read"
+    if edition in fx["laid"]:
+        return "b", edition, "page downloaded, no ledger row"
+    why = fx["docs"].get(f"{prod}/{host.isoformat()}")
+    if why:
+        return "n", edition, f"Gale: {why}"
+    return "a", edition, "page not downloaded"
+
+
+def classify(row, fx, trove=None):
+    """{"id", "edition", "how", "status"} for one held puzzle row (fx from facts(), trove from trove_facts())."""
+    import series as series_meta
+    pid = row["id"]
+    ser = series_meta.parse_id(pid)[0]
+    out = {"id": pid, "series": ser, "edition": "-", "how": "", "status": "n"}
+    day = series_meta.puzzle_day(row)
+    if ser in SOURCELESS:
+        out["how"] = "no solution is printed for this series (blog-keyed, a book or a copy of the clues)"
+    elif ser == "canberra" and day:
+        sols, done = trove
+        found = [(d, a, t) for k in (1, 2, 3) for d in [day + datetime.timedelta(days=k)] for a, t in sols.get(d, ())]
+        if not found:
+            out.update(status="a", edition=f"trove/{(day + datetime.timedelta(days=1)).isoformat()}",
+                       how="Canberra prints 'Solution tomorrow'; Trove's index holds no solution article for the next days")
+        else:
+            d, a, t = found[0]
+            out.update(status="c" if a in done else "b", edition=f"trove/{a}/{d.isoformat()}",
+                       how=f"Trove article '{t}' of {d}" + (" read by the Trove filer" if a in done else ", cached, not read"))
+    elif ser in GALE and day:
+        hosts = [gale_status(ser, h, fx) for h in host_dates(ser, day)]
+        live = [h for h in hosts if h[0] != "n"]
+        st, ed, why = (live or hosts)[0]
+        out.update(status=st, edition=ed, how=f"{why}; solution due {', '.join(h.isoformat() for h in host_dates(ser, day))}")
+    elif ser in GALE:
+        out["how"] = "no date: no host edition can be named"
+    else:
+        out.update(status="a", how="no host rule for this series yet (solution printed in a later issue or report)")
+    return out
+
+
+def released(rows, today=None, state=None):
+    """The ids of `rows` the hold lets go to a cold solve: recent puzzles (the prize key is not out yet), and
+    those refresh() found releasable. Reads the state file only."""
+    today = today or datetime.date.today()
+    try:
+        from fetch_puzzle import still_worth_refreshing
+    except ImportError:
+        still_worth_refreshing = lambda r: False  # noqa: E731
+    got = (_load(state) or {}).get("released", {})
+    return {r["id"] for r in rows if r["id"] in got or still_worth_refreshing(r)}
+
+
+def _load(path=None):
+    try:
+        return json.loads(Path(path or STATE).read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def releasable(status, since, today, pending=False):
+    """Whether a puzzle that has been in `status` since `since` is let go today (see the module doc)."""
+    days = (today - since).days
+    if status == "n":
+        return True
+    if status == "c":
+        return not pending and days >= C_DAYS and today >= C_NOT_BEFORE
+    return days >= (B_DAYS if status == "b" else A_DAYS)
+
+
+def refresh(rows, pending=(), today=None, state=None, classified=None, fx=None, trove=None):
+    """Classify the held `rows` (unless `classified`), count the days each has stood in its status, write the
+    release state and return the classification."""
+    today = today or datetime.date.today()
+    prev = _load(state).get("since", {})
+    if classified is None:
+        fx = fx or facts()
+        trove = trove or (trove_facts() if any(r["id"].startswith("canberra-") for r in rows) else ({}, set()))
+        classified = [classify(r, fx, trove) for r in rows]
+    pending, since, rel = set(pending), {}, {}
+    for c in classified:
+        was = prev.get(c["id"])
+        since[c["id"]] = was if was and was[0] == c["status"] else [c["status"], today.isoformat()]
+        if releasable(c["status"], datetime.date.fromisoformat(since[c["id"]][1]), today, c["id"] in pending):
+            rel[c["id"]] = c["status"]
+    path = Path(state or STATE)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"at": time.time(), "released": rel, "since": since}))
+    os.replace(tmp, path)
+    return classified
+
+
+def write_tsv(path, classified):
+    """The wanted-solutions list: id, edition, how we know, status, priority (1: puzzles with no answers)."""
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("id\tedition\thow\tstatus\tpriority\n")
+        for c in sorted(classified, key=lambda c: (c["series"], c["id"])):
+            f.write(f"{c['id']}\t{c['edition']}\t{c['how']}\t{c['status']}\t1\n")
+
+
+def self_test():
+    d = datetime.date
+    bad = []
+    for status, since, today, pending, want in (
+            ("n", d(2026, 12, 10), d(2026, 12, 10), False, True),
+            ("c", d(2026, 12, 10), d(2026, 12, 16), False, False),   # before the grace week
+            ("c", d(2026, 12, 10), d(2026, 12, 17), False, True),
+            ("c", d(2026, 12, 17), d(2026, 12, 20), False, False),   # a reread restarted the count
+            ("c", d(2026, 12, 1), d(2026, 12, 20), True, False),     # a reread is pending
+            ("b", d(2026, 12, 10), d(2026, 12, 30), False, False),
+            ("b", d(2026, 12, 10), d(2026, 12, 31), False, True),
+            ("a", d(2026, 12, 10), d(2027, 1, 23), False, False),
+            ("a", d(2026, 12, 10), d(2027, 1, 24), False, True)):
+        if releasable(status, since, today, pending) != want:
+            bad.append((status, since, today, pending, want))
+    import tempfile
+    with tempfile.TemporaryDirectory() as t:
+        st = Path(t) / "s.json"
+        rows = [{"id": "times-1", "date": "1950-01-02"}, {"id": "times-2", "date": "1950-01-03"},
+                {"id": "book-1"}]
+        cl = [{"id": "times-1", "series": "times", "status": "c", "edition": "e", "how": ""},
+              {"id": "times-2", "series": "times", "status": "a", "edition": "e", "how": ""},
+              {"id": "book-1", "series": "book", "status": "n", "edition": "-", "how": ""}]
+        refresh(rows, today=d(2026, 12, 10), state=st, classified=cl)
+        if released(rows, d(2026, 12, 10), st) != {"book-1"}:
+            bad.append("n released, c and a held")
+        refresh(rows, today=d(2026, 12, 17), state=st, classified=cl)
+        if released(rows, d(2026, 12, 17), st) != {"book-1", "times-1"}:
+            bad.append("c released after its week")
+        cl[1]["status"] = "b"   # the page was fetched: the count starts again
+        refresh(rows, today=d(2027, 2, 1), state=st, classified=cl)
+        if "times-2" in released(rows, d(2027, 2, 1), st):
+            bad.append("a status change restarts the count")
+        if released([{"id": "times-9", "date": datetime.date.today().isoformat()}], state=st) != {"times-9"}:
+            bad.append("a recent prize puzzle stays cold-solvable")
+    if family("GaleFT1972UKEnglish") != "ftcryptic" or family("GaleSundayTimes1990UKEnglish") != "sundaytimes":
+        bad.append("family")
+    for b in bad:
+        print("FAIL solutions_wanted", b, file=sys.stderr)
+    return len(bad)
+
+
+def main():
+    if "--self-test" in sys.argv:
+        return 1 if self_test() else 0
+    if "--tsv" in sys.argv:
+        import prereset_plan
+        rows = prereset_plan.held_rows()
+        classified = refresh(rows, pending=prereset_plan.reread_pending_ids(rows))
+        write_tsv(sys.argv[sys.argv.index("--tsv") + 1], classified)
+        import collections
+        for k, v in sorted(collections.Counter((c["series"], c["status"]) for c in classified).items()):
+            print(*k, v)
+        return 0
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

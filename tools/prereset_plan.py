@@ -2505,6 +2505,12 @@ def cold_hold_self_test():
     return bad
 
 
+def solutions_wanted_self_test():
+    """The release rule (tools/solutions_wanted.py): its own self-test."""
+    import solutions_wanted
+    return solutions_wanted.self_test()
+
+
 def reread_waiting_self_test():
     """A puzzle listed for a solution reread is put off until its edition's ledger row is read after the fix, then
     back by itself; an unlisted one, a hand request and one with no ledger row are never put off."""
@@ -2552,6 +2558,7 @@ def recent_self_test():
 
 def head_self_test():
     bad = (requests_self_test() + reread_waiting_self_test() + cold_hold_self_test() + reread_pending_self_test()
+           + solutions_wanted_self_test()
            + recent_self_test())
     # the queue as a re-plan hands it over: ascending, newly eligible at the back
     queue = sorted((r["id"] for r in _HEAD_ROWS), key=lambda i: int(i.rsplit("-", 1)[1]))
@@ -3829,7 +3836,8 @@ def print_backlog(annotate_blocked, solve_blocked):
         print(f"  {sum(1 for r in rows if r['id'] in waiting and not r['annotated'])} unhinted puzzles wait on "
               f"their solution reread ({len(waiting)} listed in all), left out until it lands", file=sys.stderr)
     rereads |= waiting
-    # Cold solves are held (cold_hold): only the hand requests lack answers in this queue.
+    # Cold solves are held (cold_hold): only the hand requests and the puzzles solutions_wanted lets go lack answers here.
+    best_effort("cold release", lambda: refresh_release(rows + held), None, 0.4)
     cold = cold_hold(rows + held, requested(rows + held), solve_blocked.split())
     if cold:
         print(f"  {len(cold)} puzzles lack answers and wait for their solution (cold solves are held), left out",
@@ -4063,10 +4071,54 @@ def cold_hold(rows, asked=(), solve_blocked=()):
     """The ids of `rows` the burn does not start a cold solve for. Owner 12-10: "hold cold solving and help
     prioritize getting the solutions we need and only cold solve when a solution isn't there". Every puzzle
     without all its answers (a clues-only one, a partly keyed one, a model's partial solve) waits, except the hand
-    requests (`asked`); runs already in flight finish. One gate for the start-of-run queue (print_backlog),
-    the in-run re-plan (waiting_ids) and the launch (--cold-held)."""
+    requests (`asked`) and the puzzles solutions_wanted.released lets go (no solution source exists, the solution
+    page was read or fetched with no luck for a bounded time, or a recent prize puzzle whose key is not out yet);
+    runs already in flight finish. One gate for the start-of-run queue (print_backlog), the in-run re-plan
+    (waiting_ids), the launch (--cold-held) and the nightly picker (daily_update.sh)."""
+    import solutions_wanted
     asked = set(asked)
-    return {r["id"] for r in rows if r["id"] not in asked and cold_start_row(r, solve_blocked)}
+    held = [r for r in rows if r["id"] not in asked and cold_start_row(r, solve_blocked)]
+    let_go = solutions_wanted.released(held)
+    return {r["id"] for r in held if r["id"] not in let_go}
+
+
+def held_rows():
+    """The index rows (and promotable clues-only ones) that lack answers and are no hand request: what the
+    hold keeps waiting before any release (solutions_wanted)."""
+    import failed_inputs
+    from fetch_puzzle import clue_index
+    rows = fresh_rows(index_rows(INDEX))
+    rows = rows + clues_only_rows({r["id"] for r in rows}, index=clue_index())
+    solve = failed_inputs.skipped_all(failed_inputs.load())["solve"]
+    asked = set(requested(rows))
+    return [r for r in rows if r["id"] not in asked and cold_start_row(r, solve)]
+
+
+def reread_pending_ids(rows):
+    """The ids of `rows` whose solution edition awaits a reread (a registered fix reason or an open request):
+    a read page that took no solution is not final for them."""
+    import scan_queue
+    return reread_waiting(rows) | {r["id"] for r in scan_queue.open_requests()}
+
+
+RELEASE_EVERY = 6 * 3600
+
+
+def refresh_release(rows, now=None):
+    """Re-evaluate the held rows' release (solutions_wanted.refresh) when the last evaluation is older than
+    RELEASE_EVERY; the burn's run start and the nightly call it. A failure leaves the last state standing."""
+    import solutions_wanted
+    now = time.time() if now is None else now
+    if now - (solutions_wanted._load().get("at") or 0) < RELEASE_EVERY:
+        return
+    try:
+        asked = set(requested(rows))
+        held = [r for r in rows if cold_start_row(r) and r["id"] not in asked]
+        if not held:  # nothing to judge: never write an empty state over the last one
+            return
+        solutions_wanted.refresh(held, pending=reread_pending_ids(held))
+    except Exception as err:  # the last evaluation stands
+        print(f"cold release refresh failed ({err}); the last evaluation stands", file=sys.stderr)
 
 
 def cold_held_id(pid):
