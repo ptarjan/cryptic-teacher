@@ -749,7 +749,8 @@ POOL_MARK_US=0           # when POOL_RUN_US was last brought up to date
 POOL_STARTED_US=0        # when the interval since the last checkpoint began
 POOL_SYNCED_US=${EPOCHREALTIME/[.,]/}
 POOL_LAUNCHED_US=0
-POOL_DONE=0              # runs finished since the checkpoint
+POOL_PSI_SINCE_US=0      # when the launch first held for memory pressure, this stretch (pool_launch)
+POOL_DONE=0             # runs finished since the checkpoint
 POOL_FIXING=0            # 1 while commit_puzzle's fix run holds this shell
 POOL_REPLANNED_US=0      # when the queue was last re-read and re-ordered
 POOL_REPLAN_DUE=0        # 1 after a reload (reload_burn, reexec_load) or an abandoned re-plan: due again sooner
@@ -877,12 +878,16 @@ pool_launch() {
   # avg10 above 1) a new run only deepens it, so hold the launch. Bounded, so
   # a stuck reading cannot stall the burn: worker count is untouched, launches
   # are just spaced out while it hurts.
-  local psi_waited=0
-  while [ "$psi_waited" -lt "${POOL_PSI_MAX_SECS:-300}" ] &&
-    awk -v max="${POOL_PSI_HOLD:-1}" '/^some/ { split($2, a, "="); exit !(a[2] > max) }' /proc/pressure/memory 2>/dev/null; do
+  # The wait is not spent in the commit loop (12-10): a run that has finished is reaped first (status 2:
+  # nothing was launched, the caller reaps and asks again), so a hold of minutes never sits on commits.
+  # The bound counts from the first hold of this stretch, across those returns.
+  while awk -v max="${POOL_PSI_HOLD:-1}" '/^some/ { split($2, a, "="); exit !(a[2] > max) }' /proc/pressure/memory 2>/dev/null; do
+    [ "$POOL_PSI_SINCE_US" != 0 ] || POOL_PSI_SINCE_US=${EPOCHREALTIME/[.,]/}
+    [ -z "$(pool_finished)" ] || return 2
+    [ $(( (${EPOCHREALTIME/[.,]/} - POOL_PSI_SINCE_US) / 1000000 )) -lt "${POOL_PSI_MAX_SECS:-300}" ] || break
     sleep 10
-    psi_waited=$((psi_waited + 10))
   done
+  POOL_PSI_SINCE_US=0
   wait_us=$(( POOL_LAUNCHED_US + POOL_LAUNCH_GAP_US - ${EPOCHREALTIME/[.,]/} ))
   [ "$wait_us" -gt 0 ] && sleep "$(printf '%d.%06d' $((wait_us / 1000000)) $((wait_us % 1000000)))"
   local again=""
@@ -1403,6 +1408,7 @@ pool_topup() {
   while [ ${#POOL_RUNS[@]} -lt "$wide" ] && [ "$at" -lt "${#queue[@]}" ] &&
         pool_topup_room && ! past_deadline && ! pool_pressed; do
     pool_launch "${queue[$at]}"
+    [ $? -ne 2 ] || break   # held for memory with a finished run waiting: it is reaped first
     at=$((at + 1))
   done
 }
@@ -1713,13 +1719,15 @@ run_pool() {
     look_tick   # the second look's side lane: its batch committed, its jobs topped up
     reflag_tick   # the wit flags asked again
     [ "$stop" = 0 ] && pool_held_tick   # the held ids, off the queue in one go when the hold changes
-    local launched=0 tried=0
+    local launched=0 tried=0 launch_rc=0
     # The width bounds the runs RUNNING: a finished run waiting for pool_reap's serial commit
     # holds no claude session, so it does not hold a slot (12-03: 118 in flight, 23 running, 95
     # waiting on commits at ~15 a minute, the launcher idle). Up to twice the width may be held
     # in all, so a long commit backlog still stops the launching.
     while [ "$stop" = 0 ] && [ ${#POOL_RUNS[@]} -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] &&
-          [ "$at" -lt "${#queue[@]}" ] && ! pool_pressed; do
+          [ "$at" -lt "${#queue[@]}" ] && ! pool_pressed && ! reload_due; do
+      # A reload asked (reload_due) is taken at the loop top: 12-10 a long run of skips never got there,
+      # and the reload that would have dropped them waited for the skips to end.
       # A pause made during the fill (each launch can wait minutes) stops it here.
       [ "$tried" = 0 ] || ! past_deadline || break
       tried=$((tried + 1))
@@ -1727,7 +1735,9 @@ run_pool() {
       # (12-10: with ~3,000 held ids in the queue, 294 skips and 8 starts in 7 minutes, each commit
       # waiting behind 8 skips and each skip a python start). A run that finished meanwhile is
       # committed at once, then the loop goes on past the skips.
-      if pool_launch "${queue[$at]}"; then
+      pool_launch "${queue[$at]}"; launch_rc=$?
+      [ "$launch_rc" -ne 2 ] || break   # held for memory with a finished run waiting: reaped first, then asked again
+      if [ "$launch_rc" -eq 0 ]; then
         launched=$((launched + 1))
         at=$((at + 1))
         # A run that has ended is committed between launches, not after the pool is full: at a
@@ -1746,6 +1756,8 @@ run_pool() {
         [ $(( ${EPOCHREALTIME/[.,]/} - POOL_STARTED_US )) -lt $(( POOL_CHECK_SECS * 1000000 )) ] &&
         continue
     else
+      # Nothing in flight and a reload asked (the launch loop above left for it): the loop top takes it.
+      [ "$stop" != 0 ] || ! reload_due || continue
       # Width 0 with nothing left to checkpoint: nap, then ask for the width again.
       if [ "$stop" = 0 ] && [ "$wide" = 0 ] && [ "$POOL_DONE" = 0 ] &&
          [ "$at" -lt "${#queue[@]}" ]; then
