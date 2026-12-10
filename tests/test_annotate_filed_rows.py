@@ -281,7 +281,8 @@ try:
     check("a clue HEAD and no earlier row account for is left alone",
           mended_from("Other words", "Other words", None) == "Other words")
     check("a hint this run does not rewrite keeps the correction it quotes",
-          mended_from(first, served, None, annotation={"definitions": [{"text": "nothern", "at": 18}]}) == first)
+          mended_from("Pearl's mother in port?", served, None, annotation={
+              "definitions": [{"text": "mother", "at": 8}]}) == "Pearl's mother in port?")
     del F.SOURCE_CLUE_WRONG[("times-18749", "4-down")]
 
     # printedClue given with the light's own count: the file keeps that apart (times-4649).
