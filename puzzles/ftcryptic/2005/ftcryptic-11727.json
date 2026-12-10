@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 12 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 12 answers the paper printed",
   "printed": {
    "1-across": "METHOD",
    "2-down": "TRACEABLE",
@@ -38,6 +38,9 @@
    "25-across": "2026-12-08"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -51,7 +54,58 @@
     "text": "The system gets awfully hot when in the sea briefly",
     "enumeration": "6"
    },
-   "solution": "METHOD"
+   "solution": "METHOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The system",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when in",
+       "at": 28,
+       "note": "being in something means being enclosed, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sea briefly",
+       "at": 36,
+       "gives": "MED",
+       "note": "Med is the short name for the Mediterranean Sea"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awfully",
+         "at": 16,
+         "note": "something done awfully is done badly, so the letters come out in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hot",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A network or machine overheats whenever it is taken for a quick dip in the sea.",
+     "walkthrough": "'awfully hot' reads as extreme heat, but 'awfully' disorders the letters (to THO) and 'when in' encloses them.",
+     "definitionFit": "Both words name an orderly, planned way of doing something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "awfully"
+    }
+   }
   },
   {
    "number": 1,
@@ -64,6 +118,48 @@
    "clue": {
     "text": "Fret about exam for zealot",
     "enumeration": "8"
+   },
+   "solution": "MORALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "zealot",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fret",
+       "at": 0,
+       "gives": "MIST",
+       "note": "a fret, or sea fret, is a mist that rolls in off the sea"
+      },
+      {
+       "words": "exam",
+       "at": 11,
+       "gives": "ORAL",
+       "note": "an oral is a spoken exam"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fanatical student worries over a coming test.",
+     "walkthrough": "'Fret' is not worrying: on England's north-east coast, a fret is a sea fog. 'about' means around rather than concerning.",
+     "definitionFit": "Someone who pushes strict ideas of right and wrong on other people can be a fanatic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fret"
+    }
    }
   },
   {
@@ -78,7 +174,47 @@
     "text": "Chart containing ancestry can be found",
     "enumeration": "9"
    },
-   "solution": "TRACEABLE"
+   "solution": "TRACEABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can be found",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 6,
+       "note": "containing means holding within, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chart",
+       "at": 0,
+       "gives": "TABLE",
+       "note": "a table is a chart of information"
+      },
+      {
+       "words": "ancestry",
+       "at": 17,
+       "gives": "RACE",
+       "note": "race is ancestry, the line someone descends from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost family tree can still be tracked down.",
+     "definitionFit": "Something that is possible to track down is capable of being located."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chart"
+    }
+   }
   },
   {
    "number": 3,
@@ -91,6 +227,41 @@
    "clue": {
     "text": "Fantastic bridge player shows superiority",
     "enumeration": "4"
+   },
+   "solution": "ODDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "superiority",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fantastic",
+       "at": 0,
+       "gives": "ODD",
+       "note": "fantastic in its older sense means strange or odd"
+      },
+      {
+       "words": "bridge player",
+       "at": 10,
+       "gives": "S",
+       "note": "S is South, one of the four players in bridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brilliant card player proves to be better than the rest.",
+     "walkthrough": "'Fantastic' is not praise: it means strange, as in a fantastic tale.",
+     "definitionFit": "Both can mean an advantage over an opponent, as in fighting against a stronger side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fantastic"
+    }
    }
   },
   {
@@ -104,6 +275,42 @@
    "clue": {
     "text": "Combination lock on a bicycle",
     "enumeration": "8"
+   },
+   "solution": "CROSSBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on a bicycle",
+      "at": 17,
+      "note": "the clue says where the thing is found, rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Combination",
+       "at": 0,
+       "gives": "CROSS",
+       "note": "a cross is a hybrid, a combination of two things"
+      },
+      {
+       "words": "lock",
+       "at": 12,
+       "gives": "BAR",
+       "note": "to bar a door is to lock it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cyclist secures a bike with a lock opened by a number code.",
+     "walkthrough": "The 'Combination lock' that secures a bike has to be split into two separate words, and the definition only says where you find the answer.",
+     "definitionFit": "It is the horizontal tube of the frame between saddle and handlebars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Combination"
+    }
    }
   },
   {
@@ -124,7 +331,41 @@
      }
     ]
    },
-   "solution": "ROSSSEA"
+   "solution": "ROSSSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the South Pacific",
+      "at": 20,
+      "note": "the clue says where the place is, rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broadcast",
+       "at": 10,
+       "note": "to broadcast first meant to scatter seed, so the letters are scattered about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ears SOS",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney picks up a distress call sent out from a remote ocean.",
+     "walkthrough": "'broadcast' does not mean transmitted: it scatters the letters of EARS SOS. The apostrophe, for a dropped H, is only there for the surface.",
+     "definitionFit": "It is a deep bay of Antarctica, at the far southern end of that ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +385,48 @@
      }
     ]
    },
-   "solution": "SPIRITAWAY"
+   "solution": "SPIRITAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carry off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to lift",
+       "at": 22,
+       "note": "in a down entry lifting something puts it higher up, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the soul",
+       "at": 30,
+       "gives": "SPIRIT",
+       "note": "the spirit is the soul"
+      },
+      {
+       "words": "a manner",
+       "at": 13,
+       "gives": "AWAY",
+       "note": "a way is a manner of doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wins a prize in an uplifting style.",
+     "walkthrough": "'to lift' is not a reversal: this is a down entry, so it raises SPIRIT above A WAY.",
+     "definitionFit": "Each phrase means to take someone or something from a place, especially in secret."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lift"
+    }
+   }
   },
   {
    "number": 7,
@@ -157,6 +439,48 @@
    "clue": {
     "text": "Escort knight into custody on board",
     "enumeration": "5"
+   },
+   "solution": "BRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Escort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 14,
+       "note": "going into something means ending up inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "custody on board",
+       "at": 19,
+       "gives": "BRIG",
+       "note": "a brig is a ship's prison"
+      },
+      {
+       "words": "knight",
+       "at": 7,
+       "gives": "N",
+       "note": "N is the chess abbreviation for knight, as K is the king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medieval warrior is to be led to a cell on a ship.",
+     "walkthrough": "'on board' suggests chess after 'knight', but the board is a ship's: the custody is a naval prison.",
+     "definitionFit": "Both verbs can mean to accompany someone to a place, as with a guest to a party."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -170,6 +494,60 @@
    "clue": {
     "text": "Stop working for queen, upset over exhaust",
     "enumeration": "6"
+   },
+   "solution": "RETIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop working",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 30,
+       "note": "in a down entry over means above, so what is named earlier sits on top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 24,
+         "note": "in a down entry upset means turned upside down, so something is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "queen",
+         "at": 17,
+         "gives": "ER",
+         "note": "ER is Elizabeth Regina, the late Queen's royal cipher"
+        }
+       ]
+      },
+      {
+       "words": "exhaust",
+       "at": 35,
+       "gives": "TIRE",
+       "note": "to exhaust someone is to tire them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Staff quit the service of a monarch annoyed about a car's fumes.",
+     "walkthrough": "'upset' turns ER into RE, and 'over' sets it above TIRE. 'exhaust' is a verb, nothing to do with cars.",
+     "definitionFit": "Both mean to give up one's job for good, usually on reaching pension age."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exhaust"
+    }
    }
   },
   {
@@ -184,7 +562,48 @@
     "text": "Take away journalist found in the Channel",
     "enumeration": "6"
    },
-   "solution": "DEDUCT"
+   "solution": "DEDUCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 21,
+       "note": "something found in a place is inside it, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Channel",
+       "at": 30,
+       "gives": "DUCT",
+       "note": "a duct is a channel for air, liquid or cables"
+      },
+      {
+       "words": "journalist",
+       "at": 10,
+       "gives": "ED",
+       "note": "ED is short for editor, a senior journalist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reporter is pulled out of the sea between England and France and removed.",
+     "walkthrough": "The capital on 'Channel' suggests the English Channel, the sea between England and France, but any pipe or passage will do.",
+     "definitionFit": "Both mean to subtract one amount from another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Channel"
+    }
+   }
   },
   {
    "number": 10,
@@ -197,6 +616,41 @@
    "clue": {
     "text": "Study with Don to change one's delivery",
     "enumeration": "9"
+   },
+   "solution": "READDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "change one's delivery",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "READ",
+       "note": "to read a subject is to study it, especially at university"
+      },
+      {
+       "words": "Don",
+       "at": 11,
+       "gives": "DRESS",
+       "note": "to don clothes is to dress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes lessons from a tutor called Don to improve their public speaking.",
+     "walkthrough": "The capital on 'Don' suggests a person, but it is the verb for putting on clothes; the delivery is a letter or parcel, not a speech.",
+     "definitionFit": "Putting a new destination on a letter or parcel alters where it is delivered."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Don"
+    }
    }
   },
   {
@@ -210,6 +664,58 @@
    "clue": {
     "text": "Coot I spot without interest",
     "enumeration": "5"
+   },
+   "solution": "IDIOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 5,
+       "gives": "I"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 12,
+         "note": "in its old sense without means outside, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spot",
+         "at": 7,
+         "gives": "DOT",
+         "note": "a dot is a small spot"
+        },
+        {
+         "words": "interest",
+         "at": 20,
+         "gives": "I",
+         "note": "I is the abbreviation for interest in finance"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bored birdwatcher notices yet another common water bird.",
+     "walkthrough": "'without' does not mean lacking here: it is the opposite of 'within', so DOT stands outside I.",
+     "definitionFit": "A coot is informally a foolish person, as in 'silly old coot', as well as a bird."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -223,6 +729,48 @@
    "clue": {
     "text": "Song excelled outside Italy",
     "enumeration": "4"
+   },
+   "solution": "LIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 14,
+       "note": "being outside something means going around it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "excelled",
+       "at": 5,
+       "gives": "LED",
+       "note": "to have excelled is to have been ahead of the others, to have led"
+      },
+      {
+       "words": "Italy",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the international vehicle code for Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune did very well in countries other than Italy.",
+     "walkthrough": "The familiar English word is not the one meant: this is a German one, pronounced 'leed'.",
+     "definitionFit": "It is the German word for a vocal piece, such as Schubert's settings of poems for voice and piano."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -237,7 +785,53 @@
     "text": "Armed man turns friendly? Stick around!",
     "enumeration": "10"
    },
-   "solution": "GUNSLINGER"
+   "solution": "GUNSLINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Armed man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 10,
+         "note": "to turn is to go the other way, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "friendly",
+         "at": 16,
+         "gives": "SNUG",
+         "note": "snug can mean cosy and friendly, as of a welcoming place"
+        }
+       ]
+      },
+      {
+       "words": "Stick around",
+       "at": 26,
+       "gives": "LINGER",
+       "note": "to linger is to stay in a place, to stick around"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with a weapon suddenly becomes nice, so there is no need to run.",
+     "walkthrough": "'turns' reads as 'becomes' but is the reversal signal, and 'Stick around' looks like a container instruction but simply means to stay.",
+     "definitionFit": "The word describes a character in a Western who carries a pistol and shoots fast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 14,
@@ -251,7 +845,41 @@
     "text": "Think of French rescue",
     "enumeration": "10"
    },
-   "solution": "DELIBERATE"
+   "solution": "DELIBERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Think",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of French",
+       "at": 6,
+       "gives": "DE",
+       "note": "de is the French word for of"
+      },
+      {
+       "words": "rescue",
+       "at": 16,
+       "gives": "LIBERATE",
+       "note": "to liberate someone is to free or rescue them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Consider a time when France's people saved somebody.",
+     "walkthrough": "'Think of' has to be split: 'of' belongs with 'French', giving the French word for it.",
+     "definitionFit": "Both verbs mean to consider something carefully."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 15,
@@ -265,7 +893,29 @@
     "text": "Question a patient",
     "enumeration": "7"
    },
-   "solution": "SUBJECT"
+   "solution": "SUBJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Question",
+      "at": 0,
+      "meaning": "a question can be a matter or topic under discussion"
+     },
+     {
+      "text": "a patient",
+      "at": 9,
+      "meaning": "someone who undergoes treatment or a medical experiment"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Question' looks like an instruction to interrogate somebody, but it is a noun here.",
+     "definitionFit": "A question under discussion is a topic, and a patient is a person being treated or studied."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Question"
+    }
+   }
   },
   {
    "number": 16,
@@ -279,7 +929,50 @@
     "text": "Wander in the breeze in Morocco",
     "enumeration": "6"
    },
-   "solution": "AGADIR"
+   "solution": "AGADIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Morocco",
+      "at": 21,
+      "note": "the clue says where the place is, rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "pick": 1,
+       "note": "in means enclosed by, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the breeze",
+       "at": 10,
+       "gives": "AIR",
+       "note": "a breeze is moving air"
+      },
+      {
+       "words": "Wander",
+       "at": 0,
+       "gives": "GAD",
+       "note": "to gad about is to wander"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist strolls about in a pleasant North African wind.",
+     "walkthrough": "The first 'in' is the container signal; the second belongs to the definition, which only says where the place is.",
+     "definitionFit": "It is a resort city on the country's Atlantic coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 17,
@@ -292,6 +985,44 @@
    "clue": {
     "text": "Irene gets a bit giddy when drunk",
     "enumeration": "9"
+   },
+   "solution": "INEBRIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drunk",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "giddy",
+       "at": 17,
+       "note": "something giddy is spinning round and unsteady, so the letters are whirled about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Irene",
+       "at": 0
+      },
+      {
+       "words": "a bit",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Irene's head starts to spin after a few too many.",
+     "walkthrough": "'drunk' is a common anagram signal, but here it is the definition and 'giddy' does the mixing of IRENE and A BIT.",
+     "definitionFit": "Used as an adjective or noun, the word describes someone who has had too much alcohol."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drunk"
+    }
    }
   },
   {
@@ -305,6 +1036,46 @@
    "clue": {
     "text": "Clear a prince's guardian",
     "enumeration": "8"
+   },
+   "solution": "APPARENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 6,
+       "gives": "A"
+      },
+      {
+       "words": "prince's",
+       "at": 8,
+       "gives": "P",
+       "note": "P is the abbreviation for prince"
+      },
+      {
+       "words": "guardian",
+       "at": 17,
+       "gives": "PARENT",
+       "note": "a parent is a child's natural guardian"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The minder of a young royal is found innocent.",
+     "walkthrough": "'Clear' looks like a verb meaning to acquit, but it is an adjective.",
+     "definitionFit": "Both words describe something obvious or easily seen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clear"
+    }
    }
   },
   {
@@ -319,7 +1090,41 @@
     "text": "Live on the edge",
     "enumeration": "6"
    },
-   "solution": "RESIDE"
+   "solution": "RESIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Live",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on",
+       "at": 5,
+       "gives": "RE",
+       "note": "re means about or concerning, as in a lecture on art"
+      },
+      {
+       "words": "the edge",
+       "at": 8,
+       "gives": "SIDE",
+       "note": "a side is an edge, as of a road or a square"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to take risks and lead a daring life.",
+     "walkthrough": "The phrase about living dangerously has to be cut after 'Live', and 'on' then means 'about'.",
+     "definitionFit": "Both verbs mean to have one's home in a place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 20,
@@ -333,7 +1138,47 @@
     "text": "Ancient ascetic adopts Catholic principle",
     "enumeration": "7"
    },
-   "solution": "ESSENCE"
+   "solution": "ESSENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "principle",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "adopts",
+       "at": 16,
+       "note": "to adopt is to take in, so one part receives another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ancient ascetic",
+       "at": 0,
+       "gives": "ESSENE",
+       "note": "the Essenes were a strict Jewish sect in the time of the Roman Empire"
+      },
+      {
+       "words": "Catholic",
+       "at": 23,
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hermit of long ago takes up a belief of the Church of Rome.",
+     "walkthrough": "'adopts' puts C inside ESSENE. The Essenes are often credited with the Dead Sea Scrolls.",
+     "definitionFit": "Each can mean the basic nature that makes a thing what it is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "adopts"
+    }
+   }
   },
   {
    "number": 21,
@@ -352,6 +1197,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SHAKEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "upset",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in means enclosed by, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "feast",
+       "at": 8,
+       "gives": "SUP",
+       "note": "to sup is to eat, here to feast"
+      },
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "HAKE",
+       "note": "hake is a food fish related to cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something bad in the seafood at a banquet leaves the diners ill.",
+     "walkthrough": "'upset' looks like an anagram or reversal signal, but it is the definition.",
+     "definitionFit": "Each is a disturbance that throws the existing order into disarray."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -366,7 +1253,47 @@
     "text": "Look round very fast",
     "enumeration": "6"
    },
-   "solution": "STARVE"
+   "solution": "STARVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fast",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 5,
+       "note": "round means surrounding, so one part goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "STARE",
+       "note": "to stare is to look hard"
+      },
+      {
+       "words": "very",
+       "at": 11,
+       "gives": "V"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns their head at great speed.",
+     "walkthrough": "'very fast' has to be split: 'very' gives its abbreviation, and 'fast' is about food rather than speed.",
+     "definitionFit": "Both verbs mean to go without food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 22,
@@ -379,6 +1306,54 @@
    "clue": {
     "text": "Daughter bears Spanish dessert that has added flavour",
     "enumeration": "6"
+   },
+   "solution": "SPICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that has added flavour",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "bears",
+       "at": 9,
+       "note": "to bear is to support from below, so in a down entry this part goes at the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spanish",
+       "at": 15,
+       "gives": "SP",
+       "note": "SP is the abbreviation for Spanish"
+      },
+      {
+       "words": "dessert",
+       "at": 23,
+       "gives": "ICE",
+       "note": "an ice is an ice cream or sorbet, eaten as a dessert"
+      },
+      {
+       "words": "Daughter",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the abbreviation for daughter, as in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl carries in a tasty pudding from Spain.",
+     "walkthrough": "'bears' means holds up: this is a down entry, so D goes underneath SP and ICE.",
+     "definitionFit": "Food with cinnamon, ginger or pepper put in has extra taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bears"
+    }
    }
   },
   {
@@ -398,6 +1373,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "POTTERSBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Hertfordshire",
+      "at": 21,
+      "note": "the clue says where the place is, rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Snooker players",
+       "at": 0,
+       "gives": "POTTERS",
+       "note": "in snooker, a British table game like pool, players pot balls by knocking them into pockets"
+      },
+      {
+       "words": "stop",
+       "at": 16,
+       "gives": "BAR",
+       "note": "to bar something is to stop or prevent it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some cue-sport professionals break their journey in an English county.",
+     "walkthrough": "The definition only says where the answer is: Hertfordshire is an English county just north of London.",
+     "definitionFit": "It is a town in that county, just beyond the northern edge of London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
    }
   },
   {
@@ -411,6 +1422,67 @@
    "clue": {
     "text": "Chiton cut short initially in North Africa",
     "enumeration": "5"
+   },
+   "solution": "TUNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in North Africa",
+      "at": 27,
+      "note": "the clue says where the place is, rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 7,
+         "note": "to cut a word is to trim it, so it loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Chiton",
+         "at": 0,
+         "gives": "TUNIC",
+         "note": "a chiton is a tunic worn in ancient Greece"
+        },
+        {
+         "gives": "C"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 17,
+         "note": "initially points to an initial, the letter a word begins with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "short",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Greek garment was first trimmed to a shorter length in somewhere like Egypt.",
+     "walkthrough": "'cut short' has to be split: 'cut' takes the C off TUNIC, then 'initially' takes the S of 'short'.",
+     "definitionFit": "It is the capital city of a country on that coast, between Algeria and Libya."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -425,7 +1497,40 @@
     "text": "Sea creature on show in Windsor Castle",
     "enumeration": "4"
    },
-   "solution": "ORCA"
+   "solution": "ORCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "on show in",
+       "at": 13,
+       "note": "something on show in a place can be seen there, so look among the letters themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Windsor Castle",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marine animal is exhibited at a royal residence.",
+     "definitionFit": "It is the killer whale, a large black and white marine predator."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "show"
+    }
+   }
   },
   {
    "number": 26,
@@ -438,6 +1543,41 @@
    "clue": {
     "text": "A butt is a small vessel",
     "enumeration": "4"
+   },
+   "solution": "STUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A butt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "small",
+       "at": 12,
+       "gives": "S",
+       "note": "S is the abbreviation for small, as on clothes labels"
+      },
+      {
+       "words": "vessel",
+       "at": 18,
+       "gives": "TUB",
+       "note": "a tub is an open container, one kind of vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A definition of a barrel: a butt is a little container.",
+     "walkthrough": "A butt is also a barrel, so the clue reads like a dictionary entry, but this one is the end of a cigarette.",
+     "definitionFit": "It is the short end left when a cigarette has been smoked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "butt"
+    }
    }
   },
   {
@@ -451,6 +1591,41 @@
    "clue": {
     "text": "Kid and Georgia dance",
     "enumeration": "5"
+   },
+   "solution": "CONGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Kid",
+       "at": 0,
+       "gives": "CON",
+       "note": "to kid someone is to fool or con them"
+      },
+      {
+       "words": "Georgia",
+       "at": 8,
+       "gives": "GA",
+       "note": "GA is the postal abbreviation for the US state of Georgia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child and a girl called Georgia take to the floor together.",
+     "walkthrough": "'Kid' looks like a child and Georgia like a partner; one is a verb for deceiving and the other an American state.",
+     "definitionFit": "It is a Latin American example, performed by a line of people holding on to one another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Kid"
+    }
    }
   },
   {
@@ -464,6 +1639,41 @@
    "clue": {
     "text": "Refusal to pervert pupil",
     "enumeration": "9"
+   },
+   "solution": "NOVITIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pupil",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Refusal",
+       "at": 0,
+       "gives": "NO",
+       "note": "saying no is a refusal"
+      },
+      {
+       "words": "pervert",
+       "at": 11,
+       "gives": "VITIATE",
+       "note": "to vitiate something is to corrupt or spoil it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone declines to lead a student astray.",
+     "walkthrough": "'to' only joins the two parts, though on the surface it makes 'pervert' part of what is refused.",
+     "definitionFit": "It is a person in training, especially a beginner in a religious order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pupil"
+    }
    }
   },
   {
@@ -478,7 +1688,46 @@
     "text": "Bowl woman left for jumble",
     "enumeration": "8"
    },
-   "solution": "DISHEVEL"
+   "solution": "DISHEVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jumble",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bowl",
+       "at": 0,
+       "gives": "DISH",
+       "note": "a dish is a bowl"
+      },
+      {
+       "words": "woman",
+       "at": 5,
+       "gives": "EVE",
+       "note": "Eve was the first woman in the Bible"
+      },
+      {
+       "words": "left",
+       "at": 11,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman leaves a bowl to be sold among the odds and ends at a charity sale.",
+     "walkthrough": "'jumble' looks like an anagram signal, but it is the definition. 'left' is a direction, not a departure.",
+     "definitionFit": "Both verbs mean to make something untidy, such as hair or clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jumble"
+    }
+   }
   },
   {
    "number": 30,
@@ -491,6 +1740,54 @@
    "clue": {
     "text": "Bishop despatched after a truant",
     "enumeration": "6"
+   },
+   "solution": "ABSENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "truant",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "after gives the order, so what comes earlier in the clue follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 24,
+       "gives": "A"
+      },
+      {
+       "words": "Bishop",
+       "at": 0,
+       "gives": "B",
+       "note": "B is the chess abbreviation for bishop"
+      },
+      {
+       "words": "despatched",
+       "at": 7,
+       "gives": "SENT",
+       "note": "something despatched has been sent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior clergyman is made to chase a child who is skipping school.",
+     "walkthrough": "'after' means the A comes first, with B and SENT behind it.",
+     "definitionFit": "A pupil playing truant is not in school; both words work as adjectives for someone missing without leave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "despatched"
+    }
    }
   }
  ]
