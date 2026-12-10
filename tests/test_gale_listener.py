@@ -593,7 +593,7 @@ check("a number stretched over the Greek after it numbers none of it; a parted c
 check("a number leading the line is still dropped (mirror)", "αἰετὸς",
       g.greek_text(None, "k", {**homer, "page": [(110, 100, 140, 140, "20")]}, LINE).split()[0])
 real_lines, real_text = g.clue_lines, g.greek_text
-g.clue_lines = lambda img, words, lid: [(0, 0, 10, 10)] if lid == "20-across" else []
+g.clue_lines = lambda img, words, lid, columns=None: [(0, 0, 10, 10)] if lid == "20-across" else []
 g.greek_text = lambda img, key, words, boxes: "αἰετὸς ὀξὺ—, Homer."
 v = {"blank": {"20-across": "x"}}
 laid = g.greek_mended(None, "k", {}, v, {"20-across": ("", None, None), "1-across": ("Cats.", None, None)})
@@ -601,6 +601,47 @@ check("a mended clue's Greek words are as printed, so suspect() passes them (No 
       (["αἰετὸς", "ὀξὺ—,"], []), (v["asPrinted"]["20-across"], g.ocr_clues.suspect(laid["20-across"][0], printed=v["asPrinted"]["20-across"])))
 check("a clue the vote read is no mend's (mirror)", None, v["asPrinted"].get("1-across"))
 g.clue_lines, g.greek_text = real_lines, real_text
+
+
+def words_only_by_pairs(words):
+    """words_only as it was written (every word against every other): what the windowed one must answer."""
+    out = []
+    for w in words:
+        h = w[3] - w[1]
+        isnum = lambda o: bool(g.re.fullmatch(r"\W*\d{1,3}\W*", o[4]))
+        alone = not any(o is not w and abs((o[1] + o[3]) / 2 - (w[1] + w[3]) / 2) < h / 2 for o in words)
+        under = alone and g.re.search(r"[()]", w[4]) and any(
+            o is not w and not isnum(o) and -h / 2 <= w[1] - o[3] < 2 * h and abs(o[0] - w[0]) < 3 * h for o in words)
+        if isnum(w) and not under and not any(
+                o is not w and not isnum(o) and w[0] < o[0] and o[0] - w[2] <= max(40, g.BESIDE * (w[3] - w[1]))
+                and abs((o[1] + o[3]) / 2 - (w[1] + w[3]) / 2) < (w[3] - w[1]) for o in words):
+            continue
+        out.append(w)
+    return out
+
+
+import random
+_rng = random.Random(7)
+_page = []
+for _row in range(60):
+    _y = 20 + _row * 22 + _rng.choice((0, 0, 1, 3))
+    for _col in range(_rng.randint(1, 9)):
+        _x = _rng.randint(0, 900)
+        _t = _rng.choice(("12", "7.", "(11)", "(5,4)", "word", "clue", "Across", "3", "x"))
+        _page.append((_x, _y, _x + _rng.randint(8, 70), _y + _rng.choice((18, 20, 22)), _t))
+_page += [(5, 400, 5, 400, "9"), (60, 500, 80, 500, "2"), (10, 700, 30, 718, "(4)")]  # zero-height words, a lone count
+check("words_only: the windowed answer is the every-pair one's, on a page of numbers, counts and words",
+      words_only_by_pairs(_page), g.words_only(_page))
+check("words_only: a lone cell number is left out, a number with words beside it kept",
+      [(40, 10, 80, 30, "clue"), (10, 10, 30, 30, "4")], g.words_only([(40, 10, 80, 30, "clue"), (10, 10, 30, 30, "4"), (500, 300, 520, 320, "7")]))
+_calls = []
+_real_pc = g.page_columns
+g.page_columns = lambda ws: _calls.append(1) or None
+g.clue_lines(None, {"page": [(0, 0, 1, 1, "x")]}, "3-across", _cols := {})
+g.clue_lines(None, {"page": [(0, 0, 1, 1, "x")]}, "4-down", _cols)
+g.page_columns = _real_pc
+check("clue_lines: a reading's lists are found once for every light asked with the same columns dict",
+      len(["page", *g.ocr_clues.READERS]), len(_calls))
 check("a reader's Latin lookalikes of a Greek word show it", (True, True, False),
       (g.lookalike("αἰετὸς", "aletòs"), g.lookalike("χλωρὸν", "xAwpov"), g.lookalike("χλωρὸν", "Homer")))
 check("a box tightened by an eighth top and bottom", (0, 106, 50, 142), g.tighter((0, 100, 50, 148)))

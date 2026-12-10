@@ -4208,25 +4208,73 @@ def overrun_key(unit):
     return "|".join((unit["kind"], unit["paper"], unit["rel"], unit.get("reason") or ""))
 
 
-def overrun_note(store, key, now):
-    """`store` ({key: [kills, when last]}) with one more kill of `key` at `now` (epoch seconds)."""
-    return {**store, key: [(store.get(key) or [0, 0])[0] + 1, now]}
+def overrun_note(store, key, now, code=""):
+    """`store` ({key: [kills, when last, code key]}) with one more kill of `key` at `now` (epoch seconds), made
+    by the code `code` (unit_code_key). The kills only grow: a retry after a code change that hangs again waits longer."""
+    return {**store, key: [(store.get(key) or [0, 0])[0] + 1, now, code or ""]}
 
 
-def overrun_hold(entry, now, hold=None):
+def overrun_hold(entry, now, hold=None, code=""):
     """Seconds left before a unit killed `entry[0]` times, last at `entry[1]`, may start again: `hold`
-    (OVERRUN_HOLD) after the first kill, doubled for each one more, never over OVERRUN_HOLD_MAX. 0: start."""
+    (OVERRUN_HOLD) after the first kill, doubled for each one more, never over OVERRUN_HOLD_MAX. 0: start.
+    Also 0 when `code` (unit_code_key now) is not the code the kill was made by (entry[2]): the code it runs
+    changed, so it is tried once more. An entry with no code noted (made before this) holds by time alone."""
     hold = OVERRUN_HOLD if hold is None else hold
     if not entry or hold <= 0:
         return 0
-    kills, last = entry
+    kills, last = entry[0], entry[1]
+    killed_by = entry[2] if len(entry) > 2 else ""
+    if code and killed_by and code != killed_by:
+        return 0
     return max(0, last + min(OVERRUN_HOLD_MAX, hold * 2 ** min(kills - 1, 20)) - now)
+
+
+#: unit_code_key's answers: {(module, roots): (asked at, key)}, asked again after CODE_KEY_TTL s (the key
+#: reads the tools/ tree's file stamps, and the dispatch walk asks for each held unit it passes).
+_CODE_KEYS = {}
+CODE_KEY_TTL = 60
+
+
+def unit_code_roots(unit):
+    """(module, [root names]) of the code `unit` runs in its own process (run_unit's branches)."""
+    rel, paper = unit["rel"], unit["paper"]
+    if paper == "trove":
+        return "file_trove_puzzles", ["read_unit"]
+    if paper == "listener":
+        if rel.startswith("rejoin:"):
+            return "file_gale_listener", ["rejoin_unit"]
+        if rel.startswith(gale_mephisto_read.PREFIX):
+            return "gale_mephisto_read", ["read_unit"]
+        if rel.startswith(gale_jumbo_read.PREFIX):
+            return "gale_jumbo_read", ["read_unit"]
+        if rel.startswith(gale_tls_read.BACK_PREFIX):
+            return "gale_tls_read", ["read_back_unit"]
+        if rel.startswith(gale_tls_read.PREFIX):
+            return "gale_tls_read", ["read_unit"]
+        return "gale_listener", ["read_unit"]
+    return UNIT_MODULES[None], ["scan_unit" if unit["kind"] == "scan" else "read_unit"]
+
+
+def unit_code_key(unit, now=None):
+    """A hash of the definitions `unit` runs (code_reach.key from its entry point), "" when it cannot be worked
+    out: what a kill is noted under, so a change to the code the unit runs (and no other) ends its hold."""
+    try:
+        module, roots = unit_code_roots(unit)
+        q = (module, tuple(roots))
+        now = time.monotonic() if now is None else now
+        hit = _CODE_KEYS.get(q)
+        if hit is None or now - hit[0] > CODE_KEY_TTL:
+            hit = _CODE_KEYS[q] = (now, code_reach.key(module, roots))
+        return hit[1]
+    except Exception:
+        return ""
 
 
 def overruns_load(path=None):
     try:
         got = json.loads((path or overrun_path()).read_text())
-        return {k: [int(v[0]), float(v[1])] for k, v in got.items()} if isinstance(got, dict) else {}
+        return ({k: [int(v[0]), float(v[1]), str(v[2]) if len(v) > 2 else ""] for k, v in got.items()}
+                if isinstance(got, dict) else {})
     except (OSError, ValueError, TypeError, IndexError):
         return {}
 
@@ -5746,10 +5794,13 @@ class _Children:
                 unit_limit(unit, self.read_seconds) if unit["kind"] == "read" else self.scan_seconds)
 
     def note_overrun(self, pid, unit):
-        if unit["kind"] in ("read", "scan") and unit["paper"] != "listener" and pid not in self.overrun_pids:
+        # Every paper's reads and scans, the Listener's pages too (12-10: a Jumbo page ran its 1800 s and was
+        # started again at once 116 times, the Listener being left out of the hold). Not one a game's yield, the
+        # owner's memory shed or a reload already TERMed (yield_termed): its time ran out stopped, not hung.
+        if unit["kind"] in ("read", "scan") and pid not in self.overrun_pids and pid not in self.yield_termed:
             # (noted once a kill; read again first, so another queue's notes are kept)
             self.overrun_pids.add(pid)
-            self.overruns = overrun_note({**self.overruns, **overruns_load()}, overrun_key(unit), time.time())
+            self.overruns = overrun_note({**self.overruns, **overruns_load()}, overrun_key(unit), time.time(), unit_code_key(unit))
             overruns_save(self.overruns)
 
     def overdue(self):
@@ -6574,7 +6625,7 @@ class _RankPicker:
             if not may_start() or free[uslot] <= 0 or ukey in tried:
                 continue
             if self.overruns and overrun_key(u) in self.overruns:
-                wait = overrun_hold(self.overruns[overrun_key(u)], time.time())
+                wait = overrun_hold(self.overruns[overrun_key(u)], time.time(), code=unit_code_key(u))
                 if wait > 0:
                     # Not this run: `tried` also keeps it out of the VLM feed's picks (gpu_fill).
                     self.tried.add(ukey)

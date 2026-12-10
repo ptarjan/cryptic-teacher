@@ -3102,18 +3102,47 @@ _ps =[(10, 1, 80 * 1024), (11, 10, 120 * 1024), (12, 11, 30 * 1024), (20, 1, 70 
 check("tree_rss: a unit is charged with its children and theirs", {10: 230 * M, 20: 70 * M},
       mg.tree_rss([10, 20, 99], _ps))
 _ov = eq.overrun_note(eq.overrun_note({}, "k", 1000), "k", 5000)
-check("overrun_note: counts the kills of a key and keeps the last time", {"k": [2, 5000]}, _ov)
+check("overrun_note: counts the kills of a key and keeps the last time", {"k": [2, 5000, ""]}, _ov)
 check("overrun_hold: the hold doubles a kill, is capped, ends, and is off at 0 or with no entry",
       (3600, 7200 - 100, 0, eq.OVERRUN_HOLD_MAX, 0, 0),
       (eq.overrun_hold([1, 1000], 1000, 3600), eq.overrun_hold([2, 1000], 1100, 3600), eq.overrun_hold([1, 1000], 4600, 3600),
        eq.overrun_hold([40, 1000], 1000, 3600), eq.overrun_hold([3, 1000], 1000, 0), eq.overrun_hold(None, 1000, 3600)))
+check("overrun_hold: a changed unit code ends the hold, the same code or none noted keeps it, the kills keep growing",
+      (0, 3600, 3600, 3600, {"k": [3, 9000, "b"]}),
+      (eq.overrun_hold([1, 1000, "a"], 1000, 3600, code="b"), eq.overrun_hold([1, 1000, "a"], 1000, 3600, code="a"),
+       eq.overrun_hold([1, 1000], 1000, 3600, code="b"), eq.overrun_hold([1, 1000, "a"], 1000, 3600, code=""),
+       eq.overrun_note({"k": [2, 5000, "a"]}, "k", 9000, "b")))
+check("unit_code_roots: each Listener page kind, trove and the editions name the entry point run_unit calls",
+      [("gale_mephisto_read", ["read_unit"]), ("gale_jumbo_read", ["read_unit"]), ("gale_tls_read", ["read_back_unit"]),
+       ("gale_tls_read", ["read_unit"]), ("file_gale_listener", ["rejoin_unit"]), ("gale_listener", ["read_unit"]),
+       ("file_trove_puzzles", ["read_unit"]), (eq.UNIT_MODULES[None], ["scan_unit"]), (eq.UNIT_MODULES[None], ["read_unit"])],
+      [eq.unit_code_roots({"kind": k, "paper": p, "rel": r}) for k, p, r in (
+          ("read", "listener", eq.gale_mephisto_read.PREFIX + "x"), ("read", "listener", eq.gale_jumbo_read.PREFIX + "x.pdf"),
+          ("read", "listener", eq.gale_tls_read.BACK_PREFIX + "5"), ("read", "listener", eq.gale_tls_read.PREFIX + "5"),
+          ("read", "listener", "rejoin:x"), ("read", "listener", "GALE_X.pdf"), ("read", "trove", "123"),
+          ("scan", "ft", "a/b"), ("read", "ft", "a/b"))])
+_ovp2 = Path(tempfile.mkdtemp()) / "overruns.json"
+_ov_path, eq.overrun_path = eq.overrun_path, lambda: _ovp2
+_jumbo = {"kind": "read", "paper": "listener", "rel": "jumbo:GALE_X.pdf", "reason": "never read (Gale fetch)"}
+_kids = types.SimpleNamespace(overrun_pids=set(), yield_termed={7}, overruns={})
+try:
+    eq._Children.note_overrun(_kids, 5, _jumbo)  # a Listener page killed at its limit: noted like any paper's
+    eq._Children.note_overrun(_kids, 6, {**_jumbo, "rel": "jumbo:GALE_Y.pdf"})
+    eq._Children.note_overrun(_kids, 7, {**_jumbo, "rel": "jumbo:GALE_Z.pdf"})  # TERMed for a game first: not a kill of the page
+    eq._Children.note_overrun(_kids, 5, _jumbo)  # (once a kill)
+    _noted = {k: v[0] for k, v in eq.overruns_load(_ovp2).items()}
+finally:
+    eq.overrun_path = _ov_path
+check("note_overrun: a Listener page is noted once a kill, one a game's yield TERMed first is not",
+      {"read|listener|jumbo:GALE_X.pdf|never read (Gale fetch)": 1, "read|listener|jumbo:GALE_Y.pdf|never read (Gale fetch)": 1},
+      _noted)
 check("overrun_key: the reason is part of it, so a re-due under a new reason starts at once",
       (True, False),
       (eq.overrun_key({"kind": "read", "paper": "ft", "rel": "a/b", "reason": "x"}) == "read|ft|a/b|x",
        eq.overrun_key({"kind": "read", "paper": "ft", "rel": "a/b", "reason": "y"}) in {"read|ft|a/b|x": [1, 0]}))
 _ovp = Path(tempfile.mkdtemp()) / "sub" / "overruns.json"
 eq.overruns_save(_ov, _ovp)
-check("overruns_save/load: round trip; a missing file is empty", ({"k": [2, 5000.0]}, {}),
+check("overruns_save/load: round trip; a missing file is empty", ({"k": [2, 5000.0, ""]}, {}),
       (eq.overruns_load(_ovp), eq.overruns_load(_ovp.with_name("none.json"))))
 check("unit_costs: the largest unit of a kind, at least UNIT_MIN; kinds none runs are absent",
       {"read": 230 * M, "scan": 900 * M, "fetch archive.org": mg.UNIT_MIN},

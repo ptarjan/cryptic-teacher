@@ -48,6 +48,7 @@ tools/file_gale_listener.py, which joins each reading with its page's grid
 report's letters are kept as a check on the solve, never filed.
 """
 import argparse
+import bisect
 import collections
 import datetime
 import difflib
@@ -530,20 +531,32 @@ BESIDE = 2.5
 
 def words_only(words):
     """The words a column's extent is measured by: a lone number with no
-    words beside it (a grid's cell number) is not one."""
+    words beside it (a grid's cell number) is not one. Each word is compared with the words of its own
+    line height only (a window of the words by their middle's height, bisect): a page of thousands of words
+    was a few seconds a call, and a Jumbo page's read made the call hundreds of times (12-10: a page ran
+    past its 1800 s in greek_mended's clue_lines)."""
+    mids = sorted(((o[1] + o[3]) / 2, i) for i, o in enumerate(words))
+    keys = [m for m, _ in mids]
+
+    def near(w, reach):
+        """The words whose middle is within about `reach` of w's (a little wider: the tests below are exact)."""
+        mid = (w[1] + w[3]) / 2
+        slack = 1e-6 * (1 + abs(mid) + abs(reach))
+        return (words[i] for _, i in mids[bisect.bisect_left(keys, mid - reach - slack):bisect.bisect_right(keys, mid + reach + slack)])
+    number = [bool(re.fullmatch(r"\W*\d{1,3}\W*", o[4])) for o in words]
     out = []
-    for w in words:
+    for k, w in enumerate(words):
         # a bracketed count alone on its line (1992-06-05's "(11)", a clue that wrapped) is its clue's own
         h = w[3] - w[1]
-        alone = not any(o is not w and abs((o[1] + o[3]) / 2 - (w[1] + w[3]) / 2) < h / 2 for o in words)
+        alone = not any(o is not w and abs((o[1] + o[3]) / 2 - (w[1] + w[3]) / 2) < h / 2 for o in near(w, h / 2))
         under = alone and re.search(r"[()]", w[4]) and any(
             o is not w and not re.fullmatch(r"\W*\d{1,3}\W*", o[4]) and -h / 2 <= w[1] - o[3] < 2 * h
             and abs(o[0] - w[0]) < 3 * h
             for o in words)
-        if re.fullmatch(r"\W*\d{1,3}\W*", w[4]) and not under and not any(
+        if number[k] and not under and not any(
                 o is not w and not re.fullmatch(r"\W*\d{1,3}\W*", o[4])
                 and w[0] < o[0] and o[0] - w[2] <= max(40, BESIDE * (w[3] - w[1]))
-                and abs((o[1] + o[3]) / 2 - (w[1] + w[3]) / 2) < (w[3] - w[1]) for o in words):
+                and abs((o[1] + o[3]) / 2 - (w[1] + w[3]) / 2) < (w[3] - w[1]) for o in near(w, h)):
             continue
         out.append(w)
     return out
@@ -2463,14 +2476,18 @@ def greek_box(img, key, box):
     return got
 
 
-def clue_lines(img, words, lid):
+def clue_lines(img, words, lid, columns=None):
     """The page boxes of light `lid`'s clue lines, from the first reading
     (`words`, {reader: words}) whose lists (page_columns) number it: its
     numbered line and the lines run on under it, each padded to hold its
-    letters whole. [] when none does."""
+    letters whole. [] when none does. `columns` ({reader: lists}, kept by the caller across lights of the
+    same words): a reading's lists are found once, not for every light."""
     n, way = lid.split("-")
+    columns = {} if columns is None else columns
     for which in ["page", *ocr_clues.READERS]:
-        cols = page_columns(words.get(which) or [])
+        if which not in columns:
+            columns[which] = page_columns(words.get(which) or [])
+        cols = columns[which]
         lines = cols[way == "down"] if cols else []
         at = next((i for i, ln in enumerate(lines) if (m := al.LINE_CLUE.match(ln[4])) and m.group(1) == n), None)
         if at is None:
@@ -2587,8 +2604,9 @@ def greek_mended(img, key, words, verdict, laid):
     "greek", with the vote's reason for the blank, and its Greek words in
     its "asPrinted"; a line is mended into one light only."""
     taken = []
+    columns = {}  # each reading's lists, found once for every blank light
     for lid, (t, e, g) in list(laid.items()):
-        if t or not (boxes := clue_lines(img, words, lid)):
+        if t or not (boxes := clue_lines(img, words, lid, columns)):
             continue
         # A line another light's mend read is that light's, not this one's.
         if any(over(b, o) or over(o, b) for b in boxes for o in taken):
