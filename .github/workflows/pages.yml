@@ -373,6 +373,7 @@ jobs:
           echo "artifact.tar: $(( $(stat -c %s "$tar_path") / 1000000 ))MB in $tar_path"
           echo "tar=$tar_path" >> "$GITHUB_OUTPUT"
       - name: Upload the site
+        id: uploaded
         uses: actions/upload-artifact@v6
         with:
           name: github-pages
@@ -481,7 +482,9 @@ jobs:
       # finished by 600s (the action's maximum) in 3 of 11. But the clock starts at
       # the unpacking, so at 300s a quarter of the attempts cut had synced for
       # under 160s, some still likely to finish: 360s lets those through. A cut
-      # attempt is cancelled and the next starts from nothing. Only the last one
+      # attempt is cancelled and the next starts from nothing, under a name of its
+      # own and with the sync on its own clock (tools/pages_deploy.py); the last is
+      # the action again, in case that script is what fails. Only the last one
       # failing leaves the run red. An attempt that gave up still shows as a
       # success (continue-on-error): "Site is live" is the step that says a deploy
       # landed, and what the tools ask for.
@@ -496,26 +499,28 @@ jobs:
         id: deploy_2
         if: ${{ steps.deploy_1.outcome == 'failure' }}
         continue-on-error: true
-        uses: actions/deploy-pages@v5
-        with: *deploy-timeout
+        env: &retry-env
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.uploaded.outputs.artifact-id }}
+        run: python3 tools/pages_deploy.py "$ARTIFACT" "$GITHUB_SHA-2"
       - name: Deploy to Pages (try 3)
         id: deploy_3
         if: ${{ steps.deploy_2.outcome == 'failure' }}
         continue-on-error: true
-        uses: actions/deploy-pages@v5
-        with: *deploy-timeout
+        env: *retry-env
+        run: python3 tools/pages_deploy.py "$ARTIFACT" "$GITHUB_SHA-3"
       - name: Deploy to Pages (try 4)
         id: deploy_4
         if: ${{ steps.deploy_3.outcome == 'failure' }}
         continue-on-error: true
-        uses: actions/deploy-pages@v5
-        with: *deploy-timeout
+        env: *retry-env
+        run: python3 tools/pages_deploy.py "$ARTIFACT" "$GITHUB_SHA-4"
       - name: Deploy to Pages (try 5)
         id: deploy_5
         if: ${{ steps.deploy_4.outcome == 'failure' }}
         continue-on-error: true
-        uses: actions/deploy-pages@v5
-        with: *deploy-timeout
+        env: *retry-env
+        run: python3 tools/pages_deploy.py "$ARTIFACT" "$GITHUB_SHA-5"
       - name: Deploy to Pages (last try)
         if: ${{ steps.deploy_5.outcome == 'failure' }}
         uses: actions/deploy-pages@v5
