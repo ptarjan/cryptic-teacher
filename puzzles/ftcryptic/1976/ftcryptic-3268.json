@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "LAYOFF",
+    "sure": 93,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "LASTPOST",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "YORKSHIRE",
+    "sure": 93,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SERVETIME",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "BEAUTYSPOT",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "PENNED",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "DUFFER",
+    "sure": 88,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "GIFTHORSE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +83,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LAYOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discharge",
+      "at": 0,
+      "meaning": "to release workers from their jobs"
+     },
+     {
+      "text": "hedge",
+      "at": 10,
+      "meaning": "in betting, to place a second wager that reduces the risk of the first"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Both words look like nouns from the garden or a drain; each is a verb, one from employment and one from bookmaking.",
+     "definitionFit": "Employers shedding staff do this to them, and a bookmaker does it to a risky bet by covering it elsewhere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hedge"
+    }
    }
   },
   {
@@ -54,6 +125,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LASTPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call to retire",
+      "at": 0,
+      "meaning": "a bugle tune sounded in the army when it is time for bed"
+     },
+     {
+      "text": "previous job",
+      "at": 20,
+      "meaning": "the position someone held before"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is asked to step down from a position they used to hold.",
+     "walkthrough": "'retire' suggests a pension, but it means go to bed: this is a bugle call of the British army.",
+     "definitionFit": "British army buglers sound it at bedtime; and the position you held before this one is described the same way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retire"
+    }
    }
   },
   {
@@ -67,6 +163,31 @@
    "clue": {
     "text": "Part of country that takes a battering",
     "enumeration": "9"
+   },
+   "solution": "YORKSHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of country",
+      "at": 0,
+      "meaning": "a large county in the north of England"
+     },
+     {
+      "text": "that takes a battering",
+      "at": 16,
+      "meaning": "a kind of savoury pudding shares the county's name, and it is made from batter"
+     }
+    ],
+    "explanation": {
+     "surface": "Some region is being pounded by storms.",
+     "walkthrough": "The battering is culinary: a savoury pudding of flour, eggs and milk, eaten in Britain with roast beef.",
+     "definitionFit": "England's biggest county gives its name to the batter pudding served with roast beef."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "battering"
+    }
    }
   },
   {
@@ -80,6 +201,48 @@
    "clue": {
     "text": "Payment over a pound makes sense.*",
     "enumeration": "4"
+   },
+   "solution": "FEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sense",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 8,
+       "note": "in a down entry, what is over something sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Payment",
+       "at": 0,
+       "gives": "FEE",
+       "note": "a fee is a payment"
+      },
+      {
+       "words": "a pound",
+       "at": 13,
+       "gives": "L",
+       "note": "L stands for a pound sterling, from Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being paid more than a pound is reasonable.",
+     "walkthrough": "'sense' reads as a noun in the sentence, but it is the verb, to perceive.",
+     "definitionFit": "Both verbs mean to perceive, as when you notice tension in a room."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sense"
+    }
    }
   },
   {
@@ -93,6 +256,11 @@
    "clue": {
     "text": "Nastily sea-food shut up",
     "enumeration": "8"
+   },
+   "solution": "SCAMPISH",
+   "annotationWithheld": {
+    "why": "Held as 'Nastily sea-food shut up'. SCAMPI + SH gives SCAMPISH, but the adverb 'Nastily' does not define it; probably a misread of 'Rascally', more than three letters away and no scan to read.",
+    "clue": "Nastily sea-food shut up"
    }
   },
   {
@@ -104,8 +272,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "Square off secular official residence",
+    "text": "Square off singular official residence",
     "enumeration": "7"
+   },
+   "solution": "CHEQUER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Square off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "singular",
+       "at": 11,
+       "note": "a singular word is not plural, so it loses its final S"
+      }
+     ],
+     "parts": [
+      {
+       "words": "official residence",
+       "at": 20,
+       "gives": "CHEQUERS",
+       "note": "Chequers is the British Prime Minister's official country house"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is marking out the grounds of a remarkable state mansion.",
+     "walkthrough": "Chequers is the British Prime Minister's country house; 'singular' treats its S as a plural ending and drops it.",
+     "definitionFit": "To mark a surface into a pattern like a chessboard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "singular"
+    }
    }
   },
   {
@@ -125,6 +332,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MICKYMOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "film star",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Irish boy",
+       "at": 0,
+       "gives": "MICKY",
+       "note": "Micky, a pet form of Michael, is a stock name for an Irish lad"
+      },
+      {
+       "words": "doctor",
+       "at": 15,
+       "gives": "MO",
+       "note": "an MO is a medical officer"
+      },
+      {
+       "words": "to employ",
+       "at": 22,
+       "gives": "USE",
+       "note": "to use is to employ"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad from Ireland persuades a physician to hire a movie actor.",
+     "walkthrough": "The star is a cartoon one; his first name is more often spelt with an E.",
+     "definitionFit": "Walt Disney's cartoon rodent is among the most famous screen performers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "star"
+    }
    }
   },
   {
@@ -138,6 +386,35 @@
    "clue": {
     "text": "One makes a mistake in Oxon",
     "enumeration": "5"
+   },
+   "solution": "ISLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Oxon",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I SLIP",
+     "parts": [
+      {
+       "words": "One makes a mistake",
+       "at": 0,
+       "note": "one can stand for the speaker, who commits an error"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes wrong while at Oxford.",
+     "walkthrough": "Oxon is the abbreviation for Oxfordshire, an English county; 'One' is a stuffy way of saying I.",
+     "definitionFit": "A village a few miles north of Oxford, birthplace of Edward the Confessor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
    }
   },
   {
@@ -151,6 +428,40 @@
    "clue": {
     "text": "Godlike witch disrupts the ace",
     "enumeration": "6"
+   },
+   "solution": "HECATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Godlike witch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disrupts",
+       "at": 14,
+       "note": "to disrupt something is to throw it into disorder, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ace",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A divine sorceress upsets a champion.",
+     "definitionFit": "The Greek goddess of magic, who also appears among the sorceresses in Macbeth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ace"
+    }
    }
   },
   {
@@ -164,6 +475,48 @@
    "clue": {
     "text": "Bar over the way goes in for strip",
     "enumeration": "6"
+   },
+   "solution": "DIVEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strip",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 4,
+       "note": "in a down entry, what is over something sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bar",
+       "at": 0,
+       "gives": "DIVE",
+       "note": "a dive is a seedy bar"
+      },
+      {
+       "words": "the way",
+       "at": 9,
+       "gives": "ST",
+       "note": "St is short for street, a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The pub across the road has taken up nude shows.",
+     "walkthrough": "'over the way' is British for across the street, but here 'over' just stacks one piece on the other; 'goes in for' joins.",
+     "definitionFit": "Both verbs mean to remove, especially clothing or rights."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -183,6 +536,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SERVETIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go to prison",
+      "at": 0,
+      "meaning": "to do a stretch behind bars as a sentence"
+     },
+     {
+      "text": "when play begins at Wimbledon",
+      "at": 13,
+      "meaning": "in tennis each point opens with one player's delivery, so this is the moment for it"
+     }
+    ],
+    "explanation": {
+     "surface": "A tennis fan is to be locked up just as the championships start.",
+     "walkthrough": "Wimbledon is the London tennis championship, where every point starts with a serve.",
+     "definitionFit": "A convict doing a sentence does this; a tennis match starts at the hour for the first delivery."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -194,8 +572,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Staunch upset officer in charge",
+    "text": "Stomach upset officer in charge",
     "enumeration": "5"
+   },
+   "solution": "COLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stomach upset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "officer",
+       "at": 14,
+       "gives": "COL",
+       "note": "Col is short for colonel, an army officer"
+      },
+      {
+       "words": "in charge",
+       "at": 22,
+       "gives": "IC",
+       "note": "i/c is the military abbreviation for in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The commanding officer has been unsettled by a bad tummy.",
+     "walkthrough": "'upset' looks like a signal to rearrange something, but it belongs to the definition.",
+     "definitionFit": "Griping pain in the belly, familiar from crying babies, is a kind of digestive trouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -209,6 +622,51 @@
    "clue": {
     "text": "Star of Peter Wood's infatuation",
     "enumeration": "4"
+   },
+   "solution": "PASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "infatuation",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Star of",
+         "at": 0,
+         "note": "a star is the lead performer, so take the leading letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Peter",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "Wood's",
+       "at": 14,
+       "gives": "ASH",
+       "note": "ash is a timber; the 's only joins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Peter Wood is besotted with a star.",
+     "walkthrough": "Peter Wood looks like one person's name; split it, and the capital W is only there for the disguise.",
+     "definitionFit": "Dated British schoolgirl slang for a crush, shortened from passion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wood's"
+    }
    }
   },
   {
@@ -228,6 +686,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BEAUTYSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Features adornment",
+      "at": 0,
+      "meaning": "features are the parts of the face, and this is a small decorative mark on it"
+     },
+     {
+      "text": "sought by trippers",
+      "at": 19,
+      "meaning": "day trippers drive out to find a place with lovely scenery"
+     }
+    ],
+    "explanation": {
+     "surface": "Tourists are hunting for some decorative souvenir.",
+     "walkthrough": "'Features' looks like a verb; it is the face. Trippers is British for people on a day out.",
+     "definitionFit": "A dark patch worn on the cheek decorated faces; a scenic place draws people on outings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Features"
+    }
    }
   },
   {
@@ -251,6 +734,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOONSTRIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "clown",
+       "at": 17,
+       "gives": "GOON",
+       "note": "a goon is a silly person, a clown"
+      },
+      {
+       "words": "bump into",
+       "at": 23,
+       "gives": "STRIKE",
+       "note": "to strike something is to hit or bump into it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is invited outdoors to watch a circus performer collide with something.",
+     "walkthrough": "'Come out' is British trade-union talk for stopping work; 'and see' only joins.",
+     "definitionFit": "Workers who down tools in a dispute are said in Britain to come out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Come"
+    }
    }
   },
   {
@@ -270,6 +788,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SLIPOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steal away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "petticoat",
+       "at": 16,
+       "gives": "SLIP",
+       "note": "a slip is a petticoat, worn under a dress"
+      },
+      {
+       "words": "showing",
+       "at": 26,
+       "gives": "OUT",
+       "note": "something showing is out, in view"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone creeps off with their underskirt visible below the hem.",
+     "definitionFit": "To steal away is to leave quietly and unnoticed, nothing to do with theft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Steal"
+    }
    }
   },
   {
@@ -283,6 +836,11 @@
    "clue": {
     "text": "Recruit a recut bird that is.",
     "enumeration": "6"
+   },
+   "solution": "ROOKIE",
+   "annotationWithheld": {
+    "why": "Held as 'Recruit a recut bird that is.' ROOK (bird) + IE (that is) gives ROOKIE, defined by 'Recruit', but 'a recut' is garbled and has no job; no scan to read it from.",
+    "clue": "Recruit a recut bird that is."
    }
   },
   {
@@ -296,6 +854,41 @@
    "clue": {
     "text": "… foundry a club operates",
     "enumeration": "9"
+   },
+   "solution": "IRONWORKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foundry",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a club",
+       "at": 10,
+       "gives": "IRON",
+       "note": "an iron is a golf club"
+      },
+      {
+       "words": "operates",
+       "at": 17,
+       "gives": "WORKS",
+       "note": "works means operates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some society runs its own metal-casting plant.",
+     "walkthrough": "The club looks like a society, but it belongs in a golf bag.",
+     "definitionFit": "A place where metal is smelted and cast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -308,6 +901,34 @@
    "length": 8,
    "clue": {
     "text": "Don't take as much time off when unsettled"
+   },
+   "solution": "RESTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unsettled",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "REST LESS",
+     "parts": [
+      {
+       "words": "Don't take as much time off",
+       "at": 0,
+       "note": "an order to cut down on your breaks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to a worker: cut down on holidays if you are feeling troubled.",
+     "definitionFit": "Fidgety and unable to relax, as on a disturbed night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unsettled"
+    }
    }
   },
   {
@@ -321,6 +942,30 @@
    "clue": {
     "text": "… cooped up as it is written",
     "enumeration": "6"
+   },
+   "solution": "PENNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cooped up",
+      "at": 2,
+      "meaning": "shut in a small enclosure, as hens or sheep are"
+     },
+     {
+      "text": "as it is written",
+      "at": 12,
+      "meaning": "set down on paper in ink"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is shut in, just as the text says.",
+     "walkthrough": "'as it is written' invites SIC, but the phrase here only describes being put on paper.",
+     "definitionFit": "Animals shut in an enclosure are this, and so is a letter that has been put down in ink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "written"
+    }
    }
   },
   {
@@ -334,6 +979,42 @@
    "clue": {
     "text": "Put it to sleep they say with carpet",
     "enumeration": "7"
+   },
+   "solution": "DRUGGET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carpet",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DRUGGET",
+     "indicators": [
+      {
+       "text": "they say",
+       "at": 16,
+       "note": "what they say is spoken, so go by how it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Put it to sleep",
+       "at": 0,
+       "gives": "DRUGIT",
+       "note": "to drug it would put it to sleep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Apparently the animal should be sent to sleep using a rug.",
+     "definitionFit": "A coarse woven floor covering, often laid to protect a better one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sleep"
+    }
    }
   },
   {
@@ -347,6 +1028,52 @@
    "clue": {
     "text": "Athletic student is like this first person",
     "enumeration": "7"
+   },
+   "solution": "LISSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Athletic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "student",
+       "at": 9,
+       "gives": "L",
+       "note": "L is for learner, as on a learner driver's plates"
+      },
+      {
+       "words": "is",
+       "at": 17,
+       "gives": "IS"
+      },
+      {
+       "words": "like this",
+       "at": 20,
+       "gives": "SO",
+       "note": "so means in this way"
+      },
+      {
+       "words": "first person",
+       "at": 30,
+       "gives": "ME",
+       "note": "me is a first person pronoun in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sporty student resembles the winner.",
+     "walkthrough": "'first person' looks like the race winner, but it is the grammatical first person.",
+     "definitionFit": "Supple and agile in build, as a gymnast is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "person"
+    }
    }
   },
   {
@@ -366,6 +1093,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LETOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "explode",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is French for the"
+      },
+      {
+       "words": "swell",
+       "at": 11,
+       "gives": "TOFF",
+       "note": "a swell is old slang for a smart upper-class person, a toff"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people of France puff up and burst.",
+     "walkthrough": "'swell' looks like a verb, but it is a noun: an old word for a rich, well-dressed person, British slang toff.",
+     "definitionFit": "To detonate, as you do with a firework or a bomb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swell"
+    }
    }
   },
   {
@@ -377,8 +1139,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Cook making boiled pudding is a hup!",
+    "text": "Cook making boiled pudding is a dud!",
     "enumeration": "6"
+   },
+   "solution": "DUFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cook making boiled pudding",
+      "at": 0,
+      "meaning": "someone who makes duff, a boiled flour pudding"
+     },
+     {
+      "text": "a dud!",
+      "at": 30,
+      "meaning": "a person who is no good at something"
+     }
+    ],
+    "explanation": {
+     "surface": "Whoever made that steamed dessert is hopeless in the kitchen.",
+     "walkthrough": "Duff is a British boiled pudding, as in plum duff, so its maker gets an invented name from it.",
+     "definitionFit": "Duff is a boiled pudding, so its maker could be called this; normally it means an incompetent person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pudding"
+    }
    }
   },
   {
@@ -398,6 +1185,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UNITTRUSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of investment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "individual",
+       "at": 19,
+       "gives": "UNIT",
+       "note": "a unit is a single individual thing"
+      },
+      {
+       "words": "relies on",
+       "at": 30,
+       "gives": "TRUSTS",
+       "note": "trusts means relies on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone depends on a particular way of putting their money to work.",
+     "definitionFit": "British savers pool money in these funds, the equivalent of American mutual funds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "individual"
+    }
    }
   },
   {
@@ -411,6 +1232,57 @@
    "clue": {
     "text": "Half the nation one caught in order from Greece",
     "enumeration": "5"
+   },
+   "solution": "IONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in order from Greece",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Half the",
+         "at": 0,
+         "note": "only fifty per cent is wanted, so keep one half of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nation",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "caught",
+       "at": 20,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fifty per cent of the people heard someone was arrested on Greek instructions.",
+     "walkthrough": "'order' is architectural: a style of column. The half wanted is the second.",
+     "definitionFit": "One of the classical styles of Greek column, the sort with scrolls at the top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -424,6 +1296,51 @@
    "clue": {
     "text": "West-end wag is a fool",
     "enumeration": "4"
+   },
+   "solution": "TWIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fool",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 5,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "West",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "wag",
+       "at": 9,
+       "gives": "WIT",
+       "note": "a wag is a witty person, a wit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A joker in London's theatre district is an idiot.",
+     "walkthrough": "The West End is London's theatre district, but the hyphen hides an instruction: the end of West.",
+     "definitionFit": "British slang for a silly person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "West-end"
+    }
    }
   },
   {
@@ -437,6 +1354,43 @@
    "clue": {
     "text": "Old god annoyed with lisp",
     "enumeration": "4"
+   },
+   "solution": "THOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old god",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "THOR",
+     "indicators": [
+      {
+       "text": "with lisp",
+       "at": 16,
+       "note": "a lisping speaker turns every S into TH"
+      }
+     ],
+     "parts": [
+      {
+       "words": "annoyed",
+       "at": 8,
+       "gives": "SORE",
+       "note": "sore means annoyed, especially in American use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient deity with a speech defect is cross.",
+     "definitionFit": "The Norse deity of thunder, worshipped long ago with his hammer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "annoyed"
+    }
    }
   },
   {
@@ -450,6 +1404,40 @@
    "clue": {
     "text": "Plants giving amusement to soldier",
     "enumeration": "5"
+   },
+   "solution": "FUNGI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "amusement",
+       "at": 14,
+       "gives": "FUN",
+       "note": "fun is amusement"
+      },
+      {
+       "words": "soldier",
+       "at": 27,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greenery is keeping a soldier entertained.",
+     "definitionFit": "Mushrooms and moulds were long classed in botany with the vegetable kingdom, though biologists now separate them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plants"
+    }
    }
   },
   {
@@ -469,6 +1457,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GIFTHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Present needing no down in the mouth observer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Present needing no down in the mouth observer",
+       "at": 0,
+       "note": "a proverb says what you must not inspect when something is given to you: the teeth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'down in the mouth' suggests gloom, but read it literally: someone peering down into a mouth, as the proverb forbids.",
+     "definitionFit": "The proverb warns against looking this in the mouth, since checking the teeth for age would be ungrateful."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -481,6 +1497,46 @@
    "length": 8,
    "clue": {
     "text": "The erect are sufficiently confused to amuse themselves"
+   },
+   "solution": "RECREATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "amuse themselves",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sufficiently confused",
+       "at": 14,
+       "note": "things confused are muddled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "erect",
+       "at": 4,
+       "note": "taken as written"
+      },
+      {
+       "words": "are",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Upright people are muddled enough to keep themselves entertained.",
+     "walkthrough": "'The' is only there for the sentence and gives no letters; 'sufficiently confused' rearranges 'erect are'.",
+     "definitionFit": "The verb behind recreation: people at leisure do this when they take enjoyment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "erect"
+    }
    }
   },
   {
@@ -494,6 +1550,51 @@
    "clue": {
     "text": "Credit is repeatedly at danger point",
     "enumeration": "6"
+   },
+   "solution": "CRISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "danger point",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Credit",
+       "at": 0,
+       "gives": "CR",
+       "note": "cr is the bookkeeping abbreviation for credit"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "repeatedly",
+         "at": 10,
+         "note": "something done repeatedly happens more than once, so write it twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 7,
+         "gives": "IS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Borrowing keeps reaching a perilous level.",
+     "definitionFit": "The moment when things may turn disastrous, as in an illness or a bank run."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   }
  ]
