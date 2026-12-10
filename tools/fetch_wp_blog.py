@@ -160,8 +160,7 @@ def fetch_comments(blog):
                   f"{total - len(rows)} more are on posts the API hides", flush=True)
         (blog.comments / f"{month:%Y-%m}.json").write_text(json.dumps(rows), encoding="utf-8")
         media_manifest.record_comments(blog.comments, f"{month:%Y-%m}")
-        if month.month == 1:
-            print(f"  comments {month:%Y}", flush=True)
+        print(f"  comments {month:%Y-%m}", flush=True)
         month = after
     return len(media_manifest.comment_keys(blog.comments))
 
