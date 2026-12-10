@@ -509,7 +509,9 @@ def backlog_counts(days=None):
     days = progress.load() if days is None else days
     if not days:
         return 0, 0.0, 0
-    known, _, filed, _, hinted = progress.nested_totals(days[max(days)])
+    # By name: the chain grew a sixth link on 12-10, and an unpacking of five stopped the alert.
+    now = dict(zip(progress.FUNNEL, progress.nested_totals(days[max(days)])))
+    known, filed, hinted = now["known"], now["filed"], now["hinted"]
     per_hint = progress.rate(progress.funnel_series(days, 4), PACE_DAYS) or 0
     inflow = max(progress.rate(progress.funnel_series(days, 2), PACE_DAYS) or 0, 0.0)
     horizon = (known - hinted) / per_hint if per_hint > 0 else MAX_HORIZON_DAYS

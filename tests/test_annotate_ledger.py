@@ -198,6 +198,10 @@ back, inflow, hor = L.backlog_counts({"2026-10-23": {}})
 progress.nested_totals, progress.funnel_series, progress.rate = _nt, _fs, _rt
 check(round(back + inflow * hor), 175657 - 22379, "backlog + inflow never exceeds known less hinted")
 
+# 12-10: progress.py's chain grew a sixth link and the alert, unpacking five, never ran.
+check(L.backlog_counts({"2026-12-09": {"a": [100, 90, 40, 30, 20, 50, 10, 25]}})[0], 20,
+      "the backlog reads progress.py's own totals, whatever links they have")
+
 # Hint-backfill rows (kind "hint") are their own line in the ledger: the review reports their
 # $/clue apart, and no wake rule or window ever counts them with annotation's.
 check(A.session_kind("Annotate these crosswords in this one session: a-1 a-2. Read"), "annotate", "a bag is annotation")
