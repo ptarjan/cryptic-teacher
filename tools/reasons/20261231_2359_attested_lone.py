@@ -18,7 +18,7 @@ runs checked_answers on the kept reading again: no solution OCR."""
 from fix_reasons import Reason
 
 TEXT = "answers a lone letter's classifier rival left out of a solution grid's reading, kept where the word is an attested answer and the rival is none"
-REREAD = "2026-12-10T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-10T16:09:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
