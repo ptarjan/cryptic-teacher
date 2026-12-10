@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 10 answers the paper printed; printed-crossing fills: 24-across",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 10 answers the paper printed",
   "printed": {
    "1-across": "JOBLOT",
    "1-down": "JACKPOT",
@@ -30,8 +30,28 @@
    "15-down": "SPINDRIFT",
    "19-down": "JIBBER",
    "21-down": "COATI"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "ITSRAININGMEN",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "SELLERS",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "PINSANDNEEDLES",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -51,7 +71,41 @@
      }
     ]
    },
-   "solution": "JOBLOT"
+   "solution": "JOBLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collection of articles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "long-suffering man's",
+       "at": 33,
+       "gives": "JOB",
+       "note": "Job is the Bible's model of patience under affliction"
+      },
+      {
+       "words": "fate",
+       "at": 54,
+       "gives": "LOT",
+       "note": "your lot is your destiny in life"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A set of newspaper pieces tells what became of a patient man.",
+     "walkthrough": "The 'articles' are goods sold together at auction, not pieces of journalism.",
+     "definitionFit": "Miscellaneous goods sold together at auction form one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 1,
@@ -65,7 +119,59 @@
     "text": "Raise, then top up prize money",
     "enumeration": "7"
    },
-   "solution": "JACKPOT"
+   "solution": "JACKPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prize money",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 7,
+       "note": "then means next, so another piece follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Raise",
+       "at": 0,
+       "gives": "JACK",
+       "note": "to jack something is to lift it, as with a car"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 16,
+         "note": "in a down clue, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "top",
+         "at": 12,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Increase the winnings on offer, and then add still more.",
+     "walkthrough": "'top up' looks like one verb, but 'up' is an instruction turning TOP into POT.",
+     "definitionFit": "The biggest sum to be won in a lottery or game."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 2,
@@ -79,7 +185,31 @@
     "text": "Gone With The Wind could make you exhausted",
     "enumeration": "5"
    },
-   "solution": "BLOWN"
+   "solution": "BLOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gone With The Wind",
+      "at": 0,
+      "meaning": "carried off by a breeze or gale"
+     },
+     {
+      "text": "exhausted",
+      "at": 34,
+      "meaning": "out of breath, as of a horse ridden too hard"
+     }
+    ],
+    "explanation": {
+     "surface": "Sitting through a very long film epic might tire you out.",
+     "walkthrough": "The film title is to be taken literally.",
+     "definitionFit": "Something carried away by a gale has been blown; a blown horse is out of breath."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wind"
+    }
+   }
   },
   {
    "number": 3,
@@ -93,7 +223,66 @@
     "text": "He's given bill among deliveries, showing expenses",
     "enumeration": "9"
    },
-   "solution": "OVERHEADS"
+   "solution": "OVERHEADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "expenses",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 16,
+       "note": "among means in the midst of, so something sits inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deliveries",
+       "at": 22,
+       "gives": "OVERS",
+       "note": "in cricket an over is a set of six balls bowled, or deliveries"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "given",
+         "at": 5,
+         "note": "being given something means having it attached"
+        }
+       ],
+       "parts": [
+        {
+         "words": "He's",
+         "at": 0,
+         "gives": "HE",
+         "note": "taken as written, without the 's"
+        },
+        {
+         "words": "bill",
+         "at": 11,
+         "gives": "AD",
+         "note": "a bill is a poster, so an advertisement, or ad"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man finds an invoice in with his parcels, setting out the costs.",
+     "walkthrough": "The 'deliveries' are balls bowled in cricket, and the 'bill' is a poster rather than an invoice.",
+     "definitionFit": "The regular running costs of a business, such as rent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deliveries"
+    }
+   }
   },
   {
    "number": 4,
@@ -106,6 +295,78 @@
    "clue": {
     "text": "Count on one retiring into bed, given lodging",
     "enumeration": "8"
+   },
+   "solution": "BILLETED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given lodging",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 22,
+       "note": "one thing going into another is placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 27,
+       "gives": "BED",
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retiring",
+         "at": 13,
+         "note": "retiring means withdrawing, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "on",
+           "at": 6,
+           "note": "being on something means standing next to it"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Count",
+           "at": 0,
+           "gives": "TELL",
+           "note": "to tell is an old word for to count, as a bank teller does"
+          },
+          {
+           "words": "one",
+           "at": 9,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trust that a guest who is turning in for the night has been put up somewhere.",
+     "walkthrough": "'Count on' reads as 'rely on', but the two words do separate jobs; 'retiring' is a turnaround giving ILLET, not someone going to sleep, and 'into' places it.",
+     "definitionFit": "Soldiers housed with civilians have been assigned quarters in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Count"
+    }
    }
   },
   {
@@ -129,6 +390,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ITSRAININGMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pop song heralding downfall of the male sex?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pop song heralding downfall of the male sex?",
+       "at": 0,
+       "note": "a downfall can be a shower from the sky, and a Weather Girls disco hit forecasts one made up of males"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hit record proclaims the end of masculine power.",
+     "walkthrough": "'downfall' suggests ruin, but is to be taken as a fall from the clouds. The song was a 1982 hit for the Weather Girls.",
+     "definitionFit": "The Weather Girls' disco hit celebrates males dropping from the sky, a literal downfall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "downfall"
+    }
    }
   },
   {
@@ -142,6 +432,53 @@
    "clue": {
     "text": "Some fell ill, laid up in French city",
     "enumeration": "5"
+   },
+   "solution": "LILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French city",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "laid up",
+       "at": 15,
+       "note": "in a down clue, up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Some",
+         "at": 0,
+         "note": "some means only part of what follows is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fell ill",
+         "at": 5,
+         "gives": "ELLIL"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several visitors became unwell and took to bed in France.",
+     "walkthrough": "'laid up' suggests confined to bed, but it turns ELLIL, 'some' of 'fell ill', upwards.",
+     "definitionFit": "A large industrial city in the north of France, near Belgium."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "laid"
+    }
    }
   },
   {
@@ -155,6 +492,56 @@
    "clue": {
     "text": "Ultimately reluctant to study a philosopher: it's a boring chore",
     "enumeration": "9"
+   },
+   "solution": "TREADMILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a boring chore",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Ultimately",
+         "at": 0,
+         "note": "ultimately means at the end, so a final letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reluctant",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "to study",
+       "at": 21,
+       "gives": "READ",
+       "note": "to read a subject is to study it at university"
+      },
+      {
+       "words": "a philosopher",
+       "at": 30,
+       "gives": "MILL",
+       "note": "John Stuart Mill was an English philosopher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student in the end baulks at the tedium of some great thinker.",
+     "definitionFit": "Figuratively, monotonous work that never ends, like walking endlessly on a wheel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ultimately"
+    }
    }
   },
   {
@@ -168,6 +555,41 @@
    "clue": {
     "text": "Please produce notes for administering medicine",
     "enumeration": "6"
+   },
+   "solution": "DOSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "administering medicine",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Please",
+       "at": 0,
+       "gives": "DO",
+       "note": "do is a polite urging, as in 'do sit down'"
+      },
+      {
+       "words": "produce notes",
+       "at": 7,
+       "gives": "SING",
+       "note": "notes can be musical ones, made with the voice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A request for the paperwork on giving a patient drugs.",
+     "walkthrough": "The 'notes' are musical, not written, and 'Please' is the polite DO of 'do come in'.",
+     "definitionFit": "Giving a patient a measured amount of a drug."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -182,7 +604,59 @@
     "text": "Nasty illness caught by artist near unpleasant place",
     "enumeration": "7"
    },
-   "solution": "CHOLERA"
+   "solution": "CHOLERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nasty illness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 21,
+       "note": "by means beside, so the pieces stand next to each other"
+      },
+      {
+       "text": "near",
+       "at": 31,
+       "note": "near means close to, so the pieces are neighbours"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caught",
+       "at": 14,
+       "gives": "C",
+       "note": "C is the cricket scorebook abbreviation for caught"
+      },
+      {
+       "words": "unpleasant place",
+       "at": 36,
+       "gives": "HOLE",
+       "note": "a hole is a dingy, disagreeable place"
+      },
+      {
+       "words": "artist",
+       "at": 24,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter picks up a horrible disease close to some squalid spot.",
+     "walkthrough": "'caught' looks like catching a disease, but it is the cricket abbreviation. 'near' lets the artist stand at the end.",
+     "definitionFit": "A dangerous bowel infection spread by dirty water certainly counts as a horrible disease."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +676,47 @@
      }
     ]
    },
-   "solution": "AUCTIONBRIDGE"
+   "solution": "AUCTIONBRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Spinning",
+       "at": 0,
+       "note": "spinning means whirling about, so letters are tossed around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "counter",
+       "at": 9,
+       "gives": "COUNTER",
+       "note": "taken as written"
+      },
+      {
+       "words": "big aid",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Twirling a token is a great help to a board-game player.",
+     "walkthrough": "'Spinning' seems to describe the counter, but it signals the anagram.",
+     "definitionFit": "A card contest with bidding, forerunner of the contract form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spinning"
+    }
+   }
   },
   {
    "number": 11,
@@ -215,6 +729,30 @@
    "clue": {
     "text": "More than just one rep actor",
     "enumeration": "7"
+   },
+   "solution": "SELLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than just one rep",
+      "at": 0,
+      "meaning": "a rep is a sales representative, and more than one calls for a plural"
+     },
+     {
+      "text": "actor",
+      "at": 23,
+      "meaning": "Peter, the British comic star of the Pink Panther films"
+     }
+    ],
+    "explanation": {
+     "surface": "A performer who has worked with several repertory companies.",
+     "walkthrough": "'rep' beside 'actor' suggests repertory theatre; here it is a travelling salesperson.",
+     "definitionFit": "Sales reps are people who sell, and Peter Sellers was the film star who played Inspector Clouseau."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rep"
+    }
    }
   },
   {
@@ -229,7 +767,47 @@
     "text": "Wordplay at front of church magazine, once",
     "enumeration": "5"
    },
-   "solution": "PUNCH"
+   "solution": "PUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "magazine, once",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at front of",
+       "at": 9,
+       "note": "at front of means coming before what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wordplay",
+       "at": 0,
+       "gives": "PUN",
+       "note": "a pun is a play on words"
+      },
+      {
+       "words": "church",
+       "at": 21,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parish magazine used to have a word puzzle on its cover.",
+     "walkthrough": "'church magazine' reads as a parish newsletter, but the two words separate. The title was a British humorous weekly that has ceased publication, hence 'once'.",
+     "definitionFit": "A famous British satirical weekly, founded in 1841 and now defunct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "church"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,6 +820,58 @@
    "clue": {
     "text": "Cambridge college master admits new type",
     "enumeration": "9"
+   },
+   "solution": "CLARENDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admits",
+       "at": 25,
+       "note": "to admit is to let in, so something is taken inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Cambridge college",
+         "at": 0,
+         "gives": "CLARE",
+         "note": "Clare is one of the colleges of Cambridge University"
+        },
+        {
+         "words": "master",
+         "at": 18,
+         "gives": "DON",
+         "note": "a don is a university teacher"
+        }
+       ]
+      },
+      {
+       "words": "new",
+       "at": 32,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of a Cambridge college lets in a novel sort of student.",
+     "walkthrough": "'new type' sounds like a new kind of person; 'type' is printing type. 'admits' lets N in where college and master meet.",
+     "definitionFit": "A bold slab-serif typeface bears this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
    }
   },
   {
@@ -261,6 +891,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TASMANIANDEVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aggressive creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wrong",
+       "at": 40,
+       "note": "wrong means not in the right order, so letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "native land Siam",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone guesses, mistakenly, that a fierce beast comes from old Thailand.",
+     "walkthrough": "'Wrong' looks like a verdict on the guess, but it signals the anagram. The real creature's home is an Australian island.",
+     "definitionFit": "This carnivorous marsupial from Australia is notorious for its ferocity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wrong"
+    }
    }
   },
   {
@@ -275,7 +940,41 @@
     "text": "Finds trip disrupted in such driving snow",
     "enumeration": "9"
    },
-   "solution": "SPINDRIFT"
+   "solution": "SPINDRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such driving snow",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disrupted",
+       "at": 11,
+       "note": "disrupted means thrown into disorder, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Finds trip",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller's journey is spoiled by a blizzard.",
+     "walkthrough": "'disrupted' seems to describe the trip, but it signals the anagram.",
+     "definitionFit": "Fine powder blown along by the wind, as well as spray off the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disrupted"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,6 +987,42 @@
    "clue": {
     "text": "Notre Dame is in disrepair: who'll put things right?",
     "enumeration": "9"
+   },
+   "solution": "EMENDATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who'll put things right",
+      "at": 28,
+      "note": "read as 'one who will put things right', a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is in disrepair",
+       "at": 11,
+       "note": "being in disrepair means broken, so letters need putting back together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Notre Dame",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Paris cathedral is crumbling and needs a restorer.",
+     "walkthrough": "The thing put right is a text, not a cathedral. 'is in disrepair' signals the anagram.",
+     "definitionFit": "Someone who corrects errors in a text."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disrepair"
+    }
    }
   },
   {
@@ -311,6 +1046,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PINSANDNEEDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contents of sewing kit",
+      "at": 0,
+      "meaning": "the sharp things a dressmaker uses to fasten and stitch"
+     },
+     {
+      "text": "a sensation",
+      "at": 31,
+      "meaning": "a bodily feeling, the tingling in a limb that has gone to sleep"
+     }
+    ],
+    "explanation": {
+     "surface": "Something in a workbasket is making the headlines.",
+     "walkthrough": "'causing a sensation' suggests a public stir, but the sensation is a physical one.",
+     "definitionFit": "A sewing kit holds both sharp tools; together they name the prickling in a numb limb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sensation"
+    }
    }
   },
   {
@@ -324,6 +1084,47 @@
    "clue": {
     "text": "One jeers, seeing son on the box",
     "enumeration": "7"
+   },
+   "solution": "SCOFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One jeers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "in a down clue, one piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "son",
+       "at": 18,
+       "gives": "S"
+      },
+      {
+       "words": "the box",
+       "at": 25,
+       "gives": "COFFER",
+       "note": "a coffer is a strongbox for valuables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent mocks their boy's television appearance.",
+     "walkthrough": "'on the box' is British slang for 'on television', but here the box is a chest and S sits on top of it.",
+     "definitionFit": "A person who mocks others with contempt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "box"
+    }
    }
   },
   {
@@ -338,7 +1139,44 @@
     "text": "I show reluctance to prattle out loud",
     "enumeration": "6"
    },
-   "solution": "JIBBER"
+   "solution": "JIBBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I show reluctance",
+      "at": 0,
+      "note": "the speaker names a person who baulks, so a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "JIBBER",
+     "indicators": [
+      {
+       "text": "out loud",
+       "at": 29,
+       "note": "out loud means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prattle",
+       "at": 21,
+       "gives": "GIBBER",
+       "note": "to gibber is to chatter senselessly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shy person is unwilling to chatter audibly.",
+     "walkthrough": "GIBBER is heard with a soft G. The definition is the speaker describing themselves.",
+     "definitionFit": "To jib is to baulk, as a horse does, so this is one who refuses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reluctance"
+    }
+   }
   },
   {
    "number": 20,
@@ -351,6 +1189,47 @@
    "clue": {
     "text": "Trendy furnishing… er… shows lack of taste",
     "enumeration": "9"
+   },
+   "solution": "INDECORUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lack of taste",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Trendy",
+       "at": 0,
+       "gives": "IN",
+       "note": "in means fashionable"
+      },
+      {
+       "words": "furnishing",
+       "at": 7,
+       "gives": "DECOR",
+       "note": "decor is the furnishing and decoration of a room"
+      },
+      {
+       "words": "er",
+       "at": 19,
+       "gives": "UM",
+       "note": "um is another noise of hesitation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tactful critic hesitates before calling someone's fashionable furniture vulgar.",
+     "walkthrough": "The hesitant 'er' is not filler: it is swapped for another hesitation.",
+     "definitionFit": "Improper or unseemly behaviour offends good taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "er"
+    }
    }
   },
   {
@@ -365,7 +1244,48 @@
     "text": "Fur on one wild animal",
     "enumeration": "5"
    },
-   "solution": "COATI"
+   "solution": "COATI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wild animal",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 4,
+       "note": "in a down clue, one piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fur",
+       "at": 0,
+       "gives": "COAT",
+       "note": "an animal's coat is its fur"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The hairy covering of some untamed beast.",
+     "walkthrough": "'one wild animal' reads as a phrase, but 'one' belongs to the wordplay.",
+     "definitionFit": "A long-snouted relative of the raccoon, from the Americas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,6 +1298,49 @@
    "clue": {
     "text": "Heavy drinker swims with nothing on",
     "enumeration": "5"
+   },
+   "solution": "DIPSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavy drinker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 33,
+       "note": "on means added on, so one piece is attached to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swims",
+       "at": 14,
+       "gives": "DIPS",
+       "note": "dips are short swims"
+      },
+      {
+       "words": "nothing",
+       "at": 25,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunk goes skinny-dipping.",
+     "walkthrough": "'with nothing on' reads as naked, but it attaches O to the swims.",
+     "definitionFit": "Short for dipsomaniac, an informal name for an alcoholic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -391,6 +1354,58 @@
    "clue": {
     "text": "Racing driver has a job fixing end of car",
     "enumeration": "5"
+   },
+   "solution": "PROST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racing driver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "fixing",
+       "at": 24,
+       "note": "fixing something means holding it firmly, so it is gripped inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a job",
+       "at": 18,
+       "gives": "POST",
+       "note": "a post is a position of employment"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 31,
+         "note": "the end of something is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "car",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Formula One star has to mend the back of a vehicle.",
+     "walkthrough": "'fixing' suggests mending, but here it means holding R in place.",
+     "definitionFit": "Alain, the Frenchman who was four times Formula One world champion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fixing"
+    }
    }
   },
   {
@@ -405,7 +1420,46 @@
     "text": "Bandit crew hiding gear",
     "enumeration": "7"
    },
-   "solution": "BRIGAND"
+   "solution": "BRIGAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bandit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hiding",
+       "at": 12,
+       "note": "hiding something means keeping it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crew",
+       "at": 7,
+       "gives": "BAND",
+       "note": "a band is a group of people acting together"
+      },
+      {
+       "words": "gear",
+       "at": 19,
+       "gives": "RIG",
+       "note": "a rig is a set of equipment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gang of robbers conceals its equipment.",
+     "definitionFit": "A member of a gang of robbers, an outlaw."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -424,6 +1478,59 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NUTLOAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Veggie food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 20,
+       "note": "given to means handed over, so one piece is attached to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crank's",
+       "at": 12,
+       "gives": "NUT",
+       "note": "a nut, like a crank, is an eccentric person"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stupidly",
+         "at": 35,
+         "note": "stupidly means in a foolish, muddled way, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "foal",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eccentric foolishly feeds vegetarian fare to a young horse.",
+     "walkthrough": "'stupidly' rearranges FOAL into LOAF.",
+     "definitionFit": "A baked dish traditionally served to vegetarians in place of a roast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "foal"
+    }
    }
   },
   {
@@ -437,6 +1544,49 @@
    "clue": {
     "text": "Shopkeeper, one complaining about French joiner",
     "enumeration": "8"
+   },
+   "solution": "RETAILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shopkeeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one complaining",
+       "at": 12,
+       "gives": "RAILER",
+       "note": "a railer is someone who rails, or protests bitterly"
+      },
+      {
+       "words": "French joiner",
+       "at": 34,
+       "gives": "ET",
+       "note": "et is French for 'and', a word that joins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop owner grumbles about a carpenter from France.",
+     "walkthrough": "The 'joiner' is a conjunction, not a carpenter, and 'about' is not the subject of the complaint but a container.",
+     "definitionFit": "Someone who sells goods directly to the public."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "joiner"
+    }
    }
   },
   {
@@ -450,6 +1600,46 @@
    "clue": {
     "text": "Result of tracer going out of control?",
     "enumeration": "6"
+   },
+   "solution": "CRATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result of tracer going out of control",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Result of",
+       "at": 0,
+       "note": "the result of a process is what you end up with afterwards"
+      },
+      {
+       "text": "going out of control",
+       "at": 17,
+       "note": "losing control suggests disorder, so letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tracer",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A stray illuminated shell lands somewhere it should not.",
+     "walkthrough": "The whole clue does both jobs: 'going out of control' rearranges TRACER, and a tracer, a shell leaving a visible trail, could make such a thing on landing.",
+     "definitionFit": "A shell that goes astray and hits the ground would leave a hole like this."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   }
  ]
