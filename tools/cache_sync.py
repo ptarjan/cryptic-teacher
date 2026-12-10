@@ -27,6 +27,13 @@ keep reading unchanged.
     downloaded twice. One with a file that could not land (an unsafe path, a write
     that did not land intact) is kept and tried again on the next run.
   * Idempotent: a rerun finds nothing to add.
+  * A completed run whose artifacts were all synced (or that had none, or only expired
+    ones) is remembered in the local state file (STATE) and not asked about again: listing
+    a run's artifacts costs one API call of the shared hourly budget. A run is keyed by its
+    id, attempt and update time, so a rerun of the same run id is seen again; a run with an
+    artifact kept (not every file landed) stays unhandled.
+  * A GitHub rate-limit answer (403/429) ends the sync with one plain line, deferred to
+    the next run; only after DEFER_ALERT_HOURS of unbroken deferral does it alert.
 
   * A cache whose readers look posts up in the SSD manifest (media_manifest.py) gets
     a row there for each post it lands (MANIFESTED): the manifest is how a scheduled
@@ -73,6 +80,12 @@ VERSIONS = downloads.ROOT / ".versions"
 #: Seconds one `gh api` call may take: a listing answers in seconds, an artifact zip in
 #: well under a minute. A call that hangs past it is retried like a dropped connection.
 API_TIMEOUT = 120
+#: Where the sync remembers handled runs: untracked, outside every tree the daily unit refreshes.
+STATE = Path(os.environ.get("CACHE_SYNC_STATE") or
+             Path(os.environ.get("XDG_STATE_HOME", "~/.local/state")).expanduser()
+             / "cryptic-teacher" / "cache-sync.json")
+#: Hours of unbroken rate-limit deferral after which the sync alerts instead of staying quiet.
+DEFER_ALERT_HOURS = 12
 DOWNLOAD_TIMEOUT = 600
 
 
@@ -112,6 +125,28 @@ TRANSIENT = re.compile(r"i/o timeout|connection reset|connection refused|TLS han
                        r"dial tcp|\b50[234]\b", re.I)
 
 
+class RateLimited(RuntimeError):
+    """GitHub refused a call for want of API budget (HTTP 403/429 naming the rate limit)."""
+
+
+RATE_LIMIT = re.compile(r"rate limit|HTTP 429|abuse detection", re.I)
+
+
+def load_state():
+    try:
+        st = json.loads(STATE.read_text())
+        return st if isinstance(st, dict) else {}
+    except (OSError, ValueError):
+        return {}  # lost or damaged: every run is looked at again, nothing is lost
+
+
+def save_state(st):
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = STATE.with_name(f".{STATE.name}.{os.getpid()}")
+    tmp.write_text(json.dumps(st, sort_keys=True))
+    os.replace(tmp, STATE)
+
+
 def gh(*args, out=None, delays=(5, 20), timeout=API_TIMEOUT):
     """`gh api` output as text (or streamed to the file object `out`). Transient network
     failures, and a call that hangs past `timeout` seconds, are retried after each of
@@ -134,22 +169,52 @@ def gh(*args, out=None, delays=(5, 20), timeout=API_TIMEOUT):
         if attempt < len(delays) and TRANSIENT.search(err):
             time.sleep(delays[attempt])
             continue
+        if RATE_LIMIT.search(err):
+            raise RateLimited(f"gh api {' '.join(args)}: {err[-300:]}")
         raise RuntimeError(f"gh api {' '.join(args)}: {r.stderr[-300:] if r.stderr else b''}")
+
+
+#: workflow -> {run key: run id} of the completed runs listed this sync that were not yet handled.
+UNHANDLED = {}
+#: artifact id -> its run key, and the run keys that kept an artifact (so are not handled).
+ARTIFACT_RUN = {}
+KEPT = set()
+#: workflow -> the caches fully synced this sync.
+DONE = {}
+
+
+def run_key(run):
+    return f"{run['id']}:{run.get('run_attempt', 1)}:{run.get('updated_at', '')}"
 
 
 @functools.lru_cache(maxsize=None)
 def run_artifacts(workflow):
-    """Every artifact of the latest 100 completed runs of `workflow`, listed once per sync
-    however many caches the workflow writes. Found through the workflow's own runs: the
-    repo holds tens of thousands of artifacts (the site's), too many to page through."""
+    """Every artifact of the latest 100 completed runs of `workflow` not yet handled, listed
+    once per sync however many caches the workflow writes. Found through the workflow's own
+    runs: the repo holds tens of thousands of artifacts (the site's), too many to page through."""
     found = []
-    runs = json.loads(gh(f"repos/{REPO}/actions/workflows/{workflow}/runs?per_page=100"))
+    handled = set(load_state().get("handled", {}).get(workflow, ()))
+    runs = json.loads(gh(f"repos/{REPO}/actions/workflows/{workflow}/runs?per_page=100&status=completed"))
+    UNHANDLED[workflow] = {}
     for run in runs.get("workflow_runs") or []:
-        if run["status"] != "completed":
+        if run["status"] != "completed" or run_key(run) in handled:
             continue
         doc = json.loads(gh(f"repos/{REPO}/actions/runs/{run['id']}/artifacts"))
-        found += doc.get("artifacts") or []
+        UNHANDLED[workflow][run_key(run)] = run["id"]
+        for a in doc.get("artifacts") or []:
+            ARTIFACT_RUN[a["id"]] = run_key(run)
+            found.append(a)
     return tuple(found)
+
+
+def commit_handled(workflow):
+    """Remember the runs of `workflow` whose artifacts every cache of it has synced."""
+    if {n for n, w in WORKFLOWS.items() if w == workflow} - DONE.get(workflow, set()):
+        return
+    st = load_state()
+    done = set(st.get("handled", {}).get(workflow, ())) | (set(UNHANDLED.get(workflow, {})) - KEPT)
+    st.setdefault("handled", {})[workflow] = sorted(done)[-1000:]
+    save_state(st)
 
 
 def artifacts(name):
@@ -287,6 +352,7 @@ def sync(name, dry=False):
         if dry:
             continue
         if differ:
+            KEPT.add(ARTIFACT_RUN.get(art["id"]))
             print(f"  {art['name']} kept: not every file landed")
             continue
         try:
@@ -295,6 +361,9 @@ def sync(name, dry=False):
         except RuntimeError as err:
             print(f"  landed in full; artifact not deleted ({err}); it expires on its own")
     print(f"{name}: {len(arts)} artifact(s) in {time.monotonic() - started:.0f}s")
+    if not dry:
+        DONE.setdefault(WORKFLOWS[name], set()).add(name)
+        commit_handled(WORKFLOWS[name])
     return 0
 
 
@@ -305,9 +374,33 @@ def main(argv=None):
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(line_buffering=True)  # the unit's log shows each artifact as it lands
     rc = 0
-    for name in args.names or CACHES:
-        rc |= sync(name, args.dry_run)
+    try:
+        for name in args.names or CACHES:
+            rc |= sync(name, args.dry_run)
+    except RateLimited:
+        return deferred(args.dry_run)
+    if not args.dry_run and not rc:
+        st = load_state()
+        if st.pop("deferred_since", None) is not None:
+            save_state(st)
     return rc
+
+
+def deferred(dry=False, now=None):
+    """End a rate-limited sync: one plain line and success, or an alert line once the
+    deferral has run unbroken for DEFER_ALERT_HOURS. -> the exit code."""
+    now = time.time() if now is None else now
+    st = load_state()
+    since = st.setdefault("deferred_since", now)
+    if not dry:
+        save_state(st)
+    hours = (now - since) / 3600
+    if hours >= DEFER_ALERT_HOURS:
+        print(f"ERROR: cache-sync has been deferred by the GitHub API rate limit for {hours:.0f}h; "
+              "raw caches are not landing")
+        return 1
+    print("cache-sync: GitHub API rate limit reached; deferred to the next run")
+    return 0
 
 
 if __name__ == "__main__":

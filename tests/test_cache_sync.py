@@ -75,4 +75,81 @@ added, same, versioned, differ = cs.land(zipped({"../evil.json": b"x"}), dest, n
                                          versions=versions, artifact="a")
 check("an unsafe path keeps the artifact", len(differ) == 1 and not (Path(TMP) / "evil.json").exists())
 
+# --- handled runs and rate-limit deferral
+cs.STATE = Path(TMP) / "state" / "cache-sync.json"
+calls = []
+RUNS = {"workflow_runs": [
+    {"id": 1, "status": "completed", "run_attempt": 1, "updated_at": "t1"},
+    {"id": 2, "status": "completed", "run_attempt": 1, "updated_at": "t2"},
+    {"id": 3, "status": "in_progress", "run_attempt": 1, "updated_at": "t3"}]}
+ARTS = {1: [{"id": 11, "name": "cache-fifteensquared-1", "expired": False, "created_at": "a"}], 2: []}
+
+
+def fake_gh(*a, **k):
+    calls.append(a[0])
+    if "/runs?" in a[0]:
+        return json.dumps(RUNS)
+    return json.dumps({"artifacts": ARTS[int(a[0].split("/runs/")[1].split("/")[0])]})
+
+
+def fresh():
+    cs.run_artifacts.cache_clear()
+    cs.UNHANDLED.clear()
+    cs.ARTIFACT_RUN.clear()
+    cs.KEPT.clear()
+    cs.DONE.clear()
+    calls.clear()
+
+
+real_gh, cs.gh = cs.gh, fake_gh
+fresh()
+check("first listing asks per completed run", len(cs.run_artifacts("blog-fetch.yml")) == 1 and len(calls) == 3)
+cs.DONE["blog-fetch.yml"] = {"timesforthetimes"}
+cs.commit_handled("blog-fetch.yml")
+check("not handled while a cache of the workflow is unsynced", not cs.STATE.exists())
+cs.DONE["blog-fetch.yml"] = {"timesforthetimes", "bigdave44"}
+cs.KEPT.add(cs.run_key(RUNS["workflow_runs"][0]))
+cs.commit_handled("blog-fetch.yml")
+fresh()
+cs.run_artifacts("blog-fetch.yml")
+check("a run with a kept artifact is asked again, the empty one is not", len(calls) == 2 and "runs/1/" in calls[1])
+cs.DONE["blog-fetch.yml"] = {"timesforthetimes", "bigdave44"}
+cs.commit_handled("blog-fetch.yml")
+fresh()
+cs.run_artifacts("blog-fetch.yml")
+check("handled runs cost one listing call", len(calls) == 1)
+RUNS["workflow_runs"][0]["run_attempt"] = 2
+fresh()
+check("a rerun of the same run id is seen again", len(cs.run_artifacts("blog-fetch.yml")) == 1 and len(calls) == 2)
+cs.gh = real_gh
+
+import subprocess
+
+
+class R:
+    returncode = 1
+    stdout = ""
+    stderr = "gh: API rate limit exceeded for user (HTTP 403)"
+
+
+orig_run, subprocess.run = subprocess.run, lambda *a, **k: R()
+try:
+    cs.gh("x")
+    check("a 403 naming the rate limit is RateLimited", False)
+except cs.RateLimited:
+    check("a 403 naming the rate limit is RateLimited", True)
+R.stderr = "HTTP 403: Resource not accessible"
+try:
+    cs.gh("x")
+except cs.RateLimited:
+    check("a plain 403 is not deferred", False)
+except RuntimeError:
+    check("a plain 403 is not deferred", True)
+subprocess.run = orig_run
+
+cs.STATE.unlink()
+check("deferral is one quiet line with success", cs.deferred(now=1000.0) == 0)
+check("still quiet within the limit", cs.deferred(now=1000.0 + 3600 * 11) == 0)
+check("alerts after many hours", cs.deferred(now=1000.0 + 3600 * 13) == 1)
+
 sys.exit(1 if fails else 0)
