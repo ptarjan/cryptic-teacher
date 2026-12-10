@@ -2617,6 +2617,13 @@ print(" ".join(n for n,_ in sorted(d.items(), key=lambda kv: kv[1])))' "$field")
     nums=$(python3 -c 'import sys; sys.path.insert(0, "tools"); import clue_bag
 p = clue_bag.pickable_ids(); print(" ".join(n for n in sys.argv[1:] if n in p))' $nums)
   fi
+  # A puzzle this field's run already answered "nothing to change", its puzzle and the rules unchanged since,
+  # is not asked again (tools/asked_nothing.py): the list names it for as long as a clue lacks the field, and
+  # the burn bought the same answer at every start (12-10: independent-12429, `features`, five runs).
+  if [[ $field != wordplay.* && -n $nums ]]; then
+    # shellcheck disable=SC2086  # $nums is a list of puzzle ids
+    nums=$(python3 tools/asked_nothing.py filter "$field" $nums | tr '\n' ' ')
+  fi
   echo "$field backlog: ${nums:-none}"
   name="\`$field\`"
   # CT_BACKFILL_FIELD: annotate_check.field_due, the clues a bag of this field's pool writes.

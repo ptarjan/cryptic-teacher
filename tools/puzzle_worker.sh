@@ -1687,6 +1687,16 @@ _worker_finish() {
       WORKER_BLOG_KEPT=1
     else
     echo "$what $id produced no change"
+    # A field backfill's answer "nothing to change" is recorded against the puzzle and the rules, so the
+    # field's list does not offer the puzzle again until one of them changes (tools/asked_nothing.py;
+    # 12-10: independent-12429's one clue was asked for `features` at every burn start, five paid runs).
+    # Not a run that stopped at its turn limit: that one never answered.
+    case "$what" in
+      "Backfill wordplay."*) ;;
+      "Backfill "*" for")
+        asked_field="${what#Backfill }"
+        [ -n "${WORKER_TURN_LIMIT:-}" ] || python3 tools/asked_nothing.py record "${asked_field% for}" "$id" >/dev/null 2>&1 || true ;;
+    esac
     # A clean exit is not evidence of hints: a run can finish its turns having
     # written nothing, and the validator is happy with a file with nothing in
     # it to be wrong. So it is recorded like any other lost run.

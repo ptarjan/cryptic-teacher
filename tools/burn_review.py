@@ -35,6 +35,9 @@ as unlogged hours rather than as width.
                    transcripts: share of spend and wall minutes by first-check failure cause, a paid
                    closing turn, other no-tool turns, refused tool calls, key names; plus estimated
                    live sessions against the planned width, and skips against starts in the log
+  waste.nothing    the share of the day's spend that changed nothing on the site, by class (tools/burn_nothing.py: a repeat
+                   of a puzzle done, a "no change" answer, output thrown away, a run cut off); above NOTHING_MAX it is
+                   the waste item `nothing`, raised like any other, and the digest always says the share
   waste_raise      the item the day's wake named (None when everything is in hand)
 
 The wake (wake.sh -q, no inference unless the room is already running) fires when the new
@@ -275,7 +278,17 @@ def waste_of(lines, segs, start, end):
     """burn_waste.waste_list for the window, with the planned width and the skips and starts the log gives."""
     import burn_waste
     skips, starts = burn_waste.count_log(lines, start, end)
-    return burn_waste.waste_list(start, end, segs, skips, starts)
+    waste = burn_waste.waste_list(start, end, segs, skips, starts)
+    # The share of the day's spend that changed nothing on the site (tools/burn_nothing.py), every session of the
+    # window rather than the sample: a repeat is only seen against the session before it. Over NOTHING_MAX it is
+    # a waste item like any other, raised by the daily wake until it is marked or fixed.
+    import burn_nothing
+    nothing = burn_nothing.analyse(start, end)
+    waste["nothing"] = nothing
+    it = burn_nothing.item(nothing)
+    if it:
+        waste["items"] = sorted(waste["items"] + [it], key=lambda i: (-i["weight"], i["key"]))
+    return waste
 
 
 def read_items():
@@ -432,6 +445,10 @@ def digest(row, reasons, raised=None):
                 f"{row['width1_hours']:.1f}h at width 1.")
         tail += (f" Top of the ranked list: {top['label']} = {top['puzzles_lost']:g} puzzles lost/day."
                  if top else " Nothing ranked.")
+        nothing = (row.get("waste") or {}).get("nothing")
+        if nothing and nothing.get("usd"):
+            tail += (f" Spend that changed nothing on the site: {nothing['nothing_share']:.1%} "
+                     f"({nothing['nothing_calls']} of {nothing['calls']} sessions, ${nothing['nothing_usd']:.2f}).")
     if raised and row.get("waste"):
         tail += waste_text(raised, row["waste"])
     return head + tail + f" Full row in {LEDGER}."

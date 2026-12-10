@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+# Does the burn stop paying for what changes nothing, and say so when it does?
+#
+#     python3 tests/test_burn_nothing.py
+#
+# 12-10: 233 of 2,996 burn sessions were repeats of a puzzle another session had just annotated (the batch held
+# the first run's files and the start reset dropped them), and one clue was asked for `features` at every burn
+# start, five paid runs, the same "nothing to change" each time. tools/burn_nothing.py classes the sessions;
+# tools/asked_nothing.py remembers an answered ask against its inputs.
+import datetime
+import inspect
+import json
+import os
+import pathlib
+import sys
+import tempfile
+
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import _path  # puts tools/ on sys.path
+
+fails = 0
+
+
+def check(got, want, what):
+    global fails
+    if got != want:
+        fails += 1
+        print(f"FAIL {what}: got {got!r}, want {want!r}")
+
+
+tmp = pathlib.Path(tempfile.mkdtemp())
+os.environ["ASKED_NOTHING_FILE"] = str(tmp / "asked.json")
+import burn_nothing as N
+import asked_nothing as A
+import puzzle_paths
+
+# ---- the classes ---------------------------------------------------------------------------------------------
+T0 = datetime.datetime(2026, 12, 10, 20, 0, tzinfo=datetime.timezone.utc)
+
+
+def sess(minute, prompt, usd=0.30, wrote=True, ended=True, failed=False):
+    return {"start": T0 + datetime.timedelta(minutes=minute), "usd": usd, "first_user": prompt, "wrote": wrote,
+            "checked": True, "last_check_failed": failed, "ended": ended}
+
+
+SOLO = "Annotate the crossword {} in this repo, whose clues and answers are in tools/_puzzle_{}.json."
+sessions = [
+    sess(0, SOLO.format("telegraph-15786", "telegraph-15786")),                 # first hints
+    sess(30, SOLO.format("telegraph-15786", "telegraph-15786")),                # the same puzzle again: a repeat
+    sess(31, SOLO.format("times-1", "times-1"), wrote=False),                   # answered "nothing to change"
+    sess(32, SOLO.format("times-2", "times-2"), failed=True),                   # output the checker refused
+    sess(33, SOLO.format("times-3", "times-3"), ended=False),                   # killed at a restart
+    sess(34, "In this repo, add the missing `features` to every annotated clue in x.json"),   # a field backfill
+    sess(35, "Some other prompt"),                                              # not the burn's work
+]
+got = [c for c, _ in N.classify(sessions)]
+check(got, ["first_hints", "repeat", "no_change", "thrown_invalid", "cut_off", "redo_passing", "other"], "classes")
+res = N.summarise(N.classify(sessions))
+check(res["calls"], 6, "sessions counted, others left out")
+check(res["nothing_calls"], 4, "four of the six changed nothing")
+check(res["nothing_share"], round(4 / 6, 4), "the share of spend that changed nothing")
+check(N.item(res)["key"], "nothing", "a share over NOTHING_MAX is a waste item")
+check(N.item(N.summarise([("first_hints", 10.0), ("repeat", 0.2)])), None, "a small share raises nothing")
+# A repeat is only a repeat of a run that finished a good file: a first run thrown away does not make the second one a repeat.
+again = [sess(0, SOLO.format("x-1", "x-1"), failed=True), sess(5, SOLO.format("x-1", "x-1"))]
+check([c for c, _ in N.classify(again)], ["thrown_invalid", "first_hints"], "a retry of a refused run is first hints")
+
+# ---- one transcript ------------------------------------------------------------------------------------------
+tr = tmp / "s.jsonl"
+rows = [
+    {"type": "user", "timestamp": "2026-12-10T20:00:00Z", "message": {"content": SOLO.format("a-1", "a-1")}},
+    {"type": "assistant", "timestamp": "2026-12-10T20:00:05Z", "message": {"id": "m1", "model": "x", "usage": {}, "content": [
+        {"type": "tool_use", "id": "t1", "name": "Write", "input": {"file_path": "/w/tools/_ann_a-1.json", "content": "{}"}},
+        {"type": "tool_use", "id": "t2", "name": "Bash", "input": {"command": "python3 tools/annotate_check.py a-1"}}]}},
+    {"type": "user", "timestamp": "2026-12-10T20:00:09Z", "message": {"content": [
+        {"type": "tool_result", "tool_use_id": "t2", "content": "annotate_check a-1: 2 ERROR, 1 warn"}]}},
+    {"type": "cost-state", "totalCostUSD": 0.5},
+]
+tr.write_text("".join(json.dumps(r) + "\n" for r in rows))
+s = N.read(tr)
+check((s["wrote"], s["checked"], s["last_check_failed"], s["ended"], s["usd"]), (True, True, True, True, 0.5),
+      "a transcript's facts: wrote, last check failed, exited by itself, billed")
+tr.write_text("".join(json.dumps(r) + "\n" for r in rows[:-1]))
+check(N.read(tr)["ended"], False, "no cost-state: the run never exited by itself (killed)")
+
+# ---- a field's "nothing to change" is asked once -------------------------------------------------------------
+puzzle_paths.PUZZLE_DIR = tmp / "puzzles"
+pid = "independent-12429"
+folder = puzzle_paths.PUZZLE_DIR / puzzle_paths.series_folder(pid) / "2020"
+folder.mkdir(parents=True)
+(folder / f"{pid}.json").write_text(json.dumps({"entries": [{"id": "1-across", "clue": "Clue (5)"}]}))
+A.rules_version = lambda: "rules-1"
+check(A.unheld("features", [pid]), [pid], "never asked: offered")
+A.record("features", [pid])
+check(A.unheld("features", [pid]), [], "asked and answered 'nothing to change': not offered again")
+check(A.unheld("explanation.surface", [pid]), [pid], "held for that field only")
+(folder / f"{pid}.json").write_text(json.dumps({"entries": [{"id": "1-across", "clue": "Clue changed (5)"}]}))
+check(A.unheld("features", [pid]), [pid], "the puzzle changed: asked again")
+A.record("features", [pid])
+A.rules_version = lambda: "rules-2"
+check(A.unheld("features", [pid]), [pid], "the rules changed: asked again")
+check(A.record("features", ["independent-99999"]), 0, "a puzzle this tree does not hold is not recorded")
+
+# ---- rushing raises parallelism only -------------------------------------------------------------------------
+import prereset_plan
+check("rush" in inspect.getsource(prereset_plan.backlog).lower(), False,
+      "the queue's selection (backlog) takes no rush input: rushing does not lower the bar for what is queued")
+
+sys.exit(1 if fails else (print("BURN NOTHING PASSED") or 0))

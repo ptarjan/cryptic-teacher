@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""What share of the burn's model spend changed nothing on the site, by class, from its session transcripts.
+
+    python3 tools/burn_nothing.py                   # the 24h ending now
+    python3 tools/burn_nothing.py --since 2026-12-10T07:00:00+00:00 --json
+
+Owner 12-10: "Make sure the burn is not wasteful at all. As we get near the end it should only spend when
+it provides value." Every session of the burn (a transcript under projects/*prereset*/) is put in one class,
+from its own records (no model call, arithmetic over what the CLI wrote), and priced at the bill the CLI
+recorded (cost-state), else at list price (annotate_audit.PRICES). A session with no cost-state record never
+exited by itself: it was killed (a restart, a pause, a limit):
+
+  value classes (the site changed)
+    first_hints      an annotate run whose file passed its check and whose puzzle no earlier session of the window had done
+    redo_failing     a shape-rule or blog redo that wrote: a hint that failed a rule or its blog is mended
+    redo_passing     a field backfill that wrote: hints that already passed gain a field (the rule's tightening, paid once)
+  classes that changed nothing
+    repeat           an annotate run for a puzzle an earlier session of the window already annotated (the 12-10 restart
+                     bug: the batch held the first run's files and the reset dropped them)
+    no_change        a run that ended having written no annotation file ("produced no change")
+    thrown_invalid   a run that wrote and whose last check still failed: its output is discarded
+    cut_off          a run that ended mid-work (killed at a restart, pause or limit) without a final answer
+  other              sessions of no class above (a cold solve, a second look): not counted either way
+
+`nothing_share` is the changed-nothing classes' share of the window's spend. A merge loss (the replayed side kept) and
+a thrown-away commit are not in a transcript: the burn log's lines say so ("json_merge: ... kept the replayed side"),
+and the repeat class is where their cost shows.
+
+tools/burn_review.py adds `nothing` to its waste list when the share is above NOTHING_MAX, so the daily review
+reports it and wakes the room on it, as for any other waste item.
+"""
+import argparse
+import collections
+import datetime
+import json
+import re
+import sys
+
+import annotate_audit as audit
+from turn_cost import CLAUDE_DIR
+
+NOTHING_MAX = 0.03      # the share of spend that may change nothing before the review raises it
+GLOB = "projects/*prereset*/*.jsonl"
+SOLO = re.compile(r"Annotate the crossword (\S+) in this repo")
+WRITE_ANN = re.compile(r"/_ann_[^/]*\.json$")
+CHECK_ERRORS = re.compile(r"\b[1-9]\d* ERROR|\bSTOPPED\b")
+VALUE = ("first_hints", "redo_failing", "redo_passing")
+NOTHING = ("repeat", "no_change", "thrown_invalid", "cut_off")
+
+
+def _ts(text):
+    return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
+def _text(content):
+    if isinstance(content, str):
+        return content
+    return "\n".join(c.get("text", "") for c in content or [] if isinstance(c, dict))
+
+
+def read(path):
+    """One transcript's facts: {start, usd, first_user, wrote, checked, last_check_failed, ended}, or None."""
+    first_user, start, usd = None, None, 0.0
+    turns, calls, checks = {}, {}, {}
+    wrote = exited = False
+    billed = None
+    last_type = last_stop = None
+    last_check = None
+    try:
+        fh = open(path, "rb")
+    except OSError:
+        return None
+    with fh:
+        for raw in fh:
+            try:
+                rec = json.loads(raw)
+            except ValueError:
+                continue
+            if rec.get("type") == "cost-state":
+                # Written when the CLI exits by itself: the run's own bill. A killed run leaves none.
+                exited, billed = True, rec.get("totalCostUSD")
+                continue
+            if not rec.get("timestamp"):
+                continue
+            start = start or _ts(rec["timestamp"])
+            msg = rec.get("message") or {}
+            kind = rec.get("type")
+            content = msg.get("content")
+            if kind == "user":
+                if first_user is None and not (isinstance(content, list) and any(
+                        isinstance(b, dict) and b.get("type") == "tool_result" for b in content)):
+                    first_user = _text(content)
+                for b in content if isinstance(content, list) else []:
+                    if isinstance(b, dict) and b.get("type") == "tool_result" and b.get("tool_use_id") in checks:
+                        last_check = _text(b.get("content"))
+                last_type = "user"
+            elif kind == "assistant":
+                mid = msg.get("id") or rec.get("uuid")
+                turns[mid] = (msg.get("model"), msg.get("usage") or {})
+                for b in content if isinstance(content, list) else []:
+                    if not isinstance(b, dict) or b.get("type") != "tool_use":
+                        continue
+                    inp = b.get("input") or {}
+                    target = inp.get("file_path") or ""
+                    cmd = inp.get("command") or ""
+                    if b.get("name") in ("Write", "Edit", "MultiEdit") and WRITE_ANN.search(target):
+                        wrote = True
+                    if b.get("name") == "Bash" and ("annotate_check" in cmd or "annotate_bag.py check" in cmd):
+                        checks[b.get("id")] = True
+                last_type, last_stop = "assistant", msg.get("stop_reason")
+    if first_user is None or not turns:
+        return None
+    for model, usage in turns.values():
+        usd += audit._cost(model, usage) or 0.0
+    if isinstance(billed, (int, float)) and billed > 0:
+        usd = float(billed)
+    return {"start": start, "usd": usd, "first_user": first_user.strip(), "wrote": wrote,
+            "checked": last_check is not None, "last_check_failed": bool(last_check and CHECK_ERRORS.search(last_check)),
+            "ended": exited}
+
+
+def kind_of(first_user):
+    """(job, id): job is annotate, bag, field, shape, blog or other; id the solo run's puzzle."""
+    if first_user.startswith(audit.BAG_PREFIX):
+        return "bag", None
+    m = SOLO.search(first_user)
+    if m and audit.session_kind(first_user) == "annotate":
+        return "annotate", m.group(1)
+    if audit.session_kind(first_user) == "hint":
+        if "blog" in first_user[:400]:
+            return "blog", None
+        if "shape rule" in first_user[:600]:
+            return "shape", None
+        return "field", None
+    return "other", None
+
+
+def classify(sessions):
+    """[(class, usd)] for the sessions [{start, usd, first_user, ...}] in start order."""
+    done = set()
+    out = []
+    for s in sorted(sessions, key=lambda s: s["start"]):
+        job, pid = kind_of(s["first_user"])
+        if job == "other":
+            out.append(("other", s["usd"]))
+            continue
+        if not s["ended"]:
+            cls = "cut_off"
+        elif not s["wrote"]:
+            cls = "no_change"
+        elif s["checked"] and s["last_check_failed"]:
+            cls = "thrown_invalid"
+        elif job == "annotate":
+            cls = "repeat" if pid in done else "first_hints"
+            done.add(pid)
+        elif job == "bag":
+            cls = "first_hints"
+        else:
+            cls = {"field": "redo_passing", "shape": "redo_failing", "blog": "redo_failing"}[job]
+        out.append((cls, s["usd"]))
+    return out
+
+
+def analyse(start, end=None):
+    """{class: {calls, usd}}, plus nothing_share, for the burn's sessions that began in [start, end)."""
+    floor = start.timestamp() - 86400
+    sessions = []
+    for path in CLAUDE_DIR.glob(GLOB):
+        try:
+            if path.stat().st_mtime < floor:
+                continue
+        except OSError:
+            continue
+        s = read(path)
+        if s and s["start"] >= start and (end is None or s["start"] < end):
+            sessions.append(s)
+    return summarise(classify(sessions))
+
+
+def summarise(classified):
+    classes = collections.defaultdict(lambda: {"calls": 0, "usd": 0.0})
+    for cls, usd in classified:
+        classes[cls]["calls"] += 1
+        classes[cls]["usd"] += usd
+    total = sum(c["usd"] for k, c in classes.items() if k != "other")
+    nothing = sum(classes[k]["usd"] for k in NOTHING if k in classes)
+    calls = sum(c["calls"] for k, c in classes.items() if k != "other")
+    nothing_calls = sum(classes[k]["calls"] for k in NOTHING if k in classes)
+    return {"classes": {k: {"calls": v["calls"], "usd": round(v["usd"], 2)} for k, v in classes.items()},
+            "usd": round(total, 2), "calls": calls, "nothing_usd": round(nothing, 2), "nothing_calls": nothing_calls,
+            "nothing_share": round(nothing / total, 4) if total else 0.0}
+
+
+def item(res):
+    """The review's waste item for a window whose changed-nothing share is above NOTHING_MAX, else None."""
+    share = res["nothing_share"]
+    if share <= NOTHING_MAX:
+        return None
+    parts = ", ".join(f"{k} {res['classes'][k]['calls']} calls ${res['classes'][k]['usd']:.2f}"
+                      for k in NOTHING if k in res["classes"])
+    return {"key": "nothing", "label": "model calls that changed nothing on the site",
+            "spend_share": share, "wall_share": 0.0, "weight": share,
+            "evidence": f"{res['nothing_calls']} of {res['calls']} sessions, ${res['nothing_usd']:.2f} of ${res['usd']:.2f} "
+                        f"({parts}); tools/burn_nothing.py has the split"}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--hours", type=float, default=24)
+    ap.add_argument("--since")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args(argv)
+    end = datetime.datetime.now(datetime.timezone.utc)
+    start = _ts(args.since) if args.since else end - datetime.timedelta(hours=args.hours)
+    res = analyse(start, end)
+    if args.json:
+        print(json.dumps(res, indent=1))
+        return 0
+    print(f"{res['calls']} sessions, ${res['usd']:.2f}; changed nothing: {res['nothing_calls']} sessions, "
+          f"${res['nothing_usd']:.2f} ({res['nothing_share']:.1%})")
+    for k, v in sorted(res["classes"].items(), key=lambda kv: -kv[1]["usd"]):
+        print(f"  {k:<15} {v['calls']:>5} calls  {v['usd'] * 100:>8.0f} cents")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
