@@ -15420,7 +15420,7 @@ REREAD_REFUSED = {"not-a-grid": "2026-10-19T02:29:00+00:00", "no-reading-parses"
                   # out-of-date-order message unpacked a missing neighbour (the first or last filed puzzle of
                   # a series, Gale Independent 1999-02..03 newly fetched: cannot unpack non-iterable NoneType).
                   # 12-04: JOINED_ROWS' window check used `strip` before it was set (NameError, under-grid Times pages).
-                  "crashed": "2026-12-04T13:05:00+00:00"}
+                  "crashed": "2026-12-10T14:27:00+00:00"}
 
 #: {writeFailed message: ISO time}: an edition a puzzle of which failed to
 #: write with that message and was read before that time is read again
