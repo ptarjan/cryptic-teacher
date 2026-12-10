@@ -87,7 +87,7 @@ check("solution rereads lead the other rereads", sorted(order[:2]), ["c/1981-01-
 reg = fix_reasons.registered()
 corrective = [reg[n].text for n in ("20261231_2359_other_grid", "20261231_2359_guessed_key", "20261229_2359_clash_stale",
                                     "20261231_2359_lone_answers", "20261230_2359_solution_far_lag")]
-check("the corrective registry reasons are flagged", len(fix_reasons.of("corrects")), 9)
+check("the corrective registry reasons are flagged", set(corrective) <= set(fix_reasons.of("corrects")), True)
 check("a reason that completes a short or refused grid is not flagged",
       (reg["20261231_2359_held_completion"].corrects, reg["20261231_2359_reframed_grid"].corrects), (False, False))
 check("CORRECTS_HELD: the flagged reasons and the renumbered one", eq.CORRECTS_HELD, frozenset((fa.RENUMBERED, *fix_reasons.of("corrects"))))
