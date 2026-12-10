@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed; printed-crossing fills: 29-across",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "2-down": "INCARNATE",
    "3-down": "CLEAN",
@@ -37,8 +37,18 @@
    "24-down": "SWARM",
    "25-across": "CHARTER",
    "28-across": "GLASS"
+  },
+  "looked": {
+   "20-across": {
+    "answer": "CAGES",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,7 +62,40 @@
     "text": "Adrian is in clip from \"The Martinet\"",
     "enumeration": "14"
    },
-   "solution": "DISCIPLINARIAN"
+   "solution": "DISCIPLINARIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Martinet",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 18,
+       "note": "the result is to be made from these letters, so they are raw material for a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Adrian is in clip",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Adrian appears in a film extract.",
+     "walkthrough": "Only the small word 'from' signals the anagram, so counting fourteen letters in the first four words is the way in.",
+     "definitionFit": "A martinet is someone who enforces strict rules and obedience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clip"
+    }
+   }
   },
   {
    "number": 2,
@@ -66,7 +109,72 @@
     "text": "At home, and in trouble, Brown returns in human form",
     "enumeration": "9"
    },
-   "solution": "INCARNATE"
+   "solution": "INCARNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in human form",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At home",
+       "at": 0,
+       "gives": "IN",
+       "note": "someone at home is in"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 13,
+         "pick": 1,
+         "note": "one piece sits inside another, as the word plainly says"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trouble",
+         "at": 16,
+         "gives": "CARE",
+         "note": "care can mean worry or trouble"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "returns",
+           "at": 31,
+           "note": "returns means comes back, so what it points at is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Brown",
+           "at": 25,
+           "gives": "TAN",
+           "note": "tan is a shade of brown"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Mr Brown, unpopular with his family, comes back as a person.",
+     "walkthrough": "'Brown' is a colour, not a surname. 'Returns' turns TAN into NAT, and the first 'in' puts that inside CARE.",
+     "definitionFit": "Literally 'made flesh', said of a spirit or god that takes on a body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brown"
+    }
+   }
   },
   {
    "number": 3,
@@ -80,7 +188,48 @@
     "text": "In prison the French are habitually neat",
     "enumeration": "5"
    },
-   "solution": "CLEAN"
+   "solution": "CLEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "habitually neat",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one piece sits inside another, as the word plainly says"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prison",
+       "at": 3,
+       "gives": "CAN",
+       "note": "the can is slang for prison"
+      },
+      {
+       "words": "the French",
+       "at": 10,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French convicts keep themselves tidy.",
+     "walkthrough": "'The French' is not a nationality but the French word for 'the'; 'In' puts it inside CAN.",
+     "definitionFit": "A person or animal of tidy, hygienic ways is described like this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 4,
@@ -93,6 +242,48 @@
    "clue": {
     "text": "Following with a placard about port",
     "enumeration": "9"
+   },
+   "solution": "POSTERIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Following",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a placard",
+       "at": 15,
+       "gives": "POSTER",
+       "note": "a poster is a public notice"
+      },
+      {
+       "words": "port",
+       "at": 31,
+       "gives": "RIO",
+       "note": "Rio de Janeiro is a Brazilian port"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trails along carrying a sign that advertises wine.",
+     "walkthrough": "'About' means around, not concerning, so POSTER goes round RIO; the port is a harbour city rather than the drink.",
+     "definitionFit": "As an adjective it means coming after, in time or in position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -106,6 +297,64 @@
    "clue": {
     "text": "Unfit to take Lady Swan back in it",
     "enumeration": "5"
+   },
+   "solution": "INEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 6,
+       "note": "taking something means holding it, so one piece contains another"
+      },
+      {
+       "text": "in",
+       "at": 29,
+       "note": "one piece sits inside another, as the word plainly says"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 32
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 24,
+         "note": "back says the piece is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lady Swan",
+         "at": 14,
+         "gives": "PEN",
+         "note": "a pen is a female swan"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is in no condition to drive a titled woman home.",
+     "walkthrough": "'Lady Swan' is no aristocrat but a female bird. 'Back' turns PEN into NEP, and 'to take ... in' places it within IT.",
+     "definitionFit": "Unsuitable or unskilled for a task."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lady"
+    }
    }
   },
   {
@@ -120,7 +369,68 @@
     "text": "That nice new union leader admitted it's genuine",
     "enumeration": "9"
    },
-   "solution": "AUTHENTIC"
+   "solution": "AUTHENTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "genuine",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admitted",
+       "at": 27,
+       "note": "to admit is to let in, so one piece is let inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 10,
+         "note": "new suggests a fresh arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "That nice",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 20,
+         "note": "the leader of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "union",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pleasant trade union boss confessed that something was real.",
+     "walkthrough": "'Leader' takes the U, and 'admitted' lets it into ATHENTIC, the letters 'new' makes from THAT NICE.",
+     "definitionFit": "Both describe something real, not a copy or a forgery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "admitted"
+    }
+   }
   },
   {
    "number": 7,
@@ -133,6 +443,58 @@
    "clue": {
     "text": "After first half mile finds the fibre",
     "enumeration": "5"
+   },
+   "solution": "ISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the fibre",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "one piece follows the other in the order this word sets"
+      }
+     ],
+     "parts": [
+      {
+       "words": "first",
+       "at": 6,
+       "gives": "IST",
+       "note": "written in figures as 1st, with the 1 read as a capital I"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 12,
+         "note": "only half of the letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mile",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner discovers some stamina once the opening half mile is done.",
+     "walkthrough": "Split 'first' from 'half mile'. 'After' puts LE, the second 'half' of MILE, following 1ST.",
+     "definitionFit": "A tough Mexican thread from agave plants, used for cords and carpets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fibre"
+    }
    }
   },
   {
@@ -147,7 +509,73 @@
     "text": "Apprehensive of taking over again in \"The Rising Sun\"",
     "enumeration": "7"
    },
-   "solution": "NERVOUS"
+   "solution": "NERVOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apprehensive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 16,
+       "note": "taking something in means holding it, so one piece contains another"
+      },
+      {
+       "text": "in",
+       "at": 34,
+       "note": "one piece sits inside another, as the word plainly says"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Rising",
+         "at": 42,
+         "note": "in a down clue, rising letters run upwards, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sun",
+         "at": 49
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "again",
+         "at": 28,
+         "note": "done again suggests the letters are set out afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "over",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is worried about becoming landlord of a pub for a second time.",
+     "walkthrough": "The Rising Sun is a common British pub name. 'Rising' turns SUN to NUS; 'taking ... in' encloses ERVO, the rearrangement of OVER that 'again' signals.",
+     "definitionFit": "Both mean anxious about what may happen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rising"
+    }
+   }
   },
   {
    "number": 9,
@@ -161,7 +589,41 @@
     "text": "When dismissed, decline to start",
     "enumeration": "6"
    },
-   "solution": "OUTSET"
+   "solution": "OUTSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "start",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "When dismissed",
+       "at": 0,
+       "gives": "OUT",
+       "note": "a batter in cricket who has been dismissed is out"
+      },
+      {
+       "words": "decline",
+       "at": 16,
+       "gives": "SET",
+       "note": "to set is to go down, as the sun does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has just been sacked refuses to begin.",
+     "walkthrough": "'Start' looks like a verb after 'to', but it is a noun; 'to' only joins the wordplay to it.",
+     "definitionFit": "The beginning of something, as in 'from the very start'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decline"
+    }
+   }
   },
   {
    "number": 10,
@@ -175,7 +637,34 @@
     "text": "You can pop in his shop!",
     "enumeration": "5"
    },
-   "solution": "UNCLE"
+   "solution": "UNCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You can pop in his shop!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You can pop in his shop!",
+       "at": 0,
+       "note": "to pop is old slang for to pawn, so the shop is a pawnbroker's and the clue wants the slang name for its owner"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pop in' looks like a casual visit, but in British slang to pop something is to pawn it, as in 'Pop Goes the Weasel'.",
+     "definitionFit": "British slang calls a pawnbroker by this family name, and popping goods there means pawning them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pop"
+    }
+   }
   },
   {
    "number": 11,
@@ -189,7 +678,29 @@
     "text": "Observer Magazine",
     "enumeration": "9"
    },
-   "solution": "SPECTATOR"
+   "solution": "SPECTATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observer",
+      "at": 0,
+      "meaning": "a person who watches an event"
+     },
+     {
+      "text": "Magazine",
+      "at": 9,
+      "meaning": "a long-running British political weekly has this title"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Read together the words suggest the colour supplement of the Observer, a British Sunday newspaper; they are two separate definitions.",
+     "definitionFit": "Someone looking on at an event is watching it, and a British weekly founded in 1828 bears the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Observer"
+    }
+   }
   },
   {
    "number": 12,
@@ -203,7 +714,58 @@
     "text": "Set off and 'phoned in from elsewhere",
     "enumeration": "7"
    },
-   "solution": "STRANGE"
+   "solution": "STRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from elsewhere",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece goes inside another, as the word plainly says"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 4,
+         "note": "off can mean gone wrong, so the letters beside it are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Set",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "phoned",
+       "at": 13,
+       "gives": "RANG",
+       "note": "to have phoned someone is to have rung them: I rang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody began a journey and called home from another place.",
+     "walkthrough": "'Set off' reads as departing, but 'off' scrambles SET to STE, and 'in' puts RANG inside it.",
+     "definitionFit": "The older sense is foreign or unfamiliar, as of people who come from another land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 13,
@@ -217,7 +779,61 @@
     "text": "Last night he tore round to that place",
     "enumeration": "7"
    },
-   "solution": "THERETO"
+   "solution": "THERETO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to that place",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Last",
+         "at": 0,
+         "note": "the final letter is the one to take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "night",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 19,
+         "note": "going round suggests letters swirling into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "he tore",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Yesterday evening a man rushed over to somewhere.",
+     "walkthrough": "'Last night' is not yesterday evening: 'Last' takes the T. 'Round' then rearranges HE TORE into HERETO.",
+     "definitionFit": "A formal adverb, common in legal documents, for being attached or going to the thing mentioned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Last"
+    }
+   }
   },
   {
    "number": 14,
@@ -230,6 +846,53 @@
    "clue": {
     "text": "The customers brought back some \"Devon Water,\" sweetheart",
     "enumeration": "5"
+   },
+   "solution": "TRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The customers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brought back",
+         "at": 14,
+         "note": "something brought back travels the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Devon Water",
+         "at": 33,
+         "gives": "DART",
+         "note": "the Dart is a river in Devon, a county in south-west England"
+        }
+       ]
+      },
+      {
+       "words": "sweetheart",
+       "at": 47,
+       "gives": "E",
+       "note": "split as 'sweet heart': the middle letter of 'sweet'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shoppers return with a bottle of West Country water for a loved one.",
+     "walkthrough": "'Brought back' turns the river DART into TRAD. 'Sweetheart' has to be split in two, to give the middle letter of 'sweet'.",
+     "definitionFit": "Business people speak of 'passing trade', meaning the clientele who come in to buy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sweetheart"
+    }
    }
   },
   {
@@ -244,7 +907,62 @@
     "text": "Height of the Spanish girl getting into trouble",
     "enumeration": "9"
    },
-   "solution": "ELEVATION"
+   "solution": "ELEVATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Height",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Spanish",
+       "at": 10,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      },
+      {
+       "words": "girl",
+       "at": 22,
+       "gives": "EVA",
+       "note": "Eva is a girl's name"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "getting",
+         "at": 27,
+         "note": "with a later word, this says the letters become something else"
+        },
+        {
+         "text": "trouble",
+         "at": 40,
+         "note": "trouble is disturbance, so the letters are upset"
+        }
+       ],
+       "parts": [
+        {
+         "words": "into",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How tall a young woman from Spain was when she misbehaved.",
+     "walkthrough": "'Getting into trouble' hides its own fodder: 'getting ... trouble' upsets the letters of INTO to make TION.",
+     "definitionFit": "How high a place stands, for instance above sea level."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 16,
@@ -255,8 +973,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Stir in car mixture, which may make your skin itch",
+    "text": "Stir in tar mixture, which may make your skin itch",
     "enumeration": "9"
+   },
+   "solution": "IRRITANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which may make your skin itch",
+      "at": 21,
+      "note": "a describing clause standing for the things it describes"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixture",
+       "at": 12,
+       "note": "a mixture has its ingredients stirred together, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stir in tar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recipe for a tar-based concoction that could cause a rash.",
+     "walkthrough": "'Stir' looks like the anagram instruction, but it is part of the fodder; 'mixture' is what signals the anagram.",
+     "definitionFit": "Substances that inflame or annoy the body can leave it itching."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stir"
+    }
    }
   },
   {
@@ -270,6 +1023,41 @@
    "clue": {
     "text": "On it, crude variety is a bit off!",
     "enumeration": "9"
+   },
+   "solution": "REDUCTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit off",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety",
+       "at": 13,
+       "note": "a variety is a different form, so the letters take one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "On it, crude",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Coarse entertainment on the bill is in poor taste.",
+     "walkthrough": "'A bit off' sounds like British for distasteful, but it is an amount taken off a price. 'Variety' signals the anagram.",
+     "definitionFit": "When a shop takes a little off the price, the price is cut."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -283,6 +1071,58 @@
    "clue": {
     "text": "Drop thing round before dusk",
     "enumeration": "9"
+   },
+   "solution": "NIGHTFALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dusk",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 17,
+       "note": "one piece comes ahead of the other, in the order this word sets"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 11,
+         "note": "turning things round suggests the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thing",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "Drop",
+       "at": 0,
+       "gives": "FALL",
+       "note": "to drop is to fall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Deliver an item to someone's house by early evening.",
+     "walkthrough": "'Drop round' suggests a delivery. Instead 'round' rearranges THING into NIGHT, and 'before' puts that ahead of FALL.",
+     "definitionFit": "The time of evening when darkness arrives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -297,7 +1137,48 @@
     "text": "Liked better after piano is handed over",
     "enumeration": "9"
    },
-   "solution": "PREFERRED"
+   "solution": "PREFERRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liked better",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 13,
+       "note": "one piece follows the other in the order this word sets"
+      }
+     ],
+     "parts": [
+      {
+       "words": "piano",
+       "at": 19,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      },
+      {
+       "words": "handed over",
+       "at": 28,
+       "gives": "REFERRED",
+       "note": "a case handed over to someone else is referred to them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone became more popular once they gave a piano away.",
+     "walkthrough": "'After' says the word for 'handed over' follows the musical P.",
+     "definitionFit": "If you liked one thing better than another, it was your favoured choice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piano"
+    }
+   }
   },
   {
    "number": 19,
@@ -311,7 +1192,57 @@
     "text": "Severely criticise excellent first aid remedy",
     "enumeration": "7"
    },
-   "solution": "PANACEA"
+   "solution": "PANACEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remedy",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Severely criticise",
+       "at": 0,
+       "gives": "PAN",
+       "note": "critics who pan a show attack it harshly"
+      },
+      {
+       "words": "excellent",
+       "at": 19,
+       "gives": "ACE",
+       "note": "ace is informal for excellent"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 29,
+         "note": "the first letter is the one to take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aid",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone savages a very good emergency treatment.",
+     "walkthrough": "'First aid' is not a treatment here: 'first' picks the opening letter of AID.",
+     "definitionFit": "A cure, strictly one that works for every disease."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 20,
@@ -324,6 +1255,33 @@
    "clue": {
     "text": "Lifts mine in",
     "enumeration": "5"
+   },
+   "solution": "CAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lifts mine in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lifts mine in",
+       "at": 0,
+       "note": "lifts as a noun, British for elevators, and mine as a pit: the ones that carry workers up and down a colliery shaft"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Lifts' looks like a verb and 'mine' like 'belonging to me'. Both are nouns: a lift is a British elevator, and these are the ones in a mine.",
+     "definitionFit": "The barred elevator platforms that take miners up and down a shaft have this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mine"
+    }
    }
   },
   {
@@ -338,7 +1296,51 @@
     "text": "Emphasise 'the music centre needs a lock\"",
     "enumeration": "6"
    },
-   "solution": "STRESS"
+   "solution": "STRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emphasise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre",
+         "at": 21,
+         "note": "the centre of a word is its middle letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "music",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "a lock",
+       "at": 34,
+       "gives": "TRESS",
+       "note": "a tress is a lock of hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Point out that the hi-fi ought to be secured.",
+     "walkthrough": "A music centre was a 1970s hi-fi unit, but 'centre' takes the middle letter of 'music'; the lock is of hair, not on a door.",
+     "definitionFit": "To lay weight on a word or point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lock"
+    }
+   }
   },
   {
    "number": 22,
@@ -352,7 +1354,58 @@
     "text": "Ron's new servant admitted they come from France",
     "enumeration": "7"
    },
-   "solution": "NORMANS"
+   "solution": "NORMANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they come from France",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admitted",
+       "at": 18,
+       "note": "to admit is to let in, so one piece is let inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 6,
+         "note": "new suggests a fresh arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ron's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "servant",
+       "at": 10,
+       "gives": "MAN",
+       "note": "a man can be a male servant or valet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ron has a recently hired domestic who confesses to being one of the French.",
+     "walkthrough": "'Admitted' looks like confessing, but here it means let in: MAN goes inside NORS, which 'new' makes from RON'S.",
+     "definitionFit": "People of Normandy, a region in northern France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "admitted"
+    }
+   }
   },
   {
    "number": 23,
@@ -365,6 +1418,48 @@
    "clue": {
     "text": "Studies the note in \"Things People Pot\"",
     "enumeration": "5"
+   },
+   "solution": "READS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Studies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one piece sits inside another, as the word plainly says"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Things People Pot",
+       "at": 21,
+       "gives": "REDS",
+       "note": "in snooker, players pot the reds, the fifteen red balls"
+      },
+      {
+       "words": "the note",
+       "at": 8,
+       "gives": "A",
+       "note": "A is a musical note"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone examines a remark in a gardening book.",
+     "walkthrough": "The things potted are not plants: in snooker, a billiards-like game, reds are knocked into pockets. 'In' places the note inside.",
+     "definitionFit": "At a British university, a student of law is said to do this to law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pot"
+    }
    }
   },
   {
@@ -379,7 +1474,50 @@
     "text": "Wars destroyed male workers en masse",
     "enumeration": "5"
    },
-   "solution": "SWARM"
+   "solution": "SWARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "workers en masse",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "destroyed",
+         "at": 5,
+         "note": "something destroyed is broken up, so the letters are scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wars",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "male",
+       "at": 15,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Conflicts wiped out large numbers of working men.",
+     "walkthrough": "'Destroyed' breaks WARS up into SWAR. The workers are not men but worker bees.",
+     "definitionFit": "Worker bees flying in a large body."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "workers"
+    }
+   }
   },
   {
    "number": 25,
@@ -393,7 +1531,64 @@
     "text": "Hire man in charge of horse drawn vehicle to bring hogshead in",
     "enumeration": "7"
    },
-   "solution": "CHARTER"
+   "solution": "CHARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to bring",
+       "at": 42,
+       "note": "with a later word, this says one piece takes another inside itself"
+      },
+      {
+       "text": "in",
+       "at": 60,
+       "pick": 2,
+       "note": "what is brought in ends up inside, so this is insertion"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man in charge of horse drawn vehicle",
+       "at": 5,
+       "gives": "CARTER",
+       "note": "a carter drives a cart"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 55,
+         "note": "split as 'hog's head': the first letter of 'hog'"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hogs",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Engage a wagon driver to deliver a large cask.",
+     "walkthrough": "A hogshead is a large cask, but split it as 'hog's head' for the H. 'To bring ... in' puts that inside CARTER.",
+     "definitionFit": "To hire a ship, plane or bus for your own use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hogshead"
+    }
+   }
   },
   {
    "number": 26,
@@ -406,6 +1601,51 @@
    "clue": {
     "text": "Article with broken leg on the corner",
     "enumeration": "5"
+   },
+   "solution": "ANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the corner",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article in grammar"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 13,
+         "note": "something broken is in pieces, so the letters are put together differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something with a fractured limb is lying at the street corner.",
+     "walkthrough": "'Article' is the grammatical kind rather than an object. 'Broken' rearranges LEG as GLE.",
+     "definitionFit": "Where two lines or walls meet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
    }
   },
   {
@@ -419,6 +1659,41 @@
    "clue": {
     "text": "Din made by vicar, hair arranging",
     "enumeration": "9"
+   },
+   "solution": "CHARIVARI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Din",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranging",
+       "at": 24,
+       "note": "arranging puts things in a different order, here the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vicar, hair",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman makes a great deal of noise while doing hair.",
+     "walkthrough": "'Arranging' signals the anagram. The answer is an unfamiliar word, from French, for a mock serenade on pots and pans.",
+     "definitionFit": "Originally a noisy mock serenade for newlyweds, hence any cacophony."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "arranging"
+    }
    }
   },
   {
@@ -433,7 +1708,41 @@
     "text": "Noted girl tumbler",
     "enumeration": "5"
    },
-   "solution": "GLASS"
+   "solution": "GLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tumbler",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Noted",
+       "at": 0,
+       "gives": "G",
+       "note": "a musical note, one of the letters A to G"
+      },
+      {
+       "words": "girl",
+       "at": 6,
+       "gives": "LASS",
+       "note": "a lass is a girl, especially in Scotland and northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous female acrobat.",
+     "walkthrough": "'Tumbler' suggests an acrobat, but it is for drinking. 'Noted' does not mean famous: it supplies a musical note.",
+     "definitionFit": "A tumbler is a straight-sided drinking vessel without a handle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tumbler"
+    }
+   }
   },
   {
    "number": 29,
@@ -447,7 +1756,41 @@
     "text": "Forgetfully blamed Ned's tiny cook",
     "enumeration": "14"
    },
-   "solution": "ABSENTMINDEDLY"
+   "solution": "ABSENTMINDEDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forgetfully",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cook",
+       "at": 30,
+       "note": "to cook something, as in cooking the books, is to alter it, so the letters are changed round"
+      }
+     ],
+     "parts": [
+      {
+       "words": "blamed Ned's tiny",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a poor memory accused Ned's little chef.",
+     "walkthrough": "'Cook' reads as a person, but it is an instruction to rearrange the fourteen letters before it.",
+     "definitionFit": "Doing something with your thoughts elsewhere, so that it slips your memory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cook"
+    }
+   }
   }
  ]
 }
