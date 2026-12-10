@@ -15,8 +15,64 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-down": "DAVID",
+   "2-down": "WELKIN",
+   "3-down": "BARONAGE",
+   "4-down": "CLOSURE",
+   "5-down": "REDCROSS",
+   "7-across": "LATERALLY",
+   "9-down": "IRAN",
+   "10-across": "LINKBOYS",
+   "11-across": "RECORD",
+   "12-across": "ANNA",
+   "13-across": "RANSOMED",
+   "14-down": "ALMS",
+   "15-down": "ROYALBLUE",
+   "16-across": "GAEL",
+   "17-down": "ARNO",
+   "18-across": "BOARDER",
+   "19-down": "RUNSOVER",
+   "20-across": "MONSTER",
+   "21-down": "OERLIKON",
+   "22-across": "NOSE",
+   "23-down": "ORANGES",
+   "24-across": "BARNDOOR",
+   "25-down": "ODDS",
+   "29-across": "ABROAD",
+   "30-across": "NUISANCE",
+   "31-across": "RULER"
+  },
+  "looked": {
+   "8-across": {
+    "answer": "LEVEL",
+    "sure": 95,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "FRANCE",
+    "sure": 98,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "SCREW",
+    "sure": 95,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "RETOUCHED",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +86,29 @@
     "text": "A giant-killer among French painters",
     "enumeration": "5"
    },
-   "solution": "DAVID"
+   "solution": "DAVID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A giant-killer",
+      "at": 0,
+      "meaning": "the Bible's shepherd boy who felled Goliath with a sling"
+     },
+     {
+      "text": "among French painters",
+      "at": 15,
+      "meaning": "one of France's artists: Jacques-Louis, who painted The Death of Marat"
+     }
+    ],
+    "explanation": {
+     "surface": "A small-time French artist has been beating the big names.",
+     "definitionFit": "The shepherd boy of the Bible felled Goliath, and Jacques-Louis of that surname was Napoleon's court artist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "giant-killer"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +122,42 @@
     "text": "We link together properly, and sky it!",
     "enumeration": "6"
    },
-   "solution": "WELKIN"
+   "solution": "WELKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sky it",
+      "at": 31,
+      "note": "only the noun 'sky' defines; 'it' is there for the surface"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "together properly",
+       "at": 8,
+       "note": "putting things together properly means assembling them into their right order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "We link",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team joins up well and then hits a ball high into the air.",
+     "walkthrough": "'sky it' reads as a verb, to hit a ball high, but only the noun 'sky' defines the answer; 'together properly' rearranges WE LINK.",
+     "definitionFit": "Welkin is an old poetic word for the heavens, as in 'make the welkin ring'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sky"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +171,36 @@
     "text": "Only youngsters permitted among the aristocracy?",
     "enumeration": "8"
    },
-   "solution": "BARONAGE"
+   "solution": "BARONAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the aristocracy",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BAR ON AGE",
+     "parts": [
+      {
+       "words": "Only youngsters permitted among",
+       "at": 0,
+       "note": "if none but the young may join, the rule excludes people for being old"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The nobility is admitting nobody but the young.",
+     "walkthrough": "Split the answer in three: a BAR ON AGE is a rule that lets in only the young.",
+     "definitionFit": "Barons collectively stand for the whole titled class, the peerage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "permitted"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +214,48 @@
     "text": "Yorkshire captain goes round the ancient city for the final act, maybe",
     "enumeration": "7"
    },
-   "solution": "CLOSURE"
+   "solution": "CLOSURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the final act, maybe",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes round",
+       "at": 18,
+       "note": "to go round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yorkshire captain",
+       "at": 0,
+       "gives": "CLOSE",
+       "note": "Brian Close captained the Yorkshire county cricket team in the 1960s"
+      },
+      {
+       "words": "the ancient city",
+       "at": 29,
+       "gives": "UR",
+       "note": "Ur was an ancient Sumerian city, a crossword regular"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer tours some old ruins as the last thing on the trip.",
+     "walkthrough": "Brian Close became captain of the Yorkshire county cricket side in 1963, the year of this puzzle; he 'goes round' UR.",
+     "definitionFit": "Shutting something down for good is often the last step in its story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +275,43 @@
      }
     ]
    },
-   "solution": "REDCROSS"
+   "solution": "REDCROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aiming at the relief of suffering",
+      "at": 25,
+      "note": "describes the organisation by its purpose"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soviet voter",
+       "at": 12,
+       "gives": "RED",
+       "note": "a communist citizen is nicknamed a Red"
+      },
+      {
+       "words": "Mark",
+       "at": 0,
+       "gives": "CROSS",
+       "note": "a cross is the mark made on a ballot paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Russian at the ballot box votes in the hope of easing people's misery.",
+     "walkthrough": "The Cold War picture hides a charity: 'Mark' is what a voter puts on a ballot paper, and the possessor comes before it.",
+     "definitionFit": "The humanitarian organisation exists to help victims of war and disaster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 6,
@@ -105,6 +324,41 @@
    "clue": {
     "text": "Gets back from the River Tees, possibly",
     "enumeration": "9"
+   },
+   "solution": "RETRIEVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 31,
+       "note": "possibly suggests another way the letters could be arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "River Tees",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone returns from a trip to a river in northern England.",
+     "walkthrough": "The Tees is a river in north-east England, but 'possibly' marks RIVER TEES as letters to rearrange.",
+     "definitionFit": "To recover or fetch something is to have it in your possession again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "River"
+    }
    }
   },
   {
@@ -119,7 +373,36 @@
     "text": "From one of the sides, could appear to be an effort to save the game in the closing stages!",
     "enumeration": "9"
    },
-   "solution": "LATERALLY"
+   "solution": "LATERALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From one of the sides",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LATE RALLY",
+     "parts": [
+      {
+       "words": "could appear to be an effort to save the game in the closing stages",
+       "at": 23,
+       "note": "a team's fightback near the end of a match; 'could appear' says to look at the word split differently"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One team tries desperately to rescue a match near the end.",
+     "walkthrough": "'sides' wants to be teams, but it means flanks. Split after the fourth letter, the answer looks like LATE RALLY.",
+     "definitionFit": "Lateral means sideways, so the adverb describes something coming from left or right."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sides"
+    }
+   }
   },
   {
    "number": 8,
@@ -132,6 +415,29 @@
    "clue": {
     "text": "Flat instrument",
     "enumeration": "5"
+   },
+   "solution": "LEVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flat",
+      "at": 0,
+      "meaning": "even, with no slope"
+     },
+     {
+      "text": "instrument",
+      "at": 5,
+      "meaning": "a builder's tool with a bubble, for testing whether a surface is horizontal"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The pair suggests a musical instrument playing out of tune, but this one belongs to a builder or surveyor.",
+     "definitionFit": "An even surface has no slope, and the builder's bubble device checks for exactly that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "instrument"
+    }
    }
   },
   {
@@ -146,7 +452,46 @@
     "text": "Distant land where the artist must break in",
     "enumeration": "4"
    },
-   "solution": "IRAN"
+   "solution": "IRAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distant land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "must break",
+       "at": 30,
+       "note": "to break something is to split it apart, so a piece goes into the gap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 41
+      },
+      {
+       "words": "the artist",
+       "at": 19,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a faraway country, a painter has to force an entry.",
+     "walkthrough": "'break in' reads as burgling, but 'in' is the word that gets broken.",
+     "definitionFit": "The country once called Persia is a long way from the British reader."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 10,
@@ -166,7 +511,34 @@
      }
     ]
    },
-   "solution": "LINKBOYS"
+   "solution": "LINKBOYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young golf caddies once lightly employed?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Young golf caddies once lightly employed?",
+       "at": 0,
+       "note": "golf points to a seaside course, but 'lightly' is literal: lads once hired to carry torches through dark streets"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A link was a torch, and boys carried them to light people home; golf is played on links, hence the 'caddies'. 'Lightly' means with a light.",
+     "definitionFit": "Before street lighting, lads were paid to carry flaming torches for pedestrians, and golf courses share the torch's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lightly"
+    }
+   }
   },
   {
    "number": 11,
@@ -180,7 +552,31 @@
     "text": "Its performance is revolutionary; the best yet?",
     "enumeration": "6"
    },
-   "solution": "RECORD"
+   "solution": "RECORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its performance is revolutionary",
+      "at": 0,
+      "meaning": "a disc that goes round and round while it plays"
+     },
+     {
+      "text": "the best yet?",
+      "at": 34,
+      "meaning": "the top achievement so far, as in athletics"
+     }
+    ],
+    "explanation": {
+     "surface": "A radical new production is hailed as the finest so far.",
+     "walkthrough": "'revolutionary' is literal: it spins on a turntable.",
+     "definitionFit": "A vinyl disc revolves as it plays, and the fastest time or longest jump so far takes the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revolutionary"
+    }
+   }
   },
   {
    "number": 12,
@@ -194,7 +590,49 @@
     "text": "It will make no difference if Karenina makes a come-back",
     "enumeration": "4"
    },
-   "solution": "ANNA"
+   "solution": "ANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It will make no difference if Karenina makes a come-back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "It will make no difference",
+       "at": 0,
+       "note": "nothing changes, so the word is the same in either direction"
+      },
+      {
+       "text": "makes a come-back",
+       "at": 39,
+       "note": "to come back is to return, so the word is read from its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Karenina",
+       "at": 30,
+       "gives": "ANNA",
+       "note": "Tolstoy's heroine, known by her first name"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Nobody will care if a tragic Russian heroine returns.",
+     "walkthrough": "'makes a come-back' turns her first name around and 'It will make no difference' says it stays the same.",
+     "definitionFit": "Tolstoy's tragic heroine has a first name that is a palindrome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "come-back"
+    }
+   }
   },
   {
    "number": 13,
@@ -208,7 +646,48 @@
     "text": "Not all in the famous gold mining area paid the price of freedom",
     "enumeration": "8"
    },
-   "solution": "RANSOMED"
+   "solution": "RANSOMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "paid the price of freedom",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the famous gold mining area",
+       "at": 11,
+       "gives": "RAND",
+       "note": "the Rand, short for Witwatersrand, is South Africa's gold-mining district"
+      },
+      {
+       "words": "Not all",
+       "at": 0,
+       "gives": "SOME",
+       "note": "some means a part, but not the whole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only some of the gold miners suffered for their liberty.",
+     "walkthrough": "The Rand is the Witwatersrand, the gold-bearing ridge around Johannesburg.",
+     "definitionFit": "To pay a captor's demand is to buy a prisoner's release."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "price"
+    }
+   }
   },
   {
    "number": 14,
@@ -222,7 +701,33 @@
     "text": "There's some relief when they're handedover",
     "enumeration": "4"
    },
-   "solution": "ALMS"
+   "solution": "ALMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's some relief when they're handedover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's some relief when they're handedover",
+       "at": 0,
+       "note": "relief here is help for the needy, not a sigh; what is handed over is charity"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'relief' suggests easing of worry, but it is the old word for aid to the poor.",
+     "definitionFit": "Money or food given to the poor is charitable relief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relief"
+    }
+   }
   },
   {
    "number": 15,
@@ -242,7 +747,41 @@
      }
     ]
    },
-   "solution": "ROYALBLUE"
+   "solution": "ROYALBLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a prince",
+       "at": 20,
+       "gives": "ROYAL",
+       "note": "a prince is a royal, a member of the ruling family"
+      },
+      {
+       "words": "in the boat-race crew",
+       "at": 29,
+       "gives": "BLUE",
+       "note": "a rower for Oxford or Cambridge in their annual Boat Race is awarded a 'blue' and is called one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What a princely rower ought to wear on the river.",
+     "walkthrough": "The Boat Race is the yearly Oxford v Cambridge rowing contest on the Thames; a student who competes is called a Blue.",
+     "definitionFit": "It is a deep bright shade whose name links it with a monarch's family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crew"
+    }
+   }
   },
   {
    "number": 16,
@@ -256,7 +795,40 @@
     "text": "Highlander who has broken a leg",
     "enumeration": "4"
    },
-   "solution": "GAEL"
+   "solution": "GAEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Highlander",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "who has broken",
+       "at": 11,
+       "note": "something broken is in pieces, so the letters come apart and are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a leg",
+       "at": 26,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scot has had a nasty fall and fractured a limb.",
+     "definitionFit": "A Gaelic-speaking Scot typically comes from the Highlands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 17,
@@ -270,7 +842,40 @@
     "text": "Italian river coming from the hills near Novara",
     "enumeration": "4"
    },
-   "solution": "ARNO"
+   "solution": "ARNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "coming from",
+       "at": 14,
+       "note": "coming from means the letters are taken out of the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the hills near Novara",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geography note about a stream rising in northern Italy.",
+     "walkthrough": "The geography is a decoy: the real river flows through Florence, far from Novara.",
+     "definitionFit": "It flows through Florence and Pisa in Tuscany."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
+   }
   },
   {
    "number": 18,
@@ -284,7 +889,31 @@
     "text": "Kind of schoolboy who gets on?",
     "enumeration": "7"
    },
-   "solution": "BOARDER"
+   "solution": "BOARDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of schoolboy",
+      "at": 0,
+      "meaning": "a pupil who lives at school during term"
+     },
+     {
+      "text": "who gets on?",
+      "at": 18,
+      "meaning": "someone climbing on to a ship, bus or train"
+     }
+    ],
+    "explanation": {
+     "surface": "The sort of pupil who does well in life.",
+     "walkthrough": "'gets on' suggests succeeding, but it means stepping on to a vehicle.",
+     "definitionFit": "A pupil who sleeps at school shares the name with a person stepping on to a ship or train."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gets"
+    }
+   }
   },
   {
    "number": 19,
@@ -304,7 +933,30 @@
      }
     ]
    },
-   "solution": "RUNSOVER"
+   "solution": "RUNSOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rapidly goes through",
+      "at": 0,
+      "meaning": "reviews or rehearses quickly, as with one's lines"
+     },
+     {
+      "text": "the extras?",
+      "at": 21,
+      "meaning": "in cricket, extras are scores not made with the bat, taken here as those in surplus"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone hurries through the additional items.",
+     "walkthrough": "In cricket, extras are runs awarded without the bat being used; 'over' adds the sense of surplus.",
+     "definitionFit": "To review something quickly is to go over it at a run; cricket's extras are surplus scores."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extras"
+    }
+   }
   },
   {
    "number": 20,
@@ -318,7 +970,40 @@
     "text": "No terms could make a man so inhuman",
     "enumeration": "7"
    },
-   "solution": "MONSTER"
+   "solution": "MONSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a man so inhuman",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could make",
+       "at": 9,
+       "note": "could make says the letters can be built into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No terms",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Refusing to negotiate can turn a person cruel.",
+     "definitionFit": "A person of inhuman cruelty is called by the name of a fearsome beast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "terms"
+    }
+   }
   },
   {
    "number": 21,
@@ -332,7 +1017,34 @@
     "text": "Of Swiss origin, it can shoot up very quickly!",
     "enumeration": "8"
    },
-   "solution": "OERLIKON"
+   "solution": "OERLIKON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of Swiss origin, it can shoot up very quickly!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of Swiss origin, it can shoot up very quickly!",
+       "at": 0,
+       "note": "'shoot up' suggests fast growth, but this shoots literally, upwards, at aircraft"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a plant or a mountain lift, but this is a rapid-firing anti-aircraft gun, named after the Zürich suburb where it was made.",
+     "definitionFit": "This rapid-fire anti-aircraft cannon was first made in a suburb of Zürich."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shoot"
+    }
+   }
   },
   {
    "number": 22,
@@ -346,7 +1058,47 @@
     "text": "An outstanding feature; no site is without it",
     "enumeration": "4"
    },
-   "solution": "NOSE"
+   "solution": "NOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An outstanding feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is without",
+       "at": 32,
+       "note": "being without something means it has been taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no site",
+       "at": 24,
+       "note": "taken as written"
+      },
+      {
+       "words": "it",
+       "at": 43,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every location has this one notable characteristic.",
+     "walkthrough": "'no site is without it' looks like a boast, but it is an instruction: NO SITE loses IT.",
+     "definitionFit": "It is a facial feature that literally stands out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "outstanding"
+    }
+   }
   },
   {
    "number": 23,
@@ -360,7 +1112,41 @@
     "text": "No gears so arranged-may be exported from Spain",
     "enumeration": "7"
    },
-   "solution": "ORANGES"
+   "solution": "ORANGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may be exported from Spain",
+      "at": 21,
+      "note": "describes the fruit by what is done with it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "so arranged",
+       "at": 9,
+       "note": "arranged means put in order, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No gears",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Machinery without cogs can be shipped abroad by the Spanish.",
+     "definitionFit": "Citrus fruit from Seville and Valencia is a famous Spanish product sold overseas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gears"
+    }
+   }
   },
   {
    "number": 24,
@@ -380,7 +1166,31 @@
      }
     ]
    },
-   "solution": "BARNDOOR"
+   "solution": "BARNDOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The entrance to the grain store?",
+      "at": 0,
+      "meaning": "the way into a farm building where the crop is kept"
+     },
+     {
+      "text": "You can't miss it!",
+      "at": 33,
+      "meaning": "the proverbially easy target, which only a hopeless shot fails to hit"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gives cheery directions to a farm building.",
+     "walkthrough": "'You can't miss it' sounds like directions, but it means a target: a poor shot is said to be unable to hit a barn door.",
+     "definitionFit": "Farm crops are kept in a barn, and its big door is the proverbial target too large to miss."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "miss"
+    }
+   }
   },
   {
    "number": 25,
@@ -394,7 +1204,29 @@
     "text": "Chances at which people are bound to differ",
     "enumeration": "4"
    },
-   "solution": "ODDS"
+   "solution": "ODDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chances",
+      "at": 0,
+      "meaning": "the likelihood of something, as quoted by a bookmaker"
+     },
+     {
+      "text": "at which people are bound to differ",
+      "at": 8,
+      "meaning": "after 'at', this word describes people who disagree"
+     }
+    ],
+    "explanation": {
+     "surface": "Opportunities over which people will always argue.",
+     "definitionFit": "Bookmakers quote probabilities this way, and people 'at' them are in disagreement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chances"
+    }
+   }
   },
   {
    "number": 26,
@@ -407,6 +1239,40 @@
    "clue": {
     "text": "A break in the weather if the forecast is anything to go by",
     "enumeration": "4"
+   },
+   "solution": "RIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says the letters lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the weather if the forecast is anything to go by",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trusting the weatherman, someone hopes for a sunny spell.",
+     "walkthrough": "The first two words alone define; the letters run across the end of 'weather', through 'if', to the start of 'the'.",
+     "definitionFit": "A split or crack, or a falling-out between friends, is a break."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
    }
   },
   {
@@ -420,6 +1286,29 @@
    "clue": {
     "text": "A great novelist and his country of origin",
     "enumeration": "6"
+   },
+   "solution": "FRANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A great novelist",
+      "at": 0,
+      "meaning": "Anatole, who won the 1921 Nobel Prize in Literature"
+     },
+     {
+      "text": "his country of origin",
+      "at": 21,
+      "meaning": "the land whose capital is Paris"
+     }
+    ],
+    "explanation": {
+     "surface": "A literary giant and the land where he was born.",
+     "walkthrough": "The novelist is Anatole, the Nobel laureate who wrote Penguin Island.",
+     "definitionFit": "Anatole, the Nobel-winning author, had the pen-name surname of his native land."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -433,6 +1322,30 @@
    "clue": {
     "text": "A common enough salary for driving water-transport",
     "enumeration": "5"
+   },
+   "solution": "SCREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A common enough salary",
+      "at": 0,
+      "meaning": "'common' means vulgar: a slang word for wages"
+     },
+     {
+      "text": "for driving water-transport",
+      "at": 23,
+      "meaning": "the propeller that pushes a ship along"
+     }
+    ],
+    "explanation": {
+     "surface": "The typical pay for a ferry pilot.",
+     "walkthrough": "'common' hints at slang: in British slang, a screw is a wage.",
+     "definitionFit": "British slang uses it for wages, and it is also a ship's propeller."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "common"
+    }
    }
   },
   {
@@ -447,7 +1360,36 @@
     "text": "Apparently not a -first-class route in some other country",
     "enumeration": "6"
    },
-   "solution": "ABROAD"
+   "solution": "ABROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in some other country",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A B ROAD",
+     "parts": [
+      {
+       "words": "Apparently not a -first-class route",
+       "at": 0,
+       "note": "Britain's secondary routes have their own letter, coming after the one for main routes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller grumbles about a poor foreign highway.",
+     "walkthrough": "Major British roads are A roads and minor ones B roads, so one that is not first-class is A B ROAD.",
+     "definitionFit": "Being overseas means being in a foreign land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "first-class"
+    }
+   }
   },
   {
    "number": 30,
@@ -461,7 +1403,46 @@
     "text": "One thing that causes annoyance is interrupting a subtle variation",
     "enumeration": "8"
    },
-   "solution": "NUISANCE"
+   "solution": "NUISANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One thing that causes annoyance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupting",
+       "at": 35,
+       "note": "to interrupt is to cut into the middle of something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a subtle variation",
+       "at": 48,
+       "gives": "NUANCE",
+       "note": "a nuance is a slight shade of difference"
+      },
+      {
+       "words": "is",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is irritating when someone breaks into a delicate piece of music.",
+     "walkthrough": "'is' looks like the verb of the sentence, but it is the piece doing the interrupting.",
+     "definitionFit": "A pest or an irritating bother is a source of annoyance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 31,
@@ -475,7 +1456,31 @@
     "text": "Not a subject needed by every schoolchild",
     "enumeration": "5"
    },
-   "solution": "RULER"
+   "solution": "RULER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a subject",
+      "at": 0,
+      "meaning": "the monarch, as opposed to the people governed"
+     },
+     {
+      "text": "needed by every schoolchild",
+      "at": 14,
+      "meaning": "a straight-edge for drawing and measuring lines"
+     }
+    ],
+    "explanation": {
+     "surface": "A lesson that some pupils could do without.",
+     "walkthrough": "'subject' suggests a school lesson, but it means a person under a monarch.",
+     "definitionFit": "A sovereign is the opposite of a subject, and pupils need a straight measuring stick."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "subject"
+    }
+   }
   },
   {
    "number": 32,
@@ -488,6 +1493,33 @@
    "clue": {
     "text": "Improved work by an artist?",
     "enumeration": "9"
+   },
+   "solution": "RETOUCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improved work by an artist?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Improved work by an artist?",
+       "at": 0,
+       "note": "'Improved' is a verb in the past: went over a picture again with a brush to better it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Improved' looks like an adjective for better work, but it is the verb: what was done to a picture with small corrections.",
+     "definitionFit": "A painter or photographer who makes small corrections to a picture has bettered it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Improved"
+    }
    }
   }
  ]
