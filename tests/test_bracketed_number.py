@@ -19,23 +19,25 @@ D = datetime.date
 paper = fa.GALE_INDEPENDENT
 held = fa.Held({1960: D(1993, 1, 30), 1961: D(1993, 2, 1), 1963: D(1993, 2, 3), 1964: D(1993, 2, 4)})
 day = D(1993, 2, 2)
-check("the one number between neighbours that run unbroken", fa.bracketed_number(day, held, paper) == 1962)
-check("a heading that names the day before's agrees", fa.bracketed_number(day, held, paper, [1961]) == 1962)
-check("a heading read near the count that names another puzzle refuses", fa.bracketed_number(day, held, paper, [1990]) is None)
-check("a garbled heading far from the count is ignored", fa.bracketed_number(day, held, paper, [5]) == 1962)
-check("neighbours that skip a number refuse", fa.bracketed_number(day, fa.Held({1961: D(1993, 2, 1), 1964: D(1993, 2, 3)}), paper) is None)
+check("the one number between neighbours that run unbroken", fa.bracketed_number(2, day, held, paper) == 1962)
+check("a heading that names the day before's agrees", fa.bracketed_number(2, day, held, paper, [1961]) == 1962)
+check("a heading read near the count that names another puzzle refuses", fa.bracketed_number(2, day, held, paper, [1990]) is None)
+check("a garbled heading far from the count is ignored", fa.bracketed_number(2, day, held, paper, [5]) == 1962)
+check("neighbours that skip a number refuse", fa.bracketed_number(2, day, fa.Held({1961: D(1993, 2, 1), 1964: D(1993, 2, 3)}), paper) is None)
 check("a number filed for another day refuses", fa.bracketed_number(
-    day, fa.Held({1961: D(1993, 2, 1), 1962: D(1993, 3, 9), 1963: D(1993, 2, 3)}), paper) is None)
+    2, day, fa.Held({1961: D(1993, 2, 1), 1962: D(1993, 3, 9), 1963: D(1993, 2, 3)}), paper) is None)
 check("a day held under another number refuses", fa.bracketed_number(
-    day, fa.Held({1961: D(1993, 2, 1), 1999: D(1993, 2, 2), 1963: D(1993, 2, 3)}), paper) is None)
-check("one neighbour only refuses", fa.bracketed_number(day, fa.Held({1961: D(1993, 2, 1)}), paper) is None)
+    2, day, fa.Held({1961: D(1993, 2, 1), 1999: D(1993, 2, 2), 1963: D(1993, 2, 3)}), paper) is None)
+check("one neighbour only refuses", fa.bracketed_number(2, day, fa.Held({1961: D(1993, 2, 1)}), paper) is None)
+check("a doubled figure is the number", fa.bracketed_number(11962, day, held, paper) == 1962)
+check("another series' number refuses", fa.bracketed_number(422, day, held, paper) is None)
 
 reason = fix_reasons.registered()["20261231_2359_bracketed_number"]
 check("reason ranked", reason.text in fa.RANKS and reason.rank == 2)
 row = {"edition": "GaleIndependent1993UKEnglish/1993-02-02", "readAt": "2026-12-10T15:00:00+00:00", "inputs": "x",
        "scan": {"date": "1993-02-02", "item": "GaleIndependent1993UKEnglish", "puzzles": [], "solutions": []},
-       "verdicts": [{"number": 224, "leaf": 0, "cause": "number-date-mismatch",
-                     "refused": "No 224 is not near the 1972 the date 1993-02-02 implies: the item's date is wrong"}]}
+       "verdicts": [{"number": 2, "leaf": 0, "cause": "number-date-mismatch",
+                     "refused": "No 2 is not near the 1972 the date 1993-02-02 implies: the item's date is wrong"}]}
 real_held, real_defer = fa.held_dates, fa.deferring_reason
 fa.held_dates, fa.deferring_reason = lambda series: held, lambda r: None
 try:
