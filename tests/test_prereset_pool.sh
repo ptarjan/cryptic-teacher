@@ -188,7 +188,7 @@ python3() {
           esac ;;
         --backlog) [ -z "${BACKLOG_FN:-}" ] || "$BACKLOG_FN" ;;
         # the hold: HELD_IDS are the ids the burn starts no cold solve of (ids on stdin, those held printed)
-        --waiting|--cold-held-many) while read -r id; do case " ${HELD_IDS:-} " in *" $id "*) echo "$id" ;; esac; done ;;
+        --waiting|--cold-held-many) local hid; while read -r hid; do case " ${HELD_IDS:-} " in *" $hid "*) echo "$hid" ;; esac; done ;;
         --cold-held) case " ${HELD_IDS:-} " in *" $3 "*) true ;; *) false ;; esac ;;
         *) [ "$2" = --unsolved ] && [ "$3" = "$UNSOLVED_ID" ] ;;
       esac ;;
