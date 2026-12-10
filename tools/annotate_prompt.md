@@ -260,9 +260,14 @@ these. `docs/STYLE.md` holds the product feedback behind them and wins any disag
   it is a pure double or cryptic definition, even a clue that reads as bare mechanism.
 - `walkthrough` says only what the parse cannot: why the surface misleads, a
   convention the solver may not know (`ER` = Queen), why a definition is fair; not
-  fragment-to-letters narration. It names every indicator by its words and any letters an
-  anagram, reversal or deletion makes that the parse does not state: `'getting into' puts
-  INAT (the anagram of ANTI, from 'Wildly') inside DOME`. Skipping one is a fault, like a wrong note; stay within the word cap by dropping everything else.
+  fragment-to-letters narration. The app draws every block, indicator and intermediate
+  result in steps right above it, so never restate them: a sentence that only places
+  pieces (`'getting into' puts INAT inside DOME`) is checked out and dropped, and a
+  walkthrough that still names two or more of the clue's own letter groups in capitals
+  next to a placing word (inside, round, around, after, before, follows, within) is
+  refused as re-narration. Where one step is not obvious, say it with its clue words in
+  quotes and at most one letter group in capitals: `'getting into' puts the anagram of
+  'Wildly', INAT, in 'dome'`. If the blocks show everything, write "none".
 - Where one false path is a competent solver's real first move, name it and what kills
   it: `"Flowers" wants to be the definition; it is the river.` Most clues have none; an
   invented one is worse than none. Every "the X" must be visible in the clue.
@@ -367,9 +372,10 @@ Working here:
   `{"withheld": "<the clue as held, and what is missing or which word does two jobs>"}`
   and annotate the rest. That is a clue cut short, garbled or wrong for its answer as held,
   when neither the scan, a WebSearch of its exact text in quotes, nor a reprint gives the
-  rest (`grep -rlF "<the held words>" puzzles/<series>/`: papers rerun clues, and another
-  print often holds the words a feed or OCR cut; give those words as `printedClue`, the
-  evidence naming that print, metro-10116 15-across from metro-10101 3-down); or one
+  rest (papers rerun clues: where the task or a search names another print that holds
+  the words a feed or OCR cut, Read that puzzle's view and give those words as
+  `printedClue`, the evidence naming that print, metro-10116 15-across from metro-10101
+  3-down; never search the corpus for one); or one
   whose only parse has a word doing two jobs (indicator and fodder at once, "preserved" as
   CAN and the container), which the check refuses on purpose. The rest ships, and the
   reason is kept so the clue can be fixed later. Search first: clue databases and blogs
@@ -518,7 +524,7 @@ Rendered from the corpus in the shape you write; each passes every check.
 quiptic-619 11-across, "Fake folio made by a conservative is libellous" (10), solution DEFAMATORY:
 
 ```json
-{"11-across": {"def": "libellous", "wp": "ana<Fake>([folio]F + [made]) + [a] + [conservative]TORY", "notes": {"Fake": "something fake is invented or concocted, so these letters are reworked into a new arrangement", "made": "taken as written", "a": "taken as written", "conservative": "a Tory is a member of the UK Conservative Party"}, "surface": "A forged document produced by a Tory politician is defamatory.", "walkthrough": "'Fake' looks like an adjective describing the folio, but it is the anagram signal. Take F (folio) and MADE to get FMADE, and rearrange those letters to make DEFAM. Then add A, which the clue gives as it is, and TORY, the everyday name for a member of Britain's Conservative Party.", "definitionFit": "Libel is written defamation, so a libellous statement is one that damages a reputation falsely.", "aptDefinition": false, "misdirectedWord": "Fake", "joke": "none"}}
+{"11-across": {"def": "libellous", "wp": "ana<Fake>([folio]F + [made]) + [a] + [conservative]TORY", "notes": {"Fake": "something fake is invented or concocted, so these letters are reworked into a new arrangement", "made": "taken as written", "a": "taken as written", "conservative": "a Tory is a member of the UK Conservative Party"}, "surface": "A forged document produced by a Tory politician is defamatory.", "walkthrough": "'Fake' looks like an adjective describing the folio, but it is the anagram signal: F and 'made' rearrange to DEFAM. A Tory is a member of Britain's Conservative Party.", "definitionFit": "Libel is written defamation, so a libellous statement is one that damages a reputation falsely.", "aptDefinition": false, "misdirectedWord": "Fake", "joke": "none"}}
 ```
 
 <!-- REFERENCE-END -->

@@ -112,7 +112,7 @@ from fetch_puzzle import clued, read_puzzle_file, resolve_puzzle
 import sharded_table
 from validate_annotations import letters
 from find_answer_leaks import leaks, light_solutions, names, pieces_of, unname
-from find_renarration import scan
+from find_renarration import scan, without_assembly
 import hint_leaks
 
 yield_cpu.yield_autogroup()  # idempotent; the import already did it
@@ -1422,6 +1422,31 @@ def mend_jokingly(path, pending):
     return changed
 
 
+def mend_assembly_walkthroughs(path, pending):
+    """Drop, from each walkthrough written in the model's shape, the clauses that are nothing
+    but assembly ("'about' puts AN round GNOME": find_renarration.without_assembly), the entry
+    ids changed; a walkthrough left empty becomes "none", the word for a hint that shows
+    everything. The app draws every block and indicator step directly above the walkthrough, so
+    such a clause adds nothing, and it was the largest single cause of a failed first check (301
+    of 600 sampled burn runs, 12-10): the prompt's own rule asked for it. A clause with any
+    other content (a convention, a false path, a gloss) stays, and the check still flags the
+    clue if what is left names its pieces."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return []
+    changed = []
+    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
+        walk = a.get("walkthrough") if isinstance(a, dict) and annotation.is_model(a) else None
+        new = without_assembly(walk) if isinstance(walk, str) else None
+        if new:
+            a["walkthrough"] = new
+            changed.append(eid)
+    if changed:
+        write_pending(pending, ann)
+    return changed
+
+
 def mend_thin_definition_notes(path, pending):
     """Drop, in each clue written in the model's shape with one `def`, the `notes` entry for the
     definition's words when it is under 25 characters (validate_annotations: "definition note ... is
@@ -2039,6 +2064,10 @@ def main(argv):
         if jk:
             print(f"walkthroughs using the hedge 'jokingly', the word dropped in {pending.name}: "
                   f"{', '.join(jk)}\n")
+        asm = mend_assembly_walkthroughs(path, pending)
+        if asm:
+            print(f"walkthrough clauses that only placed the blocks' pieces (the app draws them), "
+                  f"dropped in {pending.name}: {', '.join(asm)}\n")
         thin = mend_thin_definition_notes(path, pending)
         if thin:
             print(f"definition notes too thin to say anything, dropped in {pending.name}: "

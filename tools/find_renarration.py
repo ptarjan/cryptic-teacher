@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Find walkthroughs that re-narrate the blocks instead of adding to them.
 
-A REVIEW TOOL, DELIBERATELY NOT A VALIDATOR CHECK.
+NOT A VALIDATOR CHECK: a review list. tools/annotate_check.py shows its ASSEMBLY rows
+for the clues one run wrote and counts them as an issue of that run's check, and first
+drops (without_assembly) the clauses that are nothing but assembly; nothing here fails
+a build or a stored hint.
 
 The rule in annotate_prompt.md is that a walkthrough carries what the blocks
 CANNOT show — the joke, the misdirection, the convention — and never restates
@@ -41,6 +44,7 @@ from fetch_puzzle import (  # one glob, one id resolver, one reader
 from groups import entry_id
 
 CAPS = re.compile(r"\b[A-Z][A-Z’'-]{1,}\b")
+CAPS_OR_LETTER = re.compile(r"\b[A-Z][A-Z’'-]*\b")
 # Assembly language: the walkthrough is placing pieces relative to one another,
 # which is precisely the picture the blocks already render.
 POSITIONAL = re.compile(
@@ -53,6 +57,46 @@ TEACHING = re.compile(
     r"\b(abbreviat\w*|staple\w*|worth banking|stands for|shorthand|standard|"
     r"convention\w*|vocabulary|crosswordese|every solver|symbol|"
     r"the setter\w* word)\b", re.I)
+
+# Words an assembly clause may use besides quoted indicators and capital-letter chunks:
+# the verbs and joiners that place pieces ("'about' puts AN round GNOME"). A clause left
+# with any other word says something, and stays.
+ASSEMBLY_WORDS = frozenset("""
+a an the and then which that it them its their with by also now both each same simply just
+put puts putting place places placing set sets setting goes go going takes take taking
+turns turn turned makes make making gives give giving becomes become changes change
+rearranges rearrange reverses reverse flips flip
+in into inside within outside round around about after before follows follow following
+precedes precede next between on top front of from to at over under out up down back
+sits sit wraps wrap wrapping swallows swallow contains contain encloses enclose
+""".split())
+_QUOTED = re.compile(r"(?<!\w)['\u2018\u201c\"][^'\u2019\u201d\"]*['\u2019\u201d\"](?!\w)")
+_CLAUSE = re.compile(r"(?<=[.!?;])\s+")
+
+
+def pure_assembly(clause):
+    """Whether `clause` only places pieces: it names two or more capital-letter groups,
+    uses assembly language, none of the teaching kind, and every other word is a quoted
+    clue word or one of ASSEMBLY_WORDS. Such a clause restates what the blocks draw."""
+    bare = _QUOTED.sub(" ", clause)
+    if len(CAPS_OR_LETTER.findall(bare)) < 2 or TEACHING.search(clause) or not POSITIONAL.search(clause):
+        return False
+    rest = CAPS_OR_LETTER.sub(" ", bare)
+    return all(w.lower() in ASSEMBLY_WORDS for w in re.findall(r"[^\W\d_]+", rest))
+
+
+def without_assembly(walk):
+    """`walk` with its pure-assembly clauses dropped ("none" if nothing is left, the
+    walkthrough's word for a hint that shows everything), or None if none is."""
+    parts = _CLAUSE.split(walk.strip())
+    keep = [c for c in parts if not pure_assembly(c)]
+    if len(keep) == len(parts):
+        return None
+    text = " ".join(keep).strip()
+    if not text:
+        return "none"
+    text = text[0].upper() + text[1:]
+    return text if text[-1] in ".!?" else text.rstrip(",;: ") + "."
 
 
 def chunks_of(ann):
