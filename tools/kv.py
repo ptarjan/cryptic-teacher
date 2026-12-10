@@ -24,7 +24,7 @@ VAULT_ITEM = "cloudflare-crosswords-kv"
 VAULT_OP = "Run wrangler on the crossword KV namespace with its scoped Cloudflare token"
 
 
-def _run(args, timeout):
+def _run(args, timeout, op=VAULT_OP):
     """Writes and deletes. A hang is a failed call, so a caller's retry covers it.
 
     wrangler runs under `secret.py run`, which hands it CLOUDFLARE_API_TOKEN
@@ -32,7 +32,7 @@ def _run(args, timeout):
     cmd = ["python3", SECRET_PY, "run", VAULT_ITEM,
            "--env", "CLOUDFLARE_API_TOKEN=api_token",
            "--env", "CLOUDFLARE_ACCOUNT_ID=account_id",
-           "--op", VAULT_OP, "--", "npx", "wrangler"] + args
+           "--op", op, "--", "npx", "wrangler"] + args
     try:
         return subprocess.run(cmd, cwd=ROOT / "sync",
                               capture_output=True, text=True,
@@ -86,10 +86,11 @@ def get_key(name, timeout=120):
     return _fetch(f"{_namespace()}/values/{quote(name, safe='')}", "Read one key", timeout)
 
 
-def delete_key(name, timeout=120):
-    """True if the key is gone, else the reason it is not."""
+def delete_key(name, timeout=120, what="one entry that is no longer needed"):
+    """True if the key is gone, else the reason it is not. The vault refuses a
+    delete whose op does not say, in plain words, what is deleted and why."""
     out = _run(["kv", "key", "delete", name, "--namespace-id", NAMESPACE, "--remote"],
-               timeout)
+               timeout, f"Permanently delete {what} from the crossword site storage")
     return True if out.returncode == 0 else (out.stderr or out.stdout)[-400:]
 
 

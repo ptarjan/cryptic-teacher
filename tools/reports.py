@@ -58,7 +58,7 @@ def main():
         if args.done not in {k["name"] for k in kv.list_keys(prefix=PREFIX)}:
             raise SystemExit(f"{args.done} is not in the queue: copy the key printed under the "
                              "report, r: included (tools/reports.py lists them)")
-        gone = kv.delete_key(args.done)
+        gone = kv.delete_key(args.done, what="one reader report, because it has been dealt with,")
         if gone is not True:
             raise SystemExit(f"could not delete {args.done}: {gone}")
         print(f"deleted {args.done}")
