@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "2-down": "DISARM",
    "3-down": "INSTANTANEOUSLY",
@@ -45,8 +45,18 @@
    "25-across": "ASTEROID",
    "26-across": "SIN",
    "27-across": "JOVIAL"
+  },
+  "looked": {
+   "28-across": {
+    "answer": "CLOCKOUT",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,6 +69,41 @@
    "clue": {
     "text": "French capital letter for which some minister is responsible",
     "enumeration": "6"
+   },
+   "solution": "PARISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for which some minister is responsible",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French capital",
+       "at": 0,
+       "gives": "PARIS",
+       "note": "the capital city of France is Paris"
+      },
+      {
+       "words": "letter",
+       "at": 15,
+       "gives": "H",
+       "note": "any letter of the alphabet could be meant; here it is H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official French document in capitals is the responsibility of some government minister.",
+     "walkthrough": "'Capital letter' reads as one phrase, but it splits after 'capital'. The minister is a clergyman, not a politician.",
+     "definitionFit": "A church minister has the care of a local district and its congregation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minister"
+    }
    }
   },
   {
@@ -73,7 +118,40 @@
     "text": "It could be mad, sir, to abandon our defences",
     "enumeration": "6"
    },
-   "solution": "DISARM"
+   "solution": "DISARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to abandon our defences",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It could be",
+       "at": 0,
+       "note": "says the letters might turn into something else if put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mad, sir",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone warns a superior officer that giving up our defences may be insane.",
+     "walkthrough": "'It could be' looks like a mild warning, but it signals the anagram of MAD SIR.",
+     "definitionFit": "A nation that lays down its weapons gives up its means of protection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mad"
+    }
+   }
   },
   {
    "number": 3,
@@ -87,7 +165,32 @@
     "text": "No time is wasted by acting thus",
     "enumeration": "15"
    },
-   "solution": "INSTANTANEOUSLY"
+   "solution": "INSTANTANEOUSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No time is wasted by acting thus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No time is wasted by acting thus",
+       "at": 0,
+       "note": "wants an adverb for doing something with no delay whatever"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Thus' asks for an adverb, the manner in which someone acts when no time passes at all.",
+     "definitionFit": "Something done at once, in no time at all, leaves no delay."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -101,7 +204,57 @@
     "text": "The Territorial Army about to make a mistake in the field of operations",
     "enumeration": "7"
    },
-   "solution": "TERRAIN"
+   "solution": "TERRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the field of operations",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 21,
+         "note": "about can mean around, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The Territorial Army",
+         "at": 0,
+         "gives": "TA",
+         "note": "TA is short for the Territorial Army, Britain's part-time volunteer soldiers"
+        },
+        {
+         "words": "to make a mistake",
+         "at": 27,
+         "gives": "ERR",
+         "note": "to err is to go wrong"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 45
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Britain's volunteer soldiers are on the point of blundering in battle.",
+     "walkthrough": "'About to' reads as 'on the point of', but 'about' works alone, meaning 'around'. The 'in' before the definition is not a link: it supplies letters.",
+     "definitionFit": "The ground over which troops move and fight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,7 +274,40 @@
      }
     ]
    },
-   "solution": "INCONSTERNATION"
+   "solution": "INCONSTERNATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so utterly dismayed!",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 19,
+       "note": "says the letters might become something else in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In tennis no actor",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No performer could ever be as upset as a player on a tennis court.",
+     "walkthrough": "'Could be' signals the anagram of all fifteen letters of IN TENNIS NO ACTOR.",
+     "definitionFit": "Someone in this state is filled with shock and alarm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tennis"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +321,33 @@
     "text": "The place of a noble benefactor in British industry",
     "enumeration": "8"
    },
-   "solution": "NUFFIELD"
+   "solution": "NUFFIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The place of a noble benefactor in British industry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The place of a noble benefactor in British industry",
+       "at": 0,
+       "note": "the noble is a lord, a British car maker and giver to charity, who took his title from the village where he lived"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "William Morris made Morris cars at Oxford and gave away millions. His title as a viscount came from his Oxfordshire village, so 'place' is literal.",
+     "definitionFit": "The Oxfordshire village gave its name to the title of motor manufacturer and philanthropist William Morris."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 7,
@@ -149,7 +361,41 @@
     "text": "A clan I've reorganised in Spain",
     "enumeration": "8"
    },
-   "solution": "VALENCIA"
+   "solution": "VALENCIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Spain",
+      "at": 24,
+      "note": "a loose definition: it wants the name of somewhere located in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reorganised",
+       "at": 12,
+       "note": "to reorganise things is to put them in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A clan I've",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has restructured a family group over in Spain.",
+     "walkthrough": "The definition says only where the answer is found. 'Reorganised' signals the anagram of A CLAN IVE.",
+     "definitionFit": "It is a port city on the Mediterranean coast of that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clan"
+    }
+   }
   },
   {
    "number": 8,
@@ -163,7 +409,31 @@
     "text": "The ability to endure a Gilbert and Sullivan opera",
     "enumeration": "8"
    },
-   "solution": "PATIENCE"
+   "solution": "PATIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ability to endure",
+      "at": 0,
+      "meaning": "the calm virtue of someone who can wait or suffer without complaint"
+     },
+     {
+      "text": "a Gilbert and Sullivan opera",
+      "at": 22,
+      "meaning": "one of the comic operas by the Victorian pair, first staged in 1881"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has the stamina to sit through a whole comic opera.",
+     "walkthrough": "'Endure' seems to take the opera as its object, as if it were an ordeal. The clue really splits between the two.",
+     "definitionFit": "Both a tolerance of delay or hardship and the title of an 1881 comic opera that mocks aesthetic poets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "endure"
+    }
+   }
   },
   {
    "number": 9,
@@ -177,7 +447,41 @@
     "text": "A gun to change into a sweetmeat",
     "enumeration": "6"
    },
-   "solution": "NOUGAT"
+   "solution": "NOUGAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sweetmeat",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 9,
+       "note": "to change letters is to alter the order they stand in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A gun to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weapon is to be magically turned into a sweet.",
+     "walkthrough": "'To' is not part of the instruction: it belongs with 'A gun', and 'change' signals the anagram of AGUNTO.",
+     "definitionFit": "It is a chewy confection of sugar, egg white and nuts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 10,
@@ -191,7 +495,41 @@
     "text": "A fabulous creature appearing in Cairo cabaret!",
     "enumeration": "3"
    },
-   "solution": "ROC"
+   "solution": "ROC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fabulous creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "appearing in",
+       "at": 20,
+       "note": "the letters show up within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cairo cabaret",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gorgeous performer is on stage at an Egyptian nightclub.",
+     "walkthrough": "'Fabulous' is literal here: a creature of fable. 'Appearing in' says to look across the join of the two words after it.",
+     "definitionFit": "It is the giant legendary bird of the Arabian Nights, so it belongs to fable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fabulous"
+    }
+   }
   },
   {
    "number": 11,
@@ -204,6 +542,48 @@
    "clue": {
     "text": "Rectangular column bringing up the rear in a jetty",
     "enumeration": "8"
+   },
+   "solution": "PILASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rectangular column",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 40,
+       "note": "one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a jetty",
+       "at": 43,
+       "gives": "PIER",
+       "note": "a pier is a structure running out into the sea"
+      },
+      {
+       "words": "bringing up the rear",
+       "at": 19,
+       "gives": "LAST",
+       "note": "whoever brings up the rear comes last"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A four-sided pillar stands at the far end of a landing stage.",
+     "walkthrough": "'Column' suggests a line of marchers with someone at the rear, but it is a pillar; 'in' is the container signal.",
+     "definitionFit": "In architecture, it is a flat-faced pillar projecting slightly from a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "column"
+    }
    }
   },
   {
@@ -218,7 +598,36 @@
     "text": "A method of printing, not filming",
     "enumeration": "6"
    },
-   "solution": "OFFSET"
+   "solution": "OFFSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A method of printing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OFF SET",
+     "parts": [
+      {
+       "words": "not filming",
+       "at": 22,
+       "note": "an actor who is not filming is away from the place where the cameras are"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A process used for printed pages, as distinct from making movies.",
+     "walkthrough": "The comma seems to contrast two media, but 'not filming' is a second route: an actor between scenes is off the set.",
+     "definitionFit": "In this kind of lithography the ink passes from plate to rubber roller to paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "filming"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,7 +651,34 @@
      }
     ]
    },
-   "solution": "THUMBNAILSKETCH"
+   "solution": "THUMBNAILSKETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A handy portrait, but hardly to be regarded as a great work of art!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A handy portrait, but hardly to be regarded as a great work of art!",
+       "at": 0,
+       "note": "handy hints at a part of the hand, and great at size: the picture is tiny and quickly done"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Handy' points to a part of the hand, and 'great' means large: the drawing is too small to be great.",
+     "definitionFit": "It is a small, rapid drawing or a brief description, named after part of a digit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "handy"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,7 +692,40 @@
     "text": "A river one comes across in four English counties",
     "enumeration": "3"
    },
-   "solution": "URE"
+   "solution": "URE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "one comes across in",
+       "at": 8,
+       "note": "to come across something is to find it, here within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "four English counties",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waterway flows through four different shires of England.",
+     "walkthrough": "It reads like a geography question, but 'one comes across in' says to look inside the words after it, over the join of the first two.",
+     "definitionFit": "It flows through Wensleydale in Yorkshire, in the north of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "across"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +739,40 @@
     "text": "A splice refashioned for a particular purpose",
     "enumeration": "7"
    },
-   "solution": "SPECIAL"
+   "solution": "SPECIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for a particular purpose",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "refashioned",
+       "at": 9,
+       "note": "to refashion something is to make it again in a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A splice",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A joint in a rope has been remade to do one certain job.",
+     "walkthrough": "'Refashioned' signals the anagram of ASPLICE.",
+     "definitionFit": "A train or tool provided for one occasion or use is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "splice"
+    }
+   }
   },
   {
    "number": 16,
@@ -284,7 +786,45 @@
     "text": "Write a stock phrase on the American Defence Department",
     "enumeration": "8"
    },
-   "solution": "PENTAGON"
+   "solution": "PENTAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the American Defence Department",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Write",
+       "at": 0,
+       "gives": "PEN",
+       "note": "to pen something is to write it"
+      },
+      {
+       "words": "a stock phrase",
+       "at": 6,
+       "gives": "TAG",
+       "note": "a tag is a well-worn quotation or saying"
+      },
+      {
+       "words": "on",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to compose a cliché about the US military chiefs.",
+     "walkthrough": "'On' seems to mean 'about', but it supplies its own two letters.",
+     "definitionFit": "The five-sided headquarters near Washington stands for the department it houses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,7 +838,41 @@
     "text": "Mice last seen in the old man's beard!",
     "enumeration": "8"
    },
-   "solution": "CLEMATIS"
+   "solution": "CLEMATIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old man's beard!",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 10,
+       "note": "a loose signal: the letters are all to be seen in the result, though in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mice last",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small rodents were most recently spotted among an elderly man's whiskers.",
+     "walkthrough": "'Seen in' is a faint signal for the anagram of MICELAST. Old man's beard is a wild climbing plant with fluffy grey seed heads.",
+     "definitionFit": "Old man's beard is a common name for the wild climber of this genus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "beard"
+    }
+   }
   },
   {
    "number": 18,
@@ -312,7 +886,48 @@
     "text": "Tribal leader, one especially virile about a little publicity",
     "enumeration": "7"
    },
-   "solution": "HEADMAN"
+   "solution": "HEADMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tribal leader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 37,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one especially virile",
+       "at": 15,
+       "gives": "HEMAN",
+       "note": "a he-man is a strong, very masculine fellow"
+      },
+      {
+       "words": "a little publicity",
+       "at": 43,
+       "gives": "AD",
+       "note": "an ad is a short piece of advertising, and the word is itself cut short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chief of great manliness cares about getting some press attention.",
+     "walkthrough": "'About' seems to mean 'concerning', but it means 'around' and is the container signal. The manly type is usually written with a hyphen.",
+     "definitionFit": "The chief of a village or clan is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -326,7 +941,42 @@
     "text": "It's crazy to stop running back!",
     "enumeration": "3"
    },
-   "solution": "MAD"
+   "solution": "MAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crazy",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "running back",
+       "at": 19,
+       "note": "what runs back is read from its end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to stop",
+       "at": 11,
+       "gives": "DAM",
+       "note": "to dam a flow is to stop it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It would be foolish to give up jogging home.",
+     "walkthrough": "'Stop running' reads as one action, but 'running back' is the signal to turn DAM round.",
+     "definitionFit": "Both words describe someone insane or an idea that is wildly foolish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "running"
+    }
+   }
   },
   {
    "number": 20,
@@ -340,7 +990,29 @@
     "text": "Further progress?",
     "enumeration": "7"
    },
-   "solution": "ADVANCE"
+   "solution": "ADVANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Further",
+      "at": 0,
+      "meaning": "a verb here: to further a cause is to promote it"
+     },
+     {
+      "text": "progress?",
+      "at": 8,
+      "meaning": "to move forward, or a forward movement"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Further' looks like an adjective describing 'progress', but it is a verb meaning promote.",
+     "definitionFit": "To help a cause along is to promote it, and to go forward is to make headway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Further"
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +1032,34 @@
      }
     ]
    },
-   "solution": "INDEPENDENCEDAY"
+   "solution": "INDEPENDENCEDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A celebrated feature of life in the U.S.A.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A celebrated feature of life in the U.S.A.",
+       "at": 0,
+       "note": "celebrated is literal: it is marked each year with parties and fireworks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Celebrated' suggests 'famous', but this is something Americans actually celebrate, every 4 July.",
+     "definitionFit": "The holiday on 4 July is marked with festivities across America."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "celebrated"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,7 +1073,32 @@
     "text": "Classical utterance of the exultant discoverer",
     "enumeration": "6"
    },
-   "solution": "EUREKA"
+   "solution": "EUREKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Classical utterance of the exultant discoverer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Classical utterance of the exultant discoverer",
+       "at": 0,
+       "note": "classical means ancient Greek: the cry of Archimedes in his bath"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Classical' is the pointer to ancient Greek: Archimedes is said to have shouted this on leaping from his bath.",
+     "definitionFit": "It is Greek for 'I have found it', which Archimedes is said to have cried."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -388,7 +1112,55 @@
     "text": "Bring up the total in a spirit of hostility",
     "enumeration": "6"
    },
-   "solution": "ANIMUS"
+   "solution": "ANIMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spirit of hostility",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Bring up",
+       "at": 0,
+       "note": "in a down entry, bringing something up means writing it from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the total",
+         "at": 9,
+         "gives": "SUM",
+         "note": "a sum is the total of some figures"
+        },
+        {
+         "words": "in",
+         "at": 19
+        },
+        {
+         "words": "a",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone raises the final bill in an unfriendly mood.",
+     "walkthrough": "'In a' looks like linking matter, but it supplies letters: 'Bring up' turns the whole of SUM IN A.",
+     "definitionFit": "It is a feeling of ill will or strong dislike towards someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "total"
+    }
+   }
   },
   {
    "number": 24,
@@ -402,7 +1174,32 @@
     "text": "In did Kubla Khan A stately pleasure-dome decree (Coleridge)",
     "enumeration": "6"
    },
-   "solution": "XANADU"
+   "solution": "XANADU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In did Kubla Khan A stately pleasure-dome decree (Coleridge)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In did Kubla Khan A stately pleasure-dome decree (Coleridge)",
+       "at": 0,
+       "note": "a quotation with a word missing after 'In': the place named in the poem's first line"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, with the gap after 'In'. It is the opening of Coleridge's poem 'Kubla Khan'.",
+     "definitionFit": "The poem's opening line names this place as the site of the Mongol emperor's palace."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1213,40 @@
     "text": "Kind of radio set of interest to the astronomer?",
     "enumeration": "8"
    },
-   "solution": "ASTEROID"
+   "solution": "ASTEROID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of interest to the astronomer?",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Kind of",
+       "at": 0,
+       "note": "a kind of something is a variety of it, so the letters take a different form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "radio set",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stargazer might want a particular type of wireless receiver.",
+     "walkthrough": "Radio astronomy makes the set sound plausible, but 'Kind of' signals the anagram of RADIOSET.",
+     "definitionFit": "A minor planet orbiting the sun is something a stargazer would study."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 26,
@@ -430,7 +1260,46 @@
     "text": "I enter directions, wrong!",
     "enumeration": "3"
    },
-   "solution": "SIN"
+   "solution": "SIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wrong!",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enter",
+       "at": 2,
+       "note": "to enter is to go inside something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "directions",
+       "at": 8,
+       "gives": "SN",
+       "note": "S and N are the compass points south and north"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone types in their route and gets it wrong.",
+     "walkthrough": "'Enter' puts I inside two compass points, S and N.",
+     "definitionFit": "As a noun, a wrong is an immoral act."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enter"
+    }
+   }
   },
   {
    "number": 27,
@@ -444,7 +1313,48 @@
     "text": "In genial mood Mr. Grimond takes a little bottle of medicine!",
     "enumeration": "6"
    },
-   "solution": "JOVIAL"
+   "solution": "JOVIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In genial mood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 27,
+       "note": "to take something is to gain it, so one part picks up the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mr. Grimond",
+       "at": 15,
+       "gives": "JO",
+       "note": "Jo Grimond led Britain's Liberal Party from 1956 to 1967"
+      },
+      {
+       "words": "a little bottle of medicine",
+       "at": 33,
+       "gives": "VIAL",
+       "note": "a vial is a small medicine bottle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful politician swallows his dose of medicine.",
+     "walkthrough": "Jo Grimond, leader of Britain's Liberal Party when this was printed, is needed by first name; 'takes' sets VIAL after it.",
+     "definitionFit": "Someone cheerful and good-humoured is in this frame of mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 28,
@@ -464,7 +1374,31 @@
      }
     ]
    },
-   "solution": "CLOCKOUT"
+   "solution": "CLOCKOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrong time",
+      "at": 0,
+      "meaning": "what you are told when the timepiece is not accurate"
+     },
+     {
+      "text": "to leave work?",
+      "at": 11,
+      "meaning": "to record one's departure at the end of a shift"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is knocking off from the job too early.",
+     "walkthrough": "The clue reads as one question about a badly timed exit. If the clock is out, meaning inaccurate, it gives the wrong time.",
+     "definitionFit": "An inaccurate timepiece is out, and workers register the end of their shift this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wrong"
+    }
+   }
   }
  ]
 }
