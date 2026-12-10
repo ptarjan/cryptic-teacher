@@ -3676,9 +3676,25 @@ def opening_numbers(boxes):
     return out
 
 
-def number_columns(starts, height):
+#: LIST_PREFIX (number_columns, any paper; times-2042, 1936-08-31, measured on the cached words): a window's numbers in one x cluster run
+#: down past the clue list into the page's other print under it (the right window's "14" at y 3348 and "3" at y 3586, a cricket
+#: report's figures, under 16, 17, 18, 21, 23 of the clues): two falls in the cluster refused the column, so the window's clue
+#: columns were never cut and merge_rows joined their rows ("18 Sandy end of 20 27 She let down"). The numbers of a list rise down
+#: its column, but for the one restart (ACROSS to DOWN): the cluster is the run from its top that keeps to that, and ends at the
+#: second fall.
+LIST_PREFIX = True
+
+#: EDGE_COLUMN (window_cuts, any paper; times-940, 1933-02-10): a window of two print columns whose first column holds fewer than
+#: STRAY_NUMBERED numbers (the page's last clues, 18 and 19 over the foot of the list: the solution box under them) has one number
+#: cluster, the second column's, and no cut. A run of at least EDGE_NUMBERED aligned numbers rising down the window's own left edge
+#: is that first column: the cut at the cluster beside it separates the two. (A cut at the edge itself cuts nothing.)
+EDGE_COLUMN = True
+EDGE_NUMBERED = 2
+
+
+def number_columns(starts, height, least=STRAY_NUMBERED):
     """[[(box, number), ...] per print column, left to right] of `starts` (opening_numbers): the x clusters (their left edges
-    within a line's height of the cluster's last) holding STRAY_NUMBERED numbers or more, most of them (two thirds of the pairs, in
+    within a line's height of the cluster's last) holding `least` numbers or more, most of them (two thirds of the pairs, in
     page order) higher than the one over them and at most one pair falling (the restart of DOWN)."""
     near = height or 0
     clusters = []
@@ -3690,10 +3706,18 @@ def number_columns(starts, height):
     out = []
     for c in clusters:
         c = sorted(c, key=lambda s: s[0][1])
+        if LIST_PREFIX:
+            kept, falls = c[:1], 0
+            for a, b in zip(c, c[1:]):
+                falls += b[1] < a[1]
+                if falls > 1:
+                    break
+                kept.append(b)
+            c = kept
         rising = sum(1 for a, b in zip(c, c[1:]) if b[1] > a[1])
         falling = sum(1 for a, b in zip(c, c[1:]) if b[1] < a[1])
         # In clue order but for the one restart a column holds (ACROSS to DOWN): a table's figures fall as often as they rise.
-        if len(c) >= STRAY_NUMBERED and 3 * rising >= 2 * (len(c) - 1) and falling <= 1:
+        if len(c) >= least and 3 * rising >= 2 * (len(c) - 1) and falling <= 1:
             out.append(c)
     return out
 
@@ -3710,7 +3734,15 @@ SUB_CUTS = contextvars.ContextVar("SUB_CUTS", default=())
 
 def window_cuts(boxes, height=None):
     """[x] of the cuts SUB_NUMBERED makes in the window holding `boxes` (x0, y0, x1, y1, text): the clue-number clusters' left edges."""
-    cols = number_columns(opening_numbers(boxes), height)
+    starts = opening_numbers(boxes)
+    cols = number_columns(starts, height)
+    if EDGE_COLUMN and len(cols) == 1 and boxes:
+        edge, near = min(w[0] for w in boxes), height or 0
+        first = min(w[0] for w, _ in cols[0])
+        beside = [c for c in number_columns(starts, height, EDGE_NUMBERED)
+                  if min(w[0] for w, _ in c) <= edge + near and min(w[0] for w, _ in c) < first - near]
+        if beside:
+            cols = [beside[0], cols[0]]
     if len(cols) < 2:
         return []
     slack = 0.25 * (height or 0)
@@ -3751,12 +3783,30 @@ def pooled_sub_cuts(readings, wins, height=None):
     return tuple(out)
 
 
-def set_sub_cuts(readings, gbox, third, m, above, left, split, lead, right, strip):
+#: SUB_ACROSS (columns(), any paper; times-940 and 2042): a recogniser's box that runs across a sub-column cut is two print columns'
+#: lines read as one ("1 Not a bearded|16 City of Palestine.", "16 Two-headed sheep|25 Keeping time.", "18 Sandy end of 20 27 She let
+#: down"), and the cut, taken by a box's left edge, left the whole box in the column its left edge is in: the next column's clue
+#: ran into that column's. The cuts are gutters like the windows' own: split_across cuts a box at the clue number nearest one, and
+#: joined_cut where the word-level reading has white across it (SUB_GAPS, gap_rows of its words at the cuts: the evidence JOINED_GAPS
+#: takes at the windows' gutters).
+SUB_ACROSS = True
+SUB_GAPS = contextvars.ContextVar("SUB_GAPS", default=())
+
+
+def word_boxes(rapid):
+    """The boxes of the word-level readings (ocr_clues.TESS_MODELS) among `rapid` ({reader: rows of boxes})."""
+    return [w for name, rows in rapid.items() if name in ocr_clues.TESS_MODELS for ws in rows for w in ws]
+
+
+def set_sub_cuts(readings, gbox, third, m, above, left, split, lead, right, strip, words=()):
     """SUB_CUTS for the page's columns() calls: the pooled cuts of `readings` (lists of rows of boxes, every reader's) in the windows
-    these arguments make. Called again wherever the windows or the readings change (lead_retried), so a cut is never one a
-    window no longer has; _read_window_routed clears it, so no page's cuts reach the next page's columns()."""
-    SUB_CUTS.set(pooled_sub_cuts(readings, [e for e in windows(gbox, third, m, above, left, split, lead, right, strip) if len(e) == 4],
-                                 median_height(readings)))
+    these arguments make, and SUB_GAPS, the rows of `words` (the word-level readings' boxes) with white at them. Called again
+    wherever the windows or the readings change (lead_retried), so a cut is never one a window no longer has; _read_window_routed
+    clears it, so no page's cuts reach the next page's columns()."""
+    cuts = pooled_sub_cuts(readings, [e for e in windows(gbox, third, m, above, left, split, lead, right, strip) if len(e) == 4],
+                           median_height(readings))
+    SUB_CUTS.set(cuts)
+    SUB_GAPS.set(gap_rows(words, list(cuts)) if SUB_ACROSS and words and cuts else ())
 
 
 def sub_columns(rows, height=None):
@@ -3775,15 +3825,29 @@ def sub_columns(rows, height=None):
         cuts.sort()
     if not cuts:
         return [rows]
-    return _cut_rows(rows, cuts)
+    return _cut_rows(rows, cuts, height)
 
 
-def _cut_rows(rows, cuts):
-    """`rows` laid out in len(cuts) + 1 groups by their boxes' left edges against `cuts`; empty rows dropped."""
+#: NUMBER_PADDED (_cut_rows, any paper; times-940, 1933-02-10: "20Broadcasts may" at x 2582, its number at 2599 in the word-level
+#: reading): a recogniser's box that opens on a clue number starts up to a line's height left of that number (the rule's mark, the
+#: box's padding), so the cut one px left of the column's numbers (window_cuts) left it in the column before, and "breakers used to
+#: 20Broadcasts may" were one row. A box opening on a number within a line's height left of a cut is the column right of it: the
+#: column before holds no line that begins that close to the next column's numbers (its lines are a column's width long).
+NUMBER_PADDED = True
+
+
+def _cut_rows(rows, cuts, height=None):
+    """`rows` laid out in len(cuts) + 1 groups by their boxes' left edges against `cuts` (a box opening on a clue number counts
+    its left edge a line's height further right: NUMBER_PADDED); empty rows dropped."""
+    pad = (height or 0) if NUMBER_PADDED else 0
+
+    def left(w):
+        return w[0] + (pad if pad and _OPENING_NUMBER.match(str(w[4])) else 0)
+
     out = [[] for _ in range(len(cuts) + 1)]
     for part in rows:
         for k, group in enumerate(out):
-            group.append([w for w in part if sum(1 for c in cuts if w[0] >= c) == k])
+            group.append([w for w in part if sum(1 for c in cuts if left(w) >= c) == k])
     out = [group for group in ([part for part in group if part] for group in out) if group]
     return out if len(out) > 1 else [rows]
 
@@ -3809,6 +3873,11 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
     gap, gutter = at_line(GAP, height), at_line(ACROSS_GUTTER, height)
     notices = NOTICE_BOXES.get() if len(main) > 1 else ()
     joined_gaps = JOINED_GAPS.get() if len(main) > 1 else ()
+    # SUB_ACROSS: the sub-column cuts are gutters of the windows' print too, for the boxes that run across them.
+    gutters = [w[1] for w in main[:-1]]
+    if SUB_ACROSS and SUB_NUMBERED and SUB_POOLED and len(main) > 1:
+        gutters = sorted(gutters + [c for c in SUB_CUTS.get() if all(abs(c - g) > (height or 0) for g in gutters)])
+        joined_gaps = tuple(joined_gaps) + tuple(SUB_GAPS.get())
     # UNDER_OVERHANG: (y, x) when the first column's lines run past the second column's left edge: the rows over y are the
     # first column's alone, uncut at the edge, to x.
     wide = getattr(getattr(left, "under", None), "above", None) if left else None
@@ -3823,14 +3892,14 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             # The last column's far edge too: the prize notice beside the solution box starts there.
             ws = under_unglued(ws, [w[1] for w in main[:-1]] + [left.under[-1]], height)
         if not wide_row:
-            ws = split_across(ws, [w[1] for w in main[:-1]], height)
+            ws = split_across(ws, gutters, height)
         if len(main) < len(wins):
             # The strip's rows: read across its gutters, cut like the others.
             gaps = [w[1] for w in wins[len(main):-1]]
             ws = [w for w in ws if not strip[0] <= w[1] <= strip[1]] + \
                 split_across([w for w in ws if strip[0] <= w[1] <= strip[1]], gaps, height)
         if joined_gaps:
-            ws = joined_cut(ws, joined_gaps, [w[1] for w in main[:-1]], height)
+            ws = joined_cut(ws, joined_gaps, gutters, height)
         if notices:
             ws = notice_dropped(ws, notices)
         for side, (x0, x1, right, top, *foot) in enumerate(wins):
@@ -6170,7 +6239,8 @@ def lead_retried(img, gbox, title, lead, rapid, cols, lines, g, key, third, m, t
         more = {which: rapid_lines(img, gbox, which, CROPS / "rapid" / f"{key}.{reader_key(which)}.json",
                                    third, m, top, crop, tried, x0, right) for which in READERS}
         tried = lead_split(lines + [ws for r in more.values() for ws in r], gbox, tried, m)
-        set_sub_cuts([lines, *more.values()], gbox, third, m, above, left, split, tried, right, strip)
+        set_sub_cuts([lines, *more.values()], gbox, third, m, above, left, split, tried, right, strip,
+                     word_boxes(more))
         again = {"djvu": columns(lines, gbox, third, m, above, left, split, tried, right, strip)}
         for which in READERS:
             again[which] = columns(more[which], gbox, third, m, above, left, split, tried, right, strip)
@@ -23148,6 +23218,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     NOTICE_BOXES.set(())  # the page's own (across_notices) is set once its windows are
     SUB_CUTS.set(())  # SUB_POOLED: the page's own (set_sub_cuts) is set once its windows are
     JOINED_GAPS.set(())
+    SUB_GAPS.set(())
     kind, alt_x = alt or (None, None)
     # CENTRED_WORDS: the layout's own window, its words assigned to the clue columns by their centres (centred_lines).
     centred = kind == "centred"
@@ -24124,14 +24195,16 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # JOINED_GAPS: the word-level reading's rows with white at a gutter, where a recogniser's box across it is two columns' lines.
         JOINED_GAPS.set(gap_rows([w for name in READERS if name in ocr_clues.TESS_MODELS for ws in rapid[name] for w in ws],
                                  [e[1] for e in main_edges[:-1]]))
-        set_sub_cuts([lines, *(rapid[w] for w in READERS)], gbox, third, m, above, left, split, lead, right, strip)
+        set_sub_cuts([lines, *(rapid[w] for w in READERS)], gbox, third, m, above, left, split, lead, right, strip,
+                     word_boxes(rapid))
         cols = {"djvu": columns(lines, gbox, third, m, above, left, split, lead, right, strip)}
         for which in READERS:
             cols[which] = columns(rapid[which], gbox, third, m, above, left, split, lead, right, strip)
         if lead and g and paper.key == "gale" and not over and kind != "quarters":
             lead, rapid, cols = lead_retried(img, gbox, hit["box"], lead, rapid, cols, lines, g, key, third, m, top,
                                              crop, x0, right, above, left, split, strip, verdict)
-            set_sub_cuts([lines, *(rapid[w] for w in READERS)], gbox, third, m, above, left, split, lead, right, strip)
+            set_sub_cuts([lines, *(rapid[w] for w in READERS)], gbox, third, m, above, left, split, lead, right, strip,
+                         word_boxes(rapid))
         wins = windows(gbox, third, m, above, left, split, lead, right, strip)
         # A light number no reading opened a clue on: each clue window is read alone, in
         # tiles, for the line the whole crop's read lost (alone_words).
