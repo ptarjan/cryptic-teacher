@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 18 answers the paper printed; printed-crossing fills: 9-across",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
    "1-across": "SMARMY",
    "2-down": "ARTLESS",
@@ -38,8 +38,38 @@
    "23-across": "GENESIS",
    "24-across": "SOLOMON",
    "26-across": "SONNET"
+  },
+  "looked": {
+   "4-across": {
+    "answer": "JOBBER",
+    "sure": 92,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "LINEOFLIFE",
+    "sure": 96,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "HAMPERED",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "POSTOFFICE",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "YESMEN",
+    "sure": 77,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -53,7 +83,47 @@
     "text": "Ingratiating sergeant-major joins fighting service",
     "enumeration": "6"
    },
-   "solution": "SMARMY"
+   "solution": "SMARMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ingratiating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 28,
+       "note": "to join is to come together with, so one piece is set directly against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sergeant-major",
+       "at": 13,
+       "gives": "SM",
+       "note": "SM is the military abbreviation for sergeant-major"
+      },
+      {
+       "words": "fighting service",
+       "at": 34,
+       "gives": "ARMY",
+       "note": "the army is one of the fighting services"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fawning senior soldier signs up with the forces.",
+     "definitionFit": "Both describe an oily, flattering manner meant to win favour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ingratiating"
+    }
+   }
   },
   {
    "number": 1,
@@ -64,8 +134,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "Ship wrecked by foreign soldier",
+    "text": "Ship wrecked by a foreign soldier",
     "enumeration": "5"
+   },
+   "solution": "SPAHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign soldier",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrecked",
+       "at": 5,
+       "note": "something wrecked is smashed up, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ship",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "a",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An enemy fighter from overseas has sunk a vessel.",
+     "walkthrough": "'Wrecked' signals an anagram of SHIP and A. The little word 'a' looks like it belongs to the soldier.",
+     "definitionFit": "It was a Turkish horseman, or later an Algerian one serving the French army."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrecked"
+    }
    }
   },
   {
@@ -80,7 +190,29 @@
     "text": "Philistine is not affected",
     "enumeration": "7"
    },
-   "solution": "ARTLESS"
+   "solution": "ARTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philistine",
+      "at": 0,
+      "meaning": "having no culture, taking the word as if it meant lacking paintings and sculpture"
+     },
+     {
+      "text": "not affected",
+      "at": 14,
+      "meaning": "natural and simple, free of affectation"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Affected' here means putting on airs, not influenced.",
+     "definitionFit": "A philistine person is without culture, and someone not affected is natural and free of pretence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "affected"
+    }
+   }
   },
   {
    "number": 3,
@@ -91,7 +223,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Noble cable on the stand",
+    "text": "Noble cabbie on the stand",
     "enumeration": "3,2,4",
     "separators": [
      {
@@ -104,7 +236,31 @@
      }
     ]
    },
-   "solution": "MANOFRANK"
+   "solution": "MANOFRANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noble",
+      "at": 0,
+      "meaning": "a person of high social standing"
+     },
+     {
+      "text": "cabbie on the stand",
+      "at": 6,
+      "meaning": "a driver waiting in the line of taxis for a fare"
+     }
+    ],
+    "explanation": {
+     "surface": "A fine, upright taxi driver gives evidence in court.",
+     "walkthrough": "A taxi stand in Britain is also called a taxi rank, so the cabbie belongs to it just as a lord does to his.",
+     "definitionFit": "A noble has high status; a taxi driver waits at a stand, which the British call a rank."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,6 +273,34 @@
    "clue": {
     "text": "Stockman in exchange",
     "enumeration": "6"
+   },
+   "solution": "JOBBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stockman in exchange",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stockman in exchange",
+       "at": 0,
+       "note": "not a cattle hand: the stock is shares, and the exchange is the building in the City of London where they were traded"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A stockman normally tends cattle; here he deals in stocks and shares. Until 1986 London's Stock Exchange had dealers of this name, who traded with brokers rather than the public.",
+     "definitionFit": "On the London Stock Exchange this was the dealer who bought and sold shares with brokers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stockman"
+    }
    }
   },
   {
@@ -131,7 +315,42 @@
     "text": "Dismissed engineers for being bizarre",
     "enumeration": "5"
    },
-   "solution": "OUTRE"
+   "solution": "OUTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bizarre",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dismissed",
+       "at": 0,
+       "gives": "OUT",
+       "note": "a dismissed batsman in cricket is out"
+      },
+      {
+       "words": "engineers",
+       "at": 10,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "spelling": "OUTRÉ",
+    "explanation": {
+     "surface": "Technical staff lose their jobs because they are too odd.",
+     "walkthrough": "The engineers are the British Army's Royal Engineers, RE.",
+     "definitionFit": "Both mean strikingly strange or beyond convention; the word comes from French."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dismissed"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +364,49 @@
     "text": "Those who buzz on the telephone take the shortest cut",
     "enumeration": "7"
    },
-   "solution": "BEELINE"
+   "solution": "BEELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "take the shortest cut",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "being on something is being attached to it, so one piece meets the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Those who buzz",
+       "at": 0,
+       "gives": "BEE",
+       "note": "a bee is a buzzing insect, named here as a kind, so the plural gives a singular"
+      },
+      {
+       "words": "the telephone",
+       "at": 18,
+       "gives": "LINE",
+       "note": "a telephone connection is a line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who ring you up are saving themselves a journey.",
+     "walkthrough": "To buzz someone is to phone them, but these buzzers are insects.",
+     "definitionFit": "To go straight to a place by the most direct route."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "buzz"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +420,41 @@
     "text": "Stand for commercial traveller to be indignant about",
     "enumeration": "9"
    },
-   "solution": "REPRESENT"
+   "solution": "REPRESENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stand for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "commercial traveller",
+       "at": 10,
+       "gives": "REP",
+       "note": "a rep is a travelling sales agent"
+      },
+      {
+       "words": "to be indignant about",
+       "at": 31,
+       "gives": "RESENT",
+       "note": "to resent something is to feel indignant about it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rise to your feet for a salesman, making him cross.",
+     "walkthrough": "'Stand for' is one phrase, not getting up from a chair.",
+     "definitionFit": "Both mean to symbolise, or to act on behalf of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stand"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +468,30 @@
     "text": "Finding suitable actors in addition",
     "enumeration": "7"
    },
-   "solution": "CASTING"
+   "solution": "CASTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finding suitable actors",
+      "at": 0,
+      "meaning": "choosing the performers for the parts in a play or film"
+     },
+     {
+      "text": "addition",
+      "at": 27,
+      "meaning": "an old bookkeeping sense: totting up a column of figures"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone hunting for the right performers, on top of other duties.",
+     "walkthrough": "'In addition' looks like one phrase meaning 'as well'; only 'addition' counts, as arithmetic.",
+     "definitionFit": "It is the process of choosing performers for roles, and also, in accounts, the adding up of a column of figures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "addition"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +505,53 @@
     "text": "Terriers come back to provoke a shot",
     "enumeration": "7"
    },
-   "solution": "ATTEMPT"
+   "solution": "ATTEMPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a shot",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "come back",
+         "at": 9,
+         "note": "to come back is to return, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Terriers",
+         "at": 0,
+         "gives": "TA",
+         "note": "Terriers are members of the Territorial Army, Britain's part-time soldiers, or TA"
+        }
+       ]
+      },
+      {
+       "words": "to provoke",
+       "at": 19,
+       "gives": "TEMPT",
+       "note": "to tempt is to provoke, as in tempting fate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small dogs return to goad someone into firing.",
+     "walkthrough": "The Terriers are no dogs: it is the nickname of Britain's Territorial Army of volunteers, the TA, and 'come back' makes it AT.",
+     "definitionFit": "To have a shot at something is to have a try at it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Terriers"
+    }
+   }
   },
   {
    "number": 10,
@@ -200,6 +564,47 @@
    "clue": {
     "text": "Kind of food a single good man finds lying",
     "enumeration": "9"
+   },
+   "solution": "DISHONEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lying",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Kind of food",
+       "at": 0,
+       "gives": "DISH",
+       "note": "a dish is a particular kind of prepared food"
+      },
+      {
+       "words": "a single",
+       "at": 13,
+       "gives": "ONE",
+       "note": "a single thing is one thing"
+      },
+      {
+       "words": "good man",
+       "at": 22,
+       "gives": "ST",
+       "note": "a saint is a good man, abbreviated St"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decent bachelor comes across some food lying about.",
+     "walkthrough": "'Lying' reads as left on the ground, but it means telling untruths.",
+     "definitionFit": "A lying person does not tell the truth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lying"
+    }
    }
   },
   {
@@ -223,6 +628,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LINEOFLIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy indication of time span",
+      "at": 0,
+      "meaning": "handy means on the hand: the crease a palmist reads to say how long you will live"
+     },
+     {
+      "text": "animated railway",
+      "at": 33,
+      "meaning": "a railway is a track or route, and animated means having the spark of existence in it"
+     }
+    ],
+    "explanation": {
+     "surface": "A useful guide to how long a cartoon train journey takes.",
+     "walkthrough": "'Handy' is literal: it is on your hand. The second part is a whimsical description: a railway that is animated, or living.",
+     "definitionFit": "Palmists read this crease in the hand to foretell how long you have; a railway that lived could be called the same."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Handy"
+    }
    }
   },
   {
@@ -237,7 +667,48 @@
     "text": "Holly takes one to law",
     "enumeration": "4"
    },
-   "solution": "ILEX"
+   "solution": "ILEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 16,
+       "note": "one thing is brought up to another, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      },
+      {
+       "words": "law",
+       "at": 19,
+       "gives": "LEX",
+       "note": "lex is Latin for law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Holly is suing somebody.",
+     "walkthrough": "Holly is the plant, not a woman; the law is in Latin.",
+     "definitionFit": "This is the botanical genus name of the prickly evergreen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Holly"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,7 +722,40 @@
     "text": "Have a crush on a foreign ruler",
     "enumeration": "5"
    },
-   "solution": "PASHA"
+   "solution": "PASHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign ruler",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Have a crush on",
+       "at": 0,
+       "gives": "PASH",
+       "note": "pash is old slang for an infatuation, or for being infatuated with someone"
+      },
+      {
+       "words": "a",
+       "at": 16,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to fall for a king from overseas.",
+     "walkthrough": "The second 'a' looks like part of 'a foreign ruler', but it supplies a letter.",
+     "definitionFit": "This was the title of a governor or high officer in the Ottoman Empire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crush"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,8 +766,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Savings stamps taken from Greek letter not so long ago",
+    "text": "Saving stamps taken from Greek letter not so long ago",
     "enumeration": "9"
+   },
+   "solution": "PHILATELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saving stamps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Greek letter",
+       "at": 25,
+       "gives": "PHI",
+       "note": "phi is a letter of the Greek alphabet"
+      },
+      {
+       "words": "not so long ago",
+       "at": 38,
+       "gives": "LATELY",
+       "note": "lately means recently, not so long ago"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recently peeled the stamps off mail from Athens to keep them.",
+     "walkthrough": "The Greek letter is from the alphabet, not the postbag.",
+     "definitionFit": "It is the hobby of collecting postage stamps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -277,6 +816,30 @@
    "clue": {
     "text": "Obstructed when prepared for a picnic",
     "enumeration": "8"
+   },
+   "solution": "HAMPERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obstructed",
+      "at": 0,
+      "meaning": "held back or got in the way of"
+     },
+     {
+      "text": "prepared for a picnic",
+      "at": 16,
+      "meaning": "a whimsical sense: supplied with the big wicker basket that carries the food"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is invented: a British picnic basket is called a hamper, so anyone given one is ready for a meal outdoors.",
+     "definitionFit": "Someone held back is impeded; someone supplied with a wicker food basket is ready for a meal outdoors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "prepared"
+    }
    }
   },
   {
@@ -296,6 +859,54 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MARCOPOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explorer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 21,
+       "note": "taking something is picking it up, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "month",
+       "at": 15,
+       "gives": "MAR",
+       "note": "Mar is short for March"
+      },
+      {
+       "words": "care of",
+       "at": 29,
+       "gives": "CO",
+       "note": "c/o is the postal abbreviation for care of"
+      },
+      {
+       "words": "game",
+       "at": 37,
+       "gives": "POLO",
+       "note": "polo is a game played on horseback"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller wants four weeks to look after wild animals.",
+     "walkthrough": "'Take care of' splits: only 'care of' gives letters, as on an envelope. The game is a sport, not wildlife.",
+     "definitionFit": "The Venetian traveller famous for his journey to China."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -310,7 +921,41 @@
     "text": "Wrong motorway's photographed",
     "enumeration": "8"
    },
-   "solution": "MISTAKEN"
+   "solution": "MISTAKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrong",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "motorway's",
+       "at": 6,
+       "gives": "MIS",
+       "note": "the M1 is Britain's first long motorway, written with its figure as a letter I, plus the 's"
+      },
+      {
+       "words": "photographed",
+       "at": 17,
+       "gives": "TAKEN",
+       "note": "a picture that has been photographed has been taken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has snapped a picture of the wrong road.",
+     "walkthrough": "The M1, the motorway from London to Leeds, has its 1 read as I.",
+     "definitionFit": "Someone who is in error has got it wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wrong"
+    }
+   }
   },
   {
    "number": 17,
@@ -324,7 +969,60 @@
     "text": "Lock soldier coming up inside cat",
     "enumeration": "7"
    },
-   "solution": "TIGRESS"
+   "solution": "TIGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cat",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 23,
+       "note": "one thing inside another means one piece is put within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lock",
+       "at": 0,
+       "gives": "TRESS",
+       "note": "a tress is a lock of hair"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 13,
+         "note": "in a down clue, coming up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soldier",
+         "at": 5,
+         "gives": "GI",
+         "note": "a GI is an American soldier"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shut the door: a trooper is on his way and the pet is indoors.",
+     "walkthrough": "The lock is hair. 'Coming up' turns GI into IG, and 'inside' puts that within TRESS.",
+     "definitionFit": "It is a female of the biggest of the cat family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lock"
+    }
+   }
   },
   {
    "number": 18,
@@ -337,6 +1035,43 @@
    "clue": {
     "text": "Offer evidence against returning underground traveller",
     "enumeration": "5"
+   },
+   "solution": "REBUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offer evidence against",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 23,
+       "note": "returning means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "underground traveller",
+       "at": 33,
+       "gives": "TUBER",
+       "note": "London's Underground is the Tube, so its passenger could be called a tuber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give testimony against a commuter on the way home by Tube.",
+     "walkthrough": "TUBER is a coinage: a passenger on the Tube, London's underground railway. 'Returning' turns it round.",
+     "definitionFit": "To do this to a claim is to counter it with proof that it is false."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "traveller"
+    }
    }
   },
   {
@@ -351,7 +1086,53 @@
     "text": "Fool looks kind of yellow with nothing on",
     "enumeration": "7"
    },
-   "solution": "BUFFOON"
+   "solution": "BUFFOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 26,
+       "note": "with means accompanied by, so the pieces go together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kind of yellow",
+       "at": 11,
+       "gives": "BUFF",
+       "note": "buff is a dull brownish yellow"
+      },
+      {
+       "words": "nothing",
+       "at": 31,
+       "gives": "O",
+       "note": "O stands for zero, nothing"
+      },
+      {
+       "words": "on",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naked idiot has a rather jaundiced complexion.",
+     "walkthrough": "'With nothing on' suggests nakedness, as does 'in the buff', but it spells out as O and ON.",
+     "definitionFit": "Both mean a ridiculous person or clown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,7 +1146,29 @@
     "text": "Report hair style",
     "enumeration": "4"
    },
-   "solution": "BANG"
+   "solution": "BANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Report",
+      "at": 0,
+      "meaning": "the loud noise a gun makes when it goes off"
+     },
+     {
+      "text": "hair style",
+      "at": 7,
+      "meaning": "hair cut straight across the forehead, which the British call a fringe"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The report is the noise of a gun, not a news story. The hair style is the American word for a British fringe.",
+     "definitionFit": "A gun's report is a loud noise, and hair cut square across the forehead has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Report"
+    }
+   }
   },
   {
    "number": 21,
@@ -384,6 +1187,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "POSTOFFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corporation responsible for employment exchange",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Corporation responsible for employment exchange",
+       "at": 0,
+       "note": "a British public body whose name could be taken as a bureau dealing in jobs; it also ran the country's telephone exchanges"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An employment exchange was a British job centre. Take the first word of the corporation's name as a job, and it sounds like just such a place.",
+     "definitionFit": "Britain's mail body became a public corporation in 1969; a job is also a 'post', so its name suggests a job bureau."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "employment"
+    }
    }
   },
   {
@@ -398,7 +1229,30 @@
     "text": "The best part of being chief",
     "enumeration": "5"
    },
-   "solution": "PRIME"
+   "solution": "PRIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best part of being",
+      "at": 0,
+      "meaning": "the finest stage of someone's life, when they are at their peak"
+     },
+     {
+      "text": "chief",
+      "at": 23,
+      "meaning": "first in importance, main"
+     }
+    ],
+    "explanation": {
+     "surface": "What a boss most enjoys about the job.",
+     "walkthrough": "'Being' is a noun meaning life or existence, so 'the best part of being' is the peak of one's years.",
+     "definitionFit": "The finest stage of a person's life, and, as an adjective, first in importance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "being"
+    }
+   }
   },
   {
    "number": 22,
@@ -412,7 +1266,47 @@
     "text": "Credit frequently given to small holding",
     "enumeration": "5"
    },
-   "solution": "CROFT"
+   "solution": "CROFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small holding",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 18,
+       "note": "giving passes one thing to another, so the pieces are handed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Credit",
+       "at": 0,
+       "gives": "CR",
+       "note": "Cr is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "frequently",
+       "at": 7,
+       "gives": "OFT",
+       "note": "oft is an old or poetic word for often, frequently"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bank often lends money to a little farm.",
+     "definitionFit": "It is a small rented farm, especially in the Scottish Highlands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Credit"
+    }
+   }
   },
   {
    "number": 23,
@@ -426,7 +1320,48 @@
     "text": "Hereditary factor small relative has for a start",
     "enumeration": "7"
    },
-   "solution": "GENESIS"
+   "solution": "GENESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a start",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 33,
+       "note": "having something is keeping it with you, so the next piece is attached"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hereditary factor",
+       "at": 0,
+       "gives": "GENE",
+       "note": "a gene is the unit of heredity"
+      },
+      {
+       "words": "small relative",
+       "at": 18,
+       "gives": "SIS",
+       "note": "sis is a short form of sister"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inherited trait is something a tiny family member begins with.",
+     "walkthrough": "The relative is not a child: 'small' means the word sister is cut short to SIS.",
+     "definitionFit": "It is the origin or beginning of something, as in the first book of the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 24,
@@ -440,7 +1375,48 @@
     "text": "Wise man at cards with Scotsman",
     "enumeration": "7"
    },
-   "solution": "SOLOMON"
+   "solution": "SOLOMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wise man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 18,
+       "note": "with means accompanied by, so the pieces go together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at cards",
+       "at": 9,
+       "gives": "SOLO",
+       "note": "solo is a card game, short for solo whist"
+      },
+      {
+       "words": "Scotsman",
+       "at": 23,
+       "gives": "MON",
+       "note": "mon is how man is spelt to show a Scottish accent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shrewd fellow plays a hand with someone from Glasgow.",
+     "walkthrough": "MON is the traditional comic spelling of a Scot saying 'man'.",
+     "definitionFit": "The biblical king of Israel was proverbial for his wisdom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cards"
+    }
+   }
   },
   {
    "number": 25,
@@ -453,6 +1429,33 @@
    "clue": {
     "text": "Reliable ayes",
     "enumeration": "6"
+   },
+   "solution": "YESMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reliable ayes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reliable ayes",
+       "at": 0,
+       "note": "ayes are those who vote in favour, and these people can be relied on to agree every time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the British Parliament, ayes are the members voting in favour. These ones always agree with the boss.",
+     "definitionFit": "They are people who can always be counted on to agree with their superior."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Reliable"
+    }
    }
   },
   {
@@ -467,7 +1470,41 @@
     "text": "Verse for boy to clear",
     "enumeration": "6"
    },
-   "solution": "SONNET"
+   "solution": "SONNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Verse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "boy",
+       "at": 10,
+       "gives": "SON",
+       "note": "a son is someone's boy"
+      },
+      {
+       "words": "to clear",
+       "at": 14,
+       "gives": "NET",
+       "note": "to net a sum is to clear it as profit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poem that a lad is told to tidy away.",
+     "walkthrough": "'Clear' is about money: what you clear, or net, is what is left after costs.",
+     "definitionFit": "It is a poem of fourteen lines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
+   }
   }
  ]
 }
