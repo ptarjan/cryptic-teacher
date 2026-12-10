@@ -5927,9 +5927,13 @@ class _SlotBalancer:
         if share is None:
             return
         never_live = sum(1 for _, (v, _) in self.units_running() if never_read_unit(v))
-        ready = sum(1 for u, k in self.read_cands
-                    if never_read_unit(u) and k not in self.tried and k not in self.busy and not self.waits(u))
         room = never_read_floor(mem_gate.unit_ceiling()) - never_live
+        # Only the best `room` never-read reads count (first_reads.arrange's order): a scanned page of a group that files
+        # nothing is no reason to leave the better group's pages unscanned (12-10: 0 Telegraph 1960s scans started while
+        # Sunday Times 1930s-50s pages, 0 of 19 new, were ready).
+        best = itertools.islice((u for u, k in self.read_cands if never_read_unit(u) and k not in self.tried
+                                 and k not in self.busy), max(room, 0))
+        ready = sum(1 for u in best if not self.waits(u))
         if ready >= room:
             return
         self.feeders = frozenset(first_read_pages(u for u, k in self.read_cands if k not in self.tried and k not in self.busy))
