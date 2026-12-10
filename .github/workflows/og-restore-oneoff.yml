@@ -3,9 +3,9 @@
 # it stood before puzzle cards were limited to the last year: the cards in the
 # cache had been pruned). Run on master:
 #   gh workflow run og-restore-oneoff.yml --ref master -f artifact_id=<id>
-# In the pages concurrency group, so no deploy runs between its restore of the
-# current cache and its save (a deploy that restored the small cache and saved
-# after this would shadow the full one).
+# It saves under og-all-, a prefix no deploy uses yet: pages.yml, tests.yml and
+# nightly-smoke.yml move to it in a later commit, once this cache exists, so no
+# deploy in between can save a small cache that shadows it.
 name: One-off, restore the social cards from an old Pages artifact
 
 on:
@@ -21,10 +21,6 @@ on:
 permissions:
   contents: read
   actions: read
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   restore:
@@ -91,11 +87,11 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: og
-          key: og-cards-${{ github.sha }}-restored-${{ github.run_id }}
+          key: og-all-${{ github.sha }}-restored
       - name: Caches now
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh cache list --key og-cards- --sort created_at --json key,sizeInBytes,createdAt
+          gh cache list --key og- --sort created_at --json key,sizeInBytes,createdAt
           gh api "repos/$GITHUB_REPOSITORY/actions/cache/usage" --jq '"cache total: \(.active_caches_size_in_bytes/1e9) GB"'
