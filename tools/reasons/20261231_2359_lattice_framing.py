@@ -17,7 +17,7 @@ puzzle filed without every answer, no specific fix due. Answers only (solution_f
 from fix_reasons import Reason
 
 TEXT = "solution grid refused for its blocks, read again with the puzzle's own lattice (found by its blocks) as a framing"
-REREAD = "2026-12-10T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-10T15:26:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

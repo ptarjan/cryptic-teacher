@@ -24,7 +24,7 @@ due, whose kept reading (CROPS/solution_reads) has no "voted" mark. solved() rea
 from fix_reasons import Reason
 
 TEXT = "solution grid read short of lights the recogniser read whole, completed where the cell classifier is the second reader of each open cell or the enumeration splits a run-together"
-REREAD = "2026-12-31T23:59:00+00:00"  # the placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-10T15:26:00+00:00"  # the placeholder land_batch.sh stamps with the push time
 
 
 def due(row):

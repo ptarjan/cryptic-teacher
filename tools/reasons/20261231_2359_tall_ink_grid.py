@@ -14,7 +14,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "page whose printed solution grid was refused as a tall ink box (grid with a caption or text under it), now cut to its square top"
-REREAD = "2026-12-10T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-10T15:26:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 TALL_REFUSED = re.compile(r"the ink under the heading is (\d+)x(\d+)")
 
 
