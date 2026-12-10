@@ -15,8 +15,52 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "30 entries, 57 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "WOODSTOCK",
+   "2-down": "ORATOR",
+   "3-down": "DOLING",
+   "4-down": "TEDIUM",
+   "5-down": "CAUGHTINTHEDEEP",
+   "6-down": "LASTTRAIN",
+   "7-down": "DISALLOWS",
+   "8-down": "MAINSTAYS",
+   "9-across": "MARINA",
+   "10-across": "PALLADIUM",
+   "11-across": "STRAIN",
+   "12-across": "CONNAUGHT",
+   "13-across": "ARMLET",
+   "14-down": "UMBRELLAS",
+   "15-down": "PURITANIC",
+   "16-down": "STREETCAR",
+   "17-across": "TIP",
+   "17-down": "TIS",
+   "18-down": "PRY",
+   "19-across": "MOUNTAINRAILWAY",
+   "20-across": "STY",
+   "21-across": "RAILED",
+   "22-down": "BUTTON",
+   "24-down": "SCONCE",
+   "25-across": "PETULANCE",
+   "26-across": "LEANTO",
+   "27-across": "RESTORING",
+   "28-across": "ANIMAL",
+   "29-across": "SPINDRIER"
+  },
+  "looked": {
+   "23-down": {
+    "answer": "FAIRER",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,13 +71,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "Scott novel one might be thank, ful for during a coal shortage?",
-    "enumeration": "9",
-    "asPrinted": [
-     "ful"
-    ]
+    "text": "Scott novel one might be thankful for during a coal shortage?",
+    "enumeration": "9"
    },
-   "solution": "WOODSTOCK"
+   "solution": "WOODSTOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scott novel",
+      "at": 0,
+      "meaning": "Sir Walter Scott's 1826 tale of the English Civil War"
+     },
+     {
+      "text": "one might be thankful for during a coal shortage?",
+      "at": 12,
+      "meaning": "a pile of logs would keep the fire going when no coal can be had"
+     }
+    ],
+    "explanation": {
+     "surface": "A reader in a freezing house is grateful for a Walter Scott book.",
+     "walkthrough": "The second half needs the answer split in two: a supply of logs for the fire.",
+     "definitionFit": "Sir Walter Scott published a book of this title in 1826; split in two, the name is a supply of logs for burning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 2,
@@ -47,7 +112,56 @@
     "text": "He speaks at the centre or on either side",
     "enumeration": "6"
    },
-   "solution": "ORATOR"
+   "solution": "ORATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He speaks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "the centre",
+       "at": 13,
+       "note": "the middle, so one piece sits between the parts of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "on either side",
+         "at": 27,
+         "note": "both sides are filled alike, so the piece is used twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "at",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician gives speeches whether placed in the middle, on the left or on the right.",
+     "walkthrough": "The small words are the letters: AT is at 'the centre' with OR 'on either side' of it.",
+     "definitionFit": "A person who makes speeches in public does so by profession or talent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 3,
@@ -61,7 +175,61 @@
     "text": "Giving out spare rations, Fido holds nothing back",
     "enumeration": "6"
    },
-   "solution": "DOLING"
+   "solution": "DOLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giving out spare rations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 31,
+       "note": "to hold is to contain, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fido",
+       "at": 26,
+       "gives": "DOG",
+       "note": "Fido is a traditional name for a dog"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 45,
+         "note": "back signals that what it belongs to is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 37,
+         "gives": "NIL",
+         "note": "nil is nothing, as in a football score"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A generous pet shares all its leftover food.",
+     "walkthrough": "'holds nothing back' reads as one idiom, but its three words do separate jobs: 'holds' contains, and 'back' turns only the word for nothing.",
+     "definitionFit": "To dole is to hand out food or money in small, meagre shares."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 4,
@@ -75,7 +243,35 @@
     "text": "It means no interest over quite a long period",
     "enumeration": "6"
    },
-   "solution": "TEDIUM"
+   "solution": "TEDIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It means no interest over quite a long period",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It means no interest over quite a long period",
+       "at": 0,
+       "note": "the interest that is lacking is mental, not the kind a bank pays"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loan or savings account goes for years without earning anything.",
+     "walkthrough": "'interest' suggests banking; it means attention or excitement.",
+     "definitionFit": "Long-drawn-out boredom is a state in which nothing engages the mind for ages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "interest"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,7 +299,30 @@
      }
     ]
    },
-   "solution": "CAUGHTINTHEDEEP"
+   "solution": "CAUGHTINTHEDEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fate of the cod",
+      "at": 0,
+      "meaning": "this sea fish ends up in a trawler's nets far out in the ocean"
+     },
+     {
+      "text": "of the batsman attempting a big hit?",
+      "at": 23,
+      "meaning": "in cricket, a high ball hit far may be held by a fielder near the boundary"
+     }
+    ],
+    "explanation": {
+     "surface": "A fish and a cricketer come to the same unhappy end.",
+     "walkthrough": "In cricket the deep is the area near the boundary; a batsman is out if a fielder there holds the ball before it bounces.",
+     "definitionFit": "Trawlers net cod far out at sea; a cricketer who hits high is dismissed by a fielder near the boundary."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -123,7 +342,35 @@
      }
     ]
    },
-   "solution": "LASTTRAIN"
+   "solution": "LASTTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may have to run for it; one doesn't run after it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One may have to run for it; one doesn't run after it",
+       "at": 0,
+       "note": "the first 'run' is what a late passenger does; the second is what a scheduled service does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must dash to get something, yet never chases it.",
+     "walkthrough": "'one' changes meaning: first a passenger, then another service of the same kind, since none follows it that night.",
+     "definitionFit": "Passengers sprint to catch the day's final service, and no other rail service follows until morning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 7,
@@ -137,7 +384,45 @@
     "text": "Refuses to sanction the making of solid laws, perhaps",
     "enumeration": "9"
    },
-   "solution": "DISALLOWS"
+   "solution": "DISALLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuses to sanction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the making of",
+       "at": 20,
+       "note": "making something from these letters means building them into a new word"
+      },
+      {
+       "text": "perhaps",
+       "at": 46,
+       "note": "perhaps hints that the letters could take some other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "solid laws",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler perhaps will not approve firm legislation.",
+     "walkthrough": "'the making of' and 'perhaps' together signal rearranging SOLID LAWS.",
+     "definitionFit": "To sanction is to permit, so refusing to do so is forbidding or rejecting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "solid"
+    }
+   }
   },
   {
    "number": 8,
@@ -151,7 +436,35 @@
     "text": "The kind of guys most depended upon for support",
     "enumeration": "9"
    },
-   "solution": "MAINSTAYS"
+   "solution": "MAINSTAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The kind of guys most depended upon for support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The kind of guys most depended upon for support",
+       "at": 0,
+       "note": "the guys are ropes that hold something upright, such as a ship's mast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are the reliable fellows everybody leans on.",
+     "walkthrough": "'guys' looks like men, but a guy is also a rope that steadies a mast or tent.",
+     "definitionFit": "On a sailing ship these ropes brace the principal mast; figuratively they are the chief supporters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "guys"
+    }
+   }
   },
   {
    "number": 9,
@@ -165,7 +478,41 @@
     "text": "An attraction to yachtsmen in the Tamar, in Avonmouth, and other places",
     "enumeration": "6"
    },
-   "solution": "MARINA"
+   "solution": "MARINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An attraction to yachtsmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "pick": 1,
+       "note": "what is wanted lies within the letters of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Tamar, in Avonmouth, and other places",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors are drawn to a spot on West Country waters such as the Tamar and Avonmouth.",
+     "walkthrough": "The Tamar is a river in south-west England and Avonmouth a port near Bristol; the place names look like geography but are there for their letters.",
+     "definitionFit": "A harbour with moorings for pleasure boats draws people who sail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tamar"
+    }
+   }
   },
   {
    "number": 10,
@@ -179,7 +526,46 @@
     "text": "A dull map one revised as a classical safeguard",
     "enumeration": "9"
    },
-   "solution": "PALLADIUM"
+   "solution": "PALLADIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a classical safeguard",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revised",
+       "at": 15,
+       "note": "to revise is to alter, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dull map",
+       "at": 0
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "I",
+       "note": "the Roman numeral for 1 is I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reworks a boring map into a protective measure from the ancient world.",
+     "walkthrough": "'revised' rearranges A DULL MAP together with I. The safeguard was a statue of Pallas Athene that protected Troy.",
+     "definitionFit": "The statue of Pallas Athene at Troy was believed to keep the city safe as long as it stayed there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "map"
+    }
+   }
   },
   {
    "number": 11,
@@ -193,7 +579,30 @@
     "text": "An air filter, possibly",
     "enumeration": "6"
    },
-   "solution": "STRAIN"
+   "solution": "STRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An air",
+      "at": 0,
+      "meaning": "an air here is a tune or melody"
+     },
+     {
+      "text": "filter, possibly",
+      "at": 7,
+      "meaning": "to pass a liquid through a sieve"
+     }
+    ],
+    "explanation": {
+     "surface": "Perhaps a device for cleaning the atmosphere in a room.",
+     "walkthrough": "'air filter' reads as one gadget, but the clue breaks between the two words.",
+     "definitionFit": "As a noun it is a melody, as in music heard faintly; as a verb it is to sieve out solids."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 12,
@@ -207,7 +616,36 @@
     "text": "Part of Ireland to commit nothing to memory?",
     "enumeration": "9"
    },
-   "solution": "CONNAUGHT"
+   "solution": "CONNAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of Ireland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CON NAUGHT",
+     "parts": [
+      {
+       "words": "to commit nothing to memory",
+       "at": 16,
+       "note": "to con is an old verb for learning by heart, and naught is nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere in Ireland, a person is asked to learn nothing at all.",
+     "walkthrough": "CON is an old word meaning learn by heart, so someone who learns nothing would con naught.",
+     "definitionFit": "It is the western province of the island, one of four with Ulster, Munster and Leinster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "commit"
+    }
+   }
   },
   {
    "number": 13,
@@ -221,7 +659,34 @@
     "text": "A personal ring of authority often",
     "enumeration": "6"
    },
-   "solution": "ARMLET"
+   "solution": "ARMLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A personal ring of authority often",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A personal ring of authority often",
+       "at": 0,
+       "note": "the ring is a band worn on the body, often to show that the wearer holds some office"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone important habitually wears a signet on the finger.",
+     "walkthrough": "'ring' suggests a finger; this band goes round a thicker part of the body.",
+     "definitionFit": "A band worn round the upper limb can show the wearer's official rank or duty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 14,
@@ -235,7 +700,34 @@
     "text": "Portable shelters, simple to put up in bad weather",
     "enumeration": "9"
    },
-   "solution": "UMBRELLAS"
+   "solution": "UMBRELLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Portable shelters, simple to put up in bad weather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Portable shelters, simple to put up in bad weather",
+       "at": 0,
+       "note": "the shelters are carried in the hand and opened over the head when it rains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campers want tents that are easily pitched in a storm.",
+     "walkthrough": "'shelters' and 'put up' suggest tents; these are opened overhead.",
+     "definitionFit": "Carried in the hand and opened with a push, they keep rain off a walker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "shelters"
+    }
+   }
   },
   {
    "number": 15,
@@ -249,7 +741,49 @@
     "text": "Scrupulously virtuous Carthaginian embracing Miss Hayworth!",
     "enumeration": "9"
    },
-   "solution": "PURITANIC"
+   "solution": "PURITANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scrupulously virtuous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 35,
+       "note": "to embrace is to put arms around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Carthaginian",
+       "at": 22,
+       "gives": "PUNIC",
+       "note": "Punic means of Carthage, as in the Punic Wars with Rome"
+      },
+      {
+       "words": "Miss Hayworth",
+       "at": 45,
+       "gives": "RITA",
+       "note": "Rita Hayworth was a Hollywood film star of the 1940s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strictly moral man of ancient Carthage hugs a film star.",
+     "walkthrough": "Carthage fought the Punic Wars against Rome; 'embracing' is a hug in the story but a container in the wordplay, around the film star's first name.",
+     "definitionFit": "Strict religious reformers of the 16th and 17th centuries gave their name to this rigid sort of morality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "embracing"
+    }
+   }
   },
   {
    "number": 16,
@@ -269,7 +803,42 @@
      }
     ]
    },
-   "solution": "STREETCAR"
+   "solution": "STREETCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "public transport across the Atlantic",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 11,
+       "note": "an arrangement is an ordering, so the letters are set in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Carteret's",
+       "at": 0,
+       "gives": "CARTERETS",
+       "note": "taken as written, with its final S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody called Carteret has organised a passage to America by liner or plane.",
+     "walkthrough": "'arrangement' reorders CARTERETS. 'across the Atlantic' does not mean a crossing: it means in America.",
+     "definitionFit": "Americans use this name for what the British call a tram."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "across"
+    }
+   }
   },
   {
    "number": 17,
@@ -283,7 +852,30 @@
     "text": "A piece of advice one is often required to give when travelling",
     "enumeration": "3"
    },
-   "solution": "TIP"
+   "solution": "TIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A piece of advice",
+      "at": 0,
+      "meaning": "a useful hint, such as one for a horse race"
+     },
+     {
+      "text": "one is often required to give when travelling",
+      "at": 18,
+      "meaning": "waiters, porters and taxi drivers expect this small sum of money"
+     }
+    ],
+    "explanation": {
+     "surface": "Travellers are forever being asked for their guidance.",
+     "walkthrough": "The clue reads as one sentence about advice, but what the traveller gives is money.",
+     "definitionFit": "It is a helpful hint, and also the gratuity handed to porters and waiters on a journey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "give"
+    }
+   }
   },
   {
    "number": 17,
@@ -297,7 +889,35 @@
     "text": "It is compressed by the poet",
     "enumeration": "3"
    },
-   "solution": "TIS"
+   "solution": "TIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is compressed by the poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is compressed by the poet",
+       "at": 0,
+       "note": "the two words 'It is' are what a poet squeezes into one syllable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet squashes something.",
+     "walkthrough": "'It is' looks like the start of a sentence; it is the very phrase being shortened.",
+     "definitionFit": "Verse often contracts the opening pair of words here to a single syllable."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "It"
+    }
+   }
   },
   {
    "number": 18,
@@ -311,7 +931,34 @@
     "text": "One must be curious to do so",
     "enumeration": "3"
    },
-   "solution": "PRY"
+   "solution": "PRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One must be curious to do so",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One must be curious to do so",
+       "at": 0,
+       "note": "curious here means nosy, wanting to know other people's business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only an odd person would do such a thing.",
+     "walkthrough": "'curious' could mean strange, but here it means inquisitive.",
+     "definitionFit": "Snooping into other people's affairs takes an inquisitive nature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "curious"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,7 +978,35 @@
      }
     ]
    },
-   "solution": "MOUNTAINRAILWAY"
+   "solution": "MOUNTAINRAILWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It enables people to attain a high position without effort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It enables people to attain a high position without effort",
+       "at": 0,
+       "note": "the high position is literal, a summit, and passengers simply sit while they are carried up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some unfair advantage lets people rise to the top of their career without working.",
+     "walkthrough": "'high position' suggests a top job; take it as height above sea level.",
+     "definitionFit": "Its carriages haul passengers up to a summit, as on Snowdon, so nobody needs to climb."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "position"
+    }
+   }
   },
   {
    "number": 20,
@@ -345,7 +1020,40 @@
     "text": "A pen that is among the best you can buy",
     "enumeration": "3"
    },
-   "solution": "STY"
+   "solution": "STY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 14,
+       "note": "to be among things is to be in their midst, so look within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the best you can buy",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper praises a top-quality writing instrument.",
+     "walkthrough": "'pen' looks like something to write with, but it is an enclosure for pigs.",
+     "definitionFit": "Pigs are kept in this enclosure on a farm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pen"
+    }
+   }
   },
   {
    "number": 21,
@@ -359,7 +1067,43 @@
     "text": "The artillery I commanded used abusive language!",
     "enumeration": "6"
    },
-   "solution": "RAILED"
+   "solution": "RAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used abusive language",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The artillery",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA stands for the Royal Artillery, the British Army's gunners"
+      },
+      {
+       "words": "I",
+       "at": 14
+      },
+      {
+       "words": "commanded",
+       "at": 16,
+       "gives": "LED",
+       "note": "to have commanded troops is to have led them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer recalls that the gunners under them swore badly.",
+     "definitionFit": "To rail at someone is to complain or scold in bitter, insulting terms."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -373,7 +1117,51 @@
     "text": "A knob that may be pressed down but not up",
     "enumeration": "6"
    },
-   "solution": "BUTTON"
+   "solution": "BUTTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A knob that may be pressed down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "but",
+       "at": 32,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 40,
+         "note": "in a down entry, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 36,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A switch works in one direction only.",
+     "walkthrough": "'but not up' seems to finish the description, but it is the wordplay: BUT, then NOT turned to TON by 'up'.",
+     "definitionFit": "A doorbell or a lift control has one of these, worked by a finger's push."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 23,
@@ -384,8 +1172,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Oh, thou art than the evening air\" (Marlowe)",
+    "text": "\"Oh, thou art — than the evening air\" (Marlowe)",
     "enumeration": "6"
+   },
+   "solution": "FAIRER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oh, thou art — than the evening air\" (Marlowe)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oh, thou art — than the evening air\" (Marlowe)",
+       "at": 1,
+       "note": "a quotation with a word left out: Doctor Faustus is praising the beauty of Helen of Troy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lover in an old play compares someone with the night sky.",
+     "walkthrough": "The line is from Marlowe's play Doctor Faustus, where Faustus addresses Helen of Troy; supply the missing comparative.",
+     "definitionFit": "Faustus tells Helen of Troy that she is more beautiful than the evening air clad in a thousand stars."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -400,7 +1215,30 @@
     "text": "Such a candlestick would be fine at Oxford",
     "enumeration": "6"
    },
-   "solution": "SCONCE"
+   "solution": "SCONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a candlestick",
+      "at": 0,
+      "meaning": "a holder for a light, often fixed to a wall on a bracket"
+     },
+     {
+      "text": "fine at Oxford",
+      "at": 28,
+      "meaning": "a fine is a penalty; students who broke dining-hall manners had to buy or drink ale"
+     }
+    ],
+    "explanation": {
+     "surface": "A handsome candle-holder would suit an Oxford college.",
+     "walkthrough": "'fine' reads as 'suitable' but is a penalty: Oxford undergraduates who broke etiquette at dinner had to pay with ale.",
+     "definitionFit": "It is a bracketed candle-holder, and also the Oxford students' penalty of ale for bad manners at dinner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fine"
+    }
+   }
   },
   {
    "number": 25,
@@ -414,7 +1252,35 @@
     "text": "The patient will not be expected to show it",
     "enumeration": "9"
    },
-   "solution": "PETULANCE"
+   "solution": "PETULANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The patient will not be expected to show it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The patient will not be expected to show it",
+       "at": 0,
+       "note": "the patient are people who keep their temper, not someone in hospital"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone under a doctor's care need not reveal some part or symptom.",
+     "walkthrough": "'The patient' looks like one sick person; it means everyone with patience.",
+     "definitionFit": "Peevish bad temper is the opposite of what calm, forbearing people display."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patient"
+    }
+   }
   },
   {
    "number": 26,
@@ -434,7 +1300,40 @@
      }
     ]
    },
-   "solution": "LEANTO"
+   "solution": "LEANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An out-house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in which there are always",
+       "at": 13,
+       "note": "the phrase says something is contained, so look within the words alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clean towels",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-kept outdoor washroom never runs short of fresh linen.",
+     "walkthrough": "The indicator 'in which there are always' works the other way round: the out-house is found in the clean towels.",
+     "definitionFit": "A shed with a sloping roof propped against a larger building's wall is a kind of outbuilding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "towels"
+    }
+   }
   },
   {
    "number": 27,
@@ -448,7 +1347,46 @@
     "text": "Making good or taking it easy outside",
     "enumeration": "9"
    },
-   "solution": "RESTORING"
+   "solution": "RESTORING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 30,
+       "note": "one piece stands on the outside, wrapped around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taking it easy",
+       "at": 15,
+       "gives": "RESTING",
+       "note": "to take it easy is to rest"
+      },
+      {
+       "words": "or",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is either doing repairs or lounging in the garden.",
+     "walkthrough": "'or' looks like a mere joining word but supplies two letters; 'outside' puts RESTING around it.",
+     "definitionFit": "To make good damage is to repair it, bringing a thing back to its former state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 28,
@@ -462,7 +1400,43 @@
     "text": "A beast bringing back a thin plate?",
     "enumeration": "6"
    },
-   "solution": "ANIMAL"
+   "solution": "ANIMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A beast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "bringing back",
+       "at": 8,
+       "note": "to bring back is to return, so what it points at is read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a thin plate",
+       "at": 22,
+       "gives": "LAMINA",
+       "note": "a lamina is a thin plate or layer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-trained creature fetches some crockery.",
+     "walkthrough": "The plate is a scientific layer, LAMINA, not a dish; 'bringing back' turns it round.",
+     "definitionFit": "Both words name any living creature other than a human or plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "plate"
+    }
+   }
   },
   {
    "number": 29,
@@ -482,7 +1456,35 @@
      }
     ]
    },
-   "solution": "SPINDRIER"
+   "solution": "SPINDRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a constant whirl of activity when it goes in the laundry!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's a constant whirl of activity when it goes in the laundry!",
+       "at": 0,
+       "note": "the whirl is literal rotation, and 'goes' means is switched on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone in the laundry is frantically busy once something arrives there.",
+     "walkthrough": "'goes' means 'works', and the 'whirl' is a drum rotating at speed.",
+     "definitionFit": "This machine whirls wet washing round at speed to drive out the water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "whirl"
+    }
+   }
   }
  ]
 }
