@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""The read-only checks the burn makes before it pays for a run, for a window of ids in one python process.
+
+pool_launch used to start one python per check per launch (the puzzle's path, the nightly's lock, the
+clue-list plausibility, the clue/answer fit, the grid's symmetry, the Quick-clue test: ~6 starts a launch,
+serial in the shell that also commits). It asks once per window of the queue now; the answers are kept in the
+shell (pool_checks_of) and the recording of a refusal stays there.
+
+    ids | tools/launch_checks.py
+
+prints, for each id, one line "ID<TAB>path<TAB>PATH" (PATH empty when the puzzle has no file in this tree)
+and one line "ID<TAB>KIND<TAB>WHY" for every check that refuses it, KIND one of:
+  nightly      the nightly's unit for it is running (WHY empty)
+  implausible  no grid can hold its clue list (clues_only.not_solvable_why): a solve is not paid for
+  misfiled     its clues belong to another puzzle than its answers (clue_answer_fit.misfiled)
+  gridcut      a scan-read grid that is not half-turn symmetric (grid_halfturn.held)
+  quickset     a Gale Telegraph page's Quick clue list filed as the cryptic's (quick_set_held.held)
+WHY is what the single-id tools print (tools/clues_only.py implausible, clue_answer_fit.py check,
+grid_halfturn.py check, quick_set_held.py check), so the burn's log and the ledgers' reasons stay as they were.
+A check that fails to run refuses nothing, as the single-id call that exits non-zero with no output did.
+Exit status 0; the caller falls back to the single-id tools when this does not run at all.
+"""
+import json
+import sys
+from pathlib import Path
+
+
+def lines_for(pids):
+    """(id, kind, why) for each id, in the order pool_launch asks."""
+    import clue_answer_fit
+    import clues_only
+    import grid_halfturn
+    import puzzle_paths
+    import quick_set_held
+    import unit_queue
+    daily = unit_queue.Ledger("daily")
+    reviewed = clue_answer_fit.reviewed_ok()
+    for pid in pids:
+        path = puzzle_paths.find(pid) or ""
+        yield pid, "path", str(path)
+        try:
+            if daily.running(f"annotate:{pid}"):
+                yield pid, "nightly", ""
+        except Exception:
+            pass
+        try:
+            record = clues_only.read(pid)
+            why = clues_only.not_solvable_why(record) if record else None
+            if why:
+                yield pid, "implausible", f"{pid}: {why}"
+        except Exception:
+            pass
+        if not path:
+            continue
+        try:
+            puzzle = json.loads(Path(path).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for kind, ask in (
+                ("misfiled", lambda: None if pid in reviewed else clue_answer_fit.misfiled(
+                    puzzle, clue_answer_fit.neighbour_loader(puzzle.get("id") or pid))),
+                ("gridcut", lambda: grid_halfturn.held(puzzle)),
+                ("quickset", lambda: quick_set_held.held(puzzle))):
+            try:
+                why = ask()
+            except Exception:
+                continue
+            if why:
+                yield pid, kind, f"clue_answer_fit.py: {pid}: {why}" if kind == "misfiled" else why
+
+
+def main():
+    pids = list(dict.fromkeys(sys.stdin.read().split()))
+    for pid, kind, why in lines_for(pids):
+        print(f"{pid}\t{kind}\t{' '.join(str(why).split())}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

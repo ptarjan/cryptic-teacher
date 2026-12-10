@@ -51,8 +51,8 @@ launch=$(awk '/^pool_launch\(\) \{/,/^\}/' tools/prereset_backfill.sh)
 # shellcheck disable=SC2016  # the patterns match the literal text
 check "only the annotate pool gives a run a fill path" \
   "$(grep -c '^[^#]*fill="\$RUNS/\$id\.fill"$' tools/prereset_backfill.sh) $(grep -B3 'fill="\$RUNS' <<<"$launch" | grep -c 'WAVE_WHAT" = Annotate')" "1 1"
-check "the burn checks the fill only through solve_applied" \
-  "$(grep -c '^[^#]*worker_apply ' tools/prereset_backfill.sh) $(awk '/^solve_applied\(\) \{/,/^\}/' tools/prereset_backfill.sh | grep -c 'worker_apply ')" "1 1"
+check "the burn checks the fill only through pool_apply_fill, which solve_applied and the run's own subshell call" \
+  "$(grep -c '^[^#]*worker_apply ' tools/prereset_backfill.sh) $(awk '/^pool_apply_fill\(\) \{/,/^\}/' tools/prereset_backfill.sh | grep -c 'worker_apply ') $(awk '/^solve_applied\(\) \{/,/^\}/' tools/prereset_backfill.sh | grep -c 'pool_apply_fill ') $(awk '/^pool_launch\(\) \{/,/^\}/' tools/prereset_backfill.sh | grep -c 'pool_apply_fill ')" "1 1 1 1"
 
 echo "what is done to one puzzle after its run is the worker's alone"
 # Validating a puzzle, committing it, pushing it on its own, reopening its

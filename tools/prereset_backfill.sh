@@ -648,16 +648,27 @@ pool_fill_kept() {
 # committed puzzle and puts the run's annotations back on it. A rejected one
 # ships nothing and is recorded in the solve ledger, which keeps it out of the
 # queue until its inputs change.
+pool_apply_fill() {   # id -> worker_apply's status for the run's finished fill
+  local id="$1"
+  # The fill is the model's that ran it (run_claude's choice), not the shell's default.
+  WORKER_EFFORT="$(cat "$RUNS/$id.effort" 2>/dev/null || echo "$ANNOTATE_EFFORT")" \
+  WORKER_MODEL="$(cat "$RUNS/$id.model" 2>/dev/null || echo "$MODEL")" \
+    worker_apply "$id" "$RUNS/$id.fill" "/tmp/ct-prereset-$id.txt" "/tmp/ct-prereset-$id.verdict" "$RUNS/$id.sid" "/tmp/ct-prereset-$id.resume"
+}
 solve_applied() {
   local id="$1" fill="$RUNS/$1.fill" verdict="/tmp/ct-prereset-$1.verdict"
   if [ "$DRY_RUN" = 1 ]; then
     echo "  [$id] would apply the fill"
   else
-    # The fill is the model's that ran it (run_claude's choice), not the shell's default.
-    WORKER_EFFORT="$(cat "$RUNS/$id.effort" 2>/dev/null || echo "$ANNOTATE_EFFORT")" \
-    WORKER_MODEL="$(cat "$RUNS/$id.model" 2>/dev/null || echo "$MODEL")" \
-      worker_apply "$id" "$fill" "/tmp/ct-prereset-$id.txt" "$verdict" "$RUNS/$id.sid" "/tmp/ct-prereset-$id.resume"
-    case $? in
+    # The run's own subshell applied it when it ended (pool_launch), off this serial shell, and left
+    # worker_apply's status in a file; a run an older shell started, or one that failed, is applied here.
+    local ar applied="/tmp/ct-prereset-$id.apply"
+    if [ -s "$applied" ]; then
+      ar=$(<"$applied"); rm -f "$applied"
+    else
+      pool_apply_fill "$id"; ar=$?
+    fi
+    case $ar in
       0) ;;
       3) # Mendable (worker_mendable): resumed next, its note and fill kept.
          rm -f "$verdict"
@@ -827,10 +838,62 @@ pool_what() {
   fi
 }
 
+# The read-only checks before a launch (tools/launch_checks.py), one python start per window of the queue
+# ahead instead of ~6 per launch, answers kept until the next checkpoint clears them (pool_interval_start).
+# LAUNCH_CHECK[id] holds the refusing checks as "kind<TAB>why" lines, or "!" when the window could not be
+# read, and the single-id tools are asked instead, as before.
+declare -A LAUNCH_CHECK=() LAUNCH_PATH=()
+pool_checks_of() {
+  local id="$1" win k kind why out
+  [ -z "${LAUNCH_CHECK[$id]+x}" ] || return 0
+  win=("$id" "${queue[@]:$((at + 1)):59}")
+  if out=$(printf '%s\n' "${win[@]}" | tools/low_cpu.sh python3 tools/launch_checks.py 2>/dev/null); then
+    for k in "${win[@]}"; do LAUNCH_CHECK[$k]=""; LAUNCH_PATH[$k]=""; done
+    while IFS=$'\t' read -r k kind why; do
+      [ -n "$k" ] || continue
+      if [ "$kind" = path ]; then LAUNCH_PATH[$k]=$why; else LAUNCH_CHECK[$k]+="$kind"$'\t'"$why"$'\n'; fi
+    done <<<"$out"
+  else
+    for k in "${win[@]}"; do LAUNCH_CHECK[$k]="!"; done
+  fi
+}
+pool_path() {   # the puzzle's file, from the window (pool_checks_of must have run, outside this subshell)
+  if [ "${LAUNCH_CHECK[$1]-!}" = "!" ]; then python3 tools/puzzle_paths.py "$1" 2>/dev/null
+  else printf '%s' "${LAUNCH_PATH[$1]:-}"; fi
+}
+REFUSED_WHY=""
+pool_refused() {   # id kind: 0 when that check refuses the id, its reason in REFUSED_WHY
+  local id="$1" kind="$2" k why
+  REFUSED_WHY=""
+  if [ "${LAUNCH_CHECK[$id]-!}" = "!" ]; then
+    case "$kind" in
+      nightly) python3 tools/unit_queue.py running daily "annotate:$id" 2>/dev/null; return ;;   # 0: its lock is held
+      implausible) REFUSED_WHY=$(python3 tools/clues_only.py implausible "$id") && return 1 ;;
+      misfiled) REFUSED_WHY=$(python3 tools/clue_answer_fit.py check "$id") && return 1 ;;
+      gridcut) REFUSED_WHY=$(python3 tools/grid_halfturn.py check "$id") && return 1 ;;
+      quickset) REFUSED_WHY=$(python3 tools/quick_set_held.py check "$id") && return 1 ;;
+    esac
+    [ -n "$REFUSED_WHY" ]
+    return
+  fi
+  while IFS=$'\t' read -r k why; do
+    [ "$k" = "$kind" ] && { REFUSED_WHY=$why; return 0; }
+  done <<<"${LAUNCH_CHECK[$id]}"
+  return 1
+}
+pool_refuse() {   # id kind: 0 when refused and recorded against its inputs (the worker_implausible way)
+  local id="$1" kind="$2" ledger=annotate verb=annotating
+  pool_refused "$id" "$kind" && [ -n "$REFUSED_WHY" ] || return 1
+  [ "$kind" != implausible ] || { ledger=solve; verb=solving; }
+  echo "  [$id] not $verb: $REFUSED_WHY"
+  python3 tools/failed_inputs.py record "$ledger" "$id" --judged --reason "$REFUSED_WHY" >/dev/null || true
+}
+
 pool_launch() {
   local id="$1" prompt wait_us fill="" pfile
   # A queued id whose file is gone from this tree (renamed or unfiled since the plan was read): no run, no alert.
-  pfile=$(python3 tools/puzzle_paths.py "$id" 2>/dev/null)
+  pool_checks_of "$id"
+  pfile=$(pool_path "$id")
   [ -f "$pfile" ] || { echo "  [$id] no puzzle file in this tree (renamed or unfiled), skipped"; return 1; }
   # Cold solves are held (owner 12-10, prereset_plan.cold_hold): no run STARTS a solve of a puzzle
   # without all its answers unless it is a hand request or the release rule lets it go. A conversation
@@ -843,15 +906,15 @@ pool_launch() {
   # buys the annotation, so the burn does not buy it a second time (12-05
   # timesjumbo-445, annotated by both at once). The daily skips the burn's
   # in-flight puzzles the same way (daily_update.sh, burn_has_in_flight).
-  [ "$DRY_RUN" != 1 ] && python3 tools/unit_queue.py running daily "annotate:$id" 2>/dev/null &&
+  [ "$DRY_RUN" != 1 ] && pool_refused "$id" nightly &&
     { echo "  [$id] skipped: the nightly is annotating it now"; return 1; }
   # A clue list no grid can hold is recorded, not solved (worker_implausible);
   # a conversation already under way is left to finish.
   [ "$WAVE_WHAT" = Annotate ] && [ ! -s "$RUNS/$id.sid" ] && [ "$DRY_RUN" != 1 ] &&
-    worker_implausible "$id" && return 1
+    pool_refuse "$id" implausible && return 1
   # Clues from another puzzle than the grid's answers: recorded for a refetch, no session.
   [ "$WAVE_WHAT" = Annotate ] && [ ! -s "$RUNS/$id.sid" ] && [ "$DRY_RUN" != 1 ] &&
-    worker_misfiled "$id" && return 1
+    pool_refuse "$id" misfiled && return 1
   # A puzzle already hinted whole, with nothing missing and nothing on the
   # shape list (a stale queue entry: the plan was read before its rows were
   # pruned), would be rewritten whole by annotate_check.to_write's None. Skip.
@@ -860,10 +923,10 @@ pool_launch() {
     { echo "  [$id] skipped: already fully hinted and nothing is due on it"; return 1; }
   # A scan-read grid that is not half-turn symmetric: recorded and held for the scan fix, no session.
   [ "$WAVE_WHAT" = Annotate ] && [ ! -s "$RUNS/$id.sid" ] && [ "$DRY_RUN" != 1 ] &&
-    worker_gridcut "$id" && return 1
+    pool_refuse "$id" gridcut && return 1
   # A Gale Telegraph page's Quick clue list filed as the cryptic's: recorded and held for the reread, no session.
   [ "$WAVE_WHAT" = Annotate ] && [ ! -s "$RUNS/$id.sid" ] && [ "$DRY_RUN" != 1 ] &&
-    worker_quickset "$id" && return 1
+    pool_refuse "$id" quickset && return 1
   # A finished fill the media disk's absence kept (worker_apply's 4) is applied now, before any model call.
   pool_fill_kept "$id" && return 1
   # A cold solve whose filing compares the answers with the blog posts cached on the media disk
@@ -910,8 +973,15 @@ pool_launch() {
   [ -s "$RUNS/$id.bag" ] && prompt=$(bag_prompt "$RUNS/$id.bag" "$id")
   # The run leaves its status in a file too, for a shell that re-execed while
   # it ran and so cannot wait for it (pool_reap).
-  rm -f "/tmp/ct-prereset-$id.rc"
-  { run_claude "$id" "$prompt" "$fill"; rc=$?; echo "$rc" >"/tmp/ct-prereset-$id.rc"; exit "$rc"; } &
+  rm -f "/tmp/ct-prereset-$id.rc" "/tmp/ct-prereset-$id.apply"
+  # A solving run applies its own fill when it ends (worker_apply: the applier's check, ~10 s and more
+  # of python, with the second look inside it), here in its own subshell and not in the serial commit
+  # shell; its git steps hold the index lock (restore_puzzle, worker_withdraw). The status goes in a
+  # file, written before the .rc one, and solve_applied acts on it: the queue and the ledgers stay the
+  # main shell's. A run that failed is not applied (handle_failed_run keeps its fill as it did).
+  { run_claude "$id" "$prompt" "$fill"; rc=$?
+    [ "$rc" -eq 0 ] && [ -n "$fill" ] && [ "$DRY_RUN" != 1 ] && { pool_apply_fill "$id"; echo "$?" >"/tmp/ct-prereset-$id.apply"; }
+    echo "$rc" >"/tmp/ct-prereset-$id.rc"; exit "$rc"; } &
   [ -n "$fill" ] && POOL_SOLVING[$!]=1
   POOL_RUNS[$!]="$id"
   POOL_LAUNCHED_US=${EPOCHREALTIME/[.,]/}
@@ -1429,6 +1499,7 @@ pool_finished() {
 # shrinks as annotations land.
 pool_interval_start() {
   WAVE_FAILED_IDS=()
+  LAUNCH_CHECK=() LAUNCH_PATH=()   # read again: a puzzle repaired since is no longer refused
   POOL_DONE=0
   # The order is tools/prereset_plan.py --cover-first's (head_of_queue), which
   # re-sorts the whole of queue[at..], so what the re-read appends takes its

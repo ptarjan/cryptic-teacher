@@ -52,7 +52,8 @@ EXHAUSTED=99        # the script exports it at its top level; pool_topup_room co
 RESET_AT=0 LANDING_FILE="$tree/landing"   # the script sets them at its top level; weekly_read records the landing in them
 eval "$(grep -E '^(declare -A )?POOL_[A-Z_]+=' "$SCRIPT")"
 declare -A NOTHING_DUE=()   # pool_nothing_due keeps its answers here; the script declares it at top level
-declare -A COLD_HELD=()     # pool_cold_held keeps its answers here; the script declares it at top level
+declare -A COLD_HELD=() LAUNCH_CHECK=() LAUNCH_PATH=()   # the launch window answers; the script declares them at top level
+REFUSED_WHY=""
 COLD_STATE_FILE=""
 pool_held_sig() { echo "sig-${HOLD_SIG:-0}"; }   # the signature of the hold's files: a git and a stat call, set by the test
 declare -A SHAPE_RULE_OF=()  # pool_what reads the rule that listed a puzzle; the script declares it at top level
@@ -63,8 +64,8 @@ NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # the script sets the
 ledger_tick() { :; }        # the sync's cost-ledger tick; run_pool calls it
 for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drain pool_interval_start pool_checkpoint run_pool \
           pool_replan pool_plan_mismatch pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_adopted_done pool_nothing_due \
-          pool_cold_held pool_held_tick \
-          needs_solve solve_applied pool_fill_kept resumed_first reload_due; do
+          pool_cold_held pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
+          needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   if [ -z "$block" ]; then echo "FAIL tools/prereset_backfill.sh no longer defines $fn()"; exit 1; fi
   eval "$block"
@@ -209,6 +210,7 @@ python3() {
       fi
       echo "hints $2" >>"$EVENTS" ;;
     tools/own_rows.py) : ;;
+    tools/launch_checks.py) return 1 ;;   # the window is not read here: the single-id tools below answer
     tools/clues_only.py) return 1 ;;   # implausible: no clue list here is
     *) echo "unexpected python3 $*" >&2; return 1 ;;
   esac
@@ -522,11 +524,12 @@ set -uo pipefail
 CODE=old
 eval "$(grep -E '^(declare -A )?POOL_[A-Z_]+=' "$SCRIPT")"
 declare -A NOTHING_DUE=()   # pool_nothing_due keeps its answers here; the script declares it at top level
-declare -A COLD_HELD=()     # pool_cold_held keeps its answers here; the script declares it at top level
+declare -A COLD_HELD=() LAUNCH_CHECK=() LAUNCH_PATH=()   # the launch window answers; the script declares them at top level
+REFUSED_WHY=""
 pool_held_tick() { :; }     # the held ids' drop is tested above
 tools/low_cpu.sh() { "$@"; }   # the python3 stub below, not a niced real one
-for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adopted_done pool_nothing_due pool_cold_held pool_interval_start \
-          pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_topup pool_topup_room weekly_read reload_due; do
+for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adopted_done pool_nothing_due pool_cold_held pool_checks_of pool_path pool_refused pool_refuse pool_interval_start \
+          pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_topup pool_topup_room weekly_read reload_due pool_apply_fill; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   [ -n "$block" ] || { echo "ALERT tools/prereset_backfill.sh no longer defines $fn()" >>"$EVENTS"; exit 1; }
   eval "$block"
@@ -580,6 +583,8 @@ python3() {
     tools/weekly_usage.py) echo 10 ;;
     tools/annotate_check.py) return 1 ;;   # --nothing-due: there is work
     tools/unit_queue.py) return 1 ;;   # the nightly is annotating none of these
+    tools/launch_checks.py) return 1 ;;   # the window is not read here: the single-id tools answer
+    tools/clues_only.py|tools/clue_answer_fit.py|tools/grid_halfturn.py|tools/quick_set_held.py) return 0 ;;   # no check refuses
     tools/prereset_plan.py) return 1 ;;   # --media-held: the media disk is there
     *) echo "ALERT unexpected python3 $*" >>"$EVENTS"; return 1 ;;
   esac
