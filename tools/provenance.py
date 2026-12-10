@@ -718,7 +718,8 @@ def unverified(puzzle):
     one the paper or a blog printed).
 
     {"kind", "printed", "ours"}: `printed` the answered lights a source printed
-    (printed_answers), `ours` the other answered lights. `kind` is
+    (printed_answers) or checked (solutions.graded: a blog or another print gave the
+    light's answer, cross_validate.grade_model), `ours` the other answered lights. `kind` is
       "prize"  a recent puzzle of a paper that still prints its key later: the
                nightly refresh is still asking (fetch_puzzle.still_worth_refreshing);
       "never"  a series no key is ever printed for (series.official_key);
@@ -730,7 +731,7 @@ def unverified(puzzle):
     detail = solution_detail(puzzle)
     if "model" not in detail:
         return None
-    printed = {k for k in printed_answers(puzzle) if k}
+    printed = {k for k in printed_answers(puzzle) if k} | set(detail.get("graded") or ())
     ours = [entry_id(e) for e in puzzle.get("entries") or []
             if (e.get("solution") or "").strip() and entry_id(e) not in printed]
     if not ours:

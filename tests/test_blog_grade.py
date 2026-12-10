@@ -91,6 +91,7 @@ same("every light the blog answers is marked graded, by the blog",
      new["solutions"]["graded"], {e: "bigdave44" for e in
                                   ("1-across", "1-down", "2-down", "3-across")})
 same("the file still says a model solved it", provenance.solution_detail(new)["model"], "opus")
+same("and its badge is gone: no answer on it is ours alone", provenance.unverified(new), None)
 out = io.StringIO()
 with contextlib.redirect_stdout(out):
     fetch_puzzle.print_grade(new, wrong, marked, " and ".join(origins) + "'s answers")
