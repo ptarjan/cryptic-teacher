@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "COCKANDBULL",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "BATH",
+    "sure": 99,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "SEEEYETOEYE",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "UNDO",
+    "sure": 96,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "ROASTED",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "PHOTOFINISH",
+    "sure": 99,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "ARMYBLANKET",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -39,6 +82,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COCKANDBULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incredible tale",
+      "at": 0,
+      "meaning": "the kind of story nobody believes, named after two animals"
+     },
+     {
+      "text": "farm stock breeders",
+      "at": 19,
+      "meaning": "the two male animals that father chicks and calves"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is telling a far-fetched story about livestock farmers.",
+     "walkthrough": "The breeders are not the farmers but the male animals themselves.",
+     "definitionFit": "A far-fetched story goes by this name, and the farmyard males it mentions are the sires that breed poultry and cattle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "breeders"
+    }
    }
   },
   {
@@ -52,6 +120,48 @@
    "clue": {
     "text": "All right, the manuscript's in one Russian city .",
     "enumeration": "4"
+   },
+   "solution": "OMSK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one Russian city",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "one part is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "All right",
+       "at": 0,
+       "gives": "OK",
+       "note": "OK means all right"
+      },
+      {
+       "words": "the manuscript's",
+       "at": 11,
+       "gives": "MS",
+       "note": "MS is the standard abbreviation of manuscript"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits that a missing document is somewhere in Russia.",
+     "walkthrough": "'in' seems to lead to the city, but it belongs to the wordplay.",
+     "definitionFit": "It is a large city in Siberia, on the Trans-Siberian railway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -65,6 +175,68 @@
    "clue": {
     "text": "… or another I've rebuilt under Kremlin leader",
     "enumeration": "4"
+   },
+   "solution": "KIEV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "or another",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 26,
+       "note": "in a down entry, one part sits below the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 40,
+         "note": "the leader is the one at the front, so take the initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Kremlin",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rebuilt",
+         "at": 18,
+         "note": "something rebuilt is put together again differently, so the letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I've",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boasts of reconstructing a second city under the Russian president.",
+     "walkthrough": "'another' continues the previous clue's city, though this one is in Ukraine, once in the Russian Empire. 'rebuilt' turns IVE into IEV, 'under' the K.",
+     "definitionFit": "The previous clue ends on a city, and this is a further one, now Ukraine's capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -78,6 +250,39 @@
    "clue": {
     "text": "Observed not to have been frozen out",
     "enumeration": "7"
+   },
+   "solution": "NOTICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not",
+       "at": 9
+      },
+      {
+       "words": "to have been frozen out",
+       "at": 13,
+       "gives": "ICED",
+       "note": "iced means made frozen or chilled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It was seen that someone had not been excluded by the group.",
+     "walkthrough": "'frozen out' suggests being snubbed, but the wordplay only wants the cold.",
+     "definitionFit": "Both past tenses mean saw or became aware of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "frozen"
+    }
    }
   },
   {
@@ -91,6 +296,29 @@
    "clue": {
     "text": "A cleansing immersion in Somerset",
     "enumeration": "4"
+   },
+   "solution": "BATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cleansing immersion",
+      "at": 0,
+      "meaning": "a soak in a tub of water to get clean"
+     },
+     {
+      "text": "in Somerset",
+      "at": 22,
+      "meaning": "a place in this county of south-west England, famous for its Roman spa"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone takes a purifying dip in the English West Country.",
+     "walkthrough": "The spa city in the county of Somerset is known for its Roman hot springs.",
+     "definitionFit": "A soak in a tub gets you clean, and the spa city of the same name lies in that English county."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -104,6 +332,11 @@
    "clue": {
     "text": "Do alter dancer's garment!",
     "enumeration": "7"
+   },
+   "solution": "LEOTARD",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Do alter dancer's garment!' The anagram fodder is DO ALTER, all seven letters, so 'alter' would have to be both fodder and the only anagram indicator.",
+    "clue": "Do alter dancer's garment!"
    }
   },
   {
@@ -123,6 +356,55 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GRECIANNOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hellenic beak",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Could be an Athenian",
+       "at": 0,
+       "gives": "GRECIAN",
+       "note": "someone from Athens is an example of a Grecian"
+      },
+      {
+       "op": "homophone",
+       "spelt": "NOSE",
+       "indicators": [
+        {
+         "text": "soundly",
+         "at": 24,
+         "note": "by its sound, so a word is taken as it is heard and not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aware of",
+         "at": 32,
+         "gives": "KNOWS",
+         "note": "a person who is aware of something knows it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone, perhaps from Athens, knows all about a Greek bird's bill.",
+     "walkthrough": "'soundly' looks like 'thoroughly', but it means 'by sound': 'is aware of' gives KNOWS, heard as NOSE.",
+     "definitionFit": "Beak is slang for the feature on a face, and Hellenic means from Greece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "soundly"
+    }
    }
   },
   {
@@ -150,6 +432,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SEEEYETOEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To peer closely in the mirror",
+      "at": 0,
+      "meaning": "up against the glass, you look straight at your own gaze reflected"
+     },
+     {
+      "text": "can be totally agreeable",
+      "at": 30,
+      "meaning": "to have exactly the same opinion as someone else"
+     }
+    ],
+    "explanation": {
+     "surface": "Examining one's own reflection can be very pleasant.",
+     "walkthrough": "'agreeable' seems to mean pleasant, but here it means in agreement.",
+     "definitionFit": "The idiom means to agree fully, and taken literally it is what happens when you look into your own reflected gaze."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "agreeable"
+    }
    }
   },
   {
@@ -163,6 +470,61 @@
    "clue": {
     "text": "Katie's heart to Herb is loyal",
     "enumeration": "4"
+   },
+   "solution": "TRUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loyal",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 14,
+       "note": "one part is attached to the other, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "heart",
+         "at": 8,
+         "note": "a heart is at the centre, so only the central letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Katie's",
+         "at": 0,
+         "gives": "KATIE",
+         "note": "the name Katie, without its possessive ending"
+        }
+       ]
+      },
+      {
+       "words": "Herb",
+       "at": 17,
+       "gives": "RUE",
+       "note": "rue is a bitter garden herb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Katie is faithfully devoted to a man called Herb.",
+     "walkthrough": "Herb's capital makes it look like a boyfriend's name, but it is the plant.",
+     "definitionFit": "Someone who stays faithful to a friend or cause is described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Herb"
+    }
    }
   },
   {
@@ -176,6 +538,40 @@
    "clue": {
     "text": "Nation set to overturn display of wealth",
     "enumeration": "11"
+   },
+   "solution": "OSTENTATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "display of wealth",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "overturn",
+       "at": 14,
+       "note": "to overturn something is to upset it, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nation set to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country is about to rise up against the showy rich.",
+     "walkthrough": "'to' looks like part of 'to overturn', but it is fodder; 'overturn' alone signals the anagram.",
+     "definitionFit": "Showing off riches to impress other people is exactly what the noun describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overturn"
+    }
    }
   },
   {
@@ -189,6 +585,40 @@
    "clue": {
     "text": "Deviously came top",
     "enumeration": "4"
+   },
+   "solution": "ACME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "top",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Deviously",
+       "at": 0,
+       "note": "devious means not straightforward, so the letters take a crooked route into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "came",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone won first place by underhand means.",
+     "walkthrough": "'came top' reads as one phrase meaning won, but it splits into fodder and definition.",
+     "definitionFit": "Both words name the highest point or peak of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
    }
   },
   {
@@ -208,6 +638,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEONTROTSKY",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Skelton, Tory revolutionary!' The fodder is SKELTON TORY, all eleven letters, so 'revolutionary' would have to be both the anagram indicator and the definition; a Tory is no description of the answer, so it is not an &lit.",
+    "clue": "Skelton, Tory revolutionary!"
    }
   },
   {
@@ -227,6 +662,67 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ABSTRACTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that 24 might put on show",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "enclosing",
+         "at": 10,
+         "note": "to enclose is to surround, so one part goes round the others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "baronet",
+         "at": 2,
+         "gives": "BART",
+         "note": "Bart is the abbreviation of baronet, a British hereditary title"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "square",
+           "at": 20,
+           "gives": "S"
+          },
+          {
+           "words": "piece of land",
+           "at": 27,
+           "gives": "TRACT",
+           "note": "a tract is an area of land"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A titled landowner fences off a plot that might be put on display.",
+     "walkthrough": "24 refers to the answer to 24 across; a baronet is a British hereditary knight, shortened to Bart.",
+     "definitionFit": "Non-representational painting and sculpture are the sort of thing a modern gallery exhibits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
    }
   },
   {
@@ -240,6 +736,47 @@
    "clue": {
     "text": "Pushed forward the Spanish to salute the editor",
     "enumeration": "7"
+   },
+   "solution": "ELBOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pushed forward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Spanish",
+       "at": 15,
+       "gives": "EL",
+       "note": "el is Spanish for 'the'"
+      },
+      {
+       "words": "to salute",
+       "at": 27,
+       "gives": "BOW",
+       "note": "to bow is to greet someone respectfully"
+      },
+      {
+       "words": "the editor",
+       "at": 37,
+       "gives": "ED",
+       "note": "ed is the usual short form of editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spaniards were shoved to the front to greet a newspaper boss.",
+     "walkthrough": "'the Spanish' is not a people but the Spanish word for 'the'.",
+     "definitionFit": "Someone who jostled through a crowd using their arms forced a way to the front."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
    }
   },
   {
@@ -253,6 +790,48 @@
    "clue": {
     "text": "Celtic priest took action about sporty union",
     "enumeration": "5"
+   },
+   "solution": "DRUID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Celtic priest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean around, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "took action",
+       "at": 14,
+       "gives": "DID",
+       "note": "someone who took action did something"
+      },
+      {
+       "words": "sporty union",
+       "at": 32,
+       "gives": "RU",
+       "note": "RU is rugby union, the fifteen-a-side form of the sport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman supporting Celtic football club takes industrial action over a players' union.",
+     "walkthrough": "The union is a code of rugby, not workers; Celtic suggests the Glasgow football club.",
+     "definitionFit": "Such priests led religion among the ancient Celts of Britain, Ireland and Gaul."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "union"
+    }
    }
   },
   {
@@ -266,6 +845,62 @@
    "clue": {
     "text": "A foreboding of President being cut down before time…",
     "enumeration": "7"
+   },
+   "solution": "PRESAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A foreboding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 41,
+       "note": "one part stands ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "being cut down",
+         "at": 26,
+         "note": "something cut down is made shorter, so a word loses its later letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "President",
+         "at": 16,
+         "note": "the title as printed, which is commonly abbreviated"
+        },
+        {
+         "gives": "IDENT"
+        }
+       ]
+      },
+      {
+       "words": "time",
+       "at": 48,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone senses that a national leader will be killed too young.",
+     "walkthrough": "'being cut down' removes IDENT, leaving the abbreviation PRES; 'before' sets it ahead of AGE.",
+     "definitionFit": "As a noun it means an omen, a feeling that something is about to happen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -279,6 +914,44 @@
    "clue": {
     "text": "Cap thrown up in thick of sudden fright",
     "enumeration": "5"
+   },
+   "solution": "PANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thick of sudden fright",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "thrown up",
+       "at": 4,
+       "note": "things thrown up in the air land anyhow, so the letters come down in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cap",
+       "at": 0
+      },
+      {
+       "words": "in",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a moment of alarm, somebody's hat goes flying.",
+     "walkthrough": "'in' seems to lead into 'thick of', but it joins CAP as fodder for 'thrown up'.",
+     "definitionFit": "The height of an abrupt alarm, when fear is at its most intense, is the moment people bolt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -292,6 +965,58 @@
    "clue": {
     "text": "… and terror of royal leader getting in late",
     "enumeration": "5"
+   },
+   "solution": "DREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "terror",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting in",
+       "at": 29,
+       "note": "to get in is to enter, so one part goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "late",
+       "at": 40,
+       "gives": "DEAD",
+       "note": "the late Mr Smith is dead"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 22,
+         "note": "the leader is the one at the front, so take the initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "royal",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are frightened because a monarch arrives home after hours.",
+     "walkthrough": "'late' means deceased, not behind time; 'getting in' puts the R picked by 'leader' inside it.",
+     "definitionFit": "Both nouns name extreme fear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "late"
+    }
    }
   },
   {
@@ -305,6 +1030,51 @@
    "clue": {
     "text": "Crazy teachers' organisation has slow start",
     "enumeration": "4"
+   },
+   "solution": "NUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crazy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "teachers' organisation",
+       "at": 6,
+       "gives": "NUT",
+       "note": "the NUT was Britain's National Union of Teachers"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 38,
+         "note": "the start of a word is its initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slow",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A madcap teaching body takes a while to get going.",
+     "walkthrough": "The NUT, the National Union of Teachers, was a British trade union; 'start' takes the S.",
+     "definitionFit": "Informally, either word describes someone who is mad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -318,6 +1088,35 @@
    "clue": {
     "text": "Bring ruin by pulling strings?",
     "enumeration": "4"
+   },
+   "solution": "UNDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring ruin by pulling strings?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bring ruin by pulling strings?",
+       "at": 0,
+       "note": "pulling strings suggests using influence, but these strings could be laces or bows coming untied; the same verb can mean to ruin someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone well connected uses their influence to destroy a rival.",
+     "walkthrough": "The strings are literal: tug the end of a bow and it comes loose.",
+     "definitionFit": "The verb covers both wrecking a person's hopes and unfastening a knot or lace."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strings"
+    }
    }
   },
   {
@@ -331,6 +1130,48 @@
    "clue": {
     "text": "Extremely angry quartet in cover-up device",
     "enumeration": "5"
+   },
+   "solution": "LIVID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extremely angry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "one part is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cover-up device",
+       "at": 27,
+       "gives": "LID",
+       "note": "a lid is a thing that covers a pot or box"
+      },
+      {
+       "words": "quartet",
+       "at": 16,
+       "gives": "IV",
+       "note": "a quartet is four, IV in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four furious people are caught up in a scheme to hide the truth.",
+     "walkthrough": "The cover-up is no scandal, only something that covers a pot.",
+     "definitionFit": "Someone white with rage is described this way, well beyond mere annoyance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover-up"
+    }
    }
   },
   {
@@ -345,6 +1186,41 @@
     "text": "The real making of well preserved skin",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "LEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well preserved skin",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "making of",
+       "at": 9,
+       "note": "what something is made from gets worked into a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The real",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is the true secret of keeping a youthful complexion.",
+     "walkthrough": "The skin sounds like a face kept young; it is an animal's hide.",
+     "definitionFit": "Animal hide is tanned to stop it rotting, which is preservation of a thorough kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "skin"
+    }
    }
   },
   {
@@ -358,6 +1234,43 @@
    "clue": {
     "text": "Obedient and, as sound type of custom, sufficient",
     "enumeration": "7"
+   },
+   "solution": "DUTIFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obedient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DUTIFUL",
+     "indicators": [
+      {
+       "text": "as sound",
+       "at": 14,
+       "note": "taken as sound rather than spelling, so it is what the ear hears that counts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "type of custom, sufficient",
+       "at": 23,
+       "gives": "DUTYFULL",
+       "note": "a customs charge is a duty, a tax on imports; full, having enough, which loses one of its twin letters because only the sound is kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is well behaved and follows tradition well enough.",
+     "walkthrough": "'custom' suggests tradition, but it is the import tax; DUTY and FULL are heard, not spelt.",
+     "definitionFit": "A child who does as parents ask and meets every obligation is described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "custom"
+    }
    }
   },
   {
@@ -371,6 +1284,29 @@
    "clue": {
     "text": "Chestnuts may be harshly criticised",
     "enumeration": "7"
+   },
+   "solution": "ROASTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chestnuts may be",
+      "at": 0,
+      "meaning": "how these nuts are often cooked, on an open fire"
+     },
+     {
+      "text": "harshly criticised",
+      "at": 17,
+      "meaning": "given a severe dressing-down or ridiculed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Chestnuts are also stale old jokes, which is why they seem to deserve criticism.",
+     "definitionFit": "Chestnuts are cooked this way over a fire, and a person savaged by critics gets the same verb figuratively."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chestnuts"
+    }
    }
   },
   {
@@ -384,6 +1320,53 @@
    "clue": {
     "text": "Bob gets brief consent re turned",
     "enumeration": "7"
+   },
+   "solution": "CURTSEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bob",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "brief",
+       "at": 9,
+       "gives": "CURT",
+       "note": "curt means short, often rudely so"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "re turned",
+         "at": 23,
+         "note": "run together it says sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "consent",
+         "at": 15,
+         "gives": "YES",
+         "note": "saying yes gives consent"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Bob has his short letter of approval sent back.",
+     "walkthrough": "Bob looks like a man, but it is a quick bend of the knees; 're turned' makes YES into SEY.",
+     "definitionFit": "Dropping a quick respectful dip at the knees is known by both words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bob"
+    }
    }
   },
   {
@@ -397,6 +1380,46 @@
    "clue": {
     "text": "Gallery exhibiting Greek goddess to a T!",
     "enumeration": "4"
+   },
+   "solution": "TATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gallery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to a",
+       "at": 33,
+       "note": "one part is attached to the other, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "T",
+       "at": 38
+      },
+      {
+       "words": "Greek goddess",
+       "at": 19,
+       "gives": "ATE",
+       "note": "Ate was the Greek goddess of mischief and folly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An art venue has a flawless display of a classical deity.",
+     "walkthrough": "'to a T' reads as 'perfectly', but it says the goddess is joined to a letter T.",
+     "definitionFit": "This is the name of a British group of art museums, two of them in London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "T"
+    }
    }
   },
   {
@@ -410,6 +1433,47 @@
    "clue": {
     "text": "Guy casing a piggery",
     "enumeration": "4"
+   },
+   "solution": "STAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "casing",
+       "at": 4,
+       "note": "a case goes around its contents, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "piggery",
+       "at": 13,
+       "gives": "STY",
+       "note": "a sty is where pigs are kept"
+      },
+      {
+       "words": "a",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is sizing up a pig farm for a burglary.",
+     "walkthrough": "The guy is a rope, not a man.",
+     "definitionFit": "Each is a rope or wire that holds up a mast or tent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Guy"
+    }
    }
   },
   {
@@ -423,6 +1487,37 @@
    "clue": {
     "text": "A refusal from France in due course",
     "enumeration": "4"
+   },
+   "solution": "ANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in due course",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "refusal from France",
+       "at": 2,
+       "gives": "NON",
+       "note": "non is French for 'no'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French will eventually turn something down.",
+     "definitionFit": "An old-fashioned adverb for soon or before long."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -436,6 +1531,41 @@
    "clue": {
     "text": "Lies out beyond mainland",
     "enumeration": "4"
+   },
+   "solution": "ISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beyond mainland",
+      "at": 9,
+      "note": "a thing found beyond the mainland; the phrase says where it is, standing for the noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 5,
+       "note": "out can mean wrong or in disorder, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lies",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is situated off the coast.",
+     "walkthrough": "The whole clue also describes the answer, which does lie out in the sea.",
+     "definitionFit": "Land surrounded by water is found off the coast, past where the continent ends."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Lies"
+    }
    }
   },
   {
@@ -455,6 +1585,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PHOTOFINISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snap conclusion, of course?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snap conclusion, of course?",
+       "at": 0,
+       "note": "a snap can be a picture, a conclusion an ending, and a course a place where horses race"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has naturally made up their mind far too fast.",
+     "walkthrough": "The course is a racecourse and the snap is taken by a camera at the winning post.",
+     "definitionFit": "When a race ends too close to call, a camera picture taken at the line decides the winner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -468,6 +1627,41 @@
    "clue": {
     "text": "It edges away from a yorker bowler",
     "enumeration": "4"
+   },
+   "solution": "KERB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It edges away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 14,
+       "note": "the letters are taken out of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a yorker bowler",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In cricket, the ball flicks off the bat after a full-length delivery.",
+     "walkthrough": "Read 'away' as 'a way', a road. A yorker is a cricket ball bowled at the batter's feet.",
+     "definitionFit": "It is the stone border of a road: split 'away' and it edges a way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "away"
+    }
    }
   },
   {
@@ -487,6 +1681,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ARMYBLANKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welcome cover of darkness for Tommy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Welcome cover of darkness for Tommy",
+       "at": 0,
+       "note": "Tommy is a British private soldier, and what covers him at night need not be the dark itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier is glad that nightfall hides him from the enemy.",
+     "walkthrough": "Tommy, from Tommy Atkins, is a nickname for a British soldier; the cover is bedding.",
+     "definitionFit": "A soldier sleeping in barracks or the field is glad of this bedding at night."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cover"
+    }
    }
   }
  ]
