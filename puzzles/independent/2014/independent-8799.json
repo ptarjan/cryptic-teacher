@@ -17,12 +17,15 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-05",
-  "check": "28 entries, 60 crossings, 0 conflicts, 3-down, 8-across left blank (its definition is mid-clue)",
-  "partial": [
-   "3-down",
-   "8-across"
-  ]
+  "date": "2026-12-10",
+  "check": "28 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "5-down": {
+    "answer": "PIEDPIPER",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -127,9 +130,58 @@
     "enumeration": "7"
    },
    "solution": "FAFFING",
-   "annotationWithheld": {
-    "why": "Held as 'Raised stink, having is captured by the fit cigarette around? That's making undue fuss': 'is captured by the fit' has run in from 1-across; no scan to show the printed clue.",
-    "clue": "Raised stink, having is captured by the fit cigarette around? That's making undue fuss"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making undue fuss",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 31,
+       "note": "being around something means surrounding it, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cigarette",
+       "at": 21,
+       "gives": "FAG",
+       "note": "fag is British slang for a cigarette"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Raised",
+         "at": 0,
+         "note": "in a down entry, something lifted up reads from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stink",
+         "at": 7,
+         "gives": "NIFF",
+         "note": "niff is British slang for a bad smell"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lighting up a cigarette has provoked an overblown row.",
+     "walkthrough": "'Raised stink' suggests a complaint was made, but the stink is a smell, and 'Raised' is literal in a down clue: it makes FFIN, which the cigarette goes 'around'.",
+     "definitionFit": "To faff is British slang for wasting time bustling over trifles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Raised"
+    }
    }
   },
   {
@@ -204,9 +256,56 @@
     "text": "One with German partner regularly going ape",
     "enumeration": "7"
    },
-   "annotationWithheld": {
-    "why": "Held as 'One with German partner regularly going editor': 'editor' has run in from 9-across and the clue's own last words, its definition, are missing; no scan to restore them.",
-    "clue": "One with German partner regularly going editor"
+   "solution": "IMITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ape",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      },
+      {
+       "words": "with German",
+       "at": 4,
+       "gives": "MIT",
+       "note": "the German word for 'with' is mit"
+      },
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "regularly going",
+         "at": 24,
+         "note": "letters that go at regular intervals leave every other one behind"
+        }
+       ],
+       "parts": [
+        {
+         "words": "partner",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody whose German other half keeps losing their temper.",
+     "walkthrough": "'German' seems to describe the partner, but belongs to 'with': a translation. 'regularly going' removes alternate letters of 'partner' to leave ATE, and 'ape' is a verb.",
+     "definitionFit": "As a verb, to ape someone is to copy what they do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ape"
+    }
    }
   },
   {
@@ -541,6 +640,7 @@
     "text": "First of all in favour of? safety",
     "enumeration": "3"
    },
+   "solution": "FOR",
    "annotationWithheld": {
     "why": "Held as 'First of all in favour of? safety': 'safety' has run in from 2-down's line and the word it replaced (which the wordplay needs) is lost; no scan to restore it.",
     "clue": "First of all in favour of? safety"
@@ -559,9 +659,62 @@
     "enumeration": "11"
    },
    "solution": "INDEPENDENT",
-   "annotationWithheld": {
-    "why": "Held as 'Unbiased and popular partner regularly going editor backs writer to ape make an impression': 'partner regularly going' and 'to ape' have run in from 3-down; no scan to show the printed clue.",
-    "clue": "Unbiased and popular partner regularly going editor backs writer to ape make an impression"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unbiased",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "popular",
+       "at": 13,
+       "gives": "IN",
+       "note": "something in fashion is in"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backs",
+         "at": 28,
+         "note": "to back is to go in the opposite direction, so letters run right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "editor",
+         "at": 21,
+         "gives": "ED"
+        }
+       ]
+      },
+      {
+       "words": "writer",
+       "at": 34,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      },
+      {
+       "words": "make an impression",
+       "at": 44,
+       "gives": "DENT",
+       "note": "to dent a surface is to leave a hollow in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fair-minded, well-liked newspaper boss supports a journalist who wants to get noticed.",
+     "walkthrough": "'backs' looks like support, but it turns ED into DE. The impression is a physical hollow, and the writer is an implement.",
+     "definitionFit": "Someone with no ties to either side is free to judge impartially."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backs"
+    }
    }
   },
   {
@@ -583,9 +736,57 @@
     ]
    },
    "solution": "INDIANELEPHANT",
-   "annotationWithheld": {
-    "why": "Held as 'A large animal: one's keeping front of stomach found in Nepal and in the wild': 'keeping front of stomach' has run in from 4-down; no scan to show the printed clue.",
-    "clue": "A large animal: one's keeping front of stomach found in Nepal and in the wild"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A large animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 22,
+       "note": "something found in another thing sits among its letters"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 48,
+         "note": "wild means out of control, so letters run loose in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nepal and in the",
+         "at": 31,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wildlife note about a big beast living free in Nepal.",
+     "walkthrough": "The whole clue also describes the beast fairly. 'in the' belongs to the letters that 'wild' rearranges, and 'found in' adds the I among them.",
+     "definitionFit": "This Asian species is among the biggest living land mammals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    }
    }
   },
   {
@@ -1030,9 +1231,51 @@
     ]
    },
    "solution": "NORTHSEA",
-   "annotationWithheld": {
-    "why": "Held as 'It has shore at Norway, Oscar': 'Oscar' has run in from 12-down and replaced the anagram indicator for 'shore at' + N; no scan to restore the lost word.",
-    "clue": "It has shore at Norway, Oscar"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has shore at Norway, anyhow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Norway",
+       "at": 16,
+       "gives": "N",
+       "note": "N is the international vehicle registration code for Norway"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "anyhow",
+         "at": 24,
+         "note": "anyhow can mean in a careless, jumbled way, so letters fall in any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shore at",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is known for certain to have a coastline in Norway.",
+     "walkthrough": "The whole clue is the definition, while 'anyhow' rearranges SHORE AT and N. 'It has' belongs only to the straight reading.",
+     "definitionFit": "This body of water between Britain and Scandinavia washes the Norwegian coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "anyhow"
+    }
    }
   },
   {
@@ -1343,9 +1586,57 @@
     "enumeration": "11"
    },
    "solution": "DETERIORATE",
-   "annotationWithheld": {
-    "why": "Held as 'Put off by talk about queen's place getting institute's decline': 'queen's place getting' has run in from 16-down; no scan to show the printed clue.",
-    "clue": "Put off by talk about queen's place getting institute's decline"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decline",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so letters stand on both sides of something"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Put off",
+         "at": 0,
+         "gives": "DETER",
+         "note": "to deter people is to put them off"
+        },
+        {
+         "words": "talk",
+         "at": 11,
+         "gives": "ORATE",
+         "note": "to orate is to talk at length, as in a speech"
+        }
+       ]
+      },
+      {
+       "words": "institute",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the usual abbreviation for institute, as in MIT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is discouraged by gossip that a college is going downhill.",
+     "walkthrough": "'about' looks like the subject of the talk, but it means surrounding: the first two pieces, set side by side by 'by', hold the institute between them.",
+     "definitionFit": "Both verbs mean to get steadily worse, as health may."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1408,9 +1699,57 @@
     "enumeration": "6"
    },
    "solution": "NYMPHO",
-   "annotationWithheld": {
-    "why": "Held as 'New call to import speed — port she wants a lot of it': 'port' has run in from 17-down; no scan to show the printed clue.",
-    "clue": "New call to import speed — port she wants a lot of it"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she wants a lot of it",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "New",
+       "at": 0,
+       "gives": "N"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to import",
+         "at": 9,
+         "note": "to import is to bring in, so something is taken inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "call",
+         "at": 4,
+         "gives": "YO",
+         "note": "yo is a call to attract attention"
+        },
+        {
+         "words": "speed",
+         "at": 19,
+         "gives": "MPH",
+         "note": "mph, miles per hour, measures speed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drug user is pressing again for amphetamines to be smuggled in, in quantity.",
+     "walkthrough": "'speed' suggests the drug, so 'it' seems to be amphetamines; it is the old euphemism for sex, and 'to import' only brings one piece inside another.",
+     "definitionFit": "'It' is a euphemism for sex, and this dated slang describes a woman thought to crave it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "speed"
+    }
    }
   },
   {
@@ -1426,9 +1765,44 @@
     "enumeration": "8"
    },
    "solution": "DEVOUTLY",
-   "annotationWithheld": {
-    "why": "Held as 'Religiously performing behind schedule, having duty with love': 'behind schedule, having' has run in from 19-down; no scan to show the printed clue.",
-    "clue": "Religiously performing behind schedule, having duty with love"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Religiously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "performing",
+       "at": 12,
+       "note": "performing suggests acting or doing tricks, so letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "duty",
+       "at": 23,
+       "note": "taken as written"
+      },
+      {
+       "words": "love",
+       "at": 33,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A believer carries out their obligations gladly.",
+     "walkthrough": "'love' often means O, but here all its letters are used: 'performing' rearranges DUTY and LOVE, joined by 'with'.",
+     "definitionFit": "Both adverbs describe acting in a pious, faithful way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "performing"
+    }
    }
   }
  ]
