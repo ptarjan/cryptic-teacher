@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 11-across",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-down": "REPENTER",
    "2-down": "VERACITY",
@@ -47,8 +47,18 @@
    "26-across": "ATTENTION",
    "27-across": "CRONY",
    "29-across": "RAGGEDROBIN"
+  },
+  "looked": {
+   "7-across": {
+    "answer": "DOT",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,6 +71,40 @@
    "clue": {
     "text": "Birds go to cliff in Strathclyde region",
     "enumeration": "11"
+   },
+   "solution": "RAVENSCRAIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strathclyde region",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Birds",
+       "at": 0,
+       "gives": "RAVENS",
+       "note": "ravens are large black birds of the crow family"
+      },
+      {
+       "words": "cliff",
+       "at": 12,
+       "gives": "CRAIG",
+       "note": "craig is a Scots form of crag, a steep rock face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seabirds are flocking to a cliff in the west of Scotland.",
+     "walkthrough": "'go to' simply joins the two pieces. Strathclyde was a region of western Scotland, and its Motherwell area was known for the Ravenscraig steelworks.",
+     "definitionFit": "This is a place in the Motherwell area of western Scotland, famous for its steelworks."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -72,10 +116,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Salesman to go in,1 but he feels remorse",
+    "text": "Salesman to go in, but he feels remorse",
     "enumeration": "8"
    },
-   "solution": "REPENTER"
+   "solution": "REPENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he feels remorse",
+      "at": 23,
+      "note": "the phrase describes the person, 'he who feels remorse'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salesman",
+       "at": 0,
+       "gives": "REP",
+       "note": "a rep is a sales representative"
+      },
+      {
+       "words": "to go in",
+       "at": 9,
+       "gives": "ENTER",
+       "note": "to enter is to go in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A door-to-door seller is about to step inside but feels guilty.",
+     "definitionFit": "It names a person who is sorry for past wrongs."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +166,41 @@
     "text": "To find the truth woman goes to large town",
     "enumeration": "8"
    },
-   "solution": "VERACITY"
+   "solution": "VERACITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To find the truth",
+      "at": 0,
+      "note": "only 'the truth' does the defining; 'To find' is what the solver has to do"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "woman",
+       "at": 18,
+       "gives": "VERA",
+       "note": "Vera is a woman's name"
+      },
+      {
+       "words": "large town",
+       "at": 32,
+       "gives": "CITY",
+       "note": "a city is a large town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman travels to the city in search of what really happened.",
+     "walkthrough": "'goes to' joins the two pieces, and 'To find' just sets up the definition, 'the truth'.",
+     "definitionFit": "The noun means truthfulness or accuracy, which is what the solver is told to find."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +214,11 @@
     "text": "Antelope found in many skin settlements",
     "enumeration": "5"
    },
-   "solution": "NYALA"
+   "solution": "NYALA",
+   "annotationWithheld": {
+    "why": "Held as 'Antelope found in many skin settlements': the hidden word needs something like 'many Alaskan', more than three letters off 'skin', and there is no scan crop to confirm it.",
+    "clue": "Antelope found in many skin settlements"
+   }
   },
   {
    "number": 4,
@@ -117,7 +232,40 @@
     "text": "Carriage given to a rich assembly",
     "enumeration": "7"
    },
-   "solution": "CHARIOT"
+   "solution": "CHARIOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carriage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "assembly",
+       "at": 25,
+       "note": "assembly is putting parts together, so these letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to a rich",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coach is presented to a gathering of wealthy people.",
+     "walkthrough": "'a rich assembly' looks like a wealthy crowd, but 'assembly' has you rearrange TO A RICH.",
+     "definitionFit": "It is a horse-drawn vehicle, especially the two-wheeled kind used in ancient war and racing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "assembly"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +279,45 @@
     "text": "A prophet heard good man is in opposition",
     "enumeration": "7"
    },
-   "solution": "AGAINST"
+   "solution": "AGAINST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in opposition",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "prophet heard",
+       "at": 2,
+       "gives": "GAIN",
+       "note": "'prophet', when heard, sounds like 'profit', which is a gain"
+      },
+      {
+       "words": "good man",
+       "at": 16,
+       "gives": "ST",
+       "note": "St is short for saint, a holy or good man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seer has learned that a virtuous man has joined the other side.",
+     "walkthrough": "'heard' works on 'prophet', which sounds like 'profit'; a synonym of that word then goes into the grid.",
+     "definitionFit": "Someone opposed to a plan votes this way rather than for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prophet"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +331,41 @@
     "text": "It's imposing when newly organised",
     "enumeration": "9"
    },
-   "solution": "GRANDIOSE"
+   "solution": "GRANDIOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's imposing",
+      "at": 0,
+      "note": "the whole phrase describes something with this quality; 'imposing' is the defining word"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "newly",
+       "at": 19,
+       "note": "newly suggests a fresh arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "organised",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something looks impressive once it has been freshly arranged.",
+     "walkthrough": "'organised' looks like the anagram signal, but it is the letters to be rearranged; 'newly' is the signal.",
+     "definitionFit": "Both words describe something impressive in scale or style."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organised"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,6 +378,34 @@
    "clue": {
     "text": "Mark over the eye so to speak",
     "enumeration": "3"
+   },
+   "solution": "DOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark over the eye so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mark over the eye so to speak",
+       "at": 0,
+       "note": "'eye', when spoken, is also the name of a letter; the clue wants what sits above that letter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'so to speak' tells you to hear 'eye' as the letter I, which in lower case carries a small mark on top.",
+     "definitionFit": "A lower-case letter i, which sounds like 'eye', is written with a small round point above it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eye"
+    }
    }
   },
   {
@@ -172,7 +420,59 @@
     "text": "Many go to the City and tie up fraud",
     "enumeration": "6"
    },
-   "solution": "DECEIT"
+   "solution": "DECEIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fraud",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      },
+      {
+       "words": "the City",
+       "at": 11,
+       "gives": "EC",
+       "note": "EC is the postcode of the City of London, its financial district"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 28,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tie",
+         "at": 24,
+         "gives": "TIE",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crowds of people head for London's financial district to arrange a swindle.",
+     "walkthrough": "'tie up' reads as a verb, but 'up' turns TIE round to EIT. The City is London's financial district, postcode EC.",
+     "definitionFit": "Both words mean dishonest trickery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +486,51 @@
     "text": "Buy drinks and you're first to land contract",
     "enumeration": "6"
    },
-   "solution": "TREATY"
+   "solution": "TREATY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contract",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Buy drinks",
+       "at": 0,
+       "gives": "TREAT",
+       "note": "to treat people is to pay for what they have"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first to land",
+         "at": 22,
+         "note": "only the letter that arrives first is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you're",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stand a round for the clients and you'll win the deal.",
+     "walkthrough": "'land contract' looks like winning business, but 'first to land' picks the opening letter of 'you're', Y.",
+     "definitionFit": "It is a formal agreement, usually one made between countries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +544,53 @@
     "text": "Father goes round vessel to fetch waterproof coat",
     "enumeration": "5"
    },
-   "solution": "PARKA"
+   "solution": "PARKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "waterproof coat",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes round",
+       "at": 7,
+       "note": "to go round something is to surround it, so one piece encloses another"
+      },
+      {
+       "text": "to fetch",
+       "at": 25,
+       "note": "to fetch is to go and collect, so it completes the idea of taking something in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is a familiar word for father"
+      },
+      {
+       "words": "vessel",
+       "at": 18,
+       "gives": "ARK",
+       "note": "an ark is a boat, such as Noah's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dad walks around a boat to collect his raincoat.",
+     "walkthrough": "The 'vessel' is a boat, though the story would suit a shop or a jug; 'goes round' with 'to fetch' is the container signal.",
+     "definitionFit": "It is a hooded, weatherproof jacket, first worn in the Arctic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +604,62 @@
     "text": "Girl and boy detailed to meet governor in snowfall",
     "enumeration": "9"
    },
-   "solution": "AVALANCHE"
+   "solution": "AVALANCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "snowfall",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "AVA",
+       "note": "Ava is a girl's name, as in Ava Gardner"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "detailed",
+         "at": 13,
+         "note": "read as 'de-tailed', it means having the last letter cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boy",
+         "at": 9,
+         "gives": "LANCE",
+         "note": "Lance is a boy's name"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "governor",
+       "at": 30,
+       "gives": "HE",
+       "note": "HE is short for His or Her Excellency, the title of a governor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two youngsters are assigned to meet an official while it snows.",
+     "walkthrough": "'detailed' looks like 'assigned', but read it as 'de-tailed': LANCE loses its last letter to leave LANC.",
+     "definitionFit": "It is a mass of snow falling down a mountainside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "detailed"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +673,59 @@
     "text": "People accept one caught winking",
     "enumeration": "9"
    },
-   "solution": "NICTATION"
+   "solution": "NICTATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "winking",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accept",
+       "at": 7,
+       "note": "to accept something is to take it in, so one piece receives others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "People",
+       "at": 0,
+       "gives": "NATION",
+       "note": "a people, in the singular, is a nation"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 14,
+         "gives": "I",
+         "note": "the Roman numeral for one is I"
+        },
+        {
+         "words": "caught",
+         "at": 18,
+         "gives": "CT",
+         "note": "ct is an abbreviation for caught on cricket scorecards"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spotted giving a sly wink is forgiven by everyone.",
+     "walkthrough": "'caught winking' reads as one phrase, but 'caught' supplies letters. 'accept' puts I and CT inside NATION.",
+     "definitionFit": "It is a technical word, from Latin, for blinking or closing the eyelid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +739,40 @@
     "text": "One who believes in this code is to be deplored",
     "enumeration": "5"
    },
-   "solution": "DEIST"
+   "solution": "DEIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who believes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "the answer lies within the run of words that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this code is to be deplored",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with faith in a certain set of rules is to be regretted.",
+     "walkthrough": "'believes in this code' tempts you to read on, but the definition stops at 'believes'. The letters run across 'code is to'.",
+     "definitionFit": "Such a person holds that a god exists, on grounds of reason rather than revelation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +786,27 @@
     "text": "New member is a competitor",
     "enumeration": "7"
    },
-   "solution": "ENTRANT"
+   "solution": "ENTRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "New member",
+      "at": 0,
+      "meaning": "someone who has just joined a society or profession"
+     },
+     {
+      "text": "a competitor",
+      "at": 14,
+      "meaning": "someone taking part in a race or contest"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who enters may be joining a group for the first time, or taking part in a contest."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +820,40 @@
     "text": "Pussyfoot may rattle a tin sabre",
     "enumeration": "9"
    },
-   "solution": "ABSTAINER"
+   "solution": "ABSTAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pussyfoot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may rattle",
+       "at": 10,
+       "note": "to rattle is to shake about, so the letters are shaken into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tin sabre",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timid person might still make a show of threatening with a toy sword.",
+     "walkthrough": "'Pussyfoot' looks like a timid person, but it is old slang for a campaigner against alcohol, after 'Pussyfoot' Johnson. 'may rattle' rearranges A TIN SABRE.",
+     "definitionFit": "Pussyfoot is dated slang for a teetotaller or prohibitionist, from the nickname of the American campaigner W. E. Johnson."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pussyfoot"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +867,40 @@
     "text": "Think it's time to go by boat",
     "enumeration": "4"
    },
-   "solution": "TROW"
+   "solution": "TROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Think",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "time",
+       "at": 11,
+       "gives": "T"
+      },
+      {
+       "words": "to go by boat",
+       "at": 16,
+       "gives": "ROW",
+       "note": "to row is to travel in a boat using oars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reckons the moment has come to set sail.",
+     "walkthrough": "'time to go' reads as one phrase, but it splits after 'time', which is just T.",
+     "definitionFit": "It is an archaic verb meaning to believe or suppose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +914,46 @@
     "text": "Tom and a hairdresser discover a burial place",
     "enumeration": "8"
    },
-   "solution": "CATACOMB"
+   "solution": "CATACOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a burial place",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tom",
+       "at": 0,
+       "gives": "CAT",
+       "note": "a tom is a male cat"
+      },
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "hairdresser",
+       "at": 10,
+       "gives": "COMB",
+       "note": "a comb dresses, or tidies, hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tom and their stylist stumble upon an old grave.",
+     "walkthrough": "'Tom' is an animal rather than a person, and the 'hairdresser' is a tool.",
+     "definitionFit": "It is an underground cemetery of tunnels and recesses for tombs, as in Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hairdresser"
+    }
+   }
   },
   {
    "number": 17,
@@ -311,6 +966,58 @@
    "clue": {
     "text": "Curiously any priest without one Palaeolithic culture",
     "enumeration": "8"
+   },
+   "solution": "STREPYAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Palaeolithic culture",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Curiously",
+       "at": 0,
+       "note": "curiously means in an odd way, so the letters go in an odd order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 21,
+         "note": "without means lacking, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "any priest",
+         "at": 10
+        },
+        {
+         "words": "one",
+         "at": 29,
+         "gives": "I",
+         "note": "the Roman numeral for one is I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oddly, a Stone Age people had no clergy at all.",
+     "walkthrough": "'without' takes I from ANY PRIEST, leaving ANY PREST, and 'Curiously' rearranges those letters.",
+     "definitionFit": "It is an early Stone Age tool culture, named after Strépy in Belgium."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -325,7 +1032,52 @@
     "text": "Although second-hand, it starts up smoothly each day",
     "enumeration": "4"
    },
-   "solution": "USED"
+   "solution": "USED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Although second-hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "it starts",
+       "at": 22,
+       "note": "only the opening letters of the words that follow are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "up",
+       "at": 32
+      },
+      {
+       "words": "smoothly",
+       "at": 35
+      },
+      {
+       "words": "each",
+       "at": 44
+      },
+      {
+       "words": "day",
+       "at": 49
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old car still fires up without trouble every morning.",
+     "walkthrough": "'starts up' sounds like an engine, but 'it starts' picks the first letters of the last four words.",
+     "definitionFit": "Something second-hand has had a previous owner; 'although' only smooths the sentence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +1091,29 @@
     "text": "Plunging with a type of needle",
     "enumeration": "7"
    },
-   "solution": "DIPPING"
+   "solution": "DIPPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plunging",
+      "at": 0,
+      "meaning": "lowering something into liquid, or dropping suddenly"
+     },
+     {
+      "text": "a type of needle",
+      "at": 14,
+      "meaning": "a magnetic needle that swings vertically to show the slope of the earth's magnetic field"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface suggests an injection, but the needle is a magnetic one.",
+     "definitionFit": "It means lowering into a liquid, and it describes the magnetic needle that tilts to show the earth's field."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "needle"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +1127,28 @@
     "text": "Tasteful simplicity of Lord Stowell's three per cents",
     "enumeration": "7"
    },
-   "solution": "ELEGANT"
+   "solution": "ELEGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tasteful",
+      "at": 0,
+      "meaning": "showing refined style"
+     },
+     {
+      "text": "simplicity of Lord Stowell's three per cents",
+      "at": 9,
+      "meaning": "a quotation with its adjective missing: the judge Lord Stowell praised the plain good style of these government bonds"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Lord Stowell, an English judge, spoke of 'the elegant simplicity of the three per cents'. These were British government bonds paying 3% interest.",
+     "definitionFit": "Tasteful means graceful in style; the same adjective comes before 'simplicity' in Lord Stowell's remark about government bonds."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +1162,39 @@
     "text": "Characteristic feature German town church",
     "enumeration": "7"
    },
-   "solution": "ESSENCE"
+   "solution": "ESSENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Characteristic feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "German town",
+       "at": 23,
+       "gives": "ESSEN",
+       "note": "Essen is a city in the Ruhr"
+      },
+      {
+       "words": "church",
+       "at": 35,
+       "gives": "CE",
+       "note": "CE is short for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church is the landmark that defines a town in Germany.",
+     "definitionFit": "It is the basic quality that makes a thing what it is."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1208,45 @@
     "text": "7 ac, has a way for an old man",
     "enumeration": "6"
    },
-   "solution": "DOTARD"
+   "solution": "DOTARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old man",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "7 ac",
+       "at": 0,
+       "gives": "DOT",
+       "note": "this is the solution at 7 across, a small round mark"
+      },
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "words": "way",
+       "at": 12,
+       "gives": "RD",
+       "note": "a way is a road, shortened to rd"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a knack for dealing with an elderly gentleman.",
+     "walkthrough": "'7 ac' points to the solution at 7 across; 'has' joins the pieces.",
+     "definitionFit": "It is an unkind word for someone in their dotage, weak-minded with age."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 22,
@@ -395,7 +1260,27 @@
     "text": "Establish seat",
     "enumeration": "6"
    },
-   "solution": "SETTLE"
+   "solution": "SETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Establish",
+      "at": 0,
+      "meaning": "to put in place or make secure, as with a colony"
+     },
+     {
+      "text": "seat",
+      "at": 10,
+      "meaning": "a long wooden bench with a high back"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to fix in place; as a noun it is a high-backed wooden bench."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -409,7 +1294,52 @@
     "text": "Letter returned during postage moratorium",
     "enumeration": "5"
    },
-   "solution": "OMEGA"
+   "solution": "OMEGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 7,
+       "note": "something returned comes back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "during",
+         "at": 16,
+         "note": "during means within the course of, so the letters lie inside what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "postage moratorium",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mail is sent back while the post is suspended.",
+     "walkthrough": "'Letter' suggests mail, but it is a letter of the alphabet. 'during' finds AGEMO across 'postage moratorium', and 'returned' reads it backwards.",
+     "definitionFit": "It is the last character of the Greek alphabet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Letter"
+    }
+   }
   },
   {
    "number": 24,
@@ -423,7 +1353,28 @@
     "text": "Nominate a fundamental principle",
     "enumeration": "9"
    },
-   "solution": "POSTULATE"
+   "solution": "POSTULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nominate",
+      "at": 0,
+      "meaning": "in church law, to put someone forward for an office, subject to approval from above"
+     },
+     {
+      "text": "a fundamental principle",
+      "at": 9,
+      "meaning": "something assumed true as the basis of an argument"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface reads as one instruction; the first sense is a rare one from church law.",
+     "definitionFit": "As a verb it can mean to propose someone for church office; as a noun it is an axiom or basic assumption."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -437,7 +1388,11 @@
     "text": "Cruel complaint?",
     "enumeration": "5"
    },
-   "solution": "ULCER"
+   "solution": "ULCER",
+   "annotationWithheld": {
+    "why": "'Cruel complaint?': the answer is an anagram of CRUEL defined by 'complaint', but the clue has no word to signal the anagram.",
+    "clue": "Cruel complaint?"
+   }
   },
   {
    "number": 26,
@@ -451,7 +1406,51 @@
     "text": "Notice a 14 points to empty container",
     "enumeration": "9"
    },
-   "solution": "ATTENTION"
+   "solution": "ATTENTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "words": "14",
+       "at": 9,
+       "gives": "TT",
+       "note": "the solution at 14 is someone who does not drink, a teetotaller, or TT for short"
+      },
+      {
+       "words": "points",
+       "at": 12,
+       "gives": "EN",
+       "note": "E and N are compass points, east and north"
+      },
+      {
+       "words": "empty container",
+       "at": 22,
+       "gives": "TION",
+       "note": "a tin is a container, and with nothing (O) in it, it gives TION"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "See someone gesturing towards a box with nothing in it.",
+     "walkthrough": "'points' looks like a verb, but it means compass points. An 'empty container' is a tin with O, nothing, inside.",
+     "definitionFit": "Both words mean heed or regard, as in bringing something to someone's notice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 27,
@@ -465,7 +1464,58 @@
     "text": "Chap in city outskirts finds companion",
     "enumeration": "5"
    },
-   "solution": "CRONY"
+   "solution": "CRONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "companion",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "outskirts",
+         "at": 13,
+         "note": "outskirts are the outer edges, so take the first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "city",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "Chap",
+       "at": 0,
+       "gives": "RON",
+       "note": "Ron is a man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man on the edge of town makes a friend.",
+     "walkthrough": "'outskirts' takes the first and last letters of 'city', CY, and 'in' puts RON between them.",
+     "definitionFit": "Both words name a close friend or associate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outskirts"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,6 +1528,41 @@
    "clue": {
     "text": "Party note, a plaintiff once",
     "enumeration": "3"
+   },
+   "solution": "DOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a plaintiff once",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Party",
+       "at": 0,
+       "gives": "DO",
+       "note": "a do is an informal British word for a party"
+      },
+      {
+       "words": "note",
+       "at": 6,
+       "gives": "E",
+       "note": "E is one of the notes of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A memo about one side in an old court case.",
+     "walkthrough": "'Party' suggests one side in a lawsuit, but it is a celebration. John Doe was the made-up plaintiff in old English legal actions.",
+     "definitionFit": "John Doe was the fictitious person bringing the action in old English property lawsuits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Party"
+    }
    }
   },
   {
@@ -498,7 +1583,41 @@
      }
     ]
    },
-   "solution": "RAGGEDROBIN"
+   "solution": "RAGGEDROBIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the campion",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shaggy",
+       "at": 0,
+       "gives": "RAGGED",
+       "note": "ragged can mean rough-haired or unkempt, as shaggy does"
+      },
+      {
+       "words": "bird",
+       "at": 7,
+       "gives": "ROBIN",
+       "note": "a robin is a small red-breasted bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scruffy bird is hailed as the winner, or nearly.",
+     "walkthrough": "'campion' is easily misread as 'champion', but it is a wild flower.",
+     "definitionFit": "This is a pink wild flower of damp meadows, a relative of other campions, with tattered petals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "campion"
+    }
+   }
   }
  ]
 }
