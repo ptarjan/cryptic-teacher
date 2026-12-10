@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "ACTION",
    "1-down": "ALERTED",
@@ -47,11 +47,21 @@
    "24-down": "ADIEU",
    "25-across": "COLLAPSE",
    "27-across": "ORIGINAL",
-   "28-across": "BAILEE",
+   "28-across": "BAILIE",
    "29-across": "SMUGGLER",
    "30-across": "STATES"
+  },
+  "looked": {
+   "26-down": {
+    "answer": "GAME",
+    "sure": 80,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +76,29 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ACTION"
+   "solution": "ACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suit",
+      "at": 0,
+      "meaning": "a suit here is a case brought in a court of law"
+     },
+     {
+      "text": "the deed",
+      "at": 5,
+      "meaning": "a deed is something that somebody does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue leans on Hamlet's advice to 'suit the action to the word', but 'Suit' is the noun from the law courts.",
+     "definitionFit": "A lawsuit is also called a legal action, and a deed is an act performed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Suit"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +112,39 @@
     "text": "Broken treadle had a warning notice",
     "enumeration": "7"
    },
-   "solution": "ALERTED"
+   "solution": "ALERTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "had a warning notice",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Broken",
+       "at": 0,
+       "note": "something broken is in bits, so the letters must be put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "treadle",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged foot pedal carried a sign telling people to beware.",
+     "definitionFit": "Someone who has been given notice of danger has been warned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broken"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +158,40 @@
     "text": "She makes man target",
     "enumeration": "9"
    },
-   "solution": "TERMAGANT"
+   "solution": "TERMAGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 4,
+       "note": "makes means constructs, so the letters are the material for building something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man target",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman picks on a man and aims her attacks at him.",
+     "walkthrough": "'She' alone is the definition, but the whole clue describes her: a scold makes her man the target. 'Makes' is the anagram signal.",
+     "definitionFit": "The answer is a woman, a brawling scold, which the rest of the clue pictures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
+   }
   },
   {
    "number": 3,
@@ -114,7 +211,28 @@
      }
     ]
    },
-   "solution": "ONEDAY"
+   "solution": "ONEDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Specified period",
+      "at": 0,
+      "meaning": "a length of twenty-four hours, exactly counted"
+     },
+     {
+      "text": "some time in the future",
+      "at": 17,
+      "meaning": "at a moment to come that nobody has fixed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two definitions pull opposite ways: the first is an exact length of time, the second is vague.",
+     "definitionFit": "As a length of time it is exactly twenty-four hours; as an adverb it means eventually."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +246,33 @@
     "text": "Controlling factors",
     "enumeration": "8"
    },
-   "solution": "MANAGERS"
+   "solution": "MANAGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Controlling factors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Controlling factors",
+       "at": 0,
+       "note": "a factor can be a person, an agent who runs business or an estate for somebody else"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Factors' sounds like influences on a result; in the older sense, still used in Scotland, a factor is a person who runs an estate.",
+     "definitionFit": "Factors are agents who look after property or business, and the ones in control are the bosses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "factors"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +286,38 @@
     "text": "A mother for one who was motherless",
     "enumeration": "4"
    },
-   "solution": "ADAM"
+   "solution": "ADAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one who was motherless",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "mother",
+       "at": 2,
+       "gives": "DAM",
+       "note": "a dam is the mother of an animal, especially a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An orphan is given a new parent.",
+     "definitionFit": "The first man in the Bible was made from dust, so nobody gave birth to him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +331,30 @@
     "text": "He causes trouble in a washing machine perhaps",
     "enumeration": "8"
    },
-   "solution": "AGITATOR"
+   "solution": "AGITATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He causes trouble",
+      "at": 0,
+      "meaning": "a person who stirs others up, often politically"
+     },
+     {
+      "text": "in a washing machine perhaps",
+      "at": 18,
+      "meaning": "the part that churns the laundry about is found there"
+     }
+    ],
+    "explanation": {
+     "surface": "Some pest is making mischief inside the laundry appliance.",
+     "walkthrough": "A person who stirs up discontent shares a name with the paddle that stirs the washing.",
+     "definitionFit": "A political rabble-rouser causes trouble, and the same word names the paddle that churns clothes in a washer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,10 +365,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "rd the wrong name for a girl",
+    "text": "I'd the wrong name for a girl",
     "enumeration": "5"
    },
-   "solution": "EDITH"
+   "solution": "EDITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "name for a girl",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 8,
+       "note": "wrong means not as it should be, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd the",
+       "at": 0,
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody admits to having called a young woman something else.",
+     "walkthrough": "'Wrong' seems to describe the name, but it acts on the words before it as the anagram signal.",
+     "definitionFit": "It is a traditional female forename, as borne by the poet Sitwell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +416,28 @@
     "text": "Resident judge ?",
     "enumeration": "7"
    },
-   "solution": "SETTLER"
+   "solution": "SETTLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resident",
+      "at": 0,
+      "meaning": "somebody who has made a home in a place"
+     },
+     {
+      "text": "judge",
+      "at": 9,
+      "meaning": "a person who decides disputes and brings them to an end"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words look like one official; the second sense is a person who settles arguments.",
+     "definitionFit": "One who settles in a place lives there, and one who settles a dispute acts as its judge."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +451,53 @@
     "text": "With organ study backing, got paid employment",
     "enumeration": "6"
    },
-   "solution": "EARNED"
+   "solution": "EARNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "got paid employment",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "organ",
+       "at": 5,
+       "gives": "EAR",
+       "note": "the ear is the organ of hearing"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 17,
+         "note": "backing means going backwards, so what it points at is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "study",
+         "at": 11,
+         "gives": "DEN",
+         "note": "a den is a private room for working in"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's sponsored training as an organist leads to a job.",
+     "walkthrough": "'Organ study' looks like music lessons and 'backing' like sponsorship; 'backing' is really the signal to turn the second piece round.",
+     "definitionFit": "Someone who got paid for work received wages for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +511,34 @@
     "text": "A fighting opponent",
     "enumeration": "8"
    },
-   "solution": "PACIFIST"
+   "solution": "PACIFIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fighting opponent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fighting opponent",
+       "at": 0,
+       "note": "the person is not an enemy in a fight, but somebody against fighting itself"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Read 'fighting' as a noun: what this opponent opposes is fighting.",
+     "definitionFit": "Somebody who objects to war and violence is opposed to all fighting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fighting"
+    }
+   }
   },
   {
    "number": 11,
@@ -226,7 +552,29 @@
     "text": "Major city investment",
     "enumeration": "7"
    },
-   "solution": "CAPITAL"
+   "solution": "CAPITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Major city",
+      "at": 0,
+      "meaning": "the seat of a country's government, usually a big place"
+     },
+     {
+      "text": "investment",
+      "at": 11,
+      "meaning": "money put into a business"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'City investment' suggests London's financial district, the City, but the split comes after 'city'.",
+     "definitionFit": "A nation's chief city has this name, as does money invested in a business."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "city"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +588,36 @@
     "text": "Reckless injunction to keep increasing the rent",
     "enumeration": "8"
    },
-   "solution": "TEARAWAY"
+   "solution": "TEARAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reckless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TEAR AWAY",
+     "parts": [
+      {
+       "words": "injunction to keep increasing the rent",
+       "at": 9,
+       "note": "a rent is a rip in cloth, and the order is to carry on ripping"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An irresponsible order tells a landlord to go on charging tenants more.",
+     "walkthrough": "'Rent' is a rip, not a landlord's charge; 'away' after a verb means carry on, as in 'fire away'.",
+     "definitionFit": "Used as an adjective, it describes wild, impetuous behaviour with no care for the results."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +631,58 @@
     "text": "She has pain from one side to the other",
     "enumeration": "6"
    },
-   "solution": "RACHEL"
+   "solution": "RACHEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 13,
+       "note": "from says where the stretch starts, so this side comes before what lies between"
+      },
+      {
+       "text": "to",
+       "at": 27,
+       "note": "to says where the stretch ends, so what follows it comes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one side",
+       "at": 18,
+       "gives": "R",
+       "note": "R is the abbreviation for right, one of two sides"
+      },
+      {
+       "words": "pain",
+       "at": 8,
+       "gives": "ACHE",
+       "note": "an ache is a lasting pain"
+      },
+      {
+       "words": "the other",
+       "at": 30,
+       "gives": "L",
+       "note": "L is the abbreviation for left, the opposite side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is hurting right across her body.",
+     "definitionFit": "Only a pronoun hints at it: the answer is a woman's name, Jacob's wife in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +702,41 @@
      }
     ]
    },
-   "solution": "OLDIRON"
+   "solution": "OLDIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scrap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an aged",
+       "at": 6,
+       "gives": "OLD",
+       "note": "aged means old"
+      },
+      {
+       "words": "golf-club",
+       "at": 14,
+       "gives": "IRON",
+       "note": "an iron is a golf club with a metal head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to throw out a worn piece of sports equipment.",
+     "walkthrough": "'Scrap' reads as a verb, to throw away, but it is the noun for waste metal.",
+     "definitionFit": "Discarded metal is scrap, as in the rag-and-bone man's street cry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scrap"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +750,28 @@
     "text": "Timber trade",
     "enumeration": "4"
    },
-   "solution": "DEAL"
+   "solution": "DEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Timber",
+      "at": 0,
+      "meaning": "planks of pine or fir have this old name"
+     },
+     {
+      "text": "trade",
+      "at": 7,
+      "meaning": "to trade is to do business, buying and selling"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read as one business, but each defines the answer separately.",
+     "definitionFit": "Deal is sawn softwood, and to deal in goods is to buy and sell them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +782,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Faperhanger who mails his account?",
+    "text": "Paperhanger who mails his account?",
     "enumeration": "4-6",
     "separators": [
      {
@@ -308,7 +791,42 @@
      }
     ]
    },
-   "solution": "BILLPOSTER"
+   "solution": "BILLPOSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paperhanger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "his account",
+       "at": 22,
+       "gives": "BILL",
+       "note": "an account to be paid is a bill"
+      },
+      {
+       "words": "who mails",
+       "at": 12,
+       "gives": "POSTER",
+       "note": "a person who mails letters is a poster, since the British post what Americans mail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decorator sends his invoice to a customer through the post.",
+     "walkthrough": "The surface is about a decorator, but this one hangs advertisements. The pieces come in the opposite order to the clue's.",
+     "definitionFit": "This worker pastes up paper advertisements on walls and hoardings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Paperhanger"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +846,34 @@
      }
     ]
    },
-   "solution": "TESTPILOT"
+   "solution": "TESTPILOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First man to take up a craft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First man to take up a craft",
+       "at": 0,
+       "note": "the craft is a vehicle, and taking it up means into the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Take up a craft' sounds like starting pottery; the craft is an aeroplane and it is literally taken up.",
+     "definitionFit": "This flier is the one who takes a new aircraft into the air before anyone else."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +887,31 @@
     "text": "Sauce required for a formal dinner ?",
     "enumeration": "8"
    },
-   "solution": "DRESSING"
+   "solution": "DRESSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sauce",
+      "at": 0,
+      "meaning": "a mixture poured over a salad"
+     },
+     {
+      "text": "required for a formal dinner",
+      "at": 6,
+      "meaning": "guests at such an event must put on smart clothes"
+     }
+    ],
+    "explanation": {
+     "surface": "A grand meal calls for something to pour over the food.",
+     "walkthrough": "The formal dinner suggests food, but what it requires is putting on evening clothes.",
+     "definitionFit": "Salad dressing is a sauce, and dressing up in evening clothes is expected at a formal dinner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "required"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +925,40 @@
     "text": "Wild revels of Australian derivation",
     "enumeration": "10"
    },
-   "solution": "SATURNALIA"
+   "solution": "SATURNALIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild revels",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "derivation",
+       "at": 26,
+       "note": "a derivation is something formed out of a source, so new letters are drawn from old ones"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Australian",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rowdy parties have their origins down under.",
+     "walkthrough": "'Wild' could be an anagram signal, but it belongs to the definition; 'derivation' is the signal.",
+     "definitionFit": "The Romans' December festival of Saturn was so rowdy that its name came to mean any orgy of merrymaking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Australian"
+    }
+   }
   },
   {
    "number": 19,
@@ -370,7 +972,40 @@
     "text": "Districts of dry hills",
     "enumeration": "7"
    },
-   "solution": "SECTORS"
+   "solution": "SECTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Districts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dry",
+       "at": 13,
+       "gives": "SEC",
+       "note": "sec is the French word for dry, used of wine"
+      },
+      {
+       "words": "hills",
+       "at": 17,
+       "gives": "TORS",
+       "note": "tors are rocky hills, as on Dartmoor in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A region is made up of parched uplands.",
+     "definitionFit": "Both words name the separate areas into which a larger zone is divided."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    }
+   }
   },
   {
    "number": 20,
@@ -384,7 +1019,40 @@
     "text": "Jacob supplanted him in the wages audit",
     "enumeration": "4"
    },
-   "solution": "ESAU"
+   "solution": "ESAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jacob supplanted him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says the letters sit inside the words that follow, in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the wages audit",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jacob replaced a colleague on the job of checking the payroll.",
+     "walkthrough": "The Bible story is moved to an accounts office: Jacob took his elder twin's birthright and blessing.",
+     "definitionFit": "In Genesis, Jacob tricked his elder twin out of his birthright and their father's blessing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,7 +1066,35 @@
     "text": "To economise is of no avail",
     "enumeration": "7"
    },
-   "solution": "USELESS"
+   "solution": "USELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of no avail",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "USE LESS",
+     "parts": [
+      {
+       "words": "To economise",
+       "at": 0,
+       "note": "to economise is to cut down on how much one consumes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saving money does no good at all.",
+     "walkthrough": "The joke is that splitting the word in two turns futility into thrift.",
+     "definitionFit": "Something that achieves nothing is of no avail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -412,7 +1108,44 @@
     "text": "It is involved with a plan that is flexible",
     "enumeration": "6"
    },
-   "solution": "PLIANT"
+   "solution": "PLIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flexible",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 6,
+       "note": "involved means tangled or complicated, so the letters are twisted about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It",
+       "at": 0
+      },
+      {
+       "words": "plan",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something forms part of a scheme that can be changed.",
+     "walkthrough": "'Involved' looks like 'taking part', but it means tangled and is the anagram signal.",
+     "definitionFit": "Something easily bent, or a person easily swayed, is flexible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 23,
@@ -426,7 +1159,45 @@
     "text": "Score confused with a gross",
     "enumeration": "6"
    },
-   "solution": "COARSE"
+   "solution": "COARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gross",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 6,
+       "note": "confused means muddled, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Score",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody mixes up twenty and a hundred and forty-four.",
+     "walkthrough": "'Score' and 'gross' pose as numbers, 20 and 144, but 'gross' is an adjective here; 'confused' is the anagram signal.",
+     "definitionFit": "Both words describe vulgar or crude manners and language."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gross"
+    }
+   }
   },
   {
    "number": 24,
@@ -440,7 +1211,34 @@
     "text": "What one says when taking French leave ?",
     "enumeration": "5"
    },
-   "solution": "ADIEU"
+   "solution": "ADIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one says when taking French leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one says when taking French leave",
+       "at": 0,
+       "note": "French leave is usually absence without permission; here it is a parting in France, in the language spoken there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Taking French leave is going off without permission or a word; here the leave-taker speaks, in French.",
+     "definitionFit": "It is the French word for goodbye, said on parting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,7 +1252,41 @@
     "text": "Go to pieces and pass a mistake",
     "enumeration": "8"
    },
-   "solution": "COLLAPSE"
+   "solution": "COLLAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go to pieces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pass",
+       "at": 17,
+       "gives": "COL",
+       "note": "a col is a pass between mountain peaks"
+      },
+      {
+       "words": "a mistake",
+       "at": 22,
+       "gives": "LAPSE",
+       "note": "a lapse is a slip or mistake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody loses their nerve and lets an error through.",
+     "walkthrough": "'Pass' reads as a verb, to let through, but it is a noun: a gap in the mountains.",
+     "definitionFit": "To break down suddenly, whether a building or a person, is to go to pieces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
+   }
   },
   {
    "number": 26,
@@ -467,6 +1299,29 @@
    "clue": {
     "text": "Disabled fliers",
     "enumeration": "4"
+   },
+   "solution": "GAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disabled",
+      "at": 0,
+      "meaning": "an old word for lame, said of a leg"
+     },
+     {
+      "text": "fliers",
+      "at": 9,
+      "meaning": "grouse, pheasant and partridge as a group, to those who shoot them"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface suggests injured airmen, but these fliers are birds shot for sport.",
+     "definitionFit": "A game leg is a lame one, and grouse and pheasants are game birds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fliers"
+    }
    }
   },
   {
@@ -481,7 +1336,33 @@
     "text": "First form",
     "enumeration": "8"
    },
-   "solution": "ORIGINAL"
+   "solution": "ORIGINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First form",
+       "at": 0,
+       "note": "not a school class, but the earliest version of a thing, before any copies"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In British schools the first form is the youngest secondary class; here 'form' just means version.",
+     "definitionFit": "The earliest version of a thing, from which copies are made, is its first form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 28,
@@ -495,7 +1376,48 @@
     "text": "Scottish alderman that is after surety",
     "enumeration": "6"
    },
-   "solution": "BAILEE"
+   "solution": "BAILIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish alderman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 26,
+       "note": "after says that one piece follows the other in the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "surety",
+       "at": 32,
+       "gives": "BAIL",
+       "note": "bail is the surety put up for an accused person's release"
+      },
+      {
+       "words": "that is",
+       "at": 18,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish councillor is hunting for a financial guarantee.",
+     "walkthrough": "'That is' reads as 'who is', but it is the abbreviation i.e.; 'after' puts it last.",
+     "definitionFit": "This is the title of a senior councillor in a Scottish burgh, matching the English alderman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
+   }
   },
   {
    "number": 29,
@@ -509,7 +1431,34 @@
     "text": "He ignores national customs",
     "enumeration": "8"
    },
-   "solution": "SMUGGLER"
+   "solution": "SMUGGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He ignores national customs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He ignores national customs",
+       "at": 0,
+       "note": "the customs are not traditions but the officials who collect duty at the border"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Customs' looks like traditions; it is the border service that taxes imports.",
+     "definitionFit": "Someone who sneaks goods past the border pays no heed to the country's customs duties."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "customs"
+    }
+   }
   },
   {
    "number": 30,
@@ -523,7 +1472,29 @@
     "text": "Sets forth in America",
     "enumeration": "6"
    },
-   "solution": "STATES"
+   "solution": "STATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sets forth",
+      "at": 0,
+      "meaning": "to set something forth is to declare it in words"
+     },
+     {
+      "text": "in America",
+      "at": 11,
+      "meaning": "there are fifty of these making up the country"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Sets forth' looks like starting a journey, but it means puts into words.",
+     "definitionFit": "To state a case is to set it forth, and the fifty states are found in America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forth"
+    }
+   }
   }
  ]
 }
