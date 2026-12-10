@@ -71,6 +71,18 @@ check("a rival hidden word fitting the crossings is refused, named", "hides HUNT
 check("the hidden word itself passes", not hides("HUNT"))
 check("a rival the crossings rule out does not fire", not hides("RACE"))
 check("notHidden lets the answer stand", not hides("SUIT", rejects={"15-across": "HUNT"}))
+# cyclops-72 PRIVATES, answered PRIMATES: the word before the letter swap, differing in an unchecked cell.
+priv = {**hw, "entries": [{**hw["entries"][0], "length": 8, "position": {"x": 0, "y": 0}, "direction": "across",
+                           "clue": {"text": "Churchmen against replacing first of medieval organs"}}]}
+priv_cells = {(i, 0): {"a": 1, "b": 1} if i % 2 == 0 else {"a": 1} for i in range(8)}
+swaps = lambda ans, d, cells=priv_cells, **kw: apply_solution.check_replaced(
+    priv, {"15-across": ans}, {"15-across": d}, cells, **kw)
+check("the word before a letter swap is refused, its rival named", "PRIVATES" in "".join(swaps("PRIMATES", "Churchmen")))
+check("the word after the swap passes", not swaps("PRIVATES", "organs"))
+check("a swap in a checked cell does not fire", not swaps(
+    "PRIMATES", "Churchmen", {(i, 0): {"a": 1, "b": 1} for i in range(8)}))
+check("notSwap lets the answer stand", not swaps(
+    "PRIMATES", "Churchmen", rejects={"15-across": "PRIVATES"}))
 # book-30071 EFFLORESCENT, book-30088 FANCIFUL: it stands between the anagram's letters and their indicator.
 for text, d, ans in (("Effect loners achieve to make blossoming possible", "blossoming", "EFFLORESCENT"),
                      ("Una and Cliff in imaginative dance", "imaginative", "FANCIFUL")):
