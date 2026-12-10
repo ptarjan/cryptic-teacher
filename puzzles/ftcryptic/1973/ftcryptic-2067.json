@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "CORSAIR",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "OPENING",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "SYMMETRIC",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "TAKINGMEDICINE",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "CORNLAW",
+    "sure": 94,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "CHANDLERS",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "CHARGER",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "ACCOMPANY",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "ANALYST",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "OPTIC",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "SEEDCAKE",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "HYPHEN",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +97,53 @@
    "clue": {
     "text": "Stop and speak to accountant returning with the price",
     "enumeration": "6"
+   },
+   "solution": "ACCOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop and speak to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 29,
+         "note": "returning means coming back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "accountant",
+         "at": 18,
+         "gives": "CA",
+         "note": "CA is short for chartered accountant"
+        }
+       ]
+      },
+      {
+       "words": "the price",
+       "at": 44,
+       "gives": "COST",
+       "note": "the price of something is its cost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pauses to tell an accountant on the way back what something costs.",
+     "walkthrough": "'Stop and speak to' is a single verb phrase; 'returning' turns CA into AC.",
+     "definitionFit": "To approach someone in the street and address them boldly, halting them, is exactly this verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
    }
   },
   {
@@ -42,6 +157,48 @@
    "clue": {
     "text": "Type of electricity he connected causes pain",
     "enumeration": "4"
+   },
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pain",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "connected",
+       "at": 23,
+       "note": "connected things are joined up, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Type of electricity",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is alternating current"
+      },
+      {
+       "words": "he",
+       "at": 20,
+       "gives": "HE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man wires up some electricity and gets a nasty shock.",
+     "walkthrough": "'connected' simply joins the pieces; AC is alternating current.",
+     "definitionFit": "Either word can name a lasting bodily hurt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "connected"
+    }
    }
   },
   {
@@ -55,6 +212,34 @@
    "clue": {
     "text": "A car taken by pirates?",
     "enumeration": "7"
+   },
+   "solution": "CORSAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A car taken by pirates?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A car taken by pirates?",
+       "at": 0,
+       "note": "an old British Ford model shares its name with a Barbary sea raider and his ship, so it would suit such a driver"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Ford sold a British saloon car under this name in the 1960s; it is also a word for a pirate or a pirate ship.",
+     "definitionFit": "It was a 1960s British Ford, and it also means a sea raider or the raider's vessel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -68,6 +253,52 @@
    "clue": {
     "text": "Mixed spice a friend makes distinctively",
     "enumeration": "9"
+   },
+   "solution": "SPECIALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "distinctively",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Mixed",
+         "at": 0,
+         "note": "mixed things are stirred out of their original order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spice",
+         "at": 6,
+         "note": "taken as written, to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "a friend",
+       "at": 12,
+       "gives": "ALLY",
+       "note": "an ally is a friend or supporter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend has their own characteristic way of blending mixed spice.",
+     "walkthrough": "'Mixed' rearranges 'spice' to SPECI; mixed spice is a British baking blend, which hides the instruction.",
+     "definitionFit": "Both mean in a particular way that sets something apart from the ordinary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mixed"
+    }
    }
   },
   {
@@ -81,6 +312,48 @@
    "clue": {
     "text": "Forged a letter of credit in a North London club",
     "enumeration": "8"
+   },
+   "solution": "SPURIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "one piece sits inside another, as a thing sits in a box"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a North London club",
+       "at": 29,
+       "gives": "SPURS",
+       "note": "Spurs is the nickname of the football club Tottenham Hotspur"
+      },
+      {
+       "words": "a letter of credit",
+       "at": 7,
+       "gives": "IOU",
+       "note": "an IOU is a written note admitting a debt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fraudster faked a banking document at a club in North London.",
+     "walkthrough": "'Forged' reads as a verb but is an adjective meaning fake. The club, joined by way of 'in', is a football team, Tottenham Hotspur, not a nightspot.",
+     "definitionFit": "Both words describe something fake that is passed off as genuine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Forged"
+    }
    }
   },
   {
@@ -100,6 +373,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PREFERCHARGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make accusations",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like better",
+       "at": 0,
+       "gives": "PREFER",
+       "note": "to like one thing better is to prefer it"
+      },
+      {
+       "words": "prices",
+       "at": 12,
+       "gives": "CHARGES",
+       "note": "charges are the prices asked for goods or services"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Customers either want fairer prices or start blaming someone.",
+     "walkthrough": "'better' belongs with 'Like', not with 'prices'.",
+     "definitionFit": "The legal phrase means to lay a formal complaint of wrongdoing against someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Like"
+    }
    }
   },
   {
@@ -113,6 +421,40 @@
    "clue": {
     "text": "Priest mentioned in Arab bible? Unlikely!",
     "enumeration": "5"
+   },
+   "solution": "RABBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Priest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "mentioned in",
+       "at": 7,
+       "note": "what is mentioned in a text can be found within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arab bible? Unlikely!",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems improbable that an Arab scripture would talk about such a cleric.",
+     "walkthrough": "'Unlikely!' comments on finding a Jewish cleric there; 'mentioned in' points at the letters running across 'Arab bible'.",
+     "definitionFit": "A Jewish religious leader is loosely a priest, a minister of religion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mentioned"
+    }
    }
   },
   {
@@ -126,6 +468,29 @@
    "clue": {
     "text": "A vacancy for a start",
     "enumeration": "7"
+   },
+   "solution": "OPENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vacancy",
+      "at": 0,
+      "meaning": "a job or position waiting to be filled"
+     },
+     {
+      "text": "a start",
+      "at": 14,
+      "meaning": "the beginning of something, such as a play or a chess game"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'for a start' reads as the idiom meaning 'to begin with', but the two ends are separate meanings.",
+     "definitionFit": "An available job is one sense, and the beginning of a thing is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -139,6 +504,34 @@
    "clue": {
     "text": "Both sides like having correspondence",
     "enumeration": "9"
+   },
+   "solution": "SYMMETRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Both sides like having correspondence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Both sides like having correspondence",
+       "at": 0,
+       "note": "like is not a verb of enjoyment but means alike, and correspondence is matching, not letters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Two parties seem to enjoy exchanging letters; in fact the sides are alike and correspond to each other.",
+     "definitionFit": "A shape whose left and right halves match has two alike, corresponding sides."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "correspondence"
+    }
    }
   },
   {
@@ -158,6 +551,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HORSESHOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is said to be lucky",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Arab's",
+       "at": 0,
+       "gives": "HORSES",
+       "note": "an Arab is a breed of horse, here with its possessive s"
+      },
+      {
+       "words": "gardening implement",
+       "at": 7,
+       "gives": "HOE",
+       "note": "a hoe is a tool for weeding and loosening soil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Middle Eastern gardener owns a tool believed to bring good fortune.",
+     "walkthrough": "The Arab is an animal, not a person.",
+     "definitionFit": "Hung over a door, this piece of iron is a traditional charm for good fortune."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arab's"
+    }
    }
   },
   {
@@ -177,6 +605,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HIGHWATERMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shows the current level",
+      "at": 42,
+      "note": "take it as the thing that shows this level"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Having gone off",
+       "at": 0,
+       "gives": "HIGH",
+       "note": "meat that has gone off is smelly, or high"
+      },
+      {
+       "words": "what appears in the paper",
+       "at": 16,
+       "gives": "WATERMARK",
+       "note": "a watermark is a design seen in paper held to the light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Since it went downhill, what the newspaper prints reveals how low standards are now.",
+     "walkthrough": "'current' is moving water, not the present; the paper is a sheet with a design in it, not a newspaper.",
+     "definitionFit": "The line left on a shore or wall records how far up the tide or flood came."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "current"
+    }
    }
   },
   {
@@ -190,6 +654,52 @@
    "clue": {
     "text": "Ray gets right in another fish",
     "enumeration": "5"
+   },
+   "solution": "BREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another fish",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 4,
+       "note": "to get something is to take it, so one piece receives another"
+      },
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in shows that the received piece ends up on the inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ray",
+       "at": 0,
+       "gives": "BEAM",
+       "note": "a ray of light is a beam"
+      },
+      {
+       "words": "right",
+       "at": 9,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ray slips neatly inside some other fish.",
+     "walkthrough": "'another' makes you take Ray as a fish, but it is a shaft of light; 'gets' and 'in' put R inside BEAM.",
+     "definitionFit": "It is a common freshwater or sea fish, 'another' because a ray is also one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ray"
+    }
    }
   },
   {
@@ -209,6 +719,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKINGMEDICINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preoccupation of the student doctor and patient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Preoccupation of the student doctor and patient",
+       "at": 0,
+       "note": "one phrase fits both people: the first does it as a university course, the second by the spoonful"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two people do the same thing in different senses: one studies a subject, the other swallows a dose.",
+     "definitionFit": "A trainee doctor takes the subject as a degree, while a sick person takes it as a remedy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patient"
+    }
    }
   },
   {
@@ -228,6 +766,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CORNLAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legislation to keep chestnuts out of the country?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Legislation to keep chestnuts out of the country?",
+       "at": 0,
+       "note": "chestnuts are stale old jokes, and a word for such stuff is also a crop once kept out by a British import act"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Chestnuts are old jokes, or corn. Britain's nineteenth-century Corn Laws restricted imports of foreign grain.",
+     "definitionFit": "The historical British act limited grain imports; read 'corn' as hackneyed humour and it bans stale jokes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chestnuts"
+    }
    }
   },
   {
@@ -241,6 +807,33 @@
    "clue": {
     "text": "Dealers in ships and corn",
     "enumeration": "9"
+   },
+   "solution": "CHANDLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dealers in ships and corn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dealers in ships and corn",
+       "at": 0,
+       "note": "one old trade name covers those who supply boats with gear and those who sell grain"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "They do not sell the ships themselves: the same trade name is used of suppliers of ships' stores and of grain merchants.",
+     "definitionFit": "The trade name is used of merchants supplying ships' stores and of grain sellers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ships"
+    }
    }
   },
   {
@@ -254,6 +847,34 @@
    "clue": {
     "text": "A large plate-of horse-meat?",
     "enumeration": "7"
+   },
+   "solution": "CHARGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A large plate-of horse-meat?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A large plate-of horse-meat?",
+       "at": 0,
+       "note": "a big flat serving dish shares its name with a cavalry mount, so the animal seems to be on the menu"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One word names both the big serving dish and the knight's mount, so the mention of horse hints at the second sense.",
+     "definitionFit": "It is a big flat serving dish, and also a warhorse, which suggests the meat upon it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plate-of"
+    }
    }
   },
   {
@@ -267,6 +888,29 @@
    "clue": {
     "text": "Go along too and play with someone",
     "enumeration": "9"
+   },
+   "solution": "ACCOMPANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go along too",
+      "at": 0,
+      "meaning": "travel with another person as an escort or companion"
+     },
+     {
+      "text": "play with someone",
+      "at": 17,
+      "meaning": "support a singer or soloist, for instance on the piano"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The playing is musical, like a pianist supporting a singer, not a children's game.",
+     "definitionFit": "One sense is to travel as a companion, the other to provide a musical backing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -280,6 +924,29 @@
    "clue": {
     "text": "Chemist who works with a computer?",
     "enumeration": "7"
+   },
+   "solution": "ANALYST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chemist",
+      "at": 0,
+      "meaning": "a laboratory worker who finds out what substances contain"
+     },
+     {
+      "text": "who works with a computer?",
+      "at": 8,
+      "meaning": "someone in IT who studies systems and how to program them"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one person, but it describes two different jobs.",
+     "definitionFit": "A laboratory scientist determining what substances are made of has this title, and so does a systems specialist in IT."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chemist"
+    }
    }
   },
   {
@@ -293,6 +960,41 @@
    "clue": {
     "text": "Forgive sailor to find the meaning",
     "enumeration": "7"
+   },
+   "solution": "ABSOLVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forgive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 8,
+       "gives": "AB",
+       "note": "AB is an able-bodied seaman"
+      },
+      {
+       "words": "find the meaning",
+       "at": 18,
+       "gives": "SOLVE",
+       "note": "to find the meaning of a puzzle is to solve it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pardoning a seaman will help you understand what it all means.",
+     "walkthrough": "AB, for able-bodied seaman, is the naval rank.",
+     "definitionFit": "Both mean to pardon someone or free them from blame."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meaning"
+    }
    }
   },
   {
@@ -306,6 +1008,43 @@
    "clue": {
     "text": "Sounds sour and is abstemious",
     "enumeration": "7"
+   },
+   "solution": "ASCETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abstemious",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ASCETIC",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "the word is taken by how it is heard, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sour",
+       "at": 7,
+       "gives": "ACETIC",
+       "note": "acetic means like vinegar, so sour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who avoids drink and rich food comes across as bitter about it.",
+     "walkthrough": "'Sounds' suggests a tone of voice but signals that ACETIC, meaning vinegary, is to be heard.",
+     "definitionFit": "Both describe a person who practises strict self-denial."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sounds"
+    }
    }
   },
   {
@@ -319,6 +1058,53 @@
    "clue": {
     "text": "Head turning to a pretty girl where the liquor flows",
     "enumeration": "7"
+   },
+   "solution": "TUNDISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where the liquor flows",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 5,
+         "note": "turning something round makes it run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Head",
+         "at": 0,
+         "gives": "NUT",
+         "note": "nut is slang for the head"
+        }
+       ]
+      },
+      {
+       "words": "a pretty girl",
+       "at": 16,
+       "gives": "DISH",
+       "note": "dish is dated slang for an attractive person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a bar looks round at an attractive young woman.",
+     "walkthrough": "'turning' makes NUT into TUN. The bar you picture is really a brewer's funnel.",
+     "definitionFit": "It is a funnel used in brewing, through which liquid runs into a cask."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Head"
+    }
    }
   },
   {
@@ -332,6 +1118,68 @@
    "clue": {
     "text": "Record belonging to us takes a long time and heartlessly meant to cause dejection",
     "enumeration": "14"
+   },
+   "solution": "DISCOURAGEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause dejection",
+      "at": 66,
+      "note": "take it as a noun, a cause of dejection"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Record",
+       "at": 0,
+       "gives": "DISC",
+       "note": "a disc is a gramophone record"
+      },
+      {
+       "words": "belonging to us",
+       "at": 7,
+       "gives": "OUR",
+       "note": "something belonging to us is our own"
+      },
+      {
+       "words": "takes a long time",
+       "at": 23,
+       "gives": "AGE",
+       "note": "an age is a long time; what takes an age takes a long time"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heartlessly",
+         "at": 45,
+         "note": "without a heart, so the central letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meant",
+         "at": 57,
+         "note": "taken as written, before its loss"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our record drags on and on, cruelly designed to make listeners miserable.",
+     "walkthrough": "'heartlessly' suggests cruelty but removes the central A of 'meant', leaving MENT.",
+     "definitionFit": "Something that disheartens a person brings on low spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heartlessly"
+    }
    }
   },
   {
@@ -345,6 +1193,29 @@
    "clue": {
     "text": "A spirit dispenser I see",
     "enumeration": "5"
+   },
+   "solution": "OPTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A spirit dispenser",
+      "at": 0,
+      "meaning": "in a British pub, the device fixed under an upturned bottle to measure out whisky or gin"
+     },
+     {
+      "text": "I see",
+      "at": 19,
+      "meaning": "an eye, the thing by which I see"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The spirits are whisky or gin, measured from an upturned bottle in a British pub; the same word is a humorous name for an eye.",
+     "definitionFit": "It is the pub measure fixed to a bottle of spirits, and also an eye, the organ I see with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -358,6 +1229,39 @@
    "clue": {
     "text": "Opposed to a drink",
     "enumeration": "4"
+   },
+   "solution": "AGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposed to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "drink",
+       "at": 13,
+       "gives": "GIN",
+       "note": "gin is a strong alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teetotaller refuses a glass of something.",
+     "walkthrough": "The answer is a dialect form of 'against'.",
+     "definitionFit": "It is a dialect word for against."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -371,6 +1275,48 @@
    "clue": {
     "text": "Fleet Street district gets little latitude for acclamation",
     "enumeration": "5"
+   },
+   "solution": "ECLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "acclamation",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 22,
+       "note": "to get something is to acquire it, so one piece gains the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fleet Street district",
+       "at": 0,
+       "gives": "EC",
+       "note": "Fleet Street, London's old newspaper street, is in postal district EC"
+      },
+      {
+       "words": "little latitude",
+       "at": 27,
+       "gives": "LAT",
+       "note": "little asks for the short form, and lat. is short for latitude"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "London's newspaper quarter is allowed little freedom to applaud.",
+     "walkthrough": "'gets' joins the postal district to the abbreviation; 'little' shortens latitude rather than meaning scant freedom.",
+     "definitionFit": "The French-derived word can mean loud applause or public acclaim."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "latitude"
+    }
    }
   },
   {
@@ -384,6 +1330,47 @@
    "clue": {
     "text": "Mitigating fool that all can see getting older",
     "enumeration": "9"
+   },
+   "solution": "ASSUAGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mitigating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fool",
+       "at": 11,
+       "gives": "ASS",
+       "note": "an ass is a fool"
+      },
+      {
+       "words": "that all can see",
+       "at": 16,
+       "gives": "U",
+       "note": "U is the British film certificate, Universal, for films open to everyone"
+      },
+      {
+       "words": "getting older",
+       "at": 33,
+       "gives": "AGING",
+       "note": "growing old is aging"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ageing idiot, plain to everyone, makes matters less serious.",
+     "walkthrough": "U is the British cinema rating, short for Universal, for films anyone may watch.",
+     "definitionFit": "Both mean easing or making something unpleasant less severe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
    }
   },
   {
@@ -397,6 +1384,34 @@
    "clue": {
     "text": "Wherein to put the broken car away?",
     "enumeration": "8"
+   },
+   "solution": "SEEDCAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wherein to put the broken car away?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wherein to put the broken car away?",
+       "at": 0,
+       "note": "the last two words are one word broken in two, a spice that goes into this teatime bake"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'broken' says 'car away' is CARAWAY split in two. That spice flavours the traditional British cake; no garage is needed.",
+     "definitionFit": "Caraway is the ingredient a baker puts into this old-fashioned British teatime treat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "broken"
+    }
    }
   },
   {
@@ -410,6 +1425,34 @@
    "clue": {
     "text": "It goes like this — between words",
     "enumeration": "6"
+   },
+   "solution": "HYPHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It goes like this — between words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It goes like this — between words",
+       "at": 0,
+       "note": "the clue shows the sort of short line it means, sitting where that line is used"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dash looks like a pause, but it is a picture of the punctuation mark being described.",
+     "definitionFit": "It is the short stroke joining two words, and the clue prints something like it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "goes"
+    }
    }
   }
  ]
