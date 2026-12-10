@@ -601,7 +601,7 @@ def rejudge(solutions):
     return bad
 
 
-def pair_candidates(out, pid, day):
+def pair_candidates(out, pid, day, lags=(1,)):
     """The article ids that may print puzzle `pid`'s solution, best first (trove_pairs.candidates: the next
     day's articles of the puzzle's own series)."""
     import puzzle_paths
@@ -616,7 +616,7 @@ def pair_candidates(out, pid, day):
     def hits_of(d):
         return [(a, t) for a, t, _ in index_by_date(out, d.year).get(d, ())
                 if CROSSWORDISH.search(t) and not re.search(r"quiz", t, re.IGNORECASE)]
-    return list(dict.fromkeys(a for a, _, _ in trove_pairs.candidates(hits_of, own, day)))
+    return list(dict.fromkeys((a, d) for a, d, _ in trove_pairs.candidates(hits_of, own, day, lags)))
 
 
 def wanted_puzzles(want, year=None):
@@ -647,17 +647,17 @@ def paired(solutions):
         return {}
 
 
-def solve_puzzle(tv, out, solutions, pid, day):
+def solve_puzzle(tv, out, solutions, pid, day, lags=(1,)):
     """Fetch the solution grid of puzzle `pid` from the first article of pair_candidates that prints one,
     and record the pair in pairs.tsv. Returns a log line."""
-    cands = pair_candidates(out, pid, day)
-    for aid in cands:
+    cands = pair_candidates(out, pid, day, lags)
+    for aid, when in cands:
         if none_marked(os.path.join(solutions, aid)):
             continue
         fetch_solution(tv, out, solutions, aid)
         if solution_images(solutions, aid):
             with open(os.path.join(solutions, PAIRS), "a", encoding="utf-8") as f:
-                f.write(f"{pid}\t{aid}\t{day}\n")
+                f.write(f"{pid}\t{aid}\t{day}\tlag{(when - day).days}\n")
             return f"{pid}: {aid} {os.path.basename(solution_images(solutions, aid)[0])}"
     return f"{pid}: no solution grid in {len(cands)} candidate article(s)"
 
@@ -847,6 +847,9 @@ def main():
     ap.add_argument("--seconds", type=float)
     ap.add_argument("--rejudge", action="store_true",
                     help="solutions: re-judge the grids already saved, then look again at the ones the rules refuse")
+    ap.add_argument("--requests", help="solutions: take the puzzles of this tsv (desktop's request: article, puzzle, date, ...)"
+                    " instead of --want's, and look for them at --lags too")
+    ap.add_argument("--lags", default="1", help="solutions: days later to look, e.g. 1 or 2-9 (pairs.tsv records lagN)")
     ap.add_argument("--want", help="solutions: the want-list tsv (solutions_wanted.py --tsv) to take articles from")
     a = ap.parse_args()
     stop_at = time.time() + a.seconds if a.seconds else float("inf")
@@ -858,6 +861,12 @@ def main():
         if by_puzzle:
             done = paired(a.solutions_out)
             days = dict(wanted_puzzles(a.want, a.year)) if a.want else {}
+            if a.requests:
+                with open(a.requests, encoding="utf-8") as fh:
+                    asked = {r.split("\t")[1] for r in fh.read().splitlines()[1:]}
+                days = {pid: day for pid, day in days.items() if pid in asked}
+            lo, _, hi = a.lags.partition("-")
+            lags = tuple(range(int(lo), int(hi or lo) + 1))
             ids = [pid for pid in days if pid not in done]
         else:
             ids = rejudge(a.solutions_out) if a.rejudge else a.args
@@ -867,7 +876,7 @@ def main():
         def one(aid):
             if a.limit and len(made) >= a.limit:
                 return None
-            said = solve_puzzle(tv, a.out, a.solutions_out, aid, days[aid]) if by_puzzle \
+            said = solve_puzzle(tv, a.out, a.solutions_out, aid, days[aid], lags) if by_puzzle \
                 else fetch_solution(tv, a.out, a.solutions_out, aid)
             if said and "no solution" not in said:
                 made.append(aid)

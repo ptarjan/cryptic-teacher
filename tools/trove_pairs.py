@@ -52,11 +52,13 @@ def own_series(path, title_of):
     return series_key(title) if title else None
 
 
-def candidates(hits_of, own, day):
+def candidates(hits_of, own, day, lags=(1,)):
     """[(article id, date, title)] that may print the solution of a puzzle of series `own` from `day`, best
-    first: the next day's articles of its series, then solution-only ones. `hits_of(date)` gives that
-    date's crossword articles as (id, title)."""
-    d = day + datetime.timedelta(days=1)
-    hits = [(a, d, t) for a, t in hits_of(d) if same_series(own, series_key(t))]
-    return ([h for h in hits if series_key(h[2]) != "solution"]
-            + [h for h in hits if series_key(h[2]) == "solution"])
+    first: per lag in `lags` (days later; 1 is "Yesterday's solution"), the articles of its series, then
+    solution-only ones. `hits_of(date)` gives that date's crossword articles as (id, title)."""
+    out = []
+    for lag in lags:
+        d = day + datetime.timedelta(days=lag)
+        hits = [(a, d, t) for a, t in hits_of(d) if same_series(own, series_key(t))]
+        out += [h for h in hits if series_key(h[2]) != "solution"] + [h for h in hits if series_key(h[2]) == "solution"]
+    return out
