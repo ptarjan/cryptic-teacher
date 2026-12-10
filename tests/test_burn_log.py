@@ -356,4 +356,19 @@ for i in range(3):
 check(any("4k tok/clue" in x for x in log.feed("sync: tree at x", T + 400)), True,
       "blog re-checks (6 clues, 24k tokens) show tok/clue on the status line")
 
+# The starved alarm: live runs averaging under half of a planned width of 4+ for 30 minutes, work queued.
+def pools(width, flights, queued=20, step=300):
+    log = B.Log()
+    log.feed(WIDTH, T)
+    got = []
+    for i, n in enumerate(flights):
+        got += log.feed(f"--- pool of {width}: {n} in flight ({n} running), {queued} queued ---", T + 1 + i * step)
+        got += log.feed("sync: tree at x", T + 2 + i * step)
+    return [x for x in got if "starved" in x]
+check(len(pools(14, [6] * 8)), 1, "7 of 14 runs for 35 minutes with work queued is starved")
+check(pools(14, [6] * 5), [], "less than 30 minutes of pool lines is not yet starved")
+check(pools(14, [6, 7, 6, 14, 13, 14, 13, 14]), [], "a pool that refills (mean over half) is not starved")
+check(pools(14, [2] * 8, queued=0), [], "nothing queued: nothing to launch")
+check(pools(3, [0] * 8), [], "a planned width under 4 is not watched")
+
 sys.exit(1 if fails else 0)

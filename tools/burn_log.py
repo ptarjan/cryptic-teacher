@@ -55,6 +55,9 @@ PROBLEM = re.compile(
 WASTE_SHARE = 0.15         # ⚠️ when more than this share of the last hour's finished puzzles changed nothing
 WASTE_MIN = 20             # ... out of at least this many
 SHORT_S = 15 * 60          # far fewer runs than the width, or behind pace, this long is a problem
+STARVED_S = 30 * 60        # live runs averaging under STARVED_SHARE of a planned width of STARVED_MIN or more ...
+STARVED_SHARE = 0.5        # ... over this long, with work queued the whole time: the launch loop is the bottleneck
+STARVED_MIN = 4
 # ⚠️ above this many tokens per clue written in the last hour. Weighted (TokenIndex: cache reads at 0.1,
 # so a bag's turns show): a finished 30-clue blog bag measured ~12k a clue, 18k when it hit its turn cap
 # (11-03, 53 bags; 3-4k before cache reads were counted); a session per puzzle is several times that.
@@ -198,6 +201,7 @@ class Log:
         self.raw = collections.deque(maxlen=3)        # the last raw lines: evidence
         self.pool = None          # (width, in flight, queued) of the latest pool line
         self.pool_steady = False  # the latest pool line came at the same width as the one before
+        self.pool_hist = collections.deque()   # (time, width, in flight, queued) of the pool lines of the last STARVED_S
         self.stopping = False     # the burn said it is stopping (deadline, pause): an empty pool is meant
         self.need = None          # runs the week needs, from the latest width line
         self.meters = collections.deque(maxlen=400)   # (time, points spent, commits since the last, clues since the last)
@@ -425,6 +429,7 @@ class Log:
                 now, "short", w > 0 and n < 0.75 * w and q > 0 and not self.stopping and self.pool_steady,
                 f"only {n} runs in flight against a width of {w}, with {q} queued", [self.pool_raw] if self.pool_raw else [],
                 f"{n} of {w} runs in flight", SHORT_S)
+        out += self.condition(now, "starved", *self.starved(now))
         out += self.condition(
             now, "pace", self.width is not None and self.need is not None and self.width < self.need and self.limit != "memory",
             f"behind pace: {self.width} at once, {self.need} needed to spend the week by its reset"
@@ -462,6 +467,23 @@ class Log:
             f"against {rate_t * 1000:.1f} points per 1000 clues before",
             self.last_meter, "cost per clue back to normal", COST_HOLD_S)
         return out
+
+    def starved(self, now):
+        """condition() arguments for the starved alarm: over the last STARVED_S the pool lines (the first at
+        least that old) all held work queued at a width of STARVED_MIN or more, and the mean in-flight runs
+        stayed under STARVED_SHARE of the mean width. Unlike "short" this is an average, not the latest line,
+        so a pool that refills between launch windows is not woken for."""
+        win = [p for p in self.pool_hist if p[0] >= now - STARVED_S]
+        old = [p for p in self.pool_hist if p[0] < now - STARVED_S]
+        base = (old[-1:] + win)
+        if self.stopping or len(base) < 3 or not old or any(p[3] <= 0 for p in base) or min(p[1] for p in base) < STARVED_MIN:
+            return False, "", [], ""
+        width = sum(p[1] for p in base) / len(base)
+        live = sum(p[2] for p in base) / len(base)
+        bad = live < STARVED_SHARE * width
+        return (bad, f"starved: live runs averaged {live:.1f} of a planned width of {width:.1f} over the last "
+                f"{STARVED_S // 60} min, with work queued (the launch loop is the limit)",
+                [self.pool_raw] if self.pool_raw else [], f"live runs back over {STARVED_SHARE:.0%} of the width")
 
     def last_hour(self, now):
         """Puzzles committed in the last hour, from the burn's own commit history (a restart
@@ -614,6 +636,9 @@ class Log:
             if not self.pool_steady and "short" not in self.active:
                 self.since.pop("short", None)
             self.pool, self.pool_raw = pool, line.strip("- ")
+            self.pool_hist.append((now,) + pool)
+            while self.pool_hist and self.pool_hist[0][0] < now - STARVED_S - 600:
+                self.pool_hist.popleft()
             m = re.match(r"^--- pool of \d+: (\d+) in flight \(\d+ running\), (\d+) queued", line)
             self.queued = int(m.group(2))
             if m.group(1) == "0" and self.queued == 0:

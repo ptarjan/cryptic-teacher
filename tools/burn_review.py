@@ -31,10 +31,25 @@ the file's mtime and counting each time the clock wraps. A status line holds unt
 next one, at most GAP_CAP_MIN (a heartbeat is every 5 minutes), so a dead burn shows
 as unlogged hours rather than as width.
 
-The wake (wake.sh -q, no inference unless the room is already running) fires only when
-the new row, against the previous ok row, shows: a new top item in `ranked`, $/clue up
-more than COST_RISE, width-1 hours over WIDTH1_MAX, or status error/no-work. The digest
-names the single top ranked item. Quiet otherwise: the row is the record.
+  waste            the waste list (tools/burn_waste.py) from a random sample of the day's session
+                   transcripts: share of spend and wall minutes by first-check failure cause, a paid
+                   closing turn, other no-tool turns, refused tool calls, key names; plus estimated
+                   live sessions against the planned width, and skips against starts in the log
+  waste_raise      the item the day's wake named (None when everything is in hand)
+
+The wake (wake.sh -q, no inference unless the room is already running) fires when the new
+row, against the previous ok row, shows: a new top item in `ranked`, $/clue up more than
+COST_RISE, width-1 hours over WIDTH1_MAX, or status error/no-work; and EVERY day there is a
+waste item not already in hand. That is the top of `waste` whose key is not marked in the
+items file (BURN_WASTE_ITEMS, default ~/.cache/cryptic-burn-waste-items.json, seeded from
+tools/data/burn_waste_seed.json), so steady waste is raised once, not daily, and an item marked
+"fixed" is raised again if it is still FIXED_STILL of its size at the mark after FIXED_DAYS days:
+
+    python3 tools/burn_review.py --mark KEY in-hand|decided|awaiting-decision|fixed [--note TEXT]
+    python3 tools/burn_review.py --items              # the markings and the last list's sizes
+
+The same hour, tools/burn_log.py's "starved" alarm fires when the planned width is 4 or more and
+the mean live runs stay under half of it for 30 minutes with work queued.
 """
 import argparse
 import collections
@@ -65,6 +80,11 @@ WIDTH1_MAX = 6.0          # hours at width 1 above this trips
 FREE_WIDTH = 8            # "unconstrained": the done/h reported at this width or wider
 KEEP_CAUSES = 5
 KEEP_RANKED = 10
+ITEMS = pathlib.Path(os.environ.get("BURN_WASTE_ITEMS") or pathlib.Path.home() / ".cache" / "cryptic-burn-waste-items.json")
+SEED = HERE / "data" / "burn_waste_seed.json"
+STATES = ("in-hand", "decided", "awaiting-decision", "fixed")
+FIXED_DAYS = 2            # a "fixed" item is judged this many days after the mark
+FIXED_STILL = 0.8         # ... and raised again when its weight is still this share of the weight at the mark
 
 STATUS = re.compile(r"^(\d\d):(\d\d) ── (.*)$")
 AT_ONCE = re.compile(r"^(\d+) at once(?: \(([^)]*)\))?")
@@ -145,7 +165,8 @@ def segments(lines, start, end):
             stop = min(stop, marks[i + 1][0])
         a, b = max(ts, start), min(stop, end)
         if b > a:
-            segs.append({"width": width, "cap": label, "hours": (b - a).total_seconds() / 3600, "done_h": done_h})
+            segs.append({"width": width, "cap": label, "hours": (b - a).total_seconds() / 3600, "done_h": done_h,
+                         "start": a.timestamp(), "end": b.timestamp()})
     return segs
 
 
@@ -248,6 +269,70 @@ def retry_causes(start, end):
     return sorted(out, key=lambda c: (-c["post_fail_usd"], c["key"]))
 
 
+# ---- the waste list and the items file ------------------------------------
+
+def waste_of(lines, segs, start, end):
+    """burn_waste.waste_list for the window, with the planned width and the skips and starts the log gives."""
+    import burn_waste
+    skips, starts = burn_waste.count_log(lines, start, end)
+    return burn_waste.waste_list(start, end, segs, skips, starts)
+
+
+def read_items():
+    """{key: {state, date, weight, note}}: the seed file, then the items file over it."""
+    out = {}
+    for path in (SEED, ITEMS):
+        try:
+            out.update(json.loads(path.read_text()).get("items", {}))
+        except (OSError, ValueError):
+            pass
+    return out
+
+
+def item_state(items, key):
+    """The marking for `key`: the exact key, or a marked key that is the head of it (`rule:wordplay_only_errors`
+    covers `rule:wordplay_only_errors: wordplayOnly, but ...`)."""
+    if key in items:
+        return items[key]
+    for k, v in items.items():
+        if key.startswith(k + ":"):
+            return v
+    return None
+
+
+def mark(key, state, note="", weight=None, today=None):
+    """Write one marking to the items file (it keeps only the markings, not the seed)."""
+    if state not in STATES:
+        raise ValueError(f"state must be one of {', '.join(STATES)}")
+    try:
+        mine = json.loads(ITEMS.read_text())
+    except (OSError, ValueError):
+        mine = {}
+    mine.setdefault("items", {})[key] = {"state": state, "date": (today or datetime.date.today()).isoformat(),
+                                         "weight": weight, "note": note}
+    ITEMS.parent.mkdir(parents=True, exist_ok=True)
+    tmp = ITEMS.with_suffix(".tmp")
+    tmp.write_text(json.dumps(mine, indent=1) + "\n")
+    os.replace(tmp, ITEMS)
+
+
+def pick_raise(waste_items, items, today):
+    """The first waste item (biggest first) to wake the room with, or None: one with no marking, or one marked
+    fixed FIXED_DAYS or more ago that still weighs FIXED_STILL of its weight at the mark. In-hand, decided and
+    awaiting-decision items are not raised. The item comes back with a `why` note."""
+    for it in waste_items or []:
+        st = item_state(items, it["key"])
+        if st is None:
+            return dict(it, why="")
+        if st["state"] != "fixed":
+            continue
+        age = (today - datetime.date.fromisoformat(st["date"])).days
+        was = st.get("weight")
+        if age >= FIXED_DAYS and (not was or it["weight"] >= FIXED_STILL * was):
+            return dict(it, why=f"marked fixed {st['date']}, still {it['weight']:.1%}" + (f" against {was:.1%} then" if was else ""))
+    return None
+
+
 # ---- the row -------------------------------------------------------------
 
 def build_row(now, log_path):
@@ -257,7 +342,8 @@ def build_row(now, log_path):
     stat = log_path.stat()
     mtime = datetime.datetime.fromtimestamp(stat.st_mtime, tz=datetime.timezone.utc)
     lines = dated_lines(log_path.read_text(errors="replace"), mtime)
-    log = summarise_log(segments(lines, start, now))
+    segs = segments(lines, start, now)
+    log = summarise_log(segs)
     row.update(width_hours=log["width_hours"], cap_hours=log["cap_hours"], width1_hours=log["width_hours"].get("1", 0),
                free_rate=log["free_rate"], width1_rate=log["width1_rate"], logged_hours=log["logged_hours"],
                resets_left=last_resets(lines, start))
@@ -268,6 +354,12 @@ def build_row(now, log_path):
     row["no_lever_dropped"] = dropped
     row["ranked"] = rank(width_losses(log) + items)[:KEEP_RANKED]
     row["top_key"] = row["ranked"][0]["key"] if row["ranked"] else None
+    try:
+        row["waste"] = waste_of(lines, segs, start, now)
+    except Exception as exc:  # the sample failing must not cost the day's row
+        traceback.print_exc()
+        row["waste"] = None
+        row["waste_error"] = "".join(traceback.format_exception_only(type(exc), exc)).strip()[:300]
     if not row["puzzles"]:
         row["status"] = "no-work"
     return row
@@ -315,7 +407,22 @@ def trips(row, prev):
     return out
 
 
-def digest(row, reasons):
+def waste_text(raised, waste):
+    """The wake's paragraph for the day's top waste item: the cause, its size, the evidence, how to mark it."""
+    live = ""
+    if waste.get("live") is not None:
+        live = (f" Live sessions averaged about {waste['live']:g} of a planned width of {waste['planned']:g}; "
+                f"{waste['skips']} puzzles skipped against {waste['starts']} started.")
+    ctx = waste.get("context") or {}
+    mend = f" All mending after a first check is {ctx['mend_spend_share']:.0%} of spend." if ctx.get("mend_spend_share") else ""
+    return (f" Top waste not in hand: {raised['label']}, {raised['weight']:.1%} of the day "
+            f"(spend {raised['spend_share']:.1%}, wall minutes {raised['wall_share']:.1%})"
+            + (f" [{raised['why']}]" if raised.get("why") else "") + f". Evidence: {raised['evidence']}.{live}{mend} "
+            f"Sample: {waste['sample']['sessions']} sessions of {waste['sample']['files']} files. "
+            f"When it is taken up: python3 tools/burn_review.py --mark '{raised['key']}' in-hand|decided|awaiting-decision|fixed.")
+
+
+def digest(row, reasons, raised=None):
     top = row["ranked"][0] if row.get("ranked") else None
     head = f"Burn review {row['date']}: {'; '.join(reasons)}."
     if row["status"] != "ok":
@@ -325,6 +432,8 @@ def digest(row, reasons):
                 f"{row['width1_hours']:.1f}h at width 1.")
         tail += (f" Top of the ranked list: {top['label']} = {top['puzzles_lost']:g} puzzles lost/day."
                  if top else " Nothing ranked.")
+    if raised and row.get("waste"):
+        tail += waste_text(raised, row["waste"])
     return head + tail + f" Full row in {LEDGER}."
 
 
@@ -343,12 +452,32 @@ def backfill(dry_run):
     return 0
 
 
+def items_command(args):
+    items = read_items()
+    last = next((r for r in reversed(read_rows()) if r.get("waste")), None)
+    weights = {i["key"]: i["weight"] for i in (last["waste"]["items"] if last else [])}
+    if args.mark:
+        key, state = args.mark
+        mark(key, state, args.note, weights.get(key))
+        print(f"marked {key} {state}" + (f" at {weights[key]:.1%}" if key in weights else ""))
+        return 0
+    for key, st in sorted(items.items()):
+        print(f"{st['state']:<18} {st['date']} {key}" + (f"  was {st['weight']:.1%}" if st.get("weight") else "")
+              + (f"  now {weights[key]:.1%}" if key in weights else "") + (f"  ({st['note']})" if st.get("note") else ""))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--backfill", action="store_true")
     ap.add_argument("--log", help="burn log (default: .prereset.log in the main checkout)")
+    ap.add_argument("--mark", nargs=2, metavar=("KEY", "STATE"), help="mark a waste item: " + ", ".join(STATES))
+    ap.add_argument("--note", default="", help="with --mark: why")
+    ap.add_argument("--items", action="store_true", help="print the markings and the last list's sizes")
     args = ap.parse_args(argv)
+    if args.mark or args.items:
+        return items_command(args)
     if args.backfill:
         return backfill(args.dry_run)
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -360,8 +489,13 @@ def main(argv=None):
     rows = [r for r in read_rows() if r["date"] != row["date"]]
     prev = next((r for r in reversed(rows) if r["status"] == "ok"), None)
     reasons = trips(row, prev)
+    raised = pick_raise((row.get("waste") or {}).get("items"), read_items(), datetime.datetime.now(CHICAGO).date()) \
+        if row["status"] == "ok" else None
+    if raised:
+        reasons.append(f"waste not in hand: {raised['label']}")
+    row["waste_raise"] = raised["key"] if raised else None
     print(json.dumps(row))
-    text = digest(row, reasons) if reasons else None
+    text = digest(row, reasons, raised) if reasons else None
     print(f"burn review: {'WAKE: ' + text if text else 'quiet'}")
     if args.dry_run:
         return 0
