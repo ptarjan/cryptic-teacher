@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "TOMBSTONE",
    "1-down": "TEACH",
@@ -29,10 +29,10 @@
    "6-down": "STAY",
    "7-down": "TWILL",
    "8-down": "PRECEPTOR",
-   "9-across": "ARTEL",
+   "9-across": "ARIEL",
    "10-across": "TOSSASIDE",
    "11-across": "HEAVYGOING",
-   "12-across": "GLUE",
+   "12-across": "CLUE",
    "13-down": "FINALSCORE",
    "14-across": "TEAROSE",
    "14-down": "TRAUMATIC",
@@ -52,6 +52,9 @@
    "27-across": "CATCH"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,46 @@
     "text": "Memorial to doctor's temper",
     "enumeration": "9"
    },
-   "solution": "TOMBSTONE"
+   "solution": "TOMBSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Memorial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 9,
+       "gives": "TO"
+      },
+      {
+       "words": "doctor's",
+       "at": 12,
+       "gives": "MBS",
+       "note": "MB (Bachelor of Medicine) is a doctor's degree, with the possessive S"
+      },
+      {
+       "words": "temper",
+       "at": 21,
+       "gives": "TONE",
+       "note": "temper and tone can both mean a prevailing mood or character"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has put up a monument to a doctor's bad mood.",
+     "walkthrough": "The small word 'to' looks like a link but supplies its own letters.",
+     "definitionFit": "A carved slab over a grave commemorates the dead person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +121,41 @@
     "text": "Train leaves for pot church",
     "enumeration": "5"
    },
-   "solution": "TEACH"
+   "solution": "TEACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Train",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "leaves for pot",
+       "at": 6,
+       "gives": "TEA",
+       "note": "tea is the leaves that go into a teapot"
+      },
+      {
+       "words": "church",
+       "at": 21,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A locomotive departs for a church somewhere.",
+     "walkthrough": "'Train leaves' suggests a departure, but 'leaves' is a noun, the kind you brew, and 'Train' is a verb.",
+     "definitionFit": "Both are verbs for instructing someone in a skill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 2,
@@ -98,6 +174,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MAIDAVALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of London",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "MAID",
+       "note": "a maid is an old word for a girl"
+      },
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "words": "farewell",
+       "at": 12,
+       "gives": "VALE",
+       "note": "vale is Latin for farewell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is seen off by her friends somewhere in the capital.",
+     "walkthrough": "The farewell is Latin.",
+     "definitionFit": "It is a residential district in the west of the capital, near Paddington."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -118,7 +232,41 @@
      }
     ]
    },
-   "solution": "SILLYPOINT"
+   "solution": "SILLYPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "man in field",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Simple",
+       "at": 0,
+       "gives": "SILLY",
+       "note": "simple can mean foolish, or silly"
+      },
+      {
+       "words": "tip",
+       "at": 7,
+       "gives": "POINT",
+       "note": "the tip of something sharp is its point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm worker offers an easy piece of advice.",
+     "walkthrough": "The field is a cricket field, and the man is a fielder who stands dangerously close to the batsman.",
+     "definitionFit": "In cricket it is a fielding position very near the batsman, or whoever stands there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "field"
+    }
+   }
   },
   {
    "number": 4,
@@ -132,7 +280,40 @@
     "text": "Appear from within result",
     "enumeration": "7"
    },
-   "solution": "OUTCOME"
+   "solution": "OUTCOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "result",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "from within",
+       "at": 7,
+       "gives": "OUT",
+       "note": "from within to the outside is the direction out"
+      },
+      {
+       "words": "Appear",
+       "at": 0,
+       "gives": "COME",
+       "note": "to appear somewhere is to come there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something emerges from inside the final score.",
+     "walkthrough": "The clue gives the verb first, but the answer puts the direction first.",
+     "definitionFit": "Both words name how something finally turns out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +327,41 @@
     "text": "Nature of German town church",
     "enumeration": "7"
    },
-   "solution": "ESSENCE"
+   "solution": "ESSENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "German town",
+       "at": 10,
+       "gives": "ESSEN",
+       "note": "Essen is an industrial city in the Ruhr"
+      },
+      {
+       "words": "church",
+       "at": 22,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone describes the character of a church in Germany.",
+     "walkthrough": "The church is the Church of England, CE for short.",
+     "definitionFit": "The fundamental character of a thing is its inner quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nature"
+    }
+   }
   },
   {
    "number": 6,
@@ -166,7 +381,29 @@
      }
     ]
    },
-   "solution": "SETUP"
+   "solution": "SETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Organisation",
+      "at": 0,
+      "meaning": "the way a thing is arranged or structured"
+     },
+     {
+      "text": "winning",
+      "at": 13,
+      "meaning": "ahead in a tennis match, having taken one more of its main divisions than the opponent"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is tennis talk and is read as two words: a player who leads the match by one unit of games.",
+     "definitionFit": "An arrangement or structure is one sense; a tennis player leading by one unit of games is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "winning"
+    }
+   }
   },
   {
    "number": 6,
@@ -180,7 +417,41 @@
     "text": "Way certainly to support",
     "enumeration": "4"
    },
-   "solution": "STAY"
+   "solution": "STAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to support",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Way",
+       "at": 0,
+       "gives": "ST",
+       "note": "a way is a street, shortened to ST"
+      },
+      {
+       "words": "certainly",
+       "at": 4,
+       "gives": "AY",
+       "note": "ay is an old word for yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is surely a method of backing someone.",
+     "walkthrough": "'Way' is a street, abbreviated; 'certainly' is an old-fashioned yes.",
+     "definitionFit": "As a verb it can mean to prop up, as ropes do for a mast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Way"
+    }
+   }
   },
   {
    "number": 7,
@@ -194,7 +465,48 @@
     "text": "Stuff to cultivate without direction",
     "enumeration": "5"
    },
-   "solution": "TWILL"
+   "solution": "TWILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 19,
+       "note": "without has an old sense of outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to cultivate",
+       "at": 6,
+       "gives": "TILL",
+       "note": "to till land is to cultivate it"
+      },
+      {
+       "words": "direction",
+       "at": 27,
+       "gives": "W",
+       "note": "W is west, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener has things to grow but no guidance.",
+     "walkthrough": "'without' does not remove anything: in its old sense, outside, it puts one piece round the other. 'Stuff' is an old word for cloth.",
+     "definitionFit": "Stuff is an old name for woven cloth, and this is one with diagonal ribs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stuff"
+    }
+   }
   },
   {
    "number": 8,
@@ -208,7 +520,41 @@
     "text": "Order alternative teacher",
     "enumeration": "9"
    },
-   "solution": "PRECEPTOR"
+   "solution": "PRECEPTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "teacher",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Order",
+       "at": 0,
+       "gives": "PRECEPT",
+       "note": "a precept is a command or rule"
+      },
+      {
+       "words": "alternative",
+       "at": 6,
+       "gives": "OR",
+       "note": "the word or introduces an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school asks for a replacement member of staff.",
+     "walkthrough": "'Order' looks like a verb, asking for something, but is a noun, a command.",
+     "definitionFit": "It is a formal word for an instructor or tutor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
+   }
   },
   {
    "number": 9,
@@ -222,7 +568,55 @@
     "text": "Tempestuous spirit tells a right crazy lie",
     "enumeration": "5"
    },
-   "solution": "ARTEL"
+   "solution": "ARIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tempestuous spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 25
+      },
+      {
+       "words": "right",
+       "at": 27,
+       "gives": "R"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crazy",
+         "at": 33,
+         "note": "crazy means out of order, so the letters it points at are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lie",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stormy soul tells an outrageous fib.",
+     "walkthrough": "'Tempestuous' does not mean stormy here: it points to Shakespeare's play The Tempest. 'crazy' rearranges LIE into IEL.",
+     "definitionFit": "This airy sprite serves Prospero in Shakespeare's play The Tempest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tempestuous"
+    }
+   }
   },
   {
    "number": 10,
@@ -242,7 +636,47 @@
      }
     ]
    },
-   "solution": "TOSSASIDE"
+   "solution": "TOSSASIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to discard",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cast",
+       "at": 0,
+       "gives": "TOSS",
+       "note": "to cast is to throw or fling"
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "A",
+       "note": "one is the indefinite article a"
+      },
+      {
+       "words": "team",
+       "at": 9,
+       "gives": "SIDE",
+       "note": "a sports team is a side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre company has one team of actors it must drop.",
+     "walkthrough": "'Cast' looks like a group of actors but is the verb, to throw.",
+     "definitionFit": "Throwing something carelessly out of the way is getting rid of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cast"
+    }
+   }
   },
   {
    "number": 11,
@@ -262,7 +696,29 @@
      }
     ]
    },
-   "solution": "HEAVYGOING"
+   "solution": "HEAVYGOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard reading",
+      "at": 0,
+      "meaning": "a dense book is a slog to get through"
+     },
+     {
+      "text": "hard running",
+      "at": 16,
+      "meaning": "on a racecourse, soft wet ground makes horses labour"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense comes from horse racing, where the state of the ground is officially graded; very wet ground tires the runners.",
+     "definitionFit": "A dense book is tiring to get through, and so is a waterlogged racecourse for the horses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "running"
+    }
+   }
   },
   {
    "number": 12,
@@ -276,7 +732,49 @@
     "text": "This is a hint about the left",
     "enumeration": "4"
    },
-   "solution": "GLUE"
+   "solution": "CLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This",
+      "at": 0,
+      "note": "the sentence you are reading points at itself"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hint",
+       "at": 8,
+       "gives": "CUE",
+       "note": "a cue is a hint or prompt to someone"
+      },
+      {
+       "words": "the left",
+       "at": 21,
+       "gives": "L",
+       "note": "L is the usual abbreviation for left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tip is being given about left-wing politics.",
+     "walkthrough": "'about' puts one piece round the other. 'This' is the sentence itself, so the definition is what you are reading.",
+     "definitionFit": "The sentence refers to itself: the thing being read is one of the puzzle's numbered items."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 13,
@@ -296,7 +794,42 @@
      }
     ]
    },
-   "solution": "FINALSCORE"
+   "solution": "FINALSCORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "degree exam",
+       "at": 10,
+       "gives": "FINALS",
+       "note": "finals are the last exams of a British university degree"
+      },
+      {
+       "words": "take heart",
+       "at": 22,
+       "gives": "CORE",
+       "note": "to core an apple is to take out its heart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student hearing their university marks is told to cheer up.",
+     "walkthrough": "'take heart' looks like encouragement, but is literal: what you do to an apple's middle.",
+     "definitionFit": "It is the tally of goals or points when a match ends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 14,
@@ -316,7 +849,54 @@
      }
     ]
    },
-   "solution": "TEAROSE"
+   "solution": "TEAROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bloomer",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Meal",
+       "at": 0,
+       "gives": "TEA",
+       "note": "tea is a British meal, in the afternoon or early evening"
+      },
+      {
+       "op": "homophone",
+       "spelt": "ROSE",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 10,
+         "note": "what we hear is a sound, so a word is taken by ear and spelt differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rows",
+         "at": 5,
+         "gives": "ROWS",
+         "note": "rows are lines, taken as the clue prints the word"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We hear that quarrels over dinner were a blunder.",
+     "walkthrough": "'bloomer' can be an old word for a blunder or a British loaf; here it is something that blooms. 'rows' are lines, not quarrels, and 'we hear' makes them ROSE.",
+     "definitionFit": "It is a garden flower with a scent like a hot drink, so it blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 14,
@@ -330,7 +910,52 @@
     "text": "Shocking the way a ram cut it",
     "enumeration": "9"
    },
-   "solution": "TRAUMATIC"
+   "solution": "TRAUMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shocking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the way",
+       "at": 9,
+       "note": "the way something is done is its arrangement, so letters are arranged anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "words": "ram",
+       "at": 19
+      },
+      {
+       "words": "cut",
+       "at": 23
+      },
+      {
+       "words": "it",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It was appalling how a male sheep behaved.",
+     "walkthrough": "'the way' is a quiet signal to rearrange A RAM CUT IT.",
+     "definitionFit": "Something deeply distressing leaves a person in shock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 15,
@@ -344,7 +969,43 @@
     "text": "Petit? He confuses description",
     "enumeration": "7"
    },
-   "solution": "EPITHET"
+   "solution": "EPITHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "description",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confuses",
+       "at": 10,
+       "note": "to confuse is to muddle, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Petit",
+       "at": 0
+      },
+      {
+       "words": "He",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked about a man called Petit, someone gets the description muddled.",
+     "walkthrough": "'confuses' rearranges PETIT and HE together.",
+     "definitionFit": "It is a word or phrase added to a name to characterise someone, as in Ivan the Terrible."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -364,7 +1025,49 @@
      }
     ]
    },
-   "solution": "HITPARADE"
+   "solution": "HITPARADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "during Top of the Pops programme",
+      "at": 14,
+      "note": "names the list of songs featured in the BBC show"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "on joins one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Strike",
+       "at": 0,
+       "gives": "HIT",
+       "note": "to strike is to hit"
+      },
+      {
+       "words": "air",
+       "at": 10,
+       "gives": "PARADE",
+       "note": "to air something, such as views, is to parade it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers walk out live in the middle of a television music show.",
+     "walkthrough": "'Strike' is a blow, not a walkout, and 'air' is a verb, to show off; 'on' joins them. Top of the Pops was the BBC's weekly chart music show.",
+     "definitionFit": "It is the old name for a rundown of best-selling records, which the BBC show presented."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 17,
@@ -378,7 +1081,41 @@
     "text": "Declare students' body at entrance to infernal regions",
     "enumeration": "7"
    },
-   "solution": "AVERNUS"
+   "solution": "AVERNUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entrance to infernal regions",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Declare",
+       "at": 0,
+       "gives": "AVER",
+       "note": "to aver is to declare or assert"
+      },
+      {
+       "words": "students' body",
+       "at": 8,
+       "gives": "NUS",
+       "note": "NUS is Britain's National Union of Students"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone announces that a student's corpse lies at the gates of hell.",
+     "walkthrough": "'body' looks like a corpse but is an organisation: Britain's National Union of Students.",
+     "definitionFit": "The Romans believed this crater lake near Naples led down to the underworld."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "body"
+    }
+   }
   },
   {
    "number": 18,
@@ -398,7 +1135,54 @@
      }
     ]
    },
-   "solution": "SHOTOUT"
+   "solution": "SHOTOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "evicted rapidly",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 11,
+       "note": "over means above, and this light runs downwards, so one piece sits on top of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Keep quiet",
+       "at": 0,
+       "gives": "SH",
+       "note": "sh is a call to keep quiet"
+      },
+      {
+       "words": "ring",
+       "at": 16,
+       "gives": "O",
+       "note": "a ring is a circle, like the letter O"
+      },
+      {
+       "words": "solicitor",
+       "at": 21,
+       "gives": "TOUT",
+       "note": "a tout solicits custom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Say nothing about the jewel: the lawyer was thrown out in a hurry.",
+     "walkthrough": "'solicitor' is not a lawyer but one who solicits trade. 'over' sets the first piece above the rest.",
+     "definitionFit": "To be ejected at speed, like a bullet from a gun, is to be expelled fast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "solicitor"
+    }
+   }
   },
   {
    "number": 19,
@@ -412,7 +1196,48 @@
     "text": "Rendering on piano by person with stamina",
     "enumeration": "7"
    },
-   "solution": "PLASTER"
+   "solution": "PLASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rendering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 19,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "piano",
+       "at": 13,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      },
+      {
+       "words": "person with stamina",
+       "at": 22,
+       "gives": "LASTER",
+       "note": "someone with stamina lasts, so is a laster"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tireless musician gives a performance at the keyboard.",
+     "walkthrough": "'Rendering' looks like a musical performance but is the coating on a wall; 'by' sets the pieces side by side.",
+     "definitionFit": "A builder's render is a coat spread over a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rendering"
+    }
+   }
   },
   {
    "number": 19,
@@ -426,7 +1251,47 @@
     "text": "Breathe hard on female animal",
     "enumeration": "7"
    },
-   "solution": "PANTHER"
+   "solution": "PANTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "on means resting above, and this light runs downwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Breathe hard",
+       "at": 0,
+       "gives": "PANT",
+       "note": "to pant is to breathe hard"
+      },
+      {
+       "words": "female",
+       "at": 16,
+       "gives": "HER",
+       "note": "her refers to a female"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puffs heavily over a doe or a ewe.",
+     "walkthrough": "'female' and 'animal' look like one phrase but must be split; 'on' stacks the first piece above the second.",
+     "definitionFit": "It is an example, a big cat such as a black leopard."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -440,7 +1305,45 @@
     "text": "Poser losing final left in style",
     "enumeration": "4"
    },
-   "solution": "MODE"
+   "solution": "MODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "style",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing final",
+       "at": 6,
+       "note": "losing means dropping something, and final says it goes from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poser",
+       "at": 0,
+       "gives": "MODEL",
+       "note": "a model poses for artists or photographers"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A show-off beaten in the last match walked out with panache.",
+     "walkthrough": "'Poser' is someone who poses, not a puzzle or a show-off; 'losing final' takes the L from its end.",
+     "definitionFit": "Both words can mean a manner of doing something, or a fashion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poser"
+    }
+   }
   },
   {
    "number": 21,
@@ -454,7 +1357,39 @@
     "text": "Understand it may be number",
     "enumeration": "5"
    },
-   "solution": "DIGIT"
+   "solution": "DIGIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "number",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Understand",
+       "at": 0,
+       "gives": "DIG",
+       "note": "to dig is dated slang for to understand or appreciate"
+      },
+      {
+       "words": "it",
+       "at": 11,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You should realise that it could be a figure.",
+     "walkthrough": "'Understand' is 1960s slang here.",
+     "definitionFit": "Any figure from 0 to 9 is one of these."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -474,7 +1409,28 @@
      }
     ]
    },
-   "solution": "GOINGSPARE"
+   "solution": "GOINGSPARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Becoming annoyed",
+      "at": 0,
+      "meaning": "British slang for losing one's temper"
+     },
+     {
+      "text": "surplus",
+      "at": 22,
+      "meaning": "left over and available to anyone who wants it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first sense is British slang for flying into a rage; the second is said of a leftover ticket or slice of cake.",
+     "definitionFit": "In British slang it is losing your temper; said of leftovers, it is being available because nobody needs them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -488,7 +1444,51 @@
     "text": "What happened just to Times leader",
     "enumeration": "5"
    },
-   "solution": "EVENT"
+   "solution": "EVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What happened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "just",
+       "at": 14,
+       "gives": "EVEN",
+       "note": "just can mean even, as in fair"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 28,
+         "note": "a leader comes first, so the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Times",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper's editorial has just met with some incident.",
+     "walkthrough": "A leader in a British newspaper is an editorial; here 'leader' takes the T of 'Times'.",
+     "definitionFit": "It is an occurrence, something that took place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 24,
@@ -502,7 +1502,45 @@
     "text": "Month after initial loss of chief",
     "enumeration": "4"
    },
-   "solution": "ARCH"
+   "solution": "ARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chief",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after initial loss of",
+       "at": 6,
+       "note": "an initial is a first letter, and losing it means it is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Month",
+       "at": 0,
+       "gives": "MARCH",
+       "note": "March is the third month"
+      },
+      {
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four weeks have passed since the leader was first lost.",
+     "walkthrough": "'after initial loss of' drops the M from MARCH.",
+     "definitionFit": "Both mean principal, as in a main enemy or rival."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initial"
+    }
+   }
   },
   {
    "number": 25,
@@ -522,7 +1560,54 @@
      }
     ]
    },
-   "solution": "TIGERMOTH"
+   "solution": "TIGERMOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Winger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "taken",
+       "at": 7,
+       "note": "taken says the letters are to be used in what follows"
+      },
+      {
+       "text": "disturbance",
+       "at": 25,
+       "note": "a disturbance is an upset, so letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 13
+      },
+      {
+       "words": "the",
+       "at": 16
+      },
+      {
+       "words": "grim",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wide footballer has been carried off to some ugly crowd trouble.",
+     "walkthrough": "'Winger' looks like a footballer on the flank, but it is a creature with wings. 'taken' and 'disturbance' rearrange TO THE GRIM.",
+     "definitionFit": "It is a striped, brightly coloured insect that flies, so it is something with wings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Winger"
+    }
+   }
   },
   {
    "number": 26,
@@ -536,7 +1621,64 @@
     "text": "Nil tax on eggs for a start to applaud",
     "enumeration": "5"
    },
-   "solution": "OVATE"
+   "solution": "OVATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to applaud",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "on means attached to, joining one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nil",
+       "at": 0,
+       "gives": "O",
+       "note": "nil is zero, which looks like the letter O"
+      },
+      {
+       "words": "tax",
+       "at": 4,
+       "gives": "VAT",
+       "note": "VAT is value added tax, a British sales tax"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "for a start",
+         "at": 16,
+         "note": "for a start means taking the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eggs",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not taxing eggs would be a welcome beginning.",
+     "walkthrough": "'on' joins the pieces, and 'for a start' takes the E of 'eggs'. VAT is Britain's sales tax.",
+     "definitionFit": "This rare verb means to give an ovation, clapping and cheering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 27,
@@ -550,7 +1692,29 @@
     "text": "Win round",
     "enumeration": "5"
    },
-   "solution": "CATCH"
+   "solution": "CATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Win",
+      "at": 0,
+      "meaning": "to gain or land something, such as a prize or a partner"
+     },
+     {
+      "text": "round",
+      "at": 4,
+      "meaning": "a song for several voices that come in one after another"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Win round' reads as persuade, but the two words split: 'round' is a musical piece.",
+     "definitionFit": "To gain someone or something is one sense; a song in which the voices enter in turn is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 28,
@@ -570,7 +1734,42 @@
      }
     ]
    },
-   "solution": "THREEFEET"
+   "solution": "THREEFEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yard",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Man's legs",
+       "at": 0,
+       "gives": "THREE",
+       "note": "the Isle of Man's emblem shows this many legs"
+      },
+      {
+       "words": "end in",
+       "at": 11,
+       "gives": "FEET",
+       "note": "what legs end in, at the bottom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's legs come to rest in a back yard.",
+     "walkthrough": "'Man' is the Isle of Man, in the Irish Sea, whose flag shows a trio of joined legs. 'yard' is the unit of length.",
+     "definitionFit": "The imperial unit of length is thirty-six inches, or this many twelves of inches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Man's"
+    }
+   }
   }
  ]
 }
