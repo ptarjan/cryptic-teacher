@@ -783,6 +783,8 @@ def read_grid(rects):
 
 
 #: "No. 13,412 Set by CRUX", "Crossword 13,422 Set by Mudd"
+#: The Christmas puzzle's header carries no number: "Christmas Crossword  Set by Gozo".
+UNNUMBERED = re.compile(r"^Christmas crossword\s+Set by\s+(.+)", re.I)
 HEADER = re.compile(r"(?:No\.?|Crossword)\s*(\d{1,2},?\d{3})\s*(?:Set by|by)\s+(.+)", re.I)
 WAY = r"(?:across|down|ac|dn|a|d)"
 #: The PDF spells a light's direction out ("4, 15 down") or leaves it to the
@@ -879,6 +881,8 @@ def parse_clues(text):
     else:
         number = int(m.group(1).replace(",", "")) if m else None
     setter = m and m.group(2).strip()
+    if m is None and number is None and (u := next((UNNUMBERED.match(ln) for ln in lines if UNNUMBERED.match(ln)), None)):
+        setter = u.group(1).strip()
     setter = setter.title() if setter and setter.isupper() else setter
     clues, direction, last, current, note = [], None, 0, None, None
     headed = False      # a clue section's heading has been read: the note is over
@@ -1194,7 +1198,9 @@ def assemble(number, pdf, post, date, pdf_url, how):
     """(puzzle, None) or (None, why not): a Refusal, its `.cause` a REFUSAL_CAUSES key.
     Every paper puzzle has a day, so one with none is refused here rather than
     built for the write's SHAPE finding to refuse."""
-    if pdf["number"] != number:
+    # The Christmas puzzle prints no number: the listing's own pairing stands.
+    unnumbered = pdf["number"] is None and bool(pdf["setter"])
+    if pdf["number"] != number and not unnumbered:
         return None, refuse("wrong-number", f"PDF says No {pdf['number']}")
     if date is None:
         return None, refuse("undated", "no print date: not on the FT's page, between dated "
@@ -1273,8 +1279,11 @@ def file(write=True, limit=None, numbers=None, log=print):
         how = (PDFS / f"{n}.how").read_text().strip() if (PDFS / f"{n}.how").exists() else "live"
         entry = idx.get(str(n), {})
         # The FT's own crossword page printed the day beside the link.
-        date = (datetime.date.fromisoformat(entry["date"]) if entry.get("date")
-                else neighbour_date(n, idx) or fitted.get(n))
+        # A listing that gave two numbers one day (a Saturday prize listed on
+        # the Friday) is no day for either: the later number takes its place in the sequence.
+        shared = entry.get("date") and sum(1 for v in idx.values() if v.get("date") == entry["date"]) > 1
+        date = (datetime.date.fromisoformat(entry["date"]) if entry.get("date") and not shared
+                else neighbour_date(n, dict(idx, **{str(n): {}})) or fitted.get(n))
         try:
             pdf = read_pdf(pdf_path(n))
             puzzle, why = assemble(n, pdf, posts.get(n), date, entry.get("url"), how)

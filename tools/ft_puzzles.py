@@ -482,6 +482,27 @@ def print_dates(recs):
     return file_blog_puzzles.fit_undated(dates, guess, posted, printing_day)
 
 
+def listing_dates(fitted):
+    """{number: date} the FT's own crossword page gave (ft_pdf_puzzles' index),
+    where it differs from the blog fit in `fitted` and is a printing day.
+    The page is the paper's own record; the blog fit puts a Saturday prize on
+    the Monday it was written up, which pushes the next numbers a day late.
+    A listing that repeats a day (two numbers, one date) is not trusted."""
+    path = downloads.FT_PDF / "index.json"
+    if not path.exists():
+        return {}
+    listed = {int(n): v["date"] for n, v in json.loads(path.read_text())["puzzles"].items() if v.get("date")}
+    days = collections.Counter(listed.values())
+    out = {}
+    for n, day in fitted.items():
+        got = listed.get(n)
+        if got and days[got] == 1 and got != (day and day.isoformat()):
+            when = datetime.date.fromisoformat(got)
+            if printing_day(when):
+                out[n] = when
+    return out
+
+
 def held_by_content(series=SERIES):
     """content_hash -> id of every puzzle of `series` on disk. The FT reprints
     an old puzzle under a new number, and the blog writes the reprint up as if
@@ -535,7 +556,8 @@ def file(write=True, limit=None):
     posted = [r for r in recs.values()
               if r.get("number") and fits(r["date"], r["number"])]
     dates = print_dates(posted + filed_without_post(posted))
-    claims = collections.Counter(r["number"] for r in recs.values() if r.get("number"))
+    dates.update(listing_dates(dates))
+    claims =collections.Counter(r["number"] for r in recs.values() if r.get("number"))
     skipped, filed = collections.Counter(), []
     on_disk = None  # read only once a puzzle is built, which most nights none is
     # Filed puzzles go first, so a redate that moves a run of them is settled

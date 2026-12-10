@@ -337,6 +337,16 @@ unit_ft() {
     alert "tools/ft_puzzles.py failed (rc=$step_rc), so no new FT puzzle is filed until it is fixed:"$'\n'"\`\`\`"$'\n'"$(tail -12 "$ft_out" | cut -c1-200)"$'\n'"\`\`\`"
   fi
   rm -f "$ft_out"
+  # The FT's printable PDFs (2006-2018): fetch those the index lists and not yet held, then
+  # file every fetched one not yet filed. Both resume, and do nothing once all are done.
+  for pdf_step in fetch file; do
+    PYTHONUNBUFFERED=1 python3 tools/ft_pdf_puzzles.py "$pdf_step" 2>&1 | tail -20
+    step_rc=${PIPESTATUS[0]}
+    if deferred_rc $step_rc; then
+      return $step_rc
+    fi
+    [ $step_rc -eq 0 ] || rc=1
+  done
   return $rc
 }
 
