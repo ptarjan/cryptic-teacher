@@ -19263,6 +19263,13 @@ def checked_answers(entries, answers, grid, enums, info, crop=None, crossed=True
         if lone and vlm and seen:
             stood = _vlm_stood({k: seen[k] for k in lone if k in vlm and k in seen}, answers, entries, grid, crop)
             lone = set(lone) - stood
+        # A word the grid's own reader gave stands over a rival the classifier names where the word is an attested answer and
+        # the rival is none, or the clue favours the word alone (attested_stands, ATTESTED_LONE).
+        attested = set()
+        if lone and seen:
+            attested = _attested_stood({k: seen[k] for k in lone if k not in vlm and k in seen and k not in rivals},
+                                       answers, entries)
+            lone = set(lone) - attested
         if lone:
             took = {k: rivals[k] for k in sorted(lone) if k in rivals}
             answers = {**{k: a for k, a in answers.items() if k not in lone}, **took}
@@ -19283,10 +19290,16 @@ def checked_answers(entries, answers, grid, enums, info, crop=None, crossed=True
                 stood |= kept
                 gone = [k for k in gone if k not in kept]
             if gone:
+                kept = _attested_stood({k: named[k] for k in gone if k not in vlm}, answers, entries)
+                attested |= kept
+                gone = [k for k in gone if k not in kept]
+            if gone:
                 answers = {k: a for k, a in answers.items() if k not in gone}
                 info = {**info, "unchecked": gone, "accepted": info.get("accepted", 0) - len(gone)}
         if stood:
             info = {**info, "vlmStood": sorted(stood)}
+        if attested:
+            info = {**info, "attestedStood": sorted(attested)}
     # A held answer the reading reads otherwise no longer refuses the whole reading (settle_held):
     # the read one replaces it when a listed word fitting every crossing, else the held one stands and
     # the read answers crossing it on another letter go; the held answers kept are filed with the reading's.
@@ -19333,6 +19346,57 @@ def _vlm_stood(named, answers, entries, grid, crop):
     return {k for k, rival in named.items()
             if rival and vlm_stands(answers[k], rival, rival_own(answers[k], rival, lts.get(_light_key(k), ()), got),
                                     clues.get(k))}
+
+
+#: ATTESTED_LONE: a word the grid's own reader (not the VLM) read for a light with a letter nothing checks stands over the rival the
+#: classifier names (misread_rival) when attested_stands. 12-10, the 54 Times puzzles 1930-86 still short of answers whose kept readings
+#: held a word uncrossed left out: 16 of the words were corpus answers whose rival was no corpus answer (ALIGHTED for ALIGHTER, STRING
+#: for SYRING, RAIDER for SAIDER, LAWYER for LAWVER, KELPIES for KELLIES, GAFFED for GUNNED, MARS for MALS, POOP for POOF), every one
+#: right by its clue, the classifier's letter at 0.0005-0.2 (vlm_stands' own floor of VLM_RIVAL_OWN kept only 4 of the 16).
+def attested_stands(word, rival, clue=None):
+    """Whether `word`, the grid reader's own word for a light with a letter nothing checks, stands where misread_rival names `rival`:
+    `word` is an attested answer (a corpus answer or another puzzle's filed one: a word a setter has used) and `rival` is no corpus
+    answer, or both are and the clue favours `word` alone (definition linked, or its wordplay spelling it). The classifier's own
+    probability of `word`'s letter is not asked (vlm_stands asks VLM_RIVAL_OWN of a VLM's word): the reader here read the letter in
+    a word-level model, and a print the classifier misreads (a 1930s Times V for Y) reads a rival over it at 1.0."""
+    t = trove_solution_ocr
+    w, r = (word or "").upper(), (rival or "").upper()
+    if not w or not r or w == r:
+        return False
+    if w not in t.corpus_words() and w not in t.filed_words():
+        return False
+    if r not in t.corpus_words():
+        return True
+    if not clue:
+        return False
+    return bool((t.definition_linked(w, clue, names=True) and not t.definition_linked(r, clue, names=True))
+                or (t.clue_spells(w, clue) and not t.clue_spells(r, clue)))
+
+
+def _attested_stood(named, answers, entries):
+    """The lights of `named` ({light: misread_rival's rival}, words of `answers` the grid's reader gave) attested_stands keeps."""
+    if not named:
+        return set()
+    clues = clue_texts(entries)
+    return {k for k, rival in named.items() if rival and attested_stands(answers[k], rival, clues.get(k))}
+
+
+def attested_lights(stats):
+    """The lights of a solution reading's `stats` that uncrossed or held_blank_unchecked left out for a rival the classifier named and
+    that no rival word took the place of ("uncrossed" / "unchecked" less "rivals"): the lights attested_stands may keep."""
+    stats = stats or {}
+    took = set(stats.get("rivals") or ())
+    return sorted((set(stats.get("uncrossed") or ()) | set(stats.get("unchecked") or ())) - took)
+
+
+def attested_scope(name, number, lights):
+    """Whether solution `number` of edition dir `name` has a kept reading (solved()'s CROPS/solution_reads file) that holds a word for
+    one of `lights` (attested_lights): the words checked_answers sees again, with no solution OCR, at a reread. False with no kept reading."""
+    try:
+        kept = json.loads((CROPS / "solution_reads" / f"{name}_{number}.json").read_text()).get("answers") or {}
+    except (OSError, ValueError, AttributeError):
+        return False
+    return any(kept.get(k) for k in lights)
 
 
 def cells_trusted(crop, grid, answers):
