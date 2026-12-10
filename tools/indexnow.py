@@ -8,8 +8,8 @@ and ChatGPT search) which pages a deploy changed.
 `changed` hashes every published page (each index.html under SITE, or, given
 LIST, each one that tools/stage_site.py --list names, read where it is) and writes the URLs whose hash differs from
 MANIFEST (carried between runs by the Actions cache), then rewrites MANIFEST.
-The ?v= asset stamps are stripped before hashing: they move on every app.js or
-style.css edit and say nothing about the page. With no MANIFEST (a cold cache)
+The tags are stripped before hashing, so the hash is of the page's words: a
+change of markup or of an asset's ?v= stamp says nothing new about the page. With no MANIFEST (a cold cache)
 it writes sitemap-recent.xml's URLs instead of the whole site. A redirect page
 is not content and is never sent.
 
@@ -31,7 +31,7 @@ KEY = "f95c3e3037390dda228633f7d76588f2"
 KEY_URL = f"{BASE}/{KEY}.txt"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 BATCH = 10000
-STAMP = re.compile(rb"\?v=[0-9A-Za-z_-]+")
+TAG = re.compile(rb"<[^>]*>")
 REFRESH = b'http-equiv="refresh"'
 
 
@@ -51,7 +51,7 @@ def hashes(site, listed=None):
         text = page.read_bytes()
         if REFRESH in text:
             continue
-        out[page_url(site, page)] = hashlib.sha256(STAMP.sub(b"", text)).hexdigest()
+        out[page_url(site, page)] = hashlib.sha256(TAG.sub(b"", text)).hexdigest()
     return out
 
 

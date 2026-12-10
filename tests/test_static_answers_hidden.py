@@ -2,7 +2,7 @@
 # A static puzzle page (/puzzles/<id>/) keeps every answer in its HTML for
 # search engines but shows none until tapped: the answer, "Why it fits", the
 # wordplay pieces, "Put together" and "How it works" sit inside the clue's
-# <details class="s-ans">, closed. Anything that spells the answer outside it
+# <details>, closed. Anything that spells the answer outside it
 # fails here. Fixtures only: no corpus needed.
 import _path  # puts tools/ on sys.path
 import re
@@ -35,7 +35,7 @@ plain = {"number": 9, "direction": "down", "clue": {"text": "Pet (3)"}, "solutio
 
 for e, ans in ((entry, ANSWER), (plain, "CAT")):
     html = B.clue_html(e, pid="x-1")
-    m = re.search(r'<details class="s-ans"><summary>Reveal answer</summary>(.*?)</details>', html, re.S)
+    m = re.search(r'<details><summary>Reveal answer</summary>(.*?)</details>', html, re.S)
     check(f"{ans}: the answer sits behind one Reveal answer tap", bool(m) and f"<b>{ans}</b>" in m.group(1), html)
     outside = re.sub(r"<details.*?</details>", "", html, flags=re.S)
     check(f"{ans}: no <details> is open", "<details open" not in html)

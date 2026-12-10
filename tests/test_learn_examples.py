@@ -68,7 +68,7 @@ result("abbreviations are called dictionary-backed",
 for blog, url in (("Fifteensquared", "https://fifteensquared.net/"),
                   ("Big Dave's Crossword Blog", "https://bigdave44.com/"),
                   ("Times for the Times", "https://timesforthetimes.co.uk/")):
-    result(f"{blog} is linked", True if f'href="{url}">{blog}' in page.replace("&#x27;", "'") else "no link")
+    result(f"{blog} is linked", True if f'href="{url}">{blog}' in page else "no link")
 result("no leftover old examples",
        [s for s in ("Stale, ", "Sexpot", "Apple device", "Lousy payment", "with Ted") if s in page] or True)
 
@@ -93,7 +93,7 @@ leicester = annotation.view_puzzle(json.loads(
     (ROOT / "tests" / "fixtures" / "live-times-29715.json").read_text(encoding="utf-8")))  # a frozen copy of times-29715
 row = next(e for e in leicester["entries"] if (e["number"], e["direction"]) == (12, "down"))
 result("puzzle page shows LE + ICE + ST + ER = LEICESTER",
-       True if "LE + ICE + ST + ER = <strong>LEICESTER</strong>" in build_seo_pages.clue_html(row, pid=leicester["id"], puz=leicester)
+       True if "LE + ICE + ST + ER = <b>LEICESTER</b>" in build_seo_pages.clue_html(row, pid=leicester["id"], puz=leicester)
        else "assembly line missing or wrong")
 
 if fails:

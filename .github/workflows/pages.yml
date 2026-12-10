@@ -326,7 +326,7 @@ jobs:
           # runner would otherwise hold open on the inherited pipe.
           bash tools/bg_job.sh start links python3 tools/stage_site.py --check "$RUNNER_TEMP/site.list"
           bash tools/bg_job.sh start indexnow \
-            python3 tools/indexnow.py changed . .indexnow/manifest.json indexnow-urls.txt "$RUNNER_TEMP/site.list"
+            python3 tools/indexnow.py changed . .indexnow/words.json indexnow-urls.txt "$RUNNER_TEMP/site.list"
           # What fills the artifact, printed by Wait for the site checks; it
           # gates nothing.
           bash tools/bg_job.sh start size python3 tools/site_size.py "$RUNNER_TEMP/site.list"

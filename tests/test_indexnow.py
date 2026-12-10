@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Does a deploy tell IndexNow only what changed? A page whose only difference
-# is its ?v= stamps is unchanged, a redirect page is never sent, a cold cache
+# is its markup or its ?v= stamps is unchanged, a redirect page is never sent, a cold cache
 # sends the recent sitemap rather than the site, and the key file the
 # protocol fetches is at the repo root (stage_site ships root *.txt).
 #
@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
     results["COLD"] = cold == [f"{I.BASE}/"]
     results["NOREDIRECT"] = f"{I.BASE}/puzzles/1/" not in now and f"{I.BASE}/puzzles/x-1/" in now
     man.write_text(I.json.dumps(now))
-    page(".", '<link href="style.css?v=bbb">home')
+    page(".", '<link href="style.css?v=bbb"><p>home')
     page("puzzles/x-1", "two")
     results["CHANGED"] = I.changed(site, man)[0] == [f"{I.BASE}/puzzles/x-1/"]
 key = pathlib.Path(I.ROOT, f"{I.KEY}.txt")

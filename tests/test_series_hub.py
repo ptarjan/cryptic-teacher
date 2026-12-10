@@ -65,7 +65,7 @@ newest = ps[0]
 title = lambda pg: re.search(r"<title>(.*?)</title>", pg).group(1)
 today = B.series_page("times", years, date.fromisoformat(newest["date"]))
 other = B.series_page("times", years, date(2030, 1, 1))
-result("TODAY", title(today) == f"Times Cryptic crossword answers – today&#x27;s No {newest['number']} by Brummie")
+result("TODAY", title(today) == f"Times Cryptic crossword answers – today's No {newest['number']} by Brummie")
 result("LATEST", "– latest No" in title(other) and "today" not in title(other))
 result("LEADS", today.index(f'puzzles/{newest["id"]}/') < today.index("Recent puzzles"))
 result("NOCOUNT", "30 puzzle" not in today and "30 crossword" not in today)

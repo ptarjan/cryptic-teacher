@@ -158,7 +158,9 @@ def pct(n, d):
 
 @functools.lru_cache(maxsize=1 << 16)
 def _esc_str(s):
-    return html.escape(s, quote=True)
+    # Every attribute here is double-quoted, so an apostrophe stays itself: as
+    # &#x27; they were 35 MB of the published pages.
+    return html.escape(s, quote=False).replace('"', "&quot;")
 
 
 def esc(s):
@@ -565,9 +567,9 @@ def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
         # label is the way to the lesson that defines it.
         dfns = " and ".join(f'<dfn>{cesc(d["text"])}</dfn>' for d in ann["definitions"])
         bits.append(f'<p>Definition: {dfns}'
-                    + (' <span class="s-note">worked out from the letters</span>' if "definitions" in inferred else "")
-                    + (f' · <span class="s-type"><a href="{BASE}/learn/">Clue type</a>: '
-                       f'{esc(kind)}</span>' if kind else "")
+                    + (' <i>worked out from the letters</i>' if "definitions" in inferred else "")
+                    + (f' · <small><a href="{BASE}/learn/">Clue type</a>: '
+                       f'{esc(kind)}</small>' if kind else "")
                     + "</p>")
     if ann.get("seeClueText"):
         # A bare "See N" light (tools/see_clue.py): the clue at N, which names it, is its only clue.
@@ -584,10 +586,10 @@ def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
         rows = "".join(
             f"<li><mark>{cesc(b.get('clueFragment'))}</mark> "
             + (f"→ {esc(b['soundsLike'])} said aloud " if b.get("soundsLike") else "")
-            + f"→ <strong>{esc(b.get('gives'))}</strong>"
-            + (f" <span class=\"s-note\">{esc(b.get('note'))}</span>" if b.get("note") else "")
+            + f"→ <b>{esc(b.get('gives'))}</b>"
+            + (f" <i>{esc(b.get('note'))}</i>" if b.get("note") else "")
             # a piece tools/letter_facts.py split the answer into is not the blogger's
-            + (' <span class="s-note">worked out from the letters</span>' if b.get("inferred") else "")
+            + (' <i>worked out from the letters</i>' if b.get("inferred") else "")
             + "</li>" for b in blocks)
         spoiler.append(f'<p><em>Wordplay, piece by piece:</em></p><ul>{rows}</ul>')
     # The pieces in answer order, so a container's split shows too (LE + ICE + ST
@@ -595,7 +597,7 @@ def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
     pieces = (ann.get("assembly") or {}).get("pieces")
     if pieces and not ann.get("fromBlog"):
         spoiler.append("<p><em>Put together:</em> " + " + ".join(esc(p) for p in pieces)
-                    + f" = <strong>{esc(''.join(pieces))}</strong></p>")
+                    + f" = <b>{esc(''.join(pieces))}</b></p>")
     # Skip any indicator without a written note rather than print an empty one.
     noted = [i for i in ann.get("indicators") or () if i.get("note")]
     if noted:
@@ -606,7 +608,7 @@ def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
     if ann.get("fromBlog") and ann.get("indicators"):
         bits.append('<p><em>Indicators:</em> '
                     + build_abbreviations.LIST_SEP.join(f'<mark>{cesc(i["text"])}</mark>' for i in ann["indicators"])
-                    + (' <span class="s-note">worked out from the letters</span>' if "indicators" in inferred else "")
+                    + (' <i>worked out from the letters</i>' if "indicators" in inferred else "")
                     + "</p>")
     if ann.get("fromBlog"):
         read = listed([name for key, name in (("definitions", "definition"), ("type", "clue type"),
@@ -624,7 +626,7 @@ def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
     if prose.get("surface"):
         bits.append(f'<p class="s-walk"><em>What it seems to say:</em> {esc(prose["surface"])}</p>')
     if prose.get("walkthrough"):
-        spoiler.append(f'<p class="s-walk"><em>How it works:</em> {esc(prose["walkthrough"])}</p>')
+        spoiler.append(f'<p><em>How it works:</em> {esc(prose["walkthrough"])}</p>')
     if not ann:
         # Two different silences, and telling them apart is the whole point —
         # the same split app.js makes off clue.missing. "No explanation yet"
@@ -645,7 +647,7 @@ def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
             if e["clue"].get("missing") else
             '<p class="muted">No explanation yet.</p>')
     if spoiler:
-        bits.append('<details class="s-ans"><summary>Reveal answer</summary>' + "".join(spoiler) + "</details>")
+        bits.append('<details><summary>Reveal answer</summary>' + "".join(spoiler) + "</details>")
     bits.append("</article>")
     return "".join(bits)
 
@@ -3518,7 +3520,7 @@ def render_page(i, mark):
     cands = indicator_candidates(puz, page)
     found = indicator_found(cands)
     mark = _lap("blocks-and-indicators", mark)
-    text = relative_links(page, PUZZLE_ROOT)
+    text = omit_end_tags(relative_links(page, PUZZLE_ROOT))
     file_facts = showcase.file_facts(puz)
     entry = (asked, page_cache.text_hash(text), blocks, cands, indicator_lexicon_hash(), found,
              file_facts, abbrs)
@@ -3682,6 +3684,17 @@ def took(what, since):
 # The site root as seen from /puzzles/<id>/, the directory every puzzle page and
 # redirect lives in.
 PUZZLE_ROOT = "../../"
+
+#: A </p> or </li> that HTML lets a page leave out, because what follows ends
+#: the element anyway: the browser builds the same page without it.
+OPTIONAL_END = re.compile(r"</p>(?=<(?:p>|p |ul>|details>|/details>|/article>))|</li>(?=<li>|</ul>)")
+
+
+def omit_end_tags(page):
+    """page without the end tags HTML makes optional: ~3% of the puzzle pages'
+    bytes. Done to the finished text, so everything that builds or tests a page
+    sees whole elements."""
+    return OPTIONAL_END.sub("", page)
 
 
 def relative_links(page, root):
