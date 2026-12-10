@@ -3187,8 +3187,16 @@ def _read_article(d):
 
 
 def _articles_index_path(cache):
+    """The index file of `cache`'s articles, one for each kind of key _listed gives: a process that stats the disk
+    would replace every entry of one that reads the memos, and each later process would read 15,000 articles again."""
     key = hashlib.sha1(str(cache).encode()).hexdigest()[:10]
-    return Path.home() / ".cache" / "cryptic-teacher" / f"trove-articles-{key}.json"
+    stat = "" if _off_memos(cache) else "-stat"
+    return Path.home() / ".cache" / "cryptic-teacher" / f"trove-articles-{key}{stat}.json"
+
+
+def _off_memos(cache):
+    """Whether _listed lists `cache` off the SSD memos."""
+    return media_manifest.on_media(cache) and media_manifest.complete(media_manifest.TROVE_TITLES)
 
 
 def _listed(cache):
@@ -3199,7 +3207,7 @@ def _listed(cache):
     listed or statted, bar an article trove-inputs lacks, taken off the
     disk once and appended (file_trove_puzzles._inputs_off_disk). Else the
     cache is listed and statted."""
-    if media_manifest.on_media(cache) and media_manifest.complete(media_manifest.TROVE_TITLES):
+    if _off_memos(cache):
         import file_trove_puzzles
         titles = media_manifest.memo(media_manifest.TROVE_TITLES, "article", "title")
         inputs = file_trove_puzzles.trove_inputs()
