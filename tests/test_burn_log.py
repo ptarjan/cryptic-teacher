@@ -143,6 +143,15 @@ got = []
 for i, line in enumerate(["wordplay.anagramCharade backlog: azed-1759 azed-2689", "--- pool of 15: 0 in flight (0 running), 2 queued ---"]):
     got += log.feed(line, T + 10 + i)
 check(bare(got)[0], "── next: re-shape anagram fodder filed as a charade: 2 puzzles, 3 clues", "next: gives the totals")
+# A field whose own list is "none" (its file rows are stale allowances or held rows nothing runs) is not
+# announced as its file's count: the pool is what the burn queued (12-10: "wordplay.anaApart: 23 puzzles").
+log = B.Log()
+log.backlog = {"wordplay.anagramCharade": {"azed-1759": 2, "azed-2689": 1}}
+log.feed(WIDTH, T)
+got = []
+for i, line in enumerate(["wordplay.anagramCharade backlog: none", "--- pool of 15: 0 in flight (0 running), 5 queued ---"]):
+    got += log.feed(line, T + 10 + i)
+check(bare(got)[0], "── next: re-shape anagram fodder filed as a charade, 5 queued", "next: counts the pool's list, not the field's file")
 log.touched = lambda subject, pid: ["14A"]
 check(bare(log.feed("committed Backfill wordplay.anagramCharade for azed-2689", T + 30)),
       ["✓ azed-2689 re-shaped anagram fodder filed as a charade in 1 clue (14A)"], "a commit names the rule, count and clues")

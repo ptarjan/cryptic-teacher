@@ -646,8 +646,11 @@ class Log:
                 return self.status(now)
             self.nothing_since, self.idle = None, False
             if self.next_work:
-                field, self.next_work = self.next_work[0], None
-                counts = self.snap.get(field)
+                field, listed, self.next_work = self.next_work[0], set(self.next_work[1]), None
+                # What the burn lists for the pool (the backlog line, after its own filters), not the whole
+                # field's file: 12-10 "next: wordplay.anaApart: 23 puzzles, 23 clues" was printed over and
+                # over for a pool whose own list was "none" (the 23 were stale allowances and a held row).
+                counts = {k: v for k, v in (self.snap.get(field) or {}).items() if k in listed}
                 totals = (f": {plural(len(counts), 'puzzle')}, {plural(sum(counts.values()), 'clue')}"
                           if counts else f", {self.queued} queued")
                 return [self.out(now, "──", f"next: {phrase(field)[0]}{totals}")] + self.status(now, force=True)

@@ -101,6 +101,19 @@ A.rules_version = lambda: "rules-2"
 check(A.unheld("features", [pid]), [pid], "the rules changed: asked again")
 check(A.record("features", ["independent-99999"]), 0, "a puzzle this tree does not hold is not recorded")
 
+# ---- a features backfill's "nothing to flag" is the empty block, written in code --------------------------------
+import empty_features
+pz = {"entries": [
+    {"number": 22, "direction": "across", "annotation": {"definitions": [{"text": "d", "at": 0}]}},            # no block
+    {"number": 1, "direction": "down", "annotation": {"definitions": [], "features": {"aptDefinition": True}}},  # has one
+    {"number": 2, "direction": "down", "annotation": {"withheld": "garbled"}},                                 # withheld
+    {"number": 3, "direction": "down"},                                                                        # no hint
+]}
+check(empty_features.mend(pz), ["22-across"], "only a written hint with no features block is given one")
+check(pz["entries"][0]["annotation"]["features"], {"aptDefinition": False}, "the block is the one no-flag clue stores")
+check(pz["entries"][1]["annotation"]["features"], {"aptDefinition": True}, "a block that exists is left as it is")
+check(empty_features.mend(pz), [], "written once")
+
 # ---- rushing raises parallelism only -------------------------------------------------------------------------
 import prereset_plan
 check("rush" in inspect.getsource(prereset_plan.backlog).lower(), False,

@@ -1491,6 +1491,11 @@ _worker_finish() {
     worker_withdraw "$id" "$why" "${sidfile%.sid}.fill"
     return 1
   fi
+  # A features backfill that left a hinted clue without the block has said "nothing to flag" for it: the
+  # empty block is written here in code (tools/empty_features.py), so the clue leaves the list instead of
+  # being asked again (independent-12429 22A, five paid runs). Before the check, so the file is validated.
+  [ "$what" != "Backfill features for" ] || [ -n "${WORKER_TURN_LIMIT:-}" ] ||
+    python3 tools/empty_features.py "$id" >/dev/null 2>&1 || true
   vlog="$(mktemp "${TMPDIR:-/tmp}/cryptic-validate.XXXXXX")"
   if ! python3 tools/validate_annotations.py "$id" >"$vlog" 2>&1; then
     file=$(python3 tools/puzzle_paths.py "$id")
