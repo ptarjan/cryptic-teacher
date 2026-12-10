@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "OFFBREAK",
    "1-down": "OLDAGE",
@@ -47,8 +47,33 @@
    "25-down": "TAILS",
    "27-across": "BASILISK",
    "28-across": "RESIST"
+  },
+  "looked": {
+   "15-down": {
+    "answer": "FOOTHILLS",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "TICKET",
+    "sure": 90,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "RAMPS",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "DIMPLE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +93,41 @@
      }
     ]
    },
-   "solution": "OFFBREAK"
+   "solution": "OFFBREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ball from a spin-bowler",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Out",
+       "at": 0,
+       "gives": "OFF",
+       "note": "out can mean off, as with a light or a worker away from the job"
+      },
+      {
+       "words": "opening",
+       "at": 11,
+       "gives": "BREAK",
+       "note": "an opening is a break, a gap or a lucky chance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman is dismissed by the very first delivery from a slow bowler.",
+     "walkthrough": "The cricket is real in the definition only: 'Out' is not a dismissal and 'opening' is not about the first ball.",
+     "definitionFit": "In cricket, this is a slow delivery that turns from the off side towards a right-handed batter's legs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 1,
@@ -88,7 +147,42 @@
      }
     ]
    },
-   "solution": "OLDAGE"
+   "solution": "OLDAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in which one should know better",
+      "at": 28,
+      "note": "describes a stage of life by what is expected of people in it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "after a disturbance",
+       "at": 7,
+       "note": "a disturbance upsets things, so letters end up out of their usual places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gaoled",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who ought to have had more sense is locked up following a brawl.",
+     "walkthrough": "'after a disturbance' calls for an anagram of GAOLED.",
+     "definitionFit": "The late years of life are supposed to bring wisdom, so people then have little excuse for folly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "disturbance"
+    }
+   }
   },
   {
    "number": 2,
@@ -108,7 +202,35 @@
      }
     ]
    },
-   "solution": "FANCYFREE"
+   "solution": "FANCYFREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking the imagination to fall in love ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lacking the imagination to fall in love",
+       "at": 0,
+       "note": "an old word for imagination also means a romantic liking, and someone without that has no attachments"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is too dull to lose their heart to anybody.",
+     "walkthrough": "The joke takes the phrase literally: 'fancy' is imagination, and '-free' means without it. The real sense is having no romantic ties.",
+     "definitionFit": "It describes a person with no romantic ties, not in love with anyone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "imagination"
+    }
+   }
   },
   {
    "number": 3,
@@ -122,7 +244,29 @@
     "text": "Plump for some drinks",
     "enumeration": "5"
    },
-   "solution": "ROUND"
+   "solution": "ROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plump",
+      "at": 0,
+      "meaning": "here an adjective, meaning chubby"
+     },
+     {
+      "text": "some drinks",
+      "at": 10,
+      "meaning": "a set bought at the bar, one for each person in a group"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Plump for' looks like 'choose', but 'Plump' is the adjective and 'for' only links the definitions.",
+     "definitionFit": "A chubby figure has full curves, and in a pub one person buys a set of drinks for everyone in turn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plump"
+    }
+   }
   },
   {
    "number": 4,
@@ -136,7 +280,46 @@
     "text": "Tale a hundred tell",
     "enumeration": "7"
    },
-   "solution": "ACCOUNT"
+   "solution": "ACCOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "hundred",
+       "at": 7,
+       "gives": "C",
+       "note": "C is a hundred in Roman numerals"
+      },
+      {
+       "words": "tell",
+       "at": 15,
+       "gives": "COUNT",
+       "note": "to tell once meant to reckon numbers, as in a bank teller or telling one's beads"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a story that a great many people recount.",
+     "walkthrough": "'tell' is used in its old sense of reckoning numbers, not narrating.",
+     "definitionFit": "Each is a report or story of something that happened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tell"
+    }
+   }
   },
   {
    "number": 5,
@@ -150,7 +333,63 @@
     "text": "U.S. state taking a right from another",
     "enumeration": "6"
    },
-   "solution": "KANSAS"
+   "solution": "KANSAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "U.S. state",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 11,
+       "note": "taking something means carrying it off, so letters are lost"
+      },
+      {
+       "text": "from",
+       "at": 26,
+       "note": "says where the lost letters used to belong"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another",
+       "at": 31,
+       "gives": "ARKANSAS",
+       "note": "another U.S. state, Arkansas"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 18,
+         "gives": "A",
+         "note": "taken as written"
+        },
+        {
+         "words": "right",
+         "at": 20,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One American state strips a legal entitlement from its neighbour.",
+     "walkthrough": "'taking' and 'from' remove AR ('a right') from the front of ARKANSAS; 'another' means another U.S. state.",
+     "definitionFit": "It is the Midwestern member of the union whose capital is Topeka."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,7 +403,41 @@
     "text": "A declaration of treason is",
     "enumeration": "9"
    },
-   "solution": "ASSERTION"
+   "solution": "ASSERTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A declaration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 14,
+       "note": "of can mean made from, so these letters are the raw material"
+      }
+     ],
+     "parts": [
+      {
+       "words": "treason is",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is about to say what it means to betray one's country.",
+     "walkthrough": "The anagram signal is slight: 'of' means 'made from', so TREASON IS supplies the letters.",
+     "definitionFit": "It is a firm statement that something is so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 7,
@@ -178,7 +451,44 @@
     "text": "So American a composer",
     "enumeration": "5"
    },
-   "solution": "SOUSA"
+   "solution": "SOUSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "composer",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "So",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "American",
+       "at": 3,
+       "gives": "US"
+      },
+      {
+       "words": "a",
+       "at": 12,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a musician whose work is typical of the States.",
+     "walkthrough": "The composer really was American, so the surface is true of him as well.",
+     "definitionFit": "John Philip of that surname wrote famous marches such as The Stars and Stripes Forever."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +502,41 @@
     "text": "Surely and firmly, the lady ties a knot",
     "enumeration": "8"
    },
-   "solution": "STEADILY"
+   "solution": "STEADILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surely and firmly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a knot",
+       "at": 33,
+       "note": "a knot is a tangle, so letters are twisted together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lady ties",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman fastens a rope with confident hands.",
+     "walkthrough": "'a knot' signals an anagram of LADY TIES.",
+     "definitionFit": "Doing something in a sure, unwavering way is doing it like this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knot"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +550,60 @@
     "text": "Publicly accuse a stupid person holding one back",
     "enumeration": "8"
    },
-   "solution": "DENOUNCE"
+   "solution": "DENOUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Publicly accuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 32,
+       "note": "to hold something is to have it inside your grip, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a stupid person",
+       "at": 16,
+       "gives": "DUNCE",
+       "note": "a dunce is someone slow to learn"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 44,
+         "note": "going back means reading from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 40,
+         "gives": "ONE",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone openly blames a fool for hindering their progress.",
+     "walkthrough": "'holding one back' reads as a single phrase meaning 'hindering', but it splits: 'holding' is the container and 'back' is a separate instruction acting on 'one' alone, giving ENO.",
+     "definitionFit": "To condemn somebody openly, before the world, is to do this to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holding"
+    }
+   }
   },
   {
    "number": 10,
@@ -220,7 +617,58 @@
     "text": "Put on a ship taking back a native of Australia",
     "enumeration": "6"
    },
-   "solution": "ASSUME"
+   "solution": "ASSUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "ship",
+       "at": 9,
+       "gives": "SS",
+       "note": "SS, for steamship, stands before a vessel's name"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "taking back",
+         "at": 14,
+         "note": "taken back means run in the opposite direction, from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a native of Australia",
+         "at": 26,
+         "gives": "EMU",
+         "note": "the emu is a large flightless Australian bird"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Australian is loaded aboard a vessel for the voyage home.",
+     "walkthrough": "The Australian is a bird, not a person: 'taking back' turns EMU into UME. 'Put on' is the definition, not boarding the ship.",
+     "definitionFit": "Both mean to adopt a manner or look, as in an accent someone takes up for show."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "native"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +682,59 @@
     "text": "An entrance I'd turn in at",
     "enumeration": "4"
    },
-   "solution": "ADIT"
+   "solution": "ADIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An entrance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means placed inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at",
+       "at": 24,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 16,
+         "note": "to turn is to face the other way, so letters run in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 12,
+         "gives": "ID",
+         "note": "the letters of the contraction without its apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker describes the gateway where they would leave the road.",
+     "walkthrough": "'turn in' reads as one phrase, steering through a gateway, but 'turn' and 'in' are separate instructions. The word for the entrance is a mining term.",
+     "definitionFit": "It is the horizontal passage by which miners go into a mine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +748,43 @@
     "text": "Ridiculed a conductor, we hear",
     "enumeration": "5"
    },
-   "solution": "GUYED"
+   "solution": "GUYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ridiculed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GUYED",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 23,
+       "note": "what we hear is a sound, so the spelling may differ"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a conductor",
+       "at": 10,
+       "gives": "GUIDE",
+       "note": "someone who conducts visitors round is a guide"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word has it that somebody mocked the person leading the orchestra.",
+     "walkthrough": "The conductor leads tourists, not an orchestra; 'we hear' makes GUIDE a homophone.",
+     "definitionFit": "To guy someone is to make fun of them, so this is the past tense: mocked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conductor"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +798,38 @@
     "text": "Sly junior employee",
     "enumeration": "9"
    },
-   "solution": "UNDERHAND"
+   "solution": "UNDERHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "junior",
+       "at": 4,
+       "gives": "UNDER",
+       "note": "junior to someone is under them in rank"
+      },
+      {
+       "words": "employee",
+       "at": 11,
+       "gives": "HAND",
+       "note": "a hand is a worker, as on a farm or in a factory"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both describe dealings that are secretive and deceitful."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -276,7 +843,41 @@
     "text": "A professional apt to benefit",
     "enumeration": "6"
    },
-   "solution": "PROFIT"
+   "solution": "PROFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to benefit",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A professional",
+       "at": 0,
+       "gives": "PRO",
+       "note": "pro is short for professional"
+      },
+      {
+       "words": "apt",
+       "at": 15,
+       "gives": "FIT",
+       "note": "apt and fit both mean suitable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert is likely to gain something.",
+     "walkthrough": "'apt to' reads as 'likely to', but 'apt' means suitable and 'to' belongs with the definition.",
+     "definitionFit": "As a verb, it means to gain an advantage from something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "apt"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,6 +890,35 @@
    "clue": {
     "text": "Small rises that naturally precede bigger ones",
     "enumeration": "9"
+   },
+   "solution": "FOOTHILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small rises that naturally precede bigger ones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Small rises that naturally precede bigger ones",
+       "at": 0,
+       "note": "the rises are of the land, and 'naturally' means in nature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Modest pay increases are bound to be followed by larger ones.",
+     "walkthrough": "'rises' suggests pay or prices (a rise is the British word for a raise); here it is ground that rises.",
+     "definitionFit": "They are the low slopes at the base of a mountain range, met before the peaks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rises"
+    }
    }
   },
   {
@@ -303,7 +933,47 @@
     "text": "Four make an appearance in a trial of no importance",
     "enumeration": "7"
    },
-   "solution": "TRIVIAL"
+   "solution": "TRIVIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of no importance",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "make an appearance in",
+       "at": 5,
+       "note": "to appear in something is to turn up inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trial",
+       "at": 29,
+       "note": "taken as written"
+      },
+      {
+       "words": "Four",
+       "at": 0,
+       "gives": "IV",
+       "note": "IV is four in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four people turn up in court for a minor case.",
+     "walkthrough": "'make an appearance in' puts the Roman numeral inside TRIAL.",
+     "definitionFit": "Something that does not matter at all is described by this adjective: petty or slight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Four"
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +987,35 @@
     "text": "It's not easy for him to get off at night",
     "enumeration": "9"
    },
-   "solution": "INSOMNIAC"
+   "solution": "INSOMNIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's not easy for him to get off at night",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's not easy for him to get off at night",
+       "at": 0,
+       "note": "to get off can mean to drift into slumber, as well as to leave work or a bus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man struggles to be excused from his evening shift.",
+     "walkthrough": "'get off' suggests leaving work or a bus; here it is short for 'get off to sleep'.",
+     "definitionFit": "A person with this condition has trouble falling asleep."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,7 +1029,41 @@
     "text": "Clear and complicated dates listed",
     "enumeration": "8"
    },
-   "solution": "CALENDAR"
+   "solution": "CALENDAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dates listed",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "complicated",
+       "at": 10,
+       "note": "something complicated is tangled up and needs sorting out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clear and",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some appointments on the list are plain and others are awkward.",
+     "walkthrough": "'and' is not a joining word here: 'complicated' makes an anagram of CLEAR AND.",
+     "definitionFit": "It is a chart setting out the days and months of the year."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +1077,59 @@
     "text": "New name given to one flower",
     "enumeration": "7"
    },
-   "solution": "ANEMONE"
+   "solution": "ANEMONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 9,
+       "note": "giving one thing to another puts the two together"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "New",
+         "at": 0,
+         "note": "something new is in a fresh form, so letters take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 4,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "ONE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom has been rechristened.",
+     "walkthrough": "'New' makes ANEM, an anagram of NAME, and 'given to' sets it beside ONE.",
+     "definitionFit": "It is a garden bloom of the buttercup family, also called the windflower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "New"
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +1143,39 @@
     "text": "Bird from another nest",
     "enumeration": "4"
    },
-   "solution": "ERNE"
+   "solution": "ERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 5,
+       "note": "from shows where the letters are to be taken out of"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another nest",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird has flown in from a different home.",
+     "definitionFit": "It is a sea eagle, a crossword favourite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +1189,48 @@
     "text": "Scandinavian article in plate",
     "enumeration": "6"
    },
-   "solution": "DANISH"
+   "solution": "DANISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scandinavian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means placed inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plate",
+       "at": 24,
+       "gives": "DISH",
+       "note": "a plate is a dish for serving food"
+      },
+      {
+       "words": "article",
+       "at": 13,
+       "gives": "AN",
+       "note": "an is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some Nordic object is lying on the dinner plate.",
+     "walkthrough": "The article is grammatical, not an object; 'in' puts it inside DISH.",
+     "definitionFit": "Denmark is one of the Nordic countries, so someone or something from there qualifies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +1244,42 @@
     "text": "A spider possibly saved Bruce from it",
     "enumeration": "7"
    },
-   "solution": "DESPAIR"
+   "solution": "DESPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saved Bruce from it",
+      "at": 18,
+      "note": "the 'it' is the thing defined, a state of mind that Robert the Bruce was rescued from"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 9,
+       "note": "possibly suggests one of several ways the letters might fall"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A spider",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Robert the Bruce may have been rescued from something by a spider.",
+     "walkthrough": "Legend says the Scottish king Robert the Bruce, beaten and in hiding, took heart from a spider that kept trying to spin its web. 'possibly' makes an anagram of A SPIDER.",
+     "definitionFit": "The Scottish king was close to losing all hope until a spider's persistence inspired him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "possibly"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,6 +1292,34 @@
    "clue": {
     "text": "Bill of fare?",
     "enumeration": "6"
+   },
+   "solution": "TICKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill of fare?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bill of fare",
+       "at": 0,
+       "note": "the phrase normally means a menu, but a fare is also what a passenger pays"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase normally means a menu; here 'fare' is the price of a journey and the 'bill' is the slip of paper showing it was paid.",
+     "definitionFit": "It is the slip a traveller gets for paying a fare on a bus or train."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fare"
+    }
    }
   },
   {
@@ -414,7 +1334,35 @@
     "text": "They cater for a private reception",
     "enumeration": "9"
    },
-   "solution": "EARPHONES"
+   "solution": "EARPHONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They cater for a private reception",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They cater for a private reception",
+       "at": 0,
+       "note": "a reception need not be a party: it can be the receiving of a broadcast or recording, here by one person alone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A catering firm is hired for an exclusive party.",
+     "walkthrough": "The catering picture is false: the reception is of sound, as with a radio, and it is private because nobody else gets it.",
+     "definitionFit": "Worn over or in the ears, they let one listener receive sound that nobody else can."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reception"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,7 +1376,30 @@
     "text": "They're inclined to be dishonest schemes",
     "enumeration": "5"
    },
-   "solution": "RAMPS"
+   "solution": "RAMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're inclined",
+      "at": 0,
+      "meaning": "inclined literally, as sloping surfaces are"
+     },
+     {
+      "text": "dishonest schemes",
+      "at": 23,
+      "meaning": "British slang for swindles, especially ones that overcharge or push up prices"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'inclined to be' suggests a tendency, but 'inclined' means sloping. The swindle sense is British slang.",
+     "definitionFit": "Sloping surfaces join two levels, and the same word is British slang for swindles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inclined"
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1413,53 @@
     "text": "Coming back, encountered very good times",
     "enumeration": "5"
    },
-   "solution": "TEMPI"
+   "solution": "TEMPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "times",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Coming back",
+         "at": 0,
+         "note": "coming back means travelling in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "encountered",
+         "at": 13,
+         "gives": "MET",
+         "note": "to have encountered someone is to have met them"
+        }
+       ]
+      },
+      {
+       "words": "very good",
+       "at": 25,
+       "gives": "PI",
+       "note": "pi is short for pious, used of someone sanctimoniously good"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A returning traveller had a wonderful time on the way.",
+     "walkthrough": "'Coming back' turns MET into TEM. 'very good' goes with the wordplay, not with 'times': PI is British school slang for pious.",
+     "definitionFit": "In music, these are the speeds at which pieces are played; tempo is Italian for time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "times"
+    }
+   }
   },
   {
    "number": 25,
@@ -456,7 +1473,29 @@
     "text": "Ends call of captain ?",
     "enumeration": "5"
    },
-   "solution": "TAILS"
+   "solution": "TAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ends",
+      "at": 0,
+      "meaning": "the rear parts of things, such as animals"
+     },
+     {
+      "text": "call of captain ?",
+      "at": 5,
+      "meaning": "what a team captain may shout when a coin is tossed before a match"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Ends' looks like a verb, but it is a plural noun. The captain is a sporting one, calling at the toss of a coin.",
+     "definitionFit": "Rear parts are ends, and a captain guessing the toss of a coin may call this instead of heads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "captain"
+    }
+   }
   },
   {
    "number": 26,
@@ -469,6 +1508,35 @@
    "clue": {
     "text": "Depression that shows in your face",
     "enumeration": "6"
+   },
+   "solution": "DIMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Depression that shows in your face",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Depression that shows in your face",
+       "at": 0,
+       "note": "a depression can be a dent in a surface rather than low spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's misery is plain from their expression.",
+     "walkthrough": "The depression is physical, a small hollow in the cheek or chin, and it often comes with a smile.",
+     "definitionFit": "It is a small hollow in the cheek or chin, so literally a dent in the face."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Depression"
+    }
    }
   },
   {
@@ -483,7 +1551,35 @@
     "text": "Glaring example of fabulous killer",
     "enumeration": "8"
    },
-   "solution": "BASILISK"
+   "solution": "BASILISK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glaring example of fabulous killer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Glaring example of fabulous killer",
+       "at": 0,
+       "note": "glaring is meant literally, as staring fiercely, and fabulous means found in fables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A murderer of great style is the most obvious case of the type.",
+     "walkthrough": "'Glaring' is how it kills, not 'obvious', and 'fabulous' means belonging to fable, not 'marvellous'.",
+     "definitionFit": "The mythical reptile of legend could kill with nothing more than its stare."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Glaring"
+    }
+   }
   },
   {
    "number": 28,
@@ -497,7 +1593,42 @@
     "text": "Put up some opposition to Sister's new order",
     "enumeration": "6"
    },
-   "solution": "RESIST"
+   "solution": "RESIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put up some opposition to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new order",
+       "at": 35,
+       "note": "a new order is a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sister's",
+       "at": 26,
+       "gives": "SISTER",
+       "note": "the letters of sister, the possessive ending being only a link"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to the latest command from the nun or ward nurse.",
+     "walkthrough": "The order is a sequence of letters, not a command: 'new order' makes an anagram of SISTER.",
+     "definitionFit": "To fight against or withstand something is to oppose it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 29,
@@ -516,6 +1647,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CROSSCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saw, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "angry",
+       "at": 18,
+       "gives": "CROSS",
+       "note": "cross means annoyed"
+      },
+      {
+       "words": "pretended not to see",
+       "at": 28,
+       "gives": "CUT",
+       "note": "to cut an acquaintance is to ignore them on purpose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spotted a person but, being annoyed, ignored them.",
+     "walkthrough": "'Saw' looks like the past tense of 'see', but it is the carpenter's tool; to 'cut' someone is an old phrase for snubbing them.",
+     "definitionFit": "It is a type of woodworking tool whose teeth slice across the grain, hence 'perhaps'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Saw"
+    }
    }
   }
  ]
