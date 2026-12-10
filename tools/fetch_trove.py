@@ -578,6 +578,104 @@ def rejudge(solutions):
     return bad
 
 
+def series_key(title):
+    """Which of the paper's crosswords a title is: "quick", "english cryptic", "australian cryptic",
+    "cryptic", "solution" (a solution-only article) or "crossword". From 1982 the paper prints an English
+    and an Australian cryptic a day (and a Quick one); each prints its own "Yesterday's solution", so a
+    cryptic's solution is in the next article of ITS series, not the next crossword article."""
+    t = (title or "").lower()
+    if "quick" in t:
+        return "quick"
+    for k in ("english", "australian"):
+        if k in t and "cryptic" in t:
+            return f"{k} cryptic"
+    if "cryptic" in t:
+        return "cryptic"
+    return "solution" if "solution" in t else "crossword"
+
+
+def same_series(own, other):
+    """Whether an article of series `other` may hold the solution of a puzzle of series `own` (None: unknown)."""
+    if other == "solution":
+        return own != "quick"
+    if own in (None, "crossword"):
+        return other != "quick"
+    if own == "cryptic":
+        return other in ("cryptic", "crossword")
+    return other == own
+
+
+def own_series(out, pid, day):
+    """series_key of puzzle `pid`'s own article (its source url's article, titled in the index), None when unknown."""
+    import puzzle_paths
+    try:
+        path = puzzle_paths.find(pid)
+        with open(path) as f:
+            m = re.search(r"/article/(\d+)", json.load(f)["source"]["url"])
+    except (OSError, TypeError, KeyError, ValueError, SystemExit):
+        return None
+    for a, t, _ in index_by_date(out, day.year).get(day, ()):
+        if m and a == m.group(1):
+            return series_key(t)
+    return None
+
+
+def pair_candidates(out, pid, day):
+    """The article ids that may print puzzle `pid`'s solution, best first: of the next day ("Yesterday's
+    solution"; no other lag is measured), those of the puzzle's own series, then solution-only articles."""
+    own = own_series(out, pid, day)
+    cands = []
+    for k in (1,):
+        d = day + datetime.timedelta(days=k)
+        hits = [(a, series_key(t)) for a, t, _ in index_by_date(out, d.year).get(d, ())
+                if CROSSWORDISH.search(t) and not re.search(r"quiz", t, re.IGNORECASE)]
+        hits = [(a, k2) for a, k2 in hits if same_series(own, k2)]
+        cands += [a for a, k2 in hits if k2 != "solution"] + [a for a, k2 in hits if k2 == "solution"]
+    return list(dict.fromkeys(cands))
+
+
+def wanted_puzzles(want, year=None):
+    """[(puzzle id, date)] of the Canberra rows of the want-list tsv, oldest first."""
+    rows = []
+    with open(want, encoding="utf-8") as f:
+        for line in f:
+            m = re.match(r"(canberra-(\d\d)(\d\d)(\d\d))\t", line)
+            if m:
+                yy = int(m.group(2))
+                day = datetime.date(1900 + yy if yy > 50 else 2000 + yy, int(m.group(3)), int(m.group(4)))
+                if year is None or day.year == year:
+                    rows.append((m.group(1), day))
+    return sorted(dict.fromkeys(rows), key=lambda r: r[1])
+
+
+PAIRS = "pairs.tsv"
+
+
+def paired(solutions):
+    """{puzzle id: article id} of <solutions>/pairs.tsv: the article whose grid is that puzzle's printed solution
+    by the paper's own series and lag (the desktop reader pairs by block agreement and may refuse it)."""
+    try:
+        with open(os.path.join(solutions, PAIRS), encoding="utf-8") as f:
+            return dict(line.rstrip("\n").split("\t")[:2] for line in f if "\t" in line)
+    except OSError:
+        return {}
+
+
+def solve_puzzle(tv, out, solutions, pid, day):
+    """Fetch the solution grid of puzzle `pid` from the first article of pair_candidates that prints one,
+    and record the pair in pairs.tsv. Returns a log line."""
+    cands = pair_candidates(out, pid, day)
+    for aid in cands:
+        if none_marked(os.path.join(solutions, aid)):
+            continue
+        fetch_solution(tv, out, solutions, aid)
+        if solution_images(solutions, aid):
+            with open(os.path.join(solutions, PAIRS), "a", encoding="utf-8") as f:
+                f.write(f"{pid}\t{aid}\t{day}\n")
+            return f"{pid}: {aid} {os.path.basename(solution_images(solutions, aid)[0])}"
+    return f"{pid}: no solution grid in {len(cands)} candidate article(s)"
+
+
 def wanted_articles(want, year=None, out=None):
     """[(article id, date)] of the Canberra rows of the want-list tsv (solutions_wanted.py --tsv),
     oldest first, those of `year` only when given. The edition is trove/<article>/<date>; a row whose
@@ -770,18 +868,22 @@ def main():
     t0 = time.time()
     failed, stopped = 0, False
     if a.cmd == "solutions":
-        rows = wanted_articles(a.want, a.year, a.out) if a.want else []
-        ids = rejudge(a.solutions_out) if a.rejudge else a.args or [aid for aid, _ in rows
-                         if not solution_images(a.solutions_out, aid)
-                         and not none_marked(os.path.join(a.solutions_out, aid))]
-        print(f"{len(ids)} article(s) to look for a solution grid in", flush=True)
+        by_puzzle = not a.rejudge and not a.args
+        if by_puzzle:
+            done = paired(a.solutions_out)
+            days = dict(wanted_puzzles(a.want, a.year)) if a.want else {}
+            ids = [pid for pid in days if pid not in done]
+        else:
+            ids = rejudge(a.solutions_out) if a.rejudge else a.args
+        print(f"{len(ids)} {'puzzle' if by_puzzle else 'article'}(s) to look for a solution grid for", flush=True)
         made = []
 
         def one(aid):
             if a.limit and len(made) >= a.limit:
                 return None
-            said = fetch_solution(tv, a.out, a.solutions_out, aid)
-            if said and "no solution zone" not in said:
+            said = solve_puzzle(tv, a.out, a.solutions_out, aid, days[aid]) if by_puzzle \
+                else fetch_solution(tv, a.out, a.solutions_out, aid)
+            if said and "no solution" not in said:
                 made.append(aid)
             return said
         failed, stopped = each_article(tv, ids, one, "solution", stop_at)
