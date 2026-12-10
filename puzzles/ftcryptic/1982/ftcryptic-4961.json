@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 17-down",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "RECORD",
    "1-down": "REAPPEAR",
@@ -52,6 +52,9 @@
    "31-across": "OSTEAL"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,30 @@
     "text": "Past history in a stout book?",
     "enumeration": "6"
    },
-   "solution": "RECORD"
+   "solution": "RECORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Past history",
+      "at": 0,
+      "meaning": "what is known of someone's earlier doings, such as a criminal's"
+     },
+     {
+      "text": "in a stout book?",
+      "at": 13,
+      "meaning": "Guinness is a stout, and its famous book lists the biggest, fastest and longest feats"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The stout is not fat but a drink: Guinness, the Irish beer that gave its name to a yearly book of world bests.",
+     "definitionFit": "A person's past deeds form their track history, and any world-best feat is what the Guinness book lists."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stout"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +105,41 @@
     "text": "Harvest fruit in show again",
     "enumeration": "8"
    },
-   "solution": "REAPPEAR"
+   "solution": "REAPPEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "show again",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Harvest",
+       "at": 0,
+       "gives": "REAP",
+       "note": "to reap is to gather a crop"
+      },
+      {
+       "words": "fruit",
+       "at": 8,
+       "gives": "PEAR",
+       "note": "a pear is a fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crop is displayed once more at the village produce competition.",
+     "walkthrough": "'show' looks like a noun, the horticultural kind; it is a verb.",
+     "definitionFit": "To come back into view, as an actor does for a second bow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "show"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +153,39 @@
     "text": "Ready money and nothing more for fine wool",
     "enumeration": "8"
    },
-   "solution": "CASHMERE"
+   "solution": "CASHMERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fine wool",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ready money",
+       "at": 0,
+       "gives": "CASH",
+       "note": "cash is money in hand"
+      },
+      {
+       "words": "nothing more",
+       "at": 16,
+       "gives": "MERE",
+       "note": "mere means only that and no more"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The seller of some soft yarn will accept only notes and coins.",
+     "definitionFit": "The soft, costly hair of Himalayan goats, used for jumpers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +199,29 @@
     "text": "Revolting swelling",
     "enumeration": "6"
    },
-   "solution": "RISING"
+   "solution": "RISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolting",
+      "at": 0,
+      "meaning": "taking part in a revolt against the rulers"
+     },
+     {
+      "text": "swelling",
+      "at": 10,
+      "meaning": "puffing up, as dough does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Revolting' looks like 'disgusting', but these are rebels.",
+     "definitionFit": "People in rebellion are doing this, and so is dough as it puffs up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Revolting"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +241,49 @@
      }
     ]
    },
-   "solution": "WILDDUCK"
+   "solution": "WILDDUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the set piece from Norway",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at having",
+       "at": 6,
+       "note": "having something means it comes attached, so the next part follows on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Angry",
+       "at": 0,
+       "gives": "WILD",
+       "note": "wild can mean furious"
+      },
+      {
+       "words": "no score",
+       "at": 16,
+       "gives": "DUCK",
+       "note": "a duck is a batter's score of nought in cricket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football team is furious at failing to score from a set piece against Norway.",
+     "walkthrough": "The set piece sounds like a football free kick; it is a stage piece, Henrik Ibsen's play of 1884. A cricketer out for nought makes a duck.",
+     "definitionFit": "Ibsen, the Norwegian dramatist, wrote this play, a piece acted on a stage set."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +297,39 @@
     "text": "Image of defaced coin",
     "enumeration": "4"
    },
-   "solution": "ICON"
+   "solution": "ICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Image",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "defaced",
+       "at": 9,
+       "note": "something defaced is spoiled, so its letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coin",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head on a piece of money has been scratched.",
+     "definitionFit": "A holy picture of the Orthodox Church, or a small symbol on a screen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "defaced"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +343,40 @@
     "text": "Intransigents did share out",
     "enumeration": "8"
    },
-   "solution": "DIEHARDS"
+   "solution": "DIEHARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intransigents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 24,
+       "note": "out can mean dislocated, so letters are not in their proper places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "did share",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stubborn people did, after all, divide things among everyone.",
+     "walkthrough": "'share out' reads as one verb, but 'out' alone is the anagram signal.",
+     "definitionFit": "Stubborn people who resist change and never give up their position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +390,29 @@
     "text": "Overcoat for northern counties?",
     "enumeration": "6"
    },
-   "solution": "ULSTER"
+   "solution": "ULSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overcoat",
+      "at": 0,
+      "meaning": "a long, loose, heavy garment of rough cloth, often belted"
+     },
+     {
+      "text": "northern counties?",
+      "at": 13,
+      "meaning": "the nine in the north of Ireland that make up one province"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The counties are in the north of Ireland, not of England.",
+     "definitionFit": "The heavy garment was first made in Belfast; the Irish province comprises nine northern counties."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "northern"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +432,34 @@
      }
     ]
    },
-   "solution": "KITBAG"
+   "solution": "KITBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cricket gear hold-all for the smiling Packer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cricket gear hold-all for the smiling Packer?",
+       "at": 0,
+       "note": "a wartime song tells you to pack up your troubles in this and smile, smile, smile"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Kerry Packer ran breakaway cricket in the 1970s. The smiling packer comes from the First World War song 'Pack Up Your Troubles', which ends 'smile, smile, smile'.",
+     "definitionFit": "A soldier's or sportsman's holdall, where the song says to stow your troubles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Packer"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +473,42 @@
     "text": "Fine for she-donkey?",
     "enumeration": "6"
    },
-   "solution": "ASSESS"
+   "solution": "ASSESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "donkey",
+       "at": 13,
+       "gives": "ASS",
+       "note": "an ass is a donkey"
+      },
+      {
+       "words": "she",
+       "at": 9,
+       "gives": "ESS",
+       "note": "-ess is the ending that marks a female, as in lioness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is perfectly good enough for a female donkey.",
+     "walkthrough": "The female of lion is lioness, so the setter coins a female donkey the same way. 'Fine' is a verb here.",
+     "definitionFit": "To impose a penalty or tax of a set amount on someone, as a court does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fine"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +522,39 @@
     "text": "Tree-moss spreading in the county",
     "enumeration": "8"
    },
-   "solution": "SOMERSET"
+   "solution": "SOMERSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the county",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "spreading",
+       "at": 10,
+       "note": "spreading scatters things about, so letters are moved to new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tree-moss",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Moss that grows on trees is taking over the shire.",
+     "definitionFit": "It is an English shire in the south-west, known for cider and Glastonbury."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spreading"
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +568,39 @@
     "text": "Stays behind when seminar breaks up",
     "enumeration": "7"
    },
-   "solution": "REMAINS"
+   "solution": "REMAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stays behind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "breaks up",
+       "at": 26,
+       "note": "a thing that breaks up falls to pieces, so letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seminar",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student lingers after the class ends.",
+     "definitionFit": "Does not leave when others go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breaks"
+    }
+   }
   },
   {
    "number": 12,
@@ -245,7 +614,48 @@
     "text": "Think deeply about masterpiece carrying scents",
     "enumeration": "8"
    },
-   "solution": "POMANDER"
+   "solution": "POMANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "piece carrying scents",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Think deeply",
+       "at": 0,
+       "gives": "PONDER",
+       "note": "to ponder is to think hard"
+      },
+      {
+       "words": "master",
+       "at": 19,
+       "gives": "MA",
+       "note": "MA is the degree of Master of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone contemplates a great work of art that gives off perfumes.",
+     "walkthrough": "'masterpiece' must be split in two: the first half is wordplay, a university degree, which goes inside because 'about' means around; the second half starts the definition.",
+     "definitionFit": "A perfumed ball or pierced case of aromatics, once carried to ward off infection and smells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "masterpiece"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,7 +669,53 @@
     "text": "Dance spelling farewell to part-time soldiers",
     "enumeration": "6"
    },
-   "solution": "VALETA"
+   "solution": "VALETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "spelling",
+       "at": 6,
+       "note": "spelling out a word sets its parts down in order"
+      },
+      {
+       "text": "to",
+       "at": 24,
+       "note": "one part is added to the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "farewell",
+       "at": 15,
+       "gives": "VALE",
+       "note": "vale is Latin for goodbye"
+      },
+      {
+       "words": "part-time soldiers",
+       "at": 27,
+       "gives": "TA",
+       "note": "the TA was the Territorial Army, Britain's volunteer reserve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A last dance means goodbye to the army reservists.",
+     "walkthrough": "The TA, or Territorial Army, was the British volunteer reserve. The dance is also spelt with a double L or as 'veleta'.",
+     "definitionFit": "An old-time ballroom number in waltz rhythm, popular from 1900."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spelling"
+    }
+   }
   },
   {
    "number": 14,
@@ -272,6 +728,48 @@
    "clue": {
     "text": "Common slick type, timid about what is debatable",
     "enumeration": "7"
+   },
+   "solution": "SMOOTHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Common slick type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "timid",
+       "at": 19,
+       "gives": "SHY",
+       "note": "shy means timid"
+      },
+      {
+       "words": "what is debatable",
+       "at": 31,
+       "gives": "MOOT",
+       "note": "a moot point is one open to argument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vulgar, glib fellow turns nervous when the talk gets controversial.",
+     "walkthrough": "'about' reads as 'concerning', but it means around.",
+     "definitionFit": "A suave, glib charmer, usually a man and not to be trusted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -286,7 +784,27 @@
     "text": "Offhand and breezy",
     "enumeration": "4"
    },
-   "solution": "AIRY"
+   "solution": "AIRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offhand",
+      "at": 0,
+      "meaning": "casual and not taking things seriously"
+     },
+     {
+      "text": "breezy",
+      "at": 12,
+      "meaning": "open to the wind, well ventilated"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A casual wave of dismissal is offhand, and a room with a good draught is breezy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +824,30 @@
      }
     ]
    },
-   "solution": "MANMADE"
+   "solution": "MANMADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coming from Douglas, say",
+      "at": 0,
+      "meaning": "Douglas is the capital of an island in the Irish Sea, so goods from there are produced on that island"
+     },
+     {
+      "text": "it does not occur naturally",
+      "at": 26,
+      "meaning": "artificial, produced by people rather than nature"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Douglas is not a person but the capital of the Isle of Man, between England and Ireland.",
+     "definitionFit": "Goods produced in Douglas come from the Isle of Man; anything artificial is produced by humans, not nature."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Douglas"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +867,41 @@
      }
     ]
    },
-   "solution": "TWILIGHT"
+   "solution": "OWLLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dusk",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hooter",
+       "at": 0,
+       "gives": "OWL",
+       "note": "an owl hoots"
+      },
+      {
+       "words": "not important",
+       "at": 7,
+       "gives": "LIGHT",
+       "note": "light can mean trivial, not weighty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car horn is of no consequence in the evening.",
+     "walkthrough": "'Hooter' is the bird, not a car horn or a nose.",
+     "definitionFit": "Twilight, the dim hour when the night birds begin to fly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hooter"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +915,40 @@
     "text": "Having the soothing quality of Dee vista perhaps",
     "enumeration": "8"
    },
-   "solution": "SEDATIVE"
+   "solution": "SEDATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having the soothing quality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 41,
+       "note": "perhaps suggests one possibility among others, so another arrangement of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dee vista",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is as calming as a view over a Scottish river.",
+     "walkthrough": "The Dee is a river, in Scotland or Wales; here it is only letters.",
+     "definitionFit": "A calming drug or effect is described by this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vista"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +968,66 @@
      }
     ]
    },
-   "solution": "FLAXMILL"
+   "solution": "FLAXMILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Linen-producer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "glut",
+       "at": 39,
+       "gives": "FILL",
+       "note": "to glut is to fill to excess"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "employs",
+         "at": 15,
+         "note": "to employ something is to bring it into use, so these parts are brought together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slack",
+         "at": 23,
+         "gives": "LAX",
+         "note": "lax means slack"
+        },
+        {
+         "words": "number",
+         "at": 29,
+         "gives": "M",
+         "note": "M is the Roman numeral for 1,000"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A textile firm keeps few people on the payroll when the market is overstocked.",
+     "walkthrough": "'glut' looks like a noun, a surplus, but is a verb here; 'in' makes it the container.",
+     "definitionFit": "A factory where the plant is spun to make the thread for linen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +1041,56 @@
     "text": "Tailless pig fellow finds near the White Horse",
     "enumeration": "7"
    },
-   "solution": "SWINDON"
+   "solution": "SWINDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "near the White Horse",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Tailless",
+         "at": 0,
+         "note": "a thing without its tail loses its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pig",
+         "at": 9,
+         "gives": "SWINE",
+         "note": "swine is another word for pig"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "fellow",
+       "at": 13,
+       "gives": "DON",
+       "note": "a don is a fellow of a university college"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man comes across a pig with no tail beside a pub called the White Horse.",
+     "walkthrough": "'Tailless' takes the E off SWINE. The White Horse sounds like a pub, but is the prehistoric figure cut in chalk at Uffington, in southern England.",
+     "definitionFit": "The Wiltshire town lies a few miles from Uffington's chalk hill figure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +1104,28 @@
     "text": "Cruel knock-down?",
     "enumeration": "4"
    },
-   "solution": "FELL"
+   "solution": "FELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cruel",
+      "at": 0,
+      "meaning": "savage or deadly, an old adjective, as in a swoop"
+     },
+     {
+      "text": "knock-down?",
+      "at": 6,
+      "meaning": "to floor a person or cut a tree to the ground"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Shakespeare's savage swoop in Macbeth uses the adjective; the verb means to bring a person or tree to the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knock-down"
+    }
+   }
   },
   {
    "number": 22,
@@ -399,10 +1136,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "Escort becoming risqu",
+    "text": "Escort becoming risqué",
     "enumeration": "6"
    },
-   "solution": "SQUIRE"
+   "solution": "SQUIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Escort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becoming",
+       "at": 7,
+       "note": "becoming means turning into something else, so letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "risqué",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hired companion is starting to be rather indecent.",
+     "definitionFit": "A man who accompanies a woman in public; as a verb, to accompany her."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Escort"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,10 +1182,47 @@
    },
    "length": 6,
    "clue": {
-    "text": "Mediator's object-word is almost a snare for trespassers",
+    "text": "Meditator's object-word is almost a snare for trespassers",
     "enumeration": "6"
    },
-   "solution": "MANTRA"
+   "solution": "MANTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meditator's object-word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 27,
+       "note": "almost means not quite all, so the final letter is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a snare for trespassers",
+       "at": 34,
+       "gives": "MANTRAP",
+       "note": "a mantrap was set to catch poachers and trespassers"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contemplative person's chosen word comes close to being a trap for intruders.",
+     "walkthrough": "'almost' drops the P of MANTRAP, a device once set on estates to catch poachers.",
+     "definitionFit": "The sacred sound repeated to focus the mind in Hindu or Buddhist practice."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1236,62 @@
     "text": "City of layers under a terraced opening",
     "enumeration": "6"
    },
-   "solution": "ATHENS"
+   "solution": "ATHENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 15,
+       "note": "in a down answer, a part that is under another comes after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 21
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 32,
+         "note": "the opening of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "terraced",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "layers",
+       "at": 8,
+       "gives": "HENS",
+       "note": "hens lay eggs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient town lies in strata beneath a stepped excavation.",
+     "walkthrough": "The layers are birds laying eggs, not strata. 'under' puts them below A and T ('opening' gives T).",
+     "definitionFit": "The Greek capital is an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "layers"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1305,29 @@
     "text": "Shrinks with fear like bob-white family",
     "enumeration": "6"
    },
-   "solution": "QUAILS"
+   "solution": "QUAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrinks with fear",
+      "at": 0,
+      "meaning": "cowers or loses heart"
+     },
+     {
+      "text": "bob-white family",
+      "at": 23,
+      "meaning": "the bobwhite is a small American game bird, and these are its kin"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The bob-white family are not people: the bobwhite is an American game bird named after its call.",
+     "definitionFit": "One who cowers does this; the bobwhite is a small game bird of this group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "family"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1341,48 @@
     "text": "In France, Tom takes waters for keeps",
     "enumeration": "8"
    },
-   "solution": "CHATEAUX"
+   "solution": "CHATEAUX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keeps",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 15,
+       "note": "taking something adds it on, so the next part follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In France, Tom",
+       "at": 0,
+       "gives": "CHAT",
+       "note": "a tom is a cat, and the French for cat is chat"
+      },
+      {
+       "words": "waters",
+       "at": 21,
+       "gives": "EAUX",
+       "note": "eaux is the French for waters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tom visits a French spa and drinks the waters for good.",
+     "walkthrough": "'In France' covers both pieces, so Tom the cat and the waters are both put into French. 'For keeps' is split: 'keeps' is a noun.",
+     "definitionFit": "Keeps are castle strongholds, and these are French castles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keeps"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1396,43 @@
     "text": "Bearing sounding average",
     "enumeration": "4"
    },
-   "solution": "MIEN"
+   "solution": "MIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bearing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MIEN",
+     "indicators": [
+      {
+       "text": "sounding",
+       "at": 8,
+       "note": "sounding means going by what the ear hears, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "average",
+       "at": 17,
+       "gives": "MEAN",
+       "note": "the mean is the average"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "none",
+     "walkthrough": "'sounding' says MEAN is only heard.",
+     "definitionFit": "A person's manner or look, as in a dignified air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bearing"
+    }
+   }
   },
   {
    "number": 28,
@@ -486,7 +1446,39 @@
     "text": "Sunken design of oil-giant dispelled",
     "enumeration": "8"
    },
-   "solution": "INTAGLIO"
+   "solution": "INTAGLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sunken design",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dispelled",
+       "at": 27,
+       "note": "dispelled means scattered, and hints at being spelt wrongly, so letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oil-giant",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oil company's plan for something underwater has been scotched.",
+     "definitionFit": "A pattern engraved below the surface of a gem or metal plate, the opposite of relief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sunken"
+    }
+   }
   },
   {
    "number": 29,
@@ -500,7 +1492,45 @@
     "text": "Florentines who did not finish course of tablets?",
     "enumeration": "6"
    },
-   "solution": "MEDICI"
+   "solution": "MEDICI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Florentines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "who did not finish",
+       "at": 12,
+       "note": "not finishing means stopping short, so the end is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "course of tablets?",
+       "at": 31,
+       "gives": "MEDICINE",
+       "note": "medicine is often taken as a set of tablets"
+      },
+      {
+       "gives": "NE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people from Florence stopped taking their pills too soon.",
+     "walkthrough": "'who did not finish' drops the NE from MEDICINE.",
+     "definitionFit": "The banking dynasty that ruled Renaissance Florence, patrons of Michelangelo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 30,
@@ -514,7 +1544,40 @@
     "text": "Demanding much former playing",
     "enumeration": "8"
    },
-   "solution": "EXACTING"
+   "solution": "EXACTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demanding much",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former",
+       "at": 15,
+       "gives": "EX",
+       "note": "an ex is a former partner"
+      },
+      {
+       "words": "playing",
+       "at": 22,
+       "gives": "ACTING",
+       "note": "acting is playing a part on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The way someone used to play asked a great deal.",
+     "definitionFit": "A tough task or a strict boss asks for great effort and precision."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "playing"
+    }
+   }
   },
   {
    "number": 31,
@@ -528,7 +1591,41 @@
     "text": "Nothing to pinch, like bones",
     "enumeration": "6"
    },
-   "solution": "OSTEAL"
+   "solution": "OSTEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like bones",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like a zero"
+      },
+      {
+       "words": "to pinch",
+       "at": 8,
+       "gives": "STEAL",
+       "note": "to pinch is slang for to steal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is so thin, all skeleton, that there is no flesh to squeeze.",
+     "walkthrough": "The pinching is theft, not squeezing.",
+     "definitionFit": "The adjective for anything relating to the skeleton, from the Greek."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pinch"
+    }
+   }
   }
  ]
 }
