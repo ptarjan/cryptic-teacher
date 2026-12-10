@@ -788,6 +788,95 @@ def agreement(a, b):
     return sum(x == y for x, y in cells) / len(cells)
 
 
+def side_order(bars, plain):
+    """The chance a measured side the puzzle prints as a bar is thicker than one it prints plain (ties half): 1 when
+    every bar is wider than every plain side, 0.5 for a page that tells them nothing. 0.5 too when either is empty."""
+    if not bars or not plain:
+        return 0.5
+    return sum((b > p) + 0.5 * (b == p) for b in bars for p in plain) / (len(bars) * len(plain))
+
+
+def placed(rows, grid, dy, dx):
+    """How well the puzzle's `rows` sit on the filled `grid` (find_grids' dict: rows, sides, thin) with its cell
+    (dy, dx) under the puzzle's (0, 0): the share of cells agreeing on block, times side_order() of the ink the page
+    measured on the sides the puzzle prints as bars against those it prints plain. A filled grid reads its bars
+    badly (a letter's stroke is a bar, a faint bar lost: rows agree 0.4-0.76 with the puzzle's on the right page), but
+    the ink at the puzzle's own sides still ranks the bars over the rest, and a page of another puzzle's does not."""
+    report = grid["rows"]
+    height, width = len(rows), len(rows[0])
+    same, bars, plain = 0, [], []
+    for r in range(height):
+        for c in range(width):
+            mine = rows[r][c]
+            same += (mine == "#") == (report[r + dy][c + dx] == "#")
+            if mine == "#":
+                continue
+            for side, drawn in (("r", mine in "r+"), ("b", mine in "b+")):
+                if side == "r" and (c + 1 >= width or rows[r][c + 1] == "#") \
+                        or side == "b" and (r + 1 >= height or rows[r + 1][c] == "#"):
+                    continue
+                ink = grid["sides"].get((r + dy, c + dx, side))
+                if ink is not None:
+                    (bars if drawn else plain).append(ink)
+    return same / (height * width) * side_order(bars, plain)
+
+
+def fitted(rows, grid):
+    """(fit, dy, dx) of the best place of the puzzle's `rows` on the filled `grid` (every offset that keeps the puzzle
+    inside it: a grid read with a row or column of paper about it holds the puzzle's lights further in), or None
+    when the puzzle is larger than the grid."""
+    height, width = len(rows), len(rows[0])
+    got = [(placed(rows, grid, dy, dx), dy, dx)
+           for dy in range(len(grid["rows"]) - height + 1) for dx in range(len(grid["rows"][0]) - width + 1)]
+    return max(got) if got else None
+
+
+def puzzle_rows(ledger, numbers, cache=GRIDS):
+    """{number: rows} of the puzzle grids (a page's fitted, unfilled grid) of `numbers` whose pages' grids are cached:
+    what rival_fits sets against a filled grid. A page not cached is left out (no grid is found here)."""
+    out = {}
+    for sha, e in sorted(ledger.items(), key=lambda kv: kv[1]["file"]):
+        n = e.get("number")
+        if n not in numbers or not isinstance(n, int) or n in out:
+            continue
+        for g in cached_grids(sha, cache) or ():
+            if isinstance(g["fit"], dict) and g["fit"].get("rows"):
+                out[n] = g["fit"]["rows"]
+                break
+    return out
+
+
+def laid_on(report, rows, dy, dx):
+    """`report` (its page's filled grid) cut to the puzzle's `rows` at (dy, dx) of its lattice, "cut" naming the offset
+    so the caches keyed by the report's box keep the cut one apart; the report itself when the offset is (0, 0) and
+    the lattice has no more cells."""
+    ys, xs = report["grid"]["lattice"]
+    height, width = len(rows), len(rows[0])
+    if (dy, dx) == (0, 0) and len(ys) == height + 1 and len(xs) == width + 1:
+        return report
+    return {**report, "grid": {**report["grid"], "cut": [dy, dx],
+                               "lattice": [ys[dy:dy + height + 1], xs[dx:dx + width + 1]]}}
+
+
+def cut_key(report):
+    """The cache-key part of a report cut by laid_on (empty for a whole one, so old keys stand)."""
+    cut = report["grid"].get("cut")
+    return [cut] if cut else []
+
+
+def rival_fits(report, number):
+    """[fit] of every other puzzle whose report may be on `report`'s page (report["near"]: {number: rows} of those
+    issues before the page's own number, kept with the page by run()), bar `number`: what another puzzle's grid
+    scores on the same filled grid."""
+    out = []
+    for m, rows in (report.get("near") or {}).items():
+        if m != number:
+            got = fitted(rows, report["grid"])
+            if got:
+                out.append(got[0])
+    return out
+
+
 # ------------------------------------------------------------ the answers
 
 def crossed(lts, letters, full):
@@ -1269,6 +1358,25 @@ def report_join(rows, reports, read_letters, read_probs=None, number=None, read_
         if sum(1 for w in took.values() if w) >= REPORT_WORDS * len(lts):
             found = (a, i), read
             break
+    if found is None and isinstance(number, int):
+        # The filled grids' own bars read too badly to compare (side_order): the puzzle's grid laid on each filled grid
+        # of the issues it may be in, the page whose grid fits it better than every other puzzle's near that page, read
+        # on that lattice by the same readers and kept only where it reads REPORT_WORDS of the lights as words.
+        fits = []
+        for i, rep in enumerate(reports):
+            page = rep.get("number")
+            got = fitted(rows, rep["grid"]) if isinstance(page, int) and 1 <= page - number <= REPORT_WITHIN else None
+            if got and all(rival < got[0] for rival in rival_fits(rep, number)):
+                fits.append((got, i))
+        for (fit, dy, dx), i in sorted(fits, reverse=True):
+            cut = laid_on(reports[i], rows, dy, dx)
+            read = read_letters(cut, lts)
+            took = answers(lts, crossed(lts, read["letters"], read["full"]), read["full"])
+            if sum(1 for w in took.values() if w) >= REPORT_WORDS * len(lts):
+                reports = [*reports[:i], cut, *reports[i + 1:]]
+                found = (fit, i), read
+                verdict["fitted"] = [dy, dx]
+                break
     if found is None:
         verdict["noReport"] = "no saved filled grid has its blocks and bars" + (
             f" (best {scored[0][0]:.2f})" if scored else "") + (
@@ -1471,7 +1579,8 @@ def letters_reader(inbox=gl.SAVED, cache=GRIDS):
     def read(report, lts):
         def keyed(code):
             return hashlib.sha256(json.dumps([report["page"], report["grid"]["box"], code,
-                                              sorted((f"{n}-{d}", c) for (n, d), c in lts.items())]).encode()).hexdigest()[:20]
+                                              sorted((f"{n}-{d}", c) for (n, d), c in lts.items())]
+                                             + cut_key(report)).encode()).hexdigest()[:20]
         dest = cache / f"letters-{keyed(code_key(ts, 'read_grid_letters'))}.json"
         old = cache / f"letters-{keyed(file_key(ts))}.json"
         if not dest.exists() and old.exists():
@@ -1543,7 +1652,7 @@ def probs_reader(inbox=gl.SAVED, cache=GRIDS):
             return {}
         key = hashlib.sha256(json.dumps([report["page"], report["grid"]["box"], ts.CELL_MODEL_SHA,
                                          code_key(sys.modules[__name__], "report_glyph"),
-                                         [list(rc) for rc in cells]]).encode()).hexdigest()[:20]
+                                         [list(rc) for rc in cells]] + cut_key(report)).encode()).hexdigest()[:20]
         dest = cache / f"probs-{key}.json"
         got = gl.read_json(dest)
         if got is None:
@@ -1661,6 +1770,9 @@ def run(store=gl.STORE, inbox=gl.SAVED, puzzles=None, write=True, out=sys.stdout
     number_of_page = {e["file"]: e.get("number") for _, e in files}
     reports = [{"grid": g["grid"], "page": f, "number": number_of_page.get(f)}
                for f, gs in grids.items() for g in gs if g["fit"] is None]
+    pool = puzzle_rows(ledger, {m for n in readings for m in range(n - REPORT_WITHIN, n + REPORT_WITHIN + 1)})
+    for rep in reports:
+        rep["near"] = {m: v for m, v in pool.items() if isinstance(rep["number"], int) and 1 <= rep["number"] - m <= REPORT_WITHIN}
     verdicts = {}
     stamp = join_key()
     for n, reading in sorted(readings.items()):
