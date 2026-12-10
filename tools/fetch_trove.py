@@ -90,8 +90,8 @@ import http_fetch
 #: The tools modules a queue unit's fetch_unit may load, loaded as the unit
 #: starts (under the queue's code lock, edition_queue.snapshot).
 #: test_edition_queue.py checks this is what code_reach finds it reaching.
-MODULES = ("downloads", "grid_ocr_cache", "http_fetch", "local_config", "media_manifest", "puzzle_paths", "scan_queue",
-           "trove_grid", "trove_pairs", "trove_solution_ocr")
+MODULES = ("downloads", "http_fetch", "local_config", "media_manifest", "scan_queue", "trove_grid",
+           "trove_solution_ocr")
 
 
 @contextlib.contextmanager
