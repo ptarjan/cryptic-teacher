@@ -26,7 +26,9 @@ def test_no_cache_path_globs_the_puzzle_folder():
 def test_the_cards_save_is_gated_on_the_drawn_count():
     step = PAGES[PAGES.index("- name: Save the social cards"):]
     cond = re.search(r"if: \$\{\{ (.*?) \}\}", step).group(1)
-    assert cond == "fromJSON(steps.cards_drawn.outputs.drawn || '0') >= 25"
+    assert cond == ("fromJSON(steps.cards_drawn.outputs.drawn || '0') >= 25"
+                    " || fromJSON(steps.cards_drawn.outputs.pruned || '0') >= 500")
+    assert 'echo "pruned=$pruned" >> "$GITHUB_OUTPUT"' in MAKE_OG
 
 
 def test_the_bar_is_small_enough_that_a_skipped_save_costs_little():

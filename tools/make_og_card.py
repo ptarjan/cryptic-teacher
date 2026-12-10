@@ -118,6 +118,25 @@ def load(pid, path=None):
 #: unfurl as the site card.
 BLOG_CARDS = 2500
 
+#: How many days back from today a puzzle's date may be for it to get a card of its own; an
+#: older one, or one with no date, unfurls as the site card. None gives every puzzle one again:
+#: make_og.sh then redraws them OG_LIMIT a run. Set on 2026-12-10, when ~96,000 cards were
+#: 2.2 GB of a 7.1 GB site whose deploys kept stalling on GitHub.
+CARD_DAYS = 365
+
+
+def recent(ids):
+    """The ids, in order, of the puzzles recent enough for a card (CARD_DAYS)."""
+    import datetime
+
+    import series
+    if CARD_DAYS is None or not ids:
+        return ids
+    oldest = datetime.date.today() - datetime.timedelta(days=CARD_DAYS)
+    rows = json.loads((puzzle_paths.PUZZLE_DIR / "index.json").read_text(encoding="utf-8"))["puzzles"]
+    new = {p["id"] for p in rows if (series.puzzle_day(p) or datetime.date.min) >= oldest}
+    return [pid for pid in ids if pid in new]
+
 
 def blog_card_ids():
     """The newest BLOG_CARDS puzzles that only a blog explains, newest first."""
@@ -783,20 +802,23 @@ def eligible():
     blog = blog_card_ids()
     ours = [f.stem for f in puzzle_files()
             if any(e.get("annotation") for e in read_puzzle_view(f)["entries"])]
-    return [pid for pid in sorted(ours) + [b for b in blog if b not in set(ours)]
+    return [pid for pid in recent(sorted(ours) + [b for b in blog if b not in set(ours)])
             if pick(pid)[0]]
 
 
 def prune():
     """Delete the cards of puzzles that no longer get one, so a blog-only puzzle
-    that has aged out of BLOG_CARDS stops taking up artifact space."""
+    that has aged out of BLOG_CARDS, or any out of CARD_DAYS, stops taking up
+    artifact space."""
     keep = set(eligible())
     have = _manifest()
+    gone = 0
     for png in (REPO / "og").glob("*.png"):
         if png.stem not in keep:
             png.unlink()
             have.pop(png.stem, None)
-            print(f"removed og/{png.name}")
+            gone += 1
+    print(f"removed {gone} card(s) no puzzle gets")
     if MANIFEST.exists():
         _write_manifest(have)
 

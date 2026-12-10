@@ -76,7 +76,8 @@ def _wanted():
     marks = row_cache.cached_map("og_list", annotated_row, files)
     ours = sorted(f.stem for f, has in zip(files, marks) if has)
     taken = set(ours)
-    wanted = ours + [b for b in make_og_card.blog_card_ids() if b not in taken and b in by_id]
+    wanted = make_og_card.recent(
+        ours + [b for b in make_og_card.blog_card_ids() if b not in taken and b in by_id])
     return salt, by_id, wanted
 
 

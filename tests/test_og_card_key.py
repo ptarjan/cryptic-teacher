@@ -17,6 +17,7 @@
 #   - og_list.py's cached rows are not keyed on every tools/data file, which
 #     annotate commits touch many times a day (that re-listed all ~17k, ~45s)
 import importlib.util
+import datetime
 import json
 import os
 import shutil
@@ -104,6 +105,18 @@ def run():
     (tmp / "og" / f"{pid}.png").unlink()
     check("an old-scheme entry with no png is not adopted", m.adopt_legacy() == 0)
     check("and is drawn", list(m.stale()) == [pid])
+
+    # Only a puzzle of the last CARD_DAYS gets a card; None gives every one a card.
+    real_dir, m.puzzle_paths.PUZZLE_DIR = m.puzzle_paths.PUZZLE_DIR, tmp
+    today = datetime.date.today()
+    (tmp / "index.json").write_text(json.dumps({"puzzles": [
+        {"id": "new", "date": today.isoformat()}, {"id": "undated"}, {"id": "book", "year": 1990},
+        {"id": "old", "date": (today - datetime.timedelta(days=m.CARD_DAYS + 2)).isoformat()}]}))
+    ids = ["old", "new", "undated", "book"]
+    check("only a recent puzzle gets a card", m.recent(ids) == ["new"])
+    days, m.CARD_DAYS = m.CARD_DAYS, None
+    check("CARD_DAYS None gives every puzzle one", m.recent(ids) == ids)
+    m.CARD_DAYS, m.puzzle_paths.PUZZLE_DIR = days, real_dir
 
     # The list's rows: keyed on what a card reads, not on every tools/data file,
     # which annotate commits touch many times a day.

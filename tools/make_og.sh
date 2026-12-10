@@ -151,12 +151,17 @@ case "${1:-}" in
     # command's exit status away: a lister that dies partway through is then
     # indistinguishable from nothing being stale, and every puzzle after the one
     # it died on silently keeps a stale card while the run reports success.
+    held="$(find "$REPO/og" -maxdepth 1 -name '*.png' | wc -l)"
     list="$(python3 "$REPO/tools/og_list.py" "${OG_LIMIT:-600}")"
+    pruned=$(( held - $(find "$REPO/og" -maxdepth 1 -name '*.png' | wc -l) ))
     to_draw="$(printf '%s\n' $list | grep -c . || true)"
     echo "og_list: $to_draw card(s) to draw"
     # What the cards' cache lacks, for pages.yml's Save the social cards: a
     # store missing fewer than CARD_SAVE_MIN cards is not worth ~80s of upload.
     [ -z "${GITHUB_OUTPUT:-}" ] || echo "drawn=$to_draw" >> "$GITHUB_OUTPUT"
+    # And what it holds for nothing: a store with many pruned cards is saved
+    # without them, or every run would download and delete them again.
+    [ -z "${GITHUB_OUTPUT:-}" ] || echo "pruned=$pruned" >> "$GITHUB_OUTPUT"
     batch=()
     for n in $list; do
       batch+=("$n")
