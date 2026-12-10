@@ -106,17 +106,20 @@ def run():
     check("an old-scheme entry with no png is not adopted", m.adopt_legacy() == 0)
     check("and is drawn", list(m.stale()) == [pid])
 
-    # Only a puzzle of the last CARD_DAYS gets a card; None gives every one a card.
+    # With CARD_DAYS set only a puzzle of the last CARD_DAYS gets a card; None (the
+    # shipped value) gives every one a card.
+    check("every puzzle gets a card as shipped", m.CARD_DAYS is None)
     real_dir, m.puzzle_paths.PUZZLE_DIR = m.puzzle_paths.PUZZLE_DIR, tmp
+    m.CARD_DAYS = 365
     today = datetime.date.today()
     (tmp / "index.json").write_text(json.dumps({"puzzles": [
         {"id": "new", "date": today.isoformat()}, {"id": "undated"}, {"id": "book", "year": 1990},
         {"id": "old", "date": (today - datetime.timedelta(days=m.CARD_DAYS + 2)).isoformat()}]}))
     ids = ["old", "new", "undated", "book"]
     check("only a recent puzzle gets a card", m.recent(ids) == ["new"])
-    days, m.CARD_DAYS = m.CARD_DAYS, None
+    m.CARD_DAYS = None
     check("CARD_DAYS None gives every puzzle one", m.recent(ids) == ids)
-    m.CARD_DAYS, m.puzzle_paths.PUZZLE_DIR = days, real_dir
+    m.puzzle_paths.PUZZLE_DIR = real_dir
 
     # The list's rows: keyed on what a card reads, not on every tools/data file,
     # which annotate commits touch many times a day.

@@ -119,10 +119,10 @@ def load(pid, path=None):
 BLOG_CARDS = 2500
 
 #: How many days back from today a puzzle's date may be for it to get a card of its own; an
-#: older one, or one with no date, unfurls as the site card. None gives every puzzle one again:
-#: make_og.sh then redraws them OG_LIMIT a run. Set on 2026-12-10, when ~96,000 cards were
-#: 2.2 GB of a 7.1 GB site whose deploys kept stalling on GitHub.
-CARD_DAYS = 365
+#: older one, or one with no date, unfurls as the site card. None (now) gives every puzzle one.
+#: It was 365 on 2026-12-10, to shrink a 7.1 GB site (~96,000 cards, 2.2 GB) in the hope of
+#: ending Pages deploy stalls; the deploys stalled anyway and the cards were put back.
+CARD_DAYS = None
 
 
 def recent(ids):
@@ -808,8 +808,8 @@ def eligible():
 
 def prune():
     """Delete the cards of puzzles that no longer get one, so a blog-only puzzle
-    that has aged out of BLOG_CARDS, or any out of CARD_DAYS, stops taking up
-    artifact space."""
+    that has aged out of BLOG_CARDS (or, when CARD_DAYS is set, out of it),
+    stops taking up artifact space."""
     keep = set(eligible())
     have = _manifest()
     gone = 0

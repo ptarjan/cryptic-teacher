@@ -423,7 +423,7 @@ jobs:
       # Only when this run drew 25 cards or more: the cache is 1.5GB and its upload
       # ~80s of the build slot, while a store lacking fewer costs the next run
       # under 25s of drawing (tests/test_pages_save_bars.py). Or when it deleted
-      # 500 no puzzle gets any more (make_og_card.CARD_DAYS).
+      # 500 no puzzle gets any more (make_og_card.prune).
       - name: Save the social cards
         if: ${{ fromJSON(steps.cards_drawn.outputs.drawn || '0') >= 25 || fromJSON(steps.cards_drawn.outputs.pruned || '0') >= 500 }}
         env:
