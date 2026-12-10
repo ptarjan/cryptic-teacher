@@ -185,12 +185,23 @@ def reach_identity(tools=TOOLS):
 def code_identity(tools=TOOLS):
     """What a saved plan's code is: reach_identity, or files_identity when that cannot be worked out (or CT_PLAN_IDENTITY=files).
     The two never equal, so a record made under one is never taken under the other. Taken once a process."""
+    _MODE[:] = ["files (CT_PLAN_IDENTITY=files)"]
     if os.environ.get("CT_PLAN_IDENTITY", "reach") != "files":
         try:
-            return reach_identity(tools)
-        except Exception:
-            pass
+            got = reach_identity(tools)
+            _MODE[:] = ["reach"]
+            return got
+        except Exception as e:
+            _MODE[:] = [f"files, the reach one failed: {type(e).__name__}: {e}"[:160]]
     return files_identity(tools)
+
+
+#: Which identity code_identity last gave ("reach", or the files' one and why): told in the log.
+_MODE = []
+
+
+def mode():
+    return _MODE[0] if _MODE else ""
 
 
 def identity():
@@ -353,7 +364,7 @@ def reuse(paper_key, cache, reread, asked, stamp, now=None, code=None):
         if rec is None:
             return _miss("none saved")
         if rec["code"] != (code or identity()) or not rec["code"]:
-            return _miss("made by other code")
+            return _miss(f"made by other code (this one's identity: {mode() or 'not worked out'})")
         if tuple(rec["req"][:3]) != _request(cache, paper_key, reread, ())[:3]:
             return _miss("another request")
         age = (time.time() if now is None else now) - rec["at"]

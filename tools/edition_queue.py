@@ -706,6 +706,7 @@ ask_log_fold.install(fa)
 # tallies are kept under (plan_saved.code_files), as this process loaded them, before a later pull moves the files.
 plan_saved.identity()
 plan_saved.tally_identity()
+print(f"plan code identity: {plan_saved.mode() or 'not worked out'}", flush=True)
 
 #: Modules the queue process reaches only through lazy imports of the blog filers' paths (clues_only's
 #: _blog_build, ft_puzzles, ...) and never runs: it starts units, it reads no blog post. Loaded, they were in
