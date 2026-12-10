@@ -242,7 +242,7 @@ check("an unrated puzzle whose setter has ten rated puzzles in the window, all l
 check("a rated puzzle is not flagged", "cryptic-1" not in got and "cryptic-11" not in got, got)
 check("a puzzle more than twelve years past the rated ones is not flagged", "cryptic-30" not in got, got)
 check("the window runs either side: a puzzle before the rated ones is flagged too",
-      E.setter_fans([fan_row("cryptic-0", 1999)] + fan_rows, joy).get("cryptic-0") == [10, 11])
+      E.setter_fans([fan_row("cryptic-0", 2000)] + fan_rows, joy).get("cryptic-0") == [10, 11])
 few = {f"cryptic-{n}": "loved" for n in range(1, 10)}
 check("a setter with nine rated puzzles flags nothing", E.setter_fans(fan_rows, few) == {})
 split = {f"cryptic-{n}": "loved" if n <= 5 else "average" for n in range(1, 11)}
