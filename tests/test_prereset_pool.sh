@@ -228,6 +228,7 @@ check "run_pool returns 0 with nothing stopping it" 0 $rc
 # A puzzle the nightly has running (its unit's lock is held) is not bought a
 # second time by the burn: no run, nothing in flight, and the line says why.
 DAILY_HELD="pooltest-$$-held"
+WAVE_WHAT=Annotate   # run_pool's above was its subshell's; the cold-solve check, ahead of the nightly's, reads it
 held_out=$(pool_launch "$DAILY_HELD" 2>&1); held_rc=$?
 check "pool_launch skips a puzzle the nightly is annotating" 1 $held_rc
 check "that skip starts no run" 0 ${#POOL_RUNS[@]}
