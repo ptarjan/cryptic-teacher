@@ -335,7 +335,11 @@ jobs:
       # layout (one artifact.tar in an artifact called github-pages, members
       # ./-relative, directories included), which is all deploy-pages reads.
       # Written to /dev/shm (RAM), not the disk, whose write rate was most of this
-      # step; to the disk if it does not fit.
+      # step, while it fits. From 6.7GB up the copy in RAM failed on every run
+      # (242 of them, 2026-12-07 to 12-10) though /dev/shm shows 7.9GB free, and
+      # writing it twice made the step 130s where it had been 30s. So the size is
+      # asked first (tar writing to /dev/null reads no file), and an archive over
+      # three quarters of the free RAM disk goes straight to the disk.
       - name: Archive the site
         id: archive
         run: |
@@ -352,9 +356,15 @@ jobs:
             ( tail -n +$(( n * q / 4 + 1 )) "$RUNNER_TEMP/site.list" | head -n $(( n / 4 )) \
               | tr '\n' '\0' | xargs -0 -n 256 cat > /dev/null 2>&1 || true ) &
           done
+          size=$(tar --totals --dereference --no-recursion -cf /dev/null -T "$RUNNER_TEMP/site.list" 2>&1 \
+            | sed -n 's/^Total bytes written: \([0-9]*\).*/\1/p')
+          room=$(df -B1 --output=avail /dev/shm | tail -n 1)
           tar_path=/dev/shm/artifact.tar
+          if [ "${size:-0}" -gt $(( room / 4 * 3 )) ]; then
+            tar_path="$RUNNER_TEMP/artifact.tar"
+          fi
           if ! tar --dereference --no-recursion -cf "$tar_path" -T "$RUNNER_TEMP/site.list"; then
-            echo "the site does not fit in /dev/shm; archiving it to the disk"
+            echo "the site could not be archived in $tar_path; archiving it to the disk"
             rm -f "$tar_path"
             tar_path="$RUNNER_TEMP/artifact.tar"
             tar --dereference --no-recursion -cf "$tar_path" -T "$RUNNER_TEMP/site.list"
@@ -463,21 +473,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/wait_for_build.py "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
-      # GitHub's deploy sometimes stalls (deployment_in_progress, syncing_files,
-      # then nothing until the action's 600s timeout) while a fresh attempt
-      # succeeds. Over 63 runs (2026-12) a fresh attempt finished within 300s
-      # about half the time after a stall; one left running past 300s finished by
-      # 600s (the action's maximum) in 3 of 11. So every attempt gives up at 300s
-      # and starts over, and only the last one failing leaves the run red. An
-      # attempt that gave up still shows as a success (continue-on-error): "Site
-      # is live" is the step that says a deploy landed, and what the tools ask for.
+      # GitHub's deploy unpacks the site (deployment_in_progress, 90-190s), then
+      # sits in syncing_files. Of 472 attempts (2026-12-07 to 12-10) the sync that
+      # worked mostly ended within 100s; after that it ended at about 5% per 20s,
+      # no better than starting over, and an attempt left past 300s before then
+      # finished by 600s (the action's maximum) in 3 of 11. But the clock starts at
+      # the unpacking, so at 300s a quarter of the attempts cut had synced for
+      # under 160s, some still likely to finish: 360s lets those through. A cut
+      # attempt is cancelled and the next starts from nothing. Only the last one
+      # failing leaves the run red. An attempt that gave up still shows as a
+      # success (continue-on-error): "Site is live" is the step that says a deploy
+      # landed, and what the tools ask for.
       - name: Deploy to Pages
         id: deploy_1
         if: ${{ steps.checked.outputs.ready == 'true' }}
         continue-on-error: true
         uses: actions/deploy-pages@v5
         with: &deploy-timeout
-          timeout: 300000
+          timeout: 360000
       - name: Deploy to Pages (try 2)
         id: deploy_2
         if: ${{ steps.deploy_1.outcome == 'failure' }}
