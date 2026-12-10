@@ -1895,7 +1895,8 @@ REREAD_CAUSES = {"clues-dont-parse": "2026-10-06T13:33:44+00:00",
 #: separate Solution articles, never looked at: answers only (zone_unit), no clue vote and no VLM. A read that tried
 #: it (a full read's consider, or zone_unit) leaves `zoneAt` on its ledger row, so the reason is given once, except that
 #: a row read from the small zone image (`zoneFull` unset) is due again once the bigger cut (<zone>_full.png,
-#: trove_solution_ocr.full_zone, kept in trove-solutions/<id> or trove-clues/<id>) exists: zone_marks.
+#: trove_solution_ocr.full_zone, kept in trove-solutions/<id> or trove-clues/<id>) exists, or its pairs.tsv row is new or
+#: changed (pair_moved: the row's `zonePair` is the pair that read saw): zone_marks.
 SOLUTION_ZONE_READ = "solution printed in the next crossword page's grid, read since"
 
 
@@ -1914,10 +1915,19 @@ def zone_marks(info):
     for k in ("zoneHost", "zoneImage", "zone", "zoneMissing"):
         if info.get(k):
             out[k] = info[k]
+    if "zonePair" in info:
+        out["zonePair"] = info["zonePair"]  # "" when pairs.tsv had no row for the puzzle
     image = info.get("zoneImage")
     if image:
         out["zoneFull"] = Path(image).stem.endswith("_full") or bigger_cut(info.get("zoneHost"), image) is not None
     return out
+
+
+def pair_moved(row):
+    """Whether pairs.tsv now pairs the puzzle `row` filed with an article other than the one its last zone read saw
+    (trove_solution_ocr.solution_pairs): a new pair, or a changed one."""
+    pair = trove_solution_ocr.solution_pairs(CACHE).get(row.get("id"))
+    return bool(pair) and pair != row.get("zonePair")
 
 
 def bigger_zone_arrived(row):
@@ -1961,7 +1971,7 @@ def due_reason(row, inputs, vlm_up, reread=None, zones=None, short=False):
         return f"{row['cause']} cured since"
     if reread and scan_queue.read_before(row, reread):
         return "--reread"
-    if short and row.get("id") and ("zoneAt" not in row or bigger_zone_arrived(row)):
+    if short and row.get("id") and ("zoneAt" not in row or bigger_zone_arrived(row) or pair_moved(row)):
         return SOLUTION_ZONE_READ
     return None
 
@@ -2042,7 +2052,7 @@ def consider(d, taken):
         return verdict, None, None
     puzzle = build(meta["id"], meta, ocr, grid, how, laid, day)
     join_shared(puzzle, shared_clues(numbered, grid))  # a shared head's further clues, as alsoLeads
-    answers, info = trove_solution_ocr.answers_for(d, grid, day, d.parent)
+    answers, info = trove_solution_ocr.answers_for(d, grid, day, d.parent, None, puzzle["id"])
     verdict["answersRead"] = trove_solution_ocr.fill(puzzle, answers)
     verdict["answersFrom"] = info.get("ocr")
     verdict.update(zone_marks(info))
@@ -2257,7 +2267,7 @@ def zone_unit(d, row, path, ledger):
     verdict, info, n = {}, {}, 0
     try:
         answers, info = trove_solution_ocr.answers_for(d, trove_solution_ocr.puzzle_grid(puzzle),
-                                                       datetime.date.fromisoformat(puzzle["date"]), d.parent)
+                                                       datetime.date.fromisoformat(puzzle["date"]), d.parent, None, puzzle["id"])
         n = trove_solution_ocr.fill(puzzle, answers)
         if n and fa.improves(puzzle, path, TOOL):
             scan_queue.file_puzzle(write_puzzle_file, TOOL, path, puzzle, verdict)
@@ -2266,7 +2276,7 @@ def zone_unit(d, row, path, ledger):
     except Exception as e:  # one bad zone is a verdict, not a crash (consider_article)
         verdict["zoneError"] = f"{type(e).__name__}: {e}"[:200]
     got = {"answersRead": n, "answersFrom": info.get("ocr"), **zone_marks(info)}
-    for k in ("zoneHost", "zoneImage", "zone", "zoneMissing", "zoneFull"):
+    for k in ("zoneHost", "zoneImage", "zone", "zoneMissing", "zoneFull", "zonePair"):
         if k not in got:
             row.pop(k, None)  # a read that found no zone leaves no earlier read's
     scan_queue.append(ledger, [{**row, **got, **{k: v for k, v in verdict.items() if k.startswith(("zone", "refused", "wrote"))}}])

@@ -3377,26 +3377,54 @@ def zone_dirs(aid, cache=CACHE):
     return [cache.parent / "trove-solutions" / str(aid), cache.parent / f"{cache.name}-clues" / str(aid)]
 
 
-def full_zone(aid, index, cache=CACHE):
-    """The full-scale cut zone<index>_full.png of article `aid`'s zone `index`, in the first of zone_dirs that holds it:
-    only an image a readable solution_full.json there lists (any other zone*_full.png is a rejected crop), else None.
-    The json is written last, so it is the whole of what was fetched; its "images" are paths relative to its own dir,
-    some "../<other id>/zone<N>_full.png" (the same crop shared): resolved, and refused unless the file stands inside
-    that dir's root (trove-solutions, or the clue zones' dir)."""
-    name = f"zone{index}_full.png"
+def listed_images(aid, cache=CACHE):
+    """[the full-scale images article `aid`'s readable solution_full.json lists], in the first of zone_dirs that has
+    one. The json is written last, so it is the whole of what was fetched (any other zone*_full.png is a rejected
+    crop); its "images" are paths relative to its own dir, some "../<other id>/zone<N>_full.png" (the same crop
+    shared): resolved, and left out unless the file stands inside that dir's root (trove-solutions, or the clue
+    zones' dir)."""
     for where in zone_dirs(aid, cache):
         try:
             listed = json.loads((where / "solution_full.json").read_text()).get("images") or ()
         except (OSError, ValueError, AttributeError):
             continue
         root = where.parent.resolve()
-        for entry in listed:
-            if not isinstance(entry, str) or Path(entry).name != name:
-                continue
-            path = (where / entry).resolve()
-            if root in path.parents and path.is_file():
-                return path
-    return None
+        out = [(where / e).resolve() for e in listed if isinstance(e, str)]
+        return [p for p in out if root in p.parents and p.is_file()]
+    return []
+
+
+def full_zone(aid, index, cache=CACHE):
+    """The full-scale cut zone<index>_full.png of article `aid`'s zone `index` (listed_images), else None."""
+    name = f"zone{index}_full.png"
+    return next((p for p in listed_images(aid, cache) if p.name == name), None)
+
+
+_PAIRS = {}
+
+
+def solution_pairs(cache=CACHE):
+    """{puzzle id: id of the article whose grid is its printed solution} from trove-solutions/pairs.tsv (tools/fetch_trove.py
+    pairs each puzzle with the next day's article of its own series, English cryptic, Australian cryptic or Quick, and
+    appends "<puzzle id>\t<article id>\t<date>" a line). Read as data: a line without two tab-separated fields is
+    skipped, a later line for a puzzle stands, a missing file is no pairs; re-read when the file grows or changes."""
+    path = Path(cache).parent / "trove-solutions" / "pairs.tsv"
+    try:
+        st = path.stat()
+        stamp = (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return {}
+    if _PAIRS.get(path, (None,))[0] != stamp:
+        pairs = {}
+        try:
+            for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                cols = line.split("\t")
+                if len(cols) >= 2 and cols[0].strip() and cols[1].strip().isdigit():
+                    pairs[cols[0].strip()] = cols[1].strip()
+        except OSError:
+            return {}
+        _PAIRS[path] = (stamp, pairs)
+    return _PAIRS[path][1]
 
 
 def zone_index(path):
@@ -3497,12 +3525,15 @@ def zone_names(heading, title):
     return all(w in low for w in heading)
 
 
-def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None):
+def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle_id=None):
     """((zone image path, host article dir), None, missing) for a puzzle article whose solution is a grid printed in
     a later crossword article (solution_zones) whose framed lattice is surely its blocks' (zone_fits: blocks_sure) while no other
     puzzle printed in the host's window is (a Solution article's pairing, find_solution, asks PAIR_MIN and PAIR_MARGIN of loose fits); else
-    (None, why, how many zone images the hosts in the window lack)."""
+    (None, why, how many zone images the hosts in the window lack). A puzzle with a row in pairs.tsv (solution_pairs,
+    `puzzle_id`) is looked for in that article alone, at whatever lag, its listed images the zones; the same
+    checks (blocks_sure, filled, no rival as sure) stand. Else the search above."""
     articles = articles if articles is not None else _articles(cache)
+    pair = solution_pairs(cache).get(puzzle_id) if puzzle_id else None
     puzzle_dir = Path(puzzle_dir)
     try:
         title = json.loads((puzzle_dir / "meta.json").read_text()).get("title", "")
@@ -3511,9 +3542,14 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None):
     tried, missing = [], 0
     for sday, d, is_solution in sorted(articles, key=lambda a: a[0]):
         lag = (sday - day).days
-        if is_solution or d == puzzle_dir or not 1 <= lag <= ZONE_WINDOW:
-            continue
-        zones, lacking = solution_zones(d, cache)
+        if pair:
+            if is_solution or d.name != pair:
+                continue
+            zones, lacking = [(p, ()) for p in listed_images(d.name, cache)], 0
+        else:
+            if is_solution or d == puzzle_dir or not 1 <= lag <= ZONE_WINDOW:
+                continue
+            zones, lacking = solution_zones(d, cache)
         missing += lacking
         for path, heading in zones:
             if not zone_names(heading, title):
@@ -3531,7 +3567,8 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None):
             if not any(sure for _, sure in rivals):
                 return (path, d), None, missing
     if not tried:
-        return None, "no solution zone in the cache for it", missing
+        return None, (f"its paired article {pair} holds no listed solution image" if pair
+                      else "no solution zone in the cache for it"), missing
     return None, f"no solution zone matches its blocks (best {max(tried):.2f})", missing
 
 
@@ -3560,7 +3597,7 @@ def read_zone_answers(path, grid):
     return {(n, d): a for n, d, a in found}, stats
 
 
-def answers_for(puzzle_dir, grid, day, cache=CACHE, articles=None):
+def answers_for(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle_id=None):
     """({"<n>-<direction>": answer}, info) for a puzzle article: the accepted
     reads of its paired solution grid. Empty when anything is missing."""
     why = installed()
@@ -3569,12 +3606,13 @@ def answers_for(puzzle_dir, grid, day, cache=CACHE, articles=None):
     sol, why = find_solution(Path(puzzle_dir), grid, day, cache, articles)
     if sol is None:
         # No Solution article: from 1982 the paper prints the solution as a grid in the next crossword article.
-        zone, zwhy, missing = find_solution_zone(Path(puzzle_dir), grid, day, cache, articles)
+        zone, zwhy, missing = find_solution_zone(Path(puzzle_dir), grid, day, cache, articles, puzzle_id)
+        pair = {"zonePair": solution_pairs(cache).get(puzzle_id) or ""} if puzzle_id else {}
         if zone is None:
-            return {}, {"ocr": why, "zone": zwhy, **({"zoneMissing": missing} if missing else {})}
+            return {}, {"ocr": why, "zone": zwhy, **pair, **({"zoneMissing": missing} if missing else {})}
         accepted, stats = read_zone_answers(zone[0], grid)
         return ({f"{n}-{d}": a for (n, d), a in accepted.items()},
-                {"ocr": f"solution zone of article {zone[1].name}", "zoneHost": zone[1].name, "zoneImage": str(zone[0]), **stats})
+                {"ocr": f"solution zone of article {zone[1].name}", "zoneHost": zone[1].name, "zoneImage": str(zone[0]), **pair, **stats})
     accepted, stats = read_answers_anywhere(sol / "grid.jpg", grid)
     return ({f"{n}-{d}": a for (n, d), a in accepted.items()},
             {"ocr": f"solution article {sol.name}", **stats})
@@ -3679,7 +3717,7 @@ def fill_corpus(cache=CACHE, write=True, ledger=None):
             continue
         aid = p["source"]["url"].rstrip("/").split("/")[-1]
         day = datetime.date.fromisoformat(p["date"])
-        answers, info = answers_for(cache / aid, puzzle_grid(p), day, cache, articles)
+        answers, info = answers_for(cache / aid, puzzle_grid(p), day, cache, articles, p["id"])
         n = fill(p, answers)
         print(f"{p['id']}: {n} answers read; {json.dumps(info)}")
         if write:
