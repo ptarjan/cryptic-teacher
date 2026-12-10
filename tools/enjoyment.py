@@ -104,11 +104,14 @@ start level.
 
     python3 tools/enjoyment.py            # counts and repeatability per source
 """
+import datetime
 import json
 import math
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from pathlib import Path
+
+import setters
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "tools" / "data" / "enjoyment.json"
@@ -137,6 +140,13 @@ BLOCK = 150
 MIN_TRUST = 0.5
 #: Puzzles with comments a series needs before its noise can be measured.
 SERIES_MIN = 100
+#: The series whose setters are named, and whose setter's earlier ratings say something of the next puzzle.
+SETTER_SERIES = ("cryptic", "toughie")
+#: (rated puzzles, share of them loved or liked) a setter's earlier puzzles need for the next, unrated one to be
+#: forecast loved (SETTERS' FANS, above).
+SETTER_FANS = (10, 0.6)
+#: How far either side of a puzzle its setter's other puzzles count, in years: the farthest tested.
+SETTER_YEARS = 12
 
 
 def load(path=DATA):
@@ -309,6 +319,43 @@ def band(score):
 def ratings(data=None):
     """{puzzle id: "loved", "liked", "average" or "mixed"} for every puzzle solvers rated."""
     return {pid: band(score) for pid, score in scores(data).items()}
+
+
+# ------------------------------------------------------ setters' fans
+
+def setter_records(rows, joy):
+    """{puzzle id: (loved or liked, rated)} for every row of SETTER_SERIES whose setter is named:
+    of the puzzles that setter set in that series within SETTER_YEARS of this one's day, either
+    side, how many solvers rated and how many of those they loved or liked. `rows` are index
+    rows (id, series, date, setter), `joy` is ratings(); a rated puzzle counts itself."""
+    mine = defaultdict(list)
+    for row in rows:
+        if row.get("series") in SETTER_SERIES and row.get("date") and setters.is_name(row.get("setter"), setters.own_names(row)):
+            mine[row["series"], setters.slug(row["setter"])].append(row)
+    out = {}
+    for puzzles in mine.values():
+        rated = sorted((day(r), joy[r["id"]] in BANDS[:2]) for r in puzzles if r["id"] in joy)
+        days = [d for d, _ in rated]
+        liked = [0]
+        for _, good in rated:
+            liked.append(liked[-1] + good)
+        for row in puzzles:
+            lo, hi = bisect_left(days, day(row) - SETTER_YEARS * 365), bisect_right(days, day(row) + SETTER_YEARS * 365)
+            out[row["id"]] = (liked[hi] - liked[lo], hi - lo)
+    return out
+
+
+def day(row):
+    return datetime.date.fromisoformat(row["date"]).toordinal()
+
+
+def setter_fans(rows, joy):
+    """{puzzle id: [loved or liked, rated]} of the puzzles nobody rated whose setter's earlier
+    puzzles were mostly loved or liked (SETTER_FANS): a forecast from who set it, which says
+    nothing of how the puzzle itself went down."""
+    need_rated, need_share = SETTER_FANS
+    return {pid: [liked, rated] for pid, (liked, rated) in setter_records(rows, joy).items()
+            if pid not in joy and rated >= need_rated and liked >= need_share * rated}
 
 
 def main():

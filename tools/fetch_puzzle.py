@@ -3823,6 +3823,7 @@ def reindex():
         # What solvers said of it; no key where they said too little.
         if row["id"] in joy:
             row["joy"] = joy[row["id"]]
+    mark_setter_fans(puzzles, joy)
     # Newest first BY DATE, not by number. The series' sequences are unrelated —
     # quiptic 1,393 and cryptic 30,073 came out the same week — and sorting on the number would bury every quiptic below every cryptic
     # forever. Ties (a Monday publishes both) put the cryptic first, so the daily
@@ -4468,6 +4469,16 @@ def _files_newer(stamp):
     return sorted(out)
 
 
+def mark_setter_fans(rows, joy):
+    """`setterFans` ([loved or liked, rated]) on the rows of puzzles nobody rated whose setter's
+    other puzzles solvers mostly loved or liked (enjoyment.setter_fans); dropped from every other row."""
+    fans = enjoyment.setter_fans(rows, joy)
+    for row in rows:
+        row.pop("setterFans", None)
+        if row["id"] in fans:
+            row["setterFans"] = fans[row["id"]]
+
+
 def _merge_rows(index, changed):
     """Make the rows of the puzzle files `changed` and swap them into index
     (a new puzzle added in date order), keeping each one's difficulty and
@@ -4510,6 +4521,7 @@ def _merge_rows(index, changed):
     listed.sort(key=lambda p: (series_meta.puzzle_day(p) or date.min,
                                p["series"] == "cryptic", p["number"]),
                 reverse=True)
+    mark_setter_fans(listed + unlisted, joy)
     index["puzzles"], index["unlisted"] = listed, unlisted
     index["latest"] = listed[0]["id"] if listed else None
     index["papers"] = {s: series_meta.publisher(s)
