@@ -4798,6 +4798,7 @@ check("scan share: a feeder scan is held only at the never-read slots left", [Fa
 _fs.plain_live = 3
 check("scan share: another scan keeps to the scan share while feeders run", True, eq._SlotBalancer.scan_share_held(_fs, _ss("z"), "kz"))
 check("scan share: a fill's scan has its own room", False, (_fs.fill_keys.add("kz"), eq._SlotBalancer.scan_share_held(_fs, _ss("z"), "kz"))[1])
+check("feeding_scans: the share and the feeders overlap, so reads keep slots", [8, 10], [eq.feeding_scans(5, 8), eq.feeding_scans(10, 3)])
 check("scout cap: a scout unit waits while one runs", [False, True, False],
       [eq._SlotBalancer.scout_held(_fs, _ss("s", scout=True)), (_fs.__setattr__("scout_live", 1), eq._SlotBalancer.scout_held(_fs, _ss("s", scout=True)))[1],
        eq._SlotBalancer.scout_held(_fs, _ss("z"))])

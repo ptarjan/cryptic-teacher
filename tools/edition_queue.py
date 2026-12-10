@@ -4306,6 +4306,13 @@ def scan_share(ceiling, reads_due, pair=None, reread=None, ready_first=0, servin
     return max(_scan_share(ceiling, pair, reread, ready_first), ceiling // 2 if serving > ceiling else 0)
 
 
+def feeding_scans(share, feeder_cap):
+    """The most scans at once while feed_scans runs: the larger of the scan share and the never-read slots no ready read
+    fills, not their sum. 12-10 12:42-12:54: share plus feeders came to the whole ceiling, the queue lists scans first, and
+    all 16 slots scanned while no read started."""
+    return max(share, feeder_cap)
+
+
 def _scan_share(ceiling, pair, reread, ready_first):
     """scan_share with reads due, before the scans that serve a missing solution."""
     if pair is None or reread is None:
@@ -5994,7 +6001,7 @@ class _SlotBalancer:
             # 12-10: scans held to 3 of 3 while ~14,000 never-read pages waited on scans (and scanned ones ran out): the
             # scans a never-read read waits on count as never-read work, up to the never-read slots no ready read fills.
             live = sum(1 for _, (v, _) in self.units_running() if v["kind"] == "scan")
-            self.free["scan"] = max(0, min(share + self.feeder_cap - live, self.ceiling_left))
+            self.free["scan"] = max(0, min(feeding_scans(share, self.feeder_cap) - live, self.ceiling_left))
         elif self.free.get("scan", 0) > 0 and share is not None:
             live = sum(1 for _, (v, _) in self.units_running() if v["kind"] == "scan")
             if live + self.free["scan"] > share:
@@ -6178,7 +6185,9 @@ class _SlotBalancer:
             # A solution read is no part of the fix share (it leads), but it leaves the last slot to the never-read pages.
             # Nor is a reread that corrects answers off a published solution (CORRECTS_HELD, the third tier): it stood
             # behind the share the solution reads themselves counted into (12-06 18:59: "5 fix rereads running of 4 slots").
-            return never_read_floor_held(self.ceiling_left, self.never_live, self.never_read_waits(), self.never_floor)
+            # The scans never-read reads wait on fill never-read slots too (feed_scans): else they and the floor both
+            # take slots from the solution reads (12-10: none started while 16 such scans ran).
+            return never_read_floor_held(self.ceiling_left, self.never_live + self.feeders_live, self.never_read_waits(), self.never_floor)
         return (self.fix_live >= self.fix_quota
                 and fix_capped(v, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(v),
                                self.fix_exploring))
