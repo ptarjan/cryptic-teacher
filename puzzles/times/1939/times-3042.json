@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "30 entries, 64 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "HOUSEKEEPER",
    "1-down": "HOMICIDES",
@@ -48,6 +48,9 @@
    "11-across": "EAGER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,34 @@
     "text": "In both senses a stay-at-home",
     "enumeration": "11"
    },
-   "solution": "HOUSEKEEPER"
+   "solution": "HOUSEKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In both senses a stay-at-home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In both senses a stay-at-home",
+       "at": 0,
+       "note": "one sense is a person who never goes out; the other is someone whose job is running a home"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two senses are keeping to the house (never leaving it) and keeping house (managing it).",
+     "definitionFit": "Someone employed to run a home works indoors, and the word once also meant a person who seldom goes out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stay-at-home"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +105,44 @@
     "text": "They sound rather like teams playing on their own ground",
     "enumeration": "9"
    },
-   "solution": "HOMICIDES"
+   "solution": "HOMICIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HOMICIDES",
+     "indicators": [
+      {
+       "text": "sound rather like",
+       "at": 5,
+       "note": "the phrase says the match is by ear, and only roughly, rather than by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "teams playing on their own ground",
+       "at": 23,
+       "gives": "HOMESIDES",
+       "note": "in sport, the hosts at a fixture are the home sides"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of people make a noise like football teams at their home stadium.",
+     "walkthrough": "The definition is only 'They', so the sound has to do all the work; 'rather like' admits that the match is approximate.",
+     "definitionFit": "The pronoun merely stands for the thing wanted, here killings or killers, without describing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +162,33 @@
      }
     ]
    },
-   "solution": "UPTRAIN"
+   "solution": "UPTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City men take it to work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "City men take it to work",
+       "at": 0,
+       "note": "the men are commuters to London's financial district, and what they take is their transport"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In British railway usage, 'up' means towards London; the City is London's financial district. 'Take' suggests something carried, such as a briefcase or umbrella.",
+     "definitionFit": "British railways call the direction towards London 'up', so this carries commuters to their City offices."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +202,32 @@
     "text": "\"These — godfathers of heaven's lights\" (Shakespeare)",
     "enumeration": "7"
    },
-   "solution": "EARTHLY"
+   "solution": "EARTHLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"These — godfathers of heaven's lights\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"These — godfathers of heaven's lights\" (Shakespeare)",
+       "at": 0,
+       "note": "a quotation to complete: in Love's Labour's Lost, Berowne mocks the astronomers who give names to stars"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Love's Labour's Lost, Act 1. The missing adjective contrasts the astronomers below with heaven above.",
+     "definitionFit": "Berowne's line calls astronomers mortal, ground-dwelling godparents of the stars, because they name them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +241,11 @@
     "text": "Come out from a like teams playing mean tea",
     "enumeration": "7"
    },
-   "solution": "EMANATE"
+   "solution": "EMANATE",
+   "annotationWithheld": {
+    "why": "Held as 'Come out from a like teams playing mean tea': the words 'like teams playing' have run in from 1 down and displaced the clue's own words; no scan crop to read them from.",
+    "clue": "Come out from a like teams playing mean tea"
+   }
   },
   {
    "number": 5,
@@ -137,7 +259,34 @@
     "text": "The right use of the books should secure a good report",
     "enumeration": "7"
    },
-   "solution": "PRIMERS"
+   "solution": "PRIMERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The right use of the books should secure a good report",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The right use of the books should secure a good report",
+       "at": 0,
+       "note": "the report may be a school's verdict on a pupil or the bang of a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A primer is a first schoolbook and also the cap that fires a gun's charge, so a good report is either a teacher's praise or a loud bang.",
+     "definitionFit": "Elementary schoolbooks help a pupil earn praise; the caps that ignite gunpowder share the name and produce a bang."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "report"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +300,34 @@
     "text": "A sheep-headed king",
     "enumeration": "7"
    },
-   "solution": "RAMESES"
+   "solution": "RAMESES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sheep-headed king",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sheep-headed king",
+       "at": 0,
+       "note": "a pharaoh whose name, not his body, has a male sheep at its head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sheep-headed' suggests an Egyptian god with an animal's head, but only the start of the name is a sheep: RAM.",
+     "definitionFit": "Several Egyptian pharaohs bore this name, and its opening three letters spell a male sheep."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sheep-headed"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,6 +340,11 @@
    "clue": {
     "text": "Destiny enfolds her fathers",
     "enumeration": "7"
+   },
+   "solution": "FRIGATE",
+   "annotationWithheld": {
+    "why": "Held as 'Destiny enfolds her fathers': FATE round RIG gives the letters, but 'her fathers' gives neither RIG nor a sound definition, so a word looks misread; no scan crop to check.",
+    "clue": "Destiny enfolds her fathers"
    }
   },
   {
@@ -178,7 +359,28 @@
     "text": "Bibulous name of a film star",
     "enumeration": "5"
    },
-   "solution": "BEERY"
+   "solution": "BEERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bibulous",
+      "at": 0,
+      "meaning": "fond of drink, or smelling and tasting of ale"
+     },
+     {
+      "text": "name of a film star",
+      "at": 9,
+      "meaning": "the surname of Wallace, the Hollywood actor who won an Oscar for The Champ"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Wallace Beery was a leading Hollywood star of the 1930s.",
+     "definitionFit": "Someone given to ale is bibulous, and the actor Wallace had it as a surname."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -191,6 +393,34 @@
    "clue": {
     "text": "Anag. of 11",
     "enumeration": "5"
+   },
+   "solution": "AGREE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Anag. of",
+       "at": 0,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "11",
+       "at": 9,
+       "gives": "EAGER",
+       "note": "the number sends you to the word entered at 11 across"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two clues point at each other, so crossing letters must decide which word goes where."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -205,7 +435,34 @@
     "text": "Not, at any rate, an insubstantial creed",
     "enumeration": "11"
    },
-   "solution": "MATERIALISM"
+   "solution": "MATERIALISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not, at any rate, an insubstantial creed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not, at any rate, an insubstantial creed",
+       "at": 0,
+       "note": "a belief that deals only in substance, so it cannot be called flimsy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Insubstantial' sounds like 'feeble', but read it literally as 'without physical substance'.",
+     "definitionFit": "The doctrine that only physical matter exists is, literally, all about substance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "insubstantial"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +476,34 @@
     "text": "Anag. of 9",
     "enumeration": "5"
    },
-   "solution": "EAGER"
+   "solution": "EAGER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Anag. of",
+       "at": 0,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "9",
+       "at": 9,
+       "gives": "AGREE",
+       "note": "the number sends you to the word entered at 9 across"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two clues point at each other, so crossing letters must decide which word goes where."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -233,7 +517,39 @@
     "text": "Fuel, he declares",
     "enumeration": "11"
    },
-   "solution": "COALHEAVERS"
+   "solution": "COALHEAVERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fuel",
+       "at": 0,
+       "gives": "COAL",
+       "note": "coal is a fuel"
+      },
+      {
+       "words": "he",
+       "at": 6,
+       "gives": "HE"
+      },
+      {
+       "words": "declares",
+       "at": 9,
+       "gives": "AVERS",
+       "note": "to aver is to declare, so declares gives avers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man announces that fuel is what is needed.",
+     "walkthrough": "There is no definition: the three pieces alone spell the men who carried coal."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +563,33 @@
     "text": "Description of The Fifth",
     "enumeration": "5"
    },
-   "solution": "DANDY"
+   "solution": "DANDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Description of The Fifth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Description of The Fifth",
+       "at": 0,
+       "note": "the Fifth is a regiment, and the wanted word is the one attached to it in a popular Victorian recitation"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The Dandy Fifth' was a recitation piece about a regiment; the clue asks for the adjective in its title.",
+     "definitionFit": "The old recitation's title describes the Fifth regiment with this word for smart or first-rate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fifth"
+    }
+   }
   },
   {
    "number": 14,
@@ -266,6 +608,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EASTSHEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Surrey",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Oriental",
+       "at": 0,
+       "gives": "EAST",
+       "note": "the Orient is the east"
+      },
+      {
+       "words": "glamour",
+       "at": 9,
+       "gives": "SHEEN",
+       "note": "a sheen is a lustre or surface glamour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Exotic Eastern allure turns up in an English county.",
+     "walkthrough": "The place is a suburb in south-west London, which belonged to the county of Surrey when this puzzle appeared.",
+     "definitionFit": "A suburb near Richmond, now part of London but historically within that county."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "glamour"
+    }
    }
   },
   {
@@ -286,7 +663,34 @@
      }
     ]
    },
-   "solution": "NEWSSHEET"
+   "solution": "NEWSSHEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in a journalist's bed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not in a journalist's bed",
+       "at": 0,
+       "note": "bed linen is suggested, but this thing is of paper and belongs to the journalist's work"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A sheet normally goes on a bed, but the journalist's kind is a printed paper.",
+     "definitionFit": "A printed paper is the one kind of sheet a reporter would not sleep in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bed"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +704,48 @@
     "text": "A half sheep is a queen",
     "enumeration": "9"
    },
-   "solution": "SEMIRAMIS"
+   "solution": "SEMIRAMIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a queen",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A half",
+       "at": 0,
+       "gives": "SEMI",
+       "note": "semi- is the prefix for a half"
+      },
+      {
+       "words": "sheep",
+       "at": 7,
+       "gives": "RAM",
+       "note": "a ram is a male sheep"
+      },
+      {
+       "words": "is",
+       "at": 13,
+       "gives": "IS",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half of a sheep turns out to be royalty.",
+     "walkthrough": "Nothing is cut in half: 'A half' is the prefix SEMI. 'Is' looks like a link, but supplies its own letters.",
+     "definitionFit": "The legendary ruler of Assyria, said to have founded Babylon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +759,41 @@
     "text": "A joke in, a month",
     "enumeration": "7"
    },
-   "solution": "MAJESTY"
+   "solution": "MAJESTY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "one part goes within the other, as the word plainly says"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a month",
+       "at": 11,
+       "gives": "MAY",
+       "note": "May is a month"
+      },
+      {
+       "words": "A joke",
+       "at": 0,
+       "gives": "JEST",
+       "note": "a jest is a joke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone manages only one joke every month.",
+     "walkthrough": "There is no definition: the wordplay alone gives the answer. The comma after 'in' is only there to mislead."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +807,32 @@
     "text": "Jean Paul",
     "enumeration": "7"
    },
-   "solution": "RICHTER"
+   "solution": "RICHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jean Paul",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jean Paul",
+       "at": 0,
+       "note": "the pen name of a German Romantic novelist; the clue wants his real surname"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Jean Paul looks like an incomplete French name, but it is the whole pen name of a German writer, author of Titan.",
+     "definitionFit": "The German Romantic novelist Johann Paul Friedrich wrote under this pen name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -342,7 +846,33 @@
     "text": "A Shakespearean haunt",
     "enumeration": "7"
    },
-   "solution": "MERMAID"
+   "solution": "MERMAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Shakespearean haunt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Shakespearean haunt",
+       "at": 0,
+       "note": "not a ghost in a play, but a London tavern where the playwright is said to have drunk"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Haunt' hints at the ghosts in the plays; it is the Mermaid Tavern in Cheapside, London, where Shakespeare reputedly met Ben Jonson.",
+     "definitionFit": "Tradition has the playwright drinking with Ben Jonson at the Cheapside tavern of this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "haunt"
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +886,11 @@
     "text": "A spoonful of list's bed two points for a plat words",
     "enumeration": "7"
    },
-   "solution": "SPONSON"
+   "solution": "SPONSON",
+   "annotationWithheld": {
+    "why": "Held as 'A spoonful of list's bed two points for a plat words': the fragments 'list's bed' and 'words' have run in from 15 down and the clue's own words are lost; no scan crop to read them from.",
+    "clue": "A spoonful of list's bed two points for a plat words"
+   }
   },
   {
    "number": 21,
@@ -370,7 +904,54 @@
     "text": "We return to bed",
     "enumeration": "5"
    },
-   "solution": "BEDEW"
+   "solution": "BEDEW",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 10,
+       "note": "one part is brought up to the other and joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 13,
+       "gives": "BED",
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 3,
+         "note": "to return is to go back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "We",
+         "at": 0,
+         "gives": "WE",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple go back to sleep.",
+     "walkthrough": "There is no definition: 'return' turns WE into EW, which is joined on to BED."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +965,33 @@
     "text": "Hate Ben (anag.)",
     "enumeration": "7"
    },
-   "solution": "BENEATH"
+   "solution": "BENEATH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hate Ben",
+       "at": 0,
+       "note": "the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the letters simply rearrange to a word for under."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1005,34 @@
     "text": "Unarm, perhaps",
     "enumeration": "7"
    },
-   "solution": "DISLIMB"
+   "solution": "DISLIMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unarm, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unarm, perhaps",
+       "at": 0,
+       "note": "not to take weapons away, but to take away a part of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Unarm' suggests removing weapons; read it as removing an arm. 'Perhaps' is there because an arm is only one example of a limb.",
+     "definitionFit": "To tear off a body's members, of which an arm would be one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Unarm"
+    }
+   }
   },
   {
    "number": 23,
@@ -409,10 +1043,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Quiet, though haps full of spirit",
+    "text": "Quiet, though perhaps full of spirit",
     "enumeration": "5"
    },
-   "solution": "STILL"
+   "solution": "STILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quiet",
+      "at": 0,
+      "meaning": "calm, making no noise or movement"
+     },
+     {
+      "text": "perhaps full of spirit",
+      "at": 14,
+      "meaning": "an apparatus for making whisky or gin, which may hold plenty of liquor"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Full of spirit' sounds like lively, the opposite of quiet, but the spirit is alcohol.",
+     "definitionFit": "Calm and silent in one sense; in the other, the distiller's vessel that may well contain liquor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +1083,34 @@
     "text": "Their work is always drawing criticisms",
     "enumeration": "11"
    },
-   "solution": "CARTOONISTS"
+   "solution": "CARTOONISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their work is always drawing criticisms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their work is always drawing criticisms",
+       "at": 0,
+       "note": "they do not attract complaints; with pen and ink they make them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Drawing criticisms' sounds like attracting complaints, but these people criticise others by drawing them.",
+     "definitionFit": "Newspaper satirists earn their living by putting critical comment into pictures."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawing"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1124,34 @@
     "text": "\"The best of friends fall out, and so His — had done some years ago\" (Hood)",
     "enumeration": "5"
    },
-   "solution": "TEETH"
+   "solution": "TEETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The best of friends fall out, and so His — had done some years ago\" (Hood)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The best of friends fall out, and so His — had done some years ago\" (Hood)",
+       "at": 0,
+       "note": "a quotation to complete: friends fall out by quarrelling, but these fall out of an ageing mouth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The comic poet Thomas Hood puns on 'fall out': friends quarrel, while the missing things drop from the gums.",
+     "definitionFit": "Dentures become necessary when these drop out, which is Hood's second sense of falling out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fall"
+    }
+   }
   },
   {
    "number": 26,
@@ -454,7 +1165,33 @@
     "text": "Martin's near (anag.)",
     "enumeration": "11"
    },
-   "solution": "TRANSMARINE"
+   "solution": "TRANSMARINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Martin's near",
+       "at": 0,
+       "note": "the letters to rearrange, the S included"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the letters simply rearrange to a word for overseas."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -468,7 +1205,34 @@
     "text": "Did anyone, on coming out of it, remember where he had left his clothes?",
     "enumeration": "5"
    },
-   "solution": "LETHE"
+   "solution": "LETHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did anyone, on coming out of it, remember where he had left his clothes?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did anyone, on coming out of it, remember where he had left his clothes?",
+       "at": 0,
+       "note": "a bather in this mythical river would lose all memory"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Coming out of it' suggests recovering from a faint; instead picture a swimmer leaving the river of forgetfulness in the Greek underworld.",
+     "definitionFit": "The underworld river of forgetfulness would wipe any bather's memory, clothes included."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 28,
@@ -488,7 +1252,34 @@
      }
     ]
    },
-   "solution": "RIDINGHABIT"
+   "solution": "RIDINGHABIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A universal fashion in these days of modern transport services",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A universal fashion in these days of modern transport services",
+       "at": 0,
+       "note": "a horsewoman's costume by one reading; by the other, everyone's custom of going by bus and car"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fashion' is both a costume and a custom: a horsewoman's outfit, or the way everyone now travels by bus and train.",
+     "definitionFit": "The horsewoman's costume reads literally as the custom of travelling in vehicles, which everyone now has."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fashion"
+    }
+   }
   }
  ]
 }
