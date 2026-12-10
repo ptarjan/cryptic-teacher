@@ -90,7 +90,8 @@ import http_fetch
 #: The tools modules a queue unit's fetch_unit may load, loaded as the unit
 #: starts (under the queue's code lock, edition_queue.snapshot).
 #: test_edition_queue.py checks this is what code_reach finds it reaching.
-MODULES = ("downloads", "http_fetch", "local_config", "media_manifest", "scan_queue")
+MODULES = ("downloads", "http_fetch", "local_config", "media_manifest", "scan_queue", "grid_ocr_cache",
+           "puzzle_paths", "trove_grid", "trove_solution_ocr")
 
 
 @contextlib.contextmanager
@@ -417,7 +418,36 @@ def looks_like_grid(img, rules=9):
         return int((on[1:] & ~on[:-1]).sum())
     # A filled grid's rules merge into its letters at one threshold and stand out at another, so the
     # best of three counts, the lesser axis (measured on 14 grids, 9+ on every one; 4 text zones, 7 at most).
-    return max(min(runs(dark.mean(axis=0), t), runs(dark.mean(axis=1), t)) for t in (0.5, 0.4, 0.3)) >= rules
+    if max(min(runs(dark.mean(axis=0), t), runs(dark.mean(axis=1), t)) for t in (0.5, 0.4, 0.3)) < rules:
+        return False
+    return filled_lattice(img)
+
+
+#: A solution grid is 13 or 15 cells square.
+GRID_CELLS = (13, 15)
+
+
+def filled_lattice(img):
+    """Whether `img` holds a roughly square lattice of GRID_CELLS cells with black squares and letter
+    ink in most of its white cells (the reader's own lattice fit and paper measure, trove_solution_ocr:
+    clue text fits no square lattice, an empty puzzle grid has no ink in its cells; measured on 40 saved
+    crops: lattice pitches within 0.85-1.18, blocks 10%+ of the cells, 80%+ of the lights inked)."""
+    import numpy
+    import trove_solution_ocr as so
+    gray = numpy.asarray(img.convert("L"))
+    for n in GRID_CELLS:
+        try:
+            lat = so.lattice(gray, n)
+            paper = so.cell_paper(gray, lat, n)
+        except (ValueError, IndexError):
+            continue
+        if None in paper.values():
+            continue
+        v = numpy.array(list(paper.values()))
+        lit = v[v >= so.BLOCK_PAPER]
+        if (0.85 <= lat[2] / lat[3] <= 1.18 and len(lit) < len(v) * 0.9 and len(lit) and (lit < 0.95).mean() >= 0.8):
+            return True
+    return False
 
 
 def solution_images(zones, aid):
@@ -457,7 +487,7 @@ def fetch_solution(tv, out, zones, aid):
 
 
 #: A marker written by an older rule (NONE_VERSION differs) is asked again and rewritten.
-NONE_VERSION = "v2"
+NONE_VERSION = "v3"
 
 
 def none_marked(d):
@@ -531,6 +561,21 @@ def siblings(out, aid):
     except (OSError, ValueError):
         return []
     return [a for a in day_hits(out, day) if a != str(aid)]
+
+
+def rejudge(solutions):
+    """The ids in `solutions` whose saved grid the rules now refuse, each with its solution_full.json
+    withdrawn (images []; the PNGs are kept) so fetch_solution looks at the page's other zones again."""
+    from PIL import Image
+    bad = []
+    for aid in sorted(os.listdir(solutions)):
+        images = solution_images(solutions, aid)
+        if images and not all(looks_like_grid(Image.open(p)) for p in images):
+            with atomic(os.path.join(solutions, aid, SOLUTION_JSON)) as f:
+                json.dump({"images": [], "note": "withdrawn: " + " ".join(os.path.basename(p) for p in images)}, f)
+            bad.append(aid)
+    print(f"{len(bad)} saved grid(s) refused by the rules now: {' '.join(bad)}", flush=True)
+    return bad
 
 
 def wanted_articles(want, year=None, out=None):
@@ -716,6 +761,8 @@ def main():
     ap.add_argument("--zones-out", default=ZONES_DIR, help="where `zones` writes")
     ap.add_argument("--solutions-out", default=SOLUTIONS_DIR, help="where `solutions` writes")
     ap.add_argument("--seconds", type=float)
+    ap.add_argument("--rejudge", action="store_true",
+                    help="solutions: re-judge the grids already saved, then look again at the ones the rules refuse")
     ap.add_argument("--want", help="solutions: the want-list tsv (solutions_wanted.py --tsv) to take articles from")
     a = ap.parse_args()
     stop_at = time.time() + a.seconds if a.seconds else float("inf")
@@ -724,7 +771,7 @@ def main():
     failed, stopped = 0, False
     if a.cmd == "solutions":
         rows = wanted_articles(a.want, a.year, a.out) if a.want else []
-        ids = a.args or [aid for aid, _ in rows
+        ids = rejudge(a.solutions_out) if a.rejudge else a.args or [aid for aid, _ in rows
                          if not solution_images(a.solutions_out, aid)
                          and not none_marked(os.path.join(a.solutions_out, aid))]
         print(f"{len(ids)} article(s) to look for a solution grid in", flush=True)
