@@ -103,7 +103,7 @@ check([(i["key"], i["weight"]) for i in wi],
 check(ctx["mend_spend_share"], 0.2, "mending is context, not an item")
 check("mend" in [i["key"] for i in wi], False, "the aggregate is never raised")
 
-check(W.log_items(10.0, 14.0, 500, 100, tot), [], "live over 75% of the plan raises no width item")
+check(W.log_items(11.0, 14.0, 500, 100, tot), [], "live over 75% of the plan raises no width item")
 li = W.log_items(6.6, 14.0, 500, 100, tot)
 check([(i["key"], round(i["weight"], 2)) for i in li], [("width:live", 0.53), ("skips:crowd", 0.44)],
       "low live sessions raise a width item and a skips item weighted by the skip share")
