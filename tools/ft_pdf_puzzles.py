@@ -888,7 +888,7 @@ def parse_clues(text):
     headed = False      # a clue section's heading has been read: the note is over
 
     def finished(c):
-        return c is None or ENUM.search(c["clue"]) or pointer_target(c["clue"], counted=True)
+        return c is None or ENUM.search(unentered_dropped(c["clue"])) or pointer_target(c["clue"], counted=True)
     for ln in lines:
         if not ln:
             continue
@@ -921,10 +921,25 @@ def parse_clues(text):
             direction = None        # the footer
     unsaid_to_stub(clues)
     for c in clues:
-        e = ENUM.search(c["clue"])
+        e = ENUM.search(unentered_dropped(c["clue"]))
         # What the grid holds: an unentered "'s" counts nothing ("9 7").
         c["enumeration"] = re.sub(r"['’]s", "", e.group(1)).strip() if e else None
     return {"number": number, "setter": setter, "clues": clues, "preamble": note}
+
+
+TAIL_COUNTS = re.compile(r"\((?=[\d,\s()-]*\d[\d,\s()-]*\)\s*$)[\d,\s()-]*\)\s*$")
+
+
+def unentered_dropped(clue):
+    """The clue with a trailing enumeration's bracketed words ("(2,4,2,(1),6)",
+    "(1,4,3,(3),5,(2,3), 4,2)") taken out: words said but not entered in the grid.
+    Unchanged when the tail has no inner brackets."""
+    m = TAIL_COUNTS.search(clue)
+    if not m or m.group(0).count("(") < 2:
+        return clue
+    inner = re.sub(r"\([\d,\s-]*\)", "", m.group(0)[1:-1].rstrip(")").rstrip())
+    inner = re.sub(r"(?:,\s*)+", ",", inner).strip(", ")
+    return clue[:m.start()] + f"({inner})"
 
 
 def unsaid_to_stub(clues):
@@ -1321,6 +1336,43 @@ def file(write=True, limit=None, numbers=None, log=print):
     return filed, skipped
 
 
+def redate(write=True, log=print):
+    """Move each blog-filed puzzle to the day the FT's own listing gives it
+    (ft_puzzles.listing_dates), as many passes as the neighbours' ordering check
+    needs. (moved ids, refused ids)."""
+    held = {}
+    for path in puzzle_paths.puzzle_files(SERIES):
+        rec = json.loads(path.read_text())
+        if rec.get("number") and (rec.get("source") or {}).get("acquiredBy") == ft_puzzles.GENERATOR:
+            held[rec["number"]] = (path, rec)
+    want = ft_puzzles.listing_dates({n: datetime.date.fromisoformat(r["date"]) for n, (_, r) in held.items()})
+    # A puzzle the listing gave no day, still on a day the listing gives another
+    # number, is a run's tail the Saturday shift pushed: dated by the sequence.
+    idx = json.loads(INDEX.read_text())["puzzles"]
+    taken = {d.isoformat() for d in want.values()}
+    for n, (_, r) in held.items():
+        if n not in want and not idx.get(str(n), {}).get("date") and r["date"] in taken:
+            if (d := neighbour_date(n, dict(idx, **{str(m): dict(idx.get(str(m), {}), date=w.isoformat())
+                                                    for m, w in want.items()}))):
+                want[n] = d
+    todo = [n for n in sorted(want) if want[n].isoformat() != held[n][1]["date"]]
+    moved = []
+    while todo and write:
+        stuck = []
+        for n in todo:
+            path, rec = held[n]
+            try:
+                write_puzzle_file(path, {**rec, "date": want[n].isoformat()})
+                moved.append(n)
+            except ValueError:
+                stuck.append(n)
+        if len(stuck) == len(todo):
+            break
+        todo = stuck
+    log(f"redated {len(moved)}; {len(todo) if write else len(todo)} left")
+    return moved, todo
+
+
 # ------------------------------------------------------------------ preambles
 
 #: Clue text or a heading that the note's lines swept up, not a preamble: a tab,
@@ -1392,7 +1444,7 @@ def fill_preambles(write=True, numbers=None, log=print):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("step", choices=("index", "orphans", "unlisted", "fetch", "file", "all", "preambles"))
+    ap.add_argument("step", choices=("index", "orphans", "unlisted", "fetch", "file", "all", "preambles", "redate"))
     ap.add_argument("--stride-days", type=int, default=0,
                     help="index: skip a capture this close after the last read")
     ap.add_argument("--limit", type=int)
@@ -1402,6 +1454,10 @@ def main(argv=None):
                     help="preambles: read only the PDFs already held; no listing or download")
     a = ap.parse_args(argv)
     numbers = tuple(int(x) for x in a.numbers.split("-")) if a.numbers else None
+    if a.step == "redate":
+        moved, left = redate(write=not a.dry_run)
+        print(f"left: {left}")
+        return 0
     if a.step == "preambles":
         # One pass over the backlog: index the listing pages (strided), fetch the
         # PDFs of the puzzles that lack a preamble, then fill what they print.
