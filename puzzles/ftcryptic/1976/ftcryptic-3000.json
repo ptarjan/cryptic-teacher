@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "SCRUB",
+   "1-down": "SCHOOL",
+   "2-down": "RELIEVE",
+   "4-across": "REAPPEARS",
+   "4-down": "REVERSE",
+   "5-down": "ARRESTS",
+   "6-down": "PUTUPABOLDFRONT",
+   "7-down": "ASININE",
+   "8-down": "SUGGESTS",
+   "9-across": "HOLDSEVERYTHING",
+   "10-across": "OVERTURES",
+   "11-across": "PRIME",
+   "12-across": "DESIRE",
+   "13-across": "SUBJECT",
+   "14-down": "SERVICES",
+   "15-across": "EARSHOT",
+   "16-down": "RELEASE",
+   "17-down": "TROUNCE",
+   "18-across": "ENLIST",
+   "18-down": "ENTICED",
+   "19-down": "SCATHED",
+   "20-down": "MEASLY",
+   "21-across": "VILLA",
+   "22-across": "OUTOFDATE",
+   "23-across": "CHANGINGCLOTHES",
+   "24-across": "SPEARHEAD",
+   "25-across": "TODDY"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +65,29 @@
     "text": "Cancel a wash",
     "enumeration": "5"
    },
-   "solution": "SCRUB"
+   "solution": "SCRUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cancel",
+      "at": 0,
+      "meaning": "to call off, as with a planned mission or launch"
+     },
+     {
+      "text": "a wash",
+      "at": 7,
+      "meaning": "a hard clean with a brush and soapy water"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Cancel' is a verb and 'a wash' is a noun; one word serves for both.",
+     "definitionFit": "To call off a plan informally, and a vigorous clean with a brush, are the verb and noun senses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wash"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +101,29 @@
     "text": "Train a lot of fish",
     "enumeration": "6"
    },
-   "solution": "SCHOOL"
+   "solution": "SCHOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Train",
+      "at": 0,
+      "meaning": "to teach or drill someone in a skill"
+     },
+     {
+      "text": "a lot of fish",
+      "at": 6,
+      "meaning": "a large number swimming together, as herring do"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Train' is a verb, to teach, and no railway is involved.",
+     "definitionFit": "To teach or discipline is the verb; a shoal swimming together is the noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Train"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +137,29 @@
     "text": "Substitute for cure",
     "enumeration": "7"
    },
-   "solution": "RELIEVE"
+   "solution": "RELIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Substitute for",
+      "at": 0,
+      "meaning": "to take over from someone on duty, such as a sentry"
+     },
+     {
+      "text": "cure",
+      "at": 15,
+      "meaning": "to ease a pain or an illness"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Substitute for' looks like a noun phrase, a replacement remedy; it is a verb.",
+     "definitionFit": "Taking over a colleague's duty is one sense; easing pain or illness is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Substitute"
+    }
+   }
   },
   {
    "number": 3,
@@ -81,6 +182,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BESETWITHDANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perilous",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 18,
+       "note": "could be says these letters might turn into something else if rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wasting the breed",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning that squandering good pedigree stock is risky.",
+     "walkthrough": "'Wasting' looks like the anagram signal, but it is part of the fodder; the signal is 'could be'.",
+     "definitionFit": "A perilous venture is surrounded on all sides by hazards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wasting"
+    }
    }
   },
   {
@@ -95,7 +231,41 @@
     "text": "Comes into sight again to gather fruit",
     "enumeration": "9"
    },
-   "solution": "REAPPEARS"
+   "solution": "REAPPEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comes into sight again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gather",
+       "at": 26,
+       "gives": "REAP",
+       "note": "to gather a crop is to reap it"
+      },
+      {
+       "words": "fruit",
+       "at": 33,
+       "gives": "PEARS",
+       "note": "pears are a kind of fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who had vanished turns up once more to pick the crop.",
+     "walkthrough": "'Fruit' is plural here: several of one orchard kind.",
+     "definitionFit": "Something that becomes visible once more after vanishing has made a second appearance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fruit"
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +279,29 @@
     "text": "Back up the opposite side",
     "enumeration": "7"
    },
-   "solution": "REVERSE"
+   "solution": "REVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Back up",
+      "at": 0,
+      "meaning": "to drive a vehicle rearwards"
+     },
+     {
+      "text": "the opposite side",
+      "at": 8,
+      "meaning": "the other face of something, such as a coin"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Back up' seems to mean support, so the clue sounds like changing sides; it is what a driver does.",
+     "definitionFit": "A driver going rearwards gives the verb; the other face of a coin gives the noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
+   }
   },
   {
    "number": 5,
@@ -123,7 +315,27 @@
     "text": "Stops and takes prisoner",
     "enumeration": "7"
    },
-   "solution": "ARRESTS"
+   "solution": "ARRESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stops",
+      "at": 0,
+      "meaning": "checks or halts, as with the progress of a disease"
+     },
+     {
+      "text": "takes prisoner",
+      "at": 10,
+      "meaning": "seizes a suspect, as the police do"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Halting a process, such as decay, is one sense; what police do to suspects is the other."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +367,52 @@
      }
     ]
    },
-   "solution": "PUTUPABOLDFRONT"
+   "solution": "PUTUPABOLDFRONT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bluster and look big",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "accommodate",
+       "at": 25,
+       "gives": "PUTUP",
+       "note": "to accommodate a guest is to put them up"
+      },
+      {
+       "words": "a",
+       "at": 37,
+       "note": "taken as written"
+      },
+      {
+       "words": "courageous",
+       "at": 39,
+       "gives": "BOLD",
+       "note": "courageous means bold"
+      },
+      {
+       "words": "figurehead",
+       "at": 50,
+       "gives": "FRONT",
+       "note": "a figurehead is a front: someone who is leader in name only"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swaggers about while giving lodging to a brave leader.",
+     "walkthrough": "A 'front' is a nominal head who hides the people really in charge.",
+     "definitionFit": "It is making a show of confidence, swaggering to hide one's fear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accommodate"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +426,50 @@
     "text": "A sin in the east could be foolish",
     "enumeration": "7"
    },
-   "solution": "ASININE"
+   "solution": "ASININE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foolish",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "sin",
+       "at": 2,
+       "note": "taken as written"
+      },
+      {
+       "words": "in",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "words": "the east",
+       "at": 9,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wrongdoing in the Orient might be unwise.",
+     "walkthrough": "'could be' looks like an anagram signal, but the letters are already in order, with one compass point shortened.",
+     "definitionFit": "The word comes from the Latin for donkey, an animal proverbially stupid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +483,69 @@
     "text": "Advises unusual gussets round top of garment",
     "enumeration": "8"
    },
-   "solution": "SUGGESTS"
+   "solution": "SUGGESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advises",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 24,
+       "note": "round says one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 8,
+         "note": "unusual means out of the normal order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gussets",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top of",
+         "at": 30,
+         "note": "the top of a word is its first letter, all the more so in a down clue"
+        }
+       ],
+       "parts": [
+        {
+         "words": "garment",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dressmaker recommends odd inserts of cloth about the neck of an outfit.",
+     "walkthrough": "'round' wraps SUGESTS (the anagram of GUSSETS, from 'unusual') about G, the 'top of' garment.",
+     "definitionFit": "Someone giving advice puts forward ideas or recommendations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +565,30 @@
      }
     ]
    },
-   "solution": "HOLDSEVERYTHING"
+   "solution": "HOLDSEVERYTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stops the action",
+      "at": 0,
+      "meaning": "calls a halt to whatever is going on, as in the cry telling people to wait"
+     },
+     {
+      "text": "like a very large suit-case",
+      "at": 17,
+      "meaning": "what roomy luggage does: there is space in it for all your belongings"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half describes what giant luggage does, taking the idiom literally.",
+     "definitionFit": "Calling a complete halt is the idiom; taken literally, it is what luggage with room for all your belongings does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stops"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +602,29 @@
     "text": "Offers instrumental preludes",
     "enumeration": "9"
    },
-   "solution": "OVERTURES"
+   "solution": "OVERTURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offers",
+      "at": 0,
+      "meaning": "opening approaches or proposals made to someone"
+     },
+     {
+      "text": "instrumental preludes",
+      "at": 7,
+      "meaning": "orchestral pieces played before an opera begins"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Offers' looks like a verb with the preludes as its object; it is a plural noun.",
+     "definitionFit": "Approaches made to open negotiations, and the orchestral pieces that open operas, share a name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Offers"
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +638,29 @@
     "text": "Charge for the best part",
     "enumeration": "5"
    },
-   "solution": "PRIME"
+   "solution": "PRIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charge",
+      "at": 0,
+      "meaning": "to load a gun or make an explosive ready to fire"
+     },
+     {
+      "text": "the best part",
+      "at": 11,
+      "meaning": "the choicest stage, as with the years when someone is at their peak"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Charge' looks like a fee; it is a verb about loading a gun.",
+     "definitionFit": "Loading a gun with powder is one sense; the peak years of a life are the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Charge"
+    }
+   }
   },
   {
    "number": 12,
@@ -245,7 +674,53 @@
     "text": "Wish to put gentleman in river",
     "enumeration": "6"
    },
-   "solution": "DESIRE"
+   "solution": "DESIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to put",
+       "at": 5,
+       "note": "placing something is the first half of an instruction to insert it"
+      },
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 25,
+       "gives": "DEE",
+       "note": "the Dee is a river in Scotland, and another in Wales"
+      },
+      {
+       "words": "gentleman",
+       "at": 12,
+       "gives": "SIR",
+       "note": "sir is a polite way to address a gentleman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone longs to push a well-bred man into the water.",
+     "walkthrough": "'Wish to' runs together as one verb, but the definition stops after 'Wish'; 'to put' belongs with 'in' as the insertion signal.",
+     "definitionFit": "Both words name a longing, or the act of wanting something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wish"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,7 +734,28 @@
     "text": "A citizen under obligation",
     "enumeration": "7"
    },
-   "solution": "SUBJECT"
+   "solution": "SUBJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A citizen",
+      "at": 0,
+      "meaning": "someone who owes allegiance to a king or queen"
+     },
+     {
+      "text": "under obligation",
+      "at": 10,
+      "meaning": "bound by a law or a condition, usually followed by 'to'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half is a noun, the second an adjective.",
+     "definitionFit": "A person living under a monarch is the noun; bound by rules or conditions is the adjective."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -273,7 +769,29 @@
     "text": "Military ceremonies?",
     "enumeration": "8"
    },
-   "solution": "SERVICES"
+   "solution": "SERVICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military",
+      "at": 0,
+      "meaning": "the armed forces: army, navy and air force together"
+     },
+     {
+      "text": "ceremonies?",
+      "at": 9,
+      "meaning": "acts of worship in church, such as matins and evensong"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Military' looks like an adjective describing the parades; it is a noun, the armed forces.",
+     "definitionFit": "The army, navy and air force share this plural name with acts of worship in church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Military"
+    }
+   }
   },
   {
    "number": 15,
@@ -287,7 +805,36 @@
     "text": "The audible distance and the sensation resulting if the talk is personal.",
     "enumeration": "7"
    },
-   "solution": "EARSHOT"
+   "solution": "EARSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The audible distance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "EARS HOT",
+     "parts": [
+      {
+       "words": "the sensation resulting if the talk is personal",
+       "at": 25,
+       "note": "by superstition, your lugs are said to burn when people are talking about you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How far gossip carries, and how it feels to be its target.",
+     "walkthrough": "The saying is that your ears burn when others gossip about you; split the answer after its fourth letter.",
+     "definitionFit": "It is the range within which a sound can be heard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "personal"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,7 +848,30 @@
     "text": "Let loose and let again",
     "enumeration": "7"
    },
-   "solution": "RELEASE"
+   "solution": "RELEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let loose",
+      "at": 0,
+      "meaning": "to set free"
+     },
+     {
+      "text": "let again",
+      "at": 14,
+      "meaning": "to rent a property out a second time, reading the first two letters as a prefix"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second 'let' is what a landlord does with a flat: rent it out.",
+     "definitionFit": "To set free is the usual sense; renting a property out afresh would be to 're-lease' it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "let"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,7 +885,28 @@
     "text": "Move briskly and beat severely",
     "enumeration": "7"
    },
-   "solution": "TROUNCE"
+   "solution": "TROUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move briskly",
+      "at": 0,
+      "meaning": "to run or hurry along, in an old dialect sense"
+     },
+     {
+      "text": "beat severely",
+      "at": 17,
+      "meaning": "to thrash, or to defeat by a wide margin"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first sense is an old dialect verb few solvers will know; the second is the everyday one.",
+     "definitionFit": "Thrashing an opponent is the familiar meaning; an old dialect verb spelt the same means to run or hurry."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +920,41 @@
     "text": "Join up and listen but not in that order",
     "enumeration": "6"
    },
-   "solution": "ENLIST"
+   "solution": "ENLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Join up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "but not in that order",
+       "at": 19,
+       "note": "a different order is called for, so the letters must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "listen",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions to a recruit: sign on and pay attention, in whichever sequence.",
+     "walkthrough": "'that order' seems to mean the order of the two actions; it is the order of the letters in LISTEN.",
+     "definitionFit": "Both mean to sign on as a recruit in the armed forces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,7 +968,59 @@
     "text": "Tempted to be unusually -decent about one",
     "enumeration": "7"
    },
-   "solution": "ENTICED"
+   "solution": "ENTICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tempted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 32,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusually",
+         "at": 14,
+         "note": "unusually means in an abnormal way, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "decent",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 38,
+       "gives": "I",
+       "note": "one is I as a Roman numeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feels drawn to behave with rare kindness towards a person.",
+     "walkthrough": "'about' wraps ENTCED (the anagram of DECENT, from 'unusually') round I.",
+     "definitionFit": "Both mean lured by the promise of something attractive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,10 +1031,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Castigated Tam in shed",
+    "text": "Castigated Tom in shed",
     "enumeration": "7"
    },
-   "solution": "SCATHED"
+   "solution": "SCATHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Castigated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shed",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "words": "Tom",
+       "at": 11,
+       "gives": "CAT",
+       "note": "a tom is a male cat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy called Tom got a telling-off in the garden hut.",
+     "walkthrough": "Tom looks like a boy being punished, but a tom is an animal; 'in' is the insertion signal.",
+     "definitionFit": "To scathe is to injure or to criticise harshly, as in a 'scathing' review."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tom"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +1088,30 @@
     "text": "Spotted being paltry",
     "enumeration": "6"
    },
-   "solution": "MEASLY"
+   "solution": "MEASLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spotted",
+      "at": 0,
+      "meaning": "covered in the red marks of a childhood illness"
+     },
+     {
+      "text": "paltry",
+      "at": 14,
+      "meaning": "contemptibly small, as a mean portion is"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Spotted' looks like 'noticed'; it means covered in spots.",
+     "definitionFit": "Having the red rash of measles is the literal sense; miserably small is the everyday one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Spotted"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +1125,48 @@
     "text": "Sick in state house",
     "enumeration": "5"
    },
-   "solution": "VILLA"
+   "solution": "VILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "house",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "state",
+       "at": 8,
+       "gives": "VA",
+       "note": "VA is the abbreviation for the American state of Virginia"
+      },
+      {
+       "words": "Sick",
+       "at": 0,
+       "gives": "ILL",
+       "note": "sick means ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is unwell inside a grand government building.",
+     "walkthrough": "'state house' reads as one phrase, but it splits: 'in' puts ILL inside the state's abbreviation.",
+     "definitionFit": "It is a type of dwelling, detached or in the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1190,30 @@
      }
     ]
    },
-   "solution": "OUTOFDATE"
+   "solution": "OUTOFDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old fashioned",
+      "at": 0,
+      "meaning": "behind the times, no longer current"
+     },
+     {
+      "text": "it could be a stone",
+      "at": 14,
+      "meaning": "where a hard pip might have come from: a sweet, sticky palm fruit"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The stone is a fruit stone, taken from inside a date.",
+     "definitionFit": "No longer current is the usual sense; taken literally, a stone may have come from inside that palm fruit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stone"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1233,30 @@
      }
     ]
    },
-   "solution": "CHANGINGCLOTHES"
+   "solution": "CHANGINGCLOTHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Altering garments",
+      "at": 0,
+      "meaning": "making adjustments to things worn, as a tailor does"
+     },
+     {
+      "text": "redressing?",
+      "at": 21,
+      "meaning": "putting on a fresh outfit; the question mark owns up to the play on 're-dressing'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'redressing' normally means putting a wrong right; here it is dressing again.",
+     "definitionFit": "A tailor modifies what people wear; anyone dressing again swaps one outfit for another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "redressing"
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1270,29 @@
     "text": "Part of old weapon used in van",
     "enumeration": "9"
    },
-   "solution": "SPEARHEAD"
+   "solution": "SPEARHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of old weapon",
+      "at": 0,
+      "meaning": "the sharp tip of a long thrown or thrust arm"
+     },
+     {
+      "text": "used in van",
+      "at": 19,
+      "meaning": "the van is the front of an advancing army, and this is the force that leads the attack there"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'van' is short for vanguard, the leading part of an army, and not a vehicle.",
+     "definitionFit": "The pointed tip of an ancient weapon also names the troops leading an attack, in the vanguard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "van"
+    }
+   }
   },
   {
    "number": 25,
@@ -457,7 +1306,57 @@
     "text": "A hot drink to clergyman and youth leader",
     "enumeration": "5"
    },
-   "solution": "TODDY"
+   "solution": "TODDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hot drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 12,
+       "gives": "TO",
+       "note": "taken as written"
+      },
+      {
+       "words": "clergyman",
+       "at": 15,
+       "gives": "DD",
+       "note": "DD is Doctor of Divinity, a degree held by a churchman"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 35,
+         "note": "the leader is the one at the front, so take the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "youth",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Refreshment is served to the vicar and the head of the youth club.",
+     "walkthrough": "'youth leader' is no person: 'leader' picks the Y that starts the word.",
+     "definitionFit": "It is a warming mixture of whisky, hot water, sugar and lemon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   }
  ]
 }
