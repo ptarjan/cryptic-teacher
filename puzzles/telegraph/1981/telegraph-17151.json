@@ -15,8 +15,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "QUARTER",
+   "1-down": "QUAKERS",
+   "2-down": "AIRCHIEFMARSHAL",
+   "3-down": "TOOL",
+   "4-down": "REDPOLL",
+   "5-across": "CHAFFER",
+   "5-down": "COTTAGE",
+   "6-down": "ATOM",
+   "7-down": "FAIRLYIRREGULAR",
+   "8-down": "RAGWORT",
+   "9-across": "AIRCONDITIONING",
+   "10-across": "ECHO",
+   "11-across": "LOCAL",
+   "12-across": "ALTO",
+   "13-down": "DIVAN",
+   "14-down": "MEANT",
+   "15-across": "SPECIAL",
+   "16-across": "ELEGIST",
+   "17-across": "TIMPANI",
+   "17-down": "TWOBITS",
+   "18-down": "INEPTLY",
+   "19-across": "GENERAL",
+   "19-down": "GRANDEE",
+   "20-down": "LEATHER",
+   "21-across": "OGRE",
+   "22-across": "PEDAL",
+   "23-across": "AGRA",
+   "24-down": "FREE",
+   "25-down": "KEEP",
+   "26-across": "INHERITEDWEALTH",
+   "28-across": "EMPEROR"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +69,29 @@
     "text": "Academic term for mercy, maybe",
     "enumeration": "7"
    },
-   "solution": "QUARTER"
+   "solution": "QUARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Academic term",
+      "at": 0,
+      "meaning": "a division of the college year, mainly in America"
+     },
+     {
+      "text": "mercy, maybe",
+      "at": 18,
+      "meaning": "what a victor may give a beaten enemy by sparing their life"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Term' reads as 'word' on the surface, but it is a stretch of the college year.",
+     "definitionFit": "Some American colleges split the year into four such terms, and to give no such mercy is to spare nobody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "term"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +105,30 @@
     "text": "Friends who can't keep still ?",
     "enumeration": "7"
    },
-   "solution": "QUAKERS"
+   "solution": "QUAKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Friends",
+      "at": 0,
+      "meaning": "members of the Religious Society of Friends"
+     },
+     {
+      "text": "who can't keep still ?",
+      "at": 8,
+      "meaning": "people who tremble or shake"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Friends' is a religious body, the Society of Friends, not a group of pals.",
+     "definitionFit": "Members of the Society of Friends go by this name, which taken literally means people who shake."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Friends"
+    }
+   }
   },
   {
    "number": 2,
@@ -68,7 +152,32 @@
      }
     ]
    },
-   "solution": "AIRCHIEFMARSHAL"
+   "solution": "AIRCHIEFMARSHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He ranks as a 19 in the RAF",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He ranks as a 19 in the RAF",
+       "at": 0,
+       "note": "19 is the answer at 19 across, an army rank: find the officer of equal standing in Britain's air force"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'19' refers to 19 across, GENERAL. The RAF is Britain's Royal Air Force, whose ranks have their own names.",
+     "definitionFit": "This is the Royal Air Force equivalent of a full army general."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -82,7 +191,60 @@
     "text": "A cat's-paw much upset about nothing",
     "enumeration": "4"
    },
-   "solution": "TOOL"
+   "solution": "TOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cat's-paw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 17,
+         "note": "upset means overturned, and in a down clue that sends letters upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "much",
+         "at": 12,
+         "gives": "LOT",
+         "note": "much means a lot"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 29,
+       "gives": "O",
+       "note": "nothing is zero, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet's foot is badly hurt for no reason.",
+     "walkthrough": "'Upset' turns LOT into TOL, and 'about' puts it round O. A cat's-paw is a person used by another.",
+     "definitionFit": "Each is a person used by someone else to do their dirty work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 4,
@@ -96,7 +258,42 @@
     "text": "A ginger-nut cattle breed?",
     "enumeration": "7"
    },
-   "solution": "REDPOLL"
+   "solution": "REDPOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cattle breed",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ginger",
+       "at": 2,
+       "gives": "RED",
+       "note": "ginger hair is also called red hair"
+      },
+      {
+       "words": "nut",
+       "at": 9,
+       "gives": "POLL",
+       "note": "nut is slang for the head, and poll is an old word for the head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Could cows really be named after a spicy biscuit?",
+     "walkthrough": "A ginger-nut is a British biscuit; taken apart it is a hair colour and a head.",
+     "definitionFit": "A hornless breed of cow from East Anglia in England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nut"
+    }
+   }
   },
   {
    "number": 5,
@@ -110,7 +307,28 @@
     "text": "One who likes to banter or haggle",
     "enumeration": "7"
    },
-   "solution": "CHAFFER"
+   "solution": "CHAFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who likes to banter",
+      "at": 0,
+      "meaning": "a person given to teasing others in fun"
+     },
+     {
+      "text": "haggle",
+      "at": 27,
+      "meaning": "to argue over a price"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses are unrelated words: one is built from 'chaff', to tease, and the other is an old verb for bargaining.",
+     "definitionFit": "To chaff is to tease, so someone who does it is a teaser; the same spelling is an old verb for bargaining."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +342,48 @@
     "text": "Small house dog put into a pigeon-loft, maybe",
     "enumeration": "7"
    },
-   "solution": "COTTAGE"
+   "solution": "COTTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put into",
+       "at": 16,
+       "note": "a thing put into another ends up with letters on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pigeon-loft, maybe",
+       "at": 25,
+       "gives": "COTE",
+       "note": "a cote is a shelter for birds such as doves or pigeons"
+      },
+      {
+       "words": "dog",
+       "at": 12,
+       "gives": "TAG",
+       "note": "to dog someone is to follow closely, or tag along behind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little pet is moved into the birds' quarters.",
+     "walkthrough": "'House dog' splits: 'dog' is a verb, to follow closely, and 'put into' sets TAG inside COTE.",
+     "definitionFit": "A modest dwelling, usually in the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dog"
+    }
+   }
   },
   {
    "number": 6,
@@ -138,7 +397,51 @@
     "text": "A revolutionary witticism? Not much it is!",
     "enumeration": "4"
    },
-   "solution": "ATOM"
+   "solution": "ATOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not much it is",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "revolutionary",
+         "at": 2,
+         "note": "a revolution is a turn, so the letters are turned round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "witticism",
+         "at": 16,
+         "gives": "MOT",
+         "note": "mot, as in bon mot, is a witty remark"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rebel's joke is dismissed as feeble.",
+     "walkthrough": "'Revolutionary' turns MOT, a witty saying from French, into TOM.",
+     "definitionFit": "Such a minute particle amounts to next to nothing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "revolutionary"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +461,46 @@
      }
     ]
    },
-   "solution": "FAIRLYIRREGULAR"
+   "solution": "FAIRLYIRREGULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretty erratic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved with",
+       "at": 22,
+       "note": "involved means tangled or complicated, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "U-girl",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "words": "a rail-ferry",
+       "at": 36,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An attractive, unpredictable upper-class young woman is mixed up with a train-carrying boat.",
+     "walkthrough": "'Pretty' looks like 'attractive' but means 'rather'. 'Involved with' mixes U-GIRL and A RAIL-FERRY; U is British slang for upper-class.",
+     "definitionFit": "Pretty in the sense of rather, and erratic in the sense of uneven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pretty"
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +514,59 @@
     "text": "Weed that can be made to grow in desert?",
     "enumeration": "7"
    },
-   "solution": "RAGWORT"
+   "solution": "RAGWORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in puts one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "desert",
+       "at": 33,
+       "gives": "RAT",
+       "note": "to desert your side is to rat on it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "that can be made to",
+         "at": 5,
+         "note": "letters that can be made into something else are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grow",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is there a hardy plant that thrives on arid sand?",
+     "walkthrough": "'Desert' is the verb, to abandon. 'That can be made to' shuffles GROW into GWOR, which goes 'in' RAT.",
+     "definitionFit": "A yellow-flowered wild plant, poisonous to horses and unwelcome in pastures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "desert"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +586,34 @@
      }
     ]
    },
-   "solution": "AIRCONDITIONING"
+   "solution": "AIRCONDITIONING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its aim is to provide the right atmosphere for work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its aim is to provide the right atmosphere for work",
+       "at": 0,
+       "note": "'atmosphere' sounds like the mood of an office, but take it literally as what the staff breathe"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Atmosphere' suggests morale and friendly colleagues; it is the gas itself, kept cool and clean.",
+     "definitionFit": "This equipment controls the temperature and humidity of a workplace."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "atmosphere"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +627,34 @@
     "text": "The last sound return?",
     "enumeration": "4"
    },
-   "solution": "ECHO"
+   "solution": "ECHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last sound return?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last sound return?",
+       "at": 0,
+       "note": "'sound' is a noise and 'last' means most recent: think of a noise that comes back to you"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sound return' hints at a safe investment yield; here the noise you have just made is literally what returns.",
+     "definitionFit": "It is the latest noise bouncing back off a distant surface."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +668,29 @@
     "text": "Not an express train that offers drinking facilities",
     "enumeration": "5"
    },
-   "solution": "LOCAL"
+   "solution": "LOCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not an express train",
+      "at": 0,
+      "meaning": "a service that stops at every small station"
+     },
+     {
+      "text": "that offers drinking facilities",
+      "at": 21,
+      "meaning": "a British term for the pub nearest your home"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one train with a bar, but it splits in two after 'train'. In Britain, people's neighbourhood pub goes by this name.",
+     "definitionFit": "A stopping train serves every station nearby, and Britons use the same word for their neighbourhood pub."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drinking"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +704,52 @@
     "text": "Member of choir to start with a pound",
     "enumeration": "4"
    },
-   "solution": "ALTO"
+   "solution": "ALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Member of choir",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "start with",
+       "at": 19,
+       "note": "to start with something is to have it at the front, so this fixes the order of the pieces"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 30
+      },
+      {
+       "words": "pound",
+       "at": 32,
+       "gives": "L",
+       "note": "L is the pound sign's letter, from the Latin libra"
+      },
+      {
+       "words": "to",
+       "at": 16,
+       "gives": "TO",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chorister begins with one pound, as pay or a contribution.",
+     "walkthrough": "'To' looks like mere grammar, but it supplies letters: 'start with' tells it to open with A and L.",
+     "definitionFit": "One of the standard voice parts in choral music, below soprano."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +763,52 @@
     "text": "A couch I'd turned back to front",
     "enumeration": "5"
    },
-   "solution": "DIVAN"
+   "solution": "DIVAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A couch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned back",
+         "at": 12,
+         "note": "to turn back is to go the opposite way, so letters are read in reverse"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "front",
+       "at": 27,
+       "gives": "VAN",
+       "note": "the van, or vanguard, is the leading part of an army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone had swivelled a sofa to face the wrong way.",
+     "walkthrough": "'Back to front' splits: 'turned back' makes ID into DI, and 'front' is the van, short for vanguard.",
+     "definitionFit": "A long low seat without a back or arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 14,
@@ -262,7 +822,41 @@
     "text": "Had in mind a Manet composition",
     "enumeration": "5"
    },
-   "solution": "MEANT"
+   "solution": "MEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had in mind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composition",
+       "at": 20,
+       "note": "a composition is an arrangement, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Manet",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was thinking of a painting by the French artist.",
+     "walkthrough": "'Composition' is not a picture here: it rearranges MANET.",
+     "definitionFit": "Both are past-tense ways to say intended."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composition"
+    }
+   }
   },
   {
    "number": 15,
@@ -276,7 +870,41 @@
     "text": "Particular places I reorganised",
     "enumeration": "7"
    },
-   "solution": "SPECIAL"
+   "solution": "SPECIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Particular",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reorganised",
+       "at": 20,
+       "note": "to reorganise is to put into a different order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "places I",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has rearranged certain chosen locations.",
+     "walkthrough": "'Particular' seems to describe the places, but it stands alone as the definition; 'reorganised' rearranges PLACES I.",
+     "definitionFit": "Both words describe something singled out from the ordinary, as in 'a particular friend'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Particular"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,7 +918,34 @@
     "text": "One who isn't happy to express his thoughts in verse",
     "enumeration": "7"
    },
-   "solution": "ELEGIST"
+   "solution": "ELEGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who isn't happy to express his thoughts in verse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who isn't happy to express his thoughts in verse",
+       "at": 0,
+       "note": "not someone reluctant to use poetry, but a poet who is sad while doing so"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Isn't happy to' reads as 'is unwilling to'; split it after 'happy' and the writer is simply mournful.",
+     "definitionFit": "Such a poet writes mournful verse, typically lamenting the dead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "happy"
+    }
+   }
   },
   {
    "number": 17,
@@ -304,7 +959,58 @@
     "text": "I'm surrounded by a collection of paint drums",
     "enumeration": "7"
    },
-   "solution": "TIMPANI"
+   "solution": "TIMPANI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drums",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 4,
+       "note": "something surrounded has other letters on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a collection of",
+         "at": 18,
+         "note": "a collection is an assortment, so the letters come in mixed order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "paint",
+         "at": 34,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "I'm",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stands among large metal containers of paint.",
+     "walkthrough": "'Paint drums' splits: 'a collection of' shuffles PAINT into TPANI, and 'surrounded by' puts IM inside it. The drums are musical.",
+     "definitionFit": "These are the kettledrums of an orchestra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drums"
+    }
+   }
   },
   {
    "number": 17,
@@ -324,7 +1030,30 @@
      }
     ]
    },
-   "solution": "TWOBITS"
+   "solution": "TWOBITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Us 1 across",
+      "at": 0,
+      "meaning": "1 across is a quarter, and in America that is a coin of 25 cents"
+     },
+     {
+      "text": "required to go with a pair of braces?",
+      "at": 12,
+      "meaning": "a brace is a hand tool for drilling, and each needs its own boring piece"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Us' means the United States and 1 across is QUARTER, the coin. The braces are drilling tools, not British trouser straps.",
+     "definitionFit": "American slang for 25 cents; each brace, a hand drill, needs one boring piece, so a pair needs a couple."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "braces"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +1067,74 @@
     "text": "Absurdly reactionary author Italy loses heart about",
     "enumeration": "7"
    },
-   "solution": "INEPTLY"
+   "solution": "INEPTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absurdly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 46,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses heart",
+         "at": 34,
+         "note": "the heart of a word is its middle letter, which is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Italy",
+         "at": 28,
+         "note": "taken as written"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reactionary",
+         "at": 9,
+         "note": "a reactionary wants to go back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "author",
+         "at": 21,
+         "gives": "PEN",
+         "note": "to author a work is to pen it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ridiculously right-wing writer is one whom a whole country despairs of.",
+     "walkthrough": "'Loses heart' cuts ITALY to ITLY, 'reactionary' turns PEN into NEP, and 'about' puts the first round the second.",
+     "definitionFit": "Doing something in a foolish, unsuitable way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +1148,29 @@
     "text": "Public figure highly thought of in military circles",
     "enumeration": "7"
    },
-   "solution": "GENERAL"
+   "solution": "GENERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Public",
+      "at": 0,
+      "meaning": "shared by or open to everybody"
+     },
+     {
+      "text": "figure highly thought of in military circles",
+      "at": 7,
+      "meaning": "an army officer of very senior rank"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Public figure' reads as one phrase, but the two words belong to different definitions.",
+     "definitionFit": "The public interest is everyone's interest, and the same word names a top army officer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Public"
+    }
+   }
   },
   {
    "number": 19,
@@ -366,7 +1184,58 @@
     "text": "Spanish nobleman concealing an inordinate greed?",
     "enumeration": "7"
    },
-   "solution": "GRANDEE"
+   "solution": "GRANDEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish nobleman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "concealing",
+       "at": 17,
+       "note": "to conceal something is to cover it on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "inordinate",
+         "at": 31,
+         "note": "inordinate means not in order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "greed",
+         "at": 42,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "an",
+       "at": 28,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aristocrat from Madrid hides his excessive appetite for wealth.",
+     "walkthrough": "'Inordinate' is taken as 'not in order', shuffling GREED into GRDEE, which is 'concealing' AN.",
+     "definitionFit": "A title for a noble of the highest rank in Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inordinate"
+    }
+   }
   },
   {
    "number": 20,
@@ -380,7 +1249,47 @@
     "text": "Man who wrote a lot of nonsense about the cricketers' ball",
     "enumeration": "7"
    },
-   "solution": "LEATHER"
+   "solution": "LEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cricketers' ball",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 32,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Man who wrote a lot of nonsense",
+       "at": 0,
+       "gives": "LEAR",
+       "note": "Edward Lear was the Victorian author of nonsense verse"
+      },
+      {
+       "words": "the",
+       "at": 38,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hopeless sports journalist covers a dance for players.",
+     "walkthrough": "'About' looks like the nonsense's subject, but it wraps the poet Edward Lear round THE. A cricket ball has a hide cover.",
+     "definitionFit": "Cricket slang names the ball after its hide covering, as in the sound of this on willow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -394,7 +1303,52 @@
     "text": "A giant iceberg often holds him back",
     "enumeration": "4"
    },
-   "solution": "OGRE"
+   "solution": "OGRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A giant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 32,
+       "note": "back means in the opposite direction, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "holds him",
+         "at": 22,
+         "note": "what is held sits inside, so look within the neighbouring words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "iceberg often",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An enormous explorer is frequently delayed by a huge block of ice.",
+     "walkthrough": "'A giant iceberg' splits after 'giant', which 'him' refers to. 'Holds' points to ERGO inside the words, and 'back' turns it round.",
+     "definitionFit": "The man-eating monster of fairy tales is typically huge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "giant"
+    }
+   }
   },
   {
    "number": 22,
@@ -408,7 +1362,52 @@
     "text": "Quiet sort of dale to cycle along",
     "enumeration": "5"
    },
-   "solution": "PEDAL"
+   "solution": "PEDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cycle along",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the musical marking for piano, meaning softly"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 6,
+         "note": "to sort is to put into a new order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dale",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peaceful valley would be pleasant for a bike ride.",
+     "walkthrough": "'Sort of' rearranges DALE into EDAL, after the musical P.",
+     "definitionFit": "To ride a bicycle is to push it on with your feet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 23,
@@ -422,7 +1421,48 @@
     "text": "Silver-headed artist on the banks of the Jumna",
     "enumeration": "4"
    },
-   "solution": "AGRA"
+   "solution": "AGRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the banks of the Jumna",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "headed",
+       "at": 7,
+       "note": "a thing headed by another has it at the front, so this fixes the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Silver",
+       "at": 0,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      },
+      {
+       "words": "artist",
+       "at": 14,
+       "gives": "RA",
+       "note": "an RA is a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grey-haired painter sits at work beside an Indian river.",
+     "walkthrough": "'Silver-headed' suggests grey hair, but 'headed' just puts the silver first. The Jumna is an Indian river, now usually spelt Yamuna.",
+     "definitionFit": "The Indian city of the Taj Mahal stands beside this river, also called the Yamuna."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "headed"
+    }
+   }
   },
   {
    "number": 24,
@@ -436,7 +1476,41 @@
     "text": "Untied reef-knot",
     "enumeration": "4"
    },
-   "solution": "FREE"
+   "solution": "FREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Untied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "knot",
+       "at": 12,
+       "note": "to knot is to tangle, so the letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reef",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor's knot has come undone.",
+     "walkthrough": "'Reef-knot' splits: 'knot' tangles the letters of REEF.",
+     "definitionFit": "Something no longer tied up is loose and at liberty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knot"
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1524,28 @@
     "text": "Hang on to a stronghold, perhaps",
     "enumeration": "4"
    },
-   "solution": "KEEP"
+   "solution": "KEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hang on to",
+      "at": 0,
+      "meaning": "to hold and not give away"
+     },
+     {
+      "text": "a stronghold, perhaps",
+      "at": 11,
+      "meaning": "the strongest central tower of a castle"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as clinging to a fortress, but it splits after 'Hang on to'.",
+     "definitionFit": "To retain something is to hang on to it, and the same word names a castle's main tower."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -470,7 +1565,32 @@
      }
     ]
    },
-   "solution": "INHERITEDWEALTH"
+   "solution": "INHERITEDWEALTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Riches effortlessly acquired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Riches effortlessly acquired",
+       "at": 0,
+       "note": "a fortune that needs no work from you, only a will made by someone else"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The solver has to ask which fortune takes no effort at all: one left by a relative.",
+     "definitionFit": "Money left to you in a will comes without any labour."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -483,6 +1603,60 @@
    "clue": {
     "text": "Kind of champagne the Engineers turn foolish about",
     "enumeration": "7"
+   },
+   "solution": "SILLERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of champagne",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 45,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foolish",
+       "at": 37,
+       "gives": "SILLY",
+       "note": "foolish means silly"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 32,
+         "note": "to turn is to face the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Engineers",
+         "at": 18,
+         "gives": "RE",
+         "note": "RE is the Royal Engineers, a corps of the British Army"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Army engineers lose their heads over a favourite fizz.",
+     "walkthrough": "'Turn' reverses RE, the British Army's Royal Engineers, to ER, and 'about' wraps SILLY round it.",
+     "definitionFit": "A wine named after a village in the Champagne region near Reims."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -497,7 +1671,60 @@
     "text": "What Augustus became through dividing his capital from East to West?",
     "enumeration": "7"
    },
-   "solution": "EMPEROR"
+   "solution": "EMPEROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Augustus became",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "dividing",
+       "at": 29,
+       "note": "a thing that divides another splits it and sits in the gap"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "from East to West",
+         "at": 50,
+         "note": "on a map east is on the right, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his capital",
+         "at": 38,
+         "gives": "ROME",
+         "note": "the capital city of Augustus was Rome"
+        }
+       ]
+      },
+      {
+       "words": "through",
+       "at": 21,
+       "gives": "PER",
+       "note": "per is Latin for through or by means of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman leader won a title by splitting his city in two.",
+     "walkthrough": "'From East to West' turns ROME into EMOR, and 'dividing' puts PER in its middle.",
+     "definitionFit": "Augustus was the first ruler of Rome to hold this position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "through"
+    }
+   }
   }
  ]
 }
