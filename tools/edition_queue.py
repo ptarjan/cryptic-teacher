@@ -2921,9 +2921,10 @@ def never_read_floor_held(ceiling_left, never_live, never_wait, floor=1):
 
 
 def never_read_floor(ceiling):
-    """The slots solution reads leave to never-read pages: half of the unit ceiling, at least one. 12-08: behind the solution
-    reads, first reads fell from ~1,000 a day to 81-290 with ~13,000 pages waiting (owner: "scans being that slow sucks")."""
-    return max(1, ceiling // 2)
+    """The slots solution reads leave to never-read pages: three quarters of the unit ceiling, at least one. 12-08: behind the
+    solution reads, first reads fell from ~1,000 a day to 81-290 with ~13,000 pages waiting (owner: "scans being that slow
+    sucks"). 12-10: at half, ~5 first reads at once gave ~50 new puzzles an hour (owner: "try to keep it over 100")."""
+    return max(1, ceiling * 3 // 4)
 
 
 class ClassYield:

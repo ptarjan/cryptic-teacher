@@ -850,8 +850,21 @@ def stale_reading(last):
     return last.get("version") != SOLVED_VERSION
 
 
+def settled(number):
+    """Whether puzzle `number`'s file has every light answered, not off a solution page (origin "published"): solve_puzzle
+    fills only blank lights there (keep), so a page can change nothing. 12-10: 18 of 27 solution reads were of such files."""
+    from fetch_puzzle import puzzle_path
+    try:
+        puzzle = json.loads(puzzle_path(SERIES, number).read_text())
+    except (OSError, ValueError):
+        return False
+    entries = puzzle.get("entries") or ()
+    return bool(entries) and all(e.get("solution") for e in entries) and (puzzle.get("solutions") or {}).get("origin") != "published"
+
+
 def plan_solutions(store=STORE, solutions=SOLUTIONS, docs=DOCS):
-    """One unit per filed puzzle with a solution page on disk that was not tried at SOLVED_VERSION."""
+    """One unit per filed puzzle with a solution page on disk that was not tried at SOLVED_VERSION, unless its answers
+    are settled() (a TIE_FIX retake, which may clear them, aside)."""
     rows = filed_rows(store)
     if not rows:
         return []
@@ -863,8 +876,8 @@ def plan_solutions(store=STORE, solutions=SOLUTIONS, docs=DOCS):
     for r in sorted(rows, key=lambda r: r["date"], reverse=True):
         cands = candidates(r, files)
         last = done.get(r["number"]) or {}
-        if cands and (stale_reading(last) or set(cands) - set(last.get("tried") or ())
-                      or (r["number"] in tie_numbers() and last.get("tieFix", 0) < TIE_FIX)):
+        tie = r["number"] in tie_numbers() and last.get("tieFix", 0) < TIE_FIX
+        if cands and (tie or ((stale_reading(last) or set(cands) - set(last.get("tried") or ())) and not settled(r["number"]))):
             out.append({"rel": SOLUTION_PREFIX + str(r["number"]), "rank": fa.RANKS[fa.JUMBO_SOLUTION],
                         "reason": fa.JUMBO_SOLUTION, "needs": []})
     return out
