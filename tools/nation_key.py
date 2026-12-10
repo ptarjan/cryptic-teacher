@@ -642,12 +642,22 @@ def item_ids(date):
     return out
 
 
-def printed_keys(date):
+def printed_keys(date, loose=False):
     """[(printed number, (ACROSS text, DOWN text), item id)] of every key the items
-    around `date` print (OCR'd numbers may be wrong: the caller matches by answers)."""
+    around `date` print (OCR'd numbers may be wrong: the caller matches by answers).
+    `loose` finds them by their "DOWN:" alone, the heading lost to the OCR (number 0):
+    the half before it is the 1500 characters back to the last "ACROSS:"."""
     out = []
     for ident in item_ids(date):
         text = fetch_text(ident)
+        if loose:
+            for d in re.finditer(r"DOWN\s*[:;.,—-]", text):
+                before = text[max(0, d.start() - 1500):d.start()]
+                a = list(re.finditer(r"ACROSS\s*[:;.,—-]", before))
+                tail = text[d.end():d.end() + 1500]
+                end = tail.find(".")
+                out.append((0, (before[a[-1].end():] if a else before, tail[:end] if end > 0 else tail), ident))
+            continue
         for m in KEY_HEAD.finditer(text):
             body = text[m.end():m.end() + 2200]
             a = re.search(r"ACROSS\s*[:;.,—-]", body)
@@ -782,12 +792,15 @@ def grade(numbers, apply=False):
         # agree most with the held answers (a wrong key agrees with none), a printed number
         # that is the puzzle's breaking a tie.
         best = None
-        for number, sections, ident in printed_keys(puzzle["date"]):
-            key = key_answers(puzzle, sections)
-            agree = sum(held.get(k) == v for k, v in key.items())
-            score = (agree, number == puzzle["number"])
-            if best is None or score > best[0]:
-                best = (score, key, ident)
+        if len((puzzle["solutions"].get("printed") or {})) * 2 >= len(puzzle["entries"]) and not numbers:
+            continue  # graded already
+        for loose in (False, True):
+            for number, sections, ident in printed_keys(puzzle["date"], loose):
+                key = key_answers(puzzle, sections)
+                agree = sum(held.get(k) == v for k, v in key.items())
+                score = (agree, number == puzzle["number"])
+                if best is None or score > best[0]:
+                    best = (score, key, ident)
         if best is None or best[0][0] * 4 < len(puzzle["entries"]):
             totals["nokey"].append(puzzle["number"])
             print(f"nation-{puzzle['number']}: no key found"
