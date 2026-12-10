@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 6 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 6 answers the paper printed",
   "printed": {
    "1-down": "CHATSHOW",
    "2-down": "ANGEL",
@@ -26,8 +26,33 @@
    "10-across": "AUGUR",
    "15-down": "CASTABOUT",
    "20-down": "OFFSET"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "CLASSLESS",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "ISLANDER",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "SCHOOLDINNERS",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "SMOKETREE",
+    "sure": 90,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,6 +65,30 @@
    "clue": {
     "text": "Such an egalitarian society wanted by deschooler?",
     "enumeration": "9"
+   },
+   "solution": "CLASSLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such an egalitarian society",
+      "at": 0,
+      "meaning": "describes a society where nobody ranks above anybody else"
+     },
+     {
+      "text": "wanted by deschooler?",
+      "at": 28,
+      "meaning": "someone against schools would want life with no lessons in it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A deschooler wants to do away with conventional schooling. The second half takes the social word as if it were about lessons.",
+     "definitionFit": "A society with no upper or lower ranks is egalitarian; a deschooler wants a world free of lessons."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "society"
+    }
    }
   },
   {
@@ -60,7 +109,59 @@
      }
     ]
    },
-   "solution": "CHATSHOW"
+   "solution": "CHATSHOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this TV programme?",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fidgeting",
+       "at": 21,
+       "note": "to fidget is to keep shifting about, so the letters move around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Watch",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 11,
+         "note": "without its end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "host",
+         "at": 6
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Viewers see a presenter who can never sit still on screen.",
+     "walkthrough": "'Endlessly' reads as 'non-stop' but removes the T of HOST; 'fidgeting' then signals an anagram of WATCH and HOS. The whole clue also describes the programme.",
+     "definitionFit": "It is television in which a host interviews guests, so the rest of the clue gives an example scene."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
+   }
   },
   {
    "number": 2,
@@ -74,7 +175,40 @@
     "text": "Heavenly creature from strange land",
     "enumeration": "5"
    },
-   "solution": "ANGEL"
+   "solution": "ANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 18,
+       "note": "the letters are taken out of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strange land",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celestial being arrives from some unfamiliar country.",
+     "walkthrough": "'Strange' wants to be an anagram signal for 'land', but that gives too few letters. 'From' takes a run across both words.",
+     "definitionFit": "It is a winged messenger of God, living in heaven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strange"
+    }
+   }
   },
   {
    "number": 3,
@@ -94,7 +228,48 @@
      }
     ]
    },
-   "solution": "SERVICECHARGES"
+   "solution": "SERVICECHARGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extras added to bill",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "one part comes first and the other follows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "maintenance work on car",
+       "at": 6,
+       "gives": "SERVICE",
+       "note": "a service is a car's routine check-up"
+      },
+      {
+       "words": "attacks",
+       "at": 31,
+       "gives": "CHARGES",
+       "note": "charges are headlong rushes at an enemy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Following a garage repair, a customer furiously objects to items slipped onto the invoice.",
+     "walkthrough": "'After' puts CHARGES behind SERVICE. 'Attacks' reads as a verb with the bill's extras as its target.",
+     "definitionFit": "Restaurants add these sums to the bill to pay for the waiting staff."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attacks"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,6 +282,70 @@
    "clue": {
     "text": "Being most relaxed, start to enjoy a short nap",
     "enumeration": "7"
+   },
+   "solution": "EASIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being most relaxed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start to",
+         "at": 20,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enjoy",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 35
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 37,
+         "note": "something short has been cut, here by losing its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nap",
+         "at": 43,
+         "gives": "SIESTA",
+         "note": "a siesta is an afternoon sleep"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thoroughly at ease begins to doze off for a few minutes.",
+     "walkthrough": "'Start to' gives the E of 'enjoy', and 'short' cuts SIESTA to SIEST. 'Short nap' looks like one idea, a doze.",
+     "definitionFit": "Someone easy is relaxed and untroubled, and the superlative matches 'most'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -120,6 +359,11 @@
    "clue": {
     "text": "Trouble encountered Of D H by prophet going up country",
     "enumeration": "7"
+   },
+   "solution": "SOMALIA",
+   "annotationWithheld": {
+    "why": "Clue held as 'Trouble encountered Of D H by prophet going up country': the stray words 'Of D H' ran into it from the page, with no scan to read",
+    "clue": "Trouble encountered Of D H by prophet going up country"
    }
   },
   {
@@ -133,6 +377,40 @@
    "clue": {
     "text": "Fair diva regularly rejected operatic song",
     "enumeration": "4"
+   },
+   "solution": "ARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "operatic song",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "regularly rejected",
+       "at": 10,
+       "note": "letters are thrown out at a steady interval, leaving every second one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fair diva",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fair-minded star soprano keeps turning down a piece she is asked to sing.",
+     "walkthrough": "The rejected letters are F, I, D and V; what is left is the answer. 'Rejected' can suggest a turnaround, but it only discards.",
+     "definitionFit": "An opera's big solo vocal number goes by this Italian name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rejected"
+    }
    }
   },
   {
@@ -146,6 +424,35 @@
    "clue": {
     "text": "Order equipment for back part of kitchen?",
     "enumeration": "9"
+   },
+   "solution": "REARRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "REAR RANGE",
+     "parts": [
+      {
+       "words": "equipment for back part of kitchen?",
+       "at": 6,
+       "note": "back part is the rear, and a range is a large cooking stove"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone buys new appliances for the far end of the kitchen.",
+     "walkthrough": "'Order' looks like placing a purchase. A range is a large cooking stove, here one fitted at the back.",
+     "definitionFit": "To order things can be to put them into a new sequence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
    }
   },
   {
@@ -165,6 +472,60 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ANDHOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not half!",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 12,
+       "note": "one part follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "injured",
+         "at": 25,
+         "note": "something injured is damaged, so the letters are knocked out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hand's",
+         "at": 18,
+         "gives": "HAND",
+         "note": "the 's is short for 'is', leaving the word itself"
+        }
+       ]
+      },
+      {
+       "words": "Cry of pain",
+       "at": 0,
+       "gives": "OW",
+       "note": "ow is what someone says when hurt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has hurt a hand and yelps, very much so.",
+     "walkthrough": "'Not half' seems to ask for half the letters, but it is British slang for 'very much so'. 'Injured' makes ANDH from HAND, and OW comes 'after'.",
+     "definitionFit": "Both are emphatic exclamations of agreement: very much so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -176,7 +537,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Solid vehicle needed: creating tin one is C absurd",
+    "text": "Solid vehicle needed: creating tin one is absurd",
     "enumeration": "8,6",
     "separators": [
      {
@@ -184,6 +545,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TRACTIONENGINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solid vehicle needed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is absurd",
+       "at": 39,
+       "note": "what is absurd makes no sense as it stands, so the letters need reordering"
+      }
+     ],
+     "parts": [
+      {
+       "words": "creating tin one",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sturdy vehicle is wanted, so building one from flimsy tin would be silly.",
+     "walkthrough": "'Is absurd' signals an anagram of CREATING TIN ONE.",
+     "definitionFit": "This heavy steam-powered road vehicle once hauled big loads, so it was solidly built."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "absurd"
+    }
    }
   },
   {
@@ -198,7 +593,48 @@
     "text": "Religious official takes brief holiday time at ancient city",
     "enumeration": "5"
    },
-   "solution": "AUGUR"
+   "solution": "AUGUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Religious official",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 44,
+       "note": "puts one part right beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brief holiday time",
+       "at": 25,
+       "gives": "AUG",
+       "note": "August is peak holiday month in Britain, and 'brief' asks for its short form"
+      },
+      {
+       "words": "ancient city",
+       "at": 47,
+       "gives": "UR",
+       "note": "Ur was a city of ancient Mesopotamia, a crossword favourite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman takes a short break among some old ruins.",
+     "walkthrough": "'Holiday time' is a month here, cut to its calendar abbreviation.",
+     "definitionFit": "In ancient Rome this was a priest who read the will of the gods from omens such as the flight of birds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 11,
@@ -211,6 +647,57 @@
    "clue": {
     "text": "A disciple buried in part of beach somewhere in Asia",
     "enumeration": "9"
+   },
+   "solution": "SAMARKAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "somewhere in Asia",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "buried in",
+       "at": 11,
+       "note": "something buried is surrounded on all sides, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of beach",
+       "at": 21,
+       "gives": "SAND",
+       "note": "sand is what much of a beach consists of"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "disciple",
+         "at": 2,
+         "gives": "MARK",
+         "note": "Mark, the Gospel writer, counts as a follower of Jesus"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A follower of Jesus lies in a grave on an Asian beach.",
+     "walkthrough": "'Buried in' puts A and MARK together inside SAND, splitting it after the S.",
+     "definitionFit": "It is a historic Silk Road city in Uzbekistan, in central Asia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disciple"
+    }
    }
   },
   {
@@ -224,6 +711,48 @@
    "clue": {
     "text": "Anger displayed by sea dog, getting cross",
     "enumeration": "7"
+   },
+   "solution": "SALTIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cross",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "displayed by",
+       "at": 6,
+       "note": "one part is shown alongside the other, so the two stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea dog",
+       "at": 19,
+       "gives": "SALT",
+       "note": "a salt is an old sailor, as is a sea dog"
+      },
+      {
+       "words": "Anger",
+       "at": 0,
+       "gives": "IRE",
+       "note": "ire is a literary word for anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old sailor loses his temper and gets angry.",
+     "walkthrough": "'Cross' looks like more bad temper; it is a noun, the shape. 'Displayed by' sets IRE beside SALT, with SALT first.",
+     "definitionFit": "It is the diagonal type, like the white St Andrew's one on Scotland's flag."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -237,6 +766,57 @@
    "clue": {
     "text": "A group of sailors getting mad about resort on lake",
     "enumeration": "7"
+   },
+   "solution": "LOCARNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resort on lake",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "in the sense of around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mad",
+       "at": 27,
+       "gives": "LOCO",
+       "note": "loco is slang, from Spanish, for crazy"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "group of sailors",
+         "at": 2,
+         "gives": "RN",
+         "note": "RN is the Royal Navy, Britain's naval force"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some sailors become wildly keen on a lakeside holiday town.",
+     "walkthrough": "'Mad about' reads as keen on, but the two words split: LOCO goes about A and RN, the Royal Navy.",
+     "definitionFit": "This Swiss holiday town stands on the shore of Lake Maggiore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -251,7 +831,40 @@
     "text": "A chorister not involved in musical arrangement",
     "enumeration": "13"
    },
-   "solution": "ORCHESTRATION"
+   "solution": "ORCHESTRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical arrangement",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 16,
+       "note": "something involved is complicated or tangled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A chorister not",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One choir member has been left out of a new musical version.",
+     "walkthrough": "'Not involved' reads as left out, but NOT is part of the fodder and 'involved' alone, meaning tangled, signals the anagram of A CHORISTER NOT.",
+     "definitionFit": "Scoring a piece of music for a full set of instruments produces one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,7 +884,52 @@
      }
     ]
    },
-   "solution": "CASTABOUT"
+   "solution": "CASTABOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Search",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 15,
+       "note": "one part stands ahead of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "players",
+       "at": 7,
+       "gives": "CAST",
+       "note": "a cast is a company of actors, who are players on stage"
+      },
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "words": "match",
+       "at": 24,
+       "gives": "BOUT",
+       "note": "a bout is a boxing or wrestling contest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Security staff frisk a team ahead of kick-off.",
+     "walkthrough": "'Players' looks like a sports team but they are actors; 'before' puts CAST ahead of A and BOUT.",
+     "definitionFit": "To look around in all directions for something is to do this, as for an excuse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
+   }
   },
   {
    "number": 16,
@@ -284,6 +942,34 @@
    "clue": {
     "text": "Man's man?",
     "enumeration": "8"
+   },
+   "solution": "ISLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man's man?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man's man?",
+       "at": 0,
+       "note": "the first Man is a place in the Irish Sea, and the second lives there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital on the first word hides at the start of the clue: the Isle of Man lies in the sea between Britain and Ireland.",
+     "definitionFit": "A man of the Isle of Man lives on land surrounded by sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Man's"
+    }
    }
   },
   {
@@ -303,6 +989,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SCHOOLDINNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Courses at the local comprehensive?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Courses at the local comprehensive?",
+       "at": 0,
+       "note": "a comprehensive is a British state secondary; these courses are eaten, not studied"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A comprehensive is a British state secondary school open to all abilities. 'Courses' suggests maths and French; think of the canteen.",
+     "definitionFit": "The midday meals British pupils are served come in courses, a main and a pudding."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Courses"
+    }
    }
   },
   {
@@ -316,6 +1030,41 @@
    "clue": {
     "text": "Watch outside broadcast, beginning of tennis match",
     "enumeration": "7"
+   },
+   "solution": "OBSERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "outside broadcast",
+       "at": 6,
+       "gives": "OB",
+       "note": "OB is the television trade's abbreviation for a programme made away from the studio"
+      },
+      {
+       "words": "beginning of tennis match",
+       "at": 25,
+       "gives": "SERVE",
+       "note": "play in tennis always starts with a serve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tunes in to live coverage as a Wimbledon game gets going.",
+     "walkthrough": "'Beginning of' looks like a signal for the first letter, T, but the phrase means what happens first in a tennis match.",
+     "definitionFit": "Both verbs mean to look at something attentively."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beginning"
+    }
    }
   },
   {
@@ -329,6 +1078,58 @@
    "clue": {
     "text": "One writer nicked novel by second",
     "enumeration": "7"
+   },
+   "solution": "DICKENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 24,
+       "note": "one part stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "novel",
+         "at": 18,
+         "note": "novel means new, so the letters take a new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nicked",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "second",
+       "at": 27,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author stole another author's book.",
+     "walkthrough": "'Novel' is the adjective 'new', not a book: it signals an anagram of NICKED, giving DICKEN. 'By' then sets S beside it.",
+     "definitionFit": "Charles, the Victorian author of Oliver Twist, is an example of a writer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -343,7 +1144,56 @@
     "text": "Having lost capital, gent fixed compensation",
     "enumeration": "6"
    },
-   "solution": "OFFSET"
+   "solution": "OFFSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "compensation",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Having lost capital",
+         "at": 0,
+         "note": "a word's capital is its first letter, which goes missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gent",
+         "at": 21,
+         "gives": "TOFF",
+         "note": "toff is British slang for an upper-class man"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "fixed",
+       "at": 26,
+       "gives": "SET",
+       "note": "set can mean fixed, as in a set price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man whose investments were wiped out arranged to be paid back.",
+     "walkthrough": "'Having lost capital' is not about money: it removes the first letter of TOFF, British slang for a posh man, leaving OFF.",
+     "definitionFit": "Something that balances out a loss compensates for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 21,
@@ -356,6 +1206,11 @@
    "clue": {
     "text": "old carriages",
     "enumeration": "7"
+   },
+   "solution": "FIACRES",
+   "annotationWithheld": {
+    "why": "Clue held only as 'old carriages': the wordplay before it was lost in the scan, leaving just the definition of FIACRES",
+    "clue": "old carriages"
    }
   },
   {
@@ -369,6 +1224,57 @@
    "clue": {
     "text": "Language used by thieves when joining in a card game",
     "enumeration": "7"
+   },
+   "solution": "CANASTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "card game",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "joining in",
+         "at": 30,
+         "note": "whoever joins in goes into the group, so one part enters another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Language used by thieves",
+         "at": 0,
+         "gives": "CANT",
+         "note": "cant is the secret slang of thieves and beggars"
+        },
+        {
+         "words": "when",
+         "at": 25,
+         "gives": "AS",
+         "note": "as can mean when: 'as I was leaving'"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crooks use their own slang as they sit down to a hand of cards.",
+     "walkthrough": "'Joining in' puts AS inside CANT. The 'a' seems to belong to the card game but supplies the last letter.",
+     "definitionFit": "It is a rummy-like game from South America, played with two packs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "a"
+    }
    }
   },
   {
@@ -382,6 +1288,41 @@
    "clue": {
     "text": "Little Sarah's working in beauty parlour",
     "enumeration": "5"
+   },
+   "solution": "SALON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beauty parlour",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little Sarah's",
+       "at": 0,
+       "gives": "SAL",
+       "note": "Sal is a short form of Sarah, and the 's is short for 'is'"
+      },
+      {
+       "words": "working",
+       "at": 15,
+       "gives": "ON",
+       "note": "a machine that is on is working"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young Sarah has a job doing hair and nails.",
+     "walkthrough": "'Little' shortens the name rather than describing a child, and 'working' is no anagram signal here.",
+     "definitionFit": "A shop for hair and beauty treatments goes by this French-derived name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "working"
+    }
    }
   },
   {
@@ -401,6 +1342,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SMOKETREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flowery shrub",
+      "at": 0,
+      "meaning": "a garden bush with feathery plumes of blossom"
+     },
+     {
+      "text": "related to tobacco plant?",
+      "at": 14,
+      "meaning": "a fanciful name for whatever grows the stuff in cigarettes"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half takes the plant's name literally: something growing what goes in a pipe. The question mark admits the botany is false.",
+     "definitionFit": "This shrub has hazy plumes of flower that look like smoke; tobacco, being smoked, might be thought to grow on one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "related"
+    }
    }
   },
   {
@@ -414,6 +1379,41 @@
    "clue": {
     "text": "I had got in the van and moved about aimlessly",
     "enumeration": "5"
+   },
+   "solution": "IDLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moved about aimlessly",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I had",
+       "at": 0,
+       "gives": "ID",
+       "note": "contracts to I'd"
+      },
+      {
+       "words": "got in the van",
+       "at": 6,
+       "gives": "LED",
+       "note": "the van is the vanguard, the front, so to have been in it is to have gone first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone climbed into a delivery vehicle and drove around with nowhere to go.",
+     "walkthrough": "The van is no vehicle: it is short for vanguard, the front of an advancing force.",
+     "definitionFit": "Someone who pottered around without purpose, wasting time, did this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "van"
+    }
    }
   },
   {
@@ -427,6 +1427,42 @@
    "clue": {
     "text": "Volunteers doubling up for so long",
     "enumeration": "4"
+   },
+   "solution": "TATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so long",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "doubling up",
+       "at": 11,
+       "note": "to double is to make two of something, so the part is used twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Volunteers",
+       "at": 0,
+       "gives": "TA",
+       "note": "TA is the Territorial Army, Britain's former part-time volunteer force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unpaid helpers have been sharing rooms for ages.",
+     "walkthrough": "'So long' is no length of time but a goodbye. The TA, or Territorial Army, was Britain's part-time volunteer force.",
+     "definitionFit": "Both are informal ways of saying goodbye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -440,6 +1476,51 @@
    "clue": {
     "text": "After European, a more demanding type from further afield?",
     "enumeration": "9"
+   },
+   "solution": "EASTERNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type from further afield?",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "one part comes first and the rest follows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "European",
+       "at": 6,
+       "gives": "E"
+      },
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "more demanding",
+       "at": 18,
+       "gives": "STERNER",
+       "note": "sterner means stricter, expecting more of people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having dealt with a European, someone faces a fussier person from a more distant land.",
+     "walkthrough": "'After' has A and STERNER follow E. The definition leans on the surface: further afield than Europe.",
+     "definitionFit": "Seen from Europe, someone from Asia comes from farther away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "After"
+    }
    }
   }
  ]
