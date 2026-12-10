@@ -36,7 +36,7 @@ Layout under --out:
 downloads.TROVE_CLUES/<id>/zone<N>.png, which tools/file_trove_puzzles.py
 reads with tools/ocr_clues.py's readers and the VLM.
 `solutions` caches, for each article that prints "Yesterday's solution" as a grid of its own,
-that grid at the top pyramid level (~40+ px a cell) as downloads.TROVE_CLUES/<id>/zone<N>_full.png
+that grid at the top pyramid level (~40+ px a cell) as SOLUTIONS_DIR (trove-solutions)/<id>/zone<N>_full.png
 (N its place in meta.json's zones), fetching the article first when it is not cached; --limit
 counts grids made. An article with none is marked <id>/solution_grid.none. The nightly unit of a
 new article does the same. Trust only <id>/solution_full.json (its "images" are paths relative to <id>/, possibly
@@ -349,6 +349,8 @@ def grid_zone(zones):
 #: which RapidOCR reads as well as the top one.
 ZONE_WIDTH = 220
 ZONES_DIR = str(downloads.TROVE_CLUES)
+#: Where `solutions` writes <id>/solution_full.json and its grid PNGs (not the clue zones' dir).
+SOLUTIONS_DIR = str(downloads.TROVE.parent / "trove-solutions")
 
 
 def zone_images(zones, aid):
@@ -657,7 +659,8 @@ def plan(out=str(downloads.TROVE), zones=ZONES_DIR):
     return units
 
 
-def fetch_unit(unit, out=str(downloads.TROVE), zones=ZONES_DIR, delay=POLICY.delay, grid_width=600):
+def fetch_unit(unit, out=str(downloads.TROVE), zones=ZONES_DIR, delay=POLICY.delay, grid_width=600,
+               solutions=SOLUTIONS_DIR):
     """In a queue unit's own process: fetch one article or its clue zones,
     under the article's own lock, Trove paced across every unit (pace()).
     Returns "fetched", "current" (nothing left to do), "busy" (another unit
@@ -684,7 +687,7 @@ def fetch_unit(unit, out=str(downloads.TROVE), zones=ZONES_DIR, delay=POLICY.del
             def run():
                 m = tv.fetch_article(aid)
                 g = f"grid {m['grid_px'][0]}x{m['grid_px'][1]}" if m.get("grid") else "NO GRID ZONE"
-                sol = fetch_solution(tv, out, zones, aid)
+                sol = fetch_solution(tv, out, solutions, aid)
                 return f"{aid} {m['title']}: {len(m['zones'])} zones, {g}" + (f"; {sol}" if sol else "")
         tv.deadline = time.time() + ITEM_SECONDS
         t = time.time()
@@ -711,6 +714,7 @@ def main():
     ap.add_argument("--grid-width", type=int, default=600)
     ap.add_argument("--out", default=str(downloads.TROVE))
     ap.add_argument("--zones-out", default=ZONES_DIR, help="where `zones` writes")
+    ap.add_argument("--solutions-out", default=SOLUTIONS_DIR, help="where `solutions` writes")
     ap.add_argument("--seconds", type=float)
     ap.add_argument("--want", help="solutions: the want-list tsv (solutions_wanted.py --tsv) to take articles from")
     a = ap.parse_args()
@@ -721,15 +725,15 @@ def main():
     if a.cmd == "solutions":
         rows = wanted_articles(a.want, a.year, a.out) if a.want else []
         ids = a.args or [aid for aid, _ in rows
-                         if not solution_images(a.zones_out, aid)
-                         and not none_marked(os.path.join(a.zones_out, aid))]
+                         if not solution_images(a.solutions_out, aid)
+                         and not none_marked(os.path.join(a.solutions_out, aid))]
         print(f"{len(ids)} article(s) to look for a solution grid in", flush=True)
         made = []
 
         def one(aid):
             if a.limit and len(made) >= a.limit:
                 return None
-            said = fetch_solution(tv, a.out, a.zones_out, aid)
+            said = fetch_solution(tv, a.out, a.solutions_out, aid)
             if said and "no solution zone" not in said:
                 made.append(aid)
             return said
