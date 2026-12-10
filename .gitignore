@@ -16,6 +16,8 @@
 # retried until they change (tools/failed_inputs.py). Written straight to the
 # main checkout, because the nightly worktree is reset every run.
 .failed_inputs.json
+# Reader reports already dealt with (tools/reports.py --done).
+.reports_done
 # The published answers a blind annotation is currently hiding, and the only
 # copy of them while it runs (tools/blind_annotate.py). Untracked because it
 # exists for the length of one claude call and is deleted by the grading pass;
