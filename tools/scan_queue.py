@@ -512,7 +512,8 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict):
     puzzle, _ = repair_fetched.mechanical(puzzle, generator)
     if kept := keep_held_text(puzzle, held_file(path)):
         verdict["heldClues"] = sorted({*verdict.get("heldClues", ()), *kept})
-    existed, had = Path(path).exists(), answered_whole(path)
+    local = Path(path).exists()
+    existed, had = local or on_master(path), answered_whole(path)
     try:
         write_puzzle_file(path, puzzle, generator=generator)
     except puzzle_integrity.RefusedWrite as e:
@@ -523,10 +524,29 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict):
         verdict["wrote"] = True
         # A new file counts even when its answers come later (12-04: half the never-read pages filed blank), so a
         # fix reread that only mends held text does not count; the queue's slots go by these (YieldTee).
-        if not existed or (not had and answered_whole(path)):
+        # A puzzle master already holds is no new puzzle, however this tree's copy stood (on_master).
+        if not existed or (local and not had and answered_whole(path)):
             verdict["newWhole"] = True
         return True
     return False
+
+
+def on_master(path):
+    """Whether origin/master already holds a file at `path` that this tree lacks. 12-10: 43 of 113 "(new)" writes
+    of the queue's first reads were puzzles already on master (its tree is behind), so first reads of held puzzles
+    counted as new and kept their groups ahead. Best effort: any failure is False."""
+    import subprocess
+    p = Path(path).resolve()
+    try:
+        top = subprocess.run(["git", "-C", str(p.parent), "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+                             timeout=10).stdout.strip()
+        if not top:
+            return False
+        rel = p.relative_to(top).as_posix()
+        return subprocess.run(["git", "-C", top, "cat-file", "-e", f"origin/master:{rel}"], capture_output=True,
+                              timeout=10).returncode == 0
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
 
 
 def answered_whole(path):

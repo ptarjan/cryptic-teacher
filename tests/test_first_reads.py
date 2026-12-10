@@ -123,5 +123,32 @@ check("the Nation's scouts stand among the other scouts, ahead of every unscoute
       all(n_out.index(u) < n_out.index(next(v for v in n_out if v not in n_scouts and F.is_first_read(v))) for u in nation_scouts))
 check("the Nation's other pages stay behind every other paper's", n_out[-len(nation_rest):] == nation_rest, len(nation_rest))
 
+# 12-10: a first read counts by new puzzles; old-shape rows count for nothing; held-puzzle pages go last and are not scouts.
+import json
+import os
+import tempfile
+
+_tmp = tempfile.mkdtemp()
+_path = os.path.join(_tmp, "first_reads.json")
+_old = [[NOW - 60, "GaleFT 1970s", 1, CODE]] * 30
+with open(_path, "w") as _f:
+    json.dump(_old, _f)
+_t = F.Tally(path=lambda: _path, clock=lambda: NOW)
+check("rows without the new field are ignored", _t.rows() == [] and _t.counts(CODE) == {}, _t.rows())
+_ft = page("ft", "GaleFT1975UKEnglish", "1975-01-01")
+_t.note(_ft, 0, CODE)  # wrote only held puzzles: no new one
+_t.note(_ft, 2, CODE)
+check("a first read counts by its new puzzles, the old rows dropped on the write",
+      _t.counts(CODE) == {"GaleFT 1970s": [1, 2]}, _t.counts(CODE))
+check("a write of held puzzles is a failure", F.valid_counts([[NOW, "g", 0, CODE, 1]], NOW, CODE) == {"g": [0, 1]})
+
+_hp = [{**page("ft", "GaleFT1975UKEnglish", f"1975-02-{1 + i:02d}"), "heldPuzzles": i < 5} for i in range(30)]
+_o, _sc, _ = F.arrange(_hp, {"GaleFT 1970s": (10, 20)})
+check("held-puzzle pages go behind the pages with none held", all(not u.get("heldPuzzles") for u in _o[:25]) and
+      all(u.get("heldPuzzles") for u in _o[25:]), [u["rel"] for u in _o[:3]])
+_o, _sc, _ = F.arrange(_hp, {})
+check("a scout is a page with no puzzle held", _sc and not any(u.get("heldPuzzles") for u in _sc), len(_sc))
+check("no page is dropped", len(_o) == 30)
+
 print("first reads:", "all checks passed" if not fails else f"FAILED {fails}")
 raise SystemExit(1 if fails else 0)

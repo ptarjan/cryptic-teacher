@@ -39542,6 +39542,8 @@ def _plan_paper_fresh(paper, cache, ledger, reread, asked, dirs, st=None):
     queue = sorted(sorted(reads, key=newest, reverse=True), key=lambda d: (rank_of_reason(reads[d]), -gain[d]))
     read_units = [{"kind": "read", "paper": paper.key, "rel": rels[d], "reason": reads[d], "rank": rank_of_reason(reads[d]),
                    "date": day_of(d), "needs": needs(d), "force": reads[d] == "annotation asked",
+                   **({"heldPuzzles": True} if reads[d] in ("never read", "never read (Gale fetch)")
+                      and puzzles_held(d, scans[rels[d]], held) else {}),
                    **({"detail": refusal_detail(known.get(rels[d]) or {}, reads[d])} if reads[d].startswith("refused ") else {}),
                    **({"detail": "; ".join(f"puzzle {i}: {k} blank" for i, k in unfiled_blank(known.get(rels[d]) or {}))}
                       if reads[d] in ("unfiled before its fix", UNFILED_MODERN, DASH_JOINED, OLD_FORM, LETTER_SPACED, NAME_CLUSTER, DERIVED_FORM,
@@ -39888,6 +39890,24 @@ def unit_skip(paper, d, scan, row, reason, held):
         else:
             return None
     return "/".join(sorted(labels))
+
+
+def puzzles_held(d, scan, held):
+    """Whether every puzzle the scan of edition `d` found files as a number `held` (number: day) holds at that day:
+    a never-read page that can add no puzzle. unit_skip drops such a page only when the held file is whole; one
+    held with answers blank stays planned (its read can fill them) but is ranked behind pages with none held
+    (first_reads.arrange). False when the scan found nothing or a title is refused."""
+    hits = scan.get("puzzles") or []
+    if not hits or "failed" in scan or not scan.get("date"):
+        return False
+    for hit in hits:
+        try:
+            number, day, why = filed_number(d, scan, hit)
+        except Exception:
+            return False
+        if why or number not in held or held[number] != day:
+            return False
+    return True
 
 
 def refusal_detail(row, reason):

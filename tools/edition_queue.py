@@ -298,7 +298,9 @@ class YieldTee:
         if row.get("wrote"):
             self.filed += 1
             self.whole += bool(row.get("whole"))
-            self.new += bool(row.get("whole"))
+            # newWhole: no file before (scan_queue.file_puzzle); a verdict without it (a reader that does not file
+            # through there) stands as whole.
+            self.new += bool(row.get("newWhole", row.get("whole")))
 
     def save(self):
         if not self.seen:
@@ -2655,12 +2657,18 @@ class BandYield:
     def reaped(self, unit, pid, secs=None):
         """Take what the ended unit process `pid` left (YieldTee.save); none left is no news. `secs`: how long
         the unit ran (CLASS_YIELD's unit-hours)."""
+        return self.reaped_yield(unit, pid, secs)[0]
+
+    def reaped_yield(self, unit, pid, secs=None):
+        """(files written, new puzzles written) by the ended unit process `pid`: reaped()'s work. A first read counts
+        for its group by the second (first_reads.Tally): 12-10, FT 1970s/80s "filed" 58-79% of first reads by the
+        first and gave 26% and 3% new puzzles, and held 74% of the never-read slots."""
         path = yield_dir() / f"{pid}.json"
         try:
             got = json.loads(path.read_text())
             path.unlink()
         except (OSError, ValueError):
-            return 0
+            return 0, 0
         self.noted(unit, got.get("puzzles", 0), got.get("filed", 0), got.get("whole"))
         wrote = max(got.get("filed", 0) or 0, got.get("whole") or 0)
         if secs is not None:
@@ -2668,7 +2676,7 @@ class BandYield:
             # new puzzle, so rereads that only mend text (40 of 98 writes an hour were new) kept half the slots.
             CLASS_YIELD.note(unit, got.get("new", 0) or 0, secs)
             CLASS_YIELD.note_scan(unit, got.get("puzzles", 0) or 0, secs)
-        return wrote
+        return wrote, got.get("new", 0) or 0
 
     def dropped(self, pid):
         """Remove what the unit `pid` left (YieldTee.save) when its end is not taken as a yield (deferred,
@@ -2962,10 +2970,10 @@ class ClassYield:
 
 
 def class_yield_path():
-    # Named for what a row counts (new whole puzzles since 12-04 12:39): rows of the old class_yield.json counted
+    # Named for what a row counts (puzzles with no file on master before, since 12-10; new whole puzzles 12-04 12:39 on): rows of the old class_yield.json counted
     # updates too, and for 12 h they kept 4 of 12 slots on fix rereads writing 0.8 new puzzles a unit-hour while
     # never-read reads wrote 7.2. A row that counts something else goes in a file of another name.
-    return Path(os.environ.get("HOME") or "/tmp") / ".cache" / "corpus_queue" / "class_yield_new_whole.json"
+    return Path(os.environ.get("HOME") or "/tmp") / ".cache" / "corpus_queue" / "class_yield_new_puzzles.json"
 
 
 CLASS_YIELD = ClassYield(path=class_yield_path)
@@ -5644,8 +5652,8 @@ class _Children:
                     EXITS["vlm"]: "deferred (spooled)" if rc == EXITS["vlm"] and spooled_end
                     else "deferred: VLM spool full" if rc == EXITS["vlm"] and full_end else "deferred (the VLM is down)"}.get(rc, f"failed (rc={rc})")
             if rc == 0 and unit["kind"] in ("scan", "read"):
-                wrote = BANDS.reaped(unit, pid, time.monotonic() - t0)
-                FIRST_READS_TALLY.note(unit, wrote, plan_saved.identity())  # a first read that left no tally filed nothing
+                _, new = BANDS.reaped_yield(unit, pid, time.monotonic() - t0)
+                FIRST_READS_TALLY.note(unit, new, plan_saved.identity())  # a first read that left no tally wrote nothing new
             elif unit["kind"] in ("scan", "read"):
                 BANDS.dropped(pid)
                 if (unit["kind"] == "read" and not media_retry
@@ -5678,7 +5686,7 @@ class _Children:
                 if unit["kind"] in ("scan", "read"):
                     # Its exit code is not ours to read; its yield tally (if it left one) is, so units handed
                     # over at a reload (most long reads) count for their band, reason and class too.
-                    FIRST_READS_TALLY.note(unit, BANDS.reaped(unit, pid, time.monotonic() - t0), plan_saved.identity())
+                    FIRST_READS_TALLY.note(unit, BANDS.reaped_yield(unit, pid, time.monotonic() - t0)[1], plan_saved.identity())
                 log(f"end {unit['kind']} {unit['rel']}: ended (taken over) in {time.monotonic() - t0:.0f}s")
 
     def limit_of(self, unit):

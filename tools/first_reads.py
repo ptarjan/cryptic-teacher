@@ -16,7 +16,15 @@ seeing it. The rule (no paper or year named):
   age     a filed first read counts for OK_HOURS, a failed one only for FAIL_HOURS and only under the code identity
           (plan_saved.identity) it was read with: a landed fix, or some hours, give a failing group fresh scouts.
 
-Pure parts: group_of, valid_counts, arrange. The tally (Tally) is a small json file next to class_yield_new_whole.json."""
+Pure parts: group_of, valid_counts, arrange. The tally (Tally) is a small json file next to class_yield_new_puzzles.json.
+
+12-10: a first read counted as filed when it wrote anything, so a page whose puzzle master already held (a rewrite, or
+an answer filled in) scored as a find: FT 1970s/80s showed 58-79% and gave 26% and 3% new puzzles, and held 74% of the
+never-read slots. A first read now counts only when it wrote a puzzle no file held before (Tally.note's `new`, from
+YieldTee's tally); tally rows of the old shape (4 items, no new field) are ignored and dropped on the next write.
+A never-read page whose scanned puzzles are all held already (unit "heldPuzzles", set by the planner) goes behind the
+group's pages with none held, and is not chosen as a scout: it is still planned as never read because the held file
+lacks answers (or the page is another day's), so its read can fill them (a reread), but it cannot add a puzzle."""
 import json
 import os
 import re
@@ -118,7 +126,7 @@ def valid_counts(rows, now, code):
     """{group: [filed, outcomes]} of the tally `rows` ([when, group, ok, code]) that still stand: a filed one
     for OK_HOURS, a failed one for FAIL_HOURS and only when read under `code`."""
     out = {}
-    for when, g, ok, c in rows:
+    for when, g, ok, c, *_ in rows:
         age = now - when
         if ok and age <= OK_HOURS * 3600 or (not ok and age <= FAIL_HOURS * 3600 and c == code):
             n = out.setdefault(g, [0, 0])
@@ -154,7 +162,9 @@ def arrange(reads, counts, exempt=()):
     for g, us in by_group.items():
         n = counts.get(g, (0, 0))[1]
         if len(us) > TARGET and n < TARGET:
-            scouts += spread(sorted(us, key=lambda u: u.get("date") or u["rel"]), min(BATCH, TARGET - n))
+            pool = sorted(us, key=lambda u: u.get("date") or u["rel"])
+            # a page whose puzzles are held already cannot show whether the group yields new ones
+            scouts += spread([u for u in pool if not u.get("heldPuzzles")] or pool, min(BATCH, TARGET - n))
     lead = {id(u) for u in scouts}
     # each paper's remaining units, best group first (stable: the old order inside a group and among equals)
     queues = {}
@@ -163,7 +173,7 @@ def arrange(reads, counts, exempt=()):
         if id(u) not in lead:
             queues.setdefault(u.get("paper"), []).append(u)
     for q in queues.values():
-        q.sort(key=lambda u: -share(counts, group_of(u["rel"])))
+        q.sort(key=lambda u: (bool(u.get("heldPuzzles")), -share(counts, group_of(u["rel"]))))
     skip = {}
     for u in scouts:
         skip[u.get("paper")] = skip.get(u.get("paper"), 0) + 1
@@ -228,25 +238,29 @@ def log_line(reads, scouts, held):
 
 
 class Tally:
-    """The first reads' outcomes, [when, group, filed 0/1, code identity], in a file the planner's fork reads."""
+    """The first reads' outcomes, [when, group, new puzzle 0/1, code identity, 1], in a file the planner's fork reads."""
 
     def __init__(self, path=tally_path, clock=time.time):
         self.path, self.clock, self.lock = path, clock, threading.Lock()
 
     def rows(self):
         try:
-            return [r for r in json.loads(Path(self.path()).read_text()) if isinstance(r, list) and len(r) == 4]
+            # Five items: [when, group, new 0/1, code, 1]; the last marks a row scored by new puzzles. A row without it
+            # was scored by "wrote anything" and counts for nothing.
+            return [r for r in json.loads(Path(self.path()).read_text())
+                    if isinstance(r, list) and len(r) == 5 and r[4] == 1]
         except (OSError, ValueError):
             return []
 
     def note(self, unit, filed, code):
-        """Take the end of a first read of `unit` (`filed`: it wrote puzzles) read under `code`."""
+        """Take the end of a first read of `unit` (`filed`: how many puzzles it wrote that no file held before) read
+        under `code`."""
         if not is_first_read(unit) or unit.get("paper") == "listener":
             return
         with self.lock:
             now = self.clock()
             rows = [r for r in self.rows() if now - r[0] <= OK_HOURS * 3600]
-            rows.append([now, group_of(unit["rel"]), 1 if filed else 0, code])
+            rows.append([now, group_of(unit["rel"]), 1 if filed else 0, code, 1])
             kept, seen = [], {}
             for r in reversed(rows):
                 seen[r[1]] = seen.get(r[1], 0) + 1
