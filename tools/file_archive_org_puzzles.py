@@ -28452,6 +28452,12 @@ def interleaved_lights(puzzle):
              if isinstance(e.get("clue"), dict) and e.get("number") and e.get("direction")}
     out = {k: why for k, why in interleaved_clues({k: t for k, t in texts.items() if t}).items()
            if "in pieces" in why or "line-end hyphen" in why}
+    # HYPHEN_ALONE: interleaved_clues names a clue by the first thing it finds, and a run two clues share whole (13 across's "May be seen
+    # in the" inside 25 across) is no proof which one is spliced; a clue number after a line-end hyphen ("no- 13 May be") is proof alone.
+    for k, t in texts.items():
+        m = _HYPHEN_NUMBER.search(t or "")
+        if m:
+            out.setdefault(k, f"holds a clue number after a line-end hyphen: {t[max(0, m.start() - 8):m.end() + 8].strip()!r}")
     # MARKER_HELD: a clue carrying the notice marker (a NUL, the VLM's "across the columns" note: columns()' NOTICE joined to a clue by
     # merge_rows before NOTICE_ROW) is damaged, never a clue the file has: it takes the reread's clue and no reread without it loses to it.
     for k, t in texts.items():
@@ -41867,9 +41873,15 @@ def mend_lights(old, puzzle):
     now = {entry_id(e): e["clue"]["text"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
     held = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in old.get("entries") or ()}
 
-    def kept(lid):
-        return lid not in now or not drops_orphans(held.get(lid), now[lid], {k: t for k, t in now.items() if k != lid})
-    return {k: v for k, v in swapped.items() if kept(k)}, {k for k in glued if kept(k)}, {k for k in spliced if kept(k)}
+    # STANDS_IN_FILE: the held words of the other lights stand in the file too ("~" marks them), unless that clue is itself replaced
+    # (the clue with the most words taken out is decided first, as neighbour_words_dropped does).
+    replaced = set()
+    words = lambda t: len(CLUE_TOKEN.findall(t or ""))
+    for lid in sorted({*swapped, *glued, *spliced}, key=lambda k: (words(now.get(k)) - words(held.get(k)) if k in now else 0, k)):
+        others = {**{k + "~": t for k, t in held.items() if k != lid and k not in replaced}, **{k: t for k, t in now.items() if k != lid}}
+        if lid not in now or not drops_orphans(held.get(lid), now[lid], others):
+            replaced.add(lid)
+    return {k: v for k, v in swapped.items() if k in replaced}, glued & replaced, spliced & replaced
 
 
 def keep_held_clues(puzzle, old):
@@ -41891,7 +41903,7 @@ def keep_held_clues(puzzle, old):
     kept = []
     publisher = (old.get("source") or {}).get("publisher")
     swapped, glued, spliced = mend_lights(old, puzzle)
-    trimmed = trimmed_lights(old, puzzle)
+    trimmed = trimmed_lights(old, puzzle, set(swapped) | glued | spliced)
     # every other clue's held and reread words ("~" marks the held ones): where a gained word may have come from
     texts = {k + "~": (e.get("clue") or {}).get("text") or "" for k, e in was.items()}
     texts.update({entry_id(e): e["clue"]["text"] for e in puzzle["entries"] if isinstance(e.get("clue"), dict) and e["clue"].get("text")})
@@ -42286,7 +42298,10 @@ def gains_neighbour(was, now, others):
     toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")]
     old, new = toks(CLUE_NOTE.sub(" ", was or "")), toks(CLUE_NOTE.sub(" ", now or ""))
     pool = [toks(t) for t in others.values()]
-    return any(op in ("insert", "replace") and not all(map(function_word, new[j0:j1])) and any(token_run(new[j0:j1], t) for t in pool)
+    # OWNED_GAIN: a gained run is a neighbour's when ONE other clue has it: a word that stands in several clues ("this", the "anag" of a
+    # note read without its brackets) is no clue's own, and the reread that gained it joined no column (times-940's 18 down, "to" and "this").
+    return any(op in ("insert", "replace") and not all(map(function_word, new[j0:j1]))
+               and sum(1 for t in pool if token_run(new[j0:j1], t)) == 1
                for op, _, _, j0, j1 in SequenceMatcher(None, old, new, autojunk=False).get_opcodes())
 
 
@@ -42643,7 +42658,11 @@ def neighbour_words_dropped(old, now):
     texts = {k: c["text"] for k, c in now.items()}
     held_texts = {k: (e.get("clue") or {}).get("text") or "" for k, e in entries.items()}
     out = set()
-    for lid, e in entries.items():
+    # The clue with the most words taken out is decided first: the words of its held text, once it is replaced, stand in the file no
+    # more, so a neighbour's lost word cannot be placed in it (times-940: 8 down's "dogs are in the war- ... ren already hidden" are
+    # 2 down's, whose reread lost the "hidden" 8 down's held text still has; 2 down keeps its own).
+    removed = lambda k: len(toks(held_texts[k])) - len(toks(now[k]["text"])) if k in now else 0
+    for lid, e in sorted(entries.items(), key=lambda it: (-removed(it[0]), it[0])):
         was, c = held_texts[lid], now.get(lid)
         if c is None or not was or c["text"] == was or e.get("annotation") or (old.get("id"), lid) in rows:
             continue
@@ -42661,7 +42680,10 @@ def neighbour_words_dropped(old, now):
                 break
         if not ok or not gone:
             continue
-        pool = {w for k, t in {**held_texts, **texts}.items() if k != lid for w in toks(t)}
+        # STANDS_IN_FILE: a word stands in another clue of the file when the held or the reread text of that light has it (a reread
+        # that read the other clue short has not lost the word out of the file: the held clue still holds it).
+        pool = {w for src in ({k: t for k, t in held_texts.items() if k not in out}, texts) for k, t in src.items() if k != lid
+                for w in toks(t)}
         # HALVES_DROPPED: the two halves of a word another clue holds whole ("war-" ending one print line, "ren" opening the next:
         # the other clue's "warren") are taken out together, each on the other's word.
         halves = {x for a, b in zip(gone, gone[1:]) if a + b in pool for x in (a, b)}
@@ -42676,7 +42698,7 @@ def neighbour_words_dropped(old, now):
     return out
 
 
-def trimmed_lights(old, puzzle):
+def trimmed_lights(old, puzzle, replaced=None):
     """{light: text} of the held file `old`'s clues that the reread `puzzle` has only the neighbour's words out of (TRIMMED_HELD):
     the held clue with each run of words the reread lays in ANOTHER clue of its own taken out, and the words that stand in no
     clue of the reread left in. neighbour_words_dropped takes the reread's clue whole when every deleted word is placed, and
@@ -42688,6 +42710,9 @@ def trimmed_lights(old, puzzle):
     from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
     rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
     now = {entry_id(e): e["clue"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
+    # `replaced`: the clues the reread takes whole (mend_lights'), whose held words stand in the file no more; by default the
+    # neighbour_words_dropped ones.
+    replaced = neighbour_words_dropped(old, puzzle) if replaced is None else replaced
     out = {}
     for e in old.get("entries") or ():
         lid, was = entry_id(e), (e.get("clue") or {}).get("text") or ""
@@ -42701,7 +42726,10 @@ def trimmed_lights(old, puzzle):
         if not b or any(op not in ("equal", "delete") for op, *_ in ops):
             continue
         others = {k: t["text"] for k, t in now.items() if k != lid}
-        pool = {w for t in others.values() for w in CLUE_TOKEN.findall(t.lower())}
+        # STANDS_IN_FILE: the held words of the other lights too (neighbour_words_dropped's pool).
+        held_others = [(f.get("clue") or {}).get("text") or "" for f in old.get("entries") or ()
+                       if entry_id(f) != lid and entry_id(f) not in replaced]
+        pool = {w for t in [*others.values(), *held_others] for w in CLUE_TOKEN.findall(t.lower())}
         gone = [w for op, i0, i1, _, _ in ops if op == "delete" for w in a[i0:i1]]
         halves = {x for u, v in zip(gone, gone[1:]) if u + v in pool for x in (u, v)}
         # Each deleted run is cut into the stretches between its own words (a content word no other clue has: "for its" of
@@ -43428,6 +43456,9 @@ def corrected_clues(puzzle, old, skip=()):
     now = {entry_id(e): e["clue"] for e in puzzle["entries"] if (e.get("clue") or {}).get("text")}
     fixed, lights = {}, {e["number"] for e in old["entries"]}
     swapped, glued, spliced = mend_lights(old, puzzle)
+    # TRIMMED_HELD (this gate too: keep_held_clues has it only for a reread that improves() the file, and a reread that fills no
+    # more lights than the file holds never did): the held clue less the words the reread lays in another clue.
+    trimmed = trimmed_lights(old, puzzle, set(swapped) | glued | spliced)
     held_lights, new_entries = by_light(old), by_light(puzzle)
     # FULLER_READING (this gate too: a reread that fills no more lights than the file holds does not improves() it, so only these
     # corrections reach it; tls-414's 5d "Reportedly by Benjamin" stayed while 16d and 22d, which corrects() took, went): every other
@@ -43441,6 +43472,10 @@ def corrected_clues(puzzle, old, skip=()):
             e["clue"] = {**now[lid]} if lid in now else was
             link_group(e, new_entries[lid], held_lights)
             fixed[lid] = e["clue"].get("text") or ""
+            continue
+        if lid in trimmed and lid not in skip and lid not in spliced and lid not in swapped and lid not in glued:
+            e["clue"] = {**was, "text": trimmed[lid]}
+            fixed[lid] = trimmed[lid]
             continue
         # RUN_ON_REPLACED: the held clue holds another light's clue; the reread's clean one replaces it, annotation and all.
         # COLUMN_GLUE_DROPPED: so does one whose neighbours' lines the reread leaves out (glue_mended).

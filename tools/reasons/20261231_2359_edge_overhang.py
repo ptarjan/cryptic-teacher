@@ -33,15 +33,10 @@ def sibling():
     return sibling.mod
 
 
-def due(row):
-    import edition_commit
-    import file_archive_org_puzzles as fa
-    row = edition_commit.full_row(row) if row else row
-    edition = (row or {}).get("edition")
-    if not edition or "inputs" not in row or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)) \
-            or fa.specific_fix_reason(row):
-        return False
-    verdicts = [v for v in row.get("verdicts") or () if isinstance(v, dict)]
+def held_spliced(edition, verdicts):
+    """Whether the edition's page is one whose filed puzzle holds a neighbouring column's words: its verdicts' puzzle is in
+    spliced_pieces_puzzles.json, the edition is a count_spliced one still spliced, or a Times 1930s read joined rows and left
+    lights blank or unfiled."""
     mod = sibling()
     if any(v.get("id") in mod.pieces() for v in verdicts):
         return True
@@ -51,6 +46,17 @@ def due(row):
             return True
     return str(edition).startswith("GaleTimes19") and any(
         v.get("joinedRows") and (v.get("blank") or v.get("unfiled") is not None) for v in verdicts)
+
+
+def due(row):
+    import edition_commit
+    import file_archive_org_puzzles as fa
+    row = edition_commit.full_row(row) if row else row
+    edition = (row or {}).get("edition")
+    if not edition or "inputs" not in row or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)) \
+            or fa.specific_fix_reason(row):
+        return False
+    return held_spliced(edition, [v for v in row.get("verdicts") or () if isinstance(v, dict)])
 
 
 REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, blanket=True, kept=True, corrects=True, due=due)

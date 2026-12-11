@@ -172,6 +172,35 @@ fa.EDGE_OVERHANG = False
 check("switched off, the overhanging lines are dropped whole", False, "19 Hamlet's sort of" in second() or "20 Cutting remarks" in second())
 fa.EDGE_OVERHANG = True
 
+# STANDS_IN_FILE, OWNED_GAIN, TRIMMED_HELD in the corrected_clues gate: times-940 (1933-02-10) reread 12-11 06:21 gave clean clues
+# ("City famed for its good temper.", "London lawbreakers used to foregather in this district of Europe.") but the filed file kept its
+# held ones, which the neighbours' lines were laid in ("City famed for its dogs are in the war-good temper, ren already hidden", "London
+# breakers used foregather in district of Europe, is more without us."): the reread fills no more lights than the file holds, so it
+# does not improves() it and only corrected_clues takes it, which (a) lost 8 down's held neighbour words to the reread's shorter 2 down
+# ("hidden" stood only in the held 8 down), (b) read "to", "this" and a note's bare "anag", words of several clues, as a gain from a
+# neighbour (gains_neighbour), (c) had no TRIMMED_HELD. The words of the held and reread texts of 940, notes cut off.
+import copy
+
+PAIR = json.loads((Path(__file__).resolve().parent / "fixtures" / "held_reread_940.json").read_text())
+fa.JOINED_HELD.set(True)
+fixed = fa.corrected_clues(copy.deepcopy(PAIR["reread"]), copy.deepcopy(PAIR["held"]))
+check("940: 8 down is its own", "City famed for its good temper.", fixed.get("8-down"))
+check("940: 18 down is the reread's whole", "London lawbreakers used to foregather in this district of Europe.", fixed.get("18-down"))
+check("940: 2 down keeps the 'hidden' only its held clue has", None, fixed.get("2-down"))
+check("940: 3 down, read short, stays held", None, fixed.get("3-down"))
+check("940: 5 down still goes", "China town.", fixed.get("5-down"))
+fa.JOINED_HELD.set(False)
+check("a gained word several clues have is nobody's gain", False,
+      fa.gains_neighbour("Plain clue here", "Plain clue here pigeon", {"1-down": "a pigeon", "2-down": "pigeon too"}))
+check("a gained word one clue has is that clue's", True,
+      fa.gains_neighbour("Plain clue here", "Plain clue here pigeon", {"1-down": "a pigeon", "2-down": "other words"}))
+
+# HYPHEN_ALONE: times-1308 (1934-04-20) 25 across "Nothing gets (5). no- 13 May be seen in the thing in return" shares "may be seen in the"
+# with 13 across, and a run two clues share whole names no spliced one, so the clue number after the line-end hyphen was never looked at:
+# the reread "Nothing gets nothing in return" was "already held".
+held_1308 = puzzle(**{"25_across": "Nothing gets (5). no- 13 May be seen in the thing in return", "13_across": "May be seen in the Marylebone Road"})
+check("a clue number after a line-end hyphen is a fault whatever run the clue shares", ["25-across"], sorted(fa.interleaved_lights(held_1308)))
+
 if fails:
     raise SystemExit(f"{fails} failed")
 print("ok")
