@@ -3190,12 +3190,15 @@ def urgency_tier(unit, serves=frozenset()):
     (supplies_answerless); 1 reads of a published solution for a puzzle lacking answers (reads_published_solution: the
     solution-grid rereads, heading reads, short-grid rereads); 2 the rest of solution_unit (units of an edition that prints a
     missing solution, the Jumbo and TLS solution pages); 3 rereads that correct answers a puzzle holds from a published solution
-    (CORRECTS_HELD: wrong, doubted or another puzzle's); 4 everything else. 12-06: the 3,900 solution-grid rereads (60cf5bb2b3d)
+    (CORRECTS_HELD: wrong, doubted or another puzzle's); 4 everything else; 5 the checks of a model's solve against its printed
+    solution (CHECKS_MODEL), last of all. 12-06: the 3,900 solution-grid rereads (60cf5bb2b3d)
     had no start in hours: the one tier of ~13,000 solution units kept the plan's order (rank, then the newest edition first
     across papers), which put their old editions at places 2,300-13,000 behind newer pages that merely serve; and the ~125 box-conflict rereads,
     which correct wrong answers off a published solution, stood at 16,700-34,500 with the other fixes."""
     if doubted_unit(unit):
         return -1  # an open request names a doubted answer: before every other tier
+    if (unit.get("reason") or "") in CHECKS_MODEL:
+        return 5  # the printed solution read to check a model's solve: after all other work, however its edition serves
     if supplies_answerless(unit):
         return 0
     if reads_published_solution(unit):
@@ -4173,7 +4176,7 @@ def solution_unit(unit):
     if kind not in ("scan", "read"):
         return False
     reason = unit.get("reason") or ""
-    if reason in CORRECTS_HELD:
+    if reason in CORRECTS_HELD or reason in CHECKS_MODEL:
         return False
     if doubted_unit(unit):
         return True  # urgency_tier -1: its request doubts a held answer, so no cap but the last never-read slot holds it
@@ -4196,6 +4199,9 @@ SUPPLY_LIKELY = frozenset(fa.LIKELY) - {fa.LIKELY[3]}
 #: The solution rereads that only correct answers a puzzle holds already (a registry reason flagged `corrects`; fa.RENUMBERED:
 #: the answers sat under another number): solution_unit leaves them with the other fixes.
 CORRECTS_HELD = frozenset((fa.RENUMBERED, *fix_reasons.of("corrects")))
+#: The rereads that read a printed solution only to check the answers a model solved (a registry reason flagged `checks`; their
+#: reads are answers-only, so they stand in fa.SOLUTION_FIXES). They supply no missing answer: no solution_unit, no tier but the last.
+CHECKS_MODEL = frozenset(fix_reasons.of("checks"))
 #: The reasons of rereads that read or link a filed puzzle's answers: the answers-only solution rereads (fa.SOLUTION_FIXES, which
 #: ends with the registry's solution_fix) and the registry's heading and winners reads (fix_reasons "solution").
 SOLUTION_REASONS = frozenset(fa.SOLUTION_FIXES) | frozenset(fix_reasons.of("solution")) | {ftp.SOLUTION_ZONE_READ}
@@ -4207,7 +4213,7 @@ SOLUTION_PREFIXES = (gale_jumbo_read.SOLUTION_PREFIX, gale_tls_read.SOLUTION_PRE
 def solution_reason(reason):
     """Whether a reread of `reason` reads or links the answers of a puzzle that lacks them (solution_unit): SOLUTION_REASONS, or
     TIMES_SOLUTION's (the short-solution rereads, answers-linked and unmerged ones, the host scans); not CORRECTS_HELD's."""
-    return bool(reason) and reason not in CORRECTS_HELD and (reason in SOLUTION_REASONS or reason.startswith(TIMES_SOLUTION))
+    return bool(reason) and reason not in CORRECTS_HELD and reason not in CHECKS_MODEL and (reason in SOLUTION_REASONS or reason.startswith(TIMES_SOLUTION))
 
 
 #: How often (seconds) the Trove articles are planned again: stat-ing

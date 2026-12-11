@@ -152,6 +152,36 @@ check("answers linked reads lead every other solution unit, then the order stand
 check("the other solution units follow, the one that mends blank clues last", (sorted(order[2:4]), order[4]),
       (sorted([short_grid["rel"], short_likely["rel"]]), mend_blank["rel"]))
 
+# The check of a model's solve against its printed solution (reason flagged `checks`): the last tier, no solution unit, not even where its
+# edition serves an unanswered puzzle; every other work stands ahead of it, and it takes no slot a solution read leads with.
+mp = fix_reasons.registered()["20261231_2359_z_model_print"]
+check("the model-print reason is flagged checks, answers-only, kept", (mp.checks, mp.solution_fix, mp.kept, mp.text in eq.CHECKS_MODEL), (True, True, True, True))
+check("it is an answers-only reread (SOLUTION_FIXES) yet no solution reason", (mp.text in fa.SOLUTION_FIXES, eq.solution_reason(mp.text)), (True, False))
+chk = unit("read", "times", "k/1981-01-24", "1981-01-24", rank=2, reason=mp.text, serves=1)
+check("a model-print read is no solution unit, not even where its edition serves", (eq.solution_unit(chk), eq.reads_published_solution(chk)), (False, False))
+check("nor a corrector", mp.text in eq.CORRECTS_HELD, False)
+never = unit("read", "times", "k/1981-01-25", "1981-01-25", rank=1, reason="never read")
+check("its tier is the last", (eq.urgency_tier(chk), eq.urgency_tier(chk, {("times", "k/1981-01-24")}), eq.urgency_tier(never)), (5, 5, 4))
+order = [u["rel"] for u in eq.by_urgency([(2, 0, 0, chk), (2, 1, 0, never), (2, 2, 0, clue), (2, 3, 0, fixers[0]), (2, 4, 0, held), (2, 5, 0, heading)])]
+check("it sorts after every other unit", order[-1], chk["rel"])
+# due(): a model-solved puzzle's row whose verdict links its solution and records no check; once the read records one (answers-only,
+# answersTried, printChecked) or the row's last read was answers-only, it is not due again.
+due = mp.due
+real_model, real_defer = fa.filed_model, fa.deferring_reason
+fa.filed_model = lambda series, number: number == 1
+fa.deferring_reason = lambda row: None
+v1 = {"id": "times-1", "number": 1, "solutionFrom": "d leaf 0", "solution": {"lights": 4, "accepted": 4}}
+row = {"edition": "x/1990-01-01", "verdicts": [v1]}
+check("due for a model-solved puzzle with its solution page held", due(row), True)
+check("not for a puzzle that is not model-solved", due({**row, "verdicts": [{**v1, "id": "times-2", "number": 2}]}), False)
+check("not once the check is recorded or the page was not found",
+      [due({**row, "verdicts": [{**v1, **mark}]}) for mark in ({"answersOnly": True}, {"answersTried": True}, {"printChecked": True},
+                                                                {"solutionFrom": None}, {"refused": "x"}, {"wrongGrid": "other"})], [False] * 6)
+check("not for a row whose last read was answers-only (full_row's copy)", due({**row, "answersOnlyAt": "2026-12-01T00:00:00+00:00"}), False)
+fa.deferring_reason = lambda row: "inputs changed"
+check("it yields to another reason due for the row", due(row), False)
+fa.filed_model, fa.deferring_reason = real_model, real_defer
+
 shutil.rmtree(_home, ignore_errors=True)
 if failed:
     sys.exit(1)

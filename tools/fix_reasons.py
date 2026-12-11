@@ -21,9 +21,9 @@ end) holding:
 `rank` is its RANKS entry. The flags put its text on a list: unfiled_first (edition_queue.UNFILED_FIRST,
 which evidence_reason keeps too), newest_landed (NEWEST_LANDED), fix_landed (FIX_LANDED), blanket
 (BLANKET_PASSES), solution_fix (SOLUTION_FIXES, an answers-only reread), kept (evidence_reason keeps
-it though it is on no other list; implied by unfiled_first). Two flags only steer the queue's order: solution
+it though it is on no other list; implied by unfiled_first). Three flags only steer the queue's order: solution
 (its read links or reads answers a puzzle lacks) and corrects (its reread only corrects answers the puzzle
-already holds, so it goes behind the other fixes; edition_queue.CORRECTS_HELD). `due` is asked by fix_reason() first of
+already holds, so it goes behind the other fixes; edition_queue.CORRECTS_HELD) and checks (edition_queue.urgency_tier's last tier). `due` is asked by fix_reason() first of
 all, in file order; leave it None for a reason another function names. tests/test_fix_reasons.py
 checks the lists against a frozen copy of the pre-registry values, and each registered reason's list
 membership. Keys: a registered module is not reached by a scan, so no scan or solution key moves.
@@ -35,7 +35,7 @@ from pathlib import Path
 from typing import Callable, NamedTuple, Optional
 
 DIR = Path(__file__).resolve().parent / "reasons"
-FLAGS = ("unfiled_first", "newest_landed", "fix_landed", "blanket", "solution_fix", "kept", "solution", "corrects")
+FLAGS = ("unfiled_first", "newest_landed", "fix_landed", "blanket", "solution_fix", "kept", "solution", "corrects", "checks")
 
 
 class Reason(NamedTuple):
@@ -54,6 +54,10 @@ class Reason(NamedTuple):
     # it supplies none that are missing, so edition_queue.solution_unit does not lead the queue with it (Paul 12-06: scan reading
     # is for getting solutions, not for correcting held ones). Leave it False for a reread of a puzzle with answers blank or short.
     corrects: bool = False
+    # checks: its reread reads the printed solution of a puzzle whose answers a model solved, only to check them (the print
+    # replaces a wrong guess, or makes the file published). It supplies no missing answer, so it is no solution_unit and
+    # edition_queue.urgency_tier puts it after every other work, however its other flags read.
+    checks: bool = False
     due: Optional[Callable] = None
     rescan: Optional[Callable] = None  # True: the row's stored scan is stale, scanned again (scan_current is False)
     # waits(pid, row): True while puzzle `pid` is listed for this reread and its source edition's ledger row (the slim

@@ -16480,6 +16480,9 @@ def read_puzzle(d, found, hit, solutions, ocr_first=True):
         verdict.pop("_weak", None)
     if _ANSWERS_TRIED.get("held") and isinstance(verdict, dict) and not verdict.get("answersOnly"):
         verdict["answersTried"] = True
+    elif (isinstance(verdict, dict) and not verdict.get("answersOnly") and verdict.get("solutionFrom")
+          and filed_model(filing_series(paper_of(d)), verdict.get("number"))):
+        verdict["printChecked"] = True  # a full read of a model-solved puzzle's printed solution: the check is made (model_print_due)
     return verdict, puzzle
 
 
@@ -38827,6 +38830,18 @@ SHORT_GAP = 5
 PARTIAL_GAP = 2
 
 
+#: {path: whether the filed puzzle's solutions carry a model's solve (provenance "model")}, set by filed_state's parse.
+_MODEL_FILED = {}
+
+
+def filed_model(series, number):
+    """Whether the filed puzzle `number` of `series` holds a model's solve (its answers are ours until the print says them),
+    as filed_state's last parse of its file saw it; False for none filed. No file is read here beyond filed_state's."""
+    if filed_state(series, number) is None:
+        return False
+    return _MODEL_FILED.get(_HELD_PATH.get((series, number)), False)
+
+
 def filed_state(series, number):
     """(every answer, every clue) filed, of `series`' puzzle `number` as
     its file holds it, or None when none is filed; parsed again only when
@@ -38841,7 +38856,9 @@ def filed_state(series, number):
     stamp = (st.st_mtime_ns, st.st_size)
     hit = _WHOLE.get(p)
     if hit is None or hit[0] != stamp:
-        es = json.loads(p.read_text()).get("entries") or ()
+        puzzle = json.loads(p.read_text())
+        es = puzzle.get("entries") or ()
+        _MODEL_FILED[p] = model_solved(puzzle)
         hit = _WHOLE[p] = (stamp, (all(e.get("solution") for e in es), all(e.get("clue") for e in es)))
         _LIKELY_MOVED.append(True)
     return hit[1]
