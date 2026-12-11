@@ -58,20 +58,38 @@ def line_text(ws):
     return " ".join(w[4] for w in ws)
 
 
-def scan(d):
-    """{"date", "item", "puzzles": [{number, leaf, head, title}], "solutions": [...]}"""
+def edition_lines(d):
+    """({"date", "item", "puzzles": [], "solutions": []}, {leaf: lines}) of edition dir `d`: the lines of each of its crossword
+    pages (pages.json) that has a leaf image, none when it has no djvu text."""
     pages = json.loads((d / "pages.json").read_text())
     leaves = {p["leaf"] for p in pages.get("crossword_pages", ())
               if (d / f"leaf_{p['leaf']:04d}.jpg").exists()}
     found = {"date": pages["date"], "item": pages["item"], "puzzles": [], "solutions": []}
     if not leaves or not (d / "djvu.xml.gz").exists():
-        return found
-    for leaf, lines in fa.leaf_lines(d / "djvu.xml.gz", leaves).items():
+        return found, {}
+    return found, fa.leaf_lines(d / "djvu.xml.gz", leaves)
+
+
+def line_box(ws):
+    """The box (x0, y0, x1, y1) round a line's words."""
+    return (min(w[0] for w in ws), min(w[1] for w in ws), max(w[2] for w in ws), max(w[3] for w in ws))
+
+
+def offset_box(crop, box):
+    """`box` (ink_box of a crop at `crop`'s corner) in the page's pixels, or None when there is none."""
+    if box is None:
+        return None
+    return (crop[0] + box[0], crop[1] + box[1], crop[0] + box[2], crop[1] + box[3])
+
+
+def scan(d):
+    """{"date", "item", "puzzles": [{number, leaf, head, title}], "solutions": [...]}"""
+    found, by_leaf = edition_lines(d)
+    for leaf, lines in by_leaf.items():
         heads, titles = {}, {}
         for ws in lines:
             text = line_text(ws)
-            box = (min(w[0] for w in ws), min(w[1] for w in ws),
-                   max(w[2] for w in ws), max(w[3] for w in ws))
+            box = line_box(ws)
             for pat, into in ((HEAD, heads), (TITLE, titles)):
                 m = pat.match(text)
                 if m and fa.number_of(m.group(1)) in NUMBERS:
@@ -98,10 +116,7 @@ def grid_of(img, hit):
     x0, y0, x1, _ = hit["head"]
     top = hit["titleBox"][3] if "titleBox" in hit else y0 - 1100
     crop = (max(0, x0 - 600), max(0, top), min(img.width, x1 + 700), y0 - 4)
-    box = fa.ink_box(img.crop(crop))
-    if box is None:
-        return None
-    return (crop[0] + box[0], crop[1] + box[1], crop[0] + box[2], crop[1] + box[3])
+    return offset_box(crop, fa.ink_box(img.crop(crop)))
 
 
 def clue_box(img, grid, solutions=()):

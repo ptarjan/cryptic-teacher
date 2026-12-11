@@ -63,18 +63,12 @@ def scan(d):
     """{"date", "item", "puzzles": [{number, leaf, box}], "solutions": [...]}:
     a puzzle's box is its prize text's line, the number the prize text's
     (the banner's is cut short), else the banner's."""
-    pages = json.loads((d / "pages.json").read_text())
-    leaves = {p["leaf"] for p in pages.get("crossword_pages", ())
-              if (d / f"leaf_{p['leaf']:04d}.jpg").exists()}
-    found = {"date": pages["date"], "item": pages["item"], "puzzles": [], "solutions": []}
-    if not leaves or not (d / "djvu.xml.gz").exists():
-        return found
-    for leaf, lines in fa.leaf_lines(d / "djvu.xml.gz", leaves).items():
+    found, by_leaf = listener.edition_lines(d)
+    for leaf, lines in by_leaf.items():
         titles, entries = [], []
         for ws in lines:
             text = listener.line_text(ws)
-            box = (min(w[0] for w in ws), min(w[1] for w in ws),
-                   max(w[2] for w in ws), max(w[3] for w in ws))
+            box = listener.line_box(ws)
             for pat, into in ((TITLE, titles), (ENTRY, entries)):
                 m = pat.search(text) if pat is ENTRY else pat.match(text)
                 if m and number(m) in NUMBERS:
@@ -101,9 +95,7 @@ def grid_of(img, hit):
     if box is not None and crop[1] + box[3] >= crop[3] - 4 and crop[3] < img.height:
         crop = crop[:3] + (img.height,)
         box = fa.ink_box(img.crop(crop))
-    if box is None:
-        return None
-    return (crop[0] + box[0], crop[1] + box[1], crop[0] + box[2], crop[1] + box[3])
+    return listener.offset_box(crop, box)
 
 
 def clue_box(img, grid, hit, words=()):
