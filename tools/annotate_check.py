@@ -87,6 +87,7 @@ import annotate_rows
 import apply_annotations
 import await_preamble
 import blog_post
+import blog_prefetch
 import discard_alert
 import downloads
 import fetch_puzzle
@@ -142,17 +143,10 @@ def run(args):
     return p.returncode, (p.stdout + p.stderr).strip()
 
 
-# Which blog explains a series clue by clue, where tools/series.py does not
-# already say. Every series here is covered by fifteensquared.net.
-FIFTEENSQUARED = {"cryptic", "quiptic", "everyman", "independent", "indysunday",
-                  "cyclops"}
-
-
 def blog_of(puzzle):
     """(host, search words) for a blog that explains this puzzle, or None."""
     s = series.of(puzzle)
-    host = (series.meta(s) or {}).get("blog") if s in series.SERIES else None
-    host = host or ("fifteensquared.net" if s in FIFTEENSQUARED else None)
+    host = blog_prefetch.host_of(puzzle)
     if not host:
         return None
     kind = series.SERIES[s].get("kind", "")

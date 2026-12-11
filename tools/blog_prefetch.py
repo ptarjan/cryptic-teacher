@@ -44,7 +44,7 @@ HOSTS = {
 }
 #: Hosts whose post titles may print the number with a thousands comma.
 COMMA_HOSTS = {"fifteensquared.net"}
-#: Series fifteensquared blogs that tools/series.py gives no blog (annotate_check.FIFTEENSQUARED).
+#: Series fifteensquared blogs that tools/series.py gives no blog (annotate_check.blog_of asks host_of).
 FIFTEENSQUARED = {"cryptic", "quiptic", "everyman", "independent", "indysunday", "cyclops"}
 
 #: Series -> (title must match, title must not match): how each blog heads a post.
