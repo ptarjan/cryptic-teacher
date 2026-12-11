@@ -33,20 +33,18 @@ import json
 import pickle
 import re
 import sys
-import time
 import unicodedata
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 import clue_repair
 import clue_text
 import downloads
 import provenance
+from http_fetch import polite_bytes as get
 
 TOOL = "tools/privateeye_wayback.py"
 DIR = downloads.PRIVATE_EYE_WAYBACK
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128 Safari/537.36"
 ISSUE_OFFSET = 845
 MAX_NODES = 4_000_000
 # Longest line of blocks in any of the 777 Cyclops 15x15s filed (a column's).
@@ -61,18 +59,6 @@ PAGES = [("private-eye.co.uk/xword.htm", "exact", None),
          ("private-eye.co.uk/sections.php", "prefix", "original:.*section_link=crossword.*")]
 FILES = [("private-eye.co.uk/download/", "prefix", "original:.*puz"),
          ("private-eye.co.uk/images/grid", "prefix", None)]
-
-
-def get(url, tries=4):
-    err = None
-    for i in range(tries):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            return urllib.request.urlopen(req, timeout=120).read()
-        except Exception as e:  # Wayback drops connections under load
-            err = e
-            time.sleep(5 * (i + 1))
-    raise err
 
 
 def cdx(url, match, flt=None, to="2013"):
@@ -119,7 +105,6 @@ def fetch():
             got += 1
         except Exception as e:
             print(f"{ts} {orig}: {e}", file=sys.stderr)
-        time.sleep(1)
     print(f"{len(rows)} captures listed, {got} downloaded to {DIR}")
     save_summary()
 
@@ -387,11 +372,10 @@ def fetch_ia(numbers=None):
         if path.exists():
             continue
         try:
-            path.write_bytes(get(IA_TEXT.format(issue=issue), tries=2))
+            path.write_bytes(get(IA_TEXT.format(issue=issue)))
             got += 1
         except Exception as e:
             print(f"cyclops-{n} (issue {issue}): {e}", file=sys.stderr)
-        time.sleep(1)
     print(f"{got} scan texts downloaded to {DIR / 'ia'}")
     save_summary()
 

@@ -18,7 +18,7 @@ Written answers are marked as the blog's write-up (solutions.blog/url/date),
 which is what a write-up keyed grid is everywhere else in the corpus.
 
 Posts are fetched over the web from the blog's WordPress API a month at a time
-(about 1 request a second) and cached under ~/.cache/cryptic-teacher/tftt, not
+(at the blog's crawl delay, tools/http_fetch.py) and cached under ~/.cache/cryptic-teacher/tftt, not
 in the repo.
 
   python3 tools/apply_blog_answers.py --series times --check-only times-24473
@@ -30,57 +30,40 @@ import itertools
 import json
 import re
 import sys
-import time
 import unicodedata
 import urllib.error
-import urllib.request
 from collections import Counter
 from pathlib import Path
 
 import apply_solution
 import bigdave_layout
 import blog_comment_rows
+import fetch_wp_blog
 import lean_tables
 import parse_timesforthetimes as ptt
 import provenance
 from fetch_puzzle import read_puzzle_file, reindex, write_puzzle_file
 from groups import entry_id
 
-UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 API = "https://timesforthetimes.co.uk/wp-json/wp/v2/posts"
-FIELDS = "id,date,slug,link,title,content,categories"
+FIELDS = fetch_wp_blog.FIELDS
 CACHE = Path.home() / ".cache" / "cryptic-teacher" / "tftt"
 PUZZLES = Path(__file__).resolve().parent.parent / "puzzles"
-DELAY = 1.0
 #: Blog categories (parse_timesforthetimes.SERIES) that hold each series.
 CATEGORIES = {"times": (11, 21, 26)}
 #: Puzzle numbers a series' posts can carry; anything else is another puzzle.
 NUMBER_RANGE = {"times": (20000, 29999)}
 
-_last = [0.0]
 
-
-def get(url, tries=4):
-    """JSON and headers for `url`, at most one request a second."""
-    wait = DELAY - (time.time() - _last[0])
-    if wait > 0:
-        time.sleep(wait)
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    for attempt in range(tries):
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                _last[0] = time.time()
-                return json.load(r), r.headers
-        except urllib.error.HTTPError as e:
-            if e.code == 400:                 # WordPress: page past the end
-                return [], {}
-            if attempt == tries - 1:
-                raise
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
-            if attempt == tries - 1:
-                raise
-        time.sleep(10 * 2 ** attempt)
+def get(url):
+    """JSON and headers for `url` (fetch_wp_blog.get: paced and retried as the blog's row in
+    tools/http_fetch.py says); ([], {}) for a page past the end."""
+    try:
+        return fetch_wp_blog.get(url)
+    except urllib.error.HTTPError as e:
+        if e.code == 400:                 # WordPress: page past the end
+            return [], {}
+        raise
 
 
 def month_posts(cat, year, month):

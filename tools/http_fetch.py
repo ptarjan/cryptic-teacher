@@ -80,6 +80,11 @@ HOSTS = {
     # Somebody else's CDN (the Globe's puzzle host): a ban would take the
     # puzzle away from every future run.
     "cdn-us.amuselabs.com": {"delay": 1.0},
+    # The Guardian's pages and its static files.
+    "theguardian.com": {"timeout": 60, "delay": 1.0},
+    "guim.co.uk": {"timeout": 60, "delay": 1.0},
+    "listenercrossword.com": {"timeout": 60, "delay": 2.0},
+    "livejournal.com": {"ua": BROWSER_120_UA, "timeout": 60, "delay": 0.5},
     "archive.org": {"ua": CONTACT_UA, "timeout": 120, "delay": 0.3},
     # Wayback throttles by IP at about 15 requests a minute.
     "web.archive.org": {"timeout": 90, "delay": 4.0},
@@ -132,6 +137,36 @@ class Reply(NamedTuple):
     value: object  # parse(body) when a parse was given, else None
 
 
+#: Range requests one cut-short reply may take.
+RESUMES = 12
+
+
+def _read(url, ua, timeout):
+    """(final url, headers, whole body) of one request. Wayback often cuts a long reply short
+    mid-stream (http.client.IncompleteRead): the bytes already received are kept and the rest is
+    asked for with a Range request, so a cut costs only the tail, while each resume gains some."""
+    ask, body = {"User-Agent": ua}, b""
+    for _ in range(RESUMES):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=ask), timeout=timeout) as r:
+                if body and r.status != 206:
+                    body = b""  # a whole reply (Range ignored): start over
+                try:
+                    return r.geturl(), r.headers, body + r.read()
+                except http.client.IncompleteRead as err:
+                    body, gained = body + err.partial, len(err.partial)
+        except urllib.error.HTTPError as err:
+            if err.code == 416 and body:  # nothing left to send: it was complete
+                return url, err.headers, body
+            raise
+        if not gained:
+            break  # a resume that gained nothing: the caller asks afresh
+        ask["Range"] = f"bytes={len(body)}-"
+        _done(url)
+        pace(url)
+    raise http.client.IncompleteRead(body)
+
+
 def polite_reply(url, *, parse=None, ua=None, timeout=None, backoff=None):
     """One GET as a Reply, paced and retried as the module docstring says.
     `parse(body)` runs inside the retry: a ValueError from it asks again."""
@@ -140,9 +175,7 @@ def polite_reply(url, *, parse=None, ua=None, timeout=None, backoff=None):
     for wait in (p.backoff if backoff is None else backoff) + (None,):
         pace(url)
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": ua})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                final, headers, body = r.geturl(), r.headers, r.read()
+            final, headers, body = _read(url, ua, timeout)
             value = parse(body) if parse else None
             return Reply(final, headers, body, value)
         except urllib.error.HTTPError as err:

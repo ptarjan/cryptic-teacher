@@ -593,19 +593,20 @@ WINDOW_DAYS = 35
 def fetch_text(ident):
     """The djvu text of archive.org item `ident`, cached on disk, '' when absent."""
     import urllib.error
-    import urllib.request
 
     import downloads
+    import http_fetch
     global CACHE
     CACHE = CACHE or downloads.NATION_SCANS / "key-text"
     CACHE.mkdir(parents=True, exist_ok=True)
     path = CACHE / f"{ident}.txt"
     if not path.exists():
         url = f"https://archive.org/download/{ident}/{ident}_djvu.txt"
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (crossword archive reader)"})
         try:
-            path.write_bytes(urllib.request.urlopen(req, timeout=600).read())
-        except urllib.error.HTTPError:
+            path.write_bytes(http_fetch.polite_bytes(url, timeout=600))
+        except urllib.error.HTTPError as err:
+            if err.code in http_fetch.RETRY_STATUSES:
+                raise  # busy, not absent: an empty file would stand for good
             path.write_bytes(b"")
     return path.read_text(errors="replace")
 
@@ -613,17 +614,16 @@ def fetch_text(ident):
 def issue_ids():
     """{date: item id} of archive.org's per-issue sim_nation items of 1948-49."""
     import json
-    import urllib.request
 
     import downloads
+    import http_fetch
     cache = downloads.NATION_SCANS / "key-text"
     cache.mkdir(parents=True, exist_ok=True)
     path = cache / "issues.json"
     if not path.exists():
         url = ("https://archive.org/advancedsearch.php?q=identifier%3Asim_nation_194*"
                "&fl%5B%5D=identifier&rows=1000&output=json")
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (crossword archive reader)"})
-        path.write_bytes(urllib.request.urlopen(req, timeout=120).read())
+        path.write_bytes(http_fetch.polite_bytes(url))
     docs = json.loads(path.read_text())["response"]["docs"]
     out = {}
     for d in docs:

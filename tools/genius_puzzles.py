@@ -39,9 +39,7 @@ import html
 import json
 import re
 import sys
-import time
 import urllib.error
-import urllib.request
 from pathlib import Path
 import enumeration
 import fetch_fifteensquared as fsq
@@ -55,7 +53,7 @@ import downloads
 import media_manifest
 import reconstruct_grid as rg
 from fetch_puzzle import correct_source_answers, puzzle_path, write_puzzle_file
-
+from http_fetch import polite_bytes as get
 
 SERIES = "genius"
 CATEGORY = "Guardian Genius"
@@ -64,7 +62,6 @@ INDEX = CACHE / "index.json"
 PDFS = CACHE / "pdf"
 ARTICLES = CACHE / "article"
 GENERATOR = "tools/genius_puzzles.py"
-UA = {"User-Agent": "Mozilla/5.0 (cryptic-teacher; github.com/ptarjan/cryptic-teacher)"}
 SITE = "https://www.theguardian.com"
 LISTING = SITE + "/crosswords/series/genius?page={}"
 #: "/crosswords/2025/apr/07/genius-crossword-no-262", "/crosswords/2014/dec/01/genius-crossword-138",
@@ -77,25 +74,6 @@ STATIC_IMAGE = re.compile(r'https://i\.guim\.co\.uk/img/static/([^"\s?&]+?\.(?:j
 PDF = re.compile(r'https?://(?:uploads|static)\.guim\.co\.uk/[^"\\\s<>&]+?\.pdf', re.IGNORECASE)
 MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
-#: Seconds between requests to the Guardian.
-PAUSE = 1
-
-
-def get(url, timeout=60, tries=3):
-    for k in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA),
-                                        timeout=timeout) as r:
-                return r.read()
-        except urllib.error.HTTPError as e:
-            if e.code in (403, 404, 410):
-                raise
-            if k == tries - 1:
-                raise
-        except (urllib.error.URLError, TimeoutError):
-            if k == tries - 1:
-                raise
-        time.sleep(5 * (k + 1))
 
 
 # ------------------------------------------------------------------ index
@@ -117,7 +95,6 @@ def index(log=print):
             break
         arts.update(new)
         page += 1
-        time.sleep(PAUSE)
     out = {}
     for n, m in sorted(arts.items()):
         date = datetime.date(int(m.group(2)), MONTHS[m.group(3)], int(m.group(4))).isoformat()
@@ -134,7 +111,6 @@ def index(log=print):
             continue
         row.update(pdf_of(n, body, footer))
         out[str(n)] = row
-        time.sleep(PAUSE)
     for n in unlisted(out):
         row = guess(n, out, old, footer)
         if row:
@@ -185,8 +161,6 @@ def guess(n, rows, old, footer):
                 body = get(url).decode("utf-8", "replace")
             except urllib.error.HTTPError:
                 continue
-            finally:
-                time.sleep(PAUSE)
             return dict({"url": url, "date": day.isoformat(), "guessed": True},
                         **pdf_of(n, body, footer))
     return None
@@ -246,14 +220,12 @@ def fetch_article(n, row):
     of a Genius with no PDF prints the clues, and its grid is one of these."""
     ARTICLES.mkdir(parents=True, exist_ok=True)
     body = get(row["url"])
-    time.sleep(PAUSE)
     for k, path in enumerate(sorted(set(STATIC_IMAGE.findall(body.decode("utf-8", "replace"))))):
         data = get("https://static.guim.co.uk/" + path)
         (ARTICLES / f"{n}-{k}.img").write_bytes(data)
         media_manifest.record(FILES, ARTICLES / f"{n}-{k}.img", key=f"image/{int(n)}-{k}")
         if _held:
             _held.add(f"image/{int(n)}-{k}")
-        time.sleep(PAUSE)
     tmp = article_path(n).with_suffix(".tmp")
     tmp.write_bytes(body)
     tmp.replace(article_path(n))
@@ -291,7 +263,6 @@ def fetch(numbers=None, log=print):
         tmp.replace(pdf_path(n))
         saved("pdf", n, pdf_path(n))
         got += 1
-        time.sleep(PAUSE)
     log(f"fetched {got}; {len(failed)} unreachable {failed[:10]}")
     return got
 

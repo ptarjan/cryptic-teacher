@@ -40,8 +40,6 @@ import io
 import logging
 import re
 import sys
-import time
-import urllib.request
 from collections import Counter, defaultdict
 import enumeration
 import downloads
@@ -51,13 +49,13 @@ import provenance
 from fetch_puzzle import (grade_model_fill, print_grade, puzzle_path,
                           read_puzzle_file, write_puzzle_file)
 from groups import is_pointer
+from http_fetch import polite_bytes
 
 
 SERIES = "listener"
 CACHE = downloads.LISTENER
 SITE = "https://www.listenercrossword.com"
 GENERATOR = "tools/listener_puzzles.py"
-UA = {"User-Agent": "Mozilla/5.0 (cryptic-teacher; github.com/ptarjan/cryptic-teacher)"}
 
 #: The archive PDFs' numbers. Each one's print day is the site's year index's
 #: (gale_listener.index()), the one table every Listener filer dates by.
@@ -103,25 +101,12 @@ def with_alterations(number, entries):
 BAR_RATIO = 1.6
 
 
-def get(url, tries=3):
-    for attempt in range(tries):
-        try:
-            req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read()
-        except Exception as e:
-            if getattr(e, "code", None) == 404 or attempt == tries - 1:
-                raise
-            time.sleep(5 * (attempt + 1))
-
-
 def pdf_bytes(name):
     """The archive PDF `name` ("List0001.pdf"), cached under CACHE/pdf."""
     path = CACHE / "pdf" / name
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(get(f"{SITE}/PDF/Archive/{name}"))
-        time.sleep(2)
+        path.write_bytes(polite_bytes(f"{SITE}/PDF/Archive/{name}"))
     return path.read_bytes()
 
 

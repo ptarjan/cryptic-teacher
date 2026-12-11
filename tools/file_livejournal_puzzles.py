@@ -27,9 +27,8 @@ import html
 import json
 import re
 import sys
-import time
-import urllib.request
 import downloads
+import http_fetch
 
 TOOL = "tools/file_livejournal_puzzles.py"
 CACHE = downloads.LIVEJOURNAL
@@ -37,9 +36,7 @@ HTML = CACHE / "html"
 PARSED = CACHE / "parsed.jsonl"
 GRIDS = CACHE / "grids.jsonl"
 HOST = "https://times-xwd-times.livejournal.com"
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
 CLUB_CATEGORY = 24
-POLITE = 0.5
 
 #: Club number -> LiveJournal post id, for each Club Monthly write-up the
 #: WordPress blog lacks (checked 2026-10-13 by its REST search and category 24).
@@ -78,9 +75,7 @@ DATE = re.compile(r'aentry-head__date">\s*<time>\s*([A-Z][a-z]+ \d{1,2} \d{4}), 
 
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read().decode("utf-8", "replace")
+    return http_fetch.polite_bytes(url).decode("utf-8", "replace")
 
 
 def scan(month):
@@ -92,7 +87,6 @@ def scan(month):
         seen.update(new)
         if not new or "skip=" not in page:
             break
-        time.sleep(POLITE)
     return [(i, t) for i, t in seen.items()
             if CLUB_TITLE.search(t) and not re.search(r"quick", t, re.I)]
 
@@ -103,7 +97,6 @@ def page(pid):
     if not path.exists():
         HTML.mkdir(parents=True, exist_ok=True)
         path.write_text(get(f"{HOST}/{pid}.html"), encoding="utf-8")
-        time.sleep(POLITE)
     return path.read_text(encoding="utf-8")
 
 

@@ -40,12 +40,12 @@ import re
 import sys
 import time
 import urllib.error
-import urllib.request
 from pathlib import Path
 import fetch_fifteensquared as fsq
 import file_blog_puzzles
 import ft_pdf_failed
 import ft_puzzles
+import http_fetch
 import media_manifest
 import parse_timesforthetimes as tftt
 import puzzle_integrity
@@ -69,7 +69,6 @@ LEDGER = CACHE / "attempts.jsonl"
 GENERATOR = "tools/ft_pdf_puzzles.py"
 #: The acquirer a puzzle names when its PDF came from Wayback, not media.ft.com.
 GENERATOR_WAYBACK = "tools/ft_pdf_puzzles.py --wayback"
-UA = {"User-Agent": "Mozilla/5.0 (cryptic-teacher; github.com/ptarjan/cryptic-teacher)"}
 CDX = "https://web.archive.org/cdx/search/cdx"
 #: The listing's address changed with the site: /arts/crossword to 2013, then
 #: /life-arts/crossword, then /crossword, which listed PDFs to early 2018 and
@@ -79,8 +78,6 @@ PAGES = ("ft.com/arts/crossword", "www.ft.com/arts/crossword*",
 #: The listing links no PDF once the puzzles went interactive: its 2019 and
 #: later captures list article pages only (checked at 2019-06, 2021-05, 2023-06).
 LISTING_UNTIL = "20190101"
-#: Seconds between Wayback requests; faster than this it starts refusing.
-WAYBACK_PAUSE = 10
 
 #: "June 15 2010: Puzzle 13,412". Until 2009 the link is to an article page
 #: (/cms/s/2/<id>.html) that carries the PDF's link; from 2010, to the PDF.
@@ -110,32 +107,6 @@ PDF_IN_PAGE = re.compile(r'(?:https?://media\.ft\.com)?/cms/[0-9a-f\-]{36}\.pdf'
 
 # ------------------------------------------------------------------ http
 
-def _read_all(url, timeout):
-    """The whole body at url. Wayback often cuts a long reply short mid-stream
-    (http.client.IncompleteRead); the bytes already received are kept and the
-    rest asked for with a Range request, so a cut costs only the tail."""
-    body, headers = b"", dict(UA)
-    for _ in range(12):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=headers),
-                                        timeout=timeout) as r:
-                if r.status != 206:
-                    body = b""  # a whole reply (Range ignored or none asked): start over
-                try:
-                    return body + r.read()
-                except http.client.IncompleteRead as e:
-                    body += e.partial
-                    got = len(e.partial)
-        except urllib.error.HTTPError as e:
-            if e.code == 416 and body:  # nothing left to send: it was complete
-                return body
-            raise
-        if not got:
-            break  # a resume that gained nothing: give up, get() retries
-        headers = {**UA, "Range": f"bytes={len(body)}-"}
-    raise http.client.IncompleteRead(body)
-
-
 def get_capture(url, log=print):
     """The PDF at `url` through Wayback: each capture of that exact URL, newest
     first, until one arrives whole (a capture's body can be cut at the same
@@ -145,7 +116,6 @@ def get_capture(url, log=print):
     rows = json.loads(get(f"{CDX}?url={url}&output=json&fl=timestamp&filter=statuscode:200",
                           timeout=90, tries=2).decode() or "[]")[1:]
     for (ts,) in sorted(rows, reverse=True)[:6]:
-        time.sleep(WAYBACK_PAUSE)
         try:
             data = get(f"https://web.archive.org/web/{ts}id_/{url}", timeout=60, tries=2)
         except Exception as e:
@@ -157,20 +127,9 @@ def get_capture(url, log=print):
 
 
 def get(url, timeout=60, tries=3):
-    """The bytes at url; raises the last error. Wayback rate-limits with 429
-    and drops connections, so both are retried after a pause."""
-    for i in range(tries):
-        try:
-            return _read_all(url, timeout)
-        except urllib.error.HTTPError as e:
-            if e.code not in (429, 500, 502, 503, 504) or i == tries - 1:
-                raise
-        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
-            if i == tries - 1:
-                raise
-        # Wayback refuses connections outright for a while once pressed.
-        time.sleep(30 * (i + 1))
-    raise AssertionError("unreachable")
+    """The bytes at url, paced and resumed by tools/http_fetch.py; raises the last error. Wayback
+    refuses connections outright for a while once pressed, so its retries wait longer."""
+    return http_fetch.polite_bytes(url, timeout=timeout, backoff=(30, 60)[:tries - 1])
 
 
 # ------------------------------------------------------------------ index
@@ -229,7 +188,6 @@ def index(log=print, stride_days=0):
         except Exception as e:                    # one dead capture is one capture
             log(f"  {ts}: {type(e).__name__}: {e}")
             continue
-        time.sleep(WAYBACK_PAUSE)
         for number, day, url in page_links(page):
             idx["puzzles"].setdefault(str(number), {"date": day, "url": url})
         idx["read"].append(key)
@@ -285,7 +243,6 @@ def media_pdfs(hosts=PDF_HOSTS, spans=None, cache_name="orphans_cdx.json"):
                     cache["pages"][f"{host} {lo}"] = n
                     save()
                     queue += [(host, lo, hi, p) for p in range(n)]
-                    time.sleep(WAYBACK_PAUSE)
                     continue
                 # Only the three fields used, no collapse (it makes a wildcard
                 # host scan far slower).
@@ -307,7 +264,6 @@ def media_pdfs(hosts=PDF_HOSTS, spans=None, cache_name="orphans_cdx.json"):
                     found.append([r[0], r[1].replace(":80/", "/")])
             cache["rows"][key] = found
             save()
-            time.sleep(WAYBACK_PAUSE)
         todo = failed
         if not todo:
             break
@@ -347,8 +303,6 @@ def orphans(log=print, rows=None, wanted=None, seen_name="orphans_seen.json"):
         except Exception as e:
             log(f"  {url}: {type(e).__name__}")
             continue
-        finally:
-            time.sleep(WAYBACK_PAUSE)
         seen.add(url)
         seen_file.write_text(json.dumps(sorted(seen)))
         held = idx["puzzles"].get(str(number))
@@ -463,7 +417,7 @@ FETCH_CAUSES = {
 
 def failure(e):
     """The FETCH_CAUSES key an exception from get() is, given it was not a 403/404."""
-    return "transient" if not isinstance(e, urllib.error.HTTPError) or e.code in (429, 500, 502, 503, 504) else None
+    return "transient" if not isinstance(e, urllib.error.HTTPError) or e.code in http_fetch.RETRY_STATUSES else None
 
 
 def pdf_of_page(page):
@@ -492,8 +446,6 @@ def fetch_one(number, url):
     why, cause = [], "pdf-not-archived"
     for how, u in tries:
         try:
-            if how == "wayback":
-                time.sleep(WAYBACK_PAUSE)
             data = get(u, timeout=60, tries=2)
         except Exception as e:
             why.append(f"{how}: {getattr(e, 'code', type(e).__name__)}")
