@@ -17,7 +17,10 @@ its id from the pending list as it lands, so a stopped run resumes.
 
 Each canberra-N names the times-N it reprints in source.reprintOf. Where that
 is held, the Canberra copy's answers, counts, missing words and annotated
-clues go into it (reprints.merged); where not, the Canberra copy is filed as
+clues go into it (reprints.merged), and where the original is a model's fill and the
+copy holds the paper's printed key the key is carried in first
+(carry_reprint_answers.write_carried: the misses graded, a wrong answer's
+annotation dropped for the redo; two lights may differ, more is left pending); where not, the Canberra copy is filed as
 it, dated by its own archive.org reading or else its dated neighbours'
 numbering, held files and readings alike (undated where a holiday leaves
 that open). A copy on another grid, answering a light otherwise, or naming an
@@ -255,6 +258,24 @@ def read_as(oid, claimants):
     return sure[0] if len(sure) == 1 else None
 
 
+#: A blank Canberra copy of a model-answered original is kept this many days from its filing, for the
+#: solution its paper prints later to be read into it (trove_solution_ocr.fill_corpus): folded blank,
+#: the copy would take its printed key with it, and the model's answers would never be checked.
+KEY_WAIT_DAYS = 60
+
+
+def waits_for_key(held, canberra, today=None):
+    """Why `canberra`, a copy without answers of the model-answered `held`, is not folded yet, or None."""
+    if any(e.get("solution") for e in canberra["entries"]) or (held.get("solutions") or {}).get("origin") != "model":
+        return None
+    since = (canberra.get("source") or {}).get("acquiredOn")
+    today = today or datetime.date.today()
+    if since and (today - datetime.date.fromisoformat(since)).days < KEY_WAIT_DAYS:
+        return (f"{held['id']} holds a model's answers and this copy none: kept until its printed solution "
+                f"is read (to {KEY_WAIT_DAYS} days from {since})")
+    return None
+
+
 def fold_canberra(cid, canberra, ctx):
     """(original id, its puzzle, generator) for Canberra file `cid`, or an
     error string."""
@@ -271,8 +292,19 @@ def fold_canberra(cid, canberra, ctx):
         return f"{oid} is claimed by {', '.join(sorted(rivals))} too: name the true original by hand"
     if path := puzzle_paths.find(oid):
         held = fetch_puzzle.read_puzzle_file(path)
-        if why := reprints.mismatch(held, canberra):
+        if why := waits_for_key(held, canberra):
+            return why
+        if why := reprints.mismatch(held, canberra, reprints.answer_slack(held, canberra)):
             return f"not {oid}'s print: {why}"
+        if (key := reprints.carried(held, canberra)) is not None:
+            # The original is a model's fill and this print holds the paper's key: the original takes
+            # it first (carry_reprint_answers: the misses are graded, the annotation of each wrong
+            # answer dropped for the redo, the provenance and write checks applied), else the fold
+            # would leave the key behind in a file about to go.
+            import carry_reprint_answers
+            if not ctx.get("dry") and not carry_reprint_answers.write_carried(oid, cid, key, path):
+                return f"the key it prints is not carried into {oid} (named above): left pending"
+            held = key if ctx.get("dry") else fetch_puzzle.read_puzzle_file(path)
         return oid, reprints.merged(held, canberra), None
     if "dates" not in ctx:
         ctx["dates"] = times_dates()
@@ -301,7 +333,7 @@ def main(argv=None):
                   key=lambda i: series_meta.parse_id(i))
     if named:
         todo = [i for i in todo if i in named]
-    folded, ctx = 0, {}
+    folded, ctx = 0, {"dry": a.dry_run}
     for rid in todo:
         path = puzzle_paths.find(rid)
         if path is None:

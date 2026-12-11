@@ -761,17 +761,23 @@ def puzzle_day(pid):
     return datetime.date(1900 + yy if yy > 50 else 2000 + yy, int(m.group(2)), int(m.group(3)))
 
 
+def want_priority(cols):
+    """The priority column (the last, 1 or 2) of a want-list row's `cols`: 1 where there is none."""
+    return int(cols[4]) if len(cols) > 4 and cols[4].isdigit() else 1
+
+
 def wanted_puzzles(want, year=None):
-    """[(puzzle id, date)] of the Canberra rows of the want-list tsv, oldest first."""
-    rows = []
+    """[(puzzle id, date)] of the Canberra rows of the want-list tsv: priority 1 (no answers) before 2
+    (a model's answers a printed key would check), each oldest first."""
+    rows = {}
     with open(want, encoding="utf-8") as f:
         for line in f:
-            m = re.match(r"(canberra-\d{6})\t", line)
-            if m:
-                day = puzzle_day(m.group(1))
+            cols = line.rstrip("\n").split("\t")
+            if re.fullmatch(r"canberra-\d{6}", cols[0]):
+                day = puzzle_day(cols[0])
                 if year is None or day.year == year:
-                    rows.append((m.group(1), day))
-    return sorted(dict.fromkeys(rows), key=lambda r: r[1])
+                    rows[(cols[0], day)] = min(want_priority(cols), rows.get((cols[0], day), 9))
+    return sorted(rows, key=lambda r: (rows[r], r[1]))
 
 
 PAIRS = "pairs.tsv"
@@ -809,7 +815,7 @@ def wanted_articles(want, year=None, out=None):
     oldest first, those of `year` only when given. The edition is trove/<article>/<date>; a row whose
     edition is trove/<date> (no article in the index when the list was made) is looked up in the
     index (`out`) for the crossword-looking articles of that date and the two after."""
-    rows = []
+    rows, rank = [], {}
     with open(want, encoding="utf-8") as f:
         for line in f:
             cols = line.rstrip("\n").split("\t")
@@ -818,13 +824,13 @@ def wanted_articles(want, year=None, out=None):
             m = re.fullmatch(r"trove/(?:(\d+)/)?(\d{4}-\d\d-\d\d)", cols[1])
             if not m or (year is not None and not m.group(2).startswith(f"{year}-")):
                 continue
-            if m.group(1):
-                rows.append((m.group(1), m.group(2)))
-            elif out:
-                day = datetime.date.fromisoformat(m.group(2))
-                rows += [(a, m.group(2)) for k in range(3)
-                         for a in day_hits(out, day + datetime.timedelta(days=k))]
-    return sorted(dict.fromkeys(rows), key=lambda r: r[1])
+            found = [(m.group(1), m.group(2))] if m.group(1) else [
+                (a, m.group(2)) for k in range(3) for a in day_hits(
+                    out, datetime.date.fromisoformat(m.group(2)) + datetime.timedelta(days=k))] if out else []
+            rows += found
+            for r in found:
+                rank[r] = min(want_priority(cols), rank.get(r, 9))
+    return sorted(dict.fromkeys(rows), key=lambda r: (rank[r], r[1]))
 
 
 def zones_complete(out, zones, aid):

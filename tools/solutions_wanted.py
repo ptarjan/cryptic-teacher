@@ -291,12 +291,30 @@ def refresh(rows, pending=(), today=None, state=None, classified=None, fx=None, 
     return classified
 
 
+def priority(pid):
+    """1: a puzzle with no answers anywhere. 2: a Canberra copy waiting to fold (reprints.pending) into a Times
+    original whose answers are a model's: its printed key would check them, so it comes after every puzzle with
+    none (fetch_trove.wanted_puzzles and wanted_articles take priority 1 first)."""
+    import fetch_puzzle
+    import puzzle_paths
+    import reprints
+    if not pid.startswith("canberra-") or pid not in reprints.pending():
+        return 1
+    try:
+        original = reprints.original_of(fetch_puzzle.read_puzzle_file(puzzle_paths.find(pid)))
+        held = fetch_puzzle.read_puzzle_file(puzzle_paths.find(original)) if original else None
+    except (SystemExit, OSError, ValueError, KeyError):
+        return 1
+    return 2 if held and (held.get("solutions") or {}).get("origin") == "model" else 1
+
+
 def write_tsv(path, classified):
-    """The wanted-solutions list: id, edition, how we know, status, priority (1: puzzles with no answers)."""
+    """The wanted-solutions list: id, edition, how we know, status, priority (1: puzzles with no answers; 2: a
+    Canberra copy of a Times puzzle whose answers are a model's, priority())."""
     with open(path, "w", encoding="utf-8") as f:
         f.write("id\tedition\thow\tstatus\tpriority\n")
         for c in sorted(classified, key=lambda c: (c["series"], c["id"])):
-            f.write(f"{c['id']}\t{c['edition']}\t{c['how']}\t{c['status']}\t1\n")
+            f.write(f"{c['id']}\t{c['edition']}\t{c['how']}\t{c['status']}\t{priority(c['id'])}\n")
 
 
 def self_test():

@@ -27,8 +27,8 @@ import reprints
 from fetch_puzzle import grade_model_fill, read_puzzle_file, write_puzzle_file
 
 
-#: A model fill and the paper's key may differ in this many lights; the key wins.
-MAX_DIFFERING = 2
+#: A model fill and the paper's key may differ in this many lights; the key wins (reprints.MAX_DIFFERING).
+MAX_DIFFERING = reprints.MAX_DIFFERING
 
 
 def pairs(only=()):

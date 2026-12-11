@@ -92,7 +92,7 @@ def candidates(index, counts, only=(), canberra=ROOT / "puzzles" / "canberra"):
         if oid is None:
             continue
         o = read_puzzle_file(puzzle_paths.find(oid))
-        if (o.get("date") or "") > c["date"] or reprints.mismatch(o, c):
+        if (o.get("date") or "") > c["date"] or reprints.mismatch(o, c, reprints.answer_slack(o, c)):
             continue
         found[c["id"]] = oid
     return found

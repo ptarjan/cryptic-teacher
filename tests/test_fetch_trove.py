@@ -219,3 +219,20 @@ print([u["rel"] for u in ft.plan()], [d.name for d in t.article_dirs(downloads.T
     print("ok   Trove plans off the manifests once complete")
 finally:
     shutil.rmtree(t, ignore_errors=True)
+
+# Does the want list put priority 1 (no answers) before priority 2 (a model's answers a printed key would
+# check), each oldest first, and read a row with no priority column as 1?
+with tempfile.TemporaryDirectory() as _d:
+    _want = os.path.join(_d, "want.tsv")
+    with open(_want, "w", encoding="utf-8") as _f:
+        _f.write("id\tedition\thow\tstatus\tpriority\n"
+                 "canberra-750101\ttrove/111/1975-01-02\tx\tb\t2\n"
+                 "canberra-760101\ttrove/222/1976-01-02\tx\tb\t1\n"
+                 "canberra-740101\ttrove/333/1974-01-02\tx\tb\t2\n"
+                 "canberra-770101\ttrove/444/1977-01-02\n")
+    _ids = [p for p, _ in ft.wanted_puzzles(_want)]
+    _arts = [a for a, _ in ft.wanted_articles(_want)]
+check("puzzles: priority 1 first, each oldest first", _ids == ["canberra-760101", "canberra-770101", "canberra-740101", "canberra-750101"])
+check("articles: the same order", _arts == ["222", "444", "333", "111"])
+if fails:
+    sys.exit(1)

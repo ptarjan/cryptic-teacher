@@ -112,4 +112,46 @@ run((
     ("moved row for another clue text is dropped", F.shown_rows({"t-1/2-across": rows["t-1/2-across"]}, {"t-1/2-across"}), {}),
     ("unmoved row is left", sorted(F.shown_rows({"t-1/2-across": rows["t-1/2-across"]}, set())), ["t-1/2-across"]),
 ))
+
+# Does the Trove filer's listing of a mapped reprint as pending add its id once, keep the other ids,
+# and come off again; and does a model's fill take the paper's key one or two lights apart, an
+# unsolved or another copy's answers none?
+import json
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    R.PENDING_PATH = Path(tmp) / "reprints_pending.json"
+    R.PENDING_PATH.write_text(json.dumps({"_why": "w", "ids": ["canberra-1"]}))
+    added = [R.allow_pending("canberra-2"), R.allow_pending("canberra-2")]
+    listed = json.loads(R.PENDING_PATH.read_text())
+    released = [R.release_pending("canberra-2"), R.release_pending("canberra-2")]
+    left = json.loads(R.PENDING_PATH.read_text())
+run((
+    ("a new id is listed once", added, [True, False]),
+    ("the list keeps its other ids and its note", listed, {"_why": "w", "ids": ["canberra-1", "canberra-2"]}),
+    ("a released id comes off once", released, [True, False]),
+    ("and the list is as it was", left, {"_why": "w", "ids": ["canberra-1"]}),
+))
+model, key = {"solutions": {"origin": "model"}}, {"solutions": {"origin": "published"}}
+run((
+    ("a model fill meets the printed key", R.answer_slack(model, key), R.MAX_DIFFERING),
+    ("an unsolved copy takes no slack", R.answer_slack({"solutions": {"origin": "unsolved"}}, key), 0),
+    ("a key against a model is not the other way", R.answer_slack(key, model), 0),
+    ("two printed keys must agree", R.answer_slack(key, key), 0),
+    ("the slack is the carry tool's", __import__("carry_reprint_answers").MAX_DIFFERING, R.MAX_DIFFERING),
+    ("a differing light within the slack is no mismatch",
+     R.mismatch({**times, "solutions": {"origin": "model"}, "entries": [entry(1, "x", "QQQQ")]},
+                {**canberra, "solutions": {"origin": "published"}, "entries": [entry(1, "x", "WXYZ")]},
+                R.answer_slack(model, key)), None),
+))
+import datetime
+blank = {"entries": [entry(1, "x")], "source": {"acquiredOn": "2026-12-01"}}
+keyed = {"entries": [entry(1, "x", "WXYZ")], "source": {"acquiredOn": "2026-12-01"}}
+held_model = {"id": "times-1", "solutions": {"origin": "model"}}
+on = datetime.date(2026, 12, 20)
+run((
+    ("a blank copy of a model's fill waits for its key", bool(F.waits_for_key(held_model, blank, on)), True),
+    ("a copy with answers folds", F.waits_for_key(held_model, keyed, on), None),
+    ("an original with the key already folds", F.waits_for_key({"solutions": {"origin": "published"}}, blank, on), None),
+    ("the wait ends", F.waits_for_key(held_model, blank, datetime.date(2027, 3, 1)), None),
+))
 sys.exit(1 if fails else 0)

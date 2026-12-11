@@ -12,7 +12,9 @@ puzzle_integrity.check_reprint refuses a reprint file, so no filer can write
 one. PENDING lists the reprint files held before the rule, each to be folded
 into its original; it only shrinks.
 """
+import fcntl
 import json
+import os
 from pathlib import Path
 
 import series as series_meta
@@ -28,6 +30,45 @@ REPRINTS = {key: meta["reprints"] for key, meta in series_meta.SERIES.items()
 def pending():
     """The held reprint files not yet folded into their originals."""
     return frozenset(json.loads(PENDING_PATH.read_text(encoding="utf-8"))["ids"])
+
+
+def _edit_pending(pid, add):
+    """Add `pid` to (or take it off) the pending list under a lock file, the list replaced whole:
+    filing units run at once. True when the list changed."""
+    with open(PENDING_PATH.with_suffix(".lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        data = json.loads(PENDING_PATH.read_text(encoding="utf-8"))
+        ids = {*data["ids"], pid} if add else {*data["ids"]} - {pid}
+        if ids == set(data["ids"]):
+            return False
+        tmp = PENDING_PATH.with_suffix(".tmp")
+        tmp.write_text(json.dumps({**data, "ids": sorted(ids)}, indent=1) + "\n", encoding="utf-8")
+        os.replace(tmp, PENDING_PATH)
+        return True
+
+
+def allow_pending(pid):
+    """List `pid` as a held reprint awaiting its fold (tools/fold_reprints.py), so the write path
+    forgives it (puzzle_integrity.check_reprint). The Trove filer lists each article it reads that
+    the London-number map names a Times puzzle for; the nightly folds them. True when newly listed."""
+    return _edit_pending(pid, True)
+
+
+def release_pending(pid):
+    """Take `pid` off the pending list: its file was never written."""
+    return _edit_pending(pid, False)
+
+
+#: A model's fill and the paper's printed key may differ in this many lights; the key wins.
+MAX_DIFFERING = 2
+
+
+def answer_slack(original, reprint):
+    """How many lights `original` and `reprint` may answer differently for mismatch(): MAX_DIFFERING
+    where `original` is a model's fill and `reprint` prints the key (carried() then takes the
+    key), else none."""
+    origins = [(p.get("solutions") or {}).get("origin") for p in (original, reprint)]
+    return MAX_DIFFERING if origins == ["model", "published"] else 0
 
 
 def original_of(puzzle):

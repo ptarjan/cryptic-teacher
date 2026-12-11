@@ -308,6 +308,11 @@ nice -n 19 python3 tools/file_archive_org_puzzles.py --match-canberra ||
 # original (the corpus holds a puzzle once; tools/link_canberra_reprints.py).
 nice -n 19 python3 tools/link_canberra_reprints.py ||
   echo "link_canberra_reprints failed (rc=$?); the canberra files stay as filed"
+# Fold the canberra files the Trove filer listed pending (file_trove_puzzles.settle: the map names
+# the London puzzle) into their originals, filed as the original where it is not held; a model's
+# fill takes the key the copy prints (carry_reprint_answers).
+nice -n 19 python3 tools/fold_reprints.py ||
+  echo "fold_reprints failed (rc=$?); the listed canberra files stay pending"
 publish "Canberra reprints named" || echo "commit failed for the Canberra reprints"
 
 finish 0

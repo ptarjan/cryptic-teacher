@@ -108,6 +108,7 @@ from file_penguin_puzzle import separators
 from groups import entry_id, join_shared
 from clue_text import SEE_RE, see_number
 import puzzle_paths
+import reprints
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
@@ -1996,6 +1997,13 @@ ZONES_FETCHED_FIX = "2026-11-15T12:00:00+00:00"
 ZONES_ARRIVED = "zones-not-fetched cured since"
 
 
+#: A write refused for being a reprint (puzzle_integrity.check_reprint) before settle listed the reprint
+#: pending (reprints.allow_pending) is read again once, to be filed and folded into its original.
+REPRINT_REFUSED = ": REPRINT reprints "
+REPRINT_LISTED = "2026-12-11T15:00:00+00:00"
+REPRINT_LISTED_REASON = "reprint now listed pending, written since"
+
+
 def due_reason(row, inputs, vlm_up, reread=None, zones=None, short=False):
     """Why an article's ledger `row` is read again, or None: never read, its
     `inputs` (input_hash) moved, read refused zones-not-fetched before
@@ -2017,6 +2025,9 @@ def due_reason(row, inputs, vlm_up, reread=None, zones=None, short=False):
     if row.get("cause") in REREAD_CAUSES and scan_queue.read_before(
             row, scan_queue.when(REREAD_CAUSES[row["cause"]])):
         return f"{row['cause']} cured since"
+    if (REPRINT_REFUSED in (row.get("refusedWrite") or "")
+            and scan_queue.read_before(row, scan_queue.when(REPRINT_LISTED))):
+        return REPRINT_LISTED_REASON
     if reread and scan_queue.read_before(row, reread):
         return "--reread"
     if short and row.get("id") and ("zoneAt" not in row or bigger_zone_arrived(row) or pair_moved(row)
@@ -2211,8 +2222,17 @@ def settle(d, got, taken, files, write, puzzles, seen_by):
     elif puzzle is not None and write:
         path = (Path(puzzles) / f"{puzzle['id']}.json" if puzzles
                 else puzzle_path(SERIES, puzzle["number"]))
+        if not puzzles and reprints.original_of(puzzle):
+            # The map names the London puzzle this article reprints: the write path refuses a reprint
+            # file not listed pending, and the nightly folds the listed ones (tools/fold_reprints.py)
+            # into their original, filed as it where it is not held.
+            listed = reprints.allow_pending(puzzle["id"])
+        else:
+            listed = False
         if not path.exists() and not scan_queue.file_puzzle(write_puzzle_file, TOOL, path,
                                                              puzzle, verdict):
+            if listed:  # nothing was written: nothing to fold
+                reprints.release_pending(puzzle["id"])
             puzzle = None
     # Keyed by the inputs after this read's writes: a stray clue it
     # mended no longer makes the article due.
@@ -2233,7 +2253,7 @@ def settle(d, got, taken, files, write, puzzles, seen_by):
 #: then a re-read that can change what it filed, then --reread's whole-corpus
 #: one. Every reason due_reason gives is named here.
 RANKS = {"never read": 1, "annotation asked": 1, "inputs changed": 2, "read without the VLM": 2,
-         **{f"{c} cured since": 2 for c in REREAD_CAUSES}, ZONES_ARRIVED: 2, SOLUTION_ZONE_READ: 2, "--reread": 3}
+         **{f"{c} cured since": 2 for c in REREAD_CAUSES}, ZONES_ARRIVED: 2, SOLUTION_ZONE_READ: 2, REPRINT_LISTED_REASON: 2, "--reread": 3}
 _DATES = {}
 #: {article id: its meta.json title} from the SSD manifest, loaded once a process.
 _TITLES = {}
