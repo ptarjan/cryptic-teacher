@@ -70,11 +70,6 @@ def edition_lines(d):
     return found, fa.leaf_lines(d / "djvu.xml.gz", leaves)
 
 
-def line_box(ws):
-    """The box (x0, y0, x1, y1) round a line's words."""
-    return (min(w[0] for w in ws), min(w[1] for w in ws), max(w[2] for w in ws), max(w[3] for w in ws))
-
-
 def offset_box(crop, box):
     """`box` (ink_box of a crop at `crop`'s corner) in the page's pixels, or None when there is none."""
     if box is None:
@@ -89,7 +84,7 @@ def scan(d):
         heads, titles = {}, {}
         for ws in lines:
             text = line_text(ws)
-            box = line_box(ws)
+            box = fa.box_of(ws)
             for pat, into in ((HEAD, heads), (TITLE, titles)):
                 m = pat.match(text)
                 if m and fa.number_of(m.group(1)) in NUMBERS:

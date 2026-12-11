@@ -68,7 +68,7 @@ def scan(d):
         titles, entries = [], []
         for ws in lines:
             text = listener.line_text(ws)
-            box = listener.line_box(ws)
+            box = listener.fa.box_of(ws)
             for pat, into in ((TITLE, titles), (ENTRY, entries)):
                 m = pat.search(text) if pat is ENTRY else pat.match(text)
                 if m and number(m) in NUMBERS:
