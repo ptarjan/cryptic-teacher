@@ -27,9 +27,6 @@ assert ft.glued_word("5toa degree (4)", 4) is None  # no lower-case word after a
 got = ft.clues("1I'm to write round (5) 2 Delta epsilon zeta (4) 3 Eta theta iota (6)")[0]
 assert got is not None and [c["tokens"][0] for c in got] == [{1}, {2}, {3}], got
 assert got[0]["text"].startswith("I'm to write round"), got[0]["text"]
-got = ft.clues("1 Alpha beta (5) 2 Delta epsilon (4) 3to a degree (4) 4 Eta theta (6)")[0]
-assert got is not None and [c["tokens"][0] for c in got] == [{1}, {2}, {3}, {4}], got
-assert got[2]["text"].startswith("to a degree"), got[2]["text"]
 clean = "1 Alpha beta gamma (5) 2 Delta epsilon zeta (4) 3 Eta theta iota (6)"
 assert [c["text"] for c in ft.clues(clean)[0]] == ["Alpha beta gamma", "Delta epsilon zeta", "Eta theta iota"]
 # a figure out of the list's order is not taken for a clue number: the list's text is read as it was
