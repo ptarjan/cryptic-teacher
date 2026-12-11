@@ -1206,7 +1206,20 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
         # classifier finds each of its letters possible (VLM_FLOOR).
         stats["strips"] = {f"{k[0]}-{k[1]}": {"png": png, "p": [[round(float(x), 5) for x in probs[rc]] for rc in lts[k]]}
                            for k, png in strips.items() if png}
+    elif enums is not None and sure and probs is None and 0 < len(short) <= STRIP_MAX:
+        # No classifier probabilities (a print it was not trained on, not trusted()): the strip's second reader is the
+        # recogniser's own whole reads of the light (strip_reads), which the VLM's letters must equal (read_agreed).
+        g, ys, xs = clat
+        whole = {k: strip_reads(printeds, k, len(lts[k])) for k in short if k not in refused}
+        stats["readStrips"] = {f"{k[0]}-{k[1]}": {"png": png, "reads": w} for k, w in whole.items()
+                               if w and (png := light_strip(g, ys, xs, lts[k]))}
     return accepted, stats
+
+
+def strip_reads(printeds, key, size):
+    """The whole reads (`printeds`: each lattice's {key: reads}) of light `key` that are `size` capital letters: the words a
+    recogniser read the light as, from which a VLM reading of its strip may take its word (read_agreed)."""
+    return sorted({w for p in printeds for w in p.get(key, ()) if len(w) == size and w.isalpha() and w.isupper()})
 
 
 #: A print the classifier was not trained on is classified where its top letters equal the letters of the lights the
@@ -1225,7 +1238,8 @@ def trusted(lts, accepted, probs):
 
 #: A grid read but for at most this many lights (2: on 19 partial puzzles 5 cost 21 VLM asks
 #: for one completion) keeps each one's strip of cells
-#: (light_strip) in its stats, for the VLM to be asked the word of.
+#: (light_strip) in its stats, for the VLM to be asked the word of ("strips", with the classifier's probabilities; a
+#: print with none: "readStrips", with the light's whole reads, strip_reads).
 STRIP_MAX = 2
 #: The share of a cell kept in from its rule in a strip (CELL_MARGIN's 12% cuts the
 #: number's corner and the stroke of a letter the print crowds to the edge).

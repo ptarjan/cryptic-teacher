@@ -139,6 +139,8 @@ f.held_dates = lambda series: set()
 f.raw_scope = lambda name, number: False
 # Likewise the SECOND_VOTE reason: due for any short reading with no "voted" kept file.
 f.second_vote_scope = lambda name, number: False
+# And the READ_STRIPS reason: due for any short reading with no "stripped" kept file.
+f.strip_scope = lambda name, number: False
 try:
     _d = _P("GaleTimes2013UKEnglish/2013-11-23")
     check("a list that is a held book's: a copy", "book-1", f.held_copy(_d, {"number": 25640}, {"id": "times-25640", "entries": _ent(_clues)}))
@@ -10775,6 +10777,18 @@ if _ftm == [True, None, (11069, None)] and _stm == [True, False, f.NUMBER_DATE_R
 else:
     print("FAIL a stray filed Gale FT neighbour is set aside (steady, count) and its refusals, and the Sunday Times weekly-run refusals, are due", _ftm, _stm)
     out += "\nFAILS 1"
+# READ_STRIPS: the VLM's strip read is a light's word only where it is one of the recogniser's whole reads and agrees with the crossings.
+_cells = [(0, 0), (0, 1), (0, 2), (0, 3)]
+check("read_agreed: a whole read, no crossing", "MERE", f.read_agreed("MERE", ["HERE", "MERE"], _cells, {}))
+check("read_agreed: a reply no recogniser read is none", None, f.read_agreed("DINK", ["DENE", "JENE"], _cells, {}))
+check("read_agreed: a crossing it contradicts is none", None, f.read_agreed("MERE", ["HERE", "MERE"], _cells, {(0, 0): "H"}))
+check("read_agreed: a crossing it keeps", "MERE", f.read_agreed("mere\n", ["MERE"], _cells, {(0, 0): "M", (0, 3): "E"}))
+check("read_agreed: a ? in the reply is none", None, f.read_agreed("M?RE", ["MERE"], _cells, {}))
+check("strip_short: 1 short, blocks sure, no strip", True, f.strip_short({"lights": 30, "accepted": 29, "blocks": 0.99}))
+check("strip_short: 3 short is not", False, f.strip_short({"lights": 30, "accepted": 27, "blocks": 0.99}))
+check("strip_short: strips kept is not", False, f.strip_short({"lights": 30, "accepted": 29, "blocks": 0.99, "readStrips": {}}))
+check("strip_stale: a marked reading is not", False, f.strip_stale({"stripped": True, "stats": {"lights": 30, "accepted": 29, "blocks": 0.99}}))
+check("strip_stale: an unmarked short reading is", True, f.strip_stale({"stats": {"lights": 30, "accepted": 29, "blocks": 0.99}}))
 print(out)
 lines = out.splitlines()
 if "FAILS 0" not in lines or any(ln.startswith("FAILS ") and ln[6:7] in "123456789" for ln in lines):

@@ -18206,6 +18206,7 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
     if not classified and not (crop is not None and crop.exists() and cells_trusted(crop, grid, answers)):
         crop = None
     strips = info.pop("strips", None)
+    read_strips = info.pop("readStrips", None)
     asked = {}
     plain = {}  # {light: reply} of the plain strip asks answered (PREPPED_STRIPS asks the refused ones again; PRINTED_FIT checks them)
     by_vlm = {}
@@ -18215,6 +18216,17 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
                                      groups=linked_groups(es))
         if by_vlm:
             info = {**info, "vlmLights": sorted(by_vlm), "accepted": info.get("accepted", 0) + len(by_vlm)}
+    # A grid read with no classifier probabilities (READ_STRIPS): its last lights' strips are read by the VLM alone, and a
+    # word stands where it is one of the recogniser's whole reads of the light and agrees with every crossing.
+    by_read = {}
+    if read_strips and ask_vlm and vlm.wanted():
+        by_read, asked_read = agreed_lights({**{entry_id(e): e["solution"] for e in es if e.get("solution")}, **answers},
+                                            read_strips, grid, enums)
+        info = {**info, "readStrips": sorted(asked_read)}
+        if by_read:
+            answers = {**answers, **by_read}
+            info = {**info, "vlmLights": sorted(set(info.get("vlmLights") or ()) | set(by_read)),
+                    "readAgreed": sorted(by_read), "accepted": info.get("accepted", 0) + len(by_read)}
     # A reading at odds with itself (an answer its light's length does not fit, two crossing on different
     # letters) is the full read's, judged before the misread and uncrossed drops below: a drop would
     # hide the clash and leave an answers-only read that files nothing.
@@ -18235,8 +18247,8 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
                        grid, enums) | (paired & set(by_vlm))) if by_vlm else set()
     answers, info, clash = checked_answers(es, answers, grid, enums, info, crop,
                                            crossed=crossed, every=every,
-                                           blog="blog" in (old.get("solutions") or {}), agreed=named, vlm=set(by_vlm),
-                                           pid=old.get("id"))
+                                           blog="blog" in (old.get("solutions") or {}), agreed=named | set(by_read),
+                                           vlm=set(by_vlm), pid=old.get("id"))
     if any(answers.get(k) for k in named):
         info = {**info, "vlmNamed": sorted(k for k in named if answers.get(k))}
     t0 = _stage("checked", t0)
@@ -18544,10 +18556,61 @@ def agreed_held(reply, word, pattern, sizes, probs, crossing):
     return w
 
 
+def read_agreed(reply, reads, cells, held):
+    """The word of the VLM's `reply` to a light's strip (asked with no clue, no known letter, no candidate) when it is
+    exactly one of the recogniser's own whole reads of that light (`reads`, trove_solution_ocr.strip_reads) and agrees
+    with every letter `held` ({cell: letter}: the accepted and held answers) gives the light's `cells`; else None. Two
+    readers of the picture name the word, so no list is asked: a name or a phrase no list holds stands. 12-11, 40 asks of
+    the strip of a Telegraph, FT, Independent or Times light (20 left blank by the grid's reading, 20 known lights
+    hidden): the VLM's word was a whole read agreeing with the crossings in 32, right by its clue or the held answer
+    every time; the 8 it spelled otherwise (SYLPHIDE for SHALIMAR, DOE for DBE, NOTHAVETINONE, BASICUE) were none."""
+    w = reply_word(reply)
+    if not w or "?" in w or w not in set(reads or ()) or len(w) != len(cells):
+        return None
+    return w if all(held.get(rc, ch) == ch for rc, ch in zip(cells, w)) else None
+
+
+def agreed_lights(known, strips, grid, enums):
+    """{light: word} of the lights of `strips` ({"12-across": {"png", "reads"}}, read_framed's "readStrips": a grid read
+    with no classifier probabilities, 1 to STRIP_MAX lights left) whose strip the VLM reads as one of the light's
+    whole reads agreeing with the crossings (read_agreed), each asked once with no clue and no known letters
+    (strip_prompt: the shape alone), the letters of `known` ({light: word}: held and read answers) and of the words taken
+    so far the crossings. An ask the spool or the server did not answer leaves its light blank (the read ends deferred
+    and runs again once the drainer has answered). The lights asked are in the second result."""
+    import base64
+    import io
+    from PIL import Image
+    lts = trove_solution_ocr.lights(grid)
+    held = {}
+    for lid, w in known.items():
+        for rc, ch in zip(lts.get(_light_key(lid), ()), w):
+            held[rc] = ch
+    prompt = SOLUTION_PROMPT.read_text()
+    got, asked = {}, []
+    for lid, strip in sorted(strips.items()):
+        key = _light_key(lid)
+        cells = lts.get(key)
+        if not cells or not strip.get("reads"):
+            continue
+        sizes = trove_solution_ocr.pieces_of(enums.get(key), len(cells))
+        try:
+            with vlm.because("solution:" + lid):
+                reply = vlm.ask(Image.open(io.BytesIO(base64.b64decode(strip["png"]))),
+                                strip_prompt(prompt, sizes, "?" * len(cells)), max_tokens=40)
+        except RuntimeError:  # spooled, or the server is down: asked again when the read runs again
+            continue
+        asked.append(lid)
+        word = read_agreed(reply, strip["reads"], cells, held)
+        if word:
+            got[lid] = word
+            held.update(zip(cells, word))
+    return got, asked
+
+
 def held_agreed(info):
     """The lights of reading stats `info` that checked_answers' misread_word spares: agreed_held's
-    ("agreedHeld") and vlm_named's ("vlmNamed") words, two readers' alike."""
-    return set(info.get("agreedHeld") or ()) | set(info.get("vlmNamed") or ())
+    ("agreedHeld"), vlm_named's ("vlmNamed") and agreed_lights' ("readAgreed") words, two readers' alike."""
+    return set(info.get("agreedHeld") or ()) | set(info.get("vlmNamed") or ()) | set(info.get("readAgreed") or ())
 
 
 def vlm_named(by, known, grid, enums):
@@ -24816,6 +24879,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         enums_here = telegraph_enums(paper, puzzle)
         answers, info = solved(sol, grid, above=paper_of(sol["dir"]).solution_above, enums=enums_here)
         info.pop("strips", None)
+        info.pop("readStrips", None)
         # A grid read unsure of its blocks whose crop reads whole as another grid (printed_grid) is another
         # puzzle's, as answers-only judges it: the page's other heading's grid (swapped_heading) or none of
         # this puzzle's (times-1649 and 1162 filed another grid's INSTANT, PASTIME, GASPARD at their lights).
@@ -24827,6 +24891,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 if moved:
                     sol, answers, info = moved
                     info.pop("strips", None)
+                    info.pop("readStrips", None)
                 else:
                     answers, other_grid = {}, OTHER_GRID
                     info = {**info, "refused": OTHER_GRID}
@@ -27318,7 +27383,10 @@ _SOLUTION_KEY = []
 #: only a grid every ink box was refused for: those rows are due once as REFUSED_GRID. So is
 #: name_only (a surname cmudict alone lists decodes only where every cell is sure: TROEGER), which
 #: only takes fewer lights: a row read before it reads no more for it.
-_SOLUTION_PINS = {# wordnet() inflects consonant + y by -ies, no possessive lemma: fewer words only (softy_stale reads a kept
+_SOLUTION_PINS = {# read_framed cuts "readStrips" (the VLM's second read of the last 1-2 lights of a grid with no classifier probabilities,
+                # read_agreed): only a short grid reads otherwise, due once as READ_STRIPS (strip_stale); every other reading stands.
+                "0b65b5dc32bebcba": "432a5818529a9b11",
+                # wordnet() inflects consonant + y by -ies, no possessive lemma: fewer words only (softy_stale reads a kept
                 # reading with one again once).
                 "b5ac30c470fb9645": "432a5818529a9b11",
                 # corroborated_reads (a light the recogniser read whole as exactly its word, not surely in every cell, takes the
@@ -27540,7 +27608,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
                 and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
                 and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
                 and not reframe_stale(kept) and not latticed_stale(kept) and not raw_stale(kept, d, sol["number"])
-                and not softy_stale(kept) and not second_vote_stale(kept)):
+                and not softy_stale(kept) and not second_vote_stale(kept) and not strip_stale(kept)):
             return few_unsure(kept["answers"], kept["stats"], grid)
     img = page(d, leaf)
     answers, stats = read_solution(img, sol, grid, above=above, lean=lean, enums=enums)
@@ -27550,7 +27618,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
                                "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
                                "clashed": True, "reframed": True, "raw": True, "softy": True,
-                               "latticed": True, "voted": True}))
+                               "latticed": True, "voted": True, "stripped": True}))
     tmp.replace(path)
     return few_unsure(answers, stats, grid)
 
@@ -27821,6 +27889,31 @@ def second_vote_stale(kept):
     return not kept.get("voted") and second_vote_short(kept.get("stats"))
 
 
+def strip_short(stats):
+    """Whether a solution reading's `stats` are a grid whose blocks are the puzzle's (SURE_BLOCKS) with 1 to STRIP_MAX lights
+    unaccepted and no strip kept (neither "strips" nor "readStrips"): the readings read_framed now cuts the strips of the lights
+    left of a grid with no classifier probabilities (READ_STRIPS)."""
+    stats = stats or {}
+    return (not stats.get("refused") and "strips" not in stats and "readStrips" not in stats
+            and stats.get("blocks", 0) >= trove_solution_ocr.SURE_BLOCKS
+            and 0 < stats.get("lights", 0) - stats.get("accepted", 0) <= trove_solution_ocr.STRIP_MAX)
+
+
+def strip_scope(name, number):
+    """Whether solution `number` of edition dir `name` has no kept reading made with readStrips (solved()'s file
+    name_number.json without its "stripped" mark, or none): the reading the READ_STRIPS reason reads again once."""
+    try:
+        return not json.loads((CROPS / "solution_reads" / f"{name}_{number}.json").read_text()).get("stripped")
+    except (OSError, ValueError, AttributeError):
+        return True
+
+
+def strip_stale(kept):
+    """Whether solved()'s kept reading `kept` was read before readStrips (no "stripped" mark) and is strip_short: read again
+    once, the kept code key the same (_SOLVED_PINS). Every paper alike."""
+    return not kept.get("stripped") and strip_short(kept.get("stats"))
+
+
 def guessed_stale(kept):
     """Whether solved()'s kept reading `kept` took an answer guessed_keys lists as a misread's word (BULLBATER) before
     wordnet() inflected by part of speech and known() ran only listed words together (no "joined" mark): read again
@@ -27932,7 +28025,9 @@ _SOLVED_CODE = []
 #: {_SOLVED_CODE of newer code: the one it stands in for}, for a change that reads the same: the
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
-_SOLVED_PINS = {# wordnet() inflects consonant + y by -ies (softy_stale reads a kept reading with OLIGOPOLYS, LADYS again).
+_SOLVED_PINS = {# read_framed's readStrips: a short grid only (strip_stale, READ_STRIPS).
+                "614b517790d7b389": "7b8626d90cfd4f57",
+                # wordnet() inflects consonant + y by -ies (softy_stale reads a kept reading with OLIGOPOLYS, LADYS again).
                 "e95aa964dcc39025": "a3a5f0012035b095",
                 # corroborated_reads, enum_split_word: only a short grid reads otherwise (second_vote_stale, SECOND_VOTE).
                 "cdea1784ff5f5a8f": "7b8626d90cfd4f57",
