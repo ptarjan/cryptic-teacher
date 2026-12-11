@@ -2,7 +2,6 @@
 import sys
 import _path  # puts tools/ on sys.path
 import byline
-import byline_backfill as bb
 
 bad = 0
 
@@ -23,8 +22,6 @@ check("not a day", byline.name_in("solutions received by Wednesday March 23"), N
 words = [(215, 1726, 567, 1763, "No.5466 Saturday 24 April"), (854, 1722, 956, 1767, "by Phi"),
          (1843, 1663, 2377, 1706, "CONCISE CROSSWORD by Eimi")]
 check("near title", byline.near_title(words, (215, 1649, 1286, 1763), right=200), "Phi")
-m = bb.TLS_TITLE.search("TLS Crossword 946 by Tantalus . 44")
-check("tls", (m.group(1), m.group(2)), ("946", "Tantalus"))
 check("ft 1980 unprinted", byline.is_unprinted("ftcryptic", "1982-01-02"), True)
 check("ft 1990 printed", byline.is_unprinted("ftcryptic", "1990-01-02"), False)
 check("tls 2008 unprinted", byline.is_unprinted("tls", "2008-05-16"), True)

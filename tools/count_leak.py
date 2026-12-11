@@ -15,8 +15,7 @@ clue lost that in four ways (measured on the filed OCR puzzles, 12-05), each the
   glued      a count that lost its "(" and stands glued to the last word ("word7)", enumeration.glued_count).
 
 Every function here is pure: text in, the mended text out (None when the clue holds no such count), so the
-writer (fetch_puzzle.mend_left_counts), the SHAPE gate (puzzle_integrity) and the repair of filed files
-(tools/mend_left_counts.py) read one rule."""
+writer (fetch_puzzle.mend_left_counts) and the SHAPE gate (puzzle_integrity) read one rule."""
 import re
 
 import enumeration

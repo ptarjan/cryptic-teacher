@@ -1253,7 +1253,7 @@ def scrambled_leaves(tree, min_len=4):
     a leaf that arrives scrambled hides a bad tree (CULTIVATE =
     ana(ins([clever]CUTE, [vital]LTIVA)), [gaunt]GUTAN). Under an anagram the
     fodder is verbatim: [Lido]IDOL under ana is a made-up synonym (shape round 3,
-    10-17: 4,654 such clues repaired by tools/fix_scrambled_gives.py, the rule now
+    10-17: 4,654 such clues repaired (git history: tools/fix_scrambled_gives.py), the rule now
     covers them). Not flagged: a leaf directly under a reversal or cycling op (the
     corpus writes the op's input or result there), 3 or fewer letters, and any `gives` with other
     letters (a synonym or abbreviation). A same-first-letter sub-multiset out of
