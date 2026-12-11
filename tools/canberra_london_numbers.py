@@ -10,8 +10,8 @@ January 1982, one to three months late, with stretches of older puzzles
 re-run out of order. The article text never carries the London number, so
 it is found two ways:
 
-  matched    the article's clue word triples hit one archive.org Times
-             reading (downloads.ARCHIVE_ORG_SOURCE, puzzles/times)
+  matched    the article's clue word triples hit one Times
+             file (puzzles/times, the filed corrected readings)
              far better than any other, the reading printed first
   bracketed  the article sits between two matched Canberra days whose London
              numbers differ by exactly the number of Canberra cryptic days
@@ -33,8 +33,10 @@ source.reprintOf from it, and tools/archive_coverage.py counts a no-scan
 London edition the map covers as recoverable from Trove.
 """
 import argparse
+import concurrent.futures
 import datetime
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -44,14 +46,14 @@ ROOT = Path(__file__).resolve().parent.parent
 
 CACHE = downloads.TROVE
 OUT = CACHE / "london_numbers.json"
-SOURCE = downloads.ARCHIVE_ORG_SOURCE
 TIMES = ROOT / "puzzles" / "times"
 
 #: The last Canberra date that reprinted London: from February 1982 none of
 #: ~1,100 Canberra cryptics shares clues with any Times or Guardian scan.
 LAST_REPRINT = "1982-01-31"
-#: The first London number a reading may name (1970s editions sit near 13,000).
-FIRST_NUMBER, LAST_NUMBER = 12000, 16500
+#: The London numbers a reading may name: the 1970s editions sit near 13,000,
+#: 1967 near 11,500, and the Canberra Times re-ran puzzles back to ~1960 (9,000).
+FIRST_NUMBER, LAST_NUMBER = 9000, 16500
 #: A Canberra cryptic prints at least this many enumerations in its OCR.
 MIN_COUNTS = 18
 #: Share of the reading's clue word triples the article must hold, and how
@@ -78,39 +80,108 @@ def article_date(title):
     return f"{m.group(3)}-{MONTHS[m.group(2)]:02d}-{m.group(1)}", m.group(4)
 
 
-def articles(cache=CACHE, last=LAST_REPRINT):
-    """[(id, date, ocr text)] of every cached cryptic article up to `last`."""
-    out = []
-    for meta in sorted(Path(cache).glob("*/meta.json")):
+#: Reads in flight at once: the files are thousands of small ones on a network
+#: mount, so one at a time is latency-bound (25 min); threads overlap the waits.
+THREADS = 32
+
+
+def _pool_map(fn, items):
+    """fn over items in order, the reads overlapped."""
+    with concurrent.futures.ThreadPoolExecutor(THREADS) as ex:
+        return list(ex.map(fn, items))
+
+
+#: Parsed articles kept between runs (id -> [date, ocr text], or null when the article is no
+#: cryptic of ours), so a run reads only the ids it has not seen.
+ARTICLE_CACHE = Path.home() / ".cache" / "canberra_london_articles.json"
+
+
+def _article(root, aid):
+    """[date, ocr text] of cached article `aid` when it is a cryptic of ours (any date), null when
+    not, None when it cannot be read (not cached: asked again next run)."""
+    try:
+        m = json.loads((root / aid / "meta.json").read_text())
+        text = (root / aid / "ocr.txt").read_text(errors="replace")
+    except (OSError, ValueError):
+        return None
+    date, title = article_date(m.get("title"))
+    if not date or "QUICK" in title.upper() or len(COUNT.findall(text)) < MIN_COUNTS:
+        return False
+    return [date, text]
+
+
+def _ruled_out(cache, last):
+    """{article id} the search index dates after `last` or titles a Quick: no need to open them."""
+    out = set()
+    for path in Path(cache, "index").glob("*.jsonl"):
         try:
-            m = json.loads(meta.read_text())
-            text = (meta.parent / "ocr.txt").read_text(errors="replace")
-        except (OSError, ValueError):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                h = json.loads(line)
+                day = datetime.datetime.strptime(h["date"], "%A %d %B %Y").date().isoformat()
+                if day > last or "quick" in (h.get("title") or "").lower():
+                    out.add(str(h["id"]))
+        except (OSError, ValueError, KeyError):
             continue
-        date, title = article_date(m.get("title"))
-        if not date or date > last or "QUICK" in title.upper() or len(COUNT.findall(text)) < MIN_COUNTS:
-            continue
-        out.append((str(m.get("id") or meta.parent.name), date, text))
     return out
 
 
-def readings(dirs=(SOURCE, TIMES)):
-    """{number: (date, clue word triples)} of the Times readings and files."""
+def articles(cache=CACHE, last=LAST_REPRINT, memo=None):
+    """[(id, date, ocr text)] of every cached cryptic article up to `last`."""
+    root = Path(cache)
+    memo = memo or (ARTICLE_CACHE if root == CACHE else root / ".articles.json")
+    try:
+        seen = json.loads(Path(memo).read_text())
+    except (OSError, ValueError):
+        seen = {}
+    ids = sorted(e.name for e in os.scandir(root) if e.name.isdigit())
+    skip = _ruled_out(root, last)
+    todo = [a for a in ids if a not in seen and a not in skip]
+    print(f"articles: {len(ids)} cached, {len(seen)} remembered, {len(skip)} ruled out by the index, "
+          f"reading {len(todo)}", file=sys.stderr, flush=True)
+    for aid, got in zip(todo, _pool_map(lambda a: _article(root, a), todo)):
+        if got is not None:
+            seen[aid] = got or None
+    if todo:
+        Path(memo).parent.mkdir(parents=True, exist_ok=True)
+        tmp = Path(memo).with_suffix(".tmp")
+        tmp.write_text(json.dumps(seen))
+        tmp.replace(memo)
+    out = [(a, v[0], v[1]) for a, v in sorted(seen.items()) if v and v[0] <= last]
+    print(f"articles: {len(out)} cryptics to {last}", file=sys.stderr, flush=True)
+    return out
+
+
+def _reading(path):
+    try:
+        p = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+    n = p.get("number")
+    if not isinstance(n, int) or not FIRST_NUMBER <= n <= LAST_NUMBER:
+        return None
+    sh = set()
+    for e in p.get("entries", ()):
+        sh |= triples((e.get("clue") or {}).get("text") or "")
+    return (n, p.get("date"), sh) if len(sh) >= 20 else None
+
+
+def _in_range(path):
+    """False when the file name (times-N.json) puts it outside the numbers a reading may name."""
+    m = re.fullmatch(r"times-(\d+)\.json", path.name)
+    return not m or FIRST_NUMBER <= int(m.group(1)) <= LAST_NUMBER
+
+
+def readings(dirs=(TIMES,)):
+    """{number: (date, clue word triples)} of the Times readings and files; a number's first reading
+    (dirs in order, files sorted) wins."""
     out = {}
     for d in dirs:
-        for path in sorted(Path(d).glob("**/times-*.json")):
-            try:
-                p = json.loads(path.read_text())
-            except (OSError, ValueError):
-                continue
-            n = p.get("number")
-            if not isinstance(n, int) or not FIRST_NUMBER <= n <= LAST_NUMBER or n in out:
-                continue
-            sh = set()
-            for e in p.get("entries", ()):
-                sh |= triples((e.get("clue") or {}).get("text") or "")
-            if len(sh) >= 20:
-                out[n] = (p.get("date"), sh)
+        paths = [p for p in sorted(Path(d).glob("**/times-*.json")) if _in_range(p)]
+        print(f"readings: reading {len(paths)} files of {d}", file=sys.stderr, flush=True)
+        for r in _pool_map(_reading, paths):
+            if r and r[0] not in out:
+                out[r[0]] = (r[1], r[2])
+    print(f"readings: {len(out)} numbers", file=sys.stderr, flush=True)
     return out
 
 
@@ -206,14 +277,18 @@ def load(path=OUT):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--cache", type=Path, default=CACHE)
-    ap.add_argument("--source", type=Path, action="append", help="reading dirs (default archiveorg-source + puzzles/times)")
+    ap.add_argument("--source", type=Path, action="append", help="reading dirs (default puzzles/times: the filed, corrected readings)")
     ap.add_argument("--out", type=Path, default=None, help="default <cache>/london_numbers.json")
     ap.add_argument("--ids", choices=["scanless", "all"], help="print article ids, one a line, and write nothing")
     args = ap.parse_args(argv)
-    reads = readings(args.source or (SOURCE, TIMES))
+    reads = readings(args.source or (TIMES,))
     arts = articles(args.cache)
     found = match(arts, reads)
     nums = number(arts, found, reads)
+    # A row stands until a reading contradicts it: an article the readings no longer reach (its Times
+    # puzzle was read from archive.org before and is not filed yet) keeps the number it had.
+    kept = {a: r for a, r in load(args.out or args.cache / "london_numbers.json").items() if a not in nums}
+    nums.update(kept)
     if args.ids:
         for aid, r in sorted(nums.items(), key=lambda kv: kv[1]["date"]):
             if args.ids == "all" or r["number"] not in reads:

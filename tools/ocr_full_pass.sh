@@ -295,7 +295,12 @@ slices "editions off archive.org and Gale, Trove articles, Listener pages, and t
 # they were filed (a puzzle's solution prints in a later article).
 nice -n 19 python3 tools/trove_solution_ocr.py --fill ||
   echo "trove_solution_ocr --fill failed (rc=$?); the answers read before stand"
-# Name the London Times puzzle each canberra file reprints (source.reprintOf).
+# Rebuild the Canberra article -> London number map against the Times files
+# held now (it reads puzzles/times; a map built before they landed misses
+# most of them), then name the London Times puzzle each canberra file
+# reprints (source.reprintOf).
+nice -n 19 python3 tools/canberra_london_numbers.py ||
+  echo "canberra_london_numbers failed (rc=$?); the map built before stands"
 # The Times reads match too, but before this pass's canberra files exist.
 nice -n 19 python3 tools/file_archive_org_puzzles.py --match-canberra ||
   echo "file_archive_org_puzzles --match-canberra failed (rc=$?); canberra files keep the reprintOf they had"
