@@ -18,7 +18,7 @@ specific fix due, whose kept reading (CROPS/solution_reads) has no "gridMatched"
 from fix_reasons import Reason
 
 TEXT = "solution grid refused for its blocks or its ink, read again on the lattice matched by the puzzle's blocks, as for every paper"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-11T18:08:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
