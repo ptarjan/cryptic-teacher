@@ -85,7 +85,7 @@ check("no gaps, no cut", [line], fa.joined_cut([line], (), [2218], 14))
 
 # The reasons that only correct held clues follow the solution reads (Reason.corrects), not the queue's last tier.
 registered = fix_reasons.registered()
-for stem in ("20261231_2359_count_spliced", "20261229_2359_spliced_pieces", "20261231_2359_sub_across"):
+for stem in ("20261231_2359_count_spliced", "20261229_2359_spliced_pieces", "20261231_2359_sub_across", "20261231_2359_edge_overhang"):
     check(f"{stem} is a correcting reread", True, registered[stem].corrects)
 
 if fails:

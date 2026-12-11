@@ -3887,6 +3887,17 @@ def band_order(subs, height=None):
     return [line for *_, line in sorted(ranked, key=lambda r: r[:3])]
 
 
+#: EDGE_OVERHANG (columns(), any paper; times-2400, 1937-10-26, measured on the cached words): the 1930-39 Times' four narrow
+#: print columns stand 4-6 px apart ("19 Hamlet's sort of" ends x 2385, the next column's "18 A hill placed upon" starts 2392),
+#: and the window edge under_quarters / opening_cut gives sits left of the next column's leftmost box (a rule's bracket
+#: opens one at 2383): 2382, inside the print. Every line of the column before that ends 1-3 px past it was dropped whole
+#: ("19 Hamlet's sort of", "in or to an Italian", "More imposing"), leaving "slave (7).", "town (7)." and the word-level
+#: reader's narrower lines ("20 Cutting remarks" to 2380), which the votes laid in the neighbouring clues ("slave remarks more
+#: imposing of poetic", "an Italian Irish heirs"). A box whose middle is in the window and which ends past its inner edge by
+#: no more than a line stays in it (centred_lines' rule, which only the "centred" window applied).
+EDGE_OVERHANG = True
+
+
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
     """The clue columns under the grid (and with `third`, right of it; with
     `above`, over it; with `left`, left of it; with `lead`, first one left of
@@ -3948,8 +3959,12 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             # The lead column's right edge is the next column's left: no
             # overhang.
             over = reach if (side >= (len(lead) - 2 if lead else 0) or not lead) and side < len(main) else None
+            # EDGE_OVERHANG: a window's inner edge is a gutter found by counting words, not a ruled line: a box that
+            # starts in the window with its middle in it and ends past the edge by no more than a line is the window's.
+            slack = (height or 0) if EDGE_OVERHANG and side + 1 < len(main) else 0
             part = [w for w in ws if x0 <= w[0] < x1 and top <= w[1] <= foot and (
-                w[2] <= right or heads_on and head_over(w) or over and w[2] <= over and w[0] < gx1 - gutter)]
+                w[2] <= right or slack and (w[0] + w[2]) / 2 < x1 and w[2] <= right + slack
+                or heads_on and head_over(w) or over and w[2] <= over and w[0] < gx1 - gutter)]
             placed[side].append(part)
     for side, (x0, x1, *_) in enumerate(wins):
         # SUB_NUMBERED: a window holding narrow print columns is read as each of them.

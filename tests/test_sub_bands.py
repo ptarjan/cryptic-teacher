@@ -151,6 +151,27 @@ check("940 switched off NUMBER_LEVEL: 20 down holds the 23", "Broadcasts may 23 
 check("940 switched off NUMBER_LEVEL: 23 down has no number", None, off.get(("down", (23,))))
 fa.NUMBER_LEVEL = True
 
+# EDGE_OVERHANG: times-2400 (1937-10-26), four print columns 4-6 px apart. The second column's lines end x 2383-2385, the third's start
+# x 2392 and a bracket box opens at 2383, so the window edge opening_cut gives is 2382, inside the second column's print: its lines that
+# end past it were dropped whole, leaving "slave (7)." with no "19 Hamlet's sort of" to open it (the word-level reader's lines end x 2380
+# and stayed, so its pieces were laid in the neighbouring clues). A line that overhangs by less than a line stays in its column.
+fa.NOTICE_BOXES.set(())
+fa.JOINED_GAPS.set(())
+fa.SUB_CUTS.set(())
+fa.SUB_GAPS.set(())
+page = (2027, 2236, 2759, 2984)
+quarters = (2200, 2382, 2577, 2774)
+boxes = [(2019, 3146, 2199, 3170, "10 Carried by women"), (2046, 3163, 2199, 3186, "for the sake of"),
+         (2207, 3114, 2385, 3139, "19 Hamlet's sort of"), (2230, 3131, 2308, 3155, "slave (7)."),
+         (2203, 3147, 2383, 3170, "20 Cutting remarks"), (2231, 3164, 2262, 3186, "(4)."),
+         (2392, 3115, 2575, 3142, "18 A hill placed upon"), (2420, 3134, 2508, 3156, "a town (7).")]
+second = lambda: [ln[4] for ln in fa.columns([[b] for b in boxes], page, None, 40, None, None, quarters, None, None, None)[1]]
+check("EDGE_OVERHANG: lines ending 1-3 px past the edge stay in their column",
+      ["19 Hamlet's sort of", "slave (7).", "20 Cutting remarks", "(4)."], second())
+fa.EDGE_OVERHANG = False
+check("switched off, the overhanging lines are dropped whole", False, "19 Hamlet's sort of" in second() or "20 Cutting remarks" in second())
+fa.EDGE_OVERHANG = True
+
 if fails:
     raise SystemExit(f"{fails} failed")
 print("ok")
