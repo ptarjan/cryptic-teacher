@@ -12,7 +12,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { boot, ROOT } = require("./fake_dom.js");
+const { boot, ROOT, htmlText } = require("./fake_dom.js");
 
 const ids = process.argv.slice(2);
 if (!ids.length) { console.error("usage: node tools/hint_rungs.js <puzzle-id>..."); process.exit(2); }
@@ -22,11 +22,7 @@ const table = src.match(/const LABELS = \{([^}]*)\}/)[1];
 const keyOf = {};
 for (const m of table.matchAll(/(\w+): "([^"]+)"/g)) keyOf[m[2]] = m[1];
 
-const text = (html) => String(html)
-  .replace(/<[^>]*>/g, " ")
-  .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<")
-  .replace(/&gt;/g, ">").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
-  .replace(/\s+/g, " ").trim();
+const text = htmlText;
 
 // Only the asked-for puzzles are indexed: a full rebuild is 57k puzzles.
 require("./reindex.js").scoped(ids);

@@ -974,15 +974,6 @@
   let idxBundleOut = false;
   let idxAllTimer = null;
   const idxManifest = () => (INDEX.idx && INDEX.idx.live && INDEX.idx.live.manifest) || {};
-  const idxDay = (p) => (p.year !== undefined ? p.year + "-01-01" : (p.date || ""));
-  // fetch_puzzle.py: newest day first, the daily cryptic first on a tie, then the larger number.
-  function idxOrder(a, b) {
-    const da = idxDay(a), db = idxDay(b);
-    if (da !== db) return da < db ? 1 : -1;
-    const ca = a.series === "cryptic", cb = b.series === "cryptic";
-    if (ca !== cb) return ca ? -1 : 1;
-    return (Number(b.number) || 0) - (Number(a.number) || 0);
-  }
   // Whether INDEX.puzzles is every listed puzzle.
   function listFull() { return !INDEX.partial; }
   function idxFinish(ok) {
@@ -999,7 +990,7 @@
       const have = new Set(INDEX.unlisted.map((p) => p.id));
       unlisted.forEach((r) => { if (!have.has(r.id)) INDEX.unlisted.push(r); });
     }
-    INDEX.puzzles.sort(idxOrder);
+    INDEX.puzzles.sort(window.ctIdx.order);   // idx.js: the one order of the list
     if (Object.keys(idxManifest()).every((k) => idxHave.has(k))) INDEX.partial = false;
     idxRefresh();
   }

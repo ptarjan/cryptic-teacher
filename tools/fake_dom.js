@@ -735,4 +735,11 @@ function boot(opts) {
   try { return bootApp(opts); } finally { Math.random = realRandom; }
 }
 
-module.exports = { boot, ROOT };
+// The text of a rung's HTML, as the tools that read the ladder compare it.
+const htmlText = (html) => String(html)
+  .replace(/<[^>]*>/g, " ")
+  .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<")
+  .replace(/&gt;/g, ">").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
+  .replace(/\s+/g, " ").trim();
+
+module.exports = { boot, ROOT, htmlText };

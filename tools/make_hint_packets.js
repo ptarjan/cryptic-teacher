@@ -37,7 +37,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { boot, ROOT } = require("./fake_dom.js");
+const { boot, ROOT, htmlText } = require("./fake_dom.js");
 // An entry's id, "<number>-<direction>": the puzzle file stores none.
 const entryId = (e) => e.number + "-" + e.direction;
 
@@ -54,11 +54,7 @@ const { registry } = dom;
 const puz = (global.window.CRYPTIC_PUZZLES || {})[puzzleId];
 if (!puz) { console.error("no such puzzle: " + puzzleId); process.exit(2); }
 
-const text = (html) => String(html)
-  .replace(/<[^>]*>/g, " ")
-  .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<")
-  .replace(/&gt;/g, ">").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
-  .replace(/\s+/g, " ").trim();
+const text = htmlText;
 
 // Some rungs hand over the answer by construction, and that is not a bug in the
 // annotation. A hidden word is one block, so "drunk now nobody" -> UNKNOWN IS the

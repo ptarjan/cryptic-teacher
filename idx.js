@@ -97,6 +97,16 @@
     return index;
   }
 
+  // fetch_puzzle.py's order: newest day first, the daily cryptic first on a tie, then the larger number.
+  const day = (p) => (p.year !== undefined ? p.year + "-01-01" : (p.date || ""));
+  function order(a, b) {
+    const da = day(a), db = day(b);
+    if (da !== db) return da < db ? 1 : -1;
+    const ca = a.series === "cryptic", cb = b.series === "cryptic";
+    if (ca !== cb) return ca ? -1 : 1;
+    return (Number(b.number) || 0) - (Number(a.number) || 0);
+  }
+
   // The complete index a test or tool can build from the files alone: compose()
   // with every shard of the bundle merged in the order index.json holds them.
   function full(stat, live, bundle) {
@@ -107,21 +117,14 @@
       if (r.unlisted) unlisted.push(r);
       else if (!seen.has(r.id)) { seen.add(r.id); index.puzzles.push(r); }
     }
-    const day = (p) => (p.year !== undefined ? p.year + "-01-01" : (p.date || ""));
-    index.puzzles.sort((a, b) => {
-      const da = day(a), db = day(b);
-      if (da !== db) return da < db ? 1 : -1;
-      const ca = a.series === "cryptic", cb = b.series === "cryptic";
-      if (ca !== cb) return ca ? -1 : 1;
-      return (Number(b.number) || 0) - (Number(a.number) || 0);
-    });
+    index.puzzles.sort(order);
     if (unlisted.length) index.unlisted = unlisted;
     index.partial = false;
     delete index.idx;
     return index;
   }
 
-  const api = { compose, full, expandRow, expandShard, expandRecent, expandBundle, percentile };
+  const api = { compose, full, expandRow, expandShard, expandRecent, expandBundle, percentile, order };
   root.ctIdx = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : this);
