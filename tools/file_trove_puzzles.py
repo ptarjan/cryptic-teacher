@@ -1917,7 +1917,9 @@ REREAD_CAUSES = {"clues-dont-parse": "2026-10-06T13:33:44+00:00",
 #: it (a full read's consider, or zone_unit) leaves `zoneAt` on its ledger row, so the reason is given once, except that
 #: a row read from the small zone image (`zoneFull` unset) is due again once the bigger cut (<zone>_full.png,
 #: trove_solution_ocr.full_zone, kept in trove-solutions/<id> or trove-clues/<id>) exists, or its pairs.tsv row is new or
-#: changed (pair_moved: the row's `zonePair` is the pair that read saw): zone_marks.
+#: changed (pair_moved: the row's `zonePair` is the pair that read saw), or, with no pair, an article it looked in holds other
+#: images now (hosts_moved: `zoneHosts`), or it was refused "no solution zone matches its blocks" by an older zone reader
+#: (zone_reader_old: `zoneReader` under trove_solution_ocr.ZONE_READER): zone_marks.
 SOLUTION_ZONE_READ = "solution printed in the next crossword page's grid, read since"
 
 
@@ -1933,7 +1935,8 @@ def zone_marks(info):
     """The ledger fields a read of the next page's solution zone leaves (answers_for's `info`): when it read, the host,
     the image and whether the bigger cut was read or stood beside it."""
     out = {"zoneAt": scan_queue.now()}
-    for k in ("zoneHost", "zoneImage", "zone", "zoneMissing"):
+    out["zoneReader"] = trove_solution_ocr.ZONE_READER
+    for k in ("zoneHost", "zoneImage", "zone", "zoneMissing", "zoneHosts"):
         if info.get(k):
             out[k] = info[k]
     if "zonePair" in info:
@@ -1949,6 +1952,20 @@ def pair_moved(row):
     images other than its last zone read saw (trove_solution_ocr.pair_seen): a new pair, a changed one, or a new crop."""
     pair = trove_solution_ocr.pair_seen(row.get("id"), CACHE)
     return bool(pair) and pair != row.get("zonePair")
+
+
+def hosts_moved(row):
+    """Whether a puzzle with no pairs.tsv row, whose last zone read found nothing, has other images in the articles it
+    looked in now (trove_solution_ocr.hosts_moved): a crop fetched or cut after that read, which pair_moved cannot
+    see (only a paired puzzle has a fetch time of its own)."""
+    return bool(row.get("zoneHosts")) and trove_solution_ocr.hosts_moved(row["zoneHosts"], CACHE)
+
+
+def zone_reader_old(row):
+    """Whether the row's zone read refused "no solution zone matches its blocks" before the reader that frames a zone as it
+    does now (trove_solution_ocr.ZONE_READER; a row with no `zoneReader` was read by the first)."""
+    return str(row.get("zone") or "").startswith("no solution zone matches") \
+        and (row.get("zoneReader") or 1) < trove_solution_ocr.ZONE_READER
 
 
 def bigger_zone_arrived(row):
@@ -1992,7 +2009,8 @@ def due_reason(row, inputs, vlm_up, reread=None, zones=None, short=False):
         return f"{row['cause']} cured since"
     if reread and scan_queue.read_before(row, reread):
         return "--reread"
-    if short and row.get("id") and ("zoneAt" not in row or bigger_zone_arrived(row) or pair_moved(row)):
+    if short and row.get("id") and ("zoneAt" not in row or bigger_zone_arrived(row) or pair_moved(row)
+                                   or hosts_moved(row) or zone_reader_old(row)):
         return SOLUTION_ZONE_READ
     return None
 
@@ -2297,7 +2315,7 @@ def zone_unit(d, row, path, ledger):
     except Exception as e:  # one bad zone is a verdict, not a crash (consider_article)
         verdict["zoneError"] = f"{type(e).__name__}: {e}"[:200]
     got = {"answersRead": n, "answersFrom": info.get("ocr"), **zone_marks(info)}
-    for k in ("zoneHost", "zoneImage", "zone", "zoneMissing", "zoneFull", "zonePair"):
+    for k in ("zoneHost", "zoneImage", "zone", "zoneMissing", "zoneFull", "zonePair", "zoneHosts"):
         if k not in got:
             row.pop(k, None)  # a read that found no zone leaves no earlier read's
     scan_queue.append(ledger, [{**row, **got, **{k: v for k, v in verdict.items() if k.startswith(("zone", "refused", "wrote"))}}])

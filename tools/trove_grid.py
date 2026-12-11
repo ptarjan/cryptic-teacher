@@ -109,6 +109,33 @@ def largest_component(ink, step=2):
     return box
 
 
+def patches(ink, step=2):
+    """[(cells, (x0, y0, x1, y1))] of every 4-connected ink patch of `ink`, the largest first (largest_component's
+    search on the same 1/step subsample; its boxes are in full pixels)."""
+    small = ink[::step, ::step]
+    h, w = small.shape
+    seen = np.zeros_like(small, dtype=bool)
+    out = []
+    ys, xs = np.nonzero(small)
+    for y0, x0 in zip(ys.tolist(), xs.tolist()):
+        if seen[y0, x0]:
+            continue
+        seen[y0, x0] = True
+        q, n = deque([(y0, x0)]), 0
+        bx0 = bx1 = x0
+        by0 = by1 = y0
+        while q:
+            y, x = q.popleft()
+            n += 1
+            bx0, bx1, by0, by1 = min(bx0, x), max(bx1, x), min(by0, y), max(by1, y)
+            for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= ny < h and 0 <= nx < w and small[ny, nx] and not seen[ny, nx]:
+                    seen[ny, nx] = True
+                    q.append((ny, nx))
+        out.append((n, (bx0 * step, by0 * step, bx1 * step + step, by1 * step + step)))
+    return sorted(out, key=lambda p: -p[0])
+
+
 def whole_ink(ink, least=8):
     """Bounding box (x0, y0, x1, y1) of the rows and columns of `ink` holding at least `least` ink pixels, or None
     when it is under 100px wide or not within 0.85-1.18 of square."""

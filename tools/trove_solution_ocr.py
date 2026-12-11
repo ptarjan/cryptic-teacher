@@ -3366,6 +3366,10 @@ YESTERDAY_HEADING = re.compile(r"yesterday.?s\s+((?:[a-z]+\s+){0,3}?)(solutions?
 HEADING_PLAIN = {"solution", "solutions", "crossword", "puzzle", "the", "and"}
 #: The days before an article the pairing looks back over: find_solution's own.
 ZONE_WINDOW = 9
+#: The version of the zone reader a ledger row's `zoneReader` records: bumped when a change to how a zone image is framed or
+#: judged may turn a failed read into a filed one, so file_trove_puzzles.due_reason reads the failures again, once each
+#: (2: zone_frame takes a grid cut taller than itself, a column's clue lines above it and its caption under it).
+ZONE_READER = 2
 
 
 def zone_heading(ocr):
@@ -3456,6 +3460,62 @@ def pair_seen(puzzle_id, cache=CACHE):
     return _FETCHED[key]
 
 
+def zone_hosts(puzzle_dir, day, cache=CACHE, articles=None):
+    """[ids of the articles whose "Yesterday's ..." zones an unpaired puzzle of `day` is looked for in]: find_solution_zone's
+    own window (a lag of 1..ZONE_WINDOW days), those printing such a heading."""
+    articles = articles if articles is not None else _articles(cache)
+    return sorted(d.name for sday, d, is_solution in articles
+                  if not (is_solution or d == Path(puzzle_dir) or not 1 <= (sday - day).days <= ZONE_WINDOW)
+                  and zone_heading_of(d) is not None)
+
+
+def zone_heading_of(d):
+    """zone_heading of article dir `d`'s OCR, None when it prints none or cannot be read."""
+    try:
+        return zone_heading((d / "ocr.txt").read_text(encoding="utf-8", errors="replace"))
+    except OSError:
+        return None
+
+
+#: hosts_seen's answers: {article id: (when asked, what is seen)}, asked again after HOST_TTL s (the queue's plan asks of
+#: every short unpaired puzzle each time it plans).
+_HOST_SEEN = {}
+HOST_TTL = 120
+
+
+def host_seen(aid, cache=CACHE):
+    """What of article `aid` a zone read sees: when its full-scale images were fetched (solution_full.json) and how many
+    zone images are held (trove-solutions/<id> and the clue zones' dir), so a crop that arrives later is a change."""
+    now = time.monotonic()
+    got = _HOST_SEEN.get((str(cache), aid))
+    if got and now - got[0] < HOST_TTL:
+        return got[1]
+    fetched = ""
+    try:
+        fetched = json.loads((zone_dirs(aid, cache)[0] / "solution_full.json").read_text()).get("fetched") or ""
+    except (OSError, ValueError, AttributeError):
+        pass
+    held = 0
+    for where in zone_dirs(aid, cache):
+        try:
+            held += sum(1 for e in os.scandir(where) if e.name.startswith("zone") and e.name.endswith(".png"))
+        except OSError:
+            pass
+    seen = f"{aid}:{fetched}/{held}"
+    _HOST_SEEN[(str(cache), aid)] = (now, seen)
+    return seen
+
+
+def hosts_seen(hosts, cache=CACHE):
+    """host_seen of each of `hosts`, space-joined ("" for none): the ledger's `zoneHosts`."""
+    return " ".join(host_seen(h, cache) for h in hosts)
+
+
+def hosts_moved(seen, cache=CACHE):
+    """Whether any host a read recorded (`seen`, hosts_seen's text) has other images now than it saw."""
+    return bool(seen) and hosts_seen([e.split(":")[0] for e in seen.split()], cache) != seen
+
+
 #: pair_seen's answers: {(pairs.tsv's stamp, article id): what is seen}.
 _FETCHED = {}
 
@@ -3501,10 +3561,31 @@ def zone_gray(path, n):
     if f > 1:
         im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
     gray = np.asarray(im)
-    box = trove_grid.largest_component(gray < trove_grid.otsu(gray))
-    if box and 2 * (box[2] - box[0]) >= gray.shape[1] and 2 * (box[3] - box[1]) >= gray.shape[0]:
+    box = zone_frame(gray)
+    if box:
         gray = gray[box[1]:box[3] + 1, box[0]:box[2] + 1]
     return gray
+
+
+def zone_frame(gray):
+    """(x0, y0, x1, y1) of the grid in a zone image, or None when the image is the grid and little else (or none is found).
+    The largest patch of ink when it spans half the image each way. A zone cut taller than its grid (12-10: the clue lines
+    above it and the caption "Yesterday's solution" under it, a column rule beside it) has no such largest patch, and
+    lattice(tight=True) then took the text's lines for the frame (100+ of the failed reads of 12-10, block agreement
+    0.5-0.8): the grid is then the largest ink patch that is square (0.85-1.18, as whole_ink takes a grid) and spans
+    half the image's width."""
+    ink = gray < trove_grid.otsu(gray)
+    box = trove_grid.largest_component(ink)
+    if box and 2 * (box[2] - box[0]) >= gray.shape[1] and 2 * (box[3] - box[1]) >= gray.shape[0]:
+        return box
+    for _, (x0, y0, x1, y1) in trove_grid.patches(ink)[:ZONE_PATCHES]:
+        if 2 * (x1 - x0) >= gray.shape[1] and 0.85 <= (x1 - x0) / max(1, y1 - y0) <= 1.18:
+            return x0, y0, x1, y1
+    return None
+
+
+#: How many of a zone image's largest ink patches zone_frame looks through for the grid.
+ZONE_PATCHES = 6
 
 
 _ZONE_RIVALS = {}
@@ -3543,6 +3624,30 @@ def zone_fits(gray, grid, rivals):
             if got is not None:
                 rival.append(got)
     return mine, rival
+
+
+def zone_cells(gray, sizes=(13, 15)):
+    """How many cells square the grid in the framed zone image `gray` is, of `sizes`, or None: the size whose lattice
+    (fitted in the largest ink patch) leaves its blocks and lights furthest apart in paper share, square within
+    0.85-1.18 (fetch_trove.filled_lattice's rule, which asks only whether any size fits). The paper prints a 13x13 Quick
+    beside the 15x15 cryptic: 12-10, over half of the failed zone reads were a 13x13 zone read against a 15x15 grid."""
+    best = None
+    for n in sizes:
+        try:
+            lat = lattice(gray, n)
+            paper = cell_paper(gray, lat, n)
+        except (ValueError, IndexError):
+            continue
+        if None in paper.values():
+            continue
+        v = np.array(list(paper.values()))
+        lit, blocks = v[v >= BLOCK_PAPER], v[v < BLOCK_PAPER]
+        if not len(lit) or not len(blocks) or not 0.85 <= lat[2] / lat[3] <= 1.18:
+            continue
+        gap = float(lit.min() - blocks.max())
+        if best is None or gap > best[0]:
+            best = (gap, n)
+    return best[1] if best else None
 
 
 #: A light of a solution grid holds a letter, so its paper share is under this; an unfilled grid's lights hold at most a clue
@@ -3601,7 +3706,7 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
         title = json.loads((puzzle_dir / "meta.json").read_text()).get("title", "")
     except (OSError, ValueError):
         title = ""
-    tried, missing, shared = [], 0, 0
+    tried, missing, shared, shapes = [], 0, 0, []
     for sday, d, is_solution in sorted(articles, key=lambda a: a[0]):
         lag = (sday - day).days
         if pair:
@@ -3622,6 +3727,7 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
                 continue
             tried.append(fit[0][0])
             if not fit[0][1] or not zone_filled(gray, grid):
+                shapes.append((fit[0][0], gray))
                 continue
             window, twin = zone_window(articles, puzzle_dir, grid, day, sday)
             if twin:
@@ -3635,7 +3741,13 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
                       else "no solution zone in the cache for it"), missing
     if shared:
         return None, f"a solution zone fits its blocks, but another puzzle in the window has its grid ({shared} zone(s))", missing
-    return None, f"no solution zone matches its blocks (best {max(tried):.2f})", missing
+    note = ""
+    if shapes:
+        # The size of the zone that came nearest: a grid of the other size is not this puzzle's, whatever a refetch finds.
+        cells = zone_cells(max(shapes, key=lambda s: s[0])[1])
+        if cells and cells != len(grid):
+            note = f"; that zone reads as a {cells}x{cells} grid, the puzzle's {len(grid)}x{len(grid)}"
+    return None, f"no solution zone matches its blocks (best {max(tried):.2f}{note})", missing
 
 
 def read_zone_answers(path, grid):
@@ -3675,7 +3787,9 @@ def answers_for(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle_id=Non
         zone, zwhy, missing = find_solution_zone(Path(puzzle_dir), grid, day, cache, articles, puzzle_id)
         pair = {"zonePair": pair_seen(puzzle_id, cache)} if puzzle_id else {}
         if zone is None:
-            return {}, {"ocr": why, "zone": zwhy, **pair, **({"zoneMissing": missing} if missing else {})}
+            hosts = {} if pair.get("zonePair") else {"zoneHosts": hosts_seen(zone_hosts(puzzle_dir, day, cache, articles), cache)}
+            return {}, {"ocr": why, "zone": zwhy, **pair, **{k: v for k, v in hosts.items() if v},
+                        **({"zoneMissing": missing} if missing else {})}
         accepted, stats = read_zone_answers(zone[0], grid)
         return ({f"{n}-{d}": a for (n, d), a in accepted.items()},
                 {"ocr": f"solution zone of article {zone[1].name}", "zoneHost": zone[1].name, "zoneImage": str(zone[0]), **pair, **stats})
