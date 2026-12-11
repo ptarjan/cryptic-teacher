@@ -3369,8 +3369,10 @@ ZONE_WINDOW = 9
 #: The version of the zone reader a ledger row's `zoneReader` records: bumped when a change to how a zone image is framed or
 #: judged may turn a failed read into a filed one, so file_trove_puzzles.due_reason reads the failures again, once each
 #: (2: zone_frame takes a grid cut taller than itself, a column's clue lines above it and its caption under it; 3: pairs.tsv
-#: rows of a lag other than one are no pairs, and wide_zone looks through the full-scale images of the next two days' articles, the window of rivals being WIDE_WINDOW days either side).
-ZONE_READER = 3
+#: rows of a lag other than one are no pairs, and wide_zone looks through the full-scale images of the next two days' articles, the window of rivals being WIDE_WINDOW days either side;
+#: 4: zone_lattice finds the cells of a grid printed inside a thick frame and a white gutter, or in small blocks with no rules between
+#: the cells: the frame's outer rules (lattice(tight=True)) put them a part of a cell out, and a paper cut at BLOCK_PAPER misjudged the blocks).
+ZONE_READER = 4
 
 
 def zone_heading(ocr):
@@ -3698,19 +3700,130 @@ def zone_grid(image):
     return _ZONE_RIVALS[image]
 
 
+def cut_misses(paper, grid):
+    """The fewest of `grid`'s cells on the wrong side of one cut of their open paper (`paper`: cell_paper's shares as an n x n
+    array): blocks over it or lights under it. blocks_ranked asks for none (every block under every light); a small or grey
+    block in a print with no rules between its cells has a share over a light's by a cell or two."""
+    n = paper.shape[0]
+    isb = np.array([[ch == "#" for ch in row[:n]] for row in grid[:n]]).ravel()
+    if not isb.any() or isb.all():
+        return isb.size
+    by_paper = isb[np.argsort(paper.ravel(), kind="stable")]
+    lights_below = np.concatenate([[0], np.cumsum(~by_paper)])
+    blocks_above = by_paper.sum() - np.concatenate([[0], np.cumsum(by_paper)])
+    return int((lights_below + blocks_above).min())
+
+
+def paper_integral(gray, pitch):
+    """The summed-area table of `gray`'s open paper (cell_paper's: Otsu's cut, patches narrower than a speck opened away, the
+    speck a twelfth of the cell `pitch`), so the share of paper in a box is four lookups: lattice_papers, over the thousands of
+    lattices fitted_lattice tries."""
+    paper = (gray >= trove_grid.otsu(gray)).astype(np.uint8)
+    paper = opened(paper, max(2, round(pitch / 12))).astype(np.float64)
+    return np.pad(paper.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+
+
+def lattice_papers(table, shape, n, lat):
+    """cell_paper's shares as an n x n array on lattice `lat` (x0, y0, pitch_x, pitch_y), read off `table` (paper_integral of
+    an image of `shape`); None when a cell lies off the image."""
+    x0, y0, pw, ph = lat
+    k = np.arange(n)
+    xa, xb = (np.floor(x0 + (k + m) * pw).astype(int) for m in (0.15, 0.85))
+    ya, yb = (np.floor(y0 + (k + m) * ph).astype(int) for m in (0.15, 0.85))
+    if min(xa.min(), ya.min()) < 0 or xb.max() > shape[1] or yb.max() > shape[0] or (xb <= xa).any() or (yb <= ya).any():
+        return None
+    total = table[np.ix_(yb, xb)] - table[np.ix_(ya, xb)] - table[np.ix_(yb, xa)] + table[np.ix_(ya, xa)]
+    return total / np.outer(yb - ya, xb - xa)
+
+
+#: How far a zone's grid may stand in from the frame's outer rules (lattice(tight=True)), in cells, and the step of its pitch
+#: (as a share of the outer span's): a thick frame and the white gutter inside it take up to a cell each side (12-11: in 124 of
+#: 230 Canberra zones, a frame 10-12 px and a gutter 10-25 px beside 35 px cells put the outer lattice a half cell out), so the
+#: cells' pitch is between (n - 2) / n of the outer span's and all of it. Each axis is fitted ZONE_LATTICE_ROUNDS times in turn.
+ZONE_INSET, ZONE_PITCH_STEP, ZONE_LATTICE_ROUNDS = 1.0, 0.01, 3
+
+
+def fitted_lattice(gray, grid, start):
+    """The lattice (x0, y0, pitch_x, pitch_y) near `start` (the frame's outer rules) at which `grid`'s blocks and lights part
+    furthest in open paper in the zone image `gray`: the fewest cells on the wrong side of one cut (cut_misses), then the widest
+    gap between the blocks' and the lights' mean paper. Each axis in turn: its first rule from the outer rule to ZONE_INSET cells
+    in, its pitch from (n - 2) / n of the outer span's to all of it. None when no lattice has every cell on the image."""
+    n = len(grid)
+    isb = np.array([[ch == "#" for ch in row[:n]] for row in grid[:n]])
+    table = paper_integral(gray, min(start[2], start[3]))
+
+    def score(lat):
+        paper = lattice_papers(table, gray.shape, n, lat)
+        if paper is None:
+            return None
+        return cut_misses(paper, grid), float(paper[~isb].mean() - paper[isb].mean())
+    best, lat = score(start), list(start)
+    if best is None:
+        return None
+    for _ in range(ZONE_LATTICE_ROUNDS):
+        for at, pitch in ((0, 2), (1, 3)):
+            moved = list(lat)
+            for ratio in np.arange((n - 2) / n, 1 + ZONE_PITCH_STEP / 2, ZONE_PITCH_STEP):
+                for inset in np.arange(0, ZONE_INSET + 0.015, 0.03):
+                    cand = list(lat)
+                    cand[pitch] = start[pitch] * ratio
+                    cand[at] = start[at] + inset * start[pitch]
+                    got = score(cand)
+                    if got is not None and (got[0], -got[1]) < (best[0], -best[1]):
+                        best, moved = got, cand
+            lat = moved
+    return tuple(lat)
+
+
+def zone_sure(gray, grid, lat, agreement):
+    """Whether lattice `lat` of the zone image `gray` is surely `grid`'s: blocks_sure, or its blocks and lights part but for
+    BLURRED_MISS cells on one cut of their paper (cut_misses). A print whose blocks are small or ragged, or whose letters are
+    fat, has paper in a block over a light's at BLOCK_PAPER's cut though the two sets part but for a cell or two."""
+    if blocks_sure(gray, grid, lat, agreement):
+        return True
+    n = len(grid)
+    paper = cell_paper(gray, lat, n)
+    return None not in paper.values() and cut_misses(
+        np.array([[paper[(r, c)] for c in range(n)] for r in range(n)]), grid) <= BLURRED_MISS
+
+
+_ZONE_LATTICES = {}
+
+
+def zone_lattice(gray, grid):
+    """(lattice, its block agreement, whether it is surely `grid`'s: zone_sure) in the framed zone image `gray`: the frame's
+    outer rules (lattice(tight=True)) when they are sure, else the fitted lattice (fitted_lattice) when that is, else
+    whichever of the two agrees better. Kept for the last 64 images asked: one process reads one zone against a handful of
+    grids. ValueError when the image has no frame."""
+    key = (hashlib.sha1(gray.tobytes()).digest(), tuple(grid))
+    if key not in _ZONE_LATTICES:
+        if len(_ZONE_LATTICES) > 64:
+            _ZONE_LATTICES.clear()
+        outer = lattice(gray, len(grid), tight=True)
+        got = [(outer, block_agreement(gray, grid, outer))]
+        sure = zone_sure(gray, grid, outer, got[0][1])
+        if not sure:
+            fit = fitted_lattice(gray, grid, outer)
+            if fit is not None:
+                got.append((fit, block_agreement(gray, grid, fit)))
+                if zone_sure(gray, grid, fit, got[1][1]):
+                    sure, got = True, got[1:]
+        _ZONE_LATTICES[key] = (*(got[0] if sure else max(got, key=lambda g: g[1])), sure)
+    return _ZONE_LATTICES[key]
+
+
 def zone_fits(gray, grid, rivals):
     """((block agreement of the framed solution image `gray` with `grid`, whether the lattice is surely `grid`'s
-    (blocks_sure), [(the same pair for each rival image's grid)])), or None when no frame is found. The lattice is
-    the one between the frame's outer rules (lattice(tight=True)), the zone being the grid and little else. The
+    (zone_sure), [(the same pair for each rival image's grid)])), or None when no frame is found. The lattice is
+    zone_lattice's: between the frame's outer rules, or where a thick frame and its gutter leave the cells. The
     agreement alone is 0.98-1.0 for the right grid of a light print, but a heavy print inks letters in a score of
     lights, which read as blocks (12-10: 1988 and 1985 prints, agreement 0.81 and 0.95, every held block found):
     blocks_sure is the rule the reader already holds for that. `rivals` are image files of the other puzzles
     printed in the window; a rival's grid is read once a process."""
     def fit(g):
         try:
-            lat = lattice(gray, len(g), tight=True)
-            got = block_agreement(gray, g, lat)
-            return got, blocks_sure(gray, g, lat, got)
+            _, got, sure = zone_lattice(gray, g)
+            return got, sure
         except ValueError:
             return None
     mine = fit(grid)
@@ -3726,30 +3839,6 @@ def zone_fits(gray, grid, rivals):
     return mine, rival
 
 
-def zone_cells(gray, sizes=(13, 15)):
-    """How many cells square the grid in the framed zone image `gray` is, of `sizes`, or None: the size whose lattice
-    (fitted in the largest ink patch) leaves its blocks and lights furthest apart in paper share, square within
-    0.85-1.18 (fetch_trove.filled_lattice's rule, which asks only whether any size fits). The paper prints a 13x13 Quick
-    beside the 15x15 cryptic: 12-10, over half of the failed zone reads were a 13x13 zone read against a 15x15 grid."""
-    best = None
-    for n in sizes:
-        try:
-            lat = lattice(gray, n)
-            paper = cell_paper(gray, lat, n)
-        except (ValueError, IndexError):
-            continue
-        if None in paper.values():
-            continue
-        v = np.array(list(paper.values()))
-        lit, blocks = v[v >= BLOCK_PAPER], v[v < BLOCK_PAPER]
-        if not len(lit) or not len(blocks) or not 0.85 <= lat[2] / lat[3] <= 1.18:
-            continue
-        gap = float(lit.min() - blocks.max())
-        if best is None or gap > best[0]:
-            best = (gap, n)
-    return best[1] if best else None
-
-
 #: A light of a solution grid holds a letter, so its paper share is under this; an unfilled grid's lights hold at most a clue
 #: number's corner (measured 12-10: filled grids' lights 0.35-0.83 at the median, blank puzzle grids' 0.95-1.0).
 FILLED_PAPER = 0.9
@@ -3759,7 +3848,7 @@ def zone_filled(gray, grid):
     """Whether the framed solution image `gray` has letters in `grid`'s lights: over half of them hold ink (an unfilled
     grid, listed by mistake, is the puzzle again: it yields no answers, not guesses)."""
     try:
-        paper = cell_paper(gray, lattice(gray, len(grid), tight=True), len(grid))
+        paper = cell_paper(gray, zone_lattice(gray, grid)[0], len(grid))
     except ValueError:
         return False
     lights = [p for (r, c), p in paper.items() if grid[r][c] != "#" and p is not None]
@@ -3849,7 +3938,7 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
         title = json.loads((puzzle_dir / "meta.json").read_text()).get("title", "")
     except (OSError, ValueError):
         title = ""
-    tried, missing, shared, shapes = [], 0, 0, []
+    tried, missing, shared = [], 0, 0
     for sday, d, is_solution in sorted(articles, key=lambda a: a[0]):
         lag = (sday - day).days
         if pair:
@@ -3870,7 +3959,6 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
                 continue
             tried.append(fit[0][0])
             if not fit[0][1] or not zone_filled(gray, grid):
-                shapes.append((fit[0][0], gray))
                 continue
             window, twin = zone_window(articles, puzzle_dir, grid, day, sday)
             if twin:
@@ -3890,36 +3978,33 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
                       else "no solution zone in the cache for it"), missing
     if shared:
         return None, f"a solution zone fits its blocks, but another puzzle in the window has its grid ({shared} zone(s))", missing
-    note = ""
-    if shapes:
-        # The size of the zone that came nearest: a grid of the other size is not this puzzle's, whatever a refetch finds.
-        cells = zone_cells(max(shapes, key=lambda s: s[0])[1])
-        if cells and cells != len(grid):
-            note = f"; that zone reads as a {cells}x{cells} grid, the puzzle's {len(grid)}x{len(grid)}"
-    return None, f"no solution zone matches its blocks (best {max(tried):.2f}{note})", missing
+    return None, f"no solution zone matches its blocks (best {max(tried):.2f})", missing
 
 
 def read_zone_answers(path, grid):
     """(accepted {(number, direction): word}, stats) of the solution zone image at `path`, read at ZONE_CELL px a cell on
-    the framed lattice (read_answers' `tight`): on the desktop when tools/ocr_remote.py can (one of older code
-    refuses the keyword, so it is read here), else here in a local_slot(): read_answers_anywhere's route."""
+    the framed lattice (read_answers' `tight`), the lattice zone_lattice found one more framing (`framing`): on the desktop when
+    tools/ocr_remote.py can (one of older code refuses the keyword, so it is read here), else here in a local_slot():
+    read_answers_anywhere's route."""
     import io
     import ocr_remote
     buf = io.BytesIO()
-    Image.fromarray(zone_gray(path, len(grid))).save(buf, format="PNG")
+    gray = zone_gray(path, len(grid))
+    Image.fromarray(gray).save(buf, format="PNG")
     data = buf.getvalue()
+    framing = [float(v) for v in zone_lattice(gray, grid)[0]]
     corpus = "\n".join(sorted(corpus_words()))
     key = hashlib.sha1(corpus.encode()).hexdigest()
     rows = ["".join(r) for r in grid]
-    got = ocr_remote.call("solution_answers", rows, key, data=data, tight=True)
+    got = ocr_remote.call("solution_answers", rows, key, data=data, tight=True, framing=framing)
     if got is not None and got[0].get("need"):
-        got = ocr_remote.call("solution_answers", rows, key, corpus, data=data, tight=True)
+        got = ocr_remote.call("solution_answers", rows, key, corpus, data=data, tight=True, framing=framing)
     if got is None or "accepted" not in got[0]:
         with ocr_remote.local_slot():
             why = available()
             if why:
                 raise RuntimeError(why)
-            return read_answers(io.BytesIO(data), grid, tight=True)
+            return read_answers(io.BytesIO(data), grid, tight=True, framing=framing)
     found, stats = got[0]["accepted"], got[0]["stats"]
     return {(n, d): a for n, d, a in found}, stats
 
@@ -3985,7 +4070,7 @@ def read_answers_anywhere(image, grid):
 _REMOTE_CORPUS = None
 
 
-def answers_there(data, grid, key, corpus=None, tight=False):
+def answers_there(data, grid, key, corpus=None, tight=False, framing=None):
     """({"accepted": [[number, direction, word]], "stats"}, b"") of
     read_answers(the image in `data`, grid) run on the desktop (CALLS), where
     there is no git checkout of the corpus: the client's corpus_words()
@@ -3998,7 +4083,7 @@ def answers_there(data, grid, key, corpus=None, tight=False):
         _REMOTE_CORPUS = key
     if _REMOTE_CORPUS != key:
         return {"need": True}, b""
-    accepted, stats = read_answers(io.BytesIO(data), grid, tight=tight)
+    accepted, stats = read_answers(io.BytesIO(data), grid, tight=tight, framing=framing)
     return {"accepted": [[n, d, a] for (n, d), a in accepted.items()], "stats": stats}, b""
 
 
