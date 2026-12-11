@@ -7,7 +7,7 @@
 Owner 12-10: "Make sure the burn is not wasteful at all. As we get near the end it should only spend when
 it provides value." Every session of the burn (a transcript under projects/*prereset*/) is put in one class,
 from its own records (no model call, arithmetic over what the CLI wrote), and priced at the bill the CLI
-recorded (cost-state), else at list price (annotate_audit.PRICES). A session with no cost-state record never
+recorded (cost-state), else at list price (token_prices.PRICES). A session with no cost-state record never
 exited by itself: it was killed (a restart, a pause, a limit):
 
   value classes (the site changed)
@@ -37,6 +37,7 @@ import re
 import sys
 
 import annotate_audit as audit
+import token_prices
 from turn_cost import CLAUDE_DIR
 
 NOTHING_MAX = 0.03      # the share of spend that may change nothing before the review raises it
@@ -111,7 +112,7 @@ def read(path):
     if first_user is None or not turns:
         return None
     for model, usage in turns.values():
-        usd += audit._cost(model, usage) or 0.0
+        usd += token_prices.cost(model, usage) or 0.0
     if isinstance(billed, (int, float)) and billed > 0:
         usd = float(billed)
     return {"start": start, "usd": usd, "first_user": first_user.strip(), "wrote": wrote,

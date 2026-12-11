@@ -327,4 +327,20 @@ with tempfile.TemporaryDirectory() as d:
     a._load_cache()
     check(sorted(a._SESSION_CACHE), [("p", "annotate"), ("q", "annotate")], "the cache saves and loads again")
 
+# One price table for the audits' dollars and the burn's pace.
+import provenance
+import token_prices as tp
+check(tp.price(provenance.ANNOTATOR_MODEL) is not None, True, "the annotator model has a price row")
+use = {"input_tokens": 1_000_000, "output_tokens": 1_000_000, "cache_read_input_tokens": 1_000_000,
+       "cache_creation_input_tokens": 1_000_000}
+check(tp.cost("claude-opus-5-5", use), 4 + 20 + 0.20 + 5, "Opus 5.5: cache hit at 0.05x, 5-minute write at 1.25x")
+check(tp.cost("claude-fable-5-2", dict(use, cache_creation={"ephemeral_1h_input_tokens": 1_000_000})), 8 + 40 + 0.20 + 16,
+      "a split cache write is priced by its duration")
+check(tp.cost("claude-haiku-4-5-20251001", {"input_tokens": 1_000_000}), 1, "a dated id is priced as its undated one")
+check(tp.cost("claude-haiku-5-5", {"input_tokens": 200_000}), 0.5 * 0.2, "Haiku 5.5 over 100k prompt tokens: the long-prompt row")
+check(tp.cost("<synthetic>", use), None, "no row, no cost")
+check(tp.weight("opus", {"input_tokens": 5}), tp.weight("claude-opus-5-5", {"input_tokens": 5}), "an alias weighs as its family's current model")
+check(tp.weight("<synthetic>", {"input_tokens": 5}), tp.weight("claude-opus-5-5", {"input_tokens": 5}), "an unknown model weighs as Opus")
+check(round(tp.weight("claude-opus-5", {"input_tokens": 7}), 9), 7.0, "a weight of 1 is an input token at 5 dollars a million")
+
 sys.exit(1 if fails else 0)

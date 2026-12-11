@@ -10,7 +10,7 @@ one-off hand study (cryptic-burn-spend-split.md), kept as a tool so the numbers 
 A burn session is a transcript under projects/*cryptic*/ that tools/annotate_audit.session_kind
 calls "annotate" or "hint". SAMPLE of the files modified in the window are read (seeded by the
 date, so a rerun on the same day reads the same ones). Every share is of the sampled sessions'
-list-price spend (annotate_audit.PRICES) or of their active wall time (gaps between records,
+list-price spend (token_prices.PRICES) or of their active wall time (gaps between records,
 a gap over IDLE_GAP_S counted as idle). Items, each with `weight` = the larger of its spend share and
 its wall share, the number the review ranks on:
 
@@ -38,6 +38,7 @@ import re
 import sys
 
 import annotate_audit as audit
+import token_prices
 import turn_cost
 
 SAMPLE = 300
@@ -129,7 +130,7 @@ def read_facts(path):
                             except ValueError:
                                 keys = 0
                             t["keys"] += keys
-                            p = audit.PRICES.get(model)
+                            p = token_prices.price(model)
                             if p:
                                 t["key_usd"] += keys * KEY_TOKENS * p[1] / 1e6
             elif rec.get("type") == "user":
@@ -147,8 +148,7 @@ def read_facts(path):
             prev = now
     out = []
     for t in turns.values():
-        p = audit.PRICES.get(t["model"])
-        cost = audit._cost(t["model"], t["usage"] or {}) if p and t["usage"] else None
+        cost = token_prices.cost(t["model"], t["usage"]) if t["usage"] else None
         out.append(dict(t, cost=cost or 0.0))
     return {"turns": out, "active_s": active, "t0": t0, "t1": t1, "refused_kinds": dict(errs),
             "issues": check_issues(first_check or "")}

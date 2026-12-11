@@ -49,7 +49,7 @@ import sys
 import time
 import zlib
 
-import provenance
+import token_prices
 import wake_room
 from turn_cost import (
     is_annotate_session,
@@ -78,12 +78,7 @@ def validator_source():
 STATE_DIR = pathlib.Path(os.environ.get("CT_MAIN_CHECKOUT", REPO)) / ".annotate_audit"
 ROOM = os.environ.get("HOUSEHOLD_ROOM", "cryptic-crosswords")
 
-# $/MTok: input, output, cache read, 5-minute cache write, 1-hour cache write.
-# Fable 5.2: $8 in, $40 out, $0.20 cache hit, $10 5m write, $16 1h write; source
-# https://platform.claude.com/docs/en/about-claude/pricing (Claude Fable 5.2 row).
-# Priced by the session's own model id, so runs with no .effort ("fable/?") cost the same.
-PRICES = {provenance.ANNOTATOR_MODEL: (4, 20, 0.20, 5, 8),
-          "claude-fable-5-2": (8, 40, 0.20, 10, 16)}
+# Priced by the session's own model id (token_prices), so runs with no .effort ("fable/?") cost the same.
 RECENT_HOURS = 12          # the fix target is ranked on this many latest hours when they hold MIN_SESSIONS
 MIN_SESSIONS = 30       # per window, before a trend or a finding may wake anyone
 FIX_FLOOR = 0.03           # a finding must touch this share of sessions to be a fix target
@@ -394,7 +389,7 @@ USAGE_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens",
 
 
 def _slim_usage(usage):
-    """The token counts _cost and _finish read; a turn's other usage fields would only fill the cache."""
+    """The token counts token_prices.cost and _finish read; a turn's other usage fields would only fill the cache."""
     return {k: usage[k] for k in USAGE_KEYS if k in usage}
 
 
@@ -420,17 +415,6 @@ def _reject(st):
     head = (st.get("first_user") or "")[:120]
     st.clear()
     st.update(rejected=True, first_user=head)
-
-
-def _cost(model, usage):
-    p = PRICES.get(model)
-    if not p:
-        return None
-    cc = usage.get("cache_creation") or {}
-    w5 = cc.get("ephemeral_5m_input_tokens", 0) if cc else usage.get("cache_creation_input_tokens", 0)
-    return (usage.get("input_tokens", 0) * p[0] + usage.get("output_tokens", 0) * p[1]
-            + usage.get("cache_read_input_tokens", 0) * p[2] + w5 * p[3]
-            + cc.get("ephemeral_1h_input_tokens", 0) * p[4]) / 1e6
 
 
 def _new_state():
@@ -553,7 +537,7 @@ def _finish(st, templates, retired=()):
     s = {"tool_errors": collections.Counter(st["tool_errors"]), "memory": st["memory"],
          "validator_reads": st["validator_reads"], "max_tokens": st["max_tokens"]}
     check_outs, writes = st["check_outs"], st["writes"]
-    costs = [(_cost(model, u), after) for u, after in turns.values()]
+    costs = [(token_prices.cost(model, u), after) for u, after in turns.values()]
     first_usage = next(iter(turns.values()))[0]
     s.update(
         start=datetime.datetime.fromisoformat(t0.replace("Z", "+00:00")),

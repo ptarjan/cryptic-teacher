@@ -106,10 +106,14 @@ check(f"others at 7 of 5 an hour: no more than they spend themselves ({high:.0f}
 
 with tempfile.TemporaryDirectory() as tmp:
     path = Path(tmp) / P.BRIDGE_MEAN_FILE
-    path.write_text(json.dumps({"at": now - 60, "rate": 0.8, "rest": 4.8, "per_weight": 2e-7, "slot_weight": 3e6}))
+    path.write_text(json.dumps({"at": now - 60, "rate": 0.8, "rest": 4.8, "per_weight": 2e-7, "slot_weight": 3e6,
+                                "prices": P.token_prices.STAMP}))
     check("the fit's own rest is projected with it", P.bridge_mean(Path(tmp), now, peak, spawn=False, key="rest") == 4.8)
     check("the split's rate without it", P.bridge_mean(Path(tmp), now, peak, spawn=False) == 0.8)
     check("the fit is read back", P.fitted(path.read_text()) == (2e-7, 3e6))
+    check("a fit at other prices is not read", P.fitted(json.dumps(dict(json.loads(path.read_text()), prices="old"))) == (None, None))
+    check("nor one from before the prices were stamped",
+          P.fitted(json.dumps({k: v for k, v in json.loads(path.read_text()).items() if k != "prices"})) == (None, None))
 check("no fit in an older file", P.fitted(json.dumps({"at": now, "rate": mean})) == (None, None))
 check("nor in no file", P.fitted(None) == (None, None))
 

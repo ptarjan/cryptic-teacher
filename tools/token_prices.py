@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""What a model's tokens cost: the one price table, for the audits' dollars and the burn's pace.
+
+    cost(model, usage)    # dollars, None for a model with no row
+    weight(model, usage)  # the same dollars in units of an uncached $5/MTok input token;
+                          # a model with no row is priced as its family's current one, as Opus if none
+    price(model)          # the row ($/MTok: input, output, cache read, 5-minute write, 1-hour write), or None
+
+Source: https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-11). A dated id
+("claude-haiku-4-5-20251001") is priced as its undated one. A cache hit is 0.1x the input
+price, but 0.05x on Opus 5.5 and Sonnet 5.5 and 0.025x on Fable 5.1 and 5.2: the rows hold the
+price, not a multiplier. A new model needs its row here (a test fails while provenance.ANNOTATOR_MODEL has none).
+"""
+import hashlib
+import json
+import re
+
+PRICES = {
+    "claude-fable-5-2": (8, 40, 0.20, 10, 16),
+    "claude-fable-5-1": (10, 50, 0.25, 12.5, 20),
+    "claude-fable-5": (10, 50, 1, 12.5, 20),
+    "claude-opus-5-5": (4, 20, 0.20, 5, 8),
+    "claude-opus-5": (5, 25, 0.50, 6.25, 10),
+    "claude-opus-4-8": (5, 25, 0.50, 6.25, 10),
+    "claude-opus-4-7": (5, 25, 0.50, 6.25, 10),
+    "claude-opus-4-6": (5, 25, 0.50, 6.25, 10),
+    "claude-opus-4-5": (5, 25, 0.50, 6.25, 10),
+    "claude-opus-4-1": (15, 75, 1.50, 18.75, 30),
+    "claude-opus-4": (15, 75, 1.50, 18.75, 30),
+    "claude-sonnet-5-5": (2, 10, 0.10, 2.5, 4),
+    "claude-sonnet-5": (2, 10, 0.20, 2.5, 4),
+    "claude-sonnet-4-6": (3, 15, 0.30, 3.75, 6),
+    "claude-sonnet-4-5": (3, 15, 0.30, 3.75, 6),
+    "claude-sonnet-4": (3, 15, 0.30, 3.75, 6),
+    "claude-haiku-5-5": (0.10, 0.50, 0.01, 0.125, 0.20),
+    "claude-haiku-4-5": (1, 5, 0.10, 1.25, 2),
+}
+# Haiku 5.5 charges these for a request whose prompt (input + cache reads + cache writes) is over 100,000 tokens.
+LONG_PROMPT = {"claude-haiku-5-5": (0.50, 2.50, 0.05, 0.625, 1)}
+LONG_PROMPT_TOKENS = 100_000
+# The row a model of a family with no row of its own (an alias such as "opus") is priced at.
+CURRENT = {"fable": "claude-fable-5-2", "opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5",
+           "haiku": "claude-haiku-5-5"}
+# $/MTok of the input price a weight of 1 stands for: the Opus 5 price the burn's weights were first set against.
+WEIGHT_UNIT = 5.0
+#: Changes with any price; a number cached from weight() under another stamp is stale.
+STAMP = hashlib.sha1(json.dumps([PRICES, LONG_PROMPT, CURRENT, WEIGHT_UNIT]).encode()).hexdigest()[:10]
+
+DATED = re.compile(r"-\d{8}$")
+
+
+def _id(model):
+    return DATED.sub("", model or "")
+
+
+def price(model):
+    """The row for this model id, None when it has none."""
+    return PRICES.get(_id(model))
+
+
+def _dollars(model, row, usage):
+    cc = usage.get("cache_creation") or {}
+    reads = usage.get("cache_read_input_tokens") or 0
+    inp = usage.get("input_tokens") or 0
+    w5 = (cc.get("ephemeral_5m_input_tokens") or 0) if cc else (usage.get("cache_creation_input_tokens") or 0)
+    w1 = cc.get("ephemeral_1h_input_tokens") or 0
+    if _id(model) in LONG_PROMPT and inp + reads + w5 + w1 > LONG_PROMPT_TOKENS:
+        row = LONG_PROMPT[_id(model)]
+    return (inp * row[0] + (usage.get("output_tokens") or 0) * row[1] + reads * row[2]
+            + w5 * row[3] + w1 * row[4]) / 1e6
+
+
+def cost(model, usage):
+    """The dollars a message's usage cost, None when the model has no row."""
+    row = price(model)
+    return None if row is None else _dollars(model, row, usage)
+
+
+def weight(model, usage):
+    """A message's tokens at list price, relative to an uncached input token at WEIGHT_UNIT $/MTok.
+    A model with no row costs as its family's current one, as Opus when it names none."""
+    key = _id(model)
+    if key not in PRICES:
+        key = CURRENT[next((f for f in CURRENT if f in (model or "")), "opus")]
+    return _dollars(key, PRICES[key], usage) * 1e6 / WEIGHT_UNIT

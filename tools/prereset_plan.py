@@ -100,6 +100,7 @@ import mem_gate
 import mem_pressure
 import provenance
 import series
+import token_prices
 import wake_room
 import weekly_usage
 
@@ -217,9 +218,9 @@ NIGHT_GUARD = 1.0
 # The bridge's spend until the reset is its rate over the last SPEND_WINDOW_S:
 # the weekly meter's rise in usage-history.csv, split between the burn and
 # everything else by the tokens their transcripts record in the same span.
-# A token is weighted by its list price: per token type relative to uncached
-# input, times the model family's input price in $/MTok (an unknown family
-# costs as Opus). The burn's own turns are the records whose cwd is this tree.
+# A token is weighted by its list price (token_prices.weight: the dollars of the message's
+# usage, an unknown model costing as its family's current one). The burn's own turns are
+# the records whose cwd is this tree.
 # That split is only the fallback. The meter also counts spend no transcript here
 # shows, and splitting the whole rise between the transcripts that are here
 # gave that spend to the burn (2026-12-09: others really 3-8 points an hour,
@@ -246,11 +247,6 @@ BRIDGE_MEAN_TTL_S = 24 * 3600
 BRIDGE_MEAN_RETRY_S = 1800
 BRIDGE_MEAN_FILE = ".prereset.bridge_mean"
 METER_STALE_S = 900
-TOKEN_WEIGHT = {"input_tokens": 1.0, "cache_creation_input_tokens": 1.25,
-                "cache_read_input_tokens": 0.1, "output_tokens": 5.0}
-# Fable: its 1h cache write billed $16/MTok on 11-17 (2x input), so $8 input. The burn runs it
-# while rushing (prereset_backfill.sh RUSH_MODEL).
-MODEL_WEIGHT = {"fable": 8.0, "opus": 5.0, "sonnet": 3.0, "haiku": 1.0}
 # The burn's per-run rate from the transcripts needs this many run-hours in
 # the window, else the log's rate below stands.
 RUN_HOURS_MIN = 0.25
@@ -799,13 +795,6 @@ def meter_rise(csv_text, start, end):
     return points, (rows[-1][0] - rows[0][0]) / 3600
 
 
-def token_weight(model, usage):
-    """A message's tokens at list price, relative to an uncached Opus input."""
-    family = next((f for f in MODEL_WEIGHT if f in (model or "")), "opus")
-    tokens = sum(w * (usage.get(k) or 0) for k, w in TOKEN_WEIGHT.items())
-    return tokens * MODEL_WEIGHT[family] / MODEL_WEIGHT["opus"]
-
-
 TIMESTAMP = re.compile(r'"timestamp":"([^"]+)"')
 
 
@@ -903,11 +892,12 @@ def transcript_marks(projects, burn_cwd, start, end):
     cache_file = Path(os.environ.get("CT_MTIME_CACHE_DIR") or Path.home() / ".cache" / "ct-mtime") / name
     try:
         cache = json.loads(cache_file.read_text(encoding="utf-8"))
-        if cache.get("burn_cwd") != burn_cwd:
-            cache = {}
+        if cache.get("burn_cwd") != burn_cwd or cache.get("prices") != token_prices.STAMP:
+            cache = {}  # the records hold weights: another burn's, or at other prices, are not these
     except (OSError, ValueError, AttributeError):
         cache = {}
     cache["burn_cwd"] = burn_cwd
+    cache["prices"] = token_prices.STAMP
     files = cache.setdefault("files", {})
     seen, dirty = set(), False
     for path in transcript_files(projects):
@@ -949,7 +939,7 @@ def transcript_marks(projects, burn_cwd, start, end):
                         or when is None):
                     continue
                 new.append([when, same_tree(rec.get("cwd"), burn_cwd), msg.get("id") or rec.get("uuid"),
-                            token_weight(msg.get("model"), msg["usage"]), rec.get("sessionId"),
+                            token_prices.weight(msg.get("model"), msg["usage"]), rec.get("sessionId"),
                             bool(rec.get("isSidechain"))])
         except OSError:  # the transcript went away mid-read
             continue
@@ -1346,9 +1336,12 @@ def local_split(rise, marks, run_hours):
 
 def fitted(text):
     """(points per burn token weight, token weight a slot spends an hour) from a
-    BRIDGE_MEAN_FILE's text, None for either it does not hold."""
+    BRIDGE_MEAN_FILE's text, None for either it does not hold, and for both when it was
+    fitted at other prices (its weights are not the ones the transcripts give now)."""
     try:
         rec = json.loads(text)
+        if rec.get("prices") != token_prices.STAMP:
+            return None, None
         return tuple(float(rec[k]) if rec.get(k) else None for k in ("per_weight", "slot_weight"))
     except (TypeError, ValueError, AttributeError):
         return None, None
@@ -1395,8 +1388,9 @@ def bridge_mean(home, now, short, spawn=True, key="rate"):
     The refresh is detached and tried at most every BRIDGE_MEAN_RETRY_S."""
     path = Path(home) / BRIDGE_MEAN_FILE
     got = mean_fresh(_read(path), now, key)
-    # A file from before the fit (no per_weight, not even null) is measured again at once.
-    if spawn and (got is None or got[1] > BRIDGE_MEAN_TTL_S or '"per_weight"' not in _read(path)):
+    # A file from before the fit (no per_weight, not even null) or at other prices is measured again at once.
+    if spawn and (got is None or got[1] > BRIDGE_MEAN_TTL_S or '"per_weight"' not in _read(path)
+                  or f'"prices": "{token_prices.STAMP}"' not in _read(path)):
         lock = Path(str(path) + ".lock")
         tries = 0
         try:
@@ -1456,7 +1450,7 @@ def refresh_bridge_mean(home):
     path = Path(home) / BRIDGE_MEAN_FILE
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps({"at": now, "rate": rate, "rest": rest, "per_weight": per_weight,
-                               "slot_weight": slot}) + "\n")
+                               "slot_weight": slot, "prices": token_prices.STAMP}) + "\n")
     tmp.replace(path)
     with contextlib.suppress(OSError):
         os.unlink(str(path) + ".lock")  # a file stands: the next start waits for its TTL, not a back-off
