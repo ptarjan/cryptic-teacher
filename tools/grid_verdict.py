@@ -77,6 +77,8 @@ is what makes acquiring a book expensive.
 """
 from __future__ import annotations
 
+from clues_only import slots_of
+
 MIN_LIGHTS = 24               # a 15x15 prints at least this many
 GOOD_LIGHTS = (26, 32)        # what the ten vol-5 controls print
 CELL_TOTAL_RANGE = (170, 256)  # across+down; corpus runs 176..250
@@ -233,24 +235,10 @@ def grid_metrics(grid):
     doubly = sum(1 for x, y in unchecked
                  if (x + 1, y) in unchecked or (x, y + 1) in unchecked)
 
-    across_total = down_total = 0
-    first_across = False
-    number = 0
-    for y in range(rows):
-        for x in range(cols):
-            if not white[y][x]:
-                continue
-            a = (x == 0 or not white[y][x - 1]) and x + 1 < cols and white[y][x + 1]
-            d = (y == 0 or not white[y - 1][x]) and y + 1 < rows and white[y + 1][x]
-            if not (a or d):
-                continue
-            number += 1
-            if number == 1:
-                first_across = a
-            if a:
-                across_total += run_through(x, y, 1, 0)
-            if d:
-                down_total += run_through(x, y, 0, 1)
+    slots = slots_of(grid, lambda c: c == ".")
+    across_total = sum(run_through(x, y, 1, 0) for _, x, y, _, d in slots if d == "across")
+    down_total = sum(run_through(x, y, 0, 1) for _, x, y, _, d in slots if d == "down")
+    first_across = bool(slots) and slots[0][4] == "across"
     checked = len(cells) - len(unchecked)
     return {"blacks": blacks,
             "black_fraction": round(blacks / (rows * cols), 3),

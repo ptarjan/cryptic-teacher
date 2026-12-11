@@ -585,22 +585,9 @@ def promote(record, answers):
     gets. tools/apply_solution.py then writes the answers in."""
     import sys
     import clues_only
-    grid, why = clues_only.derive_grid(record, answers)
+    grid, rec, row, problems = clues_only.unsolved_rows(record, answers, "the grid the solve's answers cross in")
     if grid is None:
-        return None, [f"no single grid holds these answers: {why}"]
-    lights = {d: [[None, None, "clues-only", {"clue": light["clue"].get("text"),
-                                              "enumeration": light["clue"].get("enumeration")}]
-                  for light in record["clues"][d]] for d in clues_only.DIRECTIONS}
-    entries, problems = clues_only.entries_from_grid(grid, lights["across"], lights["down"])
-    if problems:
         return None, problems
-    rec = {"post_id": None, "link": record["source"]["url"], "date": None,
-           "series": record["series"], "number": record["number"],
-           "entries": [{"number": e["number"], "direction": e["direction"], "answer": None,
-                        "clue": f"{e['clue']} ({e['enumeration']})" if e["enumeration"] else e["clue"],
-                        "enumeration": e["enumeration"]} for e in entries]}
-    row = {"grid": grid, "number": record["number"],
-           "how": "the grid the solve's answers cross in"}
     date = datetime.date.fromisoformat(record["date"]) if record.get("date") else None
     puzzle, why = build(rec, row, record["series"], date, record.get("setter"))
     if why:

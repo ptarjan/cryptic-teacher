@@ -417,29 +417,9 @@ def entries_from_grid(grid, across, down):
     Both lists are in printed (row-major) order, which is the order
     tools/light_spec.py emits and the order this walk produces, so they zip.
     """
-    rows, cols = len(grid), len(grid[0])
-    white = [[c == "." for c in row] for row in grid]
     slots = {"across": [], "down": []}
-    number = 0
-    for y in range(rows):
-        for x in range(cols):
-            if not white[y][x]:
-                continue
-            a = (x == 0 or not white[y][x - 1]) and x + 1 < cols and white[y][x + 1]
-            d = (y == 0 or not white[y - 1][x]) and y + 1 < rows and white[y + 1][x]
-            if not (a or d):
-                continue
-            number += 1
-            if a:
-                run = 1
-                while x + run < cols and white[y][x + run]:
-                    run += 1
-                slots["across"].append((number, x, y, run))
-            if d:
-                run = 1
-                while y + run < rows and white[y + run][x]:
-                    run += 1
-                slots["down"].append((number, x, y, run))
+    for number, x, y, run, direction in slots_of(grid, lambda c: c == "."):
+        slots[direction].append((number, x, y, run))
 
     entries, problems = [], []
     for direction, spec in (("across", across), ("down", down)):
@@ -503,11 +483,57 @@ def _book_build(record, answers, max_nodes=NODE_BUDGET):
 JIGSAW_BUDGET = 400_000
 
 
-def slots_of(grid):
+def worded_entries(entries, seps, grouped, paper_counts=()):
+    """`entries` (each with its printed "enumeration" and plain "clue" text) as puzzle entries: the clue
+    a clue record (enumeration.clue) with the `seps` its group's counts give it, the group listed on its
+    leader (`grouped`: {entry id: ids}), no solution yet; a count in `paper_counts` ({entry id: count})
+    is kept as the paper printed it."""
+    import enumeration
+    from fetch_puzzle import has_words
+    from groups import entry_id
+    out = []
+    for e in entries:
+        printed = e.pop("enumeration", None)
+        line = f"{e['clue']} ({printed})" if printed else e["clue"]
+        e["clue"] = enumeration.clue(line, separators=seps.get(entry_id(e)),
+                                     missing=not has_words(enumeration.split(line)[0]))
+        if grouped.get(entry_id(e), [None])[0] == entry_id(e):
+            e["group"] = list(grouped[entry_id(e)])
+        e["solution"] = None
+        if entry_id(e) in paper_counts:
+            e["clue"] = {**e["clue"], "enumeration": paper_counts[entry_id(e)]}
+        out.append(e)
+    return out
+
+
+def unsolved_rows(record, answers, how):
+    """(grid, rec, row, problems) to file a held clues-only `record` unsolved through file_blog_puzzles.build:
+    the one grid `answers` cross in (derive_grid), numbered by that grid, each clue's text and count married
+    to its light (entries_from_grid). `grid` is None with the problems when no grid holds the answers or the
+    clues do not fit it; `how` says in the row where the grid came from."""
+    grid, why = derive_grid(record, answers)
+    if grid is None:
+        return None, None, None, [f"no single grid holds these answers: {why}"]
+    lights = {d: [[None, None, "clues-only", {"clue": light["clue"].get("text"),
+                                              "enumeration": light["clue"].get("enumeration")}]
+                  for light in record["clues"][d]] for d in DIRECTIONS}
+    entries, problems = entries_from_grid(grid, lights["across"], lights["down"])
+    if problems:
+        return None, None, None, problems
+    rec = {"post_id": None, "link": record["source"]["url"], "date": None,
+           "series": record["series"], "number": record["number"],
+           "entries": [{"number": e["number"], "direction": e["direction"], "answer": None,
+                        "clue": f"{e['clue']} ({e['enumeration']})" if e["enumeration"] else e["clue"],
+                        "enumeration": e["enumeration"]} for e in entries]}
+    return grid, rec, {"grid": grid, "number": record["number"], "how": how}, []
+
+
+def slots_of(grid, is_white=lambda c: c != "#"):
     """[(number, x, y, length, direction)] of a blocked grid's lights, numbered
-    in reading order, as entries_from_grid numbers them."""
+    in reading order (a number's across before its down), as entries_from_grid
+    numbers them. `is_white` says which cells are open: all but "#" by default."""
     rows, cols = len(grid), len(grid[0])
-    white = [[c != "#" for c in row] for row in grid]
+    white = [[is_white(c) for c in row] for row in grid]
     out, number = [], 0
     for y in range(rows):
         for x in range(cols):

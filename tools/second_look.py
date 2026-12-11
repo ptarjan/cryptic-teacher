@@ -59,6 +59,7 @@ import time
 import uuid
 from pathlib import Path
 
+import claude_call
 import provenance
 from groups import cells, entry_id, leader_of
 
@@ -179,10 +180,7 @@ def call_timeout(text):
 def call_claude(text):
     """(reply text, cost) from one tool-less `claude -p` in an empty directory;
     raises on any failure."""
-    out = subprocess.run(["bash", "-c", ". tools/claude_path.sh; env -0"], cwd=ROOT,
-                         capture_output=True, text=True, check=True).stdout
-    env = dict(kv.split("=", 1) for kv in out.split("\0") if "=" in kv)
-    env.update(CLAUDE_CODE_DISABLE_AUTO_MEMORY="1", CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS="1")
+    env = claude_call.quiet_env()
     with tempfile.TemporaryDirectory() as cwd:
         r = subprocess.run([os.environ.get("CT_SECOND_LOOK_CLAUDE") or "claude", "-p", "--session-id", str(uuid.uuid4()),
                             "--model", MODEL, "--effort", EFFORT, "--tools", "", "--strict-mcp-config",
@@ -190,10 +188,7 @@ def call_claude(text):
                             "--output-format", "json"],
                            input=text, capture_output=True, text=True, cwd=cwd, env=env,
                            timeout=call_timeout(text), check=False)
-    if r.returncode:
-        raise RuntimeError(f"claude exited {r.returncode}: {r.stderr[-300:]}")
-    o = json.loads(r.stdout)
-    return o["result"], o.get("total_cost_usd")
+    return claude_call.json_reply(r)
 
 
 def look_bag(puzzles, ask=call_claude):

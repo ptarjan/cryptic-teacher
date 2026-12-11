@@ -2207,21 +2207,10 @@ def promote_numbered(record, answers):
     one answered with its entries (Letters Latent) files with each clue's
     count as printed, the full answer's (build's loose_counts)."""
     import clues_only
-    grid, why = clues_only.derive_grid(record, answers)
+    grid, rec, row, problems = clues_only.unsolved_rows(record, answers, "the grid its answers cross in")
     if grid is None:
-        return None, [f"no single grid holds these answers: {why}"]
-    lights = {d: [[None, None, "clues-only", {"clue": light["clue"].get("text"),
-                                              "enumeration": light["clue"].get("enumeration")}]
-                  for light in record["clues"][d]] for d in clues_only.DIRECTIONS}
-    entries, problems = clues_only.entries_from_grid(grid, lights["across"], lights["down"])
-    if problems:
         return None, problems
-    rec = {"post_id": None, "link": record["source"]["url"], "date": None, "series": CATEGORY,
-           "number": record["number"], "setter": record.get("setter"),
-           "entries": [{"number": e["number"], "direction": e["direction"], "answer": None,
-                        "clue": f"{e['clue']} ({e['enumeration']})" if e["enumeration"] else e["clue"],
-                        "enumeration": e["enumeration"]} for e in entries]}
-    row = {"grid": grid, "number": record["number"], "how": "the grid its answers cross in"}
+    rec["series"] = CATEGORY
     puzzle, why = file_blog_puzzles.build(rec, row, SERIES, datetime.date.fromisoformat(record["date"]),
                                           record.get("setter"),
                                           loose_counts=bool(record.get("preamble")))

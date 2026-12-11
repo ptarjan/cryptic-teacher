@@ -31,6 +31,7 @@ import sys
 from pathlib import Path
 import file_blog_puzzles
 import parse_timesforthetimes as tftt
+from gale_jumbo import easter  # the one Easter computus
 import series as series_meta
 import times_grids as tg
 # sequence_window as tools/ft_puzzles.py and its test read it: through this module.
@@ -201,19 +202,6 @@ def month_of(token, year_follows):
             datetime.date(2000, MONTHS[token[:3]], 1).strftime("%B").lower() == token):
         return MONTHS[token[:3]]
     return None
-
-
-def easter(y):
-    """Easter Sunday of year `y` (the Gregorian computus)."""
-    a, b, c = y % 19, y // 100, y % 100
-    d, e = divmod(b, 4)
-    g = (8 * b + 13) // 25
-    h = (19 * a + b - d - g + 15) % 30
-    i, k = divmod(c, 4)
-    l = (32 + 2 * e + 2 * i - h - k) % 7
-    m = (a + 11 * h + 22 * l) // 451
-    month, day = divmod(h + l - 7 * m + 114, 31)
-    return datetime.date(y, month, day + 1)
 
 
 def last_monday(y, month):

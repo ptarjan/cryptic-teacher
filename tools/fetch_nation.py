@@ -37,8 +37,8 @@ import http_fetch
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import light_spec
 import reconstruct_grid as rg
-from clues_only import entries_from_grid
-from fetch_puzzle import (PRINTED_COUNT_WRONG, SOURCE_DATE_WRONG, correct_source_date, has_words,
+from clues_only import entries_from_grid, worded_entries
+from fetch_puzzle import (PRINTED_COUNT_WRONG, SOURCE_DATE_WRONG, correct_source_date,
                           printed_count_wrong, puzzle_path, write_puzzle_file)
 from file_penguin_puzzle import separators
 from groups import entry_id, is_pointer
@@ -1005,16 +1005,7 @@ def build(page, url, known=None, grid=None, origin="reconstructed"):
             seps.update(separators(ids, by_id, fmt))
         except SystemExit as err:
             return None, str(err)
-    out = []
-    for e in entries:
-        printed = e.pop("enumeration", None)
-        line = f"{e['clue']} ({printed})" if printed else e["clue"]
-        e["clue"] = enumeration.clue(line, separators=seps.get(entry_id(e)),
-                                     missing=not has_words(enumeration.split(line)[0]))
-        if groups.get(entry_id(e), [None])[0] == entry_id(e):
-            e["group"] = list(groups[entry_id(e)])
-        e["solution"] = None
-        out.append(e)
+    out = worded_entries(entries, seps, groups)
     n = m["number"]
     puzzle = {
         "id": puzzle_id(SERIES, n),

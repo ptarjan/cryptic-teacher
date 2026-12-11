@@ -731,14 +731,12 @@ def from_rows(num, rows, answers=None, image=None, fixes=None, jumbo=None):
     cells)."""
     import cyclops_jumbos
     import light_spec
-    from clues_only import entries_from_grid
+    from clues_only import entries_from_grid, worded_entries
     import reconstruct_grid as rg
     from fetch_nation import linked_groups
-    from fetch_puzzle import has_words
     from file_penguin_puzzle import separators
     from groups import entry_id
     from normalise_linked_enumerations import normalise_record, resolve_groups
-    import enumeration
     rows = correct_counts(num, rows, fixes)
     rows, paper_counts = paper_printed_counts(num, rows)
     # "See Preamble" prints no count; the caption's list is the head's count.
@@ -836,18 +834,7 @@ def from_rows(num, rows, answers=None, image=None, fixes=None, jumbo=None):
             seps.update(separators(ids, by_id, e["enumeration"]))
         except SystemExit as err:
             return None, str(err)
-    out = []
-    for e in entries:
-        printed = e.pop("enumeration", None)
-        line = f"{e['clue']} ({printed})" if printed else e["clue"]
-        e["clue"] = enumeration.clue(line, separators=seps.get(entry_id(e)),
-                                     missing=not has_words(enumeration.split(line)[0]))
-        if grouped.get(entry_id(e), [None])[0] == entry_id(e):
-            e["group"] = list(grouped[entry_id(e)])
-        e["solution"] = None
-        if entry_id(e) in paper_counts:  # the count as the paper printed it, kept
-            e["clue"] = {**e["clue"], "enumeration": paper_counts[entry_id(e)]}
-        out.append(e)
+    out = worded_entries(entries, seps, grouped, paper_counts)
     return {"id": f"cyclops-{num}", "number": num, "series": "cyclops",
             "name": f"Private Eye Cyclops crossword No {num}", "setter": "Cyclops",
             "date": None, "dimensions": {"cols": len(grid[0]), "rows": len(grid)},

@@ -199,6 +199,32 @@ def puzzle_errors(puzzle, path, allowed, committed=None):
     return set(errors + V.backlog_errors(path.stem, warnings, allowed))
 
 
+def validated(puzzle, path, allowed, fixes, examples):
+    """The `fixes` (key, annotation, example) the validator lets stand: all of them if the puzzle
+    gains no error, else each in turn that adds none. A refused one goes to `examples` with the
+    errors it gained."""
+    base = puzzle_errors(puzzle, path, allowed)
+
+    def ok(fs, why=None):
+        trial = copy.deepcopy(puzzle)
+        for k, new_ann, _ in fs:
+            trial["entries"][k]["annotation"] = new_ann
+        errs = puzzle_errors(trial, path, allowed, committed=puzzle)
+        if why is not None:
+            why.extend(sorted(errs - base))
+        return errs <= base
+    if ok(fixes):
+        return fixes
+    kept = []
+    for f in fixes:
+        why = []
+        if ok(kept + [f], why):
+            kept.append(f)
+        else:
+            examples.append({**f[2], "rejected": why})
+    return kept
+
+
 # ---------- driver ----------
 
 def eid_of(e):
@@ -259,25 +285,7 @@ def do_puzzle(pid):
     stat["gone"] += len(by_pid[pid]) - sum(1 for s, old in rows.values() if old)
     kept = []
     if fixes:
-        base = puzzle_errors(puzzle, path, allowed)
-
-        def ok(fs, why=None):
-            trial = copy.deepcopy(puzzle)
-            for k, new_ann, _ in fs:
-                trial["entries"][k]["annotation"] = new_ann
-            errs = puzzle_errors(trial, path, allowed, committed=puzzle)
-            if why is not None:
-                why.extend(sorted(errs - base))
-            return errs <= base
-        if ok(fixes):
-            kept = fixes
-        else:
-            for f in fixes:
-                why = []
-                if ok(kept + [f], why):
-                    kept.append(f)
-                else:
-                    examples.append({**f[2], "rejected": why})
+        kept = validated(puzzle, path, allowed, fixes, examples)
         stat["rejected_by_validator"] += len(fixes) - len(kept)
     kept_by_id = {f[2]["id"]: f for f in kept}
     for s, old in rows.values():
@@ -472,25 +480,7 @@ def do_rule_puzzle(pid):
                                    "before": cs.compact(wp), "after": cs.compact(new_tree), "left": left}))
     kept = []
     if fixes:
-        base = puzzle_errors(puzzle, path, allowed)
-
-        def ok(fs, why=None):
-            trial = copy.deepcopy(puzzle)
-            for k, new_ann, _ in fs:
-                trial["entries"][k]["annotation"] = new_ann
-            errs = puzzle_errors(trial, path, allowed, committed=puzzle)
-            if why is not None:
-                why.extend(sorted(errs - base))
-            return errs <= base
-        if ok(fixes):
-            kept = fixes
-        else:
-            for f in fixes:
-                why = []
-                if ok(kept + [f], why):
-                    kept.append(f)
-                else:
-                    examples.append({**f[2], "rejected": why})
+        kept = validated(puzzle, path, allowed, fixes, examples)
         stat["rejected_validator"] += len(fixes) - len(kept)
     for _, _, x in kept:
         stat["fixed_still_flagged" if x["left"] else "fixed_clear"] += 1

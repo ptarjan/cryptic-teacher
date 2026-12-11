@@ -1863,6 +1863,51 @@ def crossing_fills(puzzle):
     return took, why
 
 
+def _write_fills(path, held, took, apply_it, out, tier=None):
+    """The `took` {light id: word} filled into the held file `path`, merged as repair_side_answers merges
+    (file_archive_org_puzzles.merge_answers keep), stamped, provenance-checked and written unless `apply_it`
+    is False; `tier` ({light id: tier}, from clue_fills) says the words are clue-solved, so they are marked
+    so (mark_clue_solved) and each filled row carries its tier. Adds to out["files"], "refused", "filled"
+    and "whole"."""
+    import file_archive_org_puzzles as archive
+    import provenance
+    if not took:
+        return
+    pid, day = held.get("id"), held.get("date")
+    out["files"] += 1
+    before = provenance.check(held)
+    new = copy.deepcopy(held)
+    reading = copy.deepcopy(held)
+    for e in reading["entries"]:
+        e["solution"] = e.get("solution") or took.get(entry_id(e))
+    changed = archive.merge_answers(new, reading, keep=True)
+    if tier is not None:
+        archive.mark_clue_solved(new, {"solution": {"clueSolved": took}}, changed)
+        changed = {k: w for k, w in changed.items() if w}
+    if not changed:
+        return
+    try:
+        stamped = provenance.stamp(copy.deepcopy(new), held["source"]["acquiredBy"])
+    except ValueError as err:
+        out["refused"] += [(pid, day, lid, w, f"provenance: {err}") for lid, w in sorted(changed.items())]
+        return
+    faults = [f for f in provenance.check(stamped) if f not in before]
+    if faults:
+        out["refused"] += [(pid, day, lid, w, f"provenance: {faults[0]}") for lid, w in sorted(changed.items())]
+        return
+    if apply_it:
+        try:
+            fetcher.write_puzzle_file(path, new)
+        except Exception as err:  # the write gate's refusal: the file stands as held
+            out["refused"] += [(pid, day, lid, w, f"write refused: {type(err).__name__}: {err}")
+                               for lid, w in sorted(changed.items())]
+            return
+    out["filled"] += [(pid, day, lid, w) + (() if tier is None else (tier.get(lid),))
+                      for lid, w in sorted(changed.items())]
+    if all(e.get("solution") for e in new["entries"]):
+        out["whole"].append(pid)
+
+
 def repair_crossing_fills(apply_it=False, paths=None):
     """Each held Times file (the archive filer's) with a blank light its crossing answers spell
     whole (crossing_fills) has the light filled, merged as repair_side_answers merges (file_archive_org_
@@ -1873,7 +1918,6 @@ def repair_crossing_fills(apply_it=False, paths=None):
     [ids now fully answered], "refused": [(id, date, light, word, why)], "files": n}. With
     `apply_it` False nothing is written."""
     import file_archive_org_puzzles as archive
-    import provenance
     if paths is None:
         paths = puzzle_paths.puzzle_files("times")
     out = {"filled": [], "whole": [], "refused": [], "files": 0}
@@ -1886,38 +1930,8 @@ def repair_crossing_fills(apply_it=False, paths=None):
         if (held.get("source") or {}).get("acquiredBy") != archive.TOOL or all(e.get("solution") for e in es):
             continue
         took, why = crossing_fills(held)
-        pid, day = held.get("id"), held.get("date")
-        out["refused"] += [(pid, day, lid, w, r) for lid, (w, r) in sorted(why.items())]
-        if not took:
-            continue
-        out["files"] += 1
-        before = provenance.check(held)
-        new = copy.deepcopy(held)
-        reading = copy.deepcopy(held)
-        for e in reading["entries"]:
-            e["solution"] = e.get("solution") or took.get(entry_id(e))
-        changed = archive.merge_answers(new, reading, keep=True)
-        if not changed:
-            continue
-        try:
-            stamped = provenance.stamp(copy.deepcopy(new), held["source"]["acquiredBy"])
-        except ValueError as err:
-            out["refused"] += [(pid, day, lid, w, f"provenance: {err}") for lid, w in sorted(changed.items())]
-            continue
-        faults = [f for f in provenance.check(stamped) if f not in before]
-        if faults:
-            out["refused"] += [(pid, day, lid, w, f"provenance: {faults[0]}") for lid, w in sorted(changed.items())]
-            continue
-        if apply_it:
-            try:
-                fetcher.write_puzzle_file(path, new)
-            except Exception as err:  # the write gate's refusal: the file stands as held
-                out["refused"] += [(pid, day, lid, w, f"write refused: {type(err).__name__}")
-                                   for lid, w in sorted(changed.items())]
-                continue
-        out["filled"] += [(pid, day, lid, w) for lid, w in sorted(changed.items())]
-        if all(e.get("solution") for e in new["entries"]):
-            out["whole"].append(pid)
+        out["refused"] += [(held.get("id"), held.get("date"), lid, w, r) for lid, (w, r) in sorted(why.items())]
+        _write_fills(path, held, took, apply_it, out)
     return out
 
 
@@ -2153,7 +2167,6 @@ def repair_clue_fills(apply_it=False, paths=None, define=False):
     file). {"filled": [(id, date, light, word, tier)], "whole": [ids], "refused": [(id, date, light, word,
     why)], "files": n}. With `apply_it` False nothing is written."""
     import file_archive_org_puzzles as archive
-    import provenance
     if paths is None:
         paths = puzzle_paths.puzzle_files("times")
     out = {"filled": [], "whole": [], "refused": [], "files": 0}
@@ -2166,40 +2179,8 @@ def repair_clue_fills(apply_it=False, paths=None, define=False):
         if (held.get("source") or {}).get("acquiredBy") != archive.TOOL or all(e.get("solution") for e in es):
             continue
         took, tier, why = clue_fills(held, define=define)
-        pid, day = held.get("id"), held.get("date")
-        out["refused"] += [(pid, day, lid, w, r) for lid, (w, r) in sorted(why.items())]
-        if not took:
-            continue
-        out["files"] += 1
-        before = provenance.check(held)
-        new = copy.deepcopy(held)
-        reading = copy.deepcopy(held)
-        for e in reading["entries"]:
-            e["solution"] = e.get("solution") or took.get(entry_id(e))
-        changed = archive.merge_answers(new, reading, keep=True)
-        archive.mark_clue_solved(new, {"solution": {"clueSolved": took}}, changed)
-        changed = {k: w for k, w in changed.items() if w}
-        if not changed:
-            continue
-        try:
-            stamped = provenance.stamp(copy.deepcopy(new), held["source"]["acquiredBy"])
-        except ValueError as err:
-            out["refused"] += [(pid, day, lid, w, f"provenance: {err}") for lid, w in sorted(changed.items())]
-            continue
-        faults = [f for f in provenance.check(stamped) if f not in before]
-        if faults:
-            out["refused"] += [(pid, day, lid, w, f"provenance: {faults[0]}") for lid, w in sorted(changed.items())]
-            continue
-        if apply_it:
-            try:
-                fetcher.write_puzzle_file(path, new)
-            except Exception as err:  # the write gate's refusal: the file stands as held
-                out["refused"] += [(pid, day, lid, w, f"write refused: {type(err).__name__}: {err}")
-                                   for lid, w in sorted(changed.items())]
-                continue
-        out["filled"] += [(pid, day, lid, w, tier.get(lid)) for lid, w in sorted(changed.items())]
-        if all(e.get("solution") for e in new["entries"]):
-            out["whole"].append(pid)
+        out["refused"] += [(held.get("id"), held.get("date"), lid, w, r) for lid, (w, r) in sorted(why.items())]
+        _write_fills(path, held, took, apply_it, out, tier=tier)
     return out
 
 

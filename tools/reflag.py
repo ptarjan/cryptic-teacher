@@ -44,6 +44,7 @@ import threading
 from pathlib import Path
 
 import annotation
+import claude_call
 import json_merge
 import nice_clue
 import puzzle_schema
@@ -143,19 +144,13 @@ def ask_about(puzzle):
 
 def call_claude(text, model=MODEL, effort=EFFORT):
     """(reply, cost) of one tool-less `claude -p` in an empty directory; raises on any failure."""
-    out = subprocess.run(["bash", "-c", ". tools/claude_path.sh; env -0"], cwd=ROOT,
-                         capture_output=True, text=True, check=True).stdout
-    env = dict(kv.split("=", 1) for kv in out.split("\0") if "=" in kv)
-    env.update(CLAUDE_CODE_DISABLE_AUTO_MEMORY="1", CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS="1")
+    env = claude_call.quiet_env()
     with tempfile.TemporaryDirectory() as cwd:
         r = subprocess.run(["claude", "-p", "--model", model, *(["--effort", effort] if effort else []),
                             "--tools", "", "--strict-mcp-config", "--setting-sources", "project",
                             "--no-session-persistence", "--system-prompt", system_prompt(), "--output-format", "json"],
                            input=text, capture_output=True, text=True, cwd=cwd, env=env, timeout=TIMEOUT, check=False)
-    if r.returncode:
-        raise RuntimeError(f"claude exited {r.returncode}: {(r.stderr or r.stdout)[-300:]}")
-    o = json.loads(r.stdout)
-    return o["result"], o.get("total_cost_usd")
+    return claude_call.json_reply(r)
 
 
 def parse(reply):
