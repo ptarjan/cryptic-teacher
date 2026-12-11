@@ -6448,10 +6448,16 @@ check("a clue-solved light is recorded as ours: model CLUE_SOLVER, the paper's 3
       ({"1-down": "BAD"}, f.CLUE_SOLVER, {"1-across": "BAT", "2-down": "TOE", "4-across": "DOE"}, "3", ["1-down"], "model"),
       (got, cs_sol["model"], cs_sol["printed"], f.provenance.PRINTED_COUNT.search(cs_sol["check"])[1],
        cs_verdict["clueSolved"], f.provenance.solution_origin_from_file(held)))
-got = f.merge_answers(held, answered(["BAT", "BID", "TOE", "DOE"]))
-check("a later grid reading of our light is the print's: it moves into printed, the count follows",
-      ({"1-down": "BID"}, "BID", "4"),
-      (got, held["solutions"]["printed"].get("1-down"), f.provenance.PRINTED_COUNT.search(held["solutions"]["check"])[1]))
+import fetch_puzzle as _fp_clue
+held["id"], cs_missed, cs_record = "times-1", [], _fp_clue.record_misses
+_fp_clue.record_misses = lambda pid, wrong, marked=None: cs_missed.extend(wrong)
+try:
+    got = f.merge_answers(held, answered(["BAT", "BID", "TOE", "DOE"]))
+finally:
+    _fp_clue.record_misses = cs_record
+check("a later grid reading of our light is the print's: our word is graded a miss and, every light now printed, the model's detail goes",
+      ({"1-down": "BID"}, [("1-down", "BAD", "BID")], False),
+      (got, cs_missed, "model" in f.provenance.solution_detail(held)))
 # mark_agreed: a reading of the paper's grid that answers one of our lights as we hold it makes it the print's
 # (solutions.printed, the count its check states); a clue-solved light the reading carries (`ours`) never is.
 held = answered(["BAT", "BAD", "TOE", "DOE"])
