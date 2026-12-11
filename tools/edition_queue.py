@@ -3211,8 +3211,10 @@ def urgency_tier(unit, serves=frozenset()):
 def supplies_answerless(unit):
     """Whether read `unit` is a solution unit predicted to file a puzzle that holds every clue and no answers whole off a
     solution heading a scan links now (fa.LIKELY[0], "answers linked": answers_only, no VLM ask), so one read ends the puzzle's
-    cold solve. The other solution units complete or correct answers a puzzle holds in part."""
-    return unit.get("kind") == "read" and fa.LIKELY[0] in (unit.get("likely") or ()) and solution_unit(unit)
+    cold solve; or a Trove article whose whole printed solution grid is held (ftp.SOLUTION_ZONE_READ; 12-11, 545 such reads stood
+    at plan places 1,846 on, behind every reread of a partly answered puzzle). The other solution units complete or correct answers a puzzle holds in part."""
+    return unit.get("kind") == "read" and (
+        fa.LIKELY[0] in (unit.get("likely") or ()) or unit.get("reason") == ftp.SOLUTION_ZONE_READ) and solution_unit(unit)
 
 
 def ordered_by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=frozenset()):
