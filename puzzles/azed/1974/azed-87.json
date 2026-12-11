@@ -29,8 +29,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-11",
+  "check": "36 entries, 90 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "CHAY",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "NECK",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "DATELESS",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "BLUE",
+    "sure": 93,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ODDS",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +76,47 @@
    "clue": {
     "text": "Bed bug? Hello, it's not in",
     "enumeration": "6"
+   },
+   "solution": "CHINCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bed bug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "it's not",
+       "at": 16,
+       "note": "saying that something is not there tells you to take it out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hello",
+       "at": 9,
+       "gives": "CHINCHIN",
+       "note": "chin-chin is an old-fashioned informal greeting"
+      },
+      {
+       "words": "in",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looking for a bed bug calls hello and finds it is out.",
+     "walkthrough": "'Not in' sounds like 'away from home'; it is an instruction about the word 'in'.",
+     "definitionFit": "A dialect and American name for the insect that infests mattresses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -56,6 +130,30 @@
    "clue": {
     "text": "One of the madder types, a lone yachtsman?",
     "enumeration": "4"
+   },
+   "solution": "CHAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the madder types",
+      "at": 0,
+      "meaning": "an Indian plant of the madder family whose root gives a red dye"
+     },
+     {
+      "text": "a lone yachtsman",
+      "at": 25,
+      "meaning": "first name of the Scottish sailor Blyth, who sailed round the world alone in 1970-71"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Going to sea alone sounds like one of the crazier things to do, but madder is also a plant family.",
+     "definitionFit": "It is a dye plant of the madder family, and the first name of solo sailor Blyth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "madder"
+    }
    }
   },
   {
@@ -69,6 +167,45 @@
    "clue": {
     "text": "Dump, dropping head of spade",
     "enumeration": "5"
+   },
+   "solution": "HOVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dump",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "dropping head of",
+       "at": 6,
+       "note": "dropping the head means losing the first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spade",
+       "at": 23,
+       "gives": "SHOVEL",
+       "note": "a shovel is a tool much like a spade"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A workman gets rid of something by letting the blade of the spade fall.",
+     "walkthrough": "'Dump' looks like a verb; it is a noun, a squalid place to live.",
+     "definitionFit": "A dump is slang for a squalid dwelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dump"
+    }
    }
   },
   {
@@ -82,6 +219,29 @@
    "clue": {
     "text": "Cheek, or something not far from it",
     "enumeration": "4"
+   },
+   "solution": "NECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheek",
+      "at": 0,
+      "meaning": "impudence, boldness"
+     },
+     {
+      "text": "something not far from it",
+      "at": 10,
+      "meaning": "a part of the body close to the side of the face"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first 'cheek' is impudence, while 'it' is the cheek of the face.",
+     "definitionFit": "It is slang for impudence, and also the part of the body just below the face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cheek"
+    }
    }
   },
   {
@@ -95,6 +255,40 @@
    "clue": {
     "text": "Mare's cert, though badly placed, showing muscle",
     "enumeration": "9"
+   },
+   "solution": "CREMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "muscle",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "though badly placed",
+       "at": 13,
+       "note": "letters that are badly placed must be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mare's cert",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A filly is a certainty despite a poor draw, being so powerful.",
+     "walkthrough": "'Badly placed' seems to be about the race result; it is the anagram signal.",
+     "definitionFit": "It is the muscle that raises and lowers the testicle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "placed"
+    }
    }
   },
   {
@@ -108,6 +302,49 @@
    "clue": {
     "text": "Vixen often has, exhibiting chest before couch",
     "enumeration": "6"
+   },
+   "solution": "CUBBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vixen often has",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 34,
+       "note": "before puts one piece ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chest",
+       "at": 28,
+       "gives": "CUB",
+       "note": "a cub is an old word for a chest or bin"
+      },
+      {
+       "words": "couch",
+       "at": 41,
+       "gives": "BED",
+       "note": "a couch is a place to lie down on, a bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vamp shows off her bosom in front of the sofa.",
+     "walkthrough": "The vixen looks like a seductive woman; read 'has' as the helper verb, and ask what a female fox has often done.",
+     "definitionFit": "A female fox has young, so she has often given birth to a litter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Vixen"
+    }
    }
   },
   {
@@ -119,8 +356,66 @@
    },
    "length": 10,
    "clue": {
-    "text": "Rabbis need 3 pints, being dry-slings are one short",
+    "text": "Rabbis need 3 pints, being dry — slings are one short",
     "enumeration": "10"
+   },
+   "solution": "CABBALISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rabbis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "3 pints, being dry",
+       "at": 12,
+       "gives": "CAB",
+       "note": "a cab is an ancient Hebrew dry measure of nearly three pints"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "are",
+         "at": 40,
+         "note": "this joins with the later word to say something is missing"
+        },
+        {
+         "text": "short",
+         "at": 48,
+         "note": "to be short of something is to lack it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slings",
+         "at": 33,
+         "gives": "BALISTAS",
+         "note": "a balista, usually spelt ballista, was an ancient engine for hurling stones"
+        },
+        {
+         "words": "one",
+         "at": 44,
+         "gives": "A",
+         "note": "A can mean one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thirsty clergymen want three drinks, but the bar is one cocktail down.",
+     "walkthrough": "'Dry' seems to mean thirsty and slings to be gin drinks; one describes a kind of measure and the others are weapons.",
+     "definitionFit": "Rabbis steeped in secret Jewish mystical lore would be called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    }
    }
   },
   {
@@ -132,8 +427,82 @@
    },
    "length": 4,
    "clue": {
-    "text": "Capital of Midlands, urban, not a name that's stu k up",
+    "text": "Capital of Midlands, urban, not a name that's stuck up",
     "enumeration": "4"
+   },
+   "solution": "BRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital of Midlands, urban, not a name that's stuck up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "that's stuck up",
+       "at": 39,
+       "note": "in a down clue, up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "Capital of",
+           "at": 0,
+           "note": "a capital is the opening letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Midlands",
+           "at": 11
+          }
+         ]
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "not",
+           "at": 28,
+           "note": "not means something is to be left out"
+          }
+         ],
+         "parts": [
+          {
+           "words": "urban",
+           "at": 21
+          },
+          {
+           "words": "a name",
+           "at": 32,
+           "gives": "AN",
+           "note": "an A, then N, the abbreviation for name"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The chief city of central England has an unpretentious name.",
+     "walkthrough": "The whole clue is also the definition: the nickname of England's second city, Birmingham, is anything but snobbish.",
+     "definitionFit": "It is the down-to-earth nickname of Birmingham, the largest city of the English Midlands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Capital"
+    }
    }
   },
   {
@@ -147,6 +516,41 @@
    "clue": {
     "text": "Rifle-butts for dunderpates",
     "enumeration": "9"
+   },
+   "solution": "BONEHEADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dunderpates",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rifle",
+       "at": 0,
+       "gives": "BONE",
+       "note": "to bone is old slang for to steal or rifle"
+      },
+      {
+       "words": "butts",
+       "at": 6,
+       "gives": "HEADS",
+       "note": "to butt something is to hit it as a footballer would"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stupid soldiers get a blow from the ends of their guns.",
+     "walkthrough": "Rifle-butts look like parts of guns; cut at the hyphen, both words are verbs.",
+     "definitionFit": "Both are insulting words for stupid people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rifle"
+    }
    }
   },
   {
@@ -160,6 +564,30 @@
    "clue": {
     "text": "Like a lonely girl or a hungry monkey?",
     "enumeration": "8"
+   },
+   "solution": "DATELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a lonely girl",
+      "at": 0,
+      "meaning": "having nobody to go out with"
+     },
+     {
+      "text": "a hungry monkey",
+      "at": 22,
+      "meaning": "one that has run out of sweet palm fruit to eat"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A single word stretches to both: what the girl lacks is an evening out, what the monkey lacks is a fruit.",
+     "definitionFit": "The girl has no one taking her out, and the monkey has no dates to eat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hungry"
+    }
    }
   },
   {
@@ -173,6 +601,59 @@
    "clue": {
     "text": "Poised above book in school, I'm no high flier",
     "enumeration": "11"
+   },
+   "solution": "HOVERBARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm no high flier",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that some letters go within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 21,
+       "gives": "HARROW",
+       "note": "Harrow is a famous English public school"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Poised above",
+         "at": 0,
+         "gives": "OVER",
+         "note": "something poised above is over what lies below"
+        },
+        {
+         "words": "book",
+         "at": 13,
+         "gives": "B"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil bent over a textbook admits to being a poor scholar.",
+     "walkthrough": "'High flier' suggests a star pupil, but this one really does leave the ground, only by an inch or so.",
+     "definitionFit": "It is a goods carrier that floats on a cushion of air, just clear of the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flier"
+    }
    }
   },
   {
@@ -186,6 +667,40 @@
    "clue": {
     "text": "We don't fly awkwardly askew",
     "enumeration": "5"
+   },
+   "solution": "WEKAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We don't fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "awkwardly",
+       "at": 13,
+       "note": "awkwardly means in a clumsy way, so the letters fall out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "askew",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nervous passengers refuse to travel by air in a lopsided plane.",
+     "walkthrough": "The speakers are not timid travellers but the birds themselves.",
+     "definitionFit": "They are flightless rails of New Zealand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "We"
+    }
    }
   },
   {
@@ -199,6 +714,39 @@
    "clue": {
     "text": "Bird trilling octave",
     "enumeration": "6"
+   },
+   "solution": "AVOCET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trilling",
+       "at": 5,
+       "note": "a trill is a rapid shaking of notes, so the letters are shaken too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "octave",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A songbird warbles up and down a whole octave.",
+     "definitionFit": "A long-legged black and white wader with an upturned bill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "octave"
+    }
    }
   },
   {
@@ -212,6 +760,59 @@
    "clue": {
     "text": "Fliers' thanks, equestrian outing includes one",
     "enumeration": "10"
+   },
+   "solution": "TANAGRIDAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fliers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "thanks",
+       "at": 8,
+       "gives": "TA",
+       "note": "ta is an informal British word for thanks"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "includes",
+         "at": 34,
+         "note": "what includes something has it within"
+        }
+       ],
+       "parts": [
+        {
+         "words": "equestrian outing",
+         "at": 16,
+         "gives": "NAGRIDE",
+         "note": "a nag ride would be a trip out on a horse"
+        },
+        {
+         "words": "one",
+         "at": 43,
+         "gives": "A",
+         "note": "A can mean one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Airmen are grateful for a day out on horseback.",
+     "walkthrough": "The fliers look like pilots, but they are a family of birds under its zoological name.",
+     "definitionFit": "It is an old scientific name for the tanagers, brightly coloured American songbirds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fliers"
+    }
    }
   },
   {
@@ -225,6 +826,48 @@
    "clue": {
     "text": "Like a dark horse? Put something on round course",
     "enumeration": "6"
+   },
+   "solution": "BRUNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a dark horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 36,
+       "note": "round says that one piece encircles another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Put something on",
+       "at": 19,
+       "gives": "BET",
+       "note": "to put something on a horse is to bet"
+      },
+      {
+       "words": "course",
+       "at": 42,
+       "gives": "RUN",
+       "note": "a run is a course, as for skiing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A punter backs an unfancied runner at a circular racetrack.",
+     "walkthrough": "'Round' seems to describe the racecourse; it is the container signal. The definition takes 'dark' literally, as colouring.",
+     "definitionFit": "It describes dark colouring, usually of hair, so it would suit a horse that is literally dark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -238,6 +881,49 @@
    "clue": {
     "text": "Dine in a lofty place — where waiter exercises it?",
     "enumeration": "9"
+   },
+   "solution": "SUPINATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where waiter exercises it?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dine",
+       "at": 0,
+       "gives": "SUP",
+       "note": "to sup is to eat an evening meal"
+      },
+      {
+       "words": "in",
+       "at": 5
+      },
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "lofty place",
+       "at": 10,
+       "gives": "TOR",
+       "note": "a tor is a rocky hilltop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner eats in a rooftop restaurant where the staff work hard.",
+     "walkthrough": "The waiter exercises a part of the body: think of the arm that holds a tray flat from below.",
+     "definitionFit": "It is the forearm muscle that turns the palm upward, used when a waiter carries a tray."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "exercises"
+    }
    }
   },
   {
@@ -249,8 +935,53 @@
    },
    "length": 9,
    "clue": {
-    "text": "Constitutional, e not against unorthodox demean",
+    "text": "Constitutional, one not against unorthodox demean",
     "enumeration": "9"
+   },
+   "solution": "PROMENADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Constitutional",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one not against",
+       "at": 16,
+       "gives": "PRO",
+       "note": "a pro is someone in favour"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unorthodox",
+         "at": 32,
+         "note": "unorthodox means not in the usual way, so the letters are oddly ordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "demean",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawful person does not mind humbling nonconformists.",
+     "walkthrough": "'Constitutional' looks like a legal adjective; it is a noun, exercise taken for the health.",
+     "definitionFit": "A constitutional is a regular walk taken for one's health."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Constitutional"
+    }
    }
   },
   {
@@ -264,6 +995,34 @@
    "clue": {
     "text": "Sea's dismal waste",
     "enumeration": "4"
+   },
+   "solution": "BLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea",
+      "at": 0,
+      "meaning": "a poetic word for the ocean, from its colour"
+     },
+     {
+      "text": "dismal",
+      "at": 6,
+      "meaning": "gloomy, in low spirits"
+     },
+     {
+      "text": "waste",
+      "at": 13,
+      "meaning": "informally, to squander money"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one bleak seascape, but each of three words defines the answer separately.",
+     "definitionFit": "The colour stands for the sea, also means low-spirited, and as a slang verb means to squander."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "waste"
+    }
    }
   },
   {
@@ -277,6 +1036,41 @@
    "clue": {
     "text": "Badger an animal with rock",
     "enumeration": "8"
+   },
+   "solution": "BROCKRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rock",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Badger",
+       "at": 0,
+       "gives": "BROCK",
+       "note": "brock is the traditional name for a badger"
+      },
+      {
+       "words": "an animal",
+       "at": 7,
+       "gives": "RAM",
+       "note": "a ram is a male sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody pesters a beast by throwing a stone at it.",
+     "walkthrough": "'Badger' looks like a verb, to pester, but it is the creature.",
+     "definitionFit": "It is a kind of breccia found in north-west England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Badger"
+    }
    }
   },
   {
@@ -290,6 +1084,74 @@
    "clue": {
     "text": "Showing overthrow of prince and church almost totally?",
     "enumeration": "8"
+   },
+   "solution": "ANARCHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing overthrow of prince and church almost totally?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "overthrow of",
+         "at": 8,
+         "note": "an overthrow turns something over, so it is read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prince",
+         "at": 21,
+         "gives": "RANA",
+         "note": "a rana is a Hindu prince"
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 32,
+       "gives": "CH"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 39,
+         "note": "almost means not quite the whole word, so the end is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "totally",
+         "at": 46,
+         "gives": "ALL",
+         "note": "totally means all, as in 'all alone'"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A revolution has brought down the ruler and most of the clergy.",
+     "walkthrough": "The whole clue both builds the answer and describes it.",
+     "definitionFit": "A lawless society is one where rulers and religious authority have been all but toppled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overthrow"
+    }
    }
   },
   {
@@ -303,6 +1165,70 @@
    "clue": {
     "text": "Wanted some rest — true and quiet, so turned in",
     "enumeration": "7"
+   },
+   "solution": "REPOSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wanted some rest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 45,
+       "note": "in says that some letters go within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "true",
+       "at": 19,
+       "gives": "REAL",
+       "note": "true means real or genuine"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "quiet",
+         "at": 28,
+         "gives": "P",
+         "note": "P stands for piano, the musical instruction to play softly"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turned",
+           "at": 38,
+           "note": "turned means made to face the other way, so read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "so",
+           "at": 35,
+           "note": "this word supplies its own letters"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tired person, honest and silent, felt like a lie-down and went to bed.",
+     "walkthrough": "'Turned in' sounds like going to bed, but the two words do separate jobs. Read the definition as a small ad: 'Wanted: some rest'.",
+     "definitionFit": "It is the act of lying at ease, which is what a person wanting rest asks for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -316,6 +1242,55 @@
    "clue": {
     "text": "Round, with old apparel not quite adequate?",
     "enumeration": "5"
+   },
+   "solution": "OBESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old",
+       "at": 12,
+       "gives": "O"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not quite adequate",
+         "at": 24,
+         "note": "something not quite adequate falls just short, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "apparel",
+         "at": 16,
+         "gives": "BESEE",
+         "note": "besee is an obsolete verb meaning to array or apparel"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A portly person cannot squeeze into clothes bought years ago.",
+     "walkthrough": "'Apparel' looks like a noun, clothes; it is a verb, and an archaic one, best known from Spenser's 'beseen'.",
+     "definitionFit": "Someone very fat is round in figure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "apparel"
+    }
    }
   },
   {
@@ -329,6 +1304,52 @@
    "clue": {
     "text": "Love the fashioning of dits? I do",
     "enumeration": "5"
+   },
+   "solution": "ODIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love the fashioning of dits? I do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written O"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the fashioning of",
+         "at": 5,
+         "note": "fashioning is shaping, so the letters are worked into a new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dits",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone declares a passion for making verses.",
+     "walkthrough": "A dit is an old word for a poem, and the whole clue speaks in the voice of the person it describes.",
+     "definitionFit": "A writer of lyric poems may well love composing verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
    }
   },
   {
@@ -342,6 +1363,52 @@
    "clue": {
     "text": "Ordeal for dervish -he was agitated, rising",
     "enumeration": "5"
+   },
+   "solution": "DOSEH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ordeal for dervish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising",
+       "at": 37,
+       "note": "in a down clue, rising means read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "he",
+         "at": 20,
+         "note": "this word supplies its own letters"
+        },
+        {
+         "words": "was agitated",
+         "at": 23,
+         "gives": "SOD",
+         "note": "sod is an old past tense of seethe, so it means was agitated"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A whirling holy man got up upset from a painful trial.",
+     "walkthrough": "'Was agitated' looks like an anagram signal; it is an archaic past tense of 'seethe'.",
+     "definitionFit": "In this ceremony a sheikh rode on horseback over dervishes lying on the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agitated"
+    }
    }
   },
   {
@@ -355,6 +1422,57 @@
    "clue": {
     "text": "Mechanical parts show smashing returns except for North",
     "enumeration": "7"
+   },
+   "solution": "GIMMALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mechanical parts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "except for",
+       "at": 39,
+       "note": "except for means leaving something out"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 31,
+         "note": "returns means comes back, so the word is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "smashing",
+         "at": 22,
+         "gives": "SLAMMING",
+         "note": "slamming is smashing or banging violently"
+        }
+       ]
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineering firm's components make excellent profits everywhere but the northern region.",
+     "walkthrough": "'Smashing returns' sounds like splendid profits; the smashing is violent and the returning is literal.",
+     "definitionFit": "These are paired rings or joints for passing on motion in machines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -368,6 +1486,47 @@
    "clue": {
     "text": "Speech doubly opposed to Irish",
     "enumeration": "8"
+   },
+   "solution": "CONVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "doubly opposed to",
+       "at": 7,
+       "gives": "CON",
+       "note": "con means against"
+      },
+      {
+       "words": "doubly opposed to",
+       "at": 7,
+       "gives": "V",
+       "note": "V is short for versus, also against"
+      },
+      {
+       "words": "Irish",
+       "at": 25,
+       "gives": "ERSE",
+       "note": "Erse is a name for the Irish Gaelic language"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An orator rails twice over against Ireland.",
+     "walkthrough": "'Doubly' asks for two different ways of saying 'against', one a word and one an abbreviation.",
+     "definitionFit": "As a noun it means talk or conversation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doubly"
+    }
    }
   },
   {
@@ -381,6 +1540,33 @@
    "clue": {
     "text": "Dispute inequality when at them?",
     "enumeration": "4"
+   },
+   "solution": "ODDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dispute inequality when at them?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dispute inequality when at them",
+       "at": 0,
+       "note": "people 'at' these are in disagreement, and the word by itself means a difference or inequality"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Inequality' gives the plain sense; the rest of the clue points to the idiom for being in disagreement.",
+     "definitionFit": "The word can mean inequality or difference, and people who are at odds are in dispute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "them"
+    }
    }
   },
   {
@@ -394,6 +1580,48 @@
    "clue": {
     "text": "Rock cavity containing old copper — shift",
     "enumeration": "5"
+   },
+   "solution": "DRUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rock cavity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 12,
+       "note": "containing means made up of the parts that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old copper",
+       "at": 23,
+       "gives": "D",
+       "note": "D stood for a penny, a copper coin, in pre-decimal British money"
+      },
+      {
+       "words": "shift",
+       "at": 36,
+       "gives": "RUSE",
+       "note": "a shift is a trick or dodge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cave hides a stash of ancient metal, which is moved.",
+     "walkthrough": "The old copper is a coin rather than metal or a policeman, and the shift is a noun meaning a trick.",
+     "definitionFit": "It is a hollow in rock lined with crystals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shift"
+    }
    }
   },
   {
@@ -407,6 +1635,41 @@
    "clue": {
     "text": "It goes towards satisfying normal thirst",
     "enumeration": "4"
+   },
+   "solution": "MALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It goes towards satisfying normal thirst",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "goes towards satisfying",
+       "at": 3,
+       "note": "what goes towards something is a part of it, so look at part of the wording"
+      }
+     ],
+     "parts": [
+      {
+       "words": "normal thirst",
+       "at": 27
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something helps to quench an ordinary need for a drink.",
+     "walkthrough": "The whole clue is also the definition.",
+     "definitionFit": "This grain goes into beer and whisky, which satisfy many a thirst."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
@@ -420,6 +1683,59 @@
    "clue": {
     "text": "Something you don't want in tights retaining a bit of newness",
     "enumeration": "4"
+   },
+   "solution": "SNAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something you don't want in tights retaining a bit of newness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "retaining",
+       "at": 35,
+       "note": "retaining means keeping something within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Something you don't want in tights",
+       "at": 0,
+       "gives": "SAG",
+       "note": "a sag is a bagginess, unwelcome in hosiery"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 45,
+         "note": "a bit of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "newness",
+         "at": 54
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Nobody likes a flaw in a fairly new pair of tights.",
+     "walkthrough": "Tights can have two faults: one builds the answer, the other is the answer, worse when they are nearly new.",
+     "definitionFit": "It is a pulled thread that spoils tights that still look new."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -433,6 +1749,36 @@
    "clue": {
     "text": "Clear if flowery address to author",
     "enumeration": "4"
+   },
+   "solution": "OPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O PEN",
+     "parts": [
+      {
+       "words": "if flowery address to author",
+       "at": 6,
+       "note": "a high-flown poetic speech would begin with O, and a writer can be called by the tool of the trade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Florid words to a novelist are nevertheless plain.",
+     "walkthrough": "Poets address things with a lofty exclamation; imagine one hailing a writer by the writing tool.",
+     "definitionFit": "A clear road or space is one that is not blocked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flowery"
+    }
    }
   },
   {
@@ -446,6 +1792,66 @@
    "clue": {
     "text": "Slow rotten trader gets sailor into debt",
     "enumeration": "6"
+   },
+   "solution": "RETARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rotten",
+       "at": 5,
+       "note": "something rotten is spoiled and broken down, so the letters are broken up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trader",
+       "at": 12
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "container",
+      "indicators": [
+       {
+        "text": "into",
+        "at": 31,
+        "note": "into says that one piece goes within another"
+       }
+      ],
+      "parts": [
+       {
+        "words": "debt",
+        "at": 36,
+        "gives": "RED",
+        "note": "the red is the debit side of an account"
+       },
+       {
+        "words": "sailor",
+        "at": 24,
+        "gives": "TAR",
+        "note": "a tar is a sailor"
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "A sluggish, crooked merchant makes a seaman owe money.",
+     "walkthrough": "The clue gives the answer twice: once from 'rotten trader', again from the sailor and the debt. 'Slow' is a verb.",
+     "definitionFit": "To slow something is to delay or hold back its progress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slow"
+    }
    }
   },
   {
@@ -459,6 +1865,60 @@
    "clue": {
     "text": "Brave one separates rams, pulled back",
     "enumeration": "6"
+   },
+   "solution": "SANNUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "separates",
+       "at": 10,
+       "note": "what separates other letters stands between them"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "pulled back",
+         "at": 26,
+         "note": "pulled back means drawn the opposite way, so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rams",
+         "at": 20,
+         "gives": "PUNS",
+         "note": "to pun is to pound or ram earth or rubble"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "AN",
+       "note": "an is the indefinite article, meaning one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courageous soul drags fighting sheep apart.",
+     "walkthrough": "The rams look like animals, but it is a verb, what one does to earth with a heavy tool. 'Brave' is a noun.",
+     "definitionFit": "It is a Native American word for a married man or warrior, a brave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rams"
+    }
    }
   },
   {
@@ -472,6 +1932,40 @@
    "clue": {
     "text": "Stewed sole in a dhal sauce",
     "enumeration": "11"
+   },
+   "solution": "HOLLANDAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sauce",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Stewed",
+       "at": 0,
+       "note": "stewing food breaks it down and mixes it, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sole in a dhal",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish dish is simmered in a lentil curry.",
+     "walkthrough": "The cooking instruction is the anagram signal and the recipe is the fodder.",
+     "definitionFit": "A French dressing of egg yolks and butter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stewed"
+    }
    }
   },
   {
@@ -485,6 +1979,60 @@
    "clue": {
     "text": "Fragrant shrub with strain in tree from the East",
     "enumeration": "6"
+   },
+   "solution": "MYRTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fragrant shrub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "from the East",
+       "at": 35,
+       "note": "east is on the right of the page, so read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 27,
+         "note": "in says that one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tree",
+         "at": 30,
+         "gives": "ELM",
+         "note": "an elm is a tree"
+        },
+        {
+         "words": "strain",
+         "at": 20,
+         "gives": "TRY",
+         "note": "to try someone's patience is to strain it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scented bush is bred from an oriental tree.",
+     "walkthrough": "'From the East' suggests an oriental plant, but it gives the direction of reading.",
+     "definitionFit": "An evergreen bush with sweet-smelling leaves and white flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "East"
+    }
    }
   },
   {
@@ -498,6 +2046,35 @@
    "clue": {
     "text": "Covering for shepherds?",
     "enumeration": "6"
+   },
+   "solution": "TEGMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Covering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TEG MEN",
+     "parts": [
+      {
+       "words": "for shepherds",
+       "at": 9,
+       "note": "a teg is a sheep in its second year, so shepherds are the fellows who look after such animals"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as if it wanted a smock or cloak; the herdsmen are there to be described in two short words.",
+     "definitionFit": "In botany it is the inner coat that covers a seed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shepherds"
+    }
    }
   }
  ]
