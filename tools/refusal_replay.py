@@ -153,7 +153,7 @@ def refusals(paths, since):
                     continue
                 content = (rec.get("message") or {}).get("content")
                 if rec.get("type") == "user" and first_user is None:
-                    first_user = aud._text(content) if isinstance(content, (str, list)) else ""
+                    first_user = aud.text_of(content) if isinstance(content, (str, list)) else ""
                     if not aud.is_audited(first_user):
                         break
                 if not isinstance(content, list):
@@ -168,9 +168,9 @@ def refusals(paths, since):
                         if "--try" in cmd:      # the model's own test of a wp, not a refusal
                             continue
                         if "annotate_check" in cmd or "annotate_bag.py check" in cmd:
-                            reports = (aud.bag_reports(aud._text(b.get("content")))
+                            reports = (aud.bag_reports(aud.text_of(b.get("content")))
                                        if "annotate_bag.py check" in cmd
-                                       else [(aud.single_check_id(cmd), aud._text(b.get("content")))])
+                                       else [(aud.single_check_id(cmd), aud.text_of(b.get("content")))])
                             checks.append((rec.get("timestamp"), reports))
         per = collections.defaultdict(list)       # pid -> [report text, in order]
         for _, reports in checks:

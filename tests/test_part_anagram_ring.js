@@ -7,7 +7,8 @@
 const src = require("../tools/app_src").read(__dirname + "/..");
 const slice = (from, to) => { const a = src.indexOf(from); return src.slice(a, src.indexOf(to, a)); };
 // partAnagram and the helpers wheelFodder reads, run against the real source.
-const code = slice("  const bareLetters", "  // The answer's words, one ring each") +
+const code = slice("  const wpLetters", "\n") + "\n" +
+  slice("  function ringAnagram", "  // The answer's words, one ring each") +
   slice("  const letterCount", "  // Fixed prose") +
   slice("  function wheelFodder", "\n  }\n") + "\n  }\n";
 const fodder = new Function(code + "\n return wheelFodder;")();

@@ -49,8 +49,8 @@ if fails:
 
 JS = r"""
 const src = require("./tools/app_src").read(".");
-const s = src.indexOf("  const bareLetters"), e = src.indexOf("function ringFodder");
-const f = new Function(src.slice(s, src.indexOf("\n  }\n", e) + 4) + "; return { ringFodder };")();
+const wp = src.indexOf("  const wpLetters"), s = src.indexOf("  function ringAnagram"), e = src.indexOf("function ringFodder");
+const f = new Function(src.slice(wp, src.indexOf("\n", wp)) + "\n" + src.slice(s, src.indexOf("\n  }\n", e) + 4) + "; return { ringFodder };")();
 let fails = 0;
 const check = (name, got, want) => {
   const ok = got === want; fails += !ok;

@@ -2330,15 +2330,17 @@ def spend_self_test():
             print(f"FAIL transcript_files = {found}", file=sys.stderr)
             bad += 1
         other, mine, hours = transcript_spend(tmp, "/burn", start, end)
-        # bridge: (100 + 200 + 500 haiku at a fifth) x 5; burn: 400 x 5 over 0.5h
-        want = (400 * 5.0, 400 * 5.0, 0.5)
+        # An output token weighs its list price over token_prices.WEIGHT_UNIT: Opus 5.5 $20 -> 4, Haiku 4.5 $5 -> 1.
+        # bridge: (100 + 200) x 4 + 500 haiku x 1; burn: 400 x 4 over 0.5h
+        want = (300 * 4.0 + 500 * 1.0, 400 * 4.0, 0.5)
         if any(abs(a - b) > 1e-9 for a, b in zip((other, mine, hours), want)):
             print(f"FAIL transcript_spend = {(other, mine, hours)} (want {want})", file=sys.stderr)
             bad += 1
-        # 12 points in the hour: 6 the bridge's, 6 the burn's over 0.5 run-hours
+        # 12 points in the hour, split 1700:1600 -> the bridge's 12 x 1700/3300, the burn's 12 x 1600/3300 over 0.5 run-hours
         got = split_rates((12.0, 1.0), other, mine, hours)
-        if got != (6.0, 12.0):
-            print(f"FAIL split_rates = {got} (want (6.0, 12.0))", file=sys.stderr)
+        want = (12.0 * 1700 / 3300, 12.0 * 1600 / 3300 / 0.5)
+        if any(abs(a - b) > 1e-9 for a, b in zip(got, want)):
+            print(f"FAIL split_rates = {got} (want {want})", file=sys.stderr)
             bad += 1
     for args, want in [(((12.0, 1.0), 0, 0, 0), (12.0, None)),  # no tokens: all the bridge's
                        (((12.0, 1.0), 10, 10, 0.1), (6.0, None)),  # too few run-hours
