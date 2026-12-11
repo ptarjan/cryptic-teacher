@@ -6246,9 +6246,14 @@ class _SlotBalancer:
 
     def fix_held(self, v):
         """Whether the fix share refuses unit `v` now (the walk's fix-share gate)."""
-        if self.idle_relax >= 2 or reads_class(v) != "fix":
+        if self.idle_relax >= 2 or v["kind"] != "read" or never_read_unit(v):
             return False
-        if solution_unit(v) or (v.get("reason") or "") in CORRECTS_HELD:
+        # Whatever class the solution read is of: 12-11, 475 Canberra solution reads (classed "new") passed the floor, and ~10
+        # never-read pages started in an hour.
+        supplies = solution_unit(v)
+        if reads_class(v) != "fix" and not supplies:
+            return False
+        if supplies or (v.get("reason") or "") in CORRECTS_HELD:
             # A solution read is no part of the fix share (it leads), but it leaves the last slot to the never-read pages.
             # Nor is a reread that corrects answers off a published solution (CORRECTS_HELD, the third tier): it stood
             # behind the share the solution reads themselves counted into (12-06 18:59: "5 fix rereads running of 4 slots").
