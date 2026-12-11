@@ -11,7 +11,7 @@ Due: a Gale Telegraph row read before the cutoff holding a puzzle refused as the
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page whose Quick set was refused as the cryptic's, the cryptic's heading found over the Quick's caption since"
-REREAD = "2026-12-11T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-11T21:28:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
