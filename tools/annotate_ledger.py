@@ -140,8 +140,7 @@ def now_utc():
     return datetime.datetime.now(datetime.timezone.utc)
 
 
-def parse(t):
-    return datetime.datetime.fromisoformat(t.replace("Z", "+00:00"))
+parse = audit.parse_ts
 
 
 HINT = "hint"   # the row field `kind` of a hint-backfill row; annotation rows carry none (or "annotate")

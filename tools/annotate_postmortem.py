@@ -35,8 +35,7 @@ import os
 import pathlib
 import sys
 
-CLAUDE_DIR = pathlib.Path(os.environ.get("CLAUDE_CONFIG_DIR")
-                          or pathlib.Path.home() / ".claude")
+from turn_cost import CLAUDE_DIR
 # The ceiling a turn is killed at. Only used to say "at the ceiling" rather than
 # "a lot", so a wrong value here costs a word, not a conclusion.
 CEILING = int(os.environ.get("CLAUDE_CODE_MAX_OUTPUT_TOKENS") or 128000)

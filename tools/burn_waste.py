@@ -45,14 +45,9 @@ SAMPLE = 300
 IDLE_GAP_S = 600           # a gap between records longer than this is the run waiting, not working
 LIVE_FLOOR = 0.75          # live/planned under this makes width and skips items
 KEEP_ITEMS = 12
-WRITE_ANN = re.compile(r"/_ann_[^/]*\.json$")
 REFUSED_KINDS = set(audit.REFUSED.values())
 STARTED = re.compile(r"^\d\d:\d\d ▶ started (\d+):")
 SKIPPED = re.compile(r"^\d\d:\d\d ✗ \S+ skipped:")
-
-
-def _ts(text):
-    return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
 KEY_TOKENS = 3             # a JSON key costs about this many output tokens: quote, name, quote and colon
@@ -102,7 +97,7 @@ def read_facts(path):
                 continue
             if not rec.get("timestamp"):
                 continue
-            now = _ts(rec["timestamp"]).timestamp()
+            now = audit.parse_ts(rec["timestamp"]).timestamp()
             t0 = t0 or now
             t1 = now
             if prev is not None and now > prev:
@@ -123,7 +118,7 @@ def read_facts(path):
                         calls[b.get("id")] = (b.get("name"), cmd, mid)
                         if b.get("name") == "Bash" and "annotate_check" in cmd and "annotate_bag" not in cmd:
                             check_ids.add(b.get("id"))
-                        if b.get("name") == "Write" and WRITE_ANN.search(cmd):
+                        if b.get("name") == "Write" and audit.WRITE_ANN.search(cmd):
                             body = str(inp.get("content") or "")
                             try:
                                 keys = _key_count(json.loads(body))
@@ -138,10 +133,10 @@ def read_facts(path):
                 for b in content if isinstance(content, list) else []:
                     if isinstance(b, dict) and b.get("type") == "tool_result" and first_check is None \
                             and b.get("tool_use_id") in check_ids:
-                        first_check = audit._text(b.get("content"))
+                        first_check = audit.text_of(b.get("content"))
                     if isinstance(b, dict) and b.get("type") == "tool_result" and b.get("is_error") and b.get("tool_use_id") in calls:
                         tool, cmd, mid = calls[b["tool_use_id"]]
-                        kind = audit.tool_error_kind(tool, cmd, audit._text(b.get("content")))
+                        kind = audit.tool_error_kind(tool, cmd, audit.text_of(b.get("content")))
                         if kind in REFUSED_KINDS:
                             turns[mid]["refused"] += 1
                             errs[kind] += 1

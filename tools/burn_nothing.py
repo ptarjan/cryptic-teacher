@@ -43,20 +43,9 @@ from turn_cost import CLAUDE_DIR
 NOTHING_MAX = 0.03      # the share of spend that may change nothing before the review raises it
 GLOB = "projects/*prereset*/*.jsonl"
 SOLO = re.compile(r"Annotate the crossword (\S+) in this repo")
-WRITE_ANN = re.compile(r"/_ann_[^/]*\.json$")
 CHECK_ERRORS = re.compile(r"\b[1-9]\d* ERROR|\bSTOPPED\b")
 VALUE = ("first_hints", "redo_failing", "redo_passing")
 NOTHING = ("repeat", "no_change", "thrown_invalid", "cut_off")
-
-
-def _ts(text):
-    return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
-
-
-def _text(content):
-    if isinstance(content, str):
-        return content
-    return "\n".join(c.get("text", "") for c in content or [] if isinstance(c, dict))
 
 
 def read(path):
@@ -83,17 +72,17 @@ def read(path):
                 continue
             if not rec.get("timestamp"):
                 continue
-            start = start or _ts(rec["timestamp"])
+            start = start or audit.parse_ts(rec["timestamp"])
             msg = rec.get("message") or {}
             kind = rec.get("type")
             content = msg.get("content")
             if kind == "user":
                 if first_user is None and not (isinstance(content, list) and any(
                         isinstance(b, dict) and b.get("type") == "tool_result" for b in content)):
-                    first_user = _text(content)
+                    first_user = audit.text_of(content)
                 for b in content if isinstance(content, list) else []:
                     if isinstance(b, dict) and b.get("type") == "tool_result" and b.get("tool_use_id") in checks:
-                        last_check = _text(b.get("content"))
+                        last_check = audit.text_of(b.get("content"))
                 last_type = "user"
             elif kind == "assistant":
                 mid = msg.get("id") or rec.get("uuid")
@@ -104,7 +93,7 @@ def read(path):
                     inp = b.get("input") or {}
                     target = inp.get("file_path") or ""
                     cmd = inp.get("command") or ""
-                    if b.get("name") in ("Write", "Edit", "MultiEdit") and WRITE_ANN.search(target):
+                    if b.get("name") in ("Write", "Edit", "MultiEdit") and audit.WRITE_ANN.search(target):
                         wrote = True
                     if b.get("name") == "Bash" and ("annotate_check" in cmd or "annotate_bag.py check" in cmd):
                         checks[b.get("id")] = True
@@ -212,7 +201,7 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
     end = datetime.datetime.now(datetime.timezone.utc)
-    start = _ts(args.since) if args.since else end - datetime.timedelta(hours=args.hours)
+    start = audit.parse_ts(args.since) if args.since else end - datetime.timedelta(hours=args.hours)
     res = analyse(start, end)
     if args.json:
         print(json.dumps(res, indent=1))

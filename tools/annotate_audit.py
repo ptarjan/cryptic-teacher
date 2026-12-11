@@ -340,7 +340,11 @@ def tool_error_kind(tool, command, text):
 
 # ---------------------------------------------------------------- one session
 
-def _text(content):
+#: A Write aimed at an annotation file.
+WRITE_ANN = re.compile(r"/_ann_[^/]*\.json$")
+
+
+def text_of(content):
     if isinstance(content, str):
         return content
     return "\n".join(c.get("text", "") for c in content or [] if isinstance(c, dict))
@@ -429,7 +433,7 @@ def _new_state():
 RESUME_MARK = "You were stopped from outside"
 
 
-def _ts(t):
+def parse_ts(t):
     return datetime.datetime.fromisoformat(t.replace("Z", "+00:00"))
 
 
@@ -438,7 +442,7 @@ def _is_resume(rec):
     message carrying the restart notice. The idle gap before it is not work."""
     c = rec.get("content") if rec.get("type") == "queue-operation" else (rec.get("message") or {}).get("content")
     return rec.get("type") in ("queue-operation", "user") and isinstance(c, (str, list)) \
-        and _text(c).lstrip().startswith(RESUME_MARK)
+        and text_of(c).lstrip().startswith(RESUME_MARK)
 
 
 def _advance(st, path, offset, kind):
@@ -468,7 +472,7 @@ def _advance(st, path, offset, kind):
                 st["t0"] = st["t0"] or st["t1"]
                 # active time: gaps between consecutive records, minus the idle gap that ends
                 # at a resume after an outside stop (a stop may sit hours before --resume)
-                now = _ts(rec["timestamp"])
+                now = parse_ts(rec["timestamp"])
                 prev = st.get("t_prev")
                 if prev is not None and not _is_resume(rec) and now > prev:
                     gap = (now - prev).total_seconds()
@@ -481,7 +485,7 @@ def _advance(st, path, offset, kind):
             if rec.get("type") == "user":
                 content = msg.get("content")
                 if st["first_user"] is None:
-                    st["first_user"] = _text(content) if isinstance(content, (str, list)) else ""
+                    st["first_user"] = text_of(content) if isinstance(content, (str, list)) else ""
                     if session_kind(st["first_user"]) != kind:
                         _reject(st)
                         break
@@ -489,7 +493,7 @@ def _advance(st, path, offset, kind):
                 for b in content if isinstance(content, list) else []:
                     if not isinstance(b, dict) or b.get("type") != "tool_result":
                         continue
-                    text = _text(b.get("content"))
+                    text = text_of(b.get("content"))
                     if b.get("tool_use_id") in st["check_ids"]:
                         st["check_outs"].append((st["calls"][b["tool_use_id"]][1], _pack(text)))
                         # 11-21: when the first check report came back: wall time after it is the
@@ -513,7 +517,7 @@ def _advance(st, path, offset, kind):
                     inp = b.get("input") or {}
                     cmd = inp.get("command") or inp.get("file_path") or ""
                     st["calls"][b.get("id")] = (b.get("name"), cmd)
-                    if b.get("name") == "Write" and re.search(r"/_ann_[^/]*\.json$", cmd):
+                    if b.get("name") == "Write" and WRITE_ANN.search(cmd):
                         st["writes"][cmd] = len(ENTRY_KEY.findall(str(inp.get("content") or "")))
                     blob = json.dumps(inp)
                     if "/memory/" in blob or "MEMORY.md" in blob:
@@ -972,7 +976,7 @@ def ledger_muted():
     commit = L.code_commit()
     rows = L.read_ledger()
     if commit[1]:
-        rows = [r for r in rows if L.parse(r["end"]) >= L.parse(commit[1])]
+        rows = [r for r in rows if parse_ts(r["end"]) >= parse_ts(commit[1])]
     book = L.read_no_lever()
     return lambda key: L.muted(book.get(key), L.cause_per_clue(rows, key)[0])
 
