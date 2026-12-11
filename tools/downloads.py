@@ -340,8 +340,6 @@ AZED_SCANS = ROOT / "azed-scans"
 PRIVATE_EYE_WAYBACK = ROOT / "privateeye-wayback"
 # tools/cross_validate.py's per-source report, <source>.jsonl.
 CROSS_VALIDATE = ROOT / "cross-validate"
-# The Moby Thesaurus II, <dir>/mthesaur.txt, data only (tools/fetch_moby.py).
-MOBY = ROOT / "moby"
 # Blog posts fetched ahead of an annotate run, in blog_post.py's shape
 # (tools/blog_prefetch.py).
 BLOG_PREFETCH = ROOT / "blog-prefetch"
@@ -353,7 +351,6 @@ OLD_PATHS = {
     Path.home() / ".cache" / "archive_org_editions": ARCHIVE_ORG,
     Path.home() / ".cache" / "trove": TROVE,
     Path.home() / ".cache" / "trove-clues": TROVE_CLUES,
-    Path.home() / ".cache" / "detsolve" / "moby": MOBY,
 }
 
 
