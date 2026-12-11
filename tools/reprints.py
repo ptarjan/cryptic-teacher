@@ -12,7 +12,6 @@ puzzle_integrity.check_reprint refuses a reprint file, so no filer can write
 one. PENDING lists the reprint files held before the rule, each to be folded
 into its original; it only shrinks.
 """
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -35,6 +34,7 @@ def pending():
 def _edit_pending(pid, add):
     """Add `pid` to (or take it off) the pending list under a lock file, the list replaced whole:
     filing units run at once. True when the list changed."""
+    import fcntl  # POSIX only: the desktop imports this module too
     with open(PENDING_PATH.with_suffix(".lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         data = json.loads(PENDING_PATH.read_text(encoding="utf-8"))
