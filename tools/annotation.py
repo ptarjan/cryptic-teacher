@@ -8,6 +8,7 @@ import re
 import unicodedata
 
 import style_profile
+import validate_base
 import wordplay
 from groups import entry_id
 
@@ -29,8 +30,8 @@ def assembly(ann):
     return x if isinstance(x, dict) else {}
 
 
-#: A-Z letters, accents folded (É is E): validate_base owns it (through wordplay).
-_letters = wordplay.letters
+#: A-Z letters, accents folded (É is E): validate_base owns it (not wordplay: its alias would put wordplay in every view key).
+_letters = validate_base.letters
 
 
 _ATOMS = frozenset((str, int, float, bool, type(None)))
