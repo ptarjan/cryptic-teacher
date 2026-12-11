@@ -4807,8 +4807,8 @@ _fs = types.SimpleNamespace(feeder_cap=None, feeders=frozenset(), feeders_live=0
 _fs.feeder_scan = lambda v: eq._SlotBalancer.feeder_scan(_fs, v)
 check("scan share: no feeder room, the plain share applies", False, eq._SlotBalancer.scan_share_held(_fs, _ss("z"), "kz"))
 _fs.feeder_cap, _fs.feeders = 2, frozenset({("telegraph", "w")})
-check("scan share: a feeder scan is held only at the never-read slots left", [False, True],
-      [eq._SlotBalancer.scan_share_held(_fs, _ss("w"), "kw"), (_fs.__setattr__("feeders_live", 2), eq._SlotBalancer.scan_share_held(_fs, _ss("w"), "kw"))[1]])
+check("scan share: a feeder scan is held only past both the never-read slots left and the scan share", [False, True],
+      [eq._SlotBalancer.scan_share_held(_fs, _ss("w"), "kw"), (_fs.__setattr__("feeders_live", 3), eq._SlotBalancer.scan_share_held(_fs, _ss("w"), "kw"))[1]])
 _fs.plain_live = 3
 check("scan share: another scan keeps to the scan share while feeders run", True, eq._SlotBalancer.scan_share_held(_fs, _ss("z"), "kz"))
 check("scan share: a fill's scan has its own room", False, (_fs.fill_keys.add("kz"), eq._SlotBalancer.scan_share_held(_fs, _ss("z"), "kz"))[1])

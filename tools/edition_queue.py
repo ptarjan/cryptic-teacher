@@ -6084,11 +6084,13 @@ class _SlotBalancer:
 
     def scan_share_held(self, v, key):
         """Whether the split scan share refuses scan `v` (key_of): while feed_scans runs, the feeders keep to the never-read
-        slots left and the other scans to the scan share (a Times scan or a fill's scan has its own room)."""
+        slots left or the scan share, whichever is more, and the other scans to the share (a Times scan or a fill's scan has its own room)."""
         if self.feeder_cap is None or v["kind"] != "scan" or key in self.fill_keys or newest_first(v):
             return False
         if self.feeder_scan(v):
-            return self.feeders_live >= self.feeder_cap
+            # 12-11: feeders kept to their cap even below the share, so with one never-read slot left one scan ran of the
+            # 5 the share allows, and FT 1960s reads (38% new) ran while Independent 1990s pages (85%) stood unscanned.
+            return self.feeders_live >= self.feeder_cap and self.feeders_live + self.plain_live >= self.scan_base
         return self.plain_live >= self.scan_base
 
     def scout_held(self, v):
