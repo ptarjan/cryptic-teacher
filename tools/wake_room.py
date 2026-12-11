@@ -56,3 +56,22 @@ def wake(text, room, quiet=True, limit=None, silent=False, timeout=TIMEOUT):
     except OSError as e:
         print(f"wake failed: {e}", file=sys.stderr)
         return 127
+
+
+def main(argv):
+    """The shell scripts' door: `wake_room.py --path` prints the wake.sh that would run (exit 1 when
+    none), `wake_room.py [-q] -c ROOM TEXT` wakes ROOM and exits with wake()'s code."""
+    if argv == ["--path"]:
+        sh = wake_sh()
+        print(sh or "")
+        return 0 if sh else 1
+    quiet = argv[:1] == ["-q"]
+    rest = argv[quiet:]
+    if len(rest) != 3 or rest[0] != "-c":
+        print("usage: wake_room.py --path | [-q] -c ROOM TEXT", file=sys.stderr)
+        return 2
+    return wake(rest[2], rest[1], quiet=quiet)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

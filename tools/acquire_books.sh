@@ -69,8 +69,7 @@ fi
 # once per new set of queued books, with the steps to borrow and read them.
 if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ $# -eq 0 ] && [ -z "${UNIT_QUEUE_DRY:-}" ] &&
    python3 "$REPO/tools/book_queue.py" --wake-due; then
-  wake="${HOUSEHOLD_WAKE:-/home/household/github/household/tools/wake.sh}"
-  if [ -x "$wake" ] && "$wake" -c cryptic-crosswords \
+  if python3 "$REPO/tools/wake_room.py" --path >/dev/null && python3 "$REPO/tools/wake_room.py" -c cryptic-crosswords \
     "Books waiting ($(python3 "$REPO/tools/book_queue.py" --count) queued) and the tick has no archive.org login (it is in the vault). In cryptic-teacher: (1) sign a Chrome tab in to archive.org with 'secret.py signin internet-archive' (the spare tab of the shared Chrome, never a third: the anagrammer job holds the other); (2) run 'python3 tools/borrow_book_texts.py --tab <that tab id> --out <scratch dir> <ids from python3 tools/book_queue.py | cut -f1>' (drives that tab only, takes one loan at a time, returns each); (3) run 'tools/acquire_books.sh --reads <scratch dir>' as a tracked job (household tools/track-job.sh; bare setsid is refused): it files the texts and reads every due book with no login. It alerts on its own if it fails. Report only then."; then
     python3 "$REPO/tools/book_queue.py" --wake-done
   fi
