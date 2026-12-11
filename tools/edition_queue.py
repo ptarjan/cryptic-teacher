@@ -2834,10 +2834,14 @@ def yield_cap(rows, reason, cap, now):
 
 
 def fix_quota(fix_rate, new_rate, ceiling):
-    """Slots fix rereads may hold at once while never-read reads wait: the ceiling in proportion to the two
-    classes' writes per unit-hour, at least 1 and (with 2+ slots) at most ceiling - 1 so each class keeps one."""
+    """Slots fix rereads may hold at once while never-read reads wait: 1 (they go on being measured) while the never-read
+    reads pay better, as each slot moved to them then gains the difference; else the ceiling in proportion to the two
+    classes' writes per unit-hour, at most ceiling - 1 (with 2+ slots) so each class keeps one. 12-11: fix 4.8 and
+    never-read 12.3 new puzzles a unit-hour held 4 of 14 slots, and the hour filed 65 new against the 100 asked for."""
     if ceiling <= 1:
         return max(ceiling, 0)
+    if new_rate > fix_rate:
+        return 1
     total = fix_rate + new_rate
     share = fix_rate / total if total > 0 else 0.5
     return min(ceiling - 1, max(1, int(round(ceiling * share))))

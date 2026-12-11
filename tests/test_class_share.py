@@ -39,6 +39,7 @@ check("new rate high", nr > 1.5, True)
 check("quota floor at 9 slots", eq.fix_quota(fr, nr, 9), 1)
 # Equal yields share evenly; a fix paying far better gets all but one slot; each class keeps one.
 check("equal split", eq.fix_quota(2.0, 2.0, 8), 4)
+check("never-read pays better: fix keeps one slot", eq.fix_quota(4.8, 12.3, 14), 1)
 check("fix rich", eq.fix_quota(50.0, 1.0, 9), 8)
 check("zero rates", eq.fix_quota(0.0, 0.0, 9), 4)
 check("one slot", eq.fix_quota(0.0, 5.0, 1), 1)
