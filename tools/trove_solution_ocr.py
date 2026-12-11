@@ -3368,8 +3368,9 @@ HEADING_PLAIN = {"solution", "solutions", "crossword", "puzzle", "the", "and"}
 ZONE_WINDOW = 9
 #: The version of the zone reader a ledger row's `zoneReader` records: bumped when a change to how a zone image is framed or
 #: judged may turn a failed read into a filed one, so file_trove_puzzles.due_reason reads the failures again, once each
-#: (2: zone_frame takes a grid cut taller than itself, a column's clue lines above it and its caption under it).
-ZONE_READER = 2
+#: (2: zone_frame takes a grid cut taller than itself, a column's clue lines above it and its caption under it; 3: pairs.tsv
+#: rows of a lag other than one are no pairs, and wide_zone looks through the full-scale images of the next two days' articles, the window of rivals being WIDE_WINDOW days either side).
+ZONE_READER = 3
 
 
 def zone_heading(ocr):
@@ -3415,11 +3416,23 @@ def full_zone(aid, index, cache=CACHE):
 _PAIRS = {}
 
 
+def pair_lag(cols):
+    """The days between a pairs.tsv line's puzzle and its article (its "lag<N>" fourth field), 1 when it has none (the
+    first lines of the file, written at a lag of one); None for a fourth field that is not a lag."""
+    if len(cols) < 4 or not cols[3].strip():
+        return 1
+    m = re.fullmatch(r"lag(\d+)", cols[3].strip())
+    return int(m.group(1)) if m else None
+
+
 def solution_pairs(cache=CACHE):
     """{puzzle id: id of the article whose grid is its printed solution} from trove-solutions/pairs.tsv (tools/fetch_trove.py
     pairs each puzzle with the next day's article of its own series, English cryptic, Australian cryptic or Quick, and
-    appends "<puzzle id>\t<article id>\t<date>" a line). Read as data: a line without two tab-separated fields is
-    skipped, a later line for a puzzle stands, a missing file is no pairs; re-read when the file grows or changes."""
+    appends "<puzzle id>\t<article id>\t<date>\tlag<N>" a line, N days between the two; no fourth field is a lag of one).
+    Read as data: a line without two tab-separated fields is skipped, a later line for a puzzle stands, a missing file is
+    no pairs; re-read when the file grows or changes. A line of a lag other than one is no pair: the paper prints the
+    PREVIOUS day's solution, so an article two to nine days after a puzzle is the solution of another (12-10: none of the
+    108 such rows matched the blocks of its puzzle)."""
     path = Path(cache).parent / "trove-solutions" / "pairs.tsv"
     try:
         st = path.stat()
@@ -3431,7 +3444,7 @@ def solution_pairs(cache=CACHE):
         try:
             for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
                 cols = line.split("\t")
-                if len(cols) >= 2 and cols[0].strip() and cols[1].strip().isdigit():
+                if len(cols) >= 2 and cols[0].strip() and cols[1].strip().isdigit() and pair_lag(cols) == 1:
                     pairs[cols[0].strip()] = cols[1].strip()
         except OSError:
             return {}
@@ -3518,6 +3531,93 @@ def hosts_moved(seen, cache=CACHE):
 
 #: pair_seen's answers: {(pairs.tsv's stamp, article id): what is seen}.
 _FETCHED = {}
+
+#: The days either side of a puzzle's article that the full-scale solution images are looked through (wide_zone): the paper
+#: prints the previous day's solution, but a pairing by series and lag has been a day or three out (12-10), and an image
+#: matches the puzzle it is the solution of, whichever article holds it.
+WIDE_WINDOW = 12
+#: The lags (days from the puzzle to the host article) wide_zone takes an image at. Measured 12-10 on 595 listed images, 279
+#: with one sure unrivalled match: 267 at a lag of 1 and 4 at 2 (Saturday puzzles in Monday's article, a Wednesday one in
+#: Friday's: the letters of 710109 and 861119 answer their clues), but the 9 at -10, -1, 0 and 4 were a grid shape reused by
+#: another day's puzzle (871123's 4 over a puzzle it already holds answers for), so a lag outside this is no match.
+WIDE_LAGS = (1, 2)
+#: Where wide_zone's hosts are listed from, how long that listing is kept and the answers of host_images: {str(cache): (when,
+#: [article ids])}, {(str(cache), article id): (when, what the host's solution_full.json lists)}, and the hosts by day:
+#: {str(cache): (the articles, the names, [(print day, dir)])}.
+_WIDE_NAMES = {}
+_WIDE_IMAGES = {}
+_WIDE_DAYS = {}
+_DAY_OF = {}
+
+
+def host_images(aid, cache=CACHE):
+    """(fetched, how many images) article `aid`'s readable solution_full.json lists, ("", 0) when it has none: the first of
+    zone_dirs that holds the json, as listed_images, but a read of the json alone (no stat of an image), kept HOST_TTL s."""
+    now = time.monotonic()
+    got = _WIDE_IMAGES.get((str(cache), aid))
+    if got and now - got[0] < HOST_TTL:
+        return got[1]
+    seen = ("", 0)
+    for where in zone_dirs(aid, cache):
+        try:
+            j = json.loads((where / "solution_full.json").read_text())
+            seen = (str(j.get("fetched") or ""), len([e for e in j.get("images") or () if isinstance(e, str)]))
+            break
+        except (OSError, ValueError, AttributeError):
+            continue
+    _WIDE_IMAGES[(str(cache), aid)] = (now, seen)
+    return seen
+
+
+def host_names(cache=CACHE):
+    """The ids of the articles with a dir in trove-solutions (one listing of that dir, kept HOST_TTL s)."""
+    now = time.monotonic()
+    got = _WIDE_NAMES.get(str(cache))
+    if got and now - got[0] < HOST_TTL:
+        return got[1]
+    try:
+        names = set(os.listdir(Path(cache).parent / "trove-solutions"))
+    except OSError:
+        names = set()
+    _WIDE_NAMES[str(cache)] = (now, names)
+    return names
+
+
+def wide_hosts(puzzle_dir, day, cache=CACHE, articles=None):
+    """[(print day, article dir)] of the articles other than `puzzle_dir` printed WIDE_LAGS days after `day` that hold
+    full-scale solution images (host_images), a lag of one first. Reads the dir listing
+    of trove-solutions and one small json for each host in the window: nothing of the many articles that hold none."""
+    articles = articles if articles is not None else _articles(cache)
+    names = host_names(cache)
+    if not names:
+        return []
+    got = _WIDE_DAYS.get(str(cache))
+    if got is None or got[0] is not articles or got[1] is not names:
+        got = _WIDE_DAYS[str(cache)] = (articles, names, sorted((sday, d) for sday, d, _ in articles if d.name in names))
+    puzzle_dir = Path(puzzle_dir)
+    near = [(sday, d) for sday, d in got[2]
+            if d != puzzle_dir and (sday - day).days in WIDE_LAGS and host_images(d.name, cache)[1]]
+    return sorted(near, key=lambda h: ((h[0] - day).days, h[1].name))
+
+
+def wide_seen(puzzle_dir, day, cache=CACHE, articles=None):
+    """What a read of the full-scale images of the articles WIDE_LAGS days after `day` sees, to tell later that one arrived or was
+    fetched again: "<article id>:<when fetched>/<images>" of each wide_hosts host, space-joined; "-" for none."""
+    return " ".join(f"{d.name}:{host_images(d.name, cache)[0]}/{host_images(d.name, cache)[1]}"
+                    for _, d in sorted(wide_hosts(puzzle_dir, day, cache, articles), key=lambda h: h[1].name)) or "-"
+
+
+def wide_moved(seen, aid, cache=CACHE, articles=None):
+    """Whether the images WIDE_LAGS days after the print day of article `aid` are other than a read recorded (`seen`,
+    wide_seen's text; "" for a read that recorded none, which stands, as does an article with no print day)."""
+    if not seen:
+        return False
+    articles = articles if articles is not None else _articles(cache)
+    got = _DAY_OF.get(str(cache))
+    if got is None or got[0] is not articles:
+        got = _DAY_OF[str(cache)] = (articles, {d.name: sday for sday, d, _ in articles})
+    day = got[1].get(str(aid))
+    return day is not None and wide_seen(Path(cache) / str(aid), day, cache, articles) != seen
 
 
 def zone_index(path):
@@ -3691,6 +3791,47 @@ def zone_window(articles, puzzle_dir, grid, day, sday):
     return [image for _, image in window], bool(twins)
 
 
+def wide_window(articles, puzzle_dir, grid, sday):
+    """([grid image files of the puzzles an image of the article of day `sday` might be the solution of instead of puzzle
+    `puzzle_dir`'s: every other puzzle article within WIDE_WINDOW days either side], whether one of them has the very grid
+    `grid`). No day is taken for the puzzle the image is the solution of, so unlike zone_window's lag of one any puzzle of
+    the grid's shape in the window leaves the image unsettled, and one of another grid that fits as surely is a rival."""
+    window = [p / "grid.jpg" for pday, p, p_sol in articles
+              if not (p_sol or p == puzzle_dir or abs((sday - pday).days) > WIDE_WINDOW)]
+    return window, any(zone_grid(image) == list(grid) for image in window)
+
+
+def wide_zone(puzzle_dir, grid, day, title, cache=CACHE, articles=None):
+    """((image path, host article dir) or None, how many images fit the blocks but have a twin grid in the window, the best
+    block agreement tried) of the full-scale images (listed_images) of the articles WIDE_LAGS days after `day` (wide_hosts): for
+    when the article pairs.tsv gives, or the next days' articles, give no sure match. An image is puzzle `puzzle_dir`'s only
+    when its blocks are surely the grid's (zone_fits: blocks_sure) and it holds letters (zone_filled), no other puzzle in
+    the window around its article has the very grid, and none of another grid fits as surely (wide_window): the blocks
+    alone must tell the puzzles apart, else it is refused. A host's heading ("Yesterday's Australian cryptic") must name
+    the puzzle's series, as in find_solution_zone."""
+    articles = articles if articles is not None else _articles(cache)
+    shared, best = 0, 0.0
+    for sday, d in wide_hosts(puzzle_dir, day, cache, articles):
+        heading = zone_heading_of(d)
+        if heading and not zone_names(heading, title):
+            continue
+        for path in listed_images(d.name, cache):
+            gray = zone_gray(path, len(grid))
+            fit = zone_fits(gray, grid, [])
+            if fit is None:
+                continue
+            best = max(best, fit[0][0])
+            if not fit[0][1] or not zone_filled(gray, grid):
+                continue
+            window, twin = wide_window(articles, puzzle_dir, grid, sday)
+            if twin:
+                shared += 1
+                continue
+            if not any(sure for _, sure in zone_fits(gray, grid, window)[1]):
+                return (path, d), shared, best
+    return None, shared, best
+
+
 def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle_id=None):
     """((zone image path, host article dir), None, missing) for a puzzle article whose solution is a grid printed in
     a later crossword article (solution_zones) whose framed lattice is surely its blocks' (zone_fits: blocks_sure) while no other
@@ -3698,7 +3839,9 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
     and no other puzzle has its very grid where that leaves the zone unsettled (zone_window); else
     (None, why, how many zone images the hosts in the window lack). A puzzle with a row in pairs.tsv (solution_pairs,
     `puzzle_id`) is looked for in that article alone, at whatever lag, its listed images the zones; the same
-    checks (blocks_sure, filled, no rival as sure) stand. Else the search above."""
+    checks (blocks_sure, filled, no rival as sure) stand. Else the search above. When neither gives a sure match (or the
+    puzzle has no pair and no zone of the next days' articles is cached), the full-scale images of every article within
+    WIDE_LAGS days after it are tried (wide_zone), its rivals those within WIDE_WINDOW days of the host, under the strictest rival rule."""
     articles = articles if articles is not None else _articles(cache)
     pair = solution_pairs(cache).get(puzzle_id) if puzzle_id else None
     puzzle_dir = Path(puzzle_dir)
@@ -3736,6 +3879,12 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
             mine, rivals = zone_fits(gray, grid, window)
             if not any(sure for _, sure in rivals):
                 return (path, d), None, missing
+    wide, wide_shared, wide_best = wide_zone(puzzle_dir, grid, day, title, cache, articles)
+    if wide:
+        return wide, None, missing
+    shared += wide_shared
+    if wide_best:
+        tried.append(wide_best)
     if not tried:
         return None, (f"its paired article {pair} holds no listed solution image" if pair
                       else "no solution zone in the cache for it"), missing
@@ -3789,6 +3938,7 @@ def answers_for(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle_id=Non
         if zone is None:
             hosts = {} if pair.get("zonePair") else {"zoneHosts": hosts_seen(zone_hosts(puzzle_dir, day, cache, articles), cache)}
             return {}, {"ocr": why, "zone": zwhy, **pair, **{k: v for k, v in hosts.items() if v},
+                        "zoneWide": wide_seen(puzzle_dir, day, cache, articles),
                         **({"zoneMissing": missing} if missing else {})}
         accepted, stats = read_zone_answers(zone[0], grid)
         return ({f"{n}-{d}": a for (n, d), a in accepted.items()},

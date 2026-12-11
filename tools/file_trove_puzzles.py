@@ -1919,7 +1919,8 @@ REREAD_CAUSES = {"clues-dont-parse": "2026-10-06T13:33:44+00:00",
 #: trove_solution_ocr.full_zone, kept in trove-solutions/<id> or trove-clues/<id>) exists, or its pairs.tsv row is new or
 #: changed (pair_moved: the row's `zonePair` is the pair that read saw), or, with no pair, an article it looked in holds other
 #: images now (hosts_moved: `zoneHosts`), or it was refused "no solution zone matches its blocks" by an older zone reader
-#: (zone_reader_old: `zoneReader` under trove_solution_ocr.ZONE_READER): zone_marks.
+#: (zone_reader_old: `zoneReader` under trove_solution_ocr.ZONE_READER), or a failed read's full-scale images within
+#: trove_solution_ocr.WIDE_LAGS days after it are other now (wide_moved: `zoneWide`): zone_marks.
 SOLUTION_ZONE_READ = "solution printed in the next crossword page's grid, read since"
 
 
@@ -1936,7 +1937,7 @@ def zone_marks(info):
     the image and whether the bigger cut was read or stood beside it."""
     out = {"zoneAt": scan_queue.now()}
     out["zoneReader"] = trove_solution_ocr.ZONE_READER
-    for k in ("zoneHost", "zoneImage", "zone", "zoneMissing", "zoneHosts"):
+    for k in ("zoneHost", "zoneImage", "zone", "zoneMissing", "zoneHosts", "zoneWide"):
         if info.get(k):
             out[k] = info[k]
     if "zonePair" in info:
@@ -1961,11 +1962,20 @@ def hosts_moved(row):
     return bool(row.get("zoneHosts")) and trove_solution_ocr.hosts_moved(row["zoneHosts"], CACHE)
 
 
+def wide_moved(row):
+    """Whether a puzzle whose last zone read failed (`zone`) has other full-scale images in the next
+    days' articles (trove_solution_ocr.WIDE_LAGS) now than that read saw (`zoneWide`, trove_solution_ocr.wide_seen): one fetched,
+    fetched again or withdrawn since. Asks the dir listing of trove-solutions and a json for each host near the puzzle
+    (kept two minutes), never a sweep of the articles near it."""
+    seen = row.get("zoneWide")
+    return bool(row.get("zone") and seen and row.get("article")) \
+        and trove_solution_ocr.wide_moved(seen, row["article"], CACHE)
+
+
 def zone_reader_old(row):
-    """Whether the row's zone read refused "no solution zone matches its blocks" before the reader that frames a zone as it
-    does now (trove_solution_ocr.ZONE_READER; a row with no `zoneReader` was read by the first)."""
-    return str(row.get("zone") or "").startswith("no solution zone matches") \
-        and (row.get("zoneReader") or 1) < trove_solution_ocr.ZONE_READER
+    """Whether the row's zone read failed (`zone`: no pair, no zone, none matching its blocks) before the reader that looks
+    as it does now (trove_solution_ocr.ZONE_READER; a row with no `zoneReader` was read by the first): once each."""
+    return bool(row.get("zone")) and (row.get("zoneReader") or 1) < trove_solution_ocr.ZONE_READER
 
 
 def bigger_zone_arrived(row):
@@ -2010,7 +2020,7 @@ def due_reason(row, inputs, vlm_up, reread=None, zones=None, short=False):
     if reread and scan_queue.read_before(row, reread):
         return "--reread"
     if short and row.get("id") and ("zoneAt" not in row or bigger_zone_arrived(row) or pair_moved(row)
-                                   or hosts_moved(row) or zone_reader_old(row)):
+                                   or hosts_moved(row) or zone_reader_old(row) or wide_moved(row)):
         return SOLUTION_ZONE_READ
     return None
 
@@ -2315,7 +2325,7 @@ def zone_unit(d, row, path, ledger):
     except Exception as e:  # one bad zone is a verdict, not a crash (consider_article)
         verdict["zoneError"] = f"{type(e).__name__}: {e}"[:200]
     got = {"answersRead": n, "answersFrom": info.get("ocr"), **zone_marks(info)}
-    for k in ("zoneHost", "zoneImage", "zone", "zoneMissing", "zoneFull", "zonePair", "zoneHosts"):
+    for k in ("zoneHost", "zoneImage", "zone", "zoneMissing", "zoneFull", "zonePair", "zoneHosts", "zoneWide"):
         if k not in got:
             row.pop(k, None)  # a read that found no zone leaves no earlier read's
     scan_queue.append(ledger, [{**row, **got, **{k: v for k, v in verdict.items() if k.startswith(("zone", "refused", "wrote"))}}])
