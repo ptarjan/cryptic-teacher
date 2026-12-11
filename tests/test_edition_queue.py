@@ -4538,8 +4538,8 @@ check("scan share: measured, ceiling 11 gives scans most slots but leaves reads 
 check("scan share: measured, hint-redo reads ready hold scans to a third, however many wait", 3,
       eq.scan_share(11, True, _sy_pair, _sy_reread, 398))
 check("scan share: scans worth less than the rereads get one slot at least", 1, eq.scan_share(11, True, (0.01, 0.2), 2.0))
-check("scan share: scans of editions printing missing solutions hold half the slots", 4,
-      eq.scan_share(8, True, (0.01, 0.2), 2.0, 398, 1700))
+check("scan share: scans of editions printing missing solutions hold half the slots, a third while scanned pages wait", [4, 2],
+      [eq.scan_share(8, True, (0.01, 0.2), 2.0, 3, 1700), eq.scan_share(8, True, (0.01, 0.2), 2.0, 398, 1700)])
 check("scan share: a few such scans leave the share as measured", 1, eq.scan_share(8, True, (0.01, 0.2), 2.0, 398, 3))
 check("scan share: measured but no read due leaves the pool whole", None, eq.scan_share(11, False, _sy_pair, _sy_reread))
 _sy_unit = {"kind": "scan", "paper": "telegraph", "rel": "GaleTelegraph1957UKEnglish/1957-03-02", "reason": "never scanned"}
