@@ -137,6 +137,49 @@ check("pairing: each series takes its own next-day article",
       and got(tp.series_key("Australian cryptic 32")) == ["2", "4"] and got("quick") == ["3"]
       and got(tp.series_key("CRYPTIC CROSSWORD ACROSS")) == ["4"] and got(None) == ["1", "2", "4"]
       and tp.candidates(hits, "english cryptic", datetime.date(1989, 2, 5)) == [])
+# A solution grid of the other size than the puzzle's is refused (the Quick's 13x13 against a 15x15 cryptic).
+from PIL import Image, ImageDraw
+def lit_grid(n, pitch=30):
+    im = Image.new("L", (n * pitch + 20,) * 2, 255)
+    dr = ImageDraw.Draw(im)
+    for r in range(n):
+        for c in range(n):
+            x, y = 10 + c * pitch, 10 + r * pitch
+            if r % 2 and c % 2:
+                dr.rectangle([x, y, x + pitch, y + pitch], fill=0)
+            else:
+                dr.text((x + 9, y + 7), "AB"[(r + c) % 2], fill=0)
+    for k in range(n + 1):
+        dr.line([10 + k * pitch, 10, 10 + k * pitch, 10 + n * pitch], fill=0, width=2)
+        dr.line([10, 10 + k * pitch, 10 + n * pitch, 10 + k * pitch], fill=0, width=2)
+    return im
+g13, g15 = lit_grid(13), lit_grid(15)
+check("size: a 13x13 is refused for a 15x15 puzzle and a 15x15 for a 13x13, each kept for its own",
+      ft.wrong_size(g13, 15) and ft.wrong_size(g15, 13) and not ft.wrong_size(g13, 13) and not ft.wrong_size(g15, 15)
+      and not ft.looks_like_grid(g13, 15))
+check("size: a puzzle of unknown size refuses nothing", not ft.wrong_size(Image.new("L", (300, 300), 255), 15))
+
+# A solution sought on the date's other articles is sought in the puzzle's own series only.
+sd = Path(tempfile.mkdtemp())
+(sd / "index").mkdir()
+(sd / "index" / "1989.jsonl").write_text("".join(json.dumps({"id": i, "date": "Saturday 08 April 1989", "title": t}) + "\n" for i, t in (
+    ("10", "English cryptic 808 ACROSS"), ("11", "Australian cryptic 90 ACROSS"), ("12", "QUICK CROSSWORD"),
+    ("13", "Crossword solution"))))
+(sd / "10").mkdir()
+(sd / "10" / "meta.json").write_text(json.dumps({"title": "08 Apr 1989 - English cryptic 808 - Trove"}))
+check("siblings: an English cryptic's are its own series and solution pages, not the Australian cryptic or the Quick",
+      ft.siblings(str(sd), "10") == ["13"] and ft.siblings(str(sd), "10", "australian cryptic") == ["11", "13"]
+      and ft.siblings(str(sd), "10", "quick") == ["12"])
+
+# An image the new one replaces is moved aside, never overwritten or deleted.
+keep = sd / "zone1_full.png"
+g13.save(keep)
+ft.keep_old(str(keep), g13)
+same = [q.name for q in sd.glob("zone1_full.png*")]
+ft.keep_old(str(keep), g15)
+check("keep_old: the same image stays, a different one is moved aside",
+      same == ["zone1_full.png"] and not keep.exists() and (sd / "zone1_full.png.replaced-1").exists())
+shutil.rmtree(sd, ignore_errors=True)
 if fails:
     sys.exit(1)
 

@@ -417,10 +417,13 @@ def solution_zones(meta, ocr):
     return sorted(boxes, key=lambda iz: iz[1]["w"] * iz[1]["h"])
 
 
-def looks_like_grid(img):
+def looks_like_grid(img, cells=None):
     """Whether grey image `img` holds a filled solution grid: filled_lattice() in the image or, for one with a
     caption or a neighbour under the grid, in a square window of it (the lattice fit takes the image's largest
-    patch of ink, which then spans the caption)."""
+    patch of ink, which then spans the caption). With `cells` (the puzzle's side, 13 or 15) a grid that is
+    surely of the other size is refused: the Quick's 13x13 solution printed beside a 15x15 cryptic."""
+    if cells and wrong_size(img, cells):
+        return False
     if filled_lattice(img):
         return True
     # A caption or a neighbouring column joins the grid's ink: look at square windows, with and without
@@ -434,6 +437,48 @@ def looks_like_grid(img):
             if any(filled_lattice(img.crop((t, y, t + w, y + w))) for y in range(0, max(1, h - w + 1), step)):
                 return True
     return False
+
+
+#: How much more the rules of the other cell count must stand out than the puzzle's own before an image is
+#: refused as of the wrong size. Measured on 276 saved grids that read back at 93%+ of a held puzzle's blocks:
+#: the wrong count stood out by up to 0.041 over the right one (never more); 0.05 refused none of them and
+#: 152 of the 842 saved pairs (121 of them a 13x13 against a 15x15 puzzle). An estimate nearer than this is
+#: unsure, and the image is kept.
+SIZE_MARGIN = 0.05
+
+
+def rule_contrast(gray, n):
+    """How much more ink lies on the n+1 rules of an n x n lattice fitted to grey array `gray` than midway
+    between them (the image's rules sit on the lattice only at the grid's own cell count); None when no
+    lattice fits."""
+    import numpy
+    import trove_grid
+    import trove_solution_ocr as so
+    try:
+        x0, y0, px, py = so.lattice(gray, n)
+    except (ValueError, IndexError):
+        return None
+    ink = gray < trove_grid.otsu(gray)
+
+    def contrast(axis, o, p):
+        prof = ink.mean(axis)
+        on = [prof[max(0, i - 1):i + 2].max() for i in (int(round(o + k * p)) for k in range(n + 1)) if 0 <= i < len(prof)]
+        off = [prof[j] for j in (int(round(o + (k + .5) * p)) for k in range(n + 1)) if 0 <= j < len(prof)]
+        return numpy.mean(on) - numpy.mean(off) if on and off else None
+    cx, cy = contrast(0, x0, px), contrast(1, y0, py)
+    return None if cx is None or cy is None else float((cx + cy) / 2)
+
+
+def wrong_size(img, cells):
+    """Whether grey image `img` is surely a grid of the other GRID_CELLS count than `cells`: the other count's
+    rules fit it better by SIZE_MARGIN (an image whose fits are not both found is kept)."""
+    import numpy
+    gray = numpy.asarray(img.convert("L"))
+    own, other = rule_contrast(gray, cells), None
+    for n in GRID_CELLS:
+        if n != cells:
+            other = rule_contrast(gray, n)
+    return own is not None and other is not None and other - own > SIZE_MARGIN
 
 
 #: A solution grid is 13 or 15 cells square.
@@ -482,18 +527,20 @@ def solution_images(zones, aid):
         return []
 
 
-def fetch_solution(tv, out, zones, aid):
+def fetch_solution(tv, out, zones, aid, cells=None, own=None):
     """Cache article `aid`'s printed solution grid at full scale as <zones>/<aid>/zone<N>_full.png
     (fetching the article first when it is not cached). Returns a line for the log, None when the
-    article is already done; one with no such zone is marked (NO_SOLUTION) and not asked again."""
+    article is already done; one with no such zone is marked (NO_SOLUTION) and not asked again.
+    `cells` is the puzzle's side (looks_like_grid refuses a grid surely of the other size) and `own` its
+    series (trove_pairs.series_key; the article's own when not given): the solution may sit in another
+    crossword article of the page's date, but only one of that series."""
     d = os.path.join(zones, str(aid))
     if solution_images(zones, aid) or none_marked(d):
         return None
-    got = grid_from(tv, out, zones, aid)
+    got = grid_from(tv, out, zones, aid, cells)
     tried = got[3]
-    # The solution may sit in another crossword article of the page's date.
-    for sib in () if got[0] else siblings(out, aid)[:4]:
-        got = grid_from(tv, out, zones, sib)
+    for sib in () if got[0] else siblings(out, aid, own)[:4]:
+        got = grid_from(tv, out, zones, sib, cells)
         tried += got[3]
         if got[0]:
             got = (os.path.join("..", sib, got[0]),) + got[1:3] + (tried,)
@@ -521,9 +568,10 @@ def none_marked(d):
         return False
 
 
-def grid_from(tv, out, zones, aid):
+def grid_from(tv, out, zones, aid, cells=None):
     """(image name, size, level, zones tried) of the solution grid article `aid` prints, saved under
-    <zones>/<aid>/ (the article fetched first when not cached); name None when it prints none."""
+    <zones>/<aid>/ (the article fetched first when not cached); name None when it prints none. An image
+    already there that differs is moved aside (<name>.replaced-<n>), never overwritten."""
     if not os.path.exists(os.path.join(out, str(aid), "meta.json")):
         tv.fetch_article(aid)
     with open(os.path.join(out, str(aid), "meta.json")) as f:
@@ -534,14 +582,34 @@ def grid_from(tv, out, zones, aid):
     for i, z in solution_zones(meta, ocr):
         img, level = tv.crop(z["page"], z, min_width=FULL_WIDTH, margin=SOLUTION_MARGIN)
         tried += 1
-        if looks_like_grid(img):
+        if looks_like_grid(img, cells):
             name = f"zone{i}_full.png"
             os.makedirs(os.path.join(zones, str(aid)), exist_ok=True)
+            keep_old(os.path.join(zones, str(aid), name), img)
             with atomic(os.path.join(zones, str(aid), name), "wb") as f:
                 img.save(f, format="PNG")
             # the smallest ruled zone is the solution, a larger one the page's own puzzle
             return name, list(img.size), level, tried
     return None, None, None, tried
+
+
+def keep_old(path, img):
+    """Move the file at `path` aside as <path>.replaced-<n> when it holds a different image than `img` (the new
+    one is about to be saved under its name); the old image is kept, never deleted."""
+    import io
+    from PIL import Image
+    if not os.path.exists(path):
+        return
+    try:
+        with Image.open(path) as old:
+            if old.size == img.size and old.convert("L").tobytes() == img.convert("L").tobytes():
+                return
+    except OSError:
+        pass
+    n = 1
+    while os.path.exists(f"{path}.replaced-{n}"):
+        n += 1
+    os.rename(path, f"{path}.replaced-{n}")
 
 
 _INDEX = {}
@@ -568,32 +636,93 @@ def index_by_date(out, year):
 CROSSWORDISH = re.compile(r"crossword|cryptic|quick|solution", re.IGNORECASE)
 
 
-def day_hits(out, day):
-    """The ids of the index's crossword-looking articles of `day` (a date)."""
-    return [a for a, t, s in index_by_date(out, day.year).get(day, ())
+def day_hits(out, day, titles=False):
+    """The ids (with `titles`, (id, title)) of the index's crossword-looking articles of `day` (a date)."""
+    return [(a, t) if titles else a for a, t, s in index_by_date(out, day.year).get(day, ())
             if CROSSWORDISH.search(t) and not re.search(r"quiz", t, re.IGNORECASE)]
 
 
-def siblings(out, aid):
-    """The other crossword articles of article `aid`'s date, off the index and its meta.json title
-    ("07 Jan 1985 - ...")."""
+def meta_title(out, aid):
+    """Article `aid`'s meta.json title ("07 Jan 1985 - ..."), "" when it is not cached."""
     try:
         with open(os.path.join(out, str(aid), "meta.json")) as f:
-            title = json.load(f).get("title") or ""
-        day = datetime.datetime.strptime(title[:11], "%d %b %Y").date()
+            return json.load(f).get("title") or ""
     except (OSError, ValueError):
+        return ""
+
+
+def siblings(out, aid, own=None):
+    """The other crossword articles of article `aid`'s date of series `own` (trove_pairs.same_series; the
+    article's own series when not given), off the index and its meta.json title ("07 Jan 1985 - ..."). The
+    Quick's grid or the other cryptic's is never the solution of this one's puzzle."""
+    import trove_pairs
+    title = meta_title(out, aid)
+    try:
+        day = datetime.datetime.strptime(title[:11], "%d %b %Y").date()
+    except ValueError:
         return []
-    return [a for a in day_hits(out, day) if a != str(aid)]
+    if own is None:
+        own = trove_pairs.series_key(title[12:])
+        own = None if own == "solution" else own
+    return [a for a, t in day_hits(out, day, titles=True)
+            if a != str(aid) and trove_pairs.same_series(own, trove_pairs.series_key(t))]
 
 
-def rejudge(solutions):
+def puzzle_cells(pid):
+    """The side (13 or 15) of puzzle `pid`'s grid when it is held and square, else None."""
+    import puzzle_paths
+    try:
+        path = puzzle_paths.find(pid)
+        with open(path) as f:
+            dims = json.load(f)["dimensions"]
+    except (SystemExit, OSError, TypeError, KeyError, ValueError):
+        return None
+    return dims["cols"] if dims["cols"] == dims["rows"] and dims["cols"] in GRID_CELLS else None
+
+
+def pair_rows(solutions):
+    """[(puzzle id, article id, lag in days)] of <solutions>/pairs.tsv, the last line of a puzzle standing."""
+    rows = {}
+    try:
+        with open(os.path.join(solutions, PAIRS), encoding="utf-8") as f:
+            for line in f:
+                c = line.rstrip("\n").split("\t")
+                if len(c) >= 2:
+                    rows[c[0]] = (c[0], c[1], int(c[3][3:]) if len(c) > 3 and re.fullmatch(r"lag\d+", c[3]) else 1)
+    except OSError:
+        pass
+    return list(rows.values())
+
+
+def rejudge(solutions, out=None):
     """The ids in `solutions` whose saved grid the rules now refuse, each with its solution_full.json
-    withdrawn (images []; the PNGs are kept) so fetch_solution looks at the page's other zones again."""
+    withdrawn (images []; the PNGs are kept) so fetch_solution looks at the page's other zones again.
+    Refused: a grid surely of the other size than a puzzle paired with the article (looks_like_grid's
+    `cells`), a grid taken from another article of the date (a sibling) whose series is not the article's
+    (`out`, the Trove articles, gives the titles), and any that looks_like_grid refuses outright."""
+    import trove_pairs
     from PIL import Image
+    paired_cells = {}
+    for pid, aid, _ in pair_rows(solutions):
+        n = puzzle_cells(pid)
+        if n:
+            paired_cells.setdefault(aid, set()).add(n)
     bad = []
     for aid in sorted(os.listdir(solutions)):
         images = solution_images(solutions, aid)
-        if images and not all(looks_like_grid(Image.open(p)) for p in images):
+        if not images:
+            continue
+        sides = paired_cells.get(aid, set())
+        cells = next(iter(sides)) if len(sides) == 1 else None
+        refused = not all(looks_like_grid(Image.open(p), cells) for p in images)
+        if out and not refused:
+            own = trove_pairs.series_key(meta_title(out, aid)[12:])
+            for p in images:
+                host = os.path.basename(os.path.dirname(os.path.normpath(p)))
+                if host != aid:
+                    refused |= not trove_pairs.same_series(None if own == "solution" else own,
+                                                           trove_pairs.series_key(meta_title(out, host)[12:]))
+        if refused:
             with atomic(os.path.join(solutions, aid, SOLUTION_JSON)) as f:
                 json.dump({"images": [], "note": "withdrawn: " + " ".join(os.path.basename(p) for p in images)}, f)
             bad.append(aid)
@@ -601,9 +730,8 @@ def rejudge(solutions):
     return bad
 
 
-def pair_candidates(out, pid, day, lags=(1,)):
-    """The article ids that may print puzzle `pid`'s solution, best first (trove_pairs.candidates: the next
-    day's articles of the puzzle's own series)."""
+def own_series_of(out, pid, day):
+    """series_key of the article puzzle `pid` was filed from (trove_pairs.own_series), None when unknown."""
     import puzzle_paths
     import trove_pairs
     titles = {a: t for a, t, _ in index_by_date(out, day.year).get(day, ())}
@@ -611,7 +739,14 @@ def pair_candidates(out, pid, day, lags=(1,)):
         path = puzzle_paths.find(pid)
     except SystemExit:
         path = None
-    own = trove_pairs.own_series(path, titles.get)
+    return trove_pairs.own_series(path, titles.get)
+
+
+def pair_candidates(out, pid, day, lags=(1,)):
+    """The article ids that may print puzzle `pid`'s solution, best first (trove_pairs.candidates: the next
+    day's articles of the puzzle's own series)."""
+    import trove_pairs
+    own = own_series_of(out, pid, day)
 
     def hits_of(d):
         return [(a, t) for a, t, _ in index_by_date(out, d.year).get(d, ())
@@ -619,15 +754,21 @@ def pair_candidates(out, pid, day, lags=(1,)):
     return list(dict.fromkeys((a, d) for a, d, _ in trove_pairs.candidates(hits_of, own, day, lags)))
 
 
+def puzzle_day(pid):
+    """The date of Canberra puzzle `pid` (canberra-YYMMDD)."""
+    m = re.fullmatch(r"canberra-(\d\d)(\d\d)(\d\d)", pid)
+    yy = int(m.group(1))
+    return datetime.date(1900 + yy if yy > 50 else 2000 + yy, int(m.group(2)), int(m.group(3)))
+
+
 def wanted_puzzles(want, year=None):
     """[(puzzle id, date)] of the Canberra rows of the want-list tsv, oldest first."""
     rows = []
     with open(want, encoding="utf-8") as f:
         for line in f:
-            m = re.match(r"(canberra-(\d\d)(\d\d)(\d\d))\t", line)
+            m = re.match(r"(canberra-\d{6})\t", line)
             if m:
-                yy = int(m.group(2))
-                day = datetime.date(1900 + yy if yy > 50 else 2000 + yy, int(m.group(3)), int(m.group(4)))
+                day = puzzle_day(m.group(1))
                 if year is None or day.year == year:
                     rows.append((m.group(1), day))
     return sorted(dict.fromkeys(rows), key=lambda r: r[1])
@@ -651,10 +792,11 @@ def solve_puzzle(tv, out, solutions, pid, day, lags=(1,)):
     """Fetch the solution grid of puzzle `pid` from the first article of pair_candidates that prints one,
     and record the pair in pairs.tsv. Returns a log line."""
     cands = pair_candidates(out, pid, day, lags)
+    cells, own = puzzle_cells(pid), own_series_of(out, pid, day)
     for aid, when in cands:
         if none_marked(os.path.join(solutions, aid)):
             continue
-        fetch_solution(tv, out, solutions, aid)
+        fetch_solution(tv, out, solutions, aid, cells, own)
         if solution_images(solutions, aid):
             with open(os.path.join(solutions, PAIRS), "a", encoding="utf-8") as f:
                 f.write(f"{pid}\t{aid}\t{day}\tlag{(when - day).days}\n")
@@ -857,19 +999,25 @@ def main():
     t0 = time.time()
     failed, stopped = 0, False
     if a.cmd == "solutions":
-        by_puzzle = not a.rejudge and not a.args
-        if by_puzzle:
+        by_puzzle = not a.args
+        lo, _, hi = a.lags.partition("-")
+        lags = tuple(range(int(lo), int(hi or lo) + 1))
+        if a.rejudge:
+            # the withdrawn articles' puzzles (paired a day later: "Yesterday's solution") look again, by puzzle
+            # so that the grid's size and series are the puzzle's
+            gone = set(rejudge(a.solutions_out, a.out))
+            days = {pid: puzzle_day(pid) for pid, aid, lag in pair_rows(a.solutions_out) if aid in gone and lag == 1}
+            lags, ids = (1,), list(days)
+        elif by_puzzle:
             done = paired(a.solutions_out)
             days = dict(wanted_puzzles(a.want, a.year)) if a.want else {}
             if a.requests:
                 with open(a.requests, encoding="utf-8") as fh:
                     asked = {r.split("\t")[1] for r in fh.read().splitlines()[1:]}
                 days = {pid: day for pid, day in days.items() if pid in asked}
-            lo, _, hi = a.lags.partition("-")
-            lags = tuple(range(int(lo), int(hi or lo) + 1))
             ids = [pid for pid in days if pid not in done]
         else:
-            ids = rejudge(a.solutions_out) if a.rejudge else a.args
+            ids = a.args
         print(f"{len(ids)} {'puzzle' if by_puzzle else 'article'}(s) to look for a solution grid for", flush=True)
         made = []
 
