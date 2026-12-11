@@ -676,8 +676,6 @@ class D:
 got = F.vlm_reading(D(), Path('$tmp/zones'))
 print(got, calls)")
 check "vlm_reading: every zone asked in one read_all pass" \
-  "{'vlm': 'zone of 5
-zone of 6
-zone of 7'} [[5, 6, 7]]" "$got"
+  "{'vlm': 'zone of 5\nzone of 6\nzone of 7'} [[5, 6, 7]]" "$got"
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
