@@ -11219,8 +11219,7 @@ def indy_stacked_banners(lines):
     """[box] of each banner printed on two lines, "THE INDEPENDENT" over "CROSSWORD" (the 1987-88 heading: the readers give a line
     each): a line with the INDEP stem (INDY_TWO_LINE_TITLE) and, starting under it within its own height and no further left than
     half its width before it, no further right than its right edge, a line of nine letters at most two edits from CROSSWORD."""
-    def box(ws):
-        return (min(w[0] for w in ws), min(w[1] for w in ws), max(w[2] for w in ws), max(w[3] for w in ws))
+    box = box_of
     out = []
     for top in lines:
         if not INDY_TWO_LINE_TITLE.search(re.sub(r"\W", "", " ".join(str(w[4]) for w in top))):
@@ -11245,8 +11244,7 @@ def indy_two_line(lines, want, whole=None):
     def text(ws):
         return " ".join(str(w[4]) for w in ws)
 
-    def box(ws):
-        return (min(w[0] for w in ws), min(w[1] for w in ws), max(w[2] for w in ws), max(w[3] for w in ws))
+    box = box_of
     banners = [box(ws) for ws in lines if indy_banner_text(text(ws))] + indy_stacked_banners(lines)
     found = []
     for ws in lines:
@@ -12523,6 +12521,12 @@ FT_SOLUTION_SPAN = 360
 
 def box_of(ws):
     return (min(w[0] for w in ws), min(w[1] for w in ws), max(w[2] for w in ws), max(w[3] for w in ws))
+
+
+def entry_cells(e):
+    """The (x, y) cells of puzzle entry `e`, first to last."""
+    x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
+    return [(x + i * across, y + i * (not across)) for i in range(e["length"])]
 
 
 def centred(box, span):
@@ -19968,9 +19972,7 @@ def settle_held(entries, answers, enums=None, blog=False):
     held answer stands where the reading's went, every one agreeing with the answers kept, so the
     merge (merge_answers, reread) does not drop it; `clash` {light: {"held", "read", "took": "read",
     "held", or "dropped" (a read answer taken, then crossing a kept held one: neither filed)}}."""
-    def cells(e):
-        x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
-        return [(x + i * across, y + i * (not across)) for i in range(e["length"])]
+    cells = entry_cells
     by = {entry_id(e): e for e in entries}
     was = {k: e["solution"] for k, e in by.items() if e.get("solution")}
     clash = {k: {"held": was[k], "read": a} for k, a in answers.items() if was.get(k) and was[k] != a}
@@ -41428,9 +41430,7 @@ def keep_vouched_answers(puzzle, old):
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     was = {entry_id(e): e.get("solution") for e in held}
 
-    def cells(e):
-        x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
-        return [(x + i * across, y + i * (not across)) for i in range(e["length"])]
+    cells = entry_cells
     back = [k for k, w in vouched.items() if k not in hand and k in by_id and one_letter_off(w, by_id[k].get("solution"))]
     for k in back:
         by_id[k]["solution"] = vouched[k]
@@ -43630,9 +43630,7 @@ def _backed_by_held(old, new, cells, hand_ids):
 
 
 def _merge_answers(old, puzzle, reread, keep, drop, conflicts=None):
-    def cells(e):
-        x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
-        return [(x + i * across, y + i * (not across)) for i in range(e["length"])]
+    cells = entry_cells
     new = {entry_id(e): e["solution"] for e in puzzle["entries"] if e.get("solution")}
     if keep or "blog" in (old.get("solutions") or {}):
         return _fill_writeup_blanks(old, new, cells)
