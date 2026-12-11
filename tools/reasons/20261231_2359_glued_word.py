@@ -15,7 +15,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "page whose reader's list stopped at a clue number run into a short first word or a contraction, split since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-11T00:05:00+00:00"  # placeholder land_batch.sh stamps with the push time
 STOP = re.compile(r"cannot find a clue number at: (['\"])(.*)")
 
 
