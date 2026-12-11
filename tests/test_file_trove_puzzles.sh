@@ -656,4 +656,28 @@ again=$(date_of)
 rows=$(grep -c '"article": "7"' "$tmp/dl/.manifest/trove-titles.jsonl")
 check "article_date: read once off the disk, then from the manifest" "1972-06-01 1972-06-01 1" "$first $again $rows"
 
+# vlm_reading asks for every clue zone in ONE pass (vlm.read_all), not one zone per start: a read that spooled
+# the first zone's ask and ended deferred was started again for the second, 182 times for one article (12-11).
+mkdir -p "$tmp/zones/9"
+got=$(cd "$REPO/tools" && python3 -c "
+import sys
+from pathlib import Path
+from PIL import Image
+import file_trove_puzzles as F
+for n in (1, 2, 3):
+    Image.new('RGB', (4 + n, 4), 'white').save('$tmp/zones/9/zone%d.png' % n)
+calls = []
+F.vlm.wanted = lambda: True
+F.vlm.crop = lambda im, box: im.width
+F.vlm.read_all = lambda crops: calls.append(list(crops)) or ['zone of %d' % c for c in crops]
+F.vlm.read = lambda crop: sys.exit('one ask per zone')
+class D:
+    name = '9'
+got = F.vlm_reading(D(), Path('$tmp/zones'))
+print(got, calls)")
+check "vlm_reading: every zone asked in one read_all pass" \
+  "{'vlm': 'zone of 5
+zone of 6
+zone of 7'} [[5, 6, 7]]" "$got"
+
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

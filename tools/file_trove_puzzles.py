@@ -1467,8 +1467,10 @@ def vlm_reading(d, zones=None):
     if not images or not vlm.wanted():
         return {}
     try:
-        return {"vlm": "\n".join(vlm.read(vlm.crop(im, (0, 0, im.width, im.height)))
-                                 for im in map(Image.open, images))}
+        # vlm.read_all, not a read per zone: one ask per start ended the read deferred at the first zone not cached and
+        # the queue started it again for the next (12-11: 27,002 deferred Trove starts in a day over 809 articles, one
+        # 182 times); read_all spools every zone's ask in this pass and waits once for the lot.
+        return {"vlm": "\n".join(vlm.read_all([vlm.crop(im, (0, 0, im.width, im.height)) for im in map(Image.open, images)]))}
     except RuntimeError:
         return {}  # gone mid-run: read as without it
 
