@@ -34,6 +34,7 @@ import fetch_puzzle
 import puzzle_paths
 import reprints
 import series as series_meta
+import shape_queue
 
 TOOLS = Path(__file__).resolve().parent
 
@@ -340,6 +341,7 @@ def main(argv=None):
                              f"restore {rid} from git")
         drop_pending(rid)
         rekey({rid: oid})
+        shape_queue.drop_puzzle(rid)    # its redo rows name clues of a file that is gone; the original's own debt is flagged by its own sweep
         folded += 1
         print(f"{rid} -> {oid} ({'merged' if merge else 'filed'}, {original.get('date', 'undated')})", flush=True)
     if a.rekey:

@@ -434,5 +434,15 @@ check("a burn tree's older copy of a settled row keeps the cause when spliced ov
                                                        "tried_code": "x", "cause": Q.NO_TARGET_CAUSE}])
 Q.PATH = tmp / "shape_reannotate.json"
 
+# Orphan rows (a puzzle folded away) come from the ref's tree, and git saying nothing is not "all gone".
+check("a tree git cannot read calls no row an orphan", Q.orphan_ids({"nw-1", "nw-2"}, ref="no-such-ref") == set())
+Q.PATH = tmp / "shape_reannotate"
+with Q.locked():
+    Q.save_all([{"id": "nw-1#1a", "reason": _mis}, {"id": "nw-2#1a", "reason": _mis}])
+check("drop_puzzle removes that puzzle's rows only",
+      Q.drop_puzzle("nw-1") == ["nw-1#1a"] and [r["id"] for r in Q.load_all()] == ["nw-2#1a"])
+check("drop_orphans on an unreadable tree drops nothing", Q.drop_orphans(ref="no-such-ref") == [])
+Q.PATH = tmp / "shape_reannotate.json"
+
 print("FAILED" if fails else "shape queue: all pass")
 raise SystemExit(1 if fails else 0)

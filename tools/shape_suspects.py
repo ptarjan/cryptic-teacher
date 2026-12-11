@@ -206,6 +206,19 @@ def run_detectors(rows):
         yield r, hits
 
 
+def prune_orphans():
+    """Drop from the written ranking every suspect whose puzzle origin/master no longer holds (shape_queue.orphan_ids).
+    Returns how many went."""
+    import shape_queue
+    data = json.loads(OUT.read_text())
+    gone = shape_queue.orphan_ids({x["id"].partition("#")[0] for x in data["suspects"]})
+    keep = [x for x in data["suspects"] if x["id"].partition("#")[0] not in gone]
+    n = len(data["suspects"]) - len(keep)
+    if n:
+        OUT.write_text(json.dumps({**data, "count": len(keep), "suspects": keep}, indent=0) + "\n")
+    return n
+
+
 def load(src):
     return [json.loads(line) for line in open(src)]
 
@@ -214,6 +227,8 @@ def main():
     a = sys.argv
     if a[1] == "--collect":
         collect(a[2])
+    elif a[1] == "--prune-orphans":
+        print(prune_orphans(), "suspects dropped")
     elif a[1] == "--hits":
         hits = []
         for r, h in run_detectors(load(a[2])):

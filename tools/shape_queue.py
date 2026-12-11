@@ -1297,10 +1297,54 @@ def mark_tried(pid):
     return marked
 
 
+def orphan_ids(pids, ref="origin/master"):
+    """The puzzle ids among `pids` that `ref` holds no file for: folded into another puzzle or removed. Existence is
+    read from the ref's tree (git ls-tree), never the working directory: a sparse tree lacks puzzles/, and a wrong
+    answer here would wipe the queue. A series git lists nothing for, or a git that fails, is unknown: none of
+    its ids is called an orphan."""
+    import subprocess
+    series = {}
+    for pid in pids:
+        series.setdefault(pid.rpartition("-")[0], set()).add(pid)
+    gone = set()
+    for name, ids in series.items():
+        try:
+            out = subprocess.run(["git", "ls-tree", "-r", "--name-only", ref, "--", f"puzzles/{name}/"], cwd=str(root()),
+                                 check=True, capture_output=True, text=True, timeout=120).stdout.split()
+        except (OSError, subprocess.SubprocessError):
+            continue
+        have = {n.rpartition("/")[2].removesuffix(".json") for n in out if n.endswith(".json")}
+        if have:
+            gone |= ids - have
+    return gone
+
+
+def drop_puzzle(pid):
+    """Remove puzzle `pid`'s rows (its file is gone: folded into another puzzle). Returns the ids dropped."""
+    with locked():
+        rs = load_all()
+        dropped = [r["id"] for r in rs if r["id"].partition("#")[0] == pid]
+        if dropped:
+            save_all([r for r in rs if r["id"].partition("#")[0] != pid])
+    return dropped
+
+
+def drop_orphans(ref="origin/master"):
+    """Remove every row whose puzzle `ref` no longer holds (orphan_ids). Returns the ids of the rows dropped."""
+    with locked():
+        rs = load_all()
+        gone = orphan_ids({r["id"].partition("#")[0] for r in rs}, ref)
+        dropped = [r["id"] for r in rs if r["id"].partition("#")[0] in gone]
+        if dropped:
+            save_all([r for r in rs if r["id"].partition("#")[0] not in gone])
+    return dropped
+
+
 def settle_no_target(load, min_tries=2):
     """Hold under NO_TARGET_CAUSE every tried misplacedIndicator row (at least `min_tries` tries, no cause
     yet) that indicator_no_target() says has nowhere to move its word: the rows a redo kept before
     apply settled such a row itself. `load(pid)` gives the puzzle. Returns the ids it held."""
+    drop_orphans()      # a row for a puzzle master no longer holds has nothing to settle
     with locked():
         rs = load_all()
         hit = []
@@ -1428,6 +1472,8 @@ if __name__ == "__main__":
         print(unshipped(sys.argv[2]))
     elif len(sys.argv) == 3 and sys.argv[1] == "--release":
         print("\n".join(release(sys.argv[2])))
+    elif sys.argv[1:] == ["--drop-orphans"]:
+        print("\n".join(drop_orphans()))
     elif sys.argv[1:] == ["--settle-no-target"]:
         paths, V = importlib.import_module("puzzle_paths"), importlib.import_module("validate_annotations")
         print("\n".join(settle_no_target(lambda pid: V.read_puzzle_file(paths.resolve_puzzle(pid)))))
