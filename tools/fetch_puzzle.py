@@ -3346,20 +3346,27 @@ def record_misses(pid, wrong, marked=None):
     lights an earlier grade marked and this one did not stand.
     """
     path = ROOT / "tools" / "data" / "blind_misses.json"
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        data = {}
-    kept = {eid: mine for eid, mine in (data.get(pid) or {}).items()
-            if marked is not None and eid not in marked}
-    kept.update({eid: mine for eid, mine, _theirs in wrong})
-    if kept:
-        data[pid] = kept
-    else:
-        data.pop(pid, None)
     path.parent.mkdir(parents=True, exist_ok=True)
-    from json_merge import dump_lines
-    path.write_text(dump_lines(data), encoding="utf-8")
+    # Filing units run at once (a read that takes a print over a model's solve grades here): the file is read, changed and
+    # replaced whole under a lock file, as reprints._edit_pending does its list.
+    import fcntl  # POSIX only: the desktop imports this module too
+    with open(path.with_suffix(".lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            data = {}
+        kept = {eid: mine for eid, mine in (data.get(pid) or {}).items()
+                if marked is not None and eid not in marked}
+        kept.update({eid: mine for eid, mine, _theirs in wrong})
+        if kept:
+            data[pid] = kept
+        else:
+            data.pop(pid, None)
+        from json_merge import dump_lines
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(dump_lines(data), encoding="utf-8")
+        tmp.replace(path)
 
 
 def print_grade(puzzle, graded, marked=None, against="the published answers"):

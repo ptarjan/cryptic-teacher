@@ -18140,8 +18140,9 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
     old = held_file(filing_series(paper), number)
     es = (old or {}).get("entries") or ()
     if not es or (old.get("source") or {}).get("acquiredBy") != TOOL \
-            or (old["source"].get("url") != page_url(d, found, hit["leaf"])) or all(e.get("solution") for e in es):
-        return None
+            or (old["source"].get("url") != page_url(d, found, hit["leaf"])) \
+            or (all(e.get("solution") for e in es) and not model_solved(old)):
+        return None  # (a model-solved file is not finished however many answers it holds: the print is read for it)
     shown = clues_misdated(old, d, hit["leaf"])
     if shown:
         verdict = {"number": number, "leaf": hit["leaf"], "answersOnly": True, "vlmAsks": 0, "misdated": shown,
@@ -19027,6 +19028,12 @@ def wordplay_reads(entries, answers, info, grid, enums, crop, crossed=True, ever
 CLUE_SOLVER = puzzle_schema.CLUE_SOLVER
 
 
+def model_solved(held):
+    """Whether held file `held` carries a model's solve (solutions.model): its answers are ours until the paper's print says
+    them, so a whole set of answers is no reason to leave the printed solution unread or its words unapplied."""
+    return "model" in provenance.solution_detail(held or {})
+
+
 def clue_solvable(held):
     """Whether held file `held` may take clue_solved_reads' words: a file of this tool with no
     solution detail but ours (no blog's write-up, whose answers stand as printed, and no other solve)."""
@@ -19179,6 +19186,66 @@ def clue_solved_reads(entries, answers, info, grid, enums, crop, crossed=True, e
     if fit & set(took):
         info["fitFills"] = sorted(fit & set(took))
     return {**answers, **took}, info
+
+
+def unprinted(old, puzzle):
+    """`puzzle` (a reading) without the answers of the lights held file `old` lists in solutions.printed: the print was read
+    for them already, and a second reading of it does not replace the first's word."""
+    done = set((old.get("solutions") or {}).get("printed") or ())
+    if not done:
+        return puzzle
+    puzzle = copy.deepcopy(puzzle)
+    for e in puzzle["entries"]:
+        if entry_id(e) in done:
+            e["solution"] = None
+    return puzzle
+
+
+def unconflicted(old, puzzle):
+    """`puzzle` (a reading of the paper's grid) for model-solved file `old` that holds every answer, without each word that
+    differs from ours and crosses, on another letter, an answer of ours this reading did not itself read (a word left out
+    leaves its light unread for the rest, so the check repeats until none is). A check never leaves a light blank that was
+    answered: both lights stay as held for this read (nothing is graded or marked printed for them); where the reading read
+    both lights, it wins as ever."""
+    held = {entry_id(e): e for e in old["entries"]}
+    read = {entry_id(e): e["solution"] for e in puzzle["entries"] if e.get("solution") and entry_id(e) in held}
+    left = set()
+    while True:
+        unread = {}
+        for lid, e in held.items():
+            if lid not in read and e.get("solution"):
+                unread.update(zip(entry_cells(e), e["solution"]))
+        more = {lid for lid, w in read.items()
+                if w != held[lid]["solution"] and any(unread.get(rc, ch) != ch for rc, ch in zip(entry_cells(held[lid]), w))}
+        if not more:
+            break
+        left |= more
+        read = {lid: w for lid, w in read.items() if lid not in more}
+    if not left:
+        return puzzle
+    puzzle = copy.deepcopy(puzzle)
+    for e in puzzle["entries"]:
+        if entry_id(e) in left:
+            e["solution"] = None
+    return puzzle
+
+
+def settle_printed(old, before, guessed, changed, ours):
+    """After merge_answers took a reading of the paper's grid into model-solved file `old` (`before` its copy then, `guessed`
+    provenance.model_answers(before), `changed` the merge's changes): each of our guesses the print replaced is graded through
+    fetch_puzzle.grade_model_fill (the miss recorded, its annotation dropped for redo), the one grader every key's arrival
+    uses; and when every light is now the print's (solutions.printed lists them all) the model's detail goes, the origin
+    published (provenance.drop_solution_detail: stamp keeps previousOrigin "model"). A light in `ours` (words this tool
+    solved) is never the print's: nothing is graded or dropped then."""
+    if any(k in ours for k in changed):
+        return
+    miss = {k: guessed[k] for k, now in changed.items() if now and guessed.get(k) and guessed[k] != now}
+    if miss:
+        from fetch_puzzle import grade_model_fill
+        grade_model_fill(old, miss, held=before)
+    printed = provenance.printed_answers(old)
+    if "model" in provenance.solution_detail(old) and all(e.get("solution") and entry_id(e) in printed for e in old["entries"]):
+        old["solutions"] = provenance.drop_solution_detail(old)["solutions"]
 
 
 def sync_printed(old, changed):
@@ -21876,8 +21943,9 @@ def _list_answers_only(d, found, hit, solutions):
     old = held_file(filing_series(paper), number)
     es = (old or {}).get("entries") or ()
     if not es or (old.get("source") or {}).get("acquiredBy") != TOOL \
-            or (old["source"].get("url") != page_url(d, found, hit["leaf"])) or all(e.get("solution") for e in es):
-        return None
+            or (old["source"].get("url") != page_url(d, found, hit["leaf"])) \
+            or (all(e.get("solution") for e in es) and not model_solved(old)):
+        return None  # (a model-solved file is not finished however many answers it holds: the print is read for it)
     from fetch_puzzle import duplicated_clues
     if filled(old)[0] != len(es) or any(duplicated_clues(es)) or faults(old):
         return None
@@ -41439,7 +41507,11 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
         outvoted = clear_outvoted(old, puzzle, verdict)
         if outvoted:
             verdict["outvoted"] = outvoted
-        answered = merge_answers(old, puzzle, keep=True, mark_agreed=True, ours=clue_solved_lights(verdict))
+        # A model's solve is no finished answer set: the print's words (not the lights it printed already) replace it,
+        # as an answers-only reading's do, through the same merge; any other whole file takes blank lights only.
+        mine = model_solved(old)
+        answered = merge_answers(old, unprinted(old, puzzle) if mine else puzzle, keep=not mine, mark_agreed=True,
+                                 ours=clue_solved_lights(verdict))
         if outvoted:
             answered = {**{k: None for k in outvoted}, **(answered or {})}
         if answered:
@@ -43733,10 +43805,16 @@ def merge_answers(old, puzzle, tool=TOOL, reread=False, keep=False, drop=(), con
         return {}
     if not clues_agree(old, puzzle):
         return {}
+    guessed = provenance.model_answers(old)
+    before = copy.deepcopy(old) if guessed else None
+    if guessed and all(e.get("solution") for e in old["entries"]):
+        puzzle = unconflicted(old, puzzle)
     changed = _merge_answers(old, puzzle, reread, keep, drop, conflicts)
     if mark_agreed:
         changed = {**changed, **agreed_printed(old, puzzle, ours, changed)}
     sync_printed(old, changed)
+    if guessed and changed:
+        settle_printed(old, before, guessed, changed, ours)
     return changed
 
 

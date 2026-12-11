@@ -6480,6 +6480,53 @@ check("a blog-keyed file takes no clue-solved light: it stays blank and listed p
       ({}, None, "writeup", ["1-down"]),
       (got, held["entries"][1]["solution"], held["solutions"]["origin"], held["solutions"].get("partial")))
 
+# A model's solve is no finished answer set: a reading of the paper's grid is merged into it (merge_answers), the misses
+# graded through fetch_puzzle.grade_model_fill, and once every light is the print's the detail goes (published).
+import fetch_puzzle as _fp_model
+_graded = []
+_real_grade = _fp_model.grade_model_fill
+_fp_model.grade_model_fill = lambda puzzle, guessed, held=None: _graded.append(dict(guessed)) or []
+def model_held(printed=None):
+    h = answered(["BAT", "BAD", "TOE", "DOE"])
+    h["id"] = "times-1"
+    h["solutions"] = {"origin": "model", "model": "opus", "date": "2026-10-04", "check": "4 entries",
+                      **({"printed": printed} if printed else {})}
+    return h
+held = model_held()
+got = f.merge_answers(held, answered(["BAT", "BAD", "TOE", "DOE"]), mark_agreed=True)
+check("a print that agrees with every light of a model's solve ends it: no detail, nothing graded",
+      (4, False, []), (len(got), f.model_solved(held), _graded))
+held = model_held()
+_graded.clear()
+got = f.merge_answers(held, answered(["BAT", "BID", "TOE", "DOE"]), mark_agreed=True)
+check("a print that differs from one light replaces it, grades our guess, and ends the model's solve",
+      ("BID", [{"1-down": "BAD"}], False),
+      (held["entries"][1]["solution"], _graded, f.model_solved(held)))
+held = model_held({"1-across": "BAT"})
+_graded.clear()
+got = f.merge_answers(held, answered(["BAT", None, None, None]), mark_agreed=True)
+check("a partial print changes no light it did not read and the file stays a model's",
+      (["BAT", "BAD", "TOE", "DOE"], True, "model", {"1-across": "BAT"}, []),
+      ([e["solution"] for e in held["entries"]], f.model_solved(held), held["solutions"]["origin"],
+       held["solutions"]["printed"], _graded))
+held = model_held()
+_graded.clear()
+got = f.merge_answers(held, answered(["BAY", None, None, None]), mark_agreed=True)
+check("a print word that crosses an answer of ours it did not read on another letter leaves both as held: nothing graded or printed",
+      ({}, ["BAT", "BAD", "TOE", "DOE"], [], True, None),
+      (got, [e["solution"] for e in held["entries"]], _graded, f.model_solved(held), held["solutions"].get("printed")))
+held = model_held()
+got = f.merge_answers(held, answered(["BAY", None, "YES", "DOE"]), mark_agreed=True)
+check("where the print read both lights it wins as ever", ("BAY", "YES"), (held["entries"][0]["solution"], held["entries"][2]["solution"]))
+held = model_held()
+got = f.merge_answers(held, answered(["BAT", "BAD", "TOE", "DOE"]), mark_agreed=True, ours={"1-down"})
+check("a light of ours the reading carries is not the print's: the model's solve stands", True, f.model_solved(held))
+held = model_held({"1-across": "BAT"})
+check("a reading's answers for lights already printed are left out of a held-whole model merge",
+      [None, "BAD", "TOE", "DOE"],
+      [e["solution"] for e in f.unprinted(held, answered(["BAT", "BAD", "TOE", "DOE"]))["entries"][:1] + [{"solution": "BAD"}, {"solution": "TOE"}, {"solution": "DOE"}]])
+_fp_model.grade_model_fill = _real_grade
+
 # answers_only(): a title whose clues are filed whole and whose solution grid is
 # linked now is read from the solution grid alone (no clue OCR): the held file's
 # clues with the grid's answers, merged by decide() and never laid over by a
@@ -6516,6 +6563,10 @@ check("an answers-linked title with its clues held is read off the solution grid
        ["BAT", "BED", "TOE", "DOE"]),
       (verdict["answersOnly"], verdict["vlmAsks"], verdict["answers"], [e["clue"]["text"] for e in puzzle["entries"]],
        [e["solution"] for e in puzzle["entries"]]))
+ao_held[0] = lights_held(["BAT", "BED", "TOE", "DOE"])
+check("a held file with every answer is no answers-only read, bar a model's solve", None, f.answers_only(*ao_args))
+ao_held[0] = {**lights_held(["BAT", "BED", "TOE", "DOE"]), "solutions": {"origin": "model", "model": "opus"}}
+check("a model's solve with every answer is read off the print alone", True, f.answers_only(*ao_args)[0] is not None)
 ao_held[0] = lights_held(["BAT", None, None, None])
 check("a held answer the grid reads alike stands", ["BAT", "BED", "TOE", "DOE"],
       [e["solution"] for e in f.answers_only(*ao_args)[1]["entries"]])
