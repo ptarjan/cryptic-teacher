@@ -51,15 +51,17 @@ gray, top = grid_image(0)
 whole = gray[:SIDE]
 assert t.zone_frame(whole) == t.trove_grid.largest_component(whole < t.trove_grid.otsu(whole))
 
-# The reread: a row refused "no solution zone matches its blocks" by the first zone reader is due once more; one refused
-# by the current reader is not, and one that tried no zone keeps its own reason.
+# The reread: a row whose zone read failed (none matching its blocks, or none cached) under an older zone reader is due once
+# more; one refused by the current reader is not.
 row = {"id": "canberra-860303", "inputs": "x", "zoneAt": "2026-12-10T20:00:00+00:00", "zonePair": "",
        "zone": "no solution zone matches its blocks (best 0.59)"}
 assert ftp.due_reason(row, "x", None, short=True) == ftp.SOLUTION_ZONE_READ
 assert ftp.due_reason(row, "x", None, short=False) is None
 assert ftp.zone_reader_old({**row, "zoneReader": t.ZONE_READER}) is False
 assert ftp.due_reason({**row, "zoneReader": t.ZONE_READER}, "x", None, short=True) is None
-assert ftp.due_reason({**row, "zone": "no solution zone in the cache for it"}, "x", None, short=True) is None
+none = {**row, "zone": "no solution zone in the cache for it"}
+assert ftp.due_reason(none, "x", None, short=True) == ftp.SOLUTION_ZONE_READ
+assert ftp.due_reason({**none, "zoneReader": t.ZONE_READER}, "x", None, short=True) is None
 assert ftp.zone_marks({})["zoneReader"] == t.ZONE_READER
 
 # An unpaired puzzle's failed read is due when an article it looked in has other images now.
