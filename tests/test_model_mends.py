@@ -5,6 +5,7 @@
 #
 #     python3 tests/test_model_mends.py
 import _path  # puts tools/ on sys.path
+import re
 import repairs as R
 import validate_annotations as V
 import wordplay
@@ -153,7 +154,7 @@ for clue, ans, wp, want in [
          "ana<maybe, but could be>([In leaf])"),
         ("Character in Othello — good sort — possibly I err? (8)", "RODERIGO",
          "ana<sort><possibly>([good] + [I err])", "ana<sort — possibly>([good] + [I err])")]:
-    a = {"wp": wp, "notes": {"maybe": "n1", "perhaps": "n1", "sort": "n1", "could be": "n2", "possibly": "n2"}}
+    a = {"wp": wp, "notes": {w: f"n{i}" for i, w in enumerate(re.findall(r"<([^<>]*)>", wp), 1)}}
     check(f"anaDoubleInd ({ans}): the shape is a finding to begin with", V.ana_double_indicator(wordplay.parse(wp, clue)))
     check(f"anaDoubleInd ({ans}): the mend reports a change", mend("anaDoubleInd", a, clue, ans))
     check(f"anaDoubleInd ({ans}): one indicator spans both", a["wp"] == want)
