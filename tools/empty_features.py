@@ -15,11 +15,12 @@ for a features backfill before it checks the file, so the file validates and shi
 """
 import sys
 
+import annotation
 import puzzle_integrity
 from fetch_puzzle import read_puzzle_file, resolve_puzzle, write_puzzle_file
 from reopen_answers import hint_holders
 
-EMPTY = {"aptDefinition": False}
+EMPTY = annotation.FEATURE_DEFAULTS
 
 
 def mend(puzzle):

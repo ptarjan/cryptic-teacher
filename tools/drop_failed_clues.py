@@ -18,9 +18,9 @@ any other failure (an error that names no clue, a puzzle-level one) the file
 is untouched and the exit is 1. Prints the ids dropped; exit 0.
 """
 import copy
-import re
 import sys
 
+import await_preamble
 import provenance
 import puzzle_integrity
 import validate_annotations
@@ -28,7 +28,7 @@ from fetch_puzzle import committed_copy, read_puzzle_file, resolve_puzzle, write
 from reopen_answers import hint_holders, named_clues
 import puzzle_schema
 
-BLANK = re.compile(r"[0-9]+[AD](,[0-9]+[AD])*: no annotation\.")
+BLANK = await_preamble.BLANK
 ROUNDS = 3
 
 

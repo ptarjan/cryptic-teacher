@@ -9,6 +9,7 @@ import re
 import unicodedata
 
 import style_profile
+import wordplay
 
 
 def _parts(node):
@@ -689,7 +690,7 @@ def repeat_copy_letters(tree, answer=None, got=None):
     return out
 
 
-SELECTION_OPS = ("first", "last", "middle", "outer", "alternate", "regular", "nth")
+SELECTION_OPS = wordplay.SELECT
 
 
 def selection_over_built(tree, answer):
