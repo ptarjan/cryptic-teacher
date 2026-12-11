@@ -1126,13 +1126,6 @@ def series_name(series):
     return series_meta.paper_kind(series)
 
 
-def series_label(series):
-    """series_name for a list of series: the note that tells two of one paper
-    apart (the two Nation numberings). A stopped paper's own page says so."""
-    note = series_meta.name_note(series)
-    return series_name(series) + (f" ({note})" if note else "")
-
-
 def listing_key(p):
     """(series, year) of the listing page a puzzle is on; year may be UNDATED."""
     return (p.get("series") or "cryptic",
@@ -2242,7 +2235,7 @@ def paper_bars(row, pages=()):
     papers = {s: c for s, c in papers.items() if sum(c)}
 
     def name(s):
-        label = esc(series_label(s))
+        label = esc(series_name(s))
         return f'<a href="{site_url(series_path(s))}">{label}</a>' if s in pages else label
     left = sorted((s for s, c in papers.items() if sum(c[1:])), key=lambda s: -sum(papers[s][1:]))
     done = sorted((s for s in papers if s not in left), key=lambda s: -papers[s][0])
@@ -2960,7 +2953,7 @@ def homepage_latest(idx, today):
     """
     lines, others = [], []
     for s, years in listings(idx).items():
-        hub = f'<a href="{site_url(series_path(s))}">{esc(series_label(s))}</a>'
+        hub = f'<a href="{site_url(series_path(s))}">{esc(series_name(s))}</a>'
         p = next(iter(years.values()))[0]
         day = None if series_meta.is_book(s) else series_meta.puzzle_day(p)
         if not day or day < today - timedelta(days=MONTHLY_DAYS.get(s, CURRENT_DAYS)):

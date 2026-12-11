@@ -61,9 +61,6 @@ import re
 # firstIssue — the number the series' first puzzle printed under, when that is
 #   not 1. first_number() reads it. On a numberIsDayCount series it is the
 #   oldest puzzle any source holds, where the ledger starts counting.
-# nameNote — what tells this series from another of the same paper and kind in a
-#   list ("The Nation Cryptic (1943-2020)": a year range says it ended);
-#   name_note() reads it, build_seo_pages.series_label() prints it.
 # formerIds — [{"prefix", "upTo"}: the puzzles numbered up to `upTo` also answer to <prefix>-<same number>;
 #   {"prefix", "from", "to", "less"}: a number in from..to also answers to <prefix>-<number - less>] the ids
 #   the series' puzzles had before a renumbering (legacy_ids(); app-core.js legacyIds() reads the index's copy).
@@ -197,7 +194,6 @@ SERIES = {
         "bylined": True,
         "badge": "nation",
         "lastIssue": 3529,  # 13 April 2020
-        "nameNote": "1943\u20132020",
         # The ids this series' puzzles had before it was one count (legacy_ids()): the archive.org scans were
         # "nationmag-N" (every N, the same printed number), and thenation.com's "Crossword Classic #N" pages
         # (Nos 233-257) were "nation-N" from 1 to 25.
@@ -702,11 +698,6 @@ def publisher(series, number=None):
     if is_book(series):
         return book_row(series, number)["publisher"] if number is not None else ""
     return meta(series)["publisher"]
-
-
-def name_note(series):
-    """What tells the series from a sibling of the same paper and kind, or ""."""
-    return "" if is_book(series) else meta(series).get("nameNote", "")
 
 
 def is_ended(series):
