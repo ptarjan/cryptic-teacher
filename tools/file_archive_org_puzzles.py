@@ -20769,8 +20769,14 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
                 alts.insert(0, a)
     # GROW_EDGE: every paper: a page read with a light blank whose cached window shows print cut at its edge reads that window grown
     # there, after the windows the layout offered (the cheap gutter alternatives first).
+    # GROW_FIRST: the grown window goes ahead of the layout's other windows, not behind them (12-11: 3 of 419 old Telegraph pages
+    # ever read one, 2 of 13 failed since both fixes; the page's windows read before it spent VLM_WINDOWS). Its trigger is its own
+    # (grow_blank: a light "no reading laid a clue on it" and a cached window whose print runs to its edge): a page without that
+    # sign reads the windows it read before.
     if d is not None and grow_blank(verdict, d, hit):
-        alts.extend(a for a in grow_alts(d, hit) if a not in alts)
+        for a in reversed(grow_alts(d, hit)):
+            if a not in alts:
+                alts.insert(0, a)
     for i, alt in alts_reached(alts):
         if alt == first:
             continue
@@ -20812,8 +20818,10 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         if alt[0] == "grow" and p is not None and any(GROWN.values()) and any(
                 str(why).startswith("no reading laid a clue on it") for why in (v.get("blank") or {}).values()):
             # GROW_EDGE: the grown window still runs to an edge the page has room beyond, a light still blank: one step further.
-            if ("grow", alt[1] + 1) not in alts:
-                alts.insert(i + 1, ("grow", alt[1] + 1))
+            # GROW_FIRST: twice the step (1, 2, 4): the print's own height under a cut window with few words is a short step (1959-05-02:
+            # 369 px, the lists begin 1,000 px over its top), and the loop's VLM_WINDOWS cap leaves a page two windows.
+            if ("grow", alt[1] * 2) not in alts:
+                alts.insert(i + 1, ("grow", alt[1] * 2))
         if vlm_for is False and not (v.get("agreed") or 0) and d is not None and paper_of(d).key == "ft":
             gone.append(alt)
         # COLUMN_GLUE: a tie in score goes to the window a scan reader's own list parsed in and fitted (glue_suspect).
