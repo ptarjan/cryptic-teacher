@@ -3235,10 +3235,7 @@ def list_fix_names():
     """The saved pages' names LIST_FIX changes (a committed list nothing writes)."""
     global _LIST_FIX_NAMES
     if _LIST_FIX_NAMES is None:
-        try:
-            _LIST_FIX_NAMES = frozenset(json.loads(LIST_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _LIST_FIX_NAMES = frozenset()
+        _LIST_FIX_NAMES = gi.committed_names(LIST_FIX_FILE)
     return _LIST_FIX_NAMES
 
 
@@ -3255,10 +3252,7 @@ def join_fix_names():
     """The saved pages' names JOIN_FIX changes (a committed list nothing writes)."""
     global _JOIN_FIX_NAMES
     if _JOIN_FIX_NAMES is None:
-        try:
-            _JOIN_FIX_NAMES = frozenset(json.loads(JOIN_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _JOIN_FIX_NAMES = frozenset()
+        _JOIN_FIX_NAMES = gi.committed_names(JOIN_FIX_FILE)
     return _JOIN_FIX_NAMES
 
 
@@ -3276,10 +3270,7 @@ def flip_fix_names():
     """The saved pages' names FLIP_FIX changes (a committed list nothing writes)."""
     global _FLIP_FIX_NAMES
     if _FLIP_FIX_NAMES is None:
-        try:
-            _FLIP_FIX_NAMES = frozenset(json.loads(FLIP_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _FLIP_FIX_NAMES = frozenset()
+        _FLIP_FIX_NAMES = gi.committed_names(FLIP_FIX_FILE)
     return _FLIP_FIX_NAMES
 
 
@@ -3295,10 +3286,7 @@ def head_fix_names():
     """The saved pages' names HEAD_FIX changes (a committed list nothing writes)."""
     global _HEAD_FIX_NAMES
     if _HEAD_FIX_NAMES is None:
-        try:
-            _HEAD_FIX_NAMES = frozenset(json.loads(HEAD_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _HEAD_FIX_NAMES = frozenset()
+        _HEAD_FIX_NAMES = gi.committed_names(HEAD_FIX_FILE)
     return _HEAD_FIX_NAMES
 
 
@@ -3314,10 +3302,7 @@ def gap_fix_names():
     """The saved pages' names GAP_FIX changes (a committed list nothing writes)."""
     global _GAP_FIX_NAMES
     if _GAP_FIX_NAMES is None:
-        try:
-            _GAP_FIX_NAMES = frozenset(json.loads(GAP_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _GAP_FIX_NAMES = frozenset()
+        _GAP_FIX_NAMES = gi.committed_names(GAP_FIX_FILE)
     return _GAP_FIX_NAMES
 
 
@@ -3335,10 +3320,7 @@ def col_fix_names():
     """The saved pages' names COL_FIX changes (a committed list nothing writes)."""
     global _COL_FIX_NAMES
     if _COL_FIX_NAMES is None:
-        try:
-            _COL_FIX_NAMES = frozenset(json.loads(COL_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _COL_FIX_NAMES = frozenset()
+        _COL_FIX_NAMES = gi.committed_names(COL_FIX_FILE)
     return _COL_FIX_NAMES
 
 
@@ -3354,10 +3336,7 @@ def sus_fix_names():
     """The saved pages' names SUS_FIX changes (a committed list nothing writes)."""
     global _SUS_FIX_NAMES
     if _SUS_FIX_NAMES is None:
-        try:
-            _SUS_FIX_NAMES = frozenset(json.loads(SUS_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _SUS_FIX_NAMES = frozenset()
+        _SUS_FIX_NAMES = gi.committed_names(SUS_FIX_FILE)
     return _SUS_FIX_NAMES
 
 
@@ -3376,10 +3355,7 @@ def lost_fix_names():
     """The saved pages' names LOST_FIX changes (a committed list nothing writes)."""
     global _LOST_FIX_NAMES
     if _LOST_FIX_NAMES is None:
-        try:
-            _LOST_FIX_NAMES = frozenset(json.loads(LOST_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _LOST_FIX_NAMES = frozenset()
+        _LOST_FIX_NAMES = gi.committed_names(LOST_FIX_FILE)
     return _LOST_FIX_NAMES
 
 
@@ -3396,10 +3372,7 @@ def fill_fix_names():
     """The saved pages' names FILL_FIX changes (a committed list nothing writes)."""
     global _FILL_FIX_NAMES
     if _FILL_FIX_NAMES is None:
-        try:
-            _FILL_FIX_NAMES = frozenset(json.loads(FILL_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _FILL_FIX_NAMES = frozenset()
+        _FILL_FIX_NAMES = gi.committed_names(FILL_FIX_FILE)
     return _FILL_FIX_NAMES
 
 
@@ -3417,10 +3390,7 @@ def crop_fix_names():
     """The saved pages' names CROP_FIX changes (a committed list nothing writes)."""
     global _CROP_FIX_NAMES
     if _CROP_FIX_NAMES is None:
-        try:
-            _CROP_FIX_NAMES = frozenset(json.loads(CROP_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _CROP_FIX_NAMES = frozenset()
+        _CROP_FIX_NAMES = gi.committed_names(CROP_FIX_FILE)
     return _CROP_FIX_NAMES
 
 
@@ -3437,10 +3407,7 @@ def enum_fix_names():
     """The saved pages' names ENUM_FIX changes (a committed list nothing writes)."""
     global _ENUM_FIX_NAMES
     if _ENUM_FIX_NAMES is None:
-        try:
-            _ENUM_FIX_NAMES = frozenset(json.loads(ENUM_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _ENUM_FIX_NAMES = frozenset()
+        _ENUM_FIX_NAMES = gi.committed_names(ENUM_FIX_FILE)
     return _ENUM_FIX_NAMES
 
 
@@ -3457,10 +3424,7 @@ def block_fix_names():
     """The saved pages' names BLOCK_FIX changes (a committed list nothing writes)."""
     global _BLOCK_FIX_NAMES
     if _BLOCK_FIX_NAMES is None:
-        try:
-            _BLOCK_FIX_NAMES = frozenset(json.loads(BLOCK_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _BLOCK_FIX_NAMES = frozenset()
+        _BLOCK_FIX_NAMES = gi.committed_names(BLOCK_FIX_FILE)
     return _BLOCK_FIX_NAMES
 
 
@@ -3477,10 +3441,7 @@ def rule_fix_names():
     """The saved pages' names RULE_FIX changes (a committed list nothing writes)."""
     global _RULE_FIX_NAMES
     if _RULE_FIX_NAMES is None:
-        try:
-            _RULE_FIX_NAMES = frozenset(json.loads(RULE_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _RULE_FIX_NAMES = frozenset()
+        _RULE_FIX_NAMES = gi.committed_names(RULE_FIX_FILE)
     return _RULE_FIX_NAMES
 
 
@@ -3497,10 +3458,7 @@ def para_fix_names():
     """The saved pages' names PARA_FIX changes (a committed list nothing writes)."""
     global _PARA_FIX_NAMES
     if _PARA_FIX_NAMES is None:
-        try:
-            _PARA_FIX_NAMES = frozenset(json.loads(PARA_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _PARA_FIX_NAMES = frozenset()
+        _PARA_FIX_NAMES = gi.committed_names(PARA_FIX_FILE)
     return _PARA_FIX_NAMES
 
 
@@ -3517,10 +3475,7 @@ def own_fix_names():
     """The saved pages' names OWN_FIX changes (a committed list nothing writes)."""
     global _OWN_FIX_NAMES
     if _OWN_FIX_NAMES is None:
-        try:
-            _OWN_FIX_NAMES = frozenset(json.loads(OWN_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _OWN_FIX_NAMES = frozenset()
+        _OWN_FIX_NAMES = gi.committed_names(OWN_FIX_FILE)
     return _OWN_FIX_NAMES
 
 
