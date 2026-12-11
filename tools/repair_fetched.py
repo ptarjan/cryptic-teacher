@@ -140,6 +140,7 @@ import lesson_checks
 import punctuation
 import puzzle_paths
 from groups import entry_id
+from validate_committed import edit_distance
 import series as series_meta
 
 
@@ -2451,7 +2452,7 @@ def annotated_mends(puzzle, is_word):
                 bad_listed = (not re.search(r"\d", bad) and all(
                     is_word(w) for w in (t.strip(".,;:!?\"()") for t in bad.split()) if w))
                 glyph = glyph_confusion(bad, good)
-                letters = V_edit_distance(fetcher.clue_words(bad), fetcher.clue_words(good))
+                letters = edit_distance(fetcher.clue_words(bad), fetcher.clue_words(good))
                 if not listed:
                     why = "the corrected word is not listed"
                 elif letters > ANNOTATED_EDITS:
@@ -2487,7 +2488,7 @@ def annotated_mends(puzzle, is_word):
             for s, t, was, now, kind, note in sorted(taken, reverse=True):
                 new = new[:s] + now + new[t:]
             new = re.sub(r" {2,}", " ", new).strip()
-            letters = V_edit_distance(fetcher.clue_words(text), fetcher.clue_words(new))
+            letters = edit_distance(fetcher.clue_words(text), fetcher.clue_words(new))
             if letters > ANNOTATED_EDITS:
                 unsettled += [(lid, was, now, f"{letters} letters change in all", note)
                               for s, t, was, now, kind, note in taken]
@@ -2509,16 +2510,6 @@ def _cased(was, now):
     if was[:1].isalpha() and now[:1].isalpha() and was[:1].isupper() != now[:1].isupper():
         return (now[:1].upper() if was[:1].isupper() else now[:1].lower()) + now[1:]
     return now
-
-
-def V_edit_distance(a, b):
-    """Levenshtein distance (validate_annotations.edit_distance, without importing it here)."""
-    row = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        prev, row[0] = row[0], i
-        for j, cb in enumerate(b, 1):
-            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (ca != cb))
-    return row[-1]
 
 
 #: The filers whose Times clue text is a scan's OCR (pre-2015 prints), the only files --annotated-mends touches.
