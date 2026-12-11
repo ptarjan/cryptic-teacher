@@ -143,6 +143,30 @@ check("doubleIndicator: two pieces reversed with no word between them are mended
 check("doubleIndicator: a phrase cut in two is left alone",
       not mend("doubleIndicator", {"wp": "hid<in><part>([hotel merchandise]ELMER)"}, "Gantry displaying hotel merchandise, in part", "ELMER"))
 
+# anaDoubleInd: two indicators with only a link word or punctuation between them are one phrase
+for clue, ans, wp, want in [
+        ("Once fir, maybe, and could be evergreen (7)", "CONIFER", "ana<maybe><could be>([Once fir])",
+         "ana<maybe, and could be>([Once fir])"),
+        ("Real cold, perhaps, but could be wearing neckwear (8)", "COLLARED", "ana<perhaps><could be>([Real cold])",
+         "ana<perhaps, but could be>([Real cold])"),
+        ("In leaf, maybe, but could be the last act (6)", "FINALE", "ana<maybe><could be>([In leaf])",
+         "ana<maybe, but could be>([In leaf])"),
+        ("Character in Othello — good sort — possibly I err? (8)", "RODERIGO",
+         "ana<sort><possibly>([good] + [I err])", "ana<sort — possibly>([good] + [I err])")]:
+    a = {"wp": wp, "notes": {"maybe": "n1", "perhaps": "n1", "sort": "n1", "could be": "n2", "possibly": "n2"}}
+    check(f"anaDoubleInd ({ans}): the shape is a finding to begin with", V.ana_double_indicator(wordplay.parse(wp, clue)))
+    check(f"anaDoubleInd ({ans}): the mend reports a change", mend("anaDoubleInd", a, clue, ans))
+    check(f"anaDoubleInd ({ans}): one indicator spans both", a["wp"] == want)
+    check(f"anaDoubleInd ({ans}): no finding is left", not V.ana_double_indicator(wordplay.parse(a["wp"], clue)))
+    check(f"anaDoubleInd ({ans}): it still gives the answer", gives(a["wp"], clue, ans))
+    check(f"anaDoubleInd ({ans}): the two notes became one", len(a["notes"]) == 1 and "n1 n2" in a["notes"].values())
+    check(f"anaDoubleInd ({ans}): a second mend changes nothing", not mend("anaDoubleInd", a, clue, ans))
+# fodder or another word between them: the annotator's call
+for clue, ans, wp in [
+        ("School giving wayward Doreen a break (7)", "ROEDEAN", "ana<wayward><break>([Doreen a])"),
+        ("Toothy reaction from poor Ned with a nasty gash (7)", "GNASHED", "ana<poor><nasty>([Ned] + [gash])")]:
+    check(f"anaDoubleInd ({ans}): left alone", not mend("anaDoubleInd", {"wp": wp}, clue, ans))
+
 # A `+<word>` a mend takes off the join takes its note along: left, it names no span (12-10).
 def settled(old, new, notes):
     a = {"wp": new, "notes": dict(notes)}

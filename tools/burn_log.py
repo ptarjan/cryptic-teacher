@@ -653,6 +653,9 @@ class Log:
                 counts = {k: v for k, v in (self.snap.get(field) or {}).items() if k in listed}
                 totals = (f": {plural(len(counts), 'puzzle')}, {plural(sum(counts.values()), 'clue')}"
                           if counts else f", {self.queued} queued")
+                if listed == {"none"}:   # its list is empty: what is queued is other rules' work (12-11 "anaApart, 5 queued")
+                    totals = f"{self.queued} queued, none of it {phrase(field)[0]}"
+                    return [self.out(now, "──", f"next: {totals}")] + self.status(now, force=True)
                 return [self.out(now, "──", f"next: {phrase(field)[0]}{totals}")] + self.status(now, force=True)
             return self.status(now)
         m = re.match(r"^(\S+) backlog: (.*)$", line)

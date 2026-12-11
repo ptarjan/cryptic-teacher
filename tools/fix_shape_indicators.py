@@ -808,6 +808,35 @@ def r_double_indicator(node, parent, ctx):
     return new
 
 
+_IND_JOINER = re.compile(r"[\s,;:—–&-]*(?:\b(?:and|but|or)\b[\s,;:—–&-]*)?")
+
+
+def r_ana_double_indicator(node, parent, ctx):
+    """anaDoubleInd: an anagram's two indicators with nothing but a joining word or punctuation between them in
+    the clue ("maybe, but could be", "sort — possibly") are one phrase said twice: one indicator spanning
+    both, their notes joined. Fodder or any other word between them is the annotator's call."""
+    clue = ctx.get("clue")
+    inds = node.get("indicators") or []
+    if node.get("op") != "anagram" or node.get("unchecked") or not clue or len(inds) != 2 \
+            or not all(isinstance(i, dict) and isinstance(i.get("at"), int) and i.get("text") for i in inds):
+        return None
+    lo, hi = sorted(inds, key=lambda i: i["at"])
+    end = lo["at"] + len(lo["text"])
+    gap = clue[end:hi["at"]]
+    if hi["at"] <= end or V._ind_adjacent(lo, hi) or not _IND_JOINER.fullmatch(gap) \
+            or clue[lo["at"]:end] != lo["text"]:
+        return None
+    if any(isinstance(x.get("at"), int) and end <= x["at"] < hi["at"] for x, _ in walk(node) if x is not node):
+        return None
+    merged = {**lo, "text": clue[lo["at"]:hi["at"] + len(hi["text"])]}
+    notes = list(dict.fromkeys(i["note"] for i in (lo, hi) if i.get("note")))
+    if notes:
+        merged["note"] = " ".join(notes)
+    new = copy.deepcopy(node)
+    new["indicators"] = [merged]
+    return new
+
+
 def _link_coverage(tree, clue, ann):
     """Boolean per clue character: claimed by a leaf, an indicator, a definition or a definition's indicator."""
     cov = _claimed(tree, clue)

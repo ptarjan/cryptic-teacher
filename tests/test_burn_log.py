@@ -151,7 +151,7 @@ log.feed(WIDTH, T)
 got = []
 for i, line in enumerate(["wordplay.anagramCharade backlog: none", "--- pool of 15: 0 in flight (0 running), 5 queued ---"]):
     got += log.feed(line, T + 10 + i)
-check(bare(got)[0], "── next: re-shape anagram fodder filed as a charade, 5 queued", "next: counts the pool's list, not the field's file")
+check(bare(got)[0], "── next: 5 queued, none of it re-shape anagram fodder filed as a charade", "next: an empty list is not announced as the field's work")
 log.touched = lambda subject, pid: ["14A"]
 check(bare(log.feed("committed Backfill wordplay.anagramCharade for azed-2689", T + 30)),
       ["✓ azed-2689 re-shaped anagram fodder filed as a charade in 1 clue (14A)"], "a commit names the rule, count and clues")
