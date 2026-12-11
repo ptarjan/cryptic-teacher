@@ -20745,7 +20745,17 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     if not (alts_any(alts) or hang_blank(verdict, d, hit) or grow_blank(verdict, d, hit)) \
             or not (weak(verdict) or furniture) or vlm.unanswered() != waiting:
         verdict.pop("_laid", None)
-        verdict.pop("_deferred", None)
+        owed = verdict.pop("_deferred", None)
+        if owed is not None and puzzle is not None and vlm.unanswered() == waiting and not optional_spent():
+            # PICK_OWED: this window's picks were put off for another window the page then had none of (the lazily made alts gave no
+            # window, no cached window runs to an edge): the page returned with its blank lights unpicked and "vlmSkipped: poor
+            # window, another to try" on its verdict (19 of 179 old Telegraph failures, 12-11). It is read again with its picks,
+            # as the chosen window is after the loop; kept only if that scores no worse.
+            v, p = _read_page(d, found, hit, solutions, vlm_for, owed["alt"], None, **({"lent": owed["lent"]} if owed["lent"] else {}))
+            v.pop("_laid", None)
+            v.pop("_deferred", None)
+            if vlm.unanswered() == waiting and p is not None and crop_window.score(v, p) >= crop_window.score(verdict, puzzle):
+                verdict, puzzle = v, p
         carry_preamble(verdict, puzzle, seen)
         return verdict, puzzle
     best = (crop_window.score(verdict, puzzle), verdict, puzzle)
