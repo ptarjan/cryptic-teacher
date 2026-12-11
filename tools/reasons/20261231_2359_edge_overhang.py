@@ -20,7 +20,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page of four narrow print columns whose lines overhang a window edge by a few pixels (dropped whole, their pieces laid in the neighbouring clues), read again with the overhang kept in its column"
-REREAD = "2026-12-11T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time: the rows read under the old edge come round again
+REREAD = "2026-12-11T11:20:00+00:00"  # placeholder land_batch.sh stamps with the push time: the rows read under the old edge come round again
 
 
 def sibling():
