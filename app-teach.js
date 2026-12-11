@@ -77,18 +77,17 @@
   // rearranging (CHOMPED is CHO(MP)ED, and the work is turning COD HE into
   // CHOED), so a clue typed anagram gets a ring whichever piece the shuffle
   // makes. ringPins compares letter sets, so only a whole-answer fodder pins.
-  const bareLetters = (s) => String(s || "").toUpperCase().replace(/[^A-Z]/g, "");
   function ringAnagram(ann) {
-    const want = bareLetters((ann || {}).answer);
+    const want = wpLetters((ann || {}).answer);
     const all = (((ann || {}).assembly) || {}).anagrams || [];
-    return all.find((a) => want && bareLetters(a.gives) === want) ||
-      all.reduce((best, a) => (!best || bareLetters(a.fodder).length >
-        bareLetters(best.fodder).length ? a : best), null);
+    return all.find((a) => want && wpLetters(a.gives) === want) ||
+      all.reduce((best, a) => (!best || wpLetters(a.fodder).length >
+        wpLetters(best.fodder).length ? a : best), null);
   }
 
   function ringFodder(ann) {
     const a = ringAnagram(ann);
-    return bareLetters(a && a.fodder);
+    return wpLetters(a && a.fodder);
   }
 
   // The answer's words, one ring each. A ring reads clockwise from the top as
@@ -174,7 +173,7 @@
   function fodderRight(e) {
     const ann = annOf(e), r = rings[entryKey(e)], a = ringAnagram(ann);
     if (!r || !a || !r.letters.length) return false;
-    const want = bareLetters(a.fodder).split("").sort().join("");
+    const want = wpLetters(a.fodder).split("").sort().join("");
     return !!want && r.letters.slice().sort().join("") === want;
   }
 

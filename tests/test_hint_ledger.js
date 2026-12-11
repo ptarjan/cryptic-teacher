@@ -413,6 +413,11 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   const t = openHooked();
   const L = t.L;
   const bare = (x) => String(x || "").toUpperCase().replace(/[^A-Z]/g, "");
+  {
+    // An accented letter is its plain letter, as in tools/validate_base.letters: the whole-answer anagram is found.
+    const g = { fodder: "CAFÉ", gives: "FACE" }, h = { fodder: "ABC", gives: "CAB" };
+    check(L.ringAnagram({ answer: "XXXX", assembly: { anagrams: [h, g] } }) === g, "ringAnagram: CAFÉ is four letters, the longer fodder");
+  }
   const all = Object.keys(L.byId).map((k) => L.byId[k]);
   const whole = all.find((x) => x.solution && L.wheelFodder(L.annOf(x)));
   if (check(whole, "wheelFodder: some clue is a whole-answer anagram with a wheel")) {
