@@ -23,7 +23,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page whose clean reread was kept out of its file because a neighbouring column's words stood in the held clue (the held words of the other clues, a common gained word, the trimmed clue), read again so the clean clue replaces it"
-REREAD = "2026-12-11T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time: the rows read under the old gate come round again
+REREAD = "2026-12-11T13:50:00+00:00"  # placeholder land_batch.sh stamps with the push time: the rows read under the old gate come round again
 
 
 def sibling():
