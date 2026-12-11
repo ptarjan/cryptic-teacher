@@ -6522,7 +6522,7 @@ check("a print word that crosses an answer of ours it did not read on another le
       ({}, ["BAT", "BAD", "TOE", "DOE"], [], True, None),
       (got, [e["solution"] for e in held["entries"]], _graded, f.model_solved(held), held["solutions"].get("printed")))
 held = model_held()
-got = f.merge_answers(held, answered(["BAY", None, "YES", "DOE"]), mark_agreed=True)
+got = f.merge_answers(held, answered(["BAY", None, "YES", "DOS"]), mark_agreed=True)
 check("where the print read both lights it wins as ever", ("BAY", "YES"), (held["entries"][0]["solution"], held["entries"][2]["solution"]))
 held = model_held()
 got = f.merge_answers(held, answered(["BAT", "BAD", "TOE", "DOE"]), mark_agreed=True, ours={"1-down"})
