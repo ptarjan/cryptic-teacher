@@ -8900,6 +8900,18 @@ def tele_across_hit_due(row):
                and tele_title_under_quick(d, puzzles[v["number"]]) for v in row.get("verdicts") or ())
 
 
+def tele_quick_set_due(row):
+    """Whether Gale Telegraph ledger `row` holds a puzzle refused as the Quick set (cause "quick-set") whose title box lies under the
+    cryptic's own lists (tele_title_under_quick): the page prints the cryptic over the Quick, so the Quick's set is the wrong window."""
+    rel = (row or {}).get("edition") or ""
+    if not rel.startswith("GaleTelegraph"):
+        return False
+    puzzles = {p.get("number"): p for p in ((row or {}).get("scan") or {}).get("puzzles") or () if p.get("box")}
+    d = CACHE / rel
+    return any(v.get("cause") == "quick-set" and not v.get("wrote") and v.get("number") in puzzles
+               and tele_title_under_quick(d, puzzles[v["number"]]) for v in row.get("verdicts") or ())
+
+
 #: The key of a Gale Sunday Times scan (scan_anywhere's) sunday_titled looked the cached whole-page reads of over, titled
 #: by them or not: the scan is current for it (sunday_stale) once it holds this.
 SUNDAY_LOOKED = "sundayLooked"
@@ -20921,6 +20933,10 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         best, bestalt = (crop_window.score(v, p), v, p), first
     settled = None
     gone = []
+    # WINDOWS_REFUSED: why each other window read was refused, kept on a page none of them filed (a refused window never scores above
+    # the first one's refusal, so its own cause was lost: 13 Telegraph weekdays ended on the Quick set's refusal, whatever the
+    # cryptic's window read, 12-11).
+    turned = {}
     judged = 1 + (first is not None)  # windows the VLM has been shown (and found poor) so far
     # HANG_ANY: FT_LEFT_HANG's measure for every Gale paper: a poor default read whose cached window shows its first print column
     # with no number (cut off by the window's left edge) is read next with that edge moved left by the hang.
@@ -20966,6 +20982,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         more = not (vlm_for is not False and VLM_WINDOWS and judged + 1 >= VLM_WINDOWS) and alts_after(alts, i, first)
         v, p = _read_page(d, found, hit, solutions, vlm_for, alt, None, **({"lent": lent} if lent else {}), defer=more)
         seen.append((v, p))
+        if v.get("refused") and p is None:
+            turned[str(alt[0])] = v.get("cause")
         if vlm.unanswered() != waiting:
             break  # this window's asks are spooled: the read defers; the windows after it wait
         judged += 1
@@ -21036,6 +21054,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         best[1]["_alt"] = bestalt
     if gone:
         best[1]["_dead"] = gone
+    if turned and best[2] is None:
+        best[1]["windowsRefused"] = turned
     carry_preamble(best[1], best[2], seen)
     return best[1], best[2]
 
@@ -23557,8 +23577,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # TELE_NUMBERED_HEAD: a clues-above Gale page whose title box lies under a Quick caption (the Quick's ACROSS took the title; the cryptic's
     # lists stand over the Quick's) has its own heading row "No. N ACROSS" over them: the window "numbered" reads the lists from that
     # heading down to the grid under them, tried (with the page's other windows) only after a poor default read and kept only if better.
-    if paper.clues_above and "titleBox" not in verdict and kind is None and alts is not None and tele_title_under_quick(d, hit):
-        alts.append(("numbered", None))
+    # NUMBERED_FIRST: registered below, ahead of the windows built on the title this page's own evidence calls the Quick's.
     if kind == "numbered":
         numbered = tele_numbered_hit(d, img, hit)
         if numbered is not None:
@@ -23578,6 +23597,12 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         if under_grid is not None and quarter_gutters(img, under_grid):
             alts.insert(0, ("titlequartersheads", None))
             alts.insert(0, ("titlequarters", None))
+    # NUMBERED_FIRST: a title lying under the Quick's caption (tele_title_under_quick) is the Quick's, so every window built on it (the
+    # title over its grid, the layout's others) reads the Quick's list again, refused as the Quick set, and spends the VLM_WINDOWS the
+    # page has: 9 of 13 Telegraph weekdays refused so never reached the numbered window (no numhead read cached after two rereads, 12-11).
+    # The window on the heading over the cryptic's lists is read first of them, kept only if it reads better.
+    if paper.clues_above and "titleBox" not in verdict and kind is None and alts is not None and tele_title_under_quick(d, hit):
+        alts.insert(0, ("numbered", None))
     if kind == "latticegrid" and not paper.four:
         # LATTICE_GRID: the located grid read no lattice; the lattice block standing where locate_grid looks for the title's grid is it.
         held = lattice_near_title(img, hit["box"])
