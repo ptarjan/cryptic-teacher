@@ -169,7 +169,7 @@ got = []
 for i in range(15):
     got += log.feed(f"  [azed-{1000 + i}] started", T + 5 * i)
 got += log.feed("sync: tree at x", T + 200)
-check(bare(got), ["▶ started 15: azed-1000, azed-1001, azed-1002, … (+12)"], "a pool fill is one line")
+check(bare(got), ["▶ started 15: Azed 1000, Azed 1001, Azed 1002, … (+12)"], "a pool fill is one line")
 log = B.Log()
 log.feed("  [azed-1] started", T)
 check(log.feed("sync: tree at x", T + 200), [], "one or two starts are not a fill")
@@ -226,7 +226,7 @@ sent_p = []
 parker.notify = sent_p.append
 why = "its clues belong to times-9's answers, not its own: 8 of 30 clues show times-9's answers' letters, 0 of 30 show its own; refetch it"
 first = parker.feed(f"  [times-10] not annotating: {why}", T)
-check([x for x in bare(first) if x.startswith("✗")], [f"✗ Times 10 not annotating: {B.clip(why)} — skipped until the puzzle changes"],
+check([x for x in bare(first) if x.startswith("✗")], [f"✗ Times 10 not annotating: {B.clip(why.replace('times-9', 'Times 9'))} — skipped until the puzzle changes"],
       "a parked puzzle is a log line with its reason")
 check(len(sent_p), 1, "the first puzzle of a failure class wakes the room")
 check("failed_inputs.py triage annotate" in sent_p[0] and "times-10" in sent_p[0], True, "the wake names the puzzle and where to list every class")
@@ -273,7 +273,7 @@ POOL = ["width 4 (cap: memory 4) · 0 in flight · 55 committed last hour\n",
         "  [independent-1] started\n", "  [independent-2] started\n", "  [ftcryptic-3] started\n"]
 check(B.card_progress(PLAN + POOL),
       {"done": 0, "total": 3, "note": "Writing hints for Independent and FT · 55 puzzles an hour"}, "card: the pool, what it writes and its pace")
-check(B.card_progress(PLAN + POOL + ["independent-1 produced no change\n"]), {"done": 1, "total": 3,
+check(B.card_progress(PLAN + POOL + ["Annotate independent-1 produced no change\n"]), {"done": 1, "total": 3,
       "note": "Writing hints for Independent and FT · 55 puzzles an hour"}, "card: a no-change run ends a puzzle")
 check(B.card_progress(PLAN + POOL + ["committed Annotate independent-1\n", "committed Annotate independent-1\n",
                                      "  [independent-2] the run withdrew its own work, so nothing it wrote ships — x\n"])["done"],
@@ -369,7 +369,7 @@ got = cost_warns(cost_log(loud, 25_000))
 check(len(got) == 1 and "cost per clue doubled" in got[0], True, "a doubled ledger rate held 30 minutes warns")
 check([x for x in cost_log(loud, 25_000).checks(T) if "cost per clue" in x], [], "and not at the first instant")
 
-# Tokens per clue: one run per puzzle at 17k tokens a clue is an alarm; the status line shows the rate.
+# Tokens per clue: one run per puzzle at 17k tokens a clue is an alarm; the sidecar's status line shows the rate.
 log = B.Log()
 sent = []
 log.notify = sent.append
@@ -381,7 +381,8 @@ for i in range(6):
 check(any("tokens per clue: re-shape anagram stand-ins ran at 45k tokens per clue" in x for x in lines), True,
       "45k tokens a clue warns, naming the rule")
 check(len(sent), 1, "and wakes the room once")
-check(any("45k tok/clue" in x for x in log.feed("sync: tree at x", T + 400)), True, "the status line carries tokens per clue")
+log.feed("sync: tree at x", T + 400)
+check(any("45k tok/clue" in x for x in log.width_lines), True, "the sidecar status line carries tokens per clue")
 log = B.Log()
 log.tokens_of = lambda pid: 12_000
 lines = []
@@ -389,15 +390,16 @@ for i in range(8):
     lines += log.feed(f"committed Backfill wordplay.anaStandIn for azed-{100 + i}", T + i)
 check([x for x in lines if "tokens per clue" in x], [], "12k tokens a clue (a bag) is fine")
 
-# A blog re-check, kept-only or changed, counts its tokens too: the status line shows tok/clue during it.
+# A blog re-check, kept-only or changed, counts its tokens too: the sidecar's status line shows tok/clue during it.
 log = B.Log()
 log.tokens_of = lambda pid: 8_000
 log.feed(WIDTH, T)
 for i in range(3):
     log.feed(f"Re-check against its blog: quiptic-{200 + i} kept ours on 2 clues", T + 10 + i)
     log.feed(f"committed Re-check against its blog: quiptic-{200 + i}", T + 10 + i)
-check(any("4k tok/clue" in x for x in log.feed("sync: tree at x", T + 400)), True,
-      "blog re-checks (6 clues, 24k tokens) show tok/clue on the status line")
+log.feed("sync: tree at x", T + 400)
+check(any("4k tok/clue" in x for x in log.width_lines), True,
+      "blog re-checks (6 clues, 24k tokens) show tok/clue on the sidecar status line")
 
 # The starved alarm: live runs averaging under half of a planned width of 4+ for 30 minutes, work queued.
 def pools(width, flights, queued=20, step=300):
