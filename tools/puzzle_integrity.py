@@ -191,7 +191,6 @@ import sqlite3
 import subprocess
 import sys
 import time
-import unicodedata
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from itertools import combinations, pairwise, zip_longest
@@ -219,6 +218,7 @@ import redaction
 import sharded_table
 import reprints
 import series as series_meta
+import validate_base
 import wordplay
 from apply_solution import (
     check_fill,
@@ -1283,9 +1283,7 @@ def check_wordplay_sources(puzzle, flags):
                       f"permute the sourced entries: each is some entry's source exactly once"))
 
 
-def _alpha(s):
-
-    return re.sub(r"[^A-Z]", "", unicodedata.normalize("NFD", str(s or "")).upper())
+_alpha = validate_base.letters
 
 
 #: A clue that sends the solver to the preamble: "See preamble", "(see the

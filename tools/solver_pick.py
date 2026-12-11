@@ -27,6 +27,7 @@ import json
 import re
 from collections import defaultdict
 from pathlib import Path
+import validate_base
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "tools" / "data" / "solver_picks.json"
@@ -86,7 +87,7 @@ class Names:
         self.refs = {}
         self.lone = {}
         for eid, answer in answers:
-            letters = re.sub(r"[^A-Z]", "", (answer or "").upper())
+            letters = validate_base.letters(answer)
             num, direction = eid.split("-")[:2]
             self.refs[(int(num), direction[0])] = eid
             self.lone.setdefault(int(num), []).append(eid)

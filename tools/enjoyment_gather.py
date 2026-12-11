@@ -31,6 +31,7 @@ import media_manifest
 import parse_bigdave44 as bigdave
 import puzzle_paths
 import solver_pick
+import validate_base
 from groups import entry_id
 
 # ---------------------------------------------------------------- stars
@@ -169,7 +170,7 @@ def answers_named(solutions, thread):
     """How many of the puzzle's answers of TITLE_ANSWER_LETTERS letters or more are written in `thread`."""
     n = 0
     for solution in solutions:
-        letters = re.sub("[^A-Z]", "", (solution or "").upper())
+        letters = validate_base.letters(solution)
         if len(letters) >= TITLE_ANSWER_LETTERS and re.search(
                 r"(?<![A-Za-z])" + r"[\s\-'’]{0,2}".join(letters) + r"(?![A-Za-z])", thread, re.I):
             n += 1

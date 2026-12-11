@@ -46,6 +46,7 @@ import downloads
 import series as series_meta
 import puzzle_paths
 import provenance
+from validate_base import letters as _alpha
 from fetch_puzzle import (grade_model_fill, print_grade, puzzle_path,
                           read_puzzle_file, write_puzzle_file)
 from groups import is_pointer
@@ -699,10 +700,6 @@ def _sn_to_t(word):
                         for k in range(len(rest) + 1)]
     return out
 
-
-def _alpha(s):
-    import unicodedata
-    return re.sub(r"[^A-Z]", "", unicodedata.normalize("NFD", s or "").upper())
 
 
 def _html_lines(page):

@@ -49,6 +49,7 @@ import puzzle_paths
 import series as series_meta
 import times_grids as tg
 from fetch_puzzle import puzzle_path, read_puzzle_file, write_puzzle_file
+from validate_base import letters  # an answer's A-Z, accents folded
 
 
 TOOL = "tools/file_georgeho_puzzles.py"
@@ -59,10 +60,6 @@ URL_DATE = re.compile(r"/(\d{4})/(\d{2})/(\d{2})/")
 LJ_ID = re.compile(r"livejournal\.com/(\d+)\.html")
 ENUM = re.compile(r"\s*\(([\d,\-\s]+)\)\s*$")
 VIA = "cryptics.georgeho.org (ODbL)"
-
-
-def letters(answer):
-    return re.sub(r"[^A-Z]", "", (answer or "").upper())
 
 
 def count_of(answer):

@@ -54,7 +54,6 @@ import io
 import json
 import re
 import sys
-import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -62,6 +61,7 @@ import book_queue
 import clue_text
 import puzzle_paths
 import reprints
+from validate_base import letters as _letters
 from fetch_puzzle import read_puzzle_file
 from groups import entry_id
 
@@ -79,11 +79,6 @@ MIN_ENTRIES = 3
 
 def _number(token):
     return int(re.sub(r"[|!]", "1", token))
-
-
-def _letters(word):
-    folded = unicodedata.normalize("NFD", word.upper())
-    return re.sub(r"[^A-Z]", "", folded)
 
 
 def _tidy(line):

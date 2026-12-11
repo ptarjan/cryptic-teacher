@@ -44,6 +44,7 @@ import sys
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
+from validate_base import letters  # an answer's A-Z, accents folded
 import enumeration  # a clue's printed counts; tools/enumeration.py
 from fetch_puzzle import (flatten_clue, http_bytes, puzzle_files, puzzle_path, read_puzzle_file,
                           separators, write_puzzle_file)
@@ -74,10 +75,6 @@ def uk_today():
 def game(bundle):
     """The cryptic's data out of one day's bundle, or None if it has none."""
     return next((g["data"] for g in bundle.get("games", ()) if g.get("gameId") == GAME_ID), None)
-
-
-def letters(text):
-    return re.sub(r"[^A-Z]", "", text.upper())
 
 
 def blog_naming(data, posts):

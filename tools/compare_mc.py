@@ -29,6 +29,7 @@ import re
 import statistics
 import app_tables  # needs the sys.path line above
 import clue_types
+from validate_base import letters as _whole_word
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MC_DIR = ROOT / "tools" / "data" / "minutecryptic"
@@ -92,10 +93,6 @@ def def_place(clue, d):
     if not after:
         return ", right at the end, so everything before it is wordplay."
     return ", sitting mid-clue, with wordplay either side of it."
-
-
-def _whole_word(s):
-    return re.sub(r"[^A-Z]", "", str(s or "").upper())
 
 
 def sense_block(ann, b):

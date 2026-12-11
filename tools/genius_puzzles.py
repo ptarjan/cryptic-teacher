@@ -42,6 +42,7 @@ import sys
 import urllib.error
 from pathlib import Path
 import enumeration
+from validate_base import letters  # an answer's A-Z, accents folded
 import fetch_fifteensquared as fsq
 import file_blog_puzzles
 import groups
@@ -1844,10 +1845,6 @@ def windows(rendered, clues):
                 end = next((s for s in starts[i + 1:] if s is not None), len(sec))
                 out[c["lights"][0]] = [fpp.STRIP_HEAD.sub("", sec[at])] + sec[at + 1:end]
     return out
-
-
-def letters(s):
-    return re.sub(r"[^A-Z]", "", s.upper())
 
 
 def sources(lines, answer):

@@ -57,6 +57,8 @@ from fetch_puzzle import (  # one glob, one reader, one puzzles/ for every tool
     blog_annotation, blog_facts_for, puzzle_files, read_puzzle_view,
     with_blog_facts)
 import puzzle_paths
+import validate_base
+from validate_base import letters  # an answer's A-Z, accents folded
 from groups import entry_id
 
 REPO = Path(__file__).resolve().parent.parent
@@ -173,7 +175,7 @@ def hidden_span(clue, fragment, answer):
     """
     fs, fe = span_of(clue, fragment)
     letters = [i for i in range(fs, fe) if clue[i].isalpha()]
-    want = re.sub(r"[^A-Z]", "", answer.upper())
+    want = validate_base.letters(answer)
     for k in range(len(letters) - len(want) + 1):
         run = letters[k:k + len(want)]
         if "".join(clue[i] for i in run).upper() == want:
@@ -272,10 +274,6 @@ def plan(entry):
     if not (p["hidden"] or p["fodder"] or p["indicator"]):
         return None
     return p
-
-
-def letters(s):
-    return re.sub(r"[^A-Z]", "", (s or "").upper())
 
 
 def clue_fodder(clue, ann, fodder, whole):

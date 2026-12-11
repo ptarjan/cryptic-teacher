@@ -57,6 +57,7 @@ import media_manifest as mm
 import mtime_cache
 import puzzle_paths
 import series as series_meta
+from validate_base import letters as _letters
 from fetch_puzzle import (read_puzzle_view,
     duplicated_clues,
     flatten_clue,
@@ -308,7 +309,7 @@ def infer_links(links, clues, lights):
             found.setdefault(leader, []).append(key)
     for leader, extra in found.items():
         rest = links[leader] + extra
-        answer = re.sub(r"[^A-Z]", "", html.unescape(clues[leader].get("answer") or "").upper())
+        answer = _letters(html.unescape(clues[leader].get("answer") or ""))
         for order in itertools.permutations(rest):
             if "".join(lights[k]["solution"] for k in (leader, *order)) == answer:
                 rest = list(order)
@@ -423,10 +424,6 @@ def blog_setters():
             if rec.get("setter"):
                 out[(rec["series"], rec["number"])] = rec["setter"]
     return out
-
-
-def _letters(text):
-    return re.sub(r"[^A-Z]", "", (text or "").upper())
 
 
 _WORDS = None

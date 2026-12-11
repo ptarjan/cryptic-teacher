@@ -44,6 +44,7 @@ The mark is shown beside the explanation, which a solver opens only once the
 clue is solved or revealed: it would hint that the definition is a pun.
 """
 import re
+from validate_base import letters as _letters
 
 TIGHT = 0.5
 
@@ -81,10 +82,6 @@ CHARLES NICO AMOS ABE ABEL ADAM ADA AGNES AIDAN HERMAN SELMA THELMA GILES LANA L
 ANGELA ANGUS BASIL BARRY""".split())
 # Ops that pick letters out of a word (first, last, alternate...).
 SELECT = {"first", "last", "middle", "outer", "alternate", "regular", "nth"}
-
-
-def _letters(s):
-    return re.sub("[^A-Z]", "", (s or "").upper())
 
 
 def _words(s):

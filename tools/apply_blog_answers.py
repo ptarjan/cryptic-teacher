@@ -42,6 +42,7 @@ import fetch_wp_blog
 import lean_tables
 import parse_timesforthetimes as ptt
 import provenance
+from validate_base import letters as _letters
 from fetch_puzzle import read_puzzle_file, reindex, write_puzzle_file
 from groups import entry_id
 
@@ -868,12 +869,6 @@ def settle(puzzle, fill, alts):
 #: --partial writes a puzzle the post leaves at most this many lights out of
 #: (Times for the Times leaves out one or two on purpose).
 MAX_OMITTED = 3
-
-
-def _letters(s):
-    """A-Z letters of `s`, accents folded as validate_annotations.letters does."""
-    folded = unicodedata.normalize("NFD", (s or "").upper())
-    return re.sub(r"[^A-Z]", "", folded)
 
 
 def annotated_answer(entry):

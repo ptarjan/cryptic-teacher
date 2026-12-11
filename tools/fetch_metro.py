@@ -57,6 +57,7 @@ from fetch_puzzle import (enumeration_separators, flatten_clue, http_bytes, has_
 from fetch_wayback import maybe_gunzip  # shared Wayback plumbing
 import series as series_meta  # puzzle_id(), default_setter(), day_count_number()
 from groups import entry_id
+from validate_base import letters  # an answer's A-Z, accents folded
 
 URL = "https://metro.co.uk/puzzles/cryptic-crossword/"
 SERIES = "metro"
@@ -182,7 +183,7 @@ def convert(data):
         # with zero crossing conflicts, which only happens at offset -1).
         idx0 = item["start"] - 1
         direction = "across" if item["dir"] == 0 else "down"  # dir 1 verified as down the same way
-        answer = re.sub(r"[^A-Z]", "", item["answer"].upper())
+        answer = letters(item["answer"])
         length = len(answer)
         row, col = divmod(idx0, cols)
         if black is not None and idx0 in black:

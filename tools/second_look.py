@@ -61,6 +61,7 @@ from pathlib import Path
 
 import claude_call
 import provenance
+from validate_base import letters  # an answer's A-Z, accents folded
 from groups import cells, entry_id, leader_of
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,10 +91,6 @@ def scanned_path():
 def switch_path():
     """The sweep's one switch: the sweep runs only while this file exists."""
     return Path(os.environ.get("CT_WORKTREE_ROOT") or Path.home() / ".cryptic-teacher") / "second-look.sweep"
-
-
-def letters(s):
-    return re.sub(r"[^A-Z]", "", (s or "").upper())
 
 
 def settled_ids(puzzle):

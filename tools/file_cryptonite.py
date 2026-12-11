@@ -62,6 +62,7 @@ import file_blog_puzzles
 import reconstruct_grid as rg
 import series as series_meta
 from fetch_puzzle import puzzle_path, write_puzzle_file
+from validate_base import letters  # an answer's A-Z, accents folded
 
 TOOL = "tools/file_cryptonite.py"
 URL = "https://github.com/aviaefrat/cryptonite"
@@ -260,10 +261,6 @@ def number_for(series, day, anchors, printed):
 
 
 # ------------------------------------------------------------------ grids
-
-def letters(answer):
-    return re.sub(r"[^A-Z]", "", answer.upper())
-
 
 def entries_of(rs):
     order = {"across": 0, "down": 1}

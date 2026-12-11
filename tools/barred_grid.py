@@ -20,8 +20,8 @@ between them exactly when no one light runs through both. A solution is the
 "r" for a bar on its right, "b" for a bar below it, "+" for both, "." for none.
 The grid's outer edge is never written.
 """
-import re
 from collections import defaultdict
+from validate_base import letters  # an answer's A-Z, accents folded
 
 SIZE = 12
 
@@ -29,10 +29,6 @@ SIZE = 12
 def shape(size):
     """(cols, rows) for a size: a side for a square grid, or (cols, rows)."""
     return (size, size) if isinstance(size, int) else tuple(size)
-
-
-def letters(answer):
-    return re.sub(r"[^A-Z]", "", (answer or "").upper())
 
 
 def lights_by_number(entries):
