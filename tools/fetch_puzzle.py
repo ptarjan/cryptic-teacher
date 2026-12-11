@@ -61,6 +61,7 @@ from pathlib import Path
 
 import lean_tables  # tables held without building the whole thing
 import sharded_table  # the big ledgers kept as shard folders
+from json_merge import puzzle_text, write_atomic  # every puzzle file's layout, written whole or not at all
 from http_fetch import RETRY_STATUSES, polite_bytes as http_bytes, polite_get as http_get, polite_reply
 import series as series_meta  # what each series IS; see tools/series.py
 import provenance  # where each puzzle came from; see tools/provenance.py
@@ -1009,23 +1010,7 @@ def write_shim(path, puzzle):
     are spelled refetches every puzzle once; the social cards are keyed on the
     puzzle's content instead (make_og_card.card_key) and do not notice.
     """
-    write_whole(shim_path(path), shim_text(path, puzzle))
-
-
-def write_whole(dest, text):
-    """Write `text` to `dest` whole or not at all: a sibling part file, flushed
-    to disk, then renamed over it. A kill (or the VM going down) mid-write then
-    leaves the old file or the new one, never an empty one for the next
-    reader to choke on (10-23: a bridge restart left empty .json/.js files)."""
-    dest = Path(dest)
-    part = dest.with_name(f".{dest.name}.part")
-    with open(part, "w", encoding="utf-8") as f:
-        f.write(text)
-        f.flush()
-        os.fsync(f.fileno())
-        ino = os.fstat(f.fileno()).st_ino
-    os.replace(part, dest)
-    return ino
+    write_atomic(shim_path(path), shim_text(path, puzzle))
 
 
 def shim_text(path, puzzle):
@@ -1286,7 +1271,7 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     # Whole or not at all: a long job's checkpoint (tools/durable.sh) commits
     # the corpus while its writer is still filing, and a kill mid-write must
     # not leave half a file for the next start to salvage.
-    write_whole(dest, json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n")
+    write_atomic(dest, puzzle_text(puzzle))
     if held and held.resolve() != dest.resolve():
         held.unlink()
     # A puzzle filed with its grid leaves the clues-only state: one id, one
@@ -4102,7 +4087,7 @@ def _changed_ids(commit):
 def _shim_hash(path):
     """Write the puzzle's shim: (its md5[:8], the inode written)."""
     text = shim_text(path, read_puzzle_view(path))
-    ino = write_whole(shim_path(path), text)
+    ino = write_atomic(shim_path(path), text)
     return hashlib.md5(text.encode("utf-8")).hexdigest()[:8], ino
 
 
@@ -4148,7 +4133,7 @@ def _read_shim_sigs(sig_file=None):
 
 def _write_shim_sigs(sigs):
     try:
-        write_whole(_shim_sig_file(), json.dumps(sigs, separators=COMPACT))
+        write_atomic(_shim_sig_file(), json.dumps(sigs, separators=COMPACT))
     except (OSError, subprocess.CalledProcessError):
         pass
 
@@ -4225,14 +4210,7 @@ def _copy_current_shim(path, v, d, record):
         return None
     if hashlib.md5(data).hexdigest()[:8] != v:
         return None
-    part = dest.with_name(f".{dest.name}.part")
-    with open(part, "wb") as f:
-        f.write(data)
-        f.flush()
-        os.fsync(f.fileno())
-        ino = os.fstat(f.fileno()).st_ino
-    os.replace(part, dest)
-    return ino
+    return write_atomic(dest, data)
 
 
 def _copy_from_siblings(stale, dirs):
@@ -4297,7 +4275,7 @@ def write_shims(ids):
                 continue
         except OSError:
             pass
-        write_whole(shim_path(f), text)
+        write_atomic(shim_path(f), text)
         n += 1
     return n
 
@@ -4365,7 +4343,7 @@ def reindex_from_deploy(lazy=True):
     _write_shim_sigs(seen)
     mark = puzzle_paths.PUZZLE_DIR / LAZY_SHIMS
     if unchecked:
-        write_whole(mark, f"{unchecked}\n")
+        write_atomic(mark, f"{unchecked}\n")
     else:
         mark.unlink(missing_ok=True)
     return (f"deployed index from {commit[:11]}: re-made {len(changed)} row(s), "
@@ -4422,7 +4400,7 @@ def reindex_from_deploy_once(lazy=True):
         stamp = _fresh_stamp()
         if stamp:
             try:
-                write_whole(_fresh_stamp_file(), json.dumps(stamp))
+                write_atomic(_fresh_stamp_file(), json.dumps(stamp))
             except (OSError, subprocess.CalledProcessError):
                 pass
         return line

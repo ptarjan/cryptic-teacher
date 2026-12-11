@@ -29,12 +29,12 @@ import collections
 import copy
 import json
 import multiprocessing
-import os
 import random
 import sys
 
 import annotation
 import fix_shape_suspects as fs
+import json_merge
 import puzzle_paths
 import wordplay as W
 
@@ -133,9 +133,7 @@ def do_puzzle(path):
         if apply:
             for k, new_ann, _ in kept:
                 puzzle["entries"][k]["annotation"] = new_ann
-            part = path.parent / f".{path.name}.part"
-            part.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-            os.replace(part, path)
+            json_merge.save_puzzle(path, puzzle)
             stat["puzzles_written"] += 1
     return stat, examples, left
 

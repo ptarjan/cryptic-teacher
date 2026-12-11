@@ -44,6 +44,7 @@ import threading
 from pathlib import Path
 
 import annotation
+import json_merge
 import nice_clue
 import puzzle_schema
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
@@ -306,7 +307,7 @@ def apply(limit):
                     got = put(puzzle, r["flags"])
                     if got:
                         annotation.drop_retired_flags(puzzle)    # a file written loses the retired flag everywhere
-                        path.write_text(json.dumps(puzzle_schema.order(puzzle), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+                        json_merge.save_puzzle(path, puzzle_schema.order(puzzle))
                         print(path)
                         n, clues = n + 1, clues + got
             seen.write(r["id"] + "\n")

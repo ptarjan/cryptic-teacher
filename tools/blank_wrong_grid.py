@@ -14,6 +14,7 @@ from pathlib import Path
 
 import clue_answer_fit
 import fetch_puzzle
+import json_merge
 import puzzle_paths
 
 
@@ -26,7 +27,7 @@ def blank(pid, reason, pins):
     for e in puzzle["entries"]:
         e.pop("solution", None)
     puzzle["solutions"] = {**(puzzle.get("solutions") or {}), "origin": "unsolved"}
-    Path(path).write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    json_merge.save_puzzle(path, puzzle)
     fetch_puzzle.write_shim(Path(path), puzzle)
     return len(wrong)
 

@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import byline
 import gale_listener
+import json_merge
 
 CROPS = Path(os.path.expanduser("~/.cache/archive_org_crops/titles"))
 TLS_PAGES = gale_listener.OCR_CACHE
@@ -109,7 +110,7 @@ def write(pid, name, apply):
         return False
     if apply:
         out = puzzle_schema.order({**data, "setter": name})
-        path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        json_merge.save_puzzle(path, out)
     return True
 
 

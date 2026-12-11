@@ -30,7 +30,6 @@ again); a leader that already has a hint, written for its own light, is queued f
 """
 import argparse
 import itertools
-import json
 import re
 import sys
 from pathlib import Path
@@ -429,10 +428,11 @@ def write_linked(path, puzzle):
     nothing the fetcher's corroboration reads, so the file is rewritten as the menders do
     (tools/mend_run_on_clues.py) rather than filed again."""
     import fetch_puzzle
+    import json_merge
     import puzzle_schema
     puzzle = puzzle_schema.order(puzzle_schema.prune(puzzle))
     path = Path(path)
-    path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    json_merge.save_puzzle(path, puzzle)
     fetch_puzzle.write_shim(path, puzzle)
 
 

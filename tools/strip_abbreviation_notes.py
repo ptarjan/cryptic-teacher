@@ -25,6 +25,7 @@ import subprocess
 import sys
 
 import annotation
+import json_merge
 import puzzle_schema
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -49,10 +50,7 @@ def strip_file(path, write):
         puzzle = json.load(fh)
     dropped = strip_puzzle(puzzle)
     if dropped and write:
-        part = os.path.join(os.path.dirname(path), f".{os.path.basename(path)}.part")
-        with open(part, "w", encoding="utf-8") as fh:
-            fh.write(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n")
-        os.replace(part, path)
+        json_merge.save_puzzle(path, puzzle)
     return dropped
 
 

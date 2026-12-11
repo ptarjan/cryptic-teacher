@@ -48,6 +48,8 @@ dump_lines of whatever is on disk, so a row typed in by hand (an annotating
 model editing the file) is staged in the canonical layout. Input that does not
 parse is staged as it is, and the merge refuses it later.
 """
+import contextlib
+import hashlib
 import json
 import os
 import subprocess
@@ -59,16 +61,45 @@ MISSING = object()
 
 
 def write_atomic(path, text):
-    """Write `text` to `path` whole or not at all: a temp file in the same
-    directory, flushed, then os.replace'd over it, so a reader (the burn
-    loading a source table) never sees a half-written file."""
+    """Write `text` (or bytes) to `path` whole or not at all: a temp file in the
+    same directory, flushed to disk, then os.replace'd over it, so a reader (the
+    burn loading a source table, its `git add`) never sees a half-written file,
+    and a kill mid-write leaves the old file or the new one (10-23: a bridge
+    restart left empty .json/.js files). Returns the new file's inode."""
     path = Path(path)
     part = path.with_name(f".{path.name}.{os.getpid()}.part")
-    with open(part, "w", encoding="utf-8") as f:
-        f.write(text)
+    with open(part, "wb") as f:
+        f.write(text if isinstance(text, bytes) else text.encode("utf-8"))
         f.flush()
         os.fsync(f.fileno())
+        ino = os.fstat(f.fileno()).st_ino
     os.replace(part, path)
+    return ino
+
+
+@contextlib.contextmanager
+def locked(path):
+    """Exclusive hold on `path` for a read-then-write, across processes. The
+    lock is a file of its own, not `path`, whose inode write_atomic replaces.
+    Not re-entrant."""
+    import fcntl  # POSIX only, imported where used: the desktop's OCR code imports this module and runs on Windows
+    folder = Path.home() / ".cache" / "cryptic-teacher" / "locks"
+    folder.mkdir(parents=True, exist_ok=True)
+    name = hashlib.sha1(str(Path(path).resolve()).encode()).hexdigest()[:16]
+    with open(folder / name, "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
+def puzzle_text(puzzle):
+    """A puzzle (or clues-only) file's text: the one layout every writer and merge stores."""
+    return json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n"
+
+
+def save_puzzle(path, puzzle):
+    """A sweep's rewrite of the file at `path`, whole or not at all. A fetcher or an annotator
+    files through fetch_puzzle.write_puzzle_file instead, which checks what it writes."""
+    write_atomic(path, puzzle_text(puzzle))
 
 
 def dump_lines(held):
@@ -477,7 +508,7 @@ def main_puzzle(o_path, a_path, b_path):
                         "-L", "other", a_path, o_path, b_path], check=False)
         return 1
     with open(a_path, "w", encoding="utf-8") as f:
-        f.write(json.dumps(merged, indent=1, ensure_ascii=False) + "\n")
+        f.write(puzzle_text(merged))
     return 0
 
 

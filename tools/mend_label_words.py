@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import fetch_puzzle
+import json_merge
 import label_words
 
 
@@ -36,7 +37,7 @@ def main(argv):
                 print(f"{path.stem} {a['number']}-{a['direction']}: {a['clue']['text']!r} -> {b['clue']['text']!r}"
                       f"{' (hint)' if a.get('annotation') else ''}")
         if write:
-            path.write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            json_merge.save_puzzle(path, new)
             fetch_puzzle.write_shim(path, new)
     for line in left:
         print("LEFT", line)

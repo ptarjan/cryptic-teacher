@@ -104,6 +104,7 @@ from pathlib import Path
 
 import annotation
 import clue_shapes as cs
+import json_merge
 import puzzle_paths
 import puzzle_schema
 import shape_suspects as ss
@@ -307,9 +308,7 @@ def do_puzzle(pid):
                 puzzle["entries"][k]["annotation"] = new_ann
             for k, new_ann, _ in kept:
                 puzzle["entries"][k]["annotation"] = new_ann
-            part = path.parent / f".{path.name}.part"
-            part.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-            os.replace(part, path)
+            json_merge.save_puzzle(path, puzzle)
             stat["puzzles_written"] += 1
     return out
 
@@ -499,9 +498,7 @@ def do_rule_puzzle(pid):
     if kept and apply:
         for k, new_ann, _ in kept:
             puzzle["entries"][k]["annotation"] = new_ann
-        part = path.parent / f".{path.name}.part"
-        part.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        os.replace(part, path)
+        json_merge.save_puzzle(path, puzzle)
         stat["puzzles_written"] += 1
     return stat, examples
 

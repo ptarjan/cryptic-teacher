@@ -58,6 +58,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 import clues_only
 import enumeration
+import json_merge
 import puzzle_paths
 from groups import entry_id
 
@@ -380,7 +381,17 @@ def load():
 
 def save(data):
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
-    LEDGER.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
+    json_merge.write_atomic(LEDGER, json.dumps(data, indent=1, sort_keys=True) + "\n")
+
+
+def alone(cmd):
+    """`cmd` with the ledger held from its load to its save: the burn's workers record at once, and
+    one that loaded before another saved would drop the other's row."""
+    @functools.wraps(cmd)
+    def run(args):
+        with json_merge.locked(LEDGER):
+            return cmd(args)
+    return run
 
 
 def skipped(data, kind):
@@ -398,6 +409,7 @@ def spent_retry(held, data, pid):
     return bool(provenance.model_partial(held[1])) and pid not in skipped(data, "solve")
 
 
+@alone
 def cmd_record(args):
     if media_outage(args.reason):   # even --judged: no media disk says nothing about the puzzle
         print(f"not recording {args.id}: the media disk is missing, it stays due")
@@ -434,6 +446,7 @@ def cmd_record(args):
           f"{args.id} failed on this puzzle and is skipped until it changes")
 
 
+@alone
 def cmd_clear(args):
     if not (args.ids or args.reason or args.all):
         sys.exit("failed_inputs.py clear: name the ids, a --reason, or --all")
@@ -560,6 +573,7 @@ def cmd_triage(args):
         print(f"{len(recs)}\t{dates[0]}..{dates[-1]}\t{by}\t{cls}\te.g. {' '.join(sorted(i for i, _ in recs)[:3])}")
 
 
+@alone
 def cmd_summary(args):
     """One log line: how many items are held out, and which.
 

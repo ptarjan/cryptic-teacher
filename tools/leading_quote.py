@@ -42,7 +42,6 @@ clean() would still change. Offsets into the clue move with the text
 """
 import copy
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -169,6 +168,7 @@ def normalise_clues_only(record):
 def main(argv=None):
     import argparse
 
+    import json_merge
     import puzzle_paths
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true")
@@ -199,9 +199,7 @@ def main(argv=None):
         for _, t in bad:
             print(f"{path}\t{t!r} -> {clean(t)!r}")
         if not args.dry_run:
-            part = path.with_name(f".{path.name}.part")
-            part.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-            os.replace(part, path)
+            json_merge.save_puzzle(path, out)
     print(f"{clues} clues in {files} files{' (dry run)' if args.dry_run else ''}", file=sys.stderr)
     return 0
 

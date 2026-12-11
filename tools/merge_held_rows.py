@@ -165,7 +165,7 @@ def merge_shard(path, busy):
         return False
     if out:
         p.parent.mkdir(parents=True, exist_ok=True)
-        replace(p, "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in out) + "\n]\n")
+        json_merge.write_atomic(p, "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in out) + "\n]\n")
     else:
         p.unlink(missing_ok=True)
     return True
@@ -204,12 +204,12 @@ def merge_file(path):
             return False
         with sharded_table.locked():
             if text_of(path) == work:
-                replace(Path(path), merged)
+                json_merge.write_atomic(path, merged)
                 return True
     with sharded_table.locked():
         _, merged = merge_text(path)
         if merged is not None:
-            replace(Path(path), merged)
+            json_merge.write_atomic(path, merged)
         return merged is not None
 
 
@@ -242,13 +242,6 @@ def three_way(path, head, work):
             print(f"merge_held_rows: {path} would not merge; left as it is", file=sys.stderr)
             return None
         return a.read_text()
-
-
-def replace(path, text):
-    """In one step: a reader and `git add` never see half a file."""
-    part = path.with_name(f".{path.name}.merge.part")
-    part.write_text(text)
-    part.replace(path)
 
 
 def main(paths):

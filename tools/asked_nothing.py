@@ -24,9 +24,10 @@ import hashlib
 import json
 import os
 import sys
-import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
+
+import json_merge
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
@@ -73,10 +74,7 @@ def load():
 
 def save(data):
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=LEDGER.parent, prefix=LEDGER.name + ".")
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(data, f, sort_keys=True)
-    os.replace(tmp, LEDGER)
+    json_merge.write_atomic(LEDGER, json.dumps(data, sort_keys=True))
 
 
 def key(field, pid):
@@ -92,19 +90,14 @@ def is_held(data, field, pid, rules=None, phash=None):
 
 
 def record(field, ids):
-    data = load()
     rules = rules_version()
     now = datetime.now(UTC).isoformat(timespec="seconds")
-    n = 0
-    for pid in ids:
-        ph = puzzle_hash(pid)
-        if ph is None:
-            continue
-        data[key(field, pid)] = {"puzzle": ph, "rules": rules, "at": now}
-        n += 1
-    if n:
-        save(data)
-    return n
+    rows = {key(field, pid): {"puzzle": ph, "rules": rules, "at": now}
+            for pid in ids if (ph := puzzle_hash(pid)) is not None}
+    if rows:
+        with json_merge.locked(LEDGER):
+            save({**load(), **rows})
+    return len(rows)
 
 
 def unheld(field, ids):
@@ -130,10 +123,12 @@ def main(argv=None):
     elif args.op == "held":
         return 0 if args.ids and is_held(load(), args.field, args.ids[0]) else 1
     else:
-        data = load()
-        for k in [k for k in data if k.startswith(args.field + "/") and (not args.ids or k.split("/", 1)[1] in args.ids)]:
-            del data[k]
-        save(data)
+        with json_merge.locked(LEDGER):
+            data = load()
+            for k in [k for k in data
+                      if k.startswith(args.field + "/") and (not args.ids or k.split("/", 1)[1] in args.ids)]:
+                del data[k]
+            save(data)
     return 0
 
 

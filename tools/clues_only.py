@@ -275,6 +275,7 @@ def write(record, root=None):
     import puzzle_integrity
     import puzzle_schema
     import dashes
+    import json_merge
     import leading_quote
     import quotes
     record = quotes.straighten_clues_only(record)   # stored straight, like puzzles/
@@ -288,8 +289,7 @@ def write(record, root=None):
     puzzle_integrity.refuse_bad_clues_only(record)
     path = path_for(record["id"], root)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n",
-                    encoding="utf-8")
+    json_merge.save_puzzle(path, record)
     return path
 
 

@@ -57,7 +57,6 @@ quote that quote() would still change.
 """
 import copy
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -219,6 +218,7 @@ def normalise_clues_only(record):
 def main(argv=None):
     import argparse
 
+    import json_merge
     import puzzle_paths
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true")
@@ -248,9 +248,7 @@ def main(argv=None):
             continue
         files, clues = files + 1, clues + n
         if not args.dry_run:
-            part = path.with_name(f".{path.name}.part")
-            part.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-            os.replace(part, path)
+            json_merge.save_puzzle(path, out)
     print(f"{'would normalise' if args.dry_run else 'normalised'} {clues} clues and {quoted} stale "
           f"annotation quotes in {files} of {len(paths)} files")
     return 0

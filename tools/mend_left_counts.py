@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import fetch_puzzle
+import json_merge
 
 
 def mend_file(path, write=False):
@@ -27,7 +28,7 @@ def mend_file(path, write=False):
     was = {(e["number"], e["direction"]): e for e in puzzle["entries"]}
     lights = [f"{e['number']}-{e['direction']}" for e in mended["entries"] if e is not was[(e["number"], e["direction"])]]
     if write:
-        path.write_text(json.dumps(mended, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        json_merge.save_puzzle(path, mended)
         fetch_puzzle.write_shim(path, mended)
     return lights
 

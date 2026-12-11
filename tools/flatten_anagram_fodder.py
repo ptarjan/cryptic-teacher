@@ -35,6 +35,7 @@ import os
 import subprocess
 import sys
 
+import json_merge
 import puzzle_schema
 import validate_annotations
 
@@ -101,10 +102,7 @@ def flatten_file(path, write):
         puzzle = json.load(fh)
     done, left = flatten_puzzle(puzzle)
     if done and write:
-        part = os.path.join(os.path.dirname(path), f".{os.path.basename(path)}.part")
-        with open(part, "w", encoding="utf-8") as fh:
-            fh.write(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n")
-        os.replace(part, path)
+        json_merge.save_puzzle(path, puzzle)
     return done, left
 
 

@@ -496,10 +496,8 @@ def main():
         for eid, used, b, c in got:
             print(f"{os.path.basename(path)[:-5]}#{eid} [{', '.join(dict.fromkeys(used))}]\n  before: {b}\n  after:  {c}")
         if a.write:
-            part = os.path.join(os.path.dirname(path), f".{os.path.basename(path)}.part")
-            with open(part, "w", encoding="utf-8") as fh:
-                fh.write(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n")
-            os.replace(part, path)
+            import json_merge
+            json_merge.save_puzzle(path, puzzle)
     print(f"{clues} clues in {puzzles} puzzles{' rewritten' if a.write else ' would change'}", file=sys.stderr)
 
 

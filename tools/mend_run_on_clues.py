@@ -598,11 +598,12 @@ def mend_file(path, write=False, annotated=False, queued=None, skipped=None):
     """(done, refused) for the puzzle file at `path`, rewritten when `write` and anything was mended. See
     mend_puzzle for `annotated`, `queued` and `skipped`."""
     import fetch_puzzle
+    import json_merge
     path = Path(path)
     puzzle = json.loads(path.read_text(encoding="utf-8"))
     done, refused = mend_puzzle(puzzle, annotated, skipped, queued)
     if done and write:
-        path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        json_merge.save_puzzle(path, puzzle)
         fetch_puzzle.write_shim(path, puzzle)
     return done, refused
 

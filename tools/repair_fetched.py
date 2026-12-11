@@ -1605,7 +1605,7 @@ def renumber_file(path, puzzle, number, apply_it=False):
     if not apply_it:
         return dest
     moved = dict(puzzle, id=pid, number=number)
-    fetcher.write_whole(dest, json.dumps(moved, indent=1, ensure_ascii=False) + "\n")
+    fetcher.write_atomic(dest, fetcher.puzzle_text(moved))
     path.unlink()
     shim = puzzle_paths.shim_path(path)
     if shim.exists():

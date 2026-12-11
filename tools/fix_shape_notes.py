@@ -7,6 +7,7 @@ import itertools
 import json
 import re
 
+import json_merge
 import validate_annotations as V
 import wordplay as W
 from fix_shape_base import walk, leaf
@@ -719,9 +720,7 @@ def run_doubled_apostrophes(apply, root="puzzles"):
             continue
         clues, files = clues + n, files + 1
         if apply:
-            part = p.with_name(f".{p.name}.part")
-            part.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n")
-            part.replace(p)
+            json_merge.save_puzzle(p, puzzle)
     print(f"{'mended' if apply else 'would mend'} {clues} clues in {files} puzzles")
 
 

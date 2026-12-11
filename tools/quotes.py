@@ -18,7 +18,6 @@ enumeration.rewrite_entry, which moves every offset into it (a definition's
     python3 tools/quotes.py FILE...    # just those
 """
 import copy
-import json
 import re
 import sys
 import unicodedata
@@ -235,6 +234,7 @@ def curly(puzzle):
 
 
 def main(argv):
+    import json_merge
     import puzzle_paths
     from fetch_puzzle import read_puzzle_file
     paths = [Path(a) for a in argv] or puzzle_paths.puzzle_files()
@@ -244,8 +244,7 @@ def main(argv):
         found = sum(sum(c in CURLY for c in text) for _, _, text in curly(puzzle))
         if not found:
             continue
-        body = json.dumps(straighten(puzzle), indent=1, ensure_ascii=False) + "\n"
-        path.write_text(body, encoding="utf-8")
+        json_merge.save_puzzle(path, straighten(puzzle))
         files += 1
         chars += found
     print(f"straightened {chars} quote marks in {files} of {len(paths)} files")

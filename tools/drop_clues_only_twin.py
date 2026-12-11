@@ -26,6 +26,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import json_merge
 import puzzle_schema
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -128,7 +129,7 @@ def main(argv):
                 forced = False
             elif changed:
                 # Keys in the schema's order, as every puzzle writer keeps them.
-                (ROOT / name).write_text(json.dumps(puzzle_schema.order(puzzle), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+                json_merge.save_puzzle(ROOT / name, puzzle_schema.order(puzzle))
                 subprocess.run(["git", "add", "--", name], cwd=ROOT, check=True)
         if why and not forced:
             kept += 1

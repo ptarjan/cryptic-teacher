@@ -185,6 +185,7 @@ def mend(puzzle):
 
 def main(argv):
     import fetch_puzzle
+    import json_merge
     import puzzle_paths
     if len(argv) < 2 or argv[0] not in ("check", "mend"):
         print(__doc__, file=sys.stderr)
@@ -211,7 +212,7 @@ def main(argv):
                  if (e["position"], e["length"]) != (n["position"], n["length"])]
         print(f"{pid}\tmend\t{'; '.join(diffs)}")
         if write:
-            Path(path).write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            json_merge.save_puzzle(path, new)
             fetch_puzzle.write_shim(Path(path), new)
     return 0
 

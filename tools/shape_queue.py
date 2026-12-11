@@ -38,7 +38,6 @@ and every row a run touched rewrote the whole 2 MB blob. A run's read-modify-wri
 import collections
 import contextlib
 import functools
-import hashlib
 import importlib
 import json
 import os
@@ -49,6 +48,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import json_merge
 import style_profile
 
 DATA = Path(__file__).resolve().parent / "data"
@@ -1407,29 +1407,17 @@ def listed_for_run(puzzle):
     return {**_by_entry(puzzle, was), **listed(puzzle)}
 
 
-@contextlib.contextmanager
 def locked():
-    """Exclusive lock for a read-modify-write of the list (any shard). The lock is a file of
-    its own, not PATH, because write() replaces each file's inode."""
-    lock = Path(tempfile.gettempdir()) / f"ct-shape-queue-{hashlib.sha1(str(PATH).encode()).hexdigest()[:12]}.lock"
-    import fcntl  # POSIX-only, imported where used: the desktop OCR code imports this module and runs on Windows
-    with open(lock, "w") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        yield
+    """Exclusive lock for a read-modify-write of the list (any shard)."""
+    return json_merge.locked(PATH)
 
 
 def write(text, path=None):
-    """Replace the list with `text` in one step (a temp file beside it, then
-    os.replace), so a reader, and the burn's `git add`, which takes no lock,
-    sees the old file or the new one and never a truncated half: 16 "Annotate"
-    commits (10-17) captured it empty while done() rewrote it in place."""
-    path = Path(path or PATH)
-    part = path.with_name(f".{path.name}.{os.getpid()}.part")
-    with open(part, "w", encoding="utf-8") as f:
-        f.write(text)
-        f.flush()
-        os.fsync(f.fileno())
-    os.replace(part, path)
+    """Replace the list with `text` in one step (json_merge.write_atomic), so a
+    reader, and the burn's `git add`, which takes no lock, sees the old file or
+    the new one and never a truncated half: 16 "Annotate" commits (10-17)
+    captured it empty while done() rewrote it in place."""
+    json_merge.write_atomic(path or PATH, text)
 
 
 def dump(out):

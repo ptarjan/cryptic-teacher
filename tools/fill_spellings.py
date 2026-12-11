@@ -23,6 +23,7 @@ import re
 import sys
 from pathlib import Path
 
+import json_merge
 import lesson_checks as L
 import puzzle_schema
 import validate_annotations as V
@@ -91,9 +92,7 @@ def _job(args):
     if broke:
         return path, [], before, before, True
     if done and write:
-        part = Path(path).with_name(f".{Path(path).name}.part")
-        part.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        os.replace(part, path)
+        json_merge.save_puzzle(path, puzzle)
     return path, done, before, after, False
 
 
