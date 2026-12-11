@@ -26040,8 +26040,6 @@ def read_solution(img, sol, grid, above=False, lean=False, enums=None):
     boxes += cuts
     boxes = [b for b in boxes if 200 <= b[2] - b[0] <= 800 and SQUARE_MIN <= (b[2] - b[0]) / max(b[3] - b[1], 1) <= SQUARE_MAX]
     classify = paper_of(d).key in CELLS_CLASSIFIED
-    if not boxes and not classify:
-        return {}, {"refused": f"the ink under the heading is {bw}x{bh}"}
     path = CROPS / "solutions" / f"{d.name}_{sol['number']}.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     best = None
@@ -26060,10 +26058,13 @@ def read_solution(img, sol, grid, above=False, lean=False, enums=None):
             best = (answers, stats)
         if stats["blocks"] >= SOLUTION_BLOCKS:
             break
-    if (best is None or best[1]["blocks"] < SOLUTION_BLOCKS) and classify:
+    if best is None or best[1]["blocks"] < SOLUTION_BLOCKS:
         # No ink box is the grid (joined to a neighbour's ink, or its frame broken): the lattice
         # in the window whose blocks match the puzzle's is, its frame kept in a quarter cell's
         # margin. Its read stands only as any read does, by its own blocks (SOLUTION_BLOCKS).
+        # Every paper alike (the Telegraph's, FT's and the others' grids, not only the Times'): 12-11, 6 of 7 Telegraph
+        # grids refused "its blocks are not the puzzle's" at 0.63-0.87 hold the puzzle's lattice, agreement 1.0 on matched_box, which only
+        # a CELLS_CLASSIFIED paper's read took.
         found = matched_box(window, grid, (200, min(800, window.width, window.height)))
         if found and found[0] >= SOLUTION_BLOCKS:
             pad = int(round(found[2] / 4))
@@ -27467,6 +27468,8 @@ _SOLUTION_PINS = {# read_framed cuts "readStrips" (the VLM's second read of the 
                 "88ef2bdbda17b7ee": "432a5818529a9b11",
                 # squares() cuts a tall ink box down to its width however tall: only a grid every box was refused for is read, no kept reading moves (due once as the TALL_INK reason).
                 "fabc2d3eb53e98d7": "432a5818529a9b11",
+                # read_solution's matched_box fallback runs for every paper (a grid refused for its blocks or its ink only): no kept reading moves, due once as MATCHED_EVERY_PAPER (matched_stale).
+                "036241e135774875": "432a5818529a9b11",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
                 "3bf9664e2bb31cf2": "432a5818529a9b11",
                 # NATION_ANCHORS moved to nation_anchors.py and run to 1969-12: a Nation title's expected number, no paper's reading.
@@ -27679,7 +27682,8 @@ def solved(sol, grid, above=False, lean=False, enums=None):
                 and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
                 and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
                 and not reframe_stale(kept) and not latticed_stale(kept) and not raw_stale(kept, d, sol["number"])
-                and not softy_stale(kept) and not second_vote_stale(kept) and not strip_stale(kept)):
+                and not softy_stale(kept) and not second_vote_stale(kept) and not strip_stale(kept)
+                and not matched_stale(kept)):
             return few_unsure(kept["answers"], kept["stats"], grid)
     img = page(d, leaf)
     answers, stats = read_solution(img, sol, grid, above=above, lean=lean, enums=enums)
@@ -27689,7 +27693,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
                                "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
                                "clashed": True, "reframed": True, "raw": True, "softy": True,
-                               "latticed": True, "voted": True, "stripped": True}))
+                               "latticed": True, "voted": True, "stripped": True, "gridMatched": True}))
     tmp.replace(path)
     return few_unsure(answers, stats, grid)
 
@@ -27900,6 +27904,22 @@ def latticed_stale(kept):
     return not kept.get("latticed") and (kept.get("stats") or {}).get("refused") == BLOCKS_REFUSED
 
 
+def matched_scope(name, number):
+    """Whether solution `number` of edition dir `name` has no kept reading made with read_solution's matched_box fallback open to every paper
+    (solved()'s file name_number.json without its "gridMatched" mark, or none): the reading the MATCHED_EVERY_PAPER reason reads again once."""
+    try:
+        return not json.loads((CROPS / "solution_reads" / f"{name}_{number}.json").read_text()).get("gridMatched")
+    except (OSError, ValueError, AttributeError):
+        return True
+
+
+def matched_stale(kept):
+    """Whether solved()'s kept reading `kept` was refused for its grid (GRID_REFUSALS: its blocks, or no square ink under the heading) before
+    matched_box's lattice was tried for every paper (no "gridMatched" mark): read again once, the kept code key the same
+    (_SOLVED_PINS; a reading that was not refused stands as it is)."""
+    return not kept.get("gridMatched") and str((kept.get("stats") or {}).get("refused") or "").startswith(GRID_REFUSALS)
+
+
 def raw_scope(name, number):
     """Whether solution `number` of edition dir `name` has no kept reading made with both pictures (solved()'s file
     name_number.json without its "raw" mark, or none): every paper and year alike, a reading short of lights is read again once for
@@ -28104,6 +28124,8 @@ _SOLVED_PINS = {# read_framed's readStrips: a short grid only (strip_stale, READ
                 "cdea1784ff5f5a8f": "7b8626d90cfd4f57",
                 # squares(): a tall ink box is cut to its width: a refused grid only, no kept reading moves.
                 "d2ac7adc8f66d2d3": "7b8626d90cfd4f57",
+                # matched_box's fallback for every paper: a refused grid only (matched_stale reads a kept refused reading once).
+                "169b4297724417c6": "7b8626d90cfd4f57",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
                 "6320a99751c063f0": "a3a5f0012035b095",
                 # NATION_ANCHORS moved to nation_anchors.py and run to 1969-12: a Nation title's expected number, no paper's reading.

@@ -8490,6 +8490,38 @@ for r, row in enumerate(mg):
 m_agree, m_box, _ = f.matched_box(mw, mg, (200, 400))
 check("a grid joined to a neighbour's ink is found by its blocks", (1.0, True),
       (m_agree, all(abs(a - b) <= 4 for a, b in zip(m_box, (100, 100, 350, 350)))))
+# read_solution(): a grid joined to ink either side (no square cut) is read on matched_box's lattice for every paper, not only a
+# CELLS_CLASSIFIED one's (12-11: Telegraph grids refused "its blocks are not the puzzle's" held the puzzle's lattice at agreement 1.0).
+gled = Path(os.environ["TMP"]) / "GaleTelegraph1976UKEnglish" / "1976-05-01"
+gled.mkdir(parents=True)
+gpg = Image.new("L", (1200, 1400), 255)
+gd = ImageDraw.Draw(gpg)
+gd.rectangle((150, 160, 400, 410), outline=0, width=3)
+for k in range(1, 5):
+    gd.line((150 + 50 * k, 160, 150 + 50 * k, 410), fill=0, width=2)
+    gd.line((150, 160 + 50 * k, 400, 160 + 50 * k), fill=0, width=2)
+gd.rectangle((20, 160, 150, 410), fill=0)
+gd.rectangle((400, 160, 540, 410), fill=0)
+for r, row in enumerate(mg):
+    for c, ch in enumerate(row):
+        if ch == "#":
+            gd.rectangle((150 + 50 * c, 160 + 50 * r, 200 + 50 * c, 210 + 50 * r), fill=0)
+gpg.save(gled / "leaf_0003.jpg")
+_worded, f.worded = f.worded, lambda word, enum=None: True
+stats_blocks = 1.0
+seen.clear()
+got, info = f.read_solution(f.page(gled, 3), {**sol, "dir": gled}, mg)
+f.worded = _worded
+check("a Telegraph grid joined to ink either side is read on the lattice matched by the puzzle's blocks (not a CELLS_CLASSIFIED paper)",
+      (False, {"1-across": "ABC"}, False, 1.0),
+      (f.paper_of(gled).key in f.CELLS_CLASSIFIED, got, "refused" in info, info.get("matched")))
+check("...a stale refused kept reading is read again once for it; a marked one, or one not refused for its grid, is not",
+      (True, False, False, False),
+      (f.matched_stale({"stats": {"refused": f.BLOCKS_REFUSED}}), f.matched_stale({"gridMatched": True, "stats": {"refused": f.BLOCKS_REFUSED}}),
+       f.matched_stale({"stats": {"blocks": 1.0}}), f.matched_stale({"stats": {"refused": "no ink under the heading"}})))
+check("...and one refused for the ink under the heading is read again too",
+      (True, True),
+      (f.matched_stale({"stats": {"refused": "the ink under the heading is 326x600"}}), f.matched_scope("no_such_edition", 1)))
 # aligned_framings(): with a matched lattice, a framing whose blocks agree near its reads whole; one
 # far under (times-3938's at 0.796, rows off the grid) reads only the cells its rules cut as the
 # matched lattice's do, here the first row of a lattice 3px a row short.
