@@ -381,6 +381,67 @@ def planes_words(planes, which):
     return words
 
 
+def _chosen_words(img, which, state, chosen):
+    """The words of RapidOCR reader `which` over `img` whose lines `chosen(origin)` takes (origin: each detected line's four
+    corners in the upscaled image; it answers the set of line numbers to recognise), read as windowed_words and narrow_words
+    describe."""
+    import hashlib
+    import numpy as np
+    crop = img.convert("RGB")
+    if not crop.width or not crop.height:
+        return []
+    crop = crop.resize((crop.width * UPSCALE, crop.height * UPSCALE))
+    if too_thin(crop.width, crop.height, which):
+        return []
+    det = engine("ch")
+    key = hashlib.sha1(crop.tobytes()).hexdigest()
+    seen = getattr(state, "detected", None)
+    if seen is None or seen[0] != key:
+        im = det.load_img(np.asarray(crop))
+        raw_h, raw_w = im.shape[:2]
+        im, ratio_h, ratio_w = det.preprocess(im)
+        op = {"preprocess": {"ratio_h": ratio_h, "ratio_w": ratio_w}}
+        im, op = det.maybe_add_letterbox(im, op)
+        boxes, _ = det.auto_text_det(im)
+        seen = state.detected = (key, im, boxes, None if boxes is None else det._get_origin_points(boxes, op, raw_h, raw_w))
+    _, im, boxes, origin = seen
+    if boxes is None:
+        return []
+    # Each line's crop size as get_crop_img_list cuts it (a tall one turned on its side).
+    sizes = []
+    for p in boxes:
+        w = int(max(np.linalg.norm(p[0] - p[1]), np.linalg.norm(p[2] - p[3])))
+        h = int(max(np.linalg.norm(p[0] - p[3]), np.linalg.norm(p[1] - p[2])))
+        sizes.append((h, w) if h * 1.0 / w >= 1.5 else (w, h))
+    ratios = [w / float(h) for w, h in sizes]
+    inside = chosen(origin)
+    eng = engine(which)
+    rec = eng.text_rec
+    order = np.argsort(np.array(ratios))
+    read = {}
+    for beg in range(0, len(boxes), rec.rec_batch_num):
+        batch = order[beg:beg + rec.rec_batch_num]
+        mine = [int(i) for i in batch if int(i) in inside]
+        if not mine:
+            continue
+        _, height, width = rec.rec_image_shape[:3]
+        widest = max([width / height] + [ratios[int(i)] for i in batch])
+        crops = eng.get_crop_img_list(im, [boxes[i] for i in mine])
+        norm = np.concatenate([rec.resize_norm_img(c, widest)[np.newaxis, :] for c in crops]).astype(np.float32)
+        preds = rec.session(norm)[0]
+        for i, res in zip(mine, rec.postprocess_op(preds, False, wh_ratio_list=[ratios[i] for i in mine],
+                                                   max_wh_ratio=widest)):
+            read[i] = res
+    words = []
+    for i in sorted(read):
+        text, score = read[i][0], read[i][1]
+        if float(score) >= eng.text_score:
+            xs, ys = origin[i][:, 0].tolist(), origin[i][:, 1].tolist()
+            words.append((int(min(xs) / UPSCALE), int(min(ys) / UPSCALE), int(max(xs) / UPSCALE),
+                          int(max(ys) / UPSCALE), text))
+    return words
+
+
 def windowed_words(img, which, windows, state):
     """read_words(img, which) for RapidOCR reader `which`, kept to the lines
     whose detected box meets one of `windows` ((x0, y0, x1, y1) in `img`'s
@@ -393,63 +454,10 @@ def windowed_words(img, which, windows, state):
     attributes: a threading.local) keeps the detector's boxes of the last
     image for the next reader, whose detector is the same. Not cached: it is
     only part of the whole read."""
-    import hashlib
-    import numpy as np
-    crop = img.convert("RGB")
-    if not crop.width or not crop.height:
-        return []
-    crop = crop.resize((crop.width * UPSCALE, crop.height * UPSCALE))
-    if too_thin(crop.width, crop.height, which):
-        return []
-    det = engine("ch")
-    key = hashlib.sha1(crop.tobytes()).hexdigest()
-    seen = getattr(state, "detected", None)
-    if seen is None or seen[0] != key:
-        im = det.load_img(np.asarray(crop))
-        raw_h, raw_w = im.shape[:2]
-        im, ratio_h, ratio_w = det.preprocess(im)
-        op = {"preprocess": {"ratio_h": ratio_h, "ratio_w": ratio_w}}
-        im, op = det.maybe_add_letterbox(im, op)
-        boxes, _ = det.auto_text_det(im)
-        seen = state.detected = (key, im, boxes, None if boxes is None else det._get_origin_points(boxes, op, raw_h, raw_w))
-    _, im, boxes, origin = seen
-    if boxes is None:
-        return []
-    # Each line's crop size as get_crop_img_list cuts it (a tall one turned on its side).
-    sizes = []
-    for p in boxes:
-        w = int(max(np.linalg.norm(p[0] - p[1]), np.linalg.norm(p[2] - p[3])))
-        h = int(max(np.linalg.norm(p[0] - p[3]), np.linalg.norm(p[1] - p[2])))
-        sizes.append((h, w) if h * 1.0 / w >= 1.5 else (w, h))
-    ratios = [w / float(h) for w, h in sizes]
-    inside = {i for i, o in enumerate(origin)
-              if any(o[:, 0].min() / UPSCALE < w[2] and o[:, 0].max() / UPSCALE > w[0]
-                     and o[:, 1].min() / UPSCALE < w[3] and o[:, 1].max() / UPSCALE > w[1] for w in windows)}
-    eng = engine(which)
-    rec = eng.text_rec
-    order = np.argsort(np.array(ratios))
-    read = {}
-    for beg in range(0, len(boxes), rec.rec_batch_num):
-        batch = order[beg:beg + rec.rec_batch_num]
-        mine = [int(i) for i in batch if int(i) in inside]
-        if not mine:
-            continue
-        _, height, width = rec.rec_image_shape[:3]
-        widest = max([width / height] + [ratios[int(i)] for i in batch])
-        crops = eng.get_crop_img_list(im, [boxes[i] for i in mine])
-        norm = np.concatenate([rec.resize_norm_img(c, widest)[np.newaxis, :] for c in crops]).astype(np.float32)
-        preds = rec.session(norm)[0]
-        for i, res in zip(mine, rec.postprocess_op(preds, False, wh_ratio_list=[ratios[i] for i in mine],
-                                                   max_wh_ratio=widest)):
-            read[i] = res
-    words = []
-    for i in sorted(read):
-        text, score = read[i][0], read[i][1]
-        if float(score) >= eng.text_score:
-            xs, ys = origin[i][:, 0].tolist(), origin[i][:, 1].tolist()
-            words.append((int(min(xs) / UPSCALE), int(min(ys) / UPSCALE), int(max(xs) / UPSCALE),
-                          int(max(ys) / UPSCALE), text))
-    return words
+    return _chosen_words(img, which, state, lambda origin: {
+        i for i, o in enumerate(origin)
+        if any(o[:, 0].min() / UPSCALE < w[2] and o[:, 0].max() / UPSCALE > w[0]
+               and o[:, 1].min() / UPSCALE < w[3] and o[:, 1].max() / UPSCALE > w[1] for w in windows)})
 
 
 def narrow_words(img, which, keep, state):
@@ -457,62 +465,9 @@ def narrow_words(img, which, keep, state):
     takes (the box's size in `img`'s pixels): the whole read's lines to the pixel, the recogniser spared the rest (a heading hunt
     wants a short word, not the clue lines round it). The batches are the whole read's, as windowed_words'. `state` is as there.
     Not cached."""
-    import hashlib
-    import numpy as np
-    crop = img.convert("RGB")
-    if not crop.width or not crop.height:
-        return []
-    crop = crop.resize((crop.width * UPSCALE, crop.height * UPSCALE))
-    if too_thin(crop.width, crop.height, which):
-        return []
-    det = engine("ch")
-    key = hashlib.sha1(crop.tobytes()).hexdigest()
-    seen = getattr(state, "detected", None)
-    if seen is None or seen[0] != key:
-        im = det.load_img(np.asarray(crop))
-        raw_h, raw_w = im.shape[:2]
-        im, ratio_h, ratio_w = det.preprocess(im)
-        op = {"preprocess": {"ratio_h": ratio_h, "ratio_w": ratio_w}}
-        im, op = det.maybe_add_letterbox(im, op)
-        boxes, _ = det.auto_text_det(im)
-        seen = state.detected = (key, im, boxes, None if boxes is None else det._get_origin_points(boxes, op, raw_h, raw_w))
-    _, im, boxes, origin = seen
-    if boxes is None:
-        return []
-    # Each line's crop size as get_crop_img_list cuts it (a tall one turned on its side).
-    sizes = []
-    for p in boxes:
-        w = int(max(np.linalg.norm(p[0] - p[1]), np.linalg.norm(p[2] - p[3])))
-        h = int(max(np.linalg.norm(p[0] - p[3]), np.linalg.norm(p[1] - p[2])))
-        sizes.append((h, w) if h * 1.0 / w >= 1.5 else (w, h))
-    ratios = [w / float(h) for w, h in sizes]
-    inside = {i for i, o in enumerate(origin)
-              if keep((o[:, 0].max() - o[:, 0].min()) / UPSCALE, (o[:, 1].max() - o[:, 1].min()) / UPSCALE)}
-    eng = engine(which)
-    rec = eng.text_rec
-    order = np.argsort(np.array(ratios))
-    read = {}
-    for beg in range(0, len(boxes), rec.rec_batch_num):
-        batch = order[beg:beg + rec.rec_batch_num]
-        mine = [int(i) for i in batch if int(i) in inside]
-        if not mine:
-            continue
-        _, height, width = rec.rec_image_shape[:3]
-        widest = max([width / height] + [ratios[int(i)] for i in batch])
-        crops = eng.get_crop_img_list(im, [boxes[i] for i in mine])
-        norm = np.concatenate([rec.resize_norm_img(c, widest)[np.newaxis, :] for c in crops]).astype(np.float32)
-        preds = rec.session(norm)[0]
-        for i, res in zip(mine, rec.postprocess_op(preds, False, wh_ratio_list=[ratios[i] for i in mine],
-                                                   max_wh_ratio=widest)):
-            read[i] = res
-    words = []
-    for i in sorted(read):
-        text, score = read[i][0], read[i][1]
-        if float(score) >= eng.text_score:
-            xs, ys = origin[i][:, 0].tolist(), origin[i][:, 1].tolist()
-            words.append((int(min(xs) / UPSCALE), int(min(ys) / UPSCALE), int(max(xs) / UPSCALE),
-                          int(max(ys) / UPSCALE), text))
-    return words
+    return _chosen_words(img, which, state, lambda origin: {
+        i for i, o in enumerate(origin)
+        if keep((o[:, 0].max() - o[:, 0].min()) / UPSCALE, (o[:, 1].max() - o[:, 1].min()) / UPSCALE)})
 
 
 #: Where raw_words' readings are kept, by what they were read from (words_cache_path):
