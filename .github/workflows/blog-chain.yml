@@ -72,6 +72,17 @@ jobs:
           path: /tmp/cryptic-downloads/${{ matrix.blog }}
           key: blog-${{ matrix.blog }}-${{ github.run_id }}
           restore-keys: blog-${{ matrix.blog }}-
+      - name: Seed evicted posts from the draft release asset
+        shell: bash
+        run: |
+          [ ! -d "$CT_DOWNLOADS/$BLOG/posts" ] || exit 0
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq \
+            "[[.[] | select(.tag_name==\"ci-cache-seeds\")][0].assets[] | select(.name==\"$BLOG-seed.tgz\" or .name==\"next-$BLOG-seed.tgz\")] | sort_by(.name != \"$BLOG-seed.tgz\") | .[0].id // empty")
+          [ -n "$id" ] || { echo "::error::no post seed asset for $BLOG"; exit 1; }
+          mkdir -p "$CT_DOWNLOADS/$BLOG"
+          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > /tmp/posts.tgz
+          tar -xzf /tmp/posts.tgz -C "$CT_DOWNLOADS/$BLOG"
+          rm /tmp/posts.tgz
       - name: Restore the Telegraph's calendar
         if: matrix.paper == 'telegraph'
         uses: actions/cache/restore@v5
@@ -102,6 +113,7 @@ jobs:
             "[.[] | select(.tag_name==\"ci-cache-seeds\")][0].assets[] | select(.name==\"$PAPER-chain-seed.tgz\") | .id")
           [ -n "$id" ] || { echo "::error::no chain seed asset for $PAPER"; exit 1; }
           gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > /tmp/seed.tgz
+          mkdir -p "$CT_DOWNLOADS"
           tar -xzf /tmp/seed.tgz -C "$CT_DOWNLOADS"
           rm /tmp/seed.tgz
           echo "seeded=1" >> "$GITHUB_OUTPUT"
