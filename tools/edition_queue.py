@@ -2148,6 +2148,7 @@ def _plan(papers, cache, reread, out, asked=None, stamps=None):
     scans, reads = hold_refusal_rereads(scans, reads, out)
     scans, reads = hold_low_yield_eras(scans, reads, out)
     scans, reads = solution_serving.tag(scans, reads)
+    scans = mark_solution_waits(scans, reads)
     ended = time.monotonic()
     if per_paper():  # what each child took, to start the longest first next time (plan_parallel.largest_first)
         plan_parallel.remember({n: st["secs"] for n, st in list(_CHILD_STATS) if n in fa.FILERS})
@@ -2745,6 +2746,31 @@ def stale_rescan(unit):
     return unit.get("kind") == "scan" and (unit.get("reason") or "").startswith("scan stale")
 
 
+def solution_wait_pages(reads):
+    """{(paper, rel)} of the pages whose own scan a solution read waits on: each read of `reads` ((rank, paper's place, plan's
+    place, unit) tuples, tagged by solution_serving.tag) that solution_unit takes for one that can supply a puzzle's missing
+    answers, by its own page (read_waits: the scan a read cannot start without)."""
+    return {(u["paper"], u["rel"]) for _, _, _, u in reads if u.get("kind") == "read" and solution_unit(u)}
+
+
+def mark_solution_waits(scans, reads):
+    """`scans` ((rank, place, place, unit) tuples) with each stale rescan a solution read of `reads` waits on marked
+    "solution_wait": the rescan is part of getting that puzzle's answers, so solution_unit takes it for one that supplies
+    them (it leads, no cap holds it) and scan_share counts it as serving. 12-11 audit: ~2,060 of ~5,340 planned solution
+    reads (FT 1,740, Telegraph 707, Independent 92 host editions) waited on their own stale rescan, which scan_share left
+    out of `serving` (stale_rescan) and scans_by_first_reads sorted behind the never-scanned scans never-read pages wait on:
+    49 started in a day."""
+    pages = solution_wait_pages(reads)
+    return [(r, k, n, {**u, "solution_wait": True}) if stale_rescan(u) and (u["paper"], u["rel"]) in pages else (r, k, n, u)
+            for r, k, n, u in scans] if pages else scans
+
+
+def serving_scan(unit):
+    """Whether scan `unit` counts as serving in scan_share: it leads for the solution it prints or that a solution read waits
+    on. A stale rescan counts only when such a read waits on it (the 12-04 bulk of Times rescans no read waits on did not)."""
+    return bool(unit.get("solution_wait") or unit.get("serves") and not stale_rescan(unit))
+
+
 def first_read_work(unit):
     """Whether `unit` is a never-read read, or the scan a scouted one waits on (first_reads.scouts_scans). 12-04:
     the non-Times cap let never-read reads past but none of their scans, so no scan began for 2 hours and the
@@ -2760,8 +2786,8 @@ def first_read_pages(reads):
 def scans_by_first_reads(scans, reads):
     """`scans` with those that feed a never-read read of `reads` (in their order, best group first: first_reads.arrange)
     ordered by the read they unblock, stale rescans and never-scanned scans alike, ahead of every stale rescan no unread
-    page waits on. They take only the places stale rescans and such feeders held (not scouts, not fix scans), so the
-    other scans keep theirs. 12-10: 710 of 769 never-read Telegraph 1960s pages (77% give a new puzzle) waited on stale
+    page waits on. They take only the places stale rescans and such feeders held (not scouts, not fix scans, not the scans
+    that supply a missing solution: they lead, solution_unit), so the other scans keep theirs. 12-10: 710 of 769 never-read Telegraph 1960s pages (77% give a new puzzle) waited on stale
     scans sorted among ~830 stale scans of later decades that no never-read page waits on."""
     first = {}
     for i, u in enumerate(reads):
@@ -2770,7 +2796,7 @@ def scans_by_first_reads(scans, reads):
                 first.setdefault((u["paper"], r), i)
     slots = [i for i, s in enumerate(scans)
              if (stale_rescan(s) or (s.get("reason") == "never scanned" and (s["paper"], s["rel"]) in first))
-             and not s.get("scout") and not s.get("fix")]
+             and not s.get("scout") and not s.get("fix") and not solution_unit(s)]
     if len(slots) < 2 or not first:
         return scans
     mine = sorted((scans[i] for i in slots), key=lambda s: first.get((s["paper"], s["rel"]), len(reads)))
@@ -4155,7 +4181,7 @@ def solution_unit(unit):
         return True
     if kind == "read" and answers_gain(unit):
         return True
-    return bool(unit.get("serves")) and reads_class(unit) != "fix"
+    return bool(unit.get("serves") or unit.get("solution_wait")) and reads_class(unit) != "fix"
 
 
 def answers_gain(unit):
@@ -6024,7 +6050,7 @@ class _SlotBalancer:
         ready_first = sum(1 for u, k in self.read_cands if (u.get("reason") == "never read" or (u["paper"], u["rel"]) in _REDO)
                           and k not in self.tried and k not in self.busy and not self.waits(u)) if reads_due else 0
         share = scan_share(mem_gate.unit_ceiling(), reads_due, CLASS_YIELD.scan_value(), CLASS_YIELD.reread_rate(), ready_first,
-                           sum(1 for us in self.scan_keys[2] for u in us if u.get("serves") and not stale_rescan(u)
+                           sum(1 for us in self.scan_keys[2] for u in us if serving_scan(u)
                                and key_of(u) not in self.tried and key_of(u) not in self.busy
                                and (u["paper"], u["rel"]) not in self.scanned) if reads_due else 0)
         self.feed_scans(share)

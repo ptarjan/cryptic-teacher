@@ -4829,6 +4829,26 @@ check("fresh_worse: a decade filing less often than the plan's lead goes behind"
 check("fresh_worse: an empty plan holds nothing back", [], eq.fresh_worse([_t63, _i95], [], _fw))
 check("fresh_worse: unmeasured decades hold nothing back", [], eq.fresh_worse([_t63, _i95], _lead, {}))
 
+# A stale rescan a solution read waits on counts as serving, leads, and keeps its place among the feeders (12-11 audit:
+# ~2,060 planned solution reads waited on their own stale rescan, 49 of ~2,540 started in a day).
+def _unit(kind, rel, **kw):
+    return {"kind": kind, "paper": "ft", "rel": rel, "rank": 1, "date": "1984-11-13", "reason": kw.pop("reason", "scan stale"), **kw}
+_scan_wait = _unit("scan", "FT/a")
+_scan_free = _unit("scan", "FT/b")
+_scan_new = _unit("scan", "FT/c", reason="never scanned")
+_read_sol = _unit("read", "FT/a", reason="scan stale, answers missing", serves=1, needs=["FT/a"])
+_marked = eq.mark_solution_waits([(1, 0, i, u) for i, u in enumerate([_scan_wait, _scan_free, _scan_new])], [(1, 0, 0, _read_sol)])
+check("mark_solution_waits: only the stale rescan under a solution read", [True, None, None],
+      [u.get("solution_wait") for _, _, _, u in _marked])
+check("serving_scan: a waited stale rescan counts, a stale one no read waits on does not, a serving one that is not stale does",
+      [True, False, True], [eq.serving_scan(_marked[0][3]), eq.serving_scan({**_scan_free, "serves": 1}),
+                            eq.serving_scan({**_scan_new, "serves": 1})])
+check("solution_unit: the waited rescan supplies answers, the other stale one does not", [True, False],
+      [eq.solution_unit(_marked[0][3]), eq.solution_unit(_scan_free)])
+_first = [_unit("read", "FT/x", reason="never read", needs=["FT/c"])]
+_order = eq.scans_by_first_reads([_marked[0][3], _scan_free, _scan_new], _first)
+check("scans_by_first_reads: a solution rescan keeps its place ahead of the feeder", ["FT/a", "FT/c", "FT/b"], [u["rel"] for u in _order])
+
 # ci-part-end
 print("FAILS", fails)
 
