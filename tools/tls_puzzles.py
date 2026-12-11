@@ -32,10 +32,8 @@ import itertools
 import json
 import re
 import sys
-import time
 import urllib.error
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 import clue_text
@@ -43,6 +41,7 @@ import downloads
 import file_blog_puzzles
 import ft_pdf_puzzles as fpp
 import genius_puzzles
+import http_fetch
 import ocr_clues
 import reconstruct_grid as rg
 import series as series_meta
@@ -52,7 +51,6 @@ SERIES = "tls"
 CATEGORY = "TLS Crossword"
 CACHE = downloads.ROOT / "tls"
 GENERATOR = "tools/tls_puzzles.py"
-UA = {"User-Agent": "Mozilla/5.0"}
 LISTING = ("https://www.the-tls.com/wp-json/wp/v2/tls_articles?article_category=95&per_page=3"
            "&_fields=id,date,link,title,content")
 TITLE = re.compile(r"Crossword\s+(\d{3,5})\b")
@@ -76,7 +74,8 @@ MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "
 
 
 def get(url, timeout=60):
-    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+    """The body, paced and retried by http_fetch (the-tls.com's and Wayback's rows)."""
+    return http_fetch.polite_bytes(url, timeout=timeout)
 
 
 def runs(mask):
@@ -510,15 +509,11 @@ def latest(log=print):
     reindex(); 1 when it could not be read or filed. A bot
     challenge page in place of the listing is a soft skip (3)."""
     from PIL import Image
-    rows = None
-    for wait in (0, 10):
-        time.sleep(wait)
-        try:
-            rows = json.loads(get(LISTING))
-            break
-        except ValueError:
-            # the-tls.com sometimes answers with an HTML challenge page.
-            continue
+    try:
+        rows = http_fetch.polite_get(LISTING, parse=json.loads, timeout=60, backoff=(10,))
+    except ValueError:
+        # the-tls.com sometimes answers with an HTML challenge page.
+        rows = None
     if rows is None:
         # Weather, not a fault: exit 3 like "nothing new", so the unit does
         # not fail and back off. A challenge that never lifts shows as a
@@ -575,7 +570,6 @@ def latest(log=print):
 BACKFILL_LISTING = ("https://www.the-tls.com/wp-json/wp/v2/tls_articles?article_category=95&per_page=100"
                     "&page={page}&_fields=id,date,link,title,content")
 BACKFILL_PAGES = 6
-PAUSE = 1.0
 #: The printed page gives the solution of the issue this many numbers back.
 SOLUTION_LAG = 4
 STATE = CACHE / "backfill_state.json"
@@ -625,7 +619,6 @@ def fetch_pages(numbers, log=print):
                 path = CACHE / "image" / f"{n}{'.png' if link.lower().endswith('.png') else '.jpg'}"
             if path.exists():
                 continue
-            time.sleep(PAUSE)
             try:
                 data = get(link)
             except OSError as e:
@@ -665,7 +658,6 @@ def listed():
     for page in range(1, BACKFILL_PAGES + 1):
         path = CACHE / "listing" / f"p{page}.json"
         if not path.exists():
-            time.sleep(PAUSE)
             data = get(BACKFILL_LISTING.format(page=page))
             json.loads(data)
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -803,7 +795,6 @@ def backfill(log=print, only=None, retry_failed=False):
             continue
         path = CACHE / "image" / f"{n}{'.png' if url.lower().endswith('.png') else '.jpg'}"
         if not path.exists():
-            time.sleep(PAUSE)
             try:
                 data = get(url)
             except urllib.error.HTTPError as e:

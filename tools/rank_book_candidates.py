@@ -77,17 +77,13 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-import requests
-
-
 import fetch_ia_book
 import grid_verdict
+import http_fetch
 import downloads
 import light_spec
 import parse_penguin_book
 
-UA = {"User-Agent": "Mozilla/5.0 (cryptic-teacher; personal educational use)"}
-METADATA_URL = "https://archive.org/metadata/{id}"
 SAMPLE_DIR = downloads.IA_SAMPLES
 DEFAULT_OUT = Path(__file__).resolve().parent / "data" / "book_candidates.json"
 
@@ -226,9 +222,8 @@ NOTES = {
 
 def metadata(identifier):
     """The item's metadata block, or {} when archive.org has no such item."""
-    r = requests.get(METADATA_URL.format(id=identifier), headers=UA, timeout=30)
-    r.raise_for_status()
-    return r.json().get("metadata", {})
+    return http_fetch.polite_get(http_fetch.ARCHIVE_METADATA_URL.format(id=identifier),
+                                 parse=json.loads).get("metadata", {})
 
 
 def sample_text(identifier):

@@ -179,7 +179,6 @@ UA = {"User-Agent": POLICY.ua}
 CSRF_URL = "https://archive.org/services/csrf-token"
 LOGIN_URL = "https://archive.org/services/account/login/"
 LOAN_URL = "https://archive.org/services/loans/loan/"
-METADATA_URL = "https://archive.org/metadata/{id}"
 PAGE_TEXT_URL = "https://{server}/BookReader/BookReaderGetTextWrapper.php"
 DEFAULT_CREDS = book_queue.IA_DEFAULT_CREDS
 DEFAULT_OUT = book_queue.TEXT_DIR
@@ -642,7 +641,7 @@ def fetch_full_text(session, identifier, max_pages=None):
     the loan. There is no whole-book endpoint,
     so this walks every page and concatenates.
     """
-    meta = session.get(METADATA_URL.format(id=identifier), timeout=POLICY.timeout)
+    meta = session.get(http_fetch.ARCHIVE_METADATA_URL.format(id=identifier), timeout=POLICY.timeout)
     meta.raise_for_status()
     meta_json = meta.json()
     server = meta_json.get("server")

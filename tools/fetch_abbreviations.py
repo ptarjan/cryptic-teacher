@@ -36,10 +36,10 @@ import re
 import sys
 import urllib.error
 import urllib.parse
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import http_fetch
 import lean_tables
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,8 +62,6 @@ LIST = "https://en.wikipedia.org/w/index.php?action=raw&title=Crossword_abbrevia
 LIST_REVISION = 1375193762
 LEXICON = ROOT / "tools" / "data" / "lexicon.tsv"
 TAGS = {"abbreviation", "initialism", "acronym", "contraction", "symbol"}
-UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 # An abbreviation is written in ASCII letters and digits; dots and apostrophes
 # are punctuation and drop out (St. is ST, I'll is ILL).
 FORM = re.compile(r"[A-Za-z0-9.']+")
@@ -172,8 +170,12 @@ def lexicon_words():
 
 
 def get_json(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
-        return json.load(r)
+    return http_fetch.polite_get(url, parse=json.loads)
+
+
+def jsonl(url):
+    """The JSON lines of a kaikki.org file (split on newlines only: a string may hold U+2028)."""
+    return [json.loads(line) for line in http_fetch.polite_get(url).split("\n") if line]
 
 
 def dotted_titles():
@@ -199,9 +201,7 @@ def word_url(word):
 def word_entries(word):
     """Every entry on one word's kaikki.org page; none when it has no file."""
     try:
-        with urllib.request.urlopen(urllib.request.Request(word_url(word), headers=UA),
-                                    timeout=120) as r:
-            return [json.loads(line) for line in r]
+        return jsonl(word_url(word))
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return []
@@ -210,21 +210,16 @@ def word_entries(word):
 
 def fetch():
     table = {}
-    req = urllib.request.Request(LIST + str(LIST_REVISION), headers=UA)
-    with urllib.request.urlopen(req, timeout=120) as r:
-        for w, k in list_senses(r.read().decode("utf-8"), lexicon_words()):
-            table.setdefault(w, set()).add(k)
+    for w, k in list_senses(http_fetch.polite_get(LIST + str(LIST_REVISION)), lexicon_words()):
+        table.setdefault(w, set()).add(k)
     print(f"Crossword abbreviations: {sum(map(len, table.values())):,} senses",
           file=sys.stderr)
     for path in SOURCES:
-        req = urllib.request.Request(BASE + path, headers=UA)
-        with urllib.request.urlopen(req, timeout=120) as r:
-            for line in r:
-                entry = json.loads(line)
-                if entry.get("lang_code") not in ("en", "mul"):
-                    continue
-                for w, k in senses(entry):
-                    table.setdefault(w, set()).add(k)
+        for entry in jsonl(BASE + path):
+            if entry.get("lang_code") not in ("en", "mul"):
+                continue
+            for w, k in senses(entry):
+                table.setdefault(w, set()).add(k)
         print(f"{path.rsplit('/', 1)[1]}: {sum(map(len, table.values())):,} senses so far",
               file=sys.stderr)
     titles = dotted_titles()

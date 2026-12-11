@@ -63,6 +63,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 import enumeration
+import http_fetch
 import json_merge
 import post_index
 import provenance
@@ -83,8 +84,6 @@ GEORGEHO_INDEX_VERSION = 2
 GEORGEHO_INDEX = downloads.LOCAL_SQLITE / "georgeho" / f"ours-v{GEORGEHO_INDEX_VERSION}.db"
 FIFTEENSQUARED_POSTS = DATA / "fifteensquared" / "posts"
 LEDGER = TOOLS / "data" / "corroboration_ledger.json"
-UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/128.0 Safari/537.36")
 
 # Best first; an origin not listed ranks below every listed one. The answer
 # order is the measured one: `--sweep` prints, per origin, how many of the
@@ -255,8 +254,11 @@ def download_georgeho():
     downloads.require_disk(GEORGEHO)
     GEORGEHO.parent.mkdir(parents=True, exist_ok=True)
     part = GEORGEHO.with_suffix(".part")
-    req = urllib.request.Request(GEORGEHO_URL, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=120) as r, open(part, "wb") as f:
+    # Streamed to disk, so not http_fetch.polite_*: the host's manners from its row.
+    policy = http_fetch.policy_for(GEORGEHO_URL)
+    http_fetch.pace(GEORGEHO_URL)
+    req = urllib.request.Request(GEORGEHO_URL, headers={"User-Agent": policy.ua})
+    with urllib.request.urlopen(req, timeout=policy.timeout) as r, open(part, "wb") as f:
         while chunk := r.read(1 << 20):
             f.write(chunk)
     part.rename(GEORGEHO)

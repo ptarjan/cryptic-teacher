@@ -54,6 +54,9 @@ DEFAULT_BACKOFF = (5, 20, 60, 180)
 SLOW_BACKOFF = (30, 60, 120)
 MAX_RETRY_AFTER = 600
 
+#: archive.org's item metadata ({id} is the identifier); the borrowers, the book acquirer and the ranker read it.
+ARCHIVE_METADATA_URL = "https://archive.org/metadata/{id}"
+
 #: What a host with no row gets.
 DEFAULTS = {"ua": IDENTIFYING_UA, "timeout": 30, "delay": 0.0, "backoff": DEFAULT_BACKOFF}
 
@@ -84,6 +87,14 @@ HOSTS = {
     "theguardian.com": {"timeout": 60, "delay": 1.0},
     "guim.co.uk": {"timeout": 60, "delay": 1.0},
     "listenercrossword.com": {"timeout": 60, "delay": 2.0},
+    # georgeho's 200 MB database (tools/corroborate.py streams it itself).
+    "cryptics.georgeho.org": {"ua": BROWSER_128_UA, "timeout": 120},
+    # The abbreviation tables (tools/fetch_abbreviations.py): one request a word for the dotted ones.
+    "kaikki.org": {"ua": BROWSER_124_UA, "timeout": 120, "delay": 0.5},
+    "wiktionary.org": {"ua": BROWSER_124_UA, "timeout": 120, "delay": 0.5},
+    "wikipedia.org": {"ua": BROWSER_124_UA, "timeout": 120, "delay": 0.5},
+    # The TLS site's listing and its uploads (tools/tls_puzzles.py); it has always been sent the bare string.
+    "the-tls.com": {"ua": "Mozilla/5.0", "timeout": 60, "delay": 1.0},
     "livejournal.com": {"ua": BROWSER_120_UA, "timeout": 60, "delay": 0.5},
     "archive.org": {"ua": CONTACT_UA, "timeout": 120, "delay": 0.3},
     # Wayback throttles by IP at about 15 requests a minute.

@@ -96,11 +96,11 @@ import signal
 import sys
 import time
 import urllib.error
-import urllib.request
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import book_queue
 import grid_verdict
+import http_fetch
 import ocr_clues
 from light_spec import build_spec, coverage
 from parse_penguin_book import (
@@ -114,9 +114,7 @@ import downloads
 TOOLS = Path(__file__).resolve().parent
 
 
-UA = {"User-Agent": "Mozilla/5.0 (cryptic-teacher; personal educational use)"}
 PUBLIC_TEXT_URL = "https://archive.org/download/{id}/{id}_djvu.txt"
-METADATA_URL = "https://archive.org/metadata/{id}"
 # Where tools/fetch_ia_book.py leaves what a human borrowed earlier.
 FETCHED_TEXT_DIR = book_queue.TEXT_DIR
 # Durable, not /tmp: the nightly restart empties /tmp, and tools/coverage.py
@@ -173,9 +171,7 @@ def fetch_text(identifier, override=None, allow_borrow=True, max_pages=None):
     url = PUBLIC_TEXT_URL.format(id=identifier)
     body = None
     try:
-        req = urllib.request.Request(url, headers=UA)
-        with urllib.request.urlopen(req, timeout=60) as r:
-            body = r.read()
+        body = http_fetch.polite_bytes(url)
     except urllib.error.HTTPError as err:
         why = _not_public(identifier, url, f"HTTP {err.code}")
     except urllib.error.URLError as err:
@@ -205,9 +201,8 @@ def item_restriction(identifier):
     failed. Kept separate from the message because stage 1 has to ACT on the
     answer — a lending item is the one case there is a route around."""
     try:
-        req = urllib.request.Request(METADATA_URL.format(id=identifier), headers=UA)
-        with urllib.request.urlopen(req, timeout=30) as r:
-            meta = json.loads(r.read()).get("metadata", {})
+        meta = http_fetch.polite_get(http_fetch.ARCHIVE_METADATA_URL.format(id=identifier),
+                                     parse=json.loads).get("metadata", {})
     except Exception as err:
         return "unknown", f"; archive.org's metadata could not be read ({err})"
     if not meta:
