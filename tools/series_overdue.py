@@ -28,11 +28,12 @@ import argparse
 import json
 import os
 import statistics
-import subprocess
 import sys
 import urllib.request
 from collections import Counter
 from datetime import date, datetime, timedelta
+
+import wake_room
 
 ROOM = "cryptic-crosswords"
 INDEX_URL = "https://cryptic.paultarjan.com/puzzles/index.json"
@@ -155,11 +156,6 @@ def check(series_dates, state, today, ignore):
     return found
 
 
-def wake(text):
-    wake_sh = os.environ.get("WAKE_SH") or __import__("local_config").path("household_dir") + "/tools/wake.sh"
-    return subprocess.run([wake_sh, "-q", "-c", ROOM, text], check=False, timeout=120).returncode
-
-
 def digest(new, found):
     lines = [f"Overdue puzzle series ({len(new)} new gap{'s' * (len(new) != 1)}); a paper may have silently stopped. "
              "Find out why (fetcher broke, site moved, series ended) and fix or add it to "
@@ -191,7 +187,7 @@ def main(argv=None):
     print(f"series overdue: {len(found)} open, {len(new)} new")
     if args.dry_run:
         return 0
-    rc = wake(digest(new, found)) if new else 0
+    rc = wake_room.wake(digest(new, found), ROOM) if new else 0
     if rc:  # a failed wake leaves the new keys unannounced, so the next run tries again
         print(f"series overdue: wake.sh exited {rc}", file=sys.stderr)
     state["announced"] = sorted(k for k in found if not rc or k not in new)

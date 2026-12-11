@@ -66,6 +66,8 @@ import sys
 import traceback
 from zoneinfo import ZoneInfo
 
+import wake_room
+
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
@@ -454,11 +456,6 @@ def digest(row, reasons, raised=None):
     return head + tail + f" Full row in {LEDGER}."
 
 
-def wake(text):
-    wake_sh = os.environ.get("WAKE_SH") or __import__("local_config").path("household_dir") + "/tools/wake.sh"
-    return subprocess.run([wake_sh, "-q", "-c", ROOM, text], check=False, timeout=120).returncode
-
-
 def backfill(dry_run):
     have = {r["date"] for r in read_rows()}
     new = [json.loads(line) for line in BACKFILL.read_text().splitlines() if line.strip()]
@@ -518,7 +515,7 @@ def main(argv=None):
         return 0
     write_rows(rows + [row])
     if text:
-        rc = wake(text)
+        rc = wake_room.wake(text, ROOM)
         if rc:
             print(f"burn review: wake.sh exited {rc}", file=sys.stderr)
     return 0

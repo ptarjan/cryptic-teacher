@@ -70,6 +70,7 @@ import time
 from pathlib import Path
 import downloads
 import media_manifest
+import wake_room
 
 ROOT = Path(__file__).resolve().parent.parent
 FULL_PASS = ROOT / "tools" / "ocr_full_pass.sh"
@@ -87,8 +88,7 @@ LEDGERS = [downloads.ARCHIVE_ORG / "filed.jsonl", downloads.GALE_LEDGER, media_m
 #: or its clue zones (trove-zones) to, so a mark stats no media-disk folder.
 FETCHED = [media_manifest.path(media_manifest.ARCHIVE_EDITIONS), media_manifest.path(media_manifest.TROVE_TITLES),
            media_manifest.path(media_manifest.TROVE_ZONES)]
-WAKE_SH = os.environ.get("WAKE_SH") or __import__("local_config").path("household_dir") + "/tools/wake.sh"
-TRACK_JOB = os.environ.get("TRACK_JOB", str(Path(WAKE_SH).parent / "track-job.sh"))
+TRACK_JOB = os.environ.get("TRACK_JOB", str(Path(wake_room.household_wake()).parent / "track-job.sh"))
 LABEL = "corpus OCR full pass"
 ROOM = "cryptic-crosswords"
 NAME = "full_pass"
@@ -320,10 +320,7 @@ def wake(text, dry):
     if dry:
         print(f"[dry run] would wake #{ROOM}:\n{text}")
         return
-    try:
-        subprocess.run([WAKE_SH, "-c", ROOM, text[:1900]], timeout=60, check=False)
-    except (OSError, subprocess.SubprocessError) as e:
-        print(f"wake failed: {e}", file=sys.stderr)
+    wake_room.wake(text, ROOM, quiet=False, limit=1900)
 
 
 def command():

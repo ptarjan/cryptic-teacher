@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Wake a room: the one place that finds the household bridge's wake.sh and runs it.
+
+    import wake_room
+    rc = wake_room.wake(text, "cryptic-crosswords")            # queued for the room's next turn (wake.sh -q)
+    rc = wake_room.wake(text, room, quiet=False)               # a real wake: the room starts a turn
+
+wake.sh is the WAKE_SH environment override first (the tests point it at a stub), then the household
+checkout beside this one (local_config household_dir), then where the Gale container keeps it
+(/app/tools/wake.sh) and any wake.sh on PATH. wake() returns wake.sh's exit code, 127 when none is
+found or it cannot start, 124 when it hangs past `timeout`; it never raises, so a failed wake is
+the caller's to count, not a crash. The room each caller wakes stays its own constant.
+"""
+import os
+import shutil
+import subprocess
+import sys
+
+import local_config
+
+TIMEOUT = 120  # seconds; the slowest limit any caller had
+
+
+def household_wake():
+    """Where wake.sh is meant to be (the WAKE_SH override, else the household checkout's), found or not:
+    its folder also holds track-job.sh."""
+    return os.environ.get("WAKE_SH") or local_config.path("household_dir") + "/tools/wake.sh"
+
+
+def wake_sh():
+    """The first wake.sh that can run, or None. A WAKE_SH override is the only one tried: a stub
+    that is missing must not fall through to the real bridge."""
+    cands = [household_wake()]
+    if not os.environ.get("WAKE_SH"):
+        cands += ["/app/tools/wake.sh", shutil.which("wake.sh")]
+    for cand in cands:
+        if cand and os.access(cand, os.X_OK):
+            return cand
+    return None
+
+
+def wake(text, room, quiet=True, limit=None, silent=False, timeout=TIMEOUT):
+    """Send `text` to `room` (quiet: filed for its next turn, no inference); `limit` cuts the text
+    to that many characters, `silent` drops wake.sh's own output. Returns the exit code."""
+    sh = wake_sh()
+    if sh is None:
+        print("wake failed: no wake.sh found", file=sys.stderr)
+        return 127
+    out = subprocess.DEVNULL if silent else None
+    try:
+        return subprocess.run([sh, *(["-q"] if quiet else []), "-c", room, text[:limit]], check=False,
+                              timeout=timeout, stdin=subprocess.DEVNULL, stdout=out, stderr=out).returncode
+    except subprocess.TimeoutExpired:
+        print(f"wake failed: {sh} still running after {timeout}s", file=sys.stderr)
+        return 124
+    except OSError as e:
+        print(f"wake failed: {e}", file=sys.stderr)
+        return 127

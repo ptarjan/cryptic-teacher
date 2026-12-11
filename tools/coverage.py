@@ -47,7 +47,6 @@ import functools
 import json
 import os
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -59,6 +58,7 @@ import media_manifest
 import mtime_cache
 import scan_queue
 import series as series_meta
+import wake_room
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -69,7 +69,6 @@ BLOGS = downloads.ROOT
 FT_PDF = BLOGS / "ft-pdf"
 TROVE = downloads.TROVE
 ROOM = "cryptic-crosswords"
-WAKE_SH = os.environ.get("WAKE_SH") or __import__("local_config").path("household_dir") + "/tools/wake.sh"
 TOP = 3
 
 Cause = collections.namedtuple("Cause", "owner fix actionable unknown")
@@ -969,10 +968,10 @@ def daily(dry):
         return ledger, None
     print("\n" + ("[dry run] would queue for #" + ROOM + ":\n" if dry else "") + text)
     if not dry:
-        r = subprocess.run([WAKE_SH, "-q", "-c", ROOM, text], timeout=60, check=False)
-        if r.returncode:
-            print(f"wake.sh exited {r.returncode}", file=sys.stderr)
-            sys.exit(r.returncode)
+        rc = wake_room.wake(text, ROOM)
+        if rc:
+            print(f"wake.sh exited {rc}", file=sys.stderr)
+            sys.exit(rc)
     return ledger, text
 
 

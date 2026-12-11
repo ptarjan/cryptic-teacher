@@ -73,7 +73,6 @@ import os
 import random
 import re
 import shlex
-import shutil
 import signal
 import subprocess
 import sys
@@ -88,6 +87,7 @@ import gale_docs
 import hot_reload
 import local_config
 import media_manifest
+import wake_room
 from gale_http import Chrome, click_headers, verifies
 
 #: Seconds between one download's end and the next request, drawn uniformly.
@@ -751,17 +751,7 @@ def grid_page(prod, day, e, gale, get, log=print):
 def alert(text, quiet=False):
     """Wake the room (`quiet`: queued for its next turn); never raises."""
     print(f"ALERT: {text}", flush=True)
-    for wake in (os.environ.get("GALE_FETCH_WAKE"), "/app/tools/wake.sh", shutil.which("wake.sh"),
-                 str(Path(__file__).resolve().parents[3] / "household/tools/wake.sh")):
-        if wake and os.access(wake, os.X_OK):
-            try:
-                subprocess.run([wake, *(["-q"] if quiet else []), "-c", CHANNEL,
-                                f"Gale downloader: {text}" if quiet else f"Gale downloader stopped: {text}"],
-                               timeout=60)
-            except (OSError, subprocess.SubprocessError) as e:
-                print(f"wake failed: {e}", flush=True)
-            return
-    print("no wake.sh found", flush=True)
+    wake_room.wake(f"Gale downloader: {text}" if quiet else f"Gale downloader stopped: {text}", CHANNEL, quiet=quiet)
 
 
 def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None, got_of=None, log=print,

@@ -50,6 +50,7 @@ import time
 import zlib
 
 import provenance
+import wake_room
 from turn_cost import (
     is_annotate_session,
     CLAUDE_DIR,
@@ -75,7 +76,6 @@ def validator_source():
 # The scheduled run executes in a worktree (tools/annotate_audit.sh); what it
 # last told the room lives in the main checkout so it survives the worktree.
 STATE_DIR = pathlib.Path(os.environ.get("CT_MAIN_CHECKOUT", REPO)) / ".annotate_audit"
-WAKE_SH = os.environ.get("WAKE_SH") or __import__("local_config").path("household_dir") + "/tools/wake.sh"
 ROOM = os.environ.get("HOUSEHOLD_ROOM", "cryptic-crosswords")
 
 # $/MTok: input, output, cache read, 5-minute cache write, 1-hour cache write.
@@ -1265,11 +1265,11 @@ def _main(argv=None):
         record(trends + ranked, state, now)
     if target:
         msg = wake_text(*target, cur, extra)
-        rc = subprocess.run([WAKE_SH, "-c", ROOM, msg], check=False).returncode
+        rc = wake_room.wake(msg, ROOM, quiet=False)
         if rc:
             # Unrecorded, so tomorrow's run tries again; non-zero, so the
             # plugin runner tells the room this job is broken.
-            print(f"annotate audit: {WAKE_SH} exited {rc}; nothing recorded", file=sys.stderr)
+            print(f"annotate audit: wake.sh exited {rc}; nothing recorded", file=sys.stderr)
             return rc
         mark_woken(*target, state, now)
     state_path.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")

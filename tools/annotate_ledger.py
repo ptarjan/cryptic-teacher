@@ -68,6 +68,7 @@ import time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import annotate_audit as audit
 import gitlog_cache
+import wake_room
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 CACHE = pathlib.Path(os.environ.get("ANNOTATE_CACHE", pathlib.Path.home() / ".cache"))
@@ -95,7 +96,6 @@ NO_LEVER_RISE = 1.5   # a no-lever cause wakes again when its $/clue passes this
 NO_LEVER_DAYS = 14    # ...or when this many days have passed since the record's date
 FIX_COST_PER_INVESTIGATION = 6.0   # each earlier look at a cause adds this to its assumed fix cost
 PAYBACK_DAYS = 30     # the saving counts the clues the burn does in this many days, no more
-WAKE_SH = os.environ.get("WAKE_SH") or __import__("local_config").path("household_dir") + "/tools/wake.sh"
 WAKE_ROOM = os.environ.get("ANNOTATE_WAKE_ROOM", "web.cryptic-crosswords")
 MIN_SESSIONS = 5
 MAX_WINDOW_H = 12
@@ -629,7 +629,7 @@ def decide(dry_run=False, now=None):
     # A real wake, not -q: should_wake only fires on a regression or an unmuted cause worth
     # fixing, and a quiet wake rode onto the next message (11-19). Every other hourly line
     # stays in the burn log (stdout above, .prereset.debug.log) and never wakes the room.
-    rc = subprocess.run([WAKE_SH, "-c", WAKE_ROOM, text], check=False).returncode
+    rc = wake_room.wake(text, WAKE_ROOM, quiet=False)
     if rc:
         print(f"annotate ledger: wake.sh exited {rc}; nothing recorded")
         return rc

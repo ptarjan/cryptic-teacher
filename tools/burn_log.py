@@ -30,6 +30,8 @@ import threading
 import time
 from zoneinfo import ZoneInfo
 
+import wake_room
+
 ABT = ZoneInfo("America/Edmonton")
 HEARTBEAT_S = 5 * 60       # the status line is written at least this often
 IDLE_AFTER_S = 5 * 60      # nothing queued this long before the log says "idle"
@@ -914,14 +916,7 @@ def class_on_record(cls, pid):
 def send_wake(text):
     """Wake the room: a warning is news it must act on, so no -q (that only files a note for its
     next turn). Only warnings call this, at most one per kind per hour (Log.warn)."""
-    try:
-        import local_config
-        wake = local_config.path("household_dir") + "/tools/wake.sh"
-    except ImportError:  # no local_config beside us: fall back to the WAKE_SH override
-        wake = os.environ.get("WAKE_SH", "")
-    if wake and os.path.exists(wake):
-        subprocess.run([wake, "-c", WAKE_ROOM, text[:1800]], check=False, timeout=60,
-                       stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    wake_room.wake(text, WAKE_ROOM, quiet=False, limit=1800, silent=True)
 
 
 def replay(path, start=0, end=None, repo=None):

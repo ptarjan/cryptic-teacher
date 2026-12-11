@@ -20,10 +20,11 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
+import wake_room
+
 REPO = pathlib.Path(__file__).resolve().parent.parent
 CACHE = pathlib.Path(os.environ.get("ANNOTATE_CACHE", pathlib.Path.home() / ".cache"))
 STATE = pathlib.Path(os.environ.get("SECURITY_WATCH_STATE", CACHE / "security_alert_watch.json"))
-WAKE_SH = os.environ.get("WAKE_SH") or __import__("local_config").path("household_dir") + "/tools/wake.sh"
 WAKE_ROOM = os.environ.get("SECURITY_WATCH_ROOM", "web.cryptic-crosswords")
 GH = os.environ.get("GH_BIN", "gh")
 MIN_INTERVAL_S = 3600
@@ -105,7 +106,7 @@ def main(argv=None):
             keys = ", ".join(k for k, _ in new)
             print(f"security watch: WOULD WAKE (dry run) for {len(new)} alert(s): {keys}")
             return 0
-        rc = subprocess.run([WAKE_SH, "-q", "-c", WAKE_ROOM, text], check=False).returncode
+        rc = wake_room.wake(text, WAKE_ROOM)
         if rc:
             print(f"security watch: wake.sh exited {rc}; nothing recorded")
             return rc

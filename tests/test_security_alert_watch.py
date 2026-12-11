@@ -30,7 +30,7 @@ esac
     os.environ.update(WAKE_SH=str(tmp / "wake.sh"), GH_BIN=str(tmp / "gh"),
                       SECURITY_WATCH_STATE=str(tmp / "state.json"))
     import security_alert_watch as w
-    w.WAKE_SH, w.GH, w.STATE = str(tmp / "wake.sh"), str(tmp / "gh"), tmp / "state.json"
+    w.GH, w.STATE = str(tmp / "gh"), tmp / "state.json"
 
     def wakes():
         return calls.read_text().count("New GitHub security") if calls.exists() else 0

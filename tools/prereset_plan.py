@@ -100,6 +100,7 @@ import mem_gate
 import mem_pressure
 import provenance
 import series
+import wake_room
 import weekly_usage
 
 REPO = Path(__file__).resolve().parent.parent
@@ -212,7 +213,6 @@ PACIFIC = awake.PACIFIC
 # sooner): overnight_cap.
 NIGHT_BRIDGE_FACTOR = 1.5
 NIGHT_GUARD = 1.0
-WAKE_SH = os.environ.get("WAKE_SH") or __import__("local_config").path("household_dir") + "/tools/wake.sh"
 
 # The bridge's spend until the reset is its rate over the last SPEND_WINDOW_S:
 # the weekly meter's rise in usage-history.csv, split between the burn and
@@ -337,13 +337,8 @@ def rush_notify(home, name, pct, say, now=None, due=True, text=None, sleep=None)
     return True
 
 
-def wake_room(text):
-    import subprocess
-    try:
-        subprocess.run([WAKE_SH, "-q", "-c", RUSH_ROOM, text], timeout=60,
-                       capture_output=True)
-    except (OSError, subprocess.SubprocessError) as exc:
-        print(f"rush: room not woken: {exc}", file=sys.stderr)
+def rush_wake(text):
+    wake_room.wake(text, RUSH_ROOM, silent=True)
 
 
 def per_run_rate(lines, last=RATE_LINES, least=RATE_MIN_LINES, min_width=MIN_RATE_WIDTH):
@@ -1662,7 +1657,7 @@ def width(arg=None, floor=1):
             if plan[0]:
                 aim_h = max(AIM_MIN_H, (plan[1] - now) / 3600)
         due = armed or reset_due(plan, slots, now)
-        rush_notify(home, "weekly", pct, wake_room, now, due,
+        rush_notify(home, "weekly", pct, rush_wake, now, due,
                     None if armed else
                     f"The burn has spent the weekly meter ({pct:g}%) and a reset is free: "
                     f"reset it now ({plan[0] if plan else 0} planned before the natural reset). "
