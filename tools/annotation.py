@@ -4,7 +4,6 @@
 definitionFit); `assembly` rebuilds the answer for a machine to check (pieces,
 anagrams, reversals). tools/data/puzzle.schema.json says what each key means.
 """
-import functools
 import re
 import unicodedata
 
@@ -29,17 +28,8 @@ def assembly(ann):
     return x if isinstance(x, dict) else {}
 
 
-_NOT_AZ = re.compile(r"[^A-Z]")
-
-
-@functools.lru_cache(maxsize=1 << 16)   # spaced() asks it of every character of every answer
-def _letters_of_str(s):
-    return _NOT_AZ.sub("", unicodedata.normalize("NFD", s).upper())
-
-
-def _letters(s):
-    """A-Z letters, accents folded (É is E), as validate_annotations.letters."""
-    return _letters_of_str(str(s or ""))
+#: A-Z letters, accents folded (É is E): validate_base owns it (through wordplay).
+_letters = wordplay.letters
 
 
 _ATOMS = frozenset((str, int, float, bool, type(None)))

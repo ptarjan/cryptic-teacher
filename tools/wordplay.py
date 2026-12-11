@@ -164,6 +164,8 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import validate_base
+
 # Expression name -> stored op.
 OPS = {"ana": "anagram", "rev": "reversal", "ins": "container", "del": "deletion",
        "hid": "hidden", "sound": "homophone", "spoon": "spoonerism",
@@ -194,17 +196,8 @@ class WordplayError(ValueError):
     """A parse or evaluation failure, worded for the model to act on."""
 
 
-_NOT_AZ = re.compile(r"[^A-Z]")
-
-
-@functools.lru_cache(maxsize=1 << 16)
-def _letters_of_str(s):
-    return _NOT_AZ.sub("", unicodedata.normalize("NFD", s).upper())
-
-
-def letters(s):
-    """A-Z, accents folded (É is E), everything else dropped."""
-    return _letters_of_str(str(s or ""))
+#: A-Z, accents folded (É is E), everything else dropped: validate_base owns it.
+letters = validate_base.letters
 
 
 def run_slip(text, gives):
@@ -2379,8 +2372,7 @@ def _lexicon_words():
         if not extra.exists():
             continue
         with extra.open(encoding="utf-8", errors="ignore") as f:
-            words.update(_NOT_AZ.sub("", unicodedata.normalize("NFD", line.split("\t", 1)[0]).upper())
-                         for line in f if line[:1] != "#")
+            words.update(letters(line.split("\t", 1)[0]) for line in f if line[:1] != "#")
     return frozenset(words)
 
 
