@@ -10,12 +10,19 @@ every line starting with the Alberta time (HH:MM):
 
     09:41 ✓ azed-2702 wrote hints
     09:42 ✗ everyman-3470 gave up: 1-down MUNTJAC has no clean parse — skipped until the puzzle changes
-    09:45 ── 15 at once (limit: memory) · 93 done last hour · week 98% used, resets in 19h
+    09:45 ── 93 puzzles finished in the last hour · 25 ready to do · 98% of the week's quota used
     09:50 ⚠️ push failed: ...
 
-A puzzle line is written when the puzzle ends, in plain words; a status line when
-the width or its limit changes (and at most every 15 minutes otherwise, when
-puzzles ended since); a ⚠️ line for a real problem. Anything else is not here.
+A puzzle line is written when the puzzle ends, in plain words and with the paper's name
+("Azed 2702", "Independent 1337"); a status line when the width or its limit changes (and
+every few minutes otherwise): what was finished, what is ready, what waits for a solution, how much of
+the week is used, and a slowdown or pause with its reason. Zero figures are left out. The width and
+its limit stay in .prereset.debug.log; tools/burn_review.py reads them from the sidecar
+<log>.width, which gets the old one-line form of every status line. A ⚠️ line is for a real problem.
+Anything else is not here.
+
+    --progress RUN_LOG   the job card's {"done", "total", "note"} (card_progress): puzzles finished so
+                         far this run (each ending counted once), and what the burn is doing
 """
 import collections
 import contextlib
@@ -31,6 +38,7 @@ import time
 from zoneinfo import ZoneInfo
 
 import wake_room
+from ocr_log import PAPER_NAMES
 
 ABT = ZoneInfo("America/Edmonton")
 HEARTBEAT_S = 5 * 60       # the status line is written at least this often
@@ -146,6 +154,28 @@ def limit_note(limit, rush, rest, width=None):
     return note + (" · rushing" if rush else "") if (m or rush) else None
 
 
+NAMED_ID = re.compile(r"\b(" + "|".join(sorted(PAPER_NAMES, key=len, reverse=True)) + r")-(\d+)\b")
+NAMED_MARKS = ("✓", "✗", "·", "✂", "▶")
+
+
+def paper(series):
+    """The paper's name for a series id ("ftcryptic" -> "FT"); the id itself for one with no name."""
+    return PAPER_NAMES.get(series, series)
+
+
+def named(text):
+    """Puzzle ids in plain words: "independent-1337" -> "Independent 1337"."""
+    return NAMED_ID.sub(lambda m: f"{paper(m.group(1))} {m.group(2)}", text)
+
+
+def papers_phrase(series):
+    """Paper names, commonest first, as a list in words: "Independent, FT and Telegraph"."""
+    names = [paper(name) for name, _ in collections.Counter(series).most_common()]
+    if len(names) > 3:
+        names = names[:3] + [f"{len(names) - 3} more"]
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
 def plural(n, word):
     return f"{n} {word}" + ("" if n == 1 else "s")
 
@@ -166,6 +196,8 @@ class Log:
         self.repo = repo          # the burn's worktree: its commits are the done count
         self.done_cache = (0.0, 0)
         self.queued = None
+        self.wait_solution = {}   # planner line -> puzzles it says wait for their solution (a cold solve, a reread)
+        self.width_lines = []     # the old one-line status lines, for the sidecar (tools/burn_review.py)
         self.nothing_since = None
         self.next_work = None     # (name, ids) of the backlog line last seen
         self.fill = []            # ids started in the pool fill being gathered
@@ -185,6 +217,7 @@ class Log:
         self.week = None          # (percent used, hours to reset)
         self.done = collections.deque()  # times of the last hour's finished puzzles
         self.said_status = (None, None)
+        self.said_text = " " * 6
         self.status_at = 0.0
         self.outcomes_since = 0
         self.idle = False
@@ -224,7 +257,7 @@ class Log:
         self.costs = collections.deque()   # (time, tokens, clues, rule, puzzle) of the last hour's backfills
 
     def out(self, now, mark, text):
-        return f"{stamp(now)} {mark} {text}"
+        return f"{stamp(now)} {mark} {named(text) if mark in NAMED_MARKS else text}"
 
     def load_backlog(self):
         """tools/annotation_backlog.json of the burn's worktree: field -> {puzzle: clues}."""
@@ -502,9 +535,10 @@ class Log:
                 self.done_cache = (now, -1)
         return self.done_cache[1] if self.done_cache[1] >= 0 and self.repo else len(self.done)
 
-    def status(self, now, force=False):
+    def status(self, now, force=False, quiet_same=False):
         """The full status line, whenever the width or its limit changed, five minutes passed,
-        or the caller forces it (after a restart, a "next:" or an "idle:" line)."""
+        or the caller forces it (after a restart, a "next:" or an "idle:" line). quiet_same: no line
+        when it would say what the last one said (the width and limit's numbers are in the sidecar)."""
         if self.width is None or self.restart:  # a restart says its own status first
             return []
         changed = (self.width, self.limit, self.reset_plan) != self.said_status
@@ -514,11 +548,12 @@ class Log:
         week = f"weekly {self.week[0]:g}% used" if self.week else None
         if self.width == 0:
             if self.week and self.week[0] >= 99:
-                return [self.out(now, "──", f"paused: {week}, resets in {self.week[1]:.0f}h")]
+                return [self.out(now, "──", f"paused: the week's quota is used up, resets in {self.week[1]:.0f}h")]
             return [self.out(now, "──", "waiting: nothing may start right now"
                              + (f" · {self.limit_note or self.limit}" if self.limit_note or self.limit else "")
                              + (f" · {week}" if week else ""))]
         nc, done, _ = self.window(now)
+        # The old one-line form, with the width and its limit, goes to the sidecar for tools/burn_review.py.
         share = f" ({nc / (nc + done):.0%})" if nc + done else ""
         shown = self.limit_note or self.limit
         parts = [f"{self.width} at once" + (f" ({shown})" if shown else ""),
@@ -532,7 +567,42 @@ class Log:
             parts.append(week)
         if self.reset_plan:
             parts.append(self.reset_plan)
-        return [self.out(now, "──", " · ".join(parts))]
+        self.width_lines.append(self.out(now, "──", " · ".join(parts)))
+        said = []
+        if done:
+            said.append(f"{plural(done, 'puzzle')} finished in the last hour")
+        if nc:
+            said.append(f"{nc} tried without success")
+        if self.queued:
+            said.append(f"{self.queued} ready to do")
+        waiting = sum(self.wait_solution.values())
+        if waiting:
+            said.append(f"{waiting} more wait for their solutions")
+        slow = self.slowdown()
+        if slow:
+            said.append(slow)
+        if self.week:
+            said.append(f"{self.week[0]:g}% of the week's quota used"
+                        + (f", resets in {self.week[1]:.0f}h" if self.week[0] >= 90 else ""))
+        text = self.out(now, "──", " · ".join(said) or "working")
+        same, self.said_text = quiet_same and text[6:] == self.said_text[6:], text
+        return [] if same else [text]
+
+    def slowdown(self):
+        """Why the burn runs fewer puzzles at once than it could, in words; None when it runs flat out
+        (a rush at the memory limit, a pace the quota allows)."""
+        n = self.width
+        if self.limit == "pressure":
+            return f"slowed to {n} at a time: the machine is under heavy load"
+        if self.limit in ("load", "cpu"):
+            return f"slowed to {n} at a time: the machine is busy"
+        if self.limit == "overnight" or "overnight" in (self.limit_note or ""):
+            return f"{n} at a time overnight"
+        if self.limit == "pace unknown":
+            return f"{n} at a time: the usage pace is not known yet"
+        if n < 8 and self.limit == "memory":
+            return f"slowed to {n} at a time: low memory"
+        return None
 
     def nothing(self, now, pid, rule, allowed):
         """A run that changed nothing: a quiet line, and it counts as waste."""
@@ -574,6 +644,13 @@ class Log:
         return [self.out(now, "──", "idle: nothing queued")] + self.status(now, force=True)
 
     def handle(self, line, now):
+        m = re.match(r"^(?:weekly window at|  why: weekly) (\d+)(?:% now, ([\d.]+)h to its reset|%, resets in ([\d.]+)h)", line)
+        if m and not self.week:   # before the first width line says it
+            self.week = (float(m.group(1)), float(m.group(2) or m.group(3)))
+        m = re.match(r"^\s+(\d+) (?:puzzles lack answers and wait for their solution|unhinted puzzles wait on their solution reread)", line)
+        if m:  # the planner's two figures of puzzles left out until a solution lands (both lines, each its own key)
+            self.wait_solution["cold" if "lack answers" in line else "reread"] = int(m.group(1))
+            return []
         if line.startswith("  why: ") and (MEM_DETAIL.search(line) or PRESSURE_DETAIL.search(line)):
             if MEM_DETAIL.search(line):
                 self.mem_said = line
@@ -584,7 +661,7 @@ class Log:
                 note = limit_note(self.limit, self.width_rush, f"{self.width_rest} {line}", self.width)
                 if note != self.limit_note:
                     self.limit_note = note
-                    return self.status(now, force=True)
+                    return self.status(now, force=True, quiet_same=True)
             return []
         old = re.match(r"^width (\d+): need (\d+) .*?\(([\d.]+)% now, ([\d.]+)h to its reset.*?memory cap (\w+), "
                        r"cpu cap (\w+).*?load cap (\w+)", line)
@@ -941,22 +1018,91 @@ def replay(path, start=0, end=None, repo=None):
     return 0
 
 
+def ended_by(line):
+    """What one burn line ends: (a puzzle id or None, puzzles counted). The same endings Log.handle writes
+    as ✓ or ✗, so the card moves as each puzzle finishes; a later commit of the same puzzle is not another."""
+    m = re.match(r"^committed (.*)$", line)
+    if m:
+        msg = m.group(1)
+        ids = re.findall(PUZZLE, msg)
+        n = puzzles_in(msg)
+        if n > 1:
+            return None, n
+        return (ids[-1], 1) if ids and n else (None, 0)
+    for pat in (r"^  \[" + PUZZLE + r"\] skipped: already fully hinted",
+                r"^(?:.*) " + PUZZLE + r" produced no change$",
+                r"^  \[" + PUZZLE + r"\] the run withdrew its own work",
+                r"^  \[" + PUZZLE + r"\] failed with the weekly meter below"):
+        m = re.match(pat, line)
+        if m:
+            return m.group(1), 1
+    m = PARKED.match(line) or GAVE_UP.match(line)
+    return (m.group(1), 1) if m else (None, 0)
+
+
 def card_progress(lines):
-    """The job card's progress, from this run's full output: the puzzles it committed, of those plus
-    what is still in flight or queued, and what it is doing now (the card cuts the note at 80)."""
-    done = left = 0
-    note = ""
+    """The job card's progress, from this run's full output: {"done", "total", "note"}. done is the puzzles
+    that have ended so far (each once, as it ends, not when its commit lands), total those plus what the
+    latest pool line says is still in flight or queued. The note (the card cuts it at 80) says what the
+    burn is doing; with nothing counted yet, planning has a note and no bar."""
+    ended, count, total = set(), 0, 0
+    flying, nxt = {}, []        # id -> started; the pool line's "next" ids
+    planning, paused, rate = False, "", 0
+    waits = {}
+    empty = False
     for line in lines:
-        if line.startswith("committed "):
-            done += puzzles_in(line[len("committed "):].strip())
-        elif m := re.match(r"--- pool of \d+: (\d+) in flight \((\d+) running\), (\d+) queued", line):
-            left = int(m.group(1)) + int(m.group(3))
-            note = f"{m.group(2)} at once" if m.group(2) != "0" else ""
-        elif m := re.match(r"--- (paused: .*?)(?:; .*)? ---$", line.rstrip()):
-            note = m.group(1)[:80]
-    out = {"done": done, "total": done + left}
+        line = line.rstrip("\n")
+        if m := re.match(r"^  \[" + PUZZLE + r"\] started", line):
+            flying[m.group(1)] = True
+            continue
+        pid, n = ended_by(line)
+        if n:
+            if pid is None or pid not in ended:
+                count += n
+                if pid:
+                    ended.add(pid)
+            flying.pop(pid, None)
+            total = max(total, count)
+        elif m := re.match(r"^--- pool of \d+: (\d+) in flight \(\d+ running\), (\d+) queued(?:, next (.*?))? ---$", line.rstrip()):
+            left = int(m.group(1)) + int(m.group(2))
+            total = count + left
+            empty = left == 0
+            planning, paused = False, ""
+            nxt = re.findall(PUZZLE, m.group(3) or "")
+            if m.group(1) == "0":
+                flying = {}
+        elif m := re.match(r"^--- (paused: .*?)(?:; .*)? ---$", line):
+            paused = m.group(1)[:80]
+        elif re.match(r"^un-annotated backlog, newest first: \(.*planning|^--- re-planning the queue", line):
+            planning = True
+        elif re.match(r"^--- re-plan done", line):
+            planning = False
+        elif m := re.search(r"(\d+) committed last hour", line):
+            rate = int(m.group(1))
+        elif m := re.match(r"^\s+(\d+) (puzzles lack answers and wait for their solution|unhinted puzzles wait on their solution reread|OCR'd puzzles wait on a re-read)", line):
+            waits[m.group(2)[:8]] = int(m.group(1))
+    out = {}
+    if total:
+        out.update(done=count, total=total)
+    elif count:
+        out["done"] = count
+    if paused:
+        note = paused
+    elif planning and not flying and not total:
+        note = "Choosing the next puzzles"
+    elif empty and not flying:
+        wait = sum(waits.values())
+        note = (f"Nothing ready; {wait:,} puzzles left are waiting for solutions or scan re-reads" if wait
+                else "Nothing ready to do")
+    elif flying or nxt:
+        ids = list(flying) or nxt
+        note = "Writing hints for " + papers_phrase(re.sub(r"-\d+$", "", i) for i in ids)
+        if rate:
+            note += f" · {rate} puzzles an hour"
+    else:
+        note = ""
     if note:
-        out["note"] = note
+        out["note"] = note[:80]
     return out
 
 
@@ -980,6 +1126,10 @@ def main(argv):
             out.write(f"{stamp(time.time())} ── burn log (Alberta time); full detail in .prereset.debug.log\n")
         for raw in sys.stdin:
             out.writelines(text + "\n" for text in log.feed(raw))
+            if log.width_lines:   # the width and limit, for tools/burn_review.py (the status line no longer says them)
+                with open(path + ".width", "a") as side:
+                    side.writelines(text + "\n" for text in log.width_lines)
+                log.width_lines.clear()
     return 0
 
 

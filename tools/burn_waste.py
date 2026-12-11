@@ -47,7 +47,7 @@ LIVE_FLOOR = 0.75          # live/planned under this makes width and skips items
 KEEP_ITEMS = 12
 REFUSED_KINDS = set(audit.REFUSED.values())
 STARTED = re.compile(r"^\d\d:\d\d ▶ started (\d+):")
-SKIPPED = re.compile(r"^\d\d:\d\d ✗ \S+ skipped:")
+SKIPPED = re.compile(r"^\d\d:\d\d ✗ \S+(?: \d+)? skipped:")
 
 
 KEY_TOKENS = 3             # a JSON key costs about this many output tokens: quote, name, quote and colon

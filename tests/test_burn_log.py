@@ -29,37 +29,35 @@ def bare(lines):  # without the HH:MM stamp
 
 WIDTH = ("width 15 (cap: memory 15, cpu —, load 20, quota pace 22) · weekly 98% now, 19.4h to its reset, "
          "aiming 19.40h out; bridge 2.1 pts/h; was 21")
-check(bare(run([WIDTH])), ["── 15 at once (memory) · 0 done/h · 0 no-change/h · weekly 98% used"],
-      "a width line becomes a status line naming the cap that binds")
+check(bare(run([WIDTH])), ["── 98% of the week's quota used, resets in 19h"],
+      "a width line becomes a plain status line: no width, no limit")
 check(bare(run(["width 22 (cap: memory 22, cpu —, load —, quota pace 22) · weekly 50% now, 80.0h to its reset"])),
-      ["── 22 at once (memory) · 0 done/h · 0 no-change/h · weekly 50% used"],
-      "a tie between caps names the first in order")
+      ["── 50% of the week's quota used"],
+      "a width at its quota pace says only the week used")
 check(bare(run(["width 0 (cap: memory 0, cpu —, load —, quota pace 0) · weekly 100% now, 3.0h to its reset"])),
-      ["── paused: weekly 100% used, resets in 3h"], "width 0 with the week spent is a pause")
+      ["── paused: the week's quota is used up, resets in 3h"], "width 0 with the week spent is a pause")
 check(bare(run(["width 1 (cap: memory 9, cpu —, load —, pressure 1, quota pace 5) · weekly 50% now, 80.0h to its reset; "
                  "pressure some avg10 34.00 avg60 20.00, full avg10 15.00 avg60 12.00, swap cycled 0.10 MB/min, held to 1; was 3"])),
-      ["── 1 at once (held by pressure: PSI some avg10 34.00, full avg60 12.00, swap cycled 0.10 MB/min, held to 1) · "
-       "0 done/h · 0 no-change/h · weekly 50% used"], "a pressure hold names its PSI")
+      ["── slowed to 1 at a time: the machine is under heavy load · 50% of the week's quota used"],
+      "a pressure hold is a slowdown with its reason, in words")
 PWIDTH = "width 1 (cap: memory 9, cpu —, load —, pressure 1, quota pace 5) · weekly 50% now, 80.0h to its reset; 1 in flight"
 PWHY = "  why: x · pressure some avg10 5.86 avg60 3.20, full avg10 2.10 avg60 1.40, swap cycled 29.37 MB/min, held to 1; was 1"
 check(bare(run([PWIDTH, PWHY, PWHY])),
-      ["── 1 at once (held by pressure) · 0 done/h · 0 no-change/h · weekly 50% used",
-       "── 1 at once (held by pressure: PSI some avg10 5.86, full avg60 1.40, swap cycled 29.37 MB/min, held to 1) · "
-       "0 done/h · 0 no-change/h · weekly 50% used"],
-      "a why line after the width line restates the pressure status once, with its PSI")
+      ["── slowed to 1 at a time: the machine is under heavy load · 50% of the week's quota used"],
+      "a why line after the width line adds its PSI numbers to the sidecar only: the status line says the same once")
 check(bare(run(["width 1 (cap: memory 9, cpu —, load —, quota pace 1) · weekly 50% now, 80.0h to its reset, "
                  "overnight cap 1 to his wake Mon 07:00 Pacific; was 3"])),
-      ["── 1 at once (held by overnight cap 1) · 0 done/h · 0 no-change/h · weekly 50% used"],
+      ["── 1 at a time overnight · 50% of the week's quota used"],
       "an overnight cap is named")
 check(bare(run(["width 1 (cap: memory 9, cpu —, load —, overnight 1, quota pace rush, reset plan rushing) · "
                  "1 in flight · 0 committed last hour"])),
-      ["── 1 at once (held by overnight cap 1) · 0 done/h · 0 no-change/h · rushing"],
+      ["── 1 at a time overnight"],
       "a rush held to the overnight cap names it from the caps, with no why line yet")
 check(bare(run(["width 1 (cap: memory 9, cpu —, load —, pace unknown 1, quota pace —) · 1 in flight · 0 committed last hour"])),
-      ["── 1 at once (pace unknown: the last width held) · 0 done/h · 0 no-change/h"],
+      ["── 1 at a time: the usage pace is not known yet"],
       "a width held for want of a pace (meter unread, no rate yet) is named, not left bare")
 check(bare(run(["width 1 (cap: memory 1, cpu —, load —, pace unknown 1, quota pace —) · 1 in flight"])),
-      ["── 1 at once (memory) · 0 done/h · 0 no-change/h"],
+      ["── slowed to 1 at a time: low memory"],
       "a machine cap at the same width is named before the unknown pace")
 check(bare(run(["width 0 (cap: memory 9, cpu —, load —, quota pace 0) · weekly 50% now, 80.0h to its reset, "
                  "overnight cap 0 to his wake Mon 07:00 Pacific; was 1"])),
@@ -69,23 +67,22 @@ check(len(run([WIDTH, WIDTH])), 1,"the same width twice says nothing new")
 RUSH = ("width 15 (cap: memory 15, cpu —, load —, quota pace rush) · weekly 6% now, 140.0h to its reset; "
         "bridge 2.1 pts/h; cores unread; memory 6.2 GB available less 4 GB kept free, 250 MB a run, "
         "swap 4.0/4.0 GB used; was 13")
-check(bare(run([RUSH])), [("── 15 at once (memory: 6.2 GB free, 4 GB kept back, swap full · rushing) · 0 done/h · "
-                           "0 no-change/h · weekly 6% used")],
-      "a memory limit says what memory holds, and a rush is said, not shown as a pace that ties memory")
+check(bare(run([RUSH])), ["── 6% of the week's quota used"],
+      "a rush at the memory limit is not a slowdown: the status says the week used")
 check(bare(run(["  why: weekly 10% now; memory 6.9 GB available less 4 GB kept free, 250 MB a run, swap 3.3/4.0 GB used; was 12",
                  "width 11 (cap: memory 11, cpu —, load —, quota pace rush) · 0 in flight · 0 committed last hour"])),
-      ["── 11 at once (memory: 6.9 GB free, 4 GB kept back · rushing) · 0 done/h · 0 no-change/h"],
+      ["── working"],
       "the burn's width line takes the memory numbers from the why: line before it")
 check(B.limit_note("usage pace", False, "memory 9.0 GB available less 4 GB kept free"), None,
       "only a memory limit carries the memory numbers")
 
-check(bare(run(["committed Annotate azed-2702"])), ["✓ azed-2702 wrote hints"], "annotate commit")
+check(bare(run(["committed Annotate azed-2702"])), ["✓ Azed 2702 wrote hints"], "annotate commit")
 check(bare(run(["reapply_annotation: puzzles/independent/1995/independent-2682.json: 12-across: annotation dropped, "
                 "origin's clue words or answer differ (session AFRICANDER, origin AFRIKANDER)"])),
-      ["✂ independent-2682 12-across hint dropped on replay (session AFRICANDER, origin AFRIKANDER), left blank for the next run"],
+      ["✂ Independent 2682 12-across hint dropped on replay (session AFRICANDER, origin AFRIKANDER), left blank for the next run"],
       "a hint dropped on replay is said with both answers")
 check(bare(run(["committed Backfill wordplay.anaLoneEdge for azed-2581"])),
-      ["✓ azed-2581 re-shaped anagram of a lone edge letter"], "backfill commit")
+      ["✓ Azed 2581 re-shaped anagram of a lone edge letter"], "backfill commit")
 check(bare(run(["  [azed-2581] bag of 4 puzzles, 6 clues: wordplay.anaLoneEdge — with: a-1 b-2 c-3 "])),
       ["▶ bag of 4 puzzles, 6 clues: re-shape anagram of a lone edge letter"], "a backfill bag names its rule in plain words")
 check(bare(run(["  [azed-2581] bag of 9 puzzles, 31 clues: annotate — with: a-1"])),
@@ -93,9 +90,9 @@ check(bare(run(["  [azed-2581] bag of 9 puzzles, 31 clues: annotate — with: a-
 check(bare(run(["  [azed-2581] bag of 3 puzzles: wordplay.anaLoneEdge — with: a-1 b-2"])),
       ["▶ bag of 3 puzzles: re-shape anagram of a lone edge letter"], "a resumed bag, its clue count not known")
 check(bare(run(["committed Re-check against its blog: times-25738"])),
-      ["✓ times-25738 re-checked against its blog"], "blog re-check commit")
+      ["✓ Times 25738 re-checked against its blog"], "blog re-check commit")
 check(bare(run(["  [everyman-3470] the run withdrew its own work, so nothing it wrote ships — 1-down MUNTJAC has no clean parse"])),
-      ["✗ everyman-3470 gave up: 1-down MUNTJAC has no clean parse — skipped until the puzzle changes",
+      ["✗ Everyman 3470 gave up: 1-down MUNTJAC has no clean parse — skipped until the puzzle changes",
        "⚠️ everyman-3470 withdrew its own work; triage it with `failed_inputs.py triage annotate`"],
       "a withdrawal keeps its reason in one line, then wakes the room to triage it (b4596de9b92)")
 check(bare(run(["  [a-1] transient failure — its conversation is kept to resume at the next start"])),
@@ -133,7 +130,7 @@ got = []
 for i, line in enumerate(["wordplay.anagramCharade backlog: a-1 a-2", "--- pool of 15: 0 in flight (0 running), 290 queued ---"]):
     got += log.feed(line, T + 10 + i)
 check(bare(got), ["── next: re-shape anagram fodder filed as a charade, 290 queued",
-                  "── 15 at once (memory) · 0 done/h · 0 no-change/h · 290 queued · weekly 98% used"],
+                  "── 290 ready to do · 98% of the week's quota used, resets in 19h"],
       "a switch of backlog is a next: line in plain words and a full status line")
 
 log = B.Log()
@@ -154,17 +151,17 @@ for i, line in enumerate(["wordplay.anagramCharade backlog: none", "--- pool of 
 check(bare(got)[0], "── next: 5 queued, none of it re-shape anagram fodder filed as a charade", "next: an empty list is not announced as the field's work")
 log.touched = lambda subject, pid: ["14A"]
 check(bare(log.feed("committed Backfill wordplay.anagramCharade for azed-2689", T + 30)),
-      ["✓ azed-2689 re-shaped anagram fodder filed as a charade in 1 clue (14A)"], "a commit names the rule, count and clues")
+      ["✓ Azed 2689 re-shaped anagram fodder filed as a charade in 1 clue (14A)"], "a commit names the rule, count and clues")
 log.touched = lambda subject, pid: ["1A", "3D"]
 check(bare(log.feed("committed Backfill wordplay.anagramCharade for azed-1759", T + 31)),
-      ["✓ azed-1759 re-shaped anagram fodder filed as a charade in 2 clues (1A, 3D)"], "several clues")
+      ["✓ Azed 1759 re-shaped anagram fodder filed as a charade in 2 clues (1A, 3D)"], "several clues")
 log.touched = lambda subject, pid: []
 check(bare(log.feed("committed Backfill wordplay.anagramCharade for azed-2689", T + 32)),
-      ["· azed-2689 nothing to change (1 clue) [re-shape anagram fodder filed as a charade]"], "a run that changed nothing is quiet")
+      ["· Azed 2689 nothing to change (1 clue) [re-shape anagram fodder filed as a charade]"], "a run that changed nothing is quiet")
 check(bare(run(["  [azed-2422] skipped: already fully hinted and nothing is due on it"])),
-      ["· azed-2422 nothing to change (already hinted)"], "a skipped puzzle is quiet")
+      ["· Azed 2422 nothing to change (already hinted)"], "a skipped puzzle is quiet")
 log2 = B.Log()
-check(bare(log2.feed("committed Backfill some.unknownKey for azed-5", T)), ["✓ azed-5 backfilled some.unknownKey"],
+check(bare(log2.feed("committed Backfill some.unknownKey for azed-5", T)), ["✓ Azed 5 backfilled some.unknownKey"],
       "a field with no phrase shows its key")
 
 log = B.Log()
@@ -183,12 +180,12 @@ for line in ["=== pre-reset backfill re-execed onto 35ec545 2026-11-03 10:00 ===
              "--- pool of 15: 3 in flight (3 running), 40 queued ---", "adopted 3 runs in flight: 1 2 3"]:
     got += log.feed(line, T)
 check(bare(got), ["── restarted on 35ec545, 3 runs carried on",
-                  "── 15 at once (memory) · 0 done/h · 0 no-change/h · 40 queued · weekly 98% used"],
+                  "── 40 ready to do · 98% of the week's quota used, resets in 19h"],
       "a restart says so and restates the status at once")
 
 log = B.Log()
 log.feed(WIDTH, T)
-check(bare(log.feed("sync: tree at x", T + 301)), ["── 15 at once (memory) · 0 done/h · 0 no-change/h · weekly 98% used"],
+check(bare(log.feed("sync: tree at x", T + 301)), ["── 98% of the week's quota used, resets in 19h"],
       "the status is written every five minutes")
 
 check(bare(run(["ERROR: boom", "ERROR: boom"])), ["⚠️ ERROR: boom"], "a problem is said once inside the repeat window")
@@ -198,7 +195,7 @@ log = B.Log()
 sent = []
 log.notify = sent.append
 got = log.feed("Annotate azed-9 produced no change", T)
-check(bare(got), ["· azed-9 nothing to change [annotate]"], "no-change run, quiet line")
+check(bare(got), ["· Azed 9 nothing to change [annotate]"], "no-change run, quiet line")
 lines = []
 for i in range(30):
     lines += log.feed(f"Annotate x-{i} produced no change", T + 10 + i)
@@ -229,7 +226,7 @@ sent_p = []
 parker.notify = sent_p.append
 why = "its clues belong to times-9's answers, not its own: 8 of 30 clues show times-9's answers' letters, 0 of 30 show its own; refetch it"
 first = parker.feed(f"  [times-10] not annotating: {why}", T)
-check([x for x in bare(first) if x.startswith("✗")], [f"✗ times-10 not annotating: {B.clip(why)} — skipped until the puzzle changes"],
+check([x for x in bare(first) if x.startswith("✗")], [f"✗ Times 10 not annotating: {B.clip(why)} — skipped until the puzzle changes"],
       "a parked puzzle is a log line with its reason")
 check(len(sent_p), 1, "the first puzzle of a failure class wakes the room")
 check("failed_inputs.py triage annotate" in sent_p[0] and "times-10" in sent_p[0], True, "the wake names the puzzle and where to list every class")
@@ -252,7 +249,7 @@ for i in range(B.PARKED_BURST + 2):
     out_h = held_log.feed(f"  [timesquick-{i}] not annotating: {quick_set_held.HELD}", T + i)
 held_log.feed("  [cyclops-5] not annotating: " + grid_halfturn.HELD.format(n=2, x=3, y=4), T + 50)
 check(len(sent_h), 0, "a known hold never wakes, however many")
-check([x for x in bare(out_h) if x.startswith("✗")], [f"✗ timesquick-21 not annotating: {B.clip(quick_set_held.HELD)} — skipped until the puzzle changes"],
+check([x for x in bare(out_h) if x.startswith("✗")], [f"✗ Times Quick 21 not annotating: {B.clip(quick_set_held.HELD)} — skipped until the puzzle changes"],
       "a hold is still a log line")
 withdrew = "the run withdrew its own work: it ran annotate_check.py --withdraw: held printed answer {} is wrong"
 for i, a in enumerate(["ABC", "XYZ"]):
@@ -265,8 +262,45 @@ wd = B.Log()
 sent_w = []
 wd.notify = sent_w.append
 check(B.card_progress(["committed Annotate ftcryptic-8696\n",
-                       "--- pool of 4: 3 in flight (2 running), 7481 queued, next a b ---\n"]),
-      {"done": 1, "total": 7485, "note": "2 at once"}, "card progress")
+                       "--- pool of 4: 3 in flight (2 running), 7481 queued, next independent-1 telegraph-2 ftcryptic-3 ---\n"]),
+      {"done": 1, "total": 7485, "note": "Writing hints for Independent, Telegraph and FT"}, "card progress")
+# planning at the start: a note and no bar; then the pool and its runs; each ending moves done once
+PLAN = ["un-annotated backlog, newest first: (14:10, planning; progress lines follow)\n",
+        "  5940 puzzles lack answers and wait for their solution (cold solves are held), left out\n"]
+check(B.card_progress(PLAN), {"note": "Choosing the next puzzles"}, "card: planning has a note and no 0/0 bar")
+POOL = ["width 4 (cap: memory 4) · 0 in flight · 55 committed last hour\n",
+        "--- pool of 4: 0 in flight (0 running), 3 queued, next independent-1 independent-2 ftcryptic-3 ---\n",
+        "  [independent-1] started\n", "  [independent-2] started\n", "  [ftcryptic-3] started\n"]
+check(B.card_progress(PLAN + POOL),
+      {"done": 0, "total": 3, "note": "Writing hints for Independent and FT · 55 puzzles an hour"}, "card: the pool, what it writes and its pace")
+check(B.card_progress(PLAN + POOL + ["independent-1 produced no change\n"]), {"done": 1, "total": 3,
+      "note": "Writing hints for Independent and FT · 55 puzzles an hour"}, "card: a no-change run ends a puzzle")
+check(B.card_progress(PLAN + POOL + ["committed Annotate independent-1\n", "committed Annotate independent-1\n",
+                                     "  [independent-2] the run withdrew its own work, so nothing it wrote ships — x\n"])["done"],
+      2, "card: a puzzle counts once however many lines end it")
+check(B.card_progress(PLAN + POOL + ["committed Annotate independent-1\n", "committed Annotate independent-2\n",
+                                     "committed Backfill x for 4 puzzles\n"])["done"], 6,
+      "card: a bag's commit counts its puzzles")
+check(B.card_progress(PLAN + POOL + ["committed Annotate independent-1\n", "committed Annotate independent-2\n",
+                                     "committed Annotate ftcryptic-3\n", "--- pool of 4: 0 in flight (0 running), 0 queued ---\n"]),
+      {"done": 3, "total": 3, "note": "Nothing ready; 5,940 puzzles left are waiting for solutions or scan re-reads"},
+      "card: an empty queue says what is left waiting")
+check(B.card_progress(["--- pool of 4: 0 in flight (0 running), 0 queued ---\n"]), {"note": "Nothing ready to do"}, "card: empty, no waiting figures")
+check(B.card_progress(POOL + ["--- paused: weekly 100% used; waiting ---\n"])["note"], "paused: weekly 100% used", "card: a pause is the note")
+# the status line: what finished, what is ready, what waits, the week; zeros left out
+st = B.Log()
+for line in [PLAN[1], "  505 unhinted puzzles wait on their solution reread (860 listed in all), left out until it lands",
+             "width 16 (cap: memory 16, cpu —, load —, quota pace rush, reset plan rushing; 7 of 30 manual resets left) · weekly 75% now, 116.8h to its reset",
+             "--- pool of 16: 0 in flight (0 running), 25 queued, next a-1 ---"]:
+    st.feed(line, T)
+st.done.extend([T] * 55)
+st.events.extend([(T, "nc", "annotate")] * 3)
+check(bare(st.status(T + 1, force=True)),
+      ["── 55 puzzles finished in the last hour · 3 tried without success · 25 ready to do · 6445 more wait for their solutions"
+       " · 75% of the week's quota used"], "the status line says only what matters, in words")
+check(st.width_lines[-1].split(" ", 1)[1].startswith("── 16 at once (memory"), True,
+      "the old one-line form, width and limit, goes to the sidecar")
+check(B.named("independent-1337 and ftcryptic-7805 and zzz-9"), "Independent 1337 and FT 7805 and zzz-9", "ids read as paper names")
 
 
 def wdr(pid, t, why="1-down has no clean parse"):
@@ -303,7 +337,7 @@ sent_g = []
 guard.notify = sent_g.append
 junk = "clue 8 of down holds a clue number and text: an OCR misread, the solve would be refused"
 out_g = guard.feed(f"  [book-40001] not solving: {junk}", T)
-check([x for x in bare(out_g) if x.startswith("✗")], [f"✗ book-40001 not solving: {B.clip(junk)} — skipped until the puzzle changes"],
+check([x for x in bare(out_g) if x.startswith("✗")], [f"✗ Book 40001 not solving: {B.clip(junk)} — skipped until the puzzle changes"],
       "a solve-guard park is still a log line with its reason")
 guard.feed("  [book-40002] not solving: no grid can hold this clue list: its across lengths are not symmetric", T + 1)
 check(len(sent_g), 0, "a solve-guard park never wakes the room")

@@ -12,7 +12,8 @@ even when the burn did no work or the review itself broke: `status` is "ok",
 
 A row holds, for the 24h ending now:
   puzzles, clues, usd, usd_per_clue, usd_per_puzzle   from the annotate cost ledger
-  width_hours      {width: hours}                     from .prereset.log status lines
+  width_hours      {width: hours}                     from the status lines in .prereset.log and, for
+                   the width and its limit, its sidecar .prereset.log.width (burn_log.py)
   cap_hours        {cap: hours}  memory, pressure, overnight, quota, load, cpu,
                    pace unknown (no pace: the last width held), waiting (nothing
                    may start), idle, none (no cap named)
@@ -357,6 +358,12 @@ def build_row(now, log_path):
     stat = log_path.stat()
     mtime = datetime.datetime.fromtimestamp(stat.st_mtime, tz=datetime.timezone.utc)
     lines = dated_lines(log_path.read_text(errors="replace"), mtime)
+    # The status line no longer says the width and its limit (tools/burn_log.py): its sidecar does, in the old form.
+    side = log_path.with_name(log_path.name + ".width")
+    if side.exists():
+        lines = sorted(lines + dated_lines(side.read_text(errors="replace"),
+                                           datetime.datetime.fromtimestamp(side.stat().st_mtime, tz=datetime.timezone.utc)),
+                       key=lambda row: row[0])
     segs = segments(lines, start, now)
     log = summarise_log(segs)
     row.update(width_hours=log["width_hours"], cap_hours=log["cap_hours"], width1_hours=log["width_hours"].get("1", 0),
