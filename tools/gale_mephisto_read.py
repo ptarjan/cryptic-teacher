@@ -29,6 +29,7 @@ import sys
 from pathlib import Path
 import downloads
 import gale_inbox as gi
+import gale_jumbo_read as jr
 import file_archive_org_puzzles as fa
 
 TOOLS = Path(__file__).resolve().parent
@@ -561,10 +562,7 @@ def run_first_names():
     """The bare GALE_*.pdf names whose number RUN_FIRST_FIX changes (a committed list nothing writes)."""
     global _RUN_FIRST_NAMES
     if _RUN_FIRST_NAMES is None:
-        try:
-            _RUN_FIRST_NAMES = frozenset(json.loads(RUN_FIRST_FILE.read_text()))
-        except (OSError, ValueError):
-            _RUN_FIRST_NAMES = frozenset()
+        _RUN_FIRST_NAMES = gi.committed_names(RUN_FIRST_FILE)
     return _RUN_FIRST_NAMES
 
 
@@ -579,10 +577,7 @@ def answers_names():
     """The bare GALE_*.pdf names whose number ANSWERS_FIX changes (a committed list nothing writes)."""
     global _ANSWERS_NAMES
     if _ANSWERS_NAMES is None:
-        try:
-            _ANSWERS_NAMES = frozenset(json.loads(ANSWERS_FILE.read_text()))
-        except (OSError, ValueError):
-            _ANSWERS_NAMES = frozenset()
+        _ANSWERS_NAMES = gi.committed_names(ANSWERS_FILE)
     return _ANSWERS_NAMES
 
 
@@ -677,28 +672,15 @@ def number_of(cited, text, doc=None, near=()):
 
 
 def page_files(saved=SAVED):
-    d = Path(saved)
-    return sorted(p for p in d.iterdir() if p.suffix.lower() == ".pdf" and p.is_file()
-                  and not p.name.startswith(".")) if d.is_dir() else []
+    return jr.page_files(saved)
 
 
 def load_ledger(store=STORE):
-    out = {}
-    path = Path(store) / LEDGER
-    if path.exists():
-        for line in path.read_text().splitlines():
-            try:
-                row = json.loads(line)
-            except ValueError:
-                continue
-            out[row["file"]] = row
-    return out
+    return jr.load_ledger(store)
 
 
 def append_row(row, store=STORE):
-    Path(store).mkdir(parents=True, exist_ok=True)
-    with open(Path(store) / LEDGER, "a") as f:
-        f.write(json.dumps(row) + "\n")
+    jr.append_row(row, store)
 
 
 #: A page whose read crashed this many times is left as refused (a page that always raises).
@@ -1247,10 +1229,7 @@ def bar_pitch_names():
     """The bare GALE_*.pdf names BAR_PITCH is due on (a committed list; none when it is missing)."""
     global _BAR_PITCH_NAMES
     if _BAR_PITCH_NAMES is None:
-        try:
-            _BAR_PITCH_NAMES = frozenset(json.loads(BAR_PITCH_FILE.read_text()))
-        except (OSError, ValueError):
-            _BAR_PITCH_NAMES = frozenset()
+        _BAR_PITCH_NAMES = gi.committed_names(BAR_PITCH_FILE)
     return _BAR_PITCH_NAMES
 
 
@@ -1637,10 +1616,7 @@ def bar_window_names():
     refused "grid unread" with the fix off and on)."""
     global _BAR_WINDOW_NAMES
     if _BAR_WINDOW_NAMES is None:
-        try:
-            _BAR_WINDOW_NAMES = frozenset(json.loads(BAR_WINDOW_FILE.read_text()))
-        except (OSError, ValueError):
-            _BAR_WINDOW_NAMES = frozenset()
+        _BAR_WINDOW_NAMES = gi.committed_names(BAR_WINDOW_FILE)
     return _BAR_WINDOW_NAMES
 
 
@@ -1649,10 +1625,7 @@ def wide_refit_names():
     refused "grid unread" with the fix off and on)."""
     global _WIDE_REFIT_NAMES
     if _WIDE_REFIT_NAMES is None:
-        try:
-            _WIDE_REFIT_NAMES = frozenset(json.loads(WIDE_REFIT_FILE.read_text()))
-        except (OSError, ValueError):
-            _WIDE_REFIT_NAMES = frozenset()
+        _WIDE_REFIT_NAMES = gi.committed_names(WIDE_REFIT_FILE)
     return _WIDE_REFIT_NAMES
 
 
@@ -1969,10 +1942,7 @@ def form_fix_names():
     refused "no clue list on the page" with the fix off and on)."""
     global _FORM_FIX_NAMES
     if _FORM_FIX_NAMES is None:
-        try:
-            _FORM_FIX_NAMES = frozenset(json.loads(FORM_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _FORM_FIX_NAMES = frozenset()
+        _FORM_FIX_NAMES = gi.committed_names(FORM_FIX_FILE)
     return _FORM_FIX_NAMES
 
 
@@ -1980,10 +1950,7 @@ def listener_fix_names():
     """The bare GALE_*.pdf names the present Listener readers leave fewer lights blank (LISTENER_FIX)."""
     global _LISTENER_FIX_NAMES
     if _LISTENER_FIX_NAMES is None:
-        try:
-            _LISTENER_FIX_NAMES = frozenset(json.loads(LISTENER_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _LISTENER_FIX_NAMES = frozenset()
+        _LISTENER_FIX_NAMES = gi.committed_names(LISTENER_FIX_FILE)
     return _LISTENER_FIX_NAMES
 
 
@@ -1991,10 +1958,7 @@ def headless_fix_names():
     """The bare GALE_*.pdf names whose block HEADLESS_FIX changes (a committed list nothing writes)."""
     global _HEADLESS_FIX_NAMES
     if _HEADLESS_FIX_NAMES is None:
-        try:
-            _HEADLESS_FIX_NAMES = frozenset(json.loads(HEADLESS_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _HEADLESS_FIX_NAMES = frozenset()
+        _HEADLESS_FIX_NAMES = gi.committed_names(HEADLESS_FIX_FILE)
     return _HEADLESS_FIX_NAMES
 
 
@@ -2105,10 +2069,7 @@ def numbered_cut_names():
     pages refused "no reading parses" with the fix off and on)."""
     global _NUMBERED_CUT_NAMES
     if _NUMBERED_CUT_NAMES is None:
-        try:
-            _NUMBERED_CUT_NAMES = frozenset(json.loads(NUMBERED_CUT_FILE.read_text()))
-        except (OSError, ValueError):
-            _NUMBERED_CUT_NAMES = frozenset()
+        _NUMBERED_CUT_NAMES = gi.committed_names(NUMBERED_CUT_FILE)
     return _NUMBERED_CUT_NAMES
 
 
@@ -2200,10 +2161,7 @@ def tall_head_names():
     """The bare GALE_*.pdf names whose cut TALL_HEAD changes (a committed list nothing writes)."""
     global _TALL_HEAD_NAMES
     if _TALL_HEAD_NAMES is None:
-        try:
-            _TALL_HEAD_NAMES = frozenset(json.loads(TALL_HEAD_FILE.read_text()))
-        except (OSError, ValueError):
-            _TALL_HEAD_NAMES = frozenset()
+        _TALL_HEAD_NAMES = gi.committed_names(TALL_HEAD_FILE)
     return _TALL_HEAD_NAMES
 
 
@@ -2223,10 +2181,7 @@ def column_stop_names():
     every page left 4+ blank, a clue never read, with the fix off and on)."""
     global _COLUMN_STOP_NAMES
     if _COLUMN_STOP_NAMES is None:
-        try:
-            _COLUMN_STOP_NAMES = frozenset(json.loads(COLUMN_STOP_FILE.read_text()))
-        except (OSError, ValueError):
-            _COLUMN_STOP_NAMES = frozenset()
+        _COLUMN_STOP_NAMES = gi.committed_names(COLUMN_STOP_FILE)
     return _COLUMN_STOP_NAMES
 
 
@@ -2302,10 +2257,7 @@ def above_wide_names():
     refused page's lists with the fix off and on)."""
     global _ABOVE_WIDE_NAMES
     if _ABOVE_WIDE_NAMES is None:
-        try:
-            _ABOVE_WIDE_NAMES = frozenset(json.loads(ABOVE_WIDE_FILE.read_text()))
-        except (OSError, ValueError):
-            _ABOVE_WIDE_NAMES = frozenset()
+        _ABOVE_WIDE_NAMES = gi.committed_names(ABOVE_WIDE_FILE)
     return _ABOVE_WIDE_NAMES
 
 
@@ -2763,10 +2715,7 @@ def heading_gap_names():
     cutting every 1960-88 page left 4+ blank, a clue never read, with the fix off and on)."""
     global _HEADING_GAP_NAMES
     if _HEADING_GAP_NAMES is None:
-        try:
-            _HEADING_GAP_NAMES = frozenset(json.loads(HEADING_GAP_FILE.read_text()))
-        except (OSError, ValueError):
-            _HEADING_GAP_NAMES = frozenset()
+        _HEADING_GAP_NAMES = gi.committed_names(HEADING_GAP_FILE)
     return _HEADING_GAP_NAMES
 
 
@@ -2793,10 +2742,7 @@ def wide_below_names():
     refused page's lists with the fix off and on)."""
     global _WIDE_BELOW_NAMES
     if _WIDE_BELOW_NAMES is None:
-        try:
-            _WIDE_BELOW_NAMES = frozenset(json.loads(WIDE_BELOW_FILE.read_text()))
-        except (OSError, ValueError):
-            _WIDE_BELOW_NAMES = frozenset()
+        _WIDE_BELOW_NAMES = gi.committed_names(WIDE_BELOW_FILE)
     return _WIDE_BELOW_NAMES
 
 
@@ -2899,10 +2845,7 @@ def left_title_names():
     refused page's lists with the fix off and on)."""
     global _LEFT_TITLE_NAMES
     if _LEFT_TITLE_NAMES is None:
-        try:
-            _LEFT_TITLE_NAMES = frozenset(json.loads(LEFT_TITLE_FILE.read_text()))
-        except (OSError, ValueError):
-            _LEFT_TITLE_NAMES = frozenset()
+        _LEFT_TITLE_NAMES = gi.committed_names(LEFT_TITLE_FILE)
     return _LEFT_TITLE_NAMES
 
 
@@ -2920,10 +2863,7 @@ def no_list_names():
     """The bare GALE_*.pdf names whose present block passes the no-clue-list test (a committed list nothing writes)."""
     global _NO_LIST_NAMES
     if _NO_LIST_NAMES is None:
-        try:
-            _NO_LIST_NAMES = frozenset(json.loads(NO_LIST_FILE.read_text()))
-        except (OSError, ValueError):
-            _NO_LIST_NAMES = frozenset()
+        _NO_LIST_NAMES = gi.committed_names(NO_LIST_FILE)
     return _NO_LIST_NAMES
 
 
@@ -2940,10 +2880,7 @@ def no_parse_names():
     """The bare GALE_*.pdf names refused "no reading parses" that the present code reads past (a committed list)."""
     global _NO_PARSE_NAMES
     if _NO_PARSE_NAMES is None:
-        try:
-            _NO_PARSE_NAMES = frozenset(json.loads(NO_PARSE_FILE.read_text()))
-        except (OSError, ValueError):
-            _NO_PARSE_NAMES = frozenset()
+        _NO_PARSE_NAMES = gi.committed_names(NO_PARSE_FILE)
     return _NO_PARSE_NAMES
 
 
@@ -3076,10 +3013,7 @@ DOWN_LEFT_FILE = ROOT / "tools" / "data" / "mephisto_down_left.json"
 
 def down_left_names():
     """The bare GALE_*.pdf names DOWN_LEFT is due on (none when the list is missing)."""
-    try:
-        return frozenset(json.loads(DOWN_LEFT_FILE.read_text()))
-    except (OSError, ValueError):
-        return frozenset()
+    return gi.committed_names(DOWN_LEFT_FILE)
 
 
 def hung_heads(words, gl):
@@ -3124,10 +3058,7 @@ def split_fix_names():
     more clues whose count was not read off the print, the three corrected by hand left out)."""
     global _SPLIT_FIX_NAMES
     if _SPLIT_FIX_NAMES is None:
-        try:
-            _SPLIT_FIX_NAMES = frozenset(json.loads(SPLIT_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _SPLIT_FIX_NAMES = frozenset()
+        _SPLIT_FIX_NAMES = gi.committed_names(SPLIT_FIX_FILE)
     return _SPLIT_FIX_NAMES
 
 
@@ -3437,10 +3368,7 @@ def side_tail_names():
     with the fix off and on over the pages left 4+ blank, a clue never read)."""
     global _SIDE_TAIL_NAMES
     if _SIDE_TAIL_NAMES is None:
-        try:
-            _SIDE_TAIL_NAMES = frozenset(json.loads(SIDE_TAIL_FILE.read_text()))
-        except (OSError, ValueError):
-            _SIDE_TAIL_NAMES = frozenset()
+        _SIDE_TAIL_NAMES = gi.committed_names(SIDE_TAIL_FILE)
     return _SIDE_TAIL_NAMES
 
 
@@ -3562,10 +3490,7 @@ def lead_fix_names():
     lead strip with the fix off and on over every page left 4+ blank, a clue never read)."""
     global _LEAD_FIX_NAMES
     if _LEAD_FIX_NAMES is None:
-        try:
-            _LEAD_FIX_NAMES = frozenset(json.loads(LEAD_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _LEAD_FIX_NAMES = frozenset()
+        _LEAD_FIX_NAMES = gi.committed_names(LEAD_FIX_FILE)
     return _LEAD_FIX_NAMES
 
 
@@ -3658,10 +3583,7 @@ def gap_edge_names():
     """The bare GALE_*.pdf names whose read GAP_EDGE changes (a committed list nothing writes)."""
     global _GAP_EDGE_NAMES
     if _GAP_EDGE_NAMES is None:
-        try:
-            _GAP_EDGE_NAMES = frozenset(json.loads(GAP_EDGE_FILE.read_text()))
-        except (OSError, ValueError):
-            _GAP_EDGE_NAMES = frozenset()
+        _GAP_EDGE_NAMES = gi.committed_names(GAP_EDGE_FILE)
     return _GAP_EDGE_NAMES
 
 
@@ -3669,10 +3591,7 @@ def gap_clue_names():
     """The bare GALE_*.pdf names whose read GAP_CLUE changes (a committed list nothing writes)."""
     global _GAP_CLUE_NAMES
     if _GAP_CLUE_NAMES is None:
-        try:
-            _GAP_CLUE_NAMES = frozenset(json.loads(GAP_CLUE_FILE.read_text()))
-        except (OSError, ValueError):
-            _GAP_CLUE_NAMES = frozenset()
+        _GAP_CLUE_NAMES = gi.committed_names(GAP_CLUE_FILE)
     return _GAP_CLUE_NAMES
 
 
@@ -3774,10 +3693,7 @@ def swap_dir_names():
     every open page's clues with the fix off and on)."""
     global _SWAP_DIR_NAMES
     if _SWAP_DIR_NAMES is None:
-        try:
-            _SWAP_DIR_NAMES = frozenset(json.loads(SWAP_DIR_FILE.read_text()))
-        except (OSError, ValueError):
-            _SWAP_DIR_NAMES = frozenset()
+        _SWAP_DIR_NAMES = gi.committed_names(SWAP_DIR_FILE)
     return _SWAP_DIR_NAMES
 
 
@@ -3816,10 +3732,7 @@ def regroup_names():
     """The bare GALE_*.pdf names whose lists REGROUP changes."""
     global _REGROUP_NAMES
     if _REGROUP_NAMES is None:
-        try:
-            _REGROUP_NAMES = frozenset(json.loads(REGROUP_FILE.read_text()))
-        except (OSError, ValueError):
-            _REGROUP_NAMES = frozenset()
+        _REGROUP_NAMES = gi.committed_names(REGROUP_FILE)
     return _REGROUP_NAMES
 
 
@@ -3891,10 +3804,7 @@ def numberless_names():
     """The bare GALE_*.pdf names whose read NUMBERLESS changes (a committed list nothing writes)."""
     global _NUMBERLESS_NAMES
     if _NUMBERLESS_NAMES is None:
-        try:
-            _NUMBERLESS_NAMES = frozenset(json.loads(NUMBERLESS_FILE.read_text()))
-        except (OSError, ValueError):
-            _NUMBERLESS_NAMES = frozenset()
+        _NUMBERLESS_NAMES = gi.committed_names(NUMBERLESS_FILE)
     return _NUMBERLESS_NAMES
 
 
@@ -3975,10 +3885,7 @@ def renumber_gap_names():
     """The bare GALE_*.pdf names whose read RENUMBER_GAP changes (a committed list nothing writes)."""
     global _RENUMBER_GAP_NAMES
     if _RENUMBER_GAP_NAMES is None:
-        try:
-            _RENUMBER_GAP_NAMES = frozenset(json.loads(RENUMBER_GAP_FILE.read_text()))
-        except (OSError, ValueError):
-            _RENUMBER_GAP_NAMES = frozenset()
+        _RENUMBER_GAP_NAMES = gi.committed_names(RENUMBER_GAP_FILE)
     return _RENUMBER_GAP_NAMES
 
 
@@ -3986,10 +3893,7 @@ def renumber_names():
     """The bare GALE_*.pdf names whose read RENUMBER changes (a committed list nothing writes)."""
     global _RENUMBER_NAMES
     if _RENUMBER_NAMES is None:
-        try:
-            _RENUMBER_NAMES = frozenset(json.loads(RENUMBER_FILE.read_text()))
-        except (OSError, ValueError):
-            _RENUMBER_NAMES = frozenset()
+        _RENUMBER_NAMES = gi.committed_names(RENUMBER_FILE)
     return _RENUMBER_NAMES
 
 
@@ -4075,10 +3979,7 @@ def lost_many_names():
     """The bare GALE_*.pdf names whose read LOST_MANY changes (a committed list nothing writes)."""
     global _LOST_MANY_NAMES
     if _LOST_MANY_NAMES is None:
-        try:
-            _LOST_MANY_NAMES = frozenset(json.loads(LOST_MANY_FILE.read_text()))
-        except (OSError, ValueError):
-            _LOST_MANY_NAMES = frozenset()
+        _LOST_MANY_NAMES = gi.committed_names(LOST_MANY_FILE)
     return _LOST_MANY_NAMES
 
 
@@ -4136,10 +4037,7 @@ def vlm_grid_names():
     """The bare GALE_*.pdf names whose grid VLM_GRID changes."""
     global _VLM_GRID_NAMES
     if _VLM_GRID_NAMES is None:
-        try:
-            _VLM_GRID_NAMES = frozenset(json.loads(VLM_GRID_FILE.read_text()))
-        except (OSError, ValueError):
-            _VLM_GRID_NAMES = frozenset()
+        _VLM_GRID_NAMES = gi.committed_names(VLM_GRID_FILE)
     return _VLM_GRID_NAMES
 
 
@@ -4180,10 +4078,7 @@ def aligned_edge_names():
     """The bare GALE_*.pdf names whose read ALIGNED_EDGE changes (a committed list nothing writes)."""
     global _ALIGNED_EDGE_NAMES
     if _ALIGNED_EDGE_NAMES is None:
-        try:
-            _ALIGNED_EDGE_NAMES = frozenset(json.loads(ALIGNED_EDGE_FILE.read_text()))
-        except (OSError, ValueError):
-            _ALIGNED_EDGE_NAMES = frozenset()
+        _ALIGNED_EDGE_NAMES = gi.committed_names(ALIGNED_EDGE_FILE)
     return _ALIGNED_EDGE_NAMES
 
 
@@ -4204,10 +4099,7 @@ def read_trial_names():
     """The bare GALE_*.pdf names whose read READ_TRIAL changes (a committed list nothing writes)."""
     global _READ_TRIAL_NAMES
     if _READ_TRIAL_NAMES is None:
-        try:
-            _READ_TRIAL_NAMES = frozenset(json.loads(READ_TRIAL_FILE.read_text()))
-        except (OSError, ValueError):
-            _READ_TRIAL_NAMES = frozenset()
+        _READ_TRIAL_NAMES = gi.committed_names(READ_TRIAL_FILE)
     return _READ_TRIAL_NAMES
 
 
@@ -4229,10 +4121,7 @@ def low_trial_names():
     """The bare GALE_*.pdf names whose read LOW_TRIAL changes (a committed list nothing writes)."""
     global _LOW_TRIAL_NAMES
     if _LOW_TRIAL_NAMES is None:
-        try:
-            _LOW_TRIAL_NAMES = frozenset(json.loads(LOW_TRIAL_FILE.read_text()))
-        except (OSError, ValueError):
-            _LOW_TRIAL_NAMES = frozenset()
+        _LOW_TRIAL_NAMES = gi.committed_names(LOW_TRIAL_FILE)
     return _LOW_TRIAL_NAMES
 
 
@@ -4483,18 +4372,14 @@ def window_names():
     """The bare GALE_*.pdf names whose read WINDOW changes (a committed list nothing writes)."""
     global _WINDOW_NAMES
     if _WINDOW_NAMES is None:
-        try:
-            _WINDOW_NAMES = frozenset(json.loads(WINDOW_FILE.read_text()))
-        except (OSError, ValueError):
-            _WINDOW_NAMES = frozenset()
+        _WINDOW_NAMES = gi.committed_names(WINDOW_FILE)
     return _WINDOW_NAMES
 
 
 def window_cut(img, box):
     """(box, masks) of the whole page with the grid at `box` masked white: the lists wherever they stand (under, beside or
     above the grid, in any number of columns). Needs no edition dir."""
-    x0, y0, x1, y1 = box
-    return (0, 0, img.width, img.height), [(x0 - 2, y0 - 2, x1 + 2, y1 + 2)]
+    return jr.whole_page_cut(img, box)
 
 
 #: KEEP_BEST 1: a page's row is replaced by a read only when that read leaves no more lights blank than the best earlier
@@ -4512,10 +4397,7 @@ def keep_best_names():
     """The bare GALE_*.pdf names whose last row is worse than an earlier read of the same grid."""
     global _KEEP_BEST_NAMES
     if _KEEP_BEST_NAMES is None:
-        try:
-            _KEEP_BEST_NAMES = frozenset(json.loads(KEEP_BEST_FILE.read_text()))
-        except (OSError, ValueError):
-            _KEEP_BEST_NAMES = frozenset()
+        _KEEP_BEST_NAMES = gi.committed_names(KEEP_BEST_FILE)
     return _KEEP_BEST_NAMES
 
 
@@ -4571,7 +4453,6 @@ def read_unit(rel, saved=SAVED, store=STORE):
     except Exception as e:  # any raise: the page stays due (read_done) until CRASH_LIMIT attempts
         if scan_queue.vlm_down(e):
             raise  # the VLM is down: a deferral, nothing recorded
-        jr = __import__("gale_jumbo_read")
         attempts = 0 if jr.down_row(before) else (before or {}).get("attempts", 0) if (before or {}).get("crashFix") == CRASH_FIX else 0
         attempts += 1
         verdict = {"file": name, "failed": f"crashed: {type(e).__name__}: {e}", "attempts": attempts}

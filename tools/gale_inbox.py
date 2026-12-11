@@ -109,6 +109,14 @@ MONTHS = {m: i for i, ms in enumerate(
 MON = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
 
 
+def committed_names(path):
+    """The names listed in the committed JSON list at `path` (a frozenset; empty when the file is missing or unreadable)."""
+    try:
+        return frozenset(json.loads(path.read_text()))
+    except (OSError, ValueError):
+        return frozenset()
+
+
 def date_patterns(year):
     """[(pattern, order)] of the ways a file name spells a date whose year
     matches the regex `year`: 1988-01-12, 12 Jan 1988, Jan 12 1988."""
