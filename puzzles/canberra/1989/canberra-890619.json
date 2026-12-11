@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,62 @@
     "text": "Priced it wrong when I wasn't there. Say, what's going to happen?",
     "enumeration": "7"
    },
-   "solution": "PREDICT"
+   "solution": "PREDICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Say, what's going to happen",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 10,
+       "note": "something wrong is out of order, so the letters need putting in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "when",
+         "at": 16,
+         "note": "sets up the condition under which something is missing from the letters"
+        },
+        {
+         "text": "wasn't there",
+         "at": 23,
+         "note": "not being there means being absent, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Priced it",
+         "at": 0
+        },
+        {
+         "words": "I",
+         "at": 21,
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone returns to find a shop item mispriced in their absence and wonders what comes next.",
+     "walkthrough": "The comma after 'Say' makes it look like an aside; ignore the comma and it is a verb, part of the definition.",
+     "definitionFit": "Foretelling means saying in advance what the future holds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Say"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +103,29 @@
     "text": "Promises with conditions",
     "enumeration": "7"
    },
-   "solution": "PLIGHTS"
+   "solution": "PLIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Promises",
+      "at": 0,
+      "meaning": "solemnly pledges, as with one's troth in the old marriage service"
+     },
+     {
+      "text": "conditions",
+      "at": 14,
+      "meaning": "unfortunate states or predicaments"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads like a deal with strings attached, but the conditions are states people find themselves in, usually bad ones.",
+     "definitionFit": "To plight one's troth is to pledge it; a plight is also a sorry state or situation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conditions"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +139,40 @@
     "text": "Will doctor examine triplets? Is he trying to discover something?",
     "enumeration": "15"
    },
-   "solution": "EXPERIMENTALIST"
+   "solution": "EXPERIMENTALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is he trying to discover something",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Will doctor",
+       "at": 0,
+       "note": "to doctor something is to tamper with it, so the letters get altered in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "examine triplets",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician may be about to inspect three newborn siblings for research.",
+     "walkthrough": "'Doctor' looks like a noun, the person examining; it is a verb telling you to tamper with the letters.",
+     "definitionFit": "A researcher who runs tests is trying things out in order to make discoveries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +186,75 @@
     "text": "The meal hasn't started, take a little look around inside for the host",
     "enumeration": "9"
    },
-   "solution": "INNKEEPER"
+   "solution": "INNKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the host",
+      "at": 62
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 51,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "hasn't started",
+         "at": 9,
+         "note": "with no start, a word loses its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The meal",
+         "at": 0,
+         "gives": "DINNER",
+         "note": "dinner is the main meal of the day"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 44,
+         "note": "turned around, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "take a little look",
+         "at": 25,
+         "gives": "PEEK",
+         "note": "to peek is to have a quick look"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Before dinner is served, a guest pops indoors to find whoever is giving the party.",
+     "walkthrough": "The host is not giving a dinner party but running a pub.",
+     "definitionFit": "The landlord of a tavern is traditionally called 'mine host'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "host"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +268,41 @@
     "text": "Counterpart of the east wind",
     "enumeration": "5"
    },
-   "solution": "TWINE"
+   "solution": "TWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wind",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Counterpart",
+       "at": 0,
+       "gives": "TWIN",
+       "note": "a twin is a matching one of a pair"
+      },
+      {
+       "words": "the east",
+       "at": 15,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weather note about whichever wind matches the easterly.",
+     "walkthrough": "'East wind' wants to be a breeze; split it, and say 'wind' to rhyme with 'kind'.",
+     "definitionFit": "To wind something round is to coil or twist it, as a climbing plant does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wind"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +316,29 @@
     "text": "Little time for attendants",
     "enumeration": "7"
    },
-   "solution": "SECONDS"
+   "solution": "SECONDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little time",
+      "at": 0,
+      "meaning": "very short units on the clock; the singular phrase stands for a small amount made of several of them"
+     },
+     {
+      "text": "attendants",
+      "at": 16,
+      "meaning": "the helpers who look after a boxer or a duellist"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It sounds like a complaint about busy staff; these attendants stand in the corner of a boxing ring.",
+     "definitionFit": "A few ticks of the clock are very little time, and the supporters of duellists or boxers have the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attendants"
+    }
+   }
   },
   {
    "number": 5,
@@ -115,7 +352,34 @@
     "text": "He looks like someone on holiday",
     "enumeration": "9"
    },
-   "solution": "SIGHTSEER"
+   "solution": "SIGHTSEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He looks like someone on holiday",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He looks like someone on holiday",
+       "at": 0,
+       "note": "take 'looks' as using his eyes: he gazes about as a tourist would"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Looks like' seems to mean 'resembles'; stop after 'looks', and he is gazing at things, which is what holidaymakers do.",
+     "definitionFit": "A tourist spends a holiday looking at famous places."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looks"
+    }
+   }
   },
   {
    "number": 6,
@@ -129,7 +393,28 @@
     "text": "Have a stretch one's neck to see the bird",
     "enumeration": "5"
    },
-   "solution": "CRANE"
+   "solution": "CRANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have a stretch one's neck",
+      "at": 0,
+      "meaning": "to lean and strain upwards for a better view"
+     },
+     {
+      "text": "the bird",
+      "at": 33,
+      "meaning": "a tall, long-legged wader"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue's grammar stumbles at 'Have a stretch', but the birdwatcher's strained neck and the bird share one word.",
+     "definitionFit": "People extend their necks this way to see over a crowd, and the long-necked wading bird gave the verb its name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -153,7 +438,40 @@
      }
     ]
    },
-   "solution": "NEGLECTONESDUTY"
+   "solution": "NEGLECTONESDUTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "skive off",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Awfully",
+       "at": 0,
+       "note": "done in an awful way, badly, so the letters come out in a mess"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decent guy let son",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very kind father allows his boy to play truant.",
+     "walkthrough": "'Awfully' seems to mean 'very', in the plummy British way. 'Skive off' is British slang for dodging work or school.",
+     "definitionFit": "Someone who skives is avoiding the work they are obliged to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Awfully"
+    }
+   }
   },
   {
    "number": 8,
@@ -167,7 +485,47 @@
     "text": "A sprinkler, it's said, in church on Sunday",
     "enumeration": "7"
    },
-   "solution": "SPRAYER"
+   "solution": "SPRAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sprinkler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 34,
+       "note": "one piece is set on the end of another, coming after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sunday",
+       "at": 37,
+       "gives": "S"
+      },
+      {
+       "words": "it's said, in church",
+       "at": 13,
+       "gives": "PRAYER",
+       "note": "a prayer is spoken during a service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word has it that something is sprinkling water at the Sunday service.",
+     "walkthrough": "'It's said' usually signals a sound-alike; here it simply describes something people say in church.",
+     "definitionFit": "A garden sprinkler throws out fine drops of water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +545,52 @@
      }
     ]
    },
-   "solution": "IMPENDINGDANGER"
+   "solution": "IMPENDINGDANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a threat coming",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM"
+      },
+      {
+       "words": "waiting for",
+       "at": 4,
+       "gives": "PENDING",
+       "note": "pending means while awaiting, as in 'pending a decision'"
+      },
+      {
+       "words": "a number",
+       "at": 16,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      },
+      {
+       "words": "fury",
+       "at": 30,
+       "gives": "ANGER",
+       "note": "anger is rage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fuming in a queue for their number to come up is about to turn nasty.",
+     "walkthrough": "'A number' is a Roman numeral, not a digit on a ticket.",
+     "definitionFit": "Peril that is about to arrive is a looming threat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 10,
@@ -201,7 +604,40 @@
     "text": "Author senses the beast within",
     "enumeration": "5"
    },
-   "solution": "HORSE"
+   "solution": "HORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the beast",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 24,
+       "note": "what you want lies inside the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Author senses",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist becomes aware of a savage side to their nature.",
+     "walkthrough": "'The beast within' reads as one phrase about inner savagery; split it, and 'within' is an instruction.",
+     "definitionFit": "The familiar riding animal is one kind of beast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "within"
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +651,64 @@
     "text": "Very late, skipped term, going to the cathedral",
     "enumeration": "9"
    },
-   "solution": "EXTREMELY"
+   "solution": "EXTREMELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 25,
+       "note": "one piece goes up to the next and joins it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "late",
+       "at": 5,
+       "gives": "EX",
+       "note": "ex means former, as 'late' does"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "skipped",
+         "at": 11,
+         "note": "letters that skip jump about into new places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "term",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "the cathedral",
+       "at": 34,
+       "gives": "ELY",
+       "note": "Ely is an English cathedral city in Cambridgeshire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student far behind schedule misses a whole term to visit a great church.",
+     "walkthrough": "'Very late' reads as one phrase; cut it after 'Very'. Ely, in eastern England, is the crossword's favourite cathedral.",
+     "definitionFit": "Both words intensify: very cold is cold to a high degree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +728,44 @@
      }
     ]
    },
-   "solution": "SAMEPLACE"
+   "solution": "SAMEPLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ibidem",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "and bounds",
+       "at": 16,
+       "note": "bounding is jumping about, so the letters jump into new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Came",
+       "at": 0
+      },
+      {
+       "words": "leaps",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone arrives in great jumps from somewhere called Ibidem.",
+     "walkthrough": "'Ibidem' looks like a town but is Latin, shortened to 'ibid.' in footnotes. 'Leaps and bounds' is split in two.",
+     "definitionFit": "The Latin adverb in footnotes sends the reader to a source already cited."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ibidem"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +779,40 @@
     "text": "I'm gay — but I mislead, that has a double meaning!",
     "enumeration": "9"
    },
-   "solution": "AMBIGUITY"
+   "solution": "AMBIGUITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that has a double meaning",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mislead",
+       "at": 16,
+       "note": "to mislead is to send astray, so the letters wander from their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm gay — but I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses that the word they used of themselves can be taken two ways.",
+     "walkthrough": "The speaker's remark carries on past the dash; the first five words are just letters to be sent astray.",
+     "definitionFit": "A phrase open to two readings is an example of this kind of unclear language."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mislead"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +826,34 @@
     "text": "Repeatedly said to have been everywhere",
     "enumeration": "5"
    },
-   "solution": "WATER"
+   "solution": "WATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeatedly said to have been everywhere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Repeatedly said to have been everywhere",
+       "at": 0,
+       "note": "a poem about a becalmed sailor says one word twice and then says it is everywhere"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like gossip about a traveller. It is Coleridge's Ancient Mariner, stuck at sea, who says the word twice before 'everywhere'.",
+     "definitionFit": "Coleridge's line in The Rime of the Ancient Mariner repeats it, then adds 'everywhere, nor any drop to drink'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Repeatedly"
+    }
+   }
   },
   {
    "number": 14,
@@ -283,7 +873,54 @@
      }
     ]
    },
-   "solution": "WATERPOLO"
+   "solution": "WATERPOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to go on",
+       "at": 9,
+       "note": "one piece goes on to the next, joining it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's wet",
+       "at": 0,
+       "gives": "WATER",
+       "note": "water is the obvious wet thing"
+      },
+      {
+       "words": "the river",
+       "at": 18,
+       "gives": "PO",
+       "note": "the Po is a river in northern Italy"
+      },
+      {
+       "words": "look",
+       "at": 32,
+       "gives": "LO",
+       "note": "lo is an old word for look, as in 'lo and behold'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damp boat trip in search of wild animals to hunt.",
+     "walkthrough": "'Game' suggests hunted animals, but this one is played. The whole clue stays suitably wet.",
+     "definitionFit": "It is a team sport played in a swimming pool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +934,41 @@
     "text": "One must be charitable and assume otherwise",
     "enumeration": "5"
    },
-   "solution": "DONOR"
+   "solution": "DONOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One must be charitable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "assume",
+       "at": 27,
+       "gives": "DON",
+       "note": "to don clothes is to put them on, as to assume a garment"
+      },
+      {
+       "words": "otherwise",
+       "at": 34,
+       "gives": "OR",
+       "note": "or introduces an alternative: do it, or else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to think the best of people, whatever the evidence says.",
+     "walkthrough": "'Assume' looks like 'suppose' but means 'put on', as with clothes.",
+     "definitionFit": "A giver to good causes is by nature charitable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "assume"
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +982,43 @@
     "text": "Gets rid of what are said to be devilish charms",
     "enumeration": "7"
    },
-   "solution": "DISPELS"
+   "solution": "DISPELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets rid of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DISPELS",
+     "indicators": [
+      {
+       "text": "what are said to be",
+       "at": 12,
+       "note": "said means spoken, so the words are taken by ear, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "devilish charms",
+       "at": 32,
+       "gives": "DISSPELLS",
+       "note": "Dis is the underworld or its ruler, and spells are magic charms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone throws out trinkets rumoured to be the work of Satan.",
+     "walkthrough": "Dis is the Roman god of the underworld, so his magic counts as 'devilish'.",
+     "definitionFit": "To drive away doubts or fears is to be rid of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charms"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +1032,72 @@
     "text": "Strips outside — not 1 — around there are men's voices",
     "enumeration": "9"
    },
-   "solution": "BARITONES"
+   "solution": "BARITONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "men's voices",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 7,
+       "note": "one piece stands outside another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Strips",
+       "at": 0,
+       "gives": "BARES",
+       "note": "to bare is to uncover or strip"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 25,
+         "note": "turned around, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "not",
+           "at": 17,
+           "gives": "NOT",
+           "note": "the word itself is used"
+          },
+          {
+           "words": "1",
+           "at": 21,
+           "gives": "I",
+           "note": "the figure 1 looks like the Roman numeral I"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people are undressing outdoors, and male voices can be heard nearby.",
+     "walkthrough": "'Around' seems to repeat 'outside', but it is a separate instruction: turn the part between the dashes.",
+     "definitionFit": "These are male singers pitched between tenor and bass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Strips"
+    }
+   }
   },
   {
    "number": 17,
@@ -339,7 +1111,38 @@
     "text": "Garments scattered on grass",
     "enumeration": "7"
    },
-   "solution": "SARONGS"
+   "solution": "SARONGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scattered",
+       "at": 9,
+       "note": "scattered things are strewn about, so the letters are too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on grass",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clothes lie strewn across a lawn.",
+     "definitionFit": "These wraparound skirts are worn in South-East Asia and the Pacific."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -353,7 +1156,48 @@
     "text": "Got one's own back on the special constable and cleaned up",
     "enumeration": "9"
    },
-   "solution": "SCAVENGED"
+   "solution": "SCAVENGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cleaned up",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 19,
+       "note": "one piece is added on to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the special constable",
+       "at": 22,
+       "gives": "SC",
+       "note": "SC is the abbreviation for special constable, a part-time volunteer police officer in Britain"
+      },
+      {
+       "words": "Got one's own back",
+       "at": 0,
+       "gives": "AVENGED",
+       "note": "avenged means took revenge for a wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A villain takes revenge on a part-time police officer and makes a fortune.",
+     "walkthrough": "'Cleaned up' suggests making big money; it is meant plainly, as removing refuse.",
+     "definitionFit": "To scavenge streets was originally to clear them of dirt and rubbish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cleaned"
+    }
+   }
   },
   {
    "number": 19,
@@ -367,7 +1211,48 @@
     "text": "She's gone out, alright? So call up",
     "enumeration": "5"
    },
-   "solution": "EVOKE"
+   "solution": "EVOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "call up",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gone out",
+       "at": 6,
+       "note": "one piece has gone to the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She's",
+       "at": 0,
+       "gives": "EVE",
+       "note": "Eve is the first woman in the Bible"
+      },
+      {
+       "words": "alright",
+       "at": 16,
+       "gives": "OK",
+       "note": "OK means all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caller is told, rather sharply, that she is not home and to telephone instead.",
+     "walkthrough": "'Call up' sounds like telephoning; here it is summoning a memory or a spirit.",
+     "definitionFit": "To bring a memory or spirit to mind is to call it up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +1266,57 @@
     "text": "American lawyer catches English officer at the mouth of the river",
     "enumeration": "5"
    },
-   "solution": "DELTA"
+   "solution": "DELTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the mouth of the river",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "catches",
+       "at": 16,
+       "note": "to catch something is to hold it, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American lawyer",
+       "at": 0,
+       "gives": "DA",
+       "note": "a DA is a district attorney, a US prosecutor"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 24,
+         "gives": "E"
+        },
+        {
+         "words": "officer",
+         "at": 32,
+         "gives": "LT",
+         "note": "Lt is the abbreviation for lieutenant"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A US attorney nabs a British policeman beside an estuary.",
+     "definitionFit": "The Nile or Mississippi fans out into one of these where it meets the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "officer"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1330,30 @@
     "text": "One doesn't lie in bed on the flight?",
     "enumeration": "5"
    },
-   "solution": "RISER"
+   "solution": "RISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One doesn't lie in bed",
+      "at": 0,
+      "meaning": "a person who gets up in the morning"
+     },
+     {
+      "text": "on the flight",
+      "at": 23,
+      "meaning": "the upright part of a step, so found on a staircase"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a grumble about sleeping on planes; the flight is one of stairs.",
+     "definitionFit": "Someone who gets up is not lying in bed, and the vertical face of a step is part of a flight of stairs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1364,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "The leader is given journalistic sup port",
+    "text": "The leader is given journalistic support",
     "enumeration": "9,6",
     "separators": [
      {
@@ -415,7 +1373,41 @@
      }
     ]
    },
-   "solution": "EDITORIALCOLUMN"
+   "solution": "EDITORIALCOLUMN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The leader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "journalistic",
+       "at": 20,
+       "gives": "EDITORIAL",
+       "note": "editorial means to do with producing a newspaper"
+      },
+      {
+       "words": "support",
+       "at": 33,
+       "gives": "COLUMN",
+       "note": "a column is a pillar that holds something up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician enjoys the backing of the press.",
+     "walkthrough": "The leader is not a politician; in Britain a leader is a newspaper's main opinion article.",
+     "definitionFit": "A leading article gives the newspaper's own opinion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1421,66 @@
     "text": "Having more than enough to say about the bird, drop in a note",
     "enumeration": "7"
    },
-   "solution": "SATIETY"
+   "solution": "SATIETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having more than enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "say",
+       "at": 27,
+       "gives": "SAY",
+       "note": "the word itself is used"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "drop in",
+         "at": 47,
+         "note": "one thing is dropped inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the bird",
+         "at": 37,
+         "gives": "TIT",
+         "note": "a tit is a small songbird"
+        },
+        {
+         "words": "a note",
+         "at": 55,
+         "gives": "E",
+         "note": "E is a note of the musical scale"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen birdwatcher with plenty to report is invited to write a letter.",
+     "walkthrough": "'Drop in a note' sounds like leaving a letter; the note is musical.",
+     "definitionFit": "It is the state of being full or overfull, having had all one could want."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1494,57 @@
     "text": "Soon you start to copy fictitious names",
     "enumeration": "7"
    },
-   "solution": "ANONYMS"
+   "solution": "ANONYMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fictitious names",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soon",
+       "at": 0,
+       "gives": "ANON",
+       "note": "anon is an old word for soon"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 9,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "copy",
+       "at": 18,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript, the copy sent to a printer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Before long you begin using other people's invented names.",
+     "walkthrough": "'Copy' looks like a verb but is the noun: an author's text for the printer.",
+     "definitionFit": "These are false names used to hide who someone really is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "copy"
+    }
+   }
   }
  ]
 }
