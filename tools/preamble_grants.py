@@ -19,6 +19,8 @@ not in a table of their own, so one new reading remakes that puzzle's cached row
 """
 import re
 
+from groups import entry_id
+
 #: What can be granted besides a wordplay op (tools/wordplay.py), whose name means "this op needs
 #: no indicator of its own".
 NO_DEFINITION, LETTER_STEP, BUILDS_ENTRY = "noDefinition", "letterStep", "buildsEntry"
@@ -36,10 +38,6 @@ def wants_partner(puzzle):
     """Whether the puzzle's preamble says clues are run together and its reading does not yet grant partnerClue."""
     return bool(RUN_TOGETHER.search(str(puzzle.get("preamble") or ""))) and "preambleGrants" in puzzle \
         and not any(PARTNER_CLUE in g["grants"] for g in puzzle["preambleGrants"])
-
-
-def _eid(entry):
-    return f"{entry.get('number')}-{entry.get('direction')}"
 
 
 def unread(puzzle):
@@ -68,7 +66,7 @@ def partner_spans(puzzle, eid):
     this clue; any other stray word of it stays a link word."""
     if not allows(puzzle, PARTNER_CLUE, eid):
         return []
-    clue = next(((e.get("clue") or {}).get("text") or "" for e in puzzle.get("entries") or [] if _eid(e) == eid), "")
+    clue = next(((e.get("clue") or {}).get("text") or "" for e in puzzle.get("entries") or [] if entry_id(e) == eid), "")
     flat = "".join(ch for ch in clue.lower() if ch.isalnum())
 
     def key(s):
@@ -76,7 +74,7 @@ def partner_spans(puzzle, eid):
     out = []
     for e in puzzle.get("entries") or []:
         ann = e.get("annotation") or {}
-        if e.get("wordplaySource") != eid or _eid(e) == eid:
+        if e.get("wordplaySource") != eid or entry_id(e) == eid:
             continue
         found = [(d.get("at"), d.get("text")) for d in ann.get("definitions") or [] if isinstance(d, dict)]
         stack = [ann.get("wordplay")]
@@ -107,7 +105,7 @@ def _device_kinds(node, granted_ops):
 def used(puzzle, entry):
     """The grants `entry`'s stored hint and alteration draw on."""
     ann = entry.get("annotation") or {}
-    ops = {k for g in of_entry(puzzle, _eid(entry)) for k in g["grants"]}
+    ops = {k for g in of_entry(puzzle, entry_id(entry)) for k in g["grants"]}
     out = set(_device_kinds(ann.get("wordplay"), ops))
     if ann.get("definedByPreamble") is True:
         out.add(NO_DEFINITION)
@@ -146,8 +144,8 @@ def over_count(puzzle):
     if any("count" in g for g in puzzle.get("preambleGrants") or []):
         for e in puzzle.get("entries") or []:
             for kind in used(puzzle, e):
-                if allows(puzzle, kind, _eid(e)):
-                    by_kind.setdefault(kind, []).append(_eid(e))
+                if allows(puzzle, kind, entry_id(e)):
+                    by_kind.setdefault(kind, []).append(entry_id(e))
     return over(puzzle, by_kind)
 
 
@@ -172,7 +170,7 @@ def problems(puzzle):
     preamble = " ".join(str(puzzle.get("preamble") or "").split())
     if not preamble:
         return ["preambleGrants, but the puzzle has no preamble"]
-    ids = {_eid(e) for e in puzzle.get("entries") or []}
+    ids = {entry_id(e) for e in puzzle.get("entries") or []}
     out = []
     for g in grants:
         words = " ".join(str(g.get("words") or "").split())

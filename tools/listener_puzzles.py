@@ -43,6 +43,7 @@ import sys
 from collections import Counter, defaultdict
 import enumeration
 import downloads
+import pdf_matrix
 import series as series_meta
 import puzzle_paths
 import provenance
@@ -196,11 +197,6 @@ def text_runs(data):
             return (len(runs) - 1, end, y)
         return last
 
-    def mul(m, ctm):
-        return [m[0] * ctm[0] + m[1] * ctm[2], m[0] * ctm[1] + m[1] * ctm[3],
-                m[2] * ctm[0] + m[3] * ctm[2], m[2] * ctm[1] + m[3] * ctm[3],
-                m[4] * ctm[0] + m[5] * ctm[2] + ctm[4], m[4] * ctm[1] + m[5] * ctm[3] + ctm[5]]
-
     def walk(page_no, stream, resources, ctm, depth=0):
         """Read `stream`'s strings into runs; a Form XObject it draws (No 111's
         solution grid is one) is read in place, under its own matrix and fonts."""
@@ -220,14 +216,14 @@ def text_runs(data):
                 xo = xobjects[operands[0]].get_object()
                 if xo.get("/Subtype") == "/Form":
                     m = [float(v) for v in xo.get("/Matrix", [1, 0, 0, 1, 0, 0])]
-                    walk(page_no, xo, xo.get("/Resources") or resources, mul(m, ctm), depth + 1)
+                    walk(page_no, xo, xo.get("/Resources") or resources, pdf_matrix.mul(m, ctm), depth + 1)
                 continue
             if op == b"q":
                 stack.append(ctm)
             elif op == b"Q" and stack:
                 ctm = stack.pop()
             elif op == b"cm":
-                ctm = mul([float(v) for v in operands], ctm)
+                ctm = pdf_matrix.mul([float(v) for v in operands], ctm)
             elif op == b"BT":
                 tm = lm = [1, 0, 0, 1, 0, 0]
             elif op == b"Tf":

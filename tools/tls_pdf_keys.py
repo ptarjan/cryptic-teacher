@@ -20,6 +20,7 @@ from pathlib import Path
 
 import downloads
 from fetch_puzzle import puzzle_is_solved, read_puzzle_file, write_puzzle_file
+from groups import entry_id
 
 CACHE = downloads.ROOT / "tls"
 GENERATOR = "tools/tls_puzzles.py"  # the filer whose files these are (acquiredBy is kept)
@@ -109,7 +110,7 @@ def answers(puzzle, pdf):
         for _ in range(e["length"]):
             word += cells[(y, x)]
             x, y = x + (e["direction"] == "across"), y + (e["direction"] == "down")
-        fill[f"{e['number']}-{e['direction']}"] = word
+        fill[entry_id(e)] = word
     return fill, None
 
 
@@ -158,7 +159,7 @@ def main(argv=None):
                 fill, why = fits[0][1], None
                 print(f"tls-{number}: key on page {number + fits[0][0]} (lag {fits[0][0]})")
         if fill:
-            held = {apply_solution.entry_id(e): fill[f"{e['number']}-{e['direction']}"] for e in puzzle["entries"]}
+            held = {apply_solution.entry_id(e): fill[entry_id(e)] for e in puzzle["entries"]}
             _, _, problems = apply_solution.check_fill(puzzle, held)
             if problems:
                 fill, why = None, problems[0]

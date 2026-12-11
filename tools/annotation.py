@@ -9,6 +9,7 @@ import unicodedata
 
 import style_profile
 import wordplay
+from groups import entry_id
 
 
 def _parts(node):
@@ -151,10 +152,6 @@ MARK_TEXT = {",": " ", "-": "-", "'": "'", "’": "'"}
 # Edge characters that are punctuation round a link word, not part of it.
 LINK_STRIP = " \t,;:.!?—–-…\"“”()[]"
 BLOCK_KEYS = ("clueFragment", "gives", "select", "soundsLike", "note", "redacted")
-
-
-def entry_id(entry):
-    return f"{entry['number']}-{entry['direction']}"
 
 
 def _light_marks(light):

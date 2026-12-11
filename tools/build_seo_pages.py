@@ -1800,7 +1800,7 @@ def nice_example():
     puz = read_puzzle_view(path)
     for e in puz["entries"]:
         ann = e.get("annotation")
-        if f"{e['number']}-{e['direction']}" == EXAMPLE_CLUE[1] and isinstance(ann, dict):
+        if entry_id(e) == EXAMPLE_CLUE[1] and isinstance(ann, dict):
             break
     else:
         raise SystemExit(f"{EXAMPLE_CLUE} is not in {path.name}")

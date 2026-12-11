@@ -34,7 +34,7 @@ alert() { echo "ALERT: $*"; }
 main="$t/main"
 mkdir -p "$main/tools/data" "$main/puzzles/s/2026" "$main/clues_only/s"
 printf 'SOURCE_LIGHT_WRONG = {\n}\n' >"$main/tools/fetch_puzzle.py"
-cp "$REPO/tools/own_rows.py" "$REPO/tools/sharded_table.py" "$REPO/tools/json_merge.py" "$REPO/tools/puzzle_schema.py" "$REPO/tools/shape_queue.py" "$main/tools/"
+cp "$REPO/tools/own_rows.py" "$REPO/tools/sharded_table.py" "$REPO/tools/json_merge.py" "$REPO/tools/puzzle_schema.py" "$REPO/tools/shape_queue.py" "$REPO/tools/groups.py" "$main/tools/"
 cp "$REPO/tools/style_profile.py" "$REPO/tools/series.py" "$main/tools/"
 cp "$REPO/tools/data/puzzle.schema.json" "$REPO/tools/data/style_profiles.json" "$REPO/tools/data/books.json" "$main/tools/data/"
 # Every table own_rows.py owns rows of, named by it, so a table added there is

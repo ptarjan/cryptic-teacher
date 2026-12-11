@@ -22,6 +22,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import groups
+from groups import entry_id
 
 # A grid where every letter appears at least n times is an n-fold pangram,
 # tagged with the word for n. Past the last word the tag says the last word,
@@ -200,10 +201,6 @@ ALPHABETICAL_MAX_ANSWERS = 40
 
 # The share of a series its commonest grid size must hold to be its usual one.
 USUAL_SHARE = 0.8
-
-
-def entry_id(e):
-    return f"{e['number']}-{e['direction']}"
 
 
 def continuations(entries):

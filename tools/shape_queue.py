@@ -45,6 +45,7 @@ import re
 import sys
 import tempfile
 from pathlib import Path
+from groups import entry_id
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -423,7 +424,7 @@ def clue_key(entry):
 def _by_entry(puzzle, want):
     if not want:
         return {}
-    return {f"{e['number']}-{e['direction']}": want[clue_key(e)]
+    return {entry_id(e): want[clue_key(e)]
             for e in puzzle.get("entries") or [] if clue_key(e) in want}
 
 
@@ -433,7 +434,7 @@ def flagged(puzzle):
     the burn's bag and a run skip them without the file being rewritten under it;
     tools/prune_shape_queue.py drops the rows."""
     got = _by_entry(puzzle, pending().get(puzzle.get("id")))
-    by_id = {f"{e['number']}-{e['direction']}": e for e in puzzle.get("entries") or []}
+    by_id = {entry_id(e): e for e in puzzle.get("entries") or []}
     return {k: why for k, why in got.items() if not settled(by_id[k], why, puzzle)}
 
 
@@ -460,7 +461,7 @@ def verdict(puzzle, got):
     of a puzzle with listed clues carries verdict_code() in its deps instead, so an edit to a
     rule re-makes the rows of the puzzles the queue lists and no other. hidden() never calls
     this for a puzzle with none, so those rows cannot depend on it."""
-    by_id = {f"{e['number']}-{e['direction']}": e for e in puzzle.get("entries") or []}
+    by_id = {entry_id(e): e for e in puzzle.get("entries") or []}
     pid = puzzle.get("id")
     return {k: why for k, why in got.items()
             if not exempt_reason(pid, why, puzzle) and not settled(by_id[k], why, puzzle)
@@ -619,7 +620,7 @@ def _partner(entry, pid):
                                                 for g in puzzle.get("preambleGrants") or []) else None)
         _partner_cache[pid] = hit
     puzzle = hit[1]
-    return preamble_grants.partner_spans(puzzle, f"{entry['number']}-{entry['direction']}") if puzzle else []
+    return preamble_grants.partner_spans(puzzle, entry_id(entry)) if puzzle else []
 
 
 _partner_cache = {}
@@ -1253,7 +1254,7 @@ def done(puzzle, written, held=(), nowhere=()):
     `nowhere` (indicator_no_target: its redo kept a hint with nowhere to move the word) is settled for
     good: its row takes NO_TARGET_CAUSE, which no run takes and the sweeps that file rows keep.
     Returns how many listed clues it settled."""
-    by_id = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
     mine = {k for k in listed(puzzle) if (k in written or k in held) and k in by_id}
     if not mine:
         return 0

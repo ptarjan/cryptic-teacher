@@ -19,6 +19,7 @@ import sys
 from multiprocessing import Pool
 
 import downloads
+from groups import entry_id
 
 CACHE = downloads.ROOT / "tls"
 GENERATOR = "tools/tls_puzzles.py"  # the filer whose files these are (acquiredBy is kept)
@@ -76,8 +77,8 @@ def read_one(job):
         fill = {f"{n}-{d}": w for (n, d), w in read.items()}
         if not fill:
             return number, None, f"no light read (block fit {fit:.2f})"
-        held = {apply_solution.entry_id(e): fill[f"{e['number']}-{e['direction']}"]
-                for e in puzzle["entries"] if f"{e['number']}-{e['direction']}" in fill}
+        held = {apply_solution.entry_id(e): fill[entry_id(e)]
+                for e in puzzle["entries"] if entry_id(e) in fill}
         _, _, problems = apply_solution.check_fill(puzzle, held)
         problems = [p for p in problems if "no answer given" not in p]  # a part fill leaves lights blank
         if problems:

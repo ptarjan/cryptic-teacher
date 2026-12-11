@@ -15,6 +15,7 @@ crossing agreeing (apply_solution.check_fill). The answers are the ones entered,
 mislead (Spoonerisms, mutilated answers) is keyed as the paper printed it.
 """
 import io
+import pdf_matrix
 from pathlib import Path
 import logging
 import re
@@ -35,12 +36,6 @@ HEADING = re.compile(r"(?i)AZED\s+(?:No\.?\s*)?(\d{1,2}),?(\d{3})\s+sol")
 CELL = re.compile(r"^[A-Z]$")
 
 
-def _mul(a, b):
-    return [a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3],
-            a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3],
-            a[4] * b[0] + a[5] * b[2] + b[4], a[4] * b[1] + a[5] * b[3] + b[5]]
-
-
 def page_items(data):
     """[(x, y, text)] of every string the first page shows, in upright page coordinates (y up)."""
     import pypdf
@@ -51,7 +46,7 @@ def page_items(data):
 
     def visit(text, cm, tm, _font, _size):
         if text and text.strip():
-            m = _mul(list(tm), list(cm))
+            m = pdf_matrix.mul(list(tm), list(cm))
             items.append((m[4], m[5], text))
 
     page.extract_text(visitor_text=visit)

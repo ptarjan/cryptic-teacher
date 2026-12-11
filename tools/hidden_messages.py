@@ -26,6 +26,8 @@ import re
 import sys
 from pathlib import Path
 
+from groups import entry_id
+
 TOOLS = Path(__file__).resolve().parent
 
 #: $defs/hiddenLetterKind in tools/data/puzzle.schema.json copies this list.
@@ -42,10 +44,6 @@ LEXICON = TOOLS / "data" / "lexicon.tsv"
 
 def letters(text):
     return re.sub(r"[^A-Z]", "", str(text or "").upper())
-
-
-def entry_id(e):
-    return f"{e['number']}-{e['direction']}"
 
 
 def base_letters(ann, entry):

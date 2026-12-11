@@ -46,6 +46,7 @@ import ocr_clues
 import reconstruct_grid as rg
 import series as series_meta
 from fetch_puzzle import puzzle_path, write_puzzle_file
+from groups import entry_id
 
 SERIES = "tls"
 CATEGORY = "TLS Crossword"
@@ -736,10 +737,10 @@ def answers_from(path, number, sol):
     sol.save(CACHE / "solution" / f"{number}.png")
     read, _ = tso.read_answers(CACHE / "solution" / f"{number}.png", tso.puzzle_grid(puzzle), tight=True)
     fill = {f"{n}-{d}": w for (n, d), w in read.items()}
-    left = [e for e in puzzle["entries"] if f"{e['number']}-{e['direction']}" not in fill]
+    left = [e for e in puzzle["entries"] if entry_id(e) not in fill]
     if left:
         return None, f"{len(left)} of {len(puzzle['entries'])} lights unread"
-    _, _, problems = apply_solution.check_fill(puzzle, {apply_solution.entry_id(e): fill[f"{e['number']}-{e['direction']}"]
+    _, _, problems = apply_solution.check_fill(puzzle, {apply_solution.entry_id(e): fill[entry_id(e)]
                                                         for e in puzzle["entries"]})
     if problems:
         return None, problems[0]

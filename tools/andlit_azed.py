@@ -56,6 +56,7 @@ import media_manifest
 import fetch_fifteensquared as fsq
 import file_blog_puzzles
 import ft_pdf_puzzles as fpp
+import pdf_matrix
 import listener_puzzles as lp
 import clue_text
 import dashes
@@ -301,11 +302,11 @@ def segments(ops):
             elif op == b"Q" and stack:
                 ctm, width = stack.pop()
             elif op == b"cm":
-                ctm = fpp._mul([float(v) for v in operands], ctm)
+                ctm = pdf_matrix.mul([float(v) for v in operands], ctm)
             elif op == b"w":
                 width = float(operands[0])
             elif op == b"Do":
-                walk(operands[1], fpp._mul(operands[0], ctm))
+                walk(operands[1], pdf_matrix.mul(operands[0], ctm))
             elif op == b"m":
                 path.append((False, [at((float(operands[0]), float(operands[1])))]))
             elif op == b"l" and path:
@@ -465,7 +466,7 @@ def text_turn(page, reader):
             elif op == b"Q" and stack:
                 ctm = stack.pop()
             elif op == b"cm":
-                ctm = fpp._mul([float(v) for v in operands], ctm)
+                ctm = pdf_matrix.mul([float(v) for v in operands], ctm)
             elif op == b"BT":
                 tm = [1, 0, 0, 1, 0, 0]
             elif op == b"Tm":

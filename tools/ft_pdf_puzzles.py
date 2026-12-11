@@ -48,6 +48,7 @@ import ft_puzzles
 import http_fetch
 import media_manifest
 import parse_timesforthetimes as tftt
+import pdf_matrix
 import puzzle_integrity
 import puzzle_paths
 import groups  # linked answers: join_shared
@@ -593,13 +594,6 @@ def ink_space(spaces, name):
     return family in ("/Separation", "/DeviceN")
 
 
-def _mul(a, b):
-    """The affine product a·b, PDF order [a b c d e f]."""
-    return [a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3],
-            a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3],
-            a[4] * b[0] + a[5] * b[2] + b[4], a[4] * b[1] + a[5] * b[3] + b[5]]
-
-
 def _brightness(operands):
     v = [float(x) for x in operands if isinstance(x, (int, float)) or hasattr(x, "as_numeric")]
     if len(v) == 1:
@@ -629,7 +623,7 @@ def filled_rects(ops):
             elif op == b"Q" and stack:
                 ctm, fill, ink = stack.pop()
             elif op == b"cm":
-                ctm = _mul([float(v) for v in operands], ctm)
+                ctm = pdf_matrix.mul([float(v) for v in operands], ctm)
             elif op == b"cs":
                 ink = bool(operands and operands[0] is True)
             elif op in (b"g", b"k", b"rg"):
@@ -660,7 +654,7 @@ def filled_rects(ops):
                 path, poly = [], []
             elif op == b"Do":
                 m, inner = operands
-                walk(inner, _mul(m, ctm))
+                walk(inner, pdf_matrix.mul(m, ctm))
     walk(ops, [1, 0, 0, 1, 0, 0])
     return out
 
@@ -1623,7 +1617,7 @@ def solution_rows(path_or_bytes):
 
     def visit(text, cm, tm, font, size):
         if text and text.strip():
-            m = _mul([float(v) for v in tm], [float(v) for v in cm])
+            m = pdf_matrix.mul([float(v) for v in tm], [float(v) for v in cm])
             pieces.append((text, m[4], m[5], float(size) * (abs(m[0]) or 1)))
     page.extract_text(visitor_text=visit)
     labels = sorted(((x + 2.8 * sz, y, int(m.group(1).replace(",", ""))) for t, x, y, sz in pieces

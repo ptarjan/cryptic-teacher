@@ -16,12 +16,13 @@ import clue_answer_fit
 import fetch_puzzle
 import json_merge
 import puzzle_paths
+from groups import entry_id
 
 
 def blank(pid, reason, pins):
     path = puzzle_paths.find(pid)
     puzzle = json.loads(Path(path).read_text(encoding="utf-8"))
-    wrong = {f"{e['number']}-{e['direction']}": e["solution"] for e in puzzle["entries"] if e.get("solution")}
+    wrong = {entry_id(e): e["solution"] for e in puzzle["entries"] if e.get("solution")}
     if wrong:
         pins[pid] = {"reason": reason, "answers": wrong}
     for e in puzzle["entries"]:

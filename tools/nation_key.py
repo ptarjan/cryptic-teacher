@@ -724,7 +724,7 @@ def key_answers(puzzle, sections):
                     break
             if first and second:
                 got[f"{n1}-{direction}"] = letters[:first["length"]]
-                got[f"{second['number']}-{second['direction']}"] = letters[first["length"]:]
+                got[entry_id(second)] = letters[first["length"]:]
     return got
 
 
@@ -734,7 +734,7 @@ def prune(puzzle, key):
     is taken only when it crosses cleanly the held answers and the other new
     words, the one with most clashes dropped until none clash."""
     import hand_answers as ha
-    lights = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
+    lights = {entry_id(e): e for e in puzzle["entries"]}
     held = {k: (lights[k].get("solution") or "").upper() for k in lights}
     same = {k: v for k, v in key.items() if v == held.get(k)}
     new = {k: v for k, v in key.items() if k in lights and v != held.get(k)}
@@ -792,7 +792,7 @@ def grade(numbers, apply=False):
             continue
         if "model" not in (puzzle.get("solutions") or {}) :
             continue
-        held = {f"{e['number']}-{e['direction']}": (e.get("solution") or "").upper() for e in puzzle["entries"]}
+        held = {entry_id(e): (e.get("solution") or "").upper() for e in puzzle["entries"]}
         # The OCR misreads a heading's number (415 for 475): the key is the one whose words
         # agree most with the held answers (a wrong key agrees with none), a printed number
         # that is the puzzle's breaking a tie.
@@ -821,7 +821,7 @@ def grade(numbers, apply=False):
         taken, noise, changed, unsure = prune(puzzle, key)
         new = copy.deepcopy(puzzle)
         for e in new["entries"]:
-            lid = f"{e['number']}-{e['direction']}"
+            lid = entry_id(e)
             if lid in taken:
                 e["solution"] = taken[lid]
         for field in ("looked", "reopened", "partial"):

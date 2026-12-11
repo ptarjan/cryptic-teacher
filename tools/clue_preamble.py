@@ -29,6 +29,7 @@ import statistics
 import gale_preamble as gp
 import ocr_clues
 import quotes
+from groups import entry_id
 
 #: A line over the heading is the preamble's when it is no further than this share of the clue lines' height
 #: under the line above it, its left edge within PRE_LEFT of that height of the heading's, its height within
@@ -318,7 +319,7 @@ def apply(puzzle, cols_by_reader, readers, windows):
         if isinstance(clue, dict) and clue.get("text") and (e.get("number"), str(e.get("direction")).lower()) in stars \
                 and not clue["text"].startswith("*"):
             clue["text"] = "*" + clue["text"]
-            lit.append(f"{e['number']}-{e['direction']}")
+            lit.append(entry_id(e))
     return text, lit
 
 
