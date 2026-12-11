@@ -151,6 +151,13 @@ try:
           AC.nothing_due({**api, "entries": copy.deepcopy(done)}))
     check("a puzzle missing a hint has work",
           not AC.nothing_due({**api, "entries": copy.deepcopy(done) + [entry(7, "More")]}))
+    # A further clue a light starts (alsoLeads) is owed a hint like a light, no more: one with no words
+    # is nobody's to write (fetch_puzzle.unannotated is the one test, annotate_check asks it).
+    shared = copy.deepcopy(done)
+    shared[0]["alsoLeads"] = [{"clue": {"text": "", "enumeration": "5"}}]
+    check("a blank further clue is not due", AC.nothing_due({**api, "entries": shared}))
+    shared[0]["alsoLeads"] = [{"clue": {"text": "Other words", "enumeration": "5"}}]
+    check("a worded further clue is", AC.to_write({**api, "entries": shared}, None) == ["1-across/2"])
     check("a puzzle with no hints at all has work",
           not AC.nothing_due({**api, "entries": [entry(1, "Fine words"), entry(5, "Late ones")]}))
     real_flagged, AC.shape_queue.flagged = AC.shape_queue.flagged, lambda p: {"5-across": "why"}

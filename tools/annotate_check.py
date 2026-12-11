@@ -157,22 +157,10 @@ def blog_of(puzzle):
 
 
 def unsolved(puzzle):
-    """Entries still null that need an annotation: not a linked answer's
-    continuation, not a clue the setter left blank, and not a blind run's miss (validate_annotations decides both)."""
+    """The clues still without a hint that a run can write (fetch_puzzle.unannotated), less a
+    blind run's misses (validate_annotations decides those)."""
     misses = validate_annotations.blind_misses(puzzle["id"])
-    continuations = groups.leader_of(puzzle["entries"])
-    # A further answer its light starts (alsoLeads) is a clue of its own,
-    # seen as its light standing as that answer's leader.
-    also = [groups.as_leader(puzzle, i, k)["entries"][i]
-            for cid, i, k, item in groups.also_clues(puzzle["entries"])
-            if not item.get("annotation") and cid not in misses]
-    # A clue entered off the grid (offGrid) is a clue like any other.
-    also += [groups.as_entry(puzzle, cid) for cid, item in groups.off_grid(puzzle)
-             if not item.get("annotation") and cid not in misses]
-    return [e for e in puzzle["entries"]
-            if not e.get("annotation") and entry_id(e) not in misses
-            and entry_id(e) not in continuations
-            and not validate_annotations.is_blank_clue(e["clue"].get("text", ""))] + also
+    return [e for cid, e in fetch_puzzle.unannotated(puzzle) if cid not in misses]
 
 
 def is_blind(puzzle):
@@ -242,17 +230,16 @@ def shape_due(puzzle):
 def unhinted(puzzle):
     """The ids of the clues a run could still write a first hint for: no annotation, readable
     (on an OCR'd puzzle also the blank ones, which the scan may print), and not withheld for the
-    text they still have (fetch_puzzle.withheld_stands). A redo that changed nothing is a
+    text they still have (fetch_puzzle.unannotated). A redo that changed nothing is a
     failure of the puzzle only when this is not empty; with none, it kept every old hint."""
-    continuations = groups.leader_of(puzzle["entries"])
-    clues = [e for e in puzzle["entries"] if entry_id(e) not in continuations]
-    readable = {entry_id(e) for e in clued(clues)}
+    missing = {cid for cid, _ in fetch_puzzle.unannotated(puzzle)}
     if (puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS:
         # A clue the OCR lost is the run's too: the scan may print it, and
         # a source_clue_wrong row with "" served restores it.
-        readable |= {entry_id(e) for e in clues if validate_annotations.is_blank_clue(e["clue"].get("text", ""))}
-    return {entry_id(e) for e in clues if not e.get("annotation") and entry_id(e) in readable
-            and not fetch_puzzle.withheld_stands(e)}
+        missing |= {cid for cid, e in fetch_puzzle.unannotated(puzzle, every=True)
+                    if validate_annotations.is_blank_clue(e["clue"].get("text", ""))
+                    and not fetch_puzzle.withheld_stands(e)}
+    return missing
 
 
 def unhinted_id(pid):
@@ -272,14 +259,10 @@ def to_write(puzzle, before):
 
     None, at the start of a run on a puzzle with no hints yet or none
     missing: the run takes the whole puzzle."""
-    continuations = groups.leader_of(puzzle["entries"])
-    clues = [e for e in puzzle["entries"] if entry_id(e) not in continuations]
+    everything = fetch_puzzle.clues_by_id(puzzle)
+    clues = [e for _, e in everything if e.get("direction") != groups.OFF_GRID]
     missing = unhinted(puzzle)
-    only = [entry_id(e) for e in clues if entry_id(e) in (before or ()) or entry_id(e) in missing]
-    only += [cid for cid, _, _, item in groups.also_clues(puzzle["entries"])
-             if cid in (before or ()) or not item.get("annotation")]
-    only += [cid for cid, item in groups.off_grid(puzzle)
-             if cid in (before or ()) or not item.get("annotation")]
+    only = [cid for cid, _ in everything if cid in (before or ()) or cid in missing]
     # The shape re-annotation list's clues (tools/shape_queue.py): hinted
     # already, and the hint stays until the new one validates.
     only += [cid for cid in shape_due(puzzle) if cid not in only]

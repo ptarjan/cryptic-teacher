@@ -3395,19 +3395,35 @@ def puzzle_is_solved(puzzle):
             and all(item.get("solution") for _, item in groups.off_grid(puzzle)))
 
 
-def unannotated_clues(puzzle):
-    """The clues puzzle_is_annotated is still waiting on. A clue withheld on
-    purpose (withheld_stands) is not waiting: the run that met it shipped the
-    rest of the puzzle round it, and a nightly retry of the same text would
-    meet the same wall."""
+def clues_by_id(puzzle):
+    """[(clue id, entry)] for every clue a hint is written for: each light that is not a
+    continuation (its leader's hint covers it), then every further clue a shared head
+    starts (alsoLeads, id groups.clue_id, read as its light's own by groups.item_entry; a
+    light read as a continuation still has its own items), then each clue entered off the grid."""
     continuations = groups.leader_of(puzzle["entries"])
-    lights = [e for e in puzzle["entries"] if not continuations or entry_id(e) not in continuations]
-    # A shared head's further clues (alsoLeads) are clues too, each read as its light's own
-    # (groups.item_entry); a light read as a continuation still has its own items.
-    items = [groups.item_entry(e, k) for e in puzzle["entries"] for k in range(len(e.get("alsoLeads") or []))]
-    return [e for e in clued(lights + items)
-            if "annotation" not in e and not withheld_stands(e)] + [
-        groups.as_entry(puzzle, cid) for cid, item in groups.off_grid(puzzle) if "annotation" not in item]
+    return ([(entry_id(e), e) for e in puzzle["entries"] if not continuations or entry_id(e) not in continuations]
+            + [(groups.clue_id(e, k), groups.item_entry(e, k))
+               for e in puzzle["entries"] for k in range(len(e.get("alsoLeads") or []))]
+            + [(cid, groups.as_entry(puzzle, cid)) for cid, _ in groups.off_grid(puzzle)])
+
+
+def unannotated(puzzle, every=False):
+    """[(clue id, entry)] for the clues of clues_by_id with no annotation, the ones a run can
+    be asked to write: a clue the paper printed no words for is not owed one, and a clue
+    withheld on purpose (withheld_stands) is not waiting, since the run that met it shipped
+    the rest of the puzzle round it and a nightly retry of the same text would meet the same
+    wall. `every` lists the wordless and the withheld too, for a reader that sorts them itself."""
+    pairs = clues_by_id(puzzle)
+    on_grid = [e for _, e in pairs if e.get("direction") != groups.OFF_GRID]
+    readable = {id(e) for e in clued(on_grid)}
+    return [(cid, e) for cid, e in pairs if not e.get("annotation")
+            and (every or e.get("direction") == groups.OFF_GRID
+                 or (id(e) in readable and not withheld_stands(e)))]
+
+
+def unannotated_clues(puzzle):
+    """The clues puzzle_is_annotated is still waiting on (unannotated)."""
+    return [e for _, e in unannotated(puzzle)]
 
 
 #: An entry's record of a clue its annotation run could not annotate honestly:

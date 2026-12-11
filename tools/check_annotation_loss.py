@@ -36,8 +36,7 @@ forgets to pass its own ids still gets checked on what it wrote.
 import subprocess
 import sys
 
-import groups
-from groups import entry_id
+import fetch_puzzle
 from fetch_puzzle import ROOT, has_words, read_puzzle_view, resolve_puzzle, withheld_clues
 
 
@@ -51,17 +50,6 @@ def changed_puzzles():
             and not line.endswith("index.json")]
 
 
-def clues(puzzle):
-    """The entries that are annotated: all but a linked answer's continuations,
-    which its leader's annotation covers (tools/groups.py)."""
-    continuations = groups.leader_of(puzzle["entries"])
-    return [e for e in puzzle["entries"] if entry_id(e) not in continuations]
-
-
-def unannotated(puzzle):
-    return [e for e in clues(puzzle) if e.get("annotation") is None]
-
-
 def main(argv):
     paths = [resolve_puzzle(a) for a in argv] if argv else changed_puzzles()
     short, wordless_only = [], []
@@ -69,8 +57,8 @@ def main(argv):
         if not path.exists():
             continue
         puzzle = read_puzzle_view(path)
-        missing = unannotated(puzzle)
-        total = len(clues(puzzle))
+        missing = fetch_puzzle.unannotated(puzzle, every=True)
+        total = len(fetch_puzzle.clues_by_id(puzzle))
         # A file with nothing in it was never attempted — that is the backlog,
         # not a loss. A file with SOME annotations is a run that tried and came
         # up short, and that is the case worth waking someone for.
@@ -81,15 +69,15 @@ def main(argv):
         # solvable one is a loss.
         tried = set((puzzle.get("solutions") or {}).get("reopened") or {})
         held = withheld_clues(puzzle)
-        unsolved = [entry_id(e) for e in missing if has_words(e["clue"].get("text", ""))
-                    and entry_id(e) not in tried and entry_id(e) not in held]
+        unsolved = [cid for cid, e in missing if has_words(e["clue"].get("text", ""))
+                    and cid not in tried and cid not in held]
         for eid, why in held.items():
             print(f"{puzzle['id']}: {eid} withheld — {why}")
-        retried = [entry_id(e) for e in missing if entry_id(e) in tried]
+        retried = [cid for cid, _ in missing if cid in tried]
         if retried:
             print(f"{puzzle['id']}: {', '.join(retried)} solved twice with no parse "
                   f"either time — ships answers-only, as the validator allows")
-        wordless = [entry_id(e) for e in missing if not has_words(e["clue"].get("text", ""))]
+        wordless = [cid for cid, e in missing if not has_words(e["clue"].get("text", ""))]
         if unsolved:
             short.append((puzzle["id"], total - len(missing), total,
                           unsolved, wordless))
