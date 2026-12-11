@@ -9,7 +9,8 @@ and exits 1:
   - no `| grep -q` in a .sh that sets pipefail (SIGPIPE makes it 141);
   - the scratch-copy check: a test that copies tools/X.py into a scratch tree
     must copy every tools/ module X imports at module level, or X dies there
-    with ModuleNotFoundError.
+    with ModuleNotFoundError;
+  - no new exact copy of a big function across tools/*.py (check_exact_clones).
 """
 
 import ast
@@ -118,6 +119,52 @@ def check_pipefail_grep(paths):
     return problems
 
 
+#: Exact copies of a function: the AST nodes below which a repeat is a one-liner, not a copy.
+CLONE_MIN_NODES = 40
+CLONE_BASELINE = TOOLS / "data" / "clone_baseline.json"
+
+
+def _bare(fn):
+    """`fn` with its docstring, name and decorators dropped, dumped: two functions with one dump are the same code."""
+    body = fn.body
+    if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) \
+            and isinstance(body[0].value.value, str):
+        body = body[1:] or [ast.Pass()]
+    return ast.dump(ast.FunctionDef(name="_", args=fn.args, body=body, decorator_list=[], returns=fn.returns,
+                                    type_params=[]))
+
+
+def exact_clones():
+    """["file.py:name", ...] of every function in tools/*.py (nested ones too) that has an exact copy in
+    another place and is CLONE_MIN_NODES or more nodes, one entry per function."""
+    groups = {}
+    for path in sorted(TOOLS.glob("*.py")):
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+        except SyntaxError:
+            continue
+        for fn in ast.walk(tree):
+            if isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)) and sum(1 for _ in ast.walk(fn)) >= CLONE_MIN_NODES:
+                groups.setdefault(_bare(fn), []).append(f"{path.name}:{fn.name}")
+    return sorted(m for members in groups.values() if len(members) > 1 for m in members)
+
+
+def check_exact_clones():
+    """No new exact copy of a function of CLONE_MIN_NODES or more nodes across tools/*.py: move the
+    function to one owner and import it. The copies that stood when this check began are listed in
+    tools/data/clone_baseline.json, which only shrinks: a listed copy that has been merged away (or
+    changed) must be taken out of it."""
+    import collections
+    import json
+    now = collections.Counter(exact_clones())
+    held = collections.Counter(json.loads(CLONE_BASELINE.read_text(encoding="utf-8")))
+    problems = [f"{k}: an exact copy of another function (or one more copy of one); keep one owner and import it"
+                for k in sorted(now - held)]
+    problems += [f"{k}: no longer an exact copy; take it out of tools/data/clone_baseline.json"
+                 for k in sorted(held - now)]
+    return problems
+
+
 def main():
     fails = []
     py = sorted(p.relative_to(ROOT).as_posix() for d in ("tools", "tests", "sync") if (ROOT / d).is_dir()
@@ -141,7 +188,8 @@ def main():
         print("code_checks: ruff is not installed; skipping it", file=sys.stderr)
     lap("ruff")
     for what, check in (("`| grep -q` under pipefail", lambda: check_pipefail_grep(sh)),
-                        ("the scratch-copy check", check_copies)):
+                        ("the scratch-copy check", check_copies),
+                        ("exact copies of a function", check_exact_clones)):
         problems = check()
         lap(what)
         if problems:
