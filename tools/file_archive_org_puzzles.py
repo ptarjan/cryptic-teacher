@@ -8802,21 +8802,24 @@ def tele_numbered_hit(d, img, hit):
     if band[3] - band[1] < 400 * k:
         return None
     found = []
+    held = tele_page_captions(d, hit)
     for which in PAGE_READERS:
         path = CROPS / "titles" / f"{d.parent.name}_{d.name}_numhead_{'_'.join(map(str, band))}.{reader_key(which)}.json"
         words = [(*w[:4], mend_misreads(w[4])) for w in tele_band_words(d, img, band, which, path, "numhead", hit)]
-        found.extend(tele_numbered_found(words, hit["number"], box))
+        found.extend(tele_numbered_found(words, hit["number"], box, held))
         # The first reader's heading settles it: the second's never put one lower (0 of 61 cached pairs).
         if found:
             break
     return max(found, key=lambda b: b[1]) if found else None
 
 
-def tele_numbered_found(words, number, box):
+def tele_numbered_found(words, number, box, held=()):
     """[box] of the heading rows "No. N ACROSS" (N `number`) one reader's `words` of the numbered band hold over title box `box` by more
-    than its height, a Quick caption standing under them."""
+    than its height, a Quick caption standing under them. `held`: the page's own caption boxes (tele_page_captions) for a band that
+    ends at the title box's top and so never holds the caption its heading row shares (the 1999-2000 weekday's "Quick Crossword"
+    stands level with the Quick's ACROSS, a few px under the box's top: 22 of 22 refused Quick sets, 12-11)."""
     lines = printed_lines(words)
-    quick = quick_captions(lines)
+    quick = quick_captions(lines) + list(held)
     found = [b for n, b in tele_numbered_heads(lines, quick) if n == number and box[1] - b[3] > box[3] - box[1]]
     # The page prints two clue lists, each under its own ACROSS/DOWN pair: with no "No. N ACROSS" row, the cryptic's pair is the
     # one standing over the Quick's caption and not under one (the 1999-2000 weekday prints "Crossword No N" a row over its pair).
@@ -8837,6 +8840,28 @@ def tele_pair_heads(lines, quick=()):
     return heads
 
 
+def tele_page_words(d, hit):
+    """[[word]] of each PAGE_READERS reader's cached whole-page read of Gale Telegraph edition `d` (the plain read, else the grid-first
+    one's windows), misreads mended, in reader order; none with no edition dir or no cached read. No reading is done."""
+    if d is None:
+        return []
+    out = []
+    for which in PAGE_READERS:
+        for tail in ("", ".gf"):
+            try:
+                words = json.loads((CROPS / "titles" / f"{d.parent.name}_{d.name}_{hit.get('leaf', 0)}_page.{reader_key(which)}{tail}.json").read_text())["words"]
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            out.append([(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5])
+            break
+    return out
+
+
+def tele_page_captions(d, hit):
+    """[box] of every Quick caption the cached whole-page reads of edition `d` print (tele_page_words), the two readers' alike."""
+    return [c for words in tele_page_words(d, hit) for c in quick_captions(printed_lines(words))]
+
+
 def tele_title_under_quick(d, hit):
     """Whether title `hit`'s box lies under the cryptic's own clue lists on Gale Telegraph edition `d` (the Quick's ACROSS, or a clue
     line, took the title: the cryptic's lists and heading stand over it), measured on the cached whole-page reads (no reading done): a
@@ -8845,23 +8870,16 @@ def tele_title_under_quick(d, hit):
     if d is None or not hit.get("box"):
         return False
     box = tuple(hit["box"])
-    for which in PAGE_READERS:
-        for tail in ("", ".gf"):
-            try:
-                words = json.loads((CROPS / "titles" / f"{d.parent.name}_{d.name}_{hit.get('leaf', 0)}_page.{reader_key(which)}{tail}.json").read_text())["words"]
-            except (OSError, ValueError, KeyError, TypeError):
-                continue
-            words = [(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5]
-            lines = printed_lines(words)
-            quick = quick_captions(lines)
-            if under_quick(box, quick) or any(n == hit.get("number") and b[3] < box[1] - (box[3] - box[1])
-                                              for n, b in tele_numbered_heads(lines, quick)):
-                return True
-            over = [w for w in words if CLUE_COUNT_WORD.search(w[4]) and box[0] - 100 <= w[0] <= box[0] + TELE_OVER_COLUMNS
-                    and w[3] < box[1] - (box[3] - box[1])]
-            if len(over) >= TELE_SOL_CLUES:
-                return True
-            break
+    for words in tele_page_words(d, hit):
+        lines = printed_lines(words)
+        quick = quick_captions(lines)
+        if under_quick(box, quick) or any(n == hit.get("number") and b[3] < box[1] - (box[3] - box[1])
+                                          for n, b in tele_numbered_heads(lines, quick)):
+            return True
+        over = [w for w in words if CLUE_COUNT_WORD.search(w[4]) and box[0] - 100 <= w[0] <= box[0] + TELE_OVER_COLUMNS
+                and w[3] < box[1] - (box[3] - box[1])]
+        if len(over) >= TELE_SOL_CLUES:
+            return True
     return False
 
 
