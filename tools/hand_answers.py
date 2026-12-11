@@ -27,7 +27,7 @@ import provenance
 import puzzle_integrity
 import puzzle_paths
 from fetch_puzzle import read_puzzle_file, write_puzzle_file
-from groups import entry_id
+from groups import cells, entry_id
 
 LINE = re.compile(r"^(?P<id>[a-z]+-[\w.-]+)\s+(?P<num>\d+)\s*(?P<dir>[ADad]|across|down)\s+(?P<word>[A-Za-z][A-Za-z '\-]*)$", re.I)
 
@@ -45,11 +45,6 @@ def parse(text):
         d = "across" if m["dir"].lower() in ("a", "across") else "down"
         out.append((m["id"].lower(), int(m["num"]), d, re.sub(r"[^A-Z]", "", m["word"].upper())))
     return out
-
-
-def cells(e):
-    x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
-    return [(x + i * across, y + i * (not across)) for i in range(e["length"])]
 
 
 def fill(puzzle, number, direction, word, replace=False, today=None, together=()):

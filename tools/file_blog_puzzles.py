@@ -54,7 +54,7 @@ from fetch_puzzle import (
     write_puzzle_file,
 )
 from file_penguin_puzzle import separators
-from groups import entry_id
+from groups import cells, entry_id
 from normalise_linked_enumerations import (
     answer_parts,
     enumeration_parts,
@@ -641,11 +641,6 @@ def fill_blanks(held, puzzle):
     if hs.get("origin") != "writeup" or not ps.get("blog") or (
             hs.get("url"), hs.get("blog")) != (ps.get("url"), ps.get("blog")):
         return held["entries"], 0
-
-    def cells(e):
-        x, y = e["position"]["x"], e["position"]["y"]
-        across = e["direction"] == "across"
-        return [(x + i, y) if across else (x, y + i) for i in range(e["length"])]
 
     grid = {}
     for e in held["entries"]:

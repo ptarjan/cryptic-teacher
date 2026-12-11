@@ -69,7 +69,7 @@ import post_index
 import provenance
 import downloads
 import series as series_meta
-from groups import entry_id
+from groups import cells, entry_id
 
 TOOLS = Path(__file__).resolve().parent
 
@@ -553,12 +553,6 @@ SOURCES = (georgeho, fifteensquared, times_listing)
 
 
 # ---------------------------------------------------------------- the grid
-
-def cells(entry):
-    x, y = entry["position"]["x"], entry["position"]["y"]
-    dx, dy = (1, 0) if entry["direction"] == "across" else (0, 1)
-    return [(x + dx * i, y + dy * i) for i in range(entry["length"])]
-
 
 def units(puzzle):
     """{leader id: [member entries in answer order]}: each answer's lights."""

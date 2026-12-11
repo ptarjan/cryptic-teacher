@@ -20,6 +20,7 @@ import json
 import re
 import sys
 from pathlib import Path
+import groups
 import parallel
 import puzzle_tags
 
@@ -56,7 +57,7 @@ def cell_entries(puzzle):
         if puzzle_tags.entry_id(e) in cont:
             continue
         for gid in e.get("group") or [puzzle_tags.entry_id(e)]:
-            for c in puzzle_tags.entry_cells(by_id.get(gid, e)):
+            for c in groups.cells(by_id.get(gid, e)):
                 out.setdefault(c, []).append(i)
     return out
 

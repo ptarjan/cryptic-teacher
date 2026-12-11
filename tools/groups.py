@@ -75,6 +75,12 @@ def entry_id(e):
     return f"{e['number']}-{e['direction']}"
 
 
+def cells(e):
+    """The (x, y) squares entry e covers, in order."""
+    x, y = e["position"]["x"], e["position"]["y"]
+    return [(x + i, y) if e["direction"] == "across" else (x, y + i) for i in range(e["length"])]
+
+
 def holders(e):
     """The linked answers entry e starts, as holders: e itself when it has a
     group, then each of its alsoLeads; [] when it leads none."""

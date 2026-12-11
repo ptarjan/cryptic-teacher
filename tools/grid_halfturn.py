@@ -27,6 +27,8 @@ import re
 import sys
 from pathlib import Path
 
+from groups import cells
+
 #: Series whose own source prints grids that are not half-turn symmetric (12-05, filed corpus, non-scan filers):
 #: cyclops 47 of 799 (Private Eye), timesquick 23 of 1500 sampled, nation 5 of 460, genius 1 of 243, indysunday 1 of 730.
 ASYMMETRIC_SERIES = frozenset({"cyclops", "timesquick", "nation", "genius", "indysunday"})
@@ -56,12 +58,6 @@ def as_printed(pid=None):
 
 def series_of(puzzle):
     return re.sub(r"-\d+$", "", str(puzzle.get("id", "")))
-
-
-def cells(entry):
-    x, y = entry["position"]["x"], entry["position"]["y"]
-    across = entry["direction"] == "across"
-    return [(x + i, y) if across else (x, y + i) for i in range(entry["length"])]
 
 
 def white_of(entries, cols, rows):

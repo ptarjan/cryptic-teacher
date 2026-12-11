@@ -21,6 +21,8 @@ import string
 from functools import lru_cache
 from pathlib import Path
 
+import groups
+
 # A grid where every letter appears at least n times is an n-fold pangram,
 # tagged with the word for n. Past the last word the tag says the last word,
 # which is still true: "at least". independent-9740 (Maize) is a quintuple.
@@ -210,12 +212,6 @@ def continuations(entries):
     return {gid for e in entries for gid in e.get("group", [])[1:]}
 
 
-def entry_cells(e):
-    x, y = e["position"]["x"], e["position"]["y"]
-    across = e["direction"] == "across"
-    return [(x + i, y) if across else (x, y + i) for i in range(e["length"])]
-
-
 def grid_letters(puzzle):
     """{(x, y): letter} for every white square, or None while any answer is
     unknown. Each square once, however many lights cross it."""
@@ -223,7 +219,7 @@ def grid_letters(puzzle):
     for e in puzzle["entries"]:
         if not e.get("solution"):
             return None
-        grid.update(zip(entry_cells(e), e["solution"]))
+        grid.update(zip(groups.cells(e), e["solution"]))
     for light in puzzle.get("unclued", []):
         if "solution" not in light:
             return None
@@ -296,7 +292,7 @@ def is_asymmetric(puzzle):
         return False
     if puzzle.get("source", {}).get("gridOrigin") != "published":
         return False
-    white = {c for e in puzzle["entries"] for c in entry_cells(e)}
+    white = {c for e in puzzle["entries"] for c in groups.cells(e)}
     if not grid_consistent(puzzle, white):
         return False
     rows, cols = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"]

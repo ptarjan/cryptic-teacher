@@ -39,6 +39,7 @@ import sys
 import time
 
 import fetch_nation as fn
+import groups
 import nation_images as ni
 import reconstruct_grid as rg
 
@@ -309,12 +310,6 @@ def place(read, key, printed=None):
     return None, words, dropped, why
 
 
-def cells_of(entry):
-    x, y = entry["position"]["x"], entry["position"]["y"]
-    return [(x + i, y) if entry["direction"] == "across" else (x, y + i)
-            for i in range(entry["length"])]
-
-
 def clue_letters(entry):
     return re.sub(r"[^A-Z]", "", (entry["clue"].get("text") or "").upper())
 
@@ -331,13 +326,13 @@ def derive(entries, notes):
         known = {}
         for e in entries:
             if e.get("solution"):
-                for c, ch in zip(cells_of(e), e["solution"]):
+                for c, ch in zip(groups.cells(e), e["solution"]):
                     known[c] = ch
         changed = False
         for e in entries:
             if e.get("solution"):
                 continue
-            cells = cells_of(e)
+            cells = groups.cells(e)
             word = None
             if all(c in known for c in cells):
                 word = "".join(known[c] for c in cells)

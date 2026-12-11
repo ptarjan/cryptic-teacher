@@ -60,7 +60,7 @@ import uuid
 from pathlib import Path
 
 import provenance
-from groups import entry_id, leader_of
+from groups import cells, entry_id, leader_of
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL, EFFORT = "opus", "medium"
@@ -93,11 +93,6 @@ def switch_path():
 
 def letters(s):
     return re.sub(r"[^A-Z]", "", (s or "").upper())
-
-
-def cells(e):
-    x, y = e["position"]["x"], e["position"]["y"]
-    return [(x + i, y) if e["direction"] == "across" else (x, y + i) for i in range(e["length"])]
 
 
 def settled_ids(puzzle):

@@ -125,6 +125,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import groups
+from groups import cells
 import downloads
 import http_fetch
 import json_merge
@@ -1253,12 +1254,6 @@ def norm_words(text):
 
 def norm_enum(enum):
     return re.sub(r"\s+", "", (enum or "").replace(" and ", ",")).replace("-", ",") or None
-
-
-def cells(entry):
-    x, y = entry["position"]["x"], entry["position"]["y"]
-    dx, dy = (1, 0) if entry["direction"] == "across" else (0, 1)
-    return [(x + dx * i, y + dy * i) for i in range(entry["length"])]
 
 
 def letters(puzzle):

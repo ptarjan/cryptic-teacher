@@ -139,7 +139,7 @@ import groups
 import lesson_checks
 import punctuation
 import puzzle_paths
-from groups import entry_id
+from groups import cells, entry_id
 from validate_committed import edit_distance
 import series as series_meta
 
@@ -942,9 +942,6 @@ def repair_lost_answers(since=LOST_ANSWERS_SINCE, apply_it=False, ref="origin/ma
     import file_archive_org_puzzles as archive
     named = {(p, lid) for p, lid, _w in MISREAD_NAMES}
     restored, left = [], []
-    def cells(e):
-        x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
-        return [(x + i * across, y + i * (not across)) for i in range(e["length"])]
     # Every commit since `since` touching a Times file, one log pass; blobs through one cat-file.
     touched, sha, subject = {}, None, ""
     for line in git_out("log", f"--since={since}", "--format=@%H %s", "--name-only", ref, "--", "puzzles/times").splitlines():
@@ -1830,9 +1827,6 @@ def crossing_fills(puzzle):
     grid is a misread crossing, not the setter's). A cell two held answers give differently gives
     none."""
     import trove_solution_ocr as tso
-    def cells(e):
-        x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
-        return [(x + i * across, y + i * (not across)) for i in range(e["length"])]
     es = puzzle.get("entries") or ()
     letters, clash = {}, set()
     for e in es:

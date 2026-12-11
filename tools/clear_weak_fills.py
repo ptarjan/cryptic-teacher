@@ -27,12 +27,7 @@ import provenance
 import puzzle_paths
 import trove_solution_ocr as tso
 from fetch_puzzle import puzzle_is_solved, read_puzzle_file, write_puzzle_file
-from groups import entry_id
-
-
-def cells(e):
-    x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
-    return [(x + i * across, y + i * (not across)) for i in range(e["length"])]
+from groups import cells, entry_id
 
 
 def weak_lights(puzzle, standing=None):
