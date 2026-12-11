@@ -421,8 +421,13 @@ BODY = b"%PDF-1.4 " + bytes(range(256)) * 8 + b"\n%%EOF\n"
 
 
 class Reply:
+    headers = {}
+
     def __init__(self, status, data, cut=None):
         self.status, self.data, self.cut = status, data, cut
+
+    def geturl(self):
+        return "http://x/a"
 
     def __enter__(self):
         return self
@@ -448,13 +453,13 @@ F.time.sleep = lambda s: None
 try:
     seen = []
     F.urllib.request.urlopen = serve([Reply(200, BODY, cut=700), Reply(206, BODY[700:])], seen)
-    check("truncated body resumed by Range", (F._read_all("http://x/a", 5) == BODY, seen),
+    check("truncated body resumed by Range", (F.get("http://x/a", tries=1) == BODY, seen),
           (True, [None, "bytes=700-"]))
     F.urllib.request.urlopen = serve([Reply(200, BODY, cut=700), Reply(200, BODY)], [])
-    check("Range ignored: whole body, no doubled head", F._read_all("http://x/a", 5) == BODY, True)
+    check("Range ignored: whole body, no doubled head", F.get("http://x/a", tries=1) == BODY, True)
     F.urllib.request.urlopen = serve([Reply(200, BODY, cut=700), Reply(200, BODY, cut=0)], [])
     try:
-        F._read_all("http://x/a", 5)
+        F.get("http://x/a", tries=1)
         got = "returned"
     except http.client.IncompleteRead:
         got = "IncompleteRead"
