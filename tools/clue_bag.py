@@ -65,9 +65,10 @@ def due_clues(puzzle):
     """How many clues a run on this puzzle writes, when it is a tail worth
     bagging; None when it is not. Its preamble and theme clue keep it whole."""
     import annotate_check
+    from fetch_puzzle import puzzle_is_solved
     if puzzle.get("preamble") or puzzle.get("themeClue") or puzzle.get("cluesUnplaced"):
         return None
-    if not all(e.get("solution") for e in puzzle["entries"]):
+    if not puzzle_is_solved(puzzle):
         return None
     due = annotate_check.to_write(puzzle, None)
     if not due or len(due) > MAX_DUE:

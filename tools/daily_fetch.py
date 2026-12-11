@@ -86,8 +86,8 @@ def needs_answers(puzzle):
     means a model or a blog filled them, not the paper's own feed). A model
     fill puts a letter in every square, so the first test alone would walk
     straight past the one puzzle whose answers are a guess."""
-    return not all(e.get("solution") for e in puzzle["entries"]) or bool(
-        provenance.solution_detail(puzzle))
+    from fetch_puzzle import puzzle_is_solved  # it imports this module: not at the top
+    return not puzzle_is_solved(puzzle) or bool(provenance.solution_detail(puzzle))
 
 
 def refresh(pending, one, label=lambda item: item):

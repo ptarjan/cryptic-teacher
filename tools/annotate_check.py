@@ -178,7 +178,7 @@ def unsolved(puzzle):
 def is_blind(puzzle):
     """A blind run is hiding the key: a blog would hand it back."""
     return ((ROOT / ".blind" / f"{puzzle['id']}.json").exists()
-            or any(not e.get("solution") for e in puzzle["entries"]))
+            or not fetch_puzzle.puzzle_is_solved(puzzle))
 
 
 # What the annotate run reads the puzzle from: the clues, answers and grid, and

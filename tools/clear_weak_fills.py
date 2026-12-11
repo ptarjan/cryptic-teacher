@@ -26,7 +26,7 @@ import sys
 import provenance
 import puzzle_paths
 import trove_solution_ocr as tso
-from fetch_puzzle import read_puzzle_file, write_puzzle_file
+from fetch_puzzle import puzzle_is_solved, read_puzzle_file, write_puzzle_file
 from groups import entry_id
 
 
@@ -138,7 +138,7 @@ def main(argv=None):
             continue
         seen += 1
         cleared += len(lights)
-        whole = all(e.get("solution") for e in puzzle["entries"])
+        whole = puzzle_is_solved(puzzle)
         new, ann = clear(puzzle, lights)
         annotated += [(puzzle["id"], a) for a in ann]
         whole_lost += whole

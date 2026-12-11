@@ -86,7 +86,7 @@ import urllib.error
 from pathlib import Path
 
 import puzzle_paths
-from fetch_puzzle import (convert, http_bytes,
+from fetch_puzzle import (convert, http_bytes, puzzle_is_solved,
                           puzzle_path, reindex_changed, write_puzzle_file)
 import series as series_meta
 
@@ -137,8 +137,7 @@ def fetch_capture(series, num, year):
 
 
 def has_full_solutions(data):
-    entries = data.get("entries") or []
-    return bool(entries) and all(e.get("solution") for e in entries)
+    return bool(data.get("entries")) and puzzle_is_solved(data)
 
 
 def fetch_one(series, num, years=YEARS_TO_TRY):

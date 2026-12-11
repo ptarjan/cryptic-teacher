@@ -109,7 +109,7 @@ import series as series_meta  # what each series IS; see tools/series.py
 import setters  # which setters have a page, and under what name
 import showcase  # which puzzles /showcase/ picks, and why
 from fetch_puzzle import (  # one glob, one reader for every tool
-    blog_annotation, has_blog_hints, puzzle_files, read_puzzle_file, read_puzzle_view,
+    blog_annotation, has_blog_hints, puzzle_files, puzzle_is_solved, read_puzzle_file, read_puzzle_view,
     with_blog_facts)
 import puzzle_paths  # one puzzles/ for every tool
 import blog_store  # sidecar_of(): the blog-facts file beside a puzzle file
@@ -238,7 +238,7 @@ def solved_stub(path):
     puzzle list's time whenever the annotation code changed."""
     p = read_puzzle_file(path)
     p = {**p, "series": series_meta.of(p)}
-    if series_meta.unlisted(p["series"]) or not all(e.get("solution") for e in p["entries"]):
+    if series_meta.unlisted(p["series"]) or not puzzle_is_solved(p):
         return None
     return path, {k: p[k] for k in STUB_KEYS if k in p}
 

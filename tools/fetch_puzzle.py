@@ -3237,7 +3237,7 @@ def merge_annotations(new_puzzle, old_puzzle):
     was_model = "model" in provenance.solution_detail(old_puzzle)
     if not was_model:
         return None
-    official = all(e.get("solution") for e in new_puzzle["entries"])
+    official = puzzle_is_solved(new_puzzle)
     if not official:
         # Paper still silent — keep the fill and stay flagged.
         held = {entry_id(e): e.get("solution") for e in old_puzzle.get("entries", [])}

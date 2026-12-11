@@ -19,7 +19,7 @@ from collections import Counter
 from pathlib import Path
 
 import downloads
-from fetch_puzzle import read_puzzle_file, write_puzzle_file
+from fetch_puzzle import puzzle_is_solved, read_puzzle_file, write_puzzle_file
 
 CACHE = downloads.ROOT / "tls"
 GENERATOR = "tools/tls_puzzles.py"  # the filer whose files these are (acquiredBy is kept)
@@ -117,7 +117,7 @@ def held_unsolved():
     out = {}
     for p in sorted((Path(__file__).resolve().parent.parent / "puzzles" / "tls").glob("*/tls-*.json")):
         puzzle = read_puzzle_file(p)
-        if not all(e.get("solution") for e in puzzle["entries"]):
+        if not puzzle_is_solved(puzzle):
             out[puzzle["number"]] = p
     return out
 

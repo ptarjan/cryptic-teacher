@@ -761,7 +761,7 @@ def backfill(log=print, only=None, retry_failed=False):
     """File every listed TLS issue not held, oldest first, each as its own commit; and fill the answers
     the page prints for the issue SOLUTION_LAG back. Skips what STATE says 404ed or failed
     (retry_failed: the failures again); `only` limits to those numbers. Prints the counts."""
-    from fetch_puzzle import read_puzzle_file
+    from fetch_puzzle import puzzle_is_solved, read_puzzle_file
     from PIL import Image
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     state = {"404": state.get("404", []), "failed": state.get("failed", {}), "answered": state.get("answered", []),
@@ -783,7 +783,7 @@ def backfill(log=print, only=None, retry_failed=False):
         row = rows[n]
         todo_file = not puzzle_path(SERIES, n).exists() and str(n) not in state["failed"]
         prior = puzzle_path(SERIES, n - SOLUTION_LAG)
-        todo_ans = (prior.exists() and not all(e.get("solution") for e in read_puzzle_file(prior)["entries"])
+        todo_ans = (prior.exists() and not puzzle_is_solved(read_puzzle_file(prior))
                     and n not in state["answered"] and str(n) not in state["answer_failed"])
         if n in state["404"] or not (todo_file or todo_ans):
             continue
