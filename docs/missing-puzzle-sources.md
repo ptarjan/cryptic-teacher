@@ -188,7 +188,7 @@ run` cuts them into blocks (a calendar year of dates, 100 numbers) and asks ever
 `tools/source_probes.py` registry whose era can cover a block: archive.org searches, Wayback
 playback and CDX, arquivo.pt, fan blogs, and web search through the real Chrome (the way
 `tools/fetch_anagrammer.py` reads a bot-walled site; at most 150 pages a run). Every try is a line
-of `~/.cache/source-discovery/probes.jsonl` with a recheck date, so a restart resumes and a miss is
+of `probes.jsonl` in `downloads.SOURCE_DISCOVERY` with a recheck date, so a restart resumes and a miss is
 not asked again before it is due. A confirmed hit goes to `found.json`; coverage claims its keys as
 ("discovered", <hand-off>), actionable, so they sit under "Found, to retry" until the named fetcher
 files them. Candidates and paywalled leads (newspapers.com, ProQuest, the Nation's archive, the

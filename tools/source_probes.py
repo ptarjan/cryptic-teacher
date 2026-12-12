@@ -23,8 +23,10 @@ import re
 import urllib.parse
 from pathlib import Path
 
+import downloads
+
 #: Where the standing job keeps its ledger, found.json, leads and saved pages.
-STATE = Path(os.environ.get("SOURCE_DISCOVERY_STATE") or Path.home() / ".cache" / "source-discovery")
+STATE = Path(os.environ.get("SOURCE_DISCOVERY_STATE") or downloads.SOURCE_DISCOVERY)
 FOUND = STATE / "found.json"
 
 Target = collections.namedtuple("Target", "series first last unit dates")

@@ -464,7 +464,7 @@ Path(os.environ["WAKE_SH"]).write_text(f'#!/bin/sh\nprintf "%s\\n" "$@" >> {call
 os.chmod(os.environ["WAKE_SH"], 0o755)
 for built, wakes in ((quiet, False), (busy, True)):
     calls.unlink(missing_ok=True)
-    cov.build = lambda b=built: b
+    cov.collect, cov.render = (lambda: {}), (lambda ledgers, b=built: b)
     cov.daily(dry=False)
     assert (cov.STATE / "latest.json").exists()
     assert calls.exists() == wakes, built

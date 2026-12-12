@@ -306,6 +306,9 @@ BOOK_REPRINTS = ROOT / "book-reprints"
 IA_ACQUIRE = ROOT / "ia-acquire"
 # The first leaves of candidate books, sampled by tools/rank_book_candidates.py.
 IA_SAMPLES = ROOT / "ia-samples"
+# The standing source-discovery job's ledger (probes.jsonl), found.json, leads.jsonl and saved
+# pages (tools/source_discovery.py, tools/source_probes.py).
+SOURCE_DISCOVERY = ROOT / "source-discovery"
 # YouTube solve-along subtitles, <channel>/subs/*.vtt (tools/ctc_transcripts.py).
 YOUTUBE = ROOT / "youtube"
 FT_PDF = ROOT / "ft-pdf"
