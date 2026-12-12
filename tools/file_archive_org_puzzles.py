@@ -3297,6 +3297,38 @@ def top_lifted(img, lines, wins, key, which):
     return [[w] for w in new[len(words):]] + lines if len(new) > len(words) else lines
 
 
+#: RULE_BAR_CUT (split_across; Gale Telegraph 1941-43 "ringed" pages, 1943-06-28 5513 and 1941-04-01 4819): the printed rule between two narrow
+#: justified columns is read as a bar inside the box that spans them ("18 Behind to the last two| at in the embassy (7)": the
+#: second column's first line and the third's second; "source|13\"Steak,": the first column's last line and a clue wrapped
+#: at a comma). split_across cut a row only at a clue number near the gutter (NEXT_CLUE, MARKED_NEXT, BARRED_GLUED, which also
+#: wants the rest of the row to end whole) or a row's short spill (SPLIT_SPILL), so a row whose far half was a clue's wrapped
+#: line, or whose number's clue wrapped at a comma, stayed whole: its text, laid on the wrong light's count by every reading,
+#: lost the clue ("no reading laid a clue on it"). A bar or broken bar (RULE_BAR) with print on both sides of it, standing within
+#: the gutter's slack by its share of the row's characters, is that rule: the cut is there when no clue number cuts the row.
+RULE_BAR = re.compile(r"[|\u00a6]")
+#: A rule's bar with print on both sides inside one word box (the box that spans two columns).
+RULE_BAR_WITHIN = re.compile(r"\S\s?[|\u00a6]\s?\S")
+
+
+def rule_bar_due(row):
+    """Whether ledger `row` holds a puzzle written with a light blank ("no reading laid a clue on it") whose cached rapid reads (the
+    page readers', the window's words and its "more" windows) hold a word box with a rule's bar inside it (RULE_BAR_CUT): a row
+    read across a gutter that split_across cut only at a clue number. Cached words only, two small files a puzzle."""
+    rel = (row or {}).get("edition") or ""
+    for v in (row or {}).get("verdicts") or ():
+        if not v.get("wrote") or v.get("complete") or not any("no reading laid a clue" in str(w) for w in (v.get("blank") or {}).values()):
+            continue
+        for which in PAGE_READERS:
+            try:
+                held = json.loads((CROPS / "rapid" / f"{rel.rsplit('/', 1)[-1]}_{v.get('number')}.{reader_key(which)}.json").read_text())
+            except (OSError, ValueError, TypeError):
+                continue
+            if any(RULE_BAR_WITHIN.search(str(w[4])) for o in [held, *(held.get("more") or ())] for w in o.get("words") or ()
+                   if len(w) == 5):
+                return True
+    return False
+
+
 def split_across(ws, gutters, height=None):
     """`ws` with each word read across a gutter (RapidOCR reads two
     columns' rows as one line where the gutter is narrow: "11 Scandinavian
@@ -3335,6 +3367,13 @@ def split_across(ws, gutters, height=None):
                     starts.append(s)
             at = [(abs(w[0] + width * s / len(text) - x), s) for s in starts]
             near = min((a for a in at if a[0] <= slack), default=None)
+            if near is None:
+                # RULE_BAR_CUT: the rule's own bar, read inside the box where it crosses the gutter, is the cut whatever follows it.
+                bars = {m.end(): m.start() for m in RULE_BAR.finditer(text) if text[:m.start()].strip() and text[m.end():].strip()}
+                near = min(((abs(w[0] + width * s / len(text) - x), s) for s in bars if abs(w[0] + width * s / len(text) - x) <= slack),
+                           default=None)
+                if near is not None:
+                    marked[near[1]] = bars[near[1]]
             straddled = False
             if near is None and w[0] < x - gutter and STRADDLE_OPENS.match(text):
                 # A row that opens on its own clue number and holds, at the gutter, a second number and a word (any case, a mark
