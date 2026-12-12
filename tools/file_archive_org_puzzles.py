@@ -27403,6 +27403,20 @@ for _paper, _pins in _NATION_SERIES_FIX.items():
             _keys[_paper] = _pins[2]
     CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
 
+#: {paper key: (scan_key, sized_scan_key, scan_key after)} before on_quick_row_or_under owned the test "a box is on the Quick caption's
+#: row or under it" (under_quick, which the Telegraph's title finder reaches, and the checks that kept inline copies of it): the code
+#: scan() reaches moved the Gale Telegraph's key (and read_solution's). Only a lone ACROSS standing within a line over its caption's
+#: top is judged otherwise (23026: 11 px, the Quick's own heading), which the read's window choice (tele_title_under_quick) is the
+#: user of; the scans under the old keys stand, the pages refused as the Quick set are read again (tools/reasons/*_tele_quick_row.py).
+_QUICK_ROW_FIX = {
+    "galetelegraph": ("f71cfbec92ae240b", "d657767b45a608fc", "b7f93713bf8da5bb"),
+}
+for _paper, _pins in _QUICK_ROW_FIX.items():
+    for _keys in CORPUS_KEYS.values():
+        if _keys.get(_paper) == _pins[0]:
+            _keys[_paper] = _pins[2]
+    CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
+
 
 def current_keys(paper):
     """The scanKeys a scan of one of `paper`'s editions stands under."""
@@ -27506,7 +27520,10 @@ _SOLUTION_KEY = []
 #: only a grid every ink box was refused for: those rows are due once as REFUSED_GRID. So is
 #: name_only (a surname cmudict alone lists decodes only where every cell is sure: TROEGER), which
 #: only takes fewer lights: a row read before it reads no more for it.
-_SOLUTION_PINS = {# read_framed cuts "readStrips" (the VLM's second read of the last 1-2 lights of a grid with no classifier probabilities,
+_SOLUTION_PINS = {# under_quick's test is on_quick_row_or_under's (read_solution reaches it through the Telegraph's title finder): a Quick ACROSS level with
+                # its caption is under it, a read-time window choice; no solution grid reads otherwise, nothing is read again for it.
+                "7d43aab16ff139a6": "432a5818529a9b11",
+                # read_framed cuts "readStrips" (the VLM's second read of the last 1-2 lights of a grid with no classifier probabilities,
                 # read_agreed): only a short grid reads otherwise, due once as READ_STRIPS (strip_stale); every other reading stands.
                 "0b65b5dc32bebcba": "432a5818529a9b11",
                 # wordnet() inflects consonant + y by -ies, no possessive lemma: fewer words only (softy_stale reads a kept
