@@ -3374,6 +3374,7 @@ def split_across(ws, gutters, height=None):
                            default=None)
                 if near is not None:
                     marked[near[1]] = bars[near[1]]
+            barred = near is not None and near[1] in marked and RULE_BAR.match(text, marked[near[1]]) is not None
             straddled = False
             if near is None and w[0] < x - gutter and STRADDLE_OPENS.match(text):
                 # A row that opens on its own clue number and holds, at the gutter, a second number and a word (any case, a mark
@@ -3404,7 +3405,7 @@ def split_across(ws, gutters, height=None):
             # The quote mark the print set between the columns stays with neither half ("in-\"'22 Joseph"); a hyphen is the word's.
             left = text[:marked.get(near[1], near[1])].rstrip()
             out.append((w[0], tall[1], x - 1, tall[3], left.rstrip(" \"'\u2018\u2019\u201c\u201d") if straddled else left))
-            rest = text[near[1]:]
+            rest = text[near[1]:].lstrip() if barred else text[near[1]:]
             if near[1] in glued and GLUED_I.fullmatch(rest):
                 # The row's end is the next clue's number and the "I" opening it read as a 1 ("151" for "15 I").
                 rest = rest[:-1] + " I"
