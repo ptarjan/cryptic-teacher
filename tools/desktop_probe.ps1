@@ -17,8 +17,9 @@ $games += @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
     -not ($NotGameDirs | Where-Object { $p.StartsWith($_, 'OrdinalIgnoreCase') }) } | ForEach-Object { $_.Name })
 $video = @(Get-Process -Name vlc -ErrorAction SilentlyContinue | Where-Object { $t = $_.MainWindowTitle; $t -and $t -ne 'VLC media player' } | ForEach-Object { $_.MainWindowTitle -replace ' - VLC media player$', '' })
 $serving = @(Get-CimInstance Win32_Process -Filter "Name='python.exe' AND (CommandLine LIKE '%ocr_remote.py serve%' OR CommandLine LIKE '%ocr_gpu.py serve%')" | ForEach-Object { $_.ProcessId })
-$ours = @(Get-Process -Name $Vlm -ErrorAction SilentlyContinue | ForEach-Object { "pid_$($_.Id)_" }) + @($serving | ForEach-Object { "pid_$($_)_" })
 $sets = @(Get-Counter '\GPU Engine(*engtype_3D)\Utilization Percentage', '\GPU Engine(*engtype_VideoDecode)\Utilization Percentage' -SampleInterval 1 -MaxSamples 3 -ErrorAction SilentlyContinue)
+# Listed after sampling: a llama-server llama-swap starts mid-sample (a model swap) is ours too.
+$ours = @(Get-Process -Name $Vlm -ErrorAction SilentlyContinue | ForEach-Object { "pid_$($_.Id)_" }) + @($serving | ForEach-Object { "pid_$($_)_" })
 $others = $sets.CounterSamples | Where-Object { $i = $_.InstanceName; $i -like '*engtype_3D' -and -not ($ours | Where-Object { $i.StartsWith($_) }) }
 # A program the video decoder worked for in any sample is playing video.
 $decPids = @($sets.CounterSamples | Where-Object { $_.InstanceName -like '*engtype_VideoDecode' -and $_.CookedValue -gt 0 } | ForEach-Object { if ($_.InstanceName -match '^pid_(\d+)_') { [int]$Matches[1] } } | Sort-Object -Unique)

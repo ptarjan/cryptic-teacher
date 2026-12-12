@@ -891,7 +891,7 @@ class CeilingController:
         """The owner is back: the normal ceiling at once, the newest units ended until the running ones fit
         the normal reserve (the queue ends them: take_ends), then the cold-cache drop. Up to RETURN_ROUNDS
         times while Windows is still under its step-down line."""
-        self.lines.append(f"owner back ({self.back}): Windows gets its game room again")
+        self.lines.append(f"PC busy ({self.back}): Windows gets its memory room again")
         for _ in range(RETURN_ROUNDS):
             free = _win_free(self.host)
             cur = unit_ceiling()

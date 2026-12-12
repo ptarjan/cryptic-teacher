@@ -5513,7 +5513,7 @@ class _Children:
                 except OSError:
                     pass
             log(f"yield: {yielding}; no read starts, the {len([1 for _, (u, _) in self.units_running() if u['kind'] == 'read'])} "
-                f"running get {yield_grace()}s to finish, then are stopped and left for after the game")
+                f"running get {yield_grace()}s to finish, then are stopped and left until the PC is idle")
         if now - self.yield_since[0] < yield_grace():
             return
         fresh_pids = [pid for pid, (u, _) in self.units_running() if u["kind"] == "read" and pid not in self.yield_termed]
@@ -5554,7 +5554,7 @@ class _Children:
                 pass
         if pids:
             kinds = sorted({u["kind"] for _, pid, u in live if pid in pids})
-            log(f"owner back: ended {len(pids)} {'/'.join(kinds)} unit(s) to give Windows its game room ({why}); left for the next plan")
+            log(f"owner back: ended {len(pids)} {'/'.join(kinds)} unit(s) to give Windows its room ({why}); left for the next plan")
         return len(pids)
 
     def owner_escalate(self):
