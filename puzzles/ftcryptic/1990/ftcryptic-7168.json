@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,40 @@
     "text": "Here one might go for slice of lamb: is trout on, too?",
     "enumeration": "6"
    },
-   "solution": "BISTRO"
+   "solution": "BISTRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here one might go",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "slice of",
+       "at": 22,
+       "note": "a slice is a piece cut from something longer, so only a continuous part of the text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lamb: is trout on, too",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner wonders whether a restaurant serves trout as well as lamb.",
+     "walkthrough": "The colon and the question about fish look like a break in the sense; ignore the punctuation and read straight across it.",
+     "definitionFit": "A small, informal restaurant is a place a person might visit for a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slice"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +81,30 @@
     "text": "It upholds a principle (could be the last)",
     "enumeration": "7"
    },
-   "solution": "BASTION"
+   "solution": "BASTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It upholds a principle",
+      "at": 0,
+      "meaning": "a person or institution that strongly defends a belief, such as a stronghold of free speech"
+     },
+     {
+      "text": "could be the last",
+      "at": 24,
+      "meaning": "the word often follows 'last' in a set phrase for the final stronghold of something"
+     }
+    ],
+    "explanation": {
+     "surface": "Some institution defends a principle and may be the only one left doing so.",
+     "walkthrough": "The bracketed words point to a stock phrase: the final surviving defender of a cause is often called the 'last' one of these.",
+     "definitionFit": "A stronghold defends a cause, and people commonly speak of the last such stronghold of a tradition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +118,39 @@
     "text": "Well-planned cigar test goes awry",
     "enumeration": "9"
    },
-   "solution": "STRATEGIC"
+   "solution": "STRATEGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well-planned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "goes awry",
+       "at": 24,
+       "note": "something that goes awry departs from its proper order, so the letters are disarranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cigar test",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carefully prepared trial of cigars turns out badly.",
+     "definitionFit": "A move made as part of a careful long-term scheme is thought out in advance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "test"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +164,31 @@
     "text": "Minute goes round quickly!",
     "enumeration": "6"
    },
-   "solution": "RECORD"
+   "solution": "RECORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minute",
+      "at": 0,
+      "meaning": "as a verb, to write down what is said at a meeting"
+     },
+     {
+      "text": "goes round quickly",
+      "at": 7,
+      "meaning": "a vinyl disc spins many times a minute on a turntable"
+     }
+    ],
+    "explanation": {
+     "surface": "Sixty seconds seem to fly past.",
+     "walkthrough": "'Minute' is neither a unit of time nor 'tiny' here: it is what a secretary does at a meeting. The other half describes a disc on a turntable.",
+     "definitionFit": "To minute a meeting is to set it down in writing, and a vinyl disc spins fast on its turntable."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Minute"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +202,60 @@
     "text": "Don's in trouble in place in Scotland (held up at the airport?)",
     "enumeration": "8"
    },
-   "solution": "WINDSOCK"
+   "solution": "WINDSOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "held up at the airport?",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "pick": 2,
+       "note": "one thing being in another means it sits inside, so one piece is enclosed by the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place in Scotland",
+       "at": 20,
+       "gives": "WICK",
+       "note": "Wick is a town in Caithness, in the far north of Scotland"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in trouble",
+         "at": 6,
+         "note": "being in trouble suggests disorder, so the letters are thrown out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Don's",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Don has got into difficulties in Scotland, perhaps through a delay at the airport.",
+     "walkthrough": "'Held up' suggests a delayed passenger, but it is meant literally: something raised on a pole. Wick is a town in the far north of Scotland.",
+     "definitionFit": "This fabric tube flies from a pole beside a runway to show pilots the breeze."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +269,30 @@
     "text": "Press club",
     "enumeration": "4"
    },
-   "solution": "IRON"
+   "solution": "IRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Press",
+      "at": 0,
+      "meaning": "to smooth the creases out of clothes with heat"
+     },
+     {
+      "text": "club",
+      "at": 6,
+      "meaning": "a metal-headed golf club, as opposed to a wood"
+     }
+    ],
+    "explanation": {
+     "surface": "A social club where journalists meet.",
+     "walkthrough": "The phrase suggests newspaper people, but the two words are separate: one belongs to the laundry and the other to the golf course.",
+     "definitionFit": "To press clothes is to smooth them with a heated tool, and golfers carry numbered metal-headed clubs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Press"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +306,40 @@
     "text": "Get late edge after swinging wildly? That's representative",
     "enumeration": "8"
    },
-   "solution": "DELEGATE"
+   "solution": "DELEGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "representative",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "after swinging wildly",
+       "at": 14,
+       "note": "something swung wildly is thrown about, so the letters end up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "late edge",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman flails at the ball and gets a late edge, which is typical.",
+     "walkthrough": "An edge is a cricket term for a ball that comes off the side of the bat. 'Representative' looks like an adjective meaning typical, but it is a noun.",
+     "definitionFit": "Someone sent to a conference to act and vote on behalf of others speaks for them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "representative"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +353,39 @@
     "text": "Took a picture; it includes African animal",
     "enumeration": "5"
    },
-   "solution": "OKAPI"
+   "solution": "OKAPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African animal",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "it includes",
+       "at": 16,
+       "note": "to include is to contain, so the words mentioned have something within them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Took a picture",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's photograph happens to show an African animal.",
+     "definitionFit": "This forest-dwelling relative of the giraffe, with striped legs, lives in the Congo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "includes"
+    }
+   }
   },
   {
    "number": 8,
@@ -143,7 +399,30 @@
     "text": "Joined together and made a scarf?",
     "enumeration": "7"
    },
-   "solution": "KNITTED"
+   "solution": "KNITTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joined together",
+      "at": 0,
+      "meaning": "united closely, as broken bones do when they heal"
+     },
+     {
+      "text": "made a scarf?",
+      "at": 20,
+      "meaning": "worked wool with a pair of needles; the scarf is one example of the product"
+     }
+    ],
+    "explanation": {
+     "surface": "People got together and produced a scarf.",
+     "walkthrough": "The question mark warns that the scarf is only an example of what might be made.",
+     "definitionFit": "Broken bones that have healed are joined, and a woollen scarf is commonly made with needles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Joined"
+    }
+   }
   },
   {
    "number": 9,
@@ -157,7 +436,52 @@
     "text": "Society fooled, we hear? That's rigorously correct",
     "enumeration": "6"
    },
-   "solution": "STRICT"
+   "solution": "STRICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rigorously correct",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Society",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "op": "homophone",
+       "spelt": "TRICT",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 16,
+         "note": "what we hear is a sound, so a word is taken by its pronunciation and not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fooled",
+         "at": 8,
+         "gives": "TRICKED",
+         "note": "tricked means fooled"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The public has reportedly been deceived, and that is absolutely right.",
+     "definitionFit": "Someone who follows the rules exactly, with no leeway, is rigorously correct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Society"
+    }
+   }
   },
   {
    "number": 10,
@@ -171,7 +495,35 @@
     "text": "Goodness from such cabbage stems",
     "enumeration": "8"
    },
-   "solution": "KOHLRABI"
+   "solution": "KOHLRABI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goodness from such cabbage stems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Goodness from such cabbage stems",
+       "at": 0,
+       "note": "'stems' seems to be a verb meaning 'comes', but it also works as a noun: the swollen stalk is the part of this vegetable that is eaten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cabbage is praised as a source of wholesome nourishment.",
+     "walkthrough": "'Stems from' is split up, so that 'stems' can be taken as the verb or as the stalks of the plant.",
+     "definitionFit": "This variety of cabbage is grown for its edible, turnip-like swollen stalk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stems"
+    }
+   }
   },
   {
    "number": 11,
@@ -191,7 +543,48 @@
      }
     ]
    },
-   "solution": "RATRACE"
+   "solution": "RATRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hectic activity",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 19,
+       "note": "a thing given to somebody is added to what they have, so one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "artist",
+       "at": 28,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "A little something",
+       "at": 0,
+       "gives": "TRACE",
+       "note": "a trace is a tiny amount of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is handed a small present for being so busy.",
+     "walkthrough": "The clue names the two parts in the opposite order to the one needed: the artist comes first, being the one who receives.",
+     "definitionFit": "It is the exhausting, competitive scramble of modern working life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "given"
+    }
+   }
   },
   {
    "number": 12,
@@ -205,7 +598,40 @@
     "text": "Break in winter — valleys, hills in Switzerland?",
     "enumeration": "8"
    },
-   "solution": "INTERVAL"
+   "solution": "INTERVAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in shows that what is wanted lies within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "winter — valleys, hills in Switzerland",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests a winter holiday among the Swiss valleys and hills.",
+     "walkthrough": "'Break' suggests a holiday; think of the theatre instead. The Swiss scenery is there for the picture, and the run stops well before it ends.",
+     "definitionFit": "The pause between the acts of a play is a break for the audience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Break"
+    }
+   }
   },
   {
    "number": 13,
@@ -219,7 +645,35 @@
     "text": "No.1 thinker",
     "enumeration": "6"
    },
-   "solution": "EGOIST"
+   "solution": "EGOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No.1 thinker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No.1 thinker",
+       "at": 0,
+       "note": "'No.1' is slang for oneself, so this is not the best thinker but a person whose thoughts are all about 'number one'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The greatest philosopher of them all.",
+     "walkthrough": "'No.1' seems to rank the thinker, but it is what the thinker thinks about: 'looking after number one' means looking after oneself.",
+     "definitionFit": "A self-centred person thinks mainly of 'number one', meaning himself or herself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "No.1"
+    }
+   }
   },
   {
    "number": 14,
@@ -233,7 +687,60 @@
     "text": "Draw attention to something: it's up and gone; that's unfavourable",
     "enumeration": "7"
    },
-   "solution": "ADVERSE"
+   "solution": "ADVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unfavourable",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "gone",
+       "at": 41,
+       "note": "what has gone is no longer there, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Draw attention to something",
+       "at": 0,
+       "gives": "ADVERTISE",
+       "note": "to advertise is to draw public attention to something"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 34,
+         "note": "in a down entry the letters run down the grid, so up means they are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it's",
+         "at": 29,
+         "gives": "IT",
+         "note": "the 's is short for 'is', which leaves the word 'it' itself"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out a thing that has just vanished, which is bad news.",
+     "walkthrough": "'Up and gone' sounds like one event, but it gives two separate instructions.",
+     "definitionFit": "Conditions that work against you, such as bad weather for sailors, are unfavourable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 15,
@@ -247,7 +754,29 @@
     "text": "Irritates the horses",
     "enumeration": "4"
    },
-   "solution": "NAGS"
+   "solution": "NAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irritates",
+      "at": 0,
+      "meaning": "annoys somebody by constant complaining or fault-finding"
+     },
+     {
+      "text": "horses",
+      "at": 14,
+      "meaning": "an informal word for horses, especially old or worn-out ones"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is annoying the horses.",
+     "definitionFit": "Constant scolding irritates people, and the same word is slang for old horses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Irritates"
+    }
+   }
   },
   {
    "number": 16,
@@ -267,7 +796,42 @@
      }
     ]
    },
-   "solution": "CREDITCARD"
+   "solution": "CREDITCARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "might replace cash",
+      "at": 22,
+      "note": "the definition is a verb phrase describing what the object can do in a shop"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Believe",
+       "at": 0,
+       "gives": "CREDIT",
+       "note": "to credit a story is to believe it"
+      },
+      {
+       "words": "character",
+       "at": 12,
+       "gives": "CARD",
+       "note": "a card is an old-fashioned word for an amusing or eccentric person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trust that this person may put back the missing money.",
+     "walkthrough": "'Character' is meant in the dated sense of an amusing, eccentric person. The dots only lead on to the next clue.",
+     "definitionFit": "Shoppers can pay with this piece of plastic instead of notes and coins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 17,
@@ -287,7 +851,35 @@
      }
     ]
    },
-   "solution": "ANGELCAKE"
+   "solution": "ANGELCAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divine food for tea?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Divine food for tea?",
+       "at": 0,
+       "note": "'divine' can mean delicious, but it also suggests a heavenly being, whose name starts the name of this teatime treat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something absolutely delicious is served at teatime.",
+     "walkthrough": "'Divine' looks like mere praise for the food, but it should be taken literally, as belonging to heaven.",
+     "definitionFit": "It is a light, airy sponge served at teatime, with a name that suggests heaven."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Divine"
+    }
+   }
   },
   {
    "number": 18,
@@ -301,7 +893,35 @@
     "text": "Fixed on work",
     "enumeration": "8"
    },
-   "solution": "APPLIQUE"
+   "solution": "APPLIQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fixed on work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fixed on work",
+       "at": 0,
+       "note": "'fixed on' seems to mean obsessed with, but here it is literal: the work is needlework in which pieces are attached to a background"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is obsessed with their job.",
+     "walkthrough": "'Fixed on' suggests a workaholic; take it as describing the work, which has been stitched into place.",
+     "definitionFit": "In this kind of needlework, cut-out shapes of fabric are sewn onto a larger piece."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fixed"
+    }
+   }
   },
   {
    "number": 19,
@@ -312,10 +932,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "…did he take it in the, first place?",
+    "text": "…did he take it in the first place?",
     "enumeration": "10"
    },
-   "solution": "PICKPOCKET"
+   "solution": "PICKPOCKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "did he take it in the first place?",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "did he take it in the first place?",
+       "at": 1,
+       "note": "'take it' means steal it, and 'it' is the item in the clue before, so the question is about a thief who works in crowds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a man ever accepted a thing to begin with.",
+     "walkthrough": "The dots carry on from 16 across, so 'it' is the solution there, and 'take' means steal.",
+     "definitionFit": "This thief is the likely culprit when something goes missing from a jacket or bag."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 19,
@@ -335,7 +983,35 @@
      }
     ]
    },
-   "solution": "PITSTOP"
+   "solution": "PITSTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "12 in the race retiring, it's said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "12 in the race retiring, it's said",
+       "at": 0,
+       "note": "12 means the solution at 12 across, a break; 'retiring' sounds like 're-tyring', which is what a racing car has done to it during such a break"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Twelve runners are reportedly dropping out of a race.",
+     "walkthrough": "The number refers to another clue, not to a count of runners, and 'retiring' is a pun on 're-tyring', fitting new tyres.",
+     "definitionFit": "It is a short break in a motor race while mechanics change the wheels."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retiring"
+    }
+   }
   },
   {
    "number": 20,
@@ -349,7 +1025,48 @@
     "text": "The elderly saw eye to eye about going out",
     "enumeration": "4"
    },
-   "solution": "AGED"
+   "solution": "AGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The elderly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "going out",
+       "at": 33,
+       "note": "whatever goes out leaves, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "saw eye to eye",
+       "at": 12,
+       "gives": "AGREED",
+       "note": "agreed means saw eye to eye, or shared an opinion"
+      },
+      {
+       "words": "about",
+       "at": 27,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old people were of one mind on the subject of leaving the house.",
+     "walkthrough": "'About going out' sounds like the topic of a discussion, but 'about' is what departs.",
+     "definitionFit": "Old people as a group can be named by the adjective with 'the' understood, as in homes for such people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -363,7 +1080,39 @@
     "text": "Step I do when dancing put down",
     "enumeration": "7"
    },
-   "solution": "DEPOSIT"
+   "solution": "DEPOSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put down",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when dancing",
+       "at": 10,
+       "note": "dancers move about and change places, so the letters do the same"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Step I do",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dancer sets a foot down while performing a step.",
+     "definitionFit": "To put down money as a first payment, or to lay something in place, is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dancing"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1126,30 @@
     "text": "Badge for good deed",
     "enumeration": "6"
    },
-   "solution": "FAVOUR"
+   "solution": "FAVOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Badge",
+      "at": 0,
+      "meaning": "a ribbon or rosette worn to show support, as at an election"
+     },
+     {
+      "text": "good deed",
+      "at": 10,
+      "meaning": "a kind act done to help somebody"
+     }
+    ],
+    "explanation": {
+     "surface": "A Scout is awarded a badge for helping someone.",
+     "walkthrough": "A supporter's rosette or ribbon is the less familiar sense, and it explains 'badge'.",
+     "definitionFit": "A supporter's rosette is a badge, and a kind act done for a friend is a good deed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Badge"
+    }
+   }
   },
   {
    "number": 23,
@@ -391,7 +1163,56 @@
     "text": "Overturn request — mainly for drink",
     "enumeration": "6"
    },
-   "solution": "TIPPLE"
+   "solution": "TIPPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Overturn",
+       "at": 0,
+       "gives": "TIP",
+       "note": "to tip something is to overturn it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mainly",
+         "at": 19,
+         "note": "mainly means for the most part, so the word is not used to its very end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "request",
+         "at": 9,
+         "gives": "PLEA",
+         "note": "a plea is an earnest request"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cancels an appeal, chiefly to have a drink.",
+     "walkthrough": "'Overturn' looks like an instruction to turn something round, but here it simply supplies a synonym.",
+     "definitionFit": "An alcoholic beverage, especially someone's favourite, goes by this informal name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Overturn"
+    }
+   }
   },
   {
    "number": 24,
@@ -405,7 +1226,40 @@
     "text": "Kind of cocktail needed: public relations, a bristly process",
     "enumeration": "5"
    },
-   "solution": "PRAWN"
+   "solution": "PRAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of cocktail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "public relations",
+       "at": 25,
+       "gives": "PR"
+      },
+      {
+       "words": "a bristly process",
+       "at": 43,
+       "gives": "AWN",
+       "note": "an awn is the stiff bristle on the head of barley and other grasses; 'process' is the biological word for a projecting part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Handling publicity is such a prickly business that a drink is called for.",
+     "walkthrough": "'Process' is meant as a biologist uses it, for a part that sticks out, and the 'cocktail' is eaten, not drunk.",
+     "definitionFit": "The seafood starter in pink sauce, a British dinner-party favourite of the 1970s, is a cocktail of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "process"
+    }
+   }
   },
   {
    "number": 25,
@@ -419,7 +1273,58 @@
     "text": "Form of marine life cut short after scale damaged",
     "enumeration": "8"
    },
-   "solution": "ESCALLOP"
+   "solution": "ESCALLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of marine life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 30,
+       "note": "after means following, so one piece comes behind another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 42,
+         "note": "something damaged is no longer in its proper state, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scale",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "words": "cut short",
+       "at": 20,
+       "gives": "LOP",
+       "note": "to lop is to cut short, as with the branches of a tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sea creature dies young once its scales are hurt.",
+     "walkthrough": "'Cut short' looks like an order to trim a word, but it simply supplies a synonym. The solution is a less common spelling of a familiar shellfish.",
+     "definitionFit": "It is a variant name for an edible mollusc with a fan-shaped shell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 26,
@@ -433,7 +1338,31 @@
     "text": "It's blown hard in Scotland",
     "enumeration": "4"
    },
-   "solution": "FIFE"
+   "solution": "FIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's blown hard",
+      "at": 0,
+      "meaning": "a small, shrill flute, played by blowing and often heard with drums"
+     },
+     {
+      "text": "in Scotland",
+      "at": 16,
+      "meaning": "a region on Scotland's east coast, between the Forth and the Tay"
+     }
+    ],
+    "explanation": {
+     "surface": "There has been a gale north of the border.",
+     "walkthrough": "The clue reads like a weather report, but 'It' is a musical instrument. The Scottish half is the region that contains St Andrews.",
+     "definitionFit": "A shrill little flute is blown by marching bands, and the region around St Andrews has the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blown"
+    }
+   }
   },
   {
    "number": 27,
@@ -447,7 +1376,57 @@
     "text": "In certain route Northern Queen is perfectly calm",
     "enumeration": "8"
    },
-   "solution": "TRANQUIL"
+   "solution": "TRANQUIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perfectly calm",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in shows that some letters go inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "certain route",
+       "at": 3,
+       "gives": "TRAIL",
+       "note": "a trail is one kind of route, such as a path through wild country"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Northern",
+         "at": 17,
+         "gives": "N"
+        },
+        {
+         "words": "Queen",
+         "at": 26,
+         "gives": "QU"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch from the north is quite at ease on a road she knows.",
+     "walkthrough": "'Northern Queen' looks like one person, but the two words are abbreviated separately.",
+     "definitionFit": "A peaceful lake with no ripple or noise is perfectly calm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Northern"
+    }
+   }
   },
   {
    "number": 28,
@@ -461,7 +1440,48 @@
     "text": "The marsh is yellow — in a state",
     "enumeration": "6"
    },
-   "solution": "MORASS"
+   "solution": "MORASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The marsh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a state",
+       "at": 25,
+       "gives": "MASS",
+       "note": "Mass. is the abbreviation for Massachusetts, a US state"
+      },
+      {
+       "words": "yellow",
+       "at": 13,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold or yellow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The wetland has turned yellow and looks a mess.",
+     "walkthrough": "'In a state' suggests a mess, but the state is an American one, in its traditional shortened form.",
+     "definitionFit": "It is a stretch of boggy, waterlogged ground in which a traveller may sink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 29,
@@ -481,7 +1501,35 @@
      }
     ]
    },
-   "solution": "PINCENEZ"
+   "solution": "PINCENEZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You could read with these at a pinch!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You could read with these at a pinch!",
+       "at": 0,
+       "note": "'at a pinch' usually means if really necessary, but here the pinch is literal: the object stays on by gripping the nose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These would do for reading if nothing better were available.",
+     "walkthrough": "'At a pinch' is a British idiom for 'if absolutely necessary'; take the pinch as a physical squeeze.",
+     "definitionFit": "These old-fashioned spectacles have no side arms and are held on by a clip on the nose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pinch"
+    }
+   }
   },
   {
    "number": 30,
@@ -495,7 +1543,49 @@
     "text": "The paintings around the study providing warmth",
     "enumeration": "6"
    },
-   "solution": "ARDENT"
+   "solution": "ARDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "providing warmth",
+      "at": 31,
+      "note": "warmth here is warmth of feeling, so the phrase describes something or someone passionate"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 14,
+       "note": "around means surrounding, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "paintings",
+       "at": 4,
+       "gives": "ART",
+       "note": "art is a general word for paintings"
+      },
+      {
+       "words": "study",
+       "at": 25,
+       "gives": "DEN",
+       "note": "a den is a private room such as a study"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pictures on the walls make a room feel cosy.",
+     "walkthrough": "The warmth is emotional, not a matter of heating.",
+     "definitionFit": "A passionate supporter or lover shows great warmth of feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "warmth"
+    }
+   }
   }
  ]
 }
