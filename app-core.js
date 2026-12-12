@@ -507,13 +507,16 @@
   // leaves the cursor on the ladder line, which is the sentence the dialog just
   // promised and the rung it points at; saying you have solved cryptics before
   // spends the lot, because everything left is the same lesson.
+  // Called from the page's one keydown handler (app-boot.js): a second document
+  // listener would sit ahead of it and shift every index into that list.
+  function nuxTyped(ev) {
+    if (!typedYet && /^[a-zA-Z]$/.test(ev.key)) { typedYet = true; nuxDraw(); }
+  }
+
   function bindWelcome() {
     const go = $("welcome-go"), skip = $("welcome-skip"), open = $("intro-open");
     if (!go) return;
     if (open) open.onclick = () => { introOpen = true; nuxDraw(); };
-    document.addEventListener("keydown", (ev) => {
-      if (!typedYet && /^[a-zA-Z]$/.test(ev.key) && !ev.metaKey && !ev.ctrlKey) { typedYet = true; nuxDraw(); }
-    });
     go.onclick = () => {
       introOpen = false;
       nuxAdvance();
