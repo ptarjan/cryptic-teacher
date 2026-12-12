@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Canberra Times solution grids: pairs.tsv rows of a lag other than one are no pairs, and a puzzle the paired article gives no
+# Canberra Times solution grids: pairs.tsv rows of every lag are pairs, and a puzzle the paired article gives no
 # sure match for is looked for in every full-scale image within WIDE_WINDOW days, accepted only on a sure block match that no
 # other puzzle in the window shares or rivals; a failed puzzle is due once under the new reader and again when an image arrives.
 #
@@ -36,7 +36,7 @@ assert t.pair_lag(["a", "1", "1983-03-04", "lag1"]) == 1
 assert t.pair_lag(["a", "1", "1983-03-04", "lag7"]) == 7
 assert t.pair_lag(["a", "1", "1983-03-04", "x"]) is None
 
-# solution_pairs keeps lag one (written with or without the field) and ignores the rest.
+# solution_pairs keeps a row of any lag (a lag of one written with or without the field), the nearest article of a puzzle.
 (SOL / "pairs.tsv").write_text(
     "canberra-690108\t107\t1969-01-08\n"
     "canberra-830304\t116\t1983-03-04\tlag1\n"
@@ -45,7 +45,8 @@ assert t.pair_lag(["a", "1", "1983-03-04", "x"]) is None
     "canberra-830307\t119\t1983-03-07\tlag1\n"
     "canberra-830307\t120\t1983-03-07\tlag3\n")
 t._PAIRS.clear()
-assert t.solution_pairs(CACHE) == {"canberra-690108": "107", "canberra-830304": "116", "canberra-830307": "119"}, t.solution_pairs(CACHE)
+assert t.solution_pairs(CACHE) == {"canberra-690108": "107", "canberra-830304": "116", "canberra-830305": "117",
+                                   "canberra-830306": "118", "canberra-830307": "119"}, t.solution_pairs(CACHE)
 
 
 def article(name, day, grid=None, sol=False):
@@ -159,7 +160,7 @@ assert wide()[0] is not None
 t.zone_heading_of = lambda d: None
 
 # find_solution_zone: the paired article gives nothing (no solution image in it), so the wide search finds the image in another
-# host; a puzzle with a pair of a lag other than one has no pair at all.
+# host; a pair whose article id is no number (h9) is no pair.
 t._PAIRS.clear()
 t._FETCHED.clear()
 (SOL / "pairs.tsv").write_text("canberra-830304\th9\t1983-03-04\tlag4\ncanberra-830305\t999\t1983-03-05\n")

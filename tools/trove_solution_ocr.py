@@ -3446,9 +3446,10 @@ def solution_pairs(cache=CACHE):
     pairs each puzzle with the next day's article of its own series, English cryptic, Australian cryptic or Quick, and
     appends "<puzzle id>\t<article id>\t<date>\tlag<N>" a line, N days between the two; no fourth field is a lag of one).
     Read as data: a line without two tab-separated fields is skipped, a later line for a puzzle stands, a missing file is
-    no pairs; re-read when the file grows or changes. A line of a lag other than one is no pair: the paper prints the
-    PREVIOUS day's solution, so an article two to nine days after a puzzle is the solution of another (12-10: none of the
-    108 such rows matched the blocks of its puzzle)."""
+    no pairs; re-read when the file grows or changes. A line of any lag is a pair (a field that is no lag is not): the
+    article of a row is looked in alone, whatever the day count, the same block checks standing, so a host of a longer lag
+    is tried once instead of never (12-11: 82 lag-two hosts were fetched and never read, the window search listing only
+    hosts printing a "Yesterday's" heading). A puzzle with several lines keeps the nearest article, the later of equal lags."""
     path = Path(cache).parent / "trove-solutions" / "pairs.tsv"
     try:
         st = path.stat()
@@ -3456,12 +3457,15 @@ def solution_pairs(cache=CACHE):
     except OSError:
         return {}
     if _PAIRS.get(path, (None,))[0] != stamp:
-        pairs = {}
+        pairs, lags = {}, {}
         try:
             for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
                 cols = line.split("\t")
-                if len(cols) >= 2 and cols[0].strip() and cols[1].strip().isdigit() and pair_lag(cols) == 1:
+                lag = pair_lag(cols)
+                if len(cols) >= 2 and cols[0].strip() and cols[1].strip().isdigit() and lag is not None \
+                        and lag <= lags.get(cols[0].strip(), lag):
                     pairs[cols[0].strip()] = cols[1].strip()
+                    lags[cols[0].strip()] = lag
         except OSError:
             return {}
         _PAIRS[path] = (stamp, pairs)
