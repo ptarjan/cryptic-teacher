@@ -247,7 +247,9 @@ assert f"<h2>All {sum(want):,} puzzles" in main and len({c for c, _ in B.STAGES}
 assert f"{want[1] + want[2]:,} of the {sum(want[:3]):,} puzzles on the site still need hints" in main, main[:600]
 # Dates: a queue that grew has none; Need answers is dated by the answers arriving (10 a day, 30 left).
 fall = {f"2026-10-0{i}": {"times": [200, None, 100, 50 + i * 10, 50, 150, 10 + i]} for i in (1, 2)}
-assert B.waits(fall, "2026-10-02") == [0, None, 3.0, None, 0, None], B.waits(fall, "2026-10-02")
+# Still to find is paced by its outflow: the unread scans grew 1 a day (10 + i), puzzles that
+# left it for the queue, so its 88 are dated at 88 days.
+assert B.waits(fall, "2026-10-02") == [0, None, 3.0, None, 0, 88.0], B.waits(fall, "2026-10-02")
 # Found, to retry is paced by what it sends on (downloaded's gain), not by its own fall: it
 # fell 100 a day here with nothing filed or downloaded, so it waits.
 retry = {f"2026-10-0{i}": {"times": [400, None, 100, 50, 50, 150, 10, 410 - i * 100]} for i in (1, 2)}
