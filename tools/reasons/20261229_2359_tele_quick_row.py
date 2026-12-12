@@ -14,7 +14,7 @@ windowsRefused holds none, its titleBox is not the numbered heading); decided fr
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page whose Quick set was refused as the cryptic's, the numbered heading window tried when its Quick ACROSS shares the caption's row since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-12T01:01:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
