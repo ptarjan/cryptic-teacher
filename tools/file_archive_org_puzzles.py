@@ -8111,7 +8111,7 @@ def telegraph_loose_heading(lines):
         if len(text) >= TELEGRAPH_HEAD_LEN or not TELEGRAPH_ACROSS_LINE.search(text) or QUICK_CAPTION.search(text):
             continue
         box = box_of(ws)
-        if under_quick(box, quick) or any(box[3] > c[1] for c in quick):
+        if on_quick_row_or_under(box, quick):
             continue
         if any(abs(dn[1] - box[1]) <= TELEGRAPH_PAIR_Y and dn[0] > box[0] for dn in downs):
             head = re.split(r"(?i)a\w?[cr]\w{0,2}s\W*$", text)[0]
@@ -8305,8 +8305,8 @@ def tele_head_titled(d, stamped, leaves):
             if block is not None:
                 blocks.append(block)
             for ws in lines:
-                if len(ws) == 1 and ACROSS_LINE.match(ws[0][4]) and not under_quick(tuple(ws[0][:4]), quick) \
-                        and not any(c[1] < ws[0][1] for c in quick):
+                if len(ws) == 1 and ACROSS_LINE.match(ws[0][4]) \
+                        and not on_quick_row_or_under(tuple(ws[0][:4]), quick):
                     across.append(tuple(ws[0][:4]))
                 heads = [(m.group(1) or m.group(2), 0) for m in [TELE_HEAD_TITLE.search(" ".join(w[4] for w in ws))] if m]
                 for k in range(len(ws)):
@@ -8440,7 +8440,7 @@ def loose_titled(d, stamped, leaves, paper, fits=None):
             numbers.append({n for n in (tele_loose_heading(ws) for ws in lines) if n is not None})
             for ws in lines:
                 box = tuple(ws[0][:4])
-                if len(ws) != 1 or under_quick(box, quick) or any(c[1] < box[1] for c in quick):
+                if len(ws) != 1 or on_quick_row_or_under(box, quick):
                     continue
                 word = ws[0][4].lower()
                 if ACROSS_LINE.match(ws[0][4]) or len(word) >= 5 and SequenceMatcher(None, word, "crossword").ratio() >= SUNDAY_HEAD_LIKE:
@@ -8707,7 +8707,7 @@ def tele_numbered_heads(lines, quick=()):
         if not figures.isdigit() or word is None:
             continue
         box = tuple(word[:4])
-        if under_quick(box, quick) or any(c[1] < box[1] for c in quick):
+        if on_quick_row_or_under(box, quick):
             continue
         heads.append((int(figures), box))
     return heads
@@ -8835,7 +8835,7 @@ def tele_pair_heads(lines, quick=()):
     for ws in lines:
         for w in ws:
             box = tuple(w[:4])
-            if ACROSS_LINE.match(w[4]) and quick and not under_quick(box, quick) and all(c[1] > box[1] for c in quick):
+            if ACROSS_LINE.match(w[4]) and quick and not on_quick_row_or_under(box, quick):
                 heads.append(box)
     return heads
 
@@ -13162,9 +13162,17 @@ QUICK_ACROSS_DROP = 60
 CLUE_COUNT_WORD = re.compile(r"[(（]\s*\d[\d,.\-\s]*[)）]\s*$")
 
 
+def on_quick_row_or_under(box, quick, drop=None):
+    """Whether `box` stands on the row of a caption box of `quick` or under it: its foot reaches the caption's top (the rows overlap;
+    the Quick's ACROSS stands level with its caption, its top a few px over the caption's: 23026's 11 px, which a fixed slack on
+    the tops missed). `drop` (px) bounds it as the Quick's own heading: its top within `drop` under the caption's foot and its left
+    edge no more than `drop` left of the caption's; None: any distance under, any column (the box is not over every caption)."""
+    return any(box[3] > c[1] and (drop is None or (box[1] <= c[3] + drop and box[0] >= c[0] - drop)) for c in quick)
+
+
 def under_quick(box, quick):
-    """Whether `box` (an ACROSS word's) lies within QUICK_ACROSS_DROP under the foot of any caption box of `quick`."""
-    return any(c[1] - 10 <= box[1] <= c[3] + QUICK_ACROSS_DROP and box[0] >= c[0] - QUICK_ACROSS_DROP for c in quick)
+    """Whether `box` (an ACROSS word's) lies on the row of a caption box of `quick`, or within QUICK_ACROSS_DROP under its foot."""
+    return on_quick_row_or_under(box, quick, QUICK_ACROSS_DROP)
 
 
 def clue_block_heading(lines, quick):
