@@ -43,11 +43,12 @@ ft.puzzle_grid_of = lambda pid: grid
 day = datetime.date(1991, 7, 31)
 check("the Quick of the next day is the candidate", ft.quick_candidates(str(out), day) == [("122374766", datetime.date(1991, 8, 1))])
 check("no Quick two days on while the next day printed one", ft.quick_candidates(str(out), day, (2,)) == [])
-ft.fetch_thumbnails = lambda tv, o, z, aid: [cryptic, quick]
+ft.pair_candidates = lambda *a, **k: []
+ft.fetch_thumbnails = lambda tv, o, z, aid, tall=False: [cryptic, quick]
 said = ft.solve_by_thumbnail(None, str(out), str(sol), "canberra-910731", day)
 rows = (sol / ft.PAIRS).read_text().splitlines()
 check("a matching thumbnail is paired at lag 1", rows == ["canberra-910731\t122374766\t1991-07-31\tlag1"] and "no solution" not in said)
-ft.fetch_thumbnails = lambda tv, o, z, aid: [quick]
+ft.fetch_thumbnails = lambda tv, o, z, aid, tall=False: [quick]
 said = ft.solve_by_thumbnail(None, str(out), str(sol), "canberra-910731", day)
 check("only the Quick's thumbnail: no pair, a cause given",
       len((sol / ft.PAIRS).read_text().splitlines()) == 1 and "no solution thumbnail matches its blocks" in said)

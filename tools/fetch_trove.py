@@ -815,26 +815,71 @@ def solve_puzzle(tv, out, solutions, pid, day, lags=(1,)):
 
 #: Written into a Quick article's solution_full.json once every solution-looking grid of it is cached (fetch_thumbnails).
 THUMBNAILS = "thumbnails"
+#: A zone narrower than this share of its height is a clue column (solution_zones takes 0.55 to 1.33 as a grid's): from 1983
+#: to 1989 the paper printed "Yesterday's solution" as a small grid inside such a column, under the clues.
+TALL_RATIO = 0.55
+#: The width a tall zone is looked at first, to find the grid inside it cheaply (tiles are the pace of a fetch).
+LOCATE_WIDTH = 240
+#: How many of a tall zone's largest ink patches grid_frame looks through.
+THUMB_PATCHES = 12
 
 
-def thumbnails_done(zones, aid):
-    """Whether article `aid`'s solution_full.json was written by fetch_thumbnails (every solution-looking zone of it)."""
+def thumbnails_done(zones, aid, tall=False):
+    """Whether article `aid`'s solution_full.json was written by fetch_thumbnails (every solution-looking zone of it,
+    its tall ones too when `tall`: THUMBNAILS is 1 without them, 2 with them)."""
     try:
         with open(os.path.join(zones, str(aid), SOLUTION_JSON)) as f:
             j = json.load(f)
-        return bool(j.get(THUMBNAILS)) and j.get("version") == SOLUTION_VERSION
-    except (OSError, ValueError):
+        return int(j.get(THUMBNAILS) or 0) >= (2 if tall else 1) and j.get("version") == SOLUTION_VERSION
+    except (OSError, ValueError, TypeError):
         return False
 
 
-def fetch_thumbnails(tv, out, zones, aid):
-    """Cache EVERY solution-looking grid of Quick article `aid` at full scale (<zones>/<aid>/zone<N>_full.png) and list
-    them all in its solution_full.json (marked "thumbnails"): from 1989 the Quick's article prints both "Yesterday's
-    quick" and "Yesterday's cryptic" as two small square zones of its own, the paper's cryptic's solution among them
-    (fetch_solution keeps only the smallest, which is the Quick's). Which one is a cryptic's is not told here: it is a
-    puzzle's block pattern that does that (thumbnail_for). An earlier solution_full.json is moved aside, never deleted.
+def tall_zones(meta):
+    """[(index in meta["zones"], zone)] of the clue columns of an article: at least 300 wide, narrower than TALL_RATIO of
+    their height, other than the puzzle's own grid. solution_zones never takes them; a thumbnail may lie inside."""
+    return [(i, z) for i, z in enumerate(meta["zones"])
+            if z != meta.get("grid") and z["w"] >= 300 and z["w"] / z["h"] < TALL_RATIO]
+
+
+def grid_frame(img):
+    """(x0, y0, x1, y1) of the grid inside the tall zone image `img`, or None: one of its THUMB_PATCHES largest ink patches
+    that is square (0.85-1.18, as zone_frame takes a grid) and spans most of the image's width (a column's text is no such
+    patch). The lattice and the letters in it are judged after, by looks_like_grid and thumbnail_for."""
+    import numpy
+    import trove_grid
+    gray = numpy.asarray(img.convert("L"))
+    ink = gray < trove_grid.otsu(gray)
+    for _, (x0, y0, x1, y1) in trove_grid.patches(ink)[:THUMB_PATCHES]:
+        if 0.7 * gray.shape[1] <= x1 - x0 and 0.85 <= (x1 - x0) / max(1, y1 - y0) <= 1.18:
+            return x0, y0, x1, y1
+    return None
+
+
+def tall_thumbnail(tv, z):
+    """The full-scale crop of the grid inside tall zone `z` (a page box), or None when its cheap look at LOCATE_WIDTH finds
+    no square patch (grid_frame) or the crop is no filled grid (looks_like_grid)."""
+    pad = 10
+    low, _ = tv.crop(z["page"], z, pad=pad, min_width=LOCATE_WIDTH)
+    box = grid_frame(low)
+    if box is None:
+        return None
+    sx, sy = (z["w"] + 2 * pad) / low.size[0], (z["h"] + 2 * pad) / low.size[1]
+    where = {"page": z["page"], "x": round(z["x"] - pad + box[0] * sx), "y": round(z["y"] - pad + box[1] * sy),
+             "w": round((box[2] - box[0]) * sx), "h": round((box[3] - box[1]) * sy)}
+    img, _ = tv.crop(z["page"], where, min_width=FULL_WIDTH, margin=SOLUTION_MARGIN)
+    return img if looks_like_grid(img) else None
+
+
+def fetch_thumbnails(tv, out, zones, aid, tall=False):
+    """Cache EVERY solution-looking grid of article `aid` at full scale (<zones>/<aid>/zone<N>_full.png) and list them
+    all in its solution_full.json (marked "thumbnails"): from 1989 the Quick's article prints both "Yesterday's quick" and
+    "Yesterday's cryptic" as two small square zones of its own, the paper's cryptic's solution among them (fetch_solution
+    keeps only the smallest, which is the Quick's). With `tall`, a grid inside a clue column that prints a "Yesterday's"
+    heading is cut out too (tall_thumbnail). Which grid is a puzzle's is not told here: its block pattern does that
+    (thumbnail_for). An earlier solution_full.json is moved aside, never deleted, and what it listed stays listed.
     Returns the image paths."""
-    if thumbnails_done(zones, aid):
+    if thumbnails_done(zones, aid, tall):
         return solution_images(zones, aid)
     if not os.path.exists(os.path.join(out, str(aid), "meta.json")):
         tv.fetch_article(aid)
@@ -844,17 +889,33 @@ def fetch_thumbnails(tv, out, zones, aid):
         ocr = f.read()
     d = os.path.join(zones, str(aid))
     os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, SOLUTION_JSON)
     names, sizes, level = [], [], None
+    try:
+        with open(path) as f:
+            old = json.load(f)
+        if old.get("version") == SOLUTION_VERSION:
+            names, sizes, level = list(old.get("images") or []), list(old.get("sizes") or []), old.get("level")
+    except (OSError, ValueError):
+        pass
+
+    def keep(i, img):
+        name = f"zone{i}_full.png"
+        keep_old(os.path.join(d, name), img)
+        with atomic(os.path.join(d, name), "wb") as f:
+            img.save(f, format="PNG")
+        if name not in names:
+            names.append(name)
+            sizes.append(list(img.size))
     for i, z in solution_zones(meta, ocr):
         img, level = tv.crop(z["page"], z, min_width=FULL_WIDTH, margin=SOLUTION_MARGIN)
         if looks_like_grid(img):
-            name = f"zone{i}_full.png"
-            keep_old(os.path.join(d, name), img)
-            with atomic(os.path.join(d, name), "wb") as f:
-                img.save(f, format="PNG")
-            names.append(name)
-            sizes.append(list(img.size))
-    path = os.path.join(d, SOLUTION_JSON)
+            keep(i, img)
+    if tall and YESTERDAY_RE.search(ocr):
+        for i, z in tall_zones(meta):
+            img = tall_thumbnail(tv, z)
+            if img is not None:
+                keep(i, img)
     if os.path.exists(path):
         n = 1
         while os.path.exists(f"{path}.replaced-{n}"):
@@ -863,7 +924,7 @@ def fetch_thumbnails(tv, out, zones, aid):
     with atomic(path) as f:
         json.dump({"version": SOLUTION_VERSION, "fetched": datetime.datetime.now(datetime.timezone.utc).isoformat(
             timespec="seconds"), "images": names, "sizes": sizes, "level": level, "margin": SOLUTION_MARGIN,
-            THUMBNAILS: True}, f)
+            THUMBNAILS: 2 if tall else 1}, f)
     return solution_images(zones, aid)
 
 
@@ -920,21 +981,24 @@ def quick_candidates(out, day, lags=(1,)):
 
 
 def solve_by_thumbnail(tv, out, solutions, pid, day, lags=(1,)):
-    """Look for puzzle `pid`'s printed solution among the thumbnails of the Quick article of the next day
-    (trove_pairs.same_series never offers it: a cryptic's grid is not "the Quick's"), and record the pair in pairs.tsv when
-    one of them has the puzzle's own blocks (thumbnail_for). Returns a log line; "no solution" names the cause."""
+    """Look for puzzle `pid`'s printed solution among the thumbnails of the next day's articles that solve_puzzle does not
+    reach: the Quick's article's square zones (trove_pairs.same_series never offers it: a cryptic's grid is not "the
+    Quick's"), then the puzzle's own series' articles' clue columns (a grid inside one, tall_thumbnail). A pair is recorded in
+    pairs.tsv when one image has the puzzle's own blocks (thumbnail_for). Returns a log line; "no solution" names the cause."""
     grid = puzzle_grid_of(pid)
     if not grid:
         return f"{pid}: no solution looked for, the puzzle is not held"
-    cands = quick_candidates(out, day, lags)
+    quick = quick_candidates(out, day, lags)
+    own = [(a, d) for a, d in pair_candidates(out, pid, day, lags) if a not in {q for q, _ in quick}]
+    cands = [(a, d, False) for a, d in quick] + [(a, d, True) for a, d in own]
     if not cands:
-        return f"{pid}: no solution thumbnail, no Quick article indexed on the next day"
+        return f"{pid}: no solution thumbnail, no crossword article of its series or the Quick's indexed on the next day"
     import trove_solution_ocr
     why = []
-    for aid, when in cands:
-        images = fetch_thumbnails(tv, out, solutions, aid)
+    for aid, when, tall in cands:
+        images = fetch_thumbnails(tv, out, solutions, aid, tall)
         if not images:
-            why.append(f"{aid} has no solution-looking zone")
+            why.append(f"{aid} has no solution-looking grid")
             continue
         rival = trove_solution_ocr.zone_grid(Path(out) / aid / "grid.jpg") if (Path(out) / aid / "grid.jpg").exists() else None
         hit = thumbnail_for(images, grid, [rival] if rival else [])
@@ -943,6 +1007,8 @@ def solve_by_thumbnail(tv, out, solutions, pid, day, lags=(1,)):
                 f.write(f"{pid}\t{aid}\t{day}\tlag{(when - day).days}\n")
             return f"{pid}: {aid} {os.path.basename(hit)}"
         why.append(f"{aid} holds {len(images)} grid(s), none with its blocks")
+    if all("no solution-looking grid" in w for w in why):
+        return f"{pid}: no solution thumbnail printed in {len(why)} article(s) ({'; '.join(why)})"
     return f"{pid}: no solution thumbnail matches its blocks ({'; '.join(why)})"
 
 
