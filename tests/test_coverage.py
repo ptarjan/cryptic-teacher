@@ -355,13 +355,14 @@ at = cov.estimated_dates(by_number)
 assert datetime.date.fromordinal(at(1050)).isoformat() == "1950-12-23", at(1050)
 assert datetime.date.fromordinal(at(4100)) > datetime.date(2008, 6, 14)
 assert cov.estimated_dates({})(5) is None
+saved_p = cov.periodical_dates
+cov.periodical_dates = lambda series: []
 led = cov.Ledger("listener", "numbers")
 led.exists, led.filed = {1050, 3000, 4100, 4500}, {1000}
 cov.claim_numbered_sources(led, "listener", by_number)
 assert led.claims[1050] == ("gale", "by-hand-only"), led.claims
 assert led.claims[3000] == ("gale", "by-hand-only"), led.claims
 assert 4500 not in led.claims, led.claims
-saved_p = cov.periodical_dates
 cov.periodical_dates = lambda series: ["1950-12-23"]
 led = cov.Ledger("listener", "numbers")
 led.exists, led.filed = {1050, 3000}, set()
