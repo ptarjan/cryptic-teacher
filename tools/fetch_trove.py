@@ -742,16 +742,19 @@ def own_series_of(out, pid, day):
     return trove_pairs.own_series(path, titles.get)
 
 
+def crossword_hits(out, d):
+    """[(article id, title)] of the index's crossword-looking articles of date `d` (a quiz is none)."""
+    return [(a, t) for a, t, _ in index_by_date(out, d.year).get(d, ())
+            if CROSSWORDISH.search(t) and not re.search(r"quiz", t, re.IGNORECASE)]
+
+
 def pair_candidates(out, pid, day, lags=(1,)):
     """The article ids that may print puzzle `pid`'s solution, best first (trove_pairs.candidates: the next
     day's articles of the puzzle's own series)."""
     import trove_pairs
     own = own_series_of(out, pid, day)
-
-    def hits_of(d):
-        return [(a, t) for a, t, _ in index_by_date(out, d.year).get(d, ())
-                if CROSSWORDISH.search(t) and not re.search(r"quiz", t, re.IGNORECASE)]
-    return list(dict.fromkeys((a, d) for a, d, _ in trove_pairs.candidates(hits_of, own, day, lags)))
+    return list(dict.fromkeys((a, d) for a, d, _ in trove_pairs.candidates(
+        lambda d: crossword_hits(out, d), own, day, lags)))
 
 
 def puzzle_day(pid):
@@ -908,15 +911,11 @@ def quick_candidates(out, day, lags=(1,)):
     in `lags`, a lag past the first only when no crossword article of the days between is indexed (a day the paper did
     not print: a weekend's solution comes a day late)."""
     import trove_pairs
-
-    def hits_of(d):
-        return [(a, t) for a, t, _ in index_by_date(out, d.year).get(d, ())
-                if CROSSWORDISH.search(t) and not re.search(r"quiz", t, re.IGNORECASE)]
     got = []
     for lag in lags:
-        if any(hits_of(day + datetime.timedelta(days=k)) for k in range(1, lag)):
+        if any(crossword_hits(out, day + datetime.timedelta(days=k)) for k in range(1, lag)):
             break
-        got += [(a, d) for a, d, _ in trove_pairs.candidates(hits_of, "quick", day, (lag,))]
+        got += [(a, d) for a, d, _ in trove_pairs.candidates(lambda d: crossword_hits(out, d), "quick", day, (lag,))]
     return list(dict.fromkeys(got))
 
 
