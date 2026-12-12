@@ -2123,18 +2123,31 @@ def waits(days, today):
     PACE_DAYS net of what joined it (progress.steady_rate: one burst day is not
     the pace): 0 for an empty one (and for hinted, where
     puzzles stay), None for one not shrinking. Nights that did not count the
-    scans are left out, as progress.funnel_series() leaves them out."""
-    hist = [(d, at_stages(progress.nested_totals(row))) for d, row in days.items()
-            if any(c[progress.QUEUED] is not None for c in row.values())]
-    read = [(d, sum(c[progress.DOWNLOADED] - c[progress.QUEUED] for c in row.values()
-                    if c[progress.QUEUED] is not None and c[progress.DOWNLOADED] is not None))
-            for d, row in days.items() if any(c[progress.QUEUED] is not None for c in row.values())]
+    scans are left out, as progress.funnel_series() leaves them out, and so are
+    nights that repeat the night before (progress.measured): a count carried
+    over is no zero pace.
+
+    Scans to read has two series, not one net: reads (downloaded less queued) are
+    steady, so their median is the pace out; new downloads come in bursts that
+    are real arrivals, so their mean over the window counts in full. It is dated
+    by queued / (reads - arrivals) a day, None under 1 a day."""
+    counted = {d: row for d, row in days.items()
+               if any(c[progress.QUEUED] is not None for c in row.values())}
+    hist = [(d, at_stages(progress.nested_totals(row))) for d, row in progress.measured(counted).items()]
+    queue = progress.measured(counted, (progress.DOWNLOADED, progress.QUEUED))
+    read, grabbed = [], []
+    for d, row in queue.items():
+        have = [c for c in row.values() if c[progress.QUEUED] is not None and c[progress.DOWNLOADED] is not None]
+        read.append((d, sum(c[progress.DOWNLOADED] - c[progress.QUEUED] for c in have)))
+        grabbed.append((d, sum(c[progress.DOWNLOADED] for c in have)))
     out = [0]
     for i, n in enumerate(at_stages(progress.nested_totals(days[today]))[1:], 1):
         points = [(d, c[i]) for d, c in hist]
         fell = -(progress.steady_rate(points, PACE_DAYS) or 0)
-        if STAGES[i][0] == "queued" and (progress.rate(read, READING_DAYS) or 0) < 1:
-            fell = 0   # not being read now: last week's pace says nothing
+        if STAGES[i][0] == "queued":
+            fell = (progress.steady_rate(read, PACE_DAYS) or 0) - max(progress.rate(grabbed, PACE_DAYS) or 0, 0)
+            if (progress.rate(read, READING_DAYS) or 0) < 1:
+                fell = 0   # not being read now: last week's pace says nothing
         if STAGES[i][0] in UNDATED_STAGES:
             fell = 0
         out.append(0 if n <= 0 else n / fell if fell >= 1 else None)

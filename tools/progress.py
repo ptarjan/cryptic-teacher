@@ -246,6 +246,24 @@ def funnel_series(days, stage):
             if need is None or any(c[need] is not None for c in row.values())]
 
 
+def measured(days, phases=None):
+    """days without the nights that repeat the night before. A night whose
+    counts (all of them, or only the columns in `phases`, over the series
+    that have any) equal the previous night's is a count carried over, not a
+    measurement: its zero is no pace. The queue's downloaded and queued are
+    carried when the nightly count of the backlog did not run, though the
+    file phases beside them moved, so the queue passes its two columns."""
+    cols = range(len(PHASES)) if phases is None else phases
+    out, last = {}, None
+    for d, row in days.items():
+        key = {s: tuple(c[i] if i < len(c) else None for i in cols) for s, c in row.items()}
+        key = {s: v for s, v in key.items() if any(x is not None for x in v)}
+        if key != last:
+            out[d] = row
+        last = key
+    return out
+
+
 def series_of(days, phase):
     """[(day, total)] for one phase over the days that have it."""
     return [(d, t) for d, row in days.items() if (t := totals(row)[phase]) is not None]

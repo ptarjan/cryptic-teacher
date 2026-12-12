@@ -269,7 +269,30 @@ assert B.waits(reading, "2026-12-06")[3] == 3.0, B.waits(reading, "2026-12-06")
 # A batch of new scans on the last day (downloaded 300 to 340) is not a stopped reader.
 batch = queue_days([80, 70, 60, 40, 35, 50])
 batch["2026-12-06"]["times"][5] = 340
-assert B.waits(batch, "2026-12-06")[3] == 5.0, B.waits(batch, "2026-12-06")
+# Those new scans are real arrivals, counted in full: reads gained 10 a day (the
+# median), downloads 40 over 5 days (8 a day), so 50 scans clear in 50 / (10 - 8).
+assert B.waits(batch, "2026-12-06")[3] == 25.0, B.waits(batch, "2026-12-06")
+# A lumpy week: reads steady at 300 a day, a burst of 700 new scans on the 6th, two
+# nights that only repeat the night before (the nightly count did not run: the
+# file phases beside it still moved) and a day the reader stood still. The net
+# change of the queue has a median of zero (it shrank 600 on the days that
+# counted two reads), which would say "no date"; the date is the queue over
+# reads less the arrivals' mean.
+reads = [0, 300, 300, 900, 900, 1500, 1500, 2100]
+grabbed = [3000, 3000, 3000, 3000, 3000, 3700, 3740, 3740]
+lumpy = {}
+for i, (r, g) in enumerate(zip(reads, grabbed)):
+    row = {"times": [10000, None, 100 + (i % 2), 100, 50, g, g - r]}   # filed moves every night
+    lumpy[f"2026-12-0{i + 1}"] = row
+want = (3740 - 2100) / (300 - (3740 - 3000) / 7)
+got = B.waits(lumpy, "2026-12-08")[3]
+assert got is not None and abs(got - want) < 0.05 * want, (got, want)
+naive = P.steady_rate([(d, c["times"][6]) for d, c in lumpy.items()], 7)
+assert naive is not None and naive > -1, naive   # the median net change is no fall at all
+# Carried nights are dropped on the columns the pace reads, and on the whole row for the others.
+assert list(P.measured(lumpy, (P.DOWNLOADED, P.QUEUED))) == [f"2026-12-0{i}" for i in (1, 2, 4, 6, 7, 8)]
+assert list(P.measured(lumpy)) == list(lumpy)
+assert list(P.measured({"a": {"x": [1, 2]}, "b": {"x": [1, 2]}, "c": {"x": [1, 2], "y": [None, None]}})) == ["a"]
 # One burst day does not date a backlog: 8000 cleared in a day, then nothing, is no pace.
 assert P.steady_rate([("2026-12-01", 8000), ("2026-12-02", 2000), ("2026-12-03", 2010), ("2026-12-04", 2020)], 7) == 10
 assert P.steady_rate([("2026-12-01", 90), ("2026-12-03", 70), ("2026-12-04", 60)], 7) == -10
