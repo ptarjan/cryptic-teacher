@@ -2938,8 +2938,9 @@ def fix_capped(unit, fix_live, quota, reads_wait, first_reads_done, exploring=0)
 
 
 def never_read_unit(unit):
-    """Whether `unit` reads a page never read (NEW_WORK's "never read", "never read (Gale fetch)" ...)."""
-    return unit.get("kind") == "read" and unit.get("reason") in NEW_WORK
+    """Whether `unit` reads a page never read (NEW_WORK's "never read", "never read (Gale fetch)" ...), or one that supplies a
+    puzzle we hold no file of whatever its reason (fa.unheld_correction: a "corrects" fix of a puzzle whose file is gone, "unheld")."""
+    return unit.get("kind") == "read" and (unit.get("reason") in NEW_WORK or bool(unit.get("unheld")))
 
 
 def never_read_floor_held(ceiling_left, never_live, never_wait, floor=1):
@@ -3205,7 +3206,7 @@ def urgency_tier(unit, serves=frozenset()):
         return 1
     if solution_unit(unit) or (unit.get("paper"), unit.get("rel")) in serves:
         return 2
-    return 3 if (unit.get("reason") or "") in CORRECTS_HELD else 4
+    return 3 if (unit.get("reason") or "") in CORRECTS_HELD and not unit.get("unheld") else 4  # unheld: a first read
 
 
 def supplies_answerless(unit):

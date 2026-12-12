@@ -40335,6 +40335,7 @@ def _plan_paper_fresh(paper, cache, ledger, reread, asked, dirs, st=None):
                    "date": day_of(d), "needs": needs(d), "force": reads[d] == "annotation asked",
                    **({"heldPuzzles": True} if reads[d] in ("never read", "never read (Gale fetch)")
                       and puzzles_held(d, scans[rels[d]], held) else {}),
+                   **({"unheld": True} if unheld_correction(reads[d], known.get(rels[d]) or {}, held) else {}),
                    **({"detail": refusal_detail(known.get(rels[d]) or {}, reads[d])} if reads[d].startswith("refused ") else {}),
                    **({"detail": "; ".join(f"puzzle {i}: {k} blank" for i, k in unfiled_blank(known.get(rels[d]) or {}))}
                       if reads[d] in ("unfiled before its fix", UNFILED_MODERN, DASH_JOINED, OLD_FORM, LETTER_SPACED, NAME_CLUSTER, DERIVED_FORM,
@@ -40681,6 +40682,23 @@ def unit_skip(paper, d, scan, row, reason, held):
         else:
             return None
     return "/".join(sorted(labels))
+
+
+@functools.lru_cache(maxsize=None)
+def _corrects_texts():
+    return frozenset(fix_reasons.of("corrects"))
+
+
+def unheld_correction(reason, row, held):
+    """Whether a read for `reason` that is registered as one that only corrects what a puzzle holds (fix_reasons "corrects") reads an
+    edition none of whose verdicts' puzzles has a file in `held` (number: day, the series' filed puzzles): there is nothing to correct,
+    its read would supply a puzzle we do not hold, so the queue takes it for a first read (edition_queue.never_read_unit), whatever flag
+    its reason carries. False for an edition with no verdict (no puzzle named) or one whose puzzle is held."""
+    if reason not in _corrects_texts():
+        return False
+    numbers = [v.get("read_as", v.get("number")) for v in row.get("verdicts") or () if isinstance(v, dict)]
+    numbers = [n for n in numbers if n is not None]
+    return bool(numbers) and not any(n in held for n in numbers)
 
 
 def puzzles_held(d, scan, held):
