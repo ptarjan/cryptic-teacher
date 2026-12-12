@@ -12,7 +12,10 @@ let rungs = 0, clicks = 0;
 // other kinds plus one per indicator; the report names a rung by its kind, so
 // the names to expect are the distinct questions climbed.
 const climbedLabels = new Set();
-const indicatorCount = (((currentEntry() || {}).annotation || {}).indicators || []).length;
+// The clue this walk climbs: the one the puzzle opened on, which is whatever
+// the newest puzzle's first clue happens to be.
+const walked = currentEntry();
+const indicatorCount = (((walked || {}).annotation || {}).indicators || []).length;
 // The lead button, unless it is the way OUT of the clue. fillAnswer() solves the
 // entry outright, so a climb that presses it stops climbing and starts asserting
 // about a finished clue.
@@ -119,7 +122,17 @@ assert(answerShown(registry["hint-body"].innerHTML), "last rung shows answer");
 // no rung may be a content-free filler such as "No indicator words"
 assert(!registry["hint-body"].innerHTML.includes("No indicator words"),
   "ladder never shows an empty 'no indicators' rung");
-assert(registry["hint-clue"].innerHTML.includes('mark class="def"'), "definition highlighted");
+// A finished ladder has marked the definition in the clue, when the clue has
+// one. A clue the preamble defines (definedByPreamble: cryptic-30188's
+// positionally defined poets) or one that is wordplay from end to end has no
+// words to mark, and marking some would be the bug.
+{
+  // A clue not read back off the grid is held to the mark, as before.
+  const defs = !walked || ((walked.annotation || {}).definitions || []).length > 0;
+  const marked = registry["hint-clue"].innerHTML.includes('mark class="def"');
+  assert(marked === defs, defs ? "definition highlighted"
+    : `no definition marked in a clue with none (${walked.number}-${walked.direction}): ` + registry["hint-clue"].innerHTML);
+}
 // final ladder rung after the walkthrough is Reveal answer (not letter reveals)
 assert(registry["hint-rungs"].children.some((b) => b.textContent === "Reveal answer"),
   "final rung is Reveal answer: " + btnNames());
@@ -165,18 +178,13 @@ const wrongLetter = (right) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").find((c) =
 // And not one leg of a linked answer ("See 7"): a linked group is one clue and
 // counts as solved only when every light of it is in, so typing a single leg
 // leaves the scorebar at 0 solved.
-// And one with a definition of its own to find: the walk ends on that definition
-// being marked in the clue, and an answer the preamble defines (definedByPreamble)
-// or a wordplay-only clue has none, so a puzzle whose early entries are all
-// of that kind would fail the walk for being correct.
-const hasOwnDefinition = (e) => ((e.annotation || {}).definitions || []).length > 0;
 const inGroup = new Set();
 openPuz.entries.forEach((x) => (x.group || []).length > 1 && x.group.forEach((id) => inGroup.add(id)));
 let target = null;
 for (let i = 0; i < openPuz.entries.length && !target; i++) {
   kd(ev("Tab"));
   const e = currentEntry();
-  if (e && e.solution && e.length >= 6 && !e.alsoLeads && hasOwnDefinition(e) && !inGroup.has(e.number + "-" + e.direction)) target = e;
+  if (e && e.solution && e.length >= 6 && !e.alsoLeads && !inGroup.has(e.number + "-" + e.direction)) target = e;
 }
 assert(target, "found an entry to type into");
 const answer = target.solution;
