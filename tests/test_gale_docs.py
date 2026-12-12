@@ -473,5 +473,20 @@ check("three misdated issues found, by listed and true date",
       [("19350514", "19350525"), ("19350525", "19350527"), ("19350527", "19350514")],
       sorted((m["listed"], m["true"]) for m in g.misdated))
 
+class BlankMonth(gd.Gale):
+    def __init__(self, body):
+        super().__init__(pace=0)
+        self.body = body
+    def get(self, prod, url, xhr=False):
+        return self.body
+
+for body in ("", "\n\n\n\n\n\n", " \r\n "):
+    check(f"blank month body {body!r} is an empty month", {}, BlankMonth(body).month("TTDA", D(1935, 5, 14)))
+try:
+    BlankMonth("<html>login</html>").month("TTDA", D(1935, 5, 14))
+    check("an HTML body is not an empty month", "raises", "returned")
+except json.JSONDecodeError:
+    pass
+
 print(f"{fails} failure(s)")
 sys.exit(1 if fails else 0)

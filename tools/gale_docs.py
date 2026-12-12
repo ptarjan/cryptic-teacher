@@ -107,10 +107,11 @@ class Gale:
         and moved (see issues): one request, and one more per suspect."""
         key = (prod, day.year, day.month)
         if key not in self.months:
-            # A month the archive holds no issue of comes back empty, not {}.
+            # A month the archive holds no issue of comes back empty or as
+            # blank lines, not {}; any other non-JSON body (a login page) raises.
             self.months[key] = json.loads(self.get(
                 prod, f"{GALE}/browseByDate/issuesForMonth?monthYear=1{day:%Y%m}&prodId={prod}&u=alberta_portal",
-                xhr=True) or "{}")
+                xhr=True).strip() or "{}")
             fixed = {d: list(v) for d, v in self.months[key].items()}
             for d, i in misdated_suspects(fixed):
                 self.verify(prod, fixed, d, i)
