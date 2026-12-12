@@ -201,6 +201,10 @@ def _causes():
         "lists: `fetch_trove.py zones` downloads the missing ones", True, False)
     out[("trove", "written-not-filed")] = Cause(
         "tools/file_trove_puzzles.py", "the ledger has an id and no file holds it", True, False)
+    import source_probes
+    for cause, (owner, what) in source_probes.HANDOFFS.items():
+        out[("discovered", cause)] = Cause(
+            owner, f"a source was found by tools/source_discovery.py ({what}): {owner} takes it", True, False)
     for status in ("no-credentials", "borrow-refused", "lending-limit", "text-not-public"):
         out[("book", status)] = Cause(
             "tools/acquire_book.py", f"archive.org said {status}: the loan, not the reader (report.json status)", True, False)
@@ -246,6 +250,8 @@ class Ledger:
         self.reprinted = set()
         self.claims = {}
         self.notes = []
+        # n -> estimated print date ordinal, for a numbered series (estimated_dates); None otherwise.
+        self.estimate = None
 
     def claim(self, key, source, cause):
         if (source, cause) not in CAUSES:
@@ -298,7 +304,11 @@ def no_source(ledgers):
         keys = {k for k in led.exists | led.filed if isinstance(k, int) or re.fullmatch(r"\d{4}-\d\d-\d\d", str(k))}
         lost = {k for k in keys - led.filed if led.claims.get(k, ("none", "no-source")) == ("none", "no-source")}
         if lost:
-            out[s] = {"unit": led.unit, "count": len(lost), "runs": runs_of(keys, lost)}
+            runs = runs_of(keys, lost)
+            out[s] = {"unit": led.unit, "count": len(lost), "runs": runs}
+            if led.estimate:  # the estimated print dates of each run, for the discovery job's eras
+                out[s]["dates"] = [[datetime.date.fromordinal(led.estimate(n)).isoformat() for n in run]
+                                   if all(led.estimate(n) for n in run) else None for run in runs]
     return out
 
 
@@ -620,9 +630,10 @@ def claim_numbered_sources(led, series, by_number):
     not-fetched: fetch_archive_org_editions takes it)."""
     span = gale_spans().get(series)
     issues = periodical_dates(series)
+    led.estimate = estimated_dates(by_number)
     if not span and not issues:
         return
-    at = estimated_dates(by_number)
+    at = led.estimate
     ordinals = [datetime.date.fromisoformat(d).toordinal() for d in issues]
     for n in sorted(led.exists - led.filed):
         if n in led.claims:
@@ -799,7 +810,22 @@ def collect(today=None):
             f"{tally[k]} {k}" for k in GALE_STATES if tally[k]))
     ledgers["canberra"] = trove()
     ledgers["book"] = books()
+    claim_discovered(ledgers)
     return ledgers
+
+
+def claim_discovered(ledgers):
+    """Claim each key tools/source_discovery.py confirmed a source for (found.json) that is still missing
+    here as ("discovered", <hand-off>): actionable, owned by the fetcher the hand-off names. A row whose
+    keys are all filed claims nothing."""
+    import source_probes
+    for row in source_probes.found_rows():
+        led = ledgers.get(row["series"])
+        if led is None:
+            continue
+        for key in row.get("keys") or []:
+            if key in led.exists and key not in led.filed:
+                led.claim(key, "discovered", row["handoff"])
 
 
 def render(ledgers):

@@ -97,6 +97,8 @@ HOSTS = {
     "the-tls.com": {"ua": "Mozilla/5.0", "timeout": 60, "delay": 1.0},
     "livejournal.com": {"ua": BROWSER_120_UA, "timeout": 60, "delay": 0.5},
     "archive.org": {"ua": CONTACT_UA, "timeout": 120, "delay": 0.3},
+    # Portugal's web archive (tools/source_probes.py): CDX lookups only.
+    "arquivo.pt": {"timeout": 60, "delay": 4.0},
     # Wayback throttles by IP at about 15 requests a minute.
     "web.archive.org": {"timeout": 90, "delay": 4.0},
 }

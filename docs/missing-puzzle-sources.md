@@ -179,3 +179,19 @@ web source beats them. Telegraph (TGRH) and Sunday Times (STHA) stop at
   timesforthetimes.co.uk/times-26097-middle-of-the-road) give answers and
   wordplay with no clue text, so they can only key a Cryptonite or feed
   puzzle.
+
+## Standing discovery (tools/source_discovery.py)
+
+The nightly coverage run writes `no_source.json` beside its ledger: per series the runs of the
+keys left in ("none", "no-source") and an estimated date span for each. `tools/source_discovery.py
+run` cuts them into blocks (a calendar year of dates, 100 numbers) and asks every source in the
+`tools/source_probes.py` registry whose era can cover a block: archive.org searches, Wayback
+playback and CDX, arquivo.pt, fan blogs, and web search through the real Chrome (the way
+`tools/fetch_anagrammer.py` reads a bot-walled site; at most 150 pages a run). Every try is a line
+of `~/.cache/source-discovery/probes.jsonl` with a recheck date, so a restart resumes and a miss is
+not asked again before it is due. A confirmed hit goes to `found.json`; coverage claims its keys as
+("discovered", <hand-off>), actionable, so they sit under "Found, to retry" until the named fetcher
+files them. Candidates and paywalled leads (newspapers.com, ProQuest, the Nation's archive, the
+Times Crossword Club) go to `leads.jsonl`; `source_discovery.py leads` prints them. The job files
+nothing itself. Add a source by adding a `Probe` row (its era and recheck live there); bump a
+probe's `v` to ask it all again.
