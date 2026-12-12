@@ -2931,6 +2931,49 @@ def windows(grid, third=None, margin=40, above=None, left=None, split=None, lead
         top, bottom, cuts = strip
         edges = [grid[0] - 5] + list(cuts) + [grid[2] + 15]
         out = out + [(a, b, b, top, bottom) for a, b in zip(edges, edges[1:])]
+    return grown_edges(out, grid)
+
+
+#: GROWN_BOX (windows(), any paper; read-time only: no scan, solution or key reads it; Telegraph 1963-10-12): a ("grow", step) read
+#: moved its crop out at the edges the print ran to (window_grown) and so READ the lists' lines over the window's top, but the windows
+#: columns() cuts the words into stayed where the layout put them: every word over the old top (or left of the old left edge, right of
+#: the right) was dropped there as before, so the grown read laid exactly the clues the plain one did (1963-10-12, window "grow": the
+#: title box taken for a clue line, 25 across, left the top at y 3685 over lists that start at 2988: 11 clues of 34 lights, as before).
+#: rapid_lines notes the edges it moved (moved_edges); windows() moves the same edges of the window's outer sides out to them, the
+#: top not into the grid under which the window stands (a window under the grid starts at its foot), and columns() the foot.
+GROWN_BOX = contextvars.ContextVar("GROWN_BOX", default=None)
+
+
+def moved_edges(held, box, grown):
+    """(left, top, right, foot) of the crop `grown` where it moved out from `box`, else None, widened by the `held` ones (the same
+    read's other readers)."""
+    held = held or (None,) * 4
+    pick = (min, min, max, max)
+    return tuple(h if a == b else (c if h is None else pick[i](h, c))
+                 for i, (a, b, c, h) in enumerate(zip(box, grown, grown, held)))
+
+
+def grown_edges(wins, grid):
+    """`wins` (windows()) with the outer edges of its main windows moved out to the edges GROWN_BOX holds: the first window's left,
+    every window's top (but under the grid), the last window's right."""
+    moved = GROWN_BOX.get()
+    main = [w for w in wins if len(w) == 4]
+    if not moved or not main:
+        return wins
+    left, right = min(w[0] for w in main), max(w[1] for w in main)
+    out = []
+    for w in wins:
+        if len(w) != 4:
+            out.append(w)
+            continue
+        x0, x1, edge, top = w
+        if moved[0] is not None and x0 == left:
+            x0 = min(x0, moved[0])
+        if moved[2] is not None and x1 == right:
+            x1, edge = max(x1, moved[2]), max(edge, moved[2])
+        if moved[1] is not None and top < grid[3] - 5:
+            top = min(top, moved[1])
+        out.append((x0, x1, edge, top))
     return out
 
 
@@ -3762,6 +3805,42 @@ def number_columns(starts, height, least=STRAY_NUMBERED):
     return out
 
 
+def left_print_due(row):
+    """Whether ledger `row` holds a puzzle written with a light blank "no reading laid a clue on it" whose cached rapid reads (the page
+    readers', each window the file holds) hold that light's number as a line's opening in a window (a) of ONE numbered column with print
+    wholly left of it (LEFT_PRINT's cut) or (b) that a grown window (GROWN_BOX) holds and the smaller window inside it does not. Cached
+    words only, two small files a puzzle, the verdicts tested first."""
+    rel = (row or {}).get("edition") or ""
+    for v in (row or {}).get("verdicts") or ():
+        if v.get("refused") or v.get("skip") or v.get("complete") or not isinstance(v.get("blank"), dict):
+            continue
+        want = {int(m.group(1)) for k, why in v["blank"].items() if str(why).startswith("no reading laid a clue on it")
+                for m in [re.match(r"(\d+)-", str(k))] if m}
+        if not want:
+            continue
+        for which in PAGE_READERS:
+            try:
+                held = json.loads((CROPS / "rapid" / f"{rel.rsplit('/', 1)[-1]}_{v.get('number')}.{reader_key(which)}.json").read_text())
+                wins = [(tuple(o["box"]), [tuple(w) for w in o.get("words") or () if len(w) == 5])
+                        for o in [held, *(held.get("more") or ())] if o.get("box")]
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                continue
+            opens = []
+            for box, words in wins:
+                opens.append({n for _, n in opening_numbers(words)} & want)
+            for k, (box, words) in enumerate(wins):
+                if not opens[k] or len(words) < 2:
+                    continue
+                height = median_height([[words]])
+                cuts = window_cuts(words, height)
+                if cuts and len(number_columns(opening_numbers(words), height)) == 1 and any(w[2] <= cuts[0] for w in words):
+                    return True
+                if any(b != box and b[0] >= box[0] and b[1] >= box[1] and b[2] <= box[2] and b[3] <= box[3] and opens[k] - o
+                       for (b, _), o in zip(wins, opens)):
+                    return True
+    return False
+
+
 #: SUB_POOLED (columns(), any paper; times-940, 1933-02-10, measured on the cached words): the cuts SUB_NUMBERED finds in the boxes of ONE
 #: reader are the page's, not that reader's: the print's gutters stand where they stand for every reader. The word-level reader
 #: ("times") gives the outdented first-column numbers as no box of their own ("Not a bearded", "Come along, the"), so its window held
@@ -3770,6 +3849,17 @@ def number_columns(starts, height, least=STRAY_NUMBERED):
 #: (pooled_sub_cuts, set once before the page's columns() calls) and each reader's window is cut at all of them that run through its print.
 SUB_POOLED = True
 SUB_CUTS = contextvars.ContextVar("SUB_CUTS", default=())
+
+
+#: LEFT_PRINT (window_cuts, any paper; Telegraph 1963-10-12, measured on the cached words): a clue window may hold ONE column of numbered
+#: lines with another print column left of it (a news article, 12 px of white from the list's numbers: x 2977-3135 against the numbers
+#: at 3148-3168). The first cut, between that print and the first numbered column, was made only when a second numbered column
+#: made the window "cut" at all, so the article's boxes stood level with the list's lines and merge_rows put them in front of the
+#: clue ("makeshift 8 Jousting: perhaps at windmills?", "resent the 12 A bird barely associated with"): the row no longer opened on
+#: its number and the clue was laid on no light (16 of 34 lights "no reading laid a clue on it", the numbers all present). The cut
+#: stands in the same place and under the same guard (a third of the numbered lines at most run across it); a window with
+#: nothing left of its numbers is cut into no more than one group, as it was.
+LEFT_PRINT = True
 
 
 def window_cuts(boxes, height=None):
@@ -3783,7 +3873,8 @@ def window_cuts(boxes, height=None):
                   if min(w[0] for w, _ in c) <= edge + near and min(w[0] for w, _ in c) < first - near]
         if beside:
             cols = [beside[0], cols[0]]
-    if len(cols) < 2:
+    # LEFT_PRINT: a window of ONE numbered column is cut from the print left of its numbers too, as the first of several is.
+    if len(cols) < 2 and not (LEFT_PRINT and cols and any(w[2] <= min(b[0] for b, _ in cols[0]) - 1 for w in boxes)):
         return []
     slack = 0.25 * (height or 0)
     cuts = []
@@ -3947,6 +4038,8 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
     gx0, gy0, gx1, gy1 = grid
     heads_on = HEAD_OVER.get()
     bottom = gy0 - 3 if above else right[2] if right else left[2] if left else gy1 + 1.8 * (gx1 - gx0)
+    if not (above or right or left) and (GROWN_BOX.get() or (None,) * 4)[3] is not None:
+        bottom = max(bottom, GROWN_BOX.get()[3])  # GROWN_BOX: the list the grown crop read on under the window's foot
     wins = windows(grid, third, margin, above, left, split, lead, right, strip)
     main = [w for w in wins if len(w) == 4]
     if isinstance(split, tuple) and len(split) == 4 and above is None and not left and not right:
@@ -6398,7 +6491,9 @@ def rapid_lines(img, grid, which, cache_path, third=None, margin=40, above=None,
     cached = read_cache(cache_path)
     others = []
     if GROW_STEP.get() and isinstance(cached, dict):
-        box = grown_window(box, cached, (img.width, img.height), GROW_STEP.get())
+        wider = grown_window(box, cached, (img.width, img.height), GROW_STEP.get())
+        GROWN_BOX.set(moved_edges(GROWN_BOX.get(), box, wider))
+        box = wider
         for o in [cached, *(cached.get("more") or ())]:
             if tuple(o.get("box") or ()) == box:
                 grow_note(which, box, [tuple(w) for w in o.get("words") or ()], (img.width, img.height))
@@ -23555,12 +23650,13 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     step = alt[1] if alt and alt[0] == "grow" else 0
     if step:
         GROWN.clear()
-    token = GROW_STEP.set(step)
+    token, moved = GROW_STEP.set(step), GROWN_BOX.set(None)
     try:
         with prize_route(d, hit):
             return _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent, defer)
     finally:
         GROW_STEP.reset(token)
+        GROWN_BOX.reset(moved)
 
 
 def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=False):

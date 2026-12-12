@@ -56,7 +56,10 @@ fa.EDGE_COLUMN = True
 check("a lone column of three numbers is not cut", [], fa.window_cuts(second, 14))
 # The pair must stand at the window's left edge: two numbers in the middle of other print are not a column.
 stray = [box(2411, 3117, "The words of the line", w=100), box(2500, 3132, "7 Not a column", w=100), box(2505, 3177, "9 Nor this", w=100)]
+fa.LEFT_PRINT = False  # (LEFT_PRINT cuts a lone column from the print left of it: tests/test_left_print.py)
 check("two numbers away from the window's edge are no first column", [], fa.window_cuts(stray + second, 14))
+fa.LEFT_PRINT = True
+check("LEFT_PRINT: the lone column is cut from the print left of it", [2598], fa.window_cuts(stray + second, 14))
 
 # NUMBER_PADDED: the box opening on a number that starts left of the cut belongs right of it; a word box does not.
 row = [box(2564, 3135, "to", w=28), box(2582, 3128, "20Broadcasts may", w=166)]
