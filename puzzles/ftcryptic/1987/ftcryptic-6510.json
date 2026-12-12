@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,28 @@
     "text": "Language refinement",
     "enumeration": "6"
    },
-   "solution": "POLISH"
+   "solution": "POLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0,
+      "meaning": "the tongue spoken in Poland"
+     },
+     {
+      "text": "refinement",
+      "at": 9,
+      "meaning": "elegance or finish of manner"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One word covers both: the national language of Poland, and the elegance of a refined manner or finish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "refinement"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +68,30 @@
     "text": "Tax collector called to the bar?",
     "enumeration": "8"
    },
-   "solution": "PUBLICAN"
+   "solution": "PUBLICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tax collector",
+      "at": 0,
+      "meaning": "in the Bible a ... was a collector of Roman taxes"
+     },
+     {
+      "text": "called to the bar?",
+      "at": 14,
+      "meaning": "a pub landlord is called to the bar to serve drinks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Called to the bar' is the phrase for qualifying as a barrister, but here the bar is a pub's.",
+     "definitionFit": "Publican meant a Roman tax gatherer in the Gospels, and today means a pub keeper who works behind the bar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +105,59 @@
     "text": "Trial scene endlessly re-enacted? He could be there",
     "enumeration": "9"
    },
-   "solution": "LARCENIST"
+   "solution": "LARCENIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He could be there",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "re-enacted",
+       "at": 22,
+       "note": "re-enacted means performed again in a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trial",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 12,
+         "note": "endlessly means without its last letter, so the word loses its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scene",
+         "at": 6
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crime scene is staged again, and the culprit might be present.",
+     "walkthrough": "A thief could well be at a trial, as the accused.",
+     "definitionFit": "A larcenist is a thief, someone who might be found in the dock at a trial."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "re-enacted"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +171,42 @@
     "text": "Piece of ground used to make alignment, we hear",
     "enumeration": "4"
    },
-   "solution": "SITE"
+   "solution": "SITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piece of ground",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SITE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 40,
+       "note": "we hear means the word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "used to make alignment",
+       "at": 16,
+       "gives": "SIGHT",
+       "note": "a sight on a gun or instrument is used to line it up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plot of land is laid out level, someone says.",
+     "definitionFit": "A building plot or location is a piece of ground set aside for a purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alignment"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +226,41 @@
      }
     ]
    },
-   "solution": "MINDSEYE"
+   "solution": "MINDSEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contemplation",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rocky",
+       "at": 13,
+       "note": "rocky means unsteady and shaken up, so the letters before it are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm seedy 'n",
+       "at": 0
+      }
+     ]
+    },
+    "spelling": "MIND'S EYE",
+    "explanation": {
+     "surface": "Feeling hungover and shaky, someone needs some quiet thought.",
+     "walkthrough": "'Seedy' and 'rocky' read as how the speaker feels; 'rocky' is the anagram signal.",
+     "definitionFit": "The mind's eye is the faculty of imagining or picturing things inwardly, as in quiet reflection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rocky"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +274,45 @@
     "text": "Lacking discretion, lacking right, lacking modesty",
     "enumeration": "8"
    },
-   "solution": "IMPUDENT"
+   "solution": "IMPUDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lacking modesty",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 20,
+       "note": "lacking means without, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lacking discretion",
+       "at": 0,
+       "gives": "IMPRUDENT",
+       "note": "imprudent means unwise or rash"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A list of three faults, each piled on the last.",
+     "walkthrough": "'Lacking' appears three times: as part of the first piece, as the deletion signal, and in the definition.",
+     "definitionFit": "Someone cheeky or insolent shows no modesty or respect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discretion"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +326,33 @@
     "text": "Often taken off in the forces",
     "enumeration": "10"
    },
-   "solution": "DETACHMENT"
+   "solution": "DETACHMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Often taken off in the forces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Often taken off in the forces",
+       "at": 0,
+       "note": "a body of troops sent away from the main army for a task"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Taken off' reads as removed, but it describes soldiers split off from the main force.",
+     "definitionFit": "In military use a detachment is a unit separated from the larger force for a special duty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +366,48 @@
     "text": "Pick rock that's not soft",
     "enumeration": "5"
    },
-   "solution": "ELITE"
+   "solution": "ELITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "that's not",
+       "at": 10,
+       "note": "that's not means without, so a letter is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rock",
+       "at": 5,
+       "gives": "PELITE",
+       "note": "pelite is a fine-grained sedimentary rock made of clay or mud"
+      },
+      {
+       "words": "soft",
+       "at": 21,
+       "gives": "P",
+       "note": "P stands for piano, soft in music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Choose a stone that is hard.",
+     "walkthrough": "'Pick' looks like a verb, choose, but it is the noun, the best of a group.",
+     "definitionFit": "The pick of a group is its best members, the choicest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pick"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +421,40 @@
     "text": "Tree in storms that's undamaged",
     "enumeration": "6"
    },
-   "solution": "ENTIRE"
+   "solution": "ENTIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "undamaged",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "storms",
+       "at": 8,
+       "note": "storms means rages and tosses about, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tree in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tree in the gales comes through intact.",
+     "walkthrough": "'Storms' looks like a noun but works as the anagram signal.",
+     "definitionFit": "Something whole and intact has not been harmed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "storms"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +468,28 @@
     "text": "The man to worry?",
     "enumeration": "5"
    },
-   "solution": "HARRY"
+   "solution": "HARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The man",
+      "at": 0,
+      "meaning": "a man's name, as in 'Tom, Dick and ...', for any man"
+     },
+     {
+      "text": "to worry",
+      "at": 8,
+      "meaning": "to harass or pester persistently"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Harry is a common man's name, and to harry is to pester or harass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +503,40 @@
     "text": "A bitter exchange put on by father",
     "enumeration": "7"
    },
-   "solution": "BIRETTA"
+   "solution": "BIRETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put on by father",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "exchange",
+       "at": 9,
+       "note": "exchange means swap things about, so these letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A bitter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people trade harsh words while Dad looks on.",
+     "walkthrough": "'Father' is a Catholic priest, and the definition is the square cap he puts on his head.",
+     "definitionFit": "A biretta is the square cap worn by Roman Catholic clergy, so it is something a priest wears."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "father"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +550,58 @@
     "text": "Father has a steady pace round one, a country lover.",
     "enumeration": "7"
    },
-   "solution": "PATRIOT"
+   "solution": "PATRIOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a country lover",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "PA",
+       "note": "Pa is an informal word for father"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 25,
+         "note": "round means surrounding, so one piece goes about another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a steady pace",
+         "at": 11,
+         "gives": "TROT",
+         "note": "a trot is a steady running pace"
+        },
+        {
+         "words": "one",
+         "at": 31,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad jogs steadily around a field, a man who loves his homeland.",
+     "definitionFit": "Someone devoted to their nation is one who loves their native land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +615,40 @@
     "text": "A special day in Rome dies out",
     "enumeration": "4"
    },
-   "solution": "IDES"
+   "solution": "IDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A special day in Rome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 27,
+       "note": "out can mean in disorder or wrong, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dies",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A special Roman day expires.",
+     "walkthrough": "In the old Roman calendar the ides fell on the 15th of March, May, July and October and the 13th of other months.",
+     "definitionFit": "The ides were a fixed reference date in each month of the Roman calendar, famous from Caesar's murder on the ides of March."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dies"
+    }
+   }
   },
   {
    "number": 13,
@@ -228,7 +672,32 @@
      }
     ]
    },
-   "solution": "CRIDECOEUR"
+   "solution": "CRIDECOEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passionate entreaty from the French",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Passionate entreaty from the French",
+       "at": 0,
+       "note": "a heartfelt appeal, expressed in a phrase borrowed from French"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The French phrase, literally 'cry of the heart', is used in English for an impassioned appeal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 14,
@@ -242,7 +711,58 @@
     "text": "One with talent when young subject to king in turn",
     "enumeration": "10"
    },
-   "solution": "WUNDERKIND"
+   "solution": "WUNDERKIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One with talent when young",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 43,
+       "note": "in means placed inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turn",
+       "at": 46,
+       "gives": "WIND",
+       "note": "to wind is to turn, as a key or handle"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "subject to",
+         "at": 27,
+         "gives": "UNDER",
+         "note": "under means subject to, as in 'under orders'"
+        },
+        {
+         "words": "king",
+         "at": 38,
+         "gives": "K",
+         "note": "K is the chess abbreviation for king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gifted youngster is a subject of the king in their turn.",
+     "definitionFit": "A wunderkind, German for 'wonder child', is a prodigy who shows great talent young."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 15,
@@ -256,7 +776,55 @@
     "text": "Musician loses heart, changes motive",
     "enumeration": "6"
    },
-   "solution": "ANIMUS"
+   "solution": "ANIMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "motive",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 22,
+       "note": "this word means the letters it governs are mixed up, so they are rearranged into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses heart",
+         "at": 9,
+         "note": "losing its heart means a word gives up the letters at its very centre"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Musician",
+         "at": 0
+        },
+        {
+         "gives": "IC"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player loses his nerve and switches his reasons.",
+     "walkthrough": "'Musician' has eight letters, so its heart is the central pair, fourth and fifth.",
+     "definitionFit": "Animus is the driving purpose or intention behind an action, as in a motive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 16,
@@ -270,7 +838,33 @@
     "text": "The Rivals but not in play'",
     "enumeration": "7"
    },
-   "solution": "ENEMIES"
+   "solution": "ENEMIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Rivals but not in play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Rivals but not in play",
+       "at": 0,
+       "note": "people who are opponents, though not the Sheridan comedy of that title"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The Rivals' is a comedy by Richard Sheridan; the answer means rivals in the everyday sense, not the play.",
+     "definitionFit": "Foes or adversaries are rivals in real life, set against each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rivals"
+    }
+   }
   },
   {
    "number": 17,
@@ -284,7 +878,41 @@
     "text": "Chemical substance (aluminium) relating to water?",
     "enumeration": "9"
    },
-   "solution": "ELEMENTAL"
+   "solution": "ELEMENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relating to water?",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chemical substance",
+       "at": 0,
+       "gives": "ELEMENT",
+       "note": "an element is a basic chemical substance"
+      },
+      {
+       "words": "aluminium",
+       "at": 20,
+       "gives": "AL",
+       "note": "Al is the chemical symbol for aluminium"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemistry lesson on aluminium and its links to water.",
+     "walkthrough": "Water was one of the four classical elements, with earth, air and fire, so things to do with it are elemental.",
+     "definitionFit": "Elemental means of the elements, and water was one of the ancient four."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "water"
+    }
+   }
   },
   {
    "number": 18,
@@ -298,7 +926,73 @@
     "text": "For an interval no newspaper turns up. End of coverage?",
     "enumeration": "8"
    },
-   "solution": "SEMITONE"
+   "solution": "SEMITONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an interval",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 29,
+         "note": "turns up, in a down clue, means read from bottom to top, so the letters are reversed"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "no",
+           "at": 16,
+           "gives": "NO",
+           "note": "no is its own word"
+          },
+          {
+           "words": "newspaper",
+           "at": 19,
+           "gives": "TIMES",
+           "note": "The Times is a British newspaper"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "End of",
+         "at": 39,
+         "note": "end of means the last letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coverage",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No paper turns up during the break: the end of the news coverage.",
+     "definitionFit": "A half step on the musical scale is the smallest interval in Western music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "interval"
+    }
+   }
   },
   {
    "number": 19,
@@ -312,7 +1006,40 @@
     "text": "Ragged, teased MP — impulsive action of crowd",
     "enumeration": "8"
    },
-   "solution": "STAMPEDE"
+   "solution": "STAMPEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "impulsive action of crowd",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Ragged",
+       "at": 0,
+       "note": "ragged means teased or roughed up, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "teased MP",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician is mocked and the crowd suddenly rushes.",
+     "walkthrough": "'Ragged' looks like it means torn, but it is the anagram signal.",
+     "definitionFit": "A stampede is a sudden headlong rush of a crowd or herd."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ragged"
+    }
+   }
   },
   {
    "number": 20,
@@ -326,7 +1053,28 @@
     "text": "Took a course that's deliberately contrived",
     "enumeration": "7"
    },
-   "solution": "STUDIED"
+   "solution": "STUDIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Took a course",
+      "at": 0,
+      "meaning": "followed a programme of study"
+     },
+     {
+      "text": "deliberately contrived",
+      "at": 21,
+      "meaning": "done with obvious effort, not naturally"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both senses are everyday: having read a subject for learning, and an air or manner that is laboured and calculated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 21,
@@ -340,7 +1088,51 @@
     "text": "Aim for bit of elp with tangled net",
     "enumeration": "6"
    },
-   "solution": "INTENT"
+   "solution": "INTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bit of elp",
+       "at": 8,
+       "gives": "INT",
+       "note": "a hint is a bit of help; with the H dropped in Cockney fashion, as 'elp shows, it loses its first letter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tangled",
+         "at": 24,
+         "note": "tangled means twisted into a mess, so these letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone attempting help gets caught up in a knotted net.",
+     "walkthrough": "The printed clue has ''elp', a dropped H, which signals that the hint loses its H too.",
+     "definitionFit": "An aim is one's purpose or purpose in view, what one means to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "elp"
+    }
+   }
   },
   {
    "number": 22,
@@ -360,7 +1152,30 @@
      }
     ]
    },
-   "solution": "BIGPOT"
+   "solution": "BIGPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Important person",
+      "at": 0,
+      "meaning": "slang for a VIP"
+     },
+     {
+      "text": "used to serve many?",
+      "at": 17,
+      "meaning": "a large teapot or cooking pot serves a crowd"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Big pot, like big shot, is slang for someone important.",
+     "definitionFit": "A large pot serves a lot of people, and the slang phrase means a person of importance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "serve"
+    }
+   }
   },
   {
    "number": 23,
@@ -374,7 +1189,29 @@
     "text": "Late news could be nonsense",
     "enumeration": "5"
    },
-   "solution": "PUDGE"
+   "solution": "FUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Late news",
+      "at": 0,
+      "meaning": "the newspaper term for a stop-press box of late news"
+     },
+     {
+      "text": "nonsense",
+      "at": 19,
+      "meaning": "... as an exclamation means rubbish"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In older newspapers the fudge was a small space or box kept for last-minute news.",
+     "definitionFit": "Fudge was a stop-press column of late news, and the word also means nonsense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Late"
+    }
+   }
   },
   {
    "number": 24,
@@ -388,7 +1225,65 @@
     "text": "Not receptive? I am, by means of Open University, being vested in power",
     "enumeration": "10"
    },
-   "solution": "IMPERVIOUS"
+   "solution": "IMPERVIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not receptive?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 15,
+       "gives": "IM",
+       "note": "I'm is a contraction of I am"
+      },
+      {
+       "words": "by means of",
+       "at": 21,
+       "gives": "PER",
+       "note": "per means by or through, as in 'per post'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "being vested in",
+         "at": 50,
+         "note": "being vested in means being clothed or put inside, so one piece goes into another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "power",
+         "at": 66,
+         "gives": "VIS",
+         "note": "vis is the Latin word for force or power"
+        },
+        {
+         "words": "Open University",
+         "at": 33,
+         "gives": "OU",
+         "note": "OU is the abbreviation for the Open University, the British distance-learning university"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student boasts of studying through the Open University while holding power.",
+     "walkthrough": "VIS, Latin for force, is the less obvious synonym of 'power' here.",
+     "definitionFit": "Something that does not let anything in or is unaffected by argument is not receptive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vested"
+    }
+   }
   },
   {
    "number": 25,
@@ -402,7 +1297,29 @@
     "text": "Contract for prize money",
     "enumeration": "5"
    },
-   "solution": "PURSE"
+   "solution": "PURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contract",
+      "at": 0,
+      "meaning": "to ... the lips is to draw them together"
+     },
+     {
+      "text": "prize money",
+      "at": 13,
+      "meaning": "money offered as a prize, as in boxing"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Contract' looks like a noun, an agreement, but it is the verb, to tighten.",
+     "definitionFit": "To purse is to pucker or tighten, and a purse is a sum put up as a prize."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Contract"
+    }
+   }
   },
   {
    "number": 26,
@@ -416,7 +1333,41 @@
     "text": "Part of danger medic warns us about",
     "enumeration": "4"
    },
-   "solution": "GERM"
+   "solution": "GERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warns us about",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "Part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "danger medic",
+       "at": 8,
+       "gives": "GERM",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor cautions people about a hazard.",
+     "definitionFit": "A microbe that spreads disease is what doctors caution the public about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "danger"
+    }
+   }
   },
   {
    "number": 27,
@@ -430,7 +1381,52 @@
     "text": "Part of evasive action in return, needed when abroad?",
     "enumeration": "4"
    },
-   "solution": "VISA"
+   "solution": "VISA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "needed when abroad?",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in return",
+       "at": 23,
+       "note": "in return means going back, so the run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Part of",
+         "at": 0,
+         "note": "part of says the letters are a run inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "evasive action",
+         "at": 8,
+         "gives": "ASIV"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some dodging is needed on the way back from overseas.",
+     "definitionFit": "A visa is an endorsement on a passport needed to enter some foreign countries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 28,
@@ -444,7 +1440,57 @@
     "text": "One being in wine company provides covered feature",
     "enumeration": "7"
    },
-   "solution": "PORTICO"
+   "solution": "PORTICO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "covered feature",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being in",
+       "at": 4,
+       "note": "being in means placed inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "wine",
+         "at": 13,
+         "gives": "PORT",
+         "note": "port is a fortified wine from Portugal"
+        },
+        {
+         "words": "company",
+         "at": 18,
+         "gives": "CO"
+        }
+       ]
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the wine business supplies a roofed feature.",
+     "definitionFit": "A portico is a porch with a roof supported by columns, a sheltered feature of a building's front."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 29,
@@ -458,7 +1504,34 @@
     "text": "Tough member not welcome in joint",
     "enumeration": "7"
    },
-   "solution": "GRISTLE"
+   "solution": "GRISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tough member not welcome in joint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tough member not welcome in joint",
+       "at": 0,
+       "note": "a tough part of meat that diners dislike in a roast"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Joint' looks like a bone joint or a prison, but it is a roast joint of meat, where tough tissue is unwelcome.",
+     "definitionFit": "Cartilage in meat is tough and chewy, so it is the bit nobody wants in their roast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "joint"
+    }
+   }
   },
   {
    "number": 30,
@@ -472,7 +1545,47 @@
     "text": "Around the finish the judge is more with it",
     "enumeration": "8"
    },
-   "solution": "TRENDIER"
+   "solution": "TRENDIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more with it",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Around",
+       "at": 0,
+       "note": "around means surrounding, so one piece is placed about the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the judge",
+       "at": 18,
+       "gives": "TRIER",
+       "note": "a trier is one who tries a case, a judge"
+      },
+      {
+       "words": "the finish",
+       "at": 7,
+       "gives": "END",
+       "note": "the end is the finish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge stands round at the end of a case looking more fashionable.",
+     "definitionFit": "Being more fashionable is being more up to date, or more with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "judge"
+    }
+   }
   },
   {
    "number": 31,
@@ -486,7 +1599,48 @@
     "text": "Understand about everything in the Australian plant",
     "enumeration": "6"
    },
-   "solution": "SALLEE"
+   "solution": "SALLEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Australian plant",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Understand",
+       "at": 0,
+       "gives": "SEE",
+       "note": "to see is to understand, as in 'I see'"
+      },
+      {
+       "words": "everything",
+       "at": 17,
+       "gives": "ALL",
+       "note": "all means everything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grasping all there is to know about an Australian plant.",
+     "walkthrough": "A sallee is an Australian acacia or eucalyptus, a word mostly met in crosswords.",
+     "definitionFit": "Sallee is the Australian name for certain acacia and gum trees, native plants there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Understand"
+    }
+   }
   }
  ]
 }
