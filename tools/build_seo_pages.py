@@ -2092,11 +2092,26 @@ PACE_DAYS = 7     # the days a pace, and so every date, is measured over
 # burst dates nothing. Read is downloaded less unread, so a batch of new scans
 # that outgrew the reading for a day does not look like a stopped reader.
 READING_DAYS = 3
-# The stages that never get a date: their pace predicts nothing (most of "Still
-# to find" has no source to find; "Found, to retry" is fixed by code and
-# hand work, not at a steady rate; "Need answers" waits for printed solutions,
-# cold solving being held: tools/solutions_wanted.py).
-UNDATED_STAGES = ("filed", "reread", "known")
+# The three stages whose net count is masked by what joins them are paced by
+# their outflow, the gain a day of a chain link in progress.nested() (the index
+# into nested_totals()): "Need answers" empties as puzzles get answers (the
+# solved link's gain; answers come only from found printed solutions, cold
+# solving being held: tools/solutions_wanted.py); "Found, to retry" as puzzles
+# are filed or become scans to read (the downloaded link's gain: the retry
+# fetches, tools/ocr_retry.py and the rereads); "Still to find" as sources are
+# found (the reachable link's gain: tools/gale_fetch.py,
+# tools/fetch_archive_org_editions.py). The gain is an upper bound on the
+# stage's own outflow where a puzzle can skip a stage. Under 1 a day the row
+# reads WAITING, not a date.
+OUTFLOW = {"filed": 3, "reread": 1, "known": 5}
+WAITING = "waiting: no pace this week"
+# What drains each stage, in plain words: the page's "Work on it" column.
+WORK = {"hinted": "",
+        "solved": "The hint burn writes the hints",
+        "filed": "Finding printed solutions; cold solving is held until one is known missing",
+        "queued": "The scan reader reads the downloaded pages",
+        "reread": "Re-fetching and re-reading from the source already found",
+        "known": "Searching for free sources to download"}
 
 
 def short_day(iso):
@@ -2133,7 +2148,8 @@ def waits(days, today):
     by queued / (reads - arrivals) a day, None under 1 a day."""
     counted = {d: row for d, row in days.items()
                if any(c[progress.QUEUED] is not None for c in row.values())}
-    hist = [(d, at_stages(progress.nested_totals(row))) for d, row in progress.measured(counted).items()]
+    nest = {d: progress.nested_totals(row) for d, row in progress.measured(counted).items()}
+    hist = [(d, at_stages(t)) for d, t in nest.items()]
     queue = progress.measured(counted, (progress.DOWNLOADED, progress.QUEUED))
     read, grabbed = [], []
     for d, row in queue.items():
@@ -2148,8 +2164,8 @@ def waits(days, today):
             fell = (progress.steady_rate(read, PACE_DAYS) or 0) - max(progress.rate(grabbed, PACE_DAYS) or 0, 0)
             if (progress.rate(read, READING_DAYS) or 0) < 1:
                 fell = 0   # not being read now: last week's pace says nothing
-        if STAGES[i][0] in UNDATED_STAGES:
-            fell = 0
+        if STAGES[i][0] in OUTFLOW:
+            fell = progress.steady_rate([(d, t[OUTFLOW[STAGES[i][0]]]) for d, t in nest.items()], PACE_DAYS) or 0
         out.append(0 if n <= 0 else n / fell if fell >= 1 else None)
     # Need hints is refilled as puzzles get answers, so it may stay level while hints
     # are written: its date is the hints' own pace over the puzzles that have answers.
@@ -2181,18 +2197,17 @@ def stage_bar(counts):
 
 def stage_table(counts, wait, today):
     """The bar's key: each stage, its puzzles and the day it is done. The
-    UNDATED_STAGES ("Need answers", "Found, to retry", "Still to find") get no date: their
-    pace predicts nothing; they read "no date yet", or "done" at 0."""
+    OUTFLOW stages with no pace this week read WAITING; WORK says what drains each."""
     def when(i, cls, n):
         if i == 0:
             return ""
-        if cls in UNDATED_STAGES:
-            return "no date yet" if n > 0 else "done"
+        if cls in OUTFLOW and wait[i] is None:
+            return WAITING
         return done_by(wait[i], today)
     rows = [f'<tr><td><span class="key-dot ph-{cls}"></span>{label}</td><td>{n:,}</td>'
-            f'<td>{when(i, cls, n)}</td></tr>'
+            f'<td>{when(i, cls, n)}</td><td>{WORK[cls]}</td></tr>'
             for i, ((cls, label), n) in enumerate(zip(STAGES, counts))]
-    return ('<table class="progress-table"><tr><th></th><th>Puzzles</th><th>Done by</th></tr>'
+    return ('<table class="progress-table"><tr><th></th><th>Puzzles</th><th>Done by</th><th>Work on it</th></tr>'
             + "".join(rows) + "</table>")
 
 
@@ -2294,7 +2309,7 @@ def progress_page(idx, today=None, now=None):
             f"<h2>All {known:,} puzzles we know of</h2>",
             f'<div class="hbars">{stage_bar(counts)}</div>', stage_table(counts, wait, today),
             "<h2>By paper</h2>", paper_bars(days[today], set(listings(idx))),
-            f'<p class="muted small-note">As of {as_of}. Dates assume the usual day of the last week, so one burst does not count; scans to read have one only while they are being read.</p>',
+            f'<p class="muted small-note">As of {as_of}. Dates assume the usual day of the last week, so one burst does not count. Need answers, Found to retry and Still to find are dated by what leaves them a day (answers arriving, puzzles filed or found, sources found), not by their count, which new puzzles refill; under one a day they say so. Scans to read have a date only while they are being read.</p>',
             f'<p class="s-cta"><a class="cta" href="{BASE}/">Pick a puzzle &rarr;</a></p>',
             "</main>"]
     return head(title, desc, canonical, ld(page_ld) + ld(breadcrumb_ld(crumbs))) \

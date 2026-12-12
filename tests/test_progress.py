@@ -198,16 +198,17 @@ assert stages == [32, 10, 10, 10, 15, 35] and sum(stages) == nest_tot[0] and min
 assert [B.done_by(w, "2026-12-08") for w in (None, 0, .2, 5, 120)] == \
     ["no date yet", "done", "9 Dec", "13 Dec", "Apr 2027"]
 
-# "Still to find" and "Found, to retry" never get a date: their pace predicts nothing.
-for n, shown in ((7, "no date yet"), (0, "done")):
-    rows6 = B.stage_table([5, 4, 3, 2, n, n], [0, 1, 2, 3, 1, 1], "2026-12-08").split("<tr>")[-2:]
+# The three outflow stages read a date, or WAITING at no pace, and "done" at 0; each names its work.
+for n, shown in ((7, B.WAITING), (0, "done")):
+    rows6 = B.stage_table([5, 4, 3, 2, n, n], [0, 1, 2, 3, *[None if n else 0] * 2], "2026-12-08").split("<tr>")[-2:]
     for last in rows6:
-        assert last.endswith(f"<td>{shown}</td></tr></table>") or last.endswith(f"<td>{shown}</td></tr>"), last
+        assert f"<td>{shown}</td><td>" in last, last
 assert [c for c, _ in B.STAGES][-2:] == ["reread", "known"]
-# Nor does "Need answers": its puzzles wait for printed solutions, not for a pace.
-assert B.UNDATED_STAGES == ("filed", "reread", "known")
+assert B.OUTFLOW == {"filed": 3, "reread": 1, "known": 5} and set(B.WORK) == {c for c, _ in B.STAGES}
+assert all(B.WORK[c] for c, _ in B.STAGES[1:]) and not hasattr(B, "UNDATED_STAGES")
 assert B.UNDATED == "undated"   # the listing year of an undated puzzle, a different thing
-assert "<td>3</td><td>no date yet</td>" in B.stage_table([5, 4, 3, 2, 1, 1], [0, 1, 2, 3, 1, 1], "2026-12-08")
+tab = B.stage_table([5, 4, 3, 2, 1, 1], [0, 1, 2, 3, 4, 5], "2026-12-08")
+assert "<td>3</td><td>10 Dec</td><td>" + B.WORK["filed"] in tab and "Work on it" in tab, tab
 
 P.HISTORY = path
 
@@ -244,18 +245,22 @@ assert [(c, l) for c, l, _ in trs] == list(B.STAGES), trs
 assert [int(n.replace(",", "")) for *_, n in trs] == want, (trs, want)
 assert f"<h2>All {sum(want):,} puzzles" in main and len({c for c, _ in B.STAGES}) == 6 == len(want)
 assert f"{want[1] + want[2]:,} of the {sum(want[:3]):,} puzzles on the site still need hints" in main, main[:600]
-# Dates: a queue that grew has none, and Need answers has none though it fell 10 a day.
+# Dates: a queue that grew has none; Need answers is dated by the answers arriving (10 a day, 30 left).
 fall = {f"2026-10-0{i}": {"times": [200, None, 100, 50 + i * 10, 50, 150, 10 + i]} for i in (1, 2)}
-assert B.waits(fall, "2026-10-02") == [0, None, None, None, 0, None], B.waits(fall, "2026-10-02")
-# A stage with puzzles in it that is never dated stays None however fast it shrinks: the
-# retry stage fell 100 a day here, and no date comes of it.
+assert B.waits(fall, "2026-10-02") == [0, None, 3.0, None, 0, None], B.waits(fall, "2026-10-02")
+# Found, to retry is paced by what it sends on (downloaded's gain), not by its own fall: it
+# fell 100 a day here with nothing filed or downloaded, so it waits.
 retry = {f"2026-10-0{i}": {"times": [400, None, 100, 50, 50, 150, 10, 410 - i * 100]} for i in (1, 2)}
 assert B.at_stages(P.nested_totals(retry["2026-10-02"])) == [50, 0, 50, 10, 200, 90], \
     B.at_stages(P.nested_totals(retry["2026-10-02"]))
 assert B.waits(retry, "2026-10-02")[4:] == [None, None], B.waits(retry, "2026-10-02")
+# Outflow, not net: Need answers' count stays level at 50 (new files arrive as answers do),
+# yet 30 answers a day empty it in 50/30 days.
+inflow = {f"2026-10-0{i}": {"times": [400, None, 100 + i * 30, 50 + i * 30, 50, 150, 10]} for i in (1, 2)}
+assert B.waits(inflow, "2026-10-02")[2] == 50 / 30, B.waits(inflow, "2026-10-02")
 # Need hints stays level while answers feed it: it is dated by the pace of the hints.
 level = {f"2026-10-0{i}": {"times": [200, None, 100, 60 + i * 10, 50 + i * 10, 150, 10]} for i in (1, 2)}
-assert B.waits(level, "2026-10-02")[:3] == [0, 1.0, None], B.waits(level, "2026-10-02")
+assert B.waits(level, "2026-10-02")[:3] == [0, 1.0, 2.0], B.waits(level, "2026-10-02")
 assert "{" not in html.split("<main", 1)[1].split("</main>")[0], "an unfilled placeholder"
 # Scans to read has a date only while the last READING_DAYS read some: a week's fall
 # followed by days that grew (the reader on other work) is "no date yet", while a
@@ -330,7 +335,7 @@ trs = re.findall(r'<tr><td><span class="key-dot ph-([a-z]+)"></span>([^<]+)</td>
 assert [(c, l) for c, l, *_ in trs] == list(B.STAGES), trs
 shown = [int(n.replace(",", "")) for _, _, n, _ in trs]
 assert shown == [7, 2, 2, 4, 16, 0] and sum(shown) == 31, shown   # times' 30 known + azed's 1
-assert [d for *_, d in trs][-2:] == ["no date yet", "done"], trs
+assert [d for _, _, _, d, *_ in trs][-2:] == [B.WAITING, "done"], trs
 night["2026-10-09"]["times"] = [10, 3, 4, 3, 2, 30, 4]
 P.save(night, path)
 # One counting path: a night's row and the overlay apply the index's own tests.
