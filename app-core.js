@@ -252,7 +252,6 @@
   function beacon(name) {
     if (eventsSent.has(name)) return;
     eventsSent.add(name);
-    if (AB_MIRROR[name]) abSend(AB_MIRROR[name]);
     if (window.CTReader) window.CTReader.when(() => sendEvent(name));
   }
   function sendEvent(name) {
@@ -314,14 +313,6 @@
   }
 
   const isFirstVisit = (seen) => (seen ? seen.days === 1 : !hasAnySave());
-  // A/B 1: only a browser at the first-visit step is enrolled. Called from
-  // bindWelcome at load, BEFORE any puzzle opens, because the arm decides which
-  // welcome card is kept and whether the typing listener is added; enrolling
-  // later (reportVisit) left a fresh arm b browser with arm a's card.
-  function abEnrollIfFirst() {
-    if (nux === undefined && isFirstVisit(store.get("ct:seen", null))) abEnroll();
-  }
-
   function reportVisit() {
     // UTC, because the Worker dates the key in UTC and a visit that counted
     // itself on one day and was filed under another would double on the seam.
@@ -335,8 +326,6 @@
     // however many times it opens the grid; a browser with grids already in it
     // has plainly been here before, whatever the tally says.
     const first = isFirstVisit(seen);
-    abEnrollIfFirst(); // A/B 1 (a no-op when bindWelcome already did it at load)
-    abVisitWhenSeen();
     nuxSeed(first);
     // Only once the page has a reader (reader.js): the tally is written then
     // too, so a page nobody read does not turn tomorrow's first visit into a
@@ -404,57 +393,9 @@
   // Whether this browser has taken a rung since the ladder line went up, which
   // is the difference between the two wordings of that line.
   let nuxWalked = false;
-  /* ---------- A/B 1: first screen (delete the losing arm, then this block) ----------
-     Arm "a" is the blocking #welcome dialog; arm "b" is the #tap-hint line with
-     the dialog behind a link. Enrolled on the first-ever visit only (see
-     reportVisit), kept in one key: {arm, day, sent}. Nothing identifying: the
-     arm only ever leaves the browser inside an event name, ab1-<arm>-<step>, and
-     only on the enrolment day, once each. A browser with no key is not enrolled
-     and gets arm a's behaviour (master's). */
-  const AB_KEY = "ct-ab1"; // not "ct:"-prefixed: it is not a puzzle
-  let ab = null;
-  ab = store.get(AB_KEY, null);
-  const abToday = () => new Date().toISOString().slice(0, 10);
-  const armB = () => !!ab && ab.arm === "b";
-  function abSave() { store.set(AB_KEY, ab); }
-  function abEnroll() {
-    if (ab) return;
-    ab = { arm: Math.random() < 0.5 ? "a" : "b", day: abToday(), sent: [] };
-    abSave();
-  }
-  function abSend(step) {
-    if (!ab || ab.day !== abToday() || ab.sent.indexOf(step) >= 0) return;
-    ab.sent.push(step); abSave();
-    // Through the same gate as everything else. The visit step is still fair
-    // to both arms: reader.js also passes a page that has held the reader's
-    // attention for a few seconds untouched, so arm a's dialog, which nobody
-    // can scroll past, does not cost its bouncers their count.
-    beacon("ab1-" + ab.arm + "-" + step);
-  }
-  // The A/B "visit" step: the page has been visible for 3 continuous seconds.
-  // Nothing the arm changes can affect it, so both arms are counted alike.
-  function abVisitWhenSeen() {
-    if (!ab || ab.sent.indexOf("visit") >= 0) return;
-    let timer = null;
-    const visible = () => document.visibilityState === "visible";
-    const stop = () => { if (timer) { clearTimeout(timer); timer = null; } };
-    function check() {
-      if (!visible()) { stop(); return; }
-      if (timer) return;
-      timer = setTimeout(() => {
-        timer = null;
-        if (!visible()) return;
-        document.removeEventListener("visibilitychange", check);
-        abSend("visit");
-      }, 3000);
-    }
-    document.addEventListener("visibilitychange", check);
-    check();
-  }
-  const AB_MIRROR = { letter: "letter", entry: "entry", done: "done" };
-  // Arm b: the dialog is opt-in via the link. typedYet hides the hint line once a letter is typed.
+  // The first screen is the #tap-hint line, with the dialog behind its link.
+  // typedYet hides the line once a letter is typed.
   let introOpen = false, typedYet = false;
-  // ---------- end A/B 1 ----------
 
   function nuxSeed(first) {
     if (nux !== undefined) return;
@@ -567,15 +508,10 @@
   // promised and the rung it points at; saying you have solved cryptics before
   // spends the lot, because everything left is the same lesson.
   function bindWelcome() {
-    abEnrollIfFirst();
-    // A/B 1: keep only this browser's card (arm a = master's dialog, arm b = short one).
-    document.querySelectorAll("#welcome .welcome-card").forEach((c) => {
-      if (c.dataset.arm !== (armB() ? "b" : "a")) c.remove();
-    });
     const go = $("welcome-go"), skip = $("welcome-skip"), open = $("intro-open");
     if (!go) return;
-    if (open) open.onclick = () => { introOpen = true; abSend("intro"); nuxDraw(); };
-    if (armB()) document.addEventListener("keydown", (ev) => {
+    if (open) open.onclick = () => { introOpen = true; nuxDraw(); };
+    document.addEventListener("keydown", (ev) => {
       if (!typedYet && /^[a-zA-Z]$/.test(ev.key) && !ev.metaKey && !ev.ctrlKey) { typedYet = true; nuxDraw(); }
     });
     go.onclick = () => {
@@ -620,10 +556,10 @@
     const modal = $("welcome");
     // Toggled above the redraw guard below: the dialog and the line are two
     // states of one cursor, and whichever is not current has to be gone.
-    if (modal) modal.classList.toggle("hidden", !(line && line.modal && (introOpen || !armB())));
+    if (modal) modal.classList.toggle("hidden", !(line && line.modal && introOpen));
     // First visit: no dialog in the way, just one line beside the grid.
     const tap = $("tap-hint");
-    if (tap) tap.classList.toggle("hidden", !(armB() && line && line.modal && !introOpen && !typedYet));
+    if (tap) tap.classList.toggle("hidden", !(line && line.modal && !introOpen && !typedYet));
     const live = !!line && !line.modal
                  && !$("hint-panel").classList.contains("hidden")
                  && ($("hint-track").childElementCount + $("hint-next").childElementCount) > 0;

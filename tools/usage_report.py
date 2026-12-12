@@ -29,9 +29,6 @@ from pathlib import Path
 import kv
 
 ROOT = Path(__file__).resolve().parent.parent
-# Visits before this day were gesture-gated, which undercounted arm a (its
-# blocking dialog made bouncers never touch the page); count A/B 1 from here.
-AB1_SINCE = "2026-11-19"
 KEY = re.compile(r"^e:(\d{4}-\d{2}-\d{2}):([a-z0-9-]+):")
 
 
@@ -45,39 +42,6 @@ def events():
     # are read.
     body = re.sub(r"//[^\n]*", "", body[:body.index("])")])
     return re.findall(r'"([^"]+)"', body)
-
-
-def ab_section(total):
-    """A/B 1, the first screen: arm a is the blocking dialog, arm b the hint
-    line. Counts are browsers on their enrolment day (app-core.js sends each
-    step once). Delete with the test."""
-    from math import erfc, sqrt
-    v = {arm: total[f"ab1-{arm}-visit"] for arm in "ab"}
-    print(f"\nA/B 1: first screen (a = dialog, b = hint line), days from {AB1_SINCE}")
-    print(f"  {'':<8}{'visits':>8}{'letter':>16}{'entry':>16}{'done':>16}")
-    for arm in "ab":
-        cells = []
-        for step in ("letter", "entry", "done"):
-            n = total[f"ab1-{arm}-{step}"]
-            cells.append(f"{n} ({100 * n / v[arm]:.1f}%)" if v[arm] else "-")
-        print(f"  {'arm ' + arm:<8}{v[arm]:>8}" + "".join(c.rjust(16) for c in cells))
-    if min(v.values()) == 0:
-        print("  too little data: an arm has no visits yet")
-        return
-    x1, x2 = total["ab1-a-letter"], total["ab1-b-letter"]
-    p1, p2 = x1 / v["a"], x2 / v["b"]
-    pool = (x1 + x2) / (v["a"] + v["b"])
-    se = sqrt(pool * (1 - pool) * (1 / v["a"] + 1 / v["b"]))
-    if se:
-        z = (p2 - p1) / se
-        print(f"  letter rate b - a = {100 * (p2 - p1):+.1f} points, z = {z:.2f}, "
-              f"two-sided p = {erfc(abs(z) / sqrt(2)):.3f}")
-    else:
-        print("  letter rate: no variance yet, no p-value")
-    if min(v.values()) < 145:
-        print(f"  too little data: {min(v.values())} on the smaller arm since {AB1_SINCE}. 145 per arm detects "
-              "13% -> 26% (about 15 days at roughly 19 new visits a day); "
-              "a smaller lift needs about 440 per arm.")
 
 
 def bar(n, top, width=24):
@@ -187,11 +151,6 @@ def main():
     # of OPENS throughout rather than of the previous step, because the steps are
     # not a strict sequence — plenty of solvers take a hint without ever pressing
     # check — and a chain of conditional rates would read as one when it is not.
-    ab_total = Counter()
-    for d in days:
-        if d not in flagged and d >= AB1_SINCE:
-            ab_total.update({n: c for n, c in by_day[d].items() if n.startswith("ab1-")})
-    ab_section(ab_total)
     opens = total["open"]
     # Each hint name goes at most once a session, so a session that took the
     # definition and then the walkthrough is counted in two of them and the sum

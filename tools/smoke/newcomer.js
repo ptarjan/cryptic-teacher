@@ -8,15 +8,19 @@ const { assert, nuxLine, registry, storage } = T;
 // the only visit owed these lines. Asserted HERE, before anything below climbs a
 // ladder, because the first rung taken is what spends the first line: run this
 // any later and it passes on a site that never showed it at all.
-assert(!registry["welcome"].classList.contains("hidden"),
-  "a first-ever visit is met by the worked example, over the grid and before it");
+assert(registry["welcome"].classList.contains("hidden")
+       && !registry["tap-hint"].classList.contains("hidden"),
+  "a first-ever visit is met by the short hint line, not a dialog over the grid");
 assert(registry["nux"].classList.contains("hidden"),
   "and by nothing else: the dialog and the lines are one cursor, so only one is ever up");
 assert(storage["ct:nux"] === "0",
   "the cursor is written on that first visit, not left for the next one: " + storage["ct:nux"]);
-// Starting is what spends it, the way taking a hint spends every line after.
+// Starting (from the intro the line's link opens) is what spends it, the way
+// taking a hint spends every line after.
+registry["intro-open"].onclick();
 // The rung the dialog promised to point at is marked only once the dialog is
 // gone, because the row was built while it was still up.
+assert(!registry["welcome"].classList.contains("hidden"), "the link opens the intro");
 registry["welcome-go"].onclick();
 assert(registry["welcome"].classList.contains("hidden"), "the dialog goes when you start");
 assert(!registry["nux"].classList.contains("hidden") && /one step at a time/.test(nuxLine(registry)),

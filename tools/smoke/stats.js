@@ -17,15 +17,17 @@ const { ROOT, assert, entryId, fs, groupsOf, isAsking, nuxLine, path, stripTags 
   const today = new Date().toISOString().slice(0, 10);
   const again = require("../fake_dom.js").boot({
     storage: { "ct:seen": JSON.stringify({ last: today, days: 1 }) } });
-  assert(!again.registry["welcome"].classList.contains("hidden"),
-    "a second load on a browser's first day is still met by the dialog");
+  assert(!again.registry["tap-hint"].classList.contains("hidden"),
+    "a second load on a browser's first day is still met by the hint line");
   assert(again.storage["ct:nux"] === "0",
     "and the cursor is seeded past the once-a-day beacon gate: " + again.storage["ct:nux"]);
   // Saying you already solve cryptics spends the whole cursor, not one step of
   // it: everything left is the same lesson, and offering the next sentence to
   // someone who just said no is the tour this is not.
+  again.registry["intro-open"].onclick();
   again.registry["welcome-skip"].onclick();
   assert(again.registry["welcome"].classList.contains("hidden")
+         && again.registry["tap-hint"].classList.contains("hidden")
          && again.registry["nux"].classList.contains("hidden"),
     "skipping puts the whole thing away, dialog and lines both");
   assert(Number(again.storage["ct:nux"]) >= 2,
@@ -39,6 +41,7 @@ const { ROOT, assert, entryId, fs, groupsOf, isAsking, nuxLine, path, stripTags 
   const press = require("../fake_dom.js").boot({
     query: "?p=quiptic-1396",
     storage: { "ct:seen": JSON.stringify({ last: today, days: 1 }) } });
+  press.registry["intro-open"].onclick();
   press.registry["welcome-go"].onclick();
   const litRung = () => press.registry["hint-rungs"].children.filter(
     (c) => /rung-point/.test(c.className || ""))[0];
