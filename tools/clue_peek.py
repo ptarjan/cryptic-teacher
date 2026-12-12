@@ -1,6 +1,6 @@
 """Look at one clue of a puzzle file, and try a `wp` on it, without a script.
 
-    python3 tools/annotate_check.py --show ID 6-down 9-across   # clue, answer, annotation on file
+    python3 tools/annotate_check.py --show ID 6-down 9-across   # clue, answer, crossing lights, annotation on file
     python3 tools/annotate_check.py --try ID 6-down "<wp>"      # does this `wp` give 6-down's answer?
 
 Annotation runs kept writing `python3 -c` for these two jobs and failing: a puzzle
@@ -13,6 +13,7 @@ checker does, so there is nothing to get wrong.
 import json
 
 import annotation
+import groups
 import wordplay
 
 
@@ -26,6 +27,31 @@ def _unknown(puzzle, eid):
     return f"{eid}: no such entry; the puzzle's ids are {ids}"
 
 
+def _crossing_line(puzzle, e):
+    """"\\n  crosses: 1st P=3-down PAINT, ..." the lights that share a square with entry `e`:
+    which letter of it, and that light's own answer. Runs opened the puzzle file for these
+    (positions, then a grid walk) to judge a doubtful filed answer, and local_guard refused
+    the glob. "" when `e` has no grid position or crosses nothing."""
+    try:
+        mine = groups.cells(e)
+    except (KeyError, TypeError):
+        return ""
+    word = e.get("solution") or ""
+    if len(word) != len(mine):
+        return ""
+    found = []
+    for i, cell in enumerate(mine):
+        for o in puzzle.get("entries", []):
+            if o is e or o.get("direction") == e.get("direction"):
+                continue
+            try:
+                if cell in groups.cells(o):
+                    found.append(f"letter {i + 1} {word[i]} = {groups.entry_id(o)} {o.get('solution')}")
+            except (KeyError, TypeError):
+                continue
+    return "\n  crosses: " + "; ".join(found) if found else ""
+
+
 def show(puzzle, ids):
     """Each named entry as filed: its clue, answer and stored annotation."""
     out = []
@@ -37,7 +63,7 @@ def show(puzzle, ids):
         clue = e.get("clue") or {}
         head = f"{eid}  {e.get('solution')}  {clue.get('text')} ({clue.get('enumeration')})"
         ann = e.get("annotation")
-        out.append(head + "\n" + (json.dumps(ann, ensure_ascii=False, indent=1) if ann
+        out.append(head + _crossing_line(puzzle, e) + "\n" + (json.dumps(ann, ensure_ascii=False, indent=1) if ann
                                   else "(no annotation on file)"))
     return "\n\n".join(out)
 

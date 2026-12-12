@@ -367,7 +367,8 @@ Working here:
   refused and cost a turn. Never `python3 -c` a puzzle file: the view's `entries` are strings
   (`id | group | SOLUTION | clue`), so Read it; the stored file's are objects with `number` and
   `direction`, no `id`. To see clues as filed (answer and annotation) run
-  `python3 tools/annotate_check.py --show <ID> 6-down 9-across`; to test a `wp` against a
+  `python3 tools/annotate_check.py --show <ID> 6-down 9-across` (it also lists each
+  clue's crossing lights and their answers, so never open the puzzle file for positions); to test a `wp` against a
   clue's answer, `python3 tools/annotate_check.py --try <ID> 6-down "<wp>"`. Another
   puzzle's file is a different shape; you do not need one. Do not hunt the corpus for
   examples of a device (`hiddenLetter` kinds, `messages`): python that loops over every
