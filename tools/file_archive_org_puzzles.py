@@ -3775,10 +3775,11 @@ EDGE_COLUMN = True
 EDGE_NUMBERED = 2
 
 
-def number_columns(starts, height, least=STRAY_NUMBERED):
+def number_columns(starts, height, least=STRAY_NUMBERED, prefix=None):
     """[[(box, number), ...] per print column, left to right] of `starts` (opening_numbers): the x clusters (their left edges
     within a line's height of the cluster's last) holding `least` numbers or more, most of them (two thirds of the pairs, in
-    page order) higher than the one over them and at most one pair falling (the restart of DOWN)."""
+    page order) higher than the one over them and at most one pair falling (the restart of DOWN). `prefix` False: the cluster
+    whole, not its LIST_PREFIX run (None: as LIST_PREFIX says)."""
     near = height or 0
     clusters = []
     for item in sorted(starts, key=lambda s: s[0][0]):
@@ -3789,7 +3790,7 @@ def number_columns(starts, height, least=STRAY_NUMBERED):
     out = []
     for c in clusters:
         c = sorted(c, key=lambda s: s[0][1])
-        if LIST_PREFIX:
+        if LIST_PREFIX if prefix is None else prefix:
             kept, falls = c[:1], 0
             for a, b in zip(c, c[1:]):
                 falls += b[1] < a[1]
@@ -3862,6 +3863,15 @@ SUB_CUTS = contextvars.ContextVar("SUB_CUTS", default=())
 LEFT_PRINT = True
 
 
+def print_left_of(boxes, col, starts, height):
+    """Whether `boxes` hold print wholly left of `col` (a number_columns column of `starts`), and that column is a column whole: the
+    numbers of its x cluster, all of them, run in clue order down it (LEFT_PRINT). A table's figures, a run of rising ones among
+    falling ones the LIST_PREFIX run keeps, stand level with the figures beside them: the print left of those is no other column."""
+    edge = min(b[0] for b, _ in col)
+    return any(w[2] <= edge - 1 for w in boxes) and any(
+        min(b[0] for b, _ in c) == edge for c in number_columns(starts, height, prefix=False))
+
+
 def window_cuts(boxes, height=None):
     """[x] of the cuts SUB_NUMBERED makes in the window holding `boxes` (x0, y0, x1, y1, text): the clue-number clusters' left edges."""
     starts = opening_numbers(boxes)
@@ -3874,7 +3884,7 @@ def window_cuts(boxes, height=None):
         if beside:
             cols = [beside[0], cols[0]]
     # LEFT_PRINT: a window of ONE numbered column is cut from the print left of its numbers too, as the first of several is.
-    if len(cols) < 2 and not (LEFT_PRINT and cols and any(w[2] <= min(b[0] for b, _ in cols[0]) - 1 for w in boxes)):
+    if len(cols) < 2 and not (LEFT_PRINT and cols and print_left_of(boxes, cols[0], starts, height)):
         return []
     slack = 0.25 * (height or 0)
     cuts = []

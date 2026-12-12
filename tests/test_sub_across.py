@@ -40,7 +40,10 @@ cols = fa.number_columns(fa.opening_numbers(window), 13)
 check("the first column's list runs to the second fall", [[17, 18, 21, 23, 14], [27, 28, 29, 31]], [[n for _, n in c] for c in cols])
 check("two columns of numbers make two cuts", [2398, 2575], fa.window_cuts(window, 13))
 fa.LIST_PREFIX = False
+fa.LEFT_PRINT = False  # (the lone second column stands beside the first's print: LEFT_PRINT cuts them apart, below)
 check("LIST_PREFIX off: the column with two falls is none, one cluster makes no cut", [], fa.window_cuts(window, 13))
+fa.LEFT_PRINT = True
+check("LIST_PREFIX off, LEFT_PRINT: the lone column is cut from the print left of it", [2575], fa.window_cuts(window, 13))
 fa.LIST_PREFIX = True
 # A table's figures still fall as often as they rise, prefix or not.
 table = [box(2040, 100 + 40 * i, f"{n} Winner of the race", w=179) for i, n in enumerate((9, 3, 7, 5, 8))]
@@ -51,7 +54,10 @@ first = [box(2411, 3117, "18 London law-", w=100), box(2439, 3132, "breakers use
 second = [box(2599, 3135, "20 Broadcasts", w=100), box(2599, 3165, "23 As if in", w=100), box(2599, 3181, "24 Man from old", w=100)]
 check("a first column of two numbers, beside a second of three, is cut from it", [2410, 2598], fa.window_cuts(first + second, 14))
 fa.EDGE_COLUMN = False
+fa.LEFT_PRINT = False  # (LEFT_PRINT cuts the lone second column from the first's print as well: below)
 check("EDGE_COLUMN off: one cluster, no cut", [], fa.window_cuts(first + second, 14))
+fa.LEFT_PRINT = True
+check("EDGE_COLUMN off, LEFT_PRINT: the lone column is cut from the print left of it", [2598], fa.window_cuts(first + second, 14))
 fa.EDGE_COLUMN = True
 check("a lone column of three numbers is not cut", [], fa.window_cuts(second, 14))
 # The pair must stand at the window's left edge: two numbers in the middle of other print are not a column.

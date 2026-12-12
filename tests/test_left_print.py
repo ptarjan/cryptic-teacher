@@ -45,6 +45,13 @@ check("nothing left of the numbers: not cut", 1, len(fa.sub_columns([[w] for w i
 across = [box(3100, 3030 + 60 * i, 3500, "a line across the cut") for i in range(len(numbers))]
 check("lines run across the cut: no cut", [], fa.window_cuts(lines + across, 28))
 
+# A table's figures (tests/test_sub_numbered.py's): the right column's 4 8 2 6 hold a LIST_PREFIX run, the cluster as a whole (4 8 2 6 1) falls
+# as often as it rises, and the figures beside them are no other print column: not cut.
+table = [[box(2040, 100 + 40 * i, 2219, f"{n} Winner of the race", h=20), box(2221, 105 + 40 * i, 2391, f"{m} Runner up in the race", h=20)]
+         for i, (n, m) in enumerate(((9, 4), (3, 8), (7, 2), (5, 6), (8, 1)))]
+check("a table's figures are no print columns", [], fa.window_cuts([w for row in table for w in row], 20))
+check("the table is one sub-column", 1, len(fa.sub_columns(table, 20)))
+
 # GROWN_BOX: the edges a grown crop moved are the windows' outer edges; a window under the grid keeps its top.
 grid = (3335, 4130, 4079, 4888)
 over = (3685, 3620, 4116, 3062)
