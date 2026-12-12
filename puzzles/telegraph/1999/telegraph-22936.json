@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,31 @@
     "text": "Jeers at private accommodation",
     "enumeration": "8"
    },
-   "solution": "BARRACKS"
+   "solution": "BARRACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jeers at",
+      "at": 0,
+      "meaning": "heckles or shouts abuse at a player or speaker"
+     },
+     {
+      "text": "private accommodation",
+      "at": 9,
+      "meaning": "the living quarters of a private, the lowest rank of soldier"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone mocks a person's privately rented home.",
+     "walkthrough": "'Private' looks like an adjective meaning not public; here it is a noun, an ordinary soldier.",
+     "definitionFit": "To heckle a team is to shout mockery at it, and a garrison's soldiers are housed in such buildings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "private"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +71,31 @@
     "text": "The flower of warlike womankind",
     "enumeration": "6"
    },
-   "solution": "AMAZON"
+   "solution": "AMAZON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The flower",
+      "at": 0,
+      "meaning": "a thing that flows, so a great South American river"
+     },
+     {
+      "text": "warlike womankind",
+      "at": 14,
+      "meaning": "the race of female fighters in Greek myth, here standing for any one of them"
+     }
+    ],
+    "explanation": {
+     "surface": "The finest of a nation's fighting women are praised.",
+     "walkthrough": "'The flower' suggests the pick of the bunch; say it as 'flow-er' and it is a river.",
+     "definitionFit": "One is the huge river of Brazil and Peru; the other is a female fighter of Greek legend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +109,42 @@
     "text": "Air-defence system unaffected by reversal",
     "enumeration": "5"
    },
-   "solution": "RADAR"
+   "solution": "RADAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Air-defence system",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "unaffected by reversal",
+       "at": 19,
+       "note": "nothing changes when the letters are taken from the other end, so the word is a palindrome"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Air-defence system",
+       "at": 0,
+       "gives": "RADAR",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military warning network keeps working even after a setback.",
+     "walkthrough": "'Reversal' sounds like a military defeat, but it describes the spelling of the word itself.",
+     "definitionFit": "Air defences detect approaching aircraft by bouncing radio waves off them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reversal"
+    }
+   }
   },
   {
    "number": 4,
@@ -78,7 +164,40 @@
      }
     ]
    },
-   "solution": "COMEAGAIN"
+   "solution": "COMEAGAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pardon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "eccentric",
+       "at": 7,
+       "note": "eccentric means odd or off-centre, so the letters stray from their normal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "egomaniac",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plea to forgive an odd person who is full of themselves.",
+     "walkthrough": "'Pardon' looks like a verb, to forgive; it is what you say when you have not heard someone.",
+     "definitionFit": "Both are things said to ask a speaker to repeat what was just missed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pardon"
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +211,57 @@
     "text": "Crusading adversary frees a youth beset by vice",
     "enumeration": "7"
    },
-   "solution": "SALADIN"
+   "solution": "SALADIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crusading adversary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "beset by",
+       "at": 34,
+       "note": "beset by means surrounded by, so one part has the other on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vice",
+       "at": 43,
+       "gives": "SIN",
+       "note": "vice is wickedness, a moral wrong"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 26
+        },
+        {
+         "words": "youth",
+         "at": 28,
+         "gives": "LAD",
+         "note": "a lad is a boy or young man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foe in the Crusades rescues a young man troubled by wicked temptations.",
+     "walkthrough": "'Frees' only releases the result of the wordplay. The adversary is a historical person, the sultan who fought Richard the Lionheart.",
+     "definitionFit": "This sultan of Egypt and Syria led the Muslim forces against the Third Crusade and took Jerusalem in 1187."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vice"
+    }
+   }
   },
   {
    "number": 6,
@@ -103,10 +272,63 @@
    },
    "length": 6,
    "clue": {
-    "text": "Walks round sleeping policeman in abackstreet",
+    "text": "Walks round sleeping policeman in a back street",
     "enumeration": "6"
    },
-   "solution": "TRAMPS"
+   "solution": "TRAMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walks round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in means one part sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 36,
+         "note": "back tells you to read a piece from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "street",
+         "at": 41,
+         "gives": "ST"
+        }
+       ]
+      },
+      {
+       "words": "sleeping policeman",
+       "at": 12,
+       "gives": "RAMP",
+       "note": "a British term for a speed bump, a raised strip across a road to slow traffic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tiptoes past a dozing constable in an alley.",
+     "walkthrough": "The 'sleeping policeman' is not a person: it is British slang for a speed bump. 'Round' looks like a container signal but belongs with 'Walks'.",
+     "definitionFit": "Someone who wanders about on foot, often heavily or for a long way, does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "policeman"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +342,30 @@
     "text": "Drunk is under strain",
     "enumeration": "5"
    },
-   "solution": "TIGHT"
+   "solution": "TIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drunk",
+      "at": 0,
+      "meaning": "an informal word for having had too much alcohol"
+     },
+     {
+      "text": "under strain",
+      "at": 9,
+      "meaning": "stretched taut, like a rope being pulled"
+     }
+    ],
+    "explanation": {
+     "surface": "An alcoholic is feeling the pressure.",
+     "walkthrough": "'Drunk' reads as a noun, a person, but it is the adjective.",
+     "definitionFit": "Slang for intoxicated, and also the state of a rope or muscle that is fully stretched."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drunk"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +379,41 @@
     "text": "A tulip too exotic for George",
     "enumeration": "9"
    },
-   "solution": "AUTOPILOT"
+   "solution": "AUTOPILOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "George",
+      "at": 23,
+      "note": "airmen's slang for the device that flies the plane"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "exotic",
+       "at": 12,
+       "note": "exotic means strange or out of the ordinary, so the letters take on an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A tulip too",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flower is far too showy for a man with plain tastes.",
+     "walkthrough": "George is not a person here: it is long-standing RAF slang for a piece of cockpit equipment.",
+     "definitionFit": "Pilots nicknamed the device that keeps an aircraft on course 'George'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "George"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +427,41 @@
     "text": "Master discovered to be unqualified",
     "enumeration": "8"
    },
-   "solution": "PROFOUND"
+   "solution": "PROFOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unqualified",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Master",
+       "at": 0,
+       "gives": "PRO",
+       "note": "a pro is an expert, someone who has mastered a skill"
+      },
+      {
+       "words": "discovered",
+       "at": 7,
+       "gives": "FOUND",
+       "note": "found is the past tense of find, to come upon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolteacher is exposed as having no proper credentials.",
+     "walkthrough": "'Unqualified' suggests lacking certificates; here it means without reservation, as in unqualified relief. PROF for 'Master' is a tempting start but leaves one F too many.",
+     "definitionFit": "Both can mean absolute or complete, as of silence or contempt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unqualified"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +475,35 @@
     "text": "Couple taken for a ride by it",
     "enumeration": "6"
    },
-   "solution": "TANDEM"
+   "solution": "TANDEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Couple taken for a ride by it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Couple taken for a ride by it",
+       "at": 0,
+       "note": "not two people being swindled, but two people literally carried along on a machine they pedal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people are cheated by some swindle.",
+     "walkthrough": "'Taken for a ride' usually means conned; here it is meant literally.",
+     "definitionFit": "A bicycle with two seats, one behind the other, carries a pair of riders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ride"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +517,65 @@
     "text": "Embassy sends soldiers back into army unit",
     "enumeration": "8"
    },
-   "solution": "LEGATION"
+   "solution": "LEGATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Embassy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 28,
+       "note": "into shows that one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "army unit",
+       "at": 33,
+       "gives": "LEGION",
+       "note": "a legion was a division of the Roman army, and the name survives in the French Foreign Legion"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "sends",
+         "at": 8,
+         "note": "sends goes with back: something is dispatched in the opposite direction"
+        },
+        {
+         "text": "back",
+         "at": 23,
+         "note": "back means going the other way, so a piece is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soldiers",
+         "at": 14,
+         "gives": "TA",
+         "note": "TA is the Territorial Army, Britain's former volunteer reserve force"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diplomatic mission returns some troops to their regiment.",
+     "walkthrough": "The soldiers are the Territorial Army, the old name of Britain's part-time reserve force.",
+     "definitionFit": "Both are a diplomatic mission, or the building that houses a minister and staff abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soldiers"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +589,48 @@
     "text": "He tucked into fruit, the pig!",
     "enumeration": "8"
    },
-   "solution": "GOURMAND"
+   "solution": "GOURMAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the pig",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "tucked into",
+       "at": 3,
+       "note": "tucked into can mean pushed snugly within, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fruit",
+       "at": 15,
+       "gives": "GOURD",
+       "note": "a gourd is a hard-skinned fruit related to the pumpkin"
+      },
+      {
+       "words": "He",
+       "at": 0,
+       "gives": "MAN",
+       "note": "he refers to a male person, a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone greedily devours fruit and is scolded for it.",
+     "walkthrough": "'Tucked into' suggests eating heartily; take it literally, as putting one thing inside another.",
+     "definitionFit": "Each is a name for a person who eats greedily and too much."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tucked"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +644,36 @@
     "text": "The best way to pour from a bottle?",
     "enumeration": "6"
    },
-   "solution": "TIPTOP"
+   "solution": "TIPTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TIP TOP",
+     "parts": [
+      {
+       "words": "way to pour from a bottle",
+       "at": 9,
+       "note": "to pour, you tilt the upper end of the bottle downwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders about the ideal technique for serving wine.",
+     "walkthrough": "'The best way' wants to be read together; the definition stops after 'best', and the rest describes the action in two short words.",
+     "definitionFit": "Both describe the highest quality or the very peak of excellence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "best"
+    }
+   }
   },
   {
    "number": 13,
@@ -224,7 +693,34 @@
      }
     ]
    },
-   "solution": "PLAINSAILING"
+   "solution": "PLAINSAILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So simple for a seasoned seaman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So simple for a seasoned seaman",
+       "at": 0,
+       "note": "an everyday phrase for an easy course of action, taken back to its origin on the water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An experienced sailor finds a task easy.",
+     "walkthrough": "The everyday idiom for something easy is tied back to the sea, where an old hand would find it literally true.",
+     "definitionFit": "The idiom means easy, trouble-free progress, and it comes from navigating a ship."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -238,7 +734,30 @@
     "text": "Damage caused by intolerance",
     "enumeration": "9"
    },
-   "solution": "PREJUDICE"
+   "solution": "PREJUDICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Damage",
+      "at": 0,
+      "meaning": "harm or injury to someone's rights or interests, a sense used in law"
+     },
+     {
+      "text": "intolerance",
+      "at": 17,
+      "meaning": "bias or bigotry against people, formed without fair reason"
+     }
+    ],
+    "explanation": {
+     "surface": "Bigotry has left harm behind it.",
+     "walkthrough": "The first sense is the less familiar one: in law it means harm to someone's rights, as in 'to the detriment of'.",
+     "definitionFit": "In law it is harm done to a person's rights; in everyday use it is unreasoning bias."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Damage"
+    }
+   }
   },
   {
    "number": 14,
@@ -258,7 +777,55 @@
      }
     ]
    },
-   "solution": "AWESTRUCK"
+   "solution": "AWESTRUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in amazement",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed",
+       "at": 3,
+       "note": "followed means came after, so one piece is written later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "We",
+       "at": 0
+      },
+      {
+       "words": "small",
+       "at": 14,
+       "gives": "S",
+       "note": "S is the abbreviation for small, as on clothes labels"
+      },
+      {
+       "words": "lorry",
+       "at": 20,
+       "gives": "TRUCK",
+       "note": "lorry is the British word for a truck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some astonished people trail a little goods vehicle along the road.",
+     "definitionFit": "Someone in this state is filled with wonder and astonishment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "followed"
+    }
+   }
   },
   {
    "number": 15,
@@ -278,7 +845,30 @@
      }
     ]
    },
-   "solution": "FANCYMAN"
+   "solution": "FANCYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lady's lover",
+      "at": 0,
+      "meaning": "an old-fashioned, disapproving term for a woman's sweetheart"
+     },
+     {
+      "text": "a dandy",
+      "at": 20,
+      "meaning": "a male who dresses in an elaborate, showy way"
+     }
+    ],
+    "explanation": {
+     "surface": "A woman's sweetheart takes great care over his clothes.",
+     "walkthrough": "The second reading takes the two words literally: a male who is ornate rather than plain.",
+     "definitionFit": "It is an old term for a woman's paramour, and taken literally it describes an ornately dressed male."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +892,31 @@
      }
     ]
    },
-   "solution": "MAKEENDSMEET"
+   "solution": "MAKEENDSMEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resolve fittingly",
+      "at": 0,
+      "meaning": "to give things conclusions that are proper, using an old adjective for suitable"
+     },
+     {
+      "text": "avoid debt",
+      "at": 21,
+      "meaning": "to live within your income"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone settles their affairs properly so as not to owe money.",
+     "walkthrough": "The first reading turns on 'meet' as an old adjective meaning proper or suitable, as in 'it is meet and right'.",
+     "definitionFit": "The idiom means earning just enough to cover your spending; word by word it can say bringing matters to a suitable conclusion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fittingly"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +930,41 @@
     "text": "Most active and singular cleric",
     "enumeration": "7"
    },
-   "solution": "SPRIEST"
+   "solution": "SPRIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most active",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "singular",
+       "at": 16,
+       "gives": "S",
+       "note": "S is the grammatical abbreviation for singular"
+      },
+      {
+       "words": "cleric",
+       "at": 25,
+       "gives": "PRIEST",
+       "note": "a priest is a member of the clergy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remarkable clergyman is the busiest of them all.",
+     "walkthrough": "'Singular' looks like 'remarkable', but it is the dictionary label opposed to plural.",
+     "definitionFit": "The superlative of spry, which means nimble and lively."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "singular"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +984,34 @@
      }
     ]
    },
-   "solution": "INTOTO"
+   "solution": "INTOTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entirely written in Latin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Entirely written in Latin",
+       "at": 0,
+       "note": "not a text wholly in that language, but the Latin way of saying 'entirely'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A document has not a word of English in it.",
+     "walkthrough": "The clue seems to describe a whole text; put a pause after 'Entirely' and it asks for that one word in Latin.",
+     "definitionFit": "This phrase, borrowed from Latin into English, means completely or as a whole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Entirely"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1025,42 @@
     "text": "Bill left free of charge",
     "enumeration": "6"
    },
-   "solution": "ACQUIT"
+   "solution": "ACQUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "free of charge",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is the abbreviation for account, a bill"
+      },
+      {
+       "words": "left",
+       "at": 5,
+       "gives": "QUIT",
+       "note": "to have quit a place is to have gone from it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invoice was handed over without payment being asked.",
+     "walkthrough": "'Free of charge' suggests costing nothing; here 'free' is a verb and the 'charge' is a criminal one.",
+     "definitionFit": "A jury that clears a defendant releases them from the accusation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1074,48 @@
     "text": "Solicitor consumes river fish",
     "enumeration": "5"
    },
-   "solution": "TROUT"
+   "solution": "TROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "consumes",
+       "at": 10,
+       "note": "consumes means eats or swallows, so one part takes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Solicitor",
+       "at": 0,
+       "gives": "TOUT",
+       "note": "a tout is someone who solicits for custom, such as a ticket seller"
+      },
+      {
+       "words": "river",
+       "at": 19,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer dines on a freshwater catch.",
+     "walkthrough": "'Solicitor' is not a lawyer here but a person who pesters people for business. 'River fish' splits in two.",
+     "definitionFit": "A freshwater swimmer, brown or rainbow, prized by anglers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Solicitor"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1129,39 @@
     "text": "Learns new skills with regard to rolling-stock",
     "enumeration": "8"
    },
-   "solution": "RETRAINS"
+   "solution": "RETRAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Learns new skills",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with regard to",
+       "at": 18,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "rolling-stock",
+       "at": 33,
+       "gives": "TRAINS",
+       "note": "rolling stock is the vehicles that run on a railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway worker is taught how to handle new carriages.",
+     "definitionFit": "Someone who does this is taught a different trade, often to change jobs."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +1175,39 @@
     "text": "Foreigner with a stake in property",
     "enumeration": "5"
    },
-   "solution": "ALIEN"
+   "solution": "ALIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreigner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15
+      },
+      {
+       "words": "stake in property",
+       "at": 17,
+       "gives": "LIEN",
+       "note": "a lien is a legal right over someone's property until a debt is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from overseas part-owns a house.",
+     "walkthrough": "The 'stake' is a legal term: the right to hold another person's property until they pay what they owe.",
+     "definitionFit": "Each is a person from another country, one who is not a citizen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stake"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1221,35 @@
     "text": "His appetites are all-consuming",
     "enumeration": "8"
    },
-   "solution": "OMNIVORE"
+   "solution": "OMNIVORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His appetites are all-consuming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His appetites are all-consuming",
+       "at": 0,
+       "note": "not a man ruled by his passions, but a creature that will eat every kind of food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is ruled by his overwhelming desires.",
+     "walkthrough": "'All-consuming' usually means obsessive; split it and it is literal, consuming all.",
+     "definitionFit": "Such a creature eats both plants and meat, so nothing is off the menu."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "all-consuming"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1263,48 @@
     "text": "Son entered match by agreement",
     "enumeration": "6"
    },
-   "solution": "UNISON"
+   "solution": "UNISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agreement",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entered",
+       "at": 4,
+       "note": "entered means went into, so one part is found within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "match",
+       "at": 12,
+       "gives": "UNION",
+       "note": "a match can be a marriage, a union of two people"
+      },
+      {
+       "words": "Son",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the genealogical abbreviation for son"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy was allowed to take part in a contest after a deal.",
+     "walkthrough": "The 'match' is a marriage rather than a game.",
+     "definitionFit": "People acting together in complete harmony are in accord."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1318,36 @@
     "text": "Aim to be where the campers are",
     "enumeration": "6"
    },
-   "solution": "INTENT"
+   "solution": "INTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN TENT",
+     "parts": [
+      {
+       "words": "where the campers are",
+       "at": 10,
+       "note": "campers sleep under canvas, so the words describe being inside their shelter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hopes to join the holidaymakers at their site.",
+     "walkthrough": "'Aim' looks like a verb running into the rest, but it is a noun and the whole definition.",
+     "definitionFit": "Both nouns mean a purpose, the thing a person plans to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Aim"
+    }
+   }
   },
   {
    "number": 26,
@@ -454,7 +1367,57 @@
      }
     ]
    },
-   "solution": "TAKINGON"
+   "solution": "TAKINGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tackling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "style",
+       "at": 24,
+       "gives": "TON",
+       "note": "ton is an old word for fashion or fashionable society, from French"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 9
+        },
+        {
+         "words": "sovereign",
+         "at": 11,
+         "gives": "KING",
+         "note": "a sovereign is a monarch, such as a king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confronts a monarch with great panache.",
+     "walkthrough": "The word for 'style' is borrowed from French, familiar from Regency novels, where 'the ton' is fashionable society.",
+     "definitionFit": "Someone confronting an opponent or accepting a challenge is doing this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "style"
+    }
+   }
   }
  ]
 }
