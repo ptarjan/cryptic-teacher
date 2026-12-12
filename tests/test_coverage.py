@@ -339,10 +339,64 @@ ac.CACHE, ac.LEDGERS, ac.corpus = saved
 # span, no source's outside it, and a series with no Gale archive has none.
 assert cov.scanless("ftcryptic", "1971-01-01") == ("gale", "by-hand-only")
 assert cov.scanless("ftcryptic", "1887-06-01") == ("none", "no-source")
-assert cov.scanless("telegraph", "1971-01-01") == ("none", "no-source")
+# The spans are gale_inbox's: the Telegraph's TGRH (1925-2000) is Gale's too.
+assert cov.scanless("telegraph", "1971-01-01") == ("gale", "by-hand-only")
+assert cov.scanless("telegraph", "2001-06-01") == ("none", "no-source")
+assert cov.scanless("cryptic", "1971-01-01") == ("none", "no-source")
 assert cov.scanless("times", "2014-12-31") == ("gale", "by-hand-only")
 assert cov.scanless("times", "2015-06-01") == ("none", "no-source")
 assert not cov.CAUSES[("gale", "by-hand-only")].actionable
+
+# A numbered series' missing number whose estimated date is inside a Gale
+# archive's years is Gale's by hand, not "no source"; one near an archive.org
+# periodical issue is archive.org's to fetch; one outside both has no source.
+by_number = {1000: "1950-01-07", 1100: "1951-12-08", 2000: "1970-01-03", 4000: "2008-06-14"}
+at = cov.estimated_dates(by_number)
+assert datetime.date.fromordinal(at(1050)).isoformat() == "1950-12-23", at(1050)
+assert datetime.date.fromordinal(at(4100)) > datetime.date(2008, 6, 14)
+assert cov.estimated_dates({})(5) is None
+led = cov.Ledger("listener", "numbers")
+led.exists, led.filed = {1050, 3000, 4100, 4500}, {1000}
+cov.claim_numbered_sources(led, "listener", by_number)
+assert led.claims[1050] == ("gale", "by-hand-only"), led.claims
+assert led.claims[3000] == ("gale", "by-hand-only"), led.claims
+assert 4500 not in led.claims, led.claims
+saved_p = cov.periodical_dates
+cov.periodical_dates = lambda series: ["1950-12-23"]
+led = cov.Ledger("listener", "numbers")
+led.exists, led.filed = {1050, 3000}, set()
+cov.claim_numbered_sources(led, "listener", by_number)
+assert led.claims[1050] == ("archive.org", "not-fetched"), led.claims
+assert led.claims[3000] == ("gale", "by-hand-only"), led.claims
+cov.periodical_dates = saved_p
+assert cov.CAUSES[("archive.org", "not-fetched")].actionable
+# no_source.json lists the runs of the keys with no source, in key order.
+assert cov.runs_of([1, 2, 3, 4, 5, 6], {1, 2, 4, 6}) == [[1, 2], [4, 4], [6, 6]]
+assert cov.runs_of(["1950-01-02", "1950-01-03", "1950-01-05"], {"1950-01-03", "1950-01-05"}) == [["1950-01-03", "1950-01-05"]]
+led = cov.Ledger("listener", "numbers")
+led.exists, led.filed = {1, 2, 3, 4}, {2}
+led.claims[4] = ("gale", "by-hand-only")
+led2 = cov.Ledger("canberra", "x")
+led2.exists = {"a"}
+assert cov.no_source({"listener": led, "canberra": led2}) == {"listener": {"unit": "numbers", "count": 2, "runs": [[1, 1], [3, 3]]}}
+
+# The Trove ledger read is the newest of this host's copy and the desktop's
+# published live one; none at all reads as no age.
+
+
+with tempfile.TemporaryDirectory() as _d:
+    _d = Path(_d)
+    _local, _live = _d / "trove-filed.jsonl", _d / "live.jsonl"
+    _local.write_text("{}\n")
+    os.utime(_local, (1_700_000_000, 1_700_000_000))
+    _saved = cov.media_manifest.trove_ledger, cov.TROVE_LIVE
+    cov.media_manifest.trove_ledger, cov.TROVE_LIVE = lambda cache: _local, _live
+    assert cov.trove_ledger_path()[0] == _local and cov.trove_ledger_path()[1] > 3
+    _live.write_text("{}\n")
+    assert cov.trove_ledger_path()[0] == _live and cov.trove_ledger_path()[1] < 1
+    _local.unlink(), _live.unlink()
+    assert cov.trove_ledger_path() == (_local, None)
+    cov.media_manifest.trove_ledger, cov.TROVE_LIVE = _saved
 
 # Gale pages already downloaded are never "no source": each is downloaded and
 # awaiting reading, read and incomplete, or filed, whichever paper it is of.

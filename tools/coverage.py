@@ -271,6 +271,37 @@ class Ledger:
                 "reprinted": len(self.reprinted & self.filed), "buckets": rows, "notes": self.notes}
 
 
+def runs_of(keys, unsourced):
+    """[[first, last]] runs of `unsourced` among `keys`: consecutive keys of
+    `keys` (sorted, every key that exists) that are all in `unsourced`."""
+    out = []
+    for key in sorted(keys):
+        if key in unsourced:
+            if out and out[-1][2]:
+                out[-1][1] = key
+            else:
+                out.append([key, key, True])
+        elif out:
+            out[-1][2] = False
+    return [[a, b] for a, b, _ in out]
+
+
+def no_source(ledgers):
+    """{series: {"unit", "runs"}} of the keys left in ("none", "no-source"),
+    runs in key order: print dates for a printed daily, numbers otherwise.
+    Keys that are neither (an undated "No <n>") are left out. The standing
+    source discovery job (tools/source_discovery.py) reads only this."""
+    out = {}
+    for s, led in sorted(ledgers.items()):
+        if led.unit not in ("print dates", "numbers"):
+            continue
+        keys = {k for k in led.exists | led.filed if isinstance(k, int) or re.fullmatch(r"\d{4}-\d\d-\d\d", str(k))}
+        lost = {k for k in keys - led.filed if led.claims.get(k, ("none", "no-source")) == ("none", "no-source")}
+        if lost:
+            out[s] = {"unit": led.unit, "count": len(lost), "runs": runs_of(keys, lost)}
+    return out
+
+
 def jsonl(path):
     try:
         with open(path, encoding="utf-8") as f:
@@ -498,21 +529,112 @@ def gale_pages(filer):
             yield series, doc["date"], "downloaded", None
 
 
-#: The Gale archives of the Alberta Research Portal by series: (first, last)
-#: print date held. A date archive.org lacks inside one is there by hand only.
-GALE_SPANS = {
-    # The Times Digital Archive: the portal's issue lists hold nothing from
-    # 2015 on (all 533 lookups of 2015-2019 dates in gale_docs' cache say
-    # "Gale has no issue that day", read 2026-10-21), so gale_inbox.YEARS ends 2014.
-    "times": ("1785-01-01", "2014-12-31"),
-    "ftcryptic": ("1888-01-02", "2010-12-31"),    # Financial Times Historical Archive
-}
+@functools.cache
+def gale_spans():
+    """{series: (first, last)} print dates the portal's Gale archives hold a
+    series' crossword in, read off the modules that fetch them (gale_inbox's
+    TTDA years and its OTHERS and SUNDAYS rows, gale_listener's and
+    gale_mephisto's years), so no span is kept here. A date archive.org lacks
+    inside one is there by hand only. The Times Digital Archive's portal issue
+    lists hold nothing from 2015 on (read 2026-10-21), so gale_inbox.YEARS
+    ends 2014."""
+    import gale_inbox
+    import gale_listener
+    import gale_mephisto
+
+    def span(first_year, last_year):
+        return f"{first_year}-01-01", f"{last_year}-12-31"
+
+    out = {"times": span(gale_inbox.YEARS[0], gale_inbox.YEARS[-1]),
+           "listener": span(gale_listener.FIRST_YEAR, gale_listener.TIMES_LAST_YEAR),
+           "mephisto": (gale_mephisto.FIRST.isoformat(), gale_mephisto.LAST.isoformat())}
+    for other in (*gale_inbox.OTHERS.values(), *gale_inbox.SUNDAYS.values()):
+        out[other.series] = span(other.years[0], other.years[-1])
+    # The Independent on Sunday's numbered series is the INDA Sundays.
+    out["indysunday"] = span(gale_inbox.SUNDAYS["INDA"].years[0], gale_inbox.SUNDAYS["INDA"].years[-1])
+    return out
 
 
 def scanless(series, date):
     """The (source, cause) of a print date no archive.org item holds."""
-    span = GALE_SPANS.get(series)
+    span = gale_spans().get(series)
     return ("gale", "by-hand-only") if span and span[0] <= date <= span[1] else ("none", "no-source")
+
+
+def estimated_dates(by_number):
+    """A function n -> estimated ordinal print date of puzzle number n, off
+    `by_number` {number: ISO date} of the filed ones: interpolated between
+    the filed numbers either side, else carried on from the nearest end at
+    the pace of its last (or first) 20. None with fewer than two dated."""
+    pts = sorted((n, datetime.date.fromisoformat(d).toordinal()) for n, d in by_number.items()
+                 if d and isinstance(n, int))
+    if len(pts) < 2:
+        return lambda n: None
+    nums = [n for n, _ in pts]
+
+    def pace(a, b):
+        return (b[1] - a[1]) / max(b[0] - a[0], 1)
+
+    low, high = pace(pts[0], pts[min(20, len(pts) - 1)]), pace(pts[max(len(pts) - 21, 0)], pts[-1])
+
+    def at(n):
+        i = bisect.bisect_left(nums, n)
+        if i == 0:
+            return round(pts[0][1] - (pts[0][0] - n) * low)
+        if i == len(pts):
+            return round(pts[-1][1] + (n - pts[-1][0]) * high)
+        (n1, d1), (n2, d2) = pts[i - 1], pts[i]
+        return round(d1 + (n - n1) * (d2 - d1) / max(n2 - n1, 1))
+    return at
+
+
+#: How far (days) a number's estimated date may sit from an archive.org
+#: periodical issue's date for the issue to be taken as that number's.
+ISSUE_SLACK = 4
+
+
+def periodical_dates(series):
+    """Sorted ISO dates of the issues of `series` an archive.org periodical
+    collection holds that nothing here fetched yet: pub_listener (the
+    editions fetcher's listener group listing) and pub_nation (fetch_nation_scans'
+    ids.json). Empty where the listing was never cached."""
+    import fetch_archive_org_editions as fe
+    import fetch_nation_scans
+    import scan_fetch
+    if series == "listener":
+        docs = (fe.held_rows(fe.IA_GROUPS).get("listener") or {}).get("docs") or []
+        return sorted({str(d["date"])[:10] for d in docs if d.get("date")})
+    if series == "nation":
+        try:
+            ids = json.loads((downloads.NATION_SCANS / fetch_nation_scans.LISTING).read_text())["ids"]
+        except (OSError, ValueError, KeyError):
+            return []
+        return sorted({d for i in ids if (d := scan_fetch.issue_date(i))})
+    return []
+
+
+def claim_numbered_sources(led, series, by_number):
+    """Claim each missing number of `series` no source claimed yet whose
+    estimated print date falls inside a Gale archive's years (gale
+    by-hand-only) or on an archive.org periodical issue (archive.org
+    not-fetched: fetch_archive_org_editions takes it)."""
+    span = gale_spans().get(series)
+    issues = periodical_dates(series)
+    if not span and not issues:
+        return
+    at = estimated_dates(by_number)
+    ordinals = [datetime.date.fromisoformat(d).toordinal() for d in issues]
+    for n in sorted(led.exists - led.filed):
+        if n in led.claims:
+            continue
+        day = at(n)
+        if day is None:
+            continue
+        i = bisect.bisect_left(ordinals, day)
+        if any(abs(o - day) <= ISSUE_SLACK for o in ordinals[max(i - 1, 0):i + 1]):
+            led.claim(n, "archive.org", "not-fetched")
+        elif span and span[0] <= datetime.date.fromordinal(day).isoformat() <= span[1]:
+            led.claim(n, "gale", "by-hand-only")
 
 
 def printed(series, paper, today):
@@ -604,6 +726,11 @@ def claim_dated(led, source, dates, cause):
 
 
 def build(today=None):
+    return render(collect(today))
+
+
+def collect(today=None):
+    """{series: Ledger} of every series' puzzles and claims as of `today`."""
     import file_archive_org_puzzles as filer  # slow (the OCR stack), once
     today = today or datetime.datetime.now().astimezone().date()
     ledgers = {}
@@ -661,6 +788,7 @@ def build(today=None):
                 led.claim(n, blog, cause)
                 if blog == "gale":
                     gale_seen[s][gale_state(cause, n in led.filed)] += 1
+        claim_numbered_sources(led, s, archive_coverage.corpus(s)[1])
         ledgers[s] = led
     if "ftcryptic" in ledgers:
         for _n, date, cause in ft_pdf_rows():
@@ -671,6 +799,11 @@ def build(today=None):
             f"{tally[k]} {k}" for k in GALE_STATES if tally[k]))
     ledgers["canberra"] = trove()
     ledgers["book"] = books()
+    return ledgers
+
+
+def render(ledgers):
+    """The ledger document of `ledgers` ({series: Ledger}): collect()'s."""
     return {"at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
             "series": {s: led.result() for s, led in sorted(ledgers.items())}}
 
@@ -772,8 +905,39 @@ def _trove_listed():
     return [p.parent.name for p in TROVE.glob("*/meta.json")]
 
 
+#: The desktop's live Trove filer ledger, published to the share beside the
+#: manifests this host copies out (tmp name, then rename). The desktop files
+#: Trove, so its ledger is the current one; the copy on this host's SSD is
+#: only what was last copied to it (Oct 17 on 2026-12-12, before the desktop's
+#: re-reads of the zones-not-fetched rows).
+TROVE_LIVE = downloads.ROOT / "_manifests" / "trove-filed.live.jsonl"
+#: A Trove ledger older than this (days) is flagged in the canberra notes.
+TROVE_STALE_DAYS = 3
+
+
+def trove_ledger_path():
+    """(path, age in days) of the newest Trove filer ledger this host can
+    read: media_manifest.trove_ledger(TROVE) or the desktop's published
+    TROVE_LIVE."""
+    now = datetime.datetime.now().timestamp()
+    found = []
+    for path in (media_manifest.trove_ledger(TROVE), TROVE_LIVE):
+        try:
+            found.append((path.stat().st_mtime, path))
+        except OSError:
+            pass
+    if not found:
+        return media_manifest.trove_ledger(TROVE), None
+    at, path = max(found)
+    return path, (now - at) / 86400
+
+
 def trove():
     led = Ledger("canberra", "Trove articles read as a cryptic")
+    ledger_path, age = trove_ledger_path()
+    if age is not None and age > TROVE_STALE_DAYS:
+        led.notes.append(f"Trove filer ledger read is {age:.0f} days old ({ledger_path.name}): zones-arrived "
+                         "counts rows read before their clue columns landed and re-read since by the desktop")
     # A reprint filed as the London Times or Guardian puzzle it is counts too.
     led.filed = ({p.stem for p in (ROOT / "puzzles" / "canberra").glob("*/canberra-*.json")}
                  | reprinted_ids("canberra"))
@@ -781,7 +945,7 @@ def trove():
     read = set()
     dates = trove_dates()
     zones = file_trove_puzzles.zones_of(TROVE)
-    for r in scan_queue.ledger_rows(media_manifest.trove_ledger(TROVE), "article").values():
+    for r in scan_queue.ledger_rows(ledger_path, "article").values():
         art = str(r.get("article"))
         read.add(art)
         if r.get("skip"):
@@ -950,7 +1114,8 @@ def note(ledger, previous):
 
 
 def daily(dry):
-    ledger = build()
+    ledgers = collect()
+    ledger = render(ledgers)
     try:
         previous = json.loads((STATE / "latest.json").read_text())
     except (OSError, ValueError):
@@ -963,6 +1128,7 @@ def daily(dry):
         if (STATE / "latest.json").exists():
             os.replace(STATE / "latest.json", STATE / "previous.json")
         (STATE / "latest.json").write_text(json.dumps(ledger, indent=1))
+        (STATE / "no_source.json").write_text(json.dumps(no_source(ledgers), indent=1))
     if text is None:
         print("\nno recoverable bucket and no regression: no note")
         return ledger, None
