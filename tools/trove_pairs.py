@@ -7,6 +7,11 @@ series, not the next crossword article (the Quick's, or the other cryptic's, gri
 on 34 saved grids, 27 did not). tools/solutions_wanted.py (the want list's edition) and tools/fetch_trove.py
 (which fetches the grid and writes pairs.tsv) both pair through candidates().
 
+One exception, which same_series does not make: from 1989 the Quick's article prints both "Yesterday's quick" and
+"Yesterday's cryptic" as two square zones of its own, so a cryptic's printed solution may sit in the Quick article of the
+next day. tools/fetch_trove.py `solutions --thumbnails` (solve_by_thumbnail) takes that one only when the thumbnail's
+blocks are the puzzle's own (thumbnail_for), never by its place or caption: the Quick's own solution cannot match.
+
 Only a lag of one day is measured ("Yesterday's solution"). A puzzle whose next day has no article of its
 series in Trove's index gets no candidate; that is an index gap, not a rule.
 """

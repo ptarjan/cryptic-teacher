@@ -810,6 +810,143 @@ def solve_puzzle(tv, out, solutions, pid, day, lags=(1,)):
     return f"{pid}: no solution grid in {len(cands)} candidate article(s)"
 
 
+#: Written into a Quick article's solution_full.json once every solution-looking grid of it is cached (fetch_thumbnails).
+THUMBNAILS = "thumbnails"
+
+
+def thumbnails_done(zones, aid):
+    """Whether article `aid`'s solution_full.json was written by fetch_thumbnails (every solution-looking zone of it)."""
+    try:
+        with open(os.path.join(zones, str(aid), SOLUTION_JSON)) as f:
+            j = json.load(f)
+        return bool(j.get(THUMBNAILS)) and j.get("version") == SOLUTION_VERSION
+    except (OSError, ValueError):
+        return False
+
+
+def fetch_thumbnails(tv, out, zones, aid):
+    """Cache EVERY solution-looking grid of Quick article `aid` at full scale (<zones>/<aid>/zone<N>_full.png) and list
+    them all in its solution_full.json (marked "thumbnails"): from 1989 the Quick's article prints both "Yesterday's
+    quick" and "Yesterday's cryptic" as two small square zones of its own, the paper's cryptic's solution among them
+    (fetch_solution keeps only the smallest, which is the Quick's). Which one is a cryptic's is not told here: it is a
+    puzzle's block pattern that does that (thumbnail_for). An earlier solution_full.json is moved aside, never deleted.
+    Returns the image paths."""
+    if thumbnails_done(zones, aid):
+        return solution_images(zones, aid)
+    if not os.path.exists(os.path.join(out, str(aid), "meta.json")):
+        tv.fetch_article(aid)
+    with open(os.path.join(out, str(aid), "meta.json")) as f:
+        meta = json.load(f)
+    with open(os.path.join(out, str(aid), "ocr.txt")) as f:
+        ocr = f.read()
+    d = os.path.join(zones, str(aid))
+    os.makedirs(d, exist_ok=True)
+    names, sizes, level = [], [], None
+    for i, z in solution_zones(meta, ocr):
+        img, level = tv.crop(z["page"], z, min_width=FULL_WIDTH, margin=SOLUTION_MARGIN)
+        if looks_like_grid(img):
+            name = f"zone{i}_full.png"
+            keep_old(os.path.join(d, name), img)
+            with atomic(os.path.join(d, name), "wb") as f:
+                img.save(f, format="PNG")
+            names.append(name)
+            sizes.append(list(img.size))
+    path = os.path.join(d, SOLUTION_JSON)
+    if os.path.exists(path):
+        n = 1
+        while os.path.exists(f"{path}.replaced-{n}"):
+            n += 1
+        os.rename(path, f"{path}.replaced-{n}")
+    with atomic(path) as f:
+        json.dump({"version": SOLUTION_VERSION, "fetched": datetime.datetime.now(datetime.timezone.utc).isoformat(
+            timespec="seconds"), "images": names, "sizes": sizes, "level": level, "margin": SOLUTION_MARGIN,
+            THUMBNAILS: True}, f)
+    return solution_images(zones, aid)
+
+
+def thumbnail_for(images, grid, rival_grids=()):
+    """The one of the grid `images` (paths) that is the printed solution of a puzzle whose blocks are `grid` (rows of
+    "#" and "."), or None: its framed lattice surely the puzzle's blocks (trove_solution_ocr.zone_fits), its lights
+    holding letters, and no other image of the list, nor a grid in `rival_grids` (the Quick's own, when the images are
+    its thumbnails), fitting as surely. Never by position or caption: a Quick's solution has the Quick's blocks, so
+    it cannot be a cryptic's however it is placed."""
+    import trove_solution_ocr as T
+    fits = []
+    for p in images:
+        gray = T.zone_gray(p, len(grid))
+        fit = T.zone_fits(gray, grid, [])
+        if fit is not None and fit[0][1] and T.zone_filled(gray, grid):
+            fits.append((p, gray))
+    if len(fits) != 1:
+        return None
+    p, gray = fits[0]
+    for g in rival_grids:
+        if g and len(g) == len(grid) and list(g) != list(grid):
+            try:
+                if T.zone_lattice(gray, g)[2]:
+                    return None
+            except ValueError:
+                pass
+        elif g and list(g) == list(grid):
+            return None
+    return p
+
+
+def puzzle_grid_of(pid):
+    """The block grid (rows of "#" and ".") of held puzzle `pid`, None when it is not held."""
+    import puzzle_paths
+    import trove_solution_ocr
+    try:
+        with open(puzzle_paths.find(pid)) as f:
+            return trove_solution_ocr.puzzle_grid(json.load(f))
+    except (SystemExit, OSError, ValueError, KeyError, IndexError):
+        return None
+
+
+def quick_candidates(out, day, lags=(1,)):
+    """[(Quick article id, date)] that may print the thumbnail of the cryptic of `day`: the Quick's article of each lag
+    in `lags`, a lag past the first only when no crossword article of the days between is indexed (a day the paper did
+    not print: a weekend's solution comes a day late)."""
+    import trove_pairs
+
+    def hits_of(d):
+        return [(a, t) for a, t, _ in index_by_date(out, d.year).get(d, ())
+                if CROSSWORDISH.search(t) and not re.search(r"quiz", t, re.IGNORECASE)]
+    got = []
+    for lag in lags:
+        if any(hits_of(day + datetime.timedelta(days=k)) for k in range(1, lag)):
+            break
+        got += [(a, d) for a, d, _ in trove_pairs.candidates(hits_of, "quick", day, (lag,))]
+    return list(dict.fromkeys(got))
+
+
+def solve_by_thumbnail(tv, out, solutions, pid, day, lags=(1,)):
+    """Look for puzzle `pid`'s printed solution among the thumbnails of the Quick article of the next day
+    (trove_pairs.same_series never offers it: a cryptic's grid is not "the Quick's"), and record the pair in pairs.tsv when
+    one of them has the puzzle's own blocks (thumbnail_for). Returns a log line; "no solution" names the cause."""
+    grid = puzzle_grid_of(pid)
+    if not grid:
+        return f"{pid}: no solution looked for, the puzzle is not held"
+    cands = quick_candidates(out, day, lags)
+    if not cands:
+        return f"{pid}: no solution thumbnail, no Quick article indexed on the next day"
+    import trove_solution_ocr
+    why = []
+    for aid, when in cands:
+        images = fetch_thumbnails(tv, out, solutions, aid)
+        if not images:
+            why.append(f"{aid} has no solution-looking zone")
+            continue
+        rival = trove_solution_ocr.zone_grid(Path(out) / aid / "grid.jpg") if (Path(out) / aid / "grid.jpg").exists() else None
+        hit = thumbnail_for(images, grid, [rival] if rival else [])
+        if hit:
+            with open(os.path.join(solutions, PAIRS), "a", encoding="utf-8") as f:
+                f.write(f"{pid}\t{aid}\t{day}\tlag{(when - day).days}\n")
+            return f"{pid}: {aid} {os.path.basename(hit)}"
+        why.append(f"{aid} holds {len(images)} grid(s), none with its blocks")
+    return f"{pid}: no solution thumbnail matches its blocks ({'; '.join(why)})"
+
+
 def wanted_articles(want, year=None, out=None):
     """[(article id, date)] of the Canberra rows of the want-list tsv (solutions_wanted.py --tsv),
     oldest first, those of `year` only when given. The edition is trove/<article>/<date>; a row whose
@@ -998,6 +1135,9 @@ def main():
     ap.add_argument("--requests", help="solutions: take the puzzles of this tsv (desktop's request: article, puzzle, date, ...)"
                     " instead of --want's, and look for them at --lags too")
     ap.add_argument("--lags", default="1", help="solutions: days later to look, e.g. 1 or 2-9 (pairs.tsv records lagN)")
+    ap.add_argument("--thumbnails", action="store_true",
+                    help="solutions: look only in the Quick article's solution thumbnails (solve_by_thumbnail), for the puzzles "
+                    "not yet paired at a lag of one; a pair needs the thumbnail to have the puzzle's own blocks")
     ap.add_argument("--want", help="solutions: the want-list tsv (solutions_wanted.py --tsv) to take articles from")
     a = ap.parse_args()
     stop_at = time.time() + a.seconds if a.seconds else float("inf")
@@ -1016,6 +1156,8 @@ def main():
             lags, ids = (1,), list(days)
         elif by_puzzle:
             done = paired(a.solutions_out)
+            if a.thumbnails:
+                done = {pid for pid, aid, lag in pair_rows(a.solutions_out) if lag == 1 and solution_images(a.solutions_out, aid)}
             days = dict(wanted_puzzles(a.want, a.year)) if a.want else {}
             if a.requests:
                 with open(a.requests, encoding="utf-8") as fh:
@@ -1030,8 +1172,8 @@ def main():
         def one(aid):
             if a.limit and len(made) >= a.limit:
                 return None
-            said = solve_puzzle(tv, a.out, a.solutions_out, aid, days[aid], lags) if by_puzzle \
-                else fetch_solution(tv, a.out, a.solutions_out, aid)
+            said = (solve_by_thumbnail if a.thumbnails else solve_puzzle)(tv, a.out, a.solutions_out, aid, days[aid], lags) \
+                if by_puzzle else fetch_solution(tv, a.out, a.solutions_out, aid)
             if said and "no solution" not in said:
                 made.append(aid)
             return said
