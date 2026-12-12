@@ -95,6 +95,7 @@ import clue_types
 import definitions
 import groups
 import mend_cryptic_definition
+import mend_crossref_words
 import mend_misprinted_clue
 import mend_run_on_clues
 import repairs
@@ -1035,6 +1036,17 @@ def mend_stale_definition_offsets(path):
     if mended:
         fetch_puzzle.write_puzzle_file(path, puzzle)
     return mended, refused
+
+
+def quote_crossref_words(path):
+    """([mended], [ambiguous]) words-less `gives` blocks of the puzzle file at `path` that stand for a
+    cross-reference number of the clue ("about 6": the OO of 6 down): `words` and `at` set to the number
+    (mend_crossref_words), with the file rewritten when any was mended. Several candidates are listed, not chosen."""
+    puzzle = read_puzzle_file(path)
+    done, left = mend_crossref_words.mend_puzzle(puzzle)
+    if done:
+        fetch_puzzle.write_puzzle_file(path, puzzle)
+    return done, left
 
 
 def cut_run_on_clues(path):
@@ -2230,6 +2242,16 @@ def main(argv):
     else:
         print(f"no {pending.name}, so nothing to apply — checking "
               f"{shown} as it stands")
+
+    quoted, unsure = quote_crossref_words(path)
+    if quoted:
+        print(f"\nblocks with no clue words that stand for a cross-reference number, given it as their "
+              f"`words` in {shown}: {', '.join(quoted)}")
+    if unsure:
+        print("\nblocks with no clue words, and the clue's bare numbers do not pair with them one to one "
+              "(give each such block its number as `words`, with its `at`):")
+        for line in unsure:
+            print(f"  {line}")
 
     stale, stuck = mend_stale_definition_offsets(path)
     if stale:
