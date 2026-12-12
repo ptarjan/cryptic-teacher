@@ -8,7 +8,9 @@ busy while
 - a game runs there: GAMES by process name, or any process run from a
   GAME_DIRS folder (Paul installs his games on D:, so a small one that
   barely touches the GPU, like Mina the Hollower, still counts), or
-- VLC has a video open (its window title names the file), or
+- a video plays: VLC has one open (its window title names the file), or the
+  GPU's video decoder is working for a program (a video playing in Chrome,
+  paused ones not), or
 - its 3D engines are more than GPU_3D percent busy, summed over every
   process but VLM_SERVERS (llama-server's CUDA work shows there as 3D).
 
@@ -106,7 +108,7 @@ def verdict(reading):
     if reading["games"]:
         return "game: playing " + ", ".join(sorted(set(reading["games"])))
     if reading.get("video"):
-        return "vlc: playing " + ", ".join(sorted(set(reading["video"])))
+        return "video: playing " + ", ".join(sorted(set(reading["video"])))
     if reading["gpu3d"] > GPU_3D:
         return f"3D engines {reading['gpu3d']:.0f}% busy"
     return None

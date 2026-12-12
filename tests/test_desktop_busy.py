@@ -51,7 +51,7 @@ try:
           db.verdict({**reading(), "pending": True}))
     check("a game running makes it busy", True, bool(db.verdict(reading(games=["Wow"]))))
     check("a game's reason says game", "game: playing Wow", db.verdict(reading(games=["Wow"])))
-    check("VLC with a video open makes it busy, the reason says vlc", "vlc: playing a.mkv", db.verdict(reading(video=["a.mkv"])))
+    check("VLC with a video open makes it busy, the reason says video", "video: playing a.mkv", db.verdict(reading(video=["a.mkv"])))
     check("a reading without video (old probe) is not busy", None, db.verdict({"games": [], "gpu3d": 0.0, "serving": []}))
     check("3D at the threshold is not busy", None, db.verdict(reading(gpu3d=db.GPU_3D)))
     check("3D over the threshold is busy", True, bool(db.verdict(reading(gpu3d=db.GPU_3D + 1))))
@@ -67,6 +67,8 @@ try:
     check("the probe script is told the VLM's process names", True,
           "$Vlm = 'llama-server', 'llama-swap'" in script and "-Name $Vlm" in script)
     check("the probe script looks for VLC windows", True, "Get-Process -Name vlc" in script and "MainWindowTitle" in script)
+    check("the probe script counts programs the video decoder works for", True, "engtype_VideoDecode" in script)
+    check("Chrome decoding a video makes it busy", "video: playing chrome", db.verdict(reading(video=["chrome"])))
 
     T = tmp
     db.STATE = T

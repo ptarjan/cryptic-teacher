@@ -6,7 +6,9 @@
 # (tools/ocr_remote.py serve) and the GPU OCR server (tools/ocr_gpu.py serve)
 # running here, the free physical memory in MB, and the VLC windows playing a
 # video ($video: VLC titles its window "<file> - VLC media player" while a file
-# is open, plain "VLC media player" when idle).
+# is open, plain "VLC media player" when idle), plus every program the GPU's video
+# decoder is working for (a video playing in Chrome, or any player; it stops once
+# the video is paused), named by process.
 $ProgressPreference = 'SilentlyContinue'
 $games = @(Get-Process -Name $Names -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })
 # Any program run from a game folder ($GameDirs, less $NotGameDirs) is a game too.
@@ -16,8 +18,11 @@ $games += @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
 $video = @(Get-Process -Name vlc -ErrorAction SilentlyContinue | Where-Object { $t = $_.MainWindowTitle; $t -and $t -ne 'VLC media player' } | ForEach-Object { $_.MainWindowTitle -replace ' - VLC media player$', '' })
 $serving = @(Get-CimInstance Win32_Process -Filter "Name='python.exe' AND (CommandLine LIKE '%ocr_remote.py serve%' OR CommandLine LIKE '%ocr_gpu.py serve%')" | ForEach-Object { $_.ProcessId })
 $ours = @(Get-Process -Name $Vlm -ErrorAction SilentlyContinue | ForEach-Object { "pid_$($_.Id)_" }) + @($serving | ForEach-Object { "pid_$($_)_" })
-$sets = @(Get-Counter '\GPU Engine(*engtype_3D)\Utilization Percentage' -SampleInterval 1 -MaxSamples 3 -ErrorAction SilentlyContinue)
-$others = $sets.CounterSamples | Where-Object { $i = $_.InstanceName; -not ($ours | Where-Object { $i.StartsWith($_) }) }
+$sets = @(Get-Counter '\GPU Engine(*engtype_3D)\Utilization Percentage', '\GPU Engine(*engtype_VideoDecode)\Utilization Percentage' -SampleInterval 1 -MaxSamples 3 -ErrorAction SilentlyContinue)
+$others = $sets.CounterSamples | Where-Object { $i = $_.InstanceName; $i -like '*engtype_3D' -and -not ($ours | Where-Object { $i.StartsWith($_) }) }
+# A program the video decoder worked for in any sample is playing video.
+$decPids = @($sets.CounterSamples | Where-Object { $_.InstanceName -like '*engtype_VideoDecode' -and $_.CookedValue -gt 0 } | ForEach-Object { if ($_.InstanceName -match '^pid_(\d+)_') { [int]$Matches[1] } } | Sort-Object -Unique)
+if ($decPids) { $video += @(Get-Process -Id $decPids -ErrorAction SilentlyContinue | ForEach-Object { $_.Name } | Sort-Object -Unique) }
 $gpu = ($others | Measure-Object -Property CookedValue -Sum).Sum / [math]::Max(1, $sets.Count)
 $freeMB = [int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1024)
 # The game-guard's flag: written when a game starts, before it drains and stops llama-server (up to 60s),
