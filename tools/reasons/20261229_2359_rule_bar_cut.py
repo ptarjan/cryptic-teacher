@@ -12,7 +12,7 @@ blank (verdicts, checked first) whose cached rapid reads then hold a word box wi
 from fix_reasons import Reason
 
 TEXT = "page written with a clue lost, two columns' rows read as one box across the rule's bar, the row cut at the bar since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-12T01:28:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
