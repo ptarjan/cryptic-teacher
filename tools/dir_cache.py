@@ -158,6 +158,8 @@ def listed(d):
 _KEPT = {}
 #: Bytes of a ledger a kept fold (appended's `keep`) may trail before it is written again.
 KEEP_EVERY = 4 << 20
+#: Bytes of the appended part of a ledger appended() reads and folds at a time.
+READ_CHUNK = 8 << 20
 
 
 def _keep_path(keep, ledger):
@@ -310,24 +312,35 @@ def _appended(ledger, start, fold, keep, k, copy, squeeze=False):
             if squeeze and kept and not compacted(acc):  # only a kept fold is looked at: rows folded since share per call
                 base, rewrite = {}, True
         fh.seek(done)
-        data = fh.read()
-        if copy and acc is not None and data:
-            acc = dict(acc)  # readers of the acc given before keep theirs, unchanged
-    end = data.rfind(b"\n") + 1
-    # Line by line off `data`, not data[:end].split(): that was a copy of the appended bytes and a list of every
-    # line of them, ~3x a whole ledger at a cold start (the filed.jsonl fold's ~125 MB of lines).
-    pos = 0
-    while pos < end:
-        nl = data.find(b"\n", pos, end)
-        line = data[pos:nl]
-        pos = nl + 1
-        if line.strip():
-            fold(acc, line)
+        # The appended bytes in chunks of READ_CHUNK, not whole: a cold fold of filed.jsonl held its 153 MB as one bytes object
+        # beside the rows it made (12-11 profile: 146 MB at a unit's start). Each chunk is folded to its last newline; the
+        # line it ends in is carried to the next, as a last line without its newline is no row yet.
+        carry, last, copied = b"", tail, False
+        while True:
+            chunk = fh.read(READ_CHUNK)
+            if not chunk:
+                break
+            if copy and acc is not None and not copied:
+                acc = dict(acc)  # readers of the acc given before keep theirs, unchanged
+                copied = True
+            data = carry + chunk if carry else chunk
+            end = data.rfind(b"\n") + 1
+            # Line by line off `data`, not data[:end].split(): that was a copy of the appended bytes and a list of every
+            # line of them.
+            pos = 0
+            while pos < end:
+                nl = data.find(b"\n", pos, end)
+                line = data[pos:nl]
+                pos = nl + 1
+                if line.strip():
+                    fold(acc, line)
+            carry = data[end:]
+            done += end
+            # The last 64 bytes of the bytes consumed so far, without joining them to all that was appended.
+            if end:
+                last = data[end - 64:end] if end >= 64 else (last + data[:end])[-64:]
     if squeeze and copy and acc is not None:
         compact_changed(acc, base)
-    done += end
-    # The last 64 bytes of the bytes consumed so far, without joining them to all that was appended.
-    last = data[end - 64:end] if end >= 64 else (tail + data[:end])[-64:]
     if keep and (rewrite or done - _KEPT.get(k, 0) >= KEEP_EVERY):
         _keep_save(_keep_path(keep, ledger), (st.st_ino, done, last, acc))
         _KEPT[k] = done

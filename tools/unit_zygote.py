@@ -50,6 +50,17 @@ def preload(modules):
         except ModuleNotFoundError as err:
             if (err.name or "").partition(".")[0] in reach:
                 raise
+    # The code keys every unit asks (scan_current, solution_key): worked out once here, so each forked unit holds the answers
+    # the zygote's heap shares and never reads the tools/ tree to hash it (12-11 profile: the largest allocation before a
+    # unit's first page). A tree that moves makes the zygote stale, and it is restarted.
+    fa = sys.modules.get("file_archive_org_puzzles")
+    if fa is not None:
+        try:
+            fa.scan_key()
+            fa.sized_scan_key()
+            fa.solution_key()
+        except Exception as err:  # a key that cannot be worked out here is worked out by the unit, as before
+            print(f"unit_zygote: code keys not preloaded: {err}", file=sys.stderr, flush=True)
 
 
 def unit_process(req, sock):

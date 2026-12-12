@@ -26382,7 +26382,13 @@ def scan_keys(opaque, texts=None):
         return _SCAN_KEYS[opaque]
     import code_reach
     me = "file_archive_org_puzzles"
-    papers, tables = paper_defs(ast.parse((texts or {}).get(me) or Path(__file__).read_text(encoding="utf-8")))
+    if texts is None:
+        # Kept for this tools/ tree (code_reach._kept, as the keys below are): parsing this ~2 MB module for its Paper names was
+        # ~200 MB and seconds at the start of every unit, the largest allocation before the first page (12-11 profile: 340 MB).
+        found = code_reach._kept(["paper_defs", me], lambda: [sorted(x) for x in paper_defs(ast.parse(Path(__file__).read_text(encoding="utf-8")))])
+        papers, tables = set(found[0]), set(found[1])
+    else:
+        papers, tables = paper_defs(ast.parse(texts.get(me) or Path(__file__).read_text(encoding="utf-8")))
     left = tuple(f"{me}.{n}" for n in sorted(papers | tables))
     shared = code_reach.key(me, SCAN_ROOTS, texts, opaque=opaque + left)
     out = {}
@@ -28855,6 +28861,60 @@ def _fold_known(known, line):
             known[row["edition"]] = _known_row(row)
 
 
+#: UNIT_ROW_FIELDS (a unit's narrow fold of a ledger): what the solution links (scan_of, only_current, prize_rescan) and a
+#: neighbouring edition's scan are read from, a row's other fields (its verdicts, clues, answers: ~90% of a ledger's bytes)
+#: being read only of the unit's own editions (ledger_row).
+UNIT_ROW_FIELDS = ("edition", "scan", "scanKey", "solOnly")
+
+
+def _fold_scans(known, line):
+    for row in scan_queue.parse_line(line):
+        if "edition" in row:
+            known[row["edition"]] = {k: row[k] for k in UNIT_ROW_FIELDS if k in row}
+
+
+def _scans_known(ledger):
+    """{edition: its last row's UNIT_ROW_FIELDS} of `ledger` for a unit, which reads the whole row of its own editions alone
+    (ledger_row): the fold of every row (dir_cache.appended, ~150-450 MB resident at a unit's start for filed.jsonl and
+    filed-gale.jsonl, 12-11 profile: VmHWM 1184 MB before any page was read) is the planner's, not a unit's."""
+    return dir_cache.appended(ledger, dict, _fold_scans, keep=_fold_keep(_fold_scans), shared=True, compact_rows=True)
+
+
+#: Bytes of a ledger ledger_row reads at a time.
+LEDGER_ROW_CHUNK = 8 << 20
+
+
+def ledger_row(ledger, rel):
+    """What `_planned_known(ledger).get(rel)` holds, found without folding the ledger: the last row of `ledger` whose "edition" is
+    `rel` (_known_row applied), or None. The ledger is read in chunks and only the lines that name `rel` are parsed, so a unit
+    holds a chunk and one row, not every row of the ledger."""
+    key = rel.encode()
+    found, tail = None, b""
+    try:
+        fh = open(ledger, "rb")
+    except FileNotFoundError:
+        return None
+    with fh:
+        while True:
+            chunk = fh.read(LEDGER_ROW_CHUNK)
+            data = tail + chunk
+            end = data.rfind(b"\n") + 1  # a last line without its newline is no row yet (as the fold takes it)
+            pos = 0
+            while pos < end:
+                nl = data.find(b"\n", pos, end)
+                nl = end if nl < 0 else nl
+                at = data.find(key, pos, nl)
+                if at >= 0:
+                    for row in scan_queue.parse_line(data[pos:nl]):
+                        if row.get("edition") == rel:
+                            found = row
+                pos = nl + 1
+            tail = data[end:]
+            if not chunk:
+                break
+    return _known_row(found) if found is not None else None
+
+
 def _planned_known(ledger):
     """load_known(ledger) for plan(), which reads its rows and changes none:
     only the lines appended since the last call are parsed (dir_cache.appended,
@@ -28869,11 +28929,23 @@ def _planned_known(ledger):
 LEDGER_FOLDS = os.path.expanduser("~/.cache/ledger_folds")
 
 
-def _fold_keep():
-    """(dir, source of the fold's code) for dir_cache.appended's `keep`, or None."""
+def _fold_keep(fold=None):
+    """(dir, source of the fold's code) for dir_cache.appended's `keep`, or None. `fold`: the narrow fold's (_fold_scans)."""
     if not HELD_SERIES_CACHE:
         return None
     import inspect
+    if fold is not None:
+        # The fold's code as syntax (comments, docstrings and layout left out, as code_reach hashes), so an edit that moves
+        # no result does not leave every unit parsing the whole ledger again (the full fold's key is its source text: a dozen
+        # kept folds of different hashes stood in ~/.cache/ledger_folds on 12-11, each one a cold parse by the units that met it).
+        import textwrap
+        trees = [ast.parse(textwrap.dedent(inspect.getsource(f))) for f in (fold, scan_queue.parse_line)]
+        for tree in trees:
+            for fn in tree.body:
+                if fn.body and isinstance(fn.body[0], ast.Expr) and isinstance(getattr(fn.body[0], "value", None), ast.Constant) \
+                        and isinstance(fn.body[0].value.value, str):
+                    fn.body.pop(0)
+        return LEDGER_FOLDS, "".join(ast.dump(t) for t in trees)
     if not hasattr(_fold_keep, "code"):
         _fold_keep.code = inspect.getsource(_fold_known) + inspect.getsource(_known_row)
     return LEDGER_FOLDS, _fold_keep.code
@@ -28972,7 +29044,7 @@ def sister_solutions(cache, paper):
             links = []
             memo = _SISTER_ROWS.setdefault(path, {})
             own = run_papers(p)
-            for rel, row in _planned_known(path).items():
+            for rel, row in _scans_known(path).items():
                 m = memo.get(rel)
                 if m is None or m[0] is not row or m[1] is not held:
                     d = _sister_dir(cache, rel)
@@ -41219,9 +41291,8 @@ def scan_unit(paper, rel, cache=CACHE, ledger=None, host=False, shed=None):
         if not mine:
             return "busy"
         fh = input_hash(d)
-        # The one row from the kept fold (only lines appended since parsed), not the whole ~283 MB
-        # ledger streamed per unit; a copy, as the fold's rows are shared and this unit may change its own.
-        row = copy.deepcopy(_planned_known(ledger).get(rel)) or {}
+        # The one row, read from the ledger by its edition name (ledger_row), not the whole ledger's fold held per unit.
+        row = ledger_row(ledger, rel) or {}
         if shed is not None:
             shed()
         # A host due its solutions-only read once more (HOST_RESCAN) is read so whether its scan stands or not.
@@ -41332,7 +41403,9 @@ def _run(cache, write, ledger, out, puzzles, limit, source, paper, deadline, wor
     # A unit's own process has no planned dirs (read_unit's _PLANNED_DIRS is the queue's): it too takes the
     # kept fold (one pickle, ~20 MB, and the lines since) instead of streaming the whole ledger (64-84 MB, ~4 s).
     own = (bool((unit or {}).get("dirs")) or unit is not None and HELD_SERIES_CACHE is not None) and not prepared
-    known = _standing(ledger) if prepared else dict(_planned_known(ledger)) if own else load_known(ledger)
+    # The unit's own editions take their whole row from the ledger (ledger_row, below); every other edition's row is only
+    # looked at for its scan (scan_of), so the fold a unit holds is the narrow one (_scans_known): ~10% of the full rows' memory.
+    known = _standing(ledger) if prepared else dict(_scans_known(ledger)) if own else load_known(ledger)
     # A unit (read_unit) adds the rows it changed to the ledger; a run
     # holding the ledger's lock throughout rewrites it whole.
     changed = set()
@@ -41351,10 +41424,10 @@ def _run(cache, write, ledger, out, puzzles, limit, source, paper, deadline, wor
     dirs = (unit or {}).get("dirs") or edition_dirs(cache, paper)
     rels = {d: f"{d.parent.name}/{d.name}" for d in dirs}
     if own:
-        # (A unit with no planned dirs changes only its own editions' rows.)
-        for r in (rels.values() if (unit or {}).get("dirs") else editions or ()):
+        # (A unit changes only its own editions' rows: each is the ledger's whole last row, a copy of its own.)
+        for r in editions or ():
             if r in known:
-                known[r] = copy.deepcopy(known[r])
+                known[r] = ledger_row(ledger, r) or known[r]
     # With `newer`, only the editions laid out since then are read, and only
     # they and the days after them scanned.
     fresh = None if newer is None else {rels[d] for d in dirs if staged_at(d) >= newer}
