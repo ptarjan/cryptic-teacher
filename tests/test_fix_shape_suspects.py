@@ -614,6 +614,22 @@ mlt2 = {"op": "charade", "indicators": [{"text": "introducing", "at": 8}], "part
     {"op": "anagram", "indicators": [{"text": "various", "at": 25}], "parts": [{"words": "menus", "at": 33}]}]}
 new, used = F.repair_tree(mlt2, mlc2, "COONSUME", MP)
 check("a link word between two leaves stays refused", used == [])
+# a selection word ("conclusion", "leads to") with no one-letter leaf to pick from is a link word too
+# (telegraph-15929 5d MARATHON, independent-2298 2d UNFAILING)
+mrc = "Gruelling event to spoil at honourable conclusion"
+mrt = {"op": "charade", "indicators": [{"text": "conclusion", "at": 39}], "parts": [
+    {"words": "to spoil", "at": 16, "gives": "MAR"}, {"words": "at", "at": 25, "gives": "AT"},
+    {"words": "honourable", "at": 28, "gives": "HON"}]}
+new, used = F.repair_tree(mrt, mrc, "MARATHON", MP)
+check("a selection word beside an abbreviation leaf folds into that leaf", used == ["misplacedIndicator"]
+      and "indicators" not in new and new["parts"][2]["words"] == "honourable conclusion")
+ufc = "Boundless fun, perhaps, leads to suffering"
+uft = {"op": "charade", "indicators": [{"text": "leads to", "at": 24}], "parts": [
+    {"op": "anagram", "indicators": [{"text": "perhaps", "at": 15}], "parts": [{"words": "fun", "at": 10}]},
+    {"words": "suffering", "at": 33, "gives": "AILING"}]}
+new, used = F.repair_tree(uft, ufc, "UNFAILING", MP)
+check("a selection word before the one synonym leaf folds into it", used == ["misplacedIndicator"]
+      and "indicators" not in new and new["parts"][1]["words"] == "leads to suffering")
 
 # sharedIndicator, charade: the charade's word is also a leaf's words, so the charade drops it
 shc = "Notice following raised charges"

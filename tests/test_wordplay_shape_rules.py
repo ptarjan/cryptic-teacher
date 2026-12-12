@@ -482,6 +482,14 @@ check("to start with moving a piece to the front is not misplaced (TOFFEE-NOSED)
     {"op": "charade", "indicators": [{"text": "to start with"}], "parts": [_sweet, _smelled]}))
 check("to start with on pieces already in clue order is misplaced", 1, v.misplaced_indicators(
     {"op": "charade", "indicators": [{"text": "to start with"}], "parts": [_smelled, _sweet]}))
+_nt = {"words": "Conservation lobby", "at": 0, "gives": "NT"}
+_regime = {"words": "government", "at": 27, "gives": "REGIME"}
+check("to back moving a piece behind the next is not misplaced (REGIMENT)", 0, v.misplaced_indicators(
+    {"op": "charade", "indicators": [{"text": "to back"}], "parts": [_regime, _nt]}))
+check("to back on pieces already in clue order is misplaced", 1, v.misplaced_indicators(
+    {"op": "charade", "indicators": [{"text": "to back"}], "parts": [_nt, _regime]}))
+check("to back beside a reversal with no word of its own is misplaced", 1, v.misplaced_indicators(
+    {"op": "charade", "indicators": [{"text": "to back"}], "parts": [_regime, {"op": "reversal", "parts": [_nt]}]}))
 check("in the end on a charade is an ordering word, not misplaced", 0, v.misplaced_indicators(
     {"op": "charade", "indicators": [{"text": "in the end"}], "parts": [
         {"words": "without", "gives": "SINE"}, {"words": "Weak", "gives": "W"}]}))

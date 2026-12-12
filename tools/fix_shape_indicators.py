@@ -659,6 +659,7 @@ def r_misplaced_indicator(node, parent, ctx):
             new["indicators"] = [copy.deepcopy(have[0])]
             keep(new)
     sel = [t for t in types if t == "letter_selection"]
+    picked = False      # a one-letter leaf the word could pick from: the word may be that selection
     for k, lf in enumerate(node.get("parts") or []):
         if sel and leaf(lf) and lf.get("words") and lf.get("gives") and not lf.get("unchecked"):
             g, w = W.letters(lf["gives"]), W.letters(lf["words"])
@@ -666,19 +667,20 @@ def r_misplaced_indicator(node, parent, ctx):
                 continue    # an abbreviation (company CO, son S) is a table entry, not a pick
             for op, pick in (("first", w[0]), ("last", w[-1])):
                 if g == pick:
+                    picked = True
                     new = copy.deepcopy(base)
                     inner = {x: y for x, y in lf.items() if x != "gives"}
                     new["parts"][k] = {"op": op, "indicators": [copy.deepcopy(ind)], "parts": [inner]}
                     keep(new)
-    if not good and not sel and not any(
+    if not good and not picked and not any(
             not leaf(d) and V._OP_LEXICON.get(d.get("op")) in types for d, _ in list(walk(node))[1:]):
-        return _fold_link_word(node, base, ind, parent, ctx)
+        return _fold_link_word(node, base, ind, parent, ctx, bool(sel))
     if not good:
         return None
     return next(iter(good.values())) if len(good) == 1 else None
 
 
-def _fold_link_word(node, base, ind, parent, ctx):
+def _fold_link_word(node, base, ind, parent, ctx, selection=False):
     """misplacedIndicator, link word: no op inside the charade is of the type the word signals
     (CO + ana<various>(menus) carrying 'introducing'), so it is a plain link word between pieces.
     A charade needs no indicator, and the validator wants every clue word in a leaf, an indicator
@@ -704,6 +706,13 @@ def _fold_link_word(node, base, ind, parent, ctx):
     if len(near) != 1:
         return None
     k, x, y = near[0]
+    if selection:
+        # a selection word ("conclusion", "leads to") is a link only when its leaf is no slice of its own
+        # words (HON for "honourable" is a table entry; TAIL for "tailor" would be the selection)
+        lf = base["parts"][k]
+        g, w = W.letters(lf["gives"]), W.letters(lf["words"])
+        if (w.startswith(g) or w.endswith(g)) and not annotation.is_abbreviation(lf):
+            return None
     text, at = clue_text(clue, x, y)
     new = copy.deepcopy(base)
     new["parts"][k] = {**new["parts"][k], "words": text, "at": at}
