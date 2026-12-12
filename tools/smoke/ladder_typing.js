@@ -165,13 +165,18 @@ const wrongLetter = (right) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").find((c) =
 // And not one leg of a linked answer ("See 7"): a linked group is one clue and
 // counts as solved only when every light of it is in, so typing a single leg
 // leaves the scorebar at 0 solved.
+// And one with a definition of its own to find: the walk ends on that definition
+// being marked in the clue, and an answer the preamble defines (definedByPreamble)
+// or a wordplay-only clue has none, so a puzzle whose early entries are all
+// of that kind would fail the walk for being correct.
+const hasOwnDefinition = (e) => ((e.annotation || {}).definitions || []).length > 0;
 const inGroup = new Set();
 openPuz.entries.forEach((x) => (x.group || []).length > 1 && x.group.forEach((id) => inGroup.add(id)));
 let target = null;
 for (let i = 0; i < openPuz.entries.length && !target; i++) {
   kd(ev("Tab"));
   const e = currentEntry();
-  if (e && e.solution && e.length >= 6 && !e.alsoLeads && !inGroup.has(e.number + "-" + e.direction)) target = e;
+  if (e && e.solution && e.length >= 6 && !e.alsoLeads && hasOwnDefinition(e) && !inGroup.has(e.number + "-" + e.direction)) target = e;
 }
 assert(target, "found an entry to type into");
 const answer = target.solution;
