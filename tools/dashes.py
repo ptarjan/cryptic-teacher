@@ -131,6 +131,12 @@ def mapped(text):
     return second, [at2[i] for i in at1]
 
 
+def hyphens(text):
+    """`text` with each non-breaking hyphen (U+2011, or its HTML entity) a
+    plain hyphen: posts write END\u2011READER, and entry readers take only "-"."""
+    return text.replace("\u2011", "-").replace("&#8209;", "-")
+
+
 def normal(text):
     """`text` with its dashes and ellipses in the house spelling."""
     return mapped(text)[0]

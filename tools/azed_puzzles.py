@@ -18,6 +18,7 @@ each grid into puzzles/.
 """
 import argparse
 import collections
+import dashes
 import datetime
 import html
 import json
@@ -102,7 +103,7 @@ def parse_post(post, category_id):
     if number is None:
         return None
     # A non-breaking hyphen (END‑READER) is a hyphen: the entry reader takes only the plain one.
-    rendered = SPELLING_NOTE.sub(r"(\1\2)", post["content"]["rendered"].replace("‑", "-").replace("&#8209;", "-"))
+    rendered = SPELLING_NOTE.sub(r"(\1\2)", dashes.hyphens(post["content"]["rendered"]))
     worded = {}
     for ln in tftt.lines(rendered):
         m = FIGURE_WORDS.search(ln or "")
