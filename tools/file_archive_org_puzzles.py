@@ -6630,9 +6630,9 @@ def window_touch(box, words):
 
 
 def lend_pool_due(row):
-    """Whether ledger `row` holds a puzzle written with a light blank "no reading laid a clue on it" whose number opens a line in a
-    cached window of a reader while the reader holds two windows or more (LEND_POOL: the page's windows' clues pooled). Cached words
-    only, the verdicts tested first."""
+    """Whether ledger `row` holds a puzzle written with a light blank "no reading laid a clue on it" whose number stands in a numbered
+    column (number_columns) of a cached window of a reader but not of the reader's fullest window (the one most likely kept): a
+    clue another window's read can lend (LEND_POOL). Cached words only, the verdicts tested first."""
     rel = (row or {}).get("edition") or ""
     for v in (row or {}).get("verdicts") or ():
         if v.get("refused") or v.get("skip") or v.get("complete") or not isinstance(v.get("blank"), dict):
@@ -6649,11 +6649,14 @@ def lend_pool_due(row):
                 continue
             if len(wins) < 2:
                 continue
-            for words in wins:
-                for w in words:
-                    m = ALONE_OPENING.match(str(w[4]))
-                    if m and not re.match(r"[.,:]\d", str(w[4])[m.end():]) and want & {int(x) for x in re.findall(r"\d+", m.group(1))}:
-                        return True
+            kept = max(wins, key=len)
+
+            def columned(words):
+                heights = sorted(w[3] - w[1] for w in words) or [0]
+                return {n for c in number_columns(opening_numbers(words), heights[len(heights) // 2]) for _, n in c}
+            lost = want - columned(kept)
+            if lost and any(words is not kept and len(words) >= 2 and lost & columned(words) for words in wins):
+                return True
     return False
 
 
