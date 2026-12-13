@@ -21203,7 +21203,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
             break
         # The VLM is not asked again for a clue the best window so far already has
         # (lend_laid): another window is read for the clues that one is still missing.
-        lent = pooled_laid(best[1], seen) if LEND_POOL else best[1].get("_laid") if vlm_for is not False or alt == ("halves", None) else None
+        lent = pooled_laid(best[1], seen) if LEND_POOL and vlm_for is not False else best[1].get("_laid") if vlm_for is not False or alt == ("halves", None) else None
         # the last window shown: its picks are not deferred to a window that will not come (so the hunts behind it are not made for it)
         more = not (vlm_for is not False and VLM_WINDOWS and judged + 1 >= VLM_WINDOWS) and alts_after(alts, i, first)
         v, p = _read_page(d, found, hit, solutions, vlm_for, alt, None, **({"lent": lent} if lent else {}), defer=more)
