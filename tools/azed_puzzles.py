@@ -52,7 +52,11 @@ WEEK = datetime.timedelta(days=7)
 #: reader does not take for an enumeration. The post is read with the bare
 #: total and the clue given back its words in the form enumeration.WORDED
 #: stores, "(10, two words)".
-FIGURE_WORDS = re.compile(r"\(\s*(\d{1,2})\s*,\s*(\d)\s+words\s*\)")
+#: The blog also repeats the paper's own spelling notes after the count, "(11, 3 words, apostrophe)",
+#: "(8, apostrophe)", "(6, hyphen)": the note says how the answer is written, not how long it is, and
+#: is dropped. The group after the total is the word count (kept) and the note (dropped).
+FIGURE_WORDS = re.compile(r"\(\s*(\d{1,2})\s*(?:,\s*(\d)\s+words)?(?:\s*,\s*(?:apostrophes?|hyphens?)"
+                          r"(?:\s*(?:,|and)\s*(?:apostrophes?|hyphens?))*)?\s*\)")
 SPELT = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 
 
@@ -96,11 +100,12 @@ def parse_post(post, category_id):
     number = post_number(title)
     if number is None:
         return None
-    rendered = post["content"]["rendered"]
+    # A non-breaking hyphen (END‑READER) is a hyphen: the entry reader takes only the plain one.
+    rendered = post["content"]["rendered"].replace("‑", "-").replace("&#8209;", "-")
     worded = {}
     for ln in tftt.lines(rendered):
         m = FIGURE_WORDS.search(ln or "")
-        if m and int(m.group(2)) in SPELT:
+        if m and m.group(2) and int(m.group(2)) in SPELT:
             worded[clue_key(ln[:m.start()])] = (m.group(1), SPELT[int(m.group(2))])
     entries, unsplit = ft_puzzles.parse_entries(FIGURE_WORDS.sub(r"(\1)", rendered))
     for e in entries:
