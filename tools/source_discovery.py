@@ -23,7 +23,8 @@ probe's recheck_days, an error 1 day, a blocked host 2 days doubling to 30 and t
 the run, a candidate 30 days; a hit, a paywalled lead and an out-of-era skip never (until v changes). Nothing
 retries harder in a run: a block is a fact about the source.
 
-Hand-off. A hit with keys is appended to STATE/found.json; coverage.build() claims those keys as
+Hand-off. (A found.json row carries its probe's v; one recorded by an older v is superseded, claims nothing, and
+the rerun at the new v records the genuine hits again.) A hit with keys is appended to STATE/found.json; coverage.build() claims those keys as
 ("discovered", <handoff>), actionable, owned by the fetcher HANDOFFS names, so they show under "Found, to
 retry" until that fetcher files them. Candidates and paywalled leads go to STATE/leads.jsonl. This job files
 nothing itself.
@@ -344,9 +345,12 @@ def record_found(state, series, probe, verdict, target, now):
         rows = json.loads(path.read_text())["rows"]
     except (OSError, ValueError, KeyError):
         rows = []
-    row = next((r for r in rows if (r["probe"], r["series"], r["handoff"]) == (probe, series, verdict.handoff)), None)
+    v = sp.probe_version(probe)
+    row = next((r for r in rows if (r["probe"], r["series"], r["handoff"], r.get("v", 1))
+                == (probe, series, verdict.handoff, v)), None)
     if row is None:
-        row = {"probe": probe, "series": series, "handoff": verdict.handoff, "keys": [], "evidence": [], "at": now_iso(now)}
+        row = {"probe": probe, "series": series, "handoff": verdict.handoff, "keys": [], "evidence": [],
+               "at": now_iso(now), "v": v}
         rows.append(row)
     row["keys"] = sorted(set(row["keys"]) | set(verdict.keys), key=str)
     row["evidence"] = (row["evidence"] + [e for e in verdict.evidence if e not in row["evidence"]])[:50]

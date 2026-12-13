@@ -118,6 +118,48 @@ def key_phrase(target, key):
     return f"{d.day} {d.strftime('%B')} {d.year}"
 
 
+#: Series whose title opens with something other than the words of paper_term().
+TITLE_HEADS = {"everyman": "everyman", "beelzebub": "beelzebub", "telegraph": r"(?:daily\W+)?telegraph"}
+#: Words a title may carry between the paper and the number without naming a different puzzle.
+FILLER_WORDS = {"cryptic", "crossword", "puzzle", "no", "number", "nº"}
+
+
+def number_pattern(n):
+    """A whole puzzle number as printed (2073, 2,073, 27,737), never the tail of a longer one: 737 is not in
+    "27,737", "17737" or "2737"."""
+    return rf"(?<![\d,]){n}(?!\d|,\d)|(?<![\d,]){n:,}(?!\d|,\d)"
+
+
+def kind_words(series):
+    """The words of the series' kind that paper_term() does not already carry ("jumbo", "quick", "toughie"):
+    a post of another series of the same paper must name them, and a plain cryptic's must not."""
+    import series as series_meta
+    kind = series_meta.meta(series).get("kind") or ""
+    head = set(re.findall(r"[a-z]+", paper_term(series).lower()))
+    return [w for w in re.findall(r"[a-z]+", kind.lower()) if w not in head and w not in FILLER_WORDS]
+
+
+def query_term(series):
+    """How the paper and kind read in a search: "Times Jumbo", "Telegraph Toughie", "Guardian"."""
+    return " ".join([paper_term(series), *(w.title() for w in kind_words(series))])
+
+
+def names_number(series, n, text, anchored=True):
+    """Whether `text` (a post title, or a page's visible text) names puzzle `n` of `series`: the paper's own
+    name, only filler or the series' kind words, then the whole number. A different paper's number (Financial
+    Times 17,737), a different series of the paper (Times Jumbo, Times Quick) and a longer number all fail."""
+    import html as htmllib
+    text = htmllib.unescape(text).lower()
+    head = TITLE_HEADS.get(series) or r"\W+".join(re.escape(w) for w in paper_term(series).lower().split())
+    start = r"\A\W*(?:the\W+)?" if anchored else r"(?<![\w])"
+    own = kind_words(series)
+    for m in re.finditer(rf"{start}{head}\b([^\d]{{0,40}}?)(?:{number_pattern(n)})", text):
+        words = set(re.findall(r"[a-zº]+", m.group(1)))
+        if set(own) <= words and words <= set(own) | FILLER_WORDS:
+            return True
+    return False
+
+
 def domain_of(url):
     host = urllib.parse.urlsplit(url).hostname or ""
     return host[4:] if host.startswith("www.") else host
@@ -213,7 +255,9 @@ def play_judge(probe, target, ask, reply):
         return Verdict("error", [f"HTTP {reply.status}"])
     body = reply.body
     if target.unit == "numbers":
-        wanted = {n for n in range(target.first, target.last + 1) if re.search(rf"(?<!\d){n}(?!\d)", body)}
+        # The visible text only: 2844 in a Vignette link ("/guardian/0,2844,,00.html") is no puzzle number.
+        text = re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(script|style)\b.*?</\1>|<!--.*?-->", "", body))
+        wanted = {n for n in range(target.first, target.last + 1) if names_number(target.series, n, text, anchored=False)}
         if wanted and len(CLUE_LINE.findall(body)) >= 20:
             return Verdict("hit", [ask.url, f"numbers {sorted(wanted)[:5]}"], "wayback-crossword", tuple(sorted(wanted)))
         if wanted:
@@ -257,7 +301,7 @@ BLOGS = {"fifteensquared": ("www.fifteensquared.net", 2008), "timesforthetimes":
 def wp_asks(probe, target):
     if target.unit != "numbers":
         return []
-    term = paper_term(target.series)
+    term = query_term(target.series)
     return [Ask(f"{term} {n}", f"https://{probe.host}/wp-json/wp/v2/posts?per_page=10&_fields=link,title,date&"
                 + urllib.parse.urlencode({"search": f"{term} {n}"}), "http") for n in samples(target)]
 
@@ -269,10 +313,8 @@ def wp_judge(probe, target, ask, reply):
         posts = json.loads(reply.body)
     except ValueError:
         return Verdict("error", ["not JSON"])
-    term = paper_term(target.series).split()[0].lower()
     n = int(ask.key.rsplit(" ", 1)[1])
-    found = [p for p in posts if term in p["title"]["rendered"].lower()
-             and re.search(rf"(?<![\d,]){n:,}(?!\d)|(?<!\d){n}(?!\d)", p["title"]["rendered"])]
+    found = [p for p in posts if names_number(target.series, n, p["title"]["rendered"])]
     if found:
         return Verdict("hit", [p["link"] for p in found[:3]], "fan-blog", (n,))
     return Verdict("miss", [f"{len(posts)} posts, none of No {n}"])
@@ -301,7 +343,7 @@ def search_judge(probe, target, ask, reply):
         text = f"{title} {snippet}".lower()
         if term not in text and probe.name != "web_search_setters":
             continue
-        keyed = any(re.search(rf"(?<![\d,]){k:,}(?!\d)|(?<!\d){k}(?!\d)", text) for k in samples(target)
+        keyed = any(re.search(number_pattern(k), text) for k in samples(target)
                     if isinstance(k, int)) or any(str(k)[:4] in text for k in samples(target) if isinstance(k, str))
         if keyed or probe.name == "web_search_setters":
             leads.append(f"{url} | {title[:80]}")
@@ -358,11 +400,11 @@ PROBES = [
     _probe("ia_sim_periodicals", "ia_search", None, (1900, 2030), 30, ia_asks, ia_judge,
            query="(identifier:sim_* OR collection:pub_*) AND title:({term})", host="archive.org"),
     _probe("wayback_guardian_play", "wayback_play", ("everyman", "azed", "cryptic"), (1999, 2005), 180,
-           play_asks, play_judge, host="web.archive.org"),
+           play_asks, play_judge, host="web.archive.org", v=2),
     _probe("wayback_cdx_papers", "wayback_cdx", tuple(CDX_PREFIXES), (1996, 2010), 180, cdx_asks, cdx_judge,
            host="web.archive.org"),
     _probe("arquivo_cdx", "memento_cdx", tuple(CDX_PREFIXES), (1996, 2010), 180, cdx_asks, cdx_judge, host="arquivo.pt"),
-    *[_probe(f"wp_{name}", "wp_search", None, (year, 2030), 90, wp_asks, wp_judge, host=host)
+    *[_probe(f"wp_{name}", "wp_search", None, (year, 2030), 90, wp_asks, wp_judge, host=host, v=2)
       for name, (host, year) in BLOGS.items()],
     _probe("web_search_numbered", "web_search", None, (1900, 2030), 180, search_asks, search_judge, browser=True),
     _probe("web_search_setters", "web_search", tuple(SETTERS), (1900, 2030), 365, search_asks, search_judge,
@@ -400,9 +442,17 @@ SEEDED_MISSES = [
 ]
 
 
+def probe_version(name):
+    """The current `v` of the probe called `name` (1 for one no longer registered)."""
+    return next((p.v for p in PROBES if p.name == name), 1)
+
+
 def found_rows():
-    """The confirmed hand-offs in found.json ({series, keys, handoff, source, evidence, at}); [] when none."""
+    """The confirmed hand-offs in found.json ({probe, series, keys, handoff, evidence, at, v}); [] when none.
+    A row recorded by an older version of its probe (its judge since fixed) is superseded: not returned, and
+    the probe's rerun at the new version records the genuine ones again."""
     try:
-        return json.loads(FOUND.read_text())["rows"]
+        rows = json.loads(FOUND.read_text())["rows"]
     except (OSError, ValueError, KeyError):
         return []
+    return [r for r in rows if r.get("v", 1) == probe_version(r.get("probe"))]

@@ -183,6 +183,9 @@ check(v.status == "hit" and 2785 in v.keys and v.handoff == "wayback-crossword",
 v = play_p.judge(play_p, ev, sp.Ask("k", "u", "http"), sp.Reply(200, "Everyman 2785 index"))
 check(v.status == "candidate", v)
 check(play_p.judge(play_p, ev, sp.Ask("k", "u", "http"), sp.Reply(404, "")).status == "miss", "404 is a miss")
+ev44 = sp.Target("everyman", 2800, 2899, "numbers", ("2001-01-01", "2002-12-31"))
+vignette = f'<OPTION VALUE="/guardian/0,2844,,00.html">The Guardian</OPTION>\n{clues}'
+check(play_p.judge(play_p, ev44, sp.Ask("k", "u", "http"), sp.Reply(200, vignette)).status == "miss", "a number in a link is no puzzle")
 check([a.url for a in play_p.asks(play_p, ev)][0].startswith("https://web.archive.org/web/2002id_/"), "playback asks")
 
 # CDX: crossword captures are leads; the host that refuses is blocked.
@@ -203,6 +206,39 @@ v = wp.judge(wp, lt, sp.Ask("Listener 4805", "u", "http"), sp.Reply(200, posts))
 check(v.status == "hit" and v.keys == (4805,) and v.handoff == "fan-blog", v)
 check(wp.judge(wp, lt, sp.Ask("Listener 4806", "u", "http"), sp.Reply(200, posts)).status == "miss", "other number is a miss")
 check(not sp.in_era(wp, T1950), "fifteensquared starts 2008: its era skips 1950")
+
+
+def titled(*titles):
+    return json.dumps([{"link": f"https://www.fifteensquared.net/{i}", "title": {"rendered": t}} for i, t in enumerate(titles)])
+
+
+# A hit needs the right series and the whole number: 737 is not the tail of Times 27,737 or Financial Times 17,737,
+# and a Times Jumbo number is not a Times (daily) one.
+jumbo = sp.Target("timesjumbo", 734, 741, "numbers", ("2011-01-01", "2011-12-31"))
+check([a.key for a in wp.asks(wp, jumbo)][0] == "Times Jumbo 734", [a.key for a in wp.asks(wp, jumbo)])
+false_posts = titled("Financial Times 17,737     MUDD", "Cryptic crossword No 27,737 by Soup", "Times 27,737 by Mudd",
+                     "Times Quick Cryptic 737 by Teazel", "Spectator 2737: 19x24 inches", "Azed 2737")
+check(wp.judge(wp, jumbo, sp.Ask("Times Jumbo 737", "u", "http"), sp.Reply(200, false_posts)).status == "miss", "false posts")
+v = wp.judge(wp, jumbo, sp.Ask("Times Jumbo 737", "u", "http"), sp.Reply(200, titled("Times Jumbo Cryptic 737 by Mudd")))
+check(v.status == "hit" and v.keys == (737,), v)
+daily = sp.Target("times", 27700, 27799, "numbers", ("2019-01-01", "2019-12-31"))
+check(wp.judge(wp, daily, sp.Ask("Times 737", "u", "http"), sp.Reply(200, titled("Times 27,737 by Mudd"))).status == "miss", "737 is not 27,737")
+check(wp.judge(wp, daily, sp.Ask("Times 27737", "u", "http"), sp.Reply(200, titled("Times 27,737 by Mudd"))).status == "hit", "27,737")
+check(wp.judge(wp, daily, sp.Ask("Times 17737", "u", "http"), sp.Reply(200, titled("Financial Times 17,737"))).status == "miss", "other paper")
+azed = sp.Target("azed", 2700, 2799, "numbers", ("2024-01-01", "2024-12-31"))
+check(wp.judge(wp, azed, sp.Ask("Azed 737", "u", "http"), sp.Reply(200, titled("Azed 2737"))).status == "miss", "737 is not 2737")
+check(wp.judge(wp, azed, sp.Ask("Azed 2737", "u", "http"), sp.Reply(200, titled("Azed 2737", "Azed No. 2,737"))).status == "hit", "azed 2737")
+
+# found.json rows of a probe version since superseded claim nothing.
+with tempfile.TemporaryDirectory() as d:
+    saved = sp.FOUND
+    sp.FOUND = Path(d) / "found.json"
+    sp.FOUND.write_text(json.dumps({"rows": [
+        {"probe": "wp_fifteensquared", "series": "timesjumbo", "handoff": "fan-blog", "keys": [737], "evidence": [], "at": "t"},
+        {"probe": "wp_fifteensquared", "series": "azed", "handoff": "fan-blog", "keys": [2073], "evidence": [], "at": "t",
+         "v": wp.v}]}))
+    check([r["series"] for r in sp.found_rows()] == ["azed"], sp.found_rows())
+    sp.FOUND = saved
 
 # Web search: parse Bing's click-through links; known domains are never leads; a new domain naming the block is.
 import base64
