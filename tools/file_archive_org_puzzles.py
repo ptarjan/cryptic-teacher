@@ -6629,6 +6629,34 @@ def window_touch(box, words):
     return out
 
 
+def lend_pool_due(row):
+    """Whether ledger `row` holds a puzzle written with a light blank "no reading laid a clue on it" whose number opens a line in a
+    cached window of a reader while the reader holds two windows or more (LEND_POOL: the page's windows' clues pooled). Cached words
+    only, the verdicts tested first."""
+    rel = (row or {}).get("edition") or ""
+    for v in (row or {}).get("verdicts") or ():
+        if v.get("refused") or v.get("skip") or v.get("complete") or not isinstance(v.get("blank"), dict):
+            continue
+        want = {int(m.group(1)) for k, why in v["blank"].items() if str(why).startswith("no reading laid a clue on it")
+                for m in [re.match(r"(\d+)-", str(k))] if m}
+        if not want:
+            continue
+        for which in PAGE_READERS:
+            try:
+                held = json.loads((CROPS / "rapid" / f"{rel.rsplit('/', 1)[-1]}_{v.get('number')}.{reader_key(which)}.json").read_text())
+                wins = [[tuple(w) for w in o.get("words") or () if len(w) == 5] for o in [held, *(held.get("more") or ())] if o.get("box")]
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                continue
+            if len(wins) < 2:
+                continue
+            for words in wins:
+                for w in words:
+                    m = ALONE_OPENING.match(str(w[4]))
+                    if m and not re.match(r"[.,:]\d", str(w[4])[m.end():]) and want & {int(x) for x in re.findall(r"\d+", m.group(1))}:
+                        return True
+    return False
+
+
 #: GROW_WIDE (window_grown, every paper, read-time only: no scan, solution or key reads it; Gale Sunday Times 1934-09-30 and 119 other
 #: unfiled 1930-58 Telegraph and Sunday Times pages, 889 blank lights "no reading laid a clue on it", 694 of them DOWN, 76 pages blank
 #: in DOWN alone): the DOWN list runs on in further columns past the window's right edge (Sunday Times: three narrow columns under the
@@ -21175,7 +21203,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
             break
         # The VLM is not asked again for a clue the best window so far already has
         # (lend_laid): another window is read for the clues that one is still missing.
-        lent = best[1].get("_laid") if vlm_for is not False or alt == ("halves", None) else None
+        lent = pooled_laid(best[1], seen) if LEND_POOL else best[1].get("_laid") if vlm_for is not False or alt == ("halves", None) else None
         # the last window shown: its picks are not deferred to a window that will not come (so the hunts behind it are not made for it)
         more = not (vlm_for is not False and VLM_WINDOWS and judged + 1 >= VLM_WINDOWS) and alts_after(alts, i, first)
         v, p = _read_page(d, found, hit, solutions, vlm_for, alt, None, **({"lent": lent} if lent else {}), defer=more)
@@ -21271,17 +21299,44 @@ def carry_preamble(verdict, puzzle, seen):
             return
 
 
-def lend_laid(laid, blank, lent, uncounted=False):
+#: LEND_POOL (every window of every paper, read-time only: no scan, solution or key reads it; 23 unfiled Gale Telegraph and Sunday Times pages
+#: read 12-13 after GROW_WIDE: of 142 lights "no reading laid a clue on it", 112 had their number in a numbered column of a cached window,
+#: 67 of them on pages whose default window was the one kept): a page's windows are each read whole, one kept, and a clue another window
+#: laid for a light the kept one left blank was lost, lend_laid reaching only the VLM's windows and only the lights the read held an
+#: entry for. Each window's read now takes the clues every window read before it laid (pooled_laid, the best read's first), for each
+#: blank light, entry or none, whose lent clue's count fills the light's cells in the grid (lengths): a whole window's agreed clue,
+#: not one reader's line (sunday_single_laid, reverted 11-18).
+LEND_POOL = True
+
+
+def pooled_laid(best, seen):
+    """The clues laid by `best` (a verdict) and then by every verdict in `seen` ((verdict, puzzle) pairs): light -> (text, count, group), the
+    first window to lay a light holding it (LEND_POOL); None when none laid any."""
+    out = dict(best.get("_laid") or {})
+    for v, _ in seen:
+        for lid, t in (v.get("_laid") or {}).items():
+            out.setdefault(lid, t)
+    return out or None
+
+
+def lend_laid(laid, blank, lent, uncounted=False, lengths=None):
     """(laid, blank, {lights}) with each blank light that `lent` (another window's laid
     clues, light -> (text, count, group)) has a clue for, of the same count, laid with
     that clue: the VLM is then asked only for what no window has read yet. `uncounted`:
-    a blank light laid with no count at all takes the lent clue's count too."""
+    a blank light laid with no count at all takes the lent clue's count too. With `lengths`
+    (light -> cells, the grid's) a light the read held no entry for, or one whose count differs, takes the lent
+    clue when its count fills the light's cells (LEND_POOL)."""
     laid, blank, got = dict(laid), dict(blank), set()
     for lid in list(blank):
         theirs, mine = lent.get(lid), laid.get(lid)
         if theirs and (theirs[0] or "").strip() and mine is not None and \
                 (theirs[1] == mine[1] or (uncounted and not mine[1] and theirs[1])):
             laid[lid] = (theirs[0], theirs[1] if uncounted else mine[1], mine[2])
+            del blank[lid]
+            got.add(lid)
+        elif lengths and theirs and (theirs[0] or "").strip() and not theirs[2] and not (mine and mine[2]) and theirs[1] \
+                and ftp.count(theirs[1]) == lengths.get(lid):
+            laid[lid] = (theirs[0], theirs[1], None)
             del blank[lid]
             got.add(lid)
     return laid, blank, got
@@ -25069,6 +25124,10 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 verdict["lostLine"] = sorted(found_lost)
     # SUB_COLUMNS: the sub-column window's clean lines fill the blanks of the best window's read, not replace it: the
     # window reads from the best window's laid clues, and lends them to its own blanks (it then holds the union).
+    if lent and blank and LEND_POOL:
+        laid, blank, lent_to = lend_laid(laid, blank, lent, lengths=lengths)
+        if lent_to:
+            verdict["lent"] = sorted(lent_to | set(verdict.get("lent") or ()))
     if lent and blank and kind == "halves" and block_read:
         laid, blank, lent_to = lend_laid(laid, blank, lent, uncounted=True)
         if lent_to:
@@ -25135,7 +25194,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         if len(blank_now) != len(blank):
             verdict["cropLaid"] = sorted(blank.keys() - blank_now.keys())
         blank = blank_now
-    if vlm_on or (blocks and kind != "halves"):
+    if LEND_POOL or vlm_on or (blocks and kind != "halves"):
         verdict["_laid"] = {lid: v for lid, v in laid.items() if (v[0] or "").strip() and lid not in blank}
     laid, blank, alike = tail(laid, blank)
     # INTERLEAVED_CLUES again: the VLM's pick, its list-less columns, the lent and lost lines laid clues after the first
