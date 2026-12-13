@@ -1602,6 +1602,31 @@ def mend_and_lit(path, pending):
     return changed
 
 
+def mend_bare_cryptic_definition(path, pending):
+    """Write `wp` `cd([the clue])` into each clue written in the model's shape with one `def` that is
+    the whole clue and no `wp` (annotation.cryptic_wp_for_bare_def), dropping an `andLit` it carried;
+    the entry ids changed. The apply refused every one as "no `wp`: only a double definition has no
+    wordplay": 48 clues in 17 sessions of 12-12, each a cryptic definition whose run forgot the leaf."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+        entries = read_puzzle_file(path)["entries"]
+    except (ValueError, OSError, KeyError):
+        return []
+    by_id = {entry_id(e): e for e in entries}
+    changed = []
+    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
+        if not (annotation.is_model(a) and eid in by_id):
+            continue
+        mended = annotation.cryptic_wp_for_bare_def(a, (by_id[eid].get("clue") or {}).get("text") or "")
+        if mended:
+            a.clear()
+            a.update(mended)
+            changed.append(eid)
+    if changed:
+        write_pending(pending, ann)
+    return changed
+
+
 FEATURE_KEYS = ("features", "explanation", "misdirectedWord", "joke", "aptDefinition",
                 "surface", "walkthrough", "definitionFit")
 
@@ -2157,6 +2182,10 @@ def main(argv):
         for m in repairs.MODEL_MENDS:
             if mended_shapes.get(m.name):
                 print(f"{m.said} in {pending.name}: {', '.join(mended_shapes[m.name])}\n")
+        bcd = mend_bare_cryptic_definition(path, pending)
+        if bcd:
+            print(f"clues whose one `def` is the whole clue and that had no `wp`, given the "
+                  f"cryptic definition `cd([the clue])` in {pending.name}: {', '.join(bcd)}\n")
         cdm = mend_cryptic_definitions(path, pending)
         if cdm:
             print(f"cryptic definition blocks that gave letters or named the answer, mended "

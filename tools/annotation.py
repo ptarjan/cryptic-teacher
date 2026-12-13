@@ -1359,6 +1359,39 @@ def is_model(ann):
             and any(k in ann for k in ("definedByPreamble", "wordplayOnly", "notes")))
 
 
+def cryptic_wp_for_bare_def(m, clue):
+    """The model clue `m` with the `wp` it left out written in, when it is a cryptic definition:
+    ONE `def`, the clue's every word, and no `wp`. The one reading of that shape: a double
+    definition has two `def`s, and a clue whose single def is the whole clue has no wordplay to
+    be missing ("Nice place to keep cars?"). The run wrote the definition and its note and
+    forgot the `cd([...])` leaf the prompt asks for; 48 of 48 'no `wp`: only a double definition'
+    refusals of 12-12/13 were this (17 sessions a day). The note keyed by the def's words stays
+    keyed so, and is now the leaf's. An `andLit` the clue carried is dropped: a clue with no
+    wordplay is not &lit. None when the clue is not that shape (the apply names what is wrong):
+    two defs, a def of part of the clue, another clue's wordplay, a preamble or a flag, or
+    words the leaf would not parse."""
+    if not isinstance(m, dict) or m.get("wp") not in (None, "", []):
+        return None
+    if any(m.get(k) for k in ("wordplaySource", "wordplayOnly", "definedByPreamble", "alteration")):
+        return None
+    raw = m.get("def")
+    raw = raw if isinstance(raw, list) else [raw]
+    if len(raw) != 1:
+        return None
+    text = raw[0].get("text") if isinstance(raw[0], dict) else raw[0]
+    if (not isinstance(text, str) or not text or text != text.strip() or not clue
+            or _letters(text) != _letters(clue) or re.search(r"[\[\]]|#\d+$", text)):
+        return None
+    try:
+        wordplay.parse(f"cd([{text}])", clue)
+    except wordplay.WordplayError:
+        return None
+    out = {k: v for k, v in m.items() if k != "wp"}
+    out["wp"] = f"cd([{text}])"
+    out.pop("andLit", None)
+    return out
+
+
 def from_model(m, entry, puzzle=None):
     """The stored annotation for one clue in the model's shape, its
     wordplay evaluated against the answer (the entry's `alteration.from`
@@ -1386,6 +1419,8 @@ def from_model(m, entry, puzzle=None):
         raise wordplay.WordplayError("`wordplaySource` is the id of the entry whose printed clue holds "
                                      "this clue's wordplay (\"14-across\"), a string")
     wclue, kept = wordplay_clue(entry, puzzle)
+    if not entry.get("wordplaySource"):
+        m = cryptic_wp_for_bare_def(m, clue) or m
     raw_defs = m.get("def")
     raw_defs = [] if raw_defs is None else raw_defs if isinstance(raw_defs, list) else [raw_defs]
     defs = [dict(d) if isinstance(d, dict) else {"text": d} for d in raw_defs]
@@ -1496,7 +1531,11 @@ def from_model(m, entry, puzzle=None):
             f"a `def`'s exact text ({[d['text'] for d in defs]}) or by a span of `wp`; "
             f"re-key each note to a def's text, or write the `wp` the notes belong to")
     elif len(defs) < 2 and not m.get("definedByPreamble"):
-        raise wordplay.WordplayError("no `wp`: only a double definition (two `def`s) has no wordplay")
+        raise wordplay.WordplayError(
+            f"no `wp`: only a double definition (two `def`s) has no wordplay, and this clue has "
+            f"{'one `def`' if defs else 'no `def`'}. Write its `wp`, or a second `def` if it is a double "
+            f"definition; a cryptic definition is `def` the whole clue ({clue!r}) with `wp` "
+            f"`cd([<the clue's words>])` and a note")
     for k in ("explanation", "features", "hiddenLetter", "alteration", "wordplaySource", "removedWord"):
         if k in m:
             out[k] = m[k]
