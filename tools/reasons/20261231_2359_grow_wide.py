@@ -11,7 +11,7 @@ top left corner read (fa.grow_wide_due: verdicts first, then two small cached fi
 from fix_reasons import Reason
 
 TEXT = "page written with lights no reading laid whose numbers open no line in any window read, the list's print running to the window's right edge, read since with the window moved out its own width"
-REREAD = "2026-12-13T19:30:00+00:00"  # hand-stamped ~25 min past the push (old code keeps reading for minutes after the queue's re-exec)
+REREAD = "2026-12-13T20:30:00+00:00"  # hand-stamped past the queue's next slice start (~19:50Z, CT_AUTO_RELOAD=0): old code keeps reading until then
 
 
 def due(row):
