@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,11 @@
     "text": "Don't leave it to chance, as the say",
     "enumeration": "6"
    },
-   "solution": "PLANET"
+   "solution": "PLANET",
+   "annotationWithheld": {
+    "why": "Clue as held, 'Don't leave it to chance, as the say', has lost a word (likely 'French' before 'say', giving ET) and has no word defining PLANET; no scan to restore it.",
+    "clue": "Don't leave it to chance, as the say"
+   }
   },
   {
    "number": 1,
@@ -44,7 +51,41 @@
     "text": "It dates epistle after gospel",
     "enumeration": "8"
    },
-   "solution": "POSTMARK"
+   "solution": "POSTMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It dates epistle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "after",
+       "at": 17,
+       "gives": "POST",
+       "note": "post is Latin for after, as in post-war"
+      },
+      {
+       "words": "gospel",
+       "at": 23,
+       "gives": "MARK",
+       "note": "Mark is one of the four Gospels of the New Testament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A note that a letter was written after reading a gospel.",
+     "walkthrough": "'After' reads as an order instruction but here it simply gives its Latin equivalent; the definition describes what the stamp on a letter does.",
+     "definitionFit": "The inked stamp on a posted letter records the date it went through the mail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +99,66 @@
     "text": "Very good sailor cut short with some bleeding",
     "enumeration": "9"
    },
-   "solution": "ADMIRABLE"
+   "solution": "ADMIRABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut short",
+         "at": 17,
+         "note": "something cut short loses its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sailor",
+         "at": 10,
+         "gives": "ADMIRAL",
+         "note": "an admiral is a senior naval officer"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "some",
+         "at": 32,
+         "note": "some of a word means just a run of its letters is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bleeding",
+         "at": 37,
+         "gives": "BLE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval man with a nasty cut, bleeding a little.",
+     "definitionFit": "Something admirable is excellent, worthy of praise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sailor"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +172,39 @@
     "text": "Bird of the wilderness?",
     "enumeration": "4"
    },
-   "solution": "ERNE"
+   "solution": "ERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 5,
+       "note": "letters of a word are a run taken from inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wilderness",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about which bird lives out in the wild.",
+     "definitionFit": "The erne is the white-tailed sea eagle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wilderness"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +218,48 @@
     "text": "Old queen's around givin employment to firm",
     "enumeration": "8"
    },
-   "solution": "BUSINESS"
+   "solution": "BUSINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "firm",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 12,
+       "note": "around means surrounding, so one piece is placed about the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old queen's",
+       "at": 0,
+       "gives": "BESS",
+       "note": "Bess is a pet name for Queen Elizabeth I"
+      },
+      {
+       "words": "givin employment",
+       "at": 19,
+       "gives": "USIN",
+       "note": "employment as a verb is using; 'givin' drops its final g, so the g of the verb is dropped too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A historical queen surrounded by people she hired to run a company.",
+     "walkthrough": "'Givin' is printed without its g on purpose: that tells the solver to drop the g from the verb too.",
+     "definitionFit": "A firm is a commercial concern or company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "givin"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +273,30 @@
     "text": "Bare-headed, not having played for one's country?",
     "enumeration": "8"
    },
-   "solution": "UNCAPPED"
+   "solution": "UNCAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bare-headed",
+      "at": 0,
+      "meaning": "with no cap on the head"
+     },
+     {
+      "text": "not having played for one's country",
+      "at": 13,
+      "meaning": "a player picked for a national side is awarded a cap"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In British sport a 'cap' marks selection for the national team, so a player never chosen is said to be without one.",
+     "definitionFit": "Both senses come from a cap: one missing from the head, and one never won as a sporting honour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +316,63 @@
      }
     ]
    },
-   "solution": "ILLMATCHED"
+   "solution": "ILLMATCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unsuitable",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to eat",
+       "at": 7,
+       "note": "eating something takes it inside, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Craved",
+       "at": 0,
+       "gives": "ITCHED",
+       "note": "itched means longed or yearned for"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "which is heartless",
+         "at": 31,
+         "note": "losing the heart means the middle letter is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beast of burden",
+         "at": 14,
+         "gives": "LLAMA",
+         "note": "the llama is a pack animal of the Andes"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hungrily wanting to devour a pack animal, which is cruel and wrong.",
+     "definitionFit": "A badly paired couple or team is poorly suited to each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "eat"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +386,29 @@
     "text": "Hole in the ground",
     "enumeration": "5"
    },
-   "solution": "EARTH"
+   "solution": "EARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hole",
+      "at": 0,
+      "meaning": "a fox's den or burrow"
+     },
+     {
+      "text": "the ground",
+      "at": 8,
+      "meaning": "soil, the land underfoot"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A fox's burrow is its earth, a term from British fox-hunting.",
+     "definitionFit": "A fox's den is so called, and the word also means soil or land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hole"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +422,48 @@
     "text": "God of day took place on vessel",
     "enumeration": "6"
    },
-   "solution": "SATURN"
+   "solution": "SATURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "God of day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "on means placed after in a down clue, so the second piece follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "took place",
+       "at": 11,
+       "gives": "SAT",
+       "note": "to take a place is to sit, so sat"
+      },
+      {
+       "words": "vessel",
+       "at": 25,
+       "gives": "URN",
+       "note": "an urn is a vase or container"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity of the daytime boards a ship.",
+     "walkthrough": "Saturday is named after this Roman god, hence 'god of day'.",
+     "definitionFit": "The Roman god of agriculture gives his name to the sixth day of the week."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "day"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +477,11 @@
     "text": "Underground members of the powerful rich",
     "enumeration": "5"
    },
-   "solution": "PLUTO"
+   "solution": "PLUTO",
+   "annotationWithheld": {
+    "why": "Clue as held, 'Underground members of the powerful rich', only hints at PLUTOcrats; no deletion indicator or wordplay accounts for 'members of' without stretching, so no honest parse.",
+    "clue": "Underground members of the powerful rich"
+   }
   },
   {
    "number": 10,
@@ -176,7 +495,30 @@
     "text": "Most important in males?",
     "enumeration": "7"
    },
-   "solution": "SEMINAL"
+   "solution": "SEMINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most important",
+      "at": 0,
+      "meaning": "of the greatest influence, groundbreaking"
+     },
+     {
+      "text": "in males",
+      "at": 15,
+      "meaning": "relating to semen, the male reproductive fluid"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The letters of 'in males' also rearrange to the answer, though no word signals that.",
+     "definitionFit": "The word means highly influential or groundbreaking, and literally relates to seed or semen produced by men."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "important"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +532,58 @@
     "text": "Rip-off in religion: it's his fault",
     "enumeration": "7"
    },
-   "solution": "CULPRIT"
+   "solution": "CULPRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's his fault",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means placed inside, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "religion",
+       "at": 11,
+       "gives": "CULT",
+       "note": "a cult is a sect or form of worship"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 4,
+         "note": "off means wrong or out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rip",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swindle carried out in a church, and someone is to blame.",
+     "walkthrough": "'Rip-off' looks like one word for a swindle; split it, and 'off' scrambles 'Rip'.",
+     "definitionFit": "A wrongdoer is the person to blame for an offence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rip-off"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +597,30 @@
     "text": "Spoils of war?",
     "enumeration": "4"
    },
-   "solution": "MARS"
+   "solution": "MARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spoils",
+      "at": 0,
+      "meaning": "damages or ruins"
+     },
+     {
+      "text": "of war",
+      "at": 7,
+      "meaning": "the Roman god of war"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Spoils of war' reads as loot; 'spoils' is a verb, and the rest points to the god.",
+     "definitionFit": "To ruin something is to mar it, and the Roman deity of battle bears this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Spoils"
+    }
+   }
   },
   {
    "number": 13,
@@ -224,7 +640,53 @@
      }
     ]
    },
-   "solution": "STEPFATHER"
+   "solution": "STEPFATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "family connection",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taken by",
+       "at": 5,
+       "note": "taken by here means followed on by, so the pieces join in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pace",
+       "at": 0,
+       "gives": "STEP",
+       "note": "a step is a single pace"
+      },
+      {
+       "words": "plump",
+       "at": 14,
+       "gives": "FAT",
+       "note": "plump means fat"
+      },
+      {
+       "words": "lady",
+       "at": 20,
+       "gives": "HER",
+       "note": "her is the pronoun for a lady"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stout woman striding along with her relatives.",
+     "definitionFit": "A mother's husband is related to her children by marriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pace"
+    }
+   }
   },
   {
    "number": 14,
@@ -238,7 +700,41 @@
     "text": "Fellow with pink coat in old shire",
     "enumeration": "10"
    },
-   "solution": "HUNTINGDON"
+   "solution": "HUNTINGDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old shire",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with pink coat",
+       "at": 7,
+       "gives": "HUNTING",
+       "note": "fox-hunters wear a red coat called 'hunting pink', so one in pink is out hunting"
+      },
+      {
+       "words": "Fellow",
+       "at": 0,
+       "gives": "DON",
+       "note": "a don is a fellow of a university college"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man in a pink jacket living in a former county.",
+     "walkthrough": "Huntingdonshire was an English county, merged into Cambridgeshire in 1974.",
+     "definitionFit": "The town gave its name to an English county abolished in 1974."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pink"
+    }
+   }
   },
   {
    "number": 15,
@@ -258,7 +754,48 @@
      }
     ]
    },
-   "solution": "RUBOUT"
+   "solution": "RUBOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "murder in America",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 6,
+       "note": "at here simply sets the pieces side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rugby",
+       "at": 9,
+       "gives": "RU",
+       "note": "RU is short for Rugby Union"
+      },
+      {
+       "words": "Fight",
+       "at": 0,
+       "gives": "BOUT",
+       "note": "a bout is a boxing contest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brawl breaks out at a rugby match and leads to a killing.",
+     "walkthrough": "'Rub out' is American gangster slang for killing someone.",
+     "definitionFit": "In American slang, to erase a person is to kill them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rugby"
+    }
+   }
   },
   {
    "number": 16,
@@ -272,7 +809,49 @@
     "text": "Happy about copper travelling in tube?",
     "enumeration": "7"
    },
-   "solution": "MERCURY"
+   "solution": "MERCURY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "travelling in tube",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Happy",
+       "at": 0,
+       "gives": "MERRY",
+       "note": "merry means cheerful"
+      },
+      {
+       "words": "copper",
+       "at": 12,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful policeman riding the London Underground.",
+     "walkthrough": "'Copper' and 'tube' suggest a policeman on the London Underground; the tube is a thermometer's.",
+     "definitionFit": "The silvery liquid metal rises and falls in the glass tube of a thermometer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tube"
+    }
+   }
   },
   {
    "number": 17,
@@ -286,7 +865,45 @@
     "text": "Make winter return shortly, in other words",
     "enumeration": "9"
    },
-   "solution": "REWRITTEN"
+   "solution": "REWRITTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in other words",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Make",
+       "at": 0,
+       "note": "make here means form anew, so the letters are put together in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "winter",
+       "at": 5
+      },
+      {
+       "words": "return shortly",
+       "at": 12,
+       "gives": "RET",
+       "note": "ret is a short form of return"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wishing the cold season would come back soon.",
+     "definitionFit": "Text put again in different wording has been redone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Make"
+    }
+   }
   },
   {
    "number": 18,
@@ -300,7 +917,29 @@
     "text": "Dogs with colds?",
     "enumeration": "8"
    },
-   "solution": "SNIFFERS"
+   "solution": "SNIFFERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dogs",
+      "at": 0,
+      "meaning": "sniffer dogs, trained to detect smells"
+     },
+     {
+      "text": "with colds",
+      "at": 5,
+      "meaning": "people with colds keep sniffing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Detection dogs trained by scent are named for sniffing, as are people with runny noses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "colds"
+    }
+   }
   },
   {
    "number": 19,
@@ -314,7 +953,55 @@
     "text": "Headless fish -goods supplied in ignorance",
     "enumeration": "8"
    },
-   "solution": "UNAWARES"
+   "solution": "UNAWARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in ignorance",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Headless",
+         "at": 0,
+         "note": "without a head means the first letter is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fish",
+         "at": 9,
+         "gives": "TUNA",
+         "note": "a tuna is a large sea fish"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "goods supplied",
+       "at": 15,
+       "gives": "WARES",
+       "note": "wares are goods offered for sale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beheaded fish sold as merchandise without the buyer knowing.",
+     "definitionFit": "Being caught off guard means acting without knowledge or warning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goods"
+    }
+   }
   },
   {
    "number": 20,
@@ -328,7 +1015,54 @@
     "text": "Overseas writer returns for air",
     "enumeration": "7"
    },
-   "solution": "NEPTUNE"
+   "solution": "NEPTUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overseas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 16,
+         "note": "returns means goes back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "writer",
+         "at": 9,
+         "gives": "PEN",
+         "note": "a pen is a writing instrument"
+        }
+       ]
+      },
+      {
+       "words": "air",
+       "at": 28,
+       "gives": "TUNE",
+       "note": "an air is a tune or melody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone abroad sends back a pen for a song.",
+     "walkthrough": "'Overseas' looks like 'abroad', but read as 'oversees': the sea god rules the oceans.",
+     "definitionFit": "The Roman sea god watches over the seas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Overseas"
+    }
+   }
   },
   {
    "number": 21,
@@ -342,7 +1076,43 @@
     "text": "Sounds on good terms with garden city",
     "enumeration": "6"
    },
-   "solution": "WELWYN"
+   "solution": "WELWYN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "garden city",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WELWYN",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "sounds means the words are taken as they are heard, not as written"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on good terms",
+       "at": 7,
+       "gives": "WELLIN",
+       "note": "to be well in with someone is to be on friendly terms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting along nicely in a leafy suburban town.",
+     "walkthrough": "Welwyn Garden City is a planned town in Hertfordshire, north of London.",
+     "definitionFit": "The Hertfordshire town was built as one of England's first planned garden cities."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sounds"
+    }
+   }
   },
   {
    "number": 22,
@@ -362,7 +1132,30 @@
      }
     ]
    },
-   "solution": "THESUN"
+   "solution": "THESUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paper",
+      "at": 0,
+      "meaning": "a British daily tabloid newspaper"
+     },
+     {
+      "text": "one can sit in",
+      "at": 6,
+      "meaning": "sunshine, which people sit out in"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Sun is a British tabloid newspaper.",
+     "definitionFit": "A popular British tabloid shares its name with the sunshine people sit in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Paper"
+    }
+   }
   },
   {
    "number": 23,
@@ -376,7 +1169,47 @@
     "text": "Prohibition on girl with strings",
     "enumeration": "5"
    },
-   "solution": "BANJO"
+   "solution": "BANJO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with strings",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "on means placed after in a down clue, so one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prohibition",
+       "at": 0,
+       "gives": "BAN",
+       "note": "a ban forbids something"
+      },
+      {
+       "words": "girl",
+       "at": 15,
+       "gives": "JO",
+       "note": "Jo is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A banned woman tied up with strings.",
+     "definitionFit": "This round-bodied instrument is played by plucking its strings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strings"
+    }
+   }
   },
   {
    "number": 24,
@@ -400,7 +1233,35 @@
      }
     ]
    },
-   "solution": "HAVENOFEAR"
+   "solution": "HAVENOFEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "don't let it worry you",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HAVEN OF EAR",
+     "parts": [
+      {
+       "words": "Listener's refuge",
+       "at": 0,
+       "note": "a listener is an ear and a refuge a haven, so the phrase is a shelter belonging to the ear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comforting reassurance whispered into someone's ear.",
+     "definitionFit": "Telling someone not to be afraid is telling them not to worry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "refuge"
+    }
+   }
   },
   {
    "number": 25,
@@ -414,7 +1275,63 @@
     "text": "Love taking upstarts' part (not whole) away",
     "enumeration": "5"
    },
-   "solution": "VENUS"
+   "solution": "VENUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "away",
+       "at": 39,
+       "note": "taken away means removed, so those letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "upstarts'",
+       "at": 12,
+       "gives": "PARVENUS",
+       "note": "parvenus are social upstarts, newly rich people"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not whole",
+         "at": 28,
+         "note": "not whole means a letter is cut off the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "part",
+         "at": 22,
+         "gives": "PART",
+         "note": "part as written"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Romance shuns those who are newly rich.",
+     "walkthrough": "'Taking' joins the pieces: 'part' cut short is taken away from the upstarts.",
+     "definitionFit": "The Roman goddess of love personifies desire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 26,
@@ -428,7 +1345,11 @@
     "text": "Prospect with points",
     "enumeration": "4"
    },
-   "solution": "VIEW"
+   "solution": "VIEW",
+   "annotationWithheld": {
+    "why": "Clue as held, 'Prospect with points', has no word that can give VI or VIE alongside the compass points; likely an OCR misreading ('six' or 'contend'), not recoverable without a scan.",
+    "clue": "Prospect with points"
+   }
   },
   {
    "number": 27,
@@ -442,7 +1363,28 @@
     "text": "Box attached to sail?",
     "enumeration": "4"
    },
-   "solution": "SPAR"
+   "solution": "SPAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Box",
+      "at": 0,
+      "meaning": "to box is to fight with fists, often in practice"
+     },
+     {
+      "text": "attached to sail",
+      "at": 4,
+      "meaning": "a pole on a ship to which a sail is fixed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A practice boxing round shares its name with the pole holding a ship's sail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Box"
+    }
+   }
   },
   {
    "number": 28,
@@ -462,7 +1404,41 @@
      }
     ]
    },
-   "solution": "SINEDIE"
+   "solution": "SINEDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "till some time unstated",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Do wrong",
+       "at": 0,
+       "gives": "SIN",
+       "note": "to sin is to do wrong"
+      },
+      {
+       "words": "little Edith",
+       "at": 14,
+       "gives": "EDIE",
+       "note": "Edie is a pet form of Edith"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naughty girl with a minor misdeed and an indefinite wait.",
+     "walkthrough": "The Latin phrase, meaning 'without a day', is used of adjourning with no date fixed.",
+     "definitionFit": "Adjourning without a fixed date leaves the resumption open-ended."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Edith"
+    }
+   }
   },
   {
    "number": 29,
@@ -476,7 +1452,35 @@
     "text": "Olympic runner?",
     "enumeration": "7"
    },
-   "solution": "JUPITER"
+   "solution": "JUPITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Olympic runner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Olympic runner",
+       "at": 0,
+       "note": "reads as an Olympic athlete, but means the ruler of Mount Olympus, king of the Roman gods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete at the Games.",
+     "walkthrough": "'Runner' is the one who runs, that is manages, Olympus.",
+     "definitionFit": "The chief Roman god ruled from Mount Olympus."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "runner"
+    }
+   }
   },
   {
    "number": 30,
@@ -490,7 +1494,47 @@
     "text": "Curiosity-numbers without ratios",
     "enumeration": "8"
    },
-   "solution": "NOSINESS"
+   "solution": "NOSINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Curiosity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 18,
+       "note": "without means outside, so one piece is placed round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "numbers",
+       "at": 10,
+       "gives": "NOS"
+      },
+      {
+       "words": "ratios",
+       "at": 26,
+       "gives": "SINES",
+       "note": "sines are trigonometric ratios"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Inquisitiveness about numbers that lack ratios.",
+     "walkthrough": "'Without' looks like 'lacking' but means outside, its old sense.",
+     "definitionFit": "Prying interest in other people's affairs is inquisitiveness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 31,
@@ -504,7 +1548,56 @@
     "text": "Half an hour with an American is heaven",
     "enumeration": "6"
    },
-   "solution": "URANUS"
+   "solution": "URANUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heaven",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Half",
+         "at": 0,
+         "note": "half of a word means only one half of its letters is kept, here the back half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hour",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "an",
+       "at": 18,
+       "gives": "AN"
+      },
+      {
+       "words": "American",
+       "at": 21,
+       "gives": "US",
+       "note": "US stands for the United States, so American"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thirty minutes with a Yankee is bliss.",
+     "walkthrough": "In Greek myth Uranus was the sky itself, so 'heaven' here is the sky.",
+     "definitionFit": "The Greek god personified the sky above the earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heaven"
+    }
+   }
   }
  ]
 }
