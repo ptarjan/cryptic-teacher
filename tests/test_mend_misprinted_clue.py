@@ -120,4 +120,20 @@ check("a real word between the neighbours is not scrap",
       _declared("Prepare to work like big horse", "cd([Prepare to work like a horse])", "OCR misread: a",
                 "Prepare to work like a horse") is None)
 
+# scan debris inside a long quote's run (12-12 audit 'quote not in clue'): the clue is mended to the quote
+check("a glued, dropped letter: 'an Italian's' for 'nItalian's'",
+      M.repaired(["Master with an Italian's enthusiasm?"], "Master with nItalian's enthusiasm?")[0]
+      == "Master with an Italian's enthusiasm?")
+check("a stray fragment on a word: 'swiftly' for \"s'swiftly\"",
+      M.repaired(["Here even a midget would swiftly be classed as a monster"],
+                 "Here even a midget would s'swiftly be classed as a monster")[0]
+      == "Here even a midget would swiftly be classed as a monster")
+check("a real word the quote skipped is the model's slip, not debris",
+      M.repaired(["Not a ruddy American pioneer?"], "Not a ruddy American pie pioneer?")[0] is None)
+check("a short quote is not mended by window", M.repaired(["with no"], "with nno")[0] is None)
+check("a bare number in the window is not debris",
+      M.repaired(["Chou somehow revealed a painful expression"], "Chou somehow revealed 8 painful expression")[0] is None)
+check("a quote the clue holds as written needs no window",
+      M.repaired(["Master with nItalian's enthusiasm"], "Master with nItalian's enthusiasm?")[0] is None)
+
 raise SystemExit(fails > 0)

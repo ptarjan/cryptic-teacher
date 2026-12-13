@@ -55,11 +55,66 @@ def repaired(quoted, clue):
     swaps.update(_look_alike_swaps(quoted, toks, have, said, swaps))
     # two quote words claiming one clue word is no repair
     if not swaps or len({v[1].casefold() for v in swaps.values()}) != len(swaps):
-        return None, []
+        return _debris_window(quoted, clue) if not swaps else (None, [])
     new = clue
     for start, ((c, _, end), w) in sorted(swaps.items(), reverse=True):
         new = new[:start] + (w[0].upper() + w[1:] if c[0].isupper() else w) + new[end:]
     return new, [(c, w) for (c, _, _), w in swaps.values()]
+
+
+#: A quote of this many letters or more that the clue holds but for scan debris is evidence enough
+#: by its length (12-12 audit: "Master with an Italian's enthusiasm?" for the clue's "Master with
+#: nItalian's enthusiasm?", 'swiftly' for "s'swiftly", 'forming a league' for 'forming inga league').
+DEBRIS_MIN_LETTERS = 12
+DEBRIS_EDITS = 3
+
+
+def _letters(text):
+    return re.sub(r"[\W_]", "", text.casefold())
+
+
+def _debris_window(quoted, clue):
+    """(the clue with each long quote's debris window replaced by the quote's own words, [(window, quote)])
+    for a quote the clue does not hold as written. The window is the one run of clue tokens whose letters
+    (spacing and apostrophes ignored) lie within DEBRIS_EDITS of the quote's, and every token of it the
+    quote does not use must be no word (not the lexicon's nor the corpus's: a real word the quote
+    skipped, 'pie' in 'American pie pioneer', is the model's slip), not a bare number. None, [] when
+    no quote has exactly one such window."""
+    pairs = []
+    for q in quoted:
+        qt = [(m.group(), m.start(), m.end()) for m in WORD.finditer(q)]
+        qkey = _letters(q)
+        toks = [(m.group(), m.start(), m.end()) for m in WORD.finditer(clue)]
+        low = [t[0].casefold() for t in toks]
+        want = [t[0].casefold() for t in qt]
+        if len(qkey) < DEBRIS_MIN_LETTERS or len(qt) < 2 or any(
+                low[i:i + len(want)] == want for i in range(len(low) - len(want) + 1)):
+            continue
+        used = set(want)
+        if not all(ocr_clues.known(w) for w in want if w not in low):
+            continue        # the quote's own word must be a word, or it may be the slip
+        best = []
+        for i in range(len(toks)):
+            for j in range(i + 1, len(toks) + 1):
+                key = _letters("".join(t[0] for t in toks[i:j]))
+                if abs(len(key) - len(qkey)) > DEBRIS_EDITS:
+                    continue
+                gap = [t[0] for t in toks[i:j] if t[0].casefold() not in used]
+                if not gap or any(g.isdigit() or ocr_clues.known(g) for g in gap):
+                    continue
+                d = V.edit_distance(key, qkey)
+                if 0 < d <= DEBRIS_EDITS:
+                    best.append((d, i, j))
+        if not best:
+            continue
+        best.sort()
+        if len(best) > 1 and best[0][0] == best[1][0]:
+            continue
+        _, i, j = best[0]
+        s, e = toks[i][1], toks[j - 1][2]
+        pairs.append((clue[s:e], q[qt[0][1]:qt[-1][2]]))
+        clue = clue[:s] + q[qt[0][1]:qt[-1][2]] + clue[e:]
+    return (clue, pairs) if pairs else (None, [])
 
 
 def _look_alike_swaps(quoted, toks, have, said, taken):
