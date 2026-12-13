@@ -20,6 +20,7 @@ import sys
 
 import annotate_check
 import apply_annotations
+import fetch_puzzle
 import genius_puzzles
 import groups
 import puzzle_integrity
@@ -123,6 +124,15 @@ errors = []
 apply_annotations.apply_also(wrong, {"1-across/2": dict(ann, wp="[Second]ABCDE")}, errors)
 check("wordplay giving the first group's answer is refused", (len(errors), "annotation" in wrong["entries"][0]["alsoLeads"][0]),
       (1, False))
+held_back = copy.deepcopy(puzzle)
+apply_annotations.apply_also(held_back, {"1-across/2": None}, [], {"1-across/2": "no word defines it"})
+item = held_back["entries"][0]["alsoLeads"][0]
+check("a withheld second clue keeps its reason", item.get("annotationWithheld"),
+      {"why": "no word defines it", "clue": "Second lead"})
+check("and is no longer waited on", [cid for cid, _ in fetch_puzzle.unannotated(held_back)], ["1-across"])
+check("withheld_clues names it", fetch_puzzle.withheld_clues(held_back), {"1-across/2": "no word defines it"})
+apply_annotations.apply_also(held_back, {"1-across/2": ann}, [])
+check("a hint written later replaces the record", "annotationWithheld" in held_back["entries"][0]["alsoLeads"][0], False)
 stored = copy.deepcopy(written)
 stored["entries"][0]["alsoLeads"][0]["annotation"]["wordplay"]["gives"] = "ABCDE"
 _, errs, _ = validate_annotations.validate_puzzle(stored)

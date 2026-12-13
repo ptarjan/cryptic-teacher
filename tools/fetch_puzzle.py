@@ -3457,7 +3457,7 @@ def withheld_clues(puzzle):
     day lost the hints for every other clue over one or two. The reason is kept
     on the entry so the clue can be fixed or retried later; the app does not
     read it."""
-    return {entry_id(e): e[WITHHELD].get("why", "") for e in puzzle["entries"] if withheld_stands(e)}
+    return {cid: e[WITHHELD].get("why", "") for cid, e in clues_by_id(puzzle) if withheld_stands(e)}
 
 
 def clue_coverage(puzzle):

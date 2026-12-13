@@ -654,23 +654,30 @@ def redo_adds_nothing(old, new, reason=None):
     return bones(old) == bones(new)
 
 
-def apply_also(puzzle, annotations, errors=None):
+def apply_also(puzzle, annotations, errors=None, withheld=None):
     """Write each alsoLeads answer's annotation, keyed by its clue id
     ("22-across/2", groups.clue_id), in place: normalized as its light
     standing as that answer's leader (groups.as_leader); likewise each offGrid
     clue's. Others untouched. A clue whose wordplay does not check is left
-    as it was and named in `errors`."""
+    as it was and named in `errors`. `withheld` ({clue id: why}, take_withheld) is the clues the
+    run will not annotate: an alsoLeads item keeps the reason as its own `annotationWithheld`, as a
+    light does, so it is not asked for again (ftcryptic-9794 20-across/2: the run withheld it three
+    times, 12-10..13, and each time apply dropped the reason, the clue stayed due and was bought again)."""
     errors = [] if errors is None else errors
+    withheld = withheld or {}
     for cid, i, k, item in groups.also_clues(puzzle["entries"]):
         if cid not in annotations:
             continue
         if annotations[cid] is None:
             item.pop("annotation", None)
+            if cid in withheld:
+                item[WITHHELD] = {"why": withheld[cid], "clue": item["clue"].get("text", "")}
         else:
             view = groups.as_leader(puzzle, i, k)["entries"]
             new = landed(annotations[cid], view[i], view, cid, errors)
             if new is not None:
                 item["annotation"] = new
+                item.pop(WITHHELD, None)
     # A clue entered off the grid (offGrid, "1-offgrid"): normalized on a
     # light of its own (groups.alone).
     for cid, item in groups.off_grid(puzzle):
@@ -942,7 +949,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
     for entry in puzzle["entries"]:
         if entry_id(entry) in refused and entry_id(entry) in displaced:
             entry["clue"], entry["annotation"] = displaced[entry_id(entry)]
-    apply_also(puzzle, annotations, errors)
+    apply_also(puzzle, annotations, errors, withheld)
     log_refusals(puzzle.get("id") or path.stem, errors, annotations)
     if errors and partial:
         # A bag run: each failing clue is already left as it was (its new tree is

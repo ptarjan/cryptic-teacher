@@ -448,7 +448,8 @@ tree.
 
   A light that heads more than one printed clue (a shared head: the FT's "28 and 7", "28 and 11", "28, 29
   and 23 across" are three clues under head 28) keeps the first clue as its own `clue`, `group` and
-  annotation. Each further clue is an item of its `alsoLeads`, `{clue, group, annotation}`, in print order,
+  annotation. Each further clue is an item of its `alsoLeads`, `{clue, group, annotation}` (`annotationWithheld`
+  in place of `annotation` when the run withheld it, as on a light), in print order,
   and the item's `group` starts on the light (a shared head prints its own number first). The item's clue
   has words of its own and is not a pointer. The annotate run keys the item by the clue id
   `<light>/<k+2>` ("28-across/2" is `alsoLeads[0]`), and the app lists it as the virtual lead
