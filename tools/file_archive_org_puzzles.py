@@ -3842,6 +3842,41 @@ def left_print_due(row):
     return False
 
 
+def grow_wide_due(row):
+    """Whether ledger `row` holds a puzzle written with a light blank "no reading laid a clue on it" whose number opens no line in any
+    cached window of a reader (ALONE_OPENING: the clue is not in the print the windows read) while a cached window of that reader
+    holds print running to its right edge, no wider window of its top left corner read (grow_windows; GROW_WIDE's step reaches the
+    columns beyond). Cached words only, the verdicts tested first."""
+    rel = (row or {}).get("edition") or ""
+    for v in (row or {}).get("verdicts") or ():
+        if v.get("refused") or v.get("skip") or v.get("complete") or not isinstance(v.get("blank"), dict):
+            continue
+        want = {int(m.group(1)) for k, why in v["blank"].items() if str(why).startswith("no reading laid a clue on it")
+                for m in [re.match(r"(\d+)-", str(k))] if m}
+        if not want:
+            continue
+        for which in PAGE_READERS:
+            try:
+                held = json.loads((CROPS / "rapid" / f"{rel.rsplit('/', 1)[-1]}_{v.get('number')}.{reader_key(which)}.json").read_text())
+                wins = [(tuple(o["box"]), [tuple(w) for w in o.get("words") or () if len(w) == 5])
+                        for o in [held, *(held.get("more") or ())] if o.get("box")]
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                continue
+            seen = set()
+            for _, words in wins:
+                for w in words:
+                    m = ALONE_OPENING.match(str(w[4]))
+                    if m and not re.match(r"[.,:]\d", str(w[4])[m.end():]):
+                        seen.update(int(x) for x in re.findall(r"\d+", m.group(1)))
+            if want <= seen:
+                continue
+            for box, words in wins:
+                if "R" in window_touch(box, words) and not any(
+                        b != box and b[:2] == box[:2] and b[2] >= box[2] and b[3] >= box[3] for b, _ in wins):
+                    return True
+    return False
+
+
 #: SUB_POOLED (columns(), any paper; times-940, 1933-02-10, measured on the cached words): the cuts SUB_NUMBERED finds in the boxes of ONE
 #: reader are the page's, not that reader's: the print's gutters stand where they stand for every reader. The word-level reader
 #: ("times") gives the outdented first-column numbers as no box of their own ("Not a bearded", "Come along, the"), so its window held
@@ -6594,6 +6629,16 @@ def window_touch(box, words):
     return out
 
 
+#: GROW_WIDE (window_grown, every paper, read-time only: no scan, solution or key reads it; Gale Sunday Times 1934-09-30 and 119 other
+#: unfiled 1930-58 Telegraph and Sunday Times pages, 889 blank lights "no reading laid a clue on it", 694 of them DOWN, 76 pages blank
+#: in DOWN alone): the DOWN list runs on in further columns past the window's right edge (Sunday Times: three narrow columns under the
+#: grid, the window ending inside the first; x 2417-3110, window to 2514). GROW_EDGE moved that edge out a median word's width (114
+#: px), and a page's windows stop at VLM_WINDOWS, so the step 2 and 4 reads that would have reached the columns never came: the
+#: grown read held the same one column and the same lights blank. A window whose print runs to its right edge is moved out the
+#: window's own width, as many print columns again as it holds, where a word's width stood for a column.
+GROW_WIDE = True
+
+
 def window_grown(box, words, size, step):
     """(box moved out `step` measures at each edge window_touch says the print runs to, clamped to the image `size`; the edges
     that still touch with page beyond them): left by a clue number and its space, right by a line's width, under by the print's
@@ -6606,7 +6651,7 @@ def window_grown(box, words, size, step):
     if "L" in touch:
         x0 = max(0, int(x0 - step * (number + char)))
     if "R" in touch:
-        x1 = min(size[0], int(x1 + step * max(column, line)))
+        x1 = min(size[0], int(x1 + step * max(column, line, (box[2] - box[0]) if GROW_WIDE else 0)))  # GROW_WIDE
     if "B" in touch:
         y1 = min(size[1], int(y1 + step * max(extent, line)))
     if "T" in touch:
