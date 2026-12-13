@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,29 @@
     "text": "Complain about item",
     "enumeration": "6"
    },
-   "solution": "OBJECT"
+   "solution": "OBJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complain about",
+      "at": 0,
+      "meaning": "to protest against it"
+     },
+     {
+      "text": "item",
+      "at": 15,
+      "meaning": "a thing or article"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one instruction to grumble about a thing; split it and each half means the same word.",
+     "definitionFit": "As a verb it means to protest; as a noun it means a thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "item"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,7 +80,52 @@
      }
     ]
    },
-   "solution": "BYALLACCOUNTS"
+   "solution": "BYALLACCOUNTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reputedly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "next to",
+       "at": 11,
+       "gives": "BY",
+       "note": "by means beside, as in standing by the door"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "flying",
+         "at": 19,
+         "note": "flying suggests the letters scattering and landing in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toucan's call",
+         "at": 26,
+         "gives": "TOUCANSCALL"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird's cry described as coming from close by.",
+     "walkthrough": "The possessive 's of 'toucan's' is kept here as a letter S of the fodder.",
+     "definitionFit": "Something said to be true by everyone's report is said to be so reputedly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flying"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,7 +139,56 @@
     "text": "Back horse with no front and back",
     "enumeration": "7"
    },
-   "solution": "ENDORSE"
+   "solution": "ENDORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "back",
+       "at": 29,
+       "gives": "END",
+       "note": "the back of something is its end"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with no front",
+         "at": 11,
+         "note": "having no front means the first letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "horse",
+         "at": 5,
+         "gives": "HORSE",
+         "note": "the word itself, before its first letter goes"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd instruction about a horse missing its head and tail.",
+     "walkthrough": "'Back' appears twice: the first is the definition (to support), the second gives the end.",
+     "definitionFit": "To support a candidate or cheque is to put your name behind it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
+   }
   },
   {
    "number": 4,
@@ -83,7 +202,39 @@
     "text": "Portion of a trench unearthed",
     "enumeration": "7"
    },
-   "solution": "TRANCHE"
+   "solution": "TRANCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Portion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unearthed",
+       "at": 20,
+       "note": "unearthed means dug up and disturbed, so the letters are turned over into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a trench",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something dug up from part of a battlefield ditch.",
+     "definitionFit": "A slice or instalment of something larger, as of money or shares."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unearthed"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,7 +248,48 @@
     "text": "Listens about model displaying suit",
     "enumeration": "6"
    },
-   "solution": "HEARTS"
+   "solution": "HEARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suit",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Listens",
+       "at": 0,
+       "gives": "HEARS",
+       "note": "to listen is to hear"
+      },
+      {
+       "words": "model",
+       "at": 14,
+       "gives": "T",
+       "note": "the Model T was the famous early Ford car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pays attention to a model wearing a particular outfit.",
+     "walkthrough": "'Suit' looks like clothing for a model, but it is a suit of playing cards.",
+     "definitionFit": "One of the four sets in a pack of playing cards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +303,47 @@
     "text": "Nonsense is acceptable during ongoing noise",
     "enumeration": "5"
    },
-   "solution": "HOKUM"
+   "solution": "HOKUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nonsense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 23,
+       "note": "during means within the span of, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ongoing noise",
+       "at": 30,
+       "gives": "HUM",
+       "note": "a hum is a continuous low sound"
+      },
+      {
+       "words": "acceptable",
+       "at": 12,
+       "gives": "OK",
+       "note": "OK means all right or acceptable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complaint that talk is tolerable amid constant droning.",
+     "definitionFit": "Hokum is talk or ideas without substance, humbug."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "noise"
+    }
+   }
   },
   {
    "number": 6,
@@ -131,7 +363,39 @@
      }
     ]
    },
-   "solution": "ALIST"
+   "solution": "ALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "celebrities",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "leaning",
+       "at": 2,
+       "gives": "LIST",
+       "note": "a ship that leans to one side has a list"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fondness for famous people.",
+     "walkthrough": "'Leaning towards' looks like a phrase meaning fondness, but 'leaning' alone is a tilt.",
+     "definitionFit": "The A-list is the top tier of famous people invited to the best events."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaning"
+    }
+   }
   },
   {
    "number": 7,
@@ -151,7 +415,40 @@
      }
     ]
    },
-   "solution": "TRANSITLOUNGE"
+   "solution": "TRANSITLOUNGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here between flights",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 21,
+       "note": "out means not in its usual order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tolerating Sun",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Putting up with a missing sun while waiting at an airport.",
+     "walkthrough": "'Sun being out' reads as cloudy weather; 'out' is the signal to rearrange the two words.",
+     "definitionFit": "Passengers changing planes wait in this area of an airport between one flight and the next."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Sun"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +462,40 @@
     "text": "Book that's difficult to endorse",
     "enumeration": "8"
    },
-   "solution": "HARDBACK"
+   "solution": "HARDBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "difficult",
+       "at": 12,
+       "gives": "HARD",
+       "note": "something difficult is hard"
+      },
+      {
+       "words": "endorse",
+       "at": 25,
+       "gives": "BACK",
+       "note": "to back something is to support it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book so awkward that nobody will sign off on it.",
+     "definitionFit": "A book bound in stiff covers rather than paper ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endorse"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,7 +515,44 @@
      }
     ]
    },
-   "solution": "ISAY"
+   "solution": "ISAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goodness me!",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "Even",
+       "at": 0,
+       "note": "even here means the letters in even-numbered places, the second, fourth and so on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kiss",
+       "at": 5
+      },
+      {
+       "words": "Mary",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone exclaims in surprise at the idea of kissing Mary.",
+     "walkthrough": "'Even' looks like an emphatic word on the kiss; it picks letters two, four, six and eight.",
+     "definitionFit": "A dated British exclamation of surprise, like 'well I never'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Even"
+    }
+   }
   },
   {
    "number": 10,
@@ -199,7 +566,65 @@
     "text": "Smudge most of the blue and red to start with",
     "enumeration": "4"
    },
-   "solution": "BLUR"
+   "solution": "BLUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smudge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of the",
+         "at": 7,
+         "note": "most of a word is all but its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blue",
+         "at": 19,
+         "gives": "BLUE",
+         "note": "the word itself, before its last letter goes"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "to start with",
+         "at": 32,
+         "note": "to start with points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "red",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist describes smearing blue and red paint together.",
+     "definitionFit": "A blur is an indistinct smear or smudge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 11,
@@ -213,7 +638,40 @@
     "text": "Come to as arranged from feeling very drowsy",
     "enumeration": "8"
    },
-   "solution": "COMATOSE"
+   "solution": "COMATOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feeling very drowsy",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 11,
+       "note": "arranged means set in a new order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Come to as",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Regaining consciousness after a spell of heavy sleepiness.",
+     "walkthrough": "'Come to' looks like waking up; it is just fodder for rearranging.",
+     "definitionFit": "Comatose describes a state of deep sluggishness, as if in a coma."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Come"
+    }
+   }
   },
   {
    "number": 12,
@@ -227,7 +685,41 @@
     "text": "Agree Bill will give in",
     "enumeration": "6"
    },
-   "solution": "ACCEDE"
+   "solution": "ACCEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 6,
+       "gives": "AC",
+       "note": "AC is short for account, a bill"
+      },
+      {
+       "words": "will give in",
+       "at": 11,
+       "gives": "CEDE",
+       "note": "to cede is to yield or give in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone named Bill is ready to surrender.",
+     "walkthrough": "'Bill' looks like a man's name; it is an account, abbreviated AC.",
+     "definitionFit": "To accede to a request is to consent to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 13,
@@ -241,7 +733,42 @@
     "text": "Verbal quantities of rock",
     "enumeration": "6"
    },
-   "solution": "QUARTZ"
+   "solution": "QUARTZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rock",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "QUARTZ",
+     "indicators": [
+      {
+       "text": "Verbal",
+       "at": 0,
+       "note": "verbal means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quantities",
+       "at": 7,
+       "gives": "QUARTS",
+       "note": "quarts are liquid measures, quantities of two pints"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spoken amounts of stone.",
+     "definitionFit": "Quartz is a common hard mineral found in many rocks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quantities"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +782,34 @@
     "text": "Fast bowler's swift drink",
     "enumeration": "7"
    },
-   "solution": "QUICKIE"
+   "solution": "QUICKIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fast bowler's swift drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fast bowler's swift drink",
+       "at": 0,
+       "note": "in cricket a fast bowler is called a quick, and a hurried drink is a short informal word built on the same base"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In cricket a fast bowler is known as a 'quick'; the clue imagines what such a player would have as a hasty drink.",
+     "definitionFit": "A hasty drink, one knocked back in a hurry, is called this informally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bowler's"
+    }
+   }
   },
   {
    "number": 14,
@@ -269,7 +823,61 @@
     "text": "One that receives £10, reportedly, following article",
     "enumeration": "7"
    },
-   "solution": "ANTENNA"
+   "solution": "ANTENNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One that receives",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 35,
+       "note": "following means coming after, so this piece comes after the one before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article",
+       "at": 45,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      },
+      {
+       "op": "homophone",
+       "spelt": "TENNA",
+       "indicators": [
+        {
+         "text": "reportedly",
+         "at": 23,
+         "note": "reportedly means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "£10",
+         "at": 18,
+         "gives": "TENNER",
+         "note": "a tenner is British slang for a ten-pound note"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who receives ten pounds after an article is published.",
+     "walkthrough": "A tenner is British slang for a ten-pound note; said with a non-rhotic accent it ends like the aerial.",
+     "definitionFit": "An aerial picks up, or receives, radio and television signals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "receives"
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +891,40 @@
     "text": "Useless to resist artist",
     "enumeration": "8"
    },
-   "solution": "ROSSETTI"
+   "solution": "ROSSETTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "artist",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Useless",
+       "at": 0,
+       "note": "useless suggests the letters are broken and put back together in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to resist",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Resisting is futile, says someone.",
+     "walkthrough": "Dante Gabriel Rossetti was a Victorian painter of the Pre-Raphaelite Brotherhood.",
+     "definitionFit": "Rossetti was a nineteenth-century English painter and poet, a Pre-Raphaelite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Useless"
+    }
+   }
   },
   {
    "number": 16,
@@ -297,7 +938,51 @@
     "text": "Left with copies to return flower part",
     "enumeration": "5"
    },
-   "solution": "SEPAL"
+   "solution": "SEPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower part",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to return",
+       "at": 17,
+       "note": "to return means going back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Left",
+         "at": 0,
+         "gives": "L"
+        },
+        {
+         "words": "copies",
+         "at": 10,
+         "gives": "APES",
+         "note": "to ape is to copy or imitate"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone leaves with duplicates to give back a bloom's component.",
+     "definitionFit": "A sepal is one of the green leaf-like parts outside the petals of a flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "copies"
+    }
+   }
   },
   {
    "number": 17,
@@ -311,7 +996,54 @@
     "text": "Threw others back round breakdown vehicle?",
     "enumeration": "5"
    },
-   "solution": "TOWER"
+   "solution": "TOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "breakdown vehicle",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 13,
+       "note": "back says the letters are read backwards, from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 18,
+         "note": "round means going around, so the clue words enclose the letters sought within them"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Threw others",
+         "at": 0,
+         "gives": "REWOT",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone flung other things back at a recovery truck.",
+     "walkthrough": "'Round' is not part of the definition: the clue words go round the run sought, and 'breakdown vehicle' alone defines a truck that tows.",
+     "definitionFit": "A truck that tows away broken-down cars is a tow truck or tower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breakdown"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +1057,39 @@
     "text": "Some authoritarian deity",
     "enumeration": "4"
    },
-   "solution": "THOR"
+   "solution": "THOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deity",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means a part of, so the letters lie within the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "authoritarian",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dictatorial god.",
+     "definitionFit": "Thor is the Norse god of thunder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "authoritarian"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +1103,30 @@
     "text": "Bargain haircut?",
     "enumeration": "4"
    },
-   "solution": "SNIP"
+   "solution": "SNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bargain",
+      "at": 0,
+      "meaning": "a cheap buy in British slang"
+     },
+     {
+      "text": "haircut?",
+      "at": 8,
+      "meaning": "a cut with scissors"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In British slang a snip is a real bargain; the question mark marks the second, looser sense, a quick cut.",
+     "definitionFit": "A good deal and a quick trim with scissors both go by the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bargain"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +1140,57 @@
     "text": "Coming to extension containing a boy",
     "enumeration": "8"
    },
-   "solution": "WAKENING"
+   "solution": "WAKENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coming to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 20,
+       "note": "containing means holding inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "extension",
+       "at": 10,
+       "gives": "WING",
+       "note": "a wing is an extension of a building"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 31
+        },
+        {
+         "words": "boy",
+         "at": 33,
+         "gives": "KEN",
+         "note": "Ken is a boy's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arriving at a new annexe with a lad inside.",
+     "walkthrough": "'Coming to' looks like arriving; it means regaining consciousness.",
+     "definitionFit": "Waking up is coming to after sleep or a faint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coming"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +1204,50 @@
     "text": "Stable worker lost out with queen",
     "enumeration": "6"
    },
-   "solution": "OSTLER"
+   "solution": "OSTLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stable worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 19,
+         "note": "out means not in its usual order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lost",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "queen",
+       "at": 28,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the Queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stable hand has gone missing with the monarch.",
+     "definitionFit": "An ostler looked after the horses at an inn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lost"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1261,43 @@
     "text": "Object for deletion, a cutter we hear",
     "enumeration": "6"
    },
-   "solution": "ERASER"
+   "solution": "ERASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Object for deletion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ERASER",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 30,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cutter",
+       "at": 21,
+       "gives": "ARAZOR",
+       "note": "a razor is a cutting blade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An item meant for rubbing out, described as a blade.",
+     "walkthrough": "Said in a British accent that drops the final R, 'a razor' runs together like the rubber.",
+     "definitionFit": "A rubber that removes pencil marks is used to delete them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cutter"
+    }
+   }
   }
  ]
 }
