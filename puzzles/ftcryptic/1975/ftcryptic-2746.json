@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,29 @@
     "text": "College body",
     "enumeration": "6"
    },
-   "solution": "CORPUS"
+   "solution": "CORPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "College",
+      "at": 0,
+      "meaning": "... Christi, at Oxford and at Cambridge, is known for short by its first word"
+     },
+     {
+      "text": "body",
+      "at": 8,
+      "meaning": "Latin for body, and English uses it for a body of writings"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one phrase, a governing body of a college; split it, and each word is a separate definition.",
+     "definitionFit": "Corpus Christi College is called by its first word, and the same Latin word means a body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "body"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +69,11 @@
     "text": "It hath the primal eldest upon it\" (Hamlet)",
     "enumeration": "5"
    },
-   "solution": "CURSE"
+   "solution": "CURSE",
+   "annotationWithheld": {
+    "why": "It hath the primal eldest upon it\" (Hamlet): a fill-in-the-blank quotation with the gap word missing in the feed; no clue word defines the answer",
+    "clue": "It hath the primal eldest upon it\" (Hamlet)"
+   }
   },
   {
    "number": 2,
@@ -58,7 +87,47 @@
     "text": "Honours before to be found in vicars",
     "enumeration": "7"
    },
-   "solution": "REVERES"
+   "solution": "REVERES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Honours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be found in",
+       "at": 15,
+       "note": "to be found in something is to sit within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vicars",
+       "at": 30,
+       "gives": "REVS",
+       "note": "Rev is the abbreviation for Reverend, the title of a vicar, so vicars are REVS"
+      },
+      {
+       "words": "before",
+       "at": 8,
+       "gives": "ERE",
+       "note": "ere is an old word for before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Honours bestowed beforehand are discovered among the clergy.",
+     "definitionFit": "To revere someone is to hold them in deep respect, which is to honour them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
+   }
   },
   {
    "number": 3,
@@ -82,7 +151,11 @@
      }
     ]
    },
-   "solution": "UPTHEPOLE"
+   "solution": "UPTHEPOLE",
+   "annotationWithheld": {
+    "why": "Crazy position Smeon: the feed is garbled ('Smeon' is not a word) and the clue looks cut short, so the second definition cannot be read",
+    "clue": "Crazy position Smeon"
+   }
   },
   {
    "number": 4,
@@ -96,7 +169,41 @@
     "text": "Negligent sapper faces failure",
     "enumeration": "6"
    },
-   "solution": "REMISS"
+   "solution": "REMISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Negligent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sapper",
+       "at": 10,
+       "gives": "RE",
+       "note": "a sapper is a military engineer, and RE stands for the Royal Engineers"
+      },
+      {
+       "words": "failure",
+       "at": 23,
+       "gives": "MISS",
+       "note": "a miss is a failure to hit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless army engineer is up against defeat.",
+     "walkthrough": "'Faces' looks like a verb of confrontation; it only says the engineer comes first.",
+     "definitionFit": "Someone remiss has failed to take proper care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "faces"
+    }
+   }
   },
   {
    "number": 5,
@@ -110,7 +217,48 @@
     "text": "Since following the priest becomes a prophet",
     "enumeration": "5"
    },
-   "solution": "ELIAS"
+   "solution": "ELIAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a prophet",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 6,
+       "note": "following means coming after, so the first piece is placed behind the second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the priest",
+       "at": 16,
+       "gives": "ELI",
+       "note": "Eli is the priest of Shiloh in the Book of Samuel"
+      },
+      {
+       "words": "Since",
+       "at": 0,
+       "gives": "AS",
+       "note": "as can mean since, as in 'as it was raining'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once he has served at the altar, a cleric turns into a seer.",
+     "walkthrough": "Elias is the Greek form of Elijah, the Old Testament prophet.",
+     "definitionFit": "Elias is the New Testament spelling of the name of the Hebrew seer Elijah."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Since"
+    }
+   }
   },
   {
    "number": 6,
@@ -124,7 +272,34 @@
     "text": "Where the schoolboy takes a dip",
     "enumeration": "7"
    },
-   "solution": "INKWELL"
+   "solution": "INKWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the schoolboy takes a dip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the schoolboy takes a dip",
+       "at": 0,
+       "note": "the dip is not a swim but a nib dipped for ink at an old school desk"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dip sounds like a swim; it is the pen going into the pot set in a school desk.",
+     "definitionFit": "Old school desks held a little pot that pupils dipped their pens into."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dip"
+    }
+   }
   },
   {
    "number": 7,
@@ -144,7 +319,34 @@
      }
     ]
    },
-   "solution": "SUEZCANAL"
+   "solution": "SUEZCANAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French sea-project with Red connection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "French sea-project with Red connection",
+       "at": 0,
+       "note": "a waterway built by a French company under de Lesseps, joining the Mediterranean to the Red Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Red connection' sounds political; it is the link to the Red Sea.",
+     "definitionFit": "The canal was a French-led scheme that joined the Mediterranean to the Red Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Red"
+    }
+   }
   },
   {
    "number": 8,
@@ -158,7 +360,48 @@
     "text": "Confidential talk about four",
     "enumeration": "7"
    },
-   "solution": "PRIVATE"
+   "solution": "PRIVATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confidential",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "talk",
+       "at": 13,
+       "gives": "PRATE",
+       "note": "to prate is to talk idly"
+      },
+      {
+       "words": "four",
+       "at": 24,
+       "gives": "IV",
+       "note": "IV is four in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Secret chatter concerning a foursome.",
+     "walkthrough": "'About' looks like 'concerning'; it puts the talk round the numeral.",
+     "definitionFit": "Something private is kept secret, not for public knowledge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 9,
@@ -172,7 +415,40 @@
     "text": "A moment with Leslie causes amusement",
     "enumeration": "7"
    },
-   "solution": "TICKLES"
+   "solution": "TICKLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "causes amusement",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A moment",
+       "at": 0,
+       "gives": "TICK",
+       "note": "a tick is a moment, as in 'just a tick'"
+      },
+      {
+       "words": "Leslie",
+       "at": 14,
+       "gives": "LES",
+       "note": "Les is the short form of the name Leslie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spending a moment with a man called Leslie is good fun.",
+     "definitionFit": "Something that tickles someone amuses them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "moment"
+    }
+   }
   },
   {
    "number": 10,
@@ -186,7 +462,11 @@
     "text": "\"A running river of harmless mends. 9. \" (Mikado)",
     "enumeration": "9"
    },
-   "solution": "MERRIMENT"
+   "solution": "MERRIMENT",
+   "annotationWithheld": {
+    "why": "\"A running river of harmless mends. 9. \" (Mikado): the feed garbles the quotation ('mends. 9.'), and as a fill-in-the-blank no clue word defines the answer",
+    "clue": "\"A running river of harmless mends. 9. \" (Mikado)"
+   }
   },
   {
    "number": 11,
@@ -200,7 +480,11 @@
     "text": "Triers ever for game collectors",
     "enumeration": "10"
    },
-   "solution": "RETRIEVERS"
+   "solution": "RETRIEVERS",
+   "annotationWithheld": {
+    "why": "Triers ever for game collectors: the letters of 'Triers ever' rearrange to the answer, but no clue word signals the anagram",
+    "clue": "Triers ever for game collectors"
+   }
   },
   {
    "number": 12,
@@ -214,7 +498,39 @@
     "text": "Everyone is clearly out of reach",
     "enumeration": "4"
    },
-   "solution": "EACH"
+   "solution": "EACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Everyone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "clearly out of",
+       "at": 12,
+       "note": "clearly out of says the letters plainly sit within the word that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reach",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody can get hold of it, plainly.",
+     "definitionFit": "Each, as a pronoun, refers to every one of a group taken singly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reach"
+    }
+   }
   },
   {
    "number": 13,
@@ -228,7 +544,39 @@
     "text": "Got us upset in enjoyment",
     "enumeration": "5"
    },
-   "solution": "GUSTO"
+   "solution": "GUSTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enjoyment",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 7,
+       "note": "to upset something is to knock it over, so these letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Got us",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We got a tummy upset at a feast.",
+     "definitionFit": "To do something with gusto is to do it with hearty relish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,7 +590,40 @@
     "text": "Go-ahead cape for a tenderfoot",
     "enumeration": "9"
    },
-   "solution": "GREENHORN"
+   "solution": "GREENHORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tenderfoot",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go-ahead",
+       "at": 0,
+       "gives": "GREEN",
+       "note": "a green light means go ahead"
+      },
+      {
+       "words": "cape",
+       "at": 9,
+       "gives": "HORN",
+       "note": "Cape Horn is the southern tip of South America, so a cape can be a horn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An adventurous headland suits a beginner.",
+     "definitionFit": "A tenderfoot is a newcomer, raw and inexperienced, like a greenhorn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Go-ahead"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,7 +637,48 @@
     "text": "Whispering decision about a good man",
     "enumeration": "8"
    },
-   "solution": "RUSTLING"
+   "solution": "RUSTLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whispering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decision",
+       "at": 11,
+       "gives": "RULING",
+       "note": "a ruling is a decision, as from a judge"
+      },
+      {
+       "words": "a good man",
+       "at": 26,
+       "gives": "ST",
+       "note": "a saint is a good man, abbreviated ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Murmurs concerning a judgment on a virtuous fellow.",
+     "walkthrough": "ST, saint, is the crossword's usual 'good man'.",
+     "definitionFit": "Leaves or silk rustling make a soft whispering sound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Whispering"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +692,48 @@
     "text": "What is left in excellent adherent",
     "enumeration": "9"
    },
-   "solution": "SUPPORTER"
+   "solution": "SUPPORTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "adherent",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means within, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "excellent",
+       "at": 16,
+       "gives": "SUPER",
+       "note": "super means excellent"
+      },
+      {
+       "words": "What is left",
+       "at": 0,
+       "gives": "PORT",
+       "note": "port is the left side of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loyal follower is what remains of the finest.",
+     "walkthrough": "'Left' looks like 'remaining'; it is the side of a ship.",
+     "definitionFit": "An adherent backs a cause or person, as a supporter does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,7 +753,41 @@
      }
     ]
    },
-   "solution": "LENTTERM"
+   "solution": "LENTTERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hilary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a fast",
+       "at": 11,
+       "gives": "LENT",
+       "note": "Lent is the Christian season of fasting"
+      },
+      {
+       "words": "expression",
+       "at": 18,
+       "gives": "TERM",
+       "note": "a term is a word or expression"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman named Hilary is going without food and saying something.",
+     "walkthrough": "Hilary is the Oxford name for the spring term, which Cambridge and many schools call by the fasting season it falls in; it looks like a woman's name.",
+     "definitionFit": "Oxford's Hilary term is the university term that runs through the spring season of fasting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Hilary"
+    }
+   }
   },
   {
    "number": 17,
@@ -304,7 +801,46 @@
     "text": "The mineral in them is a proposition",
     "enumeration": "7"
    },
-   "solution": "THEOREM"
+   "solution": "THEOREM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a proposition",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in means within, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "them",
+       "at": 15,
+       "gives": "THEM"
+      },
+      {
+       "words": "The mineral",
+       "at": 0,
+       "gives": "ORE",
+       "note": "ore is mineral-bearing rock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The rock contained in them makes a business offer.",
+     "definitionFit": "In mathematics a theorem is a proposition to be proved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "proposition"
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +854,40 @@
     "text": "A jewel for a quiet peer",
     "enumeration": "5"
    },
-   "solution": "PEARL"
+   "solution": "PEARL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A jewel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 14,
+       "gives": "P",
+       "note": "P stands for piano, the musical direction for quiet"
+      },
+      {
+       "words": "peer",
+       "at": 20,
+       "gives": "EARL",
+       "note": "an earl is a peer of the realm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gem bought for a soft-spoken nobleman.",
+     "definitionFit": "A pearl is a gem formed inside an oyster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "peer"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +901,56 @@
     "text": "Is in a group coming into view",
     "enumeration": "7"
    },
-   "solution": "ARISING"
+   "solution": "ARISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coming into view",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 6,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 3,
+         "note": "in means within, so one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "group",
+         "at": 8,
+         "gives": "RING",
+         "note": "a ring is a group, as of conspirators"
+        },
+        {
+         "words": "Is",
+         "at": 0,
+         "gives": "IS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being part of a gang makes one visible.",
+     "definitionFit": "Something arising is appearing or emerging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "group"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +964,29 @@
     "text": "Formerly taking over for a cursory glance",
     "enumeration": "4"
    },
-   "solution": "ONCE"
+   "solution": "ONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formerly",
+      "at": 0,
+      "meaning": "at some time in the past"
+     },
+     {
+      "text": "taking over for a cursory glance",
+      "at": 9,
+      "meaning": "with 'over' added it becomes the phrase for a quick look"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Taking over' reads as assuming control; it means having the word 'over' tacked on.",
+     "definitionFit": "It means in the past, and joined to 'over' it gives the phrase for a quick inspection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +1000,33 @@
     "text": "Or The King of Barataria",
     "enumeration": "10"
    },
-   "solution": "GONDOLIERS"
+   "solution": "GONDOLIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Or The King of Barataria",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Or The King of Barataria",
+       "at": 0,
+       "note": "this is the subtitle of a Gilbert and Sullivan opera about two Venetian boatmen"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is the second half of the opera's full title, so the answer is the first half.",
+     "definitionFit": "Gilbert and Sullivan's opera is fully titled with this subtitle after it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "King"
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +1040,11 @@
     "text": "A thin horse to collect",
     "enumeration": "5"
    },
-   "solution": "GLEAN"
+   "solution": "GLEAN",
+   "annotationWithheld": {
+    "why": "A thin horse to collect: 'thin' gives LEAN, but no clue word fairly gives the opening G ('A ... horse' as G has no support), so the wordplay cannot be completed",
+    "clue": "A thin horse to collect"
+   }
   },
   {
    "number": 22,
@@ -388,7 +1058,46 @@
     "text": "Ruffle us among the deer",
     "enumeration": "5"
    },
-   "solution": "ROUSE"
+   "solution": "ROUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruffle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 10,
+       "note": "among means in the midst of, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the deer",
+       "at": 16,
+       "gives": "ROE",
+       "note": "a roe is a small deer"
+      },
+      {
+       "words": "us",
+       "at": 7,
+       "gives": "US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mess us up in the middle of the herd.",
+     "definitionFit": "To ruffle someone can mean to stir them up, as to rouse does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ruffle"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1111,47 @@
     "text": "Runs with imprecations about nothing",
     "enumeration": "7"
    },
-   "solution": "COURSES"
+   "solution": "COURSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Runs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "imprecations",
+       "at": 10,
+       "gives": "CURSES",
+       "note": "imprecations are curses"
+      },
+      {
+       "words": "nothing",
+       "at": 29,
+       "gives": "O",
+       "note": "O looks like zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sprints accompanied by swearing over nothing.",
+     "definitionFit": "A river runs or courses along its bed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Runs"
+    }
+   }
   },
   {
    "number": 24,
@@ -416,7 +1165,40 @@
     "text": "Cicero's friend has little room for us",
     "enumeration": "7"
    },
-   "solution": "ATTICUS"
+   "solution": "ATTICUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cicero's friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little room",
+       "at": 20,
+       "gives": "ATTIC",
+       "note": "an attic is a small room under the roof"
+      },
+      {
+       "words": "us",
+       "at": 36,
+       "gives": "US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cicero's companion keeps a small room for our use.",
+     "walkthrough": "Titus Pomponius Atticus was Cicero's friend and correspondent.",
+     "definitionFit": "Atticus received many of Cicero's surviving letters, as his closest friend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "room"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1218,34 @@
      }
     ]
    },
-   "solution": "NOMANS"
+   "solution": "NOMANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this land ownerless? It is debatable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this land ownerless? It is debatable",
+       "at": 0,
+       "note": "the ground between two front lines belongs to nobody and is disputed by both sides"
+      }
+     ]
+    },
+    "spelling": "NO-MAN'S",
+    "explanation": {
+     "walkthrough": "'Debatable' is the key: the land between opposing trenches is disputed ground that no side owns.",
+     "definitionFit": "The strip between enemy trenches belongs to neither side and is fought over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "debatable"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1259,30 @@
     "text": "The accent is on footwear",
     "enumeration": "6"
    },
-   "solution": "BROGUE"
+   "solution": "BROGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The accent",
+      "at": 0,
+      "meaning": "a regional accent, especially Irish"
+     },
+     {
+      "text": "footwear",
+      "at": 17,
+      "meaning": "a stout leather shoe with decorative perforations"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'The accent is on' looks like 'the emphasis is on'; it is an accent, and then a shoe.",
+     "definitionFit": "It is both an Irish lilt in speech and a sturdy punched-leather shoe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "accent"
+    }
+   }
   }
  ]
 }
