@@ -6703,6 +6703,29 @@ def lend_pool_due(row):
     return False
 
 
+def lost_cut_due(row):
+    """Whether ledger `row` holds a puzzle written with a light blank "no reading laid a clue on it" whose number stands inside the
+    text of a box of a cached window of a reader, after other text, where no box opens a line on it (lost_cut changes that window:
+    LOST_CUT). Cached words only, the verdicts tested first."""
+    rel = (row or {}).get("edition") or ""
+    for v in (row or {}).get("verdicts") or ():
+        if v.get("refused") or v.get("skip") or v.get("complete") or not isinstance(v.get("blank"), dict):
+            continue
+        want = {int(m.group(1)) for k, why in v["blank"].items() if str(why).startswith("no reading laid a clue on it")
+                for m in [re.match(r"(\d+)-", str(k))] if m}
+        if not want:
+            continue
+        for which in PAGE_READERS:
+            try:
+                held = json.loads((CROPS / "rapid" / f"{rel.rsplit('/', 1)[-1]}_{v.get('number')}.{reader_key(which)}.json").read_text())
+                wins = [[[tuple(w)] for w in o.get("words") or () if len(w) == 5] for o in [held, *(held.get("more") or ())] if o.get("box")]
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                continue
+            if any(lines and lost_cut(lines, want) is not lines for lines in wins):
+                return True
+    return False
+
+
 #: GROW_WIDE (window_grown, every paper, read-time only: no scan, solution or key reads it; Gale Sunday Times 1934-09-30 and 119 other
 #: unfiled 1930-58 Telegraph and Sunday Times pages, 889 blank lights "no reading laid a clue on it", 694 of them DOWN, 76 pages blank
 #: in DOWN alone): the DOWN list runs on in further columns past the window's right edge (Sunday Times: three narrow columns under the
@@ -6863,10 +6886,16 @@ TIDIED_OUTSIDE, TIDIED_NUMBERED_MIN = 0.5, 3
 TIDIED_SPECKS = re.compile(r"\s*(?:[A-Za-z]{1,2}[^\w\s]*|[^\w\s]+)(?:\s+(?:[A-Za-z]{1,2}[^\w\s]*|[^\w\s]+))*\s+(?=\d{1,2}\b)")
 
 
-def tidied_lines(lines, wins):
+def tidied_lines(lines, wins, lights=()):
     """`lines` (rows of (x0, y0, x1, y1, text)) with the margin marks left of each window's number edge dropped and a numbered
-    clue's box that runs across a window's right edge into the next window cut there (TIDIED_WORDS); the same list when no
-    word changed."""
+    clue's box that runs across a window's right edge into the next window cut there (TIDIED_WORDS), and, for the light numbers
+    `lights` no box opens a line on, the box holding that number inside its text cut there (LOST_CUT, lost_cut); the same list
+    when no word changed."""
+    done = _tidied_lines(lines, wins)
+    return lost_cut(done, lights) if lights else done
+
+
+def _tidied_lines(lines, wins):
     heights = sorted(w[3] - w[1] for ws in lines for w in ws)
     if not heights:
         return lines
@@ -6909,6 +6938,88 @@ def tidied_lines(lines, wins):
         if row:
             out.append(row)
     return out if changed else lines
+
+
+#: LOST_CUT (any paper, read-time only: no scan, solution or key reads it; rides TIDIED_WORDS' alternate window, so it is tried after
+#: a poor read and kept only if _read_best scores it better). The recogniser's boxes join a line of one print column to the same
+#: line of the next across a gutter too narrow for the detector, so a column's clue number stands inside a box ("1 A handy weapon
+#: 18 The watery end of", "No,notabitofi7 Ournets", "2lThisbitof": 1932-33 Gale Telegraph) and no box opens a line on it: its light
+#: reads "no reading laid a clue on it". split_across and edge_cut cut only at a window's gutter or a column's number edge, and
+#: the page's own edges are missing when every line of a column is joined to its neighbour's. Measured on the cached words of the
+#: 81 unfiled, refused or unwritten Gale Telegraph 1930s pages that hold such lights (679 blank lights; 386 had a number opening a line
+#: in some cached window): this cut opens 134 more (386 of 679 to 520, 50 pages gain), the 213 such 1930-59 Sunday Times
+#: pages 56 more of 1,782 (703 to 759). The page's own light numbers say what to look for: a number of `lights` that no box of the
+#: reading opens a line on (opening_numbers), standing after other text in exactly one box of the reading (a number found in two
+#: boxes is left, as is one in "(5)" or before Across/Down), read as a digit or the letter a digit is misread as (number_value: "l7",
+#: "2l", "ll", "i7") and followed by a capital, a quote or the box's end, is cut there at its share of the box's width, as
+#: split_across places a cut: the box's first part keeps its words, the rest opens on the number. A box cut twice is cut at each.
+_LOST_MISREAD = str.maketrans({"l": "1", "I": "1", "i": "1", "|": "1", "!": "1", "O": "0", "o": "0", "B": "8", "Z": "2"})
+LOST_TOKEN = re.compile(r"(?<![\d(])([0-9lIi|!OoBZ]{1,2})(?![\d)])(?=\s?[A-Z\"'‘“]|\s*$)")
+LOST_REFER = re.compile(r"\s?(?:Across|Down|Ac|Dn)\b", re.I)
+
+
+def number_value(token):
+    """The clue number `token` (one or two characters) reads as, or None: a lone digit, or two characters of which one is a digit or
+    both are the strokes a 1 is misread as (l, I, i, |, !); a letter alone is no number."""
+    if len(token) == 1 and not token.isdigit():
+        return None
+    if len(token) == 2 and not (any(c.isdigit() for c in token) or all(c in "lIi|!" for c in token)):
+        return None
+    digits = token.translate(_LOST_MISREAD)
+    return int(digits) if digits.isdigit() and digits[0] != "0" else None
+
+
+def lost_numbers_inside(text):
+    """[(start, end, number)] of the clue numbers `text` holds after other text, as LOST_CUT reads them."""
+    out = []
+    for m in LOST_TOKEN.finditer(text):
+        token = m.group(1)
+        value = number_value(token)
+        # Strokes alone ("ll", "ii") glued to a letter are the word's own ("Bill Smith", "Hawaii").
+        if value is not None and text[:m.start()].strip() and not LOST_REFER.match(text, m.end()) \
+                and (any(c.isdigit() for c in token) or not text[m.start() - 1].isalpha()):
+            out.append((m.start(), m.end(), value))
+    return out
+
+
+def lost_cut(lines, lights):
+    """`lines` (rows of (x0, y0, x1, y1, text)) with each box that holds, inside its text, a number of `lights` no box opens a line on
+    cut there (LOST_CUT); the same list when none is."""
+    opened = {n for ws in lines for _, n in opening_numbers(ws)}
+    lost = set(lights) - opened
+    if not lost:
+        return lines
+    found = {}
+    for i, ws in enumerate(lines):
+        for j, w in enumerate(ws):
+            for start, end, value in lost_numbers_inside(str(w[4])):
+                if value in lost:
+                    found.setdefault(value, []).append((i, j, start, end))
+    cuts = {}
+    for value, at in found.items():
+        if len(at) == 1:
+            i, j, start, end = at[0]
+            cuts.setdefault((i, j), []).append((start, end, value))
+    if not cuts:
+        return lines
+    out = []
+    for i, ws in enumerate(lines):
+        row = []
+        for j, w in enumerate(ws):
+            if (i, j) not in cuts:
+                row.append(w)
+                continue
+            text, width = str(w[4]), w[2] - w[0]
+            marks = sorted(cuts[(i, j)])
+            xs = [w[0] + width * start / len(text) for start, _, _ in marks]
+            first = rule_residue(text[:marks[0][0]].rstrip())
+            row.append((w[0], w[1], xs[0] - 1, w[3], first, *w[5:]))
+            for k, (start, end, value) in enumerate(marks):
+                stop = marks[k + 1][0] if k + 1 < len(marks) else len(text)
+                rest = text[end:stop].strip() if k + 1 == len(marks) else rule_residue(text[end:stop].rstrip()).strip()
+                row.append((xs[k], w[1], xs[k + 1] - 1 if k + 1 < len(marks) else w[2], w[3], f"{value} {rest}".strip(), *w[5:]))
+        out.append(row)
+    return out
 
 
 #: EDGE_CUT (r373; rides TIDIED_WORDS' alternate window, so it is tried only after a poor read, kept only if _read_best scores it
@@ -24796,7 +24907,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         if tidied or alts is not None and kind is None and alt_window_paper(paper):
             edges = windows(gbox, third, m, above, left, split, lead, right, strip)
             was = [lines, *(rapid[w] for w in READERS)]
-            moved = [tidied_lines(r, edges) for r in was]
+            lights = {n for n, _ in rg.light_cells(g)} if g else set()
+            moved = [tidied_lines(r, edges, lights) for r in was]
             if tidied:
                 lines, rapid = moved[0], dict(zip(READERS, moved[1:]))
             elif any(x is not y for x, y in zip(moved, was)):
