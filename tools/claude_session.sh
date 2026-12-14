@@ -10,6 +10,9 @@
 # finds no transcript, and the mechanism is off with nothing in the log to say
 # so. One copy, and it reports its own failure.
 
+# claude_warm runs `claude -p`, so it needs the CLI on PATH as every such script does.
+. "$(dirname "${BASH_SOURCE[0]}")/claude_path.sh"
+
 # A fresh conversation id. python3 and not uuidgen: both callers already
 # require python3 and neither can require uuidgen, which macOS has and the
 # bridge's container does not.
