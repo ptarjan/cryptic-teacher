@@ -12,7 +12,7 @@ window's box holds inside its text where no box opens it (fa.lost_cut_due)."""
 from fix_reasons import Reason
 
 TEXT = "page written with lights no reading laid whose numbers stand inside a joined line, read since with the light's own line crop cut at its number"
-REREAD = "2026-12-31T23:59:00+00:00"  # land_batch stamps the push time
+REREAD = "2026-12-14T13:54:00+00:00"  # land_batch stamps the push time
 
 
 def due(row):
