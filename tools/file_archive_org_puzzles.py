@@ -8100,6 +8100,19 @@ def count_closed_text(text, enum, cells, count_from, others):
     return mend.cutter(got[0])(text)[0] if got else text
 
 
+def text_counted(text, enum, cells):
+    """(text, enum) with the count a text still closes on (any spacing: "(4, 6)") taken as the enumeration, the text cut
+    before it, when that count fills the `cells` of the light (its group) and the laid `enum` does not (TEXT_COUNT):
+    the laid count was lost or misread, and enumeration.split() would leave the text's count in the clue as a second
+    copy of another total. Unchanged when the laid count fills the light, or the text's does not."""
+    if not text or not cells or (enum and clue_text.count_total(str(enum)) == cells):
+        return text, enum
+    cut, own = enumeration.split(text)
+    if own and cut and enumeration.counts(own) and sum(enumeration.counts(own)) == cells:
+        return cut, own
+    return text, enum
+
+
 def build(number, day, grid, how, laid, edition, leaf, series=SERIES, name=None, url=None, printed=None):
     """The puzzle filed from `laid`; `printed` ({light: tokens}) is each
     clue's `asPrinted` (ocr_clues.printed_alike)."""
@@ -8154,6 +8167,17 @@ def build(number, day, grid, how, laid, edition, leaf, series=SERIES, name=None,
         # as the blank it is, not as words that are really an enumeration.
         if not has_words(text):
             text = ""
+        # TEXT_COUNT: a text still closing on its own count ("... in a small way (4, 6)") beside a laid count that is
+        # another total (the vote's lost or misread count, 854's 3-down) is never an echo split() can cut: the text's
+        # count is the print's when it fills the light, so it stands as the enumeration and the laid one goes
+        # (Jumbo 854 was refused at the write gate: SHAPE 3-down "ends in its enumeration").
+        was = enum
+        text, enum = text_counted(text, enum, sum(by_id[i]["length"] for i in grp or [lid] if i in by_id))
+        if enum != was:
+            try:
+                seps.update(separators(grp or [lid], by_id, enum))
+            except SystemExit:
+                pass
         line = f"{text} ({enum})" if enum else text
         e["clue"] = enumeration.clue(line, separators=seps.get(lid), missing=not text.strip())
         # (a word the clue uses twice is kept once: the schema refuses a repeated item)

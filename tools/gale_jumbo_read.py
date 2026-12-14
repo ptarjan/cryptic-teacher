@@ -181,6 +181,8 @@ def read_done(row):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX)
     if row and row.get("hangFix", 0) < HANG_FIX and not row.get("refused") and row.get("file") in hang_fix_names():
         return False  # read before a DOWN list's hanging second lines were kept with it (HANG_FIX)
+    if answer_due(row):
+        return False  # read before the blog's answers laid a clue on a blank light by its count and fit (ANSWER_FIX)
     if lost_short_due(row):
         return False  # read before a count-short light's clue was read again with its count's wrapped tail (LOST_SHORT)
     if dispute_due(row):
@@ -335,6 +337,99 @@ def window_retry(gl, img, key, box, lengths, read, laid, times_read=None):
     if laid2 is None:
         return read, laid, None
     return again, laid2, [block]
+
+
+#: ANSWER_FIX 1: a puzzle whose answers are already known from a blog's grid (tools/times_grids.py rebuilds the Times
+#: Jumbo's from timesforthetimes' answer posts: file_georgeho_puzzles.blog_answers, the one loader of them) lays its read
+#: clues by those answers. The vote's clues that belong to no light of their direction (the number misread: 783's "14 down" for
+#: a 24) and the clues another cut of the page read for a light the first left blank are the candidates; a blank light takes
+#: the one whose count fills the light and, where several candidates fill it, the one whose wordplay shows the light's answer
+#: (clue_answer_fit.shows_answer: a hidden word, an anagram, an acrostic). Used only when the blog's answers are this page's
+#: grid's, every light of the grid read answered at its own length, so another puzzle's answers never lay a clue. A page not whole
+#: with such answers, read before, is read again once (answer_due).
+ANSWER_FIX = 1
+_BLOG_ANSWERS = {}
+
+
+def blog_answers():
+    """{puzzle id: {(number, direction): answer}} of the blog's parsed posts (file_georgeho_puzzles.blog_answers), read once."""
+    if "all" not in _BLOG_ANSWERS:
+        try:
+            import file_georgeho_puzzles
+            _BLOG_ANSWERS["all"] = file_georgeho_puzzles.blog_answers()
+        except (OSError, ValueError, ImportError):
+            _BLOG_ANSWERS["all"] = {}
+    return _BLOG_ANSWERS["all"]
+
+
+def known_answers(number, lengths):
+    """{light id: answer letters} the blog gives Jumbo `number`, when they are this grid's (the same lights, each answer its
+    light's length), else {}."""
+    got = blog_answers().get(f"{SERIES}-{number}") or {}
+    out = {f"{n}-{d}": re.sub(r"[^A-Za-z]", "", a or "").upper() for (n, d), a in got.items()}
+    if not out or set(out) != set(lengths) or any(len(a) != lengths[k] for k, a in out.items()):
+        return {}
+    return out
+
+
+def answer_due(row):
+    """Whether a ledger row is a read ANSWER_FIX is due on: a verdict not whole and not failed, read before it, of a number
+    the blog answers (known_answers needs the grid's lights: the row's own count of lights stands in for them)."""
+    if not row or row.get("answerFix", 0) >= ANSWER_FIX or (row.get("whole") and not row.get("refusedWrite")) \
+            or row.get("failed") or row.get("version") is None:
+        return False  # (a whole page the write gate refused is read again too: TEXT_COUNT's 854)
+    if not str(row.get("number") or "").isdigit() or row.get("refused") in (NO_NUMBER,) or str(row.get("refused") or "").startswith(GRID_UNREAD):
+        return False
+    got = blog_answers().get(f"{SERIES}-{int(row['number'])}")
+    return bool(got) and (not row.get("lights") or len(got) == row["lights"])
+
+
+def count_of(text, enum):
+    """(text without its closing count, the count's total) of a voted clue: the laid count, else the one its text ends in."""
+    import clue_text
+    cut, own = fa.enumeration.split(text or "")
+    return (cut or "", clue_text.count_total(str(enum) if enum else own))
+
+
+def answer_laid(voted, alternatives, laid, blank, lengths, answers):
+    """(laid, blank, {light}) with each blank light of `blank` given the clue that fits its known answer (ANSWER_FIX):
+    candidates are the vote's clues under a number the grid has no light of in that direction, and the texts the page's other
+    cuts read for that light (`alternatives`: times_read's); a candidate must fill the light (its count's total), pass
+    ocr_clues.suspect, and not already stand on another light. Of several the one whose wordplay shows the answer
+    (clue_answer_fit.shows_answer) takes it; a light two candidates still fit alike stays blank."""
+    import clue_answer_fit
+    laid, blank, got = dict(laid), dict(blank), set()
+    standing = {" ".join((t or "").split()).lower() for t, _, _ in laid.values() if t}
+    pool = {}  # light id -> [(text, enum, group)]
+    for key, (text, enum, group) in sorted(voted.items()):
+        if key in lengths or not (text or "").strip():
+            continue
+        body, total = count_of(text, enum)
+        for lid in blank:
+            if lid.split("-")[1] == key.split("-")[1] and lengths.get(lid) == total:
+                pool.setdefault(lid, []).append((body, enum or None, group))
+    for alt in alternatives or ():
+        for lid in blank:
+            text, enum, group = (alt.get("laid") or {}).get(lid, ("", None, None))
+            body, total = count_of(text, enum)
+            if body.strip() and total == lengths.get(lid):
+                pool.setdefault(lid, []).append((body, enum or None, group))
+    for lid in sorted(pool):
+        fits = []
+        for body, enum, group in pool[lid]:
+            if " ".join(body.split()).lower() in standing or fa.ocr_clues.suspect(body) or any(
+                    body == f[0] for f in fits):
+                continue
+            fits.append((body, enum, group))
+        shown = [f for f in fits if clue_answer_fit.shows_answer(f[0], answers[lid])]
+        pick = shown if shown else fits
+        if len(pick) == 1:
+            body, enum, group = pick[0]
+            laid[lid] = (body, enum or fa.ocr_clues.GridCount(lengths[lid]), group)
+            standing.add(" ".join(body.split()).lower())
+            blank.pop(lid, None)
+            got.add(lid)
+    return laid, blank, got
 
 
 #: LOST_FIX 1 (r344; Gale TLS 1995-2014 pages unfiled with one light blank "no clue read for it" / "no reading laid a
@@ -2322,6 +2417,13 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
         if lid not in tails and not (text or "").strip():
             blank.setdefault(lid, UNLAID)
     kept_words = {}
+    verdict["answerFix"] = ANSWER_FIX
+    answers = known_answers(n, lengths)
+    if answers:
+        laid, blank, answered = answer_laid(voted, read.get("alternatives"), laid, blank, lengths, answers)
+        verdict["answers"] = len(answers)
+        if answered:
+            verdict["answered"] = sorted(answered)
     laid, blank, lost = lost_filled(blocks, laid, blank, lengths, gl, lost_most(verdict.get("agreed", 0), len(lengths)))
     verdict["lostFix"] = LOST_FIX
     verdict["lostMany"] = LOST_MANY
