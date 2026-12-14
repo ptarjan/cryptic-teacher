@@ -7495,6 +7495,83 @@ def led_list(text, others, g, ones=False):
     return parsed, laid, why
 
 
+#: LOST_WHY (record only: no clue, light or file moves): a light left blank "no reading laid a clue on it" carries, on the
+#: verdict as `lostWhy`, what each reading held for it: the entry it parsed for that number and direction (opening words,
+#: count) with why it was not laid (the count is not the light's, the whole list refused by ftp.match with its message,
+#: else voted out), or, where it parsed none, the raw line opening on that number, else "no line". Each reading's note is
+#: cut at LOST_WHY_CHARS and at most LOST_WHY_LIGHTS lights are noted, a ledger being copied over a slow link.
+LOST_WHY_REASON = "no reading laid a clue on it"
+LOST_WHY_LIGHTS = 6
+LOST_WHY_CHARS = 80
+LOST_WHY_WORDS = 3
+
+
+def lost_seen(tried):
+    """{reading: ({(number, direction): (opening words, [counts])}, refusal)} of the lists led_list tried (the `tried`
+    tuples of _read_page), as parsed and laid: `refusal` is ftp.match's message for the whole list, None when it lay.
+    Taken when the lists are tried, before later steps edit them. Nothing is parsed or matched again."""
+    out = {}
+    for t in tried:
+        reading, parsed, refusal = t[4][0], t[5], t[7]
+        found = {}
+        for direction in ("across", "down"):
+            for clue in (parsed or {}).get(direction) or ():
+                words = " ".join(str(clue.get("text") or "").split()[:LOST_WHY_WORDS])[:24]
+                counts = sorted(str(e) for e in clue.get("enums") or ())
+                for number in (clue.get("tokens") or [()])[0]:
+                    found.setdefault((number, direction), (words, counts))
+        out.setdefault(reading, (found, str(refusal) if refusal else None))
+    return out
+
+
+def lost_line(text, number, way, both):
+    """What the raw column `text` holds for a light none of its parsed entries names: the line opening on `number`
+    (a number on two lights opens two lines, the across list's first), else "no line"; "line?" when only one line
+    opens on a number two lights bear, as it may be the other light's."""
+    opens = [ln.strip() for ln in str(text or "").splitlines() if re.match(rf"\s*{number}(?!\d)", ln)]
+    if not opens:
+        return "no line"
+    pick = opens[1] if both and way == "down" and len(opens) > 1 else opens[0]
+    return f'line{"?" if both and len(opens) == 1 else ""} "{pick[:30]}"'
+
+
+def lost_why(blank, lengths, seen, read):
+    """{light: {reading: note}} for the lights of `blank` left "no reading laid a clue on it": `seen` is lost_seen's,
+    `read` {reading: its text}, `lengths` {light: cells}. At most LOST_WHY_LIGHTS lights, each note LOST_WHY_CHARS
+    characters. Empty when nothing is blank so."""
+    out = {}
+    for lid in sorted(blank, key=lambda k: (int(k.split("-")[0]), k)):
+        if len(out) >= LOST_WHY_LIGHTS:
+            break
+        if not str(blank[lid]).startswith(LOST_WHY_REASON):
+            continue
+        number, way = int(lid.split("-")[0]), lid.split("-")[1]
+        both = f"{number}-across" in lengths and f"{number}-down" in lengths
+        notes = {}
+        for reading, text in read.items():
+            found, refusal = seen.get(reading, ({}, None))
+            entry = found.get((number, way))
+            if entry is None:
+                note = lost_line(text, number, way, both)
+            else:
+                words, counts = entry
+                note = f'"{words}" ({"/".join(counts)})' if counts else f'"{words}" (no count)'
+                differs = False
+                try:
+                    differs = bool(counts) and lengths.get(lid) not in {ftp.count(e) for e in counts}
+                except Exception:
+                    pass
+                if differs:
+                    note += f" vs {lengths.get(lid)}"
+                if refusal:
+                    note += "; refused: " + (refusal[len(lid) + 1:].strip() if refusal.startswith(lid) else refusal)
+                elif not differs:
+                    note += "; voted out"
+            notes[reading] = note[:LOST_WHY_CHARS]
+        out[lid] = notes
+    return out
+
+
 def loose_lists(tried, texts):
     """([(order, parsed)] as read, [(order, parsed)] mended): the lists the vote lays clue by clue when none lay
     whole, in the order they take lights: the vote's tried lists (led_list's, as read), then each other reading
@@ -25248,6 +25325,10 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 break
     if not tried:
         return refuse(verdict, "no-reading-parses", "no reading parses"), None
+    try:
+        seen = lost_seen(tried)  # LOST_WHY: what each list held, before later steps edit it
+    except Exception:
+        seen = {}
     ok, done, count, _, order, parsed, laid, why = max(tried, key=lambda t: t[:4])
     if g and not ok and not backsolve:
         # HALFTURN_FIT: no list lies on the scanned grid, which is one cell pair off half-turn symmetry (a cell under a
@@ -25568,6 +25649,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         verdict["crossLevel"] = level  # CROSS_LEVEL: the whole lines level with a clue's lines in another column (crossed_replaced)
     if blank:
         verdict["blank"] = blank
+        try:
+            if why_lost := lost_why(blank, lengths, seen, read):
+                verdict["lostWhy"] = why_lost  # LOST_WHY: record only
+        except Exception:
+            pass
     puzzle = build(n, day, grid, how, laid, edition_of(d, found), leaf, series=filing_series(paper),
                    name=paper.name.format(n), url=page_url(d, found, leaf), printed=alike)
     join_shared(puzzle, ftp.shared_clues(parsed, grid))  # a shared head's further clues, as alsoLeads
