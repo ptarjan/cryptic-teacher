@@ -11172,7 +11172,7 @@ def cited_titled(d, found, early=False):
         leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())
                          if (d / f"leaf_{p['leaf']:04d}.jpg").exists()})
     except (OSError, ValueError, KeyError, TypeError):
-        return {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True}  # looked over: no second rescan (cited_stale, bracket_stale)
+        return {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True}  # looked over: no second rescan (cited_stale, bracket_stale, closed_blocks_stale)
     stamped = {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True}
     number, how = cited_settled(d, day, paper)
     if number is None:
