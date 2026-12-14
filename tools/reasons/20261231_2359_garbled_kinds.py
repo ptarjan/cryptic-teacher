@@ -18,7 +18,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page left blank with only clues the readers printed flawed (a lone word, an unpaired bracket, a lost opening, a flagged word), read again from the clue's own line band, the band cut at a number a joined box holds"
-REREAD = "2026-12-31T23:59:00+00:00"  # land_batch stamps the push time
+REREAD = "2026-12-14T14:17:00+00:00"  # land_batch stamps the push time
 
 
 def due(row):
