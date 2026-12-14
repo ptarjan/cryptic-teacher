@@ -13,7 +13,8 @@
 #
 # Exempt, by name: the one-shot judges whose whole output is one tool-less
 # reply on stdout. Killed, they have nothing to resume, and each one's loop
-# already skips the batches that have a score.
+# already skips the batches that have a score. A throwaway call says so itself:
+# --no-session-persistence on the call line (claude_warm).
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 fails=0
@@ -30,7 +31,7 @@ while IFS=: read -r file line text; do
   case "$EXEMPT" in *" $file "*) continue ;; esac
   # shellcheck disable=SC2016  # the literal text of the call
   case "$file" in
-    *.sh) grep -q '"\${sess\[@\]}"' <<<"$text" ;;
+    *.sh) grep -q -e '"\${sess\[@\]}"' -e '--no-session-persistence' <<<"$text" ;;
     *) grep -q -e '--session-id' -e '--resume' <<<"$text" ;;
   esac || unnamed="$unnamed $file:$line"
 done < <(git ls-files -- 'tools/*.sh' 'tools/*.py' | grep -v '^tests/test_' |
@@ -63,6 +64,17 @@ touch -t "$(date -d '2 days ago' +%Y%m%d%H%M 2>/dev/null || date -v-2d +%Y%m%d%H
 task="the task"
 session_args "$stub/x.sid" sess task
 check "a day-old one starts fresh" "${sess[*]} $task" "--session-id sid-new the task"
+
+echo "claude_warm makes one throwaway call when the saved settings are old, none when fresh or missing"
+mkdir -p "$stub/bin"
+printf '#!/bin/bash\necho call >>"%s/calls"\n' "$stub" >"$stub/bin/claude"; chmod +x "$stub/bin/claude"
+warm_calls() { : >"$stub/calls"; TMPDIR="$stub" PATH="$stub/bin:$PATH" claude_warm m medium; grep -c call "$stub/calls"; }
+saved_at() { python3 -c 'import json,sys,time; json.dump({"cachedGrowthBookFeaturesAt": (time.time()-float(sys.argv[2]))*1000}, open(sys.argv[1],"w"))' "$CLAUDE_CONFIG_DIR/.claude.json" "$1"; }
+check "no saved settings: no call" "$(warm_calls)" "0"
+saved_at 5
+check "fresh: no call" "$(warm_calls)" "0"
+saved_at 7200
+check "old: one call" "$(warm_calls)" "1"
 
 if [ "$fails" -gt 0 ]; then echo "session ids: $fails FAILED"; exit 1; fi
 echo "session ids: all checks passed"

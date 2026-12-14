@@ -355,6 +355,7 @@ worker_annotate() {   # id log sidfile task [note] [fill]
   # tool definitions, skill and agent listings) to the same bytes for every
   # puzzle and both kinds of run, and drop the tools, skills and agents these
   # runs never use. --allowedTools, not --tools, decides what a run may call.
+  claude_warm "$WORKER_MODEL" "$WORKER_EFFORT"
   # shellcheck disable=SC2086 # $WORKER_WRAP is a command and its arguments, or nothing
   # CT_TASK_PUZZLE: tools/puzzle_paths.py resolve_puzzle reads it, so a bare
   # number the run types that two papers share still means this puzzle.

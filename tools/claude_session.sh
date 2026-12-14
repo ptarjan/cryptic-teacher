@@ -91,3 +91,32 @@ export CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1
 export CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 BASH_DEFAULT_TIMEOUT_MS=900000
 # shellcheck disable=SC2034  # used by the scripts that source this
 CLAUDE_HEADLESS=(--strict-mcp-config --setting-sources project)
+
+# The CLI picks its experiment settings at startup from the copy saved in its config file and
+# refreshes that copy in the background, so a session that starts on an old copy can open on
+# settings since withdrawn (2026-12-14: one opened on the wrong side of a lifted hold). Every
+# session refreshes the copy, so it is old only where a batch begins: then one throwaway call
+# ($0.004, ~2 s) refreshes it first. --bare and CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC skip
+# the refresh: no run here may use either. Never fails its caller.
+CLAUDE_WARM_SECS="${CLAUDE_WARM_SECS:-600}"
+claude_warm() {   # model effort
+  local cfg="${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json"
+  claude_settings_old "$cfg" || return 0
+  (
+    # Runs launched together wait for the first one's call, then find the copy fresh.
+    if command -v flock >/dev/null 2>&1 && exec 9>"${TMPDIR:-/tmp}/ct-claude-warm.lock"; then
+      flock -w 60 9 && claude_settings_old "$cfg" || exit 0
+    fi
+    timeout 60 claude -p "Reply with: ok" --no-session-persistence --model "$1" --effort "$2" \
+      "${CLAUDE_HEADLESS[@]}" --tools "" --disable-slash-commands --system-prompt "Reply with: ok" </dev/null >/dev/null 2>&1 9>&-
+  ) 2>/dev/null
+  return 0
+}
+# 0 when the saved copy in config file $1 is older than CLAUDE_WARM_SECS; 1 when fresh or not there.
+claude_settings_old() {
+  python3 - "$1" "$CLAUDE_WARM_SECS" 2>/dev/null <<'PY'
+import json, sys, time
+at = json.load(open(sys.argv[1]))["cachedGrowthBookFeaturesAt"] / 1000
+sys.exit(0 if time.time() - at > float(sys.argv[2]) else 1)
+PY
+}
