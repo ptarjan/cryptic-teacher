@@ -2564,6 +2564,23 @@ with contextlib.redirect_stderr(io.StringIO()):
 check("the probe: a folder that lists answers, a missing one does not", (True, False),
       (eq.media_reachable(T), eq.media_reachable(T / "nowhere")))
 
+# The disk dropped off behind a share that still answers (12-14): the probe says down, and a plan made then is refused.
+import downloads
+real_missing, real_forked = downloads.disk_missing, eq.plan_forked
+eq.plan_forked = lambda *a: ([], [])
+refused = []
+for gone in (iter([True]), iter([False, True]), iter([False, False])):
+    downloads.disk_missing = gone.__next__
+    try:
+        eq.plan_on_disk(["times"])
+        refused.append(None)
+    except OSError as e:
+        refused.append(e.errno)
+check("a plan made with the media disk missing, before or after, is refused", [errno.EHOSTDOWN, errno.EHOSTDOWN, None], refused)
+downloads.disk_missing = lambda: True
+check("the probe: the media root listing without its disk is down", False, eq.media_reachable(downloads.ROOT))
+downloads.disk_missing, eq.plan_forked = real_missing, real_forked
+
 # The dispatcher: a read ends deferred for the share; no unit starts until a probe finds it back,
 # then the queue goes on. m1 always meets it: past MEDIA_TRIES it fails, the run ends 0.
 real_reachable, real_nap = eq.media_reachable, eq.MEDIA_NAP

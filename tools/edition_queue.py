@@ -1045,6 +1045,19 @@ PLAN_DEFER_S = 30
 PLAN_FINISH_S = 1200
 
 
+def plan_on_disk(papers, cache=fa.CACHE, reread=None, out=None):
+    """plan_forked()'s answer, refused while the media disk is missing, before or after: every ledger and page on it is
+    then "not there", so each done page plans as never read (12-14 16:19: 85,868 scans planned and kept, the disk off
+    the Mac since 16:14). Raised as the outage it is, so the queue waits for the disk and plans again."""
+    import downloads
+    if downloads.disk_missing():
+        raise downloads.MediaMissing(downloads.ROOT)
+    made = plan_forked(papers, cache, reread, out)
+    if downloads.disk_missing():
+        raise downloads.MediaMissing(downloads.ROOT)
+    return made
+
+
 def plan_forked(papers, cache=fa.CACHE, reread=None, out=None):
     """plan()'s answer, made in a forked child that exits (CT_PLAN_FORK=0: in this process): a plan's heap
     (~2 GB of transient objects pinned by the caches, none of it returned by malloc_trim) went with the child
@@ -5063,7 +5076,8 @@ def media_reachable(root=None, timeout=MEDIA_PROBE_TIMEOUT):
         try:
             os.stat(root)
             os.listdir(root)
-            box.append(True)
+            # A share whose disk dropped off still answers and lists (12-14): that is no share to start units on.
+            box.append(root != downloads.ROOT or not downloads.disk_missing())
         except OSError:
             box.append(False)
     _media_probe[0] = threading.Thread(target=probe, daemon=True, name="media probe")
@@ -5384,7 +5398,7 @@ class _Poller:
 
     def replan_all(self, notes=None):
         self.notice_refetches(notes)
-        sc, rd = plan_forked(self.papers, self.cache, self.reread, notes)
+        sc, rd = plan_on_disk(self.papers, self.cache, self.reread, notes)
         return sc, rd, self.plan_fetch_units(notes)
 
     def may_start(self):
@@ -5573,7 +5587,7 @@ class _Poller:
                     while self.upkept:
                         self.upkept.pop()()
                     self.notice_refetches(box["notes"])
-                    box["plan"], box["partial"] = (*plan_forked(self.papers, self.cache, self.reread, box["notes"]), []), True
+                    box["plan"], box["partial"] = (*plan_on_disk(self.papers, self.cache, self.reread, box["notes"]), []), True
                 except BaseException as e:  # raised again below, as make()'s
                     box["error"] = e
             elif self.planned is None:
