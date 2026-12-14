@@ -3032,16 +3032,19 @@ check("ceiling_step: VM swap traffic steps down and holds any step up",
        mg.ceiling_step(20, 9000, 10, swap_mb=0)))
 check("ceiling_step: Windows hard faults or a low pre-drop reading step down; faults hold any step up",
       (18, 20, 22, 18),
-      (mg.ceiling_step(20, 9000, 10, faults=mg.FAULTS_DOWN + 1), mg.ceiling_step(20, 9000, 10, faults=mg.FAULTS_HOLD + 1),
+      (mg.ceiling_step(20, 4000, 10, faults=mg.FAULTS_DOWN + 1), mg.ceiling_step(20, 9000, 10, faults=mg.FAULTS_HOLD + 1),
        mg.ceiling_step(20, 9000, 10, faults=0), mg.ceiling_step(20, 9000, 10, low_mb=1500)))
 check("ceiling_step: no step up while the running units sit well under the ceiling (idle queue); unknown keeps it",
       (20, 20, 22, 22),
       (mg.ceiling_step(20, 9000, 10, running=3), mg.ceiling_step(20, 9000, 10, running=17),
        mg.ceiling_step(20, 9000, 10, running=18), mg.ceiling_step(20, 9000, 10, running=None)))
+check("ceiling_step: faults with Windows free over the step-up line hold the ceiling, never cut it", (16, 16, 8),
+      (mg.ceiling_step(16, 4447, 31, faults=7088, away=True), mg.ceiling_step(16, 9000, 10, faults=38007),
+       mg.ceiling_step(16, 4447, 31, faults=7088, low_mb=1574, away=True)))
 check("ceiling_step: severe swap, low Windows free or double faults halve toward lo, else -2",
       (16, 16, 16, 8, 18),
       (mg.ceiling_step(32, 9000, 10, swap_mb=mg.SEVERE_SWAP_MB + 1), mg.ceiling_step(32, 900, 10),
-       mg.ceiling_step(32, 9000, 10, faults=mg.FAULTS_DOWN * 2 + 1), mg.ceiling_step(12, 9000, 10, swap_mb=3549),
+       mg.ceiling_step(32, 4000, 10, faults=mg.FAULTS_DOWN * 2 + 1), mg.ceiling_step(12, 9000, 10, swap_mb=3549),
        mg.ceiling_step(20, 9000, 10, swap_mb=mg.SEVERE_SWAP_MB)))
 check("hold_step_up: a step up waits out a swap cool-down and a short VM; downs and roomy ups pass",
       (20, 16, 20, 22, 20, 22),

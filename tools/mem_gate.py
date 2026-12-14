@@ -188,7 +188,8 @@ def ceiling_step(ceiling, free_mb, cpu, lo=8, hi=24, cpu_hi=90, cpu_lo=80, swap_
     SWAP_DOWN_MB a minute or Windows hard-faults over FAULTS_DOWN pages a second; +2 when over 4500 MB
     free, CPU (unknown counts as busy) under cpu_lo, swap still (under SWAP_HOLD_MB a minute) and faults
     under FAULTS_HOLD (unknown counts as still), and the `running` units (None: unknown) are not more than
-    IDLE_SLACK under the ceiling; clamped to lo..hi. No RAM figure: unchanged.
+    IDLE_SLACK under the ceiling. Faults step it down only while the free figure (or low_mb) is not over the
+    step-up line; over it they just hold a step up. Clamped to lo..hi. No RAM figure: unchanged.
     `away` (the owner is off the desktop): the Windows free lines are AWAY_SEVERE_FREE_MB (halve),
     AWAY_DOWN_FREE_MB (-2) and AWAY_UP_FREE_MB (+2) in place of SEVERE_FREE_MB, 2000 and 4500; every other
     rule is the same. away=False is the rule as it always was."""
@@ -199,9 +200,12 @@ def ceiling_step(ceiling, free_mb, cpu, lo=8, hi=24, cpu_hi=90, cpu_lo=80, swap_
     low = free_mb if low_mb is None else min(free_mb, low_mb)
     severe, down, up = ((AWAY_SEVERE_FREE_MB, AWAY_DOWN_FREE_MB, AWAY_UP_FREE_MB) if away
                         else (SEVERE_FREE_MB, DOWN_FREE_MB, UP_FREE_MB))
-    if low < severe or swap > SEVERE_SWAP_MB or (faults or 0) > FAULTS_DOWN * 2:
+    # Faults are memory pressure only while Windows is short: with free RAM over the step-up line throughout,
+    # nothing is being squeezed out to disk (12-14: 88 of the last 137 fault cuts came with over 2000 MB free).
+    thrash = (faults or 0) if low <= up else 0
+    if low < severe or swap > SEVERE_SWAP_MB or thrash > FAULTS_DOWN * 2:
         new = min(ceiling - 2, ceiling // 2)
-    elif low < down or (cpu or 0) > cpu_hi or swap > SWAP_DOWN_MB or (faults or 0) > FAULTS_DOWN:
+    elif low < down or (cpu or 0) > cpu_hi or swap > SWAP_DOWN_MB or thrash > FAULTS_DOWN:
         new = ceiling - 2
     elif free_mb > up and (100 if cpu is None else cpu) < cpu_lo and swap <= SWAP_HOLD_MB \
             and (faults or 0) <= FAULTS_HOLD and (running is None or running >= ceiling - IDLE_SLACK):

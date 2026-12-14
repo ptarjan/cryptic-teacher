@@ -68,7 +68,7 @@ check("step away: halves only under half the severe line; the normal severe line
        mg.ceiling_step(20, 900, 50), mg.ceiling_step(20, 1000, 50, away=True)))
 check("step away: the other rules stand (cpu, swap, faults, idle queue)", (18, 18, 18, 20, 20),
       (mg.ceiling_step(20, 9000, 95, away=True), mg.ceiling_step(20, 9000, 10, swap_mb=mg.SWAP_DOWN_MB + 1, away=True),
-       mg.ceiling_step(20, 9000, 10, faults=mg.FAULTS_DOWN + 1, away=True),
+       mg.ceiling_step(20, 1500, 10, faults=mg.FAULTS_DOWN + 1, away=True),
        mg.ceiling_step(20, 9000, 10, running=3, away=True), mg.ceiling_step(20, 9000, 10, swap_mb=mg.SWAP_HOLD_MB + 1, away=True)))
 check("step away: a low pre-drop reading (low_mb) counts", 18, mg.ceiling_step(20, 9000, 10, low_mb=900, away=True))
 check("step away: unknown RAM leaves it", 20, mg.ceiling_step(20, None, 10, away=True))
