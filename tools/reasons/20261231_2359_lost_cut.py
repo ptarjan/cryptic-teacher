@@ -5,10 +5,10 @@ the gutter ("1 A handy weapon 18 The watery end of", "Skilled work on al8 Withou
 second column's number and its light reads blank; split_across and edge_cut cut only at a window's gutter or a number edge the page's own
 lines mark, and a column whose every line is joined marks none. Only 386 of the 679 numbers opened a line in any cached window.
 Rule (any paper, any window): a light number no box of a reading opens a line on, found inside the text of exactly one box after other
-text, as a digit or a misread stroke ("l7", "2l", "ll", "i7") before a capital, a quote or the box's end, cuts that box there at its share
+text, as a digit or a misread stroke ("l7", "2l", "ll", "i7", read by clue_text.digits_read) before a capital, a quote or the box's end, cuts that box there at its share
 of the width (the alternate window "tidied", tried after a poor read, kept only if _read_best scores it better). Measured as a pure
-function on the cached words: 134 more of the 679 numbers open a line (386 to 520, 50 of 81 pages gain); Gale Sunday Times 1930-59,
-56 more of 1,782.
+function on the cached words: 133 more of the 679 numbers open a line (386 to 519, 50 of 81 pages gain); Gale Sunday Times 1930-59,
+57 more of 1,782.
 Due: a row read before the cutoff, no older specific reason, written with a "no reading laid a clue on it" light whose number a cached
 window's box holds inside its text where no box opens it (fa.lost_cut_due: verdicts first, then two small cached files)."""
 from fix_reasons import Reason

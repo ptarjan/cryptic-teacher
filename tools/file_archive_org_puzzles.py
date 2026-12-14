@@ -6947,25 +6947,24 @@ def _tidied_lines(lines, wins):
 #: reads "no reading laid a clue on it". split_across and edge_cut cut only at a window's gutter or a column's number edge, and
 #: the page's own edges are missing when every line of a column is joined to its neighbour's. Measured on the cached words of the
 #: 81 unfiled, refused or unwritten Gale Telegraph 1930s pages that hold such lights (679 blank lights; 386 had a number opening a line
-#: in some cached window): this cut opens 134 more (386 of 679 to 520, 50 pages gain), the 213 such 1930-59 Sunday Times
-#: pages 56 more of 1,782 (703 to 759). The page's own light numbers say what to look for: a number of `lights` that no box of the
+#: in some cached window): this cut opens 133 more (386 of 679 to 519, 50 pages gain), the 213 such 1930-59 Sunday Times
+#: pages 57 more of 1,782 (703 to 760). The page's own light numbers say what to look for: a number of `lights` that no box of the
 #: reading opens a line on (opening_numbers), standing after other text in exactly one box of the reading (a number found in two
 #: boxes is left, as is one in "(5)" or before Across/Down), read as a digit or the letter a digit is misread as (number_value: "l7",
 #: "2l", "ll", "i7") and followed by a capital, a quote or the box's end, is cut there at its share of the box's width, as
 #: split_across places a cut: the box's first part keeps its words, the rest opens on the number. A box cut twice is cut at each.
-_LOST_MISREAD = str.maketrans({"l": "1", "I": "1", "i": "1", "|": "1", "!": "1", "O": "0", "o": "0", "B": "8", "Z": "2"})
-LOST_TOKEN = re.compile(r"(?<![\d(])([0-9lIi|!OoBZ]{1,2})(?![\d)])(?=\s?[A-Z\"'‘“]|\s*$)")
+LOST_TOKEN = re.compile(r"(?<![\d(])([0-9lIi|Oo]{1,2})(?![\d)])(?=\s?[A-Z\"'‘“]|\s*$)")
 LOST_REFER = re.compile(r"\s?(?:Across|Down|Ac|Dn)\b", re.I)
 
 
 def number_value(token):
     """The clue number `token` (one or two characters) reads as, or None: a lone digit, or two characters of which one is a digit or
-    both are the strokes a 1 is misread as (l, I, i, |, !); a letter alone is no number."""
+    both are the strokes a 1 is misread as (l, I, i, |: clue_text.digits_read); a letter alone is no number."""
     if len(token) == 1 and not token.isdigit():
         return None
-    if len(token) == 2 and not (any(c.isdigit() for c in token) or all(c in "lIi|!" for c in token)):
+    if len(token) == 2 and not (any(c.isdigit() for c in token) or all(c in "lIi|" for c in token)):
         return None
-    digits = token.translate(_LOST_MISREAD)
+    digits = clue_text.digits_read(token)
     return int(digits) if digits.isdigit() and digits[0] != "0" else None
 
 
