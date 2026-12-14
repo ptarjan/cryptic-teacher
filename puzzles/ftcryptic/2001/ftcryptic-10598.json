@@ -28,6 +28,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -41,7 +44,11 @@
     "text": "Tool wife turned to frequently — such language",
     "enumeration": "6"
    },
-   "solution": "FRENCH"
+   "solution": "FRENCH",
+   "annotationWithheld": {
+    "why": "Tool wife turned to frequently — such language: the only parse is WRENCH with W (wife) changed to F, which needs F for 'frequently', a reading the abbreviation tables lack, so the leaf is refused as a bare initial",
+    "clue": "Tool wife turned to frequently — such language"
+   }
   },
   {
    "number": 1,
@@ -55,7 +62,48 @@
     "text": "Part of horse, and 1 across in sheep?",
     "enumeration": "7"
    },
-   "solution": "FETLOCK"
+   "solution": "FETLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in means one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sheep",
+       "at": 31,
+       "gives": "FLOCK",
+       "note": "a flock is a group of sheep"
+      },
+      {
+       "words": "and 1 across",
+       "at": 15,
+       "gives": "ET",
+       "note": "the answer to 1 across names a language; its word for 'and' is et"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse's leg part turns up among a herd of sheep.",
+     "walkthrough": "'1 across' asks the solver to translate 'and' into the language of 1 across.",
+     "definitionFit": "It is the joint above a horse's hoof, with a tuft of hair behind, so a part of the animal's leg."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 2,
@@ -69,7 +117,61 @@
     "text": "Small crowd scene player in \"Sicilian\" acting outside",
     "enumeration": "9"
    },
-   "solution": "EXTRINSIC"
+   "solution": "EXTRINSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "acting outside",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Small",
+         "at": 0,
+         "note": "small means cut short, so the word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crowd scene player",
+         "at": 6,
+         "gives": "EXTRA",
+         "note": "an extra is an actor hired to fill a crowd scene"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 25,
+       "gives": "IN"
+      },
+      {
+       "words": "Sicilian",
+       "at": 29,
+       "gives": "SIC",
+       "note": "Sic. is the abbreviation for Sicilian or Sicily"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bit-part actor in a Sicilian drama is working outside the main cast.",
+     "walkthrough": "'Acting' looks like part of the theatre picture with 'player', but 'acting outside' is the definition: working from without.",
+     "definitionFit": "Something extrinsic operates from outside a thing rather than from within it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "acting"
+    }
+   }
   },
   {
    "number": 3,
@@ -83,7 +185,41 @@
     "text": "Revolutionary 28 on a cute child",
     "enumeration": "6"
    },
-   "solution": "CHERUB"
+   "solution": "CHERUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cute child",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Revolutionary",
+       "at": 0,
+       "gives": "CHE",
+       "note": "Che Guevara was the Argentine-born Marxist revolutionary"
+      },
+      {
+       "words": "28",
+       "at": 14,
+       "gives": "RUB",
+       "note": "28 refers to the answer at 28 across, meaning to buff a surface, which is to rub"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Marxist rebel is buffed up for an adorable infant.",
+     "walkthrough": "The '28' cross-reference sends the solver to the answer at 28 across for a synonym of it, not to the number itself.",
+     "definitionFit": "A cherub, in art a chubby winged infant, is any sweet-faced, angelic little one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Revolutionary"
+    }
+   }
   },
   {
    "number": 4,
@@ -97,7 +233,39 @@
     "text": "Sings \"Red Flag\"",
     "enumeration": "8"
    },
-   "solution": "DRESSING"
+   "solution": "DRESSING",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Flag",
+       "at": 11,
+       "note": "to flag is to droop and lose shape, so the letters slump out of their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sings",
+       "at": 0
+      },
+      {
+       "words": "Red",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A communist anthem is sung: the Red Flag.",
+     "walkthrough": "This is one of the seven clues the preamble leaves undefined; the answer combines with the answer at 1 across to make a salad topping.",
+     "definitionFit": "Put with the answer at 1 across, it names an oil-and-vinegar vinaigrette poured over salad, the link the preamble promises."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flag"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +279,43 @@
     "text": "Type of instrument to study in audition",
     "enumeration": "4"
    },
-   "solution": "REED"
+   "solution": "REED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "REED",
+     "indicators": [
+      {
+       "text": "in audition",
+       "at": 28,
+       "note": "in audition means as heard, so the word is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to study",
+       "at": 19,
+       "gives": "READ",
+       "note": "to read is to study, as at university"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician must practise their instrument before an audition.",
+     "walkthrough": "'Audition' looks like a musician's tryout, but here it means hearing, the homophone signal.",
+     "definitionFit": "Oboes, clarinets and bassoons are woodwind sounded through a vibrating cane tongue, and that family is named for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "audition"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,7 +329,46 @@
     "text": "Broke newspaper editor entertains the German",
     "enumeration": "8"
    },
-   "solution": "SUNDERED"
+   "solution": "SUNDERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "newspaper",
+       "at": 6,
+       "gives": "SUN",
+       "note": "The Sun is a British tabloid newspaper"
+      },
+      {
+       "words": "the German",
+       "at": 34,
+       "gives": "DER",
+       "note": "der is the German word for 'the' (masculine)"
+      },
+      {
+       "words": "editor",
+       "at": 16,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tabloid editor goes bust after hosting a German visitor.",
+     "walkthrough": "'Broke' looks like the adjective 'penniless', but it is the past tense of break.",
+     "definitionFit": "To sunder is to split apart, so something sundered has been broken in two."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broke"
+    }
+   }
   },
   {
    "number": 7,
@@ -139,7 +382,72 @@
     "text": "Is the heartless member in pieces?",
     "enumeration": "5"
    },
-   "solution": "ITEMS"
+   "solution": "ITEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pieces",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in means one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0,
+       "gives": "IS"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "heartless",
+           "at": 7,
+           "note": "heartless means the middle letter is removed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "the",
+           "at": 3,
+           "gives": "THE"
+          },
+          {
+           "gives": "H"
+          }
+         ]
+        },
+        {
+         "words": "member",
+         "at": 17,
+         "gives": "M",
+         "note": "M is the abbreviation for member, as in MP"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel limb has been broken apart.",
+     "walkthrough": "'In pieces' reads as 'broken', but 'in' is the container signal and 'pieces' alone is the definition.",
+     "definitionFit": "Separate articles in a list or collection are its individual units."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    }
+   }
   },
   {
    "number": 8,
@@ -153,7 +461,50 @@
     "text": "It's appropriate to east European, initially",
     "enumeration": "7"
    },
-   "solution": "GERMANE"
+   "solution": "GERMANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appropriate",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "European",
+       "at": 25,
+       "gives": "GERMAN",
+       "note": "a German is a European, by example"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 35,
+         "note": "initially means only the first letter of the word is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "east",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something suits an eastern European, at first glance.",
+     "definitionFit": "Germane means relevant or pertinent to the matter in hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "east"
+    }
+   }
   },
   {
    "number": 9,
@@ -167,7 +518,30 @@
     "text": "At its end one may lose your rag tie",
     "enumeration": "6"
    },
-   "solution": "TETHER"
+   "solution": "TETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At its end one may lose your rag",
+      "at": 0,
+      "meaning": "at the end of your ... you lose patience, and to lose your rag is to lose your temper"
+     },
+     {
+      "text": "tie",
+      "at": 33,
+      "meaning": "to tie up an animal on a rope"
+     }
+    ],
+    "explanation": {
+     "surface": "When pushed too far, someone snaps and loses their temper over a necktie.",
+     "walkthrough": "'Rag' and 'tie' look like clothing; the first part is the idiom about running out of patience.",
+     "definitionFit": "A rope that fastens an animal is something you are at the end of when patience runs out, and to fasten is to tie."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rag"
+    }
+   }
   },
   {
    "number": 10,
@@ -181,7 +555,53 @@
     "text": "Type of moss to control grass growing back",
     "enumeration": "8"
    },
-   "solution": "REINDEER"
+   "solution": "REINDEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of moss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to control",
+       "at": 13,
+       "gives": "REIN",
+       "note": "to rein a horse is to control it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "growing back",
+         "at": 30,
+         "note": "growing back means the word is read from the end to the start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grass",
+         "at": 24,
+         "gives": "REED",
+         "note": "a reed is a tall grass of wetlands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rein in grass that keeps regrowing, like moss.",
+     "walkthrough": "'Growing back' fits grass regrowing after mowing, but it is the reversal signal.",
+     "definitionFit": "Reindeer moss is the lichen of the tundra that caribou graze on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "growing"
+    }
+   }
   },
   {
    "number": 11,
@@ -195,7 +615,51 @@
     "text": "Cold's a short disease",
     "enumeration": "7"
    },
-   "solution": "CRICKET"
+   "solution": "CRICKET",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cold's",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, on taps"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 9,
+         "note": "short means cut, so the word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "disease",
+         "at": 15,
+         "gives": "RICKETS",
+         "note": "rickets is a childhood bone disease from lack of vitamin D"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cold is a bit of an illness.",
+     "walkthrough": "One of the seven clues with no definition; with the answer at 1 across it names a garden bat-and-ball game.",
+     "definitionFit": "Put with the answer at 1 across, it names a garden bat-and-ball game where the batter's legs are the wicket, the link the preamble promises."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 12,
@@ -209,7 +673,34 @@
     "text": "You can read this biography if one's late",
     "enumeration": "8"
    },
-   "solution": "OBITUARY"
+   "solution": "OBITUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You can read this biography if one's late",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You can read this biography if one's late",
+       "at": 0,
+       "note": "'late' means dead, not tardy: a newspaper life story printed when its subject has died"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'If one's late' sounds like being behind schedule, but the late person is the deceased one.",
+     "definitionFit": "It is a death notice in a newspaper giving the dead person's life story, a short biography."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 13,
@@ -223,7 +714,41 @@
     "text": "Some Judge is harlot's escort",
     "enumeration": "6"
    },
-   "solution": "GEISHA"
+   "solution": "GEISHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "escort",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Judge is harlot's",
+       "at": 5,
+       "gives": "GEISHA",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge finds out that a prostitute has a companion.",
+     "definitionFit": "A Japanese hostess trained to entertain and accompany men is a paid companion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "escort"
+    }
+   }
   },
   {
    "number": 14,
@@ -237,7 +762,59 @@
     "text": "Need last king to leave with majesty in music to remember the dead",
     "enumeration": "7"
    },
-   "solution": "REQUIEM"
+   "solution": "REQUIEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music to remember the dead",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to leave",
+         "at": 15,
+         "note": "to leave is to go away, so these letters drop out of the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Need",
+         "at": 0,
+         "gives": "REQUIRE",
+         "note": "to require is to need"
+        },
+        {
+         "words": "last king",
+         "at": 5,
+         "gives": "R",
+         "note": "R stands for king (Latin rex); the one removed is the last in the word"
+        }
+       ]
+      },
+      {
+       "words": "majesty",
+       "at": 29,
+       "gives": "M",
+       "note": "M is the abbreviation for majesty, as in HM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A last monarch must abdicate, his majesty commemorated in music.",
+     "walkthrough": "Of the two R's in the word for 'need', 'last' says it is the final one that goes.",
+     "definitionFit": "A requiem is a Mass for the souls of the dead, and the music set to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "king"
+    }
+   }
   },
   {
    "number": 15,
@@ -251,7 +828,58 @@
     "text": "Hitler's police have short uniform at first",
     "enumeration": "4"
    },
-   "solution": "KISS"
+   "solution": "KISS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at first",
+       "at": 35,
+       "note": "at first means this piece goes at the front, before the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 21,
+         "note": "short means cut, so the word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "uniform",
+         "at": 27,
+         "gives": "KIT",
+         "note": "kit is the uniform worn by a team or soldier"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "Hitler's police",
+       "at": 0,
+       "gives": "SS",
+       "note": "the SS was the paramilitary force of Nazi Germany"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nazi police in a skimpy uniform, a sinister picture.",
+     "walkthrough": "One of the seven undefined clues; with the answer at 1 across it names an open-mouthed embrace.",
+     "definitionFit": "Put with the answer at 1 across, it names an open-mouthed snog, the link the preamble promises."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uniform"
+    }
+   }
   },
   {
    "number": 16,
@@ -262,13 +890,44 @@
    },
    "length": 10,
    "clue": {
-    "text": "Race ace let thiottle — do this?",
-    "enumeration": "10",
-    "asPrinted": [
-     "thiottle"
-    ]
+    "text": "Race ace let throttle — do this?",
+    "enumeration": "10"
    },
-   "solution": "ACCELERATE"
+   "solution": "ACCELERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Race ace let throttle — do this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "throttle",
+       "at": 13,
+       "note": "to throttle is to wring by the neck, so the letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Race ace let",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A racing ace opens the throttle and speeds up.",
+     "walkthrough": "Read straight, the clue describes what a racing ace does on letting the throttle open; the anagram is of its first three words.",
+     "definitionFit": "To accelerate is to speed up, which an ace driver does when opening the throttle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "throttle"
+    }
+   }
   },
   {
    "number": 17,
@@ -282,7 +941,44 @@
     "text": "With aim M. Curie found new element",
     "enumeration": "9"
    },
-   "solution": "AMERICIUM"
+   "solution": "AMERICIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "element",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "found new",
+       "at": 18,
+       "note": "to found something new is to make it afresh, so these letters are rebuilt in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "aim",
+       "at": 5
+      },
+      {
+       "words": "M. Curie",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Marie Curie, with determination, discovered a new chemical element.",
+     "walkthrough": "The surface credits Marie Curie with the discovery, a false lead: the element was made in 1944 by Seaborg's team and only named after her country of birth's continent.",
+     "definitionFit": "Americium is a radioactive metal, number 95 in the periodic table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Curie"
+    }
+   }
   },
   {
    "number": 18,
@@ -296,7 +992,41 @@
     "text": "Lean, say, policeman and clergyman",
     "enumeration": "8"
    },
-   "solution": "DIRECTOR"
+   "solution": "DIRECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lean, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "policeman",
+       "at": 11,
+       "gives": "DI",
+       "note": "DI is the abbreviation for Detective Inspector"
+      },
+      {
+       "words": "clergyman",
+       "at": 25,
+       "gives": "RECTOR",
+       "note": "a rector is a parish priest in the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thin policeman and a vicar.",
+     "walkthrough": "'Lean' looks like 'thin' or 'tilt', but it is David Lean, the film-maker of Lawrence of Arabia, with 'say' marking him as an example.",
+     "definitionFit": "David Lean was a British maker of films, someone who calls the shots on set."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Lean"
+    }
+   }
   },
   {
    "number": 19,
@@ -316,7 +1046,94 @@
      }
     ]
    },
-   "solution": "MACHINEGUN"
+   "solution": "MACHINEGUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carried by",
+       "at": 33,
+       "note": "carried by means held inside, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "primarily",
+           "at": 54,
+           "note": "primarily means only the first letter of the word is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "military",
+           "at": 44
+          }
+         ]
+        },
+        {
+         "words": "peacekeepers",
+         "at": 69,
+         "gives": "UN",
+         "note": "UN is the United Nations, whose forces keep the peace"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "lot of",
+           "at": 15,
+           "note": "a lot of means most but not all, so the last letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "pain",
+           "at": 22,
+           "gives": "ACHING",
+           "note": "an aching is a dull pain"
+          },
+          {
+           "gives": "G"
+          }
+         ]
+        },
+        {
+         "words": "say",
+         "at": 28,
+         "gives": "EG",
+         "note": "EG is the abbreviation for exempli gratia, for example, often read as 'say'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An automatic weapon that hurts badly is used by soldiers and UN peacekeepers.",
+     "definitionFit": "It is an automatic firearm firing rapid bursts, a weapon of war."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +1147,44 @@
     "text": "Dwarf, perhaps, in dirty type of wrestling",
     "enumeration": "7"
    },
-   "solution": "MUSTARD"
+   "solution": "MUSTARD",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dirty type of wrestling",
+       "at": 19,
+       "gives": "MUD",
+       "note": "mud wrestling is a messy bout fought in a pit of mud"
+      },
+      {
+       "words": "Dwarf, perhaps",
+       "at": 0,
+       "gives": "STAR",
+       "note": "a dwarf is a small star, such as a white dwarf"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little person takes part in mud wrestling.",
+     "walkthrough": "'Dwarf' wants to be a little person; it is a type of star. One of the seven undefined clues: with the answer at 1 across it is a mild condiment.",
+     "definitionFit": "Put with the answer at 1 across, it names a mild yellow-brown condiment from Dijon, the link the preamble promises."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Dwarf"
+    }
+   }
   },
   {
    "number": 20,
@@ -344,7 +1198,43 @@
     "text": "Prohibit drug within",
     "enumeration": "4"
    },
-   "solution": "BEAN"
+   "solution": "BEAN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 14,
+       "note": "within means one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prohibit",
+       "at": 0,
+       "gives": "BAN",
+       "note": "to ban is to prohibit"
+      },
+      {
+       "words": "drug",
+       "at": 9,
+       "gives": "E",
+       "note": "E is short for ecstasy, the drug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ban drugs inside.",
+     "walkthrough": "One of the seven undefined clues; with the answer at 1 across it names a green pod vegetable.",
+     "definitionFit": "Put with the answer at 1 across, it names the slender green pod vegetable, the link the preamble promises."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drug"
+    }
+   }
   },
   {
    "number": 21,
@@ -358,7 +1248,59 @@
     "text": "Over two hundreds he'd scored",
     "enumeration": "7"
    },
-   "solution": "NOTCHED"
+   "solution": "NOTCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scored",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Over",
+         "at": 0,
+         "note": "over means turned over, so the word is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "two hundreds",
+         "at": 5,
+         "gives": "TON",
+         "note": "a ton is slang for a hundred, as in a hundred runs in cricket"
+        }
+       ]
+      },
+      {
+       "words": "two hundreds",
+       "at": 5,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "he'd",
+       "at": 18,
+       "gives": "HED",
+       "note": "the contraction he'd without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman boasts he has scored over two centuries.",
+     "walkthrough": "'Two hundreds' gives two different words for a hundred, one of them turned over.",
+     "definitionFit": "To notch is to cut a mark, and also to score, as runs or points are notched up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Over"
+    }
+   }
   },
   {
    "number": 22,
@@ -372,7 +1314,41 @@
     "text": "Artist on his black",
     "enumeration": "6"
    },
-   "solution": "RENOIR"
+   "solution": "RENOIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on",
+       "at": 7,
+       "gives": "RE",
+       "note": "re means on or concerning, as in business letters"
+      },
+      {
+       "words": "his black",
+       "at": 10,
+       "gives": "NOIR",
+       "note": "the artist is French, and noir is French for black"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter speaks about his black period.",
+     "walkthrough": "'His' refers to the artist himself: black in his own language.",
+     "definitionFit": "Pierre-Auguste Renoir was a French Impressionist painter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "his"
+    }
+   }
   },
   {
    "number": 23,
@@ -386,7 +1362,40 @@
     "text": "Mollify socialist on many an occasion",
     "enumeration": "6"
    },
-   "solution": "SOFTEN"
+   "solution": "SOFTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mollify",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "socialist",
+       "at": 8,
+       "gives": "S",
+       "note": "S is an abbreviation for socialist"
+      },
+      {
+       "words": "on many an occasion",
+       "at": 18,
+       "gives": "OFTEN",
+       "note": "often means on many occasions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A socialist calms things down time after time.",
+     "definitionFit": "To soften someone is to appease them, making them less angry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "socialist"
+    }
+   }
   },
   {
    "number": 24,
@@ -400,7 +1409,35 @@
     "text": "Is ref confused!",
     "enumeration": "5"
    },
-   "solution": "FRIES"
+   "solution": "FRIES",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 7,
+       "note": "confused means mixed up, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is ref",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A referee is baffled!",
+     "walkthrough": "One of the seven undefined clues; with the answer at 1 across it means thin potato chips.",
+     "definitionFit": "Put with the answer at 1 across, it names thin deep-fried potato chips, the link the preamble promises."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ref"
+    }
+   }
   },
   {
    "number": 25,
@@ -414,7 +1451,59 @@
     "text": "Down-and-out guy returned carrying souvenir",
     "enumeration": "8"
    },
-   "solution": "DERELICT"
+   "solution": "DERELICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Down-and-out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 26,
+       "note": "carrying means holding something inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 17,
+         "note": "returned means sent back, so the word is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "guy",
+         "at": 13,
+         "gives": "TED",
+         "note": "Ted is a man's name, any guy"
+        }
+       ]
+      },
+      {
+       "words": "souvenir",
+       "at": 35,
+       "gives": "RELIC",
+       "note": "a relic is a memento kept from the past"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A homeless man comes back with a keepsake.",
+     "definitionFit": "A derelict is a vagrant, someone with no home or job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "guy"
+    }
+   }
   },
   {
    "number": 26,
@@ -428,7 +1517,29 @@
     "text": "Teases little animals",
     "enumeration": "4"
    },
-   "solution": "KIDS"
+   "solution": "KIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teases",
+      "at": 0,
+      "meaning": "to kid is to tease or joke with"
+     },
+     {
+      "text": "little animals",
+      "at": 7,
+      "meaning": "young goats"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as someone teasing small creatures; split it, and each half is its own sense of the word.",
+     "definitionFit": "To kid is to rib someone, and young goats are called that too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Teases"
+    }
+   }
   },
   {
    "number": 27,
@@ -442,7 +1553,40 @@
     "text": "A trial is arranged for him",
     "enumeration": "8"
    },
-   "solution": "ALISTAIR"
+   "solution": "ALISTAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 11,
+       "note": "arranged means put in a new order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A trial is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A court case has been set up for a man.",
+     "walkthrough": "'Him' is the definition: the answer is a man's first name.",
+     "definitionFit": "Alistair is a Scottish man's first name, so it names a male person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "him"
+    }
+   }
   },
   {
    "number": 28,
@@ -456,7 +1600,53 @@
     "text": "Cut back is hard",
     "enumeration": "6"
    },
-   "solution": "POLISH"
+   "solution": "POLISH",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "back means the word is read from end to start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cut",
+         "at": 0,
+         "gives": "LOP",
+         "note": "to lop is to cut off"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 9,
+       "gives": "IS"
+      },
+      {
+       "words": "hard",
+       "at": 12,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cutting back is hard work.",
+     "walkthrough": "One of the seven undefined clues; with the answer at 1 across it is a glossy shellac finish for wood.",
+     "definitionFit": "Put with the answer at 1 across, it names a glossy shellac finish rubbed into furniture, the link the preamble promises."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 29,
@@ -470,7 +1660,40 @@
     "text": "Caution deputies in school. Teaching radically usually saddens the heads",
     "enumeration": "8"
    },
-   "solution": "DISTRUST"
+   "solution": "DISTRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "heads",
+       "at": 67,
+       "note": "heads are the first letters, so each word gives its initial"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deputies in school. Teaching radically usually saddens the",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Deputy heads distrust radical teaching methods in a school.",
+     "walkthrough": "'The heads' looks like head teachers to go with 'deputies', but only 'heads' is the signal; 'the' gives the final letter.",
+     "definitionFit": "Distrust is wariness, a caution about trusting someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heads"
+    }
+   }
   },
   {
    "number": 30,
@@ -484,7 +1707,34 @@
     "text": "Number coming before a bigger one?",
     "enumeration": "6"
    },
-   "solution": "PREMED"
+   "solution": "PREMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number coming before a bigger one?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Number coming before a bigger one?",
+       "at": 0,
+       "note": "'number' is read as numb-er, something that numbs: a sedative given before the full anaesthetic of an operation"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Number' looks like a figure in a sequence, but it is a thing that numbs, said with a 'b'.",
+     "definitionFit": "It is a sedative given to a patient before an operation's general anaesthetic."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Number"
+    }
+   }
   }
  ]
 }
