@@ -22653,6 +22653,20 @@ def _list_answers_only(d, found, hit, solutions):
 INDY_SUNDAY_BARRED_END = "2000"
 
 
+#: TELE_WORDS_LABEL (read-time, outside scan(): scan keys and solution_key unchanged; any paper whose reading texts hold the label):
+#: the 1930s-50s Telegraph prints a phrase's count with its label, "(two words-5,4)": the reader gives it as "(two words-5.4)",
+#: "words+-5,4)" (bracket lost), "(t wo words-8.5)", over two lines. clue_text knows the label only as "(6, two words)" (WORDS_COUNT);
+#: this one the parse ends no clue at (enums empty), so the clue was read and never laid ("no reading laid a clue on it": 17 lights
+#: on 16 of 107 unfiled 1940s Telegraph first reads, cached words). The label's figures are the count, as the Independent on
+#: Sunday's "(12, 2 words)" (IOS_WORDS_COUNT) already is; a stop between the figures is a comma.
+TELE_WORDS_LABEL = re.compile(r"\(?\s*(?:[a-z]{2,5}\s+)?w[o0]rds?\s*[-\u2014\u2013.:+,]{0,3}\s*(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*\)", re.I)
+
+
+def words_label_count(m):
+    """The bare count "(5,4)" of a TELE_WORDS_LABEL match."""
+    return "(" + re.sub(r"\s*[.\-]\s*", ",", re.sub(r"\s+", "", m.group(1))) + ")"
+
+
 IOS_WORDS_COUNT = re.compile(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*[,.]\s*\d\s+w[a-z]{3,4}\s*\)")
 
 
@@ -25266,6 +25280,10 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         texts = {k: sunday_footer_cut(t) for k, t in texts.items()}
     if paper.key == "galeindependent":
         texts = {k: banner_cut(t) for k, t in texts.items()}
+    # TELE_WORDS_LABEL: a count the print labels with its words ("(two words-3,3)", "words-4.3)" with the bracket lost) is the count;
+    # the parse ends a clue at a figure count, so a clue ending in the label kept no count and no reading laid it.
+    if any(TELE_WORDS_LABEL.search(t) for t in texts.values()):
+        texts = {k: TELE_WORDS_LABEL.sub(words_label_count, t) for k, t in texts.items()}
     # A Beelzebub's bars read from the lists too: the bar set whose lights lie on the listed numbers and lengths.
     worded = {}
     if four or indy_sunday_beside(paper, d, gbox, kind) or paper.key == "galeindysunday":
