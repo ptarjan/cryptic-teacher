@@ -21415,14 +21415,16 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     for i, alt in alts_reached(alts):
         if alt == first:
             continue
-        if optional_spent():
+        if optional_spent() and alt != (RING_ALT, None):
             break  # the share of the unit's limit optional windows may use is gone: the best so far stands
         # A page whose first VLM_WINDOWS windows were all poor is not shown more of them: each costs a
         # full page of column reads (2-3 asks) and the next window of such a page has not filed it (the
         # 10-21 vlm_asks.log, 5.75h: 150 new filings, none from a page that took 7 or more column
         # reads; the 15 pages that did took 125 asks and ended refused or unfiled). The windows
         # already read stand (cached): the best of them is the page's reading, as before.
-        if vlm_for is not False and VLM_WINDOWS and judged >= VLM_WINDOWS and alt not in dead:
+        # RING_FIRST: the ringed window is the read the default window's missing DOWN list asks for, not one more poor window: it is
+        # neither counted among the VLM_WINDOWS nor cut off by the optional share.
+        if vlm_for is not False and VLM_WINDOWS and judged >= VLM_WINDOWS and alt not in dead and alt != (RING_ALT, None):
             break
         # A window the readers found no clue in at all (FT 1980-81: the cut right of the
         # grid, 0 of 32 lights) is not shown to the VLM: it would read the page's other print.
@@ -21444,7 +21446,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
             turned[str(alt[0])] = v.get("cause")
         if vlm.unanswered() != waiting:
             break  # this window's asks are spooled: the read defers; the windows after it wait
-        judged += 1
+        if alt != (RING_ALT, None):
+            judged += 1
         if v.get("_deferred") and p is not None:
             owed.append((v, p))
         if FT_LEFT_HANG and alt[0] == "lead" and weak(v, False) and d is not None and alt_window_paper(paper_of(d)):
@@ -23100,6 +23103,12 @@ def ring_start_columns(words, x0, reach):
             groups[-1].append(x)
     lefts = [g[0] for g in groups if len(g) >= RING_MIN_STARTS]
     return [(max(x0, a), (b - RING_FOOT if b is not None else reach)) for a, b in zip(lefts, lefts[1:] + [None])]
+
+
+def ring_unread(img, gbox, title, key, paper, readings):
+    """RING_FIRST: whether a window whose `readings` (lists of word-box lists, one per reader) hold an ACROSS heading and no DOWN
+    heading (down_unread) has the ringed window to be read in its place (ringed_columns finds the page's columns)."""
+    return clues_above_page(paper) and down_unread(readings) and ringed_columns(img, gbox, title, key, paper) is not None
 
 
 def ringed_columns(img, gbox, title, key, paper):
@@ -24791,6 +24800,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             if held is not None and tuple(held[0]) != tuple(grid_at):
                 alts.append(("latticegrid", None))
     above = left = None
+    ring_first = False  # RING_FIRST: set where the ringed window is queued ahead of this window's VLM asks
     every = lines + [ws for r in rapid.values() for ws in r]
     if paper.four:
         if not g:
@@ -24818,6 +24828,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         if alts is not None and kind is None and clues_above_page(paper) and (window_cut(
                 [lines, *rapid.values()], gbox[2] + OVERHANG) or down_unread([lines, *rapid.values()])):
             alts.insert(0, (RING_ALT, None))
+            ring_first = ring_unread(img, gbox, hit["box"], key, paper, [lines, *rapid.values()])
             # OVERHANG_ALT: the same window ended at the column rule when that stands further right, read before the ringed one.
             if column_rule(img, gbox, top) is not None and column_rule(img, gbox, top) > gbox[2] + OVERHANG:
                 alts.insert(0, (OVERHANG_ALT, None))
@@ -24830,8 +24841,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # the clue block over and right of the grid is read as the window after it, as for the over-the-grid window above: kept only
     # if _read_best scores it better, so a page that reads cannot read worse.
     elif alts is not None and kind is None and sides and top is not None and clues_above_page(paper) and headed is None \
-            and not beside and window_cut([lines, *rapid.values()], sides[1][0]):
+            and not beside and (window_cut([lines, *rapid.values()], sides[1][0]) or down_unread([lines, *rapid.values()])):
+        # RING_FIRST: a sides window that shows an ACROSS heading and no DOWN (its edge a sliver into the column) is read again as
+        # the ringed one too, as the over-the-grid window is.
         alts.insert(0, (RING_ALT, None))
+        ring_first = ring_unread(img, gbox, hit["box"], key, paper, [lines, *rapid.values()])
     if beside:
         left = left_columns(every, gbox)
         if sunday_times_beside(paper, side):
@@ -25047,7 +25061,10 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         texts = {k: column_text(c) for k, c in cols.items()}
     # The desktop's VLM, when it answers, is one more reading (the 1930
     # page's, vlm_four's above).
-    if not paper.four and vlm_on and vlm.wanted():
+    # RING_FIRST: not asked of a window whose words hold the ACROSS heading and no DOWN while the ringed window can be cut: its columns
+    # end before the DOWN list, so the VLM reads the same short lists (1942-01-13 and 1943-06-11 ended "no ACROSS and DOWN lists" with
+    # every ask spent there, the ringed window never read); the ringed window is read next and is shown to the VLM in its turn.
+    if not paper.four and vlm_on and not ring_first and vlm.wanted():
         try:
             only = columns_with(list(cols.values()), vlm_for) if vlm_for else None
             # No weak light in any column: nothing for the VLM to read.
