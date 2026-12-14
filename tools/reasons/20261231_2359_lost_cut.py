@@ -14,7 +14,7 @@ window's box holds inside its text where no box opens it (fa.lost_cut_due: verdi
 from fix_reasons import Reason
 
 TEXT = "page written with lights no reading laid whose numbers stand inside a joined line of a cached window (two print columns' lines read as one), read since with such a line cut at the light's number"
-REREAD = "2026-12-14T07:45:00+00:00"  # push time + 2 h: old code keeps reading until the queue reloads
+REREAD = "2026-12-14T07:20:00+00:00"  # push time + 2 h: old code keeps reading until the queue reloads
 
 
 def due(row):

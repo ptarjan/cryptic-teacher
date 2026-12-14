@@ -19,21 +19,24 @@ def box(x0, y0, text, w=300):
     return (x0, y0, x0 + w, y0 + 18, text)
 
 
-# 1933-10-06 No 2498: the number 18 read "al8" and 5 glued to "hunt", 21 read "2l", each inside a box that opens another column's line.
+# 1933-10-06 No 2498: the number 19 read "al9" and 5 glued to "hunt", 21 read "2l", each inside a box that opens another column's line.
 rows = [[box(2100, 100, "1 A handy weapon 18 The watery end of")],
-        [box(2100, 140, "Skilled work on al8 Without attention")],
+        [box(2100, 140, "Skilled work on al9 Without attention")],
         [box(2100, 180, "3A well-knownhunt5 Rich")],
         [box(2100, 220, "Stands for 7 Down and 2lThisbitof")],
         [box(2100, 260, "2 Bill Smith")]]
-out = fa.lost_cut(rows, {1, 2, 3, 5, 18, 21, 7})
+rows.append([box(2100, 300, "Pay 23 Fine")])
+rows.append([box(2100, 340, "Cost 23 Fair")])
+out = fa.lost_cut(rows, {1, 2, 3, 5, 18, 19, 21, 7, 23})
 assert out is not rows
 flat = [w for ws in out for w in ws]
 texts = [w[4] for w in flat]
 assert "18 The watery end of" in texts and "1 A handy weapon" in texts, texts
 assert "5 Rich" in texts and "3A well-knownhunt" in texts, texts
 assert "21 Thisbitof" in texts, texts
-# A number named twice (18: two boxes) is no one's line: left; one before Down is a reference.
-assert not any(t.startswith("18 Without") for t in texts), texts
+assert "19 Without attention" in texts, texts
+# A number named twice (23: two boxes) is no one's line: left; one before Down is a reference.
+assert not any(t.startswith("23 ") for t in texts), texts
 assert not any(t.startswith("7 ") for t in texts), texts
 cut = [w for w in flat if w[4] == "18 The watery end of"][0]
 src = rows[0][0]
