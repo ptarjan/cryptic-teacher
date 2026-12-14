@@ -24,7 +24,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "page with a light whose clue number stands inside another box's text, cut there in the window the page read from, and for a number of both lists"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-14T21:53:00+00:00"  # placeholder land_batch.sh stamps with the push time
 SHAPES = ("no reading laid a clue on it", "a stray")
 
 

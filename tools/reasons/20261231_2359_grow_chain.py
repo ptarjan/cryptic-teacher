@@ -16,7 +16,7 @@ scored better)."""
 from fix_reasons import Reason
 
 TEXT = "page written with lights no reading laid from a grown window whose print still runs to an edge, read since with the next grown step not charged for the earlier one"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-14T21:53:00+00:00"  # placeholder land_batch.sh stamps with the push time
 
 
 def due(row):

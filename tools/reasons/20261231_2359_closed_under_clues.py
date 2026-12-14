@@ -11,7 +11,7 @@ Due: a row of a clues-above paper read before the cutoff whose last verdict is r
 from fix_reasons import Reason
 
 TEXT = "clues-above page refused 'the ink under the title is WxH, not a grid', its grid found since as the page's grid-shaped ink with the broken frame's gaps closed"
-REREAD = "2026-11-19T23:59:00+00:00"  # land_batch stamps the push time
+REREAD = "2026-12-14T21:53:00+00:00"  # land_batch stamps the push time
 
 
 def due(row):
