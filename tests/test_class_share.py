@@ -58,7 +58,11 @@ rows2 = ([[now - 600, "new", "", 8, 3600.0]] * 10                       # never-
 due2 = {good: 500, poor: 900, fresh: 3000}
 sp = eq.fix_split(rows2, due2, 12, 4, now)
 check("best reason earns its cap", sp.slots, {good: 4})
-check("a reason with no reads is measured", sp.need, {fresh: eq.FIRST_READS})
+# No reads of its own: the unit-hour the prior stands for, at the fix reads' mean 300 s, is 12 reads (not FIRST_READS).
+check("a reason with no reads is measured", sp.need, {fresh: 12})
+check("three short reads do not measure", eq.measured(eq.FIRST_READS, 0.07), False)
+check("a unit-hour of two reads does not", eq.measured(2, 1.5), False)
+check("three reads over the unit-hour do", eq.measured(eq.FIRST_READS, 1.0), True)
 check("one exploring slot for few short reads", sp.explore, 1)
 check("class total", eq.fix_total(sp), 5)
 # Nothing pays as never-read does: the class keeps one slot, and the best of what is due holds it.
@@ -93,15 +97,19 @@ with tempfile.TemporaryDirectory() as d:
     check("first reads pending", cy.first_reads_done(fix), False)
     cy.note(fix, 1, 2000.0)
     cy.note(new, 3, 600.0)
-    check("first reads done", cy.first_reads_done(fix), True)
+    check("first reads done", cy.first_reads_done(fix), True)  # 3 reads of 2000 s: over the unit-hour
     check("other reason pending", cy.first_reads_done(dict(fix, reason="other")), False)
     cy2 = eq.ClassYield(path=lambda: path, clock=lambda: now)
     f2, n2 = cy2.rates()
     # With the prior's one unit-hour at CLASS_PRIOR_RATE: fix (1+1)/(1+3*2000/3600) = 0.75,
     # new (1+3)/(1+600/3600) = 24/7.
     check("reloaded", (round(f2, 4), round(n2, 4)), (0.75, round(24 / 7, 4)))
+    cy.note(dict(fix, reason=eq.FIRST_FIXES[1]), 0, 20.0)
+    cy.note(dict(fix, reason=eq.FIRST_FIXES[1]), 0, 20.0)
+    cy.note(dict(fix, reason=eq.FIRST_FIXES[1]), 0, 20.0)
+    check("three quick reads are not a measure", cy.first_reads_done(dict(fix, reason=eq.FIRST_FIXES[1])), False)
     cy.note(scan, 9, 9.0)
-    check("scan not noted", len(cy.rows), eq.FIRST_READS + 1)
+    check("scan not noted", len(cy.rows), eq.FIRST_READS + 4)
 
 # The non-Times cap holds only while Times work is due (times_due now leaves out Times fix rereads).
 check("held when due", eq.non_times_held(new, {"times"}, True, 2, 2), True)

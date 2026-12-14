@@ -2728,6 +2728,10 @@ CLASS_HOURS = 12
 CLASS_PRIOR_RATE = 1.0
 #: A fix reason's first reads (finished, in the window) measure it: a reason with fewer is on its first reads (fix_split).
 FIRST_READS = 3
+#: A reason is measured only once its reads also cover the prior's unit-hour (CLASS_PRIOR_RATE's, `measured`): a count of writes is judged by its error, which
+#: is about 1/sqrt(writes), and at never-read's ~8 an hour that unit-hour holds about as many as the ~10 that separate a
+#: reason from it. 12-13: three ~80 s reads (0.07 unit-hours, no new puzzle) stood as the whole measure of lend_pool.
+CLASS_PRIOR_HOURS = 1.0
 #: The hours the first reads of the fix reasons not yet measured may take together (fix_split): a new reason is measured
 #: within about an hour, whatever the share.
 EXPLORE_HOURS = 1.0
@@ -2935,6 +2939,12 @@ def scan_pair_rate(rows, now, key=None, hours=CLASS_HOURS):
 FixSplit = collections.namedtuple("FixSplit", "explore slots need")
 
 
+def measured(reads, hours):
+    """Whether a fix reason's `reads` finished reads in `hours` unit-hours measure it: FIRST_READS of them and the prior's
+    unit-hour (CLASS_PRIOR_HOURS), whichever comes later."""
+    return reads >= FIRST_READS and hours >= CLASS_PRIOR_HOURS
+
+
 def fix_split(rows, due, ceiling, cap, now):
     """The fix class's slots by reason (FixSplit), from `rows` (ClassYield's) and `due` ({reason: fix rereads queued}): the
     marginal slot goes where it writes most. A due reason earns slots only while its own rate (new puzzles per unit-hour, as
@@ -2944,13 +2954,14 @@ def fix_split(rows, due, ceiling, cap, now):
     better, take the rest. So never-read keeps all but one slot (and the exploring ones, at most a third) while it
     pays better than every due reason, which is Paul's 12-08 half and more (never_read_floor, three quarters since, holds only
     solution reads back); where reasons pay better, the two classes share by fix_quota's proportion of their rates.
-    A reason with fewer than FIRST_READS measured reads has no rate yet: `need` is how many of its reads are still to run,
+    A reason not yet measured (`measured`: FIRST_READS reads covering the prior's unit-hour) has no rate yet: `need` is how many of its reads are still to run,
     and `explore` the slots they hold together, as many as read them all in EXPLORE_HOURS (1 to a third of `ceiling`, as the
     reason cap's default), so each new reason is measured within about an hour and a third of the slots at most go on unmeasured work.
     12-13 (12 slots): the pooled fix rate, 4.66 writes a unit-hour against never-read 7.91, held the whole class to one slot
     for 4 hours while ~100 old reasons that write 0-4 an hour shared it with the new reasons (lend_pool 3,084 due, left_print
     805, grow_wide 327: three rereads each). On those rows this gives the one reason that writes 12.3 (solution grids
-    read 1-2 lights short) its 4 slots, and the class one measuring slot, 5 of 12 (9 of 16 with CT_REASON_CAP 8)."""
+    read 1-2 lights short) its 4 slots (8 with CT_REASON_CAP 8), and a third of the ceiling at most to the exploring reads of the
+    reasons not yet measured (a unit-hour each: three ~80 s reads were all lend_pool's measure, 0.07 unit-hours)."""
     window = now - CLASS_HOURS * 3600
     seen = {}  # reason -> [reads, wrote, unit-hours]
     secs = []
@@ -2960,12 +2971,19 @@ def fix_split(rows, due, ceiling, cap, now):
             got[0], got[1], got[2] = got[0] + 1, got[1] + w, got[2] + s / 3600.0
             secs.append(s)
     new = class_rate(rows, "new", now)
-    need = {r: min(k, FIRST_READS - seen.get(r, [0])[0]) for r, k in due.items() if seen.get(r, [0])[0] < FIRST_READS}
+    every = sum(secs) / len(secs) if secs else 0.0  # a fix read's mean seconds, for a reason with none yet
+    need, mean = {}, {}  # reason -> reads still to run; reason -> its mean seconds a read
+    for r, k in due.items():
+        n, _w, hrs = seen.get(r, (0, 0, 0.0))
+        if not measured(n, hrs):
+            mean[r] = hrs * 3600.0 / n if n else every
+            more = math.ceil(max(0.0, CLASS_PRIOR_HOURS - hrs) * 3600.0 / mean[r]) if mean[r] > 0 else 0
+            need[r] = min(k, max(1, FIRST_READS - n, more))
     rated = sorted(((((seen[r][1] + CLASS_PRIOR_RATE) / (seen[r][2] + 1.0)), r) for r in due if r not in need), reverse=True)
     explore = 0
     if need:
-        mean = sum(secs) / len(secs) if secs else 0.0
-        explore = max(1, min(max(2, ceiling // 3), len(need), max(ceiling - 1, 1), math.ceil(sum(need.values()) * mean / (EXPLORE_HOURS * 3600))))
+        hours = sum(k * mean[r] for r, k in need.items()) / 3600.0
+        explore = max(1, min(max(2, ceiling // 3), len(need), max(ceiling - 1, 1), math.ceil(hours / EXPLORE_HOURS)))
     earners = [(rate, r, min(due[r], yield_cap(rows, r, cap, now) if cap else due[r])) for rate, r in rated if rate >= new]
     slots = {}
     if earners:
@@ -3111,7 +3129,8 @@ class ClassYield:
         with self.lock:
             self.load()
             reason = unit.get("reason") or ""
-            return sum(1 for r in self.rows if r[1] == "fix" and r[2] == reason) >= FIRST_READS
+            mine = [r for r in self.rows if r[1] == "fix" and r[2] == reason]
+            return measured(len(mine), sum(r[4] for r in mine) / 3600.0)
 
 
 def class_yield_path():
