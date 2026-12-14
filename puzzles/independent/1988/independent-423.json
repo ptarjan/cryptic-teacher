@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,11 @@
     "text": "Salesman needs skill and ease, we hear, when out to make quick reply",
     "enumeration": "8"
    },
-   "solution": "REPARTEE"
+   "solution": "REPARTEE",
+   "annotationWithheld": {
+    "why": "Salesman needs skill and ease, we hear, when out to make quick reply: REP + ART + a sound of 'ease' gives the answer, but 'when out to make' is left with no job",
+    "clue": "Salesman needs skill and ease, we hear, when out to make quick reply"
+   }
   },
   {
    "number": 1,
@@ -45,7 +52,40 @@
     "text": "Don't accept sports official needing practice",
     "enumeration": "6"
    },
-   "solution": "RETUSE"
+   "solution": "REFUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't accept",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sports official",
+       "at": 13,
+       "gives": "REF",
+       "note": "a ref is a referee"
+      },
+      {
+       "words": "practice",
+       "at": 37,
+       "gives": "USE",
+       "note": "use is custom or habitual practice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to go along with a referee who still needs training.",
+     "definitionFit": "To turn something down is to not accept it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "official"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +99,48 @@
     "text": "Driving mechanism must be appropriate -measure inside",
     "enumeration": "9"
    },
-   "solution": "PROPELLER"
+   "solution": "PROPELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Driving mechanism",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 47,
+       "note": "inside says one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "appropriate",
+       "at": 26,
+       "gives": "PROPER",
+       "note": "proper means suitable or appropriate"
+      },
+      {
+       "words": "measure",
+       "at": 39,
+       "gives": "ELL",
+       "note": "an ell is an old measure of cloth length"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engine part has to be fitted with the right measurements.",
+     "walkthrough": "An ELL is an old measure of length, about 45 inches.",
+     "definitionFit": "A screw that turns to push a ship or aircraft along is what drives it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +154,50 @@
     "text": "Awkward boor twitching like an automaton",
     "enumeration": "7"
    },
-   "solution": "ROBOTIC"
+   "solution": "ROBOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like an automaton",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Awkward",
+         "at": 0,
+         "note": "awkward means clumsy or out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boor",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "twitching",
+       "at": 13,
+       "gives": "TIC",
+       "note": "a tic is an involuntary twitching"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clumsy lout with a nervous twitch moves stiffly, like a machine.",
+     "definitionFit": "Something mechanical in its movements behaves as a programmed machine would."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "twitching"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +211,67 @@
     "text": "Originator of evil wanting the joy of heaven curtailed?",
     "enumeration": "5"
    },
-   "solution": "EBLIS"
+   "solution": "EBLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Originator of evil wanting the joy of heaven curtailed?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Originator of",
+         "at": 0,
+         "note": "the originator is what something starts from, so take the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "evil",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "curtailed",
+         "at": 45,
+         "note": "curtailed means cut short, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the joy of heaven",
+         "at": 27,
+         "gives": "BLISS",
+         "note": "bliss is heavenly happiness"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The devil, having fallen, is cut off from the happiness of heaven.",
+     "walkthrough": "Eblis is the name of the devil in Islamic tradition, who was cast out of heaven; the whole clue describes him.",
+     "definitionFit": "The devil of Muslim belief is the one who first brought evil, banished from heavenly bliss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Originator"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +285,30 @@
     "text": "The building worker I criticise?",
     "enumeration": "6"
    },
-   "solution": "SLATER"
+   "solution": "SLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The building worker",
+      "at": 0,
+      "meaning": "a tradesman who covers roofs with slates"
+     },
+     {
+      "text": "I criticise?",
+      "at": 20,
+      "meaning": "someone who slates, that is criticises harshly, is one"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question mark warns that the second definition is a made-up word: one who slates.",
+     "definitionFit": "A roofer laying slates is one sense; a person who slates, or criticises harshly, is the other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "criticise"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +322,47 @@
     "text": "Sensual desire before spirit gets purification",
     "enumeration": "7"
    },
-   "solution": "LUSTRUM"
+   "solution": "LUSTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "purification",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 15,
+       "note": "before places the first piece ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sensual desire",
+       "at": 0,
+       "gives": "LUST",
+       "note": "lust is sensual desire"
+      },
+      {
+       "words": "spirit",
+       "at": 22,
+       "gives": "RUM",
+       "note": "rum is a spirit, an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Desire for pleasure followed by a stiff drink is said to cleanse the soul.",
+     "definitionFit": "In ancient Rome a lustrum was the ritual cleansing of the people held every five years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +376,11 @@
     "text": "A prostitute picked up in",
     "enumeration": "5"
    },
-   "solution": "TULSA"
+   "solution": "TULSA",
+   "annotationWithheld": {
+    "why": "A prostitute picked up in (5): the clue is cut short after 'in', so no definition of the city is printed",
+    "clue": "A prostitute picked up in"
+   }
   },
   {
    "number": 8,
@@ -143,7 +394,57 @@
     "text": "Ornaments placed in store cracked",
     "enumeration": "8"
    },
-   "solution": "ROSETTES"
+   "solution": "ROSETTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ornaments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cracked",
+         "at": 26,
+         "note": "cracked means broken, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "store",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "placed",
+       "at": 10,
+       "gives": "SET",
+       "note": "set means put or placed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Decorations put away in a shop that has broken open.",
+     "definitionFit": "Rosettes are ornaments of ribbon or carving shaped like a rose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "store"
+    }
+   }
   },
   {
    "number": 9,
@@ -157,7 +458,11 @@
     "text": "A couple of crosswords? per Boss, I'm owed money!",
     "enumeration": "8"
    },
-   "solution": "CREDITOR"
+   "solution": "CREDITOR",
+   "annotationWithheld": {
+    "why": "A couple of crosswords? per Boss, I'm owed money!: CR + EDITOR, but 'per' and the stray '?' are OCR garble with no job",
+    "clue": "A couple of crosswords? per Boss, I'm owed money!"
+   }
   },
   {
    "number": 10,
@@ -177,7 +482,41 @@
      }
     ]
    },
-   "solution": "TOOTBALLRESULTS"
+   "solution": "FOOTBALLRESULTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lost bet for us all — when these turn out wrong?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turn out wrong",
+       "at": 33,
+       "note": "to turn out wrong is to go awry, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lost bet for us all",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A gambler laments a losing wager when the Saturday scores go against the forecast.",
+     "walkthrough": "The weekly scores that settle the football pools; when they go the wrong way, the bet is lost, so the whole clue describes them.",
+     "definitionFit": "The weekend scores decide whether a pools coupon wins or a bet is lost."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lost"
+    }
+   }
   },
   {
    "number": 11,
@@ -191,7 +530,39 @@
     "text": "More than one detective hustles around",
     "enumeration": "7"
    },
-   "solution": "SLEUTHS"
+   "solution": "SLEUTHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than one detective",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 32,
+       "note": "around can mean in a different order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hustles",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A private eye bustles about town.",
+     "definitionFit": "Sleuths are investigators, plural, as the definition needs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hustles"
+    }
+   }
   },
   {
    "number": 12,
@@ -205,7 +576,39 @@
     "text": "Lying still in bed -or man tosses?",
     "enumeration": "7"
    },
-   "solution": "DORMANT"
+   "solution": "DORMANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lying still",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in says the letters are found within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed -or man tosses",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sleeper lies motionless in bed, or does the man toss and turn?",
+     "definitionFit": "Something dormant is inactive, as if asleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tosses"
+    }
+   }
   },
   {
    "number": 13,
@@ -225,7 +628,41 @@
      }
     ]
    },
-   "solution": "BLACKCAT"
+   "solution": "BLACKCAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indication of better things coming?",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gloomy",
+       "at": 0,
+       "gives": "BLACK",
+       "note": "black can mean gloomy or dismal"
+      },
+      {
+       "words": "guy",
+       "at": 7,
+       "gives": "CAT",
+       "note": "cat is old slang for a man or fellow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miserable fellow is promised that things will improve.",
+     "walkthrough": "In Britain a black cat crossing your path is thought to bring good luck.",
+     "definitionFit": "A creature thought to foretell good fortune is an omen of better times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "guy"
+    }
+   }
   },
   {
    "number": 14,
@@ -239,7 +676,11 @@
     "text": "Infuse me — I calm bod's side?",
     "enumeration": "8"
    },
-   "solution": "CAMOMILE"
+   "solution": "CAMOMILE",
+   "annotationWithheld": {
+    "why": "Infuse me — I calm bod's side?: ME I CALM gives seven of the letters, but no word clearly gives the O and none clearly defines; 'bod's side' looks garbled",
+    "clue": "Infuse me — I calm bod's side?"
+   }
   },
   {
    "number": 15,
@@ -253,7 +694,11 @@
     "text": "Maureen only half saw the film",
     "enumeration": "5"
    },
-   "solution": "MOVIE"
+   "solution": "MOVIE",
+   "annotationWithheld": {
+    "why": "Maureen only half saw the film: MO for Maureen leaves VIE, and 'only half saw' gives no clear route to it; the clue appears garbled",
+    "clue": "Maureen only half saw the film"
+   }
   },
   {
    "number": 16,
@@ -267,7 +712,57 @@
     "text": "Saint: see one in East period of abstinence",
     "enumeration": "9"
    },
-   "solution": "VALENTINE"
+   "solution": "VALENTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "see",
+       "at": 7,
+       "gives": "V",
+       "note": "V stands for vide, Latin for see"
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "A",
+       "note": "a means one"
+      },
+      {
+       "words": "period of abstinence",
+       "at": 23,
+       "gives": "LENT",
+       "note": "Lent is the Christian season of fasting"
+      },
+      {
+       "words": "in",
+       "at": 15,
+       "gives": "IN"
+      },
+      {
+       "words": "East",
+       "at": 18,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man visits the East during a time of fasting.",
+     "walkthrough": "'see' looks like a verb of looking, but it is V for vide.",
+     "definitionFit": "St Valentine is the saint whose feast day falls on 14 February."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
+   }
   },
   {
    "number": 17,
@@ -287,7 +782,43 @@
      }
     ]
    },
-   "solution": "BADTASTE"
+   "solution": "BADTASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what is unacceptable",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "BAD + TASTE",
+     "indicators": [
+      {
+       "text": "for example",
+       "at": 6,
+       "note": "for example says the word before it is an instance of what the answer, read as wordplay, would build"
+      }
+     ],
+     "parts": [
+      {
+       "words": "State",
+       "at": 0,
+       "note": "these letters are a five-letter word for flavour badly arranged, with the badness as the scrambling signal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government's decree is held up as an example of something not done.",
+     "walkthrough": "Read the answer as wordplay: a word for poor signals an anagram of a word for flavour, and that scramble is the clue's first word.",
+     "definitionFit": "Poor taste is a lapse in what is socially acceptable."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 18,
@@ -301,7 +832,61 @@
     "text": "A quiet, unending stream is seen when there are showers",
     "enumeration": "5"
    },
-   "solution": "APRIL"
+   "solution": "APRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is seen when there are showers",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "quiet",
+       "at": 2,
+       "gives": "P",
+       "note": "p is piano, the musical mark for quiet"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unending",
+         "at": 9,
+         "note": "unending says the last letter is taken off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stream",
+         "at": 18,
+         "gives": "RILL",
+         "note": "a rill is a small stream"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quiet little brook appears in rainy weather.",
+     "walkthrough": "'April showers' is a fixed English phrase for spring rain.",
+     "definitionFit": "The spring month is known for its rain showers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stream"
+    }
+   }
   },
   {
    "number": 19,
@@ -315,7 +900,11 @@
     "text": "Being a long time in the beastly",
     "enumeration": "7"
    },
-   "solution": "LEONINE"
+   "solution": "LEONINE",
+   "annotationWithheld": {
+    "why": "Being a long time in the beastly: LE + ONE around IN gives the answer, but 'a long time' then has no job, so the clue appears garbled",
+    "clue": "Being a long time in the beastly"
+   }
   },
   {
    "number": 20,
@@ -329,7 +918,46 @@
     "text": "Mum has dress with faded flower",
     "enumeration": "8"
    },
-   "solution": "MARIGOLD"
+   "solution": "MARIGOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mum",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "dress",
+       "at": 8,
+       "gives": "RIG",
+       "note": "rig is clothing, an outfit"
+      },
+      {
+       "words": "faded",
+       "at": 19,
+       "gives": "OLD",
+       "note": "old can mean worn or faded"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother wears a faded outfit.",
+     "definitionFit": "A marigold is a garden plant with orange or yellow blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dress"
+    }
+   }
   },
   {
    "number": 21,
@@ -343,7 +971,11 @@
     "text": "For this dish you need to sticky stuff first we hear",
     "enumeration": "7"
    },
-   "solution": "GOULASH"
+   "solution": "GOULASH",
+   "annotationWithheld": {
+    "why": "For this dish you need to sticky stuff first we hear: GOO + LASH is likely, but 'you need to' leaves no word for LASH; the clue appears garbled",
+    "clue": "For this dish you need to sticky stuff first we hear"
+   }
   },
   {
    "number": 22,
@@ -357,7 +989,29 @@
     "text": "Clever reformer",
     "enumeration": "6"
    },
-   "solution": "BRIGHT"
+   "solution": "BRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clever",
+      "at": 0,
+      "meaning": "quick-witted and intelligent"
+     },
+     {
+      "text": "reformer",
+      "at": 7,
+      "meaning": "John ..., the 19th-century British campaigner against the Corn Laws"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "John Bright was a Victorian radical who fought for free trade and electoral reform.",
+     "definitionFit": "A bright pupil is a clever one, and John Bright was a famous Victorian reformer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reformer"
+    }
+   }
   },
   {
    "number": 23,
@@ -377,7 +1031,52 @@
      }
     ]
    },
-   "solution": "TAPROOM"
+   "solution": "TAPROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rejecting",
+       "at": 4,
+       "note": "rejecting means turning back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "black man",
+         "at": 14,
+         "gives": "MOOR",
+         "note": "Moor is an old name for a North African"
+        },
+        {
+         "words": "Irishman",
+         "at": 28,
+         "gives": "PAT",
+         "note": "Pat is a stock name for an Irishman"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub turns away customers.",
+     "definitionFit": "A taproom is the bar of an inn where drink is served."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rejecting"
+    }
+   }
   },
   {
    "number": 24,
@@ -391,7 +1090,11 @@
     "text": "An article in the paper you a bit",
     "enumeration": "5"
    },
-   "solution": "PIECE"
+   "solution": "PIECE",
+   "annotationWithheld": {
+    "why": "An article in the paper you a bit: 'An article in the paper' and 'a bit' define the answer, but 'you' has no job, so the clue appears garbled",
+    "clue": "An article in the paper you a bit"
+   }
   },
   {
    "number": 25,
@@ -405,7 +1108,30 @@
     "text": "Snooker player? An attractive person",
     "enumeration": "7"
    },
-   "solution": "STUNNER"
+   "solution": "STUNNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snooker player?",
+      "at": 0,
+      "meaning": "a stun shot stops the cue ball dead, so a player who plays one is one"
+     },
+     {
+      "text": "An attractive person",
+      "at": 16,
+      "meaning": "someone strikingly good-looking"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In snooker a stun is a shot that stops the cue ball on impact; the question mark admits the coined sense.",
+     "definitionFit": "A striking beauty is called this, and a snooker player playing stun shots would be one too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Snooker"
+    }
+   }
   },
   {
    "number": 25,
@@ -420,7 +1146,43 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "SILVA"
+   "solution": "SILVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SILVA",
+     "indicators": [
+      {
+       "text": "sounding",
+       "at": 6,
+       "note": "sounding says the word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "metallic",
+       "at": 15,
+       "gives": "SILVER",
+       "note": "silver is a metallic colour and metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Woods ring like metal when they are cut back.",
+     "walkthrough": "Silva is the trees of a region; 'when clipped' notes the R left unsounded.",
+     "definitionFit": "Silva is a collective term for the trees or forest of an area."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clipped"
+    }
+   }
   },
   {
    "number": 26,
@@ -440,7 +1202,57 @@
      }
     ]
    },
-   "solution": "SPECIALPLEADING"
+   "solution": "SPECIALPLEADING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one-sided argument",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Constable",
+       "at": 0,
+       "gives": "SPECIAL",
+       "note": "a special is a special constable, a volunteer police officer"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Chief of",
+         "at": 14,
+         "note": "the chief part is the head, so take the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Police",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "first",
+       "at": 30,
+       "gives": "LEADING",
+       "note": "leading means first or foremost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A volunteer officer and the head of police lead with a biased case.",
+     "walkthrough": "A special constable is a part-time volunteer police officer in Britain.",
+     "definitionFit": "Special pleading is argument that presents only the favourable side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Constable"
+    }
+   }
   },
   {
    "number": 27,
@@ -454,7 +1266,51 @@
     "text": "See old tree destroyed",
     "enumeration": "6"
    },
-   "solution": "EXETER"
+   "solution": "EXETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old",
+       "at": 4,
+       "gives": "EX",
+       "note": "ex means former"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "destroyed",
+         "at": 13,
+         "note": "destroyed means wrecked, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tree",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient tree has been cut down.",
+     "walkthrough": "'See' looks like a verb but is a bishop's diocese; Exeter is a cathedral city in Devon.",
+     "definitionFit": "Exeter is the seat of a bishop, which is what a see is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
+   }
   },
   {
    "number": 28,
@@ -468,7 +1324,63 @@
     "text": "A quiet king under canvas in city",
     "enumeration": "8"
    },
-   "solution": "TASHKENT"
+   "solution": "TASHKENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "city",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 13,
+       "note": "under canvas means within a tent, so a piece goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "canvas",
+       "at": 19,
+       "gives": "TENT",
+       "note": "a tent is a shelter made of canvas, so to be under canvas is to camp"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "quiet",
+         "at": 2,
+         "gives": "SH",
+         "note": "sh is a call for quiet"
+        },
+        {
+         "words": "king",
+         "at": 8,
+         "gives": "K",
+         "note": "K is the chess abbreviation for king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silent monarch camps out in town.",
+     "definitionFit": "Tashkent is the capital of Uzbekistan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "canvas"
+    }
+   }
   }
  ]
 }
