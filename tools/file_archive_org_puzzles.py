@@ -6717,15 +6717,15 @@ def lend_pool_due(row):
     return False
 
 
-def lost_cut_due(row):
-    """Whether ledger `row` holds a puzzle written with a light blank "no reading laid a clue on it" whose number stands inside the
-    text of a box of a cached window of a reader, after other text, where no box opens a line on it (lost_cut changes that window:
-    LOST_CUT). Cached words only, the verdicts tested first."""
+def lost_cut_due(row, shaped=lambda why: str(why).startswith("no reading laid a clue on it")):
+    """Whether ledger `row` holds a puzzle written with a light blank (`shaped(reason)`: "no reading laid a clue on it"; GARBLED_LINE
+    passes garbled_blank) whose number stands inside the text of a box of a cached window of a reader, after other text, where no
+    box opens a line on it (lost_cut changes that window: LOST_CUT). Cached words only, the verdicts tested first."""
     rel = (row or {}).get("edition") or ""
     for v in (row or {}).get("verdicts") or ():
         if v.get("refused") or v.get("skip") or v.get("complete") or not isinstance(v.get("blank"), dict):
             continue
-        want = {int(m.group(1)) for k, why in v["blank"].items() if str(why).startswith("no reading laid a clue on it")
+        want = {int(m.group(1)) for k, why in v["blank"].items() if shaped(why)
                 for m in [re.match(r"(\d+)-", str(k))] if m}
         if not want:
             continue
@@ -16532,23 +16532,42 @@ def lost_lines(img, cols, laid, blank, lengths):
 #: The new text is kept only when it leads with the light's number, closes on a count that fills the light, passes unfit_held
 #: (no word suspect() flags), and reads like the line the readers printed (AGREE_SIMILAR of its words, so a neighbour's clue or
 #: an invention is never laid). At most LOST_LINE_MOST lights a page, and only when every blank of the page is such a clue.
+#: GARBLED_KIND (the same reread for the same kind of blank: the readers printed the clue's own line and the verdict names a flaw in
+#: it, not a line lost or a count that does not fit): the vote's "no other reading has 'w'" (one word a reader alone printed),
+#: bled()'s "holds a bracket it never pairs: '...'" (a count torn open, or a speck) and "starts mid-clue" (the opening lost, the
+#: line begins small). Cached verdicts of Gale Telegraph 1930-49 (1-3 blanks, 100 of 396 pages): 17 more pages, 27 lights, take the
+#: reread (10 pages did before); the band the readers' lines give it and the reread's own gates (garbled_accept) decide the rest.
 GARBLED_WHY = re.compile(r"(?:both read )?(['\"]).+?\1(?::|, )")
+GARBLED_KIND_WHY = re.compile(r"(?:(?:no other reading has|holds a bracket it never pairs:) (['\"]).+?\1|starts mid-clue)$")
+
+
+def garbled_kind(why):
+    """Whether blank reason `why` is one of GARBLED_KIND's: the vote's lone word, a bracket never paired, an opening lost."""
+    return bool(GARBLED_KIND_WHY.match(str(why or "")))
 
 
 def garbled_blank(why):
-    """Whether blank reason `why` names one flagged word of a clue the readers printed (not a lost line, not a bad count)."""
-    return bool(GARBLED_WHY.match(str(why or "")))
+    """Whether blank reason `why` names a flaw in a clue the readers printed (one flagged word, or GARBLED_KIND's), not a lost line
+    or a bad count."""
+    return bool(GARBLED_WHY.match(str(why or ""))) or garbled_kind(why)
 
 
 def garbled_band(cols, lid):
     """((y0, y1, x0, x1), the readers' line text) of clue `lid`'s own lines in the first reader's column that has them, or None."""
+    try:
+        cut = cols_cut(cols, lid)  # CROP_CUT: a number inside a box joined across a gutter opens the line the reread reads
+    except (TypeError, ValueError, IndexError, AttributeError):
+        cut = cols
     for reader in ("ch", "en5", "times", "djvu"):
-        if reader not in cols:
+        if reader not in cut:
             continue
-        own, _ = ocr_retry.clue_lines({reader: cols[reader]}, lid)
-        found = next((col for col in cols[reader] if own and any(line in col for line in own)), None)
+        own, _ = ocr_retry.clue_lines({reader: cut[reader]}, lid)
+        found = next((col for col in cut[reader] if own and any(line in col for line in own)), None)
         if not own or not found:
             continue
+        if cut[reader] is not cols[reader]:
+            left = min(l[2] for l in own)
+            found = [l for l in found if l[2] >= left - (l[1] - l[0])]  # the cut's right piece, not the left column's lines
         x0, x1 = min(l[2] for l in found), max(l[3] for l in found)
         if x1 - x0 >= MIN_TILE:
             return (min(l[0] for l in own), max(l[1] for l in own), x0, x1), " ".join(str(l[4]) for l in own)

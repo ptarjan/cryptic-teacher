@@ -17,13 +17,22 @@ if __name__ == "__main__":
     src = (Path(__file__).parent.parent / "tools" / "file_archive_org_puzzles.py").read_text()
     pat = re.compile(re.search(r'^GARBLED_WHY = re\.compile\(r"(.*)"\)$', src, re.M).group(1))
 
+    kind = re.compile(re.search(r'^GARBLED_KIND_WHY = re\.compile\(r"(.*)"\)$', src, re.M).group(1))
+
     def shaped(why):
-        return bool(pat.match(str(why or "")))
+        return bool(pat.match(str(why or ""))) or bool(kind.match(str(why or "")))
 
     for why in ("'bk': not a word", "both read 'bk', not a word", "'l0ve': a digit inside a word", "\"it's\": a stray letter",
                 "'Mc': a letter lost from a name"):
         assert shaped(why), why
-    for why in ("no reading laid a clue on it", "its count does not fill the light", "readings differ: a / b"):
+    # GARBLED_KIND: the vote's lone word, a bracket never paired, an opening lost.
+    for why in ("no other reading has 'sma'", "no other reading has \"Queen's\"", "holds a bracket it never pairs: 'ds required.)'",
+                "starts mid-clue"):
+        assert shaped(why) and kind.match(why), why
+    assert not kind.match("'bk': not a word") and not kind.match("both read 'bk', not a word")
+    for why in ("no reading laid a clue on it", "its count does not fill the light", "readings differ: a / b",
+                "holds a clue number and text: '4 Tom'", "glued: holds a run of 6 words or more of 3-down's clue",
+                "the same clue as 4-down", "another clue's number inside it", "starts mid-clue and more", "no other reading has"):
         assert not shaped(why), why
     skip = "a clue is blank: only a puzzle with every clue goes to the corpus"
     one = {"number": 5, "blank": {"3-down": "'bk': not a word"}, "skip": skip}
