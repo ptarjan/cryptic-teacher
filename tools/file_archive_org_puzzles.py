@@ -3877,6 +3877,49 @@ def grow_wide_due(row):
     return False
 
 
+def grow_short_due(row):
+    """Whether ledger `row` holds a puzzle written with a light blank "no reading laid a clue on it" whose number opens no line in any
+    cached window of a reader (ALONE_OPENING: the print was not read), or any blank light when the edge is the left one, while a
+    cached window of that reader holds print running to an edge (window_touch) that no cached window of that reader containing it reaches past as far as window_grown moves it (or past
+    which the print no longer touches): the grown read never came (BASE_BOTH), or its left edge moved a number's width
+    (GROW_WIDE_LEFT). Cached words only, the verdicts tested first."""
+    rel = (row or {}).get("edition") or ""
+    for v in (row or {}).get("verdicts") or ():
+        if v.get("refused") or v.get("skip") or v.get("complete") or not isinstance(v.get("blank"), dict):
+            continue
+        want = {int(m.group(1)) for k, why in v["blank"].items() if str(why).startswith("no reading laid a clue on it")
+                for m in [re.match(r"(\d+)-", str(k))] if m}
+        if not want:
+            continue
+        for which in PAGE_READERS:
+            try:
+                held = json.loads((CROPS / "rapid" / f"{rel.rsplit('/', 1)[-1]}_{v.get('number')}.{reader_key(which)}.json").read_text())
+                wins = [(tuple(o["box"]), [tuple(w) for w in o.get("words") or () if len(w) == 5])
+                        for o in [held, *(held.get("more") or ())] if o.get("box")]
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                continue
+            seen = set()
+            for _, words in wins:
+                for w in words:
+                    m = ALONE_OPENING.match(str(w[4]))
+                    if m and not re.match(r"[.,:]\d", str(w[4])[m.end():]):
+                        seen.update(int(x) for x in re.findall(r"\d+", m.group(1)))
+            for box, words in wins:
+                # a cut left edge costs the line's start, its number or not (the number may stand in the window, the clue's words not)
+                touch = window_touch(box, words) - (set() if not want <= seen else set("RTB"))
+                if not touch:
+                    continue
+                grown = window_grown(box, words, (10 ** 9, 10 ** 9), 1)[0]
+                for e, i in (("L", 0), ("T", 1), ("R", 2), ("B", 3)):
+                    if e not in touch or grown[i] == box[i] or (e in "LT" and box[i] <= 0):
+                        continue
+                    beyond = [(b, bw) for b, bw in wins if b != box and b[0] <= box[0] and b[1] <= box[1] and b[2] >= box[2] and b[3] >= box[3]
+                              and (b[i] < box[i] if e in "LT" else b[i] > box[i])]
+                    if not any((b[i] <= grown[i] if e in "LT" else b[i] >= grown[i]) or e not in window_touch(b, bw) for b, bw in beyond):
+                        return True
+    return False
+
+
 #: SUB_POOLED (columns(), any paper; times-940, 1933-02-10, measured on the cached words): the cuts SUB_NUMBERED finds in the boxes of ONE
 #: reader are the page's, not that reader's: the print's gutters stand where they stand for every reader. The word-level reader
 #: ("times") gives the outdented first-column numbers as no box of their own ("Not a bearded", "Come along, the"), so its window held
@@ -6667,20 +6710,24 @@ def lend_pool_due(row):
 #: px), and a page's windows stop at VLM_WINDOWS, so the step 2 and 4 reads that would have reached the columns never came: the
 #: grown read held the same one column and the same lights blank. A window whose print runs to its right edge is moved out the
 #: window's own width, as many print columns again as it holds, where a word's width stood for a column.
+#: GROW_WIDE_LEFT (the same measure at the left edge; Gale Sunday Times 1951-01-14, 1358, cached words: every window of the page held
+#: print at its left edge, the DOWN list's first column cut mid-line, x 3122-3552 beside the lists at 3465-4300, and the left edge moved
+#: out a clue number and a character, 43 px, where the column is a window's width further): a window whose print runs to its left edge
+#: is moved out as far as one whose print runs to its right, never less than the number and its space.
 GROW_WIDE = True
 
 
 def window_grown(box, words, size, step):
     """(box moved out `step` measures at each edge window_touch says the print runs to, clamped to the image `size`; the edges
-    that still touch with page beyond them): left by a clue number and its space, right by a line's width, under by the print's
-    height."""
+    that still touch with page beyond them): left by a clue number and its space, or (GROW_WIDE) the window's width, right by a
+    line's width or the window's width, under by the print's height."""
     touch = window_touch(box, words)
     if not touch:
         return tuple(box), set()
     line, char, number, column, extent = window_measure([w for w in words if len(w) >= 5])
     x0, y0, x1, y1 = box
     if "L" in touch:
-        x0 = max(0, int(x0 - step * (number + char)))
+        x0 = max(0, int(x0 - step * max(number + char, (box[2] - box[0]) if GROW_WIDE else 0)))  # GROW_WIDE_LEFT: as the right edge
     if "R" in touch:
         x1 = min(size[0], int(x1 + step * max(column, line, (box[2] - box[0]) if GROW_WIDE else 0)))  # GROW_WIDE
     if "B" in touch:
@@ -21119,7 +21166,9 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     if first is not None:
         v, p = _read_page(d, found, hit, solutions, vlm_for, first, None, defer=True)
         seen.append((v, p))
-        base_read_done()
+        # BASE_BOTH: the page's base read is this window's AND the layout's default read after it: the allowance is fixed once, after both
+        # (before, the settled window's read alone fixed it: a read of cached words, 1 s, and the default's own read after it, 4 s,
+        # had spent it at once, so the grown window never came on 1945-07-01 and 1951-01-14, both read twice by the VLM).
         v.pop("_laid", None)
         if vlm.unanswered() != waiting:
             v.pop("_deferred", None)
