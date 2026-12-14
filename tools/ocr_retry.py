@@ -50,6 +50,22 @@ BORDER = 12
 PAD_X, PAD_Y = 4, 2
 #: The clue's lines at most: a longer run is the next clue's lines run in.
 MAX_LINES = 4
+#: A line that opens on clue number `n` (`opens_on`) or on any clue's number (NUMBERED_LINE): the recogniser's box often glues the
+#: number to the clue's first word ("9Apoison", "22Suitable"), where a word boundary after the digits found none. A number is
+#: followed by no digit and no lower-case letter ("1st-class", "9th" are a word's own digits).
+NUMBERED_LINE = re.compile(r"\W*\d{1,2}(?!\d|[a-z])")
+
+
+#: A line that opens on the ACROSS or DOWN heading.
+HEADING_START = re.compile(r"\W*(across|down)\b", re.I)
+
+
+def opens_on(text, n):
+    """Whether the printed line `text` opens on clue number `n` (a leading zero a misread). One owner for clue_lines and
+    file_archive_org_puzzles.headless_clue_lines."""
+    return bool(re.match(rf"\W*0?{int(n)}(?!\d|[a-z])", text))
+
+
 #: Lines, sources that must print a line alike, and the fewest letters a clue has.
 AGREE = 2
 MIN_LETTERS = 6
@@ -79,6 +95,19 @@ def norm(text):
     return words_of(ocr_clues.clean(ocr_clues.strip_count(head_off(text))))
 
 
+def lost_across(columns):
+    """"across" when the first heading line `columns` (one reader's columns) hold is DOWN, else None: the lists print ACROSS
+    first, so a page whose first heading found is the DOWN one lost the ACROSS heading (its row shared with the puzzle's
+    number, "No.5.118 ACROSS", cut as a title row across the gutter: Gale Telegraph 1942-03-19 No. 5118), and the lines
+    before the DOWN heading are the ACROSS list's."""
+    for col in columns:
+        for line in col:
+            m = HEADING_START.match(line[4])
+            if m:
+                return "across" if m.group(1).lower() == "down" else None
+    return None
+
+
 def clue_lines(cols, lid):
     """([(y0, y1, x0, x1, text)] printed lines of clue `lid` ("N-across"), reader) from the
     first reader of `cols` ({reader: [column: [line]]}) that has the clue's number, else
@@ -89,20 +118,20 @@ def clue_lines(cols, lid):
         columns = cols.get(reader)
         if not columns:
             continue
-        seen = None
+        seen = lost_across(columns)
         for col in columns:
             got = []
             for line in col:
-                m = re.match(r"\W*(across|down)\b", line[4], re.I)
+                m = HEADING_START.match(line[4])
                 if m:
                     seen = m.group(1).lower()
                 if not got:
-                    if seen == direction and re.match(rf"\W*0?{n}\b", line[4]):
+                    if seen == direction and opens_on(line[4], n):
                         got.append(line)
                         if re.search(r"\)\W*$", line[4]):
                             break
                     continue
-                if m or re.match(r"\W*\d{1,2}\b", line[4]) or len(got) >= MAX_LINES:
+                if m or NUMBERED_LINE.match(line[4]) or len(got) >= MAX_LINES:
                     break
                 got.append(line)
                 if re.search(r"\)\W*$", line[4]):
