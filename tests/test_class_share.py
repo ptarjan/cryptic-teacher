@@ -58,11 +58,21 @@ rows2 = ([[now - 600, "new", "", 8, 3600.0]] * 10                       # never-
 due2 = {good: 500, poor: 900, fresh: 3000}
 sp = eq.fix_split(rows2, due2, 12, 4, now)
 check("best reason earns its cap", sp.slots, {good: 4})
-# No reads of its own: the unit-hour the prior stands for, at the fix reads' mean 300 s, is 12 reads (not FIRST_READS).
-check("a reason with no reads is measured", sp.need, {fresh: 12})
+# No reads of its own: the hours that would expect 3 writes at never-read's 7.36 an hour (settle_hours: 0.41, not the prior's
+# whole unit-hour), at the fix reads' mean 300 s, are 5 reads.
+check("a reason with no reads is measured", sp.need, {fresh: 5})
 check("three short reads do not measure", eq.measured(eq.FIRST_READS, 0.07), False)
 check("a unit-hour of two reads does not", eq.measured(2, 1.5), False)
 check("three reads over the unit-hour do", eq.measured(eq.FIRST_READS, 1.0), True)
+# A reason with no write in hours that would expect 3 at never-read's rate cannot beat it: measured before the unit-hour.
+check("settle hours for no write", round(eq.settle_hours(0, 7.5), 3), 0.399)
+check("a low rate cannot rule it out", eq.settle_hours(0, 0.5), eq.CLASS_PRIOR_HOURS)
+check("writes near never-read's keep the unit-hour", eq.settle_hours(8, 7.5), eq.CLASS_PRIOR_HOURS)
+check("no rate to beat: the unit-hour", eq.settle_hours(0, 0.0), eq.CLASS_PRIOR_HOURS)
+check("no write in 0.4 unit-hours is measured", eq.measured(eq.FIRST_READS, 0.4, 0, 7.5), True)
+check("not before its first reads", eq.measured(eq.FIRST_READS - 1, 0.4, 0, 7.5), False)
+check("not in too few hours", eq.measured(eq.FIRST_READS, 0.3, 0, 7.5), False)
+check("not with writes", eq.measured(eq.FIRST_READS, 0.4, 6, 7.5), False)
 check("one exploring slot for few short reads", sp.explore, 1)
 check("class total", eq.fix_total(sp), 5)
 # Nothing pays as never-read does: the class keeps one slot, and the best of what is due holds it.
@@ -110,6 +120,26 @@ with tempfile.TemporaryDirectory() as d:
     check("three quick reads are not a measure", cy.first_reads_done(dict(fix, reason=eq.FIRST_FIXES[1])), False)
     cy.note(scan, 9, 9.0)
     check("scan not noted", len(cy.rows), eq.FIRST_READS + 4)
+
+# A reason measured once stays measured when its rows leave the window: ClassYield keeps their sums (past), in a file of its own.
+with tempfile.TemporaryDirectory() as d:
+    path, past_path = Path(d) / "c.json", Path(d) / "p.json"
+    clock = [now]
+    cy = eq.ClassYield(path=lambda: path, clock=lambda: clock[0], past_path=lambda: past_path)
+    cy.note(new, 8, 1200.0)  # never-read: 9 / (1 + 1/3) = 6.75 an hour with the prior
+    for _ in range(eq.FIRST_READS):
+        cy.note(fix, 0, 600.0)  # half a unit-hour with no write: settle_hours is 0.44
+    check("measured in the window", cy.first_reads_done(fix), True)
+    clock[0] = now + eq.CLASS_HOURS * 3600 + 60
+    cy.note(new, 8, 1200.0)
+    check("the aged rows leave", [r[1] for r in cy.rows], ["new"])
+    check("their sums are kept", {r: [v[0], v[1], round(v[2], 6)] for r, v in cy.past.items()}, {fix_reason: [eq.FIRST_READS, 0, 0.5]})
+    check("still measured", cy.first_reads_done(fix), True)
+    sp = cy.split({fix_reason: 50}, 12, 4)
+    check("so not explored again", (sp.explore, sp.need), (0, {}))
+    cy2 = eq.ClassYield(path=lambda: path, clock=lambda: clock[0], past_path=lambda: past_path)
+    check("a restart keeps them", cy2.first_reads_done(fix), True)
+    check("another reason is not", cy2.first_reads_done(dict(fix, reason="other")), False)
 
 # The non-Times cap holds only while Times work is due (times_due now leaves out Times fix rereads).
 check("held when due", eq.non_times_held(new, {"times"}, True, 2, 2), True)

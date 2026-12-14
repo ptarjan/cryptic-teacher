@@ -2728,10 +2728,15 @@ CLASS_HOURS = 12
 CLASS_PRIOR_RATE = 1.0
 #: A fix reason's first reads (finished, in the window) measure it: a reason with fewer is on its first reads (fix_split).
 FIRST_READS = 3
-#: A reason is measured only once its reads also cover the prior's unit-hour (CLASS_PRIOR_RATE's, `measured`): a count of writes is judged by its error, which
+#: A reason is measured only once its reads also cover the prior's unit-hour (CLASS_PRIOR_RATE's, `measured`; sooner by SETTLE_P): a count of writes is judged by its error, which
 #: is about 1/sqrt(writes), and at never-read's ~8 an hour that unit-hour holds about as many as the ~10 that separate a
 #: reason from it. 12-13: three ~80 s reads (0.07 unit-hours, no new puzzle) stood as the whole measure of lend_pool.
 CLASS_PRIOR_HOURS = 1.0
+#: ... unless its reads already show it cannot write what never-read does: with `wrote` writes in hours that, at never-read's rate, would
+#: have had more writes with probability above 1 - this (settle_hours: the Poisson bound, which for no write is expected writes of 3).
+#: 12-14: ~109 old reasons that had long proven to write ~0 were explored again and again (each took its unit-hour, and its rows
+#: left the 12 h window), 5 of 12-15 slots at under 1 new puzzle a unit-hour while never-read wrote 10.
+SETTLE_P = 0.05
 #: The hours the first reads of the fix reasons not yet measured may take together (fix_split): a new reason is measured
 #: within about an hour, whatever the share.
 EXPLORE_HOURS = 1.0
@@ -2939,13 +2944,45 @@ def scan_pair_rate(rows, now, key=None, hours=CLASS_HOURS):
 FixSplit = collections.namedtuple("FixSplit", "explore slots need")
 
 
-def measured(reads, hours):
-    """Whether a fix reason's `reads` finished reads in `hours` unit-hours measure it: FIRST_READS of them and the prior's
-    unit-hour (CLASS_PRIOR_HOURS), whichever comes later."""
-    return reads >= FIRST_READS and hours >= CLASS_PRIOR_HOURS
+def poisson_cdf(k, mu):
+    """P(X <= k) for X Poisson with mean `mu`."""
+    if mu <= 0:
+        return 1.0
+    return min(1.0, sum(math.exp(-mu + i * math.log(mu) - math.lgamma(i + 1)) for i in range(int(k) + 1)))
 
 
-def fix_split(rows, due, ceiling, cap, now):
+def settle_hours(wrote, rate):
+    """The unit-hours of reads that measure a fix reason with `wrote` writes so far, given never-read's `rate` (writes per unit-hour):
+    CLASS_PRIOR_HOURS, or fewer when its writes are already improbable at `rate` (Poisson cdf under SETTLE_P: with none, hours
+    that would expect 3 at `rate`), as it cannot write what never-read does. More time does not change a rate that low."""
+    if rate <= 0 or poisson_cdf(wrote, rate * CLASS_PRIOR_HOURS) >= SETTLE_P:
+        return CLASS_PRIOR_HOURS
+    lo, hi = 0.0, CLASS_PRIOR_HOURS
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if poisson_cdf(wrote, rate * mid) < SETTLE_P else (mid, hi)
+    return hi
+
+
+def measured(reads, hours, wrote=0, rate=0.0):
+    """Whether a fix reason's `reads` finished reads in `hours` unit-hours with `wrote` writes measure it: FIRST_READS of them and
+    settle_hours (the prior's unit-hour, CLASS_PRIOR_HOURS, unless `rate`, never-read's, rules it out sooner), whichever comes later."""
+    return reads >= FIRST_READS and hours >= settle_hours(wrote, rate)
+
+
+def fix_seen(rows, now, past=None):
+    """{reason: [reads, wrote, unit-hours]} of the fix reads among `rows` ended in the last CLASS_HOURS, on top of `past` (the same
+    for the reads that left the window, ClassYield.past): a reason measured once is not measured again each time its rows age out."""
+    window = now - CLASS_HOURS * 3600
+    seen = {r: list(v) for r, v in (past or {}).items()}
+    for when, c, r, w, s in rows:
+        if c == "fix" and when >= window:
+            got = seen.setdefault(r, [0, 0, 0.0])
+            got[0], got[1], got[2] = got[0] + 1, got[1] + w, got[2] + s / 3600.0
+    return seen
+
+
+def fix_split(rows, due, ceiling, cap, now, past=None):
     """The fix class's slots by reason (FixSplit), from `rows` (ClassYield's) and `due` ({reason: fix rereads queued}): the
     marginal slot goes where it writes most. A due reason earns slots only while its own rate (new puzzles per unit-hour, as
     yield_cap measures it) is at least class_rate's "new": it may then hold `cap` slots (yield_cap's full cap), the best
@@ -2954,30 +2991,30 @@ def fix_split(rows, due, ceiling, cap, now):
     better, take the rest. So never-read keeps all but one slot (and the exploring ones, at most a third) while it
     pays better than every due reason, which is Paul's 12-08 half and more (never_read_floor, three quarters since, holds only
     solution reads back); where reasons pay better, the two classes share by fix_quota's proportion of their rates.
-    A reason not yet measured (`measured`: FIRST_READS reads covering the prior's unit-hour) has no rate yet: `need` is how many of its reads are still to run,
+    A reason not yet measured (`measured`: FIRST_READS reads covering settle_hours, the prior's unit-hour or less where it plainly cannot
+    write what never-read does) has no rate yet: `need` is how many of its reads are still to run,
     and `explore` the slots they hold together, as many as read them all in EXPLORE_HOURS (1 to a third of `ceiling`, as the
     reason cap's default), so each new reason is measured within about an hour and a third of the slots at most go on unmeasured work.
     12-13 (12 slots): the pooled fix rate, 4.66 writes a unit-hour against never-read 7.91, held the whole class to one slot
     for 4 hours while ~100 old reasons that write 0-4 an hour shared it with the new reasons (lend_pool 3,084 due, left_print
     805, grow_wide 327: three rereads each). On those rows this gives the one reason that writes 12.3 (solution grids
     read 1-2 lights short) its 4 slots (8 with CT_REASON_CAP 8), and a third of the ceiling at most to the exploring reads of the
-    reasons not yet measured (a unit-hour each: three ~80 s reads were all lend_pool's measure, 0.07 unit-hours)."""
+    reasons not yet measured (a unit-hour each: three ~80 s reads were all lend_pool's measure, 0.07 unit-hours).
+    12-14 (never-read 9.75 new puzzles a unit-hour, ~12-15 slots): ~109 old reasons were measured again and again, as each one's rows aged
+    out of the 12 h window before the next pass (~140 rereads in 2.3 h over ~25 reasons, nearly all 0 new, held 4-5 slots).
+    `past` keeps each reason's reads, writes and unit-hours from the rows that left (ClassYield), so a reason is measured once, and
+    one with no write in 0.31 unit-hours (3 expected at never-read's rate) is measured then, not at the full unit-hour."""
     window = now - CLASS_HOURS * 3600
-    seen = {}  # reason -> [reads, wrote, unit-hours]
-    secs = []
-    for when, c, r, w, s in rows:
-        if c == "fix" and when >= window:
-            got = seen.setdefault(r, [0, 0, 0.0])
-            got[0], got[1], got[2] = got[0] + 1, got[1] + w, got[2] + s / 3600.0
-            secs.append(s)
+    seen = fix_seen(rows, now, past)  # reason -> [reads, wrote, unit-hours]
+    secs = [s for when, c, _r, _w, s in rows if c == "fix" and when >= window]
     new = class_rate(rows, "new", now)
     every = sum(secs) / len(secs) if secs else 0.0  # a fix read's mean seconds, for a reason with none yet
     need, mean = {}, {}  # reason -> reads still to run; reason -> its mean seconds a read
     for r, k in due.items():
-        n, _w, hrs = seen.get(r, (0, 0, 0.0))
-        if not measured(n, hrs):
+        n, w, hrs = seen.get(r, (0, 0, 0.0))
+        if not measured(n, hrs, w, new):
             mean[r] = hrs * 3600.0 / n if n else every
-            more = math.ceil(max(0.0, CLASS_PRIOR_HOURS - hrs) * 3600.0 / mean[r]) if mean[r] > 0 else 0
+            more = math.ceil(max(0.0, settle_hours(w, new) - hrs) * 3600.0 / mean[r]) if mean[r] > 0 else 0
             need[r] = min(k, max(1, FIRST_READS - n, more))
     rated = sorted(((((seen[r][1] + CLASS_PRIOR_RATE) / (seen[r][2] + 1.0)), r) for r in due if r not in need), reverse=True)
     explore = 0
@@ -3038,10 +3075,12 @@ def never_read_floor(ceiling):
 
 class ClassYield:
     """The recent finished reads per class (reads_class): [when, class, reason, wrote, secs], kept in a file
-    so the hourly reload keeps them."""
+    so the hourly reload keeps them. `past` (in its own file, `past_path`): for each fix reason the reads, writes and unit-hours
+    of the fix reads that left the CLASS_HOURS window, kept for good so a measured reason is not explored again (fix_seen)."""
 
-    def __init__(self, path=None, clock=time.time):
+    def __init__(self, path=None, clock=time.time, past_path=None):
         self.path, self.clock, self.rows, self.loaded = path, clock, [], False
+        self.past_path, self.past = past_path, {}
         self.lock = threading.Lock()
 
     def load(self):
@@ -3053,6 +3092,22 @@ class ClassYield:
             self.rows = [r for r in rows if isinstance(r, list) and len(r) == 5] + self.rows
         except (OSError, ValueError):
             pass
+        try:
+            past = json.loads(Path(self.past_path()).read_text()) if self.past_path else {}
+            self.past = {r: v for r, v in past.items() if isinstance(v, list) and len(v) == 3}
+        except (OSError, ValueError, AttributeError):
+            pass
+
+    def trim(self, now):
+        """Drop the rows older than CLASS_HOURS, adding the fix reads among them to `past`. Under the lock, loaded."""
+        keep = [r for r in self.rows if now - r[0] <= CLASS_HOURS * 3600]
+        for when, c, r, w, s in self.rows:
+            if c == "fix" and now - when > CLASS_HOURS * 3600:
+                got = self.past.setdefault(r, [0, 0, 0.0])
+                got[0], got[1], got[2] = got[0] + 1, got[1] + w, got[2] + s / 3600.0
+        folded = len(keep) < len(self.rows)
+        self.rows = keep
+        return folded
 
     def note(self, unit, wrote, secs):
         cls = reads_class(unit)
@@ -3062,7 +3117,7 @@ class ClassYield:
             self.load()
             now = self.clock()
             self.rows.append([now, cls, unit.get("reason") or "", wrote, secs])
-            self.rows = [r for r in self.rows if now - r[0] <= CLASS_HOURS * 3600]
+            self.trim(now)
             self.save()
 
     def note_scan(self, unit, found, secs):
@@ -3075,7 +3130,7 @@ class ClassYield:
             self.load()
             now = self.clock()
             self.rows.append([now, "scan", key, 1 if found else 0, secs])
-            self.rows = [r for r in self.rows if now - r[0] <= CLASS_HOURS * 3600]
+            self.trim(now)
             self.save()
 
     def save(self):
@@ -3086,6 +3141,11 @@ class ClassYield:
                 tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
                 tmp.write_text(json.dumps(self.rows))
                 os.replace(tmp, path)
+                if self.past_path is not None:
+                    past = Path(self.past_path())
+                    tmp = past.with_name(past.name + f".{os.getpid()}.tmp")
+                    tmp.write_text(json.dumps(self.past))
+                    os.replace(tmp, past)
             except OSError:
                 pass
 
@@ -3123,14 +3183,17 @@ class ClassYield:
         """The fix class's slots by reason (fix_split) for the reasons `due` ({reason: rereads queued})."""
         with self.lock:
             self.load()
-            return fix_split(self.rows, due, ceiling, cap, self.clock())
+            now = self.clock()
+            if self.trim(now):
+                self.save()
+            return fix_split(self.rows, due, ceiling, cap, now, self.past)
 
     def first_reads_done(self, unit):
         with self.lock:
             self.load()
-            reason = unit.get("reason") or ""
-            mine = [r for r in self.rows if r[1] == "fix" and r[2] == reason]
-            return measured(len(mine), sum(r[4] for r in mine) / 3600.0)
+            now = self.clock()
+            reads, wrote, hours = fix_seen(self.rows, now, self.past).get(unit.get("reason") or "", (0, 0, 0.0))
+            return measured(reads, hours, wrote, class_rate(self.rows, "new", now))
 
 
 def class_yield_path():
@@ -3140,7 +3203,12 @@ def class_yield_path():
     return Path(os.environ.get("HOME") or "/tmp") / ".cache" / "corpus_queue" / "class_yield_new_puzzles.json"
 
 
-CLASS_YIELD = ClassYield(path=class_yield_path)
+def class_past_path():
+    """What ClassYield keeps of the fix reads that left its window, by reason (a file beside class_yield_path's)."""
+    return class_yield_path().with_name("class_yield_new_puzzles_past.json")
+
+
+CLASS_YIELD = ClassYield(path=class_yield_path, past_path=class_past_path)
 
 
 def demote_bands(units):
