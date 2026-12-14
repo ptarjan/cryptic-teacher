@@ -18,7 +18,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale Independent page whose clue windows were cut through a clue column by number-like starts that were no clue numbers, read again with white cuts only"
-REREAD = "2026-12-14T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-14T09:49:00+00:00"  # placeholder land_batch.sh stamps with the push time
 PUZZLES = Path(__file__).resolve().parent.parent / "data" / "under_three_white_puzzles.json"
 
 
