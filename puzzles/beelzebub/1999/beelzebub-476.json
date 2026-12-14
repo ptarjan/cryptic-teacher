@@ -1518,8 +1518,8 @@
    },
    "solution": "THORP",
    "annotationWithheld": {
-    "why": "Clue held as: Allowing accepted dialect a local word across the columns for \"village\". The words \"across the columns\" are stray text in the feed with no job in the clue, and there is no scan to confirm the printed wording.",
-    "clue": "Allowing accepted dialect a local word across the columns for \"village\""
+    "why": "The clue as held has the stray words 'The senders of the first', run in from the competition notice beside it, in the middle of 'Allowing accepted dialect, a local word for \"village\"'. No scan crop is available to read the printed clue from, and removing the stray words changes more than 3 letters. The sound parse would be THO (allowing) + RP (accepted dialect).",
+    "clue": "Allowing accepted dialect a local word The senders of the first for \"village\""
    }
   },
   {
@@ -1648,9 +1648,72 @@
     "countFrom": "grid"
    },
    "solution": "PRAU",
-   "annotationWithheld": {
-    "why": "Clue held as: Malay boat turned across the columns up around furthest parts across the columns of Kuala Lumpur. The words \"across the columns\" (twice) are stray text in the feed with no job in the clue, and there is no scan to confirm the printed wording.",
-    "clue": "Malay boat turned \u0000across the columns up around furthest parts \u0000across the columns of Kuala Lumpur"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Malay boat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 11,
+       "note": "something turned now faces the other way, so a string of letters is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 21,
+         "note": "around means surrounding, so one piece goes outside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 18,
+         "gives": "UP",
+         "note": "this short word is used exactly as it is printed"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "furthest parts of",
+           "at": 28,
+           "note": "the furthest part of a word is its far end, so take the final letter of each"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Kuala",
+           "at": 46
+          },
+          {
+           "words": "Lumpur",
+           "at": 52
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat from Malaya appears near the most distant districts of a capital city.",
+     "walkthrough": "'Turned up' reads as 'appeared', but only 'turned' is an instruction; 'up' supplies letters. The turn applies to everything once the container is built.",
+     "definitionFit": "It is a swift sailing vessel of Malay and Indonesian waters, also spelt proa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
