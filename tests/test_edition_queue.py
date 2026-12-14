@@ -53,6 +53,8 @@ vlm_reader.reachable = lambda *a, **k: False
 vlm_reader._SLOTS[0] = vlm_reader.SLOTS_FALLBACK
 import file_archive_org_puzzles as f
 import edition_queue as eq
+import downloads
+downloads.disk_missing = lambda: False  # nor whether the media disk is on: CI has none, and a plan waits for it
 # Hermetic and fast: no puzzle is filed here. The listing of the checkout's puzzles/ (~15k Times files parsed,
 # ~50 s on a CI runner at the first plan) is empty; the cases that want a held puzzle set _held_list or held_dates.
 f._held_folders = lambda series: {}
@@ -2670,6 +2672,8 @@ driver = T / "driver.py"
 driver.write_text(f"""import os, sys
 sys.path.insert(0, {str(Path.cwd())!r})
 import edition_queue as eq
+import downloads
+downloads.disk_missing = lambda: False  # nor whether the media disk is on: CI has none, and a plan waits for it
 VERSION = "p1"
 print(f"parent {{VERSION}} {{os.getpid()}}", file=sys.stderr, flush=True)
 eq.cpu_gate_reader = lambda: 0.0
