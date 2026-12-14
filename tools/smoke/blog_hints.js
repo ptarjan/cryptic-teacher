@@ -183,9 +183,15 @@ function blogFact(want) {
       if (!next || /building blocks/.test(next.textContent)) break;
       takeRung(next);
     }
+    // Taking the rung before blocks can leave the blocks question standing (a
+    // one-word piece is askable, and a blog fact with no definition has no
+    // definition rung to stand in between), and takeRung's confirming tap then
+    // answers it: the rung is open, not a button. It is the same rung either way;
+    // the body below is what it shows.
+    const opened = () => registry["hint-body"].innerHTML.includes('<div id="hint-note-blocks" class="hint-step"');
     const rung = registry["hint-rungs"].children.find((b) => CLIMBABLE(b) && /building blocks/.test(b.textContent));
-    if (assert(rung, `${pid} ${eid}: the heard block makes a building-blocks rung: ${btnNames()}`)) {
-      takeRung(rung);
+    if (assert(rung || opened(), `${pid} ${eid}: the heard block makes a building-blocks rung: ${btnNames()}`)) {
+      if (rung) takeRung(rung);
       const body = registry["hint-body"].innerHTML;
       assert(body.includes(`<span class="gives">${heard}</span> <span class="muted">said aloud</span>`)
         && !body.includes(`<span class="gives">${answer}</span>`),
