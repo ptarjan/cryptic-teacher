@@ -110,10 +110,22 @@ claude_warm() {   # model effort
     if command -v flock >/dev/null 2>&1 && exec 9>"${TMPDIR:-/tmp}/ct-claude-warm.lock"; then
       flock -w 60 9 && claude_settings_old "$cfg" || exit 0
     fi
+    local t0=$SECONDS before after
+    before=$(claude_settings_age "$cfg")
     timeout 60 claude -p "Reply with: ok" --no-session-persistence --model "$1" --effort "$2" \
       "${CLAUDE_HEADLESS[@]}" --tools "" --disable-slash-commands --system-prompt "Reply with: ok" </dev/null >/dev/null 2>&1 9>&-
-  ) 2>/dev/null
+    after=$(claude_settings_age "$cfg")
+    # One line when it fires (never when it skips), so a log shows a batch start did it.
+    echo "claude_warm: settings copy was ${before:-?} s old, now ${after:-?} s old (refreshed: $([ -n "$after" ] && [ "${after:-99999}" -lt 120 ] && echo yes || echo no)), took $((SECONDS - t0)) s" >&2
+  ) 2>&1 | cat >&2 || true
   return 0
+}
+# Seconds since the saved copy in config file $1 was refreshed; empty when unreadable.
+claude_settings_age() {
+  python3 - "$1" 2>/dev/null <<'PY' || true
+import json, sys, time
+print(int(time.time() - json.load(open(sys.argv[1]))["cachedGrowthBookFeaturesAt"] / 1000))
+PY
 }
 # 0 when the saved copy in config file $1 is older than CLAUDE_WARM_SECS; 1 when fresh or not there.
 claude_settings_old() {
