@@ -2823,13 +2823,17 @@ check("a slice's first image re-execs on a change to itself while its first plan
                              time.monotonic() - t0 < 200))
 
 # New code waits for a plan being made only once the plan in force is old (12-03: pushes faster than a plan, none for 6 h).
-def owed(age, alive=True, starts=True):
-    run = types.SimpleNamespace(planner=(types.SimpleNamespace(is_alive=lambda: alive), {}), may_start=lambda: starts,
+def owed(age, alive=True, starts=True, box=()):
+    run = types.SimpleNamespace(planner=(types.SimpleNamespace(is_alive=lambda: alive), dict(box)), may_start=lambda: starts,
                                 plan_at=None if age is None else time.time() - age)
     return eq._Poller.plan_owed(run)
 check("new code waits for the next plan only when the plan in force is old and one is being made",
       [True, False, False, False, False],
       [owed(eq.PLAN_REUSE + 60), owed(5), owed(None), owed(eq.PLAN_REUSE + 60, alive=False), owed(eq.PLAN_REUSE + 60, starts=False)])
+# 12-14: a plan finished between two passes was thrown away by the reload check that runs before poll_plan takes it.
+check("new code waits for a plan made and not yet taken, not for one that failed",
+      [True, False], [owed(eq.PLAN_REUSE + 60, alive=False, box={"plan": ([], [], [])}),
+                      owed(eq.PLAN_REUSE + 60, alive=False, box={"error": OSError()})])
 
 # ci-part-end
 # ---- --handoff: a slice's end hands its running units to the next run,

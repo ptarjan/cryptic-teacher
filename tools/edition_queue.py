@@ -5485,8 +5485,11 @@ class _Poller:
         """Whether the plan in force is over PLAN_REUSE old and the next is being made while this run still starts
         units: new code, on origin/master or in the tree, waits for it to land. A reload throws the half-made plan
         away, and on 12-03 pushes came every few minutes against a plan of an hour: none landed for 6 h, so no new
-        reason was ever read. A SIGHUP, a stop and the slice's end do not wait."""
-        return (self.planner is not None and self.planner[0].is_alive() and self.may_start()
+        reason was ever read. A SIGHUP, a stop and the slice's end do not wait.
+        A plan made but not yet taken (poll_plan runs after reload_check in a pass) is owed too: on 12-14 the
+        reload won that race twice, throwing away finished plans of 85 min and 3 h, and no reason landed since
+        09:50 was read by 16:10."""
+        return (self.planner is not None and (self.planner[0].is_alive() or "plan" in self.planner[1]) and self.may_start()
                 and self.plan_at is not None and time.time() - self.plan_at > PLAN_REUSE)
 
     def poll_units(self):
