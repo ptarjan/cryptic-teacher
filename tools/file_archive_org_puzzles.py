@@ -10695,6 +10695,15 @@ def lattice_blocks(img):
     return sorted(out, key=lambda b: (b[1], b[0]))
 
 
+def closed_lattice_blocks(img):
+    """[box] of each grid-shaped patch of ink on page `img` (squared, a share LATTICE_SHARE of the page's width) that shows a crossword's
+    lattice (box_lattice), its ink's gaps of CLOSED_GAP pixels closed first (grids_on's `close`): a faint print breaks the frame and rules
+    into pieces that lattice_blocks' opened rules and no one patch of ink show. Top-left first."""
+    squares = grids_on(img, close=CLOSED_GAP, shaped=lambda b: squared(b[2] - b[0], b[3] - b[1])
+                       and LATTICE_SHARE[0] * img.width <= b[2] - b[0] <= LATTICE_SHARE[1] * img.width)
+    return sorted((g for g in squares if box_lattice(img, g)), key=lambda b: (b[1], b[0]))
+
+
 def lattice_near_title(img, title):
     """(box, side) of the lattice block (lattice_blocks) standing where locate_grid looks for the grid of `title`: its centre in the
     crop of each side in turn (under the title, over it, left of it, right of it, locate_grid's crops), the nearest to the title on
@@ -10857,6 +10866,12 @@ CITED_SERIES = "citedSeries"
 #: BRACKET_TITLE: the stamp of a scan looked over by cited_titled once the number the filed puzzles either side count to (gale_citation.bracketed)
 #: could title a page of any Gale paper; a scan stamped CITED_READ alone is scanned again when that rule numbers it (bracket_stale).
 BRACKET_READ = "bracketRead"
+#: CLOSED_BLOCKS: the stamp of a scan cited_titled made once cited_box also took, where the page's ruled lines (lattice_blocks) show no lattice
+#: block, the grid-shaped ink with the gaps of CLOSED_GAP pixels closed that shows a crossword's lattice (closed_lattice_blocks): a faint
+#: print breaks the grid's frame and rules (1958 Gale Telegraph: 14 of the 27 fully hunted 1950s untitled pages have their number
+#: pinned by the neighbouring issues and no block; closed, 1958-06-25's 858x880 grid is one). A scan stamped CITED_READ alone is scanned
+#: again when the page's number is settled (closed_blocks_stale).
+CLOSED_BLOCKS = "closedBlocks"
 #: CITED_SOLUTIONS: the stamp of a scan cited_titled titled by the citation and looked over for the printed solution of the earlier
 #: puzzle (cited_solutions), solutions found or none: its CITED_SOLUTIONS rescan is done (cited_sols_stale).
 CITED_SOLS_READ = "citedSolsRead"
@@ -11106,7 +11121,8 @@ def cited_box(d, leaf, number, paper, early=False):
     img = page(d, leaf)
     # OTHER_SERIES_TITLE: a block another series' title heads is that puzzle's (the FT Saturday's Polymath, 17x17 general
     # knowledge, beside the cryptic): never the cited number's, whatever ACROSS heading stands beside it.
-    blocks = lattice_blocks(img)
+    # CLOSED_BLOCKS: where the ruled lines show no lattice block, the grid ink with its broken frame closed (only such a page is given it).
+    blocks = lattice_blocks(img) or closed_lattice_blocks(img)
     heads = other_headed(blocks, other_series_titles(reads), lambda g: title_bands(img, g, True, paper.title_heights))
     blocks = [g for g in blocks if tuple(g) not in heads]
     if not blocks:
@@ -11157,7 +11173,7 @@ def cited_titled(d, found, early=False):
                          if (d / f"leaf_{p['leaf']:04d}.jpg").exists()})
     except (OSError, ValueError, KeyError, TypeError):
         return {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True}  # looked over: no second rescan (cited_stale, bracket_stale)
-    stamped = {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True}
+    stamped = {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True}
     number, how = cited_settled(d, day, paper)
     if number is None:
         return found if early else stamped
@@ -11333,6 +11349,25 @@ def cited_stale(row):
     if not cited_paper(paper) or row.get("scanKey") not in current_keys(paper):
         return False
     return page_citation(CACHE / rel)[1]
+
+
+def closed_blocks_stale(row):
+    """Whether Gale ledger `row` holds a scan under a current key that cited_titled looked over (CITED_READ) and titled none (not failed, no
+    verdict, no puzzle a heading read) before it took closed lattice blocks (no CLOSED_BLOCKS), whose number the neighbouring issues settle
+    (cited_settled; a page whose citation names no grid, or no number, is not): scanned again once."""
+    scan = (row or {}).get("scan") or {}
+    rel = (row or {}).get("edition") or ""
+    if not scan or not scan.get(CITED_READ) or scan.get(CLOSED_BLOCKS) or scan.get("failed") or row.get("verdicts") \
+            or scan.get("puzzles") or not rel.startswith("Gale"):
+        return False
+    paper = paper_of(rel)
+    if not cited_paper(paper) or row.get("scanKey") not in current_keys(paper):
+        return False
+    d = CACHE / rel
+    try:
+        return cited_settled(d, datetime.date.fromisoformat(d.name), paper)[0] is not None
+    except (OSError, ValueError):
+        return False
 
 
 def bracket_stale(row):
