@@ -22659,12 +22659,16 @@ INDY_SUNDAY_BARRED_END = "2000"
 #: this one the parse ends no clue at (enums empty), so the clue was read and never laid ("no reading laid a clue on it": 17 lights
 #: on 16 of 107 unfiled 1940s Telegraph first reads, cached words). The label's figures are the count, as the Independent on
 #: Sunday's "(12, 2 words)" (IOS_WORDS_COUNT) already is; a stop between the figures is a comma.
-TELE_WORDS_LABEL = re.compile(r"\(?\s*(?:[a-z]{2,5}\s+)?w[o0]rds?\s*[-\u2014\u2013.:+,]{0,3}\s*(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*\)", re.I)
+#: With its bracket lost the label begins at its number word or at "words", never inside the clue's last word ("Hamlet words+-5,4)"
+#: keeps "Hamlet"), and only a dash and two or more figures make it a label: a clue may itself end "... in other words, 5)".
+TELE_WORDS_LABEL = re.compile(
+    r"(?:\(\s*(?:[a-z]{1,5}\s+){0,2}w[o0]rds?\s*[-\u2014\u2013.:+,]{0,3}\s*(?P<count>\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)"
+    r"|\b(?:(?:t\s?wo|three|four|five|six)\s+)?w[o0]rds?\s*[.:+,]{0,2}[-\u2014\u2013]\s*(?P<bare>\d{1,2}(?:\s*[,.\-]\s*\d{1,2})+))\s*\)", re.I)
 
 
 def words_label_count(m):
     """The bare count "(5,4)" of a TELE_WORDS_LABEL match."""
-    return "(" + re.sub(r"\s*[.\-]\s*", ",", re.sub(r"\s+", "", m.group(1))) + ")"
+    return "(" + re.sub(r"\s*[.\-]\s*", ",", re.sub(r"\s+", "", m["count"] or m["bare"])) + ")"
 
 
 IOS_WORDS_COUNT = re.compile(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*[,.]\s*\d\s+w[a-z]{3,4}\s*\)")
