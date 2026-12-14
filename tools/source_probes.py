@@ -302,7 +302,7 @@ def wp_asks(probe, target):
     if target.unit != "numbers":
         return []
     term = query_term(target.series)
-    return [Ask(f"{term} {n}", f"https://{probe.host}/wp-json/wp/v2/posts?per_page=10&_fields=link,title,date&"
+    return [Ask(f"{term} {n}", f"https://{probe.host}/wp-json/wp/v2/posts?per_page=10&_fields=id,link,title,date&"
                 + urllib.parse.urlencode({"search": f"{term} {n}"}), "http") for n in samples(target)]
 
 
@@ -315,9 +315,26 @@ def wp_judge(probe, target, ask, reply):
         return Verdict("error", ["not JSON"])
     n = int(ask.key.rsplit(" ", 1)[1])
     found = [p for p in posts if names_number(target.series, n, p["title"]["rendered"])]
+    held = cached_post_ids(probe.name.removeprefix("wp_"))
+    fresh = [p for p in found if p.get("id") not in held]
+    if fresh:
+        return Verdict("hit", [p["link"] for p in fresh[:3]], "fan-blog", (n,))
     if found:
-        return Verdict("hit", [p["link"] for p in found[:3]], "fan-blog", (n,))
+        return Verdict("miss", [f"No {n}: {p['link']} is already in the blog cache" for p in found[:3]])
     return Verdict("miss", [f"{len(posts)} posts, none of No {n}"])
+
+
+def cached_post_ids(blog):
+    """The post ids tools/fetch_wp_blog.py already holds for `blog` ({} for a blog it does not cache, or when the
+    cache is not reachable). A post already cached is no new source: the parser has read it, and what it could
+    not build (timesforthetimes' 2008-13 Jumbo posts comment on 13-38 of ~60 lights, no clues) a hit cannot mend."""
+    import fetch_wp_blog
+    if blog not in fetch_wp_blog.BLOGS:
+        return set()
+    try:
+        return fetch_wp_blog.cached_ids(fetch_wp_blog.BLOGS[blog])
+    except (OSError, fetch_wp_blog.FetchError):
+        return set()
 
 
 # ---- web search through the real Chrome -----------------------------------------------------------
@@ -404,7 +421,7 @@ PROBES = [
     _probe("wayback_cdx_papers", "wayback_cdx", tuple(CDX_PREFIXES), (1996, 2010), 180, cdx_asks, cdx_judge,
            host="web.archive.org"),
     _probe("arquivo_cdx", "memento_cdx", tuple(CDX_PREFIXES), (1996, 2010), 180, cdx_asks, cdx_judge, host="arquivo.pt"),
-    *[_probe(f"wp_{name}", "wp_search", None, (year, 2030), 90, wp_asks, wp_judge, host=host, v=2)
+    *[_probe(f"wp_{name}", "wp_search", None, (year, 2030), 90, wp_asks, wp_judge, host=host, v=3)
       for name, (host, year) in BLOGS.items()],
     _probe("web_search_numbered", "web_search", None, (1900, 2030), 180, search_asks, search_judge, browser=True),
     _probe("web_search_setters", "web_search", tuple(SETTERS), (1900, 2030), 365, search_asks, search_judge,
