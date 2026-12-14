@@ -7018,8 +7018,10 @@ def lost_numbers_inside(text):
 def lost_cut(lines, lights):
     """`lines` (rows of (x0, y0, x1, y1, text)) with each box that holds, inside its text, a number of `lights` no box opens a line on
     cut there (LOST_CUT); the same list when none is."""
-    opened = {n for ws in lines for _, n in opening_numbers(ws)}
-    lost = set(lights) - opened
+    # LOST_BOTH: a number that heads an ACROSS and a DOWN light needs two lines opening on it: one line does not account for both
+    # (`lights` a Counter or a list of numbers says how many lights bear each; a set counts one each, as before).
+    opened = collections.Counter(n for ws in lines for _, n in opening_numbers(ws))
+    lost = {n for n, need in collections.Counter(lights).items() if opened[n] < need}
     if not lost:
         return lines
     found = {}
@@ -25036,12 +25038,20 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         if tidied or alts is not None and kind is None and alt_window_paper(paper):
             edges = windows(gbox, third, m, above, left, split, lead, right, strip)
             was = [lines, *(rapid[w] for w in READERS)]
-            lights = {n for n, _ in rg.light_cells(g)} if g else set()
+            lights = collections.Counter(n for n, _ in rg.light_cells(g)) if g else collections.Counter()  # LOST_BOTH: a count a number
             moved = [tidied_lines(r, edges, lights) for r in was]
             if tidied:
                 lines, rapid = moved[0], dict(zip(READERS, moved[1:]))
             elif any(x is not y for x, y in zip(moved, was)):
                 alts.append(("tidied", None))
+        elif alts is None and alt is not None and kind is None and alt_window_paper(paper) and g:
+            # LOST_ALT: an alternate window (the title-over-grid and four-column reads, the grown, hang and lead windows) reads the
+            # lists as the layout's default does: the box that holds a light's number after other text, where no box opens a line on
+            # it, is cut there (lost_cut). The default window got it only through the "tidied" alternate, so a page whose best window
+            # is another one never had it. The window is itself an alternate, tried after a poor read and kept only if it scores better.
+            lights = collections.Counter(n for n, _ in rg.light_cells(g))
+            lines = lost_cut(lines, lights)
+            rapid = {w: lost_cut(ls, lights) for w, ls in rapid.items()}
         # WIDEN_WINDOW: the window's right edge runs through a clue column (slivers on it, evenly pitched columns left of them).
         if alts is not None and kind is None and alt_window_paper(paper) and gbox is not None and side == "below" \
                 and not (right or left or above or lead or third or over or wide or sides):
