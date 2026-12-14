@@ -4847,10 +4847,15 @@ def under_gutter(lines, grid, shares=None):
     # UNDER_CROSSING: the share window's gutter, unless the usual window's has fewer words crossing it (a
     # 1950-52 page's columns split at the middle, not at UNDER_FIFTIES' 0.4-0.45: 30 words crossed, against 1).
     mine = found(gx0 + gw * sum(shares) / 2, gw * (shares[1] - shares[0]) / 2)
+    return usual if crossing_words(lines, grid, usual) < crossing_words(lines, grid, mine) else mine
 
-    def crossing(x):
-        return sum(1 for ws in lines for w in ws if gy1 <= w[1] < bottom and w[0] < x < w[2])
-    return usual if crossing(usual) < crossing(mine) else mine
+
+def crossing_words(lines, grid, x):
+    """How many words of `lines` under the grid (its foot down 1.8 grid widths) have `x` inside them: a gutter between
+    two clue columns has none (the whitest x is what under_gutter() seeks)."""
+    gx0, _, gx1, gy1 = grid
+    bottom = gy1 + 1.8 * (gx1 - gx0)
+    return sum(1 for ws in lines for w in ws if gy1 <= w[1] < bottom and w[0] < x < w[2])
 
 
 def opening_gutter(lines, grid, split):
@@ -5995,7 +6000,16 @@ def under_three(lines, grid, split, margin):
     heads = [g[len(g) // 2] for g in groups]
     if len(heads) != 3 or not pitch_even(heads) or not heads[1] < split < heads[2]:
         return split
-    return (heads[1] - INDY_UNDER_GAP, heads[2] - INDY_UNDER_GAP, gx1 + RIGHT_REACH)
+    cuts = (heads[1] - INDY_UNDER_GAP, heads[2] - INDY_UNDER_GAP)
+    # UNDER_THREE_WHITE: a cut is a gutter, which no more words cross than cross the gutter under_gutter() found. Number-like
+    # starts that are no clue's (the letters of a solution grid under the lists, read as digits: independent-326, 1987-10-24, a
+    # "column" at x 406 inside the ACROSS list) set a cut through a column of clue lines, which the windows then split in two.
+    # "More than twice the gutter's, plus one": a cut through a list is crossed by a word on most of its lines, a true cut
+    # by stray ones (a heading, a stretched word) at about the rate the gutter is; 2 against 1 (telegraph-10253) is that noise.
+    white = crossing_words(lines, grid, split)
+    if any(crossing_words(lines, grid, c) > 2 * white + 1 for c in cuts):
+        return split
+    return (*cuts, gx1 + RIGHT_REACH)
 
 
 #: INDY_NUMBER_GUTTER (r327: ~60 Gale Independent 2000-05 rows, one DOWN light blank "no reading laid a clue on it", its neighbour across
