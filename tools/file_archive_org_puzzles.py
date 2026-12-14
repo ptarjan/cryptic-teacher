@@ -1224,6 +1224,25 @@ def grid_under_clues(img, title):
     return min(under, key=lambda g: (abs(g[0] - x0) > 0.3 * (g[2] - g[0]), g[1])) if under else box
 
 
+#: CLOSED_UNDER_CLUES (read-time, outside scan(): scan keys and solution_key unchanged; Gale Telegraph 1958-05-19..06-20 and 1959, 18 of
+#: the 1950s first reads refused "the ink under the title is 498x546, not a grid"): a faint print breaks the grid's frame and rules into pieces,
+#: so no one patch of ink is grid-shaped and grid_under_clues' crop (CLUES_ABOVE_SPAN, unscaled) takes a corner of it or the clue column. With
+#: the gaps of CLOSED_GAP pixels closed (the closing closed_grid applies to a Times page's broken frame) the grid is one patch again.
+#: Tried only where the page would be refused "not a grid" after every other fallback, so a page that reads keeps its read.
+
+
+def closed_under_clues(img, title):
+    """The grid-shaped ink of page `img`, its gaps of CLOSED_GAP pixels closed (grids_on's `close`), that grid_under_clues' reach
+    takes for the grid of clues-above `title` (under it within CLUES_ABOVE_SPAN, the one under the title's left edge first, else the
+    topmost), or None."""
+    x0, _, x1, y1 = title
+    k = img.width / SCAN_WIDTH
+    reach = CLUES_ABOVE_SPAN[0] * k
+    under = [g for g in grids_on(img, close=CLOSED_GAP, shaped=lambda b: shaped_on(img, b))
+             if y1 <= g[1] <= y1 + CLUES_ABOVE_SPAN[1] * k and g[0] >= x0 - reach and g[2] <= x1 + reach]
+    return min(under, key=lambda g: (abs(g[0] - x0) > 0.3 * (g[2] - g[0]), g[1])) if under else None
+
+
 #: A 1999-2000 Gale Telegraph weekday page's cryptic grid at the left edge under its title, its top rows too faint to
 #: read as ink (2000-12-14: title foot 3477, grid ink from 3715 to 4261 and 740 wide, the Quick crossword's grid
 #: 4670-5270 taken as the puzzle's): LEFT_EDGE_GAP, the least the taken grid's top lies under the title's foot, and
@@ -24350,7 +24369,10 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             ruled = lattice_near_title(img, hit["box"]) if near is None and held is None and not paper.clues_above else None
             # LATTICE_WIDEST: only a page refused here, so no page that reads is moved.
             widest = lattice_widest(img) if near is None and held is None and paper.clues_above and side == "below" else None
-            if near is None and held is None and ruled is None and widest is None:
+            # CLOSED_UNDER_CLUES: only a page refused here, so no page that reads is moved.
+            closed = closed_under_clues(img, hit["box"]) if near is None and held is None and ruled is None and widest is None \
+                and paper.clues_above and side == "below" else None
+            if near is None and held is None and ruled is None and widest is None and closed is None:
                 return refuse(verdict, "not-a-grid", f"the ink under the title is {gw}x{gh}, not a grid"), None
             if ruled is not None:
                 gbox, side = ruled
@@ -24358,6 +24380,9 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             elif widest is not None:
                 gbox = widest
                 verdict["gridBox"] = "the page's widest lattice square"
+            elif closed is not None:
+                gbox = closed
+                verdict["gridBox"] = "under its clues, the grid ink with its broken frame closed"
             elif near is None:
                 gbox = held
                 verdict["gridBox"] = "under its clues, the larger lattice grid holding the ink"
