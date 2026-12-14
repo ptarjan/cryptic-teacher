@@ -341,6 +341,10 @@ def containing_clue_word(word, clue):
     held = []
     for tok in (clue or "").split():
         bare = re.sub(r"^\W+|\W+$", "", tok)
+        # A possessive is the word's spelling, not part of it: "Shipwreck's" holds "Shipwreck".
+        owned = re.sub(r"['\u2019]s$", "", bare, flags=re.I)
+        if owned and w in plain(owned):
+            bare = owned
         if bare and w in plain(bare) and bare not in held:
             held.append(bare)
     return held[0] if len(held) == 1 else None
