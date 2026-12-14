@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Do fix rereads and never-read reads share unit slots by measured writes per unit-hour (edition_queue.fix_quota),
+# Do fix rereads and never-read reads share unit slots by measured writes per unit-hour (edition_queue.fix_quota, fix_split),
 # and do Times fix rereads stay out of the non-Times cap's "Times work due"?
 #
 #     python3 tests/test_class_share.py
@@ -49,13 +49,40 @@ check("prior even", eq.fix_quota(eq.class_rate([], "fix", now), eq.class_rate([]
 old = [[now - 40 * 3600, "new", "", 100, 3600.0]]
 check("window", eq.class_rate(old, "new", now), eq.CLASS_PRIOR_RATE)
 
-# fix_capped: only fix rereads, only while never-read reads wait, at quota, past the first reads.
-check("capped", eq.fix_capped(fix, 1, 1, True, True), True)
-check("under quota", eq.fix_capped(fix, 0, 1, True, True), False)
-check("nothing waits", eq.fix_capped(fix, 5, 1, False, True), False)
-check("first reads free", eq.fix_capped(fix, 5, 1, True, False), False)
-check("first reads share one slot", eq.fix_capped(fix, 5, 1, True, False, 1), True)
-check("new never capped", eq.fix_capped(new, 5, 1, True, True), False)
+# fix_split: a due reason earns slots only while its own rate is at least never-read's, not by the class's pooled rate.
+# 12-13: pooled fix 4.66 against never-read 7.91 held the class to one slot while one reason wrote 12.3 an hour.
+good, poor, fresh = eq.FIRST_FIXES[:3]
+rows2 = ([[now - 600, "new", "", 8, 3600.0]] * 10                       # never-read: 8 an hour
+         + [[now - 600, "fix", good, 3, 300.0]] * 40                    # good: 120 in 3.3 unit-hours, far over never-read
+         + [[now - 600, "fix", poor, 0, 300.0]] * 40)                   # poor: nothing
+due2 = {good: 500, poor: 900, fresh: 3000}
+sp = eq.fix_split(rows2, due2, 12, 4, now)
+check("best reason earns its cap", sp.slots, {good: 4})
+check("a reason with no reads is measured", sp.need, {fresh: eq.FIRST_READS})
+check("one exploring slot for few short reads", sp.explore, 1)
+check("class total", eq.fix_total(sp), 5)
+# Nothing pays as never-read does: the class keeps one slot, and the best of what is due holds it.
+sp = eq.fix_split(rows2, {poor: 900}, 12, 4, now)
+check("nothing earns: one slot", (sp.explore, sp.slots, sp.need), (0, {poor: 1}, {}))
+check("nothing due: the class floor", eq.fix_total(eq.fix_split(rows2, {}, 12, 4, now)), 1)
+# Many new reasons with long reads: exploring slots grow to read them in about an hour, at most the reason cap.
+many = {f"new{i}": 100 for i in range(30)}
+long_rows = rows2 + [[now - 600, "fix", "long", 0, 1800.0]] * 5
+check("explore capped at a third of the ceiling", eq.fix_split(long_rows, many, 12, 4, now).explore, 4)
+check("explore not above the reasons to measure", eq.fix_split(long_rows, {"a": 9}, 12, 4, now).explore, 1)
+# A reason's reads still to run: its first reads past the need wait, and the exploring slots are shared.
+two = eq.FixSplit(2, {}, {fresh: 2})
+fresh_u = dict(fix, reason=fresh)
+check("first read starts", eq.fix_capped(fresh_u, two, 0, 0, True), False)
+check("its reads all running", eq.fix_capped(fresh_u, two, 2, 0, True), True)
+check("exploring slots all held", eq.fix_capped(fresh_u, two, 0, 2, True), True)
+# A measured reason waits for its own slots; none earned, none to start.
+sp4 = eq.FixSplit(1, {good: 4}, {})
+check("under its slots", eq.fix_capped(dict(fix, reason=good), sp4, 3, 1, True), False)
+check("at its slots", eq.fix_capped(dict(fix, reason=good), sp4, 4, 1, True), True)
+check("no slot earned", eq.fix_capped(dict(fix, reason=poor), sp4, 0, 1, True), True)
+check("nothing waits", eq.fix_capped(dict(fix, reason=poor), sp4, 5, 1, False), False)
+check("new never capped", eq.fix_capped(new, sp4, 5, 1, True), False)
 
 # ClassYield persists and counts first reads per reason.
 with tempfile.TemporaryDirectory() as d:

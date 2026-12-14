@@ -99,6 +99,7 @@ A fetch unit loads only its source's module and that module's MODULES
 (FETCH_UNITS; under the same lock), what its fetch_unit reaches.
 """
 import argparse
+import collections
 import ctypes
 import datetime
 import errno
@@ -2720,13 +2721,16 @@ BANDS = BandYield(reason_path=reason_yield_path)
 #: zero writes) while ~13,800 never-read pages started none (never-read Gale pages file ~40/h): fix rereads
 #: sat ahead of every never-read row. Unit slots are now shared by measured yield: each class of read (a fix
 #: reread, or any other read) has the writes per unit-hour of its reads that ended in the last CLASS_HOURS,
-#: and fix rereads start only while their live count is under their share of the ceiling (fix_quota).
+#: and fix rereads start only while their live count is under their share of the ceiling (fix_split, by reason; fix_quota).
 CLASS_HOURS = 12
 #: A prior of one unit-hour at this many writes an hour in each class, so a class with no reads yet is neither
 #: starved nor handed every slot.
 CLASS_PRIOR_RATE = 1.0
-#: A fix reason's first reads (finished, in the window) start whatever the share: a new fix gets read quickly.
+#: A fix reason's first reads (finished, in the window) measure it: a reason with fewer is on its first reads (fix_split).
 FIRST_READS = 3
+#: The hours the first reads of the fix reasons not yet measured may take together (fix_split): a new reason is measured
+#: within about an hour, whatever the share.
+EXPLORE_HOURS = 1.0
 
 
 def reads_class(unit):
@@ -2928,13 +2932,69 @@ def scan_pair_rate(rows, now, key=None, hours=CLASS_HOURS):
     return p * wr / hrs, p * hr / hrs
 
 
-def fix_capped(unit, fix_live, quota, reads_wait, first_reads_done, exploring=0):
-    """Whether fix reread `unit` waits for the share: never-read reads wait (`reads_wait`), fix rereads
-    already hold `quota` slots, and either its reason has had its FIRST_READS (`first_reads_done`) or another
-    reason still on its first reads already runs (`exploring`): a reason's first reads measure it, but
-    together they take one slot past the share, not three per reason (12-02: ~100 fix reasons each with
-    three free reads kept 8 of 8 slots on 0-write Gale Times rereads while never-read pages waited)."""
-    return (reads_class(unit) == "fix" and reads_wait and fix_live >= quota and (first_reads_done or exploring >= 1))
+FixSplit = collections.namedtuple("FixSplit", "explore slots need")
+
+
+def fix_split(rows, due, ceiling, cap, now):
+    """The fix class's slots by reason (FixSplit), from `rows` (ClassYield's) and `due` ({reason: fix rereads queued}): the
+    marginal slot goes where it writes most. A due reason earns slots only while its own rate (new puzzles per unit-hour, as
+    yield_cap measures it) is at least class_rate's "new": it may then hold `cap` slots (yield_cap's full cap), the best
+    first, the lot held to fix_quota's share of `ceiling` at the earners' mean rate. A reason that writes less holds none,
+    but for the class's one slot (the best of them, when none earns and none is being measured): never-read reads, which pay
+    better, take the rest. So never-read keeps all but one slot (and the exploring ones, at most a third) while it
+    pays better than every due reason, which is Paul's 12-08 half and more (never_read_floor, three quarters since, holds only
+    solution reads back); where reasons pay better, the two classes share by fix_quota's proportion of their rates.
+    A reason with fewer than FIRST_READS measured reads has no rate yet: `need` is how many of its reads are still to run,
+    and `explore` the slots they hold together, as many as read them all in EXPLORE_HOURS (1 to a third of `ceiling`, as the
+    reason cap's default), so each new reason is measured within about an hour and a third of the slots at most go on unmeasured work.
+    12-13 (12 slots): the pooled fix rate, 4.66 writes a unit-hour against never-read 7.91, held the whole class to one slot
+    for 4 hours while ~100 old reasons that write 0-4 an hour shared it with the new reasons (lend_pool 3,084 due, left_print
+    805, grow_wide 327: three rereads each). On those rows this gives the one reason that writes 12.3 (solution grids
+    read 1-2 lights short) its 4 slots, and the class one measuring slot, 5 of 12 (9 of 16 with CT_REASON_CAP 8)."""
+    window = now - CLASS_HOURS * 3600
+    seen = {}  # reason -> [reads, wrote, unit-hours]
+    secs = []
+    for when, c, r, w, s in rows:
+        if c == "fix" and when >= window:
+            got = seen.setdefault(r, [0, 0, 0.0])
+            got[0], got[1], got[2] = got[0] + 1, got[1] + w, got[2] + s / 3600.0
+            secs.append(s)
+    new = class_rate(rows, "new", now)
+    need = {r: min(k, FIRST_READS - seen.get(r, [0])[0]) for r, k in due.items() if seen.get(r, [0])[0] < FIRST_READS}
+    rated = sorted(((((seen[r][1] + CLASS_PRIOR_RATE) / (seen[r][2] + 1.0)), r) for r in due if r not in need), reverse=True)
+    explore = 0
+    if need:
+        mean = sum(secs) / len(secs) if secs else 0.0
+        explore = max(1, min(max(2, ceiling // 3), len(need), max(ceiling - 1, 1), math.ceil(sum(need.values()) * mean / (EXPLORE_HOURS * 3600))))
+    earners = [(rate, r, min(due[r], yield_cap(rows, r, cap, now) if cap else due[r])) for rate, r in rated if rate >= new]
+    slots = {}
+    if earners:
+        mine = sum(a for _, _, a in earners)
+        budget = fix_quota(sum(rate * a for rate, _, a in earners) / mine, new, ceiling) - explore
+        for _rate, r, a in earners:
+            slots[r] = max(0, min(a, budget))
+            budget -= slots[r]
+    elif rated and not need:
+        slots[rated[0][1]] = 1  # the class keeps its one slot, for the best of what is due
+    return FixSplit(explore, {r: k for r, k in slots.items() if k > 0}, need)
+
+
+def fix_total(split):
+    """The slots the fix class holds at most under `split` (at least the one each class keeps)."""
+    return max(1, split.explore + sum(split.slots.values()))
+
+
+def fix_capped(unit, split, live, exploring, reads_wait):
+    """Whether fix reread `unit` waits for its reason's share (fix_split): never-read reads wait (`reads_wait`) and either its
+    reason is on its first reads and these hold their `explore` slots together (`exploring` running) or already as many of
+    this reason as it has reads to run, or its reason has no slot left (`live` units of it run, as many as its slots). A reason
+    not due when the split was made holds none."""
+    if reads_class(unit) != "fix" or not reads_wait:
+        return False
+    reason = unit.get("reason") or ""
+    if reason in split.need:
+        return exploring >= split.explore or live >= split.need[reason]
+    return live >= split.slots.get(reason, 0)
 
 
 def never_read_unit(unit):
@@ -3040,6 +3100,12 @@ class ClassYield:
         with self.lock:
             self.load()
             return yield_cap(self.rows, reason, cap, self.clock())
+
+    def split(self, due, ceiling, cap):
+        """The fix class's slots by reason (fix_split) for the reasons `due` ({reason: rereads queued})."""
+        with self.lock:
+            self.load()
+            return fix_split(self.rows, due, ceiling, cap, self.clock())
 
     def first_reads_done(self, unit):
         with self.lock:
@@ -6202,7 +6268,11 @@ class _SlotBalancer:
         self.first_scans = None  # (paper, rel) of the pages queued never-read reads wait on (feeds_first_read), once a pass
         self.fix_exploring = sum(1 for _, (v, _at) in self.units_running()
                                  if reads_class(v) == "fix" and not CLASS_YIELD.first_reads_done(v))
-        self.fix_quota = fix_quota(*CLASS_YIELD.rates(), mem_gate.unit_ceiling())
+        self.fix_live_by = collections.Counter((v.get("reason") or "") for _, (v, _at) in self.units_running() if reads_class(v) == "fix")
+        # The slots each due fix reason's own measured yield earns (fix_split), not the class's pooled rate: 12-13, the pooled
+        # 4.66 against never-read 7.91 gave the whole class one slot while its best reasons wrote more than never-read.
+        self.fix_split = CLASS_YIELD.split(self.fix_due(), mem_gate.unit_ceiling(), reason_cap_for(mem_gate.unit_ceiling()))
+        self.fix_quota = fix_total(self.fix_split)
         self.scan_rates = {}  # paper-decade -> its scan_value, read once a pass (scan_better)
         self.reread_now = CLASS_YIELD.reread_rate()
         self.reads_wait = None
@@ -6269,9 +6339,8 @@ class _SlotBalancer:
             # The scans never-read reads wait on fill never-read slots too (feed_scans): else they and the floor both
             # take slots from the solution reads (12-10: none started while 16 such scans ran).
             return never_read_floor_held(self.ceiling_left, self.never_live + self.waited_live, self.never_read_waits(), self.never_floor)
-        return (self.fix_live >= self.fix_quota
-                and fix_capped(v, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(v),
-                               self.fix_exploring))
+        return fix_capped(v, self.fix_split, self.fix_live_by.get(v.get("reason") or "", 0), self.fix_exploring,
+                          self.new_reads_wait())
 
     def reserve_held(self, v):
         """Whether the VLM-fill slot reserve refuses unit `v` now. It gives way once a walk left slots empty: the reads
@@ -6300,9 +6369,10 @@ class _SlotBalancer:
                     f"the rest of the {mem_gate.unit_ceiling()} slots are for it")
             self.non_times_bound[0] = self.non_times_capped
             if self.fix_capped_n and not self.fix_cap_logged[0]:
-                log(f"fix share: {self.fix_live} fix rereads running of {self.fix_quota} slots their yield earns "
-                    f"(writes per unit-hour: fix {CLASS_YIELD.rates()[0]:.2f}, never-read {CLASS_YIELD.rates()[1]:.2f}); "
-                    f"never-read reads take the rest")
+                log(f"fix share: {self.fix_live} fix rereads running of {self.fix_quota} slots their reasons' yield earns "
+                    f"({self.fix_split.explore} to measure {len(self.fix_split.need)} new reasons, {sum(self.fix_split.slots.values())} "
+                    f"for {len(self.fix_split.slots)} reasons that write at least what never-read does, "
+                    f"{CLASS_YIELD.rates()[1]:.2f} a unit-hour); never-read reads take the rest")
             self.fix_cap_logged[0] = bool(self.fix_capped_n)
             # Every reason held (not the first only: 12-03 'never read (Gale fetch)' hid 'never read' for an hour).
             reason_hit = tuple(sorted(set(self.reason_capped))) or None
@@ -6642,6 +6712,17 @@ class _RankPicker:
             return True
         return False
 
+    def fix_due(self):
+        """{reason: fix rereads queued} (the queue as last made, once for each queue): the reasons fix_split shares the fix
+        slots among. A solution read and a reread that corrects answers are no part of the fix share (fix_held), nor is a
+        whole-corpus re-read behind more urgent work."""
+        if self.fix_due_memo[0] is not self.queue:
+            self.fix_due_memo[:] = [self.queue, collections.Counter(
+                u.get("reason") or "" for u in self.queue
+                if u["kind"] == "read" and reads_class(u) == "fix" and (u.get("reason") or "") not in CORRECTS_HELD
+                and (u["rank"] < fa.BLANKET or newest_first(u)) and not solution_unit(u))]
+        return self.fix_due_memo[1]
+
     def new_reads_wait(self):
         """Whether a never-read (not fix) read is queued, untried and with room in its pool (computed once a
         pass). The non-Times cap does not count: it gives way to never-read reads once the fix rereads hold
@@ -6844,6 +6925,8 @@ class _RankPicker:
             self.cpu_live += cpu_only_unit(u)
             self.non_times_live += non_times_unit(u, self.times_papers)
             self.fix_live += reads_class(u) == "fix"
+            if reads_class(u) == "fix":
+                self.fix_live_by[u.get("reason") or ""] += 1
             self.never_live += never_read_unit(u)
             self.scout_live += bool(u.get("scout"))
             if u["kind"] == "scan":
@@ -6974,6 +7057,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
                     self.planned_took[0] = kept_took
                     log(f"the plan is {time.time() - self.plan_at:.0f}s old: kept, not made again now")
         self.queue = []  # the units of the last pass, started or not
+        self.fix_due_memo = [None, collections.Counter()]  # (queue, its fix_due)
         self.idle_seen = [None, True]  # when idle cores were last read (monotonic), and whether one was idle
         self.pool_width = scan_workers + workers
 
