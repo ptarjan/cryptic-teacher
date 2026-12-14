@@ -21311,6 +21311,16 @@ def furniture_runs(puzzle):
     return n
 
 
+#: TITLE_QUARTERS_FIRST (the windows "titlequarters" and "titlequartersheads", _read_window's alt kinds): the four-column read of a
+#: clues-above page whose title heads its grid and whose ink under the grid holds the three gutters of four clue columns. Failure
+#: shapes, Gale Telegraph 1930-37 (~30 pages "no reading parses", clue lists in four columns under the grid, ACROSS over the first
+#: two, DOWN under it and on in the third and fourth): the window was queued at the front by _read_page_routed but then pushed behind
+#: the ringed, numbered, hang and grow windows (each inserted at the front later), whose OCR spent the optional share before it was
+#: reached: of 32 such pages 21 have no cached window under their grid at all, though 23 show both the title-over-grid and the
+#: four-gutter ink evidence (the other 9 are not helped here). Read-time only: no scan, solution or key reads it.
+TITLE_QUARTERS_KINDS = ("titlequarters", "titlequartersheads")
+
+
 def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     """read_page's windows read and the best chosen: `vlm_for` False asks the VLM nothing; None
     asks it every column; a list of lights, the columns holding them.
@@ -21413,6 +21423,11 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         for a in reversed(grow_alts(d, hit)):
             if a not in alts:
                 alts.insert(0, a)
+    # TITLE_QUARTERS_FIRST: the windows measured as the page's own layout (title over its grid, ink gutters of four columns under
+    # it: _read_page_routed inserted them only on that evidence) are read ahead of every other window, whatever inserted
+    # windows (ringed, overhang, numbered, hang, grow) were put in front of them since: those read print over and beside the grid, which
+    # this layout does not have, and each costs a page of reads against the optional share (optional_spent).
+    alts[:] = [a for a in alts if a[0] in TITLE_QUARTERS_KINDS] + [a for a in alts if a[0] not in TITLE_QUARTERS_KINDS]
     for i, alt in alts_reached(alts):
         if alt == first:
             continue
