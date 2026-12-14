@@ -37,6 +37,7 @@ python3() {
     tools/apply_solution.py)
       [ "$DEFER" = 1 ] && echo "left to the preamble's reading: 5-across, 6-across (no definition given; the preamble no one has read may supply it)"
       return "$APPLY" ;;
+    tools/downloads.py) return 1 ;;   # --away: the share serves
     tools/read_preamble.py) [ "$READ" = 1 ] && echo "${*: -1}"; return 0 ;;
     tools/validate_annotations.py) [ "$VALID" -ne 0 ] && echo "  ERROR 1-across: stub"; return "$VALID" ;;
     tools/puzzle_paths.py) echo "puzzles/x/2025/$2.json" ;;

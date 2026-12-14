@@ -707,12 +707,15 @@ nochange() (   # what
   git() { :; }   # status --porcelain prints nothing: the file is as committed
   python3() {
     echo "python3 $*" >>"$ev"
+    [ "$1 $2" = "tools/downloads.py --away" ] && return "${AWAY:-1}"   # 0: the media share is away
     [ "$1 $2" = "tools/shape_queue.py --unshipped" ] && echo 2
     [ "$1 $2" = "tools/annotate_check.py --unhinted" ] && echo "${UNHINTED:-1}"
     return 0
   }
   WORKER_BATCH_ON=1
   _worker_finish pw-n "$1" "" /dev/null >/dev/null
+  echo "rc=$? returned=${WORKER_RETURNED:-}"
+  echo "alerts=$(grep -c '^alert' "$ev")"
   echo "marked=$(grep -c '^python3 tools/shape_queue.py --mark-tried pw-n$' "$ev")"
   echo "salvaged=$(grep -c '^salvage pw-n$' "$ev")"
   echo "recorded=$(grep -c '^python3 tools/failed_inputs.py record annotate pw-n --judged --reason the run exited cleanly but wrote no annotation$' "$ev")"
@@ -730,6 +733,13 @@ out=$(nochange Annotate)
 check "a puzzle with an unhinted clue is still recorded as a run that wrote nothing, its ann file salvaged" "$(got recorded)|$(got salvaged)" "1|1"
 out=$(nochange "Backfill wordplay.anaStandIn for")
 check "a backfill run marks its rows as before, and with no rows to ship it queues no commit" "$(got marked)|$(got post)" "1|none"
+
+out=$(AWAY=0 nochange Annotate)
+check "a run that changed nothing while the media share is away is deferred: no record, no alert, nothing marked tried" \
+  "$(got rc)|$(got alerts)|$(got recorded)|$(got marked)|$(got post)" "1 returned=1|0|0|0|none"
+check "and its ann file is salvaged, the puzzle left due" "$(got salvaged)" "1"
+out=$(nochange Annotate)
+check "with the share serving, the same run is a no-change as before" "$(got rc)" "0 returned="
 
 [ "$fails" = 0 ] && echo "puzzle worker: all checks passed" || echo "puzzle worker: $fails FAILED"
 exit $((fails > 0))

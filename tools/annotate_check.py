@@ -2197,6 +2197,15 @@ def main(argv):
     stem = path.stem
     shown = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
     pending = default_input(path)
+    # A blog-series puzzle is cross-checked against the posts on the media share: with the share
+    # away nothing is applied or saved (never a save that skips the cross-check), and the run ends
+    # here, deferred (75), for the worker to retry (12-14: four sessions polled the share for up to
+    # 14 minutes and the puzzles were parked as failed).
+    import corroborate
+    if corroborate.needs_posts(stem) and downloads.away():
+        print(f"annotate_check {stem}: deferred, the blog cross-check needs the media share, which is away. "
+              f"{downloads.STOP_NOW}.")
+        return downloads.DEFERRED_RC
     issues = []
     patched = None
     if argv[1:2] == ["--patch"]:
@@ -2342,6 +2351,10 @@ def main(argv):
         rc, out = run([sys.executable, str(TOOLS / "apply_annotations.py"),
                        stem, str(pending), "--no-validate", *by])
         print(out)
+        if rc == downloads.DEFERRED_RC:   # apply met the share away: nothing was saved
+            print(f"annotate_check {stem}: deferred, nothing was applied and {shown} is unchanged. "
+                  f"{downloads.STOP_NOW}.")
+            return downloads.DEFERRED_RC
         # A bag run (--partial) writes the clues that pass and keeps the old hint
         # on the ones apply refused. The file as it stands may then validate, and
         # "done" would end the run on a redo that never landed: 150 bag puzzles in

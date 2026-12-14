@@ -1495,6 +1495,17 @@ _worker_finish() {
     worker_withdraw "$id" "$why" "${sidfile%.sid}.fill"
     return 1
   fi
+  # The media share is away and the run left the puzzle's file as it was: annotate_check, apply or the
+  # blog cross-check met the outage (deferred, 75, "STOP NOW" to the session) and nothing was saved.
+  # That says nothing about the puzzle: no record, no alert, it stays due and is retried once the share
+  # serves. The session's _ann file is salvaged (worker_salvage) but not applied later without a new run.
+  if [ -z "$(git --no-optional-locks status --porcelain -- "$(puzzle_spec "$id")")" ] &&
+     python3 tools/downloads.py --away >/dev/null 2>&1; then
+    echo "  [$id] the media share is away and $what changed nothing: deferred, not recorded, it stays due"
+    discard_puzzle "$id"
+    WORKER_RETURNED=1
+    return 1
+  fi
   # A features backfill that left a hinted clue without the block has said "nothing to flag" for it: the
   # empty block is written here in code (tools/empty_features.py), so the clue leaves the list instead of
   # being asked again (independent-12429 22A, five paid runs). Before the check, so the file is validated.

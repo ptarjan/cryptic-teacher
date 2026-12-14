@@ -957,13 +957,13 @@ pool_launch() {
     pool_refuse "$id" quickset && return 1
   # A finished fill the media disk's absence kept (worker_apply's 4) is applied now, before any model call.
   pool_fill_kept "$id" && return 1
-  # A cold solve whose filing compares the answers with the blog posts cached on the media disk
-  # (apply_solution's last check) is not bought while the disk is missing: the run could not file
-  # it, and the answers are never filed without that comparison. Not recorded: a later plan
+  # A run whose filing compares the answers with the blog posts cached on the media disk
+  # (apply_solution's last check, and annotate_check's own, every annotate run of a blog series)
+  # is not bought while the disk is missing: the run could not file it, and nothing is saved
+  # without that comparison (12-14: four sessions polled the share and were parked). Not recorded: a later plan
   # queues it again once the disk is back. Puzzles that do not read the posts carry on.
   [ "$WAVE_WHAT" = Annotate ] && [ "$DRY_RUN" != 1 ] && [ ! -s "$RUNS/$id.fill" ] &&
     python3 tools/prereset_plan.py --media-held "$id" 2>/dev/null &&
-    { [ "$(worker_kind "$RUNS/$id.sid")" = solve ] || needs_solve "$id"; } &&
     { echo "  [$id] skipped: its filing compares the answers with blog posts on the media disk, which is away"; return 1; }
   # Memory pressure gate: while the machine is refaulting file cache (PSI some
   # avg10 above 1) a new run only deepens it, so hold the launch. Bounded, so

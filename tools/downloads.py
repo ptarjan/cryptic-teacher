@@ -42,6 +42,13 @@ TIMES_JUMBO_SOLUTIONS = GALE_CROSSWORDS / "TimesJumbo" / "Solutions"
 #: EIO, EBADF; a session the server restricts: EACCES, EPERM). media_down.
 MEDIA_DOWN_ERRNOS = frozenset({errno.EHOSTDOWN, errno.ENOTCONN, errno.ESTALE, errno.EIO, errno.EBADF, errno.EACCES,
                                errno.EPERM})
+#: The subset of those a mount answers when the folder behind it is gone while the mount stays
+#: (12-14: the Mac's media disk dropped off its USB port, its SMB server still answered, and the
+#: mount's root gave ESTALE, then ENOENT under it): the disk is away, whatever the server says.
+STALE_ERRNOS = frozenset({errno.ESTALE, errno.ENOTCONN, errno.EIO, errno.EBADF})
+#: The one line every tool that stops on the share being away ends with, for a model session to obey.
+STOP_NOW = ("STOP NOW: the media share is away, so this run cannot be finished; end your turn, "
+            "do not wait, poll or retry, the puzzle is retried later")
 
 
 def on_media(path):
@@ -109,6 +116,8 @@ def disk_missing():
         if not lists_marker(ROOT):
             return True
     except OSError as e:
+        if e.errno in STALE_ERRNOS:
+            return True     # the mount is there and what it showed is gone: the disk is away
         if e.errno in MEDIA_DOWN_ERRNOS or e.errno in dir_cache.TRANSIENT:
             return False
         raise
@@ -119,6 +128,13 @@ def disk_missing():
     except OSError as e:
         return e.errno in MEDIA_DOWN_ERRNOS or e.errno == errno.ENOENT
     return False
+
+
+def away():
+    """Whether the media share cannot serve this run: the disk is away (disk_missing: an empty
+    folder, a stale mount) or the share does not answer (share_unreachable). What a run that
+    needs the share asks before it starts, and the worker asks after one that changed nothing."""
+    return disk_missing() or share_unreachable()
 
 
 _SHARE_PROBE = []
@@ -166,6 +182,12 @@ def share_unreachable():
         if _share_server_silent():
             _SHARE_PROBE.append(True)
             return True
+        try:    # a stale root: the marker under it reads "absent", not "down" (12-14)
+            os.stat(ROOT)
+        except OSError as e:
+            if e.errno in MEDIA_DOWN_ERRNOS:
+                _SHARE_PROBE.append(True)
+                return True
         try:
             (ROOT / ".on-media-disk").stat()
             _SHARE_PROBE.append(False)
@@ -254,7 +276,7 @@ def _defer_on_media_missing(prev):
     def hook(etype, value, tb):
         if isinstance(value, MediaMissing) or (isinstance(value, OSError) and media_down(value)):
             where = getattr(value, "filename", None) or ROOT
-            print(f"deferred: media disk not mounted ({where})", file=sys.stderr, flush=True)
+            print(f"deferred: media disk not mounted ({where}) -- {STOP_NOW}", file=sys.stderr, flush=True)
             try:
                 sys.stdout.flush()
             except Exception:
@@ -375,4 +397,6 @@ def migrate():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--away"]:     # exit 0 when the share is away (puzzle_worker.sh), 1 when it serves
+        sys.exit(0 if away() else 1)
     print(os.fspath(ROOT))
