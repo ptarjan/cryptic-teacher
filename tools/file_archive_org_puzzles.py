@@ -29434,7 +29434,8 @@ def ledger_row(ledger, rel):
     key = rel.encode()
     found, tail = None, b""
     try:
-        fh = open(ledger, "rb")
+        # Off local disk (dir_cache.mirrored): the share sends only what was appended since a unit last read it.
+        fh = open(dir_cache.mirrored(ledger), "rb")
     except FileNotFoundError:
         return None
     with fh:

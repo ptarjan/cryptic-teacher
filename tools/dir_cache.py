@@ -78,6 +78,75 @@ def retried(fn, *args):
     return fn(*args)
 
 
+
+#: Where mirrored() keeps local copies of ledgers on the share. None (CT_LEDGER_MIRROR=0) reads the share itself.
+MIRRORS = None if os.environ.get("CT_LEDGER_MIRROR") == "0" else os.path.expanduser("~/.cache/ledger_mirrors")
+#: Bytes copied from the share at a time.
+MIRROR_CHUNK = 8 << 20
+#: Bytes before a mirror's end compared with the share's to tell an append from a rewrite (appended's tail check).
+MIRROR_CHECK = 4096
+
+
+def _read_some(fh, n):
+    """fh.read(n), raising BlockingIOError where it returns None (a soft cifs EAGAIN reaches a buffered read as None)."""
+    b = fh.read(n)
+    if b is None:
+        raise BlockingIOError(errno.EAGAIN, "read returned None")
+    return b
+
+
+def mirrored(ledger):
+    """A local copy of `ledger` brought up to date, or `ledger` itself (MIRRORS off or unwritable): a reader of the whole
+    ledger (ledger_row) reads it off local disk, the share sending only the bytes appended since the last call.
+    12-14: each unit read filed.jsonl and filed-gale.jsonl whole (~270 MB) over the PC's Wi-Fi, which held every unit
+    in SMB waits (a 15-name listing took 25 s) and halved the pages read. A ledger is appended to or replaced whole, as
+    appended() takes it: a new inode, a shorter file or a changed tail before the copy's end copies it whole again
+    (a temp file renamed in, so a reader holding the old copy reads it to its end). One process syncs at a time."""
+    if not MIRRORS:
+        return ledger
+    import fcntl
+    import hashlib
+    try:
+        os.makedirs(MIRRORS, exist_ok=True)
+        local = os.path.join(MIRRORS, hashlib.sha1(os.path.abspath(ledger).encode()).hexdigest()[:12] + "-"
+                             + os.path.basename(ledger))
+        with open(local + ".lock", "a") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            with open(ledger, "rb") as src:
+                st = os.fstat(src.fileno())
+                try:
+                    have = os.path.getsize(local)
+                    with open(local + ".ino") as f:
+                        ino = int(f.read() or 0)
+                except (FileNotFoundError, ValueError):
+                    have, ino = 0, None
+                whole = ino != st.st_ino or have > st.st_size
+                if not whole and have:
+                    n = min(have, MIRROR_CHECK)
+                    with open(local, "rb") as mine:
+                        mine.seek(have - n)
+                        ours = mine.read(n)
+                    whole = retried(os.pread, src.fileno(), n, have - n) != ours
+                if not whole and have == st.st_size:
+                    return local
+                dest = local + ".new" if whole else local
+                src.seek(0 if whole else have)
+                with open(dest, "wb" if whole else "ab") as out:
+                    while True:
+                        chunk = retried(_read_some, src, MIRROR_CHUNK)
+                        if not chunk:
+                            break
+                        out.write(chunk)
+                if whole:
+                    with open(local + ".ino", "w") as f:
+                        f.write(str(st.st_ino))
+                    os.replace(dest, local)
+        return local
+    except FileNotFoundError:
+        raise
+    except OSError:
+        return ledger
+
 def dir_key(d):
     """(key, settled): dir `d`'s (mtime, ctime) and whether it last
     changed over SETTLED seconds ago. Raises FileNotFoundError."""
