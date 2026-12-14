@@ -30,6 +30,12 @@ import media_manifest
 
 #: The filer whose files these are: a held file it wrote names it (source.acquiredBy).
 TOOL = "tools/file_archive_org_puzzles.py"
+
+
+def off_a_scan(puzzle):
+    """Whether `puzzle` was filed off an archive.org scan: the one test of scan_crop.crop
+    (NoCrop otherwise) and of annotate_check.scan_state (what a run's view says of its page image)."""
+    return (puzzle.get("source") or {}).get("acquiredBy") == TOOL
 #: A unit's exit status: what read_unit/scan_unit/a fetcher's unit returned;
 #: "deferred", its desktop reads met a busy desktop (ocr_remote.DesktopBusy);
 #: "lost", the desktop stopped answering it (ocr_remote.DesktopLost); "vlm",

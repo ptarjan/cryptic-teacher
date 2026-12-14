@@ -19,6 +19,7 @@ import _path  # puts tools/ on sys.path
 os.environ.pop("CT_DOWNLOADS", None)
 import annotate_check as AC
 import downloads
+import edition_commit
 import scan_crop
 
 fails = 0
@@ -32,7 +33,7 @@ def check(name, ok):
 
 real_silent, downloads._share_server_silent = downloads._share_server_silent, lambda: None   # no server asked
 pid = "azed-9998"
-puzzle = {"id": pid, "source": {"retrievedFrom": "newspaper"}}
+puzzle = {"id": pid, "source": {"retrievedFrom": "newspaper", "acquiredBy": edition_commit.TOOL}}
 out = AC.TOOLS / f"_scan_{pid}.png"
 out.unlink(missing_ok=True)
 down = OSError(errno.EHOSTDOWN, "Host is down", str(downloads.ARCHIVE_ORG / "filed.jsonl"))
@@ -82,6 +83,31 @@ try:
 finally:
     scan_crop.crop = real_crop
     downloads._SHARE_PROBE.clear()
+
+# 2b. What the view says of the page image: "none" only when scan_crop certainly finds no crop.
+def says(p, crop):
+    scan_crop.crop = crop
+    try:
+        return AC.scan_state(p)
+    finally:
+        scan_crop.crop = real_crop
+
+
+def no_crop(*a, **kw):
+    raise scan_crop.NoCrop("no verdict")
+
+
+downloads._SHARE_PROBE[:] = [False]
+check("NoCrop is a certain none", says(puzzle, no_crop) == (None, True))
+check("a share dropping mid-read is not", says(puzzle, crop_drops) == (None, False))
+other = {"id": pid, "source": {"retrievedFrom": "web", "acquiredBy": "tools/fetch_x.py"}}
+check("a puzzle not filed off a scan is a certain none", says(other, crop_must_not_run) == (None, True))
+odd = {"id": pid, "source": {"retrievedFrom": "web", "acquiredBy": edition_commit.TOOL}}
+check("outside OCR_CHANNELS but filed off a scan: not claimed", says(odd, crop_must_not_run) == (None, False))
+downloads._SHARE_PROBE.clear()
+downloads._SHARE_PROBE[:] = [True]
+check("share down: not claimed", AC.scan_state(puzzle) == (None, False))
+downloads._SHARE_PROBE.clear()
 
 # 3. Any other error is still a bug.
 def crop_bug(*a, **kw):

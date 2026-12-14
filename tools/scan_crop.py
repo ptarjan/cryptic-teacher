@@ -27,6 +27,7 @@ import re
 import sys
 import time
 import downloads
+import edition_commit
 import file_archive_org_puzzles as filer
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
 
@@ -238,7 +239,7 @@ def crop(pid, cache=None, crops=None):
     not. `cache` and `crops` default to the filer's."""
     cache, crops = cache or filer.CACHE, crops or filer.CROPS
     puzzle = read_puzzle_file(resolve_puzzle(pid))
-    if (puzzle.get("source") or {}).get("acquiredBy") != filer.TOOL:
+    if not edition_commit.off_a_scan(puzzle):
         raise NoCrop(f"{pid} was not filed off an archive.org scan")
     wanted = _wanted(puzzle)
     out = crops / "clues" / f"{pid}.png"

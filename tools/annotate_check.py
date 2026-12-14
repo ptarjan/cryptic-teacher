@@ -353,23 +353,35 @@ def scan_path(puzzle):
     """tools/_scan_<id>.png, the printed clues of a puzzle OCR'd off an
     archive.org scan (tools/scan_crop.py), copied beside the run's view so
     its Read reaches it; None when the puzzle has no scan to show."""
+    return scan_state(puzzle)[0]
+
+
+def scan_state(puzzle):
+    """(path, none): scan_path's answer, and whether a None is certain. Not when
+    the share is down or dropped mid-read (nothing concluded), nor when the
+    puzzle is outside provenance.OCR_CHANNELS but scan_crop would still cut a
+    crop for it: only a puzzle scan_crop answers "no crop" for is certain."""
+    import edition_commit
+    off_scan = edition_commit.off_a_scan(puzzle)  # else scan_crop.crop raises NoCrop before reading anything
     if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
-        return None
+        return None, not off_scan
     out = TOOLS / f"_scan_{puzzle['id']}.png"
     if out.exists():
-        return out
-    import scan_crop
+        return out, False
+    if not off_scan:
+        return None, True
     if downloads.share_unreachable():
-        return None  # the ledgers and pages are on the share: no crop this run, nothing concluded
+        return None, False  # the ledgers and pages are on the share: no crop this run, nothing concluded
+    import scan_crop
     try:
         shutil.copyfile(scan_crop.crop(puzzle["id"]), out)
     except scan_crop.NoCrop:
-        return None
+        return None, True
     except OSError as e:
         if downloads.media_down(e):  # the share dropped mid-read: the same, no crop
-            return None
+            return None, False
         raise
-    return out
+    return out, False
 
 
 def in_notation(ann, entry, puzzle):
@@ -512,9 +524,11 @@ def write_view(path):
                  and entry_id(puzzle["entries"][i]) in linked_ids})
     if kept:
         view["existingAnnotations"] = kept
-    scan = scan_path(puzzle)
+    scan, none = scan_state(puzzle)
     if scan:
         view["scan"] = f"{scan.relative_to(ROOT)}: the page these clues were OCR'd from"
+    elif none:  # not a path: the model would Read it, or ask tools/scan_crop.py and spend a turn on "no crop"
+        view["scan"] = "none: no page image can be read for this puzzle, and tools/scan_crop.py finds no crop"
     view_path(path).write_text(json.dumps(view, indent=1, ensure_ascii=False) + "\n",
                                encoding="utf-8")
     return view_path(path)
