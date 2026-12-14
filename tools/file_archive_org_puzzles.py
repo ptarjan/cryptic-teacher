@@ -7467,11 +7467,24 @@ def loose_lists(tried, texts):
     left free: listed ahead, a reading parsed only once mended took Times 1976-10-27's 4 down with its own
     slips ("Educate..-native") from the agreeing readings, and the vote blanked it."""
     lists = [(o, p) for _, _, _, _, o, p, _, _ in tried]
+    led = {o[0] for o, _ in lists}
     for k in texts:
-        if k not in {o[0] for o, _ in lists} and texts[k].strip():
+        if k not in led and texts[k].strip():
             p, _ = parse(texts[k], ones=False)
             if p is not None:
                 lists.append(((k,), ftp.renumber(p)[0]))
+    # LOOSE_AS_READ: a reading that led a tried list is also laid as it read, after every list: the tried list was
+    # repaired from the other readings (clue_repair.repaired, the VLM's reply among them), and a repair that
+    # moved a count or a number off a clue (telegraph-5118's 18 across: "(three words-3, 2, 5)" repaired to a
+    # count of 6, so the grid disagreed, and 22 across, whose count is 6, was laid from no list) leaves that light
+    # to no reading. The reading as read only fills the lights the repaired lists left free.
+    for k in texts:
+        if k in led and texts[k].strip():
+            p, _ = parse(texts[k], ones=False)
+            if p is not None:
+                p = ftp.renumber(p)[0]
+                if all(p != q for _, q in lists):
+                    lists.append(((k,), p))
     mended = []
     for k in texts:
         if texts[k].strip() and reads_mended(texts[k]):
@@ -25909,7 +25922,9 @@ def solo_vlm_laid(img, cols, texts, laid, blank, lengths, plain, verdict):
 #: has words, ends in a count that fills the light, and passes ocr_clues.unfit. Only a print whose laid clues mostly
 #: carry counts is read so, and only a light still blank after every other step, so a filed page cannot read worse.
 CROP_COUNTED = 0.5
-CROP_END = re.compile(r"\(\s*(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*\)\W*$")
+#: The count may carry the print's own word-count label ("(two words-6.6)", "(three words-3, 2, 5)": the 1930s-50s Telegraph's
+#: way of printing a phrase's count): the figures after it are the count, as clue_text.WORDS_COUNT reads the label the other way.
+CROP_END = re.compile(r"\(\s*(?:[a-z]{2,5}\s+w[a-z]{3,4}\s*[-,.:]?\s*)?(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*\)\W*$", re.I)
 
 
 def crop_laid(img, cols, laid, blank, lengths):
