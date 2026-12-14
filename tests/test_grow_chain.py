@@ -1,6 +1,7 @@
 """GROW_CHAIN: the CPU a page's grown reads took is not charged against the next grown step's allowance (plain script)."""
 import time
 
+import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as fa
 import fix_reasons
 
