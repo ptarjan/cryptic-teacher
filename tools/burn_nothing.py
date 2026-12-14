@@ -76,6 +76,10 @@ def read(path):
             msg = rec.get("message") or {}
             kind = rec.get("type")
             content = msg.get("content")
+            hooked = audit.hook_report(rec)
+            if hooked:      # the check a hook ran on the run's Write of its file
+                last_check = hooked[2]
+                continue
             if kind == "user":
                 if first_user is None and not (isinstance(content, list) and any(
                         isinstance(b, dict) and b.get("type") == "tool_result" for b in content)):

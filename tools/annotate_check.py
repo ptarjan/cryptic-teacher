@@ -12,6 +12,7 @@
     python3 tools/annotate_check.py --reread times-18749   # misread? ask the OCR again
     python3 tools/annotate_check.py cryptic-30098 --by claude-opus-5-5  # hints another session wrote
     python3 tools/annotate_check.py cryptic-30098 --withdraw "why"  # take back this run's work
+    python3 tools/annotate_check.py --hook < event.json   # the run's PostToolUse hook: checks the file it just Wrote
 
 The _ann file is in the model's shape (annotate_prompt.md's Schema: `def`,
 `wp`, `notes`, ...), which apply_annotations translates (annotation.from_model)
@@ -80,7 +81,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from annotate_audit import rule_name, validator_templates
+from annotate_audit import HOOK_CLEAN, HOOK_REPORT, rule_name, validator_templates
 import annotation
 import answer_typo
 import annotate_rows
@@ -1797,6 +1798,69 @@ def all_written(path, pending):
         return False
 
 
+#: Claude Code keeps 10,000 characters of a hook's context and files the rest away unread.
+HOOK_LIMIT = 9500
+
+
+def hook(raw, env=None):
+    """The PostToolUse hook of a fresh run of one keyed puzzle (tools/annotate_run_settings.json):
+    the JSON to print when the run has just Written its `tools/_ann_<ID>.json` whole, else "".
+
+    The run used to Write the file, end its turn, and run this check in the next one: a turn
+    (and its whole transcript sent again) for a command with nothing to decide. Here the check
+    runs on the Write and its report comes back with the Write's result, in the same turn the
+    run would have spent on it. Nothing is loosened: it is `main([ID])` itself, and a run that
+    ends without a clean report is judged by the harness as before. A file with a clue still
+    null is the run in progress and is not checked; one that does not parse is (the check
+    mends what it can). The launcher names the puzzle in CT_AUTO_CHECK, so a bag, a cold solve
+    (its puzzle has no answers yet) and a resumed run are never checked behind their back. A clean
+    report ends the run, as the Bash hook does for a check the run typed itself."""
+    env = os.environ if env is None else env
+    try:
+        event = json.loads(raw)
+        written = Path(event["tool_input"]["file_path"])
+    except (ValueError, KeyError, TypeError):
+        return ""
+    named = re.fullmatch(r"_ann_(?!bag_)(.+)\.json", written.name)
+    if not named or env.get("CT_AUTO_CHECK") != named.group(1):
+        return ""
+    stem = named.group(1)
+    try:
+        path = resolve_puzzle(stem)
+    except SystemExit:
+        return ""
+    pending = default_input(path)
+    if written.resolve() != pending.resolve():
+        return ""
+    try:
+        json.loads(pending.read_text(encoding="utf-8"))
+        parses = True
+    except ValueError:
+        parses = False
+    except OSError:
+        return ""
+    if parses and not all_written(path, pending):
+        return ""
+    if event.get("session_id"):
+        os.environ["CLAUDE_CODE_SESSION_ID"] = event["session_id"]   # who wrote the hints
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        try:
+            main([stem])
+        except SystemExit as stopped:
+            if stopped.code not in (None, 0):
+                print(stopped.code)
+    report = out.getvalue().strip()
+    if len(report) > HOOK_LIMIT:
+        report = (report[:HOOK_LIMIT * 2 // 3] + "\n[... the middle of the report left out ...]\n"
+                  + report[-HOOK_LIMIT // 3:])
+    reply = {"hookSpecificOutput": {"hookEventName": "PostToolUse",
+                                    "additionalContext": HOOK_REPORT.format(stem) + "\n" + report}}
+    if (RUN_COMPLETE % stem) in report.splitlines():
+        reply.update({"continue": False, "stopReason": HOOK_CLEAN})
+    return json.dumps(reply)
+
+
 def unflagged(pending):
     """entry id -> the annotation.ASKED_FLAGS its new annotation does not answer, for each clue
     the run wrote in the model's shape."""
@@ -2045,6 +2109,9 @@ def withdraw(path, why):
 def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__.strip())
+        return 0
+    if argv[0] == "--hook":  # the PostToolUse hook's event on stdin; see hook()
+        print(hook(sys.stdin.read()))
         return 0
     if argv[0] == "--reread":
         return reread(argv[1])

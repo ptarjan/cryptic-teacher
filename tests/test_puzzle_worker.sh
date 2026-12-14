@@ -90,6 +90,8 @@ cat >"$stub/claude" <<'STUB'
 printf '%s\n' "$*" >>"$CALLS"
 # Everything after `-p <task>`, one argument per line, for the prefix check.
 [ -n "${PREFIX:-}" ] && printf '%s\n' "${@:3}" >"$PREFIX"
+# The puzzle the run's hook may check behind it (annotate_check.hook).
+[ -n "${PREFIX:-}" ] && printf '%s' "${CT_AUTO_CHECK-unset}" >"$PREFIX.auto"
 # A run that solved: its fill is where its task said.
 fill=$(sed -n 's/.*writing your fill to \([^;]*\);.*/\1/p' <<<"$*")
 [ -n "$fill" ] && [ -n "${WRITE_FILL:-}" ] && echo '{"1-across": {"answer": "X", "definition": "x"}}' >"$fill"
@@ -303,8 +305,12 @@ check "a keyed run and a cold solve of another puzzle send identical prompt flag
 
 check "a run of one puzzle ends at its clean check" \
   "$(grep -A1 -x -- --settings <<<"$keyed" | tail -1)" "tools/annotate_run_settings.json"
+check "and has the file it Writes checked for it: the launcher names its puzzle" "$(cat "$stub/prefix.auto")" "times-1"
+prefix_args guardian-2 "$stub/fill2" >/dev/null
+check "a cold solve is not: its puzzle has no answers to check against" "$(cat "$stub/prefix.auto")" ""
 printf 'times-1\ntimes-2\n' >"$stub/sid-times-1.bag"
 check "a bag does not: it has a next puzzle" "$(prefix_args times-1 "" | grep -cx -- --settings)" "0"
+check "and its file is no puzzle's" "$(cat "$stub/prefix.auto")" ""
 rm -f "$stub/sid-times-1.bag"
 # The hook reads the whole tool event on stdin and speaks only of the line annotate_check prints.
 ends=$(python3 -c 'import json; print(json.load(open("tools/annotate_run_settings.json"))["hooks"]["PostToolUse"][0]["hooks"][0]["command"])')

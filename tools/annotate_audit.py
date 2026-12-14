@@ -350,6 +350,31 @@ def text_of(content):
     return "\n".join(c.get("text", "") for c in content or [] if isinstance(c, dict))
 
 
+#: The first line of the check's report when the run did not ask for it: a PostToolUse hook runs
+#: annotate_check on the _ann file the run Wrote (annotate_check.hook) and the CLI keeps the
+#: report in the transcript as an attachment, not as a Bash call's result.
+HOOK_REPORT = "annotate_check.py {} ran on the file you just wrote; its report:"
+HOOK_REPORT_RE = re.compile(r"annotate_check\.py (\S+) ran on the file you just wrote; its report:\n")
+#: What the hook says when it ends the run at a clean check (a run's last word, never a report).
+HOOK_CLEAN = "the check is clean"
+
+
+def hook_report(rec):
+    """(puzzle id, id of the Write it followed, report) when transcript record `rec` is the
+    check report that hook handed back; (None, id of the Write, "") when it is the hook ending
+    the run at a clean check (the CLI may keep the stop and not the report); else None."""
+    att = rec.get("attachment") if rec.get("type") == "attachment" else None
+    if not isinstance(att, dict) or not str(att.get("hookName", "")).startswith("PostToolUse:Write"):
+        return None
+    if att.get("type") == "hook_stopped_continuation":
+        return (None, att.get("toolUseID"), "") if att.get("message") == HOOK_CLEAN else None
+    if att.get("type") != "hook_additional_context":
+        return None
+    text = "\n".join(c for c in att.get("content") or [] if isinstance(c, str))
+    m = HOOK_REPORT_RE.match(text)
+    return (m.group(1), att.get("toolUseID"), text[m.end():]) if m else None
+
+
 BAG_PREFIX = "Annotate these crosswords"
 BAG_IDS = re.compile(r"^Annotate these crosswords[^:\n]*:\s*(.+?)\.(?:\s|$)", re.DOTALL)
 ENTRY_KEY = re.compile(r'^\s*"\d+-(?:across|down)"\s*:\s*[{\[]', re.MULTILINE)
@@ -482,6 +507,19 @@ def _advance(st, path, offset, kind):
                 if prev is None or now > prev or _is_resume(rec):
                     st["t_prev"] = now
             msg = rec.get("message") or {}
+            hooked = hook_report(rec)
+            if hooked:
+                # A check the run did not type: the first report counts as the run's first check,
+                # whichever of the report and the stop (both come back, or only one) is read first.
+                pid, tid, report = hooked
+                if tid not in st["check_ids"]:
+                    named = re.search(r"/_ann_(.+)\.json$", st["calls"].get(tid, ("", ""))[1])
+                    pid = pid or (named.group(1) if named else "")
+                    st["check_ids"].add(tid)
+                    st["check_outs"].append((f"annotate_check.py {pid}", _pack(report)))
+                    if st.get("t_check") is None and rec.get("timestamp"):
+                        st["t_check"] = rec["timestamp"]
+                continue
             if rec.get("type") == "user":
                 content = msg.get("content")
                 if st["first_user"] is None:

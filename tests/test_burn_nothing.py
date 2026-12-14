@@ -82,6 +82,15 @@ check((s["wrote"], s["checked"], s["last_check_failed"], s["ended"], s["usd"]), 
       "a transcript's facts: wrote, last check failed, exited by itself, billed")
 tr.write_text("".join(json.dumps(r) + "\n" for r in rows[:-1]))
 check(N.read(tr)["ended"], False, "no cost-state: the run never exited by itself (killed)")
+# A check the run's hook ran on its Write is its check too.
+hooked = [rows[0], {"type": "assistant", "timestamp": "2026-12-10T20:00:05Z", "message": {"id": "m1", "model": "x", "usage": {}, "content": [
+    {"type": "tool_use", "id": "t1", "name": "Write", "input": {"file_path": "/w/tools/_ann_a-1.json", "content": "{}"}}]}},
+    {"type": "attachment", "timestamp": "2026-12-10T20:00:09Z", "attachment": {
+        "type": "hook_additional_context", "hookName": "PostToolUse:Write", "hookEvent": "PostToolUse", "toolUseID": "t1",
+        "content": ["annotate_check.py a-1 ran on the file you just wrote; its report:\nannotate_check a-1: 2 ERROR, 1 warn"]}}]
+tr.write_text("".join(json.dumps(r) + "\n" for r in hooked))
+s = N.read(tr)
+check((s["wrote"], s["checked"], s["last_check_failed"]), (True, True, True), "a hook's report counts as the run's last check")
 
 # ---- a field's "nothing to change" is asked once -------------------------------------------------------------
 puzzle_paths.PUZZLE_DIR = tmp / "puzzles"

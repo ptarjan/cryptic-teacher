@@ -9,6 +9,16 @@
             "command": "if grep -q '\\[run-complete [a-z0-9-]*\\]'; then echo '{\"continue\": false, \"stopReason\": \"the check is clean\"}'; fi"
           }
         ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/tools/annotate_check.py\" --hook",
+            "timeout": 900
+          }
+        ]
       }
     ]
   }

@@ -276,6 +276,32 @@ with tempfile.TemporaryDirectory() as d:
     a._advance(st, f, 0, "annotate")
     check(round(a._finish(st, {}, ())["wall_min"], 2), 8.0, "wall time skips the idle gap before a resume")
 
+# A check the run did not type, run by its hook on the Write of its file, is the run's first check.
+solo_task = "Annotate the crossword foo-1 in this repo, whose clues and answers are in tools/_puzzle_foo-1.json."
+write = lambda t, i: rec(t, "assistant", message={"id": i, "model": "m", "usage": {}, "content": [
+    {"type": "tool_use", "id": "w1", "name": "Write", "input": {"file_path": "/t/tools/_ann_foo-1.json", "content": "{}"}}]})
+def hooked_session(attachment, d):
+    f = os.path.join(d, "h.jsonl")
+    with open(f, "w") as fh:
+        fh.write(rec("2026-12-14T10:00:00Z", "user", message={"role": "user", "content": solo_task}))
+        fh.write(write("2026-12-14T10:01:00Z", "m1"))
+        fh.write(rec("2026-12-14T10:01:05Z", "attachment", attachment=attachment))
+        fh.write(asst("2026-12-14T10:01:10Z", "m2"))
+    st = a._new_state()
+    a._advance(st, f, 0, "annotate")
+    return a._finish(st, {}, ())
+with tempfile.TemporaryDirectory() as d:
+    got = hooked_session({"type": "hook_additional_context", "hookEvent": "PostToolUse", "hookName": "PostToolUse:Write",
+                          "toolUseID": "w1", "content": [a.HOOK_REPORT.format("foo-1") + "\n  ERROR: 3D: x\nannotate_check foo-1: 1 ERROR"]}, d)
+    check((got["checks"], got["first_fail"], got["turns_after_check"]), (1, True, 1),
+          "a check report a hook brought back is the run's first check, and it failed")
+    got = hooked_session({"type": "hook_stopped_continuation", "hookName": "PostToolUse:Write", "toolUseID": "w1",
+                          "message": a.HOOK_CLEAN}, d)
+    check((got["checks"], got["first_fail"]), (1, False), "a run the hook ended at a clean check had a clean first check")
+    got = hooked_session({"type": "hook_additional_context", "hookEvent": "PostToolUse", "hookName": "PostToolUse:Write",
+                          "toolUseID": "w1", "content": ["some other hook's words"]}, d)
+    check(got["checks"], 0, "another hook's context is no check")
+
 # The session cache stays small: a rejected transcript keeps only its verdict, an annotation file
 # only its entry count, the prompt only what _finish reads; and a cache saved the old, fat way
 # loads to the same numbers, unpacking only the transcripts a run touches.

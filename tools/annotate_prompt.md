@@ -66,8 +66,8 @@ a clue not done yet, `{"withheld": "<why>"}` for one you cannot annotate honestl
 
 ## Order of work
 
-Write a handful of clues at a time: only what is on disk survives the run ending. Run
-the check once every clue is in. Solve in the order crossings unlock; skip a clue that
+Write a handful of clues at a time: only what is on disk survives the run ending. The
+check comes once every clue is in (Check, below). Solve in the order crossings unlock; skip a clue that
 resists and return when its crossings are in, and before the first check (thinking longer adds no letters). There is
 no word list: `/usr/share/dict/words` is out of reach and other puzzles are not a dictionary.
 
@@ -307,6 +307,12 @@ Over many puzzles each is a yes on one clue in four or five. A plain puzzle may 
 ```
 python3 tools/annotate_check.py <ID>
 ```
+
+Writing `tools/_ann_<ID>.json` with every clue in it runs this check for you: its report comes back
+with the Write's result, headed "annotate_check.py <ID> ran on the file you just wrote". Do not run
+the command for that Write (a file with a clue still `null` is not checked, so a half-written one
+brings no report). Run the command yourself after an Edit or a `--patch` file, and when a Write
+brought no report.
 
 It applies, validates and audits the file and prints everything wrong in one report, each
 line saying what to do (it names the part of a `wp` that breaks; a `block` is a leaf).

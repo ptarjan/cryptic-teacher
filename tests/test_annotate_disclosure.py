@@ -695,6 +695,67 @@ same("the prompt's worked annotations pass every check",
 same("no blog in the prompt",
      count(r"fifteensquared|timesforthetimes", "tools/annotate_prompt.md", re.I), "0")
 
+# The run's hook (annotate_check.hook): the check runs on the Write of a whole file, and nowhere else.
+import json as _json
+import annotate_audit as audit
+hooked =path.parent / "_ann_cyclops-99994.json"
+ran = []
+held = (AC.resolve_puzzle, AC.default_input, AC.main)
+AC.resolve_puzzle, AC.default_input = (lambda s: wrong), (lambda p: hooked)
+report = ["ERROR: 1A: x\nannotate_check cyclops-99994: 1 ERROR"]
+AC.main = lambda argv: (ran.append(argv), print(report[0]), 0)[-1]
+event = lambda name=hooked: _json.dumps({"session_id": "sid-1", "tool_input": {"file_path": str(name)}})
+mine = {"CT_AUTO_CHECK": "cyclops-99994"}
+whole = {"1-across": {"def": "a"}, "21-across": {"def": "c"}, "2-down": {"def": "d"}}
+try:
+    hooked.write_text(_json.dumps(whole))
+    same("hook: a run the launcher did not name is not checked", (AC.hook(event(), {}), ran), ("", []))
+    same("hook: nor one named for another puzzle", (AC.hook(event(), {"CT_AUTO_CHECK": "x-1"}), ran), ("", []))
+    bag = path.parent / "_ann_bag_cyclops-99994.json"
+    same("hook: nor a bag's file", (AC.hook(event(bag), {"CT_AUTO_CHECK": "bag_cyclops-99994"}), ran), ("", []))
+    same("hook: nor a file of another name", (AC.hook(event(path.parent / "_patch_cyclops-99994.json"), mine), ran), ("", []))
+    same("hook: nor an event that is no Write", (AC.hook("{}", mine), AC.hook("not json", mine), ran), ("", "", []))
+    hooked.write_text(_json.dumps({**whole, "2-down": None}))
+    same("hook: a file with a clue still null is the run in progress", (AC.hook(event(), mine), ran), ("", []))
+    hooked.write_text(_json.dumps(whole))
+    got = _json.loads(AC.hook(event(), mine))
+    same("hook: a whole file is checked, by the command the prompt names",
+         (ran, got["hookSpecificOutput"]["hookEventName"], "continue" in got), ([["cyclops-99994"]], "PostToolUse", False))
+    same("hook: the run gets the report under the header the audit reads",
+         got["hookSpecificOutput"]["additionalContext"],
+         audit.HOOK_REPORT.format("cyclops-99994") + "\n" + report[0])
+    same("hook: and the audit reads it back as the run's check",
+         audit.hook_report({"type": "attachment", "attachment": {
+             "type": "hook_additional_context", "hookEvent": "PostToolUse", "hookName": "PostToolUse:Write",
+             "toolUseID": "t1", "content": [got["hookSpecificOutput"]["additionalContext"]]}}),
+         ("cyclops-99994", "t1", report[0]))
+    hooked.write_text('{"1-across": {"def": "a"}')
+    ran.clear()
+    AC.hook(event(), mine)
+    same("hook: a file that does not parse is checked too (the check mends it)", ran, [["cyclops-99994"]])
+    hooked.write_text(_json.dumps(whole))
+    report[0] = "clean — done\n" + AC.RUN_COMPLETE % "cyclops-99994"
+    got = _json.loads(AC.hook(event(), mine))
+    same("hook: a clean report ends the run", (got["continue"], got["stopReason"]), (False, audit.HOOK_CLEAN))
+    same("hook: and the audit counts that stop as a clean check",
+         audit.hook_report({"type": "attachment", "attachment": {
+             "type": "hook_stopped_continuation", "hookName": "PostToolUse:Write", "toolUseID": "t2",
+             "message": audit.HOOK_CLEAN}}), (None, "t2", ""))
+    report[0] = "x" * 30000
+    same("hook: a report over the context cap keeps both ends under it",
+         len(_json.loads(AC.hook(event(), mine))["hookSpecificOutput"]["additionalContext"]) < 10000, True)
+finally:
+    AC.resolve_puzzle, AC.default_input, AC.main = held
+    hooked.unlink(missing_ok=True)
+os.environ.pop("CLAUDE_CODE_SESSION_ID", None)
+same("the settings give a run of one puzzle that hook",
+     _json.load(open("tools/annotate_run_settings.json"))["hooks"]["PostToolUse"][1]["hooks"][0]["command"].endswith(
+         'tools/annotate_check.py" --hook'), True)
+same("the prompt is the one place that says when the check runs: no task repeats the command",
+     (count(r"annotate_check\.py", "tools/prereset_backfill.sh", 0) != "0",
+      count(r"including running 'python3 tools/annotate_check.py", "tools/prereset_backfill.sh"),
+      count(r"including running 'python3 tools/annotate_check.py", "tools/daily_update.sh")), (True, "0", "0"))
+
 if fails > 0:
     print(f"FAILED: {fails}")
     sys.exit(1)

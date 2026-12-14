@@ -304,7 +304,7 @@ worker_with_view() {   # task file...
 # Returns the CLI's exit status (124 when a timeout WORKER_WRAP fired).
 worker_annotate() {   # id log sidfile task [note] [fill]
   local id="$1" log="$2" sidfile="$3" prompt="$4" note="${5:-}" fill="${6:-}"
-  local sid="" kind="" sess=() ends=() tools="Read,Write,Edit,Bash(python3 *),Bash(node *)" bag m how packet
+  local sid="" kind="" auto="" sess=() ends=() tools="Read,Write,Edit,Bash(python3 *),Bash(node *)" bag m how packet
   [ -s "$sidfile" ] && read -r sid kind _ <"$sidfile"
   if [ -n "$note" ] && session_here "$sid"; then
     sess=(--resume "$sid")
@@ -319,6 +319,9 @@ worker_annotate() {   # id log sidfile task [note] [fill]
     # a hook, which is no part of the cached prefix. A bag goes on to its next puzzle, and a resumed
     # conversation may have been sent back for something that check does not see.
     [ "$bag" != "$id" ] || ends=(--settings "$(dirname "${BASH_SOURCE[0]}")/annotate_run_settings.json")
+    # The same settings check the file the run Writes, for a keyed puzzle (annotate_check.hook):
+    # the run's turn for the check is gone. A cold solve has no answers to check against yet.
+    [ "$bag" != "$id" ] || [ -n "$fill" ] || auto=$id
     kind=""
     # The blog post is fetched by code, so a stuck run reads it instead of searching
     # (tools/blog_prefetch.py: one lookup, short timeout, a miss is remembered, never fails).
@@ -355,7 +358,7 @@ worker_annotate() {   # id log sidfile task [note] [fill]
   # shellcheck disable=SC2086 # $WORKER_WRAP is a command and its arguments, or nothing
   # CT_TASK_PUZZLE: tools/puzzle_paths.py resolve_puzzle reads it, so a bare
   # number the run types that two papers share still means this puzzle.
-  CT_TASK_PUZZLE="$id" "$(dirname "${BASH_SOURCE[0]}")/low_cpu.sh" $WORKER_WRAP claude -p "$prompt" "${sess[@]}" "${CLAUDE_HEADLESS[@]}" \
+  CT_TASK_PUZZLE="$id" CT_AUTO_CHECK="$auto" "$(dirname "${BASH_SOURCE[0]}")/low_cpu.sh" $WORKER_WRAP claude -p "$prompt" "${sess[@]}" "${CLAUDE_HEADLESS[@]}" \
     --append-system-prompt-file tools/annotate_prompt.md \
     --exclude-dynamic-system-prompt-sections \
     --tools Read,Write,Edit,Bash,WebSearch,WebFetch \
