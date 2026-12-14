@@ -697,8 +697,15 @@ same("no blog in the prompt",
 
 # The run's hook (annotate_check.hook): the check runs on the Write of a whole file, and nowhere else.
 import json as _json
+import tempfile
 import annotate_audit as audit
-hooked =path.parent / "_ann_cyclops-99994.json"
+import annotate_check as AC
+path = Path(tempfile.mkdtemp()) / "cyclops-99998.json"
+wrong = path.parent / "cyclops-99994.json"
+wrong.write_text(_json.dumps({"id": "cyclops-99994", "number": 99994, "entries": [
+    {"number": n, "direction": d, "clue": {"text": "Some words here (4)"}, "solution": "ABCD"}
+    for n, d in ((1, "across"), (21, "across"), (2, "down"))]}))
+hooked = path.parent / "_ann_cyclops-99994.json"
 ran = []
 held = (AC.resolve_puzzle, AC.default_input, AC.main)
 AC.resolve_puzzle, AC.default_input = (lambda s: wrong), (lambda p: hooked)
