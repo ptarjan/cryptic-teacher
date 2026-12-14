@@ -299,13 +299,14 @@ prefix_args() (   # id fill
        /^--(session-id|allowedTools|max-turns)$/ { m = 1 } { print }' "$PREFIX"
 )
 keyed=$(prefix_args times-1 "")
+keyed_auto=$(cat "$stub/prefix.auto")
 solve=$(prefix_args guardian-2 "$stub/fill2")
 check "a keyed run and a cold solve of another puzzle send identical prompt flags" \
   "$([ -n "$keyed" ] && [ "$keyed" = "$solve" ] && echo same || diff <(echo "$keyed") <(echo "$solve"))" "same"
 
 check "a run of one puzzle ends at its clean check" \
   "$(grep -A1 -x -- --settings <<<"$keyed" | tail -1)" "tools/annotate_run_settings.json"
-check "and has the file it Writes checked for it: the launcher names its puzzle" "$(cat "$stub/prefix.auto")" "times-1"
+check "and has the file it Writes checked for it: the launcher names its puzzle" "$keyed_auto" "times-1"
 prefix_args guardian-2 "$stub/fill2" >/dev/null
 check "a cold solve is not: its puzzle has no answers to check against" "$(cat "$stub/prefix.auto")" ""
 printf 'times-1\ntimes-2\n' >"$stub/sid-times-1.bag"
