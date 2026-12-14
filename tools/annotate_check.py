@@ -108,6 +108,7 @@ import series
 import style_profile
 import validate_annotations
 import validate_definition
+import validate_features
 from validate_walkthrough import walkthrough_hedges
 import wordplay
 from apply_annotations import (
@@ -1477,6 +1478,32 @@ def mend_jokingly(path, pending):
     return changed
 
 
+def mend_misdirected_word(path, pending):
+    """Widen features.misdirectedWord, on each clue written in the model's shape, to the whole clue
+    word that holds it when the named word is no clue word but sits inside exactly one ("wreck" for
+    the clue word "shipwreck": validate_features.containing_clue_word); the entry ids changed. A
+    word inside no clue word or several stays for the check to refuse."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+        entries = read_puzzle_file(path)["entries"]
+    except (ValueError, OSError, KeyError, TypeError):
+        return []
+    clues = {entry_id(e): str((e.get("clue") or {}).get("text") or "") for e in entries}
+    changed = []
+    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
+        feats = a.get("features") if isinstance(a, dict) and annotation.is_model(a) else None
+        word = feats.get("misdirectedWord") if isinstance(feats, dict) else None
+        if not (isinstance(word, str) and eid in clues):
+            continue
+        whole = validate_features.containing_clue_word(word, clues[eid])
+        if whole:
+            feats["misdirectedWord"] = whole
+            changed.append(eid)
+    if changed:
+        write_pending(pending, ann)
+    return changed
+
+
 def mend_assembly_walkthroughs(path, pending):
     """Drop, from each walkthrough written in the model's shape, the clauses that are nothing
     but assembly ("'about' puts AN round GNOME": find_renarration.without_assembly), the entry
@@ -2265,6 +2292,10 @@ def main(argv):
         if jk:
             print(f"walkthroughs using the hedge 'jokingly', the word dropped in {pending.name}: "
                   f"{', '.join(jk)}\n")
+        mdw = mend_misdirected_word(path, pending)
+        if mdw:
+            print(f"misdirectedWord that sat inside one clue word, widened to the whole word in "
+                  f"{pending.name}: {', '.join(mdw)}\n")
         asm = mend_assembly_walkthroughs(path, pending)
         if asm:
             print(f"walkthrough clauses that only placed the blocks' pieces (the app draws them), "

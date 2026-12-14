@@ -331,6 +331,21 @@ def _one_off(a, b):
     return any(long[:i] + long[i + 1:] == short for i in range(len(long)))
 
 
+def containing_clue_word(word, clue):
+    """The one clue word, as printed (edge punctuation off), that holds `word` inside it
+    ("wreck" in "shipwreck"), when `word` is no word of the clue (word_in_clue is false) and
+    exactly one whitespace-separated clue word holds it; else None (none or several hold it)."""
+    w = plain(word.strip())
+    if not w or word_in_clue(word, clue):
+        return None
+    held = []
+    for tok in (clue or "").split():
+        bare = re.sub(r"^\W+|\W+$", "", tok)
+        if bare and w in plain(bare) and bare not in held:
+            held.append(bare)
+    return held[0] if len(held) == 1 else None
+
+
 def plain(text):
     """`text` lowercased with curly apostrophes straightened, for matching a
     word the annotation names against the clue it came from."""
