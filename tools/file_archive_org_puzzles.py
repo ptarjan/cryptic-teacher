@@ -20970,15 +20970,17 @@ OPTIONAL_SHARE = 0.5
 _BUDGET = threading.local()
 
 
-def optional_spent():
+def optional_spent(grown=False):
     """Whether this page read has used up its optional retries (False outside read_page): the CPU (time.process_time, so the
     image reader's waits do not count) the retries after the page's base read have used equals what that base read cost, or
-    the OPTIONAL_SHARE of the unit's wall-clock limit is gone."""
+    the OPTIONAL_SHARE of the unit's wall-clock limit is gone. GROW_CHAIN: with `grown` (the window about to be read is a grown
+    one) the CPU the page's earlier grown reads took is not counted (grown_cpu), the wall-clock share still is."""
     start = getattr(_BUDGET, "start", None)
     if start is None:
         return False
     base = getattr(_BUDGET, "base", None)
-    if base is not None and time.process_time() - base[1] > base[0]:
+    credit = getattr(_BUDGET, "grown", 0.0) if grown else 0.0
+    if base is not None and time.process_time() - base[1] - credit > base[0]:
         return True
     try:
         limit = float(os.environ.get("CT_READ_SECONDS") or 1200)
@@ -21062,7 +21064,7 @@ def read_page(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     outer = getattr(_BUDGET, "start", None) is None
     if outer:
         _BUDGET.start = time.monotonic()
-        _BUDGET.cpu0, _BUDGET.base = time.process_time(), None
+        _BUDGET.cpu0, _BUDGET.base, _BUDGET.grown = time.process_time(), None, 0.0
     try:
         with prize_route(d, hit):
             return _read_page_routed(d, found, hit, solutions, vlm_for, first, dead)
@@ -21431,7 +21433,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     for i, alt in alts_reached(alts):
         if alt == first:
             continue
-        if optional_spent() and alt != (RING_ALT, None):
+        if optional_spent(alt[0] == "grow") and alt != (RING_ALT, None):
             break  # the share of the unit's limit optional windows may use is gone: the best so far stands
         # A page whose first VLM_WINDOWS windows were all poor is not shown more of them: each costs a
         # full page of column reads (2-3 asks) and the next window of such a page has not filed it (the
@@ -21456,7 +21458,10 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         lent = pooled_laid(best[1], seen) if LEND_POOL and vlm_for is not False else best[1].get("_laid") if vlm_for is not False or alt == ("halves", None) else None
         # the last window shown: its picks are not deferred to a window that will not come (so the hunts behind it are not made for it)
         more = not (vlm_for is not False and VLM_WINDOWS and judged + 1 >= VLM_WINDOWS) and alts_after(alts, i, first)
+        cpu = time.process_time()
         v, p = _read_page(d, found, hit, solutions, vlm_for, alt, None, **({"lent": lent} if lent else {}), defer=more)
+        if alt[0] == "grow":
+            _BUDGET.grown = getattr(_BUDGET, "grown", 0.0) + time.process_time() - cpu  # GROW_CHAIN: the next grown step is not charged for it
         seen.append((v, p))
         if v.get("refused") and p is None:
             turned[str(alt[0])] = v.get("cause")
