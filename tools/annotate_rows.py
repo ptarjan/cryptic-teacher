@@ -27,9 +27,35 @@ TYPES = {"wp": (str, list), "def": (str, list), "notes": dict, "definitionFit": 
 ENTRY_ID = re.compile(r"\d+-(?:across|down)(?:/\d+)?")
 
 
+WALKTHROUGH = ROW.index("walkthrough")
+
+
+def _prose(v):
+    return isinstance(v, str) and v.strip().lower() != "none" and len(v.split()) >= 2
+
+
+def _no_walkthrough_place(row):
+    """`row` with the walkthrough's place put back as null, when the run left out only that
+    place, else `row`. The shape: one value short, no object of other keys, the three flags
+    after definitionFit in their places (a word or null, a one-word joke, true or false) and
+    two sentences between notes and them. One of walkthrough and definitionFit is gone, and
+    it is the walkthrough: written "none" on a quarter of clues, definitionFit on 0.4%
+    (4,269 rows of 150 runs, 2026-12-12..14). 69 of 75 short rows refused 12-10..14 were
+    this shape, after the 12-12 05:00 rise in runs dropping the placeholder."""
+    if len(row) != len(ROW) - 1 or isinstance(row[-1], dict):
+        return row
+    *_, mis, joke, apt = row
+    if (isinstance(apt, bool) and isinstance(joke, str) and len(joke.split()) == 1
+            and (mis is None or isinstance(mis, str)) and _prose(row[WALKTHROUGH - 1]) and _prose(row[WALKTHROUGH])):
+        return row[:WALKTHROUGH] + [None] + row[WALKTHROUGH:]
+    return row
+
+
 def from_row(row):
-    """The flat clue object array `row` stands for; ValueError says what is wrong with it."""
+    """The flat clue object array `row` stands for; ValueError says what is wrong with it.
+    A row short of only its walkthrough's place is mended (_no_walkthrough_place)."""
     said = f"its array holds {', '.join(ROW)}, in that order, null for one that does not apply"
+    row = _no_walkthrough_place(row)
     extra = row[len(ROW)] if len(row) == len(ROW) + 1 else {}
     if not len(ROW) <= len(row) <= len(ROW) + 1 or not isinstance(extra, dict):
         raise ValueError(f"{said}, then at most one object of other keys: {len(ROW)} values, not {len(row)}")

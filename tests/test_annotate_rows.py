@@ -83,6 +83,20 @@ check("the patch merges", C.open_rows(pending) is None and C.patch(pending, fix)
 check("field and whole clue", json.loads(pending.read_text(encoding="utf-8"))
       == {"3-down": {**OBJ, "joke": "pun"}, "4-down": {**OBJ, "def": "Other"}})
 
+# A row short of only its walkthrough's place (the run skipped the "none") gets it back as null;
+# any other short row is still refused.
+NO_WT = ROW[:4] + ROW[5:]
+check("a left-out walkthrough place is put back",
+      annotate_rows.from_row(NO_WT) == {k: v for k, v in OBJ.items() if k != "walkthrough"})
+check("a left-out place before a 'none' walkthrough is still refused", "9 values, not 8" in refused(ROW[:3] + ROW[4:]))
+check("a short row with no true or false last is still refused", "9 values, not 8" in refused(NO_WT[:7] + ["x"]))
+check("a short row with a lone word for its definitionFit is still refused",
+      "9 values, not 8" in refused(ROW[:4] + ["Listens."] + ROW[6:]))
+check("a short row with an object of other keys is still refused", refused(NO_WT[:7] + [{"andLit": True}]) != "")
+pending.write_text(json.dumps({"3-down": NO_WT}), encoding="utf-8")
+check("open_rows mends it in the file", C.open_rows(pending) is None
+      and json.loads(pending.read_text(encoding="utf-8"))["3-down"]["definitionFit"] == "He listens.")
+
 text = '{"3-down": ["a"],\n"4-down": {"withheld": "x"},\n"5-down": null}'
 check("the cost audit counts an array as a clue", len(annotate_audit.ENTRY_KEY.findall(text.replace("{\"3", "{\n\"3"))) == 2)
 
