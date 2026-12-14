@@ -25965,6 +25965,52 @@ CROP_COUNTED = 0.5
 CROP_END = re.compile(r"\(\s*(?:[a-z]{2,5}\s+w[a-z]{3,4}\s*[-,.:]?\s*)?(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*\)\W*$", re.I)
 
 
+#: CROP_CUT (crop_laid, any paper; read-time only: no scan, solution or key reads it): the recogniser's boxes join a line of one print
+#: column to the same line of the next, so the light's number stands inside a box after other text ("well as flowers (5)33 That bit of
+#: hair": Telegraph 1941-12-23's 33 across, the page's only blank) and no reader's line opens on it: clue_lines found no line, and
+#: crop_laid, LOST_LINE and GARBLED_LINE all read none (cropLaid 0 of 56 1930-41 Telegraph rows; of 63 blank lights on pages of six
+#: or fewer, a line opens on the number for 18 in the ch reader's columns, 35 hold no such line). LOST_CUT cuts such boxes too, but only
+#: in the alternate window after a poor read, so a page one clue short never gets it. The cut is LOST_CUT's (lost_numbers_inside, the
+#: share of the box's width the number starts at); the lines under it that reach past the cut keep what lies right of it, those that
+#: end before it (the left column's alone) are left out.
+def cols_cut(cols, lid):
+    """`cols` with, in each reader's columns, the line that holds clue `lid`'s number inside its text after other text cut there
+    (CROP_CUT): the tail opens on the number, the lines under it keep their part right of the cut; the same columns where no line
+    holds it, and every reader's columns that have a line opening on it as they are."""
+    n = int(lid.split("-")[0])
+    out = {}
+    for reader, columns in cols.items():
+        if ocr_retry.clue_lines({reader: columns}, lid)[0]:
+            out[reader] = columns
+            continue
+        cut_columns = []
+        for col in columns:
+            kept, edge = [], None
+            for line in col:
+                text = str(line[4])
+                width = line[3] - line[2]
+                if edge is None:
+                    inside = [m for m in lost_numbers_inside(text) if m[2] == n]
+                    if len(inside) != 1 or width <= 0:
+                        kept.append(line)
+                        continue
+                    start, end, _ = inside[0]
+                    edge = line[2] + width * start / len(text)
+                    kept.append((line[0], line[1], line[2], edge - 1, text[:start].rstrip()))
+                    kept.append((line[0], line[1], edge, line[3], f"{n} {text[end:].strip()}"))
+                    continue
+                if line[3] <= edge + (line[1] - line[0]):
+                    continue  # the left column's line alone
+                if line[2] < edge - (line[1] - line[0]) and width > 0:
+                    k = text.rfind(" ", 0, int(len(text) * (edge - line[2]) / width) + 1)
+                    kept.append((line[0], line[1], edge, line[3], text[k + 1:].strip() if k >= 0 else text))
+                    continue
+                kept.append(line)
+            cut_columns.append(kept)
+        out[reader] = cut_columns
+    return out
+
+
 def crop_laid(img, cols, laid, blank, lengths):
     """(laid, blank) with each blank light a counted print's readers numbered but gave no words laid from a re-read
     of its clue lines' crop (CROP_LAID)."""
@@ -25978,6 +26024,13 @@ def crop_laid(img, cols, laid, blank, lengths):
     laid, blank = dict(laid), dict(blank)
     for lid in todo:
         lines, _ = ocr_retry.clue_lines(cols, lid)
+        cut = False
+        if not lines:
+            try:
+                lines, _ = ocr_retry.clue_lines(cols_cut(cols, lid), lid)
+            except (TypeError, ValueError, IndexError, AttributeError):  # evidence only: lines of another shape lay nothing
+                lines = []
+            cut = True
         if not lines:
             continue
         try:
@@ -25987,6 +26040,8 @@ def crop_laid(img, cols, laid, blank, lengths):
         parts = [ocr_retry.vote_line(o, first=i == 0, last=i == len(outs) - 1) for i, o in enumerate(outs)]
         if any(p is None for p in parts):
             continue
+        if cut and not ocr_retry.opens_on(parts[0], lid.split("-")[0]):
+            continue  # a cut at its share of the box's width can miss the number: the crop must open on it
         text = ocr_retry.head_off(" ".join(parts)).strip()
         m = CROP_END.search(text)
         if not m or ftp.count(m.group(1)) != lengths[lid]:
