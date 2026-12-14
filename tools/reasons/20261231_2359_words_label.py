@@ -18,7 +18,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "page with a light no reading laid whose clue ends in a word-count label, read since with the label's figures as its count"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-14T22:19:00+00:00"  # placeholder land_batch.sh stamps with the push time
 
 
 def due(row):
