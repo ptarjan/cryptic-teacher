@@ -175,6 +175,39 @@ def settled(old, new, notes):
     return a["notes"]
 
 
+# cdWhole: a cryptic definition is the whole clue, so words left outside its leaf and `def` (a trailing
+# "(six words)", the rest of a quotation after its gap) are no link words; leaf and def grow over them.
+for name, clue, leaf, want in [
+        ("trailing word count", "Choral unanimity (six words)", "Choral unanimity", "Choral unanimity (six words)"),
+        ("word count with a longer bracket", "Position of the too-large hat (four words of dizzy words)",
+         "Position of the too-large hat", "Position of the too-large hat (four words of dizzy words)"),
+        ("question mark kept, bracket added", "Entering with an oath as it were? (titian two words)",
+         "Entering with an oath as it were", "Entering with an oath as it were? (titian two words)"),
+        ("quotation after its gap, closing quote and poet left out", '"Over hill, over dale, — bush, brier" (M.N.D.)',
+         "Over hill, over dale", "Over hill, over dale, — bush, brier"),
+        ("quotation, words after the last odd one run on to the quote mark",
+         '"Search, then, the ruling ;there alone The wild are constant, and the cunning known " (Pope)',
+         "Search, then, the ruling", "Search, then, the ruling ;there alone The wild are constant, and the cunning known"),
+        ("words before the leaf", "(seven words) Poetic request for dry toast", "Poetic request for dry toast",
+         "(seven words) Poetic request for dry toast")]:
+    a = {"wp": f"cd([{leaf}])", "def": leaf, "notes": {leaf: "a whole-clue definition"}}
+    check(f"cdWhole ({name}): the mend reports a change", mend("cdWhole", a, clue, "ANSWER"))
+    check(f"cdWhole ({name}): the leaf holds the whole definition", a["wp"] == f"cd([{want}])")
+    check(f"cdWhole ({name}): `def` is the same words", a["def"] == want)
+    check(f"cdWhole ({name}): the leaf's note is rekeyed", a["notes"] == {want: "a whole-clue definition"})
+    check(f"cdWhole ({name}): a second mend changes nothing", not mend("cdWhole", a, clue, "ANSWER"))
+check("cdWhole: a clue with nothing left outside is left alone",
+      not mend("cdWhole", {"wp": "cd([Choral unanimity])", "def": "Choral unanimity"}, "Choral unanimity", "ANSWER"))
+check("cdWhole: a capitalised attribution is no link word, so nothing grows",
+      not mend("cdWhole", {"wp": "cd([White hawthorn and the]) ".strip(), "def": "White hawthorn and the"},
+               "White hawthorn and the (Keats)", "ANSWER"))
+check("cdWhole: a `def` that is not the leaf's words is left alone",
+      not mend("cdWhole", {"wp": "cd([Choral unanimity])", "def": "Choral"}, "Choral unanimity (six words)", "ANSWER"))
+check("cdWhole: a wordplay that is not a lone cryptic definition is left alone",
+      not mend("cdWhole", {"wp": "[Choral]CHORAL", "def": "Choral"}, "Choral unanimity (six words)", "ANSWER"))
+check("cdWhole: no clue or answer, no change",
+      not mend("cdWhole", {"wp": "cd([Choral unanimity])", "def": "Choral unanimity"}, "", ""))
+
 check("join note: dropped when the word is folded into a leaf, the leaf's own kept",
       settled("[Doctor]MO +<takes> [tea]CHA", "[Doctor takes]MO + [tea]CHA", {"Doctor": "d", "takes": "t", "tea": "c"})
       == {"Doctor": "d", "tea": "c"})

@@ -485,6 +485,61 @@ def _note_letters(tree, clue, answer, a):
     return new
 
 
+_CD_RUN = re.compile(r"(?:[ ,;:—–-]+[\w'’]+)*")   # words run on by spaces and plain punctuation, no quote or bracket
+
+
+def _cd_grow(clue, lo, hi):
+    """(lo, hi) widened over the clue words either side of a cryptic definition's span that the link
+    vocabulary cannot name. Right: to the last such word, closing a bracket it sits in ("(six words)")
+    and running on over the words after it up to a quote mark or bracket (the closing quote and the
+    poet's name stay out, as the corpus files them). Left: to the first such word."""
+    vocab = V.link_vocabulary()
+
+    def bad(text):
+        return [m for m in re.finditer(r"[^\W\d_][\w'’]*", text) if V.bad_link_tokens(m.group(), vocab)]
+    right, left = bad(clue[hi:]), bad(clue[:lo])
+    if right:
+        hi += right[-1].end()
+        if clue[lo:hi].count("(") > clue[lo:hi].count(")") and ")" in clue[hi:]:
+            hi += clue[hi:].index(")") + 1
+        else:
+            hi += len(_CD_RUN.match(clue, hi).group())
+    if left:
+        lo = left[0].start()
+        if clue[lo - 1:lo] == "(":
+            lo -= 1
+    return lo, hi
+
+
+def _cd_whole(tree, clue, answer, a):
+    """linkVocab on a cryptic definition: the clue is its own definition, so a word it leaves outside the
+    one leaf and the one definition (the "(six words)" a Times clue ends with, the rest of a quotation to
+    complete after its gap) is no link word. Leaf and `def` grow over those words, as the stored
+    cryptic definitions of those clues have them; the notes keyed by the leaf's words are rekeyed."""
+    parts = tree.get("parts") or []
+    if tree.get("op") != "cryptic" or len(parts) != 1 or not parts[0].get("words") or not isinstance(a, dict):
+        return None
+    words, text = parts[0]["words"], a.get("def")
+    at = clue.find(words)
+    if at < 0 or not isinstance(text, str) or _named(text) != _named(words) or tree.get("indicators"):
+        return None
+    lo, hi = _cd_grow(clue, at, at + len(words))
+    if (lo, hi) == (at, at + len(words)):
+        return None
+    new_words = clue[lo:hi]
+    fixed = copy.deepcopy(tree)
+    fixed["parts"][0].pop("at", None)
+    fixed["parts"][0]["words"] = new_words
+    new = W.render(fixed)
+    W.parse(new, clue)
+    a["def"] = new_words
+    notes = a.get("notes")
+    if isinstance(notes, dict):
+        for key in [k for k in notes if _named(k) == _named(words)]:
+            notes[new_words] = notes.pop(key)
+    return new
+
+
 def _ana_double(tree, clue, answer, a):
     """anaDoubleInd: the rule run on the model's tree, and the notes of the two indicators it merged
     rewritten under the one indicator's words (the two keys left behind would name no span)."""
@@ -523,6 +578,8 @@ MODEL_MENDS = (
          ("+",), _rule_mend("misplacedIndicator")),
     Mend("doubleIndicator", "reversals, deletions, hidden words and selections with two separate indicators, "
          "cut to the one the corpus files under the op", ("><",), _rule_mend("doubleIndicator")),
+    Mend("cdWhole", "cryptic definitions with clue words left outside (a trailing \"(six words)\", the rest of a "
+         "quotation), the definition and its one leaf widened over them", ("cd(",), _cd_whole),
     Mend("anaDoubleInd", "anagrams with two indicators joined in the clue by only a link word or punctuation, "
          "made one indicator spanning both", ("><",), _ana_double),
 )
