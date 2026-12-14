@@ -162,6 +162,7 @@ import hashlib
 import itertools
 import json
 import math
+import errno
 import os
 import pickle
 import re
@@ -29401,6 +29402,16 @@ def _scans_known(ledger):
 LEDGER_ROW_CHUNK = 8 << 20
 
 
+def _read_chunk(fh):
+    """fh.read(LEDGER_ROW_CHUNK), raising BlockingIOError where the read returns None: a soft cifs mount's EAGAIN
+    reaches a buffered read as None, not an error (12-14: 7 units failed "can't concat NoneType to bytes" in an hour),
+    so dir_cache.retried can retry it like any other transient error."""
+    chunk = fh.read(LEDGER_ROW_CHUNK)
+    if chunk is None:
+        raise BlockingIOError(errno.EAGAIN, "ledger read returned None")
+    return chunk
+
+
 def ledger_row(ledger, rel):
     """What `_planned_known(ledger).get(rel)` holds, found without folding the ledger: the last row of `ledger` whose "edition" is
     `rel` (_known_row applied), or None. The ledger is read in chunks and only the lines that name `rel` are parsed, so a unit
@@ -29413,7 +29424,7 @@ def ledger_row(ledger, rel):
         return None
     with fh:
         while True:
-            chunk = fh.read(LEDGER_ROW_CHUNK)
+            chunk = dir_cache.retried(_read_chunk, fh)
             data = tail + chunk
             end = data.rfind(b"\n") + 1  # a last line without its newline is no row yet (as the fold takes it)
             pos = 0
