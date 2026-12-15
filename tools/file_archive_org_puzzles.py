@@ -10600,10 +10600,57 @@ def tele_sol_run_on(d, found):
 SOL_AFTER_TITLE = "solAfterTitle"
 
 
+#: The words of a two-line solution heading's first line, "Solution TO PUZZLE" (letters only), which its number line ("No. 954") follows.
+SOLUTION_TO_PUZZLE = "solutiontopuzzle"
+
+
+def solution_over_number(lines, expected):
+    """[(number, box)] of each heading whose first line ends in words like "Solution to Puzzle" (the tail of a row the next column
+    runs on from or after: 1966-76 Gale FT, 'Solution TO PUZZLE' over a centred 'No. 1,255') and whose number, one of `expected`
+    (solution_number), is the "No N" words (NUMBER_UNDER) of the line next under it across the heading's width, its top within two heights under the heading's middle.
+    solutions_over reads only a heading of one word ("The Solution"), and solution_headings only a number on the heading's own line."""
+    found = []
+    for ws in lines:
+        for k in range(len(ws)):
+            tail = ws[k:k + 3]
+            letters = re.sub(r"[^a-z]", "", " ".join(w[4] for w in tail).lower())
+            if not (like(letters[:8], "solution") and like(letters, SOLUTION_TO_PUZZLE)) or len(letters) < 12:
+                continue
+            head = box_of(tail)
+            h = max(head[3] - head[1], 1)
+            # (its number line may start inside the heading's own height: 1970-04-30, heading y 4333-4376, "No. 1,255" from 4362)
+            under = sorted((u for u in lines if u is not ws and head[1] + h / 2 <= box_of(u)[1] <= head[3] + 2 * h
+                            and box_of(u)[0] < head[2] and box_of(u)[2] > head[0]), key=lambda u: box_of(u)[1])
+            for u in under[:1]:
+                for j in range(len(u)):
+                    for e in (1, 2):
+                        frag = u[j:j + e]
+                        fb = box_of(frag)
+                        num = NUMBER_UNDER.match(" ".join(w[4] for w in frag))
+                        n = num and fb[0] < head[2] and fb[2] > head[0] and solution_number(num[1], expected)
+                        if n:
+                            found.append((n, box_of(tail + frag)))
+            break
+    return found
+
+
 def titled_solutions(span):
     """The `solutions_of` of run_on_added reading a page's solution headings by solution_headings (the loose "Solution to Puzzle
     No N" shape, mid-line or run on from a column, its number one SOLUTION_LAGS before a title of the leaf), boxes `span` wide."""
-    return lambda lines, titles: [(n, centred(b, span)) for n, b in solution_headings(lines, titles)]
+    def read(lines, titles):
+        expected = {t - lag for t in titles for lag in SOLUTION_LAGS}
+        found = solution_headings(lines, titles)
+        have = {n for n, _ in found}
+        found += [(n, b) for n, b in solution_over_number(lines, expected) if n not in have]
+        return [(n, centred(b, span)) for n, b in found]
+    return read
+
+
+def sol_after_span(d):
+    """The width (pixels) `d`'s paper widens its solution headings to, the grid's span (FT_SOLUTION_SPAN, TELEGRAPH_SOLUTION_SPAN), or
+    None for a paper sol_after_title does not read."""
+    paper = paper_of(d)
+    return FT_SOLUTION_SPAN if paper is GALE_FT else TELEGRAPH_SOLUTION_SPAN if paper is GALE_TELEGRAPH else None
 
 
 def sol_after_title(d, found):
@@ -10614,9 +10661,10 @@ def sol_after_title(d, found):
     SOLUTION_LAGS before a title of its leaf. Measured on 301 Gale FT editions 1966-76 whose cached words hold "SOLUTION TO
     PUZZLE No N" for an unanswered puzzle and no ledger heading: 88 gain it. Boxes as a Gale FT's headings (FT_SOLUTION_SPAN).
     Stamped SOL_AFTER_TITLE. Outside scan(), whose key a change here would move."""
-    if found.get("failed") or not found.get("puzzles") or paper_of(d) is not GALE_FT:
+    span = sol_after_span(d)
+    if found.get("failed") or not found.get("puzzles") or span is None:
         return found
-    return run_on_added(d, found, SOL_AFTER_TITLE, titled_solutions(FT_SOLUTION_SPAN))
+    return run_on_added(d, found, SOL_AFTER_TITLE, titled_solutions(span))
 
 
 #: {(edition dir, its titles' (leaf, number)s, its solutions' numbers): whether sol_after_title adds a heading}, per process.

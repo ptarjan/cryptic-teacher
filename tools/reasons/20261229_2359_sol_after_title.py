@@ -18,19 +18,36 @@ from pathlib import Path
 
 from fix_reasons import Reason
 
-TEXT = "Gale FT page printing the solution of an unanswered puzzle, its heading read against the page's late-found title since"
-REREAD = "2026-12-15T08:56:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+TEXT = "Gale FT or Telegraph page printing the solution of an unanswered puzzle, its heading read against the page's late-found title since"
+REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 _MEMO = {}
 
 
-def hosts():
-    """{date} of the FT editions that print the solution of a filed puzzle lacking answers (solution_serving)."""
+def hosts(series):
+    """{date} of the `series` editions that print the solution of a filed puzzle lacking answers (solution_serving), and the first edition
+    after each such date with no edition of its own (an issue a holiday took: 1970-05-25's, so the solution prints on 05-26). Measured on
+    the 45 rows of 12-15's fetch_91 whose host was already on disk: all 45 are that rolled date, none in host_dates."""
+    import datetime
+
+    import media_manifest
     import solution_serving as ss
-    days = ss.unanswered_days("ftcryptic")  # the same list while solution_serving keeps it: the set is made once
-    if _MEMO.get("days") is not days:
-        _MEMO.update(days=days, hosts=set(ss.serving_counts("ftcryptic", days)))
-    return _MEMO["hosts"]
+    days = ss.unanswered_days(series)  # the same list while solution_serving keeps it: the set is made once
+    if _MEMO.get(series, (None,))[0] is not days:
+        serving = set(ss.serving_counts(series, days))
+        have = {k.split("/", 1)[1][:10] for k in media_manifest.edition_rows()
+                if k.startswith("GaleFT" if series == "ftcryptic" else "GaleTelegraph")}
+        out = set(serving)
+        for day in serving:
+            if day.isoformat() in have:
+                continue
+            for k in range(1, 8):
+                nxt = day + datetime.timedelta(days=k)
+                if nxt.isoformat() in have:
+                    out.add(nxt)
+                    break
+        _MEMO[series] = (days, out)
+    return _MEMO[series][1]
 
 
 def rescan(row):
@@ -38,17 +55,21 @@ def rescan(row):
 
     import file_archive_org_puzzles as fa
     scan = (row or {}).get("scan") or {}
-    if not (str(row.get("edition") or "").startswith("GaleFT") and "inputs" in row and not scan.get("failed")
+    if not (str(row.get("edition") or "").startswith("Gale") and "inputs" in row and not scan.get("failed")
             and scan.get("puzzles") and not scan.get(fa.SOL_AFTER_TITLE)):
+        return False
+    d = Path(row["edition"])
+    if fa.sol_after_span(d) is None:  # a paper sol_after_title reads: the Gale FT and Telegraph
         return False
     try:
         day = datetime.date.fromisoformat(str(scan.get("date")))
     except ValueError:
         return False
-    return (row.get("scanKey") in fa.current_keys(fa.GALE_FT) and day in hosts()
+    paper = fa.paper_of(d)
+    return (row.get("scanKey") in fa.current_keys(paper) and day in hosts(paper.series)
             and fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD))
             # only where the cached page words, read as sol_after_title reads them, give a heading the scan lacks
-            and fa.sol_after_title_gains(Path(row["edition"]), scan))
+            and fa.sol_after_title_gains(d, scan))
 
 
 def due(row):
