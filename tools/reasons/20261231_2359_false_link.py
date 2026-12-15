@@ -11,7 +11,7 @@ fix due. It ends when the row is read again."""
 from fix_reasons import Reason
 
 TEXT = "page whose write was refused for a linked answer's count (clue says N, answer holds N alone or M linked), read again"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-15T04:54:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
