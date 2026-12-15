@@ -93,7 +93,7 @@ def exempt():
 #: puzzles: 13031, 13084, 12890, 13386 hold 20 to 30; cryptic-27220's "9 6 16", everyman-3846's cubes hold 3 to 6).
 DIGIT_RUN = 8
 #: {puzzle id: {light}} whose printed clue was digits and is (or is about to be) blank until the real text is filed.
-HELD_BLANK = {"ftcryptic-13031": {"23-down"}, "ftcryptic-13084": {"25-down"}}
+HELD_BLANK = {}
 
 
 def digits_why(text):
