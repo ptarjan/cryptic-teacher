@@ -5185,7 +5185,9 @@ def settled_by_vlm(texts, lid, parse, cands, enum=None):
 
 #: What a Gale page prints under its last across clue: the puzzle's number and the
 #: heading of the solution box ("23,099 Solution", "SWORD 23,095"), however torn.
-_FOOTER_TAIL = re.compile(r"\W*(?:(?:S?WORD|Solu\w*|\d{1,2}[,.]?\d{0,3}|to|ou|so)\W*)+")
+#: Each alternative matches a text in one way only: a digit at a time and "Solu" to its word's end. "\d{1,2}[,.]?\d{0,3}"
+#: split each number many ways, so figures read into a clue ("1234 1234 ... x") took minutes to refuse.
+_FOOTER_TAIL = re.compile(r"\W*(?:(?:S?WORD|Solu\w*\b|\d|to|ou|so)\W*)+")
 #: Of a footer, the part no clue ends in: the puzzle's number or the box's heading.
 _FOOTER_MARK = re.compile(r"\d{2}[,.]?\d{3}|Solu|WORD")
 _COUNT_AT = re.compile(r"\(\s*[\dSIl,.\- ]{1,9}\)")
