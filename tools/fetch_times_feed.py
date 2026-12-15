@@ -38,9 +38,11 @@ disk (rebuilt from the timesforthetimes blog) is never rewritten.
 import argparse
 import concurrent.futures
 import datetime
+import fcntl
 import html
 import json
 import re
+from pathlib import Path
 import sys
 import time
 import urllib.error
@@ -156,10 +158,38 @@ def cache_path(date, pid):
     return CACHE / f"{date:%Y%m%d}-{pid}.json"
 
 
+#: The share's host crashes when it answers several folder listings at once, so
+#: a folder is listed once per process, under a machine-wide lock (jobs run side
+#: by side), and the list reused from memory. Opening a file by path is no listing.
+LIST_LOCK = Path.home() / ".cache" / "times-feed-listing.lock"
+_LISTED = {}
+
+
+def listing(folder):
+    """The sorted paths of `folder`'s *.json files, listed once per process."""
+    key = str(folder)
+    if key not in _LISTED:
+        LIST_LOCK.parent.mkdir(parents=True, exist_ok=True)
+        with open(LIST_LOCK, "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            _LISTED[key] = sorted(Path(folder).glob("*.json"))
+    return _LISTED[key]
+
+
+def forget(folder):
+    """Drop the remembered listing of `folder` (after this process wrote to it)."""
+    _LISTED.pop(str(folder), None)
+
+
+PUZZLE_FILE = re.compile(r"^\d{8}-\d+\.json$")
+
+
 def cached(kind=QUICK):
     """[(date, id, data)] of the cached puzzles of crosswordtype `kind`, in date order."""
     out = []
-    for p in CACHE.glob("*.json"):
+    for p in listing(CACHE):
+        if not PUZZLE_FILE.match(p.name):
+            continue
         d, pid = p.stem.split("-")
         data = json.loads(p.read_text(encoding="utf-8"))
         if kind_of(data) != kind:
@@ -175,7 +205,7 @@ def blog_hints():
     posts = downloads.TIMESFORTHETIMES / "posts"
     link = re.compile(r"feeds\.thetimes\.co\.uk/(?:timescrossword|puzzles/crossword)/(\d{8})/(\d+)")
     out = collections.defaultdict(set)
-    for p in posts.glob("*.json"):
+    for p in listing(posts):
         for d, pid in link.findall(p.read_text(encoding="utf-8", errors="replace")):
             try:
                 out[datetime.datetime.strptime(d, "%Y%m%d").date()].add(int(pid))
@@ -597,7 +627,9 @@ def cache_ids():
     """{date: [id, ...]} of every cached puzzle, from the file names alone."""
     import collections
     out = collections.defaultdict(list)
-    for p in CACHE.glob("*-*.json"):
+    for p in listing(CACHE):
+        if not PUZZLE_FILE.match(p.name):
+            continue
         d, pid = p.stem.split("-")
         out[datetime.datetime.strptime(d, "%Y%m%d").date()].append(int(pid))
     return out
@@ -826,9 +858,12 @@ def main(argv=None):
                         kind=kind, threads=a.threads)
     if a.walk:
         walk(a.until, a.below, log=lambda s: print(s, flush=True))
+        forget(CACHE)  # the walk wrote; the next listing must see it
     if a.gaps:
         fill_gaps(log=lambda s: print(s, flush=True))
     if a.file:
+        if a.jumbo or a.jumbo_missing or a.sunday or a.mephisto or a.gaps or a.daily or a.daily_missing:
+            forget(CACHE)
         file_all(write=not a.dry_run,
                  kind=(JUMBO if a.jumbo_series else
                        {"sundaytimes": SUNDAY_TIMES, "mephisto": MEPHISTO}.get(a.series_file) or

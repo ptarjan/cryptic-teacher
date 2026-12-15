@@ -187,6 +187,25 @@ def seeded():
 check("a week with no known id is seeded by interpolation; a known week is not",
       "[609] [5, 100, 120]", seeded())
 
+def listed_once():
+    """A folder is listed once per process however often cached() and cache_ids() ask."""
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    (tmp / "20170909-26027.json").write_text("{}")
+    (tmp / "narrow-misses.json").write_text("{}")
+    f.CACHE, f.LIST_LOCK = tmp, tmp / "lock"
+    f._LISTED.clear()
+    first = dict(f.cache_ids())
+    (tmp / "20170916-26753.json").write_text("{}")
+    again = dict(f.cache_ids())
+    f.forget(tmp)
+    fresh = dict(f.cache_ids())
+    return f"{len(first)} {len(again)} {len(fresh)}"
+
+
+check("a folder is listed once and reused until forgotten; non-puzzle files are skipped",
+      "1 1 2", listed_once())
+
 check("a cache write is retried through a share drop",
       "written after 3 tries, waited [60, 60]", drop())
 
