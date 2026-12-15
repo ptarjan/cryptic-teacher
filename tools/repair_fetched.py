@@ -361,6 +361,38 @@ def mend_clue_text(puzzle, learned_only=False, skip=(), log=None):
     return done
 
 
+def pointer_tails(puzzle):
+    """Give each tail of a linked answer the pointer it is, where the page's words on it are no clue.
+    Returns the (light, was) of the ones set.
+
+    A linked answer's head prints the whole answer's count, and its other lights print "See 9". A tail
+    left with words and no count of its own the print gave (clue "countFrom": "grid": no reader's count
+    survived) over a head whose count fills the whole group is a pointer the reader lost: independent-6813's
+    27-across read "August 2008" (the page's date), 6915's 25-down "14", 3966's 23-down "...? (See 18 across)".
+    A tail with its own clue prints its own count (selfClued), so these are not that. The reading's own words
+    would file as a clue, so the tail files as the pointer "See N" every other linked tail is (the sweep's
+    LINKED_TAIL_DIGITS does the same for a tail with no letter in it)."""
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    done = []
+    for lead, h in groups.linked(puzzle["entries"]):
+        group = h["group"]
+        lead_id = entry_id(lead)
+        counts = enumeration.counts((h.get("clue") or {}).get("enumeration"))
+        if not counts or (h.get("clue") or {}).get("countFrom") == "grid":
+            continue
+        if sum(counts) != sum(by_id[g]["length"] for g in group if g in by_id):
+            continue
+        for gid in group:
+            tail = by_id.get(gid)
+            clue = (tail or {}).get("clue")
+            if (gid == lead_id or tail is None or not isinstance(clue, dict) or clue.get("countFrom") != "grid"
+                    or gid in groups.self_clued(h) or fetcher.is_continuation(clue.get("text", ""))):
+                continue
+            done.append((gid, clue.get("text")))
+            tail["clue"] = {"text": f"See {lead_id.split('-')[0]}"}
+    return done
+
+
 def mechanical(puzzle, filer=None):
     """(puzzle mended, notes): the repairs above, on a copy, for an archive.org
     filer's file (or any puzzle `filer`, the tool about to write it, names
@@ -374,6 +406,9 @@ def mechanical(puzzle, filer=None):
     fixed = copy.deepcopy(puzzle)
     notes = []
     before = {entry_id(e): copy.deepcopy(e) for e in fixed["entries"]}
+    tails = pointer_tails(fixed)
+    if tails:
+        notes.append(f"{len(tails)} linked tail(s) set to their pointer: " + ", ".join(sorted(t for t, _ in tails)))
     marks = mend_clue_marks(fixed)
     if marks:
         notes.append(f"{len(marks)} clue(s) with stray marks or spaces mended")

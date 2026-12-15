@@ -731,6 +731,12 @@ def check_length(puzzle, checkable, flags):
         if not counts:
             continue
         group = group_of.get(eid) or [eid]
+        # A tail whose count the grid gave (clue "countFrom": "grid": no reader's count survived) says nothing
+        # about the group: it is its own cells by construction, and the grid-length test above holds it to them.
+        # independent-6813's 27-across read "August 2008" over six cells, the "(6)" the grid's, under a head
+        # "(8,6)" over fourteen; what the tail's words are is for repair_fetched.pointer_tails.
+        if len(group) > 1 and group[0] != eid and e["clue"].get("countFrom") == "grid":
+            continue
         legs = [by_id.get(gid, {}).get("solution") for gid in group]
         if any(not s for s in legs):
             continue  # part of the answer is unpublished; nothing to compare yet
