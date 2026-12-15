@@ -84,6 +84,11 @@ def unit(rel, reason, rank=2, **kw):
 
 check("note_reread leaves a solution read out",
       (eq.note_reread(unit("GaleTimes1935UKEnglish/1935-02-20", sol), 0), {r[1] for r in t.rows()})[1], {"idle", "writes"})
+check("note_reread leaves a page asked for out",
+      (eq.note_reread(unit("GaleTimes1935UKEnglish/1935-02-20", eq.gale_jumbo_read.ASKED_REASON), 0), {r[1] for r in t.rows()})[1],
+      {"idle", "writes"})
+
+
 def rel(k):
     return f"GaleTimes1935UKEnglish/1935-02-{k:02d}"
 

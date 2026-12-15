@@ -3297,8 +3297,10 @@ REASON_CHANGES = reason_changes.Tally()
 
 def note_reread(unit, wrote):
     """Take a reread's end for its reason (reason_changes): a first read (NEW_WORK, a titled page never read) and a solution read
-    are not rereads of the plan's other reasons, and are no measure of them."""
-    if unit.get("reason") not in NEW_WORK and unit.get("reason") != fa.UNREAD_TITLES and not solution_unit(unit):
+    are not rereads of the plan's other reasons, and are no measure of them. Nor is a page a person or annotation asked for
+    (ASKED_REASON): one reason for unlike pages, asked again after a fix, so past empty reads say nothing of the next."""
+    if unit.get("reason") not in NEW_WORK and unit.get("reason") not in (fa.UNREAD_TITLES, gale_jumbo_read.ASKED_REASON) \
+            and not solution_unit(unit):
         REASON_CHANGES.note(unit, wrote)
 
 
