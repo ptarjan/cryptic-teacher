@@ -6668,7 +6668,7 @@ def write_cache(cache_path, data):
 
 
 def rapid_lines(img, grid, which, cache_path, third=None, margin=40, above=None, left=None, lead=None, x0=None,
-                right=None):
+                right=None, reach=None):
     """One recogniser's reading of the page under the grid (RapidOCR's, or
     Tesseract's for a TESS_MODELS reader), as djvu-style lines of one word each, in page
     coordinates; cached as JSON with the crop it read, so a reading of another
@@ -6698,6 +6698,14 @@ def rapid_lines(img, grid, which, cache_path, third=None, margin=40, above=None,
         box = (gx1 + 5, max(0, gy0 - rise_of(right)), right[0], min(img.height, right[1]))
     cached = read_cache(cache_path)
     others = []
+    if reach and above is not None and reach > box[2]:
+        # ABOVE_REACH: a clues-above page's window ends where the print's own closing rule stands (column_rule), not OVERHANG past the
+        # grid (the 1949 Telegraph's DOWN column runs 115-150 px further: every line's last words cut). A page whose cache holds a
+        # reading of the old box and none of the wider one keeps the old box: nothing already read is read again.
+        held = [tuple(o.get("box") or ()) for o in [cached, *(cached.get("more") or ())]] if isinstance(cached, dict) else []
+        wide = (*box[:2], int(reach), box[3])
+        if wide in held or box not in held:
+            box = wide
     if GROW_STEP.get() and isinstance(cached, dict):
         wider = grown_window(box, cached, (img.width, img.height), GROW_STEP.get())
         GROWN_BOX.set(moved_edges(GROWN_BOX.get(), box, wider))
@@ -21634,6 +21642,11 @@ def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=
     puzzle, longer = edge_extended(d, hit, puzzle)
     if longer:
         verdict = {**verdict, "edgeExtended": longer}
+    if isinstance(puzzle, dict):
+        # CUT_CLUE: a clue still cut at a line's end where a cached window reads that line longer files nothing as complete.
+        cut = cut_clues(cached_readers(d, hit), puzzle)
+        if cut:
+            verdict = {**verdict, "cutClues": cut}
     return verdict, puzzle
 
 
@@ -21659,10 +21672,10 @@ def _edge_words(text):
     return [(w, n) for w, n in ((w, re.sub(r"[\W_]+", "", w).lower()) for w in text.split()) if n]
 
 
-def edge_pairs(windows):
-    """[(the last words, normalised, of a line a window cut, the words that line goes on with)] for each pair of lines of
-    `windows` ([(right edge, [(x0, y0, x1, y1, text)])], each a window's reading) that EDGE_EXTENDED says are one line cut and
-    whole."""
+def edge_lines(windows):
+    """[(a, b, n, aw, bw)] for each pair of lines of `windows` ([(right edge, [(x0, y0, x1, y1, text)])], each a window's
+    reading) that EDGE_EXTENDED says are one line cut (`a`, `aw` its n words) and whole (`b`, `bw`): the line, its words
+    and the longer line's, as boxes."""
     out = []
     for right, lines in windows:
         for wide, others in windows:
@@ -21686,32 +21699,35 @@ def edge_pairs(windows):
                     if len(tail) > EDGE_EXTRA or any(re.search(r"\d", t) for _, t in bw[n - 1:]) \
                             or not any(len(t) >= 2 and t.isalpha() for _, t in bw[n - 1:]):
                         continue
-                    out.append(([t for _, t in aw[-3:]], tail))
+                    out.append((a, b, n, aw, bw))
     return out
 
 
-def edge_laid(text, pairs):
-    """`text` with the words a cut line's last words stand for (edge_pairs') replaced by the longer line's, or `text`: the
-    pair's last words must stand once in the text."""
-    words = text.split()
-    norm = [re.sub(r"[\W_]+", "", w).lower() for w in words]
-    for last, tail in pairs:
-        at = [i for i in range(len(words)) if norm[max(0, i - len(last) + 1):i + 1] == last and i >= len(last) - 1]
-        if len(at) == 1 and len(last) >= 2:
-            i = at[0]
-            if "".join(norm[i:]).startswith("".join(re.sub(r"[\W_]+", "", w).lower() for w in tail)):
-                continue  # the clue already goes on with the longer line's words (spaced as it may be): the line was whole, not cut
-            return " ".join(words[:i] + tail + words[i + 1:])
-    return text
+def edge_pairs(windows):
+    """[(the last words, normalised, of a line a window cut, the words that line goes on with)] for each pair of lines of
+    `windows` ([(right edge, [(x0, y0, x1, y1, text)])], each a window's reading) that EDGE_EXTENDED says are one line cut and
+    whole."""
+    return [([t for _, t in aw[-3:]], [w for w, _ in bw[n - 1:]]) for _, _, n, aw, bw in edge_lines(windows)]
 
 
-def edge_extended(d, hit, puzzle):
-    """(puzzle, n): `puzzle` with each clue a cut line of which a cached window reads whole (EDGE_EXTENDED) laid with the whole
-    line, n of them; the puzzle itself where none, or with no edition dir `d` (tests read with d None)."""
-    if d is None or not isinstance(puzzle, dict) or not hit or hit.get("number") is None:
-        return puzzle, 0
-    windows = []
+def edge_reach(windows, box, pad=0):
+    """`box` (x0, y0, x1, y1), a clue column's crop (vlm_reader.boxes), moved out at its right edge to the far end of
+    each line inside it that a wider window reads longer (edge_lines), `pad` beyond it: the column's print is as wide as
+    its longest line anywhere in the page's cached readings, and a crop cut where the narrowest window ended shows the
+    VLM (and the pick) the same short lines the readers read. `box` itself when no line of it is read longer."""
+    x0, y0, x1, y1 = box
+    far = [b[2] for a, b, _, _, _ in edge_lines(windows) if x0 <= a[0] < x1 and y0 <= a[1] and a[3] <= y1 and a[2] <= x1 + pad]
+    return (x0, y0, max([x1] + [f + pad for f in far]), y1)
+
+
+def cached_readers(d, hit):
+    """[[(right edge, [(x0, y0, x1, y1, text)])]] of the page's cached readings, one list of windows (every window each kept) a reader,
+    as edge_extended reads them; [] with no edition dir `d` or no number."""
+    if d is None or not hit or hit.get("number") is None:
+        return []
+    readers = []
     for which in READERS:
+        windows = []
         try:
             held = json.loads((CROPS / "rapid" / f"{d.name}_{hit['number']}.{reader_key(which)}.json").read_text())
             for o in [held, *(held.get("more") or ())]:
@@ -21719,7 +21735,61 @@ def edge_extended(d, hit, puzzle):
                 if ws:
                     windows.append((o["box"][2], ws))
         except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+            pass
+        readers.append(windows)
+    return readers
+
+
+def cached_windows(d, hit):
+    """[(right edge, [(x0, y0, x1, y1, text)])] of every window the page's cached readings hold, both readers' (cached_readers)."""
+    return [w for windows in cached_readers(d, hit) for w in windows]
+
+
+def _joined(ws):
+    return "".join(re.sub(r"[\W_]+", "", w).lower() for w in ws)
+
+
+def edge_laid(text, pairs):
+    """`text` with the words a cut line's last words stand for (edge_pairs') replaced by the longer line's, or `text`: the
+    pair's last words must stand once in the text. EDGE_VARIANTS: the same cut line is whole in several windows and readers
+    (a misread "amd" beside "and"), so the clue that goes on with ANY of them was whole already; else the tail that most of
+    them print is laid, the first of them when none leads (telegraph-7366's 20 down read "bit of fun and nothing more",
+    whole, and the first window's "bit of fun amd" was laid before "of fun and nothing more" again). EDGE_FRAGMENT: a clue
+    that dropped the cut line's last word as a stray (a lone "b" of "by", telegraph-7366's 7 down "a joint" + "dressmakers")
+    is laid the longer line's words after the words it kept, where the next word is not that tail's."""
+    words = text.split()
+    norm = [re.sub(r"[\W_]+", "", w).lower() for w in words]
+    for last, tail in pairs:
+        at = [i for i in range(len(words)) if norm[max(0, i - len(last) + 1):i + 1] == last and i >= len(last) - 1]
+        if len(at) == 1 and len(last) >= 2:
+            i = at[0]
+            rivals = [t for l, t in pairs if l == last]
+            if any("".join(norm[i:]).startswith(_joined(t)) for t in rivals):
+                continue  # the clue already goes on with the longer line's words (spaced as it may be): the line was whole, not cut
+            tail = max(rivals, key=lambda t: sum(_joined(o) == _joined(t) for o in rivals))
+            return " ".join(words[:i] + tail + words[i + 1:])
+    for last, tail in pairs:
+        if len(last) < 3 or not _joined(tail[:1]).startswith(last[-1]):
             continue
+        head = last[:-1]
+        at = [i for i in range(len(words)) if i >= len(head) - 1 and norm[i - len(head) + 1:i + 1] == head]
+        if len(at) != 1:
+            continue
+        i = at[0]
+        rivals = [t for l, t in pairs if l == last]
+        if any("".join(norm[i + 1:]).startswith(_joined(t)) or "".join(norm[i:]).startswith(_joined(t)) for t in rivals):
+            continue
+        tail = max(rivals, key=lambda t: sum(_joined(o) == _joined(t) for o in rivals))
+        return " ".join(words[:i + 1] + tail + words[i + 1:])
+    return text
+
+
+def edge_extended(d, hit, puzzle):
+    """(puzzle, n): `puzzle` with each clue a cut line of which a cached window reads whole (EDGE_EXTENDED) laid with the whole
+    line, n of them; the puzzle itself where none, or with no edition dir `d` (tests read with d None)."""
+    if not isinstance(puzzle, dict):
+        return puzzle, 0
+    windows = cached_windows(d, hit)
     pairs = edge_pairs(windows) if len(windows) > 1 else []
     if not pairs:
         return puzzle, 0
@@ -21740,6 +21810,115 @@ def edge_extended(d, hit, puzzle):
             longer += 1
         entries.append(e)
     return ({**puzzle, "entries": entries} if longer else puzzle), longer
+
+
+#: CUT_CLUE: a clue whose first line the reading used cut short, while each reader's cached windows read that printed line with a whole word
+#: more than the clue holds (telegraph-7402's "This sets an example to writers" for "... to young writers": the page curl blurs a line's last
+#: words at the gutter, the readers disagree there and the vote drops them, the rest still reading as words), is no clue to file as whole.
+#: Letters only: the clue's and the line's words are compared with spaces, marks and the count off ("a stop" and "astop", "F i e l d" are the
+#: same), a word the line spells one letter off the clue's ("lifting"/"Hfting") is the clue's own, and the line's own last word is never
+#: held against the clue (a window's edge cuts it too: "a" for "are", "m" for "matter"). The first word of the line the clue does not
+#: hold must be the same whole word (alike within a letter) in the longest line of EVERY reader that has the clue's line: one reader's
+#: lone extra word is no proof, a neighbour column's words glued on a line (not the same word in both readers) is none either.
+_CUT_OPEN = re.compile(r"^\W{0,2}(\d{1,2})\W{0,2}\s*(\S.*)$")
+
+
+def _cut_alike(a, b):
+    return a == b or ocr_clues.within_one(a, b)
+
+
+def _line_words(text):
+    """(number, the letter-only words, which of them open a capital mid-sentence) of a window line's text after its number, cut off at a
+    figure (a count, the next clue's number glued on). A capital after a lowercase word with no stop between is another print's
+    (a footer or an advertisement glued on: "unknown The Sunday", "Stygian Solution of Puzzle No"), not the clue's own next words."""
+    m = _CUT_OPEN.match(text)
+    if not m:
+        return None, [], []
+    ws, caps, prev = [], [], ""
+    for w in m.group(2).split():
+        if re.search(r"\d", w):
+            break
+        letters = re.sub(r"[\W_]+", "", w).lower()
+        if letters:
+            ws.append(letters)
+            caps.append(bool(re.match(r"\W*[A-Z]", w)) and bool(prev) and not re.search(r"[.?!:;]\W*$", prev) and prev[-1:].islower())
+        prev = w
+    return int(m.group(1)), ws, caps
+
+
+def _held_word(part, word, own=False):
+    """Whether the clue's letters `part` are the line's `word` up to a misread: a letter off. The line's first two words say which clue it
+    is, so a letter off a short one is another word ("as" and "st"); once the line is the clue's (`own`) a letter off any word is a
+    misread ("lop" for "top")."""
+    return bool(part) and (part == word or ((own or len(word) > 3) and ocr_clues.within_one(part, word)))
+
+
+def _missing_word(mine, ws, caps=()):
+    """(whether the clue's letters `mine` (one string) are the clue of the line `ws` (its words), the first word of `ws` the clue does not
+    hold at the place the line leaves it, or None when it holds them all). The line's last word is never held against the clue (the
+    window's edge may cut it); a word the clue spells otherwise (a reader's "H" for the print's "li") but whose next word the clue holds
+    right after it is a misread, no word the clue lacks."""
+    at = 0
+    for k, w in enumerate(ws[:-1]):
+        for size in (len(w), len(w) - 1, len(w) + 1):
+            if size > 0 and _held_word(mine[at:at + size], w, k >= 2):
+                at += size
+                break
+        else:
+            if k < 2:
+                return False, None  # the line's first two words are not the clue's: another clue's line (the same number across)
+            nxt = ws[k + 1]
+            skip = next((off for off in (len(w), len(w) - 1, len(w) + 1)
+                         if off > 0 and mine[at + off:at + off + len(nxt)]
+                         and (_held_word(mine[at + off:at + off + len(nxt)], nxt, True) or nxt.startswith(mine[at + off:at + off + len(nxt)])
+                              or mine[at + off:at + off + len(nxt)].startswith(nxt))), None)
+            if skip is None or len(nxt) < 2:
+                return (not (caps and caps[k])), w
+            at += skip
+    return len(ws) >= 3, None
+
+
+def cut_clues(readers, puzzle):
+    """["N-direction"] of each clue of `puzzle` that every reader of `readers` ([[(right edge, lines)]] a reader, cached_readers') that
+    holds the clue's line shows cut (CUT_CLUE), two readers at least holding it; [] where none."""
+    longest = []
+    for windows in readers:
+        lines = {}
+        for _, found in windows:
+            for ln in found:
+                number, ws, caps = _line_words(ln[4])
+                if number is not None and ws:
+                    lines.setdefault(number, []).append((ws, caps))
+        longest.append(lines)
+    out = []
+    for e in puzzle.get("entries") or ():
+        words = [re.sub(r"[\W_]+", "", w).lower() for w in str((e.get("clue") or {}).get("text") or "").split()]
+        mine = "".join(words)
+        if len(words) < 2:
+            continue
+        shown = []
+        for lines in longest:
+            best = None
+            for ws, caps in lines.get(e.get("number"), ()):
+                same, gone = _missing_word(mine, ws, caps)
+                if same and (best is None or len(ws) > best[0]):
+                    best = (len(ws), gone)
+            if best is not None:
+                shown.append(best[1])
+        if len(shown) >= 2 and all(g is not None for g in shown) and all(_cut_alike(shown[0], g) for g in shown[1:]):
+            out.append(f"{e['number']}-{e.get('direction')}")
+    return out
+
+
+def vlm_boxes_reach(img, wins, columns, d, hit):
+    """vlm.boxes(img, wins, columns), each column's crop moved out at its right edge (edge_reach) to the far end of the lines the
+    page's wider cached windows read longer: the crop is the span of the lines the window read, so a window that ended inside the print
+    showed the VLM the same short lines. The same boxes with no wider line, so no ask moves."""
+    boxes = vlm.boxes(img, wins, columns)
+    windows = cached_windows(d, hit)
+    if len(windows) < 2:
+        return boxes
+    return [edge_reach(windows, box, vlm.PAD) if box else box for box in boxes]
 
 
 def verdict_refused_blank(verdict, puzzle):
@@ -25335,12 +25514,17 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     elif over and alts is not None:
         ybox = (gbox[0], gbox[3], over + 300, gbox[3] + int(OVER_DEPTH[1] * gw))
         alts.extend(("over", x) for x in far_edges(img, ybox, over))
+    # ABOVE_REACH: the closing rule of a clues-above page's lists, where it stands past OVERHANG (rapid_lines' `reach`).
+    above_reach = None
+    if top is not None and not sides and headed is None and not right and clues_above_page(paper) and kind is None:
+        above_reach = column_rule(img, gbox, top)
+        above_reach = above_reach - 2 if above_reach is not None and above_reach > gbox[2] + OVERHANG else None
     rapid = {which: rapid_lines(img, gbox, which, CROPS / "rapid" / f"{key}.{reader_key(which)}.json",
                                 # The window of a RIGHT_WIDE_DAYS page: the crop from the grid's top (the clue columns
                                 # right of it) to the page's foot, the grid blanked (rapid_lines' lead).
                                 (wide[0] - gbox[2] - 15, gbox[1] - RIGHT_RISE) if wide_read
                                 else (over - gbox[2] - 15, gbox[3]) if over else third, m, None if sides else top,
-                                crop, (gbox[0] - m, gbox[1] - RIGHT_RISE) if wide_read else lead, x0, right)
+                                crop, (gbox[0] - m, gbox[1] - RIGHT_RISE) if wide_read else lead, x0, right, above_reach)
              for which in READERS}
     if right:
         was = right
@@ -25460,6 +25644,9 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             rule = column_rule(img, gbox, top)
             if rule is not None:
                 above = (above[0], above[1], rule - 2, *above[3:])
+        elif above_reach and any(w[2] > gbox[2] + OVERHANG for lines_ in rapid.values() for ws in lines_ for w in ws):
+            # ABOVE_REACH: the window was read to the rule (no cached reading of the old box), so the lists end there.
+            above = (above[0], above[1], above_reach, *above[3:])
     # RING_SIDES: a page whose title stands just over its grid takes the sides window (clue columns either side of the grid, ending at
     # sides_columns' edge) as its default read; where that edge runs through print (window_cut, measured on the cached and read words),
     # the clue block over and right of the grid is read as the window after it, as for the over-the-grid window above: kept only
@@ -25702,7 +25889,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         try:
             only = columns_with(list(cols.values()), vlm_for) if vlm_for else None
             # No weak light in any column: nothing for the VLM to read.
-            asked = "\n".join(vlm.read_columns(f"{d}#{n}", img, [box for i, box in enumerate(vlm.boxes(img, wins, list(cols.values())))
+            asked = "\n".join(vlm.read_columns(f"{d}#{n}", img, [box for i, box in enumerate(vlm_boxes_reach(img, wins, list(cols.values()), d, hit))
                                                                  if box and (only is None or i in only)])) if only is None or only else None
             if asked is not None:
                 texts["vlm"] = vlm_note_cut("\n".join(numbered_heading(t) or t for t in asked.splitlines()))
@@ -42989,7 +43176,7 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
     # a clue with a word OCR made up (suspect), which answers_only does not check, so with --out such a
     # reading filed its answers to the --out copy and the held file never took one (10-25: 111 Times
     # files, 2,390 lights; times-18329's "...like an onion.-" kept 32 read answers out).
-    dest = None if verdict.get("answersOnly") else destination(puzzles, complete(puzzle) and not verdict.get("clipped"))
+    dest = None if verdict.get("answersOnly") else destination(puzzles, complete(puzzle) and not verdict.get("clipped") and not verdict.get("cutClues"))
     if dest is False:
         verdict["skip"] = "a clue is blank: only a puzzle with every clue goes to the corpus"
         old = json.loads(held_path.read_text()) if held_path.exists() else None
