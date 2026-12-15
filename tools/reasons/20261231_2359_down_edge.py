@@ -16,7 +16,7 @@ row is read again."""
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page whose Down clues lost their line ends at the window's right edge, read again with the whole lines"
-REREAD = "2026-12-15T23:59:00+00:00"  # ahead on purpose: the lander stamps the push minute (UTC)
+REREAD = "2026-12-15T16:30:00+00:00"  # ahead on purpose: the lander stamps the push minute (UTC)
 #: The windows whose choice says the first window ended inside the print.
 CUT_WINDOWS = ("grow", "ringed", "overhang")
 
