@@ -28609,7 +28609,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
                 and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
                 and not reframe_stale(kept) and not latticed_stale(kept) and not raw_stale(kept, d, sol["number"])
                 and not softy_stale(kept) and not second_vote_stale(kept) and not strip_stale(kept)
-                and not matched_stale(kept)):
+                and not matched_stale(kept) and not fitted_stale(kept)):
             return few_unsure(kept["answers"], kept["stats"], grid)
     img = page(d, leaf)
     answers, stats = read_solution(img, sol, grid, above=above, lean=lean, enums=enums)
@@ -28619,7 +28619,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
                                "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
                                "clashed": True, "reframed": True, "raw": True, "softy": True,
-                               "latticed": True, "voted": True, "stripped": True, "gridMatched": True}))
+                               "latticed": True, "voted": True, "stripped": True, "gridMatched": True, "fitted": True}))
     tmp.replace(path)
     return few_unsure(answers, stats, grid)
 
@@ -28765,6 +28765,33 @@ def partial_lattice(gray, grid, sides=REFRAME_SIDES, keep=3):
     return score, agree / over, int(round(over)), (x0, y0, x0 + cols * pitch, y0 + rows * pitch), pitch
 
 
+def lettered_fit(read, grid, enums):
+    """{(number, direction): word} of the lights `read` of a solution grid under SOLUTION_BLOCKS that stand as letters of `grid`, or None:
+    the lights that are a word or the words of their enumeration (worded; a name or phrase is left out, as the matched grid's read leaves
+    it), at least NEAR_SHARE of the grid's lights, no word twice (few_unsure's guard against a stranger's picture) and every crossing of
+    two read lights agreeing. For a lattice already proved by the puzzle's own blocks (partial_lattice) whose fixed-cut cell read comes up
+    short because heavy letters fill the cells: the letters stand in for the cut's blocks, only where they fit as a grid's do."""
+    lts = trove_solution_ocr.lights(grid)
+    if any(k not in lts or len(w) != len(lts[k]) for k, w in read.items()):
+        return None
+    kept = {k: w for k, w in read.items() if worded(w, (enums or {}).get(k))}
+    words = list(kept.values())
+    if not kept or len(kept) < NEAR_SHARE * len(lts) or len(set(words)) < len(words):
+        return None
+    cells = {}
+    for k, w in read.items():
+        for rc, ch in zip(lts[k], w):
+            if cells.setdefault(rc, ch) != ch:
+                return None
+    return kept
+
+
+def fitted_stale(kept):
+    """Whether solved()'s kept reading `kept` was refused for its blocks before reframed let a proved lattice's fitting letters
+    stand (no "fitted" mark): read again once, the kept code key the same (reframed is outside read_solution's reach)."""
+    return not kept.get("fitted") and (kept.get("stats") or {}).get("refused") == BLOCKS_REFUSED
+
+
 def reframed(img, sol, grid, above, lean, enums, answers, stats):
     """(answers, stats) of solved()'s reading of `sol`'s solution grid on `img` (its page): read_solution's when it was not
     refused for its blocks (BLOCKS_REFUSED), else the grid read again where partial_lattice puts it. Cause (12-05, 30 of
@@ -28813,9 +28840,14 @@ def reframed(img, sol, grid, above, lean, enums, answers, stats):
         lambda png: trove_solution_ocr.read_answers(png, grid, tight=True, bounded=True,
                                                     classify=classify or paper_of(d).key in PRINT_CLASSIFIED,
                                                     lean=lean, enums=enums, framing=framing))
-    if more.get("blocks", 0) < SOLUTION_BLOCKS and not near_read(read, more, grid, classify):
-        return answers, stats
-    return {f"{n}-{k}": w for (n, k), w in read.items()}, {**more, "reframed": round(agreement, 3)}
+    fitted = more.get("blocks", 0) < SOLUTION_BLOCKS and not near_read(read, more, grid, classify)
+    # The lattice stands by the puzzle's own blocks (partial_lattice, SOLUTION_BLOCKS above); the fixed-cut block read of its cells falls
+    # short where heavy letters fill the light cells, so the letters it read must fit as a grid's do (lettered_fit).
+    if fitted:
+        read = lettered_fit(read, grid, enums)
+        if read is None:
+            return answers, stats
+    return {f"{n}-{k}": w for (n, k), w in read.items()}, {**more, "reframed": round(agreement, 3), **({"lettered": True} if fitted else {})}
 
 
 def reframe_stale(kept):
