@@ -184,6 +184,8 @@ def read_done(row):
         return False  # read before a DOWN list's hanging second lines were kept with it (HANG_FIX)
     if answer_due(row):
         return False  # read before the blog's answers laid a clue on a blank light by its count and fit (ANSWER_FIX)
+    if vlm_pick_due(row):
+        return False  # read before the VLM's clue under a number was told from the Concise's and its repeated copies were one (VLM_PICK_FIX)
     if lost_short_due(row):
         return False  # read before a count-short light's clue was read again with its count's wrapped tail (LOST_SHORT)
     if dispute_due(row):
@@ -2087,7 +2089,7 @@ def number_lefts(located, step=40, least=3):
 def vlm_strips(blocks, numbers, gl, lefts_of=None):
     """[(image, box)] of the clue columns of `blocks` ((image, key)) holding a line that opens on a number
     within NEAR_NUMBER of one of `numbers` (the blank lights'): the columns cut at gale_listener.column_lefts."""
-    out = []
+    out, seen = [], set()
     for bimg, bkey in blocks:
         located = gl.figures(gl.page_words(bimg, bkey))
         lefts = (lefts_of or (lambda loc, width: number_lefts(loc)))(located, bimg.width)
@@ -2099,7 +2101,10 @@ def vlm_strips(blocks, numbers, gl, lefts_of=None):
             for w in numbers_of(located):
                 m = NUMBER_LINE.match(w[4])
                 if x0 <= w[0] < x1 and any(abs(int(m.group(1)) - n) <= NEAR_NUMBER for n in numbers):
-                    out.append((bimg, (max(0, int(x0)), 0, min(bimg.width, int(x1)), bimg.height)))
+                    box = (max(0, int(x0)), 0, min(bimg.width, int(x1)), bimg.height)
+                    if (bkey, box) not in seen:  # VLM_PICK_FIX: two blocks cutting the page alike hold one column once
+                        seen.add((bkey, box))
+                        out.append((bimg, box))
                     break
     return out
 
@@ -2232,6 +2237,66 @@ def vlm_direction(clues, k, number, lengths):
     return fits[0] if len(fits) == 1 else None
 
 
+#: VLM_PICK_FIX 1 (12-15: 18 Jumbo pages 1999-2013 left 1-3 lights of ~60 blank with the VLM asked; in 17 cached replays the
+#: VLM's reply held the clue of 19 of the 28 blank lights, and vlm_laid refused it because it takes a clue only when it is
+#: the one under the light's number whose count fills the light, and the reply held two. (1) The page prints the Times2
+#: Concise's lists on the same grid, so its clue for the light has the same number and count (13 lights, 7 pages: 814's 44
+#: across "Kill second figure in plane - I escaped" and "Electronic version of a document (4,4)"; 949's 4 down "Deer the
+#: Spanish king shot for a start" and "Hurry; marsh plant"). The Concise's is told by the measure concise_run files Jumbos by
+#: (CONCISE_RUN clues in a row averaging under CONCISE_RUN_WORDS words), here over the reply's own order. (2) vlm_strips asked
+#: the same column of two blocks that cut the page alike, so the reply held each clue twice (6 lights, 4 pages: 994's 2 and 6
+#: down): copies alike (ALIKE) are one clue. Replayed from cached words and replies, 8 pages complete (814 936 949 964 971
+#: 989 994 1019) and none reads worse. Rows read before are due again (vlm_pick_due): the VLM asked its columns, the lists
+#: found, and a light still blank for a reason a VLM clue lays on.
+VLM_PICK_FIX = 1
+
+
+def vlm_concise(clues, run=CONCISE_RUN, words=CONCISE_RUN_WORDS):
+    """{index} of the clues of the VLM's reply (`clues`: (number, words, count) in its order) that stand in the Concise's
+    lists: every clue of a window of `run` clues in a row averaging under `words` words (concise_run's measure), less
+    the clues at either end of a stretch of such windows longer than `words` words, which a window took in beside the
+    Concise's own (the cryptic's last clue, sitting next to the Concise's first)."""
+    sizes = [len(w.split()) for _, w, _ in clues]
+    marked = set()
+    for i in range(len(clues) - run + 1):
+        if sum(sizes[i:i + run]) < words * run:
+            marked.update(range(i, i + run))
+    out = set()
+    for k in sorted(marked):
+        if k - 1 not in marked:
+            stretch = [k]
+            while stretch[-1] + 1 in marked:
+                stretch.append(stretch[-1] + 1)
+            while stretch and sizes[stretch[0]] > words:
+                stretch.pop(0)
+            while stretch and sizes[stretch[-1]] > words:
+                stretch.pop()
+            out.update(stretch)
+    return out
+
+
+def vlm_distinct(found):
+    """`found` ([(index, words, count)] of the VLM's clues under one number) with each clue alike an earlier one
+    (ALIKE: the reply reads a column twice) dropped."""
+    out = []
+    for x in found:
+        if not any(fa.ocr_clues.similar(x[1].lower(), y[1].lower()) >= ALIKE for y in out):
+            out.append(x)
+    return out
+
+
+def vlm_pick_due(row):
+    """Whether a ledger row is a read VLM_PICK_FIX is due on (see VLM_PICK_FIX): not whole, refused or failed, the VLM
+    asked its columns, the lists found (lost_found), and a blank light of LOST_WHYS or DISPUTE_WHYS."""
+    if not row or row.get("vlmPickFix", 0) >= VLM_PICK_FIX or row.get("whole") or row.get("refused") or row.get("failed"):
+        return False
+    blank, why = row.get("blank"), row.get("why")
+    if row.get("version") is None or not row.get("vlmColumns") or not isinstance(blank, list) or not isinstance(why, dict) \
+            or not lost_found(row.get("agreed"), row.get("lights")):
+        return False
+    return any(str(why.get(lid, "")).startswith(LOST_WHYS + DISPUTE_WHYS) for lid in blank)
+
+
 def vlm_laid(texts, laid, blank, lengths, voted):
     """(laid, blank) with each blank light the VLM's reply lays a clue on: fa.vlm_laid's rule (the one clue under
     the light's number whose count fills it, two words or more, fit to file, its words of four letters or more
@@ -2243,6 +2308,7 @@ def vlm_laid(texts, laid, blank, lengths, voted):
     text = texts.get("vlm") or ""
     clues = fa.vlm_clues(text)
     bag = {w for k, t in texts.items() if k != "vlm" for w in re.findall(r"[a-z]{4,}", t.lower())}
+    concise = vlm_concise(clues)
     laid, left = dict(laid), dict(blank)
 
     def fit(words, enum, cells, lid, agreed=False):
@@ -2265,6 +2331,9 @@ def vlm_laid(texts, laid, blank, lengths, voted):
         whole = [x for x in here if fa.ftp.count(x[2]) == cells]
         if rival:
             whole = [x for x in whole if vlm_direction(clues, x[0], number, lengths) == way]
+        whole = vlm_distinct(whole)
+        if len(whole) > 1:
+            whole = [x for x in whole if x[0] not in concise]  # VLM_PICK_FIX: the Concise's clue of the light is not the cryptic's
         if len(whole) == 1:
             enum = fa.ocr_clues.shape(whole[0][2])
             if words := fit(whole[0][1], enum, cells, lid):
@@ -2547,6 +2616,7 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     laid, blank, asked = vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words,
                                     cap=vlm_cap(verdict.get("agreed", 0), len(lengths)))
     verdict["vlmAllFix"] = VLM_ALL_FIX
+    verdict["vlmPickFix"] = VLM_PICK_FIX
     verdict["printedFix"] = PRINTED_FIX
     if asked:
         verdict["vlmColumns"] = asked
