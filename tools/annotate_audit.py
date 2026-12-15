@@ -258,6 +258,9 @@ def stopped_names(text):
             found.add(refusal_class(m.group(1)))
     if found:
         return {f"apply refused: {f}" for f in found}
+    crash = crash_name(text)
+    if crash:
+        return {crash}
     m = re.search(r"STOPPED — (.{0,200})", text)
     # The path ends the sentence the same way every time: one class, not one per series.
     if not m:
@@ -266,6 +269,24 @@ def stopped_names(text):
     # normalise_refusal cuts them, so every instance of one complaint is one name.
     rest = re.sub(r"^(?:[A-Z]+ )?\d+-(?:across|down)\s*:?\s*", "", m.group(1))
     return {"STOPPED: " + re.sub(r"puzzles/\S+", "<puzzle>", normalise_refusal(rest))}
+
+
+def crash_name(text):
+    """A Python traceback's final exception line as one class ("crashed: FileNotFoundError: No such
+    file or directory"), paths, quoted words, [Errno N] and numbers cut; "" when text holds none."""
+    if "Traceback (most recent call last):" not in text:
+        return ""
+    last = text.rsplit("Traceback (most recent call last):", 1)[1]
+    # frames are indented; the exception line is the first unindented "Name[.Dotted]: message" after them
+    m = re.search(r"^([A-Za-z_][\w.]*)(?::[ \t]*(.*))?$", last, re.MULTILINE)
+    if not m:
+        return ""
+    msg = re.sub(r"\[Errno \d+\]\s*", "", m.group(2) or "")
+    msg = QUOTED.sub("", msg)
+    msg = re.sub(r"(?:[A-Za-z]:)?(?:/[^\s/'\"]+)+/?", "", msg)
+    msg = re.sub(r"\d+", "N", msg)
+    msg = " ".join(msg.replace(": :", ":").split()).strip(": ")
+    return f"crashed: {m.group(1)}" + (f": {msg}" if msg else "")
 
 
 def refusal_class(rest):

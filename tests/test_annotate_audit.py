@@ -119,6 +119,23 @@ check({n for s in ("genius/2026/genius-1.json", "azed/2025/azed-9.json") for n i
     f"annotate_check x: STOPPED — the annotations were not applied, so puzzles/{s} is unchanged.")},
       {"STOPPED: the annotations were not applied, so <puzzle> is unchanged."},
       "a STOPPED line is one class whatever series path it names")
+crash = lambda n: ("Traceback (most recent call last):\n  File \"tools/apply_annotations.py\", line 9, in <module>\n"
+                   "    open(p)\nFileNotFoundError: [Errno 2] No such file or directory: "
+                   f"'/Volumes/Media/cryptic-setter-data/fifteensquared/posts/{n}.json'\n"
+                   "annotate_check x: STOPPED — the annotations were not applied, so puzzles/x/x-1.json is unchanged.")
+check(a.stopped_names(crash(15145)), {"crashed: FileNotFoundError: No such file or directory"},
+      "a traceback names its exception, not the bare STOPPED catch-all")
+check(a.stopped_names(crash(15145)), a.stopped_names(crash(9)),
+      "two post numbers are one crash class")
+check(a.stopped_names("Traceback (most recent call last):\n  File \"a.py\", line 1\nKeyError: 'x'\n\n"
+                      "During handling of the above exception, another exception occurred:\n\n"
+                      "Traceback (most recent call last):\n  File \"b.py\", line 2\n"
+                      "json.decoder.JSONDecodeError: Expecting value: line 3 column 7 (char 40)\nSTOPPED — x"),
+      {"crashed: json.decoder.JSONDecodeError: Expecting value: line N column N (char N)"},
+      "a chained traceback uses the final exception, dotted names work")
+check(a.stopped_names("annotate_check x: STOPPED — the annotations were not applied, so puzzles/x/x-1.json is unchanged."),
+      {"STOPPED: the annotations were not applied, so <puzzle> is unchanged."},
+      "no traceback: the catch-all is unchanged")
 check(a.stopped_names("Exit code 2\napply_annotations: /t/_ann_x-1.json is not valid JSON — Extra data at "
                       "line 1 column 772, right after `}}` and before `',\\n\"6-across\"'`: fix that spot\n"
                       "annotate_check x-1: STOPPED — the annotations were not applied, so puzzles/x/x-1.json is unchanged."),
