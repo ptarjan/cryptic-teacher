@@ -702,6 +702,7 @@ import gale_jumbo_read
 import gale_mephisto_read
 import gale_tls_read
 import first_reads
+import reason_changes
 import gale_listener
 import hot_reload
 import media_manifest
@@ -3291,11 +3292,31 @@ def class_past_path():
 CLASS_YIELD = ClassYield(path=class_yield_path, past_path=class_past_path)
 
 
+REASON_CHANGES = reason_changes.Tally()
+
+
+def note_reread(unit, wrote):
+    """Take a reread's end for its reason (reason_changes): a first read (NEW_WORK, a titled page never read) and a solution read
+    are not rereads of the plan's other reasons, and are no measure of them."""
+    if unit.get("reason") not in NEW_WORK and unit.get("reason") != fa.UNREAD_TITLES and not solution_unit(unit):
+        REASON_CHANGES.note(unit, wrote)
+
+
+def idle_reads(units):
+    """The reads of `units` ((rank, ...) tuples) of a reason that wrote nothing in all its measured reads (reason_changes:
+    12-15, 100 reasons took 17.6 of 137 reread job-hours for no file written), a solution read and a first read never: ids."""
+    idle = REASON_CHANGES.idle(lambda mu: poisson_cdf(0, mu) < SETTLE_P)
+    return {id(t[3]) for t in units
+            if idle and t[3].get("kind") == "read" and t[3].get("reason") in idle and not solution_unit(t[3])
+            and t[3].get("reason") not in NEW_WORK}
+
+
 def demote_bands(units):
-    """The (rank, ...) tuples `units` with each rank's units of demoted bands (BANDS) after the rest of it,
-    every other order kept."""
+    """The (rank, ...) tuples `units` with each rank's units of demoted bands (BANDS) after the rest of it, and then those
+    of a reason whose reads wrote nothing (idle_reads: behind the rereads that write, none dropped), every other order kept."""
+    idle = idle_reads(units)
     return sorted(units, key=lambda t: (BANDS.paper_demoted(t[3]) or BANDS.reason_demoted(t[3]), t[0],
-                                        BANDS.demoted(t[3])))
+                                        BANDS.demoted(t[3]), id(t[3]) in idle))
 
 
 def is_fix_reread(unit):
@@ -6077,7 +6098,8 @@ class _Children:
                     EXITS["vlm"]: "deferred (spooled)" if rc == EXITS["vlm"] and spooled_end
                     else "deferred: VLM spool full" if rc == EXITS["vlm"] and full_end else "deferred (the VLM is down)"}.get(rc, f"failed (rc={rc})")
             if rc == 0 and unit["kind"] in ("scan", "read"):
-                _, new = BANDS.reaped_yield(unit, pid, time.monotonic() - t0)
+                wrote, new = BANDS.reaped_yield(unit, pid, time.monotonic() - t0)
+                note_reread(unit, wrote)  # a reread that left no tally wrote nothing
                 # a first read that left no tally wrote nothing new; its seconds, and a never-scanned scan's, are its group's hours
                 FIRST_READS_TALLY.note(unit, new, plan_saved.tally_identity(), time.monotonic() - t0)
             elif unit["kind"] in ("scan", "read"):
@@ -6116,8 +6138,9 @@ class _Children:
                 if unit["kind"] in ("scan", "read"):
                     # Its exit code is not ours to read; its yield tally (if it left one) is, so units handed
                     # over at a reload (most long reads) count for their band, reason and class too.
-                    FIRST_READS_TALLY.note(unit, BANDS.reaped_yield(unit, pid, time.monotonic() - t0)[1], plan_saved.tally_identity(),
-                                           time.monotonic() - t0)
+                    got = BANDS.reaped_yield(unit, pid, time.monotonic() - t0)
+                    note_reread(unit, got[0])
+                    FIRST_READS_TALLY.note(unit, got[1], plan_saved.tally_identity(), time.monotonic() - t0)
                 log(f"end {unit['kind']} {unit['rel']}: ended (taken over) in {time.monotonic() - t0:.0f}s")
 
     def limit_of(self, unit):
