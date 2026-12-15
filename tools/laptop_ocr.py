@@ -263,7 +263,7 @@ def cmd_pack(a):
                 continue
             tar, images = strip_images(ocr_remote.scan_request(cache / r))
             write_atomic(inp / f"{k}.req", dump({"v": 1, "key": k, "kind": "scan", "paper": paper, "rel": r, "images": images,
-                                                   "expect": expect}, tar))
+                                                   "expect": expect, "gridFirst": bool(a.grid_first)}, tar))
             write_atomic(state / "pending" / f"{k}.json", json.dumps({"key": k, "kind": "scan", "paper": paper, "rel": r,
                                                                       "expect": expect, "compare": a.compare}).encode())
             names.append(f"{k}.req")
@@ -464,6 +464,33 @@ def cache_tar():
     return buf.getvalue()
 
 
+def scan_there_grid_first(data, rel):
+    """ocr_remote._scan_there with fa.grid_first_scan in place of fa._scan: the same scan, its recogniser reading only the
+    lines in the windows a title or solution heading can stand in. (found, tar of the title readings it cached)."""
+    import gc
+    import tempfile
+
+    import file_archive_org_puzzles as fa
+    import ocr_remote
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        root = Path(tmp)
+        with tarfile.open(fileobj=io.BytesIO(data)) as t:
+            t.extractall(root, filter="data")
+        crops, sent = ocr_remote.sent_crops(root)
+        fa.CROPS = crops
+        ocr_remote._WATCH[:] = [(str(root), str(TOOLS.parent)), []]
+        try:
+            found = fa.grid_first_scan(root / "ed" / rel)
+        finally:
+            missing, ocr_remote._WATCH[:] = ocr_remote._WATCH[1], [None, []]
+        gc.collect()
+        titles = str(crops / "titles") + os.sep
+        missing = [m for m in missing if not m.startswith(titles)]  # a title reading the desktop has not cached is a miss there too
+        if missing:
+            raise FileNotFoundError("opened files it was not sent: " + ", ".join(sorted(set(missing))[:5]))
+        return found, ocr_remote.changed(crops, sent)
+
+
 def cmd_one(a):
     out = Path(a.out)
     header, tar = load(a.req)
@@ -482,7 +509,8 @@ def cmd_one(a):
         tar = restore_images(tar, header["images"], Path(a.share) / "archive_org_editions")
         sys.addaudithook(ocr_remote._audit)
         if kind == "scan":
-            found, back = ocr_remote._scan_there(tar, rel)
+            scanner = scan_there_grid_first if header.get("gridFirst") else ocr_remote._scan_there
+            found, back = scanner(tar, rel)
             got, payload = {"found": found}, back
             crops, votes = len(back), b""
         else:
@@ -590,7 +618,17 @@ def collect_one(a, fa, header, payload, pending):
         install_crops(fa, payload[:header["cropsBytes"]])
         found = header["got"]["found"]
         ocr_remote.scan = lambda d: found if f"{d.parent.name}/{d.name}" == rel else None
-        got = fa.scan_unit(fa.FILERS[paper], rel, cache)
+        # This desktop's grid_first switch (CT_GRID_FIRST, or the file ~/.cache/corpus_queue/grid_first = 1) makes scan_anywhere
+        # call grid_first_scan and never ocr_remote.scan: left on, the laptop's answer would be ignored and the page scanned here.
+        was = os.environ.get("CT_GRID_FIRST")
+        os.environ["CT_GRID_FIRST"] = "0"
+        try:
+            got = fa.scan_unit(fa.FILERS[paper], rel, cache)
+        finally:
+            if was is None:
+                del os.environ["CT_GRID_FIRST"]
+            else:
+                os.environ["CT_GRID_FIRST"] = was
         return f"filed: scan_unit says {got}" if got in ("scanned", "current") else f"skipped: scan_unit says {got}"
     ctx = pending["ctx"]
     ledger = Path(ctx["ledger"])
@@ -691,6 +729,8 @@ def main(argv=None):
     s.add_argument("--reread")
     s.add_argument("--puzzles")
     s.add_argument("--hold-hours", type=float, default=HOLD_HOURS)
+    s.add_argument("--grid-first", action="store_true", help="the laptop's scans read only the windows a title can stand in "
+                   "(fa.grid_first_scan, as this desktop's queue does while its grid_first switch is 1): faster, untried there")
     s.add_argument("--compare", action="store_true", help="pages already read here: forced, no hold, collect only compares")
     s = sub.add_parser("hold", help="here: add or release holds by hand")
     s.add_argument("keys", nargs="+")

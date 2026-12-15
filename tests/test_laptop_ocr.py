@@ -195,6 +195,30 @@ with ledger.open("a") as fh:
 check("a page read here meanwhile is skipped, and it says why", "skipped: its ledger row moved here since it was packed",
       lo.collect_one(st, None, {"key": "read_X", "cropsBytes": 0}, b"", pend))
 
+# a scan's answer reaches fa.scan_unit with this desktop's grid-first switch off (on, scan_anywhere would ignore it)
+seen = {}
+empty = io.BytesIO()
+with tarfile.open(fileobj=empty, mode="w"):
+    pass
+
+
+def fake_scan_unit(paper, rel, cache):
+    import ocr_remote as orr
+    seen["env"] = os.environ.get("CT_GRID_FIRST")
+    seen["found"] = orr.scan(types.SimpleNamespace(parent=types.SimpleNamespace(name="Item"), name="1950-01-01"))
+    return "scanned"
+
+
+fa_stub = types.SimpleNamespace(CROPS=tmp / "crops", CACHE=tmp, FILERS={"telegraph": "T"}, scan_unit=fake_scan_unit)
+os.environ["CT_GRID_FIRST"] = "1"
+out_ = lo.collect_one(types.SimpleNamespace(compare=False, state=str(tmp / "s3")), fa_stub,
+                      {"key": "scan_X", "cropsBytes": len(empty.getvalue()), "got": {"found": {"puzzles": [], "solutions": []}}},
+                      empty.getvalue(), {"kind": "scan", "paper": "telegraph", "rel": "Item/1950-01-01"})
+check("a scan is filed with the grid-first switch off", ("0", "filed: scan_unit says scanned"), (seen["env"], out_))
+check("... the laptop's found answers the scan", {"puzzles": [], "solutions": []}, seen["found"])
+check("... and the switch is back as it was", "1", os.environ.get("CT_GRID_FIRST"))
+del os.environ["CT_GRID_FIRST"]
+
 # the whole collection: filed once, hold released, a result not whole left
 share = tmp / "share"
 results = share / "_requests" / lo.BATCH / "out"
