@@ -17,7 +17,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale Times page whose held clue kept a cut word's second half and the run after it from a neighbouring column, read again"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-15T04:11:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 DATA = Path(__file__).resolve().parent.parent / "data" / "cut_fragment_puzzles.json"
 
 
