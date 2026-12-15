@@ -19,7 +19,7 @@ measuring script is `/tmp/mps/gaps.py`, not committed.
 | sundaytimes | 2007-2014 | ~410 | none: Gale STHA ends 2006 |
 | times | 2015-2016 | 109 (142 for 2015-2026) | Times feed, partly |
 | mephisto | 2007-2016 | ~610 | none |
-| timesjumbo | 1997-2016 | ~1,000 | Gale Jumbo solutions only |
+| timesjumbo | 1997-2016 | ~1,000 | Gale Jumbo solutions; 2014 on the Times feed (section 2) |
 | azed | 1975-2004 | ~1,600 | andlit slips, partial |
 
 The 2015-2016 Times gap is mostly weekday runs of five (26095-26099,
@@ -130,8 +130,21 @@ The 2015-2016 Times gap is mostly weekday runs of five (26095-26099,
 - **Fill:** likely most of the 109 numbers missing in 2015-2016, with better
   text than Cryptonite. It is a reach fix in fetch_times_feed.py
   (`--daily-missing 2015-01-01 2016-12-31` with a wider WIDE), not a new
-  source. The feed also serves "Concise"; untested for Sunday Times, Jumbo or
-  Mephisto from 2014 on, so worth probing a Sunday.
+  source. The feed also serves "Concise".
+- **Times Cryptic Jumbo: in the feed too (measured).**
+  https://feeds.thetimes.co.uk/puzzles/crossword/20170909/26027/data.json is
+  "Times Cryptic Jumbo No 1284", with clues, enumerations, grid and answers.
+  It has the Daily's crosswordtype ("Cryptic"), so only the title tells it
+  from a Daily (`kind_of`); the Concise Jumbo (id 26028 that day) is
+  crosswordtype "Concise" and is never filed. A wrong (date, id) pair is a 403.
+  Jumbo ids are not a fixed offset from the Daily's (09-09: Daily 26253,
+  Jumbo 26027; 09-16: Daily 26269, Jumbo 26753), so `--jumbo` searches outward
+  from the neighbouring Jumbo's id and the week's other known ids.
+  `python3 tools/fetch_times_feed.py --jumbo-missing LO HI`, then
+  `--jumbo-series --file`. Numbers it does not find are listed in the cache's
+  jumbo-not-found.txt and skipped until `--retry`.
+- **Sunday Times and Mephisto: not yet probed** (the probe was held by the
+  risk gate; probe a few Sundays with a wide window before ruling them out).
 
 ### 3. National Post Cryptic Crossword Forum (Telegraph reprints, 2009-2022): cross-check only
 
@@ -171,7 +184,7 @@ web source beats them. Telegraph (TGRH) and Sunday Times (STHA) stop at
 - anagrammer.com's Telegraph pages were misread here as the General Knowledge
   puzzle: "The Telegraph - Cryptic" is the cryptic, all four sample pages on held
   dates matching every answer (12-08). `tools/file_answer_lists.py` files them.
-- Mephisto 2007-2016, Times Jumbo, TLS: no free source beyond TftT. Lucian
+- Mephisto 2007-2016, TLS: no free source beyond TftT. Times Jumbo from 2014: the Times feed (section 2). Lucian
   Poll's Goodreads blog covers only ~2019-2023 Jumbos.
 - Datasets: eigenfoo/cryptics (georgeho) is already used; mdda/cryptic-wordplay
   is mostly FT clues. No Mephisto, Azed or Sunday-only dataset exists.
