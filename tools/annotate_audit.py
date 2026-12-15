@@ -13,6 +13,9 @@ transcript, so the next thing to fix is whichever check or refusal costs the
 most sessions a turn. This reads the transcripts and says which, with no model
 call: every figure is arithmetic over the JSONL the CLI already wrote.
 
+--since/--until audit the sessions that ENDED (their last record) in [--since, --until), finished or
+not: the ledger (annotate_ledger.py) partitions by end, so consecutive windows hold each run once.
+
 A session is a transcript under $CLAUDE_CONFIG_DIR/projects/*cryptic*/ whose
 first user message starts with turn_cost.ANNOTATE_PREFIX (or hands it over, as a cold-solve run does). Findings are ranked by the
 share of the window's sessions they touch (one session counts once, however
@@ -516,6 +519,7 @@ def _advance(st, path, offset, kind):
             if rec.get("timestamp"):
                 st["t1"] = rec["timestamp"]
                 st["t0"] = st["t0"] or st["t1"]
+                st["done"] = False      # any dated record after the CLI's idle marker: work went on
                 # active time: gaps between consecutive records, minus the idle gap that ends
                 # at a resume after an outside stop (a stop may sit hours before --resume)
                 now = parse_ts(rec["timestamp"])
@@ -527,6 +531,11 @@ def _advance(st, path, offset, kind):
                         st["active_after_check_s"] += gap
                 if prev is None or now > prev or _is_resume(rec):
                     st["t_prev"] = now
+            if rec.get("type") == "cost-state":
+                # The CLI writes this undated record each time the run goes idle, and the run's
+                # last record when its process exits (759 of 759 transcripts older than 10 min).
+                st["done"] = True
+                continue
             msg = rec.get("message") or {}
             hooked = hook_report(rec)
             if hooked:
@@ -604,6 +613,8 @@ def _finish(st, templates, retired=()):
     first_usage = next(iter(turns.values()))[0]
     s.update(
         start=datetime.datetime.fromisoformat(t0.replace("Z", "+00:00")),
+        end=datetime.datetime.fromisoformat(t1.replace("Z", "+00:00")),
+        done=bool(st.get("done")),     # states cached before the marker was read lack it: age decides
         model=model, turns=len(turns),
         puzzles=len(ids) or 1, clues=clues_written(writes),
         source=st["source"],
@@ -870,8 +881,27 @@ def _cached_session(path, templates, retired, kind):
     return _finish(ent["state"], templates, retired)
 
 
-def sessions(since, templates, retired=(), kind="annotate"):
-    floor = since.timestamp() - 86400    # mtime is the LAST write; a run can start earlier
+# A session is FINISHED once its last record is the CLI's idle marker (`cost-state`, see _advance)
+# and DONE_GRACE_S have passed with nothing after it (a stop hook that sends the run on again does
+# so within seconds: 1.9 s in the one case seen), or, for a run killed before it could write the
+# marker, once it has been silent for QUIET_S.
+DONE_GRACE_S = 300
+QUIET_S = 1800
+
+
+def finished(s, now):
+    """True when session `s` (from sessions()) will write nothing more, as of `now`."""
+    idle = (now - s["end"]).total_seconds()
+    return idle >= (DONE_GRACE_S if s.get("done") else QUIET_S)
+
+
+def sessions(since, templates, retired=(), kind="annotate", by="start"):
+    """Sessions of `kind` that STARTED at or after `since` (by="start"), or that ENDED at or after it
+    (by="end": the last record's time, which the ledger partitions by, so each run is counted once,
+    when it has finished)."""
+    # mtime is the LAST write: a run that started before `since` may still be writing; one that
+    # ended at or after it was written at or after it
+    floor = since.timestamp() - (86400 if by == "start" else 60)
     for path in CLAUDE_DIR.glob("projects/*cryptic*/*.jsonl"):
         try:
             if path.stat().st_mtime < floor:
@@ -879,7 +909,7 @@ def sessions(since, templates, retired=(), kind="annotate"):
         except OSError:
             continue
         s = _cached_session(path, templates, retired, kind)
-        if s and s["start"] >= since:
+        if s and s[by] >= since:
             yield s
 
 
@@ -1214,16 +1244,38 @@ def _touches(r, key):
                  "waste:max_tokens": r["max_tokens"], "waste:cache_1h": r["cache_1h"]}.get(key))
 
 
-def window_audit(since, until, kind="annotate"):
-    """The exact window [since, until) as one dict: what the ledger row and --json print."""
+def window_audit(since, until, kind="annotate", now=None, min_start=None):
+    """The exact window [since, until) as one dict: what the ledger row and --json print.
+    The sessions are those that ENDED in it (their last record), each exactly once across
+    consecutive windows. With `now`, only sessions finished by then count (see finished()); with
+    `min_start`, only those that started at or after it (the changeover from start-partitioned rows)."""
     with _exclusive():
-        return _window_audit(since, until, kind)
+        return _window_audit(since, until, kind, now, min_start)
 
 
-def _window_audit(since, until, kind):
+def settled_until(since, until, now, min_start=None, kinds=("annotate", "hint")):
+    """The end of the ledger window that starts at `since`: `until`, or the last record of the earliest
+    session (of any kind) still running at `now`, whichever is first. Every session that ended before it has
+    finished, and a running one ends at or after it, so the next window (which starts here) takes it
+    whole when it finishes: nothing is lost, nothing counted twice."""
+    with _exclusive():
+        templates = load_templates(validator_source())
+        retired = retired_templates(since, templates)
+        cut = until
+        for kind in kinds:
+            for r in sessions(since, templates, retired, kind, by="end"):
+                if (min_start is None or r["start"] >= min_start) and not finished(r, now):
+                    cut = min(cut, r["end"])
+        save_session_cache()
+        return cut
+
+
+def _window_audit(since, until, kind, now=None, min_start=None):
     templates = load_templates(validator_source())
     retired = retired_templates(since, templates)
-    rows = [r for r in sessions(since, templates, retired, kind) if not until or r["start"] < until]
+    rows = [r for r in sessions(since, templates, retired, kind, by="end")
+            if (not until or r["end"] < until) and (not now or finished(r, now))
+            and (min_start is None or r["start"] >= min_start)]
     save_session_cache()
     s = summarise(rows)
     return {"since": since.isoformat(), "until": until.isoformat() if until else None,
@@ -1248,7 +1300,7 @@ def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--hours", type=int, default=48)
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--since", help="audit exactly [--since, --until) (ISO time) instead of --hours windows")
+    ap.add_argument("--since", help="audit the sessions that ENDED in [--since, --until) (ISO time; finished or not) instead of --hours windows")
     ap.add_argument("--until", help="with --since: end of the window (default now)")
     ap.add_argument("--wake", action="store_true", help="save the report, wake the room with one fix target")
     ap.add_argument("--dry-run", action="store_true", help="with --wake: print, send nothing")

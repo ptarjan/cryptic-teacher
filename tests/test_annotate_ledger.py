@@ -285,5 +285,86 @@ check(("No recurring cause" in t1, "1 of" in t1, "Payback:" in t1, "Top cause:" 
       "thin cause: no Top cause, no Payback line, counts stated")
 check("of sessions (" in text and "runs)" in text, True, "a named cause states its window and counts")
 
+# A row counts each session once, when it has finished (partitioned by END). Fake transcripts in a
+# temp CLAUDE dir: a running session is left out and then counted in full by the next row; a killed
+# one (no idle marker) is counted once it has been silent long enough; the first row after rows
+# written by START does not recount the sessions that started before the last old row's end.
+def sess_time(h, m, sec=0):
+    return datetime.datetime(2026, 12, 15, h, m, sec, tzinfo=datetime.timezone.utc)
+
+def stamp(t):
+    return t.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+def msg(t, mid, clues=0, pid="x-1"):
+    content = [{"type": "text", "text": "ok"}]
+    if clues:
+        body = "{\n" + ",\n".join(f'  "{i}-across": {{}}' for i in range(1, clues + 1)) + "\n}"
+        content = [{"type": "tool_use", "id": "tu" + mid, "name": "Write",
+                    "input": {"file_path": f"/w/tools/_ann_{pid}.json", "content": body}}]
+    return {"type": "assistant", "timestamp": stamp(t), "uuid": "u" + mid + stamp(t),
+            "message": {"id": mid + stamp(t), "model": "claude-sonnet-4-5", "content": content,
+                        "usage": {"input_tokens": 100, "output_tokens": 50}}}
+
+def write_session(path, pid, t0, t1, clues, done, prompt="Annotate the crossword {} in this repo", append=False):
+    """A transcript from t0 to t1 (one record each end, one in the middle); the Write of `clues`
+    annotations sits at the middle. done: ends with the CLI's undated idle marker."""
+    recs = [] if append else [{"type": "user", "timestamp": stamp(t0), "message": {"role": "user", "content": prompt.format(pid)}}]
+    recs += [msg(t0 + (t1 - t0) / 2, pid + "m", clues, pid), msg(t1, pid + "e")]
+    if done:
+        recs.append({"type": "cost-state", "sessionId": pid})
+    with open(path, "a" if append else "w") as fh:
+        for r in recs:
+            fh.write(json.dumps(r) + "\n")
+    os.utime(path, (t1.timestamp(), t1.timestamp()))
+
+A.CLAUDE_DIR = pathlib.Path(tempfile.mkdtemp())
+tdir = A.CLAUDE_DIR / "projects" / "-t-cryptic-x"
+tdir.mkdir(parents=True)
+A._SESSION_CACHE_FILE = A.CLAUDE_DIR / "audit-sessions.pickle"
+A._LOCK_FILE = A.CLAUDE_DIR / "audit.lock"
+A._CACHE_DIR = A.CLAUDE_DIR
+A.validator_source = lambda: ""
+A.retired_templates = lambda since, templates: {}
+L.LEDGER = A.CLAUDE_DIR / "ledger.jsonl"
+L.MIN_SESSIONS = 2
+
+a = lambda n: str(tdir / (n + ".jsonl"))
+# the last old row (no `basis`) ended 04:00; "old" started before that and was counted there
+L.LEDGER.write_text(json.dumps({"start": "2026-12-15T03:00:00+00:00", "end": sess_time(4, 0).isoformat(),
+                                "sessions": 5, "clues": 28, "cost": 1.0}) + "\n")
+write_session(a("old"), "old-1", sess_time(3, 50), sess_time(4, 10), 30, True)
+write_session(a("s1"), "s1-1", sess_time(4, 5), sess_time(4, 15), 10, True)
+write_session(a("s2"), "s2-1", sess_time(4, 6), sess_time(4, 20), 12, True)
+write_session(a("k"), "k-1", sess_time(4, 0, 30), sess_time(4, 1, 30), 5, False)      # killed: no marker
+write_session(a("r"), "r-1", sess_time(4, 10), sess_time(4, 28), 0, False)            # still running
+write_session(a("h"), "h-1", sess_time(4, 8), sess_time(4, 12), 7, True,
+              prompt="In this repo, add the missing hints of {}")
+clock1 = sess_time(4, 40)
+with A._exclusive():
+    row1 = L._record(clock1, None, None, False, clock=clock1)
+check((row1["sessions"], row1["clues"], row1["wall_min"]), (3, 27, 25.0),
+      "row 1 holds the finished sessions only: not the old row's, not the running one")
+check(row1["end"], sess_time(4, 28).isoformat(), "row 1 ends where the running session's last record is")
+check(row1.get("basis"), "end", "new rows say they are partitioned by end")
+hint1 = [r for r in L.read_ledger(kind="hint")]
+check([(r["sessions"], r["clues"]) for r in hint1], [(1, 7)], "the hint row counts its finished session")
+
+# the running session finishes (and a new one runs and finishes): row 2 takes them whole
+write_session(a("r"), "r-1", sess_time(4, 28), sess_time(4, 50), 20, True, append=True)
+write_session(a("n"), "n-1", sess_time(4, 35), sess_time(4, 45), 6, True)
+clock2 = sess_time(5, 0)
+with A._exclusive():
+    row2 = L._record(clock2, None, None, False, clock=clock2)
+check((row2["sessions"], row2["clues"], row2["wall_min"]), (2, 26, 50.0),
+      "row 2 counts the session that was running, in full, and the new one")
+check((row2["start"], row1["sessions"] + row2["sessions"], row1["clues"] + row2["clues"]),
+      (row1["end"], 5, 53), "every session counted once across the two rows")
+check(len(L.read_ledger(kind="hint")), 1, "no hint session, no second hint row")
+
+# finished(): the idle marker plus a grace, else half an hour of silence
+fin = lambda done, idle_min: A.finished({"end": sess_time(4, 0), "done": done}, sess_time(4, 0) + datetime.timedelta(minutes=idle_min))
+check((fin(True, 1), fin(True, 6), fin(False, 20), fin(False, 31)), (False, True, False, True),
+      "finished: marker + grace, or a long silence")
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

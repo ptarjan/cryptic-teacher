@@ -13,6 +13,17 @@ tools/annotate_audit.py's window audit over [end of the last ledger row, now),
 appends one JSON line to ~/.cache/annotate_cost_ledger.jsonl, then applies the
 wake rule. No model call anywhere: it is arithmetic over the CLI's transcripts.
 
+12-15: a row counts each session once, when it has FINISHED. Windows are partitioned by a
+session's END (its last record) and hold only finished sessions (annotate_audit.finished: the
+CLI's idle marker plus a short grace, or half an hour of silence for a killed run). A row's end is
+`now`, or the last record of the earliest session still running, whichever is first, so a running
+session is left out and the next row (which starts there) takes it whole. Before this the window was
+partitioned by START: a run still going at `record` time put its minutes so far and no clues in one
+row, and no later row ever counted the rest (the 12-15 07:28 row: 28 clues over 7.21 min of mostly
+in-flight cold solves, a false +87% alarm). Rows written this way carry `"basis": "end"`; the first
+one after older rows counts only sessions that started after the last old row's end, so nothing
+an old row counted is counted again.
+
 A window with fewer than MIN_SESSIONS sessions writes no row, and the next one
 reaches back to the same start (at most MAX_WINDOW_H), so thin runs accumulate.
 
@@ -218,6 +229,7 @@ def make_row(res, sha, kind="annotate"):
     if res.get("wall_min") is not None:   # 11-21: wall time is the headline; older rows lack it
         row["wall_min"] = res["wall_min"]
         row["wall_s_per_clue"] = res.get("wall_s_per_clue")
+    row["basis"] = "end"      # sessions counted when finished, partitioned by end (older rows: by start)
     if kind != "annotate":
         row["kind"] = kind    # annotation rows stay as they were: no field
         row["top_causes"] = []
@@ -663,23 +675,32 @@ def record(since=None, until=None, dry_run=False):
         return _record(now, since, until, dry_run)
 
 
-def _record(now, since, until, dry_run):
+def _record(now, since, until, dry_run, clock=None):
     rows = read_ledger()
+    min_start = None
     if since is None:
         floor = now - datetime.timedelta(hours=MAX_WINDOW_H)
         since = max(parse(rows[-1]["end"]), floor) if rows else now - datetime.timedelta(hours=FIRST_WINDOW_H)
-    res = audit.window_audit(since, now)
-    res["until"] = now.isoformat()
+        if rows and rows[-1].get("basis") != "end":
+            # The last row was partitioned by start: it already counted every session that started
+            # before its end (a running one for its minutes so far). Those are not counted again.
+            min_start = parse(rows[-1]["end"])
+    # `now` bounds the window when --until is given, but "finished" is judged at the real time
+    clock = clock or now_utc()
+    end = audit.settled_until(since, now, clock, min_start)
+    if end <= since:
+        print(f"annotate ledger: nothing has finished since {since.isoformat()} - no row")
+        return None
+    res = audit.window_audit(since, end, now=clock, min_start=min_start)
     if res["sessions"] < MIN_SESSIONS:
-        print(f"annotate ledger: {res['sessions']} sessions since {since.isoformat()}, under "
+        print(f"annotate ledger: {res['sessions']} finished sessions since {since.isoformat()}, under "
               f"{MIN_SESSIONS} - no row")
         return None
     row = make_row(res, master_sha())
     print("annotate ledger row: " + json.dumps(row))
     # The same window's hint-backfill sessions: one row of their own, so the review reports
     # their $/clue apart from annotation's (none when no backfill ran).
-    hint = audit.window_audit(since, now, HINT)
-    hint["until"] = now.isoformat()
+    hint = audit.window_audit(since, end, HINT, now=clock, min_start=min_start)
     hint_row = make_row(hint, row["sha"], HINT) if hint["sessions"] else None
     if hint_row:
         print("annotate ledger hint row: " + json.dumps(hint_row))
