@@ -12,7 +12,10 @@ puzzle's blocks (SOLUTION_BLOCKS), lengths and crossings before an answer files.
 each paper's cached words alike, but only the FT span is set); the 210 FT pages where neither reader's text parses (heading number on
 another line, or "SOLUTION TO PUZZLE" torn).
 Due: a Gale FT scan under a current key with a title and no SOL_AFTER_TITLE stamp, of an edition that prints the solution of a filed
-puzzle still lacking answers (solution_serving: the measured lags), read before the cutoff; no older specific reason."""
+puzzle still lacking answers (solution_serving: the measured lags), read before the cutoff, and whose cached whole-page reads
+(none cached: not due) give sol_after_title a heading the scan lacks (fa.sol_after_title_gains, memoised per edition); no older specific reason."""
+from pathlib import Path
+
 from fix_reasons import Reason
 
 TEXT = "Gale FT page printing the solution of an unanswered puzzle, its heading read against the page's late-found title since"
@@ -43,7 +46,9 @@ def rescan(row):
     except ValueError:
         return False
     return (row.get("scanKey") in fa.current_keys(fa.GALE_FT) and day in hosts()
-            and fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)))
+            and fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD))
+            # only where the cached page words, read as sol_after_title reads them, give a heading the scan lacks
+            and fa.sol_after_title_gains(Path(row["edition"]), scan))
 
 
 def due(row):

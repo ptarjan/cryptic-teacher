@@ -10619,6 +10619,21 @@ def sol_after_title(d, found):
     return run_on_added(d, found, SOL_AFTER_TITLE, titled_solutions(FT_SOLUTION_SPAN))
 
 
+#: {(edition dir, its titles' (leaf, number)s, its solutions' numbers): whether sol_after_title adds a heading}, per process.
+_SOL_AFTER_GAINS = {}
+
+
+def sol_after_title_gains(d, found):
+    """Whether sol_after_title adds a solution heading to scan `found` of edition directory `d`: its own reading of the cached
+    whole-page reads (run_on_added; none cached, none added), made once per (edition, titles, solutions) a process, so a plan asks
+    the files once of a row already ruled out."""
+    key = (str(d), tuple(sorted((p["leaf"], p["number"]) for p in found.get("puzzles") or ())),
+           tuple(sorted(s["number"] for s in found.get("solutions") or ())))
+    if key not in _SOL_AFTER_GAINS:
+        _SOL_AFTER_GAINS[key] = len(sol_after_title(d, found).get("solutions") or ()) > len(found.get("solutions") or ())
+    return _SOL_AFTER_GAINS[key]
+
+
 #: TELE_PRIZE_WHOLE: the stamp of a Gale Telegraph scan tele_prize_whole looked over: its TELE_PRIZE_WHOLE rescan is done.
 TELE_PRIZE_WHOLE = "telePrizeWhole"
 
