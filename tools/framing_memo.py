@@ -55,8 +55,51 @@ def memoised(framings, kept=None):
     return memoed
 
 
+#: read_lattice answers kept (each a few KB of small dicts).
+KEEP_LATTICES = 16
+
+_LATTICES = collections.OrderedDict()
+
+
+def memoised_lattice(read_lattice, kept=None):
+    """`read_lattice` with its answers kept by every input it reads: the picture's bytes, shape and dtype, the rules' values,
+    the grid and the block agreement given. read_lattice reads the cells' letters off those alone (the recogniser's words are
+    kept by pixels already, the classifier and word lists are fixed), and takes no enumeration: solved() reads the same
+    grid for each window's enumerations, and read_framed fits those only after the lattices are read. A caller gets a copy."""
+    kept = _LATTICES if kept is None else kept
+
+    def memoed(gray, ys, xs, grid, blocks=None):
+        try:
+            import numpy as np
+            key = (gray.shape, str(gray.dtype), hashlib.sha1(gray.tobytes()).digest(), repr(np.asarray(ys).tolist()),
+                   repr(np.asarray(xs).tolist()), json.dumps(list(grid)), repr(blocks))
+        except (AttributeError, TypeError, ValueError):
+            return read_lattice(gray, ys, xs, grid, blocks)
+        got = kept.get(key)
+        if got is None:
+            out = read_lattice(gray, ys, xs, grid, blocks)
+            kept[key] = copy.deepcopy(out)
+            while len(kept) > KEEP_LATTICES:
+                try:
+                    kept.popitem(last=False)
+                except KeyError:
+                    break
+            return out
+        try:
+            kept.move_to_end(key)
+        except KeyError:
+            pass
+        return copy.deepcopy(got)
+    memoed.__doc__ = read_lattice.__doc__
+    memoed.memoed_lattice = True
+    return memoed
+
+
 def install():
-    """Rebind trove_solution_ocr.framings (every caller, solution_cells and the filers too, looks it up by that name)."""
+    """Rebind trove_solution_ocr.framings and read_lattice (every caller, solution_cells and the filers too, looks them up by
+    those names)."""
     import trove_solution_ocr
     if not getattr(trove_solution_ocr.framings, "memoed_framings", False):
         trove_solution_ocr.framings = memoised(trove_solution_ocr.framings)
+    if not getattr(trove_solution_ocr.read_lattice, "memoed_lattice", False):
+        trove_solution_ocr.read_lattice = memoised_lattice(trove_solution_ocr.read_lattice)

@@ -56,4 +56,25 @@ assert len(calls) == 4, "a refusal is not kept: it is asked again"
 for k in range(framing_memo.KEEP + 3):
     memo(gray + 2 + k, grid)
 assert len(kept) <= framing_memo.KEEP
+
+# read_lattice: kept by every input, a copy each call
+lcalls = []
+
+
+def read_lattice(g, ys, xs, grid, blocks=None):
+    lcalls.append(1)
+    return {("1", "across"): "AB"}, {"blocks": blocks}, {(0, 0): "A"}, {("1", "across"): {"AB"}}
+
+
+lat = framing_memo.memoised_lattice(read_lattice, collections.OrderedDict())
+first = lat(gray, [0, 1], [0, 1], grid, 0.9)
+again = lat(gray.copy(), [0, 1], [0, 1], grid, 0.9)
+assert lcalls == [1] and again == first and again is not first
+again[3][("1", "across")].add("CD")
+assert lat(gray, [0, 1], [0, 1], grid, 0.9)[3][("1", "across")] == {"AB"}, "a caller's change reached the kept answer"
+lat(gray, [0, 1], [0, 1], grid, 0.8)
+lat(gray, [0, 2], [0, 1], grid, 0.9)
+lat(gray, [0.0, 1.0], [0, 1], grid, 0.9)
+lat(gray + 1, [0, 1], [0, 1], grid, 0.9)
+assert len(lcalls) == 5, "every input is part of the key"
 print("ok")
