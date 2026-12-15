@@ -16917,7 +16917,7 @@ def garbled_vouched(body, readers, enum, cells, printed):
         vouched.append(flag.group(2))
 
 
-def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None):
+def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, exact=False):
     """(body, count) of reread `text` of clue `lid` (a light of `cells` squares) when it is whole, clean and like `theirs`, else None.
     The reread is cut to the clue's own lines (garbled_own). With `readers` (the OCR readers' texts of the clue) a flagged word an
     OCR reader prints just so stands (garbled_vouched), and the words so taken are appended to the `vouched` list given."""
@@ -16941,32 +16941,109 @@ def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None):
         return None  # a letter-spaced word ("A m p h i b i a n") is respaced, never filed as it stands
     if SequenceMatcher(None, words_of(body), words_of(clue_text.head_off(str(theirs)))).ratio() < AGREE_SIMILAR:
         return None
+    if exact and not any(words_of(ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(r)))) == words_of(body) for r in readers):
+        return None  # BAND_ASK: the reread and an OCR reader are the two readers: a word they differ on is no clue
     if vouched is not None:
         vouched.extend(taken)
     return body, enum
+
+
+def tiled(columns, lines, lid, lengths):
+    """Whether the `lines` of clue `lid` (ocr_retry.clue_lines of one reader's `columns`) stand between the lines of the clues of the
+    lights either side of it in the clue list, with no line over: the clue before ends on the line above its first and the clue after
+    opens on the line under its last, in the one column; across a column's break (the neighbour's lines in another column) the clue is
+    that column's first or last line, under its heading. A neighbour whose lines the reader lost, or one line standing between, is no
+    sequence: the clue may be a run's tail or hold a neighbour's words."""
+    number, way = lid.split("-")
+    names = sorted(int(k.split("-")[0]) for k in lengths if k.endswith("-" + way))
+    col = next((c for c in columns if lines and lines[0] in c), None)
+    if col is None or any(line not in col for line in lines):
+        return False
+    first, last = col.index(lines[0]), col.index(lines[-1])
+    if last - first != len(lines) - 1:
+        return False
+
+    def neighbour(n):
+        return ocr_retry.clue_lines({"ch": columns}, f"{n}-{way}")[0]
+
+    before = [m for m in names if m < int(number)][-1:]
+    after = [m for m in names if m > int(number)][:1]
+    if before:
+        a = neighbour(before[0])
+        if not a or not re.search(r"\)\W*$", str(a[-1][4])):
+            return False
+        if a[-1] in col:
+            if col.index(a[-1]) != first - 1:
+                return False
+        elif first and not ocr_retry.HEADING_START.match(str(col[first - 1][4])):
+            return False
+    elif first and not ocr_retry.HEADING_START.match(str(col[first - 1][4])):
+        return False
+    if after:
+        b = neighbour(after[0])
+        if not b:
+            return False
+        if b[0] in col:
+            if col.index(b[0]) != last + 1:
+                return False
+        elif last != len(col) - 1:
+            return False
+    elif last + 1 < len(col) and ocr_retry.NUMBERED_LINE.match(str(col[last + 1][4])) is None \
+            and not ocr_retry.HEADING_START.match(str(col[last + 1][4])):
+        return False
+    return True
+
+
+#: BAND_ASK (read-time, any paper whose page has its columns' lines; no scan, solution or key reads it). Measured on the 210 unfiled
+#: pages whose only blanks are 1-3 lights "no reading laid a clue on it" (318 lights, 12-15): for 200 of them a page reader prints a
+#: line opening on the number, so lost_lines skipped the light (lost_line_band: a reader that has the line is not rereading it) and
+#: garbled_lines refused the page (every blank had to be a flagged word's), so no reread ever read the band. Such a light whose own
+#: lines a reader's columns hold under its heading, between its neighbours' lines (tiled), is read from that band as a flagged
+#: word's clue is (Tesseract variants, then the VLM crop), and the reread is taken only when its words are an OCR reader's words
+#: exactly (garbled_accept's `exact`): the reread and that reader are the two readers, a word they differ on is refused.
+def band_readers(cols, lid, lengths):
+    """{reader: columns} of the readers whose own lines for clue `lid` stand tiled between its neighbours' (tiled): the band's cols."""
+    out = {}
+    for reader in ("ch", "en5", "times", "djvu"):
+        if reader not in cols:
+            continue
+        try:
+            lines, _ = ocr_retry.clue_lines({reader: cols[reader]}, lid)
+            if lines and tiled(cols[reader], lines, lid, lengths):
+                out[reader] = cols[reader]
+        except (TypeError, ValueError, IndexError, AttributeError):
+            continue
+    return out
 
 
 def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False):
     """(laid, blank, {light}) with each blank light a flagged word blocks (GARBLED_LINE) filled from its own line band's reread.
     A light whose band is not found, or whose reread is not accepted, stays blank as it was; the VLM is asked when `ask`."""
     todo = sorted(blank)
-    if not todo or len(todo) > LOST_LINE_MOST or not all(garbled_blank(blank[lid]) and lid in lengths for lid in todo):
+    if not todo or len(todo) > LOST_LINE_MOST or not all(
+            (garbled_blank(blank[lid]) or str(blank[lid]).startswith(LOST_WHY_REASON)) and lid in lengths for lid in todo):
+        return laid, blank, set()
+    # BAND_ASK: a light no reading laid is read from the band of the lines a reader holds for it, tiled between its neighbours'; one
+    # whose lines no reader holds so is no band, and a page with such a blank is not asked (it could not be made whole).
+    own = {lid: band_readers(cols, lid, lengths) for lid in todo if not garbled_blank(blank[lid])}
+    if not all(own.values()):
         return laid, blank, set()
     laid, blank, got = dict(laid), dict(blank), set()
     for lid in todo:
         enum_group = laid.get(lid) or ("", None, None)
         cells = sum(lengths.get(i, 0) for i in enum_group[2] or [lid])
+        exact = lid in own
         try:
-            found = garbled_band(cols, lid)
+            found = garbled_band(own.get(lid, cols), lid)
             if not found:
                 continue
             band, theirs = found
             read = None
-            readers, vouched = garbled_readers(cols, lid), []
+            readers, vouched = garbled_readers(own.get(lid, cols), lid), []
             text = lost_line_text(img, band, lid, cells)
             if text:
                 read = garbled_accept(f"{lid.split('-')[0]} {text[0]} ({text[1]})", lid, cells, printed.get(lid, ()), theirs,
-                                      readers, vouched)
+                                      readers, vouched, exact)
             if not read and ask:
                 box = (max(0, int(band[2]) - ocr_retry.PAD_X), max(0, int(band[0]) - ocr_retry.PAD_Y),
                        int(band[3]) + ocr_retry.PAD_X, int(band[1]) + ocr_retry.PAD_Y)
@@ -16974,7 +17051,7 @@ def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False):
                 if not vlm.too_small(box):
                     with vlm.because("garbled:" + lid):
                         reply = vlm.read(vlm.crop(img, box))
-                    read = garbled_accept(reply, lid, cells, printed.get(lid, ()), theirs, readers, vouched)
+                    read = garbled_accept(reply, lid, cells, printed.get(lid, ()), theirs, readers, vouched, exact)
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
             read = None
         if read:
