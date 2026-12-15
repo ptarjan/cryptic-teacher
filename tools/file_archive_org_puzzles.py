@@ -29171,7 +29171,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
                 and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
                 and not reframe_stale(kept) and not latticed_stale(kept) and not raw_stale(kept, d, sol["number"])
                 and not softy_stale(kept) and not second_vote_stale(kept) and not strip_stale(kept)
-                and not matched_stale(kept) and not fitted_stale(kept)):
+                and not matched_stale(kept) and not fitted_stale(kept) and not owned_stale(kept)):
             return few_unsure(kept["answers"], kept["stats"], grid)
     img = page(d, leaf)
     answers, stats = read_solution(img, sol, grid, above=above, lean=lean, enums=enums)
@@ -29181,7 +29181,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
                                "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
                                "clashed": True, "reframed": True, "raw": True, "softy": True,
-                               "latticed": True, "voted": True, "stripped": True, "gridMatched": True, "fitted": True}))
+                               "latticed": True, "voted": True, "stripped": True, "gridMatched": True, "fitted": True, "owned": True}))
     tmp.replace(path)
     return few_unsure(answers, stats, grid)
 
@@ -29327,6 +29327,135 @@ def partial_lattice(gray, grid, sides=REFRAME_SIDES, keep=3):
     return score, agree / over, int(round(over)), (x0, y0, x0 + cols * pitch, y0 + rows * pitch), pitch
 
 
+#: The agreement an own_lattice frame stands at in reframed.
+OWN_LATTICE_BLOCKS = 0.95
+
+
+def own_lattice(gray, grid, sides=REFRAME_SIDES, keep=3):
+    """(score, agreement, overlap, box, pitch) of the lattice of `grid` in `gray` like partial_lattice, found where partial_lattice's
+    cannot: its light/block cut is Otsu's over EVERY cell the lattice lays on the window, the clue text round a grid included, so a
+    window larger than the grid moves the cut off the grid's own cells (12-15, ftcryptic-9182 and telegraph-14301: the grid's own window
+    scores 0.94 and 0.88, the same grid in the heading's reach 0.80 and 0.84, a pitch-13 lattice laid over text columns winning). Here a
+    lattice's cells are ranked by their contrast (the mean paper share of the cells `grid` leaves light less that of its blocks, a lattice
+    off the grid has none) and the cut is Otsu's over the cells under the grid alone; `agreement` is the share of those that part where
+    `grid` does. Pure: coarse on a half-size window, the `keep` best refined on the full one."""
+    import numpy as np
+    rows, cols = len(grid), len(grid[0])
+    light = np.array([[ch != "#" for ch in row] for row in grid])
+    n_light, n_block = int(light.sum()), int((~light).sum())
+    paper = (gray >= trove_grid.otsu(gray)).astype(np.float64)
+
+    def integral(p):
+        out = np.zeros((p.shape[0] + 1, p.shape[1] + 1))
+        out[1:, 1:] = p.cumsum(0).cumsum(1)
+        return out
+
+    def shares(inte, pitch, ox, oy):
+        h, w = inte.shape[0] - 1, inte.shape[1] - 1
+        nx, ny = int((w - ox) // pitch), int((h - oy) // pitch)
+        if nx < 3 or ny < 3:
+            return None
+        m = pitch * MATCH_MARGIN
+        j, i = np.arange(nx), np.arange(ny)
+        xa, xb = np.round(ox + j * pitch + m).astype(int), np.round(ox + (j + 1) * pitch - m).astype(int)
+        ya, yb = np.round(oy + i * pitch + m).astype(int), np.round(oy + (i + 1) * pitch - m).astype(int)
+        total = inte[np.ix_(yb, xb)] - inte[np.ix_(ya, xb)] - inte[np.ix_(yb, xa)] + inte[np.ix_(ya, xa)]
+        return total / np.maximum((yb - ya)[:, None] * (xb - xa)[None, :], 1)
+
+    def cross(a, b, hh, ww):
+        pa, pb = np.zeros((hh, ww)), np.zeros((hh, ww))
+        pa[:a.shape[0], :a.shape[1]], pb[:b.shape[0], :b.shape[1]] = a, b
+        return np.fft.irfft2(np.fft.rfft2(pa) * np.conj(np.fft.rfft2(pb)), s=(hh, ww))
+
+    def cut_of(vals):
+        levels = np.sort(vals.ravel())
+        if levels.size < 2:
+            return None
+        w0 = np.arange(1, levels.size)
+        m0 = np.cumsum(levels)[:-1] / w0
+        m1 = (levels.sum() - np.cumsum(levels)[:-1]) / (levels.size - w0)
+        k = int(np.argmax(w0 * (levels.size - w0) * (m0 - m1) ** 2))
+        return (levels[k] + levels[k + 1]) / 2
+
+    def best_shift(share):
+        """(rank, di, dj) of the shift laying the grid's cell (i, j) on `share`'s (i + di, j + dj) of most contrast, at least half
+        the grid's cells on it, some of its light and of its block cells."""
+        ny, nx = share.shape
+        hh, ww = ny + rows, nx + cols
+        on_light, on_block = light.astype(float), (~light).astype(float)
+        ones = np.ones_like(share)
+        s_l, s_b = cross(share, on_light, hh, ww), cross(share, on_block, hh, ww)
+        o_l, o_b = cross(ones, on_light, hh, ww), cross(ones, on_block, hh, ww)
+        over = o_l + o_b
+        ok = (over >= rows * cols / 2 - 0.5) & (o_l >= 0.3 * n_light) & (o_b >= 0.3 * n_block)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            rank = np.where(ok, (s_l / o_l - s_b / o_b) * np.minimum(over / (rows * cols), 1.0), -np.inf)
+        k = np.unravel_index(int(np.argmax(rank)), rank.shape)
+        if not np.isfinite(rank[k]):
+            return None
+        di = int(k[0]) if k[0] < ny else int(k[0]) - hh
+        dj = int(k[1]) if k[1] < nx else int(k[1]) - ww
+        return float(rank[k]), di, dj
+
+    def agreement(share, di, dj):
+        ny, nx = share.shape
+        i0, j0, i1, j1 = max(di, 0), max(dj, 0), min(di + rows, ny), min(dj + cols, nx)
+        if i1 <= i0 or j1 <= j0:
+            return 0.0, 0
+        under = share[i0:i1, j0:j1]
+        cut = cut_of(under)
+        if cut is None:
+            return 0.0, 0
+        return float(((under > cut) == light[i0 - di:i1 - di, j0 - dj:j1 - dj]).sum()), under.size
+
+    def search(inte, pitches, xs, ys, top):
+        found = []
+        for pitch in pitches:
+            for ox in xs(pitch):
+                for oy in ys(pitch):
+                    share = shares(inte, pitch, ox, oy)
+                    got = None if share is None else best_shift(share)
+                    if got is not None:
+                        agree, over = agreement(share, got[1], got[2])
+                        found.append((got[0], agree / over if over else 0.0, over, got[1], got[2], float(pitch), float(ox), float(oy)))
+        found.sort(reverse=True)
+        return found[:top]
+
+    h2, w2 = paper.shape[0] // 2, paper.shape[1] // 2
+    if h2 < 3 or w2 < 3:
+        return None
+    small = paper[:h2 * 2, :w2 * 2].reshape(h2, 2, w2, 2).mean(axis=(1, 3))
+    lo, hi = sides[0] / max(rows, cols) / 2, sides[1] / min(rows, cols) / 2
+    coarse = search(integral(small), np.arange(lo, hi + 1e-9, 0.5), lambda p: np.arange(0, p, 2.0), lambda p: np.arange(0, p, 2.0), keep)
+    inte = integral(paper)
+    best = None
+    for *_, pitch, ox, oy in coarse:
+        pitch, ox, oy = pitch * 2, ox * 2, oy * 2
+        for got in search(inte, np.arange(pitch - 1.0, pitch + 1.0 + 1e-9, 0.25), lambda p: np.arange(ox - 3, ox + 3.5, 1.0),
+                          lambda p: np.arange(oy - 3, oy + 3.5, 1.0), 1):
+            if best is None or got > best:
+                best = got
+    if best is None:
+        return None
+    score, agree, over, di, dj, pitch, ox, oy = best
+    x0, y0 = ox + dj * pitch, oy + di * pitch
+    h, w = paper.shape
+
+    def frame_contrast(p, x, y):
+        """Mean paper of the light cells less that of the blocks, over the pixels of the lattice inside the window (partial_lattice's)."""
+        xe = np.clip(np.round(x + np.arange(cols + 1) * p).astype(int), 0, w)
+        ye = np.clip(np.round(y + np.arange(rows + 1) * p).astype(int), 0, h)
+        ink = np.diff(np.diff(inte[np.ix_(ye, xe)], axis=0), axis=1)
+        area = np.outer(np.diff(ye), np.diff(xe))
+        return ink[light].sum() / max(area[light].sum(), 1) - ink[~light].sum() / max(area[~light].sum(), 1)
+
+    slack = np.arange(-int(pitch // 4), int(pitch // 4) + 1)
+    _, pitch, x0, y0 = max((frame_contrast(p, x, y), p, x, y) for p in pitch + np.arange(-1.0, 1.01, 0.25)
+                           for x in x0 + slack for y in y0 + slack)
+    pitch, x0, y0 = float(pitch), float(x0), float(y0)
+    return score, agree, over, (x0, y0, x0 + cols * pitch, y0 + rows * pitch), pitch
+
+
 def heading_prints_number(sol):
     """Whether the cached whole-page reads of `sol`'s leaf (never made here) hold the puzzle's own number in the words round
     its solution heading's box ("SOLUTION TO PUZZLE No. 954", "No. 1,255" on the line under it): a number a heading prints, not one a
@@ -29465,6 +29594,12 @@ def fitted_stale(kept):
     return not kept.get("fitted") and (kept.get("stats") or {}).get("refused") == BLOCKS_REFUSED
 
 
+def owned_stale(kept):
+    """Whether solved()'s kept reading `kept` was refused for its blocks before reframed looked for the lattice by the grid's own cells
+    (own_lattice; no "owned" mark): read again once, the kept code key the same (reframed is outside read_solution's reach)."""
+    return not kept.get("owned") and (kept.get("stats") or {}).get("refused") == BLOCKS_REFUSED
+
+
 def reframed(img, sol, grid, above, lean, enums, answers, stats):
     """(answers, stats) of solved()'s reading of `sol`'s solution grid on `img` (its page): read_solution's when it was not
     refused for its blocks (BLOCKS_REFUSED), else the grid read again where partial_lattice puts it. Cause (12-05, 30 of
@@ -29488,9 +29623,18 @@ def reframed(img, sol, grid, above, lean, enums, answers, stats):
     top, foot = (max(0, y0 - reach), min(img.height, y1 + reach // 2)) if above else \
         (max(0, y0 - reach // 2), min(img.height, y1 + reach))
     window = img.crop((left, top, right, foot))
-    got = partial_lattice(np.asarray(window.convert("L"), dtype=np.uint8), grid)
-    if got is None or got[1] < SOLUTION_BLOCKS:
-        return answers, stats
+    gray = np.asarray(window.convert("L"), dtype=np.uint8)
+    got = partial_lattice(gray, grid)
+    # Where the cut over the window's every cell finds no lattice at SOLUTION_BLOCKS, the grid's own cells' cut may (own_lattice).
+    owned = got is None or got[1] < SOLUTION_BLOCKS
+    if owned:
+        got = own_lattice(gray, grid)
+        # a cut taken from the lattice's own cells fits any lattice better than the window's, so it stands for the whole grid in the
+        # window at OWN_LATTICE_BLOCKS (the true grids it found: 0.956-1.0; a neighbour's grid laid on the same picture: 0.86-0.91)
+        if got is not None and (got[1] < OWN_LATTICE_BLOCKS or got[2] < len(grid) * len(grid[0])):
+            got = None
+    if got is None or got[1] < SOLUTION_BLOCKS or (owned and not heading_pairs(sol)):
+        return answers, stats  # a lattice found by the grid's own cells stands only where the page proves the heading the puzzle's own
     _, agreement, _, (bx0, by0, bx1, by1), pitch = got
     # The grid stands in the heading's column, not in a neighbour's.
     if bx1 + left <= x0 or bx0 + left >= x1:
@@ -29520,7 +29664,7 @@ def reframed(img, sol, grid, above, lean, enums, answers, stats):
         read = lettered_fit(read, grid, enums) if heading_pairs(sol) else None
         if read is None:
             return answers, stats
-    return {f"{n}-{k}": w for (n, k), w in read.items()}, {**more, "reframed": round(agreement, 3), **({"lettered": True} if fitted else {})}
+    return {f"{n}-{k}": w for (n, k), w in read.items()}, {**more, "reframed": round(agreement, 3), **({"lettered": True} if fitted else {}), **({"ownCut": True} if owned else {})}
 
 
 def reframe_stale(kept):
