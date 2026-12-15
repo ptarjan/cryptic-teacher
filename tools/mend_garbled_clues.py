@@ -45,6 +45,8 @@ import sys
 from pathlib import Path
 
 import dashes
+import quotes
+from clue_text import as_digits
 from groups import entry_id
 
 READERS = ("ch", "en5")
@@ -60,7 +62,6 @@ COUNT_LINE = re.compile(r"^[(（]?\s*([\dSsIlOo][\dSsIlOo,\-–.\s]*?)\s*[)）]?
 #: How far a continuation line may run past the right of its column's numbered lines (it is set in from the number).
 INDENT = 40
 HEADING = re.compile(r"^\W*(across|down)\W*$", re.IGNORECASE)
-DIGIT_OF = str.maketrans("SsIlOo|", "5511001")
 
 
 def reading_lines(words):
@@ -96,7 +97,7 @@ def plain_lines(text):
 
 def _count_of(chars):
     """The digits of a count read as `chars` ("S-4" is [5, 4]), or None."""
-    got = [int(n) for n in re.findall(r"\d+", chars.translate(DIGIT_OF))]
+    got = [int(n) for n in re.findall(r"\d+", as_digits(chars.replace("s", "S")))]
     return got or None
 
 
@@ -275,7 +276,7 @@ def _words(new, rival_keys):
     import ocr_clues
     known = {k for r in rival_keys for k in r}
     for key, text in new:
-        parts = [p for p in re.sub(r"[^\w'\u2019-]", "", text).replace("\u2019", "'").split("-") if p]
+        parts = [p for p in re.sub(r"[^\w'-]", "", quotes.straight(text)).split("-") if p]
         if key not in known and not (parts and all(p.isdigit() or ocr_clues.is_word(p.lower()) for p in parts)):
             return False
     return True
