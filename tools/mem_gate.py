@@ -363,8 +363,8 @@ def _peak_list(kind, peaks):
 #: The step-up reserve's measurements (up_reserve), both taken by the ceiling controller at each probe:
 #: DROPS, how far the low of MemAvailable in the DROP_SPAN seconds after a probe fell under its low in the
 #: DROP_SPAN seconds up to it, while the ceiling stood still (bytes, the last DROP_KEEP; a step up is held to
-#: that same low water: low_water, note_avail; values saved before 12-15 measured the fall from the probe's own
-#: reading, which is never less, so they stand in conservatively until DROP_KEEP newer ones replace them), and STEADY, {kind: resident bytes of its running units as each probe found them, the
+#: that same low water: low_water, note_avail; saved as "low_drops"; the older "drops" key measured the fall from the
+#: probe's own reading, which charged a dip twice against a low-water figure, so it is not read), and STEADY, {kind: resident bytes of its running units as each probe found them, the
 #: last STEADY_KEEP}: a probe meets a unit at a random age, so their mean is what a unit of the kind holds
 #: averaged over its life, which is what one more slot costs the pool. Both survive restarts in pool_path()
 #: once load_pool() (the queue's `run`) turned saving on.
@@ -400,7 +400,7 @@ def load_pool(path=None, drops=None, steady=None):
     steady = STEADY if steady is None else steady
     try:
         data = json.loads(Path(path or pool_path()).read_text())
-        drops.extend(int(v) for v in data.get("drops") or () if int(v) >= 0)
+        drops.extend(int(v) for v in data.get("low_drops") or () if int(v) >= 0)
         for kind, vals in (data.get("steady") or {}).items():
             vals = [int(v) for v in vals if int(v) > 0]
             if vals:
@@ -417,7 +417,7 @@ def save_pool(path=None, drops=None, steady=None):
     tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_text(json.dumps({"drops": list(DROPS if drops is None else drops),
+        tmp.write_text(json.dumps({"low_drops": list(DROPS if drops is None else drops),
                                    "steady": {k: list(v) for k, v in (STEADY if steady is None else steady).items()}}))
         os.replace(tmp, path)
         return True
