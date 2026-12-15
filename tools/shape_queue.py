@@ -719,9 +719,13 @@ CLUE_MENDED = "clue had next clue run on"
 #: it either: a redo that read the preamble and came out the same tree and letters confirms the hint.
 PREAMBLE_FILED = "preamble filed after the clue was hinted"
 
+#: A clue whose garbled words were mended under its hint (tools/mend_garbled_clues.py). No detector tests it: the
+#: tree may stand while its prose still reads the garble, so it is redone for the prose too (PROSE_REASONS).
+TEXT_MENDED = "clue text mended under the hint"
+
 #: The reasons no detector can clear, where a redo of the same tree and letters confirms the hint and settles
 #: the row (apply_annotations, via confirms_on_same). A redo the checker refused, or a null, settles nothing.
-CONFIRMED_BY_SAME = (CLUE_MENDED, PREAMBLE_FILED)
+CONFIRMED_BY_SAME = (CLUE_MENDED, PREAMBLE_FILED, TEXT_MENDED)
 
 
 def confirms_on_same(reason):

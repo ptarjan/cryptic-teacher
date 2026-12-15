@@ -125,4 +125,8 @@ done, left, rows = M.mend_puzzle(p, reads)
 check("an annotated clue whose quoted words the new text breaks is listed, not written",
       not done and "1-across" in left and p["entries"][0]["clue"]["text"].endswith("rose ety"))
 
+check("only a mended light that holds a hint is queued for a redo, under its clue key", M.queued({
+    "p/independent-1.json": {"done": {"16-down": ("a", "b", True), "2-across": ("a", "b", False)}, "left": {}},
+    "p/independent-2.json": {"done": {"1-across": ("a", "b", False)}, "left": {}}}) == {"independent-1": ["16d"]})
+
 raise SystemExit(1 if fails else 0)

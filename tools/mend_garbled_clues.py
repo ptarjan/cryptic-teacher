@@ -33,7 +33,8 @@ whose annotation the new words break is refused, listed), `asPrinted` words the 
 mended light gets a tools/data/source_clue_wrong row [the filed text, the mended text, evidence] (the fix_clue_text
 row): a later reread or refile that reads the same garble (file_archive_org_puzzles passes the raw reading through
 fetch_puzzle.source_clue) writes the mended words back. An annotated clue is mended too when its quotes fit the
-new words (the report marks them: their hint prose was written against the garbled text).
+new words (the report marks them), and --write queues it for a redo (shape_queue.TEXT_MENDED): its hint prose was
+written against the garbled text.
 """
 import argparse
 import difflib
@@ -456,6 +457,16 @@ def mend_file(path, write=False, crops=None, replies=()):
     return done, left
 
 
+def queued(report):
+    """{puzzle id: [clue key]} of the annotated lights a report's mends reworded."""
+    out = {}
+    for path, r in report.items():
+        keys = [n + direction[:1] for n, _, direction in (lid.partition("-") for lid, d in r["done"].items() if d[2])]
+        if keys:
+            out[Path(path).stem] = keys
+    return out
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("paths", nargs="+")
@@ -471,6 +482,11 @@ def main(argv):
         done, left = mend_file(p, args.write, args.crops, [Path(f).read_text(encoding="utf-8") for f in args.reply])
         if done or left:
             report[p] = {"done": done, "left": left}
+    redo = queued(report)
+    if args.write and redo:
+        import mend_run_on_clues
+        import shape_queue
+        mend_run_on_clues.queue_clues(redo, shape_queue.TEXT_MENDED)
     if args.report:
         Path(args.report).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     if args.unmended:

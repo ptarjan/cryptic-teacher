@@ -631,7 +631,8 @@ PROSE_KEYS = frozenset({"note", "meaning", "walkthrough", "surface", "definition
 # So is a clue whose ANSWER changed under its hint (the other half of a linked answer was joined on, a
 # misread key was mended): a cryptic definition of the new answer has the old one's tree, and only its
 # words differ (12-05: OLD MOTHER, now OLD MOTHER HUBBARD, redone and thrown away as "unchanged").
-PROSE_REASONS = ("walkthrough", "ddMisses", "model-fixable", "metaDraft", shape_queue.LINK_JOINED, "answer_key_mend")
+PROSE_REASONS = ("walkthrough", "ddMisses", "model-fixable", "metaDraft", shape_queue.LINK_JOINED, "answer_key_mend",
+                 shape_queue.TEXT_MENDED)
 
 
 def bones(ann):

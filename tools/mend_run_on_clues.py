@@ -613,16 +613,18 @@ UNMENDED_HEAD = ("# Clues that hold another light's whole clue, or print on afte
                  "is read again.\n")
 
 
-def queue_clues(rows):
-    """Add {puzzle id: [light]} to the re-annotation list (tools/shape_queue.py), once each, so the clue's hints are rebuilt."""
+def queue_clues(rows, reason=None):
+    """Add {puzzle id: [light]} to the re-annotation list (tools/shape_queue.py), once each, so the clue's hints are
+    rebuilt; `reason` is shape_queue.CLUE_MENDED unless given. A light is a shape_queue.clue_key ("5d")."""
     import shape_queue
+    reason = reason or shape_queue.CLUE_MENDED
     with shape_queue.locked():
         have = shape_queue.load_all()
         known = {r["id"] for r in have}
         for pid, lids in sorted(rows.items()):
             for lid in lids:
                 if f"{pid}#{lid}" not in known:
-                    have.append({"id": f"{pid}#{lid}", "reason": shape_queue.CLUE_MENDED})
+                    have.append({"id": f"{pid}#{lid}", "reason": reason})
         shape_queue.save_all(have)
 
 

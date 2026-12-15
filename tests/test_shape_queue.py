@@ -392,7 +392,7 @@ check("another reason is not read as run-on", not Q.settled(_ro["entries"][0], "
 # "preamble filed after the clue was hinted": no detector clears it, so a redo that read the preamble and came out
 # as the hint on file settles it (apply_annotations' `same`), as a mended clue's does; a detector's row does not.
 check("a redo of the same tree settles a preamble row", Q.confirms_on_same(Q.PREAMBLE_FILED))
-check("... and a mended clue's", Q.confirms_on_same(Q.CLUE_MENDED))
+check("... and a mended clue's", Q.confirms_on_same(Q.CLUE_MENDED) and Q.confirms_on_same(Q.TEXT_MENDED))
 check("... but not a detector's row", not Q.confirms_on_same("linkVocab: a word filed as a link") and not Q.confirms_on_same(None))
 
 # misplacedIndicator whose redo kept the hint: the word has nowhere to move when the charade holds no op of the type it
