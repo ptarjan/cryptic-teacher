@@ -191,11 +191,12 @@ check("small Listener pages at their steady size leave no growth: one new unit +
 unit_drops = collections.deque((i * 10 * M for i in range(40)), maxlen=mg.DROP_KEEP)  # p95 = 380 MB
 plan_sizes = collections.deque([1500 * M] * 20 + [2000 * M] * 20, maxlen=mg.DROP_KEEP)  # p95 = 2000 MB
 unit_swing = int(380 * M * min(2.0, 22 / 20))
-res_split, parts_split = mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, 0)
+split = mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, 0)
+res_split, parts_split = split
 check("split: new + the units' own scaled fall + the planner's whole size when none runs",
       1000 * M + unit_swing + 2000 * M, res_split)
 check("split: the fall part (what the room's memory.high check leaves out) holds both",
-      unit_swing + 2000 * M, res_split.swing)
+      unit_swing + 2000 * M, split.swing)
 check("split: parts text names the units' fall and the planner", True,
       "p95 fall" in parts_split and "(the queue's other processes left out) + 2000 MB for the plan fork" in parts_split)
 res_part, _ = mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, 1200 * M)
