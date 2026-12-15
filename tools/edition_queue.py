@@ -4834,6 +4834,21 @@ def queue_closure(papers=None):
     return {p for p in hot_reload.queue_code(TOOLS, exclude=skip) | mine if Path(p).stem not in NO_RELOAD}
 
 
+def watched_code(code, papers=None):
+    """`code` ({path: sha1}, code_files()) narrowed to the files whose change makes this image re-exec (reexec): queue_closure's
+    (the same set the origin watcher reloads for) and the planner's own files (plan_saved.code_files), plus the script and
+    anything outside tools/. Every module the process happened to load used to count: a push to progress.py, an
+    annotation check or a fetcher the run never starts re-exec'd it, and the plan that follows a re-exec is whole when the
+    tree also moved the planner's identity (12-15: 7 of 13 re-execs in 22 h). A unit forks from the unit_zygote, which
+    restarts itself when the tools/ tree moved since its imports (unit_zygote: "stale") and starts the unit afresh, so
+    code only a unit runs reaches the next unit without an image of its own. Any doubt keeps `code` whole."""
+    try:
+        names = {Path(p).name for p in queue_closure(papers)} | {f.name for f in plan_saved.code_files(TOOLS)}
+    except Exception:
+        return code
+    return {f: h for f, h in code.items() if f.parent != TOOLS or f.name in names}
+
+
 def digest(path):
     try:
         return hashlib.sha1(path.read_bytes()).hexdigest()
@@ -7124,7 +7139,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         signal.signal(signal.SIGHUP, lambda *_: self.reload.append("SIGHUP"))
         # A re-exec blocks these across it (reexec); the handlers are in place now.
         signal.pthread_sigmask(signal.SIG_UNBLOCK, {signal.SIGTERM, signal.SIGINT, signal.SIGHUP})
-        self.code = code_files()
+        self.code = watched_code(code_files(), self.papers)
         self.watcher = hot_reload.Watcher(TOOLS.parent, closure=queue_closure(self.papers)).start() if hot_reload.enabled() and watch else None
         self.begun = self.code_checked = time.monotonic()
         self.running = {}  # pid: (unit, started)

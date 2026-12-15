@@ -4399,6 +4399,13 @@ check("a push to the enjoyment ratings, provenance, the annotation checks, the p
       "and the read path and the planner's own helpers still do",
       (False,) * len(eq.NO_RELOAD) + (True, True, True, True),
       tuple(("tools/" + n + ".py") in _all for n in eq.NO_RELOAD) + tuple(("tools/" + n) in _all for n in ("fetch_puzzle.py", "scan_queue.py", "plan_saved.py", "file_archive_org_puzzles.py")))
+_code = {eq.TOOLS / "edition_queue.py": "a", eq.TOOLS / "mem_gate.py": "b", eq.TOOLS / "file_archive_org_puzzles.py": "c",
+         eq.TOOLS / "progress.py": "d", eq.TOOLS / "fix_reasons.py": "e", Path("/elsewhere/script.py"): "f"}
+_watched = eq.watched_code(_code)
+check("the re-exec watch drops what the reload closure drops (progress.py) and keeps the queue's loop, its memory gate, the planner and a script outside tools/",
+      (False, True, True, True, True, True), tuple((eq.TOOLS / n in _watched) if "/" not in n else (Path(n) in _watched)
+      for n in ("progress.py", "edition_queue.py", "mem_gate.py", "file_archive_org_puzzles.py", "fix_reasons.py", "/elsewhere/script.py")))
+check("the watch keeps each kept file's digest", "c", _watched.get(eq.TOOLS / "file_archive_org_puzzles.py"))
 check("the six are the ones the owner named", ("annotate_check", "clue_index", "enjoyment", "find_renarration", "progress", "provenance"), tuple(sorted(eq.NO_RELOAD)))
 push_file(seed, "tools/b.py", "1\n", "unrelated tool")
 irrelevant =hr.Watcher(mine, closure={"tools/a.py"})
