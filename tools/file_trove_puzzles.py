@@ -871,10 +871,22 @@ def digit_slips(enum):
             for k, ch in enumerate(enum) for to in slips.get(ch, "")}
 
 
-def linked_group(clue, lid, direction, length):
+def pointer_lights(parsed):
+    """{light id: the number its "See N" clue points at} for each light the lists give a bare "See N" clue
+    (LINK_BACK_POINTER: the print's own mark of which light a linked head's number names)."""
+    out = {}
+    for direction in ("across", "down"):
+        for clue in parsed[direction]:
+            if clue["see"] is not None and len(clue["tokens"]) == 1 and len(clue["tokens"][0]) == 1:
+                out[f"{next(iter(clue['tokens'][0]))}-{direction}"] = clue["see"]
+    return out
+
+
+def linked_group(clue, lid, direction, length, pointers=None):
     """([light ids of the clue's answer], None) for the clue headed at light `lid`, or (None, why): its head
     light, then each further number's light (the head's own direction word, "24dn", names it, else the only
-    light a number has, else the list's direction). `length` is {light id: its cells}."""
+    light a number has, else the one the print's own "See N" clue points back at the head from (LINK_BACK_POINTER,
+    `pointers`: pointer_lights), else the list's direction). `length` is {light id: its cells}."""
     group = [lid]
     ways = clue.get("ways") or []
     for ti, t in enumerate(clue["tokens"][1:], 1):
@@ -886,7 +898,9 @@ def linked_group(clue, lid, direction, length):
             return None, f"{lid} links to {m}, which the grid does not number"
         # LINKED_WAY: the head's own direction word for this number ("24dn", "20A") names its light.
         way = ways[ti] if ti < len(ways) else None
+        back = [o for o in other if (pointers or {}).get(o) == int(lid.split("-")[0])]
         group.append(f"{m}-{way}" if way and f"{m}-{way}" in other else other[0] if len(other) == 1 else
+                     back[0] if len(back) == 1 else
                      (f"{m}-{direction}" if f"{m}-{direction}" in other else other[0]))
     return group, None
 
@@ -924,6 +938,7 @@ def match(parsed, grid):
     lights = rg.light_cells(grid)
     length = {f"{n}-{d}": len(c) for (n, d), c in lights.items()}
     out, slipped = {}, []
+    pointers = pointer_lights(parsed)
     for direction in ("across", "down"):
         expected = [n for (n, d) in lights if d == direction]
         i = 0
@@ -962,7 +977,7 @@ def match(parsed, grid):
             n = expected[j]
             i = j + 1
             lid = f"{n}-{direction}"
-            group, why = linked_group(clue, lid, direction, length)
+            group, why = linked_group(clue, lid, direction, length, pointers)
             if why:
                 return None, why
             if clue["see"] is not None:

@@ -8249,7 +8249,9 @@ def build(number, day, grid, how, laid, edition, leaf, series=SERIES, name=None,
     laid = dict(laid)
     for lid, group in groups.items():
         for tail in group[1:]:
-            if not (laid.get(tail) or ("",))[0].strip():
+            # LINKED_TAIL_DIGITS: a tail laid with no letter in its text (the digits of a sudoku or a page number printed
+            # beside the list, "14") is no clue of its own: the head's count holds it, so it is the pointer a blank is.
+            if not re.search(r"[^\W\d_]", (laid.get(tail) or ("",))[0] or ""):
                 laid[tail] = (f"See {lid.split('-')[0]}", None, None)
     from fetch_puzzle import has_words, source_clue
     pid = series_meta.puzzle_id(series, number)

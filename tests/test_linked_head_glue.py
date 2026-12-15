@@ -71,5 +71,16 @@ lights["13-across"]["clue"] = {"text": "and 25-No sudden departure"}
 new["clue"]["enumeration"] = "9,4"
 check("a count that does not fill the lights is left", not fa.linked_head_mended(lights["13-across"], new, lights))
 
+# LINK_BACK_POINTER: a tail number both directions carry, and no direction word, is the light the print's own "See N"
+# clue points back at the head from (independent-4026's "22 (See 17 down)" over a 22 down with a clue of its own).
+length = {"17-down": 6, "22-across": 5, "22-down": 5, "18-across": 3}
+head = {"tokens": [{17}, {22}], "ways": [None, None], "text": "Very little interest", "enums": {"6,5"}, "see": None}
+pointers = fa.ftp.pointer_lights({"across": [{"tokens": [{22}], "text": "(See 17 down)", "enums": set(), "see": 17}], "down": [head]})
+check("a See clue is a pointer to its number", pointers == {"22-across": 17})
+check("the tail lies on the light that points back", ftp.linked_group(head, "17-down", "down", length, pointers)[0] == ["17-down", "22-across"])
+check("with no pointer the list's direction stands", ftp.linked_group(head, "17-down", "down", length)[0] == ["17-down", "22-down"])
+check("a pointer to another head decides nothing", ftp.linked_group(head, "17-down", "down", length, {"22-across": 9})[0] == ["17-down", "22-down"])
+check("a direction word still names the light", ftp.linked_group(dict(head, ways=[None, "down"]), "17-down", "down", length, pointers)[0] == ["17-down", "22-down"])
+
 print(f"linked head glue: {'all checks passed' if not fails else f'{fails} FAILED'}")
 sys.exit(fails > 0)
