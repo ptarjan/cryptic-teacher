@@ -26,8 +26,8 @@ def check(name, got, want):
         print(f"  FAIL: {name}\n    want {want!r}\n    got  {got!r}")
 
 
-def entry(n, d, solution, text, enum=None, **more):
-    clue = {"text": text, **({"enumeration": enum} if enum else {})}
+def entry(n, d, solution, text, enum=None, count_from=None, **more):
+    clue = {"text": text, **({"enumeration": enum} if enum else {}), **({"countFrom": count_from} if count_from else {})}
     return {"number": n, "direction": d, "position": {"x": 0, "y": n}, "length": len(solution), "clue": clue,
             "solution": solution, **more}
 
@@ -39,7 +39,7 @@ puzzle = {"id": "independent-99999", "number": 99999, "series": "independent", "
           "entries": [
               entry(26, "across", "IDENTITY", "Part of personality, not once restricted (8,6)", "8,6",
                     group=["26-across", "27-across"]),
-              entry(27, "across", "CRISIS", "August 2008", "6", countFrom="grid"),
+              entry(27, "across", "CRISIS", "August 2008", "6", count_from="grid"),
               entry(3, "down", "ABC", "Another clue", "3")]}
 
 
