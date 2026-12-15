@@ -1393,6 +1393,28 @@ def doubted_unit(unit):
     return unit.get("kind") == "read" and (bool(unit.get("doubted")) or (unit.get("paper"), unit.get("rel")) in _DOUBTED)
 
 
+def asked_doubted_pages():
+    """{rel} of the Jumbo pages asked to be read again whose answers a blog gives (gale_jumbo_read.ANSWERS_KNOWN): their read files
+    the puzzle whole with no solve, so they go with the doubted answers."""
+    return set(gale_jumbo_read.asked_units(why=gale_jumbo_read.ANSWERS_KNOWN))
+
+
+def doubt_listener_reads(reads, doubted=None):
+    """Stamp "doubted" on the Listener-pool read units of `reads` (dicts) whose page is asked for a doubted answer: `doubted`
+    ({rel}; the Listener's share of _DOUBTED when None). _DOUBTED is made in the plan fork's child and never comes back to the queue
+    process that starts the units, so only a unit's own stamp carries it there (only_evidence stamps the archive papers' units; the
+    Listener's came in unstamped). 12-15: all 94 asked Jumbo pages stood first in the saved plan, and not one started in 3 hours
+    (the queue took them for fix rereads of reason "annotation asked", held by the fix share). Returns how many it stamped."""
+    if doubted is None:
+        doubted = {rel for paper, rel in _DOUBTED if paper == "listener"}
+    n = 0
+    for u in reads:
+        if u.get("paper") == "listener" and u.get("kind", "read") == "read" and u.get("rel") in doubted and not u.get("doubted"):
+            u["doubted"] = True
+            n += 1
+    return n
+
+
 def _ask_detail(req):
     return f"puzzle {req.get('id')}: {', '.join(req.get('why') or ())}"[:200]
 
@@ -1479,7 +1501,7 @@ def _asked_now():
         redo.update(("listener", rel) for rel in gale_jumbo_read.asked_units())
         # One whose answers a blog gives files whole on that read, so it goes with the doubted answers, before the solution
         # rereads (urgency_tier -1): 12-15, 88 such pages had no start in 3 hours behind the solution tiers.
-        doubted.update(("listener", rel) for rel in gale_jumbo_read.asked_units(why=gale_jumbo_read.ANSWERS_KNOWN))
+        doubted.update(("listener", rel) for rel in asked_doubted_pages())
     except (OSError, ValueError) as e:
         log(f"the annotation re-read requests did not load ({type(e).__name__}: {e}); planned without them")
     _REDO.clear()
@@ -2157,8 +2179,9 @@ def _plan(papers, cache, reread, out, asked=None, stamps=None):
     for k, key in enumerate(papers):
         took[key] = time.monotonic()
         if key == "listener":
-            reads += [(u["rank"], k, n, {**u, "kind": "read", "paper": "listener"})
-                      for n, u in enumerate(own_child("listener", listener_units)) if blanket or evidence_reason(u["reason"])]
+            made = [{**u, "kind": "read", "paper": "listener"} for u in own_child("listener", listener_units)]
+            doubt_listener_reads(made)  # the stamp the queue process starts from (the plan fork's _DOUBTED does not reach it)
+            reads += [(u["rank"], k, n, u) for n, u in enumerate(made) if blanket or evidence_reason(u["reason"])]
             continue
         if key == "trove":
             led = media_manifest.trove_ledger(ftp.CACHE)
@@ -7221,6 +7244,10 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
                 other_code = bool(kept)
             if kept:
                 self.scans, self.reads, self.fetches = kept
+                try:
+                    doubt_listener_reads(self.reads, asked_doubted_pages())  # a plan kept by older code carries no stamp
+                except (OSError, ValueError):
+                    pass
                 self.planned = time.monotonic()
                 log(f"started from the last plan{' (made by other code: the whole plan follows)' if other_code else ''}: "
                     f"{len(self.scans)} scans, {len(self.reads)} reads, {len(self.fetches)} fetches")

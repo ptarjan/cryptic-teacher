@@ -4884,6 +4884,28 @@ _first = [_unit("read", "FT/x", reason="never read", needs=["FT/c"])]
 _order = eq.scans_by_first_reads([_marked[0][3], _scan_free, _scan_new], _first)
 check("scans_by_first_reads: a solution rescan keeps its place ahead of the feeder", ["FT/a", "FT/c", "FT/b"], [u["rel"] for u in _order])
 
+# 12-15: the 94 Jumbo pages asked with their answers known led the saved plan and none started in 3 hours: the plan fork's _DOUBTED
+# never reaches the queue process, the Listener's units carried no "doubted" stamp, so there they were fix rereads of reason
+# "annotation asked" (the fix share held them), not the doubted answers' tier -1. The stamp is made in the plan and again on a kept plan.
+_jp = {"kind": "read", "paper": "listener", "rel": "jumbo:GALE_IF0000000001.pdf", "rank": 1, "reason": "annotation asked", "needs": []}
+_jq = {**_jp, "rel": "jumbo:GALE_IF0000000002.pdf"}
+_ja = {**_jp, "paper": "gale"}
+_keep_doubted = set(eq._DOUBTED)
+eq._DOUBTED.clear()
+check("doubted_unit: an asked Jumbo page without the stamp, and no _DOUBTED here (the queue process), is no doubted answer",
+      [False, False, False], [eq.doubted_unit(_jp), eq.solution_unit(_jp), eq.urgency_tier(_jp) == -1])
+check("doubt_listener_reads: stamps the asked Listener-pool page only (not its twin, not another paper's unit of that name)",
+      [1, True, None, None], [eq.doubt_listener_reads([_jp, _jq, _ja], {_jp["rel"]}), _jp.get("doubted"), _jq.get("doubted"), _ja.get("doubted")])
+check("doubt_listener_reads: once stamped it leads (tier -1) and is a solution unit, as in the plan fork", [True, True, -1],
+      [eq.doubted_unit(_jp), eq.solution_unit(_jp), eq.urgency_tier(_jp)])
+check("doubt_listener_reads: stamps nothing twice", 0, eq.doubt_listener_reads([_jp], {_jp["rel"]}))
+check("doubt_listener_reads: the stamp stays in a kept plan (json)", True, json.loads(json.dumps([_jp]))[0].get("doubted"))
+eq._DOUBTED.update({("listener", _jq["rel"])})
+check("doubt_listener_reads: with no set given, the Listener's share of _DOUBTED", [1, True],
+      [eq.doubt_listener_reads([_jq, _ja]), _jq.get("doubted")])
+eq._DOUBTED.clear()
+eq._DOUBTED.update(_keep_doubted)
+
 # ci-part-end
 print("FAILS", fails)
 
