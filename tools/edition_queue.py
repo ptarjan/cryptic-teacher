@@ -933,8 +933,10 @@ IDLE_BACKOFF = 5
 #: near-continuously against the OCR it feeds). The queue is a burn of ~190 scans and ~310
 #: reads an hour; a plan stale by a few minutes costs nothing.
 PLAN_DUTY = 10
-#: ... but never more than this many seconds.
-PLAN_WAIT_MAX = 1800
+#: ... but never more than this many seconds. 1800 until 12-15: plans then took 2,200-4,800 s, so one was being
+#: made most of the day, its processes holding ~1.2-1.9 GB of their own (the room of two reads) and reading ~18 GB
+#: off the disk each. A new reason does not wait for this: code of another plan key is planned at once.
+PLAN_WAIT_MAX = 7200
 #: How often (seconds) the dispatch loop looks for editions just laid out
 #: (fresh): a listing of the cache and a stat of each item dir, ~0.3s.
 FRESH_POLL = 30
@@ -7292,7 +7294,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
                 self.planned = time.monotonic()
                 log(f"started from the last plan{' (made by other code: the whole plan follows)' if other_code else ''}: "
                     f"{len(self.scans)} scans, {len(self.reads)} reads, {len(self.fetches)} fetches")
-                if not other_code and (self.fetches or not self.fetch) and time.time() - self.plan_at < plan_reuse:
+                if not other_code and plan_whole(self.fetches, self.fetch, kept_took) and time.time() - self.plan_at < plan_reuse:
                     # Young enough to stand as made: the next whole plan comes when it
                     # would have without the re-exec (fresh() already looks for new
                     # editions every FRESH_POLL), and the image may re-exec again at once.
@@ -7581,8 +7583,8 @@ def child(pid):
         return False
 
 
-#: How old a kept plan (keep_plan) a run may start from.
-PLAN_KEPT = 7200
+#: How old a kept plan (keep_plan) a run may start from: the longest wait for the next plan and the making of it.
+PLAN_KEPT = 2 * PLAN_WAIT_MAX
 
 #: Under this many seconds old, a kept plan a run starts from also stands as
 #: that run's own whole plan: a re-exec on a code change (261 in full_pass.log,
@@ -7666,6 +7668,13 @@ def give_back_memory():
         ctypes.CDLL("libc.so.6").malloc_trim(0)
     except (OSError, AttributeError):
         pass
+
+
+def plan_whole(fetches, sources, took):
+    """Whether a kept plan is a whole one: a partial plan (the fetches of `sources` still to come) is kept with no
+    fetches and `took` 0. 12-15: no fetch was due any more, so every whole plan passed for a partial one and each
+    re-exec planned all of it again at once."""
+    return bool(fetches or not sources or took > 0)
 
 
 def last_plan(path, key, loose=False):

@@ -2746,6 +2746,11 @@ check("a re-exec starts from a plan under plan_reuse old and keeps it as its own
 kp = T / "took.plan"
 eq.keep_plan(kp, ["k"], ([], [], []), time.time(), 123.0)
 check("a kept plan carries how long it took", (([], [], []), 123.0), (eq.last_plan(kp, ["k"])[0], eq.last_plan(kp, ["k"])[2]))
+check("a whole plan with no fetch due is whole; one kept with its fetches to come (took 0) is not",
+      [True, False, True, True],
+      [eq.plan_whole([], ["trove"], 123.0), eq.plan_whole([], ["trove"], 0.0), eq.plan_whole([], [], 0.0), eq.plan_whole([{"u": 1}], ["trove"], 0.0)])
+check("a plan waiting its longest for the next one, and the next one's making, may still be started from",
+      True, eq.PLAN_KEPT > eq.PLAN_WAIT_MAX)
 # A hot reload changes the planner files' digests: the plan kept by the old code still starts units
 # (loose), unless the scan keys changed too, or loose is not asked.
 kl = T / "loose.plan"
