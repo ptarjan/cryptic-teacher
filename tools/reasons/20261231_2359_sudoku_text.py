@@ -10,7 +10,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Financial Times page whose last down clue was filed as the digits of the sudoku printed beside it, read again"
-REREAD = "2026-12-15T04:11:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 DATA = Path(__file__).resolve().parent.parent / "data" / "sudoku_text_puzzles.json"
 
 
