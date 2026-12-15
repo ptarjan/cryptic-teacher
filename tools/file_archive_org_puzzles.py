@@ -29194,7 +29194,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
                 and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
                 and not reframe_stale(kept) and not latticed_stale(kept) and not raw_stale(kept, d, sol["number"])
                 and not softy_stale(kept) and not second_vote_stale(kept) and not strip_stale(kept)
-                and not matched_stale(kept) and not fitted_stale(kept) and not owned_stale(kept)):
+                and not matched_stale(kept) and not fitted_stale(kept) and not owned_stale(kept) and not own_window_stale(kept)):
             return few_unsure(kept["answers"], kept["stats"], grid)
     img = page(d, leaf)
     answers, stats = read_solution(img, sol, grid, above=above, lean=lean, enums=enums)
@@ -29204,7 +29204,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
                                "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
                                "clashed": True, "reframed": True, "raw": True, "softy": True,
-                               "latticed": True, "voted": True, "stripped": True, "gridMatched": True, "fitted": True, "owned": True}))
+                               "latticed": True, "voted": True, "stripped": True, "gridMatched": True, "fitted": True, "owned": True, "ownWindow": True}))
     tmp.replace(path)
     return few_unsure(answers, stats, grid)
 
@@ -29622,6 +29622,13 @@ def owned_stale(kept):
     return not kept.get("owned") and (kept.get("stats") or {}).get("refused") == BLOCKS_REFUSED
 
 
+def own_window_stale(kept):
+    """Whether solved()'s kept reading `kept` was refused for its blocks before reframed looked for the grid's own lattice in the heading's
+    side window (own_window) and let a lattice below OWN_LATTICE_BLOCKS stand by its letters (no "ownWindow" mark): read again once, the kept
+    code key the same (reframed is outside read_solution's reach)."""
+    return not kept.get("ownWindow") and (kept.get("stats") or {}).get("refused") == BLOCKS_REFUSED
+
+
 def reframed(img, sol, grid, above, lean, enums, answers, stats):
     """(answers, stats) of solved()'s reading of `sol`'s solution grid on `img` (its page): read_solution's when it was not
     refused for its blocks (BLOCKS_REFUSED), else the grid read again where partial_lattice puts it. Cause (12-05, 30 of
@@ -29638,7 +29645,6 @@ def reframed(img, sol, grid, above, lean, enums, answers, stats):
     if stats.get("refused") != BLOCKS_REFUSED or not grid:
         return answers, stats
     import numpy as np
-    d = sol["dir"]
     x0, y0, x1, y1 = sol["box"]
     reach = REFRAME_SIDES[1]
     left, right = max(0, x0 - reach // 2), min(img.width, x1 + reach)
@@ -29647,25 +29653,63 @@ def reframed(img, sol, grid, above, lean, enums, answers, stats):
     window = img.crop((left, top, right, foot))
     gray = np.asarray(window.convert("L"), dtype=np.uint8)
     got = partial_lattice(gray, grid)
-    # Where the cut over the window's every cell finds no lattice at SOLUTION_BLOCKS, the grid's own cells' cut may (own_lattice).
-    owned = got is None or got[1] < SOLUTION_BLOCKS
-    if owned:
-        got = own_lattice(gray, grid)
+    tried = []
+    if got is not None and got[1] >= SOLUTION_BLOCKS:
+        tried.append((window, left, got, False))
+    # The lattice by the grid's own cells (own_lattice), looked for where the grid is: on its heading's side only (the clue text, the
+    # crossword and a neighbour's grid fill the rest of the window above) and in the heading's column to OWN_MARGIN either side.
+    # A lattice partial_lattice found at SOLUTION_BLOCKS that lies off the heading's column or reads nothing no longer ends the search.
+    pairs = None
+    for own_box in (own_window(img, sol["box"], above), (left, top, right, foot)):
+        w2 = window if own_box == (left, top, right, foot) else img.crop(own_box)
+        found = own_lattice(np.asarray(w2.convert("L"), dtype=np.uint8), grid)
         # a cut taken from the lattice's own cells fits any lattice better than the window's, so it stands for the whole grid in the
-        # window at OWN_LATTICE_BLOCKS (the true grids it found: 0.956-1.0; a neighbour's grid laid on the same picture: 0.86-0.91)
-        if got is not None and (got[1] < OWN_LATTICE_BLOCKS or got[2] < len(grid) * len(grid[0])):
-            got = None
-    if got is None or got[1] < SOLUTION_BLOCKS or (owned and not heading_pairs(sol)):
-        return answers, stats  # a lattice found by the grid's own cells stands only where the page proves the heading the puzzle's own
+        # window; below OWN_LATTICE_BLOCKS (the true grids it found: 0.956-1.0; a neighbour's grid laid on the same picture: 0.86-0.91) the
+        # letters must fit the grid too (lettered_fit, below), which a neighbour's picture does not.
+        if found is None or found[1] < SOLUTION_BLOCKS or found[2] < len(grid) * len(grid[0]):
+            continue
+        if pairs is None:
+            pairs = heading_pairs(sol)  # a lattice found by the grid's own cells stands only where the page proves the heading the puzzle's own
+        if pairs:
+            tried.append((w2, own_box[0], found, True))
+    for w2, w_left, lattice, owned in tried:
+        out = reframed_read(w2, w_left, lattice, owned, sol, grid, lean, enums)
+        if out is not None:
+            return out
+    return answers, stats
+
+
+def own_window(img, box, above):
+    """(left, top, right, foot) in `img` of the window own_lattice looks in for the grid of the solution heading `box`: the heading's side of
+    it only (REFRAME_SIDES[1] on a side the grid fills; the grid lies under its caption, or over it), its column to OWN_MARGIN either side.
+    Measured on 17 Independent grids 335-372 px square lying 8-20 px under their caption (heading 175-350 px wide, the grid at its
+    centre or its left edge): the wide window of reframed() found a lattice of half or twice the pitch in 11."""
+    x0, y0, x1, y1 = box
+    reach = OWN_REACH
+    if above:
+        return max(0, x0 - OWN_MARGIN), max(0, y0 - reach), min(img.width, x1 + OWN_MARGIN), min(img.height, y1)
+    return max(0, x0 - OWN_MARGIN), max(0, y0), min(img.width, x1 + OWN_MARGIN), min(img.height, y1 + reach)
+
+
+#: How far own_window reaches either side of the heading's box (REFRAME_SIDES' shortest side), and past it on the grid's side.
+OWN_MARGIN, OWN_REACH = REFRAME_SIDES[0], (REFRAME_SIDES[0] + REFRAME_SIDES[1]) // 2
+
+
+def reframed_read(window, left, got, owned, sol, grid, lean, enums):
+    """(answers, stats) of `sol`'s grid read on the lattice `got` (partial_lattice's or own_lattice's, `owned` for own_lattice's) found in
+    `window` (whose left edge is `left` on the page), or None when the lattice does not stand in the heading's column or its reading is
+    not accepted (reframed's body for one lattice)."""
+    d = sol["dir"]
+    x0, y0, x1, y1 = sol["box"]
     _, agreement, _, (bx0, by0, bx1, by1), pitch = got
     # The grid stands in the heading's column, not in a neighbour's.
     if bx1 + left <= x0 or bx0 + left >= x1:
-        return answers, stats
+        return None
     pad = pitch / 4
     box = (max(0, int(round(bx0 - pad))), max(0, int(round(by0 - pad))),
            min(window.width, int(round(bx1 + pad))), min(window.height, int(round(by1 + pad))))
     if box[2] - box[0] < 2 or box[3] - box[1] < 2:
-        return answers, stats
+        return None
     path = CROPS / "solutions" / f"{d.name}_{sol['number']}.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     classify = paper_of(d).key in CELLS_CLASSIFIED
@@ -29679,13 +29723,14 @@ def reframed(img, sol, grid, above, lean, enums, answers, stats):
         lambda png: trove_solution_ocr.read_answers(png, grid, tight=True, bounded=True,
                                                     classify=classify or paper_of(d).key in PRINT_CLASSIFIED,
                                                     lean=lean, enums=enums, framing=framing))
-    fitted = more.get("blocks", 0) < SOLUTION_BLOCKS and not near_read(read, more, grid, classify)
+    fitted = (more.get("blocks", 0) < SOLUTION_BLOCKS or (owned and agreement < OWN_LATTICE_BLOCKS)) \
+        and not near_read(read, more, grid, classify)
     # The lattice stands by the puzzle's own blocks (partial_lattice, SOLUTION_BLOCKS above); the fixed-cut block read of its cells falls
     # short where heavy letters fill the light cells, so the letters it read must fit as a grid's do (lettered_fit).
     if fitted:
         read = lettered_fit(read, grid, enums) if heading_pairs(sol) else None
         if read is None:
-            return answers, stats
+            return None
     return {f"{n}-{k}": w for (n, k), w in read.items()}, {**more, "reframed": round(agreement, 3), **({"lettered": True} if fitted else {}), **({"ownCut": True} if owned else {})}
 
 
