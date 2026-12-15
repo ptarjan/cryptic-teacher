@@ -1396,9 +1396,9 @@ POOL_HELD_F=""           # its files' prefix
 POOL_HELD_NEW_SIG=""     # the signature it was started for
 POOL_HELD_CHECK_US=0     # when the signature was last read
 POOL_HELD_SECS="${POOL_HELD_SECS:-20}"  # how often
-COLD_STATE_FILE=""       # solutions_wanted.STATE, read once
+COLD_STATE_FILE=""       # solutions_wanted.state_path(), read once
 pool_held_sig() {
-  [ -n "$COLD_STATE_FILE" ] || COLD_STATE_FILE=$(python3 -c 'import sys; sys.path.insert(0, "tools"); import solutions_wanted; print(solutions_wanted.STATE)' 2>/dev/null) || COLD_STATE_FILE=none
+  [ -n "$COLD_STATE_FILE" ] || COLD_STATE_FILE=$(python3 -c 'import sys; sys.path.insert(0, "tools"); import solutions_wanted; print(solutions_wanted.state_path())' 2>/dev/null) || COLD_STATE_FILE=none
   printf '%s:%s' "$(stat -c %Y:%s "$COLD_STATE_FILE" 2>/dev/null)" \
     "$(git --no-optional-locks rev-parse HEAD:tools/solutions_wanted.py HEAD:tools/prereset_plan.py HEAD:tools/data/cold_hold.tsv 2>/dev/null | tr '\n' :)"
 }
