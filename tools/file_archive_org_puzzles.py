@@ -29357,6 +29357,76 @@ def heading_prints_number(sol):
     return False
 
 
+#: The days a caption heading names ("Yesterday's solution", "Friday's solution", "Last Saturday's solution"): the weekday names,
+#: Monday 0.
+CAPTION_WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+#: How near (SequenceMatcher ratio of the line's letters to the caption's) a read must be to a caption it names a day by, and how much
+#: nearer than the best caption of another day: a garbled read ("Yestarday's Solution", "Last Satuday's soluton") stands, one that two
+#: days' captions fit alike ("Tuesday"/"Thursday" torn) names none.
+CAPTION_FIT = 0.8
+CAPTION_MARGIN = 0.04
+
+
+def caption_day(text, host):
+    """The date a caption heading `text` (a printed line as the readers made it) printed in the edition dated `host` names: "Yesterday's
+    solution" the day before, "Friday's solution" or "Last Friday's solution" the latest Friday before it (a week before on a Friday),
+    each read by its last letters against the caption in full. None where no caption fits CAPTION_FIT or the nearest of another day
+    is nearer than CAPTION_MARGIN under it. A caption carries no number: the day is what it names."""
+    letters = re.sub(r"[^a-z]", "", mend_misreads(text).lower())
+    fits = {}
+    for word in ("yesterday",) + CAPTION_WEEKDAYS:
+        back = 1 if word == "yesterday" else (host.weekday() - CAPTION_WEEKDAYS.index(word)) % 7 or 7
+        day = host - datetime.timedelta(back)
+        for caption in (word + "ssolution", "last" + word + "ssolution") if word != "yesterday" else (word + "ssolution",):
+            fit = SequenceMatcher(None, letters[-(len(caption) + 2):], caption).ratio()
+            fits[day] = max(fits.get(day, 0), fit)
+    ranked = sorted(fits.items(), key=lambda kv: -kv[1])
+    if ranked[0][1] < CAPTION_FIT or (len(ranked) > 1 and ranked[0][1] - ranked[1][1] < CAPTION_MARGIN):
+        return None
+    return ranked[0][0]
+
+
+def heading_names_day(sol):
+    """Whether the cached whole-page reads of `sol`'s leaf (never made here) hold, round its solution heading's box, a caption heading
+    ("Yesterday's solution", "Friday's solution", "Last Saturday's solution": caption_day) that names the day the puzzle itself was
+    printed on, by the series' filed dates (held_dates): the puzzle filed for that day, and no other, whatever the caption's reading
+    (every reader that makes it out names that day, none another). A caption prints no number, so heading_prints_number cannot prove its
+    solution; the day does, which a neighbour's grid (the same grid's blocks, a different day) cannot borrow: one puzzle a day
+    in a series, so the day names one puzzle. False where no page read is cached, the puzzle is not dated, or two puzzles are filed for
+    its day."""
+    d, number = Path(sol["dir"]), int(sol["number"])
+    try:
+        host = datetime.date.fromisoformat(d.name[:10])
+        held = held_dates(filing_series(paper_of(d)))
+    except (ValueError, KeyError, TypeError):
+        return False
+    day = held.get(number)
+    if day is None or held.on_day.get(day) != [number]:
+        return False
+    x0, y0, x1, y1 = sol["box"]
+    h = max(y1 - y0, 1)
+    named = set()
+    for which in PAGE_READERS:
+        for tail in ("", ".gf"):
+            try:
+                words = json.loads((CROPS / "titles" / f"{d.parent.name}_{d.name}_{sol['leaf']}_page.{reader_key(which)}{tail}.json")
+                                   .read_text())["words"]
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            near = [w for w in words if len(w) == 5 and x0 - h <= (w[0] + w[2]) / 2 <= x1 + h and y0 - h <= (w[1] + w[3]) / 2 <= y1 + h]
+            for ws in printed_lines(near):
+                if (got := caption_day(" ".join(w[4] for w in ws), host)) is not None:
+                    named.add(got)
+            break
+    return named == {day}
+
+
+def heading_pairs(sol):
+    """Whether the page proves `sol`'s heading is the puzzle's own: it prints the puzzle's number (heading_prints_number) or, a caption
+    with no number, names the puzzle's day (heading_names_day). Blocks and letters cannot part a neighbour's solution from the puzzle's."""
+    return heading_prints_number(sol) or heading_names_day(sol)
+
+
 def lettered_clash(info, entries, answers):
     """Why a reading that stands by LETTERED_LATTICE (`info` "lettered") is refused against the answers the held file `entries` already
     holds, or None: any held answer it reads as another word (whole_word; wrong_grid refuses at two, settle_held keeps the held one),
@@ -29447,7 +29517,7 @@ def reframed(img, sol, grid, above, lean, enums, answers, stats):
     # The lattice stands by the puzzle's own blocks (partial_lattice, SOLUTION_BLOCKS above); the fixed-cut block read of its cells falls
     # short where heavy letters fill the light cells, so the letters it read must fit as a grid's do (lettered_fit).
     if fitted:
-        read = lettered_fit(read, grid, enums) if heading_prints_number(sol) else None
+        read = lettered_fit(read, grid, enums) if heading_pairs(sol) else None
         if read is None:
             return answers, stats
     return {f"{n}-{k}": w for (n, k), w in read.items()}, {**more, "reframed": round(agreement, 3), **({"lettered": True} if fitted else {})}
