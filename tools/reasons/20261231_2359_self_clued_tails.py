@@ -14,7 +14,7 @@ from fix_reasons import Reason
 
 TEXT = ("Page refused at the write because a linked answer's tail that has a clue and count of its own (GAINED in RICHARD OF YORK GAINED "
         "BATTLES IN VAIN) was held against the whole answer's count: the tail is now named in selfClued")
-REREAD = "2026-12-31T23:59:00+00:00"
+REREAD = "2026-12-15T12:41:00+00:00"
 PAGES = frozenset({"cryptic-21100", "ftcryptic-6802", "ftcryptic-7307"})
 
 

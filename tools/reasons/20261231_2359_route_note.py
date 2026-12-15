@@ -15,7 +15,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale Independent page whose clue lines lost their ends, read again to log how its window was chosen"
-REREAD = "2026-12-31T23:59:00+00:00"
+REREAD = "2026-12-15T12:41:00+00:00"
 PUZZLES = Path(__file__).resolve().parent.parent / "data" / "garbled_route_puzzles.json"
 
 

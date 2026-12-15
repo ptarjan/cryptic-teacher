@@ -12,7 +12,7 @@ from fix_reasons import Reason
 
 TEXT = ("Page refused at the write because a linked answer's tail, laid with stray words and the grid's own count (no printed count), "
         "was held against the whole answer's count: the tail now files as the pointer it is")
-REREAD = "2026-12-31T23:59:00+00:00"
+REREAD = "2026-12-15T12:41:00+00:00"
 PAGES = frozenset({"independent-6813", "independent-6915", "independent-3966"})
 
 

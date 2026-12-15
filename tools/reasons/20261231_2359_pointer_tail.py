@@ -11,7 +11,7 @@ from fix_reasons import Reason
 
 TEXT = ("Page refused at the write because a linked head took a light with a clue of its own by length while the pointer that names it "
         "stood in no group: the pointer is now the head's tail")
-REREAD = "2026-12-31T23:59:00+00:00"
+REREAD = "2026-12-15T12:41:00+00:00"
 PAGES = frozenset({"cryptic-20892", "ftcryptic-10953"})
 
 
