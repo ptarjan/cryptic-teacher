@@ -17186,6 +17186,74 @@ def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False):
     return laid, blank, got
 
 
+#: CUT_CLOSEUP (read-time, any paper whose page has its columns' lines; no scan, solution or key reads it). A filed clue that is a shorter
+#: run of the words of ONE page reader's whole clue (closed by the light's count; mend_garbled_clues.cut_clues: the extra words real
+#: words, the annotation fitting the new words) has one reading short of the two the mend wants: while the page is read, the light's own
+#: band (BAND_ASK's: tiled between its neighbours' lines, as wide as the print column) is read once by the VLM, and the reply stands as
+#: the second reading only when its words are that reader's letter for letter. decide() then mends the held file as mend_garbled_clues
+#: does (set_clue_text, a source_clue_wrong row opening "Page readings: ", an annotated clue queued for its redo). A clue a
+#: source_clue_wrong or setter_error row names, or one the readers hold in two ways, is left alone.
+def cut_closeups(img, cols, lengths, series, number):
+    """{light: the close-up's own text of it} for each filed clue of puzzle `number` of `series` that CUT_CLOSEUP settles."""
+    import mend_garbled_clues as mg
+    held = _HELD_PATH.get((series, number))
+    if held is None or img is None or not held.exists():
+        return {}
+    puzzle = json.loads(held.read_text())
+    if (puzzle.get("source") or {}).get("acquiredBy") != TOOL or not puzzle.get("entries"):
+        return {}
+    named = named_lights(puzzle)
+    listings = mg.readings(f"{puzzle['date']}_{puzzle['number']}", None, max(e["number"] for e in puzzle["entries"]))
+    out = {}
+    for lid, (_, text) in sorted(mg.cut_clues(puzzle, listings).items()):
+        cells = lengths.get(lid)
+        own = band_readers(cols, lid, lengths) if cells else {}
+        found = garbled_band(own, lid) if own and lid not in named else None
+        if not found:
+            continue
+        band = found[0]
+        box = garbled_box((max(0, int(band[2]) - ocr_retry.PAD_X), max(0, int(band[0]) - ocr_retry.PAD_Y),
+                           int(band[3]) + ocr_retry.PAD_X, int(band[1]) + ocr_retry.PAD_Y), img.size)
+        if vlm.too_small(box):
+            continue
+        try:
+            with vlm.because("cut:" + lid):
+                reply = vlm.read(vlm.crop(img, box))
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
+            continue
+        mine = re.sub(r"\s+", " ", str(garbled_own(reply, lid, cells) or "")).strip()
+        if re.match(rf"\W{{0,3}}0?{lid.split('-')[0]}\b", mine) \
+                and words_of(ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(mine)))) \
+                == words_of(ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(text)))):
+            out[lid] = mine
+    return out
+
+
+def cut_mended(path, replies):
+    """(the held file at `path` mended, {light: its clue now}) from CUT_CLOSEUP's `replies` ({light: text}), or None: the page's two cached
+    readers and the close-ups are the readings mend_garbled_clues mends from, and only these lights are mended."""
+    import mend_garbled_clues as mg
+    puzzle = json.loads(path.read_text())
+    if (puzzle.get("source") or {}).get("acquiredBy") != TOOL or not puzzle.get("entries"):
+        return None
+    most = max(e["number"] for e in puzzle["entries"])
+    listings = mg.readings(f"{puzzle['date']}_{puzzle['number']}", None, most)
+    listings["close-up"] = mg.light_listing(replies)
+    done, _, rows = mg.mend_puzzle(puzzle, listings, only=set(replies))
+    if not done:
+        return None
+    mg.file_rows(rows)
+    redo = mg.queued({str(path): {"done": done}})
+    if redo:
+        try:
+            import mend_run_on_clues
+            import shape_queue
+            mend_run_on_clues.queue_clues(redo, shape_queue.TEXT_MENDED)
+        except Exception:
+            pass  # the annotated clue's redo is queued by the next mend_garbled_clues run
+    return puzzle, {lid: new for lid, (_, new, _) in done.items()}
+
+
 def log_vlm_corpus(key, cols, read, lengths, parse, laid):
     """Append a corpus row (ocr_retry.record) for each light the VLM's column reading answered
     that fewer than OCR_CONFIRM of the scan's own readers printed alike: the OCR's readings next to
@@ -26335,6 +26403,12 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         laid, blank, found_garbled = garbled_lines(img, cols, laid, blank, lengths, alike, ask=vlm_on and vlm.wanted())
         if found_garbled:
             verdict["garbledLine"] = sorted(found_garbled)
+    if img is not None and not paper.four and vlm_on and vlm.wanted():
+        try:
+            if cut_reply := cut_closeups(img, cols, lengths, filing_series(paper), n):
+                verdict["cutReply"] = cut_reply  # CUT_CLOSEUP: decide() mends the held clues these close-ups settle
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+            pass  # evidence only: a page whose held file or readings do not fit files as before
     if alike:
         verdict["asPrinted"] = alike
     if not vlm_on:
@@ -43442,6 +43516,12 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
         if filled_in is not None:
             verdict["preambleFilled"] = True
             commit(held_at, filled_in, verdict)
+    if held_path.exists() and not verdict.get("answersOnly") and verdict.get("cutReply"):
+        # CUT_CLOSEUP: a held clue cut short, its words a run of one page reader's whole clue that a close-up of the page spells the same.
+        cut = cut_mended(held_path, verdict["cutReply"])
+        if cut is not None:
+            verdict["cutMended"] = cut[1]
+            commit(held_at, cut[0], verdict)
     mended = mend_held(puzzle, held_path) if held_path.exists() else None
     # A reading drops no held answer it gives none for, but by a named rule (held_drops): its misread and
     # uncrossed filters left out reads, not the held answers (10-22..25: 312 Times files lost 986 held

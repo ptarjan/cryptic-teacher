@@ -356,6 +356,19 @@ def mend_text(text, held, rivals=()):
     return " ".join(w for _, w in mended), None
 
 
+def light_listing(texts):
+    """The segments of one-clue replies, {light id: its text "N words (count)"} (a close-up of one clue's lines, which reply_listing's
+    lists cannot place: a list that opens at number 22 is no list): each clue under its own direction with the count it closes on."""
+    out = {"across": [], "down": []}
+    for lid, text in texts.items():
+        m = NUMBERED.match(text.strip())
+        c = COUNT_END.search(m.group(2)) if m else None
+        if not c or int(m.group(1)) != int(lid.split("-")[0]):
+            continue
+        out["across" if lid.endswith("across") else "down"].append((int(m.group(1)), m.group(2)[:c.start()].strip(), _count_of(c.group(1))))
+    return out
+
+
 def _lights(puzzle):
     return [(entry_id(e), e["number"], e["direction"], e.get("length") or 0)
             for e in puzzle.get("entries") or ()]
@@ -391,19 +404,66 @@ def plan(puzzle, listings):
     return mends, refused
 
 
+def _extra_real(words, filed):
+    """Whether every word of `words` ([(key, word)]) that the filed words `filed` (keys, a run of them in order) leave out is a word of
+    the lexicon: a clue's number misread ("ll", "2l"), a stray scrap ("SW", "th") or a letter is the page's noise, not what the filed
+    clue lost."""
+    import ocr_clues
+    at, extra = 0, []
+    for k, w in words:
+        if at < len(filed) and k == filed[at]:
+            at += 1
+        else:
+            extra.append(w)
+    bare = [re.sub(r"^\W+|\W+$", "", w) for w in extra]
+    # a lone capital or a lone letter other than "a" is a misread mark (a clue's number read "I"), not a word the clue lost
+    return bool(bare) and all(ocr_clues.is_word(w) and (len(w) > 1 or w == "a") for w in bare)
+
+
+def cut_clues(puzzle, listings):
+    """{light id: (reading, its clue)} of each filed clue that is a shorter run of the words of ONE reading's whole clue (CUT_CLOSEUP):
+    the reading holds the light whole, closed by the light's count (held_clues), and the filed words are some of its words in
+    order, fewer of them. A light two readings hold whole in two different ways, or one a reading holds as filed, is no such clue,
+    and nor is one the whole mend would refuse (its annotation broken by the new words, a word still in dispute)."""
+    held = held_clues(puzzle, listings)
+    out = {}
+    for e in puzzle.get("entries") or ():
+        lid = entry_id(e)
+        filed = [k for k in map(_key, ((e.get("clue") or {}).get("text") or "").split()) if k]
+        reads = held.get(lid) or {}
+        if not filed or not reads:
+            continue
+        longer = {}
+        for name, text in reads.items():
+            words = [(k, w) for w in text.split() for k in [_key(w)] if k]
+            it = iter(k for k, _ in words)
+            if len(words) > len(filed) and all(any(w == x for x in it) for w in filed) and _extra_real(words, filed):
+                longer[name] = text
+        if len(longer) != 1 or any([k for k in map(_key, t.split()) if k] == filed for t in reads.values()):
+            continue
+        name, text = next(iter(longer.items()))
+        # the whole mend is tried with a close-up that spells the reading's words: only a clue that would be mended is asked about
+        synth = f"{e['number']} {text} ({(e.get('clue') or {}).get('enumeration') or ''})"
+        done, _, _ = mend_puzzle(json.loads(json.dumps(puzzle)), {**listings, "close-up": light_listing({lid: synth})}, only={lid})
+        if lid in done:
+            out[lid] = (name, text)
+    return out
+
+
 EVIDENCE = ("the cached line readings {names} each hold the whole clue as {text!r} and carry the same words "
             "the feed text dropped or borrowed at its line ends")
 
 
-def mend_puzzle(puzzle, listings):
-    """Mend `puzzle` in place from `listings`: ({light: (was, now, annotated)}, {light: why left}, [(row key, was, now, readings)])."""
+def mend_puzzle(puzzle, listings, only=None):
+    """Mend `puzzle` in place from `listings`: ({light: (was, now, annotated)}, {light: why left}, [(row key, was, now, readings)]).
+    With `only` (light ids) no other light is mended."""
     import definitions
     done, left, rows = {}, {}, []
     mends, refused = plan(puzzle, listings)
     left.update(refused)
     for e in puzzle.get("entries") or ():
         lid = entry_id(e)
-        if lid not in mends:
+        if lid not in mends or (only is not None and lid not in only):
             continue
         new, reads = mends[lid]
         was = e["clue"]["text"]
