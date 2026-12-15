@@ -2475,6 +2475,25 @@ def reread_pending_self_test():
     return bad
 
 
+def mostly_order_self_test():
+    """Among the cold solves, a recent puzzle keeps its lead, then come those released with most of their answers filed
+    (`mostly`), a pending one of them too, then the rest in their order."""
+    bad = 0
+    rows = [_row(f"cryptic-{n}", day, solved=False)
+            for n, day in ((1, "2020-01-01"), (2, "2020-01-02"), (3, "2020-01-03"), (4, dt.date.today().isoformat()),
+                           (5, "2020-01-05"))]
+    ids = [r["id"] for r in rows]
+    plain = head_of_queue(ids, [], rows)[0]
+    for mostly, pending in ((("cryptic-1",), ()), (("cryptic-1",), ("cryptic-1",)), (("cryptic-4", "cryptic-1"), ())):
+        got = head_of_queue(ids, [], rows, mostly=mostly, pending=pending)[0]
+        want = ["cryptic-4", "cryptic-1"] + [i for i in plain if i not in ("cryptic-4", "cryptic-1")]
+        if got != want or plain[0] != "cryptic-4":
+            print(f"FAIL head_of_queue mostly={mostly} pending={pending}: {got} (want {want}: the recent one, the mostly "
+                  "answered, then the rest)", file=sys.stderr)
+            bad += 1
+    return bad
+
+
 def cold_hold_self_test():
     """While cold solves are held, an answered puzzle is no cold start, a puzzle without answers is (clues-only,
     partly keyed or a model's partial solve), a hand request is not held, and a model's partial solve whose
@@ -2557,7 +2576,7 @@ def recent_self_test():
 
 
 def head_self_test():
-    bad = (requests_self_test() + reread_waiting_self_test() + cold_hold_self_test() + reread_pending_self_test()
+    bad = (requests_self_test() + reread_waiting_self_test() + cold_hold_self_test() + mostly_order_self_test() + reread_pending_self_test()
            + solutions_wanted_self_test()
            + recent_self_test())
     # the queue as a re-plan hands it over: ascending, newly eligible at the back
@@ -4139,29 +4158,25 @@ def held_rows():
     return [r for r in rows if r["id"] not in asked and cold_start_row(r, solve)]
 
 
-def reread_pending_ids(rows):
-    """The ids of `rows` whose solution edition awaits a reread (a registered fix reason or an open request):
-    a read page that took no solution is not final for them."""
-    import scan_queue
-    return reread_waiting(rows) | {r["id"] for r in scan_queue.open_requests()}
-
-
 RELEASE_EVERY = 6 * 3600
 
 
 def refresh_release(rows, now=None):
     """Re-evaluate the held rows' release (solutions_wanted.refresh) when the last evaluation is older than
-    RELEASE_EVERY; the burn's run start and the nightly call it. A failure leaves the last state standing."""
+    RELEASE_EVERY or was made under other rules (solutions_wanted.rules_sig: a changed solutions_wanted.py or
+    tools/data/cold_hold.tsv, or a new day, so a hold's end date is crossed at the next start, not up to 6 hours on);
+    the burn's run start and the nightly call it. A failure leaves the last state standing."""
     import solutions_wanted
     now = time.time() if now is None else now
-    if now - (solutions_wanted._load().get("at") or 0) < RELEASE_EVERY:
+    last = solutions_wanted._load()
+    if now - (last.get("at") or 0) < RELEASE_EVERY and last.get("sig") == solutions_wanted.rules_sig():
         return
     try:
         asked = set(requested(rows))
         held = [r for r in rows if cold_start_row(r) and r["id"] not in asked]
         if not held:  # nothing to judge: never write an empty state over the last one
             return
-        solutions_wanted.refresh(held, pending=reread_pending_ids(held))
+        solutions_wanted.refresh(held)
     except Exception as err:  # the last evaluation stands
         print(f"cold release refresh failed ({err}); the last evaluation stands", file=sys.stderr)
 
@@ -4313,7 +4328,7 @@ def cold_row(row, kept=False):
             and (not row.get("partial") or bool(row.get("modelPartial"))))
 
 
-def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(), finish=(), tried=(), pending=()):
+def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(), finish=(), tried=(), pending=(), mostly=()):
     """(the queue newest first, the ids that go ahead of it in order): pinned
     (cut off by a lockout), then the hand requests (asked, requested()), then
     the redo puzzles (redo_first; owner 12-04), then
@@ -4328,8 +4343,10 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     so ids the caller appended (puzzles made eligible mid-run) take their
     date's place rather than the back. A puzzle that is not a cryptic
     (`style`) is pinned only by a lockout: round_robin keeps it last.
-    A cold solve in `pending` (reread_pending(): another machine is about to file its printed answers)
-    goes after every other cold solve."""
+    The cold solves go behind every answered puzzle in this order: the recent ones (recent_first) as before, then those in
+    `mostly` (solutions_wanted.mostly_ids: released with most of their answers already filed, so only the few blank lights
+    are solved), then the rest in their order. A cold solve in `pending` (reread_pending(): another machine is about to
+    file its printed answers) goes after the others, a `mostly` one excepted."""
     queue = newest_first(queue, rows)
     straight = {r["id"] for r in rows if r.get("style")}
     # The re-annotation tier is pinned by nothing but a lockout: promote(),
@@ -4389,6 +4406,7 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     redo_k = sum(1 for pid in pinned[asked_end:redo_end] if pid not in cold)
     finish_k = sum(1 for pid in pinned[priority_end:base] if pid not in cold)
     priority_k = sum(1 for pid in pinned[redo_end:priority_end] if pid not in cold)
+    recent_ids = set(pinned[base:base + recent_new])
     deferred = [pid for pid in pinned if pid in cold]
     pinned = [pid for pid in pinned if pid not in cold]
     # The round-robin rest gets the same partition: every cold or clues-only
@@ -4397,8 +4415,12 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     cold_rest = [pid for pid in queue if cold_row(by_id.get(pid), pid in keep) and pid not in cold]
     gone = cold | set(cold_rest)
     tail = deferred + cold_rest
-    pending = set(pending)
-    tail = [p for p in tail if p not in pending] + [p for p in tail if p in pending]
+    pending, mostly = set(pending), set(mostly)
+    recent_t = [p for p in tail if p in recent_ids]
+    mostly_t = [p for p in tail if p in mostly and p not in recent_ids]
+    rest_t = [p for p in tail if p not in recent_ids and p not in mostly]
+    tail = ([p for p in recent_t if p not in pending] + mostly_t + [p for p in rest_t if p not in pending]
+            + [p for p in recent_t + rest_t if p in pending])
     queue = [pid for pid in queue if pid not in gone] + tail
     stages += [partly_k, asked_n, tails_k, new_k, redo_k, finish_k, priority_k]
     return queue, pinned, stages
@@ -4437,6 +4459,7 @@ def cover_first(pinned):
     cover are best_effort(): each gets a share of the time to CT_DEADLINE.
     The summary goes to stderr, which is the burn's log."""
     import indicator_cover
+    from solutions_wanted import mostly_ids
     prune_redo_list()
     small, cut, finish = small_series(), len(pinned), finish_off_series()
     # fresh_rows, as --backlog's: off the run-start index a puzzle that gained
@@ -4451,7 +4474,8 @@ def cover_first(pinned):
         return 3
     queue, pinned, n = head_of_queue(given, pinned, rows,
                                      wanted, tagged_puzzles(), small, requested(rows), finish,
-                                     tried_before(), best_effort("reread pending", reread_pending, set(), 0.4))
+                                     tried_before(), best_effort("reread pending", reread_pending, set(), 0.4),
+                                     mostly_ids())
     print(f"requested: {n[5]} queued puzzles on tools/data/burn_requests.json go first"
           + (f" ({', '.join(pinned[cut:cut + n[5]])})" if n[5] else ""), file=sys.stderr)
     print(f"redo: {n[8]} queued hinted puzzles with a live shape-list row go next "

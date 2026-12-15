@@ -15,35 +15,26 @@ the Canberra Times' "Solution" article from Trove's index) and a status:
      missing fetch, an untitled Gale page or a year Gale lacks says nothing about blogs, books or other archives.
   u  no source found yet and none ruled out (blog-keyed series, books, TLS, a Gale gap): held like an "a".
 
-Release rule (released):
+Release rule (released). Owner 12-15: nothing waits for nothing ("if you aren't actively looking for a solution how is
+waiting helpful"), so only a puzzle whose solution is really being looked for waits, and not past HOLD_END (2026-12-22):
   * a recent puzzle (fetch_puzzle.still_worth_refreshing: inside the 90-day refresh window) is always
     cold-solvable: a prize puzzle's key is not printed yet, so no solution exists.
-  * n: released at once.
-  * c: released when the edition was read, no reread of it is pending (a registered fix reason or an open
-    request keeps it waiting: `pending`), it has stood in c for C_DAYS (7) and it is past C_NOT_BEFORE
-    (12-17, a week after the hold began: #cryptic-desktop's reader fixes land first). A puzzle of COLD_HOLD
-    (tools/data/cold_hold.tsv: id, tab, why) counts as pending inside refresh(), whoever calls it, and
-    released() never lets a listed c puzzle go even if the state recorded it released earlier. The list holds
-    the c puzzles whose printed solution may still be found: "recover:" ones have their solution grid being
-    recovered from the scans, "recheck:" ones wait for the scan recheck's report. No hold is open-ended (owner
-    12-15): a line stops holding on the end date of its why's prefix, HOLD_ENDS ("recheck:" 2026-12-17,
-    "recover:" 2026-12-22; any other prefix HOLD_END_DEFAULT, the earlier), with nobody deleting lines, and
-    refresh() and released() both read the date (held_list(today)); after it the rule above applies. Deleting
-    lines (grep -v 'recheck:' tools/data/cold_hold.tsv) still drops a set sooner. The list stops nothing else:
-    status n, hand requests (burn_requests.json), a recent puzzle and a puzzle that gains answers are as before.
-    A c puzzle whose filed puzzle already holds at least MOSTLY (80%) of its answers is released at once, past
-    C_DAYS, C_NOT_BEFORE, the list and a pending reread: its printed solution was found and read, only a few
-    lights are missing. refresh() counts the answers from the puzzle file (answered_count: the index's `partial`
-    is unreliable for a scan-filed puzzle, which has blanks but lists none) and records the ids under the
-    state's "mostly"; released() reads that. The solve then keeps the filed answers and asks only for the blank
-    lights (solve_packet.py gives each as "printed answer ... your fill must agree"; apply_solution.check_printed
-    refuses a fill that changes one).
-  * b: released after B_DAYS (14) in b: nobody has read the downloaded page by then.
-  * a, u: released after A_DAYS (14) in a or u: the fetch has had that long (a fetch that finds no issue or no
-    crossword turns the host into n at once).
-  Days are counted from the day the puzzle was first seen in its current status (a status change, a
-  fetch landing or a reread, starts the count again), kept in state_path(). refresh() re-evaluates; the burn's
-  run start and the nightly call it, and released() only reads what it left, so a launch guard is cheap.
+  * n, a, b, u: released at once. No day count: nobody is searching for most of them.
+  * c (the edition was read and the puzzle still has no answers): released at once, except while it is on COLD_HOLD
+    (tools/data/cold_hold.tsv: id, tab, why): the puzzles #cryptic-desktop is actively reading again or fixing, the only
+    record of active work for status c. A pending reread (an open request or a registered fix reason) that is not on the
+    list holds nothing here. Every line holds until HOLD_END whatever its why, with nobody deleting lines; from HOLD_END the c
+    puzzles go with no further day count. released() never lets a listed c puzzle go before then, even if the state recorded
+    it released earlier. The list stops nothing else: hand requests (burn_requests.json) and a puzzle that gains answers are as before.
+  * a c puzzle whose filed puzzle already holds at least MOSTLY (80%) of its answers is released even if listed:
+    its printed solution was found and read, only a few lights are missing. refresh() counts the answers from the puzzle
+    file (answered_count: the index's `partial` is unreliable for a scan-filed puzzle, which has blanks but lists none)
+    and records the ids under the state's "mostly"; released() reads that, and the queue solves them first
+    (prereset_plan.head_of_queue). The solve keeps the filed answers and asks only for the blank lights (solve_packet.py
+    gives each as "printed answer ... your fill must agree"; apply_solution.check_printed refuses a fill that changes one).
+  refresh() re-evaluates; the burn's run start and the nightly call it (prereset_plan.refresh_release: every
+  RELEASE_EVERY, and at once when the state's `sig` (rules_sig: this file, the hold list, the day) differs), and
+  released() only reads what it left, so a launch guard is cheap. State: state_path().
   refresh() writes the live state only from a tree that is no sparse checkout and holds puzzles/index.json
   with rows (require_full_corpus): the burn's own tree, ~/.cryptic-teacher/prereset_backfill, not the main
   checkout (no index there: it saw 159 clues-only puzzles and began every day count again on 12-15).
@@ -105,21 +96,17 @@ def require_full_corpus(path=None, root=None):
                            "(~/.cryptic-teacher/prereset_backfill; the burn's refresh does).")
 
 
-HOLD_SINCE = datetime.date(2026, 12, 10)
-C_DAYS, B_DAYS, A_DAYS = 7, 14, 14
-C_NOT_BEFORE = HOLD_SINCE + datetime.timedelta(days=7)
 #: A status c puzzle whose filed puzzle holds at least this share of its answers is released at once (see mostly_answered).
 MOSTLY = 0.8
-#: The day each COLD_HOLD set stops holding, keyed by the prefix of the line's why. Owner 12-15: no cold-solve hold is
-#: open-ended ("if you've looked hard and haven't found a solution we can cold solve"). A line holds while today is before its
-#: end; after it the status c rule applies. A why with any other prefix ends HOLD_END_DEFAULT, never later than a known set.
-HOLD_ENDS = {"recheck": datetime.date(2026, 12, 17), "recover": datetime.date(2026, 12, 22)}
-HOLD_END_DEFAULT = min(HOLD_ENDS.values())
+#: The one day every wait ends (owner 12-15: no cold-solve hold is open-ended, "if you aren't actively looking for a solution
+#: how is waiting helpful"). Until then a status c puzzle waits only while its solution is really being looked for: it is on
+#: COLD_HOLD, the list of the puzzles #cryptic-desktop is working on. From this day nothing waits. Every other status is
+#: released with no waiting at all.
+HOLD_END = datetime.date(2026, 12, 22)
 #: id, tab, why: puzzles whose printed solution was looked for and is nowhere we can reach. The only road to status n.
 NO_SOURCE = Path(__file__).resolve().parent / "data" / "no_solution_source.tsv"
-#: id, tab, why: status c puzzles held past C_NOT_BEFORE because their printed solution may still be found. "recover:"
-#: ids have their solution grids being recovered from the scans; "recheck:" ids wait only for the scan recheck's report.
-#: Either set drops by a filter on the why, and each stops by itself on its HOLD_ENDS date.
+#: id, tab, why: status c puzzles whose solution is being read again or fixed (why "recover: ..."): the only record of active
+#: work for status c. Every line, whatever its why, holds until HOLD_END and no longer.
 COLD_HOLD = Path(__file__).resolve().parent / "data" / "cold_hold.tsv"
 #: Series with no edition rule (blog-, setter-, book- or PDF-keyed): status u until a key lands or NO_SOURCE rules it out.
 UNVERIFIED = {"genius", "toughie", "iosconcise", "nation", "cyclops", "azed", "book", "tls", "timesclub", "timesquick"}
@@ -142,20 +129,24 @@ def no_source():
     return {pid: why for pid, why in rows}
 
 
-def hold_end(why):
-    """The day the COLD_HOLD line with this `why` stops holding (HOLD_ENDS by the prefix before its colon, else HOLD_END_DEFAULT)."""
-    prefix = why.split(":", 1)[0].strip().lower() if ":" in why else ""
-    return HOLD_ENDS.get(prefix, HOLD_END_DEFAULT)
-
-
 def held_list(today=None):
-    """{puzzle id: why} of COLD_HOLD lines still holding on `today` (read each call: a test points COLD_HOLD at a temp
-    file). A line whose end date (hold_end) has come holds nothing, whether or not anyone deleted it."""
-    if not COLD_HOLD.exists():
+    """{puzzle id: why} of the COLD_HOLD lines holding on `today` (read each call: a test points COLD_HOLD at a temp file):
+    every line, whatever its why, until HOLD_END, whether or not anyone deleted them."""
+    if not COLD_HOLD.exists() or (today or datetime.date.today()) >= HOLD_END:
         return {}
-    today = today or datetime.date.today()
     rows = (line.split("\t", 1) for line in COLD_HOLD.read_text(encoding="utf-8").splitlines() if "\t" in line)
-    return {pid: why for pid, why in rows if today < hold_end(why)}
+    return {pid: why for pid, why in rows}
+
+
+def rules_sig(today=None):
+    """A short hash of what decides the release: this file, the hold list and the day (the end date is crossed by the
+    clock, not by a commit). The state records it; prereset_plan.refresh_release refreshes at once when it differs."""
+    import hashlib
+    h = hashlib.sha1()
+    for path in (Path(__file__), COLD_HOLD):
+        h.update(path.read_bytes() if path.exists() else b"-")
+    h.update((today or datetime.date.today()).isoformat().encode())
+    return h.hexdigest()[:16]
 
 
 def answered_count(pid):
@@ -312,8 +303,8 @@ def classify(row, fx, trove=None):
         out.update(status="c" if got else "a", edition=f"TheGuardian/{(got or hosts[0]).isoformat()}",
                    how="Guardian archive.org scan " + ("read, no solution taken" if got else "not read or not held: fetch_archive_org_editions"))
     elif ser in UNVERIFIED:
-        out.update(status="u", how="blog- or setter-keyed: no source confirmed, none proven absent; held "
-                                   f"{A_DAYS} days for a blog/archive find")
+        out.update(status="u", how="blog- or setter-keyed: no source confirmed, none proven absent; "
+                                   "open for a blog/archive find")
     elif ser in ("listener", "mephisto", "timesjumbo"):
         out.update(status="a", how="Gale solution report/page via gale_fetch kinds (LISTENER/MEPHISTO/JUMBO solution kinds)")
     elif ser in GALE and day:
@@ -349,14 +340,10 @@ def _load(path=None):
         return {}
 
 
-def releasable(status, since, today, pending=False):
-    """Whether a puzzle that has been in `status` since `since` is let go today (see the module doc)."""
-    days = (today - since).days
-    if status == "n":
-        return True
-    if status == "c":
-        return not pending and days >= C_DAYS and today >= C_NOT_BEFORE
-    return days >= (B_DAYS if status == "b" else A_DAYS)
+def releasable(status, listed=False):
+    """Whether a puzzle in `status` is let go (see the module doc): every status but c at once, a c one unless it is on the
+    hold list (`listed`)."""
+    return status != "c" or not listed
 
 
 def classify_rows(rows, fx=None, trove=None):
@@ -366,34 +353,36 @@ def classify_rows(rows, fx=None, trove=None):
     return [classify(r, fx, trove) for r in rows]
 
 
-def refresh(rows, pending=(), today=None, state=None, classified=None, fx=None, trove=None, answered=None):
-    """Classify the held `rows` (unless `classified`), count the days each has stood in its status, write the
-    release state and return the classification. A puzzle of COLD_HOLD still holding today is pending whatever the
-    caller says: a status c puzzle on it is not released. A status c puzzle whose filed puzzle is mostly answered
-    (mostly_answered; `answered(id)` -> (answers, entries), default answered_count) is released at once, pending or
-    not, and recorded under the state's "mostly" {id: [answers, entries]} for released() to read."""
+def refresh(rows, today=None, state=None, classified=None, fx=None, trove=None, answered=None):
+    """Classify the held `rows` (unless `classified`), write the release state and return the classification. A status c
+    puzzle waits while it is on COLD_HOLD, until HOLD_END; every other puzzle is released. A c puzzle whose filed puzzle is
+    mostly answered (mostly_answered; `answered(id)` -> (answers, entries), default answered_count) is released even if
+    listed, and recorded under the state's "mostly"
+    {id: [answers, entries]} for released() and the queue's order. The state also holds the rules_sig it was made under."""
     require_full_corpus(state)
     today = today or datetime.date.today()
-    prev = _load(state).get("since", {})
     if classified is None:
         classified = classify_rows(rows, fx, trove)
-    pending, since, rel, mostly = set(pending) | set(held_list(today)), {}, {}, {}
+    listed = set(held_list(today))
+    rel, mostly = {}, {}
     answered = answered or answered_count
     for c in classified:
-        was = prev.get(c["id"])
-        since[c["id"]] = was if was and was[0] == c["status"] else [c["status"], today.isoformat()]
         counts = answered(c["id"]) if c["status"] == "c" else None
         if mostly_answered(counts):
             mostly[c["id"]] = list(counts)
-        if c["id"] in mostly or releasable(c["status"], datetime.date.fromisoformat(since[c["id"]][1]), today,
-                                           c["id"] in pending):
+        if c["id"] in mostly or releasable(c["status"], c["id"] in listed):
             rel[c["id"]] = c["status"]
     path = Path(state or state_path())
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"at": time.time(), "released": rel, "mostly": mostly, "since": since}))
+    tmp.write_text(json.dumps({"at": time.time(), "sig": rules_sig(today), "released": rel, "mostly": mostly}))
     os.replace(tmp, path)
     return classified
+
+
+def mostly_ids(state=None):
+    """The ids the state records as released with most of their answers found (refresh's "mostly"): solved first."""
+    return set((_load(state) or {}).get("mostly", {}))
 
 
 def priority(pid):
@@ -428,8 +417,9 @@ def no_answers(pid):
 
 
 def self_test_hold():
-    """The failures of the COLD_HOLD checks and of --tsv being list only, all on temp paths (module attributes
-    are set on the imported module, the one prereset_plan.cold_hold calls, and put back)."""
+    """The failures of the COLD_HOLD checks, the end date, the release of every other status, the mostly-answered release and
+    of --tsv being list only, all on temp paths and a patched HOLD_END (module attributes are set on the imported module, the
+    one prereset_plan.cold_hold calls, and put back). Nothing here reads the live list or the live state."""
     import importlib
     import tempfile
     sw = importlib.import_module("solutions_wanted")
@@ -441,53 +431,59 @@ def self_test_hold():
             {"id": "book-1"}, {"id": "times-4", "date": day}, {"id": "times-5", "date": day, "hasSolutions": True}]
     cl = [{"id": r["id"], "series": r["id"].split("-")[0], "status": "c", "edition": "e", "how": ""} for r in rows]
     cl[3]["status"] = "n"
-    saved = (sw.COLD_HOLD, sw.state_path, sw.refresh, sw.classify_rows, prereset_plan.held_rows, sys.argv, sw.HOLD_ENDS,
-             sw.HOLD_END_DEFAULT)
+    saved = (sw.COLD_HOLD, sw.state_path, sw.refresh, sw.classify_rows, prereset_plan.held_rows, sys.argv, sw.HOLD_END)
     try:
         with tempfile.TemporaryDirectory() as t:
             lst, st, live = Path(t) / "hold.tsv", Path(t) / "s.json", Path(t) / "live.json"
-            # times-1..2 listed c (one per set), book-1 listed n, times-4 a listed hand request, times-5 listed with
-            # answers; times-3 is a c puzzle off the list.
+            # times-1 and book-1 listed, times-4 a listed hand request, times-5 listed with answers; times-2 listed under
+            # another prefix (every line holds); times-3 is a c puzzle off the list.
             lst.write_text("times-1\trecover: a\ntimes-2\trecheck: b\nbook-1\trecover: c\ntimes-4\trecover: d\n"
                            "times-5\trecover: e\n", encoding="utf-8")
             sw.COLD_HOLD, sw.state_path = lst, lambda: live
-            # The end dates are the next block's business; here the sets hold for good (a run on any real day).
-            sw.HOLD_ENDS, sw.HOLD_END_DEFAULT = {k: d(2999, 1, 1) for k in saved[6]}, d(2999, 1, 1)
-            if sw.held_list() != {"times-1": "recover: a", "times-2": "recheck: b", "book-1": "recover: c",
-                                  "times-4": "recover: d", "times-5": "recover: e"}:
-                bad.append("held_list reads id, tab, why")
-            sw.refresh(rows, today=d(2026, 12, 10), state=st, classified=cl, answered=no_answers)
-            for today in (d(2026, 12, 17), d(2027, 3, 1)):
-                sw.refresh(rows, today=today, state=st, classified=cl, answered=no_answers)
-                got = sw.released(rows, today, st)
-                if got != {"times-3", "book-1"}:
-                    bad.append(("a listed c puzzle is held, an unlisted c and a listed n are let go", today, got))
-            # A state that recorded a listed c puzzle released before the list named it cannot let it through.
+            held = {"times-1", "times-2", "book-1", "times-4", "times-5"}
+            # The end date is the real one: every wait stops on it, with no line deleted.
+            last = sw.HOLD_END - datetime.timedelta(days=1)
+            if set(sw.held_list(last)) != held or sw.held_list(sw.HOLD_END) or sw.held_list(d(2999, 1, 1)):
+                bad.append(("held_list reads every line until HOLD_END", sorted(sw.held_list(last))))
+            sw.HOLD_END = d(2030, 6, 1)   # the checks below run on any real day
+            before, end = sw.HOLD_END - datetime.timedelta(days=30), sw.HOLD_END
+            # A listed c puzzle waits; an unlisted one and a puzzle of another status are let go at once.
+            sw.refresh(rows, today=before, state=st, classified=cl, answered=no_answers)
+            if sw.released(rows, before, st) != {"times-3", "book-1"}:
+                bad.append(("a listed c puzzle waits, an unlisted one goes", sorted(sw.released(rows, before, st))))
+            sw.refresh(rows, today=end, state=st, classified=cl, answered=no_answers)
+            if sw.released(rows, end, st) != {r["id"] for r in rows}:
+                bad.append(("at HOLD_END nothing waits", sorted(sw.released(rows, end, st))))
+            # A state that recorded a listed c puzzle released before the list named it cannot let it through, until HOLD_END.
             old = Path(t) / "old.json"
-            old.write_text(json.dumps({"at": 0, "released": {"times-1": "c", "times-3": "c", "book-1": "n"}, "since": {}}))
-            if sw.released(rows, today=d(2027, 3, 1), state=old) != {"times-3", "book-1"}:
+            old.write_text(json.dumps({"at": 0, "released": {"times-1": "c", "times-3": "c", "book-1": "n"}}))
+            if sw.released(rows, before, old) != {"times-3", "book-1"}:
                 bad.append("a released id in the state slipped through the list")
+            if sw.released(rows, end, old) != {"times-1", "times-3", "book-1"}:
+                bad.append("released() ignores the list from HOLD_END")
             # The burn's gate: the listed c puzzle stays held, the hand request and the puzzle with answers do not.
             cur = Path(t) / "cur.json"   # the state the gate reads: a copy, so refresh(state=st) is no live write
+            sw.refresh(rows, today=before, state=st, classified=cl, answered=no_answers)
             cur.write_text(st.read_text())
             sw.state_path = lambda: cur
-            held = prereset_plan.cold_hold(rows, asked=["times-4"])
-            if held != {"times-1", "times-2"}:
-                bad.append(("cold_hold with the list", held))
-            # Dropping a set: only the recheck lines go, those puzzles follow the release rule again.
-            lst.write_text("".join(l for l in lst.read_text().splitlines(True) if "recheck:" not in l))
-            sw.refresh(rows, today=d(2027, 3, 1), state=st, classified=cl, answered=no_answers)
-            if sw.released(rows, d(2027, 3, 1), st) != {"times-2", "times-3", "book-1"}:
-                bad.append("dropping the recheck set lets only it go")
+            got = prereset_plan.cold_hold(rows, asked=["times-4"])
+            if got != {"times-1", "times-2"}:
+                bad.append(("cold_hold with the list", got))
+            # An empty list holds nothing.
             lst.write_text("")
-            sw.refresh(rows, today=d(2027, 3, 1), state=st, classified=cl, answered=no_answers)
-            if sw.released(rows, d(2027, 3, 1), st) != {"times-1", "times-2", "times-3", "book-1", "times-4", "times-5"}:
+            sw.refresh(rows, today=before, state=st, classified=cl, answered=no_answers)
+            if sw.released(rows, before, st) != {r["id"] for r in rows}:
                 bad.append("an empty list holds nothing")
-            # A caller's own pending ids still hold, listed or not.
-            sw.refresh(rows, pending={"times-3"}, today=d(2027, 3, 1), state=st, classified=cl, answered=no_answers)
-            if "times-3" in sw.released(rows, d(2027, 3, 1), st):
-                bad.append("a caller's pending id holds")
-            bad += self_test_ends(sw, lst, st, rows, cl)
+            # The rules' signature: stable, and changed by this file's list or the day; refresh records it.
+            if sw.rules_sig(before) != sw.rules_sig(before) or sw.rules_sig(before) == sw.rules_sig(end):
+                bad.append("rules_sig follows the day")
+            was = sw.rules_sig(before)
+            lst.write_text("times-1\trecover: a\n")
+            if sw.rules_sig(before) == was:
+                bad.append("rules_sig follows the hold list")
+            sw.refresh(rows, today=before, state=st, classified=cl, answered=no_answers)
+            if json.loads(st.read_text()).get("sig") != sw.rules_sig(before):
+                bad.append("the state records the rules' signature")
             bad += self_test_mostly(sw, rows, cl, Path(t))
             # --tsv lists and writes no state.
             def boom(*a, **k):
@@ -495,75 +491,37 @@ def self_test_hold():
             sw.refresh, prereset_plan.held_rows = boom, lambda: []
             sw.classify_rows = lambda held, *a: cl[:1]
             sys.argv = ["solutions_wanted.py", "--tsv", str(Path(t) / "want.tsv")]
-            before = cur.read_text()
+            before_text = cur.read_text()
             try:
                 rc = sw.main()
             except AssertionError as err:
                 rc = err
-            if rc != 0 or live.exists() or cur.read_text() != before or not (Path(t) / "want.tsv").exists():
+            if rc != 0 or live.exists() or cur.read_text() != before_text or not (Path(t) / "want.tsv").exists():
                 bad.append(("--tsv is list only", rc))
     finally:
-        (sw.COLD_HOLD, sw.state_path, sw.refresh, sw.classify_rows, prereset_plan.held_rows, sys.argv, sw.HOLD_ENDS,
-         sw.HOLD_END_DEFAULT) = saved
+        sw.COLD_HOLD, sw.state_path, sw.refresh, sw.classify_rows, prereset_plan.held_rows, sys.argv, sw.HOLD_END = saved
     return [("hold",) + (b if isinstance(b, tuple) else (b,)) for b in bad]
 
 
-def self_test_ends(sw, lst, st, rows, cl):
-    """The failures of the hold's end dates: "recheck:" lines stop on 12-17, "recover:" on 12-22, an unknown prefix
-    (or none) on the earlier of the two, in held_list, refresh and released alike, with no line deleted."""
-    d = datetime.date
-    bad = []
-    if (sw.hold_end("recheck: x"), sw.hold_end("recover: x"), sw.hold_end("whatever: x"), sw.hold_end("no prefix")) != (
-            d(2026, 12, 17), d(2026, 12, 22), d(2026, 12, 17), d(2026, 12, 17)):
-        bad.append("hold_end by the why's prefix, an unknown one ends too")
-    lst.write_text("times-1\trecover: a\ntimes-2\trecheck: b\ntimes-3\tother: c\n", encoding="utf-8")
-    sw.HOLD_ENDS = {"recheck": d(2026, 12, 17), "recover": d(2026, 12, 22)}
-    sw.HOLD_END_DEFAULT = min(sw.HOLD_ENDS.values())
-    for today, want in ((d(2026, 12, 16), {"times-1", "times-2", "times-3"}), (d(2026, 12, 17), {"times-1"}),
-                        (d(2026, 12, 21), {"times-1"}), (d(2026, 12, 22), set())):
-        if set(sw.held_list(today)) != want:
-            bad.append(("held_list on", today, sorted(sw.held_list(today))))
-    # c puzzles, 7 days in c from 12-10: held until their set's end, then the status c rule applies.
-    cs = [dict(c, status="c") for c in cl]
-    sw.refresh(rows, today=d(2026, 12, 10), state=st, classified=cs, answered=no_answers)
-    for today, want in ((d(2026, 12, 16), set()), (d(2026, 12, 17), {"times-2", "times-3"}),
-                        (d(2026, 12, 21), {"times-2", "times-3"}),
-                        (d(2026, 12, 22), {"times-1", "times-2", "times-3", "times-4", "times-5"})):
-        sw.refresh(rows, today=today, state=st, classified=cs, answered=no_answers)
-        got = sw.released(rows, today, st) & {"times-1", "times-2", "times-3", "times-4", "times-5"}
-        want = want | ({"times-4", "times-5"} if today >= d(2026, 12, 17) else set())
-        if got != want:
-            bad.append(("refresh and released on", today, sorted(got), sorted(want)))
-    # released() alone honours the date: a state that recorded the c puzzles released before the list named them.
-    old = st.with_name("old.json")
-    old.write_text(json.dumps({"at": 0, "released": {"times-1": "c", "times-2": "c"}, "since": {}}))
-    for today, want in ((d(2026, 12, 16), set()), (d(2026, 12, 17), {"times-2"}), (d(2026, 12, 22), {"times-1", "times-2"})):
-        if sw.released(rows[:2], today, old) != want:
-            bad.append(("released() on", today, sorted(sw.released(rows[:2], today, old))))
-    return [(b if isinstance(b, tuple) else (b,)) for b in bad]
-
-
 def self_test_mostly(sw, rows, cl, tmp):
-    """The failures of the mostly-answered release: a status c puzzle with at least 80% of its answers is released
-    at once (before C_NOT_BEFORE, listed, pending), one below it, a status a one and one with no file are not; the
-    count reads the puzzle file, not the index."""
-    d = datetime.date
+    """The failures of the mostly-answered release: a status c puzzle with at least 80% of its answers is released though
+    it is listed, one below it is not, and the count reads the puzzle file, not the index."""
     bad = []
     st = tmp / "mostly.json"
     lst = tmp / "mostly_hold.tsv"
     lst.write_text("times-1\trecover: a\ntimes-2\trecover: b\n", encoding="utf-8")
     saved = sw.COLD_HOLD
     sw.COLD_HOLD = lst
+    today = sw.HOLD_END - datetime.timedelta(days=1)
     try:
         counts = {"times-1": (8, 10), "times-2": (7, 10), "times-3": (10, 10), "times-4": (9, 10), "times-5": None}
         cs = [dict(c, status="a" if c["id"] == "times-4" else "c") for c in cl[:5]]
-        sw.refresh(rows[:5], pending={"times-1"}, today=d(2026, 12, 11), state=st, classified=cs,
-                   answered=counts.get)
-        got = sw.released(rows[:5], d(2026, 12, 11), st)
-        if got != {"times-1", "times-3"}:
-            bad.append(("mostly answered", sorted(got), "want times-1 (80%, listed and pending) and times-3"))
-        if sorted(json.loads(st.read_text())["mostly"]) != ["times-1", "times-3"]:
-            bad.append("the state records the mostly answered ids")
+        sw.refresh(rows[:5], today=today, state=st, classified=cs, answered=counts.get)
+        got = sw.released(rows[:5], today, st)
+        if got != {"times-1", "times-3", "times-4", "times-5"}:
+            bad.append(("mostly answered", sorted(got), "want times-1 (80% and listed), times-3, the status a and unlisted times-5"))
+        if sw.mostly_ids(st) != {"times-1", "times-3"}:
+            bad.append(("the state records the mostly answered ids", sorted(sw.mostly_ids(st))))
     finally:
         sw.COLD_HOLD = saved
     for pair, want in (((0, 0), False), ((4, 5), True), ((79, 100), False), ((80, 100), True), (None, False)):
@@ -583,42 +541,18 @@ def self_test_mostly(sw, rows, cl, tmp):
             bad.append(("answered_count", sw.answered_count("a-1"), sw.answered_count("a-2"), sw.answered_count("a-9")))
     finally:
         puzzle_paths.find, fetch_puzzle.read_puzzle_file = saved_find, saved_read
-    return [("mostly",) + (b if isinstance(b, tuple) else (b,)) for b in bad]
+    return [(b if isinstance(b, tuple) else (b,)) for b in bad]
 
 
 def self_test():
-    d = datetime.date
     bad = []
-    for status, since, today, pending, want in (
-            ("n", d(2026, 12, 10), d(2026, 12, 10), False, True),
-            ("c", d(2026, 12, 10), d(2026, 12, 16), False, False),   # before the grace week
-            ("c", d(2026, 12, 10), d(2026, 12, 17), False, True),
-            ("c", d(2026, 12, 17), d(2026, 12, 20), False, False),   # a reread restarted the count
-            ("c", d(2026, 12, 1), d(2026, 12, 20), True, False),     # a reread is pending
-            ("b", d(2026, 12, 10), d(2026, 12, 23), False, False),
-            ("b", d(2026, 12, 10), d(2026, 12, 24), False, True),    # B_DAYS 14: the earliest is 12-24
-            ("a", d(2026, 12, 10), d(2026, 12, 23), False, False),
-            ("a", d(2026, 12, 10), d(2026, 12, 24), False, True)):   # A_DAYS 14
-        if releasable(status, since, today, pending) != want:
-            bad.append((status, since, today, pending, want))
+    for status, listed, want in (("n", False, True), ("a", False, True), ("b", False, True), ("u", False, True),
+                                 ("c", False, True), ("c", True, False), ("a", True, True)):
+        if releasable(status, listed) != want:
+            bad.append(("releasable", status, listed, want))
     import tempfile
     with tempfile.TemporaryDirectory() as t:
         st = Path(t) / "s.json"
-        rows = [{"id": "times-1", "date": "1950-01-02"}, {"id": "times-2", "date": "1950-01-03"},
-                {"id": "book-1"}]
-        cl = [{"id": "times-1", "series": "times", "status": "c", "edition": "e", "how": ""},
-              {"id": "times-2", "series": "times", "status": "a", "edition": "e", "how": ""},
-              {"id": "book-1", "series": "book", "status": "n", "edition": "-", "how": ""}]
-        refresh(rows, today=d(2026, 12, 10), state=st, classified=cl, answered=no_answers)
-        if released(rows, d(2026, 12, 10), st) != {"book-1"}:
-            bad.append("n released, c and a held")
-        refresh(rows, today=d(2026, 12, 17), state=st, classified=cl, answered=no_answers)
-        if released(rows, d(2026, 12, 17), st) != {"book-1", "times-1"}:
-            bad.append("c released after its week")
-        cl[1]["status"] = "b"   # the page was fetched: the count starts again
-        refresh(rows, today=d(2027, 2, 1), state=st, classified=cl, answered=no_answers)
-        if "times-2" in released(rows, d(2027, 2, 1), st):
-            bad.append("a status change restarts the count")
         if released([{"id": "times-9", "date": datetime.date.today().isoformat()}], state=st) != {"times-9"}:
             bad.append("a recent prize puzzle stays cold-solvable")
     import subprocess

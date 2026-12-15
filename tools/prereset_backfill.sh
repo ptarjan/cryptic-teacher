@@ -438,6 +438,7 @@ fi
 LANDING_FILE=".prereset_landing"
 LANDING_OK="${LANDING_OK:-90}"
 # New puzzles or answers on origin/master since the backlog was last read: commits that touch puzzles/
+# (or the cold-release rules, tools/solutions_wanted.py and tools/data/cold_hold.tsv: they free puzzles to solve)
 # other than the hinting's own. work_read marks where the reading stood ($RUNS/.work_seen: the sha; its
 # mtime is when), so it outlives a re-exec and the burn's end. 12-10 09:41-09:52: 200 puzzles filed at
 # 09:44 waited while the burn, with every slot free, sat in the blog re-check; and a burn that had
@@ -451,7 +452,7 @@ new_work() {
   local since
   since=$(cat "$WORK_SEEN" 2>/dev/null) && [ -n "$since" ] || return 1
   git fetch -q origin master 2>/dev/null || return 1
-  [ -n "$(git log -n 500 --format=%s "$since..origin/master" -- puzzles 2>/dev/null |
+  [ -n "$(git log -n 500 --format=%s "$since..origin/master" -- puzzles tools/solutions_wanted.py tools/data/cold_hold.tsv 2>/dev/null |
     grep -vE '^(Annotate|Backfill|Re-check against) ')" ]
 }
 pool_new_work_due() {
