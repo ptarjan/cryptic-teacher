@@ -16,7 +16,7 @@ at SOLUTION_BLOCKS on the tight window either)."""
 from fix_reasons import Reason
 
 TEXT = "solution grid refused for its blocks, read again on the lattice found by its own cells under its heading"
-REREAD = "2026-12-15T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-15T21:43:00+00:00"  # placeholder land_batch.sh stamps with the push time
 FROM = "2026-12-15T18:48:00+00:00"  # NAMED_DAY's landing: a row read since it was read by the lattice code and is still refused
 
 
