@@ -339,11 +339,11 @@ def edition_dir(day):
 
 
 def lay_out(day, item, leaves, count, pad=NATION_PAD):
-    """Write the edition dir of `day`: the leaves ({leaf: JPEG bytes}) of `item`, padded, in a hidden dir beside the year
-    dirs that is renamed in whole, its pages.json written last and the edition recorded (media_manifest). Returns it."""
+    """Write the edition dir of `day`: the leaves ({leaf: JPEG bytes}) of `item`, padded, in a hidden dir beside the
+    editions that is renamed in whole, its pages.json written last and the edition recorded (media_manifest). Returns it."""
     parent = Path(downloads.ARCHIVE_ORG) / EDITION_ITEM.format(day[:4])
     d = parent / day
-    work = Path(downloads.ARCHIVE_ORG) / f".nation-{day}"
+    work = parent / f".nation-{day}"  # made here so its files get this folder's access entries, which a rename never adds
     shutil.rmtree(work, ignore_errors=True)
     tmp = work / day
     tmp.mkdir(parents=True)

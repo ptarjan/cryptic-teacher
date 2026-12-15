@@ -190,6 +190,15 @@ check("a second page for a laid date is merged, the first kept", (["IF0501710449
 g.lay_out_fetched(D(1988, 1, 14), "IF0501710450", _pdf.getvalue(),
                   {"doc": "IF0501710450", "title": "Solution to Puzzle No 17,564", "page": 19}, cache)
 check("the same document again changes nothing", 2, json.loads((fd / "pages.json").read_text())["leaves"])
+check("no staging folder or part file is left behind", [],
+      [p.name for where in (cache, fd.parent, fd) for p in where.iterdir() if p.name.startswith(".")])
+# A file must be made in the folder it stays in: the share hands out read entries at creation, not on a rename.
+_made = fd.parent / "made.txt"
+_made.write_text("x")
+g.copy_in(_made, fd / "copied.txt")
+check("copy_in makes a new file in the edition's folder, the source left", (True, "x", True),
+      (_made.exists(), (fd / "copied.txt").read_text(), _made.stat().st_ino != (fd / "copied.txt").stat().st_ino))
+_made.unlink()
 shutil.rmtree(fd)
 
 # A directory rename the share refuses for a while is retried with growing waits, the staged pages kept;

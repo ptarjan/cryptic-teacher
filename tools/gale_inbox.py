@@ -510,7 +510,8 @@ def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA"):
     got = ocr_remote.call("gale_layout", data=data)
     laid, jpegs = got if got is not None else layout_pages(data)
     d.parent.mkdir(parents=True, exist_ok=True)
-    work = Path(tempfile.mkdtemp(prefix=".gale_fetch-", dir=cache))
+    # Beside the edition, not at the cache's top: a file keeps the access entries of the folder it was made in.
+    work = Path(tempfile.mkdtemp(prefix=".gale_fetch-", dir=d.parent))
     tmp = work / d.name
     tmp.mkdir()
     leaves, grid, at = [], False, 0
@@ -569,6 +570,15 @@ def move_dir(tmp, d, sleep=time.sleep, waits=MOVE_WAITS):
     return True
 
 
+def copy_in(src, dst):
+    """Copy `src` to `dst` whole (written aside in `dst`'s folder, then renamed). Never a rename of `src` from
+    another folder: the share gives a file its folder's read entries when it is made, and a rename brings none,
+    so the other account reading the share would be refused it."""
+    part = dst.with_name(f".{dst.name}.part")
+    shutil.copyfile(src, part)
+    os.replace(part, dst)
+
+
 def merge_edition(d, tmp, m):
     """Add the page laid out in `tmp` (its source `m`) to the edition `d` already on disk, which is never
     replaced or emptied: its leaves, its pages.json entries and its source files stay, the new leaves are
@@ -583,14 +593,14 @@ def merge_edition(d, tmp, m):
     leaves = []
     for leaf in new["crossword_pages"]:
         at = start + len(leaves)
-        os.replace(tmp / f"leaf_{leaf['leaf']:04d}.jpg", d / f"leaf_{at:04d}.jpg")
+        copy_in(tmp / f"leaf_{leaf['leaf']:04d}.jpg", d / f"leaf_{at:04d}.jpg")
         leaves.append({**leaf, "leaf": at})
     src = next(tmp.glob("sources-*.json"))
     # Never over a source file already there (two documents may hash alike): another name, then the move.
     name = src.name
     while (d / name).exists():
         name = f"{name[:-len('.json')]}-{m['docId']}.json"
-    os.replace(src, d / name)
+    copy_in(src, d / name)
     merged = {**new, **have, "leaves": start + len(leaves), "crossword_pages": [*have.get("crossword_pages", []), *leaves]}
     (d / ".pages.json.part").write_text(json.dumps(merged, indent=1))
     os.replace(d / ".pages.json.part", d / "pages.json")
