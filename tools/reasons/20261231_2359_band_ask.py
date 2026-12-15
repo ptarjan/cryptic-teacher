@@ -13,7 +13,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Page left unfiled with 1-3 lights no reading laid a clue on, each held as lines by a page reader, its line band read again and taken when it equals that reader's words since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-15T11:31:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 HEADING = re.compile(r"\W*(across|down)\b", re.I)
 
 

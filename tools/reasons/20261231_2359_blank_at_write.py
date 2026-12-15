@@ -17,7 +17,7 @@ from fix_reasons import Reason
 
 TEXT = ("Page whose first filing was refused whole over one clue the gate says to file blank (repeated on a second light, holding "
         "another clue's words, a stray mark): the writer now files that clue blank and writes the rest, for every paper")
-REREAD = "2026-12-15T23:59:00+00:00"
+REREAD = "2026-12-15T11:31:00+00:00"
 #: The findings puzzle_integrity.Finding marks, as their text reads in a verdict's refusedWrite.
 BLANKABLE = ("one clue read onto", "one long clue on lights of both lists", "file the clue blank for the re-read",
              "(punctuation.faults)", "or file the clue blank")

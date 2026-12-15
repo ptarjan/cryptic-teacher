@@ -11,7 +11,7 @@ a cached window but not of the reader's fullest (fa.lend_pool_due: the cached wo
 from fix_reasons import Reason
 
 TEXT = "page written with lights no reading laid that a later window of the same read laid, the kept window read again lent them"
-REREAD = "2026-12-15T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-15T11:31:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
