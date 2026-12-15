@@ -697,6 +697,9 @@ def find_jumbo(pool, number, dates, centres_of, log=print, kind=JUMBO):
                             durable(lambda date=date, i=i, data=data: None if cache_path(
                                 date, i).exists() else cache_path(date, i).write_text(
                                     json.dumps(data, ensure_ascii=False), encoding="utf-8"), log)
+                            if number_of(data) is None:
+                                log(f"  {kind} puzzle with no number in its title: "
+                                    f"{data['copy'].get('title')!r} {date} id {i}")
                             if number_of(data) == number:
                                 got = (date, i, data)
                     if len(REFUSED) > MAX_REFUSED:
