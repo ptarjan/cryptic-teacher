@@ -275,7 +275,7 @@ def cmd_pack(a):
             names.append(f"{k}.req")
             continue
         made = fa.brief(fa.FILERS[paper], rel, cache, puzzles=puzzles and Path(puzzles), reread=reread and scan_queue.when(reread),
-                        force=a.compare)
+                        force=a.compare, wide=True)
         if made is None:
             print(f"skipped {rel}: not due, or its own scan went stale")
             continue
@@ -484,10 +484,9 @@ def scan_there_grid_first(data, rel):
         finally:
             missing, ocr_remote._WATCH[:] = ocr_remote._WATCH[1], [None, []]
         gc.collect()
-        titles = str(crops / "titles") + os.sep
-        missing = [m for m in missing if not m.startswith(titles)]  # a title reading the desktop has not cached is a miss there too
+        missing = ocr_remote.real_gaps(missing, crops)  # a title reading the desktop has not cached is a miss there too
         if missing:
-            raise FileNotFoundError("opened files it was not sent: " + ", ".join(sorted(set(missing))[:5]))
+            raise FileNotFoundError("opened files it was not sent: " + ", ".join(missing))
         return found, ocr_remote.changed(crops, sent)
 
 

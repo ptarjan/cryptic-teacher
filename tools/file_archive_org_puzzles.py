@@ -42889,11 +42889,12 @@ def read_unit(paper, rel, cache=CACHE, ledger=None, puzzles=None, source=SOURCE,
         return "read"
 
 
-def brief(paper, rel, cache=CACHE, ledger=None, puzzles=None, source=SOURCE, reread=None, force=False):
+def brief(paper, rel, cache=CACHE, ledger=None, puzzles=None, source=SOURCE, reread=None, force=False, wide=False):
     """(desktop request header, its tar, the row's context) of read_unit's
     read, made here (the edition queue, its ledger, scans and corpus
     loaded) for tools/edition_commit.py's unit to send and commit; None when
-    read_unit has to run: its scan is stale, or it is not due."""
+    read_unit has to run: its scan is stale, or it is not due. `wide`: the request also carries what a
+    host with no corpus of its own looks up (ocr_remote.edition_request's `wide`)."""
     ledger = ledger_of(cache, paper, ledger)
     dirs = _PLANNED_DIRS.get((str(cache), paper.key))
     if dirs is None:
@@ -42908,7 +42909,7 @@ def brief(paper, rel, cache=CACHE, ledger=None, puzzles=None, source=SOURCE, rer
         dirs = [*dirs, Path(cache) / rel]
     with held_once():
         return _run(cache, False, ledger, None, puzzles, None, source, paper, None, 1, reread, editions=[rel],
-                    unit={"force": force, "dirs": dirs, "brief": True})
+                    unit={"force": force, "dirs": dirs, "brief": True, "wide": wide})
 
 
 #: {(cache, paper key): (when listed (monotonic), edition_dirs)} of brief's
@@ -43055,7 +43056,7 @@ def _run(cache, write, ledger, out, puzzles, limit, source, paper, deadline, wor
         if any(p.get("heldTitle") for p in found["puzzles"]):
             return None  # answers-only here (read_edition): never the desktop's full read
         set_solutions(solutions, puzzles)
-        head, tar = ocr_remote.edition_request(d, found, solutions)
+        head, tar = ocr_remote.edition_request(d, found, solutions, wide=bool((unit or {}).get("wide")))
         return head, tar, {
             "rel": rels[d], "ledger": str(ledger), "ledgerSize": ledger_size, "series": filing_series(paper),
             "puzzles": puzzles and str(puzzles), "source": str(source), "crops": str(CROPS), "found": found,

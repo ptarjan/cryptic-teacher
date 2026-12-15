@@ -267,4 +267,47 @@ check("the list keeps plan order, never-read, with a source, not running here, i
       ["1942-11-01", "1942-11-03", "1942-11-05", "1942-11-06"], [u["rel"].rsplit("/", 1)[1] for u in got])
 big = {**peaks, "read telegraph GaleTelegraph1942UKEnglish": [2000 * mb] * 10}
 check("a page heavier in memory than ordinary is left out", [], lo.pick_list(reads, lambda rel: True, set(), big, 4, r"GaleTelegraph19[345]\d", 1200))
+
+# ---- what a read looks up that the request did not hold
+import ocr_remote as orr
+crops = tmp / "rd" / "crops"
+t_ = f"{crops / 'titles'}{os.sep}"
+miss = [f"{t_}It_1935-06-21_0_page.ch.json", f"{t_}It_1935-06-21_0_page.en5.gf.json", f"{t_}Other_1935-06-22_0_page.ch.json", str(tmp / "rd" / "ed" / "x.jpg")]
+listed = {"prefixes": ["It_1935-06-21_", "1935-06-21_"], "have": ["It_1935-06-21_0_page.ch.json"]}
+check("a scan's title misses are normal, any other file a gap", [miss[3]], orr.real_gaps(miss, crops))
+check("a request that lists nothing refuses every miss", sorted(miss), orr.real_gaps(miss, crops, None))
+check("a listed title not sent and one outside its prefixes are gaps, an unlisted one under them normal",
+      sorted([miss[0], miss[2], miss[3]]), orr.real_gaps(miss, crops, listed))
+check("every gap is named, not five", 9, len(orr.real_gaps([str(tmp / f"f{i}") for i in range(9)], crops)))
+titles_dir = tmp / "tt"
+titles_dir.mkdir()
+for n in ("It_1935-06-21_0_page.ch.json", "1935-06-21_3_page.ch.json", "It_1935-06-22_0_page.ch.json"):
+    (titles_dir / n).write_text("{}")
+check("title_caches takes the files of the edition's two key forms",
+      ["crops/titles/1935-06-21_3_page.ch.json", "crops/titles/It_1935-06-21_0_page.ch.json"],
+      sorted(orr.title_caches(titles_dir, orr.title_prefixes(Path("c/It/1935-06-21")))))
+check("no titles folder: none", {}, orr.title_caches(tmp / "nowhere", ["a"]))
+rd = tmp / "rd2"
+(rd / "filing" / "held").mkdir(parents=True)
+(rd / "filing" / "held" / "3026.json").write_text('{"id": "t-3026"}')
+orr._WATCH[:] = [str(rd), []]
+sys.addaudithook(orr._audit)
+read = orr.held_reader({"held": {"times": {"3026": "1935-06-21", "1026": "1935-06-14"}}, "filing": {"series": "times", "held": [3026, 1026, 2999]}}, rd)
+check("a number not on the list is not held, with no file opened", (None, []), (read("times", 1111), orr._WATCH[1]))
+check("a number on the list that was sent is read", {"id": "t-3026"}, read("times", 3026))
+try:
+    read("times", 1026)
+except OSError:
+    pass
+check("a number on the list that was not sent opens its file, which the refusal names", [str(rd / "filing" / "held" / "1026.json")], orr._WATCH[1])
+check("another series' number is not held", None, read("sundaytimes", 3026))
+orr._WATCH[:] = [None, []]
+fa_ = sys.modules["file_archive_org_puzzles"]
+fa_.WRONG_GRID_REACH = 7
+fa_.held_numbers = lambda series: {3026, 3030, 3040, 3047, 3060, 1026, 4026, 3500}
+fa_.filed_number = lambda d, found, hit: (3026, None, None)
+sol = {"dir": Path("c/Sol/1935-06-21"), "number": 3500}
+got = orr.held_neighbours(Path("c/It/1935-06-21"), {"puzzles": [{"leaf": 1}]}, {3500: sol, 1: {**sol, "dir": Path("c/Sol/1935-07-01"), "number": 3501}}, "times")
+check("a page's neighbours are the held numbers within reach, one digit off, and its day's solutions'",
+      [1026, 3026, 3030, 3040, 3500, 4026], got)
 sys.exit(1 if fails else 0)

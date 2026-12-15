@@ -468,7 +468,7 @@ def read_edition_here(req, blob, ask_mac):
         fa.CROPS = crops
         fa.held_dates = held.__getitem__
         # The held files the Mac sent (decide_here's), for fa.held_settled.
-        fa._HELD_READER["read"] = lambda series, n: json.loads((root / "filing" / "held" / f"{n}.json").read_bytes().decode("utf-8"))
+        fa._HELD_READER["read"] = held_reader(req, root)
         fa._KEEP_VLM["names"] = {req["edition"].rsplit("/", 1)[-1]} if req.get("keepVlm", True) else set()
         reprints = req.get("reprints") or {}
         fa.reprint_readings = lambda number, series=None: reprints.get(str(number), {})
@@ -486,12 +486,59 @@ def read_edition_here(req, blob, ask_mac):
         finally:
             missing, _WATCH[:] = _WATCH[1], [None, []]
         gc.collect()  # closes the leaves' files, which Windows will not delete open
+        missing = real_gaps(missing, crops, req.get("titles"))
         if missing:
-            return {"error": "opened files it was not sent: " + ", ".join(sorted(set(missing))[:5])}, b""
+            return {"error": "opened files it was not sent: " + ", ".join(missing)}, b""
         crashed = [v["refused"] for v, _ in results if str(v.get("refused", "")).startswith("crashed")]
         if crashed:
             return {"error": f"a title crashed there: {crashed[0]}"}, b""
         return {"results": results, "vlm": vlm_ok, "decided": decided}, changed(crops, sent)
+
+
+def title_prefixes(d):
+    """The file-name starts of the title readings cached for edition dir `d` (scan_request's keys:
+    "<item>_<date>_" and "<date>_")."""
+    return (f"{d.parent.name}_{d.name}_", f"{d.name}_")
+
+
+def title_caches(titles, prefixes):
+    """{"crops/titles/<name>": path} of each file in the folder `titles` whose name starts with one of `prefixes`."""
+    return {f"crops/titles/{name}": titles / name
+            for name in os.listdir(titles) if name.startswith(tuple(prefixes))} if titles.is_dir() else {}
+
+
+def real_gaps(missing, crops, listed="all"):
+    """The sorted, distinct paths of `missing` (files a read opened that are not there) that are files it was
+    not sent, every one. A miss under crops/titles is a reading the desktop has not cached either when
+    the desktop sent every one it has: "all" (a scan's request, scan_request, does) or `listed`
+    {"prefixes": [...], "have": [...]} (an edition request's "titles": it sent each cached reading of those
+    editions, and "have" names them: one named and not sent is a gap). A request that says nothing (`listed` None,
+    one packed before it did) cannot tell the two: every miss is a gap."""
+    titles = str(crops / "titles") + os.sep
+    out = set()
+    for m in missing:
+        if m.startswith(titles) and listed is not None:
+            name = m[len(titles):]
+            if listed == "all" or (name not in listed["have"] and name.startswith(tuple(listed["prefixes"]))):
+                continue
+        out.add(m)
+    return sorted(out)
+
+
+def held_reader(req, root):
+    """fa._HELD_READER's reader of request `req`, its files unpacked under `root`. A number the request's list of
+    held numbers (its "held" dates, "filing"'s held) does not hold is not held (the desktop's lookup finds no
+    file either): None, with no file opened. One it lists but did not send is a file this read lacks: opened,
+    so that read_edition_here refuses it, named."""
+    listed = {series: set(dates) for series, dates in req["held"].items()}
+    if req.get("filing"):
+        listed.setdefault(req["filing"]["series"], set()).update(map(str, req["filing"]["held"]))
+
+    def read(series, n):
+        if str(n) not in listed.get(series, ()):
+            return None
+        return json.loads((root / "filing" / "held" / f"{n}.json").read_bytes().decode("utf-8"))
+    return read
 
 
 def sent_crops(root):
@@ -539,10 +586,9 @@ def _scan_there(data, rel):
         # reading the Mac has not cached opens a missing file; scan_request
         # sends every cached reading of the edition, so that is a miss on the
         # Mac too, not a file it failed to send.
-        titles = str(crops / "titles") + os.sep
-        missing = [m for m in missing if not m.startswith(titles)]
+        missing = real_gaps(missing, crops)
         if missing:
-            raise FileNotFoundError("opened files it was not sent: " + ", ".join(sorted(set(missing))[:5]))
+            raise FileNotFoundError("opened files it was not sent: " + ", ".join(missing))
         return found, changed(crops, sent)
 
 
@@ -1340,11 +1386,14 @@ def there(fn):
     raise AssertionError("unreachable")
 
 
-def edition_request(d, found, solutions):
+def edition_request(d, found, solutions, wide=False):
     """(header, tar) asking the desktop for read_edition(d, found): the
     edition's text and leaves, each title's solution leaf, the edition's
     cached readings, the readings of each
-    title's Canberra Times reprint, and its series' filed dates."""
+    title's Canberra Times reprint, and its series' filed dates. `wide` (a host with no corpus or crop cache
+    of its own, the laptop): also the held files a read can look up beside its own (held_neighbours) and the
+    title readings cached for the edition and its solution pages ("titles": request_titles says which),
+    so that a lookup the request does not hold is a file the desktop lacks too, or a gap real_gaps names."""
     import io
     import tarfile
 
@@ -1376,6 +1425,14 @@ def edition_request(d, found, solutions):
     for name in os.listdir(rapid) if rapid.is_dir() else ():
         if name.startswith(f"{d.name}_"):
             files[f"crops/rapid/{name}"] = rapid / name
+    titles = None
+    if wide:
+        for m in held_neighbours(d, found, solutions, series):
+            files.setdefault(f"filing/held/{m}.json", fa.filer_path(("held", m), series, fa._FILING["puzzles"]))
+        prefixes = [*title_prefixes(d), *(f"{Path(s['dir']).parent.name}_{Path(s['dir']).name}_" for s in sols.values())]
+        have = title_caches(fa.CROPS / "titles", prefixes)
+        files.update(have)
+        titles = {"prefixes": sorted(set(prefixes)), "have": sorted(a.rsplit("/", 1)[1] for a in have)}
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tar:
         for arc, path in files.items():
@@ -1390,9 +1447,32 @@ def edition_request(d, found, solutions):
     # The item's edition names: filed_number weighs an FT title's date against
     # its issue neighbours (fa.issue_dated), whose dirs the desktop does not hold.
     found = {**found, "editions": fa.item_editions(d, found)}
-    return ({"edition": rel, "found": found, "solutions": sols, "held": {series: held}, "reprints": reprints,
-             "vlm": vlm_reader.wanted(), "keepVlm": d.name in fa._KEEP_VLM["names"], "png": vlm_reader.encoder(), "filing": filing},
-            buf.getvalue())
+    head = {"edition": rel, "found": found, "solutions": sols, "held": {series: held}, "reprints": reprints,
+            "vlm": vlm_reader.wanted(), "keepVlm": d.name in fa._KEEP_VLM["names"], "png": vlm_reader.encoder(), "filing": filing}
+    if titles is not None:
+        head["titles"] = titles
+    return head, buf.getvalue()
+
+
+def held_neighbours(d, found, solutions, series):
+    """The held numbers (those with a file here) whose held files a read of edition dir `d` can look up besides
+    its titles' own: held_file's callers in the read path ask for every number within wrong_grid's
+    WRONG_GRID_REACH of a title's, every number puzzle_integrity.foreign_peers names (within FOREIGN_SPAN
+    and one digit off: foreign_owner), and the number of each solution heading of the page's day (the
+    linked-page grids checked against the page's)."""
+    import file_archive_org_puzzles as fa
+    import puzzle_integrity
+    import series as series_meta
+    held = fa.held_numbers(series)
+    want = {s["number"] for s in solutions.values() if Path(s["dir"]).name[:10] == d.name[:10]}
+    for hit in found["puzzles"]:
+        n, _, why = fa.filed_number(d, found, hit)
+        if why is not None:
+            continue
+        reach = max(fa.WRONG_GRID_REACH, puzzle_integrity.FOREIGN_SPAN)
+        want |= set(range(n - reach, n + reach + 1))
+        want |= {int(p.rsplit("-", 1)[1]) for p in puzzle_integrity.foreign_peers(series_meta.puzzle_id(series, n))}
+    return sorted(m for m in want if m in held)
 
 
 def edition(d, found, solutions):
@@ -1445,11 +1525,7 @@ def scan_request(d):
     pages = json.loads((d / "pages.json").read_text())
     for p in pages.get("crossword_pages", ()):
         files[f"ed/{rel}/leaf_{p['leaf']:04d}.jpg"] = d / f"leaf_{p['leaf']:04d}.jpg"
-    titles = fa.CROPS / "titles"
-    keys = (f"{d.parent.name}_{d.name}_", f"{d.name}_")
-    for name in os.listdir(titles) if titles.is_dir() else ():
-        if name.startswith(keys):
-            files[f"crops/titles/{name}"] = titles / name
+    files.update(title_caches(fa.CROPS / "titles", title_prefixes(d)))
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tar:
         for arc, path in files.items():
