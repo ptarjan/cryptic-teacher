@@ -201,6 +201,8 @@ def read_done(row):
         return False  # refused as the Concise's before a "Cryptic clues" title's lost headings were supplied (CRYPTIC_HEADS_FIX)
     if title_due(row):
         return False  # refused as the Concise's or for no lists before the page's titles were told by their measures (TITLE_FIX)
+    if column_due(row):
+        return False  # refused as the Concise's before a masked reading was kept whole or not, and the lists beside the grid told apart (COLUMN_FIX)
     if origin_due(row):
         return False  # a corrected write read before each clue's line was asked its list (ORIGIN_FIX)
     if pick_due(row):
@@ -1383,6 +1385,21 @@ def title_due(row):
     page's titles were told by their measures (the measured symptom, no page list)."""
     return bool(row and row.get("titleFix", 0) < TITLE_FIX and not row.get("failed")
                 and row.get("refused") in (CONCISE_REFUSAL, NO_LISTS))
+#: COLUMN_FIX 1: a page refused as the Concise's is read again where the refusal had a cause the page's print does not bear out.
+#: (1) A reading made with the Concise's lists blanked off the page (concise_masks) that no longer holds a run of short clues is
+#: the cryptic's reading, whole or not: it is kept with its blank lights (the Concise's clues are not in it), where it used to be
+#: dropped for the unmasked reading's refusal as the Concise's whenever a light was left blank (530: masked 111 -> 106 agreed
+#: clues, 6 blank). (2) A list stands in a column of its own on each side of the grid (text_columns), so a Concise's list set
+#: against the grid with no gutter between them (924's times2 list, 29 px from the grid) is told from the cryptic's and blanked.
+#: A ledger row refused CONCISE_REFUSAL not stamped columnFix is read again (column_due).
+COLUMN_FIX = 1
+
+
+def column_due(row):
+    """Whether a ledger row is a read COLUMN_FIX is due on: a page refused CONCISE_REFUSAL, read before it."""
+    return bool(row and row.get("columnFix", 0) < COLUMN_FIX and not row.get("failed") and row.get("refused") == CONCISE_REFUSAL)
+
+
 CONCISE_NAMES = ("t2", "times2", "concise", "quick")
 
 
@@ -1682,10 +1699,16 @@ def list_density(words, box, lh):
     return len(got) / n, top
 
 
+#: GRID_EDGE_COLUMNS: text_columns finds the columns on each side of the grid alone (see there).
+GRID_EDGE_COLUMNS = True
+
+
 def text_columns(words, grid, box, gl):
     """[box] the text columns inside `box` (a layout column, which may hold several side by side where no gutter showed
     in the band the layout was found in): the gutters no word of the box crosses over its clue numbers' lines, the
-    grid's words left out."""
+    grid's words left out. A list never stands across the grid: where the grid's left or right edge falls inside `box`
+    (GRID_EDGE_COLUMNS) the columns are found on each side of the grid alone, so a list set against the grid's edge, with
+    no gutter of a line height between them (924's times2 list), is a column of its own."""
     import gale_tls_read as tr
     lh = gl.line_height(words)
     inside = [w for w in words if box[0] <= (w[0] + w[2]) / 2 <= box[2] and box[1] <= (w[1] + w[3]) / 2 <= box[3]
@@ -1694,7 +1717,15 @@ def text_columns(words, grid, box, gl):
     if not starts:
         return []
     top, bottom, _ = clue_band(starts, lh)
-    gs = gl.gutters(inside, top, bottom, gl.TIMES_GUTTER * lh)
+    edges = sorted(x for x in (grid[0], grid[2]) if box[0] < x < box[2]) if GRID_EDGE_COLUMNS else []
+    zones = list(zip([box[0], *edges], [*edges, box[2]]))
+    gs = []
+    for z0, z1 in zones:
+        found = gl.gutters([w for w in inside if z0 <= (w[0] + w[2]) / 2 < z1], top, bottom, gl.TIMES_GUTTER * lh)
+        if found:
+            # the zone's walls: its own left edge (the margin the gutters' open first run stands for), the gutters between its
+            # words, and its open last run
+            gs += [(z0, z0), *[(a, b) for a, b in found if a > 0 and b != float("inf")], found[-1]]
     out = []
     for a, b in zip(gs, gs[1:]):
         if b[0] - a[1] <= 4 * lh:
@@ -2422,6 +2453,7 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     verdict["pickFix"] = PICK_FIX
     verdict["headsFix"] = CRYPTIC_HEADS_FIX  # the headings are supplied on every read now (cut_blocks)
     verdict["titleFix"] = TITLE_FIX
+    verdict["columnFix"] = COLUMN_FIX
     if masked:
         masks = concise_masks(words, box, gl, img.height)
         if masks:
@@ -2552,7 +2584,9 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
         if not masked and concise_masks(words, box, gl, img.height):
             # MASK_FIX: a column of the Concise's clues was laid on the Jumbo's lights: read again with its lists blanked
             again, got = read_page(path, store, asker, supplied, masked=True)
-            if got is not None and not again.get("refused") and again.get("whole"):
+            if got is not None and not again.get("refused"):
+                # COLUMN_FIX: the masked reading holds no run of the Concise's clues (read_one_page refuses one that does), so
+                # it is the cryptic's however many lights it leaves blank: its blanks are the page's, not a Concise's
                 return again, got
             verdict["masked"] = 0
         verdict["refused"] = CONCISE_REFUSAL
