@@ -171,17 +171,35 @@ def tesseract_text(img, psm, model):
     return " ".join(res.stdout.split()) if not res.returncode else ""
 
 
+#: The last lines read, {a crop's pixels: its variants' texts}: a page's windows lay the same clue lines again and again
+#: (live 12-14: 207 reads of 21 lines in 52 s of one page), and the variants print the same of the same pixels.
+LINE_MEMO = 2048
+_LINES_READ = collections.OrderedDict()
+
+
 def read_line(page, line):
     """{variant name: text} of one printed line `line` (y0, y1, x0, x1, text) of the page image."""
     crop = page.crop((max(0, int(line[2]) - PAD_X), max(0, int(line[0]) - PAD_Y),
                       int(line[3]) + PAD_X, int(line[1]) + PAD_Y))
+    key = (crop.mode, crop.size, hashlib.sha1(crop.tobytes()).digest())
+    known = _LINES_READ.get(key)
+    if known is not None:
+        return dict(known)
     tall = crop.height > TALL
-    out = {}
+    out, whole = {}, True
     for name, model, psm, scale, binar in VARIANTS:
         try:
             out[name] = tesseract_text(prepared(crop, scale, binar), 6 if tall else psm, model)
         except (OSError, RuntimeError, subprocess.SubprocessError):
             out[name] = ""
+            whole = False
+    if whole:  # a variant that failed to run is asked again
+        _LINES_READ[key] = dict(out)
+        while len(_LINES_READ) > LINE_MEMO:
+            try:
+                _LINES_READ.popitem(last=False)
+            except KeyError:  # another thread emptied it
+                break
     return out
 
 

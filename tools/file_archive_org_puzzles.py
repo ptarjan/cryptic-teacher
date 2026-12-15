@@ -26268,11 +26268,14 @@ def crop_laid(img, cols, laid, blank, lengths):
             cut = True
         if not lines:
             continue
+        parts = []
         try:
-            outs = [ocr_retry.read_line(img, line) for line in lines]
+            for i, line in enumerate(lines):
+                parts.append(ocr_retry.vote_line(ocr_retry.read_line(img, line), first=i == 0, last=i == len(lines) - 1))
+                if parts[-1] is None:  # the clue needs every line: the rest are not read
+                    break
         except Exception:  # a crop that cannot be read lays nothing
             continue
-        parts = [ocr_retry.vote_line(o, first=i == 0, last=i == len(outs) - 1) for i, o in enumerate(outs)]
         if any(p is None for p in parts):
             continue
         if cut and not ocr_retry.opens_on(parts[0], lid.split("-")[0]):
