@@ -151,6 +151,8 @@ def kind_of(data):
 
 def number_of(data):
     m = TITLE_NUMBER.search(data["copy"].get("title") or data.get("headline") or "")
+    if not m:  # "Times Cryptic Jumbo 1296": the number alone ends the title
+        m = re.search(r"\b(\d+)\s*$", data["copy"].get("title") or "")
     return int(m.group(1)) if m else None
 
 

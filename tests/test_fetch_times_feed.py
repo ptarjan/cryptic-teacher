@@ -206,6 +206,12 @@ def listed_once():
 check("a folder is listed once and reused until forgotten; non-puzzle files are skipped",
       "1 1 2", listed_once())
 
+check("a title with the number alone still numbers the puzzle",
+      "[1296, 3000, 26826, 1284]",
+      str([f.number_of({"copy": {"title": t}}) for t in (
+          "Times Cryptic Jumbo 1296", "Mephisto 3000", "Times Cryptic No 26826",
+          "Times Cryptic Jumbo No 1284")]))
+
 check("a cache write is retried through a share drop",
       "written after 3 tries, waited [60, 60]", drop())
 
