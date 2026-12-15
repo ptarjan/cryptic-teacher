@@ -1,0 +1,459 @@
+#!/usr/bin/env python3
+"""Put back the words a filed newspaper clue lost at its line ends, or borrowed from the clue beside it, where the
+page's own cached line readings hold the whole clue.
+
+    python3 tools/mend_garbled_clues.py [--write] [--crops DIR] [--report FILE] [--unmended FILE] PATH [PATH ...]
+
+A scanned page's clue lists were once cut into columns so that a line's last word, or a whole line of the second
+list, fell outside its window ("It takes us ages when absorb oxygen in its natural"; 3-down's "Churchman's
+fantastic!" with 4-down's word in it). The two line readers kept by the page read (RapidOCR `ch` and `en5`, one
+box per printed line, cached as <date>_<number>.<reader>.json under ~/.cache/archive_org_crops/rapid) hold every
+line whole. `readings(path)` lays each reader's lines into the page's clues (`segments`: a clue runs from its
+number to the count that closes it, a lost number is filled by position when the list's lights and clues are
+as many) and `mend_text` compares a filed clue with them.
+
+A clue is mended only where
+
+  * at least two readings give a clue closed by the count the light has (digits equal to the stored enumeration,
+    summing to the light's length), so each reading holds the whole clue;
+  * those readings carry the SAME edit of the filed words (same place, same words): words the filed text lost
+    (an insertion), or a fragment or a borrowed run it holds where they read a whole (a replacement). A filed
+    run a replacement drops must be a fragment of the words that replace it ("perts" of "of experts") or a run
+    another light's text holds (the clue beside it), and a deletion only that second kind;
+  * nothing else in the clue is left in dispute: what a reading still differs in from the mended text is a
+    single misread word, in one reading only (the other reading and the filed text hold the word).
+
+Anything else is a REFUSAL with its reason, listed, never guessed. Nothing is gated on a year, a paper or a
+threshold: a clue the readings do not both hold whole stays as filed.
+
+The text is written through definitions.set_clue_text (italics and an annotation's spans move with it; a clue
+whose annotation the new words break is refused), `asPrinted` words the clue no longer holds are dropped, and each
+mended light gets a tools/data/source_clue_wrong row [the filed text, the mended text, evidence] (the fix_clue_text
+row): a later reread or refile that reads the same garble (file_archive_org_puzzles passes the raw reading through
+fetch_puzzle.source_clue) writes the mended words back. An annotated clue whose change exceeds
+validate_committed.OCR_MISREAD_EDITS letters would fail check_clue_unchanged (a clue that long is not an OCR's to
+mend unless read off a scan), so it is listed, not written.
+"""
+import argparse
+import difflib
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+import dashes
+from groups import entry_id
+
+READERS = ("ch", "en5")
+CROPS = Path(os.path.expanduser("~/.cache/archive_org_crops"))
+
+#: A clue's number at the head of a line, spaced or glued to its first word ("9Acknowledge", "3...it's"); not an
+#: ordinal ("1st") nor a figure inside the clue.
+NUMBERED = re.compile(r"^\s*(\d{1,2})(?:\s+(?=\S)|(?=[A-Z\"'‘“(.…]))(.*)$")
+#: The count that closes a clue, as a reader garbles it ("(S-4)", "(9", a lost bracket); group 1 its characters.
+COUNT_END = re.compile(r"[(（]\s*([\dSsIlOo][\dSsIlOo,\-–.\s'’]*?)\s*[)）]?\s*$")
+#: A line holding only a count (its bracket lost: "7", "(5)").
+COUNT_LINE = re.compile(r"^[(（]?\s*([\dSsIlOo][\dSsIlOo,\-–.\s]*?)\s*[)）]?$")
+#: How far a continuation line may run past the right of its column's numbered lines (it is set in from the number).
+INDENT = 40
+HEADING = re.compile(r"^\W*(across|down)\W*$", re.IGNORECASE)
+DIGIT_OF = str.maketrans("SsIlOo|", "5511001")
+
+
+def reading_lines(words):
+    """[(x1, y1, x2, y2, text)] of a reader's cached boxes (every window pooled), a clue's number box merged
+    with the text box on its line, a line two windows both read once."""
+    seen, boxes = [], []
+    for w in words:
+        if len(w) != 5 or not isinstance(w[4], str) or not w[4].strip():
+            continue
+        x1, y1, x2, y2, text = w
+        if any(abs(x1 - b[0]) < 6 and abs((y1 + y2) - (b[1] + b[3])) < 10 and abs(x2 - b[2]) < 30 for b in seen):
+            continue
+        seen.append((x1, y1, x2, y2))
+        boxes.append((x1, y1, x2, y2, text.strip()))
+    lone = {i for i, b in enumerate(boxes) if re.fullmatch(r"\d{1,2}", b[4])}
+    merged, used = [], set()
+    for i in sorted(lone):
+        b = boxes[i]
+        cands = [(j, t) for j, t in enumerate(boxes) if j not in lone and j not in used and t[0] >= b[0]
+                 and t[0] - b[2] < 60 and min(b[3], t[3]) - max(b[1], t[1]) > 0.5 * min(b[3] - b[1], t[3] - t[1])]
+        if cands:
+            j, t = min(cands, key=lambda c: c[1][0])
+            used.update((i, j))
+            merged.append((b[0], min(b[1], t[1]), max(b[2], t[2]), max(b[3], t[3]), f"{b[4]} {t[4]}"))
+    keep = [b for i, b in enumerate(boxes) if i not in used]
+    return sorted(keep + merged, key=lambda b: (b[1] + b[3]))
+
+
+def plain_lines(text):
+    """The lines of a reading with no places (a vision model's reply), set down the page in order."""
+    return [(0, 30 * i, 100, 30 * i + 20, line.strip()) for i, line in enumerate(text.splitlines()) if line.strip()]
+
+
+def _count_of(chars):
+    """The digits of a count read as `chars` ("S-4" is [5, 4]), or None."""
+    got = [int(n) for n in re.findall(r"\d+", chars.translate(DIGIT_OF))]
+    return got or None
+
+
+def _numbered(line, most):
+    """Whether `line` opens on a clue number a puzzle of `most` numbers has."""
+    m = NUMBERED.match(line[4])
+    return bool(m) and 1 <= int(m.group(1)) <= most
+
+
+def _columns(lines, most=99):
+    """[[line]] the lines in the columns the clue numbers start, each read top to bottom. A line that starts
+    where no column of numbered lines does, or runs past the right of its column's numbered lines (an article
+    beside the lists), is left out, and so is a column whose numbers do not climb (an article's figures)."""
+    heads = sorted(b[0] for b in lines if _numbered(b, most))
+    if len(heads) < 3:
+        return []
+    lefts, group = [], [heads[0]]
+    for x in heads[1:]:
+        if x - group[-1] > 100:
+            lefts.append(min(group))
+            group = []
+        group.append(x)
+    lefts.append(min(group))
+    cols = [[] for _ in lefts]
+    for b in lines:
+        i = max((k for k, left in enumerate(lefts) if left <= b[0] + 15), default=None)
+        if i is not None:
+            cols[i].append(b)
+    # A column ends where its numbered lines do: a line running past that is another text (an article's).
+    for i, col in enumerate(cols):
+        nums = [int(NUMBERED.match(b[4]).group(1)) for b in col if _numbered(b, most)]
+        edge = max((b[2] for b in col if _numbered(b, most)), default=0) + INDENT
+        climbs = sum(a < b for a, b in zip(nums, nums[1:]))
+        cols[i] = [b for b in col if b[2] <= edge] if climbs * 4 >= 3 * (len(nums) - 1) else []
+    return [sorted(c, key=lambda b: b[1] + b[3]) for c in cols]
+
+
+def segments(lines, most=99):
+    """{"across": [(number or None, text, count)], "down": [...]}: each clue of a reading's lists, in page
+    order. A clue runs from its numbered line to the line that ends on its count; a clue whose count (or
+    number) the reader lost has `count` None (or number None) and is kept for its place in the list."""
+    out = {"across": [], "down": []}
+    way, last, cur, headed = "across", 0, None, False
+
+    def close(count):
+        nonlocal cur
+        if cur is not None:
+            n, parts = cur
+            out[way].append((n, " ".join(parts), count))
+        cur = None
+
+    for col in _columns(lines, most):
+        for x1, _y1, _x2, _y2, text in col:
+            if (h := HEADING.match(text)):
+                close(None)
+                way, last, headed = h.group(1).lower(), 0, True
+                continue
+            if not last and not out[way] and re.match(r"^[Il|]\s+(?=[A-Z])", text):
+                text = "1" + text[1:]       # a list's first number, read as a letter
+            m = NUMBERED.match(text) if _numbered((0, 0, 0, 0, text), most) else None
+            if m:
+                close(None)
+                n = int(m.group(1))
+                if n < last and not headed and way == "across":
+                    way = "down"
+                last, cur, text = n, (n, []), m.group(2)
+            elif cur is None:
+                cur = (None, [])
+            lone = COUNT_LINE.match(text)
+            if lone and cur[1] and _count_of(lone.group(1)):
+                close(_count_of(lone.group(1)))
+                continue
+            end = COUNT_END.search(text)
+            if end and _count_of(end.group(1)):
+                cur[1].append(text[:end.start()].strip())
+                close(_count_of(end.group(1)))
+            else:
+                cur[1].append(text)
+    close(None)
+    for k, rows in out.items():
+        out[k] = [r for r in rows if r[0] is not None or r[2] is not None]
+    return out
+
+
+def clue_text(text):
+    """A reading's clue as the filed text is written (ocr_clues.clean joins the line ends)."""
+    import ocr_clues
+    return dashes.normal(ocr_clues.clean(re.sub(r"\s+", " ", text).strip()))
+
+
+def laid(listing, lights):
+    """{light id: (text, count)} the clues of one reading `listing` (segments) hold for `lights`, a list of
+    (id, number, direction, length): by number where it was read, and by place where the list holds as many
+    clues as the puzzle has lights and every number read agrees with its place."""
+    got = {}
+    for way in ("across", "down"):
+        mine = sorted((l for l in lights if l[2] == way), key=lambda l: l[1])
+        rows = listing.get(way) or []
+        head = rows[:len(mine)]
+        if len(head) == len(mine) and all(r[0] in (None, l[1]) for r, l in zip(head, mine)):
+            for r, l in zip(head, mine):
+                got[l[0]] = (r[1], r[2])
+            continue
+        for l in mine:
+            same = [r for r in rows if r[0] == l[1]]
+            if len(same) == 1:
+                got[l[0]] = (same[0][1], same[0][2])
+    return got
+
+
+def readings(key, crops=None, most=99):
+    """{reader: segments} of the cached readers of page `key` ("1987-10-24_326") that hold a clue list."""
+    out = {}
+    for which in READERS:
+        path = Path(crops or CROPS) / "rapid" / f"{key}.{which}.json"
+        if not path.exists():
+            continue
+        try:
+            d = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        words = [w for o in [d, *(d.get("more") or [])] for w in o.get("words") or []]
+        listing = segments(reading_lines(words), most)
+        if listing["across"] and listing["down"]:
+            out[which] = listing
+    return out
+
+
+def reply_listing(texts, most=99):
+    """The segments of a vision model's replies (its ACROSS list, then its DOWN list), whole text each."""
+    return segments(plain_lines("\n".join(texts)), most)
+
+
+def _key(token):
+    return re.sub(r"[^a-z0-9]", "", token.lower())
+
+
+def units(text):
+    """[(key, words)] of a clue: each word that has letters or figures, with the marks that stand alone before
+    or after it (an ellipsis, a dash) so an edit moves them with it."""
+    out, lead = [], []
+    for tok in text.split():
+        k = _key(tok)
+        if k:
+            out.append([k, [*lead, tok]])
+            lead = []
+        elif out:
+            out[-1][1].append(tok)
+        else:
+            lead.append(tok)
+    return [(k, " ".join(w)) for k, w in out]
+
+
+def edits(filed, reading):
+    """[(i1, i2, words, units)] how `reading`'s units differ from `filed`'s: filed units i1..i2 stand for
+    the reading's `units`, whose keys are `words`."""
+    a, b = [u[0] for u in filed], [u[0] for u in reading]
+    ops = difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+    return [(i1, i2, tuple(b[j1:j2]), tuple(reading[j1:j2])) for tag, i1, i2, j1, j2 in ops if tag != "equal"]
+
+
+def _fragment(gone, new):
+    """Whether each word of the filed run `gone` is a piece of the words `new` that stand for it."""
+    whole = "".join(k for k, _ in new)
+    return bool(whole) and all(k and k in whole for k, _ in gone)
+
+
+def _borrowed(gone, rivals):
+    """Whether the filed run `gone` runs through another light's text in a row."""
+    keys = [k for k, _ in gone]
+    return bool(keys) and any(keys == r[i:i + len(keys)] for r in rivals for i in range(len(r) - len(keys) + 1))
+
+
+def _agreed(got):
+    """The edits at least two readings (each a list of `edits`) make alike, by place and words, in place order."""
+    seen = {}
+    for g in got:
+        for e in g:
+            seen.setdefault(e[:3], [e, 0])[1] += 1
+    return sorted((e for e, n in seen.values() if n >= 2), key=lambda e: (e[0], e[1]))
+
+
+def _disputed(mended, reads):
+    """Why the readings still differ from the `mended` units in more than a misread word of one reading, or None."""
+    spans = []
+    for r in reads:
+        for i1, i2, words, _ in edits(mended, r):
+            if i2 - i1 != len(words) or not words:
+                return f"a reading still differs: {[w for _, w in mended[i1:i2]]} against {list(words)}"
+            if any(i1 < b and a < i2 for a, b in spans):
+                return "two readings differ from the mended clue in one place"
+            spans.append((i1, i2))
+    return None
+
+
+def mend_text(text, held, rivals=()):
+    """(new text, why): `text`, a filed clue, put right by the readings in `held` ([clue text of each reading
+    that holds the whole clue]); new text None when it stays, and `why` says so. `rivals` are the texts of the
+    puzzle's other lights."""
+    if len(held) < 2:
+        return None, "fewer than two readings hold the whole clue"
+    filed = units(text)
+    rival_keys = [[k for k, _ in units(r)] for r in rivals]
+    reads = [units(h) for h in held]
+    got = [edits(filed, r) for r in reads]
+    if not any(got):
+        return None, "the readings hold the filed words"
+    agreed = _agreed(got)
+    if not agreed:
+        return None, "the readings differ from the filed words only where they differ from each other"
+    last = 0
+    for i1, i2, words, new in agreed:
+        gone = filed[i1:i2]
+        if i1 < last:
+            return None, "two agreed edits overlap"
+        last = i2
+        if gone and new and not _fragment(gone, new) and not _borrowed(gone, rival_keys):
+            return None, f"readings agree on {[w for _, w in new]} for {[w for _, w in gone]}, neither a fragment nor a borrowed run"
+        if gone and not new and not _borrowed(gone, rival_keys):
+            return None, f"readings agree to drop {[w for _, w in gone]}, which no other light holds"
+    mended = list(filed)
+    for i1, i2, words, new in reversed(agreed):
+        mended[i1:i2] = list(new)
+    why = _disputed(mended, reads)
+    if why:
+        return None, why
+    return " ".join(w for _, w in mended), None
+
+
+def _lights(puzzle):
+    return [(entry_id(e), e["number"], e["direction"], e.get("length") or 0)
+            for e in puzzle.get("entries") or ()]
+
+
+
+def held_clues(puzzle, listings):
+    """{light id: {reading: clue text}} of the readings (`listings`, {name: segments}) that hold the light
+    whole: a reading's clue counts when its closing count is the light's own digits (summing to its length)."""
+    lights = _lights(puzzle)
+    out = {}
+    for name, listing in listings.items():
+        for lid, (text, count) in laid(listing, lights).items():
+            e = next(x for x in puzzle["entries"] if entry_id(x) == lid)
+            want = [int(n) for n in re.findall(r"\d+", (e.get("clue") or {}).get("enumeration") or "")]
+            if count and count == want and sum(want) == (e.get("length") or sum(want)) and "group" not in e:
+                out.setdefault(lid, {})[name] = clue_text(text)
+    return out
+
+
+def plan(puzzle, listings):
+    """({light id: (new text, {reading: its clue})}, {light id: why not}) for `puzzle` read against `listings`
+    ({reading name: segments})."""
+    held = held_clues(puzzle, listings)
+    texts = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in puzzle.get("entries") or ()}
+    mends, refused = {}, {}
+    for lid, reads in held.items():
+        new, why = mend_text(texts[lid], list(reads.values()), [t for k, t in texts.items() if k != lid])
+        if new is not None and new != texts[lid]:
+            mends[lid] = (new, reads)
+        elif why and why not in ("the readings hold the filed words",):
+            refused[lid] = why
+    return mends, refused
+
+
+EVIDENCE = ("The page's cached readings {names} each hold the whole clue as {text!r} and carry the same words "
+            "the feed text dropped or borrowed at its line ends")
+
+
+def mend_puzzle(puzzle, listings):
+    """Mend `puzzle` in place from `listings`: ({light: (was, now)}, {light: why left}, [(row key, was, now, readings)])."""
+    import definitions
+    import validate_committed
+    done, left, rows = {}, {}, []
+    mends, refused = plan(puzzle, listings)
+    left.update(refused)
+    for e in puzzle.get("entries") or ():
+        lid = entry_id(e)
+        if lid not in mends:
+            continue
+        new, reads = mends[lid]
+        was = e["clue"]["text"]
+        if isinstance(e.get("annotation"), dict) and validate_committed.ocr_misread_edits(was, new) > validate_committed.OCR_MISREAD_EDITS:
+            left[lid] = f"annotated, and {new!r} changes more letters than an OCR row may"
+            continue
+        trial = json.loads(json.dumps(e))
+        try:
+            definitions.set_clue_text(trial, new, f"{puzzle['id']} {lid}")
+        except ValueError as err:
+            left[lid] = f"its annotation does not fit the new words: {err}"
+            continue
+        e.clear()
+        e.update(trial)
+        clue = e["clue"]
+        if clue.get("asPrinted"):
+            kept = [t for t in clue["asPrinted"] if t in new.split()]
+            if kept:
+                clue["asPrinted"] = kept
+            else:
+                del clue["asPrinted"]
+        done[lid] = (was, new)
+        rows.append((f"{puzzle['id']}/{lid}", was, new, ", ".join(sorted(reads))))
+    return done, left, rows
+
+
+def file_rows(rows):
+    """Put each mend into tools/data/source_clue_wrong as [served text, printed, evidence], the served text of a
+    row already there kept (fix_clue_text's rule), so a re-fetch or reread of the same garble writes the mend."""
+    import sharded_table
+    held = sharded_table.load("source_clue_wrong")
+    changed = {k: [held.get(k, [was])[0], new, EVIDENCE.format(names=names, text=new)] for k, was, new, names in rows}
+    sharded_table.update("source_clue_wrong", changed)
+
+
+def mend_file(path, write=False, crops=None, replies=()):
+    """(done, left) for the puzzle file at `path`; the file and its rows written when `write`. `replies` are
+    the texts of vision-model replies that read the page's lists: one more reading."""
+    import fetch_puzzle
+    import json_merge
+    path = Path(path)
+    puzzle = json.loads(path.read_text(encoding="utf-8"))
+    key = f"{puzzle['date']}_{puzzle['number']}"
+    most = max(e["number"] for e in puzzle["entries"])
+    listings = readings(key, crops, most)
+    if replies:
+        listings["vision-model reply"] = reply_listing(replies, most)
+    if len(listings) < 2:
+        return {}, {"*": "fewer than two cached readings of the page's lists"}
+    done, left, rows = mend_puzzle(puzzle, listings)
+    if done and write:
+        json_merge.save_puzzle(path, puzzle)
+        fetch_puzzle.write_shim(path, puzzle)
+        file_rows(rows)
+    return done, left
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("paths", nargs="+")
+    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--reply", action="append", default=[], metavar="FILE",
+                    help="a vision model's reply holding the page's lists (ACROSS file, then DOWN file): one more reading")
+    ap.add_argument("--crops", help="the archive_org_crops directory (default ~/.cache/archive_org_crops)")
+    ap.add_argument("--report", help="write {path: {done, left}} here")
+    ap.add_argument("--unmended", help="write the lights left as a tsv (puzzle id, light, reason)")
+    args = ap.parse_args(argv)
+    report = {}
+    for p in args.paths:
+        done, left = mend_file(p, args.write, args.crops, [Path(f).read_text(encoding="utf-8") for f in args.reply])
+        if done or left:
+            report[p] = {"done": done, "left": left}
+    if args.report:
+        Path(args.report).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    if args.unmended:
+        rows = sorted((Path(p).stem, lid, why) for p, r in report.items() for lid, why in r["left"].items())
+        Path(args.unmended).write_text("".join("\t".join(r) + "\n" for r in rows), encoding="utf-8")
+    print(f"{sum(1 for r in report.values() if r['done'])} puzzles {'mended' if args.write else 'mendable'}, "
+          f"{sum(len(r['done']) for r in report.values())} clues, {sum(len(r['left']) for r in report.values())} left")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
