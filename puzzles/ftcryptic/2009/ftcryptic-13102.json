@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,29 @@
     "text": "Leave the country, as failing",
     "enumeration": "6"
    },
-   "solution": "DEFECT"
+   "solution": "DEFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave the country",
+      "at": 0,
+      "meaning": "to abandon your homeland for a rival state, as Cold War spies did"
+     },
+     {
+      "text": "failing",
+      "at": 22,
+      "meaning": "a flaw or shortcoming, with 'failing' taken as a noun"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one story, someone emigrating because life is going badly; cut it after 'country' and 'failing' turns from a verb into a noun.",
+     "definitionFit": "One sense is a verb, to switch allegiance to another state; the other is a noun, a fault or flaw."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "failing"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +70,59 @@
     "text": "Drug, as it happens, injected into shrivelled up ball",
     "enumeration": "8"
    },
-   "solution": "DELIVERY"
+   "solution": "DELIVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ball",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "injected into",
+       "at": 21,
+       "note": "what is injected goes inside something else, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shrivelled up",
+       "at": 35,
+       "gives": "DRY",
+       "note": "something shrivelled up has lost its moisture, so it is dry"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Drug",
+         "at": 0,
+         "gives": "E",
+         "note": "E is the common abbreviation for ecstasy"
+        },
+        {
+         "words": "as it happens",
+         "at": 6,
+         "gives": "LIVE",
+         "note": "a live broadcast goes out as the events happen"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shrunken ball is being given a shot of some drug.",
+     "walkthrough": "The ball is a cricketing one: each ball bowled to a batter counts as one of the six in an over.",
+     "definitionFit": "In cricket, each ball sent down by the bowler goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ball"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +136,59 @@
     "text": "If standing over US general, networker seen?",
     "enumeration": "9"
    },
-   "solution": "FISHERMAN"
+   "solution": "FISHERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "networker",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 12,
+       "note": "in a down clue, over means one part sits above the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "standing",
+         "at": 3,
+         "note": "in a down clue, standing up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "US general",
+       "at": 17,
+       "gives": "SHERMAN",
+       "note": "William Tecumseh Sherman was a Union general in the American Civil War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-connected person is spotted if they outrank an American general.",
+     "walkthrough": "A networker sounds like someone collecting business contacts; this one works with a net at sea.",
+     "definitionFit": "Someone who works with a net, hauling in a catch, is literally a net-worker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "networker"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +202,29 @@
     "text": "Thick type has to thicken",
     "enumeration": "4"
    },
-   "solution": "CLOT"
+   "solution": "CLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thick type",
+      "at": 0,
+      "meaning": "thick is British slang for stupid, so this is a fool"
+     },
+     {
+      "text": "to thicken",
+      "at": 15,
+      "meaning": "to turn from liquid towards solid, as blood does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Thick type' suggests bold print, and the repeated 'thick' suggests one idea; the first is about brains and the second about liquids.",
+     "definitionFit": "It is British slang for a stupid person, and a verb for what blood does when it sets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +238,40 @@
     "text": "Type of publishing having problems in fairness",
     "enumeration": "8"
    },
-   "solution": "SANSERIF"
+   "solution": "SANSERIF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of publishing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "having problems in",
+       "at": 19,
+       "note": "something having problems is in disorder, so the letters need sorting into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fairness",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One branch of the book trade struggles to treat people fairly.",
+     "walkthrough": "'Type' means printed characters here, not a kind: the letters are the plain sort, without small strokes at their ends.",
+     "definitionFit": "It is a style of printed lettering, a typeface with no finishing strokes, used by publishers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Type"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +285,51 @@
     "text": "A model in tears as well?",
     "enumeration": "8"
    },
-   "solution": "ARTESIAN"
+   "solution": "ARTESIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as well?",
+      "at": 17,
+      "note": "read it as 'in the manner of a well', a description of a kind of water source"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "model",
+         "at": 2,
+         "note": "to model is to shape something, as with clay, so the letters are moulded into a new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in tears",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who poses for a living is also crying.",
+     "walkthrough": "'As well' wants to mean 'also'; here it is 'like a well', the kind whose water rises under natural pressure.",
+     "definitionFit": "The adjective describes a bored well where water rises by its own pressure, so it is 'as' a well may be."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 6,
@@ -121,7 +349,36 @@
      }
     ]
    },
-   "solution": "STONYBROKE"
+   "solution": "STONYBROKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bankrupt?",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "STONY + BROKE",
+     "parts": [
+      {
+       "words": "Suggestion of Tyson",
+       "at": 0,
+       "note": "a cryptic clue for the boxer's name could be a five-letter word meaning rocky, followed by a word saying it is smashed up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a hint that the boxer Mike Tyson has run out of money.",
+     "walkthrough": "The clue works backwards: the answer is itself a little anagram clue leading to 'Tyson'. The expression is British slang for having no money at all.",
+     "definitionFit": "It is a British colloquialism for being completely penniless, as an insolvent person is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Suggestion"
+    }
+   }
   },
   {
    "number": 7,
@@ -135,7 +392,45 @@
     "text": "Farm cook chopping head off",
     "enumeration": "5"
    },
-   "solution": "RAISE"
+   "solution": "RAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "chopping head off",
+       "at": 10,
+       "note": "the head of a word is its first letter, so chopping it off removes that letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cook",
+       "at": 5,
+       "gives": "BRAISE",
+       "note": "to braise is to fry lightly and then stew slowly in a closed pan"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook on a farm is beheading something, perhaps a chicken.",
+     "walkthrough": "'Farm cook' looks like a person with a cleaver; both words are verbs, and the definition is what a farmer does with livestock.",
+     "definitionFit": "To farm animals is to rear them, as with cattle or sheep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Farm"
+    }
+   }
   },
   {
    "number": 8,
@@ -149,7 +444,74 @@
     "text": "Punch with this, containing last of absinthe, brought to a party",
     "enumeration": "6"
    },
-   "solution": "FIESTA"
+   "solution": "FIESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "party",
+      "at": 59
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "brought to",
+       "at": 46,
+       "note": "brought to means delivered up to something, so one part is set against the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "containing",
+         "at": 17,
+         "note": "containing means holding something inside, so one part goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Punch with this",
+         "at": 0,
+         "gives": "FIST",
+         "note": "a fist is the closed hand you punch with"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "last of",
+           "at": 28,
+           "note": "the last of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "absinthe",
+           "at": 36
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 57
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bowl of punch with the dregs of the absinthe in it arrives at a party.",
+     "walkthrough": "'Punch' looks like the party drink, with absinthe added to strengthen it; it is the blow you land with your hand.",
+     "definitionFit": "It is a Spanish word for a festival or celebration, borrowed into English."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Punch"
+    }
+   }
   },
   {
    "number": 9,
@@ -163,7 +525,48 @@
     "text": "Source of sugar about right, it's felt",
     "enumeration": "5"
    },
-   "solution": "BERET"
+   "solution": "BERET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's felt",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Source of sugar",
+       "at": 0,
+       "gives": "BEET",
+       "note": "beet is a root crop grown for its sugar"
+      },
+      {
+       "words": "right",
+       "at": 22,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People sense that the place sugar comes from is roughly correct.",
+     "walkthrough": "'Felt' looks like the past tense of 'feel'; it is the pressed woollen fabric.",
+     "definitionFit": "This flat round cap is traditionally made from pressed wool, which is felt."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "felt"
+    }
+   }
   },
   {
    "number": 10,
@@ -177,7 +580,55 @@
     "text": "Top of leg is a bit supple",
     "enumeration": "7"
    },
-   "solution": "LISSOME"
+   "solution": "LISSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supple",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Top of",
+         "at": 0,
+         "note": "the top of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 11
+      },
+      {
+       "words": "a bit",
+       "at": 14,
+       "gives": "SOME",
+       "note": "a bit of something is some of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's thigh is fairly flexible.",
+     "walkthrough": "'A bit supple' reads as 'slightly supple'; the phrase has to be cut before its last word.",
+     "definitionFit": "Both describe a body that is slim, flexible and bends with ease."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 11,
@@ -197,7 +648,53 @@
      }
     ]
    },
-   "solution": "TWOTIME"
+   "solution": "TWOTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "that's sent back",
+       "at": 32,
+       "note": "sent back means turned round to travel the other way, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "send out",
+         "at": 14,
+         "gives": "EMIT",
+         "note": "to emit is to give off or send out"
+        },
+        {
+         "words": "anything",
+         "at": 23,
+         "gives": "OWT",
+         "note": "owt is northern English dialect for anything"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swindler is allowed to post on any goods that have been returned.",
+     "walkthrough": "OWT is the Yorkshire and Lancashire word for 'anything', the opposite of 'nowt'. 'Cheat' is a verb here, not a swindler.",
+     "definitionFit": "Used as a verb, it means to be unfaithful to a partner by seeing someone else as well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cheat"
+    }
+   }
   },
   {
    "number": 12,
@@ -211,7 +708,40 @@
     "text": "Opinion to contend with",
     "enumeration": "4"
    },
-   "solution": "VIEW"
+   "solution": "VIEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opinion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "contend",
+       "at": 11,
+       "gives": "VIE",
+       "note": "to vie is to compete or contend"
+      },
+      {
+       "words": "with",
+       "at": 19,
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody holds a belief that others will have to deal with.",
+     "walkthrough": "'Contend with' reads as one phrase, to cope with; here the two words do separate jobs.",
+     "definitionFit": "Each is a personal belief or way of looking at a matter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
+   }
   },
   {
    "number": 13,
@@ -231,7 +761,70 @@
      }
     ]
    },
-   "solution": "MERSEYBEAT"
+   "solution": "MERSEYBEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liverpool's sound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 48,
+       "note": "entering means going inside, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the flesh",
+       "at": 57,
+       "gives": "MEAT",
+       "note": "meat is the flesh of an animal"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "language",
+         "at": 18,
+         "gives": "ERSE",
+         "note": "Erse is a name for the Gaelic language, especially Irish"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "making comeback",
+           "at": 31,
+           "note": "making a comeback is returning, so the letters run from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "by",
+           "at": 28
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The way Liverpudlians talk returns and gets under the skin.",
+     "walkthrough": "'Sound language' suggests the Scouse accent; the sound is 1960s pop, the style of the Beatles and Gerry and the Pacemakers, named after Liverpool's river.",
+     "definitionFit": "It is the 1960s pop style of the Beatles and other bands from that city."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 14,
@@ -245,7 +838,59 @@
     "text": "Builder given sloppy lick, feeding donkey?",
     "enumeration": "10"
    },
-   "solution": "BRICKLAYER"
+   "solution": "BRICKLAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Builder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "feeding",
+       "at": 27,
+       "note": "feeding something means going into it, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "donkey",
+       "at": 35,
+       "gives": "BRAYER",
+       "note": "a donkey brays, so it can be called a brayer"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sloppy",
+         "at": 14,
+         "note": "sloppy means careless and messy, so the letters fall out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lick",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A construction worker gets a wet slurp from the donkey they are feeding.",
+     "walkthrough": "The donkey is named by the noise it makes, the way a cow can be a 'lower' in crosswords.",
+     "definitionFit": "This is a tradesperson who puts up walls, one kind of construction worker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "feeding"
+    }
+   }
   },
   {
    "number": 15,
@@ -259,7 +904,29 @@
     "text": "Check papers again for comment",
     "enumeration": "6"
    },
-   "solution": "REMARK"
+   "solution": "REMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check papers again",
+      "at": 0,
+      "meaning": "to grade exam scripts for a second time"
+     },
+     {
+      "text": "comment",
+      "at": 23,
+      "meaning": "something said, an observation"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Check papers' suggests a border guard or an editor; the papers are exam scripts, being graded for a second time.",
+     "definitionFit": "One sense is what an examiner does when a grade is disputed; the other is a spoken or written observation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "papers"
+    }
+   }
   },
   {
    "number": 16,
@@ -273,7 +940,41 @@
     "text": "Damn miserable weather — but it's hot here!",
     "enumeration": "7"
    },
-   "solution": "BAHRAIN"
+   "solution": "BAHRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's hot here!",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Damn",
+       "at": 0,
+       "gives": "BAH",
+       "note": "bah is an exclamation of annoyance, as damn is"
+      },
+      {
+       "words": "miserable weather",
+       "at": 5,
+       "gives": "RAIN",
+       "note": "rain is weather that many people find miserable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone curses the dismal weather, then notices how warm they are.",
+     "walkthrough": "'Damn' looks like it strengthens 'miserable'; it stands alone as an exclamation.",
+     "definitionFit": "It is an island state in the Persian Gulf, with a desert climate and scorching summers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Damn"
+    }
+   }
   },
   {
    "number": 17,
@@ -287,7 +988,58 @@
     "text": "Newspapers etc written in time, perhaps, prompt",
     "enumeration": "9"
    },
-   "solution": "IMMEDIATE"
+   "solution": "IMMEDIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prompt",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "written in",
+       "at": 15,
+       "note": "written in means set down inside, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 32,
+         "note": "perhaps suggests one possibility among several, so the letters may be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "Newspapers etc",
+       "at": 0,
+       "gives": "MEDIA",
+       "note": "the media are newspapers, television, radio and so on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The press might be put together by the deadline, and quickly.",
+     "walkthrough": "'Written in time' reads as meeting a deadline, but 'time' is there for its letters.",
+     "definitionFit": "Both describe something done at once, without any delay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 18,
@@ -301,7 +1053,29 @@
     "text": "Brown, the old joke!",
     "enumeration": "8"
    },
-   "solution": "CHESTNUT"
+   "solution": "CHESTNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brown",
+      "at": 0,
+      "meaning": "a reddish shade, often used of horses and hair"
+     },
+     {
+      "text": "the old joke!",
+      "at": 7,
+      "meaning": "a gag so familiar that everyone has heard it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Brown' looks like a person, perhaps the former UK prime minister Gordon Brown, being called a joke; it is only a colour.",
+     "definitionFit": "One sense is a reddish colour of hair or horses; the other is a stale story, often called 'an old' one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brown"
+    }
+   }
   },
   {
    "number": 19,
@@ -315,7 +1089,57 @@
     "text": "Island group a daughter bikes around",
     "enumeration": "8"
    },
-   "solution": "CYCLADES"
+   "solution": "CYCLADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island group",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 30,
+       "note": "around means on every side, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bikes",
+       "at": 24,
+       "gives": "CYCLES",
+       "note": "cycles are bikes"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 13
+        },
+        {
+         "words": "daughter",
+         "at": 15,
+         "gives": "D",
+         "note": "D is the abbreviation for daughter, used in family trees"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl tours an archipelago by bicycle.",
+     "walkthrough": "'Bikes' looks like a verb, but it is a plural noun. The islands are Greek, in the Aegean, and include Mykonos and Santorini.",
+     "definitionFit": "These are the Greek islands in the Aegean that include Mykonos, Naxos and Santorini."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bikes"
+    }
+   }
   },
   {
    "number": 20,
@@ -329,7 +1153,41 @@
     "text": "Italian food in Beijing no C-Chinese will swallow",
     "enumeration": "7"
    },
-   "solution": "GNOCCHI"
+   "solution": "GNOCCHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "will swallow",
+       "at": 37,
+       "note": "what is swallowed ends up inside, so a run of letters lies within these words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beijing no C-Chinese",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No stammering resident of the Chinese capital will eat pasta or pizza.",
+     "walkthrough": "The stammered 'C-Chinese' is not just for colour: the extra C is needed for the spelling.",
+     "definitionFit": "They are small dumplings, usually of potato, served like pasta in Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "swallow"
+    }
+   }
   },
   {
    "number": 21,
@@ -343,7 +1201,48 @@
     "text": "Agent capturing Philby, transparent perhaps?",
     "enumeration": "6"
    },
-   "solution": "SKIMPY"
+   "solution": "SKIMPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transparent perhaps?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "capturing",
+       "at": 6,
+       "note": "capturing means taking and holding inside, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Agent",
+       "at": 0,
+       "gives": "SPY",
+       "note": "a spy is a secret agent"
+      },
+      {
+       "words": "Philby",
+       "at": 16,
+       "gives": "KIM",
+       "note": "Kim Philby was a British intelligence officer who worked for the Soviet Union"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An operative who arrests a notorious double agent may be easy to see through.",
+     "walkthrough": "'Transparent' looks like a verdict on the agent's cover story; think of revealing clothes. Philby was one of the Cambridge Five, who passed British secrets to Moscow.",
+     "definitionFit": "Revealing clothes can be see-through or scanty, so one quality may go with the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transparent"
+    }
+   }
   },
   {
    "number": 22,
@@ -357,7 +1256,48 @@
     "text": "Plant cover with which church protects Scottish water, perhaps",
     "enumeration": "6"
    },
-   "solution": "CLOCHE"
+   "solution": "CLOCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant cover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "protects",
+       "at": 30,
+       "note": "protects means shields on both sides, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 23,
+       "gives": "CE",
+       "note": "CE is the abbreviation for the Church of England"
+      },
+      {
+       "words": "Scottish water, perhaps",
+       "at": 39,
+       "gives": "LOCH",
+       "note": "a loch is a Scottish lake, such as Loch Ness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church uses a sheet of greenery to shield a burn in the Highlands.",
+     "walkthrough": "'Plant cover' suggests foliage covering the ground; it is a cover that goes over a plant.",
+     "definitionFit": "Gardeners put this glass or plastic dome over young plants to keep off the frost."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
+   }
   },
   {
    "number": 23,
@@ -371,7 +1311,29 @@
     "text": "The art of shipping?",
     "enumeration": "5"
    },
-   "solution": "CRAFT"
+   "solution": "CRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The art",
+      "at": 0,
+      "meaning": "a skill, especially one of making things by hand"
+     },
+     {
+      "text": "shipping?",
+      "at": 11,
+      "meaning": "boats and ships taken together, as in 'a warning to all shipping'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The whole reads as the skill of sending goods; 'shipping' is really a collective noun for vessels.",
+     "definitionFit": "One sense is a skilled trade or handiwork; the other is boats or vessels collectively."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shipping"
+    }
+   }
   },
   {
    "number": 24,
@@ -385,7 +1347,44 @@
     "text": "React, with skull being crushed flat",
     "enumeration": "10"
    },
-   "solution": "LACKLUSTRE"
+   "solution": "LACKLUSTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flat",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being crushed",
+       "at": 18,
+       "note": "something crushed is broken up, so the letters are knocked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "React",
+       "at": 0
+      },
+      {
+       "words": "skull",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to respond as a head is squashed level.",
+     "walkthrough": "'Crushed flat' reads as one gruesome phrase; split it, and 'flat' means dull, like a performance with no sparkle.",
+     "definitionFit": "Both describe something dull and without sparkle, such as a tired performance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 25,
@@ -399,7 +1398,46 @@
     "text": "Haul round a measure of stones",
     "enumeration": "5"
    },
-   "solution": "CARAT"
+   "solution": "CARAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "measure of stones",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 5,
+       "note": "round means on every side, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Haul",
+       "at": 0,
+       "gives": "CART",
+       "note": "to cart something is to haul it, often with effort"
+      },
+      {
+       "words": "a",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lugs a heavy load of rocks from place to place.",
+     "walkthrough": "'Stones' suggests rubble, or the British unit of body weight; these are gemstones.",
+     "definitionFit": "It is the unit of weight for diamonds and other gems, equal to 200 milligrams."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stones"
+    }
+   }
   },
   {
    "number": 26,
@@ -413,7 +1451,45 @@
     "text": "Film star's swimming pool left until last",
     "enumeration": "4"
    },
-   "solution": "IDOL"
+   "solution": "IDOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "until last",
+       "at": 31,
+       "note": "leaving something until last puts it at the end, so a letter moves to the final place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swimming pool",
+       "at": 12,
+       "gives": "LIDO",
+       "note": "a lido is a public open-air swimming pool in Britain"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Hollywood celebrity puts off dealing with the pool at their mansion.",
+     "walkthrough": "'Left until last' reads as 'postponed', but 'left' stands apart from the other two words. A lido is a British outdoor public pool.",
+     "definitionFit": "A screen celebrity worshipped by fans is one example, as in 'matinee' ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 27,
@@ -427,7 +1503,42 @@
     "text": "Dress up for card game",
     "enumeration": "4"
    },
-   "solution": "BRAG"
+   "solution": "BRAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "card game",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 6,
+       "note": "in a down clue, up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dress",
+       "at": 0,
+       "gives": "GARB",
+       "note": "garb is clothing or dress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People put on their smartest clothes for an evening at the card table.",
+     "walkthrough": "'Dress up' reads as one phrase, but the two words do separate jobs. The game is an old British betting game, a forerunner of poker.",
+     "definitionFit": "It is a British gambling game, similar to poker, played with three cards each."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 28,
@@ -447,7 +1558,64 @@
      }
     ]
    },
-   "solution": "CARRYON"
+   "solution": "CARRYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fuss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 25,
+       "note": "behind means following, so one part comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 10,
+       "gives": "CAR",
+       "note": "a car is a vehicle"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "back of",
+         "at": 32,
+         "note": "the back of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trailer",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "words": "that",
+       "at": 18,
+       "gives": "YON",
+       "note": "yon is an old or dialect word for that, as in 'yon hill'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is trouble over a motor stuck at the rear of a trailer.",
+     "walkthrough": "'That's' looks like mere grammar, but 'that' supplies letters. The word is also known from the British comedy films that began with 'Sergeant' in 1958.",
+     "definitionFit": "Each is an informal word for excited or unnecessary commotion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that's"
+    }
+   }
   },
   {
    "number": 29,
@@ -461,7 +1629,36 @@
     "text": "How hospital linen marked, perhaps, as fresh?",
     "enumeration": "7"
    },
-   "solution": "FORWARD"
+   "solution": "FORWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fresh?",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FOR WARD",
+     "parts": [
+      {
+       "words": "How hospital linen marked, perhaps",
+       "at": 0,
+       "note": "a label on the sheets might say which part of the hospital they are meant to go to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clean sheets in a hospital may carry a label saying so.",
+     "walkthrough": "'Fresh' looks like 'newly laundered'; it means cheeky, as in 'don't get fresh with me'.",
+     "definitionFit": "Both can describe someone cheeky or too familiar in manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fresh"
+    }
+   }
   },
   {
    "number": 30,
@@ -475,7 +1672,48 @@
     "text": "Whole thing about to be embraced",
     "enumeration": "8"
    },
-   "solution": "ENTIRETY"
+   "solution": "ENTIRETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be embraced",
+       "at": 18,
+       "note": "what is embraced has arms round it, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thing",
+       "at": 6,
+       "gives": "ENTITY",
+       "note": "an entity is a thing that exists"
+      },
+      {
+       "words": "about",
+       "at": 12,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everything is on the point of being hugged.",
+     "walkthrough": "'Whole thing' wants to be the definition, but the two words must be separated; 'about to' splits as well.",
+     "definitionFit": "Used as a noun, each means the full amount, with nothing left out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 31,
@@ -489,7 +1727,43 @@
     "text": "Witch, s-s-so in reverse",
     "enumeration": "6"
    },
-   "solution": "OGRESS"
+   "solution": "OGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Witch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in reverse",
+       "at": 14,
+       "note": "in reverse means going backwards, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "s-s-so",
+       "at": 7,
+       "gives": "SSERGO",
+       "note": "ergo is Latin for so or therefore, and the stammer puts two extra letters S in front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stammering sorceress is backing up.",
+     "walkthrough": "The stammer is carried over to a synonym: it is the Latin word for 'so' that gets the stuttered start.",
+     "definitionFit": "Both can be a cruel or frightening woman, in fairy tales or as an insult."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "s-s-so"
+    }
+   }
   }
  ]
 }
