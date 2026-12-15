@@ -106,7 +106,6 @@ def strip_images(tar_bytes):
 def restore_images(tar_bytes, images, cache):
     """`tar_bytes` with each of `images` added from the editions folder `cache`; a missing or other-sized file raises."""
     out = io.BytesIO(tar_bytes)
-    out.seek(0, 2)
     with tarfile.open(fileobj=out, mode="a") as dst:
         for im in images:
             p = Path(cache) / im["arc"][len("ed/"):]
