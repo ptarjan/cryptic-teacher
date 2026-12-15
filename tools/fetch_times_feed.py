@@ -776,6 +776,28 @@ def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREA
                 durable(note, log)
 
 
+def control(date, lo, hi, pool, log=print):
+    """Probe every id in lo..hi on the Saturday, `date` (a Sunday) and the Monday,
+    logging the type and title of every puzzle the feed answers, to learn whether
+    it holds Sunday-dated puzzles and how they are typed. Returns the probe count."""
+    probes = 0
+    for day in (date - datetime.timedelta(days=1), date, date + datetime.timedelta(days=1)):
+        ids = list(range(max(lo, 1), hi + 1))
+        found = []
+        for at in range(0, len(ids), CHUNK):
+            chunk = ids[at:at + CHUNK]
+            probes += len(chunk)
+            for i, data in zip(chunk, pool.map(lambda i, day=day: fetch(day, i), chunk)):
+                if data:
+                    found.append(f"{i} {data['copy'].get('crosswordtype')!r} {data['copy'].get('title')!r}")
+            if len(REFUSED) > MAX_REFUSED:
+                raise RuntimeError(f"the feed answered {sorted(set(REFUSED))}; stopped")
+        log(f"{day} ({day:%A}) ids {lo}-{hi}: {len(found)} puzzles")
+        for line in found:
+            log(f"  {line}")
+    return probes
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--walk", action="store_true", help="cache every Quick the feed has")
@@ -806,6 +828,9 @@ def main(argv=None):
                     help="with --file, file the cached Sunday Times or Mephisto puzzles")
     ap.add_argument("--threads", type=int, default=JUMBO_THREADS,
                     help="threads for the Jumbo, Sunday Times and Mephisto search")
+    ap.add_argument("--control", nargs=3, metavar=("SUNDAY", "LO", "HI"),
+                    help="probe ids LO..HI on that Sunday and the days either side, "
+                    "logging every puzzle answered, whatever its type")
     ap.add_argument("--retry", action="store_true",
                     help="search again for Jumbo numbers an earlier run did not find")
     ap.add_argument("--file", action="store_true", help="file the cached Quicks not on disk")
@@ -864,6 +889,11 @@ def main(argv=None):
             numbers += [n for n in range(lo, hi + 1) if n not in filed_jumbos()]
         find_jumbos(numbers, log=lambda s: print(s, flush=True), retry=a.retry,
                      threads=a.threads)
+    if a.control:
+        day, lo, hi = datetime.date.fromisoformat(a.control[0]), int(a.control[1]), int(a.control[2])
+        with concurrent.futures.ThreadPoolExecutor(a.threads) as pool:
+            n = control(day, lo, hi, pool, log=lambda s: print(s, flush=True))
+        print(f"{n} probes", flush=True)
     for numbers, kind in ((a.sunday, SUNDAY_TIMES), (a.mephisto, MEPHISTO)):
         if numbers:
             find_jumbos(numbers, log=lambda s: print(s, flush=True), retry=a.retry,
