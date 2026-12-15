@@ -93,3 +93,15 @@ else:
     print("FAIL a unit past its memory ceiling ends a failure naming it:")
     print("\n".join(out.splitlines()[-5:]))
     sys.exit(1)
+
+# ...and one past the memory it may really take (RLIMIT_DATA), well under its address space.
+CHILD_DATA = f"import sys; sys.path.insert(0, {str(TOOLS)!r})" + CHILD.replace(
+    "eq.cap_memory()", "eq.UNIT_MEMORY_MB, eq.UNIT_DATA_MB = 16384, 1024\neq.cap_memory()")
+r = subprocess.run([sys.executable, "-c", CHILD_DATA], capture_output=True, text=True)
+out = r.stdout + r.stderr
+if "1024 MB its own, RLIMIT_DATA" in out and "rc 1" in out.splitlines():
+    print("ok   a unit past its own-memory ceiling ends a failure naming it")
+else:
+    print("FAIL a unit past its own-memory ceiling ends a failure naming it:")
+    print("\n".join(out.splitlines()[-5:]))
+    sys.exit(1)

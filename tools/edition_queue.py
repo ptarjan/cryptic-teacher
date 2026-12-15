@@ -166,22 +166,28 @@ def unit_title(unit):
 #: (unit_status: a failure naming the ceiling) instead of starving the host.
 UNIT_MEMORY_MB = int(os.environ.get("CT_UNIT_MEMORY_MB") or 6144)
 
+#: The memory (MB) each unit may really take (RLIMIT_DATA: its private writable memory). Address space counts what
+#: onnxruntime only reserves, so the launcher had to raise that cap to 16 GB, and 12-15 a Sunday Times read grew to
+#: 6.5-10 GB under it and was killed by the kernel three times with no word of where. Units hold 0.6-1.1 GB of it.
+UNIT_DATA_MB = int(os.environ.get("CT_UNIT_DATA_MB") or 6144)
+
 
 def cap_memory(mb=None):
-    """In the unit's own process: hold it to `mb` (UNIT_MEMORY_MB) MB of
-    address space, hard, so it cannot raise it again."""
+    """In the unit's own process: hold it to `mb` MB of address space (UNIT_MEMORY_MB) and of private memory
+    (UNIT_DATA_MB), hard, so it cannot raise them again."""
     import resource
-    n = (mb or UNIT_MEMORY_MB) << 20
-    _, hard = resource.getrlimit(resource.RLIMIT_AS)
-    n = n if hard == resource.RLIM_INFINITY else min(n, hard)
-    resource.setrlimit(resource.RLIMIT_AS, (n, n))
+    for limit, most in ((resource.RLIMIT_AS, UNIT_MEMORY_MB), (resource.RLIMIT_DATA, UNIT_DATA_MB)):
+        n = (mb or most) << 20
+        _, hard = resource.getrlimit(limit)
+        n = n if hard == resource.RLIM_INFINITY else min(n, hard)
+        resource.setrlimit(limit, (n, n))
 
 
 def memory_failure(unit, e):
     """The failure a unit's MemoryError is logged as: the ceiling named."""
     import scan_queue
     why = MemoryError(f"{unit['kind']} {unit['rel']} hit its memory ceiling "
-                      f"({UNIT_MEMORY_MB} MB address space, RLIMIT_AS): {e}")
+                      f"({UNIT_MEMORY_MB} MB address space, RLIMIT_AS; {UNIT_DATA_MB} MB its own, RLIMIT_DATA): {e}")
     why.__cause__ = e
     return scan_queue.failure((unit["rel"],), why)
 
