@@ -3309,12 +3309,14 @@ def clipped_top_strips(words, box):
     return out
 
 
-def lifted_words(words, found, box):
-    """`words` with the lead lines `found` (the words read in a clipped_top_strips strip) that run on above the column's first line:
-    going up from it, each line of `found` in the column's x extent that ends no more than one line height above the line under it
-    and is no heading, until the first that does not. Words of `found` over a word already read are dropped."""
+def lift_walk(words, found, box):
+    """(`words` with the lead lines `found` (the words read in a clipped_top_strips strip) that run on above the column's first line,
+    {(x0, x1): the top of the highest line the column has now}). Going up from the column's first line, each line of `found` in the
+    column's x extent that ends no more than one line height above the line under it and is no heading, until the first that does
+    not. Words of `found` over a word already read are dropped."""
     out = list(words)
     cut = {(s[0], s[2]) for s in clipped_top_strips(words, box)}
+    tops = {}
     for x0, x1, col in measured_columns(words):
         if (x0, x1) not in cut:
             continue
@@ -3326,13 +3328,78 @@ def lifted_words(words, found, box):
                 break
             out.append(w)
             top = w[1]
-    return out
+        tops[(x0, x1)] = top
+    return out, tops
+
+
+def lifted_words(words, found, box):
+    """`words` with the lead lines `found` (the words read in a clipped_top_strips strip) that run on above the column's first line
+    (lift_walk's)."""
+    return lift_walk(words, found, box)[0]
+
+
+#: LIFT_STEPS, LIFT_REACH (any paper, read-time only: no scan or solution key reads it; fewer pixels read, the lines lifted the same). A cut
+#: column's lead lines are read from a short strip first: LIFT_STEPS of the column's own line steps (lift_unit) above the edge, to one
+#: step under it as clipped_top_strips does; the height is doubled and the strip read again while the chain lift_walk lays above the
+#: column's first line stands within LIFT_REACH steps of the strip's top, up to the strip clipped_top_strips gives (a strip held whole
+#: is used as it stands). Why the reach: the walk takes a line only if it ends within one line height of the chain's top (a median
+#: word's height, under one step), so a line it takes starts no more than that and its own height above the top, under 2 steps for a
+#: line of print the column's own size; a chain top 3 steps under the strip's top therefore leaves every line the walk could take,
+#: and the line that stops it (a heading, or a gap: a cut leaves its bottom as it was), whole in the strip, and the walk over the
+#: words the short strip holds equals the walk over the whole strip's (tests/test_column_top_lift.py). Display type (a headline word
+#: 4-8 steps tall) is not covered: 53 of 1,860 cached pages of the last two days (Times and Guardian sports pages) lifted one more
+#: headline word from the whole strip; the cut word is read as a sliver if at all, which a chain ending at the strip's top reads on.
+#: LIFT_STEPS = 8: on 2,070 strips read in two days the chain over the edge was 5 steps or fewer on 45% and 10 or fewer on 54%; 8
+#: steps (and the foot step) are 19% of a strip's area, and a chain of 5 stands the 3-step reach clear.
+LIFT_STEPS = 8
+LIFT_REACH = 3
+
+
+def lift_unit(words, st, box):
+    """The line step (px) of the column the strip `st` of clipped_top_strips(words, box) lifts lines for: its median line step (the
+    strip's foot stands one over the edge), or the median word height where that is more (a column read as one line of words a few px
+    apart, or two columns' lines taken as one, gives a step of 3 px, but lift_walk's gaps are measured in the height)."""
+    step = st[3] - int(box[1])
+    for x0, x1, col in measured_columns(words):
+        if (x0, x1) == (st[0], st[2]):
+            step = max(step, sorted(w[3] - w[1] for w in col)[len(col) // 2])
+    return max(1, step)
+
+
+def lift_strips(st, box, step):
+    """[(x0, y0, x1, y1)] the strips of lead lines to try for the clipped_top_strips strip `st` (the column's own line `step` px,
+    `box`'s top edge), shortest first: LIFT_STEPS steps over the edge, then twice as many and so on, the last `st` itself."""
+    out = []
+    steps = LIFT_STEPS
+    while True:
+        y0 = int(box[1] - steps * step)
+        if y0 <= st[1]:
+            return out + [tuple(st)]
+        out.append((st[0], y0, st[2], st[3]))
+        steps *= 2
+
+
+def lift_found(read, st, words, box):
+    """The words of lead lines for the strip `st` of clipped_top_strips(words, box): `read(strip)` reads a strip (a list of
+    (x0, y0, x1, y1, text) in page coordinates), the shortest of lift_strips first and a taller one while the chain comes within
+    LIFT_REACH steps of the strip's top (the next line up could be missing or cut by it)."""
+    step = lift_unit(words, st, box)
+    tries = lift_strips(st, box, step)
+    for strip in tries:
+        found = [tuple(w) for w in read(strip)]
+        if strip == tuple(st):
+            return found
+        tops = lift_walk(words, found, box)[1]
+        if tops.get((st[0], st[2]), strip[1]) - strip[1] >= LIFT_REACH * step:
+            return found
+    return found
 
 
 def top_lifted(img, lines, wins, key, which):
     """`lines` (rapid_lines' [[word]]) with the lead lines of each column the windows `wins` ((x0, x1, right, top) each) cut at their
     top edge (clipped_top_strips), read from the strip above it (cached beside the reading, by strip) and laid ahead of it
-    (lifted_words). `lines` itself when no column is cut or the strip holds no continuing line."""
+    (lifted_words). `lines` itself when no column is cut or the strip holds no continuing line. A strip is read short first (LIFT_STEPS),
+    taller while the lines lifted reach its top (lift_found); a reading held for the whole strip is used as it stands."""
     top = min((w[3] for w in wins if len(w) > 3 and w[3] is not None), default=None)
     words = [w for ws in lines for w in ws]
     if top is None or not words:
@@ -3344,15 +3411,20 @@ def top_lifted(img, lines, wins, key, which):
     path = CROPS / "rapid" / f"{key}.{reader_key(which)}.lift.json"
     held = read_cache(path)
     held = held if isinstance(held, dict) else {}
+
+    def read(strip):
+        name = ",".join(str(int(v)) for v in strip)
+        if name not in held:
+            crop = img.crop(tuple(int(v) for v in strip))
+            held[name] = [(x0 + strip[0], y0 + strip[1], x1 + strip[0], y1 + strip[1], t) for x0, y0, x1, y1, t in read_words(crop, which)]
+            write_cache(path, held)
+        return held[name]
+
     found = []
     try:
         for st in strips:
-            name = ",".join(str(int(v)) for v in st)
-            if name not in held:
-                crop = img.crop(tuple(int(v) for v in st))
-                held[name] = [(x0 + st[0], y0 + st[1], x1 + st[0], y1 + st[1], t) for x0, y0, x1, y1, t in read_words(crop, which)]
-                write_cache(path, held)
-            found += [tuple(w) for w in held[name]]
+            whole = ",".join(str(int(v)) for v in st)
+            found += [tuple(w) for w in held[whole]] if whole in held else lift_found(read, st, words, box)
     except (OSError, ValueError, RuntimeError, MemoryError) as e:  # the lift only adds lines: a failed strip read leaves them as read
         print(f"top_lifted: {key}: {type(e).__name__}: {e}", file=sys.stderr)
         return lines
