@@ -1,0 +1,62 @@
+"""trove_solution_ocr.framings() kept by its picture: speed only, no reading changes.
+
+A solution grid's read runs framings(gray, grid) (the largest ink straightened by 41 shears of the
+picture, the rules and two lattices: 2-4 s of CPU) on the same picture again and again: crop_blocks
+asks it to choose between the stretched and the raw crop, read_framed asks it of the chosen one, and
+solved() reads the whole grid anew for every window's clue enumerations (the kept reading is named by
+them), five times in a page's read (Sunday Times 1948-07-04: 20 calls on 4 pictures, ~75 of 213 s).
+framings() is pure: its answer is made of the picture's pixels and the grid's size alone. So the last
+few answers are kept by the picture's bytes and shape; a caller gets its own copy of each array and
+the picture it passed itself where the answer holds that picture (aligned_framings tells the framing
+that is the image from the ruled patch by `is`).
+
+A sizing, like ocr_parallel: no module a scan or solution key reaches imports this one, it rebinds
+trove_solution_ocr.framings in a queue unit's process (edition_queue), so no key moves."""
+import collections
+import copy
+import hashlib
+import json
+
+#: Answers kept (a picture is ~1 MB: gray, its ruled patch).
+KEEP = 6
+
+_KEPT = collections.OrderedDict()
+
+
+def memoised(framings, kept=None):
+    """`framings` with its answers kept by (the picture's bytes, shape and dtype, the grid)."""
+    kept = _KEPT if kept is None else kept
+
+    def memoed(gray, grid):
+        try:
+            key = (gray.shape, str(gray.dtype), hashlib.sha1(gray.tobytes()).digest(), json.dumps(list(grid)))
+        except (AttributeError, TypeError, ValueError):
+            return framings(gray, grid)
+        got = kept.get(key)
+        if got is None:
+            out = framings(gray, grid)
+            got = kept[key] = ([x[0] is gray for x in out],
+                               [(copy.deepcopy(g), copy.deepcopy(ys), copy.deepcopy(xs)) for g, ys, xs in out])
+            while len(kept) > KEEP:
+                try:
+                    kept.popitem(last=False)
+                except KeyError:  # another thread emptied it
+                    break
+            # What the first caller gets is the original answer itself, as unmemoised.
+            return out
+        try:
+            kept.move_to_end(key)
+        except KeyError:  # evicted by another thread: the answer in hand stands
+            pass
+        same, items = got
+        return [(gray if s else copy.deepcopy(g), copy.deepcopy(ys), copy.deepcopy(xs)) for s, (g, ys, xs) in zip(same, items)]
+    memoed.__doc__ = framings.__doc__
+    memoed.memoed_framings = True
+    return memoed
+
+
+def install():
+    """Rebind trove_solution_ocr.framings (every caller, solution_cells and the filers too, looks it up by that name)."""
+    import trove_solution_ocr
+    if not getattr(trove_solution_ocr.framings, "memoed_framings", False):
+        trove_solution_ocr.framings = memoised(trove_solution_ocr.framings)

@@ -653,6 +653,9 @@ if _snapshot is not None and _spec.get("brief"):
         sys.exit(1)
 if _spec.get("unit", {}).get("kind") in ("scan", "read"):
     load_unit(_spec["unit"]["paper"])
+    # trove_solution_ocr.framings() kept by its picture (a sizing: no key moves, the answers are the same).
+    import framing_memo
+    framing_memo.install()
     if _snapshot is not None:
         os.close(_snapshot)
     sys.exit(unit_main(_spec))
