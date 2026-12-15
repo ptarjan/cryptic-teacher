@@ -119,8 +119,8 @@ try:
     page.write_text("<p>x</p>")
     gale_inbox.PUBLISHED = Path(tmp) / "published.json"
     calls = []
-    gale_inbox.ssh = lambda *a, **k: calls.append(a)
-    same("publish returns False without an ssh while the disk is missing",
+    gale_inbox.put = lambda *a: calls.append(a)
+    same("publish returns False without a write attempt while the disk is missing",
          (gale_inbox.publish(path=page, out=io.StringIO()), calls), (False, []))
     state["missing"] = False
     same("and writes once the disk is back", (gale_inbox.publish(path=page, out=io.StringIO()), len(calls)), (True, 1))
