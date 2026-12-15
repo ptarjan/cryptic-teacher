@@ -6708,6 +6708,8 @@ def rapid_lines(img, grid, which, cache_path, third=None, margin=40, above=None,
             box = wide
     if GROW_STEP.get() and isinstance(cached, dict):
         wider = grown_window(box, cached, (img.width, img.height), GROW_STEP.get())
+        if GROWN_LOG.get() is not None:
+            GROWN_LOG.get().append((str(cache_path), tuple(box), tuple(wider)))
         GROWN_BOX.set(moved_edges(GROWN_BOX.get(), box, wider))
         box = wider
         for o in [cached, *(cached.get("more") or ())]:
@@ -6763,6 +6765,20 @@ def rapid_lines(img, grid, which, cache_path, third=None, margin=40, above=None,
 #: window that still touches an edge the page has room beyond is read once more, a step further (GROWN says so).
 GROW_STEP = contextvars.ContextVar("GROW_STEP", default=0)
 GROWN = {}
+#: GROW_SATURATED: the boxes a ("grow", step) read cropped (rapid_lines: (cache file, window, grown window) of each reader's read),
+#: kept per read in GROWN_LOG and handed on in GROWN_LAST for _read_best_windows. A touching edge moves out `step` measures, clamped to
+#: the image, so once a step's boxes equal the step before's (half) every edge is clamped (or its measure is 0) and every later step
+#: crops the same boxes: the same cached words, the same read, the same score (1956-04-15 Sunday Times: 687 grown windows of 5 different
+#: reads, the steps doubling past 10^50 until the optional share of the unit's time ran out, ~1,800 s).
+GROWN_LOG = contextvars.ContextVar("GROWN_LOG", default=None)
+GROWN_LAST = contextvars.ContextVar("GROWN_LAST", default=None)
+
+
+def grow_saturated(boxes, step):
+    """Whether the grown read at `step` (`boxes`: GROWN_LAST's, by step) cropped what the read at half its step did, so that a read at
+    twice `step` crops it too (every touching edge is at the image's edge, or moves no further)."""
+    now, before = boxes.get(step), boxes.get(step // 2) if step > 1 else None
+    return now is not None and now == before
 
 
 def window_measure(words):
@@ -22125,6 +22141,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         best, bestalt = (crop_window.score(v, p), v, p), first
     settled = None
     gone = []
+    grown_boxes = {}  # GROW_SATURATED: step -> the boxes that step's read cropped
     # WINDOWS_REFUSED: why each other window read was refused, kept on a page none of them filed (a refused window never scores above
     # the first one's refusal, so its own cause was lost: 13 Telegraph weekdays ended on the Quick set's refusal, whatever the
     # cryptic's window read, 12-11).
@@ -22180,9 +22197,11 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         # the last window shown: its picks are not deferred to a window that will not come (so the hunts behind it are not made for it)
         more = not (vlm_for is not False and VLM_WINDOWS and judged + 1 >= VLM_WINDOWS) and alts_after(alts, i, first)
         cpu = time.process_time()
+        GROWN_LAST.set(None)
         v, p = _read_page(d, found, hit, solutions, vlm_for, alt, None, **({"lent": lent} if lent else {}), defer=more)
         if alt[0] == "grow":
             _BUDGET.grown = getattr(_BUDGET, "grown", 0.0) + time.process_time() - cpu  # GROW_CHAIN: the next grown step is not charged for it
+            grown_boxes[alt[1]] = GROWN_LAST.get()
         seen.append((v, p))
         if v.get("refused") and p is None:
             turned[str(alt[0])] = v.get("cause")
@@ -22202,7 +22221,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
             # GROW_EDGE: the grown window still runs to an edge the page has room beyond, a light still blank: one step further.
             # GROW_FIRST: twice the step (1, 2, 4): the print's own height under a cut window with few words is a short step (1959-05-02:
             # 369 px, the lists begin 1,000 px over its top), and the loop's VLM_WINDOWS cap leaves a page two windows.
-            if ("grow", alt[1] * 2) not in alts:
+            # GROW_SATURATED: not when this step cropped what the half step did: every step after it would crop that again.
+            if ("grow", alt[1] * 2) not in alts and not grow_saturated(grown_boxes, alt[1]):
                 alts.insert(i + 1, ("grow", alt[1] * 2))
         if vlm_for is False and not (v.get("agreed") or 0) and d is not None and paper_of(d).key == "ft":
             gone.append(alt)
@@ -24798,13 +24818,16 @@ def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=
     step = alt[1] if alt and alt[0] == "grow" else 0
     if step:
         GROWN.clear()
-    token, moved = GROW_STEP.set(step), GROWN_BOX.set(None)
+    token, moved, logged = GROW_STEP.set(step), GROWN_BOX.set(None), GROWN_LOG.set([] if step else None)
     try:
         with prize_route(d, hit):
             return _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent, defer)
     finally:
+        if step:
+            GROWN_LAST.set(tuple(GROWN_LOG.get()))
         GROW_STEP.reset(token)
         GROWN_BOX.reset(moved)
+        GROWN_LOG.reset(logged)
 
 
 def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=False):
