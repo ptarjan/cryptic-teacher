@@ -4975,6 +4975,16 @@ def one_letter_off(word):
 NAME_WHYS = ("a word misread as a name", "a letter lost from a name")
 
 
+def printed_in(text, printed):
+    """`printed` (a clue's asPrinted tokens) less every token that is no token of the clue `text`, and each
+    token once: what the clue may keep as the print's own spelling (the write gate's SHAPE and SCHEMA checks:
+    puzzle_integrity, validate_committed). A token is the print's own only for words the text still holds, so
+    whatever rewrites a clue's text after it was built (a cut line laid whole: file_archive_org_puzzles.
+    edge_extended; the mends) carries its tokens through here."""
+    held = set((text or "").split())
+    return list(dict.fromkeys(t for t in printed or () if t in held))
+
+
 def printed_alike(text, readings, unanimous=False, every=False, names=False):
     """The tokens of a voted clue `text` that suspect() would refuse, which
     the print itself spells so: each word suspect() flags as no word that at

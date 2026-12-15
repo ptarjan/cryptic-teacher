@@ -8296,7 +8296,7 @@ def build(number, day, grid, how, laid, edition, leaf, series=SERIES, name=None,
         line = f"{text} ({enum})" if enum else text
         e["clue"] = enumeration.clue(line, separators=seps.get(lid), missing=not text.strip())
         # (a word the clue uses twice is kept once: the schema refuses a repeated item)
-        if kept := list(dict.fromkeys(t for t in (printed or {}).get(lid, ()) if t in text.split())):
+        if kept := ocr_clues.printed_in(text, (printed or {}).get(lid)):
             e["clue"]["asPrinted"] = kept
         if enum and lid in from_grid and e["clue"].get("enumeration") == str(enum):
             e["clue"]["countFrom"] = "grid"
@@ -21656,7 +21656,15 @@ def edge_extended(d, hit, puzzle):
         text = str((e.get("clue") or {}).get("text") or "")
         laid = edge_laid(text, pairs) if text.strip() else text
         if laid != text:
-            e = {**e, "clue": {**e["clue"], "text": laid}}
+            # EDGE_PRINTED: the cut line's last word was a token the readers printed alike (asPrinted: "speec" for "speech",
+            # "ty" for "tyres"); the longer line holds the word whole, so the token is no word of the clue now and the write
+            # gate refuses it (SHAPE "clue.asPrinted [...] is no token of the clue text"). What the new text still holds stays.
+            clue = {**e["clue"], "text": laid}
+            if clue.get("asPrinted"):
+                clue["asPrinted"] = ocr_clues.printed_in(laid, clue["asPrinted"])
+                if not clue["asPrinted"]:
+                    del clue["asPrinted"]
+            e = {**e, "clue": clue}
             longer += 1
         entries.append(e)
     return ({**puzzle, "entries": entries} if longer else puzzle), longer

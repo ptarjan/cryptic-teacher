@@ -478,6 +478,26 @@ def keep_held_text(puzzle, held):
     return kept
 
 
+def printed_dropped(puzzle):
+    """[lights] of `puzzle` whose clue's asPrinted held a token no longer a token of its text, or one twice
+    (ocr_clues.printed_in), cut to the tokens the text holds, in place; the whole key goes when none is left."""
+    import ocr_clues
+    from groups import entry_id
+    cut = []
+    for e in puzzle.get("entries") or ():
+        clue = e.get("clue") if isinstance(e, dict) else None
+        if not isinstance(clue, dict) or not isinstance(clue.get("asPrinted"), list) or "number" not in e or "direction" not in e:
+            continue
+        kept = ocr_clues.printed_in(clue.get("text"), clue["asPrinted"])
+        if kept != clue["asPrinted"]:
+            if kept:
+                clue["asPrinted"] = kept
+            else:
+                del clue["asPrinted"]
+            cut.append(entry_id(e))
+    return cut
+
+
 def held_file(path):
     """The puzzle file at `path` as a dict, {} when there is none to read."""
     try:
@@ -532,6 +552,10 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawe
     puzzle, _ = repair_fetched.mechanical(puzzle, generator)
     if kept := keep_held_text(puzzle, held_file(path)):
         verdict["heldClues"] = sorted({*verdict.get("heldClues", ()), *kept})
+    # PRINTED_CARRIED: whatever rewrote a clue's text after build() (a cut line laid whole, a mend) carries its asPrinted tokens;
+    # a token the text no longer holds ("speec" of "speech") is dropped here, never the whole puzzle refused for it (SHAPE).
+    if cut := printed_dropped(puzzle):
+        verdict["printedDropped"] = sorted({*verdict.get("printedDropped", ()), *cut})
     local = Path(path).exists()
     existed, had = local or on_master(path), answered_whole(path)
     try:
