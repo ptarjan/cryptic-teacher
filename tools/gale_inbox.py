@@ -684,6 +684,24 @@ def ssh(command, **kw):
             time.sleep(10 * attempt)
 
 
+#: What a failed `put` raises: the next tick's retry, never the tick's failure.
+PUT_ERRORS = (subprocess.TimeoutExpired, subprocess.CalledProcessError, OSError)
+
+
+def put(path, data):
+    """Write one file into the media folder whole (written aside, then renamed):
+    over ssh when a media host is configured, else through the folder mounted here."""
+    folder, name = os.path.split(path)
+    tmp = f"{folder}/.{name}.tmp"
+    if HOST:
+        q = shlex.quote
+        ssh(f"mkdir -p {q(folder)} && cat > {q(tmp)} && mv -f {q(tmp)} {q(path)}", input=data)
+        return
+    os.makedirs(folder, exist_ok=True)
+    Path(tmp).write_bytes(data)
+    os.replace(tmp, path)
+
+
 #: {"sha": the page as last copied to the Mac, its "Updated" stamp left out;
 #: "at": when}. The Mac folder is on the spinning Media disk (Paul
 #: 2026-10-14: "I don't want anything regularly scanning the spinning disk"),
@@ -711,12 +729,9 @@ def publish(path=CHECKLIST, host_inbox=GALE_ROOT, out=sys.stdout, now=None):
         last = {}
     if last.get("sha") == sha or now - last.get("at", 0) < PUBLISH_EVERY:
         return False
-    q = shlex.quote
-    dest = q(host_inbox + '/' + path.name)
-    tmp = f"{host_inbox}/.{path.name}.tmp"
     try:
-        ssh(f"mkdir -p {q(host_inbox)} && cat > {q(tmp)} && mv -f {q(tmp)} {dest}", input=data)
-    except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as err:
+        put(f"{host_inbox}/{path.name}", data)
+    except PUT_ERRORS as err:
         print(f"progress page not copied to {host_inbox} ({type(err).__name__}); the next tick retries", file=out)
         return False
     PUBLISHED.parent.mkdir(parents=True, exist_ok=True)
@@ -750,12 +765,9 @@ def publish_mephisto(out=sys.stdout, now=None, force=False):
         last = {}
     if last.get("sha") == sha or (not force and now - last.get("at", 0) < MEPHISTO_PUBLISH_EVERY):
         return False
-    q = shlex.quote
-    tmp = MEPHISTO_DOCS + ".tmp"
     try:
-        ssh(f"mkdir -p {q(os.path.dirname(MEPHISTO_DOCS))} && cat > {q(tmp)} && mv -f {q(tmp)} {q(MEPHISTO_DOCS)}",
-            input=data)
-    except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as err:
+        put(MEPHISTO_DOCS, data)
+    except PUT_ERRORS as err:
         print(f"Mephisto docs not copied to {MEPHISTO_DOCS} ({type(err).__name__}); the next tick retries", file=out)
         return False
     MEPHISTO_PUBLISHED.write_text(json.dumps({"sha": sha, "at": now}))

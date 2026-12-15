@@ -382,6 +382,17 @@ g.sync(out=io.StringIO())
 check("a tick after a download (or RENDER_EVERY) publishes the progress page", ([1], [1]), (pages_made, pushed))
 (g.next_up, g.wanted, g.last_render, g.kick, g.LOCK, g.checklist, g.publish, g.CHECKLIST, g.FETCHED,
  g.publish_mephisto) = real
+# With no media host configured the page is written through the mounted folder
+# (two weeks of ticks failed on ssh to an empty host name, 2026-12).
+real_put = (g.HOST, g.downloads.disk_missing, g.PUBLISHED)
+g.HOST, g.downloads.disk_missing = "", lambda *a, **k: False
+g.PUBLISHED = Path(sys.argv[1]) / "put" / "published.json"
+page, folder = Path(sys.argv[1]) / "Checklist.html", Path(sys.argv[1]) / "put" / "share"
+page.write_bytes(b"a page")
+check("with no media host the progress page is copied into the mounted folder", (True, b"a page", ["Checklist.html"]),
+      (g.publish(page, str(folder), out=io.StringIO()), (folder / page.name).read_bytes(),
+       [p.name for p in folder.iterdir()]))
+(g.HOST, g.downloads.disk_missing, g.PUBLISHED) = real_put
 # A tick reads the editions off the SSD manifest, never the media disk: no
 # listing, glob or stat of the cache.
 import os, time, datetime, archive_coverage
