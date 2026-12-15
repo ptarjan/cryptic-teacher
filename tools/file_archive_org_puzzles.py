@@ -18902,6 +18902,13 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
                 return verdict, None
     # Another puzzle's grid (wrong_grid) files none of its answers, nor does a full read of it.
     t0 = _stage("printed_grid", t0)
+    if clash := lettered_clash(info, es, answers):
+        verdict = {"number": number, "leaf": hit["leaf"], "answersOnly": True, "vlmAsks": 0,
+                   "solutionFrom": solution_source(sol), "wrongGrid": clash,
+                   "skip": f"the linked solution grid is another puzzle's: {clash}"}
+        if number != hit["number"]:
+            verdict["read_as"] = hit["number"]
+        return verdict, None
     other = wrong_grid(es, answers, filing_series(paper), number, printed=sure_page(sol["dir"], info))
     t0 = _stage("wrong_grid", t0)
     if other:
@@ -25822,6 +25829,12 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             other_grid = foreign_owner(puzzle["entries"], answers, filing_series(paper), n)
             if other_grid:
                 answers, info = {}, {**info, "refused": other_grid}
+        if not other_grid and answers and not info.get("refused"):
+            # LETTERED_LATTICE: a reading that stands by blocks and letters only is held against every answer already filed.
+            held = held_file(filing_series(paper), n)
+            other_grid = lettered_clash(info, (held or {}).get("entries"), answers)
+            if other_grid:
+                answers, info = {}, {**info, "refused": other_grid}
         if other_grid:
             verdict["wrongGrid"] = other_grid
         else:
@@ -28765,6 +28778,47 @@ def partial_lattice(gray, grid, sides=REFRAME_SIDES, keep=3):
     return score, agree / over, int(round(over)), (x0, y0, x0 + cols * pitch, y0 + rows * pitch), pitch
 
 
+def heading_prints_number(sol):
+    """Whether the cached whole-page reads of `sol`'s leaf (never made here) hold the puzzle's own number in the words round
+    its solution heading's box ("SOLUTION TO PUZZLE No. 954", "No. 1,255" on the line under it): a number a heading prints, not one a
+    date, a position, a rolled host, the neighbouring issues' titles (cited_solutions) or a relabelled heading (swapped_heading) gave it.
+    The number is read as solution_number reads a heading's against the one number wanted (a clean read, or one OCR slip or two off it and no other
+    number as near); a caption heading ("Yesterday's solution") prints none. False where no page read is cached. LETTERED_LATTICE stands on this alone: blocks and letters cannot part a neighbour's solution."""
+    d, number = Path(sol["dir"]), str(sol["number"])
+    x0, y0, x1, y1 = sol["box"]
+    h = max(y1 - y0, 1)
+    for which in PAGE_READERS:
+        for tail in ("", ".gf"):
+            try:
+                words = json.loads((CROPS / "titles" / f"{d.parent.name}_{d.name}_{sol['leaf']}_page.{reader_key(which)}{tail}.json")
+                                   .read_text())["words"]
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            near = [(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5
+                    and x0 - h <= (w[0] + w[2]) / 2 <= x1 + h and y0 - h <= (w[1] + w[3]) / 2 <= y1 + h]
+            for ws in printed_lines(near):
+                # a line with a word like "solution" (as the print is read: "SOLETION", "36lution", "SOLUT0NB0") and, in its figures, the
+                # puzzle's number as solution_number reads it
+                if not any(len(w[4]) >= 4 and like(re.sub(r"[^a-z]", "", w[4].lower()), "solution") for w in ws):
+                    continue
+                for chunk in re.finditer(r"\d[\d,.\s]{1,8}\d", " ".join(w[4] for w in ws)):
+                    if solution_number(chunk.group(0), {int(number)}) is not None:
+                        return True
+            break
+    return False
+
+
+def lettered_clash(info, entries, answers):
+    """Why a reading that stands by LETTERED_LATTICE (`info` "lettered") is refused against the answers the held file `entries` already
+    holds, or None: any held answer it reads as another word (whole_word; wrong_grid refuses at two, settle_held keeps the held one),
+    for a lattice proved by blocks the heading's number and its letters alone are too little to outvote a filed answer."""
+    if not info.get("lettered"):
+        return None
+    held = {entry_id(e): e["solution"] for e in entries or () if e.get("solution")}
+    clash = sorted(k for k, w in answers.items() if w and k in held and whole_word(held[k], w))
+    return f"it reads other words than held answers ({', '.join(clash[:4])}) on a lattice proved by blocks and letters only" if clash else None
+
+
 def lettered_fit(read, grid, enums):
     """{(number, direction): word} of the lights `read` of a solution grid under SOLUTION_BLOCKS that stand as letters of `grid`, or None:
     the lights that are a word or the words of their enumeration (worded; a name or phrase is left out, as the matched grid's read leaves
@@ -28844,7 +28898,7 @@ def reframed(img, sol, grid, above, lean, enums, answers, stats):
     # The lattice stands by the puzzle's own blocks (partial_lattice, SOLUTION_BLOCKS above); the fixed-cut block read of its cells falls
     # short where heavy letters fill the light cells, so the letters it read must fit as a grid's do (lettered_fit).
     if fitted:
-        read = lettered_fit(read, grid, enums)
+        read = lettered_fit(read, grid, enums) if heading_prints_number(sol) else None
         if read is None:
             return answers, stats
     return {f"{n}-{k}": w for (n, k), w in read.items()}, {**more, "reframed": round(agreement, 3), **({"lettered": True} if fitted else {})}
