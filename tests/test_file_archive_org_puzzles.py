@@ -139,6 +139,7 @@ f.held_dates = lambda series: set()
 f.raw_scope = lambda name, number: False
 # Likewise the SECOND_VOTE reason: due for any short reading with no "voted" kept file.
 f.second_vote_scope = lambda name, number: False
+f.joint_scope = lambda name, number: False
 # And the READ_STRIPS reason: due for any short reading with no "stripped" kept file.
 f.strip_scope = lambda name, number: False
 try:

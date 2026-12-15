@@ -1078,12 +1078,13 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
     reads.sort(key=lambda r: -r[1]["cellsSure"])
     lts = lights(grid)
     accepted, stats, every, _ = reads[0]
-    accepted = dict(accepted)
+    barred = enum_clashes(lts, enums)
+    accepted = {k: w for k, w in accepted.items() if k not in barred}
     taken = {rc: ch for key, w in accepted.items() for rc, ch in zip(lts[key], w)}
 
     def take(key, word):
         cells = lts[key]
-        if key not in accepted and not unsettled(word, [every.get(rc) for rc in cells]) \
+        if key not in accepted and key not in barred and not unsettled(word, [every.get(rc) for rc in cells]) \
                 and sure_clashes(word, [every.get(rc) for rc in cells]) < CLASH_MAX and all(
                 taken.get(rc, ch) == ch for rc, ch in zip(cells, word)):
             accepted[key] = word
@@ -1103,8 +1104,10 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
         accepted.update(listed_reads(lts, accepted, everys))
         accepted.update(plain_swaps(lts, accepted, everys))
         accepted.update(whole_listed(lts, accepted, printeds))
-        mended = mended_reads(lts, accepted, printeds)
+        mended = {k: w for k, w in mended_reads(lts, accepted, printeds).items() if k not in barred}
         accepted.update(mended)
+        for key in barred:
+            accepted.pop(key, None)
         if len(accepted) == before and not mended:
             if not named:
                 break
@@ -1130,7 +1133,7 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
         # On disk too (grid_ocr_cache.keep_framing): a later unit whose reading solved() kept frames nothing.
         grid_ocr_cache.keep_framing(disk, clat if sure else None, sure and clat[0] is gray)
     # The lights a check below drops stay dropped (corroborated_reads takes none of them again).
-    refused = set()
+    refused = set(barred)
     if bounded and blocks < SURE_BLOCKS:
         seen = blocks_read(lat[0], lat[1:], len(grid))
         before = set(accepted)
@@ -1195,8 +1198,12 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
             else:
                 vote = probs
             found = corroborated_reads(lts, accepted, every, printeds, vote, enums, refused)
+            swapped = {f"{k[0]}-{k[1]}": [accepted[k], w] for k, w in found.items() if k in accepted and accepted[k] != w}
             accepted.update(found)
+            if swapped:
+                stats = {**stats, "swapped": swapped}
         stats = {**stats, "corroborated": len(found)}
+    accepted = {k: w for k, w in accepted.items() if k not in barred}
     stats = {**stats, "blocks": blocks, "accepted": len(accepted), "lattices": len(reads)}
     short = [key for key in lts if key not in accepted]
     if enums is not None and classify and sure and 0 < len(short) <= STRIP_MAX:
@@ -1907,6 +1914,26 @@ def pieces_of(enum, n):
     return parts if len(parts) > 1 and sum(parts) == n else [n]
 
 
+def light_enums(entries):
+    """{(number, direction): enumeration} of the puzzle's `entries` that are one light's clue. A clue that spans lights
+    ("group" in its entry: 22-down, 23-down, 24-down under "5,5,3,2") counts the words of all of them, so no one light
+    of it has a count of its own: it gets none (enum_clashes would hold its whole phrase against one light's cells)."""
+    return {(e["number"], e["direction"]): (None if len(e.get("group") or ()) > 1 else (e.get("clue") or {}).get("enumeration"))
+            for e in entries}
+
+
+def enum_clashes(lts, enums):
+    """The lights of `lts` whose enumeration (`enums` {key: text}) has figures that do not add up to the light's cells
+    ("3,3,5,3" on 11 cells: the grid's block pattern is not the print's, or the count is misread). A word of the
+    wrong length for its own clue is no answer to it, whatever the grid's cells read: read_framed takes none."""
+    out = set()
+    for key, cells in lts.items():
+        parts = [int(x) for x in re.findall(r"\d+", (enums or {}).get(key) or "")]
+        if parts and sum(parts) != len(cells):
+            out.add(key)
+    return out
+
+
 def piece_listed(word, multi):
     """Whether `word`, a piece of a light, is a word: listed(), and for a short piece of a
     phrase (the junk of cmudict: AW, EL) one of SHORT_WORDS or WordNet's three-letter lemmas."""
@@ -2000,7 +2027,54 @@ def corroborated_reads(lts, accepted, sure, printeds, probs, enums=None, refused
                 have[key] = out[key] = word
                 break
         else:
-            return out
+            fix = swapped_read(lts, have, sure, printeds, probs, enums, refused, numbered)
+            if not fix:
+                return out
+            have.update(fix)
+            out.update(fix)
+
+
+def swapped_read(lts, have, sure, printeds, probs, enums, refused, numbered):
+    """{crossing: word, light: word} when a light none of corroborated_light's rules takes is read once its one clashing
+    crossing is read again, else None. The crossing's accepted word is taken off the grid and read by the same rule
+    (corroborated_light on the letters of every other crossing): a word that rule returns other than the accepted
+    one stands in its place and the light is then read by the same rule on it. So both words are whole reads of the
+    recogniser, listed or enumerated words, fit every other crossing's letters and every sure cell, and each is the
+    only such word of its light (never replaced: an accepted word that rule itself returns, or that no whole read
+    of the crossing's rivals). Exactly one crossing may do it, else nothing changes (the light stays blank).
+    12-15, 48 short FT grids: the accepted FLANLESS (FLAWLESS), RAYE (RAVE), COMPARE (COMPERE) held a light blank."""
+    at = {}
+    for key, cells in lts.items():
+        for rc in cells:
+            at.setdefault(rc, []).append(key)
+
+    def letters(skip, extra=None):
+        got = {}
+        for k, w in have.items():
+            if k != skip:
+                got.update(zip(lts[k], w))
+        if extra:
+            got.update(zip(lts[extra[0]], extra[1]))
+        return got
+
+    def wholes_of(key):
+        return set().union(*(p.get(key, ()) for p in printeds))
+    for key, cells in lts.items():
+        if key in have or key in refused or not wholes_of(key):
+            continue
+        found = []
+        for other in sorted({k for rc in cells for k in at[rc] if k != key and k in have}):
+            alt = corroborated_light(lts[other], letters(other), sure, probs, wholes_of(other), (enums or {}).get(other),
+                                     numbered)
+            if not alt or alt == have[other]:
+                continue
+            word = corroborated_light(cells, letters(other, (other, alt)), sure, probs, wholes_of(key),
+                                      (enums or {}).get(key), numbered)
+            if word:
+                found.append({other: alt, key: word})
+        if len(found) == 1:
+            return found[0]
+    return None
 
 
 def fit_rivals(word, cells, probs, held):

@@ -19282,7 +19282,7 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
     _ANSWERS_TRIED["held"] = True
     t0 = _stage("held", t0)
     grid = trove_solution_ocr.puzzle_grid(old)
-    enums = {(e["number"], e["direction"]): (e["clue"] or {}).get("enumeration") for e in es}
+    enums = trove_solution_ocr.light_enums(es)
     answers, info = solved(sol, grid, above=paper_of(sol["dir"]).solution_above, lean=True, enums=enums)
     t0 = _stage("solved", t0)
     # A grid read unsure of its blocks whose crop reads whole as another grid (printed_grid) is another
@@ -20888,7 +20888,7 @@ def full_read_enums(puzzle):
     Independent 154 of 448) have a multi-word count.
     Replayed on the cached crops of 118 sampled ones (the unchanged reader, read_answers with and without the counts, same crops):
     11 -> 32 of their 178 blank lights accepted, 14 puzzles whole, no light lost and no word changed."""
-    return {(e["number"], e["direction"]): (e.get("clue") or {}).get("enumeration") for e in puzzle["entries"]}
+    return trove_solution_ocr.light_enums(puzzle["entries"])
 
 
 def full_read_answers(paper, number, puzzle, sol, grid, answers, info):
@@ -20911,7 +20911,7 @@ def full_read_answers(paper, number, puzzle, sol, grid, answers, info):
     es = old["entries"] if held else puzzle["entries"]
     if held and wrong_grid(es, answers, filing_series(paper), number, printed=sure_page(sol["dir"], info)):
         return answers, info
-    enums = {(e["number"], e["direction"]): (e.get("clue") or {}).get("enumeration") for e in es}
+    enums = trove_solution_ocr.light_enums(es)
     enums.update({(e["number"], e["direction"]): (e.get("clue") or {}).get("enumeration")
                   for e in puzzle["entries"] if (e.get("clue") or {}).get("enumeration")})
     answers, info, _ = checked_answers(es, answers, grid, enums, info, solution_crop(sol, number),
@@ -29059,6 +29059,10 @@ _SOLUTION_PINS = {# under_quick's test is on_quick_row_or_under's (read_solution
                 # letters of a light that is the run-together of its enumeration's words, ODD + DATES): a short grid reads otherwise,
                 # due once as SECOND_VOTE (second_vote_stale reads a kept short reading again); every other reading stands.
                 "88ef2bdbda17b7ee": "432a5818529a9b11",
+                # swapped_read (a light none of corroborated_light's rules takes is read once its one clashing crossing is read again by the same rule)
+                # and enum_clashes / light_enums (no word of the wrong length for its own clue): a short grid reads otherwise, due once as JOINT_READ
+                # (joint_stale reads a kept short reading again); every other reading stands.
+                "f5294915f7ff3922": "432a5818529a9b11",
                 # squares() cuts a tall ink box down to its width however tall: only a grid every box was refused for is read, no kept reading moves (due once as the TALL_INK reason).
                 "fabc2d3eb53e98d7": "432a5818529a9b11",
                 # read_solution's matched_box fallback runs for every paper (a grid refused for its blocks or its ink only): no kept reading moves, due once as MATCHED_EVERY_PAPER (matched_stale).
@@ -29275,7 +29279,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
                 and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
                 and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
                 and not reframe_stale(kept) and not latticed_stale(kept) and not raw_stale(kept, d, sol["number"])
-                and not softy_stale(kept) and not second_vote_stale(kept) and not strip_stale(kept)
+                and not softy_stale(kept) and not second_vote_stale(kept) and not joint_stale(kept) and not strip_stale(kept)
                 and not matched_stale(kept) and not fitted_stale(kept) and not owned_stale(kept) and not own_window_stale(kept)):
             return few_unsure(kept["answers"], kept["stats"], grid)
     img = page(d, leaf)
@@ -29286,7 +29290,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
                                "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
                                "clashed": True, "reframed": True, "raw": True, "softy": True,
-                               "latticed": True, "voted": True, "stripped": True, "gridMatched": True, "fitted": True, "owned": True, "ownWindow": True}))
+                               "latticed": True, "voted": True, "joint": True, "stripped": True, "gridMatched": True, "fitted": True, "owned": True, "ownWindow": True}))
     tmp.replace(path)
     return few_unsure(answers, stats, grid)
 
@@ -29898,6 +29902,30 @@ def second_vote_scope(name, number):
         return True
 
 
+def joint_short(stats):
+    """Whether a solution reading's `stats` are a grid whose blocks are the puzzle's (SURE_BLOCKS) with a light unaccepted that the
+    recogniser read whole (more lights read whole than accepted): the readings swapped_read may complete by reading one crossing
+    again (an accepted FLANLESS where FLAWLESS fits, a light left blank for it)."""
+    stats = stats or {}
+    return (not stats.get("refused") and stats.get("blocks", 0) >= trove_solution_ocr.SURE_BLOCKS
+            and stats.get("fullReads", 0) > stats.get("accepted", 0))
+
+
+def joint_scope(name, number):
+    """Whether solution `number` of edition dir `name` has no kept reading made with swapped_read (solved()'s file
+    name_number.json without its "joint" mark, or none): the reading the JOINT_READ reason reads again once."""
+    try:
+        return not json.loads((CROPS / "solution_reads" / f"{name}_{number}.json").read_text()).get("joint")
+    except (OSError, ValueError, AttributeError):
+        return True
+
+
+def joint_stale(kept):
+    """Whether solved()'s kept reading `kept` was read before swapped_read (no "joint" mark) and is joint_short: read again once,
+    the kept code key the same (_SOLVED_PINS). Every paper alike."""
+    return not kept.get("joint") and joint_short(kept.get("stats"))
+
+
 def second_vote_stale(kept):
     """Whether solved()'s kept reading `kept` was read before corroborated_reads (no "voted" mark) and is second_vote_short: read
     again once, the kept code key the same (_SOLVED_PINS). Every paper alike."""
@@ -30046,6 +30074,8 @@ _SOLVED_PINS = {# read_framed's readStrips: a short grid only (strip_stale, READ
                 "e95aa964dcc39025": "a3a5f0012035b095",
                 # corroborated_reads, enum_split_word: only a short grid reads otherwise (second_vote_stale, SECOND_VOTE).
                 "cdea1784ff5f5a8f": "7b8626d90cfd4f57",
+                # swapped_read, enum_clashes: only a short grid reads otherwise (joint_stale, JOINT_READ).
+                "92a92c4ae5fa46c1": "38e723ed4569aa42",
                 # squares(): a tall ink box is cut to its width: a refused grid only, no kept reading moves.
                 "d2ac7adc8f66d2d3": "7b8626d90cfd4f57",
                 # matched_box's fallback for every paper: a refused grid only (matched_stale reads a kept refused reading once).
@@ -39162,7 +39192,7 @@ def unsure_uncrossed(row):
             continue
         if "classified" in (read.get("stats") or {}) or not read.get("answers"):
             continue
-        enums = {(e["number"], e["direction"]): (e.get("clue") or {}).get("enumeration") for e in es}
+        enums = trove_solution_ocr.light_enums(es)
         answers = {k: a for k, a in read["answers"].items() if not misread_word(a, enums.get(_light_key(k)))}
         gone = uncrossed(answers, grid, enums, probs=lambda: None)
         if any(entry_id(e) in answers and entry_id(e) not in gone for e in es if not e.get("solution")):
