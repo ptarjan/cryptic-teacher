@@ -8617,7 +8617,8 @@ f.scan = lambda d: {"date": "1990-01-01", "item": "NewsUK1990UKEnglish", "soluti
 def fake_read(d, found, hit, solutions):
     blank = hit["number"] == 18179
     return {"number": hit["number"]}, {"id": f"times-{hit['number']}", "number": hit["number"],
-            "entries": [{"clue": {"text": "Top"}}, {"clue": {"text": "" if blank else "Left"}}]}
+            "entries": [{"number": 1, "direction": "across", "clue": {"text": "Top"}},
+                        {"number": 2, "direction": "across", "clue": {"text": "" if blank else "Left"}}]}
 f.read_puzzle = fake_read
 f.input_hash = lambda d: "h"
 f.held_numbers = lambda series="times": set()
