@@ -35,6 +35,15 @@ check("a replaced word is a mend, not a loss",
       not fa.drops_orphans("Lace is displayed", "Late is displayed", {}))
 check("a note is no loss", not fa.drops_orphans("Send 6 across (anag wick suit three.)", "Send 6 across (anag.)", {}))
 
+# CUT_FRAGMENT (times-2042 7d): "gests conviction" is the end of 1 down's "suggests conviction", its line cut "sug-".
+check("a cut word's second half and the run after it stand in the neighbour's clue",
+      not fa.drops_orphans("What to do with gests conviction mistletoe at Christ", "What to do with mistletoe at Christmas",
+                           {"1-down": "Broadly, it suggests conviction"}))
+check("a lone fragment is no placed word",
+      fa.drops_orphans("What to do with gests mistletoe", "What to do with mistletoe", {"1-down": "Broadly, it suggests conviction"}))
+check("the run must follow the word there",
+      fa.drops_orphans("What to do with gests lunch mistletoe", "What to do with mistletoe", {"1-down": "Broadly, it suggests conviction"}))
+
 held = 'In Utopia, not China, creditors offer a second loan" (hidden)'
 check("one stray quote does not unclean a held clue when pairing is off",
       fa.reread_clean(held, None, None, {}, paired=False) or not fa.reread_clean(held, None, None, {}, paired=True))

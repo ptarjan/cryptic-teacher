@@ -43458,6 +43458,27 @@ def gains_neighbour(was, now, others):
                for op, _, _, j0, j1 in SequenceMatcher(None, old, new, autojunk=False).get_opcodes())
 
 
+def cut_fragments(runs, texts):
+    """The words of the deleted `runs` (lists of lower-case tokens, each a run of words the reread leaves out of a held clue) that
+    are a cut word's fragment placed in another clue of `texts` (CUT_FRAGMENT): a run whose first word ends a longer word of
+    another clue, the run's other words following that word there ("gests conviction" of 7 down's held text, 1 down's "it
+    suggests conviction": its line ended "sug-"), or whose last word starts a longer word those words precede there. A
+    fragment alone, with no word of its run beside it, places nothing: a short word ends many others. The two halves of
+    a word that HALVES_DROPPED places together need no run, they are the whole word's."""
+    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", t or "")))]
+    lists = [toks(t) for t in texts]
+    out = set()
+    for run in runs:
+        if len(run) < 2:
+            continue
+        for t in lists:
+            for i, w in enumerate(t):
+                if w != run[0] and w.endswith(run[0]) and t[i + 1:i + len(run)] == run[1:] \
+                        or w != run[-1] and w.startswith(run[-1]) and i >= len(run) - 1 and t[i - len(run) + 1:i] == run[:-1]:
+                    out.update(run)
+    return out
+
+
 def drops_orphans(was, now, others):
     """Whether the reread `now` deletes words of the held `was` that stand in no other clue of the reread (`others`, {light: text}):
     a word that moved to its own clue is a neighbour's, one that stands nowhere is lost. A column mix that two held clues share (the
@@ -43473,6 +43494,7 @@ def drops_orphans(was, now, others):
     words = {w for t in others.values() for w in toks(t)}
     gone = [w for op, i0, i1, _, _ in ops if op == "delete" for w in old[i0:i1]]
     kept |= {x for a, b in zip(gone, gone[1:]) if a + b in words for x in (a, b)}
+    kept |= cut_fragments([old[i0:i1] for op, i0, i1, _, _ in ops if op == "delete"], others.values())
     return any(op == "delete" and any(w not in kept for w in content_words(" ".join(old[i0:i1])))
                for op, i0, i1, _, _ in ops)
 
@@ -43824,10 +43846,11 @@ def neighbour_words_dropped(old, now):
         a, b = toks(was), toks(c["text"])
         if not b or len(b) >= len(a):
             continue
-        gone, ok = [], True
+        gone, runs, ok = [], [], True
         for op, i0, i1, j0, j1 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
             if op == "delete":
                 gone.extend(a[i0:i1])
+                runs.append(a[i0:i1])
             elif op != "equal":
                 ok = False
                 break
@@ -43840,6 +43863,8 @@ def neighbour_words_dropped(old, now):
         # HALVES_DROPPED: the two halves of a word another clue holds whole ("war-" ending one print line, "ren" opening the next:
         # the other clue's "warren") are taken out together, each on the other's word.
         halves = {x for a, b in zip(gone, gone[1:]) if a + b in pool for x in (a, b)}
+        # CUT_FRAGMENT: a run that begins with the end of a word another clue holds ("gests conviction", "suggests conviction").
+        halves |= cut_fragments(runs, [t for k, t in {**{k: t for k, t in held_texts.items() if k not in out}, **texts}.items() if k != lid])
         # A function word, a figure or a fragment no word list knows goes with its run; each content word has to stand in another clue.
         lost = content_words(" ".join(g for g in gone if g not in halves))
         if not (lost or halves) or not lost <= pool:
