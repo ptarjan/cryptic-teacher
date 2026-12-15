@@ -78,6 +78,34 @@ except ValueError as e:
 check("set_clue_text: a lost definition is refused, naming the clue", True, err.startswith("t-1 2-down:") and "not in the clue" in err)
 check("set_clue_text: nothing changed after a refusal", ("Big cat", 4), (h["clue"]["text"], h["annotation"]["definitions"][0]["at"]))
 
+# A moved `at` is written where the schema has it (text, at, meaning), not after the other keys
+# (independent-551, 1128, 1644, 2922: puzzle_schema.order() refused them after a mend).
+h = held("Big cat", {"text": "cat", "at": 4, "meaning": "a feline"})
+D.set_clue_text(h, "Big black cat", "t-1 3-down")
+check("set_clue_text: a re-placed definition keeps the schema's key order",
+      ["text", "at", "meaning"], list(h["annotation"]["definitions"][0]))
+check("place: the keys come back in the schema's order, `at` filled where it was missing",
+      ["text", "at", "meaning"], list(D.place([{"text": "cat", "meaning": "a feline"}], "Big cat")[0]))
+check("place: a note is ordered the same way", ["text", "at", "note"],
+      list(D.place([{"text": "cat", "note": "n", "at": 4}], "Big cat")[0]))
+
+# features.misdirectedWord quotes the clue: a mend that no longer holds the word drops it
+# (independent-1644 3-down: "handers" run into "backhanders").
+def featured(text, word):
+    h = held(text, {"text": "Such as clean", "at": 0})
+    h["annotation"]["features"] = {"aptDefinition": False, "joke": "pun", "misdirectedWord": word}
+    return h
+
+h = featured("Such as clean handers", "handers")
+D.set_clue_text(h, "Such as clean dishes for backhanders", "t-1 3-down")
+check("set_clue_text: a misdirectedWord the new text lacks is dropped",
+      {"aptDefinition": False, "joke": "pun"}, h["annotation"]["features"])
+h = featured("Such as clean handers", "clean")
+D.set_clue_text(h, "Such as clean dishes for backhanders", "t-1 3-down")
+check("set_clue_text: a misdirectedWord the new text holds is kept", "clean", h["annotation"]["features"]["misdirectedWord"])
+check("drop_unheld_misdirected_word: an annotation with no features is left", False,
+      D.drop_unheld_misdirected_word({"definitions": []}, "Big cat"))
+
 # Wordplay spans follow the text too (timesjumbo-1062 27-down: a reread added " — ").
 def anagram_held(text, ind_at, route2=False):
     ann = {"definitions": [{"text": "it'll lead to disaster", "at": max(0, text.find("it'll"))}],

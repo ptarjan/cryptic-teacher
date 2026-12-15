@@ -592,7 +592,16 @@ def place(definitions, clue):
                            f"(at {', '.join(map(str, found))}) and the rules in "
                            f"tools/definitions.py do not pick one: give its `at`")
         raise ValueError("; ".join(why))
-    return sorted(defs, key=lambda d: d["at"])
+    return in_schema_order(sorted(defs, key=lambda d: d["at"]))
+
+
+def in_schema_order(definitions):
+    """`definitions` with each one's keys in the schema's order (puzzle_schema.order), so an `at` put
+    back after its other keys (place pops it and sets it again) is written where the schema has it
+    and not at the end: a file whose definitions are out of order fails validation."""
+    import puzzle_schema
+    return puzzle_schema.order({"entries": [{"annotation": {"definitions": definitions}}]}
+                               )["entries"][0]["annotation"]["definitions"]
 
 
 def held_clues(puzzle):
@@ -685,7 +694,9 @@ def set_clue_text(holder, text, label=""):
     by an alignment of old and new. The one way a stored clue's text changes, so
     no offset outlives the words it indexes. Whether the text changed. Raises
     ValueError naming `label` (the clue) when a definition no longer occurs
-    exactly once or a span's words are no longer there; nothing is changed then."""
+    exactly once or a span's words are no longer there; nothing is changed then. A
+    features.misdirectedWord the new text does not hold is dropped
+    (drop_unheld_misdirected_word); definitions come back in the schema's key order."""
     clue = holder["clue"]
     old = clue.get("text") or ""
     if text == old:
@@ -715,6 +726,23 @@ def set_clue_text(holder, text, label=""):
         ann["definitions"] = placed
     for s, at in carried:
         s["at"] = at
+    drop_unheld_misdirected_word(ann, text)
+    return True
+
+
+def drop_unheld_misdirected_word(ann, text):
+    """Take `features.misdirectedWord` out of `ann` when the clue `text` no longer holds that word
+    (validate_features.word_in_clue): it quotes the clue, and a word the mend dropped or ran into
+    its neighbour ("handers" in "backhanders") fails validation. The pick was the annotator's
+    judgement of the old clue, so it is dropped, not guessed again. Whether it was dropped."""
+    feats = ann.get("features") if isinstance(ann, dict) else None
+    word = feats.get("misdirectedWord") if isinstance(feats, dict) else None
+    if not isinstance(word, str) or not text.strip():
+        return False
+    import validate_features
+    if validate_features.word_in_clue(word, text):
+        return False
+    del feats["misdirectedWord"]
     return True
 
 
