@@ -656,6 +656,9 @@ if _spec.get("unit", {}).get("kind") in ("scan", "read"):
     # trove_solution_ocr.framings() kept by its picture (a sizing: no key moves, the answers are the same).
     import framing_memo
     framing_memo.install()
+    # RapidOCR's detectors' answers kept by their input (a sizing: the same input, the same answer).
+    import ort_memo
+    ort_memo.install()
     if _snapshot is not None:
         os.close(_snapshot)
     sys.exit(unit_main(_spec))
