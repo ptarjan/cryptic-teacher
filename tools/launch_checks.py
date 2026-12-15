@@ -8,7 +8,8 @@ shell (pool_checks_of) and the recording of a refusal stays there.
 
     ids | tools/launch_checks.py
 
-prints, for each id, one line "ID<TAB>path<TAB>PATH" (PATH empty when the puzzle has no file in this tree)
+prints, for each id, one line "ID<TAB>path<TAB>PATH" (PATH is the puzzle's file under puzzles/, else its
+clues-only file under clues_only/, which only the implausible check reads; empty when it has neither)
 and one line "ID<TAB>KIND<TAB>WHY" for every check that refuses it, KIND one of:
   nightly      the nightly's unit for it is running (WHY empty)
   implausible  no grid can hold its clue list (clues_only.not_solvable_why): a solve is not paid for
@@ -36,7 +37,10 @@ def lines_for(pids):
     daily = unit_queue.Ledger("daily")
     reviewed = clue_answer_fit.reviewed_ok()
     for pid in pids:
-        path = puzzle_paths.find(pid) or ""
+        filed = puzzle_paths.find(pid)
+        # A puzzle held as its clues alone (clues_only/) is the burn's cold solve: its file is the
+        # clues-only record when puzzles/ has none, as tools/puzzle_paths.py's own command answers.
+        path = filed or clues_only.find(pid) or ""
         yield pid, "path", str(path)
         try:
             if daily.running(f"annotate:{pid}"):
@@ -50,10 +54,10 @@ def lines_for(pids):
                 yield pid, "implausible", f"{pid}: {why}"
         except Exception:
             pass
-        if not path:
-            continue
+        if not filed:
+            continue   # no filed puzzle: a clues-only record has no entries for the checks below to read
         try:
-            puzzle = json.loads(Path(path).read_text(encoding="utf-8"))
+            puzzle = json.loads(Path(filed).read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
         for kind, ask in (

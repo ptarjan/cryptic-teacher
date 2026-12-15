@@ -923,6 +923,11 @@ pool_launch() {
   pool_checks_of "$id"
   pfile=$(pool_path "$id")
   [ -f "$pfile" ] || { echo "  [$id] no puzzle file in this tree (renamed or unfiled), skipped"; return 1; }
+  # A clues-only file (clues_only/) is a puzzle only to the Annotate pool, which solves it first (needs_solve);
+  # the field backfills' prompts edit annotated clues in @PATH@, which it has none of.
+  case "$pfile" in */clues_only/*|clues_only/*)
+    [ "$WAVE_WHAT" = Annotate ] || { echo "  [$id] held as clues alone, no puzzle file to backfill, skipped"; return 1; } ;;
+  esac
   # Cold solves are held (owner 12-10, prereset_plan.cold_hold): no run STARTS a solve of a puzzle
   # without all its answers unless it is a hand request or the release rule lets it go. A conversation
   # that began with a solve and a finished fill finish. First of the checks, and answered from a window
