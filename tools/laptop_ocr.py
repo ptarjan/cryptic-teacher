@@ -50,7 +50,8 @@ FINISHED = "LAPTOP_OCR FINISHED"
 
 
 def share_root():
-    return Path(os.environ.get("CT_DOWNLOADS") or "/Volumes/Media/cryptic-setter-data")
+    import downloads
+    return downloads.ROOT
 
 
 def batch_dir(root=None):
@@ -740,9 +741,9 @@ def main(argv=None):
     s.add_argument("--list", required=True)
     s.add_argument("--indir", required=True)
     s.add_argument("--out", required=True)
-    s.add_argument("--share-root", default="/mnt/mac-media/cryptic-setter-data", type=Path)
+    s.add_argument("--share-root", required=True, type=Path, help="where this laptop mounts the downloads share")
     s.add_argument("--vlm-url", default="http://100.68.145.15:8090")
-    s.add_argument("--tess", default=str(Path.home() / "cryptic-ocr" / "tess" / "bin"))
+    s.add_argument("--tess", required=True, help="the folder holding this laptop's tesseract")
     s.add_argument("--jobs", type=int, default=2)
     s.add_argument("--threads", type=int, default=3)
     s.add_argument("--min-free-mb", type=int, default=MIN_FREE_MB)
