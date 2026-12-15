@@ -28,6 +28,11 @@ Nothing is written when the run has an error other than an allowance.
 
     python3 tools/requeue_drift.py --backlog FIELD --drift-out F   # survey only FIELD's backlog
     python3 tools/requeue_drift.py --publish F --why "..."         # push what it found
+    python3 tools/requeue_drift.py --apply F                       # the same, written to this checkout, no push
+
+The mend tools (mend_garbled_clues.py, mend_run_on_clues.py) run `settle_after_mend` after --write: the deploy's
+check of a few changed files has no drift step, so a reworded annotated clue that a rule now flags would turn it red.
+They raise the allowance only for the clues they queued, and exit 1, naming the puzzle, on any other error.
 
 --backlog surveys only the puzzles on a field's backlog (or every requeueable field's: `all`),
 not the corpus, and queues every hit, as --all does. A grandfathered hit (within its allowance)
@@ -143,6 +148,54 @@ def raised_backlog(text, over):
     return json_merge.dump_lines(data)
 
 
+def apply_drift(over, fields):
+    """Queue the clues of `over` ({field: {puzzle: clue keys}}) and raise those puzzles' allowances, in this
+    checkout (the --write step, and --apply FILE's). Returns how many rows were added or extended."""
+    with Q.locked():
+        rows, added = requeue(over, fields, Q.load_all())
+        Q.save_all(rows)
+    V.BACKLOG_PATH.write_text(raised_backlog(V.BACKLOG_PATH.read_text(), over))
+    return added
+
+
+def settle_mended(paths, queued):
+    """The deploy's drift step for puzzle files a mend tool just wrote, whose reworded annotated clues it queued.
+
+    `paths`: the files written; `queued`: {puzzle id: [clue keys ("21d")]} the tool queued. Each file is checked as
+    the deploy's check does (validate_annotations.check_one, a puzzle past its allowance in a requeueable rule no
+    failure); the allowance of a requeueable rule it exceeds is raised, and the clue is queued under the rule, only
+    when every clue flagged is one of `queued`. Another clue flagged, or any other error, raises nothing for that
+    puzzle: it is a problem, and CI would turn red on it. Returns [one line per puzzle left failing]."""
+    fields = rule_fields()
+    allowed = V.load_backlog()
+    problems, over = [], {}
+    for path in map(Path, paths):
+        text, seen, bad = V.check_one(path, True, allowed, tuple(fields))
+        errors = [line.strip() for line in text.splitlines() if line.startswith(V.ERROR_PREFIX)]
+        drift = seen[2] if seen is not None and len(seen) > 2 else {}
+        mine = set(queued.get(path.stem, ()))
+        foreign = sorted(f"{f} {k}" for f, keys in drift.items() for k in keys if k not in mine)
+        if bad or foreign:
+            problems.append(f"{path.stem}: " + "; ".join(
+                errors + [f"{k} is flagged but this run did not queue it" for k in foreign]))
+            continue
+        for field, keys in drift.items():
+            over.setdefault(field, {})[path.stem] = keys
+    if any(over.values()):
+        added = apply_drift(over, fields)
+        print(f"requeue_drift: raised {sum(map(len, over.values()))} allowance(s) for clues just queued, "
+              f"{added} queue row(s) extended")
+    return problems
+
+
+def settle_after_mend(paths, queued):
+    """settle_mended, printed; the mend tool's exit status (1 when a puzzle is left failing, named)."""
+    problems = settle_mended(paths, queued)
+    for line in problems:
+        print(f"FAIL {line}", file=sys.stderr)
+    return 1 if problems else 0
+
+
 def merged_drift(paths):
     """{field: {puzzle: clue keys}} from the --drift-out files of validate_annotations.py's shards."""
     out = {}
@@ -225,6 +278,9 @@ def main():
     ap.add_argument("--publish", nargs="+", metavar="DRIFT_JSON",
                     help="the deploy's step: push the drift the full check's shards found (validate_annotations.py "
                          "--drift-out files) as a commit on origin/master; surveys nothing")
+    ap.add_argument("--apply", metavar="DRIFT_JSON",
+                    help="queue the clues and raise the allowances of a --drift-out file in this checkout "
+                         "(--publish's work, without the push): a files-mode check has no drift step of its own")
     ap.add_argument("--all", action="append", default=[], metavar="FIELD",
                     help="queue every current hit of this backlog field (e.g. wordplay.halfLeaf), "
                          "not just the puzzles past their allowance: for a rule whose existing hits "
@@ -241,6 +297,13 @@ def main():
         for field, puzzles in over.items():
             print(f"{field}: {len(puzzles)} puzzle(s), {sum(len(k) for k in puzzles.values())} clue(s) to queue")
         return publish(over, fields, why=a.why) if over else 0
+    if a.apply:
+        over = merged_drift([a.apply])
+        if unknown := sorted(f for f in over if f not in fields):
+            ap.error(f"--apply: not a requeueable backlog field: {', '.join(unknown)}")
+        added = apply_drift(over, fields) if over else 0
+        print(f"requeue_drift: queued {added} clue(s), raised the allowances of {sum(map(len, over.values()))} puzzle-field(s)")
+        return 0
     if a.backlog == ["all"]:
         a.backlog = sorted(fields)
     bad = [f for f in a.all + a.backlog if f not in fields]
@@ -263,10 +326,7 @@ def main():
         Path(a.drift_out).write_text(json.dumps({f: v for f, v in over.items() if v}, indent=1) + "\n")
     if not a.write or not any(over.values()):
         return 0
-    with Q.locked():
-        rows, added = requeue(over, fields, Q.load_all())
-        Q.save_all(rows)
-    V.BACKLOG_PATH.write_text(raised_backlog(V.BACKLOG_PATH.read_text(), over))
+    added = apply_drift(over, fields)
     print(f"requeue_drift: queued {added} clue(s), raised the allowances of {sum(map(len, over.values()))} puzzle-field(s)")
     return 0
 

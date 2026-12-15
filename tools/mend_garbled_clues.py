@@ -484,10 +484,13 @@ def main(argv):
         if done or left:
             report[p] = {"done": done, "left": left}
     redo = queued(report)
+    status = 0
     if args.write and redo:
         import mend_run_on_clues
+        import requeue_drift
         import shape_queue
         mend_run_on_clues.queue_clues(redo, shape_queue.TEXT_MENDED)
+        status = requeue_drift.settle_after_mend([p for p in report if Path(p).stem in redo], redo)
     if args.report:
         Path(args.report).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     if args.unmended:
@@ -497,7 +500,7 @@ def main(argv):
           f"{sum(len(r['done']) for r in report.values())} clues "
           f"({sum(d[2] for r in report.values() for d in r['done'].values())} annotated), "
           f"{sum(len(r['left']) for r in report.values())} left")
-    return 0
+    return status
 
 
 if __name__ == "__main__":

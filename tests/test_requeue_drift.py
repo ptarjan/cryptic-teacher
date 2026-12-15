@@ -144,5 +144,76 @@ class Publish(unittest.TestCase):
             self.assertEqual(git("show", "master:x", cwd=origin), "burn")
 
 
+class SettleMended(unittest.TestCase):
+    """A mend tool's drift step on the files it wrote: allowances raised only for the clues it queued."""
+
+    FIELD = "wordplay.linkVocab"
+
+    def setUp(self):
+        self.saved = (R.V.check_one, R.V.load_backlog, R.rule_fields, R.apply_drift)
+        self.reports = {}
+        self.raised = []
+        R.V.check_one = lambda path, corpus, allowed, requeue=(): self.reports[path.stem]
+        R.V.load_backlog = lambda: {self.FIELD: {}}
+        R.rule_fields = lambda: {self.FIELD: "linkVocab"}
+        R.apply_drift = lambda over, fields: self.raised.append(over) or 1
+
+    def tearDown(self):
+        R.V.check_one, R.V.load_backlog, R.rule_fields, R.apply_drift = self.saved
+
+    def report(self, stem, keys=(), errors=()):
+        text = "".join(f"{R.V.ERROR_PREFIX}{e}\n" for e in errors)
+        self.reports[stem] = (text, (stem, {}, {self.FIELD: list(keys)}) if keys else (stem, {}), bool(errors))
+
+    def test_a_queued_clue_past_its_allowance_is_raised(self):
+        self.report("a-1", ["21d"])
+        self.assertEqual(R.settle_mended([Path("a-1.json")], {"a-1": ["21d", "3a"]}), [])
+        self.assertEqual(self.raised, [{self.FIELD: {"a-1": ["21d"]}}])
+
+    def test_a_clue_it_did_not_queue_is_no_allowance_to_raise(self):
+        self.report("a-1", ["21d", "5a"])
+        self.report("a-2", ["7d"])
+        problems = R.settle_mended([Path("a-1.json"), Path("a-2.json")], {"a-1": ["21d"], "a-2": ["7d"]})
+        self.assertEqual(len(problems), 1)
+        self.assertTrue(problems[0].startswith("a-1:") and "5a" in problems[0])
+        self.assertEqual(self.raised, [{self.FIELD: {"a-2": ["7d"]}}])
+
+    def test_another_error_names_the_puzzle_and_raises_nothing(self):
+        self.report("a-1", ["21d"], errors=["schema: keys out of order"])
+        problems = R.settle_mended([Path("a-1.json")], {"a-1": ["21d"]})
+        self.assertEqual(len(problems), 1)
+        self.assertIn("a-1: ", problems[0])
+        self.assertIn("keys out of order", problems[0])
+        self.assertEqual(self.raised, [])
+
+    def test_the_exit_status_is_one_when_a_puzzle_is_left_failing(self):
+        self.report("a-1", errors=["boom"])
+        self.report("a-2", ["1a"])
+        self.assertEqual(R.settle_after_mend([Path("a-2.json")], {"a-2": ["1a"]}), 0)
+        self.assertEqual(R.settle_after_mend([Path("a-1.json")], {"a-1": ["1a"]}), 1)
+
+
+class ApplyDrift(unittest.TestCase):
+    def test_apply_queues_the_clues_and_raises_the_allowance_in_this_checkout(self):
+        import contextlib
+        import tempfile
+        rows = []
+        saved = (R.Q.locked, R.Q.load_all, R.Q.save_all, R.V.BACKLOG_PATH)
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d, "backlog.json")
+            path.write_text(json.dumps({"_why": "w", "wordplay.wrongRole": {"a-2": 1}}))
+            R.Q.locked = contextlib.nullcontext
+            R.Q.load_all = lambda: list(rows)
+            R.Q.save_all = lambda out: rows.extend(r for r in out if r not in rows)
+            R.V.BACKLOG_PATH = path
+            try:
+                added = R.apply_drift({"wordplay.wrongRole": {"a-1": ["1a"]}}, {"wordplay.wrongRole": "wrongRole"})
+            finally:
+                R.Q.locked, R.Q.load_all, R.Q.save_all, R.V.BACKLOG_PATH = saved
+            self.assertEqual(added, 1)
+            self.assertEqual([r["id"] for r in rows], ["a-1#1a"])
+            self.assertEqual(json.loads(path.read_text())["wordplay.wrongRole"], {"a-1": 1, "a-2": 1})
+
+
 if __name__ == "__main__":
     unittest.main()

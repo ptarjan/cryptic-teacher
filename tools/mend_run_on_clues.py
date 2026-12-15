@@ -654,13 +654,16 @@ def main(argv):
     if args.unmended:
         rows = sorted((Path(p).stem, lid, why) for p, r in report.items() for lid, why in r["refused"].items())
         Path(args.unmended).write_text(UNMENDED_HEAD + "".join("\t".join(r) + "\n" for r in rows), encoding="utf-8")
+    status = 0
     if args.write and queue:
         queue_clues(queue)
+        import requeue_drift
+        status = requeue_drift.settle_after_mend([p for p in report if Path(p).stem in queue], queue)
     fixed = sum(1 for r in report.values() if r["done"])
     print(f"{fixed} puzzles {'mended' if args.write else 'mendable'}, "
           f"{sum(1 for r in report.values() if r['refused'])} with a refusal, {dropped} coincidental matches dropped, "
           f"{sum(map(len, queue.values()))} annotated clues queued")
-    return 0
+    return status
 
 
 if __name__ == "__main__":
