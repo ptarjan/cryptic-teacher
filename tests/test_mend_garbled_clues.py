@@ -129,4 +129,8 @@ check("only a mended light that holds a hint is queued for a redo, under its clu
     "p/independent-1.json": {"done": {"16-down": ("a", "b", True), "2-across": ("a", "b", False)}, "left": {}},
     "p/independent-2.json": {"done": {"1-across": ("a", "b", False)}, "left": {}}}) == {"independent-1": ["16d"]})
 
+import validate_committed as V
+check("a filed row's evidence opens as a page read, so its multi-word edit is no misread", V.page_read(
+    M.evidence("ch, en5", "It takes us ages when working to absorb oxygen in its natural state")))
+
 raise SystemExit(1 if fails else 0)

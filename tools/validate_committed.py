@@ -387,6 +387,19 @@ def ocr_misread_edits(served, printed):
 #: the printed page (tools/scan_crop.py), not mended from the wordplay.
 SCAN_READ = "Scan reads: "
 
+#: How the evidence opens of a row tools/mend_garbled_clues.py wrote: the page's own cached line readings (two
+#: readers, each holding the whole clue closed by its count, carrying the same edit) restore the words the feed's
+#: column cut dropped or borrowed. That reads the printed page, as SCAN_READ does, so the row may change more than
+#: OCR_MISREAD_EDITS letters; what it asserts is checked where the row is written, not by this prefix.
+PAGE_READINGS = "Page readings: "
+
+
+def page_read(why):
+    """Whether a SOURCE_CLUE_WRONG row's evidence says its clue was read off the printed page (SCAN_READ, by eye
+    off the crop; PAGE_READINGS, by the page's line readers), and so is no OCR misread to hold to
+    OCR_MISREAD_EDITS."""
+    return why.startswith((SCAN_READ, PAGE_READINGS))
+
 
 def clue_row_problems(served, printed, why):
     """What stops a SOURCE_CLUE_WRONG row [served, printed, why] being a

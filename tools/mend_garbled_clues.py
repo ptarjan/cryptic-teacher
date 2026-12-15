@@ -391,7 +391,7 @@ def plan(puzzle, listings):
     return mends, refused
 
 
-EVIDENCE = ("The page's cached readings {names} each hold the whole clue as {text!r} and carry the same words "
+EVIDENCE = ("the cached line readings {names} each hold the whole clue as {text!r} and carry the same words "
             "the feed text dropped or borrowed at its line ends")
 
 
@@ -427,12 +427,19 @@ def mend_puzzle(puzzle, listings):
     return done, left, rows
 
 
+def evidence(names, text):
+    """A row's evidence: opens validate_committed.PAGE_READINGS, which lets the row change more words than an OCR
+    misread may (OCR_MISREAD_EDITS): the page's own line readings hold the clue whole."""
+    import validate_committed
+    return validate_committed.PAGE_READINGS + EVIDENCE.format(names=names, text=text)
+
+
 def file_rows(rows):
     """Put each mend into tools/data/source_clue_wrong as [served text, printed, evidence], the served text of a
     row already there kept (fix_clue_text's rule), so a re-fetch or reread of the same garble writes the mend."""
     import sharded_table
     held = sharded_table.load("source_clue_wrong")
-    changed = {k: [held.get(k, [was])[0], new, EVIDENCE.format(names=names, text=new)] for k, was, new, names in rows}
+    changed = {k: [held.get(k, [was])[0], new, evidence(names, new)] for k, was, new, names in rows}
     sharded_table.update("source_clue_wrong", changed)
 
 

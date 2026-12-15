@@ -228,10 +228,19 @@ for (pid, eid), (served_clue, printed, why) in fetcher.SOURCE_CLUE_WRONG.items()
     # unless it was read off the scan.
     puz = path and fetcher.read_puzzle_file(path)
     if puz and puz["source"].get("retrievedFrom") in provenance.OCR_CHANNELS and \
-            not why.startswith(V.SCAN_READ) and not doubled_start(served_clue, printed, why) and \
+            not V.page_read(why) and not doubled_start(served_clue, printed, why) and \
             V.ocr_misread_edits(served_clue, printed) > V.OCR_MISREAD_EDITS:
         bad.append(f"{pid} {eid}: an OCR clue reworded, not a misread mended")
 same("every clue key holds on disk and corrects something", "; ".join(bad) or "none", "none")
+# A row read off the page, by eye (Scan reads: ) or by the page's line readers (Page readings: , what
+# tools/mend_garbled_clues.py writes for words a column cut dropped), may change more than a misread;
+# a bare OCR misread row, or evidence that only resembles the prefix, may not.
+same("a scan read is a page read", V.page_read(V.SCAN_READ + "the page prints it whole"), True)
+same("a page-readings row is a page read", V.page_read(V.PAGE_READINGS + "the cached line readings ch, en5 hold it"), True)
+same("an OCR misread row is no page read", V.page_read("OCR misread: the feed has 'x' where the clue needs 'y'"), False)
+same("the old mend evidence, unprefixed, is no page read", V.page_read("The page's cached readings ch, en5 hold it"), False)
+same("a multi-word reword is over the misread limit",
+     V.ocr_misread_edits("It takes us ages when absorb oxygen in its natural", "It takes us ages when working to absorb oxygen in its natural state") > V.OCR_MISREAD_EDITS, True)
 
 print("a clue row the file does not show is refused, and dropped before the burn commits it")
 # telegraph-19919 13-across (11-21): the file holds 'O deliver reformed sinner'
