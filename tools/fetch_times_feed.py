@@ -657,7 +657,10 @@ def find_jumbos(numbers, log=print, retry=False):
     ids_by_date = cache_ids()
     skip = set() if retry or not NOT_FOUND.exists() else set(map(int, NOT_FOUND.read_text().split()))
     with concurrent.futures.ThreadPoolExecutor(JUMBO_THREADS) as pool:
-        for n in sorted(numbers):
+        # Nearest the Jumbos already held first: the feed's ids and the dates
+        # are best known there, and each find anchors the next, outward.
+        anchors = list(known)
+        for n in sorted(numbers, key=lambda n: (min((abs(n - a) for a in anchors), default=0), n)):
             if n in known or n in skip:
                 continue
             dates = jumbo_dates(n, known, soft)
