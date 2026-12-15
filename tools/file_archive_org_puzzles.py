@@ -17433,9 +17433,11 @@ def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False):
     return laid, blank, got
 
 
-#: CUT_CLOSEUP (read-time, any paper whose page has its columns' lines; no scan, solution or key reads it). A filed clue that is a shorter
-#: run of the words of ONE page reader's whole clue (closed by the light's count; mend_garbled_clues.cut_clues: the extra words real
-#: words, the annotation fitting the new words) has one reading short of the two the mend wants: while the page is read, the light's own
+#: CUT_CLOSEUP (read-time, any paper whose page has its columns' lines; no scan, solution or key reads it). A filed clue that one cached
+#: reader's clue, from ANY of its windows (CUT_POOL: mend_garbled_clues.pooled, closed by the light's count or, with no enumeration filed,
+#: by its length), differs from only by words the filed one lost or a word cut at a window's edge (mend_garbled_clues.cut_clues: the extra
+#: words real, the annotation fitting the new words, the whole mend would be made) has one reading short of the two the mend wants: while
+#: the page is read, the light's own
 #: band (BAND_ASK's: tiled between its neighbours' lines, as wide as the print column) is read once by the VLM, and the reply stands as
 #: the second reading only when its words are that reader's letter for letter. decide() then mends the held file as mend_garbled_clues
 #: does (set_clue_text, a source_clue_wrong row opening "Page readings: ", an annotated clue queued for its redo). A clue a
@@ -17450,9 +17452,8 @@ def cut_closeups(img, cols, lengths, series, number):
     if (puzzle.get("source") or {}).get("acquiredBy") != TOOL or not puzzle.get("entries"):
         return {}
     named = named_lights(puzzle)
-    listings = mg.readings(f"{puzzle['date']}_{puzzle['number']}", None, max(e["number"] for e in puzzle["entries"]))
     out = {}
-    for lid, (_, text) in sorted(mg.cut_clues(puzzle, listings).items()):
+    for lid, (_, text) in sorted(mg.cut_clues(puzzle, mg.pooled(puzzle)).items()):
         cells = lengths.get(lid)
         own = band_readers(cols, lid, lengths) if cells else {}
         found = garbled_band(own, lid) if own and lid not in named else None
@@ -17477,16 +17478,13 @@ def cut_closeups(img, cols, lengths, series, number):
 
 
 def cut_mended(path, replies):
-    """(the held file at `path` mended, {light: its clue now}) from CUT_CLOSEUP's `replies` ({light: text}), or None: the page's two cached
-    readers and the close-ups are the readings mend_garbled_clues mends from, and only these lights are mended."""
+    """(the held file at `path` mended, {light: its clue now}) from CUT_CLOSEUP's `replies` ({light: text}), or None: a close-up and the
+    pooled reading of a cached reader that spells it are the two readings mend_garbled_clues mends from, and only these lights are mended."""
     import mend_garbled_clues as mg
     puzzle = json.loads(path.read_text())
     if (puzzle.get("source") or {}).get("acquiredBy") != TOOL or not puzzle.get("entries"):
         return None
-    most = max(e["number"] for e in puzzle["entries"])
-    listings = mg.readings(f"{puzzle['date']}_{puzzle['number']}", None, most)
-    listings["close-up"] = mg.light_listing(replies)
-    done, _, rows = mg.mend_puzzle(puzzle, listings, only=set(replies))
+    done, _, rows = mg.cut_mend(puzzle, replies, named_lights(puzzle))
     if not done:
         return None
     mg.file_rows(rows)

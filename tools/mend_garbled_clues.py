@@ -265,9 +265,10 @@ def edits(filed, reading):
 
 
 def _fragment(gone, new):
-    """Whether each word of the filed run `gone` is the tail of one of the words `new` that stand for it
-    ("perts" of "experts": the head went with the line before), not a word split again ("want ed" for "wanted")."""
-    return bool(new) and all(k and any(k != n and n.endswith(k) for n, _ in new) for k, _ in gone)
+    """Whether each word of the filed run `gone` is the tail ("perts" of "experts": the head went with the line before) or the head
+    ("fi" of "finest?", "me" of "melted": a window's right edge cut the word) of one of the words `new` that stand for it, not a
+    word split again ("want ed" for "wanted")."""
+    return bool(new) and all(k and any(k != n and (n.endswith(k) or n.startswith(k)) for n, _ in new) for k, _ in gone)
 
 
 def _words(new, rival_keys):
@@ -375,16 +376,26 @@ def _lights(puzzle):
 
 
 
+def closes(e, count):
+    """Whether `count` (the digits a clue's last line closes on) is the light `e`'s own: its enumeration's digits (summing to its
+    length), or, where the file kept no enumeration (an early Telegraph clue, a Nation one), digits that sum to its length."""
+    want = [int(n) for n in re.findall(r"\d+", (e.get("clue") or {}).get("enumeration") or "")]
+    if not count or "group" in e:
+        return False
+    if want:
+        return count == want and sum(want) == (e.get("length") or sum(want))
+    return bool(e.get("length")) and sum(count) == e["length"]
+
+
 def held_clues(puzzle, listings):
     """{light id: {reading: clue text}} of the readings (`listings`, {name: segments}) that hold the light
-    whole: a reading's clue counts when its closing count is the light's own digits (summing to its length)."""
+    whole: a reading's clue counts when its closing count is the light's own (`closes`)."""
     lights = _lights(puzzle)
+    byid = {entry_id(x): x for x in puzzle["entries"]}
     out = {}
     for name, listing in listings.items():
         for lid, (text, count) in laid(listing, lights).items():
-            e = next(x for x in puzzle["entries"] if entry_id(x) == lid)
-            want = [int(n) for n in re.findall(r"\d+", (e.get("clue") or {}).get("enumeration") or "")]
-            if count and count == want and sum(want) == (e.get("length") or sum(want)) and "group" not in e:
+            if closes(byid[lid], count):
                 out.setdefault(lid, {})[name] = clue_text(text)
     return out
 
@@ -404,50 +415,123 @@ def plan(puzzle, listings):
     return mends, refused
 
 
-def _extra_real(words, filed):
-    """Whether every word of `words` ([(key, word)]) that the filed words `filed` (keys, a run of them in order) leave out is a word of
-    the lexicon: a clue's number misread ("ll", "2l"), a stray scrap ("SW", "th") or a letter is the page's noise, not what the filed
-    clue lost."""
-    import ocr_clues
-    at, extra = 0, []
-    for k, w in words:
-        if at < len(filed) and k == filed[at]:
-            at += 1
-        else:
-            extra.append(w)
-    bare = [re.sub(r"^\W+|\W+$", "", w) for w in extra]
-    # a lone capital or a lone letter other than "a" is a misread mark (a clue's number read "I"), not a word the clue lost
-    return bool(bare) and all(ocr_clues.is_word(w) and (len(w) > 1 or w == "a") for w in bare)
+def _spelled(text):
+    """A clue's letters and figures run together: two readings spell a clue alike when these are equal, however each spaced it."""
+    return "".join(k for k, _ in units(text))
 
 
-def cut_clues(puzzle, listings):
-    """{light id: (reading, its clue)} of each filed clue that is a shorter run of the words of ONE reading's whole clue (CUT_CLOSEUP):
-    the reading holds the light whole, closed by the light's count (held_clues), and the filed words are some of its words in
-    order, fewer of them. A light two readings hold whole in two different ways, or one a reading holds as filed, is no such clue,
-    and nor is one the whole mend would refuse (its annotation broken by the new words, a word still in dispute)."""
-    held = held_clues(puzzle, listings)
+def _closing(e, text):
+    """`text` of light `e` as a one-clue reading's line, "N words (count)", for light_listing."""
+    count = (e.get("clue") or {}).get("enumeration") or e.get("length") or ""
+    return f"{e['number']} {text} ({count})"
+
+
+def pooled(puzzle, crops=None):
+    """{light id: {reader: [clue text, the longest first]}}: every clue of every cached window of each reader that is the light's
+    (by number, or by place where the window's list holds as many clues as the puzzle has lights) and closes on its count
+    (`closes`). `readings` keeps one window a reader, the one with most clues in both lists, and a column window cut at its right
+    edge can be that one: the clue stands whole in another window of the same print (CUT_POOL)."""
+    key = f"{puzzle['date']}_{puzzle['number']}"
+    most = max(e["number"] for e in puzzle["entries"])
+    lights = _lights(puzzle)
+    byid = {entry_id(e): e for e in puzzle["entries"]}
     out = {}
-    for e in puzzle.get("entries") or ():
-        lid = entry_id(e)
-        filed = [k for k in map(_key, ((e.get("clue") or {}).get("text") or "").split()) if k]
-        reads = held.get(lid) or {}
-        if not filed or not reads:
+    for which in READERS:
+        path = Path(crops or CROPS) / "rapid" / f"{key}.{which}.json"
+        if not path.exists():
             continue
-        longer = {}
-        for name, text in reads.items():
-            words = [(k, w) for w in text.split() for k in [_key(w)] if k]
-            it = iter(k for k, _ in words)
-            if len(words) > len(filed) and all(any(w == x for x in it) for w in filed) and _extra_real(words, filed):
-                longer[name] = text
-        if len(longer) != 1 or any([k for k in map(_key, t.split()) if k] == filed for t in reads.values()):
+        try:
+            d = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
             continue
-        name, text = next(iter(longer.items()))
-        # the whole mend is tried with a close-up that spells the reading's words: only a clue that would be mended is asked about
-        synth = f"{e['number']} {text} ({(e.get('clue') or {}).get('enumeration') or ''})"
-        done, _, _ = mend_puzzle(json.loads(json.dumps(puzzle)), {**listings, "close-up": light_listing({lid: synth})}, only={lid})
-        if lid in done:
-            out[lid] = (name, text)
+        for o in [d, *(d.get("more") or [])]:
+            listing = segments(reading_lines(o.get("words") or []), most)
+            rows = {lid: [r] for lid, r in laid(listing, lights).items()}
+            for way in listing:
+                for n, text, count in listing[way]:
+                    for lid, number, _, _ in lights:
+                        if number == n:
+                            rows.setdefault(lid, []).append((text, count))
+            for lid, found in rows.items():
+                for text, count in found:
+                    if closes(byid[lid], count):
+                        out.setdefault(lid, {}).setdefault(which, set()).add(clue_text(text))
+    return {lid: {w: sorted(ts, key=lambda t: (-len(_spelled(t)), t)) for w, ts in by.items()} for lid, by in out.items()}
+
+
+def _extra_real(new, filed):
+    """Whether every word of the mended clue `new` that the `filed` clue lacks is a word of the lexicon (`_words`): a stray letter, a
+    scrap ("st", "oe") or a figure the readers print where the page has none is the page's noise, not what the filed clue lost."""
+    have = [k for k, _ in units(filed)]
+    extra = []
+    for k, w in units(new):
+        if k in have:
+            have.remove(k)
+        else:
+            extra.append((k, w))
+    # a lone capital or a lone letter other than "a" is a misread mark (a clue's number read "I"), not a word the clue lost
+    return _words(extra, []) and all(len(k) > 1 or k == "a" for k, _ in extra)
+
+
+def _lost_words(filed, reading):
+    """Whether `reading` differs from the `filed` clue only by words the filed one lost (an insertion) or cut short at a window's edge
+    (a fragment of a word the reading holds whole): no word of the filed clue is dropped or swapped for another, so a reading's slip
+    in a word both hold ("Music"/"Musie", "boy"/"hoy") is no cut clue."""
+    return all(i1 == i2 or (words and _fragment(filed[i1:i2], new)) for i1, i2, words, new in edits(filed, reading))
+
+
+def _settling(pool, lid, filed, rivals):
+    """[(new clue, reading text, reader)] the whole mend would write over light `lid`'s `filed` clue from a pooled reading of
+    `pool` ({light id: {reader: [text]}}) were a second reading to spell it. The reading goes in twice, as the two readings
+    mend_text compares: the close-up (spelled alike) is to be the second."""
+    by = pool.get(lid) or {}
+    made = []
+    for who in sorted(by):
+        for t in by[who]:
+            if _spelled(t) != _spelled(filed) and _lost_words(units(filed), units(t)):
+                new, _ = mend_text(filed, [t, t], rivals)
+                if new is not None and new != filed and _extra_real(new, filed):
+                    made.append((new, t, who))
+    return made
+
+
+def cut_clues(puzzle, pool):
+    """{light id: (reader, its clue)} of each filed clue that a pooled clue of one reader (any window: `pooled`) would have the whole mend
+    rewrite, were a second reading to spell it (CUT_CLOSEUP): the extra words real, the new words fitting the clue's annotation, no
+    word still in dispute. The longest rewrite stands. The caller asks a close-up and mends only where it spells that clue."""
+    texts = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in puzzle.get("entries") or ()}
+    byid = {entry_id(e): e for e in puzzle.get("entries") or ()}
+    out = {}
+    for lid in pool:
+        for new, t, who in sorted(_settling(pool, lid, texts.get(lid, ""), [x for k, x in texts.items() if k != lid]),
+                                  key=lambda m: -len(m[0])):
+            done, _, _ = mend_puzzle(json.loads(json.dumps(puzzle)), settled_listings({lid: _closing(byid[lid], t)}, (who, "close-up")),
+                                     only={lid})
+            if lid in done:
+                out[lid] = (who, t)
+                break
     return out
+
+
+def settled_listings(texts, names=("ch", "en5")):
+    """{name: segments} that hold each light of `texts` ({light id: "N words (count)"}) once under each of `names`: two readings that
+    spell it alike."""
+    return {n: light_listing(texts) for n in names}
+
+
+def cut_mend(puzzle, replies, skip=(), crops=None):
+    """({light: (was, now, annotated)}, {light: why left}, rows) after `puzzle` is mended in place at each light of `replies` ({light: a
+    close-up's text}) that CUT_CLOSEUP asked about (`cut_clues`) and whose close-up the caller has found to spell that pooled clue
+    letter for letter: the close-up and the reader are the two readings. Not the lights of `skip`."""
+    byid = {entry_id(e): e for e in puzzle.get("entries") or ()}
+    done, left, rows = {}, {}, []
+    for lid, (who, t) in sorted(cut_clues(puzzle, pooled(puzzle, crops)).items()):
+        if lid in replies and lid not in skip:
+            d, l, r = mend_puzzle(puzzle, settled_listings({lid: _closing(byid[lid], t)}, (who, "close-up")), only={lid})
+            done.update(d)
+            left.update(l)
+            rows += r
+    return done, left, rows
 
 
 EVIDENCE = ("the cached line readings {names} each hold the whole clue as {text!r} and carry the same words "
