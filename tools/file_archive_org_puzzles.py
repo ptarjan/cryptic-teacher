@@ -6032,6 +6032,20 @@ def under_three(lines, grid, split, margin):
     return (*cuts, gx1 + RIGHT_REACH)
 
 
+#: ROUTE_NOTE (read-time, any Independent read; no scan, solution or key reads it; independent-326, 1987-10-24, filed with the line ends
+#: of its ACROSS lists lost and DOWN lines dropped whole, as if the first two windows were cut near x 493 and 788, while the cached readers
+#: and the VLM hold every word, and no window choice reproduced it from cached words): the verdict says how the window it read was chosen,
+#: kind, how many words every reading held, over (overhang's x), right, third and the cuts each window's edges came to, and the unit's
+#: log prints it once for the window that won (_read_best_windows), so the next live read names the route.
+def route_note(kind, every, over, right, third, split, edges):
+    """One readable line: the window kind, the words of every reading, over/right/third as chosen, the split and the window edges."""
+    def short(v):
+        return "-" if not v else (str(tuple(int(x) if isinstance(x, (int, float)) else x for x in v)) if isinstance(v, (tuple, list)) else str(v))
+    words = sum(len(ws) for ws in every)
+    return (f"kind={kind or 'default'} words={words} over={short(over)} right={short(right)} third={short(third)} "
+            f"split={short(split)} edges={[tuple(int(x) for x in e) for e in edges]}")
+
+
 #: INDY_NUMBER_GUTTER (r327: ~60 Gale Independent 2000-05 rows, one DOWN light blank "no reading laid a clue on it", its neighbour across
 #: holding "5 English coasta"; 2004-12-21 No 5672's 5 down): three print columns under the grid whose clue numbers are boxes of
 #: their own (x 1418, 1787, 2158, words from 1460, 1831, 2200). over_gutters() put the first gutter at 1822, right of the second
@@ -21982,6 +21996,9 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         best[1]["cropFrom"] = "gutter"
         if bestalt is not None:
             best[1]["window"] = bestalt[0]  # WINDOW_KIND: which alt window the page's reading came from (absent: the default's)
+    if best[1].get("route"):
+        # ROUTE_NOTE: the winning window's choice, once, in the unit's log (route_note).
+        progress(f"route {d.name}: window {best[1].get('window') or 'default'}: {best[1]['route']}")
     # The readers' own pass notes the window that held the columns (not
     # necessarily the best scored: the layout's may score higher while the
     # readers disagree with the grid), for the VLM pass to try first.
@@ -25536,6 +25553,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 alts.append(("widen", max(reach) - RIGHT_REACH))
         # PRINT_BESIDE: the print set across the clue windows' gutters (a banner, a notice) is no reader's clue words.
         main_edges = [e for e in windows(gbox, third, m, above, left, split, lead, right, strip) if len(e) == 4]
+        if paper.key == "galeindependent":
+            verdict["route"] = route_note(kind, every, over, right, third, split, main_edges)
         notices = across_notices({"djvu": lines, **{w: rapid[w] for w in READERS}}, [e[1] for e in main_edges[:-1]],
                                  [w for w in READERS if w in ocr_clues.TESS_MODELS])
         NOTICE_BOXES.set(frozenset(notices))
