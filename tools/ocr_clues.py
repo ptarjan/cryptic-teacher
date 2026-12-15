@@ -776,7 +776,13 @@ def align(mine, theirs):
     alignment, where the other reading's words before and after the clue
     cost nothing and a pair costs what its spellings differ. A run of their
     words `mine` lacks costs a word's gap for its first, LOST_RUN for each
-    after (an affine gap)."""
+    after (an affine gap). Kept per pair of word lists (_aligned): the vote asks the same clue against
+    the same reading again for a tie's engine rates and for each window that reads the page."""
+    return list(_aligned(tuple(mine), tuple(theirs)))
+
+
+@functools.lru_cache(maxsize=512)
+def _aligned(mine, theirs):
     n, m = len(mine), len(theirs)
     gap = 1.0
     inf = float("inf")
@@ -788,27 +794,46 @@ def align(mine, theirs):
     went_on = [[False] * (m + 1) for _ in range(n + 1)]
     for j in range(m + 1):
         cost[0][j] = 0.0
+    # What each of their words is, once, not once per word of ours.
+    broken = [t == BREAK for t in theirs]
+    marks = [t in MARKS for t in theirs]
     for i in range(1, n + 1):
         cost[i][0] = cost[i - 1][0] + gap
         back[i][0] = "up"
+        word = mine[i - 1]
+        glued = word.isdigit()  # a number glued to a word ("WW2", "know7")
+        alpha = word.isalpha()
+        up_gap = MARK_GAP if word in MARKS else gap
+        above, here, run_here, on_here, back_here = cost[i - 1], cost[i], run[i], went_on[i], back[i]
         for j in range(1, m + 1):
-            glued = mine[i - 1].isdigit()  # a number glued to a word ("WW2", "know7")
-            pair = cost[i - 1][j - 1] + (0.0 if mine[i - 1] == theirs[j - 1] or (
-                                             glued and theirs[j - 1] == BREAK) else
-                                         WORD_FIGURE if theirs[j - 1] == BREAK and mine[i - 1].isalpha() else inf
-                                         if theirs[j - 1] == BREAK
-                                         # A mark misread as a digit ("know7"), dearer
-                                         # than a number but less than a mark lost.
-                                         else DIGIT_MARK if glued and theirs[j - 1] in MARKS
-                                         else 1.2 * (1 - similar(mine[i - 1], theirs[j - 1])))
+            other = theirs[j - 1]
+            if word == other or (glued and broken[j - 1]):
+                add = 0.0
+            elif broken[j - 1]:
+                add = WORD_FIGURE if alpha else inf
+            # A mark misread as a digit ("know7"), dearer than a number but less than a mark lost.
+            elif glued and marks[j - 1]:
+                add = DIGIT_MARK
+            else:
+                add = 1.2 * (1 - similar(word, other))
+            pair = above[j - 1] + add
             # A mark one side lacks (a comma missed) costs less than a word,
             # so a lost mark never outweighs pairing the words after it.
-            up = cost[i - 1][j] + (MARK_GAP if mine[i - 1] in MARKS else gap)
-            mark = theirs[j - 1] in MARKS
-            opened = cost[i][j - 1] + (MARK_GAP if mark else gap)
-            longer = run[i][j - 1] + (MARK_GAP if mark else LOST_RUN)
-            run[i][j], went_on[i][j] = (longer, True) if longer < opened else (opened, False)
-            cost[i][j], back[i][j] = min((pair, "pair"), (up, "up"), (run[i][j], "left"))
+            up = above[j] + up_gap
+            mark = marks[j - 1]
+            opened = here[j - 1] + (MARK_GAP if mark else gap)
+            longer = run_here[j - 1] + (MARK_GAP if mark else LOST_RUN)
+            if longer < opened:
+                run_here[j], on_here[j] = longer, True
+            else:
+                run_here[j], on_here[j] = opened, False
+            # min of (cost, name): a tie goes to the name that sorts first, "left", "pair", "up".
+            best, step = run_here[j], "left"
+            if pair < best:
+                best, step = pair, "pair"
+            if up < best:
+                best, step = up, "up"
+            here[j], back_here[j] = best, step
     j = min(range(m + 1), key=lambda k: cost[n][k])
     out, i = [], n
     in_run = False
@@ -825,7 +850,7 @@ def align(mine, theirs):
             out.append((None, j - 1))
             in_run = went_on[i][j]
             j -= 1
-    return out[::-1]
+    return tuple(out[::-1])
 
 
 _LEXICON = None
@@ -1172,14 +1197,19 @@ def slips(a, b):
     return d[n][m]
 
 
-def near_words(word):
-    """The known words a reader may have misread as `word` (lower case): up
-    to two CONFUSED letters off, or one CONFUSED letter and one other change."""
-    w = word.lower()
+@functools.lru_cache(maxsize=1 << 15)
+def _near_words(w):
     out = set()
     for v in {w} | confused(w):
         out |= {c for c in {v} | confused(v) | edits(v) if len(c) > 1 and known(c)}
-    return out
+    return frozenset(out)
+
+
+def near_words(word):
+    """The known words a reader may have misread as `word` (lower case): up
+    to two CONFUSED letters off, or one CONFUSED letter and one other change. Kept per word
+    (the clue's votes ask the same few hundred misreads again for each window that reads the page)."""
+    return set(_near_words(word.lower()))
 
 
 #: The shortest word the lexicon's consensus settles: "Sbc" may be "She",
@@ -1568,16 +1598,21 @@ def unglued(theirs, low):
     (No 3's "theMoghulEmpirefoi" for "the Moghul Empire fot")."""
     runs = {"".join(low[i:i + n]): low[i:i + n] for n in (2, 3, 4) for i in range(len(low) - n + 1)
             if all(w.isalpha() for w in low[i:i + n])}
+    # The runs by length, in the order they stand in `runs`: a word is one letter from a run only of its own length.
+    by_len = {}
+    for j, r in runs.items():
+        by_len.setdefault(len(j), []).append((j, r))
     out = []
     for t in theirs:
-        if (m := re.fullmatch(r"([A-Za-z]+)['‘’]([A-Za-z]+)", t)) and m[0].lower() not in low \
+        if ("'" in t or "‘" in t or "’" in t) and (m := re.fullmatch(r"([A-Za-z]+)['‘’]([A-Za-z]+)", t)) \
+                and m[0].lower() not in low \
                 and not CONTRACTED.fullmatch(m[2]) and runs.get((m[1] + m[2]).lower()) == [m[1].lower(), m[2].lower()]:
             out += [m[1], m[2]]
             continue
         run = runs.get(t.lower())
-        if run is None and t.isalpha():
-            near = [r for j, r in runs.items() if (len(r) > 2 or len(r[0]) <= 3 and len(r[1]) >= 5 and not known(t.lower()))
-                    and len(j) == len(t) and sum(a != b for a, b in zip(j, t.lower())) == 1]
+        if run is None and t.isalpha() and len(t) in by_len:
+            near = [r for j, r in by_len[len(t)] if sum(a != b for a, b in zip(j, t.lower())) == 1
+                    and (len(r) > 2 or len(r[0]) <= 3 and len(r[1]) >= 5 and not known(t.lower()))]
             run = near[0] if len(near) == 1 else None
         k = 0
         for w in run or [t]:
@@ -1593,19 +1628,23 @@ def rejoin(theirs, low):
     split at a line end ("taste. fully", "subter fuge") or spaced out letter
     by letter ("w a lk")."""
     out, k = [], 0
+    low_set = set(low)
     while k < len(theirs):
         for parts in ([1, 2, 3], [1, 2], [1], [2]):
             if k + parts[-1] >= len(theirs) or (parts == [2] and theirs[k + 1] not in MARKS):
                 continue
             pieces = [theirs[k]] + [theirs[k + p] for p in parts]
-            joined = "".join(pieces).lower()
             # Words with a space between are words ("of fish"): only a mark,
-            # or a piece that is no word, says one was split.
-            apart = parts == [2] or not all(is_word(t.lower()) for t in pieces)
+            # or a piece that is no word, says one was split. (Each test is a pure answer, asked cheapest first: most
+            # neighbouring words are words, so most places end at the second test, never reaching the clue's words.)
+            if not all(t.isalpha() for t in pieces):
+                continue
+            if not (parts == [2] or not all(is_word(t.lower()) for t in pieces)):
+                continue
+            joined = "".join(pieces).lower()
             # The clue may misread the joined word by a letter ("obviousJy").
-            here = joined in low or (len(joined) > 4 and any(within_one(joined, w) for w in low))
-            if all(t.isalpha() for t in pieces) and apart and here and (
-                    is_word(joined) or joined in low and known(joined)):
+            here = joined in low_set or (len(joined) > 4 and any(within_one(joined, w) for w in low))
+            if here and (is_word(joined) or joined in low_set and known(joined)):
                 out.append("".join(pieces))
                 k += parts[-1] + 1
                 break
@@ -3733,6 +3772,13 @@ class GridCount(str):
         return super().__new__(cls, str(length))
 
 
+@functools.lru_cache(maxsize=16)
+def _whole_cleaned(stream):
+    """One reading's whole text cleaned for the vote's headings (clean is pure: the same stream is put to the page's
+    lights in reconcile, again for the tie's engine rates, and by the next window that cuts the same reading)."""
+    return clean(HEADING.sub("0", stream))
+
+
 def reconcile(laid, streams, lengths=None, keep_known=False, uncounted=False, names=None, mine=None,
               rates=None):
     """The laid clues with each clue's text put to every reading; returns
@@ -3751,7 +3797,7 @@ def reconcile(laid, streams, lengths=None, keep_known=False, uncounted=False, na
     whose = mine if isinstance(mine, dict) else {}
     # A list's heading bounds the clues either side like a number: "DOWN"
     # over "1 Unusual ..." is no word lost from 1 down.
-    whole = [clean(HEADING.sub("0", s)) for s in streams if isinstance(s, str)]
+    whole = [_whole_cleaned(s) for s in streams if isinstance(s, str)]
     per = [{k: marked(clean(v), breaks=True) for k, v in s.items()} for s in streams if isinstance(s, dict)]
     order = ([n for s, n in zip(streams, names) if isinstance(s, str)]
              + [n for s, n in zip(streams, names) if isinstance(s, dict)])
