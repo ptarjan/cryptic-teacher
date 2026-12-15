@@ -1636,8 +1636,8 @@ def check_new_bleed(old, new, flags):
         clue = e.get("clue") if isinstance(e.get("clue"), dict) else {}
         text = clue.get("text")
         if text and was.get(entry_id(e)) != text and (why := ocr_clues.bled(text, clue.get("asPrinted") or ())):
-            flags.append(("SHAPE", new.get("id"), (f"{entry_id(e)}: {why}; cut it (ocr_clues.run_in) "
-                          f"or file the clue blank")))
+            flags.append(("SHAPE", new.get("id"), Finding(f"{entry_id(e)}: {why}; cut it (ocr_clues.run_in) "
+                          f"or file the clue blank", [entry_id(e)], {entry_id(e): f"{text!r}: {why}"})))
 
 
 def check_new_interleaved(old, new, flags):
@@ -1663,7 +1663,8 @@ def check_new_interleaved(old, new, flags):
                 found[lid] = f"{'opens' if edge == 'start' else 'ends'} on the whole of {other}'s clue"
     for lid, why in found.items():
         if was.get(lid) != texts[lid]:
-            flags.append(("SHAPE", new.get("id"), f"{lid}: clue {why}; file the clue blank for the re-read"))
+            flags.append(("SHAPE", new.get("id"), Finding(f"{lid}: clue {why}; file the clue blank for the re-read", [lid],
+                          {lid: f"{texts[lid]!r}: {why}"})))
 
 
 def check_new_spliced(old, new, flags):
@@ -1733,9 +1734,10 @@ def check_new_punctuation(old, new, flags):
     for e in new.get("entries") or []:
         text = (e.get("clue") if isinstance(e.get("clue"), dict) else {}).get("text")
         if text and was.get(entry_id(e)) != text and (found := punctuation.faults(text)):
-            flags.append(("SHAPE", new.get("id"), (f"{entry_id(e)}: clue {text!r} holds "
+            flags.append(("SHAPE", new.get("id"), Finding(f"{entry_id(e)}: clue {text!r} holds "
                           + "; ".join(f"{why} ({snip!r})" for why, snip in found)
-                          + ": file the reading that prints it right (punctuation.faults)")))
+                          + ": file the reading that prints it right (punctuation.faults)", [entry_id(e)],
+                          {entry_id(e): f"{text!r}: " + "; ".join(f"{why} ({snip!r})" for why, snip in found)})))
 
 
 #: Puzzles whose page was read and prints one clue on two lights of one list,
@@ -1759,10 +1761,11 @@ def check_duplicated_clues(puzzle, flags):
             continue
         if set(ids) == PRINTED_TWICE.get(puzzle.get("id")):
             continue
-        flags.append(("SHAPE", puzzle.get("id"), f"{', '.join(ids)}: one clue read onto "
+        flags.append(("SHAPE", puzzle.get("id"), Finding(f"{', '.join(ids)}: one clue read onto "
                       f"{len(ids)} lights, so the others' clues were lost: file it on the light "
                       f"it fits and the rest blank (ocr_clues.one_light_each), or the printed "
-                      f"clue in tools/data/source_clue_wrong/"))
+                      f"clue in tools/data/source_clue_wrong/", repeat_blanks(puzzle.get("entries") or [], ids),
+                      repeat_whys(puzzle.get("entries") or [], ids))))
 
 
 #: Words a clue needs before one copy under ACROSS and another under DOWN is
@@ -1792,9 +1795,10 @@ def check_new_cross_duplicates(old, new, flags):
             continue
         if len(((by[ids[0]].get("clue") or {}).get("text") or "").split()) < CROSS_DUP_WORDS:
             continue
-        flags.append(("SHAPE", new.get("id"), f"{', '.join(ids)}: one long clue on lights of both "
+        flags.append(("SHAPE", new.get("id"), Finding(f"{', '.join(ids)}: one long clue on lights of both "
                       f"lists with different answers, so it was read onto the wrong one: keep it "
-                      f"on the light whose count and answer fit and leave the other missing"))
+                      f"on the light whose count and answer fit and leave the other missing",
+                      repeat_blanks(entries, ids), repeat_whys(entries, ids))))
 
 
 def check_new_misfit(old, new, flags):
@@ -1976,6 +1980,50 @@ class RefusedWrite(ValueError):
     def __init__(self, message, flags):
         super().__init__(message)
         self.flags = flags
+
+
+class Finding(str):
+    """The text of a finding whose remedy is to file clues blank: `.lights` names the lights whose clue the finding
+    says to leave blank for the re-read (a clue that repeats a neighbour's, or holds another's words or a reader's
+    stray mark), and `.whys` the reason each blank light carries: a flawed clue's own words then the flaw (the shape
+    file_archive_org_puzzles.garbled_blank takes, so the clue's line is read again), a repeated clue "the same clue as ...".
+    The text is the same string everywhere a finding is read; only blankable_lights asks for the lights."""
+
+    def __new__(cls, text, lights=(), whys=None):
+        self = super().__new__(cls, text)
+        self.lights = tuple(lights)
+        self.whys = dict(whys or {})  # light id: the reason its blank carries (GARBLED_WHY's shape for a flawed clue)
+        return self
+
+
+def printed_fit(e):
+    """Whether light entry `e` holds a count its print gave (not the grid's: clue.countFrom) that fills it."""
+    clue = e.get("clue") if isinstance(e.get("clue"), dict) else {}
+    return bool(clue.get("enumeration") and clue.get("countFrom") != "grid" and not e.get("group")
+                and sum(enumeration.counts(clue["enumeration"])) == e.get("length"))
+
+
+def repeat_blanks(entries, ids):
+    """The lights of `ids` (lights holding one clue's words) whose clue a write leaves blank: all but the one light whose
+    printed count fills it, when exactly one does (ocr_clues.one_light_each's rule), else every one, as the page cannot say
+    which light the clue is on. The re-read lays the rest."""
+    by = {entry_id(e): e for e in entries}
+    fits = [i for i in ids if i in by and printed_fit(by[i])]
+    return [i for i in ids if not (len(fits) == 1 and i == fits[0])]
+
+
+def repeat_whys(entries, ids):
+    """{light: "the same clue as <the others>"} for the lights repeat_blanks leaves blank (ocr_clues.one_light_each's reason)."""
+    return {i: "the same clue as " + ", ".join(o for o in ids if o != i) for i in repeat_blanks(entries, ids)}
+
+
+def blankable_lights(flags):
+    """{light id: the finding's text} of the lights a refused write's `flags` say to file blank (Finding.lights)."""
+    out = {}
+    for _, _, what in flags:
+        for lid in getattr(what, "lights", ()):
+            out.setdefault(lid, getattr(what, "whys", {}).get(lid) or str(what))
+    return out
 
 
 def annotated_for(ann, word):

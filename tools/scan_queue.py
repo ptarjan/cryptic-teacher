@@ -487,7 +487,14 @@ def held_file(path):
     return held if isinstance(held, dict) else {}
 
 
-def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict):
+def held_words(path):
+    """The ids of the lights whose clue the puzzle file at `path` holds words for."""
+    from groups import entry_id
+    return {entry_id(x) for x in held_file(path).get("entries") or ()
+            if isinstance(x.get("clue"), dict) and (x["clue"].get("text") or "").strip()}
+
+
+def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawed=False):
     """Write `puzzle` to `path`, noting the outcome on `verdict`; True when
     written. A clue holding another clue's or the page's text
     (ocr_clues.bled), or a write puzzle_integrity refuses, is a
@@ -497,15 +504,28 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict):
     Every scan filer files through here, so this is where a reading meets the
     file it replaces: a light the reading gives other words than a held clue a
     source_clue_wrong row prints, or the held words with heading words around
-    them, keeps the held words (keep_held_text), the verdict's heldClues."""
+    them, keeps the held words (keep_held_text), the verdict's heldClues.
+    With `blank_flawed` a write refused over clues the gate says to file blank (puzzle_integrity.Finding: a clue
+    repeated on a second light, holding a neighbour's words or a reader's stray mark) is made again with those
+    clues blank, for the re-read, and files the rest (verdict "blank" and "blankedAtWrite"): the gate is asked
+    of the puzzle as it is written, and a light the held file holds words for is never blanked."""
     vlm_guard(f"{puzzle.get('id')}")
     import ocr_clues
     import puzzle_integrity  # it imports the write path, so not at the top
-    bleed = [f"{e.get('number')}-{e.get('direction')} {why}" for e in puzzle.get("entries") or ()
-             if (why := ocr_clues.bled((e.get("clue") or {}).get("text"), (e.get("clue") or {}).get("asPrinted") or ()))]
-    if bleed:
-        verdict["refusedWrite"] = f"refusing to write {puzzle.get('id')}: " + "; ".join(bleed)
-        return False
+    from groups import entry_id
+    bled = {entry_id(e): why for e in puzzle.get("entries") or ()
+            if (why := ocr_clues.bled((e.get("clue") or {}).get("text"), (e.get("clue") or {}).get("asPrinted") or ()))}
+    bled_why = {entry_id(e): f"{(e['clue'].get('text') or '')!r}: {bled[entry_id(e)]}" for e in puzzle.get("entries") or ()
+                if entry_id(e) in bled}
+    blanked = {}  # light id: why, the clues filed blank to get the write past the gate
+    if bled:
+        # a clue holding another's text or the page's: blank for the re-read, unless the held file has words for it
+        if not blank_flawed or bled.keys() & held_words(path):
+            verdict["refusedWrite"] = f"refusing to write {puzzle.get('id')}: " + "; ".join(f"{k} {v}" for k, v in bled.items())
+            return False
+        import fetch_puzzle
+        puzzle = fetch_puzzle.blank_lights(puzzle, set(bled))
+        blanked.update(bled_why)
     # What the sweep (tools/repair_fetched.py) would mend in this reading is
     # mended as it is filed, so a re-read never costs a second pass.
     import repair_fetched
@@ -515,13 +535,27 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict):
     local = Path(path).exists()
     existed, had = local or on_master(path), answered_whole(path)
     try:
-        write_puzzle_file(path, puzzle, generator=generator)
+        while True:
+            try:
+                write_puzzle_file(path, puzzle, generator=generator)
+                break
+            except puzzle_integrity.RefusedWrite as e:
+                more = {lid: why for lid, why in puzzle_integrity.blankable_lights(e.flags).items()
+                        if lid not in blanked and lid not in held_words(path)}
+                if not blank_flawed or not more:
+                    raise
+                import fetch_puzzle
+                puzzle = fetch_puzzle.blank_lights(puzzle, set(more))
+                blanked.update(more)
     except puzzle_integrity.RefusedWrite as e:
         verdict["refusedWrite"] = str(e)
     except Exception as e:  # any raise: one bad puzzle is a verdict, not a crash
         verdict["writeFailed"] = failure((puzzle.get("id"),), e)
     else:
         verdict["wrote"] = True
+        if blanked:
+            verdict["blankedAtWrite"] = sorted(blanked)
+            verdict["blank"] = {**(verdict.get("blank") or {}), **blanked}
         # A new file counts even when its answers come later (12-04: half the never-read pages filed blank), so a
         # fix reread that only mends held text does not count; the queue's slots go by these (YieldTee).
         # A puzzle master already holds is no new puzzle, however this tree's copy stood (on_master).

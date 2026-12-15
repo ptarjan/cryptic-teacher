@@ -89,7 +89,9 @@ def writer(source, series, puzzles):
         # stay unless the reading corrects them (file_archive_org_puzzles.guard_held).
         import file_archive_org_puzzles
         file_archive_org_puzzles.guard_held(puzzle, Path(target), verdict)
-        return scan_queue.file_puzzle(write_puzzle_file, TOOL, target, puzzle, verdict)
+        # A clue the gate says to file blank (a repeat, a neighbour's words, a stray mark) is filed blank for the
+        # re-read, and the rest of the page files (scan_queue.file_puzzle `blank_flawed`).
+        return scan_queue.file_puzzle(write_puzzle_file, TOOL, target, puzzle, verdict, blank_flawed=True)
     return commit
 
 

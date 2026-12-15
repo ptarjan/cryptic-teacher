@@ -25893,7 +25893,9 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             open_lights = set(blank) | set(t_blank)
             for kind, _, what in e.flags:
                 m = re.match(r"(\d+-(?:across|down)): ", what)
-                if kind in ("SHAPE", "LENGTH") and m and m.group(1) not in open_lights and "blank" not in what:
+                # A finding the write answers by filing its clues blank (puzzle_integrity.Finding) dooms nothing.
+                if kind in ("SHAPE", "LENGTH") and m and m.group(1) not in open_lights and "blank" not in what \
+                        and not getattr(what, "lights", ()):
                     return True
         except Exception:  # a trial that cannot be judged spends no ask less
             pass
@@ -25985,6 +25987,18 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     if LEND_POOL or vlm_on or (blocks and kind != "halves"):
         verdict["_laid"] = {lid: v for lid, v in laid.items() if (v[0] or "").strip() and lid not in blank}
     laid, blank, alike = tail(laid, blank)
+    # FLAWED_BLANK: a clue the write gate says to file blank (puzzle_integrity.Finding: a stray mark, a run of another clue's words, a
+    # clue the page bled into) is blank here, with the flaw as its reason, so the lines below read it again (garbled_lines) and the
+    # VLM's pick is not spent on a page the write would only blank it for; a repeat across the lists needs the answers and is
+    # blanked when the write is made (scan_queue.file_puzzle).
+    flawed = {lid: why for lid, why in flawed_lights(build(
+        n, day, grid, how, laid, edition_of(d, found), leaf, series=filing_series(paper), name=paper.name.format(n),
+        url=page_url(d, found, leaf), printed=alike)).items() if (laid.get(lid) or ("",))[0] and lid not in blank}
+    if flawed:
+        verdict["flawed"] = sorted(flawed)
+        laid = {lid: (("", None, None) if lid in flawed else v) for lid, v in laid.items()}
+        blank = {**blank, **flawed}
+        alike = {lid: got for lid, got in alike.items() if lid not in flawed}
     # INTERLEAVED_CLUES again: the VLM's pick, its list-less columns, the lent and lost lines laid clues after the first
     # check (838's 23d "Hamlet didn't know be kept together, whether or not to 18.Trust Pa to make a take them, climber."
     # was a VLM-merged clue), so the check rules on what the page now holds: such a clue is blank, not filed.
@@ -44604,6 +44618,23 @@ def shared_ends(a, b):
     run, rest_a, rest_b = INTERLEAVED_RUN, a[:len(a) - tail], b[:len(b) - tail]
     ga = {tuple(rest_a[i:i + run]) for i in range(len(rest_a) - run + 1)}
     return not ga & {tuple(rest_b[i:i + run]) for i in range(len(rest_b) - run + 1)}
+
+
+def flawed_lights(puzzle):
+    """{light: why} of the clues puzzle_integrity says to file blank (Finding) when `puzzle`, as read, is written: the gate is asked
+    of a dry-run write of a copy, so the writer's own mends have run, as they will. {} when the write would be refused for anything
+    else, or none."""
+    import puzzle_integrity
+    import tempfile
+    from fetch_puzzle import write_puzzle_file
+    try:
+        with tempfile.TemporaryDirectory() as scratch:
+            write_puzzle_file(Path(scratch) / f"{puzzle['id']}.json", copy.deepcopy(puzzle), generator=TOOL, dry_run=True)
+    except puzzle_integrity.RefusedWrite as e:
+        return puzzle_integrity.blankable_lights(e.flags)
+    except Exception:  # a trial that cannot be judged blanks nothing
+        return {}
+    return {}
 
 
 def interleaved_clues(texts):

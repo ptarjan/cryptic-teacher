@@ -2634,6 +2634,19 @@ def left_count_totals(puzzle, e):
     return {t for t in (e.get("length"), group) if t}
 
 
+def blanked_clue(e):
+    """Entry `e` with its clue filed missing, for the re-read: its enumeration and separators stay, its words and
+    annotation go."""
+    e = {k: v for k, v in e.items() if k != "annotation"}
+    e["clue"] = {**{k: e["clue"][k] for k in ("enumeration", "separators") if k in e["clue"]}, "missing": True}
+    return e
+
+
+def blank_lights(puzzle, lights):
+    """`puzzle` with the clue of each light id in `lights` filed missing (blanked_clue)."""
+    return {**puzzle, "entries": [blanked_clue(e) if entry_id(e) in lights else e for e in puzzle.get("entries") or []]}
+
+
 def mend_left_counts(puzzle, generator=None):
     """`puzzle` with the count a scan reader left on a clue's words taken off (enumeration.left_count), for
     an OCR channel's clue only: a scan's clue ends at its own count, which has its own key. Whatever the count's
@@ -2695,9 +2708,7 @@ def mend_left_counts(puzzle, generator=None):
         for lid in strays:
             if (puzzle.get("id"), lid) in SOURCE_CLUE_WRONG or (puzzle.get("id"), lid) in load_source_table("setter_error"):
                 continue  # a light a correction row names keeps its words, whatever its list repeats
-            e = {k: v for k, v in out[misfit[lid]].items() if k != "annotation"}
-            e["clue"] = {**{k: e["clue"][k] for k in ("enumeration", "separators") if k in e["clue"]}, "missing": True}
-            out[misfit[lid]] = e
+            out[misfit[lid]] = blanked_clue(out[misfit[lid]])
     return puzzle if out is None else {**puzzle, "entries": out}
 
 
