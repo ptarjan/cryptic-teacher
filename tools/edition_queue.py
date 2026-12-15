@@ -1920,6 +1920,21 @@ def blanket_rereads():
     return os.environ.get("CT_BLANKET_REREADS", "") not in ("", "0")
 
 
+#: The blanket reasons of a read of a puzzle's short or missing printed solution: "solution short, ..." (the solution grid's code
+#: moved: solution_current) and "scan stale, answers missing" (the scan's did).
+SOLUTION_BLANKET = ("solution short", "scan stale, answers missing")
+
+
+def supplies_answers(paper, unit, answerless=None):
+    """Whether blanket read `unit` is kept for the answers it can fill: its reason is one of SOLUTION_BLANKET and its edition (its
+    own page, or a page it needs) is the page of a filed puzzle with every clue and a blank answer, or prints such a puzzle's
+    solution (solution_serving.supplies). 12-15: only_evidence dropped 1,763 of 1,766 such reads; 113 of them stood for puzzles
+    lacking answers (50 their own). Once read by the code now in force the planner no longer gives the reason (fa's
+    solution_current / scan_current compare the row's key with the code's), so it is kept only until then, and again only
+    when that code moves (a fix for the failure): a read that filled nothing is not kept for ever."""
+    return (unit.get("reason") or "").startswith(SOLUTION_BLANKET) and solution_serving.supplies(paper, unit, answerless) > 0
+
+
 def only_evidence(paper, scans, reads, out=None):
     """`scans`, `reads` (fa.plan's units of one paper) without the blanket
     rereads, each kept read carrying "detail" (the puzzle and what the
@@ -1928,7 +1943,8 @@ def only_evidence(paper, scans, reads, out=None):
     # A read fa.likely() predicts to file a puzzle whole (e.g. "answers linked": a scan now links the
     # printed solution of a puzzle filed without answers) is evidence too. Paul 10-21: filling the
     # Times answers printed in the papers takes priority over the other papers.
-    reads = [u for u in reads if evidence_reason(u["reason"]) or year_evidence(u) or fa.likely_gain(u) > 0]
+    reads = [u for u in reads if evidence_reason(u["reason"]) or year_evidence(u) or fa.likely_gain(u) > 0
+             or supplies_answers(paper, u)]
     # Paul 10-21: "The goal is to get the solutions to the puzzles that have all their clues already in
     # hand but no solutions." The Times scans kept for that are fa.HOST_SCAN's alone (planned by
     # fa.solution_hosts: the one issue printing such a puzzle's solution, OCR with no VLM ask); once

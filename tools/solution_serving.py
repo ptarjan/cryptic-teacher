@@ -71,6 +71,41 @@ def _date(unit):
         return None
 
 
+_COUNTED = {}
+
+
+def _answerless(series):
+    """(the dates of `series`' answerless puzzles, serving_counts of them), kept while unanswered_days is."""
+    days = unanswered_days(series)
+    got = _COUNTED.get(series)
+    if got is None or got[0] is not days:
+        got = _COUNTED[series] = (days, frozenset(days), serving_counts(series, days))
+    return got[1], got[2]
+
+
+def _rel_date(rel):
+    """The date an edition's rel names ("GaleFT1994UKEnglish/1994-04-26", "NewsUK1999UKEnglish/1999-02-09_66432"), or None."""
+    name = str(rel).rpartition("/")[2]
+    try:
+        return datetime.date.fromisoformat(name[:10])
+    except ValueError:
+        return None
+
+
+def supplies(paper, unit, answerless=None):
+    """How many filed puzzles with every clue and a blank answer (fa.answerless_puzzles; a cold solve's filled ones are none)
+    the edition of `unit` (its own date, or the date of a page its `needs` name) is or prints the solution of: its own puzzle
+    lacks answers, or it is a host of one (host_dates). 0 for a paper of no series or a unit naming no date. `answerless`:
+    {series: (dates, serving_counts)} (tests); else worked out from the filed puzzles."""
+    days = {d for d in (_rel_date(r) for r in (unit.get("rel"), *(unit.get("needs") or ()))) if d}
+    paperobj = _papers().get(paper)
+    if not days or paperobj is None:
+        return 0
+    series = fa.filing_series(paperobj)
+    own, counts = (answerless or {}).get(series) or _answerless(series)
+    return sum((d in own) + counts.get(d, 0) for d in days)
+
+
 def tag(scans, reads, counts=None):
     """(scans, reads) ((rank, paper's place, plan's place, unit) tuples) with each unit of an edition that prints a
     filed puzzle's missing answers carrying "serves": how many such puzzles. `counts`: {series: serving_counts()}

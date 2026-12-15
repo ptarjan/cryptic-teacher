@@ -122,6 +122,33 @@ check("a fix reread waits while solution reads ready to start would take all the
       [True, True, True, False, False, False, True])
 check("rereads_room and fix_yields share one count of the solution reads ready",
       (hasattr(eq._Dispatch, "solutions_ready"), eq._Dispatch.solutions_ready_n), (True, None))
+# 12-15: only_evidence dropped 1,763 of 1,766 "solution short ..." / "scan stale, answers missing" reads; 113 stood for a puzzle with a blank
+# answer. Kept now when their edition is such a puzzle's page or prints its solution, with the scan they need; not for ever.
+_days = {"ftcryptic": [D(1994, 4, 26)]}
+_real_days, ss.unanswered_days = ss.unanswered_days, lambda series, now=None: _days.get(series, [])
+ss._COUNTED.clear()
+try:
+    _own = {"rel": "GaleFT1994UKEnglish/1994-04-26", "reason": "scan stale, answers missing", "needs": ["GaleFT1994UKEnglish/1994-04-26"]}
+    _host = {"rel": "GaleFT1994UKEnglish/1994-04-27", "reason": "solution short, read by other code", "needs": []}  # the next day: a host of the 04-26 puzzle
+    _via = {"rel": "GaleFT1994UKEnglish/1994-06-01", "reason": "solution short, read by other code", "needs": ["GaleFT1994UKEnglish/1994-04-27"]}
+    _no = {"rel": "GaleFT1994UKEnglish/1994-06-01", "reason": "solution short, read by other code", "needs": []}
+    _other = {**_own, "reason": "inputs changed"}
+    _undated = {"rel": "G/0", "reason": "scan stale, answers missing", "needs": ["G/1"]}
+    _scan = {"rel": "GaleFT1994UKEnglish/1994-04-26", "reason": "scan stale", "kind": "scan"}
+    _far = {"rel": "GaleFT1994UKEnglish/1994-07-01", "reason": "scan stale", "kind": "scan"}
+    _sc, _rd = eq.only_evidence("ft", [_scan, _far], [_own, _host, _via, _no, _other, _undated])
+    check("a solution read of a puzzle lacking answers, or of its host (own page or a needed one), is kept; the rest stay out",
+          [u["rel"] + "|" + u["reason"][:12] for u in _rd], [_own["rel"] + "|scan stale, ", _host["rel"] + "|solution sho", _via["rel"] + "|solution sho"])
+    check("the scan a kept read needs is kept, another stale scan is not", [u["rel"] for u in _sc], [_scan["rel"]])
+    check("supplies counts its own puzzle and the ones it hosts", (ss.supplies("ft", _own), ss.supplies("ft", _host), ss.supplies("ft", _no), ss.supplies("nobody", _own)),
+          (1, 1, 0, 0))
+    _days["ftcryptic"] = []  # filled since: it is no longer kept (the plan drops it once read by the code in force, its row's key being current)
+    ss._COUNTED.clear()
+    check("a puzzle that got its answers no longer keeps its read", [u["rel"] for u in eq.only_evidence("ft", [], [_own, _host])[1]], [])
+finally:
+    ss.unanswered_days = _real_days
+    ss._COUNTED.clear()
+check("blanket solution reasons", eq.SOLUTION_BLANKET, ("solution short", "scan stale, answers missing"))
 check("never_read_unit", [eq.never_read_unit(u) for u in (unit("read", "ft", "k/1", "2000-01-01"), held, unit("scan", "ft", "k/2", "2000-01-02"),
                                                          unit("read", "ft", "k/3", "2000-01-03", reason="never read (Gale fetch)"))],
       [True, False, False, True])
