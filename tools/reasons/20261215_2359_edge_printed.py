@@ -13,7 +13,7 @@ SCHEMA repeats an item), the puzzle not held, no specific fix due."""
 from fix_reasons import Reason
 
 TEXT = "page whose write the gate refused over a clue's asPrinted (a cut word's piece the longer line made whole, or a token twice), for every paper"
-REREAD = "2026-12-15T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-15T15:43:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def refused_over_printed(why):
