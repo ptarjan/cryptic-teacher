@@ -1032,7 +1032,8 @@ def arrange_first_reads(planned, out=None):
     try:
         counts = FIRST_READS_TALLY.counts(plan_saved.tally_identity())
         first_reads.warm_shapes([u["rel"] for u in reads if first_reads.is_first_read(u)], fetch_ao.downloads.ARCHIVE_ORG)
-        new, scouts, held = first_reads.arrange(reads, counts, newest_first_papers() | {"times"}, LAST_PAPERS)
+        new, scouts, held = first_reads.arrange(reads, counts, newest_first_papers() | {"times"}, LAST_PAPERS,
+                                                 order=FIRST_READS_TALLY.standing())
         if scouts or held:
             line = first_reads.log_line(new, scouts, held)
             if out is not None and line:
@@ -3560,7 +3561,7 @@ def ordered_by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=fro
 def fresh_worse(fresh, planned, counts=None):
     """The `fresh` units whose paper-decade's first reads measure below those of the first never-read unit in `planned`
     (arrange_first_reads puts the best group first); a scout or a LAST_PAPERS unit leads by no yield. None when the
-    plan holds no such unit. `counts`: first_reads.valid_counts' (the live tally when None)."""
+    plan holds no such unit. `counts`: first_reads.standing_counts' (the live tally when None)."""
     if not fresh:
         return []
     lead = next((u for u in planned if u.get("reason") in ("never read", "never scanned") and not u.get("scout")
@@ -3568,7 +3569,7 @@ def fresh_worse(fresh, planned, counts=None):
                  and u.get("paper") not in newest_first_papers() and u.get("paper") != "times"), None)
     if lead is None:
         return []
-    counts = FIRST_READS_TALLY.counts(plan_saved.tally_identity()) if counts is None else counts
+    counts = FIRST_READS_TALLY.standing() if counts is None else counts
     best = first_reads.share(counts, first_reads.group_of(lead["rel"]))
     return [u for u in fresh if first_reads.share(counts, first_reads.group_of(u["rel"])) < best]
 

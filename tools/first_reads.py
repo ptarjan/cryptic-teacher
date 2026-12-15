@@ -10,8 +10,11 @@ seeing it. The rule (no paper or year named):
           up to BATCH of its pages, spread evenly over its dates, ahead of every other never-read read (and the
           scans they wait on, scouts_scans), one page of each group in turn.
   order   the other never-read reads of a paper go by their group's measured share of first reads that filed
-          ((ok + 1) / (n + 2): an unmeasured group 0.5), best first across ALL papers, date order kept inside a
-          group; a page with held puzzles behind them, the pages of LAST_PAPERS behind all.
+          ((ok + p) / (n + 1), p the share of all groups together: what an unmeasured group gets), best first across
+          ALL papers, date order kept inside a group; a page with held puzzles behind them, the pages of LAST_PAPERS
+          behind all. Filed and failed reads count alike here (standing_counts): 12-15, the failures of a group filing
+          0 of 16 aged out, it stood as unmeasured at 0.5, above every group that files a third of its pages, and all
+          95 of its pages (puzzles held already) were read at once, for nothing, not its 4 scouts.
   age     a filed first read counts for OK_HOURS, a failed one only for FAIL_HOURS: a failing group gets fresh scouts
           every day. 12-10: failures stood 6 hours and only under one code identity, so 16 groups each owed 20 scouts
           (and their ~7 scans each) several times a day, every never-read slot and scan went to scouts, and new
@@ -136,9 +139,24 @@ def valid_counts(rows, now, code):
     return out
 
 
+def standing_counts(rows, now):
+    """{group: [filed, outcomes]} of every tally row of the last OK_HOURS, filed or failed: what the order goes by.
+    valid_counts, which drops the failures sooner, only says when a group is due fresh scouts."""
+    out = {}
+    for when, g, ok, *_ in rows:
+        if now - when <= OK_HOURS * 3600:
+            n = out.setdefault(g, [0, 0])
+            n[0] += 1 if ok else 0
+            n[1] += 1
+    return out
+
+
 def share(counts, g):
+    """Group `g`'s share of first reads that filed, drawn by one read towards the share of all groups together (0.5 when
+    nothing is measured): a group with no outcome stands among the measured ones, not above them."""
+    filed, read = (sum(c[i] for c in counts.values()) for i in (0, 1))
     ok, n = counts.get(g, (0, 0))
-    return (ok + 1) / (n + 2)
+    return (ok + (filed / read if read else 0.5)) / (n + 1)
 
 
 def spread(pages, k):
@@ -148,14 +166,16 @@ def spread(pages, k):
     return [pages[int((i + 0.5) * len(pages) / k)] for i in range(k)]
 
 
-def arrange(reads, counts, exempt=(), last=()):
+def arrange(reads, counts, exempt=(), last=(), order=None):
     """(reads in the new order, scouts, held) for the plan's `reads` (units in dispatch order).
     Only the slots of never-read reads of papers not in `exempt` change hands; every other unit keeps its place.
     `scouts` are the units leading (copies marked "scout": the queue runs at most one scout unit at a time), then
     every other never-read read of every paper, best group first (12-10: equal turns by paper gave a group yielding
     51% new puzzles the same share of slots as papers yielding none); a page whose puzzles are held already goes
     behind the others, and the units of `last` (LAST_PAPERS) behind those. `held` [(group, filed, outcomes, pages)]
-    are the groups behind a better group of their paper."""
+    are the groups behind a better group of their paper. `counts` says which groups are due scouts; `order`
+    (standing_counts; `counts` when None) is what the groups are ordered by."""
+    order = counts if order is None else order
     slots = [i for i, u in enumerate(reads) if is_first_read(u) and u.get("paper") not in exempt]
     if not slots:
         return reads, [], []
@@ -169,20 +189,21 @@ def arrange(reads, counts, exempt=(), last=()):
             pool = sorted(us, key=lambda u: u.get("date") or u["rel"])
             # a page whose puzzles are held already cannot show whether the group yields new ones
             picked += spread([u for u in pool if not u.get("heldPuzzles")] or pool, min(BATCH, TARGET - n))
+    shares = {g: share(order, g) for g in by_group}
     lead = {id(u) for u in picked}
     scouts = [{**u, "scout": True} for u in picked]
     # the remaining units of every paper, best group first (stable: the old order inside a group and among equals)
     rest = [reads[i] for i in slots if id(reads[i]) not in lead]
-    rest.sort(key=lambda u: (u.get("paper") in last, bool(u.get("heldPuzzles")), -share(counts, group_of(u["rel"]))))
+    rest.sort(key=lambda u: (u.get("paper") in last, bool(u.get("heldPuzzles")), -shares[group_of(u["rel"])]))
     out = list(reads)
     for i, u in zip(slots, scouts + rest):
         out[i] = u
     best = {}
     for g, us in by_group.items():
         p = us[0].get("paper")
-        best[p] = max(best.get(p, 0), share(counts, g))
-    held = sorted(((g, *counts[g], len(us)) for g, us in by_group.items()
-                   if g in counts and share(counts, g) < best[us[0].get("paper")]), key=lambda t: -t[3])
+        best[p] = max(best.get(p, 0), shares[g])
+    held = sorted(((g, *order[g], len(us)) for g, us in by_group.items()
+                   if g in order and shares[g] < best[us[0].get("paper")]), key=lambda t: -t[3])
     return out, scouts, held
 
 
@@ -266,3 +287,6 @@ class Tally:
 
     def counts(self, code):
         return valid_counts(self.rows(), self.clock(), code)
+
+    def standing(self):
+        return standing_counts(self.rows(), self.clock())

@@ -161,5 +161,15 @@ _o, _sc, _ = F.arrange(_hp, {})
 check("a scout is a page with no puzzle held", _sc and not any(u.get("heldPuzzles") for u in _sc), len(_sc))
 check("no page is dropped", len(_o) == 30)
 
+# 12-15: a group whose failures aged out is scouted again, but keeps its place by every outcome of the last OK_HOURS.
+_stale = [[NOW - (F.FAIL_HOURS + 1) * 3600, "GaleIndependent 1980s", 0, CODE, 1]] * 16
+_rows = _stale + [[NOW - 60, "GaleTelegraph 1950s", int(i < 6), CODE, 1] for i in range(20)] + [[NOW - 60, "GaleTelegraph 1960s", int(i < 12), CODE, 1] for i in range(20)]
+_o, _sc, _ = F.arrange(reads, F.valid_counts(_rows, NOW, CODE), order=F.standing_counts(_rows, NOW))
+_after = [u for u in _o if F.is_first_read(u)][len(_sc):]
+check("a group failing all its reads is scouted again when they age out, its other pages last",
+      len(_sc) == 4 and all(u["paper"] == "galeindependent" for u in _sc + _after[-46:]), len(_sc))
+check("an unmeasured group stands between the groups above and below the share of all together",
+      F.share({"a": [12, 20], "b": [2, 20]}, "b") < F.share({"a": [12, 20], "b": [2, 20]}, "c") < F.share({"a": [12, 20], "b": [2, 20]}, "a"))
+
 print("first reads:", "all checks passed" if not fails else f"FAILED {fails}")
 raise SystemExit(1 if fails else 0)
