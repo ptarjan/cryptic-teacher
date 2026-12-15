@@ -140,7 +140,9 @@ def jumbo():
     p, why = f.convert(j, datetime.date(2017, 9, 9))
     s = feed("Sunday Times Cryptic No 4580", "Cryptic")
     m = feed("Mephisto No 3000", "Cryptic")
-    kinds = [f.kind_of(x) for x in (j, d, c, s, m)]
+    j17 = feed("Times Cryptic Jumbo No 1274", "Jumbo")  # mid-2017: both Jumbos typed "Jumbo"
+    c17 = feed("Times Concise Jumbo No 1274", "Jumbo")
+    kinds = [f.kind_of(x) for x in (j, d, c, s, m, j17, c17)]
     sundays = [x.isoformat() for x in f.jumbo_dates(4581, {4580: datetime.date(2014, 3, 9)}, {},
                                                      f.SUNDAY_TIMES)]
     refused = f.convert(c, datetime.date(2017, 9, 9))[1]
@@ -154,7 +156,7 @@ def jumbo():
 check("a Jumbo is told from a Daily by its title and files as timesjumbo; the Concise Jumbo "
       "is no kind and refused; candidate dates run weekly from the neighbour, Saturday first",
       """('timesjumbo-1284', 'timesjumbo', 1284)
-['Cryptic Jumbo', 'Cryptic', None, 'Sunday Times', 'Mephisto']
+['Cryptic Jumbo', 'Cryptic', None, 'Sunday Times', 'Mephisto', 'Cryptic Jumbo', None]
 not a puzzle this tool files (Concise)
 ['2017-09-09', '2017-09-08', '2017-09-07']
 ['2014-03-16']

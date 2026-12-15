@@ -137,15 +137,18 @@ def fetch(date, pid):
 
 def kind_of(data):
     """QUICK, DAILY or JUMBO, or None for any other puzzle (Concise, Concise
-    Jumbo, ...). A Jumbo is told from a Daily by its title, never filed as one."""
+    Jumbo, ...). A Jumbo is told from a Daily by its title, never filed as one.
+    In mid-2017 the feed types both Jumbos, cryptic and concise, "Jumbo"."""
     copy = data["copy"]
     kind = copy.get("crosswordtype")
     title = copy.get("title") or data.get("headline") or ""
     for pattern, which in TITLE_KINDS:
         if pattern.search(title) and kind != "Concise":
             return which
-    if kind == DAILY:
-        return JUMBO if re.search(r"\bJumbo\b", title, re.I) else DAILY
+    if kind in (DAILY, "Jumbo"):
+        if re.search(r"\bJumbo\b", title, re.I):
+            return None if re.search(r"\bConcise\b", title, re.I) else JUMBO
+        return DAILY if kind == DAILY else None
     return kind if kind == QUICK else None
 
 
