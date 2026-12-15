@@ -43518,7 +43518,11 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
             commit(held_at, filled_in, verdict)
     if held_path.exists() and not verdict.get("answersOnly") and verdict.get("cutReply"):
         # CUT_CLOSEUP: a held clue cut short, its words a run of one page reader's whole clue that a close-up of the page spells the same.
-        cut = cut_mended(held_path, verdict["cutReply"])
+        try:
+            cut = cut_mended(held_path, verdict["cutReply"])
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+            cut = None  # the held file stands as it was; the next read asks again
+            verdict["cutMendFailed"] = True
         if cut is not None:
             verdict["cutMended"] = cut[1]
             commit(held_at, cut[0], verdict)
