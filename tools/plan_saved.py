@@ -153,22 +153,84 @@ def _reason_facts(tools, mods, only=None):
     return names - modules, modules
 
 
-def _top_level(tools):
-    """A hash of fa's module-level statements that are not definitions (code_reach follows definitions by name only)."""
+def _top_level(tools, module=FA):
+    """A hash of `module`'s (fa by default) module-level statements that are not definitions (code_reach follows
+    definitions by name only)."""
     import code_reach
 
     def answer():
-        body = code_reach._parsed(tools / f"{FA}.py").tree.body
+        body = code_reach._parsed(tools / f"{module}.py").tree.body
         keep = [ast.dump(n) for i, n in enumerate(body)
                 if not isinstance(n, _DEFS) and not (i == 0 and isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant))]
         return hashlib.sha1("\n".join(keep).encode()).hexdigest()
-    return code_reach._kept(["plan_saved.top", FA], answer)
+    return code_reach._kept(["plan_saved.top", module], answer)
+
+
+#: Modules the registry itself is made of: hashed whole whatever the reasons name of them (fix_reasons.registered() loads
+#: every reason by file name, so the module's every definition is the planner's).
+WHOLE = ("fix_reasons",)
+
+
+def _module_uses(tools, mods, modules, only=None):
+    """{module: the names the registered reasons take of it} for each of `modules` (_reason_facts' second answer), or None
+    for a module that is to be hashed whole: one in WHOLE, one a reason takes by `import *` or in any way but by the name of
+    one of its attributes (`mod.name`, `from mod import name`, `fa.mod.name`, `from fa import mod` then `mod.name`: a module
+    passed on, assigned or called is a doubt), or one the reasons name no attribute of. Used by reach_identity: a reason
+    that calls `ocr_clues.is_word` depends on that function and what it reaches (code_reach.key), not on the other 280 KB
+    of the reader's file."""
+    uses = {m: set() for m in modules}
+    whole = set(WHOLE)
+    for path in _reason_files(tools, only):
+        tree = ast.parse(path.read_bytes())
+        parent = {id(c): n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
+        fa_alias, mod_alias = {FA}, {}
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Import):
+                for a in n.names:
+                    top = a.name.split(".")[0]
+                    if top == FA:
+                        fa_alias.add(a.asname or a.name)
+                    elif top in uses:
+                        if "." in a.name:
+                            whole.add(top)
+                        else:
+                            mod_alias[a.asname or a.name] = top
+            elif isinstance(n, ast.ImportFrom) and n.module and not n.level:
+                top = n.module.split(".")[0]
+                if top == FA:
+                    for a in n.names:
+                        if a.name in uses:
+                            mod_alias[a.asname or a.name] = a.name
+                elif top in uses:
+                    if "." in n.module:
+                        whole.add(top)
+                    for a in n.names:
+                        if a.name == "*":
+                            whole.add(top)
+                        else:
+                            uses[top].add(a.name)
+
+        def take(node, module):
+            up = parent.get(id(node))
+            if isinstance(up, ast.Attribute) and up.value is node and isinstance(up.ctx, ast.Load):
+                uses[module].add(up.attr)
+            else:
+                whole.add(module)
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Name) and n.id in mod_alias:
+                take(n, mod_alias[n.id])
+            elif (isinstance(n, ast.Attribute) and n.attr in uses and isinstance(n.value, ast.Name)
+                  and n.value.id in fa_alias):
+                take(n, n.attr)
+    return {m: None if m in whole or not uses[m] else tuple(sorted(uses[m])) for m in modules}
 
 
 def reach_identity(tools=TOOLS, only=None):
     """A hash of the code a plan is made of and no more: the definitions fa.plan reaches by name (code_reach.key: across
     this repo's modules, a def's syntax tree with comments and docstrings left out), those the registered reasons name, fa's
-    own module-level statements, the registry and each reason file's bytes, and whole the other modules a reason loads.
+    own module-level statements, the registry and each reason file's bytes, and of each other module a reason loads the
+    names it takes of it (_module_uses: what they reach by code_reach.key, and the module's statements outside definitions;
+    the whole file only for the registry or a module a reason uses in a way the names do not tell).
     An edit of the reader (read_page, scan, a filer's own helpers) moves none of it: the plan's inputs it changes are in
     the stamp (the scan and solution keys) already. Raises when `tools` is not the tree code_reach reads, or on any
     doubt (reason_facts): the caller falls back to files_identity. `only` (a set of reason file stems): the identity the planner
@@ -181,8 +243,12 @@ def reach_identity(tools=TOOLS, only=None):
     h = hashlib.sha1(f"plan_saved {VERSION} reach".encode())
     h.update(code_reach.key(FA, sorted(set(ROOTS) | names)).encode())
     h.update(_top_level(Path(tools)).encode())
+    uses = _module_uses(Path(tools), mods, modules, only)
     for m in sorted(modules):
-        h.update(m.encode() + b"\0" + hashlib.sha1((Path(tools) / f"{m}.py").read_bytes()).digest())
+        if uses[m] is None:
+            h.update(m.encode() + b"\0" + hashlib.sha1((Path(tools) / f"{m}.py").read_bytes()).digest())
+        else:
+            h.update(m.encode() + b"\0reach\0" + code_reach.key(m, uses[m]).encode() + _top_level(Path(tools), m).encode())
     for p in _reason_files(tools, only):
         h.update(p.name.encode() + b"\0" + hashlib.sha1(p.read_bytes()).digest())
     return h.hexdigest()

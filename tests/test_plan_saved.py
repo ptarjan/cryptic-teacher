@@ -221,6 +221,87 @@ check("a reason file's bytes move it", True, moved("reasons/20261201_0000_a.py",
 check("... a new reason file", True, (put("reasons/20261202_0000_b.py", REASON_TEXT.replace("'a'", "'b'")), plan_saved.reach_identity(reach_tools) != r0)[1])
 (reach_tools / "reasons" / "20261202_0000_b.py").unlink()
 check("... and the tree put back is the same identity", r0, plan_saved.reach_identity(reach_tools))
+# --- a reader module a reason takes one name of: its other definitions move nothing (12-15: an edit of gale_jumbo_read or
+# ocr_clues, whole files hashed for one name each, replanned every paper for 40 minutes; 5 of the 6 plans since 07:47 were so)
+READER = ("TOP = 1\nif TOP:\n    LATE = 2\n\n"
+          "def used(x):\n    return inner(x) + 1\n\ndef inner(x):\n    return x\n\n"
+          "def unused(x):\n    return x + 5\n\nclass Odd:\n    def dull(self):\n        return 1\n")
+def reason_using(stem, text):
+    put(f"reasons/{stem}.py", REASON_TEXT.replace("'a'", repr(stem)).replace("return fa.reason_helper(row)", text))
+put("reader.py", READER)
+reason_using("20261204_0000_d", "return fa.reason_helper(row) + reader.used(row)")
+(reach_tools / "reasons" / "20261204_0000_d.py").write_text(
+    "import reader\n" + (reach_tools / "reasons" / "20261204_0000_d.py").read_text())
+r1 = plan_saved.reach_identity(reach_tools)
+check("a reason that calls one function of a reader module: the module's uses are that name", ("used",), plan_saved._module_uses(
+    reach_tools, {p.stem for p in reach_tools.glob("*.py")}, {"reader", "fix_reasons"}).get("reader"))
+def moved1(rel, old, new):
+    path = reach_tools / rel
+    before = path.read_text()
+    assert old in before, (rel, old)
+    path.write_text(before.replace(old, new))
+    try:
+        return plan_saved.reach_identity(reach_tools) != r1
+    finally:
+        path.write_text(before)
+check("an edit of a function of that module no reason names moves nothing", False, moved1("reader.py", "return x + 5", "return x + 6"))
+check("... nor of a class it does not use, nor a comment added to the one used", False,
+      moved1("reader.py", "return 1\n", "return 2\n") or moved1("reader.py", "def used(x):\n", "def used(x):\n    # why\n"))
+check("... nor a new function added to it", False, moved1("reader.py", "def unused(x):", "def fresh(x):\n    return 0\n\ndef unused(x):"))
+check("an edit of the function the reason calls moves it", True, moved1("reader.py", "+ 1\n\ndef inner", "+ 2\n\ndef inner"))
+check("... one that function calls", True, moved1("reader.py", "def inner(x):\n    return x", "def inner(x):\n    return x * 2"))
+check("... a statement of the module that runs at import", True, moved1("reader.py", "LATE = 2", "LATE = 3"))
+check("... a change of the name the reason calls", True, moved1("reasons/20261204_0000_d.py", "reader.used(row)", "reader.unused(row)"))
+check("the registry module is hashed whole: a definition no reason names moves it", True,
+      moved1("fix_reasons.py", "def due(p):\n    return 0\n", "def due(p):\n    return 0\n\ndef other():\n    return 1\n"))
+# the other ways a reason can take a module are doubts: the whole file stands in
+for what, text in (("from-import", ("from reader import used\n", "return used(row)")),
+                   ("through fa", ("", "return fa.reader.used(row)")),
+                   ("module passed on", ("import reader\n", "return len(dir(reader))")),
+                   ("module assigned", ("import reader\n", "r = reader\n    return r.used(row)"))):
+    (reach_tools / "reasons" / "20261204_0000_d.py").write_text(
+        text[0] + REASON_TEXT.replace("'a'", "'d'").replace("return fa.reason_helper(row)", text[1]))
+    r1 = plan_saved.reach_identity(reach_tools)
+    whole = what in ("module passed on", "module assigned")
+    check(f"a reason taking the module {what}: an edit of an unused function " + ("moves it (a doubt)" if whole else "moves nothing"),
+          whole, moved1("reader.py", "return x + 5", "return x + 6"))
+    check(f"... and an edit of the function used moves it ({what})", True, moved1("reader.py", "+ 1\n\ndef inner", "+ 2\n\ndef inner"))
+# a saved plan stands through an edit of a function no reason names, and is made again through any edit a reason does name
+reason_using("20261204_0000_d", "return fa.reason_helper(row) + reader.used(row)")
+(reach_tools / "reasons" / "20261204_0000_d.py").write_text("import reader\n" + (reach_tools / "reasons" / "20261204_0000_d.py").read_text())
+made_with = plan_saved.reach_identity(reach_tools)
+check("saved under that identity", True, plan_saved.save("reader-paper", tmp, None, (), st0, ledger, scans, reads, dirs, code=made_with))
+def now_with(old, new):
+    path = reach_tools / "reader.py"
+    before = path.read_text()
+    path.write_text(before.replace(old, new))
+    try:
+        code = plan_saved.reach_identity(reach_tools)
+        return plan_saved.reuse("reader-paper", tmp, None, (), st0, code=code), plan_saved.why_not()
+    finally:
+        path.write_text(before)
+got, why = now_with("return x + 5", "return x + 6")
+check("an edit of a function of the reader no reason names: the saved plan is taken whole", (scans, reads, dirs), got[:3] if got else (None, why))
+got, why = now_with("+ 1\n\ndef inner", "+ 2\n\ndef inner")
+check("an edit of the function a reason calls: planned again", (None, True), (got, why.startswith("made by other code")))
+# a new reread reason landed with an edit of the reader's unrelated code: the planner's code with the older reasons is what the
+# saved plan was made by (so added_reasons can take it, claims() then says whether the new reason selects a row of the paper)
+before_ids = plan_saved.reach_identity(reach_tools), sorted(p.stem for p in (reach_tools / "reasons").glob("*.py"))
+put("reasons/20261205_0000_e.py", REASON_TEXT.replace("'a'", "'e'").replace("return fa.reason_helper(row)", "return row.get('x') == 1"))
+(reach_tools / "reader.py").write_text(READER.replace("return x + 5", "return x + 6"))
+check("a new reason beside an edit of the reader's unused code: the old reasons' identity is the saved one", before_ids[0],
+      plan_saved.reach_identity(reach_tools, only=set(before_ids[1])))
+check("... and the full identity moved (the new reason is in it)", True, plan_saved.reach_identity(reach_tools) != before_ids[0])
+(reach_tools / "reader.py").write_text(READER)
+(reach_tools / "reasons" / "20261205_0000_e.py").unlink()
+reason_using("20261204_0000_d", "return fa.reason_helper(row) + reader.used(row) + 1")
+(reach_tools / "reasons" / "20261204_0000_d.py").write_text("import reader\n" + (reach_tools / "reasons" / "20261204_0000_d.py").read_text())
+check("a reason file changed (a new reason text for the same pages): planned again", None,
+      plan_saved.reuse("reader-paper", tmp, None, (), st0, code=plan_saved.reach_identity(reach_tools)))
+(reach_tools / "reasons" / "20261204_0000_d.py").unlink()
+(reach_tools / "reader.py").unlink()
+check("... and the tree put back is the same identity again", r0, plan_saved.reach_identity(reach_tools))
+
 put("reasons/20261203_0000_c.py", "from file_archive_org_puzzles import *\n")
 check("a reason with a star import is a doubt: the files' identity stands in", plan_saved.files_identity(reach_tools), plan_saved.code_identity(reach_tools))
 (reach_tools / "reasons" / "20261203_0000_c.py").unlink()
