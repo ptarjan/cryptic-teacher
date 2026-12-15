@@ -16,14 +16,15 @@ row is read again."""
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page whose Down clues lost their line ends at the window's right edge, read again with the whole lines"
-REREAD = "2026-12-15T04:11:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-15T23:59:00+00:00"  # ahead on purpose: the lander stamps the push minute (UTC)
 #: The windows whose choice says the first window ended inside the print.
 CUT_WINDOWS = ("grow", "ringed", "overhang")
 
 
 def cut_record(v):
-    """Whether verdict `v` is a puzzle written and not complete (no refusal) whose record shows a cut window."""
-    return isinstance(v, dict) and not v.get("refused") and not v.get("skip") and not v.get("complete") and v.get("wrote") \
+    """Whether verdict `v` is a puzzle written and not complete (no refusal) whose record shows a cut window; one the corpus already
+    holds whole (heldWhole) only where a clue is known cut."""
+    return isinstance(v, dict) and (v.get("cutClues") or not v.get("heldWhole")) and not v.get("refused") and not v.get("skip") and not v.get("complete") and v.get("wrote") \
         and bool(v.get("edgeExtended") or v.get("cutClues") or v.get("window") in CUT_WINDOWS)
 
 
