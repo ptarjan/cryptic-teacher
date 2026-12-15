@@ -632,6 +632,12 @@ def jumbo_centres(date, last_id, ids_by_date):
     for k in sorted(range(-JUMBO_CENTRE_DAYS, JUMBO_CENTRE_DAYS + 1), key=abs):
         d = date + datetime.timedelta(days=k)
         out += ids_by_date.get(d, []) + HINTS.get(d, [])
+    if not any(i for i in out if i != last_id):
+        # No id known that week (2018-2020 have none cached): straight-line
+        # between the nearest dates either side that have some.
+        mid = {d: sorted(v)[len(v) // 2] for d, v in ids_by_date.items() if v}
+        if mid:
+            out.append(interpolated_id(date, mid))
     return list(dict.fromkeys(out))
 
 

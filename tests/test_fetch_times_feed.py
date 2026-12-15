@@ -175,6 +175,18 @@ def drop():
     return f"{out} after {len(calls)} tries, waited {waits}"
 
 
+def seeded():
+    """A date with no id known that week is seeded between its neighbours."""
+    f.HINTS = {}
+    ids = {datetime.date(2017, 12, 1): [100, 120], datetime.date(2018, 12, 1): [1100]}
+    mid = f.jumbo_centres(datetime.date(2018, 6, 1), None, ids)
+    near = f.jumbo_centres(datetime.date(2017, 12, 2), 5, ids)
+    return f"{mid} {near}"
+
+
+check("a week with no known id is seeded by interpolation; a known week is not",
+      "[609] [5, 100, 120]", seeded())
+
 check("a cache write is retried through a share drop",
       "written after 3 tries, waited [60, 60]", drop())
 
