@@ -410,11 +410,10 @@ check("a word near cryptic is not the Concise's", False, gj.concise_alike("orypt
 check("Jumbo is no cryptic title", False, gj.cryptic_alike("Jumbo"))
 _t = {"file": "x", "version": gj.VERSION, "refused": gj.CONCISE_REFUSAL}
 check("concise-refused, unstamped: due", False, gj.read_done(_t))
-check("concise-refused, stamped: done", True, gj.read_done({**_t, "titleFix": gj.TITLE_FIX}))
+check("concise-refused, stamped: done", True, gj.read_done({**_t, "titleFix": gj.TITLE_FIX, "columnFix": gj.COLUMN_FIX}))
 check("no-lists refusal, unstamped: due", False, gj.read_done({**_t, "refused": gj.NO_LISTS}))
 check("another refusal is no title row", False, gj.title_due({**_t, "refused": gj.NO_NUMBER}))
 
-print("FAILED" if fails else "all ok")
 # DISPUTE_FIX: a disputed word's blank light, or a lists-found page with no blank light, is read again once
 _d = {"file": "x", "version": 1, "agreed": 29, "lights": 30, "whole": False, "blank": ["5-down"],
       "why": {"5-down": "both read 'bk', not a word"}}
@@ -425,12 +424,11 @@ check("count-short light is no dispute", False, gj.dispute_due({**_d, "why": {"5
 check("lists-found page with no blank light due", True, gj.dispute_due({**_d, "blank": [], "why": {}}))
 check("lists-not-found page with no blank light not due", False, gj.dispute_due({**_d, "blank": [], "why": {}, "agreed": 3}))
 
-sys.exit(1 if fails else 0)
-
 
 # --- CRYPTIC_HEADS_FIX: a page refused as the Concise's is read again once, if its file is on the committed list
 gj._CRYPTIC_HEADS_NAMES = frozenset({"x.pdf"})
-row = {"file": "x.pdf", "version": gj.VERSION, "refused": gj.CONCISE_REFUSAL}
+row = {"file": "x.pdf", "version": gj.VERSION, "refused": gj.CONCISE_REFUSAL, "titleFix": gj.TITLE_FIX,
+       "columnFix": gj.COLUMN_FIX}
 check("concise-refused, listed, unstamped: due", False, gj.read_done(row))
 check("stamped, it is done", True, gj.read_done({**row, "headsFix": gj.CRYPTIC_HEADS_FIX}))
 check("unlisted, it is done", True, gj.read_done({**row, "file": "y.pdf"}))
@@ -454,3 +452,6 @@ check("measured count-short blank due", True, gj.lost_short_due(dict(_short)))
 check("measured count-short stamped not due", False, gj.lost_short_due({**_short, "lostShort": gj.LOST_SHORT}))
 check("measured count-short whole not due", False, gj.lost_short_due({**_short, "whole": True}))
 check("other blank not count-short", False, gj.lost_short_due({**_short, "why": {"5-down": "no clue read for it"}}))
+
+print("FAILED" if fails else "all ok")
+sys.exit(1 if fails else 0)
