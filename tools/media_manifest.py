@@ -221,6 +221,7 @@ def notice_refetched(root=None, cap=NOTICE_CAP):
     held = None
     found = []
     left = cap
+    unfinished = set()  # items with an edition dir laid out after their mtime was noted, its pages.json not yet written
     swept = set(seen.get(SWEPT) or ())
     for item in sorted(now):
         # An item dir whose mtime stands is skipped, unless its editions were never swept for ones no manifest
@@ -245,6 +246,12 @@ def notice_refetched(root=None, cap=NOTICE_CAP):
             d = root / item / ed
             try:
                 if not (d / "pages.json").exists():
+                    # A dir still being written (the fetcher makes it, then its files, pages.json last): the item's mtime noted
+                    # below would stand, and nothing would move it again (12-15: GaleFT1971UKEnglish/1971-11-22 laid out
+                    # 02:49:21, noticed between its mkdir and pages.json, was in no manifest). Looked at again next call
+                    # while the dir is newer than the item's noted mtime; an old dir with no pages.json is no reason to.
+                    if mtime is not None and mtime * 1e9 >= seen.get(item, 0) - 1e9:
+                        unfinished.add(item)
                     continue
                 if mtime is None:
                     mtime = d.stat().st_mtime
@@ -262,7 +269,7 @@ def notice_refetched(root=None, cap=NOTICE_CAP):
             except (FileNotFoundError, NotADirectoryError):
                 continue  # gone since the listing
             found.append(f"{item}/{ed}")
-        if left <= 0:
+        if left <= 0 or item in unfinished:
             now[item] = seen.get(item, 0)  # looked at again next call
         if sweeping and not capped:
             swept.add(item)
