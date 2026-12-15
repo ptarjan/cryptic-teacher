@@ -21962,6 +21962,19 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         best = (crop_window.score(v, p), v, p)
         if was:
             verdict = v
+    # LEND_LATE: a window's read takes the clues the windows read before it laid (LEND_POOL), so the kept window, read before a
+    # later (grown) one, never took what only that later window laid. The kept window is read again (every column read cached)
+    # lent every window's clues for the lights its read left blank, lend_laid's own checks (count fills the light's cells, no
+    # group), and stands only if it scores better.
+    late = late_lent(best[1], seen) if LEND_LATE and LEND_POOL and vlm_for is not False and best[2] is not None else None
+    if late and vlm.unanswered() == waiting and not optional_spent():
+        was = best[1] is verdict
+        v, p = _read_page(d, found, hit, solutions, vlm_for, bestalt, None, lent=pooled_laid(best[1], seen))
+        if vlm.unanswered() == waiting and p is not None and crop_window.score(v, p) > best[0]:
+            v["lentLate"] = sorted(set(v.get("lent") or ()) & late)
+            best = (crop_window.score(v, p), v, p)
+            if was:
+                verdict = v
     for v in (verdict, best[1]):
         v.pop("_laid", None)
         v.pop("_deferred", None)
@@ -22016,6 +22029,27 @@ def pooled_laid(best, seen):
         for lid, t in (v.get("_laid") or {}).items():
             out.setdefault(lid, t)
     return out or None
+
+
+#: LEND_LATE (every paper, read-time only: no scan, solution or key reads it): the kept window of a page is read again lent what a
+#: window read after it laid for its blank lights (late_lent), where LEND_POOL lent only forwards. Gale Telegraph 1958 (10072, 10091,
+#: 10087, 10085, 10069, 10064, 10063, 10055 and 8 more of 173 pages read 12-14): 1-across, 9-across, 2-down, 3-down, the first lines
+#: under the lists' headings, were blank in the kept first-step window while the grown window's cached words hold them in both readers.
+LEND_LATE = True
+
+
+def late_lent(best, seen):
+    """The lights `best` (a verdict) left blank "no reading laid a clue on it" that another window of `seen` ((verdict, puzzle) pairs)
+    laid with text and no group (lend_laid then checks the count against the grid); empty when none (LEND_LATE)."""
+    want = {lid for lid, why in (best.get("blank") or {}).items() if str(why).startswith("no reading laid a clue on it")}
+    out = set()
+    for v, _ in seen:
+        if v is best:
+            continue
+        for lid, t in (v.get("_laid") or {}).items():
+            if lid in want and t and (t[0] or "").strip() and not t[2]:
+                out.add(lid)
+    return out
 
 
 def lend_laid(laid, blank, lent, uncounted=False, lengths=None):
