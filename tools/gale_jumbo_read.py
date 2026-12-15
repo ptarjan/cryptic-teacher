@@ -186,6 +186,8 @@ def read_done(row):
         return False  # read before the blog's answers laid a clue on a blank light by its count and fit (ANSWER_FIX)
     if vlm_pick_due(row):
         return False  # read before the VLM's clue under a number was told from the Concise's and its repeated copies were one (VLM_PICK_FIX)
+    if strip_due(row):
+        return False  # read before the OCR of each strip the VLM saw was a second reader of its words (STRIP_FIX)
     if lost_short_due(row):
         return False  # read before a count-short light's clue was read again with its count's wrapped tail (LOST_SHORT)
     if dispute_due(row):
@@ -2347,6 +2349,23 @@ def vlm_pick_due(row):
     return any(str(why.get(lid, "")).startswith(LOST_WHYS + DISPUTE_WHYS) for lid in blank)
 
 
+#: STRIP_FIX 1: the VLM's reply for a blank light's column is laid only where the page-sized OCR spelt its words, and that
+#: reading drops whole runs of lines the VLM read whole (gale_mephisto_read.STRIP_FIX: 1972-10-22 13-18 across read, nothing
+#: laid). vlm_mended(strip_ocr=True) adds the OCR of each strip as the VLM saw it as a second reader; the VLM's clue is still
+#: never laid without an OCR reading of its words, so no clue is laid unread. Pages that left a light blank for a reason the
+#: VLM's clue lays on after the VLM was asked its columns (1011 7-down "no clue read for it", 879 47-across "no reading laid a
+#: clue on it") are read again once (strip_due).
+STRIP_FIX = 1
+
+
+def strip_due(row):
+    """Whether a ledger row is a read STRIP_FIX is due on: vlm_pick_due's rows (not whole, refused or failed; the VLM asked its
+    columns; the lists found; a light blank for a reason of LOST_WHYS or DISPUTE_WHYS) that carry no stripFix."""
+    if not row or row.get("stripFix", 0) >= STRIP_FIX:
+        return False
+    return vlm_pick_due({**row, "vlmPickFix": 0})
+
+
 def vlm_laid(texts, laid, blank, lengths, voted):
     """(laid, blank) with each blank light the VLM's reply lays a clue on: fa.vlm_laid's rule (the one clue under
     the light's number whose count fills it, two words or more, fit to file, its words of four letters or more
@@ -2668,9 +2687,10 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
         verdict["lostLine"] = sorted(lost)
     before_vlm = dict(laid)
     laid, blank, asked = vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words,
-                                    cap=vlm_cap(verdict.get("agreed", 0), len(lengths)))
+                                    cap=vlm_cap(verdict.get("agreed", 0), len(lengths)), strip_ocr=True)
     verdict["vlmAllFix"] = VLM_ALL_FIX
     verdict["vlmPickFix"] = VLM_PICK_FIX
+    verdict["stripFix"] = STRIP_FIX
     verdict["printedFix"] = PRINTED_FIX
     if asked:
         verdict["vlmColumns"] = asked
