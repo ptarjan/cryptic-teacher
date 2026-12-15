@@ -137,6 +137,7 @@ import enumeration
 import fetch_puzzle as fetcher  # the rules being applied live there
 import groups
 import lesson_checks
+import link_see_pointers
 import punctuation
 import puzzle_paths
 from groups import cells, entry_id
@@ -393,6 +394,67 @@ def pointer_tails(puzzle):
     return done
 
 
+#: A clue opening on "see" or a misread of it ("se 9ac.", "Sec 2.", "See'1 down"): a pointer the scan garbled, no clue of its own.
+SEE_OPENING = re.compile(r"\W*(?:\(\s*)?(?:s[eo][ec]?\b|set\W+\d)", re.I)
+
+
+def _other_phrase(counts, group, by_id, gid):
+    """Whether the answer's lights before `gid` begin another phrase the corpus attests under the same count, ending
+    otherwise than on `gid`'s light (ftcryptic-10572: ROBERT + LOUIS + 3-down's own GRAVEYARD, where ROBERT LOUIS
+    STEVENSON is attested under "(6,5,9)"): the group took a light by its length alone, and that light's clue is its own."""
+    sols = [by_id[g].get("solution") for g in group]
+    if not all(sols):
+        return False
+    before = "".join(sols[:group.index(gid)])
+    joined = "".join(sols)
+    breaks, _mixed = fetcher.answer_breaks()
+    return any(p != joined and len(p) == len(joined) and p.startswith(before) and enumeration.counts(v) == counts
+               for p, v in breaks.items())
+
+
+def self_clue_tails(puzzle):
+    """Name in `selfClued` each tail of a linked answer that is an answer of its own too. Returns the (head, tail)
+    pairs named.
+
+    A tail with a clue of its own (words, not a pointer) and its own printed count filling its own cells, under a
+    head whose printed count cuts into the whole group's lights at word breaks (fetch_puzzle._cuts_into), is the double duty tools/groups.py
+    models: cryptic-21100's 6-down GAINED "(6)" is a clue of its own and the middle of 9-down's "(7,2,4,6,7,2,4)"
+    RICHARD OF YORK GAINED BATTLES IN VAIN; ftcryptic-6802's 17-down GREENWOOD and 26-down TREE finish 12-across's
+    "(5,3,9,4)". Nothing reader-side set `selfClued` (it was written by hand), so the gate held each tail's own
+    count against the whole answer's and refused. A head whose count is one word over two lights (independent-1592's "(14)" over 7 + 7, its words merged with
+    the tail's) or whose label contradicts the group (4026) is a misread and is never touched; nor is a tail whose
+    count the grid gave."""
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    done = []
+    for lead, h in groups.linked(puzzle["entries"]):
+        group = h["group"]
+        lead_id = entry_id(lead)
+        clue = h.get("clue") or {}
+        counts = enumeration.counts(clue.get("enumeration"))
+        if (not counts or clue.get("countFrom") == "grid" or any(g not in by_id for g in group)
+                or not fetcher._cuts_into(counts, [by_id[g]["length"] for g in group])):
+            continue
+        # A head whose words open on the print's direction label ("Across ...") names the direction of its next lights:
+        # a group whose tail runs the other way is not the print's (independent-4026's "Across" over 22-down).
+        label, _ = link_see_pointers.label_of(clue.get("text"))
+        if label and [by_id[g]["direction"] for g in group[1:1 + len(label)]] != label:
+            continue
+        for gid in group:
+            tail = by_id.get(gid)
+            tc = (tail or {}).get("clue")
+            if tail is not None and gid != lead_id and _other_phrase(counts, group, by_id, gid):
+                continue
+            if (gid == lead_id or tail is None or not isinstance(tc, dict) or gid in groups.self_clued(h)
+                    or not fetcher.has_words(tc.get("text") or "") or groups.is_pointer(tc.get("text"), counted=True)
+                    or SEE_OPENING.match(tc.get("text") or "")
+                    or tc.get("countFrom") == "grid" or not tc.get("enumeration")
+                    or sum(enumeration.counts(tc["enumeration"])) != tail["length"]):
+                continue
+            h["selfClued"] = [*(h.get("selfClued") or ()), gid]
+            done.append((lead_id, gid))
+    return done
+
+
 def mechanical(puzzle, filer=None):
     """(puzzle mended, notes): the repairs above, on a copy, for an archive.org
     filer's file (or any puzzle `filer`, the tool about to write it, names
@@ -409,6 +471,9 @@ def mechanical(puzzle, filer=None):
     tails = pointer_tails(fixed)
     if tails:
         notes.append(f"{len(tails)} linked tail(s) set to their pointer: " + ", ".join(sorted(t for t, _ in tails)))
+    selves = self_clue_tails(fixed)
+    if selves:
+        notes.append(f"{len(selves)} clued tail(s) of a linked answer named in selfClued: " + ", ".join(sorted(t for _, t in selves)))
     marks = mend_clue_marks(fixed)
     if marks:
         notes.append(f"{len(marks)} clue(s) with stray marks or spaces mended")
