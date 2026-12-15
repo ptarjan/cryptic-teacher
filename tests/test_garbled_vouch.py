@@ -53,6 +53,22 @@ same("garbled_own: a next clue's number ends the search", "3 x\n4 y (6)", fa.gar
 same("garbled_vouchable: not a word", True, fa.garbled_vouchable("'clamb.': not a word"))
 same("garbled_vouchable: both read", True, fa.garbled_vouchable("both read 'Lebensraum', not a word"))
 same("garbled_vouchable: a repeated word", True, fa.garbled_vouchable("'Greek': an earlier word repeated inside the clue"))
+# GARBLED_BOX: a band under the VLM's least crop is grown about its centre, inside the page
+same("garbled_box: a one-line band grown to the least crop", (100, 487, 400, 542), fa.garbled_box((100, 500, 400, 530), (1000, 2000)))
+same("garbled_box: kept inside the page's top", (0, 0, 120, 55), fa.garbled_box((10, 5, 50, 30), (1000, 2000)))
+same("garbled_box: a tall enough band stays", (100, 500, 400, 600), fa.garbled_box((100, 500, 400, 600), (1000, 2000)))
+
+# GARBLED_COUNTLESS: no count in the reply; the light's length is its count only where a reader's lines end alike
+rd = "14 Concerning the miniver, m'lord, shall I renovate? (9)"
+cut = "14 Concerning the miniver, m'lord, shall I renovate?"
+same("countless: a reader closing on a fitting count ends alike", ("Concerning the miniver, m'lord, shall I renovate?", "9"),
+     fa.garbled_accept(cut, "14-down", 9, [], rd, [rd], []))
+same("countless: a reader ending on other words", None, fa.garbled_accept(cut, "14-down", 9, [], rd, ["14 Concerning the (9)"], []))
+same("countless: a count that does not fill the light", None, fa.garbled_accept(cut, "14-down", 8, [], rd, [rd], []))
+uncounted = ["14 Concerning the miniver, m'lord, shall I renovate?", "14 Concerning the minlver, m'lord, shall I renovate?"]
+same("countless: two readers ending alike, neither with the count", True, bool(fa.garbled_accept(cut, "14-down", 9, [], rd, uncounted, [])))
+same("countless: one reader ending alike, no count: refused", None, fa.garbled_accept(cut, "14-down", 9, [], rd, uncounted[:1], []))
+
 same("garbled_vouchable: not a stray letter", False, fa.garbled_vouchable("'p': a stray letter"))
 same("garbled_vouchable: not a stray mark", False, fa.garbled_vouchable("'to.Henry': a stray mark inside a word"))
 

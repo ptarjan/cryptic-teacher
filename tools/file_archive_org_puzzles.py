@@ -16814,6 +16814,44 @@ def garbled_vouchable(why):
     return why.startswith("both read ") or any(why.endswith(f": {flag}") for flag in GARBLED_VOUCH)
 
 
+GARBLED_END = 3
+
+
+def garbled_ends_alike(body, readers, cells):
+    """Whether a reread `body` that closes on no count ends where the clue does: its last GARBLED_END words (all of them when the clue
+    is that short, at least two) are those an OCR reader's own lines end on, that reader's lines closing on a count that fills `cells`,
+    or two readers' lines ending alike where neither printed the count."""
+    mine = re.findall(r"[a-z]+(?:'[a-z]+)?", body.lower())
+    if len(mine) < 2:
+        return False
+    uncounted = 0
+    for text in readers:
+        closing = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", str(text))
+        if closing and clue_text.count_total(closing.group(1)) != cells:
+            continue
+        theirs = re.findall(r"[a-z]+(?:'[a-z]+)?", str(text)[:closing.start() if closing else None].lower())
+        n = min(GARBLED_END, len(mine), len(theirs))
+        if n >= 2 and mine[-n:] == theirs[-n:]:
+            if closing:
+                return True
+            uncounted += 1
+    return uncounted >= 2
+
+
+def garbled_box(box, size):
+    """`box` (x0, y0, x1, y1) of a clue's band grown to the VLM's least crop (vlm.MIN_BOX) about its centre, kept inside the page
+    of `size`: a one-line clue's band is far under it, and vlm.too_small() then left the clue unasked. The crop holds a neighbour's line
+    or two; garbled_own() cuts the reply to the clue's own lines."""
+    need_w, need_h = vlm.MIN_BOX
+    out = list(box)
+    for a, b, need, room in ((0, 2, need_w, size[0]), (1, 3, need_h, size[1])):
+        extra = need - (out[b] - out[a])
+        if extra > 0:
+            out[a] = max(0, min(out[a] - extra // 2 - 1, room - need))
+            out[b] = min(room, max(out[b], out[a] + need))
+    return tuple(int(v) for v in out)
+
+
 def garbled_own(text, lid, cells):
     """`text`, a reread of a clue's band, cut to the clue's own lines when the band held more: from the line that opens on the light's
     number to the first line closing on a count that fills `cells` (a neighbour's line over it or under it, the band's overreach).
@@ -16887,10 +16925,15 @@ def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None):
     if not re.match(rf"\W{{0,3}}0?{lid.split('-')[0]}\b", text):
         return None
     count = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", text)
-    if not count or clue_text.count_total(count.group(1)) != cells:
+    if count and clue_text.count_total(count.group(1)) != cells:
         return None
-    enum = re.sub(r"\s", "", count.group(1))
     body = ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(text)))
+    if count:
+        enum = re.sub(r"\s", "", count.group(1))
+    elif garbled_ends_alike(body, readers, cells):
+        enum = ocr_clues.GridCount(cells)  # GARBLED_COUNTLESS: the light's own length, as a count the print lost is taken
+    else:
+        return None
     if len(re.findall(r"[A-Za-z]{2,}", body)) < 2 or re.search(r"(?<![\w(,\-])\d{1,2}\s+[A-Za-z]", body):
         return None
     why, taken = garbled_vouched(body, readers, enum, cells, printed)
@@ -16927,6 +16970,7 @@ def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False):
             if not read and ask:
                 box = (max(0, int(band[2]) - ocr_retry.PAD_X), max(0, int(band[0]) - ocr_retry.PAD_Y),
                        int(band[3]) + ocr_retry.PAD_X, int(band[1]) + ocr_retry.PAD_Y)
+                box = garbled_box(box, img.size)  # GARBLED_BOX: a one-line clue's band is under the VLM's least crop
                 if not vlm.too_small(box):
                     with vlm.because("garbled:" + lid):
                         reply = vlm.read(vlm.crop(img, box))
