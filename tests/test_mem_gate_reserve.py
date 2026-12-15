@@ -183,6 +183,87 @@ check("fine kind under KIND_MIN uses its pool", 1100 * M, mg.expected_peak("read
 check("small Listener pages at their steady size leave no growth: one new unit + the fall",
       850 * M + int(1900 * M * min(2.0, 6 / 5)), mg.up_reserve([("listener", 300 * M)] * 5, 1, fine, drops, fine)[0])
 
+# The queue's own planning processes (the plan fork and its per-paper children, 1.5-2 GB resident each, mostly
+# pages shared with the queue) start and end every few minutes and do not follow the unit ceiling. Their memory is
+# added back to MemAvailable before the units' fall is measured (UNIT_DROPS), and charged once, at its measured
+# size less what they hold now (12-14/15: 78% of 217 held step ups' reserve was the whole VM's fall, p95 4.2 GB,
+# scaled by the pool's growth).
+unit_drops = collections.deque((i * 10 * M for i in range(40)), maxlen=mg.DROP_KEEP)  # p95 = 380 MB
+plan_sizes = collections.deque([1500 * M] * 20 + [2000 * M] * 20, maxlen=mg.DROP_KEEP)  # p95 = 2000 MB
+unit_swing = int(380 * M * min(2.0, 22 / 20))
+res_split, parts_split = mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, 0)
+check("split: new + the units' own scaled fall + the planner's whole size when none runs",
+      1000 * M + unit_swing + 2000 * M, res_split)
+check("split: the fall part (what the room's memory.high check leaves out) holds both",
+      unit_swing + 2000 * M, res_split.swing)
+check("split: parts text names the units' fall and the planner", True,
+      "p95 fall" in parts_split and "(the queue's other processes left out) + 2000 MB for the plan fork" in parts_split)
+res_part, _ = mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, 1200 * M)
+check("split: a plan running charges only what it can still take", 1000 * M + unit_swing + 800 * M, res_part)
+res_big, _ = mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, 2500 * M)
+check("split: a plan at or over its size charges nothing more", 1000 * M + unit_swing, res_big)
+res_scaled, _ = mg.up_reserve([("read", 300 * M)] * 1, 3, peaks, drops, steady, unit_drops, plan_sizes, 0)
+check("split: the unit count scales the units' fall, never the planner", 1500 * M + 380 * M * 2 + 2000 * M, res_scaled)
+check("split: the units' fall alone is under the whole VM's at the same pool", True, unit_swing < swing)
+old_rule = mg.up_reserve(grown, 2, peaks, drops, steady, collections.deque(), collections.deque(), 0)[0]
+check("no units' falls measured: the whole VM's (the old rule)", res_old, old_rule)
+check("units' falls under DROP_MIN: the whole VM's falls", res_old,
+      mg.up_reserve(grown, 2, peaks, drops, steady, collections.deque(list(unit_drops)[:mg.DROP_MIN - 1]), plan_sizes, 0)[0])
+check("planner readings under DROP_MIN: the whole VM's falls", res_old,
+      mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, collections.deque(list(plan_sizes)[:mg.DROP_MIN - 1]), 0)[0])
+check("what the planner holds now could not be measured: the whole VM's falls", res_old,
+      mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, None)[0])
+check("neither measured nor the whole VM's: the default fall", 1000 * M + int(mg.DROP_DEFAULT * min(2.0, 22 / 20)),
+      mg.up_reserve(grown, 2, peaks, collections.deque(), steady, collections.deque(), plan_sizes, 0)[0])
+mg.VM_UP_FIXED = True
+check("CT_VM_UP_UNITS set: the old rule despite the split", mg.VM_UP_UNITS * mg.UNIT,
+      mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, 0)[0])
+mg.VM_UP_FIXED = False
+
+# A plan fork starting (-2 GB of MemAvailable) in a window of probes, its memory added back: no fall for the units.
+raw, units = [7000, 7000, 7000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000], [0, 0, 0, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000]
+seen_raw, got_raw, seen_net, got_net = collections.deque(), [], collections.deque(), []
+for i, (a, held) in enumerate(zip(raw, units)):
+    mg.note_avail(seen_raw, i * 120, a * M, 14, got_raw, 600)
+    mg.note_avail(seen_net, i * 120, (a + held) * M, 14, got_net, 600)
+check("a plan fork starting is a fall of the VM", True, max(got_raw) >= 2000 * M)
+check("with its memory added back it is no fall of the units", [0] * len(got_net), got_net)
+seen_net, got_net = collections.deque(), []
+for i, (a, held) in enumerate(zip([7000, 7000, 7000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000], [2000] * 11)):
+    mg.note_avail(seen_net, i * 120, (a + held) * M, 14, got_net, 600)
+check("a fall of the units while the plan holds its memory still counts", 2000 * M, max(got_net))
+
+# What the queue's other processes hold: `edition_queue.py run` command lines but this process's own, private pages only.
+import tempfile
+with tempfile.TemporaryDirectory() as proc:
+    def fake(pid, argv, clean=None, dirty=None, smaps=True):
+        os.makedirs(f"{proc}/{pid}")
+        with open(f"{proc}/{pid}/cmdline", "wb") as f:
+            f.write(b"\0".join(a.encode() for a in argv) + b"\0")
+        if smaps:
+            with open(f"{proc}/{pid}/smaps_rollup", "w") as f:
+                f.write(f"Rss:  1500000 kB\nShared_Dirty:  900000 kB\nPrivate_Clean:  {clean} kB\nPrivate_Dirty:  {dirty} kB\n")
+    q = ["/venv/bin/python3", "tools/edition_queue.py", "run", "--reread", "x"]
+    fake(100, q, 0, 600_000)  # the queue itself
+    fake(101, q, 0, 350_000)  # its plan fork keeps the command line
+    fake(102, q, 4, 750_000)  # a per-paper child
+    fake(103, ["timeout", "16200", "nice", "python3", "tools/edition_queue.py", "run"], 0, 100)
+    fake(104, ["python3", "tools/edition_queue.py", "unit", "read", "galetls", "x"], 0, 500_000)  # a unit
+    fake(105, ["python3", "tools/other.py", "run"], 0, 500_000)
+    os.makedirs(f"{proc}/self")  # (not a pid)
+    open(f"{proc}/version", "w").close()
+    check("queue_pids: every python edition_queue.py run but its own, not the timeout around one", [101, 102], sorted(mg.queue_pids(proc, 100)))
+    check("private_bytes: private clean + dirty, not resident", (4 + 750_000) * 1024, mg.private_bytes(102, proc))
+    check("private_bytes: a process gone is nothing held", 0, mg.private_bytes(999, proc))
+    check("queue_held: their private bytes and how many", ((350_000 + 4 + 750_000) * 1024, 2), mg.queue_held(proc, 100))
+    fake(106, q, smaps=False)
+    check("queue_held: one unreadable: not measured, not zero", None, mg.queue_held(proc, 100))
+    check("no /proc: not measured", None, mg.queue_pids(proc + "/none"))
+    p2 = []
+    mg.record_planner(0, p2)
+    mg.record_planner(900 * M, p2)
+    check("record_planner keeps readings over zero", [900 * M], p2)
+
 # CT_VM_UP_UNITS restores the old rule.
 mg.VM_UP_FIXED = True
 check("CT_VM_UP_UNITS set: old rule despite history", mg.VM_UP_UNITS * mg.UNIT,
@@ -211,6 +292,18 @@ with tempfile.TemporaryDirectory() as home:
     mg.load_pool(drops=d2, steady=s2)
     check("reloaded falls and steady sizes equal", (list(drops), {k: list(v) for k, v in steady.items()}),
           (list(d2), {k: list(v) for k, v in s2.items()}))
+    check("pool save ok with the units' falls and the planner's sizes", True,
+          mg.save_pool(drops=drops, steady=steady, unit_drops=unit_drops, planner=plan_sizes))
+    d4, s4, u4, p4 = collections.deque(), {}, collections.deque(), collections.deque()
+    mg.load_pool(drops=d4, steady=s4, unit_drops=u4, planner=p4)
+    check("reloaded: the whole VM's falls, the units' and the planner's sizes equal", (list(drops), list(unit_drops), list(plan_sizes)),
+          (list(d4), list(u4), list(p4)))
+    mg.pool_path().write_text('{"low_drops": [5, 6], "drops": [7], "steady": {}}')
+    d5, u5, p5 = collections.deque(), collections.deque(), collections.deque()
+    mg.load_pool(drops=d5, steady={}, unit_drops=u5, planner=p5)
+    check("a pool saved before the units' falls: the whole VM's stand in, the units' and the planner's start empty",
+          ([5, 6], [], []), (list(d5), list(u5), list(p5)))
+    mg.save_pool(drops=drops, steady=steady)
     check("loading into private stores leaves saving off", False, mg._pool_saving)
     mg.pool_path().write_text("[1, 2")
     d3, s3 = collections.deque(), {}

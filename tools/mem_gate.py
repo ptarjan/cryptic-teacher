@@ -360,20 +360,29 @@ def _peak_list(kind, peaks):
     return [x for d in peaks.values() for x in d] or [UNIT]
 
 
-#: The step-up reserve's measurements (up_reserve), both taken by the ceiling controller at each probe:
+#: The step-up reserve's measurements (up_reserve), taken by the ceiling controller at each probe:
 #: DROPS, how far the low of MemAvailable in the DROP_SPAN seconds after a probe fell under its low in the
 #: DROP_SPAN seconds up to it, while the ceiling stood still (bytes, the last DROP_KEEP; a step up is held to
-#: that same low water: low_water, note_avail; saved as "low_drops"; the older "drops" key measured the fall from the
-#: probe's own reading, which charged a dip twice against a low-water figure, so it is not read), and STEADY, {kind: resident bytes of its running units as each probe found them, the
-#: last STEADY_KEEP}: a probe meets a unit at a random age, so their mean is what a unit of the kind holds
-#: averaged over its life, which is what one more slot costs the pool. Both survive restarts in pool_path()
+#: that same low water: low_water, note_avail; saved as "low_drops"); UNIT_DROPS, the same fall of MemAvailable with
+#: the memory the queue's other processes hold added back (queue_held: the plan fork and its per-paper children,
+#: another slice's queue), so it is the swing of the units and the page cache alone (saved as "unit_drops"; DROPS,
+#: which has a plan fork starting in it, is not mixed into it: it stands in only until UNIT_DROPS and PLANNER have
+#: DROP_MIN readings each, or where they cannot be measured); PLANNER, what those other processes held at each
+#: probe that found any (bytes, the last DROP_KEEP; "planner"); and STEADY, {kind: resident bytes of its running units as each probe
+#: found them, the last STEADY_KEEP}: a probe meets a unit at a random age, so their mean is what a unit of the kind
+#: holds averaged over its life, which is what one more slot costs the pool. All survive restarts in pool_path()
 #: once load_pool() (the queue's `run`) turned saving on.
 #: DROP_SPAN is ten minutes: a new unit is grown within ~140 s, and a step that proves wrong is undone only
 #: as running units end (most within 10 min). CT_VM_DROP_SPAN overrides.
 #: Measured 11-26 over 216 ten-minute windows at a held ceiling of 13-14 units (full_pass.log): the fall was
 #: median 623, p90 1880, p95 2196, p99 2765, max 3281 MB (the plan fork alone comes and goes with 2.4 GB),
 #: while the reserve then in force (every unit to its peak at once) asked 7404 MB at the median. Until
-#: DROP_MIN falls are measured the reserve uses DROP_DEFAULT, just over that p99.
+#: DROP_MIN falls are measured the reserve uses DROP_DEFAULT, just over that p99. 12-14/15 (217 held step ups
+#: in 24 h, 75 of 384 slot-hours lost): 78% of the reserve was the fall's p95 (median 4.2 GB), scaled by the pool's
+#: growth, though a plan was alive in 65% of the held probes and its fork and per-paper children (1.5-2 GB resident
+#: each, mostly pages shared with the queue) start and end every few minutes: DROPS measured them as the units'
+#: swing, scaled by the unit count they do not follow. Windows of a plan alive cannot be left out (they are most of
+#: them), so the planner's own memory is taken out of MemAvailable at each probe and charged once, at its size.
 RESERVE_Q = 0.95
 DROP_SPAN = int(os.environ.get("CT_VM_DROP_SPAN") or 600)
 DROP_KEEP = 500
@@ -381,6 +390,8 @@ DROP_MIN = 30
 DROP_DEFAULT = 2800 << 20
 STEADY_KEEP = 200
 DROPS = collections.deque(maxlen=DROP_KEEP)
+UNIT_DROPS = collections.deque(maxlen=DROP_KEEP)
+PLANNER = collections.deque(maxlen=DROP_KEEP)
 STEADY = {}
 _pool_saving = False
 _pool_saved = 0.0
@@ -391,16 +402,20 @@ def pool_path():
     return Path(os.environ.get("HOME") or "/tmp") / ".cache" / "corpus_queue" / "mem_pool.json"
 
 
-def load_pool(path=None, drops=None, steady=None):
-    """Fill `drops` (DROPS) and `steady` (STEADY) from the saved file (missing or bad: nothing) and, for the
-    module's own, turn saving on."""
+def load_pool(path=None, drops=None, steady=None, unit_drops=None, planner=None):
+    """Fill `drops` (DROPS), `steady` (STEADY), `unit_drops` (UNIT_DROPS) and `planner` (PLANNER) from the saved
+    file (missing or bad: nothing) and, for the module's own, turn saving on."""
     global _pool_saving
-    own = drops is None and steady is None
+    own = drops is None and steady is None and unit_drops is None and planner is None
     drops = DROPS if drops is None else drops
     steady = STEADY if steady is None else steady
+    unit_drops = UNIT_DROPS if unit_drops is None else unit_drops
+    planner = PLANNER if planner is None else planner
     try:
         data = json.loads(Path(path or pool_path()).read_text())
         drops.extend(int(v) for v in data.get("low_drops") or () if int(v) >= 0)
+        unit_drops.extend(int(v) for v in data.get("unit_drops") or () if int(v) >= 0)
+        planner.extend(int(v) for v in data.get("planner") or () if int(v) > 0)
         for kind, vals in (data.get("steady") or {}).items():
             vals = [int(v) for v in vals if int(v) > 0]
             if vals:
@@ -411,18 +426,96 @@ def load_pool(path=None, drops=None, steady=None):
         _pool_saving = True
 
 
-def save_pool(path=None, drops=None, steady=None):
-    """Write `drops` (DROPS) and `steady` (STEADY) as JSON, tmp + replace; False when it could not."""
+def save_pool(path=None, drops=None, steady=None, unit_drops=None, planner=None):
+    """Write `drops`, `steady`, `unit_drops` and `planner` (the module's own by default) as JSON, tmp + replace;
+    False when it could not."""
     path = Path(path or pool_path())
     tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp.write_text(json.dumps({"low_drops": list(DROPS if drops is None else drops),
+                                   "unit_drops": list(UNIT_DROPS if unit_drops is None else unit_drops),
+                                   "planner": list(PLANNER if planner is None else planner),
                                    "steady": {k: list(v) for k, v in (STEADY if steady is None else steady).items()}}))
         os.replace(tmp, path)
         return True
     except OSError:
         return False
+
+
+def queue_pids(proc="/proc", me=None):
+    """The pids of the queue's other processes on this host: every `edition_queue.py run` but `me` (default: this
+    one), that is the plan fork (a fork keeps its parent's command line) and the per-paper children it plans in,
+    another slice's queue while it hands its units over (not the `timeout` that wraps one: it holds nothing and is
+    there whether or not a plan runs). None when `proc` cannot be listed (no /proc: macOS)."""
+    me = os.getpid() if me is None else me
+    try:
+        names = os.listdir(proc)
+    except OSError:
+        return None
+    out = []
+    for name in names:
+        if not name.isdigit() or int(name) == me:
+            continue
+        try:
+            with open(f"{proc}/{name}/cmdline", "rb") as f:
+                argv = f.read().split(b"\0")
+        except OSError:
+            continue
+        if os.path.basename(argv[0]).startswith(b"python") and any(
+                a.endswith(b"edition_queue.py") and argv[i + 1:i + 2] == [b"run"] for i, a in enumerate(argv)):
+            out.append(int(name))
+    return out
+
+
+def private_bytes(pid, proc="/proc"):
+    """What `pid` holds that no other process shares (smaps_rollup's Private_Clean + Private_Dirty): the memory
+    its end gives back to MemAvailable (pages it shares with the queue stay with the queue, which RSS would
+    count again: a plan fork is 1.5 GB resident and ~0.4 GB private). 0 when it is gone, None when it cannot be
+    read."""
+    try:
+        with open(f"{proc}/{pid}/smaps_rollup") as f:
+            text = f.read()
+    except ProcessLookupError:
+        return 0
+    except OSError:
+        return 0 if not os.path.exists(f"{proc}/{pid}") else None  # (gone, or a kernel without smaps_rollup)
+    total, found = 0, False
+    for line in text.splitlines():
+        key, _, rest = line.partition(":")
+        if key in ("Private_Clean", "Private_Dirty"):
+            try:
+                total += int(rest.split()[0]) << 10
+                found = True
+            except (ValueError, IndexError):
+                return None
+    return total if found else None
+
+
+def queue_held(proc="/proc", me=None):
+    """(bytes the queue's other processes (queue_pids) hold privately, how many of them) now; None when it cannot
+    be measured (no /proc, a process unreadable): the caller then takes it for nothing known, never for zero."""
+    pids = queue_pids(proc, me)
+    if pids is None:
+        return None
+    total = 0
+    for pid in pids:
+        n = private_bytes(pid, proc)
+        if n is None:
+            return None
+        total += n
+    return total, len(pids)
+
+
+def record_planner(size, planner=None):
+    """Remember what the queue's other processes held at a probe that found one (`size` bytes, over 0); saves the
+    pool file under the same rule as record_steady."""
+    global _pool_saved
+    if size and size > 0:
+        (PLANNER if planner is None else planner).append(int(size))
+        if planner is None and _pool_saving and time.monotonic() - _pool_saved >= PEAKS_SAVE:
+            _pool_saved = time.monotonic()
+            save_pool()
 
 
 def note_avail(history, now, avail, ceiling, drops=None, span=None, full=True, past=None):
@@ -439,7 +532,9 @@ def note_avail(history, now, avail, ceiling, drops=None, span=None, full=True, p
     ceiling moved in says what the step did, not how the pool swings, and is left out; so is one begun on a
     pool that was not `full` (running units more than IDLE_SLACK under the ceiling, as after a re-exec's
     plan): its fall is the pool refilling (11-26 20:29: 4-5.8 GB in 5 min after a re-exec), which up_reserve
-    charges by the empty slots instead."""
+    charges by the empty slots instead. (What else is on the VM is not left out here but added back to `avail` by
+    the caller, for UNIT_DROPS: the queue's plan fork starts and ends in most windows, so leaving those windows out
+    would leave none.)"""
     drops = DROPS if drops is None else drops
     span = DROP_SPAN if span is None else span
     if avail is None:
@@ -508,7 +603,7 @@ def _quantile(values, q):
 
 
 class Reserve(tuple):
-    """(bytes, parts text) as up_reserve returns it, plus `.swing` (the fall part, bytes): the VM's step-up
+    """(bytes, parts text) as up_reserve returns it, plus `.swing` (the fall parts, swing and plan, bytes): the VM's step-up
     check wants all of it over FLOOR, the room's memory.high check only `bytes - swing`, its memory.max check
     all of it."""
     swing = 0
@@ -520,11 +615,11 @@ def _reserve(total, parts, swing=0):
     return r
 
 
-def up_reserve(running, adding, peaks=None, drops=None, steady=None):
+def up_reserve(running, adding, peaks=None, drops=None, steady=None, unit_drops=None, planner=None, held_now=None):
     """(reserve bytes, parts text) a step up of `adding` units needs the VM to have free over FLOOR.
 
     Rule (the VM and room figures it is held against are their lows over DROP_SPAN, step_up_held's caller): a pool of units at a fixed ceiling is stationary (as one unit grows another ends and a small one
-    starts), so what a step up costs is not every running unit's growth to its peak but three things, each
+    starts), so what a step up costs is not every running unit's growth to its peak but these, each
     measured here and none assumed:
       new     `adding` x steady_size(None): what one more slot holds averaged over a unit's life (the
               controller counts as added every slot under the new ceiling with no unit in it yet, not
@@ -532,30 +627,43 @@ def up_reserve(running, adding, peaks=None, drops=None, steady=None):
       young   how far the `running` units ([(kind, resident bytes)]) are, together, under the sum of their
               kinds' steady sizes (a pool just started, or stepped up a probe ago, has that growth still to
               come; a grown pool has none);
-      swing   the RESERVE_Q (95%) quantile of DROPS, how far the low of MemAvailable in the DROP_SPAN after a
-              probe at a standing ceiling (everything on the VM: units, the plan fork, page cache) fell under
-              its low in the DROP_SPAN before it, scaled
-              by (running + adding) / running, at most 2, as the larger pool swings more; DROP_DEFAULT until
-              DROP_MIN falls are measured.
-    reserve = new + young + swing. It is a 95% figure on top of FLOOR, not a bound: the ceiling's swap and
+      swing   the RESERVE_Q (95%) quantile of UNIT_DROPS, how far the low of MemAvailable in the DROP_SPAN after
+              a probe at a standing ceiling (the units, page cache, everything on the VM but the queue's own
+              other processes, whose memory was added back: queue_held) fell under its low in the DROP_SPAN
+              before it, scaled by (running + adding) / running, at most 2, as the larger pool swings more;
+      plan    what the queue's other processes (the plan fork and its per-paper children) can still take: the
+              RESERVE_Q quantile of PLANNER less `held_now` (what they hold this moment, which MemAvailable
+              already lacks; 0 with none running), never scaled: a plan is the same size at any ceiling.
+    reserve = new + young + swing + plan. When the falls, or the planner's size, have fewer than DROP_MIN
+    measurements, or `held_now` is None (could not be measured), the swing is the whole VM's (DROPS, else
+    DROP_DEFAULT: the planner's falls in it, scaled with the pool) and there is no plan term: the safe side.
+    It is a 95% figure on top of FLOOR, not a bound: the ceiling's swap and
     fault step-downs, the severe halving and the swap cool-down (ceiling_step, cool_after) are unchanged
     and catch the rest. With nothing measured at all, or CT_VM_UP_UNITS set, the old VM_UP_UNITS x UNIT."""
     peaks = PEAKS if peaks is None else peaks
     drops = DROPS if drops is None else drops
     steady = STEADY if steady is None else steady
-    if VM_UP_FIXED or not (any(peaks.values()) or any(steady.values()) or drops):
+    unit_drops = UNIT_DROPS if unit_drops is None else unit_drops
+    planner = PLANNER if planner is None else planner
+    if VM_UP_FIXED or not (any(peaks.values()) or any(steady.values()) or drops or unit_drops):
         return _reserve(VM_UP_UNITS * UNIT, f"fixed {VM_UP_UNITS} x {UNIT >> 20} MB units")
     n, n_new = len(running), max(1, adding)
     each = steady_size(None, steady, peaks)
     young = max(0, sum(steady_size(k, steady, peaks) for k, _ in running) - sum(rss for _, rss in running))
-    measured = len(drops) >= DROP_MIN
-    swing = _quantile(drops, RESERVE_Q) if measured else DROP_DEFAULT
+    split = len(unit_drops) >= DROP_MIN and len(planner) >= DROP_MIN and held_now is not None
+    use = unit_drops if split else drops
+    measured = len(use) >= DROP_MIN
+    swing = _quantile(use, RESERVE_Q) if measured else DROP_DEFAULT
     swing = int(swing * min(2.0, (n + n_new) / n)) if n else swing
-    total = n_new * each + young + swing
+    plan = max(0, _quantile(planner, RESERVE_Q) - held_now) if split else 0
+    total = n_new * each + young + swing + plan
+    fall = (f"p{int(RESERVE_Q * 100)} fall in {DROP_SPAN} s of {len(use)} measured" if measured
+            else f"default fall ({len(use)} of {DROP_MIN} measured)")
+    if split:
+        fall = (f"{fall} (the queue's other processes left out) + {plan >> 20} MB for the plan fork and its children "
+                f"(p{int(RESERVE_Q * 100)} of {len(planner)} readings {_quantile(planner, RESERVE_Q) >> 20} MB, {held_now >> 20} MB held now)")
     return _reserve(total, (f"{total >> 20} MB reserve: {n_new} new x {each >> 20} MB steady + {young >> 20} MB the {n} running "
-                   f"are under their steady size + {swing >> 20} MB "
-                   + (f"p{int(RESERVE_Q * 100)} fall in {DROP_SPAN} s of {len(drops)} measured" if measured
-                      else f"default fall ({len(drops)} of {DROP_MIN} measured)")), swing)
+                            f"are under their steady size + {swing >> 20} MB " + fall), swing + plan)
 
 
 def fill_slots(cur, new, running):
@@ -786,6 +894,8 @@ class CeilingController:
         self.running = None  # unit children running, given to poll() by the queue (None: unknown)
         self.seen = collections.deque()  # (monotonic, MemAvailable, ceiling) of the probes of the last DROP_SPAN (note_avail)
         self.past = collections.deque()  # (monotonic, MemAvailable) of the probes that left `seen`, a DROP_SPAN back (note_avail)
+        self.seen_units = collections.deque()  # `seen` and `past` of MemAvailable with the queue's other processes' memory added back
+        self.past_units = collections.deque()
         self.lows = collections.deque()  # (monotonic, (VM MemAvailable, room headroom to high, to max)) of the last DROP_SPAN (low_water)
         self.away = False  # the owner is off the desktop: the Windows free lines are the small away ones (ceiling_step)
         self.away_lock = threading.Lock()
@@ -811,8 +921,17 @@ class CeilingController:
         limits, room_hr = _room_view(caps)
         vm = vm_available()
         avail, room_bound = bound_avail(vm, None if limits is None else limits[0] - limits[1])
-        note_avail(self.seen, time.monotonic(), avail, at,
-                   full=self.running is None or self.running >= at - IDLE_SLACK, past=self.past)
+        full = self.running is None or self.running >= at - IDLE_SLACK
+        note_avail(self.seen, time.monotonic(), avail, at, full=full, past=self.past)
+        # The units' own swing: the same fall with what the queue's other processes (a plan fork starting, a per-paper
+        # child ending) hold added back, which does not grow with the ceiling; their size is noted for the plan term.
+        # Not measurable (no /proc, a process unreadable): nothing noted, and up_reserve stays on the whole VM's falls.
+        planner = queue_held()
+        if planner is not None:
+            note_avail(self.seen_units, time.monotonic(), None if avail is None else avail + planner[0], at,
+                       drops=UNIT_DROPS, full=full, past=self.past_units)
+            if planner[1]:
+                record_planner(planner[0])
         low_water(self.lows, time.monotonic(), (vm,) + (room_hr or (None, None)))
         for p, r in (tree_rss(list(self.kinds)) if self.kinds else {}).items():
             record_steady(self.kinds.get(p, ""), r)
@@ -873,13 +992,15 @@ class CeilingController:
         if new > cur:
             sizes = tree_rss(list(self.kinds)) if self.kinds else {}  # (read again: a cache drop slept DROP_SETTLE)
             rows = [(self.kinds.get(p, ""), r) for p, r in sizes.items()]
-            reserve = up_reserve(rows, fill_slots(cur, new, len(sizes)))
+            held_now = queue_held()  # (what the plan fork and its children hold this moment is out of MemAvailable already)
+            held_now = None if held_now is None else held_now[0]
+            reserve = up_reserve(rows, fill_slots(cur, new, len(sizes)), held_now=held_now)
             # A step the memory cannot hold whole is shortened to the largest one it can, not dropped: from a
             # low ceiling the first step fills every empty slot at once (1 -> 5 asked 4 units' room, 12-02
             # 00:03 UTC), so all-or-nothing held the queue at 1 unit with room for 3.
             while new > cur + 1 and step_up_held(cur, new, now, self.cool_until, vm_low, reserve, room_low):
                 new -= 1
-                reserve = up_reserve(rows, fill_slots(cur, new, len(sizes)))
+                reserve = up_reserve(rows, fill_slots(cur, new, len(sizes)), held_now=held_now)
         held = step_up_held(cur, new, now, self.cool_until, vm_low, reserve, room_low)
         if held is None and new == cur and swap and swap > SWAP_HOLD_MB and ceiling_step(
                 cur, free, cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
