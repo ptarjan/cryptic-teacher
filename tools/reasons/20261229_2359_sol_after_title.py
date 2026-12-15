@@ -19,7 +19,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale FT or Telegraph page printing the solution of an unanswered puzzle, its heading read against the page's late-found title since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-15T09:40:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 _MEMO = {}
 

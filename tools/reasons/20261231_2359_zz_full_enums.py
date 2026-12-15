@@ -16,7 +16,7 @@ older specific reason. The reread runs the solution grid again on the cached rec
 from fix_reasons import Reason
 
 TEXT = "short solution grid read again with the puzzle's own enumerations, which a full read gave only Gale's Telegraph"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-15T09:40:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
