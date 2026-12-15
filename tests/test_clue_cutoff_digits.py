@@ -33,7 +33,9 @@ check("short numbers pass", clue_cutoff.clue_why("9 6 16", "5"), None)
 check("cubes pass", clue_cutoff.clue_why("1, 8, 27, 64, 125, 216", "5"), None)
 check("blank passes generally", clue_cutoff.clue_why("", "5"), None)
 check("digits found in a puzzle", list(clue_cutoff.raw_suspects(puzzle("ftcryptic-99999", 4, "down", DIGITS))), ["4-down"])
-for pid, n in (("ftcryptic-13031", 23), ("ftcryptic-13084", 25)):
+# Its own rows: the live table empties as the real clues are filed.
+clue_cutoff.HELD_BLANK = {"ftcryptic-99997": {"23-down"}, "ftcryptic-99998": {"25-down"}}
+for pid, n in (("ftcryptic-99997", 23), ("ftcryptic-99998", 25)):
     eid = f"{n}-down"
     for state, text in (("digits", DIGITS), ("blank", ""), ("missing", None)):
         check(f"{pid} {state} held", list(clue_cutoff.raw_suspects(puzzle(pid, n, "down", text))), [eid])
