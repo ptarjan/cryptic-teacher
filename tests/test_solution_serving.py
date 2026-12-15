@@ -115,6 +115,13 @@ check("three quarters of the slots, at least one", [eq.never_read_floor(n) for n
 check("a wider floor holds solution reads until the never-read pages have it",
       [eq.never_read_floor_held(*a) for a in ((4, 0, True, 4), (5, 0, True, 4), (2, 2, True, 4), (3, 2, True, 4), (1, 4, True, 4), (1, 0, False, 4))],
       [True, False, True, False, False, False])
+# 12-15 00:42-01:33: 89 fix and 40 never-read starts against 8 solution ones, no solution read running at any minute sampled: the
+# never-read floor held solution reads while fix rereads (a share of their own) took the slots it left empty.
+check("a fix reread waits while solution reads ready to start would take all the slots left; with room over, or none ready, it starts",
+      [eq.fix_yields_to_solutions(*a) for a in ((1, 1), (3, 2), (2, 2), (1, 3), (0, 1), (0, 0), (5, 0))],
+      [True, True, True, False, False, False, True])
+check("rereads_room and fix_yields share one count of the solution reads ready",
+      (hasattr(eq._Dispatch, "solutions_ready"), eq._Dispatch.solutions_ready_n), (True, None))
 check("never_read_unit", [eq.never_read_unit(u) for u in (unit("read", "ft", "k/1", "2000-01-01"), held, unit("scan", "ft", "k/2", "2000-01-02"),
                                                          unit("read", "ft", "k/3", "2000-01-03", reason="never read (Gale fetch)"))],
       [True, False, False, True])

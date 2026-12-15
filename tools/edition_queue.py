@@ -3086,6 +3086,16 @@ def never_read_floor(ceiling):
     return max(1, ceiling * 3 // 4)
 
 
+def fix_yields_to_solutions(ready, slots):
+    """Whether a fix reread waits for solution reads: `ready` of them could start now and the `slots` left (free read slots, within
+    the unit ceiling) are no more than they would take. Solution reads lead the plan (Paul 12-06), but only fix_held's
+    never-read floor held them back: the fix share (its quota, 6-7 running) was no part of that floor, so fix rereads and never-read
+    reads filled every slot a solution read was refused (12-15 00:42-01:33: 89 fix and 40 never-read starts against 8 solution ones,
+    none running at any minute sampled). The slot a solution read leaves goes to a never-read read (the floor's business) until
+    the floor is met, then to the solution read; no fix reread takes it."""
+    return ready > 0 and slots <= ready
+
+
 class ClassYield:
     """The recent finished reads per class (reads_class): [when, class, reason, wrote, secs], kept in a file
     so the hourly reload keeps them. `past` (in its own file, `past_path`): for each fix reason the reads, writes and unit-hours
@@ -6357,6 +6367,7 @@ class _SlotBalancer:
         # Paul 10-21: CPU-only units (answers-linked rereads, scans) filled the whole unit ceiling and the
         # GPU sat idle. While fills are wanted, that many ceiling slots (at most a third) are kept for them.
         self.reserve_hit = False
+        self.solutions_ready_n = None  # the solution reads ready to start, counted at the first fix reread asked this pass (fix_yields)
         # While the GPU is underfed the CPU-only units (stale scans, answer-linked rereads) share at most a
         # third of the ceiling, so the rest goes to reads that ask the VLM.
         self.cpu_cap = mem_gate.unit_ceiling() // 3 if len(self.queued) < vlm_feed_target() and not self.vlm_off else None
@@ -6443,8 +6454,28 @@ class _SlotBalancer:
             # The scans never-read reads wait on fill never-read slots too (feed_scans): else they and the floor both
             # take slots from the solution reads (12-10: none started while 16 such scans ran).
             return never_read_floor_held(self.ceiling_left, self.never_live + self.waited_live, self.never_read_waits(), self.never_floor)
-        return fix_capped(v, self.fix_split, self.fix_live_by.get(v.get("reason") or "", 0), self.fix_exploring,
-                          self.new_reads_wait())
+        return self.fix_yields(v) or fix_capped(v, self.fix_split, self.fix_live_by.get(v.get("reason") or "", 0), self.fix_exploring,
+                                                self.new_reads_wait())
+
+    def fix_yields(self, v):
+        """Whether fix reread `v` waits for the solution reads ready to start (fix_yields_to_solutions); their count is worked out
+        once a pass (set_caps) and counted no further than the unit ceiling."""
+        if reads_class(v) != "fix":
+            return False
+        if self.solutions_ready_n is None:
+            self.solutions_ready_n = self.solutions_ready(max(1, mem_gate.unit_ceiling()))
+        return fix_yields_to_solutions(self.solutions_ready_n, min(self.free.get("read", 0), max(0, self.ceiling_left)))
+
+    def solutions_ready(self, limit):
+        """How many solution reads (supply_cands: not tried, running, waiting on a scan or held for the VLM) could start now,
+        counted no further than `limit`."""
+        ready = 0
+        for v, k in self.supply_cands:
+            if ready >= limit:
+                break
+            if k not in self.tried and k not in self.busy and not self.waits(v) and not self.vlm_waits(v):
+                ready += 1
+        return ready
 
     def reserve_held(self, v):
         """Whether the VLM-fill slot reserve refuses unit `v` now. It gives way once a walk left slots empty: the reads
@@ -6554,6 +6585,7 @@ class _RankPicker:
     #: share holds every scan), the feeder and other scans running, the scan share; set_caps' count of running scout units.
     feeders, feeder_cap, feeders_live, plain_live, scan_base, scout_live = frozenset(), None, 0, 0, 0, 0
     waited, waited_live = frozenset(), 0
+    solutions_ready_n = None  # set_caps starts each pass with it unknown (fix_yields)
 
     def vlm_waits(self, u):
         """Whether read `u` waits for the VLM: it needs it (needs_vlm,
@@ -6727,13 +6759,7 @@ class _RankPicker:
         or held for the VLM) have each one: how many fill picks that are rereads supplying no missing answers may start now
         (gpu_fill's rereads_room). Worked out once a pass, counting no further than the slots."""
         slots = min(self.free.get("read", 0), max(0, self.ceiling_left))
-        ready = 0
-        for v, k in self.supply_cands:
-            if ready >= slots:
-                break
-            if k not in self.tried and k not in self.busy and not self.waits(v) and not self.vlm_waits(v):
-                ready += 1
-        return slots - ready
+        return slots - self.solutions_ready(slots)
 
     def feed_gpu(self):
         # An idle GPU is a bug: with the VLM stage short of asks, other papers' never-read reads (which
