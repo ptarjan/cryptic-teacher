@@ -16892,11 +16892,15 @@ def garbled_blank(why):
 
 
 def garbled_band(cols, lid):
-    """((y0, y1, x0, x1), the readers' line text) of clue `lid`'s own lines in the first reader's column that has them, or None."""
+    """((y0, y1, x0, x1), the readers' line text) of clue `lid`'s own lines in the first reader's column that has them, or None.
+    BAND_WIDTH: the band's width is that of the print column as the readers measured it, not the first reader's alone: a reader's
+    column ends where its window did, so a clue's lines are cut mid-word there ("Not the first time, obvi"), and the other readers'
+    columns of the same print column (their x ranges meet the first's) hold the rest. The band's rows and text are the first reader's."""
     try:
         cut = cols_cut(cols, lid)  # CROP_CUT: a number inside a box joined across a gutter opens the line the reread reads
     except (TypeError, ValueError, IndexError, AttributeError):
         cut = cols
+    band = None
     for reader in ("ch", "en5", "times", "djvu"):
         if reader not in cut:
             continue
@@ -16908,9 +16912,13 @@ def garbled_band(cols, lid):
             left = min(l[2] for l in own)
             found = [l for l in found if l[2] >= left - (l[1] - l[0])]  # the cut's right piece, not the left column's lines
         x0, x1 = min(l[2] for l in found), max(l[3] for l in found)
-        if x1 - x0 >= MIN_TILE:
-            return (min(l[0] for l in own), max(l[1] for l in own), x0, x1), " ".join(str(l[4]) for l in own)
-    return None
+        if x1 - x0 < MIN_TILE:
+            continue
+        if band is None:
+            band = [(min(l[0] for l in own), max(l[1] for l in own), x0, x1), " ".join(str(l[4]) for l in own)]
+        elif x0 < band[0][3] and x1 > band[0][2]:  # BAND_WIDTH: the same print column, as another reader's window ended it
+            band[0] = (band[0][0], band[0][1], min(band[0][2], x0), max(band[0][3], x1))
+    return tuple(band) if band else None
 
 
 #: GARBLED_VOUCH: the flags a reread's word may stand against when an OCR reader's own lines spell it letter for letter. The reread
