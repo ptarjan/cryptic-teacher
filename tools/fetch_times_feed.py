@@ -627,7 +627,7 @@ def jumbo_centres(date, last_id, ids_by_date):
     then those of other puzzles cached or linked by the blog that week."""
     global HINTS
     if HINTS is None:
-        HINTS = blog_hints()
+        HINTS = durable(blog_hints)
     out = [last_id] if last_id else []
     for k in sorted(range(-JUMBO_CENTRE_DAYS, JUMBO_CENTRE_DAYS + 1), key=abs):
         d = date + datetime.timedelta(days=k)
