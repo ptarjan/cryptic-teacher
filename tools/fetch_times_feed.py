@@ -732,6 +732,10 @@ def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREA
     durable(lambda: CACHE.mkdir(parents=True, exist_ok=True), log)
     known, ids_of = {}, {}
     for date, pid, data in durable(lambda: cached(kind), log):
+        if number_of(data) is None:
+            log(f"  cached {date} id {pid} has no number in its title "
+                f"({data['copy'].get('title')!r}); not used")
+            continue
         known[number_of(data)] = date
         ids_of[number_of(data)] = pid
     soft = {n: d for n, d in filed_jumbos(SERIES[kind]).items() if d}
