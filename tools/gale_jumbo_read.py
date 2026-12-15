@@ -345,7 +345,8 @@ def window_retry(gl, img, key, box, lengths, read, laid, times_read=None):
 #: a 24) and the clues another cut of the page read for a light the first left blank are the candidates; a blank light takes
 #: the one whose count fills the light and, where several candidates fill it, the one whose wordplay shows the light's answer
 #: (clue_answer_fit.shows_answer: a hidden word, an anagram, an acrostic). Used only when the blog's answers are this page's
-#: grid's, every light of the grid read answered at its own length, so another puzzle's answers never lay a clue. A page not whole
+#: grid's: every light the list has is one of the grid's at its own length (a list may lack lights, only those it has are
+#: used), so another puzzle's answers never lay a clue. A page not whole
 #: with such answers, read before, is read again once (answer_due).
 ANSWER_FIX = 1
 _BLOG_ANSWERS = {}
@@ -363,25 +364,29 @@ def blog_answers():
 
 
 def known_answers(number, lengths):
-    """{light id: answer letters} the blog gives Jumbo `number`, when they are this grid's (the same lights, each answer its
-    light's length), else {}."""
+    """{light id: answer letters} the blog gives Jumbo `number`, when its list is this grid's: every light it lists is one of the
+    grid's and the answer is that light's length. The list may lack lights (the post printed a word-play with no answer for it,
+    or an answer the parse could not take whole: 891's "SASH / CORD", 984's "HITCHCOCK (film director)"); it is used for the
+    lights it has. A listed light the grid has no such light for, or of another length, makes the list another puzzle's
+    (or a misprint of this one's): {}. The proof is the lengths: each of a list's ~60 answers must equal its light's."""
     got = blog_answers().get(f"{SERIES}-{number}") or {}
     out = {f"{n}-{d}": re.sub(r"[^A-Za-z]", "", a or "").upper() for (n, d), a in got.items()}
-    if not out or set(out) != set(lengths) or any(len(a) != lengths[k] for k, a in out.items()):
+    if not out or not set(out) <= set(lengths) or any(len(a) != lengths[k] for k, a in out.items()):
         return {}
     return out
 
 
 def answer_due(row):
     """Whether a ledger row is a read ANSWER_FIX is due on: a verdict not whole and not failed, read before it, of a number
-    the blog answers (known_answers needs the grid's lights: the row's own count of lights stands in for them)."""
+    the blog answers (known_answers needs the grid's lights: the row's own count of lights stands in for them: a list longer
+    than it cannot be this grid's, a shorter one may be, it lacks lights)."""
     if not row or row.get("answerFix", 0) >= ANSWER_FIX or (row.get("whole") and not row.get("refusedWrite")) \
             or row.get("failed") or row.get("version") is None:
         return False  # (a whole page the write gate refused is read again too: TEXT_COUNT's 854)
     if not str(row.get("number") or "").isdigit() or row.get("refused") in (NO_NUMBER,) or str(row.get("refused") or "").startswith(GRID_UNREAD):
         return False
     got = blog_answers().get(f"{SERIES}-{int(row['number'])}")
-    return bool(got) and (not row.get("lights") or len(got) == row["lights"])
+    return bool(got) and (not row.get("lights") or len(got) <= row["lights"])
 
 
 def count_of(text, enum):
@@ -406,10 +411,12 @@ def answer_laid(voted, alternatives, laid, blank, lengths, answers):
             continue
         body, total = count_of(text, enum)
         for lid in blank:
-            if lid.split("-")[1] == key.split("-")[1] and lengths.get(lid) == total:
+            if lid in answers and lid.split("-")[1] == key.split("-")[1] and lengths.get(lid) == total:
                 pool.setdefault(lid, []).append((body, enum or None, group))
     for alt in alternatives or ():
         for lid in blank:
+            if lid not in answers:
+                continue  # (a partial list: a light the blog gives no answer for is left to the other readers)
             text, enum, group = (alt.get("laid") or {}).get(lid, ("", None, None))
             body, total = count_of(text, enum)
             if body.strip() and total == lengths.get(lid):

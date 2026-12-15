@@ -372,6 +372,27 @@ check("the retry keeps a reading with fewer blank lights", True,
                       lambda b, ln: ({}, {"b": 2}))[2])
 check("the retry is off again after", False, _gl.RESUME_LISTS)
 
+# ANSWER_FIX: a blog list lacking lights of the grid still lays clues by the lights it has; another puzzle's list never does
+_ls = {"1-across": 3, "1-down": 4, "2-down": 5}
+gj._BLOG_ANSWERS["all"] = {"timesjumbo-7": {(1, "across"): "cat", (1, "down"): "toes"},
+                           "timesjumbo-8": {(1, "across"): "cat", (1, "down"): "toes", (2, "down"): "abc"},
+                           "timesjumbo-9": {(1, "across"): "cat", (7, "down"): "toes"},
+                           "timesjumbo-10": {(1, "across"): "cat", (1, "down"): "toes", (2, "down"): "tulip"}}
+check("a list lacking a light gives the lights it has", {"1-across": "CAT", "1-down": "TOES"}, gj.known_answers(7, _ls))
+check("a wrong length on a listed light is another puzzle's", {}, gj.known_answers(8, _ls))
+check("a listed light the grid lacks is another puzzle's", {}, gj.known_answers(9, _ls))
+check("a whole list is used", 3, len(gj.known_answers(10, _ls)))
+check("an unlisted number gives none", {}, gj.known_answers(11, _ls))
+_row = {"number": 7, "version": 1, "lights": 3, "whole": False}
+check("a row with a list lacking a light is due", True, gj.answer_due(_row))
+check("a row with fewer lights than the list is not", False, gj.answer_due({**_row, "lights": 1}))
+check("a stamped row is not due", False, gj.answer_due({**_row, "answerFix": gj.ANSWER_FIX}))
+_laid, _blank, _got = gj.answer_laid({}, [{"laid": {"1-down": ("Warm feet cover (4)", None, None), "2-down": ("Fruit (5)", None, None)}}],
+                                     {}, {"1-down": "x", "2-down": "x"}, _ls, {"1-down": "TOES"})
+check("only a light with an answer is laid by it", {"1-down"}, _got)
+check("the light with no answer stays blank", ["2-down"], sorted(_blank))
+gj._BLOG_ANSWERS.pop("all")
+
 print("FAILED" if fails else "all ok")
 # DISPUTE_FIX: a disputed word's blank light, or a lists-found page with no blank light, is read again once
 _d = {"file": "x", "version": 1, "agreed": 29, "lights": 30, "whole": False, "blank": ["5-down"],
