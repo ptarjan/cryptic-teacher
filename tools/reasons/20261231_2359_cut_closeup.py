@@ -11,7 +11,7 @@ Independent 3153 and 523), read before REREAD."""
 from fix_reasons import Reason
 
 TEXT = "Filed page whose clue is cut short of a page reader's whole clue, a close-up of its band asked as the second reading since"
-REREAD = "2026-12-15T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-15T23:36:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 EDITIONS = frozenset({"GaleIndependent1996UKEnglish/1996-11-25", "GaleIndependent1988UKEnglish/1988-06-14"})
 
 

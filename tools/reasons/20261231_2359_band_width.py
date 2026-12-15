@@ -13,7 +13,7 @@ word's or "no reading laid a clue on it" (garbled_lines' own gate) not filed sin
 from fix_reasons import Reason
 
 TEXT = "Page left unfiled whose close-up of a blank clue came back cut at the band's right edge, its band widened to the print column"
-REREAD = "2026-12-15T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-15T23:36:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 EDITIONS = frozenset({
     "FinancialTimes1980UKEnglish/1980-05-29_28178",
     "FinancialTimes1991UKEnglish/1991-09-19_31560",
