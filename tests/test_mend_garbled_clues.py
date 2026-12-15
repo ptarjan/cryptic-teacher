@@ -110,13 +110,12 @@ check("each mend brings its row, with the served text", rows == [("independent-1
 p = puz("Sanction the ultimate rose ety")
 p["entries"][0]["annotation"] = {"definitions": [{"text": "Sanction", "at": 0}]}
 done, left, rows = M.mend_puzzle(p, reads)
-check("an annotated clue that needs more letters than an OCR row may change is listed, not written",
-      not done and "1-across" in left and p["entries"][0]["clue"]["text"].endswith("rose ety"))
-reads = {"ch": listing("Sanction the ultimate rose varieties"), "en5": listing("Sanction the ultimate rose varieties")}
-p = puz("Sanction the ultimate rose varieti")
-p["entries"][0]["annotation"] = {"definitions": [{"text": "Sanction", "at": 0}]}
+check("an annotated clue is written when its definition still fits, the definition kept in place", "1-across" in done
+      and p["entries"][0]["annotation"]["definitions"][0] == {"text": "Sanction", "at": 0})
+p = puz("Sanction the ultimate rose ety")
+p["entries"][0]["annotation"] = {"definitions": [{"text": "rose ety", "at": 21}]}
 done, left, rows = M.mend_puzzle(p, reads)
-check("an annotated clue within that cap is written, its definition kept in place", "1-across" in done
-      and p["entries"][0]["annotation"]["definitions"][0]["at"] == 0)
+check("an annotated clue whose quoted words the new text breaks is listed, not written",
+      not done and "1-across" in left and p["entries"][0]["clue"]["text"].endswith("rose ety"))
 
 raise SystemExit(1 if fails else 0)

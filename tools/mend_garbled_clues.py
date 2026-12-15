@@ -27,12 +27,11 @@ Anything else is a REFUSAL with its reason, listed, never guessed. Nothing is ga
 threshold: a clue the readings do not both hold whole stays as filed.
 
 The text is written through definitions.set_clue_text (italics and an annotation's spans move with it; a clue
-whose annotation the new words break is refused), `asPrinted` words the clue no longer holds are dropped, and each
+whose annotation the new words break is refused, listed), `asPrinted` words the clue no longer holds are dropped, and each
 mended light gets a tools/data/source_clue_wrong row [the filed text, the mended text, evidence] (the fix_clue_text
 row): a later reread or refile that reads the same garble (file_archive_org_puzzles passes the raw reading through
-fetch_puzzle.source_clue) writes the mended words back. An annotated clue whose change exceeds
-validate_committed.OCR_MISREAD_EDITS letters would fail check_clue_unchanged (a clue that long is not an OCR's to
-mend unless read off a scan), so it is listed, not written.
+fetch_puzzle.source_clue) writes the mended words back. An annotated clue is mended too when its quotes fit the
+new words (the report marks them: their hint prose was written against the garbled text).
 """
 import argparse
 import difflib
@@ -216,10 +215,15 @@ def readings(key, crops=None, most=99):
             d = json.loads(path.read_text(encoding="utf-8"))
         except ValueError:
             continue
-        words = [w for o in [d, *(d.get("more") or [])] for w in o.get("words") or []]
-        listing = segments(reading_lines(words), most)
-        if listing["across"] and listing["down"]:
-            out[which] = listing
+        best = None
+        for o in [d, *(d.get("more") or [])]:
+            # one window at a time: windows overlap, and a line two of them read twice reads two ways
+            listing = segments(reading_lines(o.get("words") or []), most)
+            score = len(listing["across"]) + len(listing["down"]) if listing["across"] and listing["down"] else 0
+            if score and (best is None or score > best[0]):
+                best = (score, listing)
+        if best:
+            out[which] = best[1]
     return out
 
 
@@ -257,9 +261,21 @@ def edits(filed, reading):
 
 
 def _fragment(gone, new):
-    """Whether each word of the filed run `gone` is a piece of the words `new` that stand for it."""
-    whole = "".join(k for k, _ in new)
-    return bool(whole) and all(k and k in whole for k, _ in gone)
+    """Whether each word of the filed run `gone` is the tail of one of the words `new` that stand for it
+    ("perts" of "experts": the head went with the line before), not a word split again ("want ed" for "wanted")."""
+    return bool(new) and all(k and any(k != n and n.endswith(k) for n, _ in new) for k, _ in gone)
+
+
+def _words(new, rival_keys):
+    """Whether every unit of `new` is a word the lexicon holds, a figure, or one another light prints: a reading's
+    stray letters ("digl", "pos sibly") are no words to write."""
+    import ocr_clues
+    known = {k for r in rival_keys for k in r}
+    for key, text in new:
+        parts = [p for p in re.sub(r"[^\w'\u2019-]", "", text).replace("\u2019", "'").split("-") if p]
+        if key not in known and not (parts and all(p.isdigit() or ocr_clues.is_word(p.lower()) for p in parts)):
+            return False
+    return True
 
 
 def _borrowed(gone, rivals):
@@ -306,8 +322,18 @@ def mend_text(text, held, rivals=()):
     if not agreed:
         return None, "the readings differ from the filed words only where they differ from each other"
     last = 0
+    taken = {k for i1, i2, _, _ in agreed for k, _ in filed[i1:i2]}
+    if taken & {k for _, _, w, _ in agreed for k in w}:
+        return None, "the readings agree on a reordering, not on words lost"
+    mine = {k for k, _ in filed}
     for i1, i2, words, new in agreed:
         gone = filed[i1:i2]
+        if any(k.isdigit() and k not in mine for k in words):
+            return None, f"readings agree on a figure {[w for w in words if w.isdigit()]} the filed clue lacks: another clue's number"
+        if gone and new and "".join(k for k, _ in gone) == "".join(words):
+            return None, "the readings differ from the filed words only in their spacing"
+        if not _words(new, rival_keys):
+            return None, f"readings agree on {[w for _, w in new]}, which are not all words"
         if i1 < last:
             return None, "two agreed edits overlap"
         last = i2
@@ -364,9 +390,8 @@ EVIDENCE = ("The page's cached readings {names} each hold the whole clue as {tex
 
 
 def mend_puzzle(puzzle, listings):
-    """Mend `puzzle` in place from `listings`: ({light: (was, now)}, {light: why left}, [(row key, was, now, readings)])."""
+    """Mend `puzzle` in place from `listings`: ({light: (was, now, annotated)}, {light: why left}, [(row key, was, now, readings)])."""
     import definitions
-    import validate_committed
     done, left, rows = {}, {}, []
     mends, refused = plan(puzzle, listings)
     left.update(refused)
@@ -376,9 +401,6 @@ def mend_puzzle(puzzle, listings):
             continue
         new, reads = mends[lid]
         was = e["clue"]["text"]
-        if isinstance(e.get("annotation"), dict) and validate_committed.ocr_misread_edits(was, new) > validate_committed.OCR_MISREAD_EDITS:
-            left[lid] = f"annotated, and {new!r} changes more letters than an OCR row may"
-            continue
         trial = json.loads(json.dumps(e))
         try:
             definitions.set_clue_text(trial, new, f"{puzzle['id']} {lid}")
@@ -394,7 +416,7 @@ def mend_puzzle(puzzle, listings):
                 clue["asPrinted"] = kept
             else:
                 del clue["asPrinted"]
-        done[lid] = (was, new)
+        done[lid] = (was, new, isinstance(e.get("annotation"), dict))
         rows.append((f"{puzzle['id']}/{lid}", was, new, ", ".join(sorted(reads))))
     return done, left, rows
 
@@ -451,7 +473,9 @@ def main(argv):
         rows = sorted((Path(p).stem, lid, why) for p, r in report.items() for lid, why in r["left"].items())
         Path(args.unmended).write_text("".join("\t".join(r) + "\n" for r in rows), encoding="utf-8")
     print(f"{sum(1 for r in report.values() if r['done'])} puzzles {'mended' if args.write else 'mendable'}, "
-          f"{sum(len(r['done']) for r in report.values())} clues, {sum(len(r['left']) for r in report.values())} left")
+          f"{sum(len(r['done']) for r in report.values())} clues "
+          f"({sum(d[2] for r in report.values() for d in r['done'].values())} annotated), "
+          f"{sum(len(r['left']) for r in report.values())} left")
     return 0
 
 
