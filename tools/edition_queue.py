@@ -673,6 +673,7 @@ import fetch_archive_org_editions as fetch_ao
 import fetch_nation_scans
 import fetch_trove
 import fix_reasons
+import laptop_hold
 import file_archive_org_puzzles as fa
 
 
@@ -7037,6 +7038,9 @@ class _RankPicker:
                     log(f"overrun hold: {u['kind']} {u['rel']} was killed at its limit {self.overruns[overrun_key(u)][0]} time(s); "
                         f"not started again for {wait / 3600:.1f} h ({u.get('reason') or 'no reason'})")
                     continue
+            if laptop_hold.held(u):  # on the laptop's list (tools/laptop_ocr.py): not started here until the hold's expiry
+                self.tried.add(ukey)
+                continue
             if self.non_times_gate(u):
                 # Times first: the slots left are for its scans and reads. A never-read read of another paper
                 # passes once the fix rereads (the Times' included) hold the share their yield earns: the

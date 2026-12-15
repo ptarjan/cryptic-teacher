@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+# The laptop's reads (tools/laptop_ocr.py, tools/laptop_hold.py): does a held page stay unstarted here until its expiry
+# (and come back after it, the file read again when it changes); is a request or result file taken only whole; does the
+# runner skip a finished page, remove a half-written result, leave a page unfinished with nothing saved when the model
+# stops answering or memory is short, and print its finished line; does the collector refuse a result that is not the
+# one packed or not whole, skip a page whose ledger row moved here since, file the rest once and release its hold; and
+# does the list keep to never-read pages with a source, not running here, ordinary in memory, in plan order?
+#
+#     python3 tests/test_laptop_ocr.py
+#
+# No ssh, no OCR, no model: temp dirs and stand-ins only.
+import atexit
+import contextlib
+import io
+import json
+import os
+import shutil
+import sys
+import tarfile
+import tempfile
+import types
+from pathlib import Path
+
+os.environ.update(CT_LOCAL_CONFIG="/nonexistent", CT_DESKTOP_USER="tester", CT_VLM_PORT="8000",
+                  CT_DESKTOP_ADDRESSES="192.0.2.198 100.64.0.15", CT_DESKTOP_HOME="C:\\Users\\tester\\ocrw")
+REPO = Path(__file__).resolve().parent.parent
+os.chdir(REPO / "tools")
+import _path  # puts tools/ on sys.path
+tmp = Path(tempfile.mkdtemp())
+atexit.register(shutil.rmtree, tmp, ignore_errors=True)
+import laptop_hold
+import laptop_ocr as lo
+
+fails = 0
+
+
+def check(what, want, got):
+    global fails
+    if want == got:
+        print(f"ok   {what}")
+    else:
+        fails += 1
+        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+
+
+# ---- the hold file
+hold = tmp / "hold.json"
+unit = {"kind": "read", "paper": "telegraph", "rel": "GaleTelegraph1942UKEnglish/1942-11-12"}
+other = {**unit, "rel": "GaleTelegraph1942UKEnglish/1942-11-13"}
+check("no file: nothing held", False, laptop_hold.held(unit, now=1000, p=hold))
+laptop_hold.write({laptop_hold.key(unit): 2000.0, "read|telegraph|old": 500.0}, hold, now=1000)
+check("a listed unit is held before its expiry", True, laptop_hold.held(unit, now=1500, p=hold))
+check("a unit not listed is not held", False, laptop_hold.held(other, now=1500, p=hold))
+check("after its expiry the page returns", False, laptop_hold.held(unit, now=2500, p=hold))
+check("write leaves out the expired", {laptop_hold.key(unit)}, set(json.loads(hold.read_text())))
+hold.write_text(json.dumps({laptop_hold.key(unit): 9000.0}))
+os.utime(hold, ns=(10**18, 10**18))
+check("the file is read again when it changes", True, laptop_hold.held(unit, now=8000, p=hold))
+hold.write_text("{not json")
+os.utime(hold, ns=(2 * 10**18, 2 * 10**18))
+check("a torn file holds nothing", False, laptop_hold.held(unit, now=1500, p=hold))
+laptop_hold.write({}, hold, now=0)
+laptop_hold.add([laptop_hold.key(unit)], 1, hold, now=1000)
+laptop_hold.add([laptop_hold.key(unit)], 0.1, hold, now=1000)
+check("add never cuts a hold short", 1000 + 3600, laptop_hold.load(hold)[laptop_hold.key(unit)])
+laptop_hold.release([laptop_hold.key(unit)], hold, now=1000)
+check("release drops it", {}, laptop_hold.load(hold))
+src = (REPO / "tools" / "edition_queue.py").read_text()
+check("the queue's walk asks the hold before it starts a unit", True,
+      "if laptop_hold.held(u):" in src and src.index("if laptop_hold.held(u):") > src.index("def walk(self):"))
+
+# ---- request and result files
+data = lo.dump({"key": "k"}, b"payload")
+f = tmp / "k.req"
+f.write_bytes(data)
+check("a whole file loads", ({"key": "k", "bytes": 7, "sha1": lo.hashlib.sha1(b"payload").hexdigest()}, b"payload"), lo.load(f))
+f.write_bytes(data[:-3])
+try:
+    lo.load(f)
+    got = "loaded"
+except ValueError:
+    got = "refused"
+check("a file cut short is refused", "refused", got)
+f.write_bytes(data[:-1] + b"X")
+try:
+    lo.load(f)
+    got = "loaded"
+except ValueError:
+    got = "refused"
+check("a file with a changed byte is refused", "refused", got)
+
+buf = io.BytesIO()
+with tarfile.open(fileobj=buf, mode="w") as t:
+    for name, body in (("ed/Item/2000-01-01/pages.json", b"{}"), ("ed/Item/2000-01-01/leaf_0003.jpg", b"JPEGDATA")):
+        m = tarfile.TarInfo(name)
+        m.size = len(body)
+        t.addfile(m, io.BytesIO(body))
+small, images = lo.strip_images(buf.getvalue())
+check("images are left out of the request", [{"arc": "ed/Item/2000-01-01/leaf_0003.jpg", "size": 8}], images)
+with tarfile.open(fileobj=io.BytesIO(small)) as t:
+    check("the rest stays", ["ed/Item/2000-01-01/pages.json"], t.getnames())
+cache = tmp / "editions"
+(cache / "Item" / "2000-01-01").mkdir(parents=True)
+(cache / "Item" / "2000-01-01" / "leaf_0003.jpg").write_bytes(b"JPEGDATA")
+with tarfile.open(fileobj=io.BytesIO(lo.restore_images(small, images, cache))) as t:
+    check("the laptop adds them back from the share", {"ed/Item/2000-01-01/pages.json": b"{}", "ed/Item/2000-01-01/leaf_0003.jpg": b"JPEGDATA"},
+          {m.name: t.extractfile(m).read() for m in t.getmembers()})
+(cache / "Item" / "2000-01-01" / "leaf_0003.jpg").write_bytes(b"JPEG")
+try:
+    lo.restore_images(small, images, cache)
+    got = "restored"
+except FileNotFoundError:
+    got = "refused"
+check("an image of another size is refused", "refused", got)
+
+# ---- the runner
+out, inp = tmp / "out", tmp / "in"
+out.mkdir()
+inp.mkdir()
+names = ["read_A.req", "read_B.req", "read_C.req", "read_D.req"]
+(inp / "list.txt").write_text("\n".join(names) + "\n")
+(out / "read_A.result").write_text("done earlier")
+(out / "read_B.result.part").write_text("half")
+calls = []
+
+
+def fake_run(argv, **kw):
+    key = Path(argv[argv.index("--req") + 1]).stem
+    calls.append(key)
+    if key == "read_B":
+        (out / "read_B.result").write_text("ok")
+        return types.SimpleNamespace(returncode=0)
+    if key == "read_C":
+        return types.SimpleNamespace(returncode=lo.EXIT_DEFER)
+    return types.SimpleNamespace(returncode=1)
+
+
+args = types.SimpleNamespace(list=str(inp / "list.txt"), indir=str(inp), out=str(out), share_root=tmp, vlm_url="http://x", tess="/t",
+                             jobs=1, threads=2, min_free_mb=3072, ask_gap=1, attempts=2, retry_wait=0, max_wait=0)
+lo.subprocess = types.SimpleNamespace(run=fake_run)
+lo.gate = lambda a, say: True
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf):
+    rc = lo.cmd_run(args)
+text = buf.getvalue()
+check("a finished page is not read again", False, "read_A" in calls)
+check("a half-written result is removed", False, (out / "read_B.result.part").exists())
+check("the model stopping leaves the page unfinished and is retried", 2, calls.count("read_C"))
+check("an unfinished page saves nothing", False, (out / "read_C.result").exists())
+check("a failed page is not retried", 1, calls.count("read_D"))
+check("the finished line says what happened", f"{lo.FINISHED}: 1 done, 1 already done, 1 unfinished, 1 failed", text.strip().splitlines()[-1])
+check("it exits non-zero when a page failed", 1, rc)
+
+lo.gate = lambda a, say: False
+calls.clear()
+(inp / "list.txt").write_text("read_E.req\n")
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf):
+    lo.cmd_run(args)
+check("no memory or no model: the page is not started", [], calls)
+check("... and is named unfinished", True, "unfinished: read_E" in buf.getvalue())
+
+import importlib
+importlib.reload(lo)
+lo.available_mb = lambda: 1000
+lo.health_ok = lambda url, timeout=5: True
+g = types.SimpleNamespace(vlm_url="u", min_free_mb=3072, max_wait=0)
+check("gate: under 3 GB free waits (gives up past max-wait)", False, lo.gate(g, lambda s: None))
+lo.available_mb = lambda: 5000
+lo.health_ok = lambda url, timeout=5: False
+check("gate: the model not answering waits", False, lo.gate(g, lambda s: None))
+lo.health_ok = lambda url, timeout=5: True
+check("gate: memory and model: go", True, lo.gate(g, lambda s: None))
+
+# ---- the collector
+expect = {"versions": {"tesseract": "5"}, "readKey": "rk"}
+pending = {"key": "read_X", "kind": "read", "paper": "telegraph", "rel": "Item/1950-01-01", "expect": expect}
+header = {"key": "read_X", "kind": "read", "expect": expect, "made": {"versions": {"tesseract": "5"}, "readKey": "rk"},
+          "cropsBytes": 3, "vlmBytes": 2}
+check("a result as packed is taken", None, lo.check_result(header, b"abcde", pending, "read_X.result"))
+check("another file name is refused", True, bool(lo.check_result(header, b"abcde", pending, "read_Y.result")))
+check("parts that do not add up are refused", True, bool(lo.check_result(header, b"abc", pending, "read_X.result")))
+check("another request is refused", True, bool(lo.check_result({**header, "expect": {**expect, "readKey": "z"}}, b"abcde", pending, "read_X.result")))
+check("other reading code is refused", True, bool(lo.check_result({**header, "made": {"versions": {"tesseract": "5"}, "readKey": "other"}}, b"abcde", pending, "read_X.result")))
+check("other packages are refused", True, bool(lo.check_result({**header, "made": {"versions": {"tesseract": "6"}, "readKey": "rk"}}, b"abcde", pending, "read_X.result")))
+
+ledger = tmp / "filed.jsonl"
+ledger.write_text(json.dumps({"edition": "Item/1949-12-31"}) + "\n")
+size = ledger.stat().st_size
+ctx = {"ledger": str(ledger), "ledgerSize": size}
+pend = {**pending, "ctx": ctx}
+st = types.SimpleNamespace(state=str(tmp / "state"), compare=False)
+with ledger.open("a") as fh:
+    fh.write(json.dumps({"edition": "Item/1950-01-01"}) + "\n")
+check("a page read here meanwhile is skipped, and it says why", "skipped: its ledger row moved here since it was packed",
+      lo.collect_one(st, None, {"key": "read_X", "cropsBytes": 0}, b"", pend))
+
+# the whole collection: filed once, hold released, a result not whole left
+share = tmp / "share"
+results = share / "_requests" / lo.BATCH / "out"
+results.mkdir(parents=True)
+state = tmp / "state2"
+(state / "pending").mkdir(parents=True)
+(state / "pending" / "read_X.json").write_text(json.dumps(pending))
+(results / "read_X.result").write_bytes(lo.dump({**header, "got": {"results": [], "vlm": True}}, b"abcde"))
+(results / "read_Z.result").write_bytes(lo.dump({"key": "read_Z"}, b"zz")[:-1])
+os.environ["CT_LAPTOP_HOLD"] = str(tmp / "hold2.json")
+laptop_hold.add(["read|telegraph|Item/1950-01-01"], 1)
+filed = []
+sys.modules["file_archive_org_puzzles"] = types.SimpleNamespace()
+lo.expectations = lambda paper=None: {"readKey": "rk"}
+lo.collect_one = lambda a, fa, h, p, pend_: filed.append(h["key"]) or "filed"
+a = types.SimpleNamespace(state=str(state), results=str(results), share=str(share), compare=False, strict=False)
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf):
+    lo.cmd_collect(a)
+    lo.cmd_collect(a)
+check("a good result is filed once", ["read_X"], filed)
+check("a result not whole is left", True, "read_Z: not whole yet" in buf.getvalue())
+check("the page's hold is released once it is filed", {}, laptop_hold.load())
+a.strict = True
+(state / "done" / "read_X.json").unlink()
+lo.expectations = lambda paper=None: {"readKey": "newer"}
+with contextlib.redirect_stdout(io.StringIO()):
+    lo.cmd_collect(a)
+check("--strict refuses results read by older code", ["read_X"], filed)
+
+# ---- comparing and listing
+a_ = {"id": "t-1", "entries": [{"clue": "x", "solution": "ab"}], "source": {"acquiredAt": "1"}}
+b_ = {"id": "t-1", "entries": [{"clue": "x", "solution": "ac"}], "source": {"acquiredAt": "2"}}
+check("a reading differing only in a stamp is identical", [], lo.diff_readings(a_, {**a_, "source": {"acquiredAt": "9"}}))
+check("a changed answer is named", [("/entries[0]/solution", "ac", "ab")], lo.diff_readings(a_, b_))
+reads = [{"paper": "telegraph", "rel": f"GaleTelegraph1942UKEnglish/1942-11-{d:02d}", "reason": "never read"} for d in range(1, 9)]
+reads.insert(2, {"paper": "telegraph", "rel": "GaleTelegraph1942UKEnglish/1942-12-01", "reason": "annotation asked"})
+reads.insert(3, {"paper": "times", "rel": "GaleTimes1942UKEnglish/1942-11-01", "reason": "never read"})
+reads.append({"paper": "telegraph", "rel": "GaleTelegraph1962UKEnglish/1962-01-01", "reason": "never read"})
+mb = 1 << 20
+peaks = {"read telegraph GaleTelegraph1942UKEnglish": [900 * mb] * 10, "scan telegraph GaleTelegraph1942UKEnglish": [900 * mb] * 10,
+         "read telegraph GaleTelegraph1962UKEnglish": [900 * mb] * 10, "scan telegraph GaleTelegraph1962UKEnglish": [900 * mb] * 10}
+running = {("read", "telegraph", "GaleTelegraph1942UKEnglish/1942-11-02")}
+got = lo.pick_list(reads, lambda rel: not rel.endswith("1942-11-04"), running, peaks, 4, r"GaleTelegraph19[345]\d", 1200)
+check("the list keeps plan order, never-read, with a source, not running here, in range",
+      ["1942-11-01", "1942-11-03", "1942-11-05", "1942-11-06"], [u["rel"].rsplit("/", 1)[1] for u in got])
+big = {**peaks, "read telegraph GaleTelegraph1942UKEnglish": [2000 * mb] * 10}
+check("a page heavier in memory than ordinary is left out", [], lo.pick_list(reads, lambda rel: True, set(), big, 4, r"GaleTelegraph19[345]\d", 1200))
+sys.exit(1 if fails else 0)
