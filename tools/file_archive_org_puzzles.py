@@ -16798,9 +16798,92 @@ def garbled_band(cols, lid):
     return None
 
 
-def garbled_accept(text, lid, cells, printed, theirs):
-    """(body, count) of reread `text` of clue `lid` (a light of `cells` squares) when it is whole, clean and like `theirs`, else None."""
-    text = re.sub(r"\s+", " ", str(text or "")).strip()
+#: GARBLED_VOUCH: the flags a reread's word may stand against when an OCR reader's own lines spell it letter for letter. The reread
+#: (the VLM's blind reading of the clue's band, or Tesseract's) is the second reader beside the OCR reader that printed the word the
+#: same: a name, a foreign or dialect word, a spelling the lexicon lacks, a word the setter does repeat. Not the specks (a stray mark, a
+#: digit, a lone letter: a letter-spaced word is respaced, never taken as printed).
+GARBLED_VOUCH = ("not a word", "a word misread as a name", "a letter lost from a name", "an apostrophe for a letter",
+                 "a capital inside a word", "an earlier word repeated inside the clue")
+REPEATED = "an earlier word repeated inside the clue"
+GARBLED_FLAG = re.compile(r"^(['\"])(.+)\1: (.+)$")
+
+
+def garbled_vouchable(why):
+    """Whether blank reason `why` flags a word GARBLED_VOUCH lets a reread's agreement with an OCR reader stand."""
+    why = str(why or "")
+    return why.startswith("both read ") or any(why.endswith(f": {flag}") for flag in GARBLED_VOUCH)
+
+
+def garbled_own(text, lid, cells):
+    """`text`, a reread of a clue's band, cut to the clue's own lines when the band held more: from the line that opens on the light's
+    number to the first line closing on a count that fills `cells` (a neighbour's line over it or under it, the band's overreach).
+    A reply already opening on the number, or finding no such span, is returned as it was."""
+    text = str(text or "")
+    number = lid.split("-")[0]
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    if not lines or re.match(rf"\W{{0,3}}0?{number}\b", lines[0]):
+        return text
+    for i, ln in enumerate(lines):
+        if not re.match(rf"\W{{0,3}}0?{number}\b", ln):
+            continue
+        for j in range(i, len(lines)):
+            closing = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", lines[j])
+            if closing and clue_text.count_total(closing.group(1)) == cells:
+                return " ".join(lines[i:j + 1])
+            if j > i and re.match(r"\W{0,3}\d{1,2}\b\s*[A-Za-z]", lines[j]):
+                break
+        break
+    return text
+
+
+def garbled_readers(cols, lid):
+    """Each reader's own lines of clue `lid` as one text a reader (the readers' columns `cols`, cut as garbled_band cuts them)."""
+    try:
+        cut = cols_cut(cols, lid)
+    except (TypeError, ValueError, IndexError, AttributeError):
+        cut = cols
+    out = []
+    for reader in cut:
+        own, _ = ocr_retry.clue_lines({reader: cut[reader]}, lid)
+        if own:
+            out.append(" ".join(str(l[4]) for l in own))
+    return out
+
+
+def garbled_vouched(body, readers, enum, cells, printed):
+    """(why, vouched): unfit_held()'s refusal of `body` (None when it passes) once each flagged word GARBLED_VOUCH names, which an
+    OCR reader of `readers` (their texts of the clue) spells letter for letter as often as `body` does, is taken as printed;
+    `vouched` the words so taken. suspect() reads no `printed` for a repeated word, so the other checks are made again without it."""
+    def ours(t):
+        return [r.strip(ocr_clues.EDGE).lower() for r in str(t).split()]
+
+    def rest(held):
+        why = ocr_clues.fault(body, enum, cells, held) or count_spliced(body, enum)
+        odd = [(raw, w) for raw, w in ocr_clues.suspect(body, printed=held)
+               if not (w == REPEATED and raw in vouched) and not (w == "a stray letter" and raw in held)]
+        return why or (f"{odd[0][0]!r}: {odd[0][1]}" if odd else None)
+
+    mine, vouched = ours(body), []
+    while True:
+        held = [*printed, *vouched]
+        why = unfit_held(body, enum, cells, held)
+        flag = GARBLED_FLAG.match(why or "")
+        if flag and flag.group(3) == REPEATED and flag.group(2) in vouched:
+            why = rest(held)
+            flag = GARBLED_FLAG.match(why or "")
+        if not flag or flag.group(3) not in GARBLED_VOUCH or len(vouched) > 4 or flag.group(2) in vouched:
+            return why, vouched
+        key = flag.group(2).strip(ocr_clues.EDGE).lower()
+        if not any(ours(t).count(key) >= mine.count(key) for t in readers):
+            return why, vouched
+        vouched.append(flag.group(2))
+
+
+def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None):
+    """(body, count) of reread `text` of clue `lid` (a light of `cells` squares) when it is whole, clean and like `theirs`, else None.
+    The reread is cut to the clue's own lines (garbled_own). With `readers` (the OCR readers' texts of the clue) a flagged word an
+    OCR reader prints just so stands (garbled_vouched), and the words so taken are appended to the `vouched` list given."""
+    text = re.sub(r"\s+", " ", str(garbled_own(text, lid, cells) or "")).strip()
     if not re.match(rf"\W{{0,3}}0?{lid.split('-')[0]}\b", text):
         return None
     count = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", text)
@@ -16810,11 +16893,13 @@ def garbled_accept(text, lid, cells, printed, theirs):
     body = ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(text)))
     if len(re.findall(r"[A-Za-z]{2,}", body)) < 2 or re.search(r"(?<![\w(,\-])\d{1,2}\s+[A-Za-z]", body):
         return None
-    body = ocr_clues.held(body, [])
-    if not body or not ocr_clues.tokens(body) or ocr_clues.merged(body) or unfit_held(body, enum, cells, printed):
-        return None
+    why, taken = garbled_vouched(body, readers, enum, cells, printed)
+    if why or not body or not ocr_clues.tokens(body) or ocr_clues.merged(body) or ocr_clues.spaced_runs(body.split()):
+        return None  # a letter-spaced word ("A m p h i b i a n") is respaced, never filed as it stands
     if SequenceMatcher(None, words_of(body), words_of(clue_text.head_off(str(theirs)))).ratio() < AGREE_SIMILAR:
         return None
+    if vouched is not None:
+        vouched.extend(taken)
     return body, enum
 
 
@@ -16834,20 +16919,24 @@ def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False):
                 continue
             band, theirs = found
             read = None
+            readers, vouched = garbled_readers(cols, lid), []
             text = lost_line_text(img, band, lid, cells)
             if text:
-                read = garbled_accept(f"{lid.split('-')[0]} {text[0]} ({text[1]})", lid, cells, printed.get(lid, ()), theirs)
+                read = garbled_accept(f"{lid.split('-')[0]} {text[0]} ({text[1]})", lid, cells, printed.get(lid, ()), theirs,
+                                      readers, vouched)
             if not read and ask:
                 box = (max(0, int(band[2]) - ocr_retry.PAD_X), max(0, int(band[0]) - ocr_retry.PAD_Y),
                        int(band[3]) + ocr_retry.PAD_X, int(band[1]) + ocr_retry.PAD_Y)
                 if not vlm.too_small(box):
                     with vlm.because("garbled:" + lid):
                         reply = vlm.read(vlm.crop(img, box))
-                    read = garbled_accept(reply, lid, cells, printed.get(lid, ()), theirs)
+                    read = garbled_accept(reply, lid, cells, printed.get(lid, ()), theirs, readers, vouched)
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
             read = None
         if read:
             laid[lid] = (read[0], read[1], enum_group[2])
+            if vouched:
+                printed[lid] = [*printed.get(lid, ()), *vouched]  # GARBLED_VOUCH: kept as printed (the clue's asPrinted)
             del blank[lid]
             got.add(lid)
     return laid, blank, got
