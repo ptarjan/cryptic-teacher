@@ -16,17 +16,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "writeup",
-  "blog": "fifteensquared",
-  "url": "https://fifteensquared.net/2018/06/15/financial-times-15885-by-bradman/",
-  "date": "2018-06-15",
-  "check": "27 of 30 entries, 49 crossings, 0 conflicts; answers matched to the grid by number, direction and length",
-  "partial": [
-   "4-down",
-   "5-across",
-   "19-down"
-  ]
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-15",
+  "check": "30 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "COUNTESS",
+   "1-down": "CEDARS",
+   "2-down": "UNASCERTAINABLE",
+   "3-down": "THORN",
+   "6-down": "CARTHORSE",
+   "7-down": "TOWEROFSTRENGTH",
+   "8-down": "AIREDALE",
+   "9-across": "DRAGOMAN",
+   "10-across": "BREWER",
+   "11-down": "WASH",
+   "12-across": "RICIN",
+   "13-across": "FEATHERED",
+   "14-across": "TROCHE",
+   "15-down": "COMMENDED",
+   "16-across": "HARMFUL",
+   "17-down": "CHOCTAWS",
+   "18-across": "HEADMAN",
+   "20-across": "DUETTO",
+   "20-down": "DIDEROT",
+   "21-down": "BEHELD",
+   "22-across": "CONSERVED",
+   "23-across": "BREVE",
+   "23-down": "BLAIR",
+   "24-across": "ALBEDO",
+   "25-across": "TRIANGLE",
+   "26-across": "SPEEDY",
+   "27-across": "STARCHED"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,7 +66,57 @@
     "text": "Titled lady in matters involving English society",
     "enumeration": "8"
    },
-   "solution": "COUNTESS"
+   "solution": "COUNTESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Titled lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 23,
+       "note": "involving means including, so one piece takes others in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "matters",
+       "at": 15,
+       "gives": "COUNTS",
+       "note": "as a verb, matters means counts: it is of importance"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 33,
+         "gives": "E"
+        },
+        {
+         "words": "society",
+         "at": 41,
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noblewoman is caught up in the affairs of English high society.",
+     "walkthrough": "'Matters' reads as a noun, meaning affairs, but it is needed as a verb: what matters is what is important.",
+     "definitionFit": "The wife or widow of an earl holds this rank in the peerage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "matters"
+    }
+   }
   },
   {
    "number": 1,
@@ -54,7 +130,55 @@
     "text": "Trees in arcades pollarded badly",
     "enumeration": "6"
    },
-   "solution": "CEDARS"
+   "solution": "CEDARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 27,
+       "note": "badly means in a poor way, so the letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "pollarded",
+         "at": 17,
+         "note": "to pollard a tree is to cut off its top, so the word loses its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "arcades",
+         "at": 9
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trees along covered walkways have been pruned by somebody incompetent.",
+     "walkthrough": "Pollarding is cutting back a tree's crown, so the trees seem to be what is cut; it is the word for the walkways that loses its top.",
+     "definitionFit": "They are tall evergreen conifers, such as those of Lebanon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pollarded"
+    }
+   }
   },
   {
    "number": 2,
@@ -68,7 +192,39 @@
     "text": "Strange tabernacle in USA that cannot be discovered",
     "enumeration": "15"
    },
-   "solution": "UNASCERTAINABLE"
+   "solution": "UNASCERTAINABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that cannot be discovered",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Strange",
+       "at": 0,
+       "note": "strange means odd or unfamiliar, so the letters take on an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tabernacle in USA",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd American place of worship is impossible to find.",
+     "definitionFit": "To ascertain is to find out for certain, so the negative form describes what nobody can find out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Strange"
+    }
+   }
   },
   {
    "number": 3,
@@ -82,7 +238,49 @@
     "text": "Old character, thunderous one given short name",
     "enumeration": "5"
    },
-   "solution": "THORN"
+   "solution": "THORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 30,
+       "note": "given means supplied with, so a further piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thunderous one",
+       "at": 15,
+       "gives": "THOR",
+       "note": "Thor is the Norse god of thunder"
+      },
+      {
+       "words": "short name",
+       "at": 36,
+       "gives": "N",
+       "note": "N is the abbreviation for name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man with a booming voice goes by a nickname.",
+     "walkthrough": "'Character' looks like a person, but it is a letter of the alphabet, one that English no longer uses.",
+     "definitionFit": "It is a runic letter, used in Old English for the sound now written 'th'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 4,
@@ -95,6 +293,54 @@
    "clue": {
     "text": "Troublemaker and supporters being upset a bit",
     "enumeration": "7"
+   },
+   "solution": "SNAFFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "being upset",
+       "at": 28,
+       "note": "upset means overturned, so in a down entry the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Troublemaker",
+         "at": 0,
+         "gives": "ELF",
+         "note": "an elf is a mischievous sprite in folklore"
+        },
+        {
+         "words": "supporters",
+         "at": 17,
+         "gives": "FANS",
+         "note": "fans are supporters, as of a team"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hooligan and fellow football fans are slightly distressed.",
+     "walkthrough": "'A bit' looks like 'slightly', but it is a noun: the metal mouthpiece on a horse's bridle.",
+     "definitionFit": "This is a jointed mouthpiece used on a horse's bridle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -107,7 +353,8 @@
    "length": 6,
    "clue": {
     "text": "See 19 down"
-   }
+   },
+   "solution": "SCOTIA"
   },
   {
    "number": 6,
@@ -121,7 +368,76 @@
     "text": "Animal to pull vehicle taking that group round capital of Romania",
     "enumeration": "9"
    },
-   "solution": "CARTHORSE"
+   "solution": "CARTHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal to pull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 23,
+       "note": "taking means acquiring, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 15,
+       "gives": "CAR",
+       "note": "a car is a vehicle"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 41,
+         "note": "round means surrounding, so one piece goes outside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that group",
+         "at": 30,
+         "gives": "THOSE",
+         "note": "those are the members of that group"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "capital of",
+           "at": 47,
+           "note": "a capital can be a capital letter, the one that starts a name"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Romania",
+           "at": 58
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast of burden takes a party of tourists sightseeing in Bucharest.",
+     "walkthrough": "'Capital of Romania' suggests Bucharest, but it is only a letter. The definition stops before 'vehicle', which is a piece of the wordplay.",
+     "definitionFit": "It is a large, strong beast bred for hauling heavy loads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 7,
@@ -145,7 +461,39 @@
      }
     ]
    },
-   "solution": "TOWEROFSTRENGTH"
+   "solution": "TOWEROFSTRENGTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misguided",
+       "at": 44,
+       "note": "misguided means led astray, so the letters wander out of their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for the worst gent",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Backing the most awful man so strongly turns out to be a mistake.",
+     "definitionFit": "The idiom describes a person who can be relied on for comfort and help in hard times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
+   }
   },
   {
    "number": 8,
@@ -159,7 +507,47 @@
     "text": "Excellent coloured drink for dog",
     "enumeration": "8"
    },
-   "solution": "AIREDALE"
+   "solution": "AIREDALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dog",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Excellent",
+       "at": 0,
+       "gives": "AI",
+       "note": "A1 means first-class, with the figure one written as the letter I"
+      },
+      {
+       "words": "coloured",
+       "at": 10,
+       "gives": "RED",
+       "note": "red is an example of a colour"
+      },
+      {
+       "words": "drink",
+       "at": 19,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet is served a superb, brightly tinted beverage.",
+     "definitionFit": "It is a large terrier breed, named after a valley in Yorkshire, northern England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Excellent"
+    }
+   }
   },
   {
    "number": 9,
@@ -173,7 +561,46 @@
     "text": "Guide is bore, old fellow",
     "enumeration": "8"
    },
-   "solution": "DRAGOMAN"
+   "solution": "DRAGOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bore",
+       "at": 9,
+       "gives": "DRAG",
+       "note": "a drag is a tedious person or thing"
+      },
+      {
+       "words": "old",
+       "at": 15,
+       "gives": "O"
+      },
+      {
+       "words": "fellow",
+       "at": 19,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend is warned that the person showing tourists round is tedious.",
+     "walkthrough": "'Old fellow' looks like a friendly form of address, but the two words do separate jobs.",
+     "definitionFit": "This is an interpreter who conducts travellers in the Middle East."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bore"
+    }
+   }
   },
   {
    "number": 10,
@@ -187,7 +614,30 @@
     "text": "Man of fables who is appreciated by those in pub?",
     "enumeration": "6"
    },
-   "solution": "BREWER"
+   "solution": "BREWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man of fables",
+      "at": 0,
+      "meaning": "Ebenezer Cobham, the Victorian compiler of a famous Dictionary of Phrase and Fable, had this surname"
+     },
+     {
+      "text": "who is appreciated by those in pub?",
+      "at": 14,
+      "meaning": "drinkers are grateful to the person who makes their beer"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Man of fables' suggests Aesop, but it is the compiler of a British reference book, the Dictionary of Phrase and Fable, first published in 1870.",
+     "definitionFit": "One is the surname of a Victorian reference-book compiler; the other is the maker of the beer that drinkers enjoy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fables"
+    }
+   }
   },
   {
    "number": 11,
@@ -201,7 +651,58 @@
     "text": "Clean wood topped with a bit of wax",
     "enumeration": "4"
    },
-   "solution": "WASH"
+   "solution": "WASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "topped with",
+       "at": 11,
+       "note": "topped with means having something above it, so in a down entry that piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 23,
+         "note": "a bit of a word is a small part of it, here its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wax",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "wood",
+       "at": 6,
+       "gives": "ASH",
+       "note": "ash is a hard, pale timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Timber is spotless and has been given a little polish.",
+     "walkthrough": "'Clean' looks like an adjective describing the wood, but it is a verb.",
+     "definitionFit": "As verbs, both mean to remove dirt, typically using water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clean"
+    }
+   }
   },
   {
    "number": 12,
@@ -215,7 +716,73 @@
     "text": "Poison murderer finally added to top of cake — not good!",
     "enumeration": "5"
    },
-   "solution": "RICIN"
+   "solution": "RICIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poison",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "added to",
+       "at": 24,
+       "note": "added to means joined on, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 16,
+         "note": "finally points to the closing letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "murderer",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 47,
+         "note": "not says that something is absent, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "top of cake",
+         "at": 33,
+         "gives": "ICING",
+         "note": "icing is the sugary layer on top of a cake"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A killer ends up slipping something deadly onto the cake.",
+     "walkthrough": "'Top of cake' looks like a request for its first letter, but it means the sugary layer itself.",
+     "definitionFit": "This is a highly toxic protein found in castor-oil seeds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 13,
@@ -229,7 +796,54 @@
     "text": "Achievement by ambassador looking embarrased, owl-like?",
     "enumeration": "9"
    },
-   "solution": "FEATHERED"
+   "solution": "FEATHERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "owl-like?",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 12,
+       "note": "by means next to, so the pieces sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Achievement",
+       "at": 0,
+       "gives": "FEAT",
+       "note": "a feat is a notable achievement"
+      },
+      {
+       "words": "ambassador",
+       "at": 15,
+       "gives": "HE",
+       "note": "HE stands for His or Her Excellency, an ambassador's title"
+      },
+      {
+       "words": "looking embarrased",
+       "at": 26,
+       "gives": "RED",
+       "note": "someone who blushes with embarrassment goes red"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blushing diplomat with an owlish look pulls off something impressive.",
+     "walkthrough": "'Owl-like' suggests wise or wide-eyed, but the question mark signals a looser likeness: something an owl has in common with every bird.",
+     "definitionFit": "An owl is a bird, so anything covered in plumage resembles it in that respect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "owl-like"
+    }
+   }
   },
   {
    "number": 14,
@@ -243,7 +857,45 @@
     "text": "Foot inadequate? Something medically soothing required",
     "enumeration": "6"
    },
-   "solution": "TROCHE"
+   "solution": "TROCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something medically soothing required",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "inadequate",
+       "at": 5,
+       "note": "inadequate means falling short, so the word lacks a letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Foot",
+       "at": 0,
+       "gives": "TROCHEE",
+       "note": "a trochee is a metrical foot in verse: a stressed syllable followed by an unstressed one"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody with a bad foot needs an ointment or other treatment.",
+     "walkthrough": "The foot belongs to poetry, not to the body: it is a unit of metre.",
+     "definitionFit": "This is a medicated lozenge, sucked to ease a sore throat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Foot"
+    }
+   }
   },
   {
    "number": 15,
@@ -257,7 +909,47 @@
     "text": "Firm with two thousand stopped being honoured",
     "enumeration": "9"
    },
-   "solution": "COMMENDED"
+   "solution": "COMMENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "honoured",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Firm",
+       "at": 0,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company, a business firm"
+      },
+      {
+       "words": "two thousand",
+       "at": 10,
+       "gives": "MM",
+       "note": "M is the Roman numeral for a thousand, so two of them make two thousand"
+      },
+      {
+       "words": "stopped",
+       "at": 23,
+       "gives": "ENDED",
+       "note": "something that stopped ended"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company with a large workforce no longer receives awards.",
+     "walkthrough": "'Firm' and 'stopped being' look like parts of one business story; 'stopped' has to be split from 'being'.",
+     "definitionFit": "Someone officially praised for bravery or good work has received a distinction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Firm"
+    }
+   }
   },
   {
    "number": 16,
@@ -271,7 +963,48 @@
     "text": "Henry having as much as can be carried — dangerous",
     "enumeration": "7"
    },
-   "solution": "HARMFUL"
+   "solution": "HARMFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dangerous",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 6,
+       "note": "having means possessing, so one piece has the next attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Henry",
+       "at": 0,
+       "gives": "H",
+       "note": "H is the symbol for the henry, the unit of inductance"
+      },
+      {
+       "words": "as much as can be carried",
+       "at": 13,
+       "gives": "ARMFUL",
+       "note": "an armful is the amount a person can carry in their arms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Henry is risking injury by loading himself up to the limit.",
+     "walkthrough": "'Henry' looks like a person, but it is the unit of inductance, named after the physicist Joseph Henry.",
+     "definitionFit": "Something likely to cause injury or damage is a hazard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Henry"
+    }
+   }
   },
   {
    "number": 17,
@@ -285,7 +1018,58 @@
     "text": "Dogs pinning unfortunate cat in movements on ice",
     "enumeration": "8"
    },
-   "solution": "CHOCTAWS"
+   "solution": "CHOCTAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "movements on ice",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "pinning",
+       "at": 5,
+       "note": "pinning means holding fast, so one piece holds another between its parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dogs",
+       "at": 0,
+       "gives": "CHOWS",
+       "note": "chows are thick-coated dogs of a Chinese breed"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unfortunate",
+         "at": 13,
+         "note": "unfortunate means in a bad way, so the letters are upset"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cat",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hounds hold down a poor cat as they all slither about on a frozen pond.",
+     "definitionFit": "In figure skating these are turns from one edge to the opposite edge on the other foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "movements"
+    }
+   }
   },
   {
    "number": 18,
@@ -299,7 +1083,29 @@
     "text": "Principal executioner?",
     "enumeration": "7"
    },
-   "solution": "HEADMAN"
+   "solution": "HEADMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Principal",
+      "at": 0,
+      "meaning": "a principal is a chief or leader, as of a tribe or village"
+     },
+     {
+      "text": "executioner?",
+      "at": 10,
+      "meaning": "a less common name for the person who beheads the condemned, usually spelt with an S in the middle"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Principal' looks like an adjective describing the executioner, but it is a noun and a definition in its own right.",
+     "definitionFit": "One is the chief of a community; the other is a rarer name for the official with the axe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Principal"
+    }
+   }
   },
   {
    "number": 19,
@@ -319,10 +1125,43 @@
      }
     ]
    },
+   "solution": "NOVA",
    "group": [
     "19-down",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of Canada",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fantastic",
+       "at": 12,
+       "note": "fantastic can mean wildly strange, so the letters take a strange new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vacation so",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone raves about a wonderful holiday in a Canadian region.",
+     "definitionFit": "It is one of the country's Atlantic provinces, with Halifax as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fantastic"
+    }
+   }
   },
   {
    "number": 20,
@@ -336,7 +1175,53 @@
     "text": "Musical composition that's outstanding — overblown, on reflection?",
     "enumeration": "6"
    },
-   "solution": "DUETTO"
+   "solution": "DUETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical composition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "outstanding",
+       "at": 27,
+       "gives": "DUE",
+       "note": "an outstanding debt is one still due"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on reflection",
+         "at": 52,
+         "note": "a reflection is a mirror image, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "overblown",
+         "at": 41,
+         "gives": "OTT",
+         "note": "OTT is short for over the top, meaning excessive"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic has second thoughts about a superb piece of music and finds it pompous.",
+     "walkthrough": "'Outstanding' sounds like praise, but it describes a bill not yet paid. OTT is a common British abbreviation for excessive.",
+     "definitionFit": "This is the Italian term for a piece for two performers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outstanding"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +1235,52 @@
     "text": "Philosopher rushed, performed the wrong way",
     "enumeration": "7"
    },
-   "solution": "DIDEROT"
+   "solution": "DIDEROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philosopher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the wrong way",
+       "at": 30,
+       "note": "going the wrong way means travelling backwards, so the letters run in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "rushed",
+         "at": 12,
+         "gives": "TORE",
+         "note": "someone who tore along rushed"
+        },
+        {
+         "words": "performed",
+         "at": 20,
+         "gives": "DID",
+         "note": "someone who performed a task did it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hasty thinker made a mess of things.",
+     "definitionFit": "Denis, the French Enlightenment thinker, was chief editor of the Encyclopédie."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rushed"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1294,35 @@
     "text": "Seen to experience the effect of custody?",
     "enumeration": "6"
    },
-   "solution": "BEHELD"
+   "solution": "BEHELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BE HELD",
+     "parts": [
+      {
+       "words": "to experience the effect of custody?",
+       "at": 5,
+       "note": "someone in custody is detained, and this stretch describes undergoing that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has visibly suffered from a spell in detention.",
+     "walkthrough": "'Seen to' reads as one phrase, but the definition is its first word alone; 'to' starts the wordplay.",
+     "definitionFit": "Both are past participles for something observed, one of them literary or old-fashioned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Seen"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1336,40 @@
     "text": "Tory did public duty, kept out of harm's way?",
     "enumeration": "9"
    },
-   "solution": "CONSERVED"
+   "solution": "CONSERVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kept out of harm's way?",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tory",
+       "at": 0,
+       "gives": "CON",
+       "note": "Con is short for Conservative, the British party whose members are called Tories"
+      },
+      {
+       "words": "did public duty",
+       "at": 5,
+       "gives": "SERVED",
+       "note": "someone who did public duty served, as in office or the forces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician carried out official work while staying safe.",
+     "definitionFit": "Something protected from damage or loss, like a habitat or old building, has been preserved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tory"
+    }
+   }
   },
   {
    "number": 23,
@@ -392,7 +1383,53 @@
     "text": "Note — always a particular one echoing",
     "enumeration": "5"
    },
-   "solution": "BREVE"
+   "solution": "BREVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "echoing",
+       "at": 31,
+       "note": "an echo is sound coming back, so the letters come back the other way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "always",
+         "at": 7,
+         "gives": "EVER",
+         "note": "ever can mean always, as in ever hopeful"
+        },
+        {
+         "words": "a particular one",
+         "at": 14,
+         "gives": "B",
+         "note": "'one' refers back to the word 'Note', and B is one particular musical note"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The same musical sound keeps reverberating.",
+     "walkthrough": "'A particular one' relies on the clue's first word: it asks for one of the notes named by a letter.",
+     "definitionFit": "In music this is a long written tone, worth two semibreves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1443,43 @@
     "text": "Old PM to roar audibly",
     "enumeration": "5"
    },
-   "solution": "BLAIR"
+   "solution": "BLAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old PM",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BLAIR",
+     "indicators": [
+      {
+       "text": "audibly",
+       "at": 15,
+       "note": "audibly means so as to be heard, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to roar",
+       "at": 7,
+       "gives": "BLARE",
+       "note": "to blare is to make a loud, harsh noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former national leader is about to bellow loudly enough for all to hear.",
+     "walkthrough": "'Old' means former here, not aged.",
+     "definitionFit": "Tony was the British prime minister from 1997 to 2007."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Old"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1493,41 @@
     "text": "Clue \"doable\"? Measure of reflection needed",
     "enumeration": "6"
    },
-   "solution": "ALBEDO"
+   "solution": "ALBEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measure of reflection",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Clue",
+       "at": 0,
+       "note": "as an instruction, to clue a word is to treat it as a crossword setter would, jumbling its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doable",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a crossword clue can be solved, and decides it needs some thought.",
+     "walkthrough": "'Reflection' suggests careful thought, but this is the physical kind, with light bouncing off a surface such as a planet's.",
+     "definitionFit": "Astronomers use this figure for the proportion of light that a planet or moon sends back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reflection"
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1541,40 @@
     "text": "Altering nasty shape with straight lines",
     "enumeration": "8"
    },
-   "solution": "TRIANGLE"
+   "solution": "TRIANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shape with straight lines",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "nasty",
+       "at": 9,
+       "note": "nasty means unpleasant or in a bad way, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Altering",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone uses straight lines to improve an ugly figure.",
+     "walkthrough": "'Altering' looks like the instruction to rearrange, but it supplies the letters; 'nasty' gives the instruction.",
+     "definitionFit": "It is a plane figure with three sides, all of them straight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Altering"
+    }
+   }
   },
   {
    "number": 26,
@@ -448,7 +1588,59 @@
     "text": "Fast agent crossing river to the west",
     "enumeration": "6"
    },
-   "solution": "SPEEDY"
+   "solution": "SPEEDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "crossing",
+       "at": 11,
+       "note": "crossing means going over from side to side, so one piece spans another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "agent",
+       "at": 5,
+       "gives": "SPY",
+       "note": "a secret agent is a spy"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to the west",
+         "at": 26,
+         "note": "in an across entry, west is leftwards, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 20,
+         "gives": "DEE",
+         "note": "the Dee is the name of rivers in Scotland and Wales"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swift operative makes it over the water, heading west.",
+     "definitionFit": "Both describe something that moves quickly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agent"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,7 +1654,47 @@
     "text": "Celebrity getting cold — he had stiffened up",
     "enumeration": "8"
    },
-   "solution": "STARCHED"
+   "solution": "STARCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stiffened up",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Celebrity",
+       "at": 0,
+       "gives": "STAR",
+       "note": "a star is a famous performer"
+      },
+      {
+       "words": "cold",
+       "at": 18,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "he had",
+       "at": 25,
+       "gives": "HED",
+       "note": "he had is contracted to he'd, with the apostrophe ignored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous man felt the chill and his joints seized up.",
+     "walkthrough": "'Stiffened up' suggests aching muscles, but it is meant for laundry.",
+     "definitionFit": "Shirt collars were treated with a laundry powder to make them rigid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stiffened"
+    }
+   }
   }
  ]
 }
