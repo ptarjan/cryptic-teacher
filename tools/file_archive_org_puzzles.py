@@ -8454,6 +8454,8 @@ def scan_anywhere(d):
     # Still none on a page of a Gale paper whose citations carry puzzle numbers: Gale's own title of the page, the number vouched by the
     # neighbouring issues, its box off the page's lattice block and the headings round it (CITED_TITLE).
     found = cited_titled(d, found)
+    # A page whose title only a late titler settled: its solution headings read again against that title (SOL_AFTER_TITLE).
+    found = sol_after_title(d, found)
     # Read whole and no title found (grid_first_scan reads such a page whole): a GF_TITLE rescan is done.
     if not found.get("failed") and not any(not p.get("fromSolutions") for p in found["puzzles"]):
         found = {**found, WHOLE_UNTITLED: True}
@@ -10592,6 +10594,29 @@ def tele_sol_run_on(d, found):
     if found.get("failed") or paper_of(d) is not GALE_TELEGRAPH or not found.get("puzzles"):
         return found
     return run_on_added(d, found, TELE_SOL_RUN_ON, tele_run_on_solutions)
+
+
+#: SOL_AFTER_TITLE: the stamp of a scan sol_after_title looked over: its SOL_AFTER_TITLE rescan is done.
+SOL_AFTER_TITLE = "solAfterTitle"
+
+
+def titled_solutions(span):
+    """The `solutions_of` of run_on_added reading a page's solution headings by solution_headings (the loose "Solution to Puzzle
+    No N" shape, mid-line or run on from a column, its number one SOLUTION_LAGS before a title of the leaf), boxes `span` wide."""
+    return lambda lines, titles: [(n, centred(b, span)) for n, b in solution_headings(lines, titles)]
+
+
+def sol_after_title(d, found):
+    """Scan `found` of edition directory `d` with the solution headings of its cached whole-page reads (never made here) added
+    where the page was titled only after the headings were read: gale_ft_headings reads solution_headings against the titles
+    ft_headings found, and a page whose title a late titler (ft_sol_titled, lattice_titled, gale_clue_dated_titled, cited_titled)
+    settled had none then, so only SOLUTION's exact headings were read. The rule is the page's own: a heading whose number is one
+    SOLUTION_LAGS before a title of its leaf. Measured on 301 Gale FT editions 1966-76 whose cached words hold "SOLUTION TO
+    PUZZLE No N" for an unanswered puzzle and no ledger heading: 88 gain it. Boxes as a Gale FT's headings (FT_SOLUTION_SPAN).
+    Stamped SOL_AFTER_TITLE. Outside scan(), whose key a change here would move."""
+    if found.get("failed") or not found.get("puzzles") or paper_of(d) is not GALE_FT:
+        return found
+    return run_on_added(d, found, SOL_AFTER_TITLE, titled_solutions(FT_SOLUTION_SPAN))
 
 
 #: TELE_PRIZE_WHOLE: the stamp of a Gale Telegraph scan tele_prize_whole looked over: its TELE_PRIZE_WHOLE rescan is done.
