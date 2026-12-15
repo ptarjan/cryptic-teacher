@@ -16330,9 +16330,9 @@ REREAD_WRITE_FAILED = {
     "KeyError: 'text'": "2026-10-19T04:41:00+00:00",
     # The Independent on Sunday's Prize Crosswords: written to the Beelzebub's path, or refused for want of a source row.
     "AssertionError: beelzebub-N.json is not where indysunday-N goes — that is indysunday-N.json. "
-    "Ask puzzle_path() for it.": "2026-12-15T18:00:00+00:00",
+    "Ask puzzle_path() for it.": "2026-12-15T16:03:00+00:00",
     "ValueError: indysunday-N: tools/file_archive_org_puzzles.py files it from 'link.gale.com', which "
-    "provenance.ACQUISITION_BY_SOURCE has no ('indysunday', 'link.gale.com') row for: add one": "2026-12-15T18:00:00+00:00"}
+    "provenance.ACQUISITION_BY_SOURCE has no ('indysunday', 'link.gale.com') row for: add one": "2026-12-15T16:03:00+00:00"}
 
 
 def refuse(verdict, cause, why):
