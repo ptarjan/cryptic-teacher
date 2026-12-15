@@ -42,6 +42,7 @@ import html
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import downloads
@@ -564,7 +565,7 @@ JUMBO_SHIFT = 3
 #: few hundred of the Daily's of that week, but a week's batch may be far off:
 #: the search widens through these radii round each centre. The last two are
 #: tried on the likeliest dates only.
-JUMBO_RADII = (3, 120, 600, 1500)
+JUMBO_RADII = (3, 120, 600)
 JUMBO_WIDE_DATES = 2
 JUMBO_THREADS = 8
 #: How far (days) a blog link's or cached puzzle's id is taken as a centre.
@@ -653,9 +654,9 @@ def find_jumbo(pool, number, dates, centres_of, log=print, kind=JUMBO):
                             log(f"  other puzzle: {data['copy'].get('crosswordtype')} "
                                 f"{data['copy'].get('title')!r} {date} id {i}")
                         if data and kind_of(data) == kind:
-                            if not cache_path(date, i).exists():
-                                cache_path(date, i).write_text(
-                                    json.dumps(data, ensure_ascii=False), encoding="utf-8")
+                            durable(lambda date=date, i=i, data=data: None if cache_path(
+                                date, i).exists() else cache_path(date, i).write_text(
+                                    json.dumps(data, ensure_ascii=False), encoding="utf-8"), log)
                             if number_of(data) == number:
                                 got = (date, i, data)
                     if len(REFUSED) > MAX_REFUSED:
@@ -667,18 +668,39 @@ def find_jumbo(pool, number, dates, centres_of, log=print, kind=JUMBO):
     return None
 
 
+#: The cache lives on a network share that can drop for minutes: a write that
+#: fails with OSError is retried every DURABLE_WAIT seconds, up to DURABLE_TRIES
+#: times, so a short drop does not end an hours-long search.
+DURABLE_WAIT = 60
+DURABLE_TRIES = 240
+sleep = time.sleep
+
+
+def durable(action, log=print):
+    """action() once the cache share answers; retried through a drop."""
+    for attempt in range(DURABLE_TRIES):
+        try:
+            return action()
+        except OSError as e:
+            if attempt == DURABLE_TRIES - 1:
+                raise
+            log(f"  cache share unavailable ({e}); retrying in {DURABLE_WAIT}s")
+            sleep(DURABLE_WAIT)
+
+
 def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREADS):
     """Find each Jumbo number in the feed, lowest first, each find anchoring
     the dates and ids of the next."""
-    CACHE.mkdir(parents=True, exist_ok=True)
+    durable(lambda: CACHE.mkdir(parents=True, exist_ok=True), log)
     known, ids_of = {}, {}
-    for date, pid, data in cached(kind):
+    for date, pid, data in durable(lambda: cached(kind), log):
         known[number_of(data)] = date
         ids_of[number_of(data)] = pid
     soft = {n: d for n, d in filed_jumbos(SERIES[kind]).items() if d}
     NOT_FOUND = not_found_path(kind)
-    ids_by_date = cache_ids()
-    skip = set() if retry or not NOT_FOUND.exists() else set(map(int, NOT_FOUND.read_text().split()))
+    ids_by_date = durable(cache_ids, log)
+    skip = set() if retry else durable(lambda: set(map(int, NOT_FOUND.read_text().split()))
+                                       if NOT_FOUND.exists() else set(), log)
     with concurrent.futures.ThreadPoolExecutor(threads) as pool:
         # Nearest the Jumbos already held first: the feed's ids and the dates
         # are best known there, and each find anchors the next, outward.
@@ -698,8 +720,10 @@ def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREA
             if hit:
                 known[n], ids_of[n] = hit[0], hit[1]
             else:
-                with open(NOT_FOUND, "a") as fh:
-                    fh.write(f"{n}\n")
+                def note(n=n):
+                    with open(NOT_FOUND, "a") as fh:
+                        fh.write(f"{n}\n")
+                durable(note, log)
 
 
 def main(argv=None):

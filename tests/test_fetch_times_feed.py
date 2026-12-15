@@ -160,6 +160,24 @@ not a puzzle this tool files (Concise)
 ['2014-03-16']
 ('sundaytimes-4580', 'sundaytimes')""", jumbo())
 
+def drop():
+    """A cache write that fails while the share is away is retried, then lands."""
+    calls, waits = [], []
+
+    def action():
+        calls.append(1)
+        if len(calls) < 3:
+            raise OSError("Host is down")
+        return "written"
+
+    f.sleep = waits.append
+    out = f.durable(action, log=lambda s: None)
+    return f"{out} after {len(calls)} tries, waited {waits}"
+
+
+check("a cache write is retried through a share drop",
+      "written after 3 tries, waited [60, 60]", drop())
+
 if fails:
     print(f"{fails} check(s) failed")
     sys.exit(1)
