@@ -211,6 +211,8 @@ def read_done(row):
         return False  # read before the Concise's lists were told from the cryptic's by the page's own facts (PICK_FIX)
     if list_due(row):
         return False  # read before a direction's lines were cut at the Concise's runs (LIST_FIX)
+    if print_due(row):
+        return False  # a clue read off the print by eye was filed after the page's last read (PRINT_FIX)
     if mask_due(row):
         return False  # read before a column of the Concise's clues laid on the Jumbo's lights was blanked off the page (MASK_FIX)
     return bool(row) and row.get("version") == VERSION and not (
@@ -444,6 +446,54 @@ def answer_laid(voted, alternatives, laid, blank, lengths, answers):
             blank.pop(lid, None)
             got.add(lid)
     return laid, blank, got
+
+
+#: PRINT_FIX 1: a clue the OCR cannot read at all (the count read as letters, a line lost) but a person read off the page's
+#: print by eye stands in PRINT_FILE (tools/data/jumbo_print_clues.json: {"puzzle number": {"light": "the clue as printed,
+#: its count last"}}), and print_laid lays it on its light in every read, so a reread keeps it. The print is the last word
+#: on a light it names: it replaces whatever the readers laid there. Its count must fill the light, or the light is left as
+#: it was and blank for that reason. A page of the table not whole and not read since PRINT_FIX is due (print_due).
+PRINT_FIX = 1
+PRINT_FILE = ROOT / "tools" / "data" / "jumbo_print_clues.json"
+_PRINT_CLUES = None
+NO_PRINT_COUNT = "the clue read off the print has no count"
+
+
+def print_clues():
+    """{puzzle number: {light: clue as printed}} of PRINT_FILE (empty when it is missing)."""
+    global _PRINT_CLUES
+    if _PRINT_CLUES is None:
+        try:
+            _PRINT_CLUES = {int(n): dict(lights) for n, lights in json.loads(PRINT_FILE.read_text()).items()}
+        except (OSError, ValueError):
+            _PRINT_CLUES = {}
+    return _PRINT_CLUES
+
+
+def print_due(row):
+    """Whether a ledger row is a read PRINT_FIX is due on: a page of PRINT_FILE's puzzles left not whole, not read since."""
+    return bool(row and row.get("printFix", 0) < PRINT_FIX and not row.get("whole") and not row.get("refused")
+                and not row.get("failed") and row.get("number") in print_clues())
+
+
+def print_laid(number, laid, blank, lengths):
+    """(laid, blank, {light}) with the clues of puzzle `number` in PRINT_FILE laid (PRINT_FIX): a light the grid has, whose
+    printed count fills it. The others stay as they were; a named light the count does not fit is blank with that why."""
+    import clue_text
+    laid, blank, put = dict(laid), dict(blank), set()
+    for lid, printed in sorted(print_clues().get(number, {}).items()):
+        if lid not in lengths:
+            continue
+        text, enum = fa.enumeration.split(printed)
+        if not text or not enum:
+            blank[lid] = NO_PRINT_COUNT
+        elif clue_text.count_total(enum) != lengths[lid]:
+            blank[lid] = f"the clue read off the print has count ({enum}), not the light's {lengths[lid]}"
+        else:
+            laid[lid] = (text, fa.ocr_clues.shape(enum), (laid.get(lid) or ("", None, None))[2])
+            blank.pop(lid, None)
+            put.add(lid)
+    return laid, blank, put
 
 
 #: LOST_FIX 1 (r344; Gale TLS 1995-2014 pages unfiled with one light blank "no clue read for it" / "no reading laid a
@@ -2605,6 +2655,10 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
         verdict["answers"] = len(answers)
         if answered:
             verdict["answered"] = sorted(answered)
+    laid, blank, printed_by_eye = print_laid(n, laid, blank, lengths)
+    verdict["printFix"] = PRINT_FIX
+    if printed_by_eye:
+        verdict["printClues"] = sorted(printed_by_eye)
     laid, blank, lost = lost_filled(blocks, laid, blank, lengths, gl, lost_most(verdict.get("agreed", 0), len(lengths)))
     verdict["lostFix"] = LOST_FIX
     verdict["lostMany"] = LOST_MANY
@@ -2623,6 +2677,9 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     # ORIGIN_FIX: whatever stage laid a clue, its line must stand in a list of the cryptic's set under the light's direction
     kept_lists, other_lists = list_membership(blocks, gl)
     foreign, origin, unproven = foreign_lights(laid, kept_lists, other_lists)
+    # A clue read off the print by eye is no list line the OCR kept, so no list can vouch for it or call it foreign.
+    foreign = {lid: why for lid, why in foreign.items() if lid not in printed_by_eye}
+    unproven = [lid for lid in unproven if lid not in printed_by_eye]
     for lid, why in foreign.items():
         laid[lid] = ("", None, laid[lid][2])
         blank[lid] = why
