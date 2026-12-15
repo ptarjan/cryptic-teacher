@@ -43205,7 +43205,9 @@ def mend_held(puzzle, path, tool=TOOL):
     blank = enumeration.clue("", missing=True)
 
     def fallback(lid):
-        return blank if lid in shared | stray | spliced or ocr_clues.bled((was[lid] or {}).get("text")) else was[lid]
+        # SUDOKU_TEXT: a sudoku's digits are kept by no mend either: the light goes blank for the re-read.
+        return blank if lid in shared | stray | spliced or ocr_clues.bled((was[lid] or {}).get("text")) \
+            or ocr_clues.sudoku_text((was[lid] or {}).get("text")) else was[lid]
     for e in old["entries"]:
         if entry_id(e) in lost:
             e["clue"] = now.get(entry_id(e)) or fallback(entry_id(e))
@@ -43223,6 +43225,7 @@ def mend_held(puzzle, path, tool=TOOL):
     for e in old["entries"]:
         if entry_id(e) in changed:
             e.pop("annotation", None)
+            e.pop("annotationWithheld", None)  # its why and clue quote the held words (the digits of a sudoku): the clue is new
     return old, {**fixed, **{entry_id(e): text(e["clue"]) for e in old["entries"] if entry_id(e) in lost}}
 
 
@@ -44354,6 +44357,10 @@ def corrects(was, now, printed=()):
     cut at its edge ("1st" to "st", "heart" to "hear")."""
     if not (was or "").strip() or not ocr_clues.tokens(now or "") or now == was:
         return False
+    # SUDOKU_TEXT: a held clue that is a sudoku's digits is no reading of the print: any clean words replace it.
+    if ocr_clues.sudoku_text(was) and not (ocr_clues.suspect(now, printed=printed) or ocr_clues.bled(now, printed) or ocr_clues.stray(now)
+                                           or punctuation.faults(now) or ocr_clues.sudoku_text(now)):
+        return True
     if regressed(was, now, printed) or furniture_gained(was, now):
         return False
     # A glitch only a reader makes that the held clue lacks: page furniture, a

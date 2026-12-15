@@ -3541,6 +3541,19 @@ def bled(text, printed=()):
     return None
 
 
+#: A sudoku row's width: the fewest separate digits a printed sudoku's text can hold (SUDOKU_TEXT).
+SUDOKU_ROW = 9
+
+
+def sudoku_text(text):
+    """Whether `text` is a sudoku's digits, not a clue (SUDOKU_TEXT; any paper, any year): a run of separate digit
+    groups ("6 1 3 4 8 6 3 2 5 7 86 7 9 5 ...", the page's sudoku joined to the last clue of a column) with no word
+    in it, at least a row's width (SUDOKU_ROW) of them, the rest marks only. A clue's words hold letters, and a
+    clue that is just a number or a few ("1066", "7 5") holds fewer digit groups than one row."""
+    parts = (text or "").split()
+    return sum(p.isdigit() for p in parts) >= SUDOKU_ROW and all(p.isdigit() or not any(c.isalnum() for c in p) for p in parts)
+
+
 def fault(text, enum, cells, printed=()):
     """Why a clue OCR read is not fit to file, or None: `text` is the word
     None (a lost text printed), holds text not its own (bled()), or its
@@ -3549,6 +3562,8 @@ def fault(text, enum, cells, printed=()):
     text = text or ""
     if text.strip() == "None":
         return "the text is the word None: a lost text printed"
+    if sudoku_text(text):
+        return "the text is a sudoku's digits, no clue's words"  # SUDOKU_TEXT: the light stays blank
     why = bled(text, printed)
     if why:
         return why

@@ -49,5 +49,16 @@ check("one stray quote does not unclean a held clue when pairing is off",
       fa.reread_clean(held, None, None, {}, paired=False) or not fa.reread_clean(held, None, None, {}, paired=True))
 check("pairing still asked by default", not fa.reread_clean('Not paired" here', None, None, {}))
 
+# SUDOKU_TEXT: a sudoku printed beside the last down clue is no clue (ftcryptic-13031 CASTE, -13084 NEE, -12890 OWNER, -13386 MUFTI)
+SUDOKUS = ["6 1 3 4 8 6 3 2 5 7 86 7 9 5 4 1 91 2 8 7 3 6 13 4 5 2 9 8", "9 5 3 2 47 8 5 37 8 4 1 49 5 6 8 62 3 5 2 7 9",
+           "1 8 2 3 9 7 2 47 8 5 2 9 3 51 4 9 6 8 86 2 3 5 4 1", "2 1 75 9 64 8 93 2 7 4 57 4 8 6 9 38 6 4 1 2 92 1 5 7 3 86 3 1 9 5"]
+check("a sudoku's digits are refused as a clue (blank light)", all(fa.ocr_clues.fault(t, "5", 5) for t in SUDOKUS))
+check("a clue with words and figures stays", not fa.ocr_clues.fault("Chap first picked from 10 11 5 6 7 14 12 15 4", "5", 5))
+check("a clue that is a number or a mark stays", not any(fa.ocr_clues.fault(t, "4", 4) for t in ("1066", "7", "...", "1 2 3", "7 5")))
+check("held digits are a fault of the file", "23-down" in fa.faults({"entries": [
+    {"number": 23, "direction": "down", "length": 5, "clue": {"text": SUDOKUS[0], "enumeration": "5"}}]}))
+check("a clean reread corrects held digits", all(fa.corrects(t, "Social order of Hindus is the last of sets (5)") for t in SUDOKUS))
+check("a sudoku's digits correct nothing", not fa.corrects("Social order", SUDOKUS[0]))
+
 print("FAIL" if fails else "all ok")
 sys.exit(1 if fails else 0)
