@@ -21,15 +21,24 @@ Release rule (released):
   * n: released at once.
   * c: released when the edition was read, no reread of it is pending (a registered fix reason or an open
     request keeps it waiting: `pending`), it has stood in c for C_DAYS (7) and it is past C_NOT_BEFORE
-    (12-17, a week after the hold began: #cryptic-desktop's reader fixes land first).
+    (12-17, a week after the hold began: #cryptic-desktop's reader fixes land first). A puzzle of COLD_HOLD
+    (tools/data/cold_hold.tsv: id, tab, why) counts as pending inside refresh(), whoever calls it, and
+    released() never lets a listed c puzzle go even if the state recorded it released earlier. The list holds
+    the c puzzles whose printed solution may still be found: "recover:" ones have their solution grid being
+    recovered from the scans, "recheck:" ones wait for the scan recheck's report. Drop a set by deleting its
+    lines (grep -v 'recheck:' tools/data/cold_hold.tsv); the puzzles then follow the rule above. The list stops nothing else:
+    status n, hand requests (burn_requests.json), a recent puzzle and a puzzle that gains answers are as before.
   * b: released after B_DAYS (21) in b: nobody has read the downloaded page by then.
   * a, u: released after A_DAYS (45) in a or u: the fetch has had that long (a fetch that finds no issue or no
     crossword turns the host into n at once).
   Days are counted from the day the puzzle was first seen in its current status (a status change, a
   fetch landing or a reread, starts the count again), kept in state_path(). refresh() re-evaluates; the burn's
   run start and the nightly call it, and released() only reads what it left, so a launch guard is cheap.
+  refresh() writes the live state only from a tree that is no sparse checkout and holds puzzles/index.json
+  with rows (require_full_corpus): the burn's own tree, ~/.cryptic-teacher/prereset_backfill, not the main
+  checkout (no index there: it saw 159 clues-only puzzles and began every day count again on 12-15).
 
-    python3 tools/solutions_wanted.py --tsv PATH   # classify the held puzzles, refresh the release state, write PATH
+    python3 tools/solutions_wanted.py --tsv PATH   # classify the held puzzles and write PATH; list only, no state write
     python3 tools/solutions_wanted.py --self-test
 """
 import datetime
@@ -59,16 +68,31 @@ def full_corpus(root=None):
     return out.returncode in (0, 1) and out.stdout.strip().lower() != "true"
 
 
+def index_rows_of(root=None):
+    """The rows of puzzles/index.json in the tree at `root` (this repo); [] when it has none or it is unreadable."""
+    import prereset_plan
+    root = Path(root or Path(__file__).resolve().parent.parent)
+    return prereset_plan.index_rows(root / "puzzles" / "index.json")
+
+
 def require_full_corpus(path=None, root=None):
     """Raise unless the live release state may be written from this tree. A run from a sparse tree once
     overwrote the live state with the 161 ids that tree could see, so every other puzzle's day count began
-    again; only a run that sees the full corpus (the main checkout, where the burn's refresh runs) writes it.
-    A state file somewhere else (a test's) is not the live one."""
+    again; a run from the main checkout, which has no puzzles/index.json, saw 159 clues-only puzzles and did
+    the same (12-15). Only a tree that is no sparse checkout and holds an index with rows writes it: the
+    burn's own tree (~/.cryptic-teacher/prereset_backfill, which the job's worktree setup, nightly_worktree.sh,
+    fills with the index), where the burn's refresh runs. A state file somewhere else (a test's) is not the live one."""
     if path is not None and Path(path) != state_path():
         return
     if not full_corpus(root):
         raise RuntimeError("refusing to write the live cold release state from a sparse checkout: it sees only "
-                           "part of the corpus. Run it from the main checkout (the burn's refresh does).")
+                           "part of the corpus. Run it from the burn's tree (~/.cryptic-teacher/prereset_backfill; "
+                           "the burn's refresh does).")
+    if not index_rows_of(root):
+        raise RuntimeError("refusing to write the live cold release state from a tree with no puzzles/index.json "
+                           "rows (the main checkout has none): it would take the clues-only puzzles for the whole "
+                           "held set and begin every other day count again. Run it from the burn's tree "
+                           "(~/.cryptic-teacher/prereset_backfill; the burn's refresh does).")
 
 
 HOLD_SINCE = datetime.date(2026, 12, 10)
@@ -76,6 +100,10 @@ C_DAYS, B_DAYS, A_DAYS = 7, 21, 45
 C_NOT_BEFORE = HOLD_SINCE + datetime.timedelta(days=7)
 #: id, tab, why: puzzles whose printed solution was looked for and is nowhere we can reach. The only road to status n.
 NO_SOURCE = Path(__file__).resolve().parent / "data" / "no_solution_source.tsv"
+#: id, tab, why: status c puzzles held past C_NOT_BEFORE because their printed solution may still be found. "recover:"
+#: ids have their solution grids being recovered from the scans; "recheck:" ids wait only for the scan recheck's report.
+#: Either set drops by a filter on the why.
+COLD_HOLD = Path(__file__).resolve().parent / "data" / "cold_hold.tsv"
 #: Series with no edition rule (blog-, setter-, book- or PDF-keyed): status u until a key lands or NO_SOURCE rules it out.
 UNVERIFIED = {"genius", "toughie", "iosconcise", "nation", "cyclops", "azed", "book", "tls", "timesclub", "timesquick"}
 #: A host date the paper did not print (a holiday) hands its solution to the next issue, at most this many days on.
@@ -94,6 +122,14 @@ def no_source():
     if not NO_SOURCE.exists():
         return {}
     rows = (line.split("\t", 1) for line in NO_SOURCE.read_text(encoding="utf-8").splitlines() if "\t" in line)
+    return {pid: why for pid, why in rows}
+
+
+def held_list():
+    """{puzzle id: why} of COLD_HOLD (read each call: a test points COLD_HOLD at a temp file)."""
+    if not COLD_HOLD.exists():
+        return {}
+    rows = (line.split("\t", 1) for line in COLD_HOLD.read_text(encoding="utf-8").splitlines() if "\t" in line)
     return {pid: why for pid, why in rows}
 
 
@@ -243,11 +279,14 @@ def classify(row, fx, trove=None):
 
 def released(rows, today=None, state=None):
     """The ids of `rows` the hold lets go to a cold solve: recent puzzles (the prize key is not out yet), and
-    those refresh() found releasable. Reads the state file only."""
+    those refresh() found releasable, except a status c puzzle of COLD_HOLD (the state may record one released
+    before the list named it). Reads the state file and the list only."""
     today = today or datetime.date.today()
     from fetch_puzzle import still_worth_refreshing
     got = (_load(state) or {}).get("released", {})
-    return {r["id"] for r in rows if r["id"] in got or still_worth_refreshing(r)}
+    held = held_list()
+    return {r["id"] for r in rows
+            if (r["id"] in got and not (got[r["id"]] == "c" and r["id"] in held)) or still_worth_refreshing(r)}
 
 
 def _load(path=None):
@@ -267,17 +306,23 @@ def releasable(status, since, today, pending=False):
     return days >= (B_DAYS if status == "b" else A_DAYS)
 
 
+def classify_rows(rows, fx=None, trove=None):
+    """classify() of each held row, reading the facts off disk (nothing is written)."""
+    fx = fx or facts()
+    trove = trove or (trove_facts() if any(r["id"].startswith("canberra-") for r in rows) else ({}, set()))
+    return [classify(r, fx, trove) for r in rows]
+
+
 def refresh(rows, pending=(), today=None, state=None, classified=None, fx=None, trove=None):
     """Classify the held `rows` (unless `classified`), count the days each has stood in its status, write the
-    release state and return the classification."""
+    release state and return the classification. A puzzle of COLD_HOLD is pending whatever the caller says: a
+    status c puzzle on it is not released."""
     require_full_corpus(state)
     today = today or datetime.date.today()
     prev = _load(state).get("since", {})
     if classified is None:
-        fx = fx or facts()
-        trove = trove or (trove_facts() if any(r["id"].startswith("canberra-") for r in rows) else ({}, set()))
-        classified = [classify(r, fx, trove) for r in rows]
-    pending, since, rel = set(pending), {}, {}
+        classified = classify_rows(rows, fx, trove)
+    pending, since, rel = set(pending) | set(held_list()), {}, {}
     for c in classified:
         was = prev.get(c["id"])
         since[c["id"]] = was if was and was[0] == c["status"] else [c["status"], today.isoformat()]
@@ -315,6 +360,81 @@ def write_tsv(path, classified):
         f.write("id\tedition\thow\tstatus\tpriority\n")
         for c in sorted(classified, key=lambda c: (c["series"], c["id"])):
             f.write(f"{c['id']}\t{c['edition']}\t{c['how']}\t{c['status']}\t{priority(c['id'])}\n")
+
+
+def self_test_hold():
+    """The failures of the COLD_HOLD checks and of --tsv being list only, all on temp paths (module attributes
+    are set on the imported module, the one prereset_plan.cold_hold calls, and put back)."""
+    import importlib
+    import tempfile
+    sw = importlib.import_module("solutions_wanted")
+    import prereset_plan
+    d = datetime.date
+    bad = []
+    day = "1950-01-02"
+    rows = [{"id": "times-1", "date": day}, {"id": "times-2", "date": day}, {"id": "times-3", "date": day},
+            {"id": "book-1"}, {"id": "times-4", "date": day}, {"id": "times-5", "date": day, "hasSolutions": True}]
+    cl = [{"id": r["id"], "series": r["id"].split("-")[0], "status": "c", "edition": "e", "how": ""} for r in rows]
+    cl[3]["status"] = "n"
+    saved = (sw.COLD_HOLD, sw.state_path, sw.refresh, sw.classify_rows, prereset_plan.held_rows, sys.argv)
+    try:
+        with tempfile.TemporaryDirectory() as t:
+            lst, st, live = Path(t) / "hold.tsv", Path(t) / "s.json", Path(t) / "live.json"
+            # times-1..2 listed c (one per set), book-1 listed n, times-4 a listed hand request, times-5 listed with
+            # answers; times-3 is a c puzzle off the list.
+            lst.write_text("times-1\trecover: a\ntimes-2\trecheck: b\nbook-1\trecover: c\ntimes-4\trecover: d\n"
+                           "times-5\trecover: e\n", encoding="utf-8")
+            sw.COLD_HOLD, sw.state_path = lst, lambda: live
+            if sw.held_list() != {"times-1": "recover: a", "times-2": "recheck: b", "book-1": "recover: c",
+                                  "times-4": "recover: d", "times-5": "recover: e"}:
+                bad.append("held_list reads id, tab, why")
+            sw.refresh(rows, today=d(2026, 12, 10), state=st, classified=cl)
+            for today in (d(2026, 12, 17), d(2027, 3, 1)):
+                sw.refresh(rows, today=today, state=st, classified=cl)
+                got = sw.released(rows, today, st)
+                if got != {"times-3", "book-1"}:
+                    bad.append(("a listed c puzzle is held, an unlisted c and a listed n are let go", today, got))
+            # A state that recorded a listed c puzzle released before the list named it cannot let it through.
+            old = Path(t) / "old.json"
+            old.write_text(json.dumps({"at": 0, "released": {"times-1": "c", "times-3": "c", "book-1": "n"}, "since": {}}))
+            if sw.released(rows, today=d(2027, 3, 1), state=old) != {"times-3", "book-1"}:
+                bad.append("a released id in the state slipped through the list")
+            # The burn's gate: the listed c puzzle stays held, the hand request and the puzzle with answers do not.
+            cur = Path(t) / "cur.json"   # the state the gate reads: a copy, so refresh(state=st) is no live write
+            cur.write_text(st.read_text())
+            sw.state_path = lambda: cur
+            held = prereset_plan.cold_hold(rows, asked=["times-4"])
+            if held != {"times-1", "times-2"}:
+                bad.append(("cold_hold with the list", held))
+            # Dropping a set: only the recheck lines go, those puzzles follow the release rule again.
+            lst.write_text("".join(l for l in lst.read_text().splitlines(True) if "recheck:" not in l))
+            sw.refresh(rows, today=d(2027, 3, 1), state=st, classified=cl)
+            if sw.released(rows, d(2027, 3, 1), st) != {"times-2", "times-3", "book-1"}:
+                bad.append("dropping the recheck set lets only it go")
+            lst.write_text("")
+            sw.refresh(rows, today=d(2027, 3, 1), state=st, classified=cl)
+            if sw.released(rows, d(2027, 3, 1), st) != {"times-1", "times-2", "times-3", "book-1", "times-4", "times-5"}:
+                bad.append("an empty list holds nothing")
+            # A caller's own pending ids still hold, listed or not.
+            sw.refresh(rows, pending={"times-3"}, today=d(2027, 3, 1), state=st, classified=cl)
+            if "times-3" in sw.released(rows, d(2027, 3, 1), st):
+                bad.append("a caller's pending id holds")
+            # --tsv lists and writes no state.
+            def boom(*a, **k):
+                raise AssertionError("--tsv refreshed the state")
+            sw.refresh, prereset_plan.held_rows = boom, lambda: []
+            sw.classify_rows = lambda held, *a: cl[:1]
+            sys.argv = ["solutions_wanted.py", "--tsv", str(Path(t) / "want.tsv")]
+            before = cur.read_text()
+            try:
+                rc = sw.main()
+            except AssertionError as err:
+                rc = err
+            if rc != 0 or live.exists() or cur.read_text() != before or not (Path(t) / "want.tsv").exists():
+                bad.append(("--tsv is list only", rc))
+    finally:
+        sw.COLD_HOLD, sw.state_path, sw.refresh, sw.classify_rows, prereset_plan.held_rows, sys.argv = saved
+    return [("hold",) + (b if isinstance(b, tuple) else (b,)) for b in bad]
 
 
 def self_test():
@@ -366,6 +486,23 @@ def self_test():
         except RuntimeError:
             pass
         require_full_corpus(Path(t) / "s.json", t)   # a state elsewhere is not the live one
+    # The live state is written only from a tree whose puzzles/index.json has rows (the main checkout has none).
+    for body, writes in ((None, False), ('{"puzzles": [], "unlisted": []}', False), ("not json", False),
+                         ('{"puzzles": [{"id": "times-1"}]}', True)):
+        with tempfile.TemporaryDirectory() as t:
+            subprocess.run(["git", "init", "-q", t], check=True)
+            if body is not None:
+                (Path(t) / "puzzles").mkdir()
+                (Path(t) / "puzzles" / "index.json").write_text(body)
+            try:
+                require_full_corpus(None, t)
+                wrote = True
+            except RuntimeError:
+                wrote = False
+            if wrote != writes:
+                bad.append(("live state write with the index", body, wrote))
+            require_full_corpus(Path(t) / "s.json", t)   # a test's state needs no index
+    bad += self_test_hold()
     if family("GaleFT1972UKEnglish") != "ftcryptic" or family("GaleSundayTimes1990UKEnglish") != "sundaytimes":
         bad.append("family")
     fx = {"laid": set(), "read": {("times", "1975-01-02")}, "docs": {"TTDA/1975-01-01": "Gale has no issue that day",
@@ -382,10 +519,9 @@ def main():
     if "--self-test" in sys.argv:
         return 1 if self_test() else 0
     if "--tsv" in sys.argv:
-        require_full_corpus()
+        # List only: the release state is the burn's (prereset_plan.refresh_release), never written from here.
         import prereset_plan
-        rows = prereset_plan.held_rows()
-        classified = refresh(rows, pending=prereset_plan.reread_pending_ids(rows))
+        classified = classify_rows(prereset_plan.held_rows())
         write_tsv(sys.argv[sys.argv.index("--tsv") + 1], classified)
         import collections
         for k, v in sorted(collections.Counter((c["series"], c["status"]) for c in classified).items()):

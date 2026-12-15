@@ -1385,7 +1385,8 @@ pool_replan() {
 # The held ids leave the queue in one go when the hold or its release list changes (owner 12-10: the
 # cold hold left ~3,000 held ids in the queue, which the launch skipped one at a time until the hourly
 # re-plan, and a reload, which abandons a re-plan, pushed that back another hour). The signature is the
-# release state file (solutions_wanted.refresh writes it) and the two files that hold the rules; a start
+# release state file (solutions_wanted.refresh writes it) and the three files that hold the rules (the
+# hold list tools/data/cold_hold.tsv among them); a start
 # or a reload leaves it empty, so the first tick after either drops what the hold now keeps. The drop is
 # the re-plan's own (`prereset_plan.py --waiting`), run in the background beside the pool; the lockout's
 # requeued runs and the hand requests stay. The ids come back through --backlog when the hold lifts.
@@ -1399,7 +1400,7 @@ COLD_STATE_FILE=""       # solutions_wanted.STATE, read once
 pool_held_sig() {
   [ -n "$COLD_STATE_FILE" ] || COLD_STATE_FILE=$(python3 -c 'import sys; sys.path.insert(0, "tools"); import solutions_wanted; print(solutions_wanted.STATE)' 2>/dev/null) || COLD_STATE_FILE=none
   printf '%s:%s' "$(stat -c %Y:%s "$COLD_STATE_FILE" 2>/dev/null)" \
-    "$(git --no-optional-locks rev-parse HEAD:tools/solutions_wanted.py HEAD:tools/prereset_plan.py 2>/dev/null | tr '\n' :)"
+    "$(git --no-optional-locks rev-parse HEAD:tools/solutions_wanted.py HEAD:tools/prereset_plan.py HEAD:tools/data/cold_hold.tsv 2>/dev/null | tr '\n' :)"
 }
 pool_held_tick() {
   [ "$DRY_RUN" = 1 ] && return 0
