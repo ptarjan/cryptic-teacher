@@ -20468,15 +20468,18 @@ def crop_cell_probs(crop, grid):
 _CELL_PROBS = {}
 
 
-def telegraph_enums(paper, puzzle):
-    """{(number, direction): enumeration} of a full read's `puzzle` for solved() when `paper` is Gale's Telegraph,
-    else None. answers_only never reads a Telegraph grid (its papers are the Times's and Gale's), so the full read
-    is the only reader of one: with the enumerations trove_solution_ocr.read_answers runs fitted_reads and
-    unlisted_reads, which accept a light whose classifier letters spell the one word its count fits (GAS BOMB,
-    COIN A WORD, SEA ISLAND COTTON). 11-13 offline, 28 short Telegraph crops: 765 -> 779 of 842 lights, whole
-    2 -> 13; 14 whole ones held out, 426 of 426 right either way."""
-    if paper.key != GALE_TELEGRAPH.key:
-        return None
+def full_read_enums(puzzle):
+    """{(number, direction): enumeration} of a full read's `puzzle` for solved(), every paper's: the counts the clue column printed
+    are the grid reader's dictionary for a phrase and a name. With them trove_solution_ocr.read_answers runs fitted_reads and
+    unlisted_reads, and corroborated_reads takes a light the recogniser read whole as the run-together of its enumeration's words
+    (enum_split_word: GAS BOMB, COIN A WORD, SEA ISLAND COTTON, YOUR GRACE), none of which known() accepts as one word. Gale's
+    Telegraph alone was given them (telegraph_enums, 11-13: 28 short crops 765 -> 779 of 842 lights, 2 -> 13 whole, 426 of 426 right
+    either way); answers_only gives them to the grids it reads, but a full read of any other paper's puzzle read its grid with none.
+    12-15 census of the 1,890 puzzles held 1-3 answers short: the stats of the last read of all but 26 of the 927 FT, Independent
+    and Sunday Times ones show no fitted count (the counts were not given), and a third of their blank lights (FT 328 of 902,
+    Independent 154 of 448) have a multi-word count.
+    Replayed on the cached crops of 118 sampled ones (the unchanged reader, read_answers with and without the counts, same crops):
+    11 -> 32 of their 178 blank lights accepted, 14 puzzles whole, no light lost and no word changed."""
     return {(e["number"], e["direction"]): (e.get("clue") or {}).get("enumeration") for e in puzzle["entries"]}
 
 
@@ -25787,7 +25790,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         verdict["solution"] = info
         verdict["answers"] = trove_solution_ocr.fill(puzzle, answers)
     elif sol:
-        enums_here = telegraph_enums(paper, puzzle)
+        enums_here = full_read_enums(puzzle)
         answers, info = solved(sol, grid, above=paper_of(sol["dir"]).solution_above, enums=enums_here)
         info.pop("strips", None)
         info.pop("readStrips", None)
@@ -31095,7 +31098,7 @@ def telegraph_stop_due(row):
 
 #: The due reason of a Gale Telegraph edition read before REREAD_TELEGRAPH_FITTED whose linked solution grid read short, not
 #: refused: the full read's solved() gave a Telegraph grid no enumerations (answers_only reads none), so fitted_reads and
-#: unlisted_reads never took a light whose classifier letters spell the one word its count fits (telegraph_enums). 11-13
+#: unlisted_reads never took a light whose classifier letters spell the one word its count fits (full_read_enums). 11-13
 #: census of the ledger: 452 Telegraph puzzles held short of lights, 1991 ones refused as copies of an unsolved book file
 #: (one answer short of yielding it). Offline on 28 short crops 765 -> 779 of 842 lights, 2 -> 13 whole, 0 wrong on 14 whole
 #: ones held out. Read once.
@@ -40343,7 +40346,7 @@ BLANKET_PASSES = (LOST_WRITE, PUNCT_MENDED, STRIP_TAIL, UNREAD_TITLES, "unfiled 
                   # 11-13: a Gale Telegraph page with a clue blank over a stop run into the next word (telegraph_stop_due).
                   TELEGRAPH_STOP,
                   # 11-13: a Gale Telegraph puzzle whose solution grid read short, its lights fitted to their counts
-                  # since (telegraph_fitted_due, telegraph_enums); the newest fix goes first.
+                  # since (telegraph_fitted_due, full_read_enums); the newest fix goes first.
                   TELEGRAPH_FITTED,
                   # 11-14: a Gale Telegraph 1999-2000 weekday page refused no reading parses, its columns right
                   # of its grid read since (weekday_right_due).

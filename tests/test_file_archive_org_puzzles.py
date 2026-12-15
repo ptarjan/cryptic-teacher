@@ -3876,18 +3876,18 @@ _tf = {"edition": "GaleTelegraph1991UKEnglish/1991-09-12", "inputs": "x", "readA
        "verdicts": [{"number": 20418, "id": "telegraph-20418", "solutionFrom": "1991-09-13 leaf 0",
                      "solution": {"lights": 32, "accepted": 31, "classified": 2}}]}
 _tf_v = lambda **kw: {**_tf, "verdicts": [{**_tf["verdicts"][0], **kw}]}
-_tf_e = f.telegraph_enums(f.GALE_TELEGRAPH, {"entries": [{"number": 1, "direction": "across", "clue": {"enumeration": "7,6"}},
+_tf_e = f.full_read_enums({"entries": [{"number": 1, "direction": "across", "clue": {"enumeration": "7,6"}},
                                                           {"number": 2, "direction": "down", "clue": None}]})
 check("telegraph_fitted_due: a Gale Telegraph row read before the cutoff with a short, classified solution is due; a later "
-      "read, a whole or refused reading, answers-only, a Times row is not; telegraph_enums gives a Telegraph full read its "
-      "counts and no other paper any; TELEGRAPH_FITTED is among UNFILED_FIRST (newer fixes push it off the tail), a rank 2 solution fix, fix reason",
-      ([True, False, False, False, False, False], {(1, "across"): "7,6", (2, "down"): None}, None, True, True, True, True, True),
+      "read, a whole or refused reading, answers-only, a Times row is not; full_read_enums gives a full read its "
+      "counts, whatever the paper; TELEGRAPH_FITTED is among UNFILED_FIRST (newer fixes push it off the tail), a rank 2 solution fix, fix reason",
+      ([True, False, False, False, False, False], {(1, "across"): "7,6", (2, "down"): None}, {(1, "across"): "5"}, True, True, True, True, True),
       ([bool(f.telegraph_fitted_due(_tf)), bool(f.telegraph_fitted_due({**_tf, "readAt": "2026-11-14T19:00:00+00:00"})),
         bool(f.telegraph_fitted_due(_tf_v(solution={"lights": 32, "accepted": 32}))),
         bool(f.telegraph_fitted_due(_tf_v(solution={"refused": "x", "lights": 32, "accepted": 0}))),
         bool(f.telegraph_fitted_due(_tf_v(answersOnly=True))),
         bool(f.telegraph_fitted_due({**_tf, "edition": "GaleTimes1991UKEnglish/1991-09-12"}))],
-       _tf_e, f.telegraph_enums(f.paper_of("GaleTimes1991UKEnglish/1991-09-12"), {"entries": []}),
+       _tf_e, f.full_read_enums({"entries": [{"number": 1, "direction": "across", "clue": {"enumeration": "5"}}]}),
        f.RANKS[f.TELEGRAPH_FITTED] == 2, f.TELEGRAPH_FITTED in f.SOLUTION_FIXES,
        f.TELEGRAPH_FITTED in __import__("edition_queue").UNFILED_FIRST, f.fix_reason(_tf) == f.TELEGRAPH_FITTED,
        f.blanket_or_fix(_tf, "inputs changed") == f.TELEGRAPH_FITTED))
