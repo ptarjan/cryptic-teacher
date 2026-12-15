@@ -441,6 +441,8 @@ ACQUISITION_BY_SOURCE = {
     ("timesquick", "feeds.thetimes.co.uk"): ("tools/fetch_times_feed.py",),
     ("times", "feeds.thetimes.co.uk"): ("tools/fetch_times_feed.py",),
     ("timesjumbo", "feeds.thetimes.co.uk"): ("tools/fetch_times_feed.py",),
+    ("sundaytimes", "feeds.thetimes.co.uk"): ("tools/fetch_times_feed.py",),
+    ("mephisto", "feeds.thetimes.co.uk"): ("tools/fetch_times_feed.py",),
     ("metro", "metro.co.uk"): ("tools/fetch_metro.py",
                                "tools/fetch_metro.py --wayback"),
     ("canberra", "trove.nla.gov.au"): ("tools/file_trove_puzzles.py",),

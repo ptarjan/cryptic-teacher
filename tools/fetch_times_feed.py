@@ -74,8 +74,15 @@ DAILY = "Cryptic"
 #: them apart by title ("Times Cryptic Jumbo No 1284"). The Concise Jumbo is
 #: crosswordtype "Concise" and is no kind here: it is never cached or filed.
 JUMBO = "Cryptic Jumbo"
+#: The Sunday Times Cryptic and the Mephisto, told by title alone (their
+#: crosswordtype is not assumed): both print on Sundays.
+SUNDAY_TIMES = "Sunday Times"
+MEPHISTO = "Mephisto"
+TITLE_KINDS = ((re.compile(r"\bMephisto\b", re.I), MEPHISTO),
+               (re.compile(r"\bSunday\b", re.I), SUNDAY_TIMES))
 #: Kind (see kind_of) -> the series it files under.
-SERIES = {QUICK: "timesquick", DAILY: "times", JUMBO: "timesjumbo"}
+SERIES = {QUICK: "timesquick", DAILY: "times", JUMBO: "timesjumbo",
+          SUNDAY_TIMES: "sundaytimes", MEPHISTO: "mephisto"}
 #: Daily ids sit a few past the Quick's of the same date (Quick + 5 in 2017),
 #: but a batch may sit far off: the search widens through these reaches.
 DAILY_OFFSETS = (5, 15, 60, 300)
@@ -130,8 +137,11 @@ def kind_of(data):
     Jumbo, ...). A Jumbo is told from a Daily by its title, never filed as one."""
     copy = data["copy"]
     kind = copy.get("crosswordtype")
+    title = copy.get("title") or data.get("headline") or ""
+    for pattern, which in TITLE_KINDS:
+        if pattern.search(title) and kind != "Concise":
+            return which
     if kind == DAILY:
-        title = copy.get("title") or data.get("headline") or ""
         return JUMBO if re.search(r"\bJumbo\b", title, re.I) else DAILY
     return kind if kind == QUICK else None
 
@@ -559,17 +569,22 @@ JUMBO_WIDE_DATES = 2
 JUMBO_THREADS = 8
 #: How far (days) a blog link's or cached puzzle's id is taken as a centre.
 JUMBO_CENTRE_DAYS = 3
-NOT_FOUND = CACHE / "jumbo-not-found.txt"
+SEEN = set()
 
 
-def filed_jumbos():
-    """{number: date or None} of the Jumbos on disk (their dates come from
+def not_found_path(kind):
+    return CACHE / ("jumbo-not-found.txt" if kind == JUMBO else
+                    f"{SERIES[kind]}-not-found.txt")
+
+
+def filed_jumbos(key="timesjumbo"):
+    """{number: date or None} of the puzzles of series `key` (Jumbos) on disk (their dates come from
     their neighbours, so they are only an estimate), read from the first bytes."""
     import glob
     import os
-    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "puzzles", "timesjumbo")
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "puzzles", key)
     out = {}
-    for f in glob.glob(os.path.join(root, "*", "timesjumbo-*.json")):
+    for f in glob.glob(os.path.join(root, "*", f"{key}-*.json")):
         with open(f, encoding="utf-8") as fh:
             m = re.search(r'"date": "(\d{4}-\d\d-\d\d)"', fh.read(400))
         out[int(os.path.basename(f)[:-5].split("-")[1])] = (
@@ -587,11 +602,14 @@ def cache_ids():
     return out
 
 
-def jumbo_dates(number, known, soft):
+def jumbo_dates(number, known, soft, kind=JUMBO):
     """Candidate print dates of Jumbo No `number`, likeliest first: weekly from
     the nearest Jumbo the feed gave (`known` {number: date}), then from the
     nearest filed one with a date (`soft`), each with its JUMBO_SHIFT days
-    either side. Sundays never print one."""
+    either side. Sundays never print a Jumbo; the Sunday Times and the Mephisto
+    print on Sundays only, with no shift."""
+    sunday = kind != JUMBO
+    shift = 0 if sunday else JUMBO_SHIFT
     out = []
     for have in (known, soft):
         if not have:
@@ -599,8 +617,8 @@ def jumbo_dates(number, known, soft):
         near = min(have, key=lambda n: abs(n - number))
         base = have[near] + datetime.timedelta(days=7 * (number - near))
         out += [base + datetime.timedelta(days=k)
-                for k in sorted(range(-JUMBO_SHIFT, JUMBO_SHIFT + 1), key=abs)]
-    return [d for d in dict.fromkeys(out) if d.weekday() != SUNDAY]
+                for k in sorted(range(-shift, shift + 1), key=abs)]
+    return [d for d in dict.fromkeys(out) if (d.weekday() == SUNDAY) == sunday]
 
 
 def jumbo_centres(date, last_id, ids_by_date):
@@ -616,7 +634,7 @@ def jumbo_centres(date, last_id, ids_by_date):
     return list(dict.fromkeys(out))
 
 
-def find_jumbo(pool, number, dates, centres_of, log=print):
+def find_jumbo(pool, number, dates, centres_of, log=print, kind=JUMBO):
     """Cache Jumbo No `number` if the feed has it, and any other Jumbo met on
     the way; returns (date, id, data) or None. Searches outward from each
     centre through JUMBO_RADII, the wider radii on the first dates only."""
@@ -630,7 +648,11 @@ def find_jumbo(pool, number, dates, centres_of, log=print):
                     chunk = ids[at:at + CHUNK]
                     tried.update((date, i) for i in chunk)
                     for i, data in zip(chunk, pool.map(lambda i, date=date: fetch(date, i), chunk)):
-                        if data and kind_of(data) == JUMBO:
+                        if data and kind_of(data) is None and data["copy"].get("title") not in SEEN:
+                            SEEN.add(data["copy"].get("title"))
+                            log(f"  other puzzle: {data['copy'].get('crosswordtype')} "
+                                f"{data['copy'].get('title')!r} {date} id {i}")
+                        if data and kind_of(data) == kind:
                             if not cache_path(date, i).exists():
                                 cache_path(date, i).write_text(
                                     json.dumps(data, ensure_ascii=False), encoding="utf-8")
@@ -645,32 +667,34 @@ def find_jumbo(pool, number, dates, centres_of, log=print):
     return None
 
 
-def find_jumbos(numbers, log=print, retry=False):
+def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREADS):
     """Find each Jumbo number in the feed, lowest first, each find anchoring
     the dates and ids of the next."""
     CACHE.mkdir(parents=True, exist_ok=True)
     known, ids_of = {}, {}
-    for date, pid, data in cached(JUMBO):
+    for date, pid, data in cached(kind):
         known[number_of(data)] = date
         ids_of[number_of(data)] = pid
-    soft = {n: d for n, d in filed_jumbos().items() if d}
+    soft = {n: d for n, d in filed_jumbos(SERIES[kind]).items() if d}
+    NOT_FOUND = not_found_path(kind)
     ids_by_date = cache_ids()
     skip = set() if retry or not NOT_FOUND.exists() else set(map(int, NOT_FOUND.read_text().split()))
-    with concurrent.futures.ThreadPoolExecutor(JUMBO_THREADS) as pool:
+    with concurrent.futures.ThreadPoolExecutor(threads) as pool:
         # Nearest the Jumbos already held first: the feed's ids and the dates
         # are best known there, and each find anchors the next, outward.
         anchors = list(known)
         for n in sorted(numbers, key=lambda n: (min((abs(n - a) for a in anchors), default=0), n)):
             if n in known or n in skip:
                 continue
-            dates = jumbo_dates(n, known, soft)
+            dates = jumbo_dates(n, known, soft, kind)
             if not dates:
                 log(f"No {n}: no neighbour to date it by")
                 continue
             near = min(ids_of, key=lambda m: abs(m - n), default=None)
             last = ids_of[near] if near is not None and abs(near - n) <= 3 else None
             hit = find_jumbo(pool, n, dates,
-                             lambda d, last=last: jumbo_centres(d, last, ids_by_date), log=log)
+                             lambda d, last=last: jumbo_centres(d, last, ids_by_date), log=log,
+                             kind=kind)
             if hit:
                 known[n], ids_of[n] = hit[0], hit[1]
             else:
@@ -700,6 +724,14 @@ def main(argv=None):
     ap.add_argument("--jumbo-missing", nargs=2, type=int, metavar=("LO", "HI"),
                     help="find every Jumbo number from LO to HI not on disk")
     ap.add_argument("--jumbo-series", action="store_true", help="--file files the Jumbos")
+    ap.add_argument("--sunday", type=int, nargs="+", metavar="N",
+                    help="find these Sunday Times Cryptic numbers")
+    ap.add_argument("--mephisto", type=int, nargs="+", metavar="N",
+                    help="find these Mephisto numbers")
+    ap.add_argument("--series-file", choices=("sundaytimes", "mephisto"),
+                    help="with --file, file the cached Sunday Times or Mephisto puzzles")
+    ap.add_argument("--threads", type=int, default=JUMBO_THREADS,
+                    help="threads for the Jumbo, Sunday Times and Mephisto search")
     ap.add_argument("--retry", action="store_true",
                     help="search again for Jumbo numbers an earlier run did not find")
     ap.add_argument("--file", action="store_true", help="file the cached Quicks not on disk")
@@ -756,14 +788,21 @@ def main(argv=None):
         if a.jumbo_missing:
             lo, hi = a.jumbo_missing
             numbers += [n for n in range(lo, hi + 1) if n not in filed_jumbos()]
-        find_jumbos(numbers, log=lambda s: print(s, flush=True), retry=a.retry)
+        find_jumbos(numbers, log=lambda s: print(s, flush=True), retry=a.retry,
+                     threads=a.threads)
+    for numbers, kind in ((a.sunday, SUNDAY_TIMES), (a.mephisto, MEPHISTO)):
+        if numbers:
+            find_jumbos(numbers, log=lambda s: print(s, flush=True), retry=a.retry,
+                        kind=kind, threads=a.threads)
     if a.walk:
         walk(a.until, a.below, log=lambda s: print(s, flush=True))
     if a.gaps:
         fill_gaps(log=lambda s: print(s, flush=True))
     if a.file:
         file_all(write=not a.dry_run,
-                 kind=JUMBO if a.jumbo_series else DAILY if a.daily_series else QUICK)
+                 kind=(JUMBO if a.jumbo_series else
+                       {"sundaytimes": SUNDAY_TIMES, "mephisto": MEPHISTO}.get(a.series_file) or
+                       (DAILY if a.daily_series else QUICK)))
         if not a.dry_run:
             import fetch_puzzle
             fetch_puzzle.reindex()

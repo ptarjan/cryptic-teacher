@@ -138,19 +138,27 @@ def jumbo():
     d = feed("Times Cryptic No 26826", "Cryptic")
     c = feed("Times Concise Jumbo No 1284", "Concise")
     p, why = f.convert(j, datetime.date(2017, 9, 9))
-    kinds = [f.kind_of(x) for x in (j, d, c)]
+    s = feed("Sunday Times Cryptic No 4580", "Cryptic")
+    m = feed("Mephisto No 3000", "Cryptic")
+    kinds = [f.kind_of(x) for x in (j, d, c, s, m)]
+    sundays = [x.isoformat() for x in f.jumbo_dates(4581, {4580: datetime.date(2014, 3, 9)}, {},
+                                                     f.SUNDAY_TIMES)]
     refused = f.convert(c, datetime.date(2017, 9, 9))[1]
     known = {1283: datetime.date(2017, 9, 2)}
     dates = [x.isoformat() for x in f.jumbo_dates(1284, known, {})[:3]]
-    return f"{why or (p['id'], p['series'], p['number'])}\n{kinds}\n{refused}\n{dates}"
+    sp = f.convert(s, datetime.date(2014, 3, 9))[0]
+    return (f"{why or (p['id'], p['series'], p['number'])}\n{kinds}\n{refused}\n{dates}\n"
+            f"{sundays}\n{sp and (sp['id'], sp['series'])}")
 
 
 check("a Jumbo is told from a Daily by its title and files as timesjumbo; the Concise Jumbo "
       "is no kind and refused; candidate dates run weekly from the neighbour, Saturday first",
       """('timesjumbo-1284', 'timesjumbo', 1284)
-['Cryptic Jumbo', 'Cryptic', None]
+['Cryptic Jumbo', 'Cryptic', None, 'Sunday Times', 'Mephisto']
 not a puzzle this tool files (Concise)
-['2017-09-09', '2017-09-08', '2017-09-07']""", jumbo())
+['2017-09-09', '2017-09-08', '2017-09-07']
+['2014-03-16']
+('sundaytimes-4580', 'sundaytimes')""", jumbo())
 
 if fails:
     print(f"{fails} check(s) failed")
