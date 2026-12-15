@@ -72,6 +72,7 @@ def writer(source, series, puzzles):
     `where` names (filer_path), True when written; where None is the raw
     reading's copy under `source`."""
     import scan_queue
+    import series as series_meta
     from fetch_puzzle import write_puzzle_file
 
     def commit(where, puzzle, verdict):
@@ -84,7 +85,9 @@ def writer(source, series, puzzles):
             # cross_validate.ArchiveOrg.ids reads this, not a listing of the media disk.
             media_manifest.record_file("archiveorg-source", Path(source) / f"{puzzle['id']}.json")
             return True
-        target = filer_path(where, series, puzzles)
+        # The puzzle's own id names its series: a Gale Independent on Sunday page headed as the Prize Crossword is built
+        # as indysunday inside the read (prize_route), while `series` is the Beelzebub its paper files as by default.
+        target = filer_path(where, series_meta.parse_id(puzzle["id"])[0] or series, puzzles)
         # A reading decided elsewhere (commit_decided) never met the held file's clues: the held words
         # stay unless the reading corrects them (file_archive_org_puzzles.guard_held).
         import file_archive_org_puzzles

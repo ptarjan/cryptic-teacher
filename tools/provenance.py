@@ -463,6 +463,8 @@ ACQUISITION_BY_SOURCE = {
     ("mephisto", "link.gale.com"): ("tools/gale_mephisto_read.py",),
     ("sundaytel", "link.gale.com"): ("tools/file_archive_org_puzzles.py",),
     ("beelzebub", "link.gale.com"): ("tools/file_archive_org_puzzles.py",),
+    # The Prize Crosswords neither the blog nor the feed holds (ios_prize_route).
+    ("indysunday", "link.gale.com"): ("tools/file_archive_org_puzzles.py",),
     ("iosconcise", "link.gale.com"): ("tools/file_archive_org_puzzles.py",),
     ("ftcryptic", "archive.org"): ("tools/file_archive_org_puzzles.py",),
     ("cryptic", "archive.org"): ("tools/file_archive_org_puzzles.py",),

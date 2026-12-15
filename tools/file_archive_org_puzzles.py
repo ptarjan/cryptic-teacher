@@ -16320,14 +16320,19 @@ REREAD_REFUSED = {"not-a-grid": "2026-10-19T02:29:00+00:00", "no-reading-parses"
                   # 12-04: JOINED_ROWS' window check used `strip` before it was set (NameError, under-grid Times pages).
                   "crashed": "2026-12-10T14:27:00+00:00"}
 
-#: {writeFailed message: ISO time}: an edition a puzzle of which failed to
+#: {writeFailed message, a puzzle's number as N: ISO time}: an edition a puzzle of which failed to
 #: write with that message and was read before that time is read again
 #: (fix_reason) as "refused writeFailed before its fix". A writeFailed verdict
 #: has no `cause`, so REREAD_REFUSED cannot name it.
 REREAD_WRITE_FAILED = {
     # 107 FT 1992-93 editions: a clue with no "text" (a blank one) raised in the write path,
     # held in their ledger rows since; blank clues are now held, never a crash.
-    "KeyError: 'text'": "2026-10-19T04:41:00+00:00"}
+    "KeyError: 'text'": "2026-10-19T04:41:00+00:00",
+    # The Independent on Sunday's Prize Crosswords: written to the Beelzebub's path, or refused for want of a source row.
+    "AssertionError: beelzebub-N.json is not where indysunday-N goes — that is indysunday-N.json. "
+    "Ask puzzle_path() for it.": "2026-12-15T18:00:00+00:00",
+    "ValueError: indysunday-N: tools/file_archive_org_puzzles.py files it from 'link.gale.com', which "
+    "provenance.ACQUISITION_BY_SOURCE has no ('indysunday', 'link.gale.com') row for: add one": "2026-12-15T18:00:00+00:00"}
 
 
 def refuse(verdict, cause, why):
@@ -39690,7 +39695,7 @@ def _specific_fix_reason(row):
         if v.get("cause") == "not-a-grid" and str(v.get("refused") or "").startswith("the ink under the title is ") \
                 and scaled_due(row):
             return f"refused {v['cause']} before its fix"
-        t = REREAD_WRITE_FAILED.get(v.get("writeFailed"))
+        t = REREAD_WRITE_FAILED.get(re.sub(r"(?<=[a-z]-)\d+", "N", v.get("writeFailed") or ""))
         if t and scan_queue.read_before(row, scan_queue.when(t)):
             return "refused writeFailed before its fix"
     why = renumbered(row)

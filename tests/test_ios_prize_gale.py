@@ -72,5 +72,28 @@ try:
 finally:
     fa.specific_fix_reason, fa.held_files = orig_specific, orig_held
 
+# the writer files a puzzle under its own id's series, not the one its paper files as by default
+import edition_commit
+import scan_queue
+wrote = []
+orig_file, orig_guard = scan_queue.file_puzzle, fa.guard_held
+try:
+    scan_queue.file_puzzle = lambda w, tool, target, puzzle, verdict, blank_flawed=False: wrote.append(Path(target).name) or True
+    fa.guard_held = lambda puzzle, target, verdict: None
+    commit = edition_commit.writer(tempfile.mkdtemp(), "beelzebub", None)
+    commit(("held", 99855), {"id": "indysunday-99855"}, {})
+    commit(("held", 99855), {"id": "beelzebub-99855"}, {})
+finally:
+    scan_queue.file_puzzle, fa.guard_held = orig_file, orig_guard
+check("each puzzle goes to its own series' file", ["indysunday-99855.json", "beelzebub-99855.json"], wrote)
+
+# a Prize that failed to write under either message is due once, whatever its number
+for n, said in ((887, "AssertionError: beelzebub-887.json is not where indysunday-887 goes — that is indysunday-887.json. "
+                      "Ask puzzle_path() for it."),
+                (1041, "ValueError: indysunday-1041: tools/file_archive_org_puzzles.py files it from 'link.gale.com', which "
+                       "provenance.ACQUISITION_BY_SOURCE has no ('indysunday', 'link.gale.com') row for: add one")):
+    check(f"due: No {n}'s failed write", True,
+          fa.re.sub(r"(?<=[a-z]-)\d+", "N", said) in fa.REREAD_WRITE_FAILED)
+
 print("FAILED" if fails else "ok")
 sys.exit(1 if fails else 0)
