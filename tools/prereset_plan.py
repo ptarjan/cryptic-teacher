@@ -2518,6 +2518,10 @@ def cold_hold_self_test():
         print(f"FAIL cold_hold {sorted(got)} (want a-2 a-3 a-4: a-1 answered, a-5 retry held out, a-6 asked)",
               file=sys.stderr)
         bad += 1
+    free = cold_let_go(rows, {"a-2"}, ("a-5",))
+    if free != {"a-3", "a-4", "a-6"}:
+        print(f"FAIL cold_let_go {sorted(free)} (want a-3 a-4 a-6: a-1 answered, a-2 held, a-5 retry held out)", file=sys.stderr)
+        bad += 1
     held = {}
     got = waiting_ids(["a-1", "a-2", "a-3", "a-6"], ("a-3",), ("a-6",), held, cold=got | {"a-6"})
     if got != ["a-2"]:
@@ -2561,6 +2565,10 @@ def reread_waiting_self_test():
         bad += 1
     if waiting_ids([a, b], (), (b,), held) != [a]:
         print("FAIL waiting_ids took a hand request off the queue", file=sys.stderr)
+        bad += 1
+    # a cold solve let go waits on no reread; one still held does
+    if waiting_ids([a, b], (), (), held, free=(a,)) != [b] or waiting_ids([a, b], (), (), held, cold=(a,), free=(b,)) != [a]:
+        print("FAIL waiting_ids: a cold solve let go waited on a reread, or a held one did not wait", file=sys.stderr)
         bad += 1
     held[a] = ("archive", "e1", new)
     if reread_waiting(rows, (), held) != {b}:
@@ -3875,7 +3883,7 @@ def print_backlog(annotate_blocked, solve_blocked):
     are to be solved first on stderr, which is the burn's log. A puzzle whose
     scan is queued for an OCR re-read (scan_queue.open_requests) is left out
     like an annotate-blocked one: its clue may be misread, and the re-read
-    decides. Not a redo of other clues (redo_apart), nor an answered puzzle with only a clue or two in doubt
+    decides. Not a cold solve that is let go (cold_let_go), a redo of other clues (redo_apart), nor an answered puzzle with only a clue or two in doubt
     (clue_doubts, doubt_holds). $CT_SERIES, a space-separated list of series keys, narrows it to
     those papers. Clues-only puzzles join it as clues_only_rows()."""
     import clue_cutoff
@@ -3915,7 +3923,11 @@ def print_backlog(annotate_blocked, solve_blocked):
     if cold:
         print(f"  {len(cold)} puzzles lack answers and wait for their solution (cold solves are held), left out",
               file=sys.stderr)
-    rereads |= cold
+    # A cold solve let go waits on no reread of its clues or solution (cold_let_go).
+    free = cold_let_go(rows + held, cold, solve_blocked.split())
+    if free & rereads:
+        print(f"  {len(free & rereads)} puzzles let go to a cold solve have a reread asked and do not wait for it", file=sys.stderr)
+    rereads = (rereads - free) | cold
     todo = backlog(rows + held, annotate_blocked.split() + sorted(rereads), solve_blocked.split(),
                    os.environ.get("CT_SERIES", "").split(), index=held_index)
     _progress(f"queue of {len(todo)} ordered, {len(held)} held clues-only", began)
@@ -3935,8 +3947,8 @@ def print_backlog(annotate_blocked, solve_blocked):
     cut = best_effort("clue cut-short gate", lambda: memo_gate(clue_cutoff, ids),
                       clue_cutoff.held_only(ids), 0.5)
     # "*": no re-read can mend the puzzle, whichever clue is in doubt
-    # an answered puzzle waits only on doubt_holds
-    cut = {pid: why for pid, why in cut.items() if (doubt_holds(why) if pid in whole else pid not in apart or "*" in why)}
+    # an answered puzzle, or a cold solve let go, waits only on doubt_holds
+    cut = {pid: why for pid, why in cut.items() if (doubt_holds(why) if pid in whole or pid in free else pid not in apart or "*" in why)}
     if cut:
         todo = [p for p in todo if p["id"] not in cut]
         queued -= set(cut)
@@ -4154,6 +4166,14 @@ def cold_hold(rows, asked=(), solve_blocked=()):
     held = [r for r in rows if r["id"] not in asked and cold_start_row(r, solve_blocked)]
     let_go = solutions_wanted.released(held)
     return {r["id"] for r in held if r["id"] not in let_go}
+
+
+def cold_let_go(rows, cold, solve_blocked=()):
+    """The ids of `rows` that lack answers and that cold_hold (its result, `cold`) lets go. They wait on no reread either:
+    owner 12-15, "If you've looked hard and haven't found a solution we can cold solve", and "Are you actively looking for
+    solution? If you aren't how is waiting helpful". The clue rereads run ~120 a day against 16,000 asked, so 1,343 puzzles
+    waited on one for months; a later reread still corrects the clue, and its hint is then due again."""
+    return {r["id"] for r in rows if r["id"] not in cold and cold_start_row(r, solve_blocked)}
 
 
 def held_rows():
@@ -4537,14 +4557,14 @@ def cover_first(pinned):
     return 0
 
 
-def waiting_ids(given, pinned=(), asked=None, sources=None, cold=()):
+def waiting_ids(given, pinned=(), asked=None, sources=None, cold=(), free=()):
     """The ids of `given` (in order, once each) the burn's re-plan takes off its queue: still waiting on a solution
-    reread (reread_waiting), or `cold`: lacking answers while cold solves are held (cold_hold). The lockout
+    reread (reread_waiting), or `cold`: lacking answers while cold solves are held (cold_hold). A cold solve let go (`free`, cold_let_go) waits on no reread. The lockout
     cut-offs and resumed runs (`pinned`) and the hand requests (`asked`, else requested()) stay. The rereads
     return through --backlog once their edition has been read; a held cold solve when the hold lifts for it."""
     given = list(dict.fromkeys(given))
     asked = set(requested([]) if asked is None else asked) | set(pinned)
-    gone = reread_waiting([{"id": i} for i in given], asked, sources) | (set(cold) - asked)
+    gone = reread_waiting([{"id": i} for i in given], asked, sources) - set(free) | (set(cold) - asked)
     return [i for i in given if i in gone]
 
 
@@ -4684,7 +4704,10 @@ def main():
     if "--waiting" in sys.argv:  # ids on stdin -> those waiting on a reread; argv after it: ids that stay (pins)
         pins = sys.argv[sys.argv.index("--waiting") + 1:]
         given = sys.stdin.read().split()
-        for pid in waiting_ids(given, " ".join(pins).split(), cold=cold_waiting(given)):
+        import failed_inputs
+        rows, solve = cold_rows(), failed_inputs.skipped_all(failed_inputs.load())["solve"]
+        cold = cold_waiting(given, rows, solve)
+        for pid in waiting_ids(given, " ".join(pins).split(), cold=cold, free=cold_let_go(rows, cold, solve) & set(given)):
             print(pid)
         return 0
     if "--cold-held-many" in sys.argv:  # ids on stdin -> those the burn starts no cold solve of now
