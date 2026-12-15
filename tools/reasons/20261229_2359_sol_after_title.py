@@ -35,7 +35,9 @@ def hosts(series):
     days = ss.unanswered_days(series)  # the same list while solution_serving keeps it: the set is made once
     if _MEMO.get(series, (None,))[0] is not days:
         serving = set(ss.serving_counts(series, days))
-        have = {k.split("/", 1)[1][:10] for k in media_manifest.edition_rows()
+        # no manifest built (CI): no edition is known missing or rolled, the serving dates stand alone
+        listed = all(map(media_manifest.built, (media_manifest.ARCHIVE_EDITIONS, media_manifest.GALE_EDITIONS)))
+        have = {k.split("/", 1)[1][:10] for k in (media_manifest.edition_rows() if listed else ())
                 if k.startswith("GaleFT" if series == "ftcryptic" else "GaleTelegraph")}
         out = set(serving)
         for day in serving:

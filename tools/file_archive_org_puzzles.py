@@ -10622,14 +10622,14 @@ def solution_over_number(lines, expected):
             under = sorted((u for u in lines if u is not ws and head[1] + h / 2 <= box_of(u)[1] <= head[3] + 2 * h
                             and box_of(u)[0] < head[2] and box_of(u)[2] > head[0]), key=lambda u: box_of(u)[1])
             for u in under[:1]:
-                for j in range(len(u)):
-                    for e in (1, 2):
-                        frag = u[j:j + e]
-                        fb = box_of(frag)
-                        num = NUMBER_UNDER.match(" ".join(w[4] for w in frag))
-                        n = num and fb[0] < head[2] and fb[2] > head[0] and solution_number(num[1], expected)
-                        if n:
-                            found.append((n, box_of(tail + frag)))
+                # the first reading only: the line's last word alone and with nothing after it are one fragment
+                for frag in (u[j:j + e] for j in range(len(u)) for e in (1, 2)):
+                    fb = box_of(frag)
+                    num = NUMBER_UNDER.match(" ".join(w[4] for w in frag))
+                    n = num and fb[0] < head[2] and fb[2] > head[0] and solution_number(num[1], expected)
+                    if n:
+                        found.append((n, box_of(tail + frag)))
+                        break
             break
     return found
 
