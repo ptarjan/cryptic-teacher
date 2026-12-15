@@ -9,16 +9,23 @@ seeing it. The rule (no paper or year named):
   scout   a group with many unread pages (more than TARGET) and fewer than TARGET first reads with an outcome gets
           up to BATCH of its pages, spread evenly over its dates, ahead of every other never-read read (and the
           scans they wait on, scouts_scans), one page of each group in turn.
-  order   the other never-read reads of a paper go by their group's measured share of first reads that filed
-          ((ok + p) / (n + 1), p the share of all groups together: what an unmeasured group gets), best first across
-          ALL papers, date order kept inside a group; a page with held puzzles behind them, the pages of LAST_PAPERS
-          behind all. Filed and failed reads count alike here (standing_counts): 12-15, the failures of a group filing
+  order   the other never-read reads of a paper go by their group's measured NEW PUZZLES PER JOB-HOUR of the first
+          reads it was given, scans and deferred runs of its pages included (value: (new + p*h) / (hours + h), p the
+          rate of all groups together and h one average page's hours: what an unmeasured group gets), best first
+          across ALL papers, date order kept inside a group; a page with held puzzles behind them, the pages of
+          LAST_PAPERS behind all. Filed and failed reads count alike here (standing_counts): 12-15, the failures of a group filing
           0 of 16 aged out, it stood as unmeasured at 0.5, above every group that files a third of its pages, and all
           95 of its pages (puzzles held already) were read at once, for nothing, not its 4 scouts.
   age     a filed first read counts for OK_HOURS, a failed one only for FAIL_HOURS: a failing group gets fresh scouts
           every day. 12-10: failures stood 6 hours and only under one code identity, so 16 groups each owed 20 scouts
           (and their ~7 scans each) several times a day, every never-read slot and scan went to scouts, and new
           puzzles fell from 37 a half hour to 9.
+
+12-15: the order went by SHARE of first reads that filed, a page counted once however many puzzles it held and
+whatever its hours. Measured over 11 days (queue log), the share put Gale Sunday Times 1950s (0.56 filed, 2.3 new
+puzzles per job-hour with the scans) ahead of Telegraph 1950s (0.33 filed, 3.4), as the first holds fewer puzzles a
+page and takes 0.15 job-hours a page against 0.10 (45% of Telegraph 1930s' first-read hours were deferred runs that
+filed nothing). The share stays for the scouts' due-ness (valid_counts) and as the order when no hours are measured.
 
 Pure parts: group_of, valid_counts, arrange. The tally (Tally) is a small json file next to class_yield_new_puzzles.json.
 
@@ -43,9 +50,12 @@ BATCH = 4
 #: How long a filed first read still counts, and a failed one.
 OK_HOURS = 72
 FAIL_HOURS = 24
-#: Tally rows kept per group.
+#: Outcome rows kept per group (the cost rows of the same span go with them).
 KEEP = 60
 REASON = "never read"
+SCAN_REASON = "never scanned"
+#: The last item of a cost row: time spent on a page of the group that is no outcome of its first read.
+COST = "cost"
 
 
 def tally_path():
@@ -126,12 +136,25 @@ def is_first_read(u):
     return u.get("kind") == "read" and u.get("reason") == REASON
 
 
+def is_cost(row):
+    """Whether tally `row` is a cost row (the hours of a scan or a deferred run, no outcome), not a first read's outcome."""
+    return len(row) > 6 and row[6] == COST
+
+
+def row_secs(row):
+    """The job seconds a tally `row` took, None for a row of the old shapes (no time kept)."""
+    return row[5] if len(row) > 5 and isinstance(row[5], (int, float)) else None
+
+
 def valid_counts(rows, now, code):
-    """{group: [filed, outcomes]} of the tally `rows` ([when, group, ok, code]) that still stand: a filed one
-    for OK_HOURS, a failed one for FAIL_HOURS, whatever code (`code`) read it."""
+    """{group: [filed, outcomes]} of the tally `rows` ([when, group, new, code, 1, secs, kind]) that still stand: a filed one
+    for OK_HOURS, a failed one for FAIL_HOURS, whatever code (`code`) read it. Cost rows are no outcome."""
     out = {}
-    for when, g, ok, *_ in rows:
+    for row in rows:
+        when, g, ok = row[:3]
         age = now - when
+        if is_cost(row):
+            continue
         if ok and age <= OK_HOURS * 3600 or (not ok and age <= FAIL_HOURS * 3600):
             n = out.setdefault(g, [0, 0])
             n[0] += 1 if ok else 0
@@ -140,14 +163,25 @@ def valid_counts(rows, now, code):
 
 
 def standing_counts(rows, now):
-    """{group: [filed, outcomes]} of every tally row of the last OK_HOURS, filed or failed: what the order goes by.
-    valid_counts, which drops the failures sooner, only says when a group is due fresh scouts."""
+    """{group: [filed, outcomes, new puzzles, job-hours, timed outcomes]} of every tally row of the last OK_HOURS, filed or
+    failed: what the order goes by. valid_counts, which drops the failures sooner, only says when a group is due fresh
+    scouts. The hours are those of the rows that kept their time: first reads' own, the scans and the deferred runs of
+    their pages (cost rows); the new puzzles and timed outcomes only of the outcomes among them."""
     out = {}
-    for when, g, ok, *_ in rows:
-        if now - when <= OK_HOURS * 3600:
-            n = out.setdefault(g, [0, 0])
+    for row in rows:
+        when, g, ok = row[:3]
+        if now - when > OK_HOURS * 3600:
+            continue
+        n = out.setdefault(g, [0, 0, 0, 0.0, 0])
+        secs = row_secs(row)
+        if not is_cost(row):
             n[0] += 1 if ok else 0
             n[1] += 1
+            if secs is not None:
+                n[2] += int(ok)
+                n[4] += 1
+        if secs is not None:
+            n[3] += secs / 3600.0
     return out
 
 
@@ -155,8 +189,23 @@ def share(counts, g):
     """Group `g`'s share of first reads that filed, drawn by one read towards the share of all groups together (0.5 when
     nothing is measured): a group with no outcome stands among the measured ones, not above them."""
     filed, read = (sum(c[i] for c in counts.values()) for i in (0, 1))
-    ok, n = counts.get(g, (0, 0))
+    ok, n = counts.get(g, (0, 0))[:2]
     return (ok + (filed / read if read else 0.5)) / (n + 1)
+
+
+def value(counts, g):
+    """What group `g`'s first reads are worth: new puzzles per job-hour (counts: standing_counts'), drawn by one average page's
+    hours towards the rate of all groups together, so a group with no hours measured stands among the measured ones (not
+    above them) and a group's first few reads do not rule on it. The hours are the pages' whole cost: their scans and
+    their deferred runs too, as the job-hours the slots spend. The share of first reads that filed (share) when no hours
+    are measured at all. A first read counts a puzzle only when no file held it before (Tally.note's `new`)."""
+    new, hours, timed = (sum(c[i] for c in counts.values() if len(c) > i) for i in (2, 3, 4))
+    if hours <= 0 or not timed:
+        return share(counts, g)
+    mine = counts.get(g, ())
+    gnew, ghours = (mine[2], mine[3]) if len(mine) > 3 else (0, 0.0)
+    page = hours / timed
+    return (gnew + new / hours * page) / (ghours + page)
 
 
 def spread(pages, k):
@@ -170,8 +219,8 @@ def arrange(reads, counts, exempt=(), last=(), order=None):
     """(reads in the new order, scouts, held) for the plan's `reads` (units in dispatch order).
     Only the slots of never-read reads of papers not in `exempt` change hands; every other unit keeps its place.
     `scouts` are the units leading (copies marked "scout": the queue runs at most one scout unit at a time), then
-    every other never-read read of every paper, best group first (12-10: equal turns by paper gave a group yielding
-    51% new puzzles the same share of slots as papers yielding none); a page whose puzzles are held already goes
+    every other never-read read of every paper, best group first by `value` (12-10: equal turns by paper gave a group
+    yielding 51% new puzzles the same share of slots as papers yielding none); a page whose puzzles are held already goes
     behind the others, and the units of `last` (LAST_PAPERS) behind those. `held` [(group, filed, outcomes, pages)]
     are the groups behind a better group of their paper. `counts` says which groups are due scouts; `order`
     (standing_counts; `counts` when None) is what the groups are ordered by."""
@@ -189,7 +238,7 @@ def arrange(reads, counts, exempt=(), last=(), order=None):
             pool = sorted(us, key=lambda u: u.get("date") or u["rel"])
             # a page whose puzzles are held already cannot show whether the group yields new ones
             picked += spread([u for u in pool if not u.get("heldPuzzles")] or pool, min(BATCH, TARGET - n))
-    shares = {g: share(order, g) for g in by_group}
+    shares = {g: value(order, g) for g in by_group}
     lead = {id(u) for u in picked}
     scouts = [{**u, "scout": True} for u in picked]
     # the remaining units of every paper, best group first (stable: the old order inside a group and among equals)
@@ -202,7 +251,7 @@ def arrange(reads, counts, exempt=(), last=(), order=None):
     for g, us in by_group.items():
         p = us[0].get("paper")
         best[p] = max(best.get(p, 0), shares[g])
-    held = sorted(((g, *order[g], len(us)) for g, us in by_group.items()
+    held = sorted(((g, *order[g][:2], len(us)) for g, us in by_group.items()
                    if g in order and shares[g] < best[us[0].get("paper")]), key=lambda t: -t[3])
     return out, scouts, held
 
@@ -248,34 +297,56 @@ def log_line(reads, scouts, held):
 
 
 class Tally:
-    """The first reads' outcomes, [when, group, new puzzle 0/1, code identity, 1], in a file the planner's fork reads."""
+    """The first reads' outcomes, [when, group, new puzzles, code identity, 1, job seconds], and the cost rows (the seconds of a
+    never-scanned page's scan or of a first read that ended deferred: [when, group, 0, code, 1, seconds, "cost"]), in a file the
+    planner's fork reads."""
 
     def __init__(self, path=tally_path, clock=time.time):
         self.path, self.clock, self.lock = path, clock, threading.Lock()
 
     def rows(self):
         try:
-            # Five items: [when, group, new 0/1, code, 1]; the last marks a row scored by new puzzles. A row without it
-            # was scored by "wrote anything" and counts for nothing.
+            # [when, group, new, code, 1]: the 1 marks a row scored by new puzzles (a row without it was scored by "wrote
+            # anything" and counts for nothing); the seconds after it, and "cost", are newer: a row without them stands as
+            # an outcome with no time kept (standing_counts).
             return [r for r in json.loads(Path(self.path()).read_text())
-                    if isinstance(r, list) and len(r) == 5 and r[4] == 1]
+                    if isinstance(r, list) and 5 <= len(r) <= 7 and r[4] == 1]
         except (OSError, ValueError):
             return []
 
-    def note(self, unit, filed, code):
+    def note(self, unit, filed, code, secs=None):
         """Take the end of a first read of `unit` (`filed`: how many puzzles it wrote that no file held before) read
-        under `code`."""
+        under `code`, taking `secs` job seconds; a never-scanned page's scan is a cost of its group (cost)."""
+        if unit.get("kind") == "scan":
+            self.cost(unit, secs, code)
+            return
         if not is_first_read(unit) or unit.get("paper") == "listener":
             return
+        self.append([self.clock(), group_of(unit["rel"]), int(filed or 0), code, 1] + ([] if secs is None else [round(secs, 1)]))
+
+    def cost(self, unit, secs, code):
+        """Take `secs` job seconds spent on `unit` that no first read's outcome carries: a scan of a never-scanned page, a
+        first read that ended deferred (12-15: 24% of first reads' job-hours, 45% for Telegraph 1930s), against the group the
+        page belongs to: a group is worth what its pages bring for ALL the hours they took."""
+        if secs is None or unit.get("paper") == "listener":
+            return
+        if not (is_first_read(unit) or unit.get("kind") == "scan" and unit.get("reason") == SCAN_REASON):
+            return
+        self.append([self.clock(), group_of(unit["rel"]), 0, code, 1, round(secs, 1), COST])
+
+    def append(self, row):
         with self.lock:
             now = self.clock()
             rows = [r for r in self.rows() if now - r[0] <= OK_HOURS * 3600]
-            rows.append([now, group_of(unit["rel"]), 1 if filed else 0, code, 1])
+            rows.append(row)
             kept, seen = [], {}
             for r in reversed(rows):
-                seen[r[1]] = seen.get(r[1], 0) + 1
-                if seen[r[1]] <= KEEP:
-                    kept.append(r)
+                # KEEP outcomes of a group, and the cost rows since the oldest of them
+                if seen.get(r[1], 0) >= KEEP:
+                    continue
+                kept.append(r)
+                if not is_cost(r):
+                    seen[r[1]] = seen.get(r[1], 0) + 1
             try:
                 path = Path(self.path())
                 path.parent.mkdir(parents=True, exist_ok=True)

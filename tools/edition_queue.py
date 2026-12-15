@@ -3570,8 +3570,8 @@ def fresh_worse(fresh, planned, counts=None):
     if lead is None:
         return []
     counts = FIRST_READS_TALLY.standing() if counts is None else counts
-    best = first_reads.share(counts, first_reads.group_of(lead["rel"]))
-    return [u for u in fresh if first_reads.share(counts, first_reads.group_of(u["rel"])) < best]
+    best = first_reads.value(counts, first_reads.group_of(lead["rel"]))
+    return [u for u in fresh if first_reads.value(counts, first_reads.group_of(u["rel"])) < best]
 
 
 def fresh_turns(fresh, planned):
@@ -3583,7 +3583,7 @@ def fresh_turns(fresh, planned):
     the other papers' fresh units take turns by paper, then alternate one for one with the plan.
     12-10: a fetch of 1963 Telegraphs (a third of their first reads file) held every never-read slot for half an hour while
     740 Independents (80%) waited, and new puzzles fell from 100 an hour to 51: a fresh unit whose paper-decade's first
-    reads file less often than the plan's leading never-read page's (first_reads.share) waits behind the plan, where the
+    reads give fewer new puzzles per job-hour than the plan's leading never-read page's (first_reads.value) waits behind the plan, where the
     next plan places it among the never-read pages."""
     named = newest_first_papers()
     head = [u for u in fresh if u.get("paper") in named]
@@ -6078,7 +6078,8 @@ class _Children:
                     else "deferred: VLM spool full" if rc == EXITS["vlm"] and full_end else "deferred (the VLM is down)"}.get(rc, f"failed (rc={rc})")
             if rc == 0 and unit["kind"] in ("scan", "read"):
                 _, new = BANDS.reaped_yield(unit, pid, time.monotonic() - t0)
-                FIRST_READS_TALLY.note(unit, new, plan_saved.tally_identity())  # a first read that left no tally wrote nothing new
+                # a first read that left no tally wrote nothing new; its seconds, and a never-scanned scan's, are its group's hours
+                FIRST_READS_TALLY.note(unit, new, plan_saved.tally_identity(), time.monotonic() - t0)
             elif unit["kind"] in ("scan", "read"):
                 BANDS.dropped(pid)
                 if (unit["kind"] == "read" and not media_retry
@@ -6086,7 +6087,11 @@ class _Children:
                     # A failed or killed read spent its unit time and wrote nothing: its class pays for it.
                     CLASS_YIELD.note(unit, 0, time.monotonic() - t0)
                     if rc not in (3, 4, 5, 7):  # not "busy", "held", "source down", "disk full": those say nothing of the page
-                        FIRST_READS_TALLY.note(unit, 0, plan_saved.tally_identity())
+                        FIRST_READS_TALLY.note(unit, 0, plan_saved.tally_identity(), time.monotonic() - t0)
+                elif not media_retry and rc not in (3, 4, 5, 7):
+                    # A first read that ended deferred (its VLM asks spooled) or a scan that failed took job time and has no
+                    # outcome to carry it: its group's hours (12-15: deferred runs were 24% of first reads' job-hours).
+                    FIRST_READS_TALLY.cost(unit, time.monotonic() - t0, plan_saved.tally_identity())
             if unit["kind"] == "fetch":
                 self.fetch_ended(unit, rc)
             self.outcomes[what.split(" ")[0]] = self.outcomes.get(what.split(" ")[0], 0) + 1
@@ -6111,7 +6116,8 @@ class _Children:
                 if unit["kind"] in ("scan", "read"):
                     # Its exit code is not ours to read; its yield tally (if it left one) is, so units handed
                     # over at a reload (most long reads) count for their band, reason and class too.
-                    FIRST_READS_TALLY.note(unit, BANDS.reaped_yield(unit, pid, time.monotonic() - t0)[1], plan_saved.tally_identity())
+                    FIRST_READS_TALLY.note(unit, BANDS.reaped_yield(unit, pid, time.monotonic() - t0)[1], plan_saved.tally_identity(),
+                                           time.monotonic() - t0)
                 log(f"end {unit['kind']} {unit['rel']}: ended (taken over) in {time.monotonic() - t0:.0f}s")
 
     def limit_of(self, unit):
