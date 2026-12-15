@@ -19,10 +19,10 @@ refused by read_solution for blocks under SOLUTION_BLOCKS (the rest are few_unsu
 with partial_lattice agreement 0.85 or more (Telegraph 171, Independent 139, FT 98, other 23). That score does not part the puzzle from its
 neighbours: the same crops scored against the grids of puzzles 1-2 either side (different grid, same size) pass at 0.85 or more for 83 of 109.
 So the rereads are a test of the letters and the heading number, not of the lattice. The first live rereads are the test.
-Due: only the 60 puzzles of tools/data/lettered_lattice_ids.json's "due" (a sample first): of its 431 (refused for their blocks, cached crop at
-SOLUTION_BLOCKS or more by partial_lattice) 174 pass heading_prints_number (FT 56, Telegraph 109, Times 5, Sunday Times 3, Sunday Telegraph 1;
-the Independent's headings are captions, "Yesterday's solution", with no number: 0 of 139); the sample is the 25 with filed answers to check
-against, then FT and Telegraph newest first. Read before the cutoff, filed without every answer, no specific fix due."""
+Due: the puzzles of tools/data/lettered_lattice_ids.json's "due": of its 431 (refused for their blocks, cached crop at SOLUTION_BLOCKS or more
+by partial_lattice) the 174 that pass heading_prints_number (the Independent's headings are captions, "Yesterday's solution", with no number: 0
+of 139). A sample of 60 went first: of its first 8 puzzles read on 12-15, 5 Telegraphs filed 29 to 32 answers that fit their clues and 3 stayed
+refused, filing nothing. Read before the cutoff, filed without every answer, no specific fix due."""
 import json
 from pathlib import Path
 
@@ -35,7 +35,7 @@ _IDS = []
 
 
 def ids():
-    """{puzzle id} of the first live sample (the data file's "due": 60 of the 431, those passing heading_prints_number), once per process."""
+    """{puzzle id} of the data file's "due" (174 of the 431, those passing heading_prints_number), once per process."""
     if not _IDS:
         _IDS.append(set(json.loads((Path(__file__).resolve().parent.parent / "data" / "lettered_lattice_ids.json").read_text())["due"]))
     return _IDS[0]
