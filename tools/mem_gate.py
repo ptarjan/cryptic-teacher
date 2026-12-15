@@ -361,8 +361,10 @@ def _peak_list(kind, peaks):
 
 
 #: The step-up reserve's measurements (up_reserve), both taken by the ceiling controller at each probe:
-#: DROPS, how far MemAvailable fell within DROP_SPAN seconds of a probe while the ceiling stood still (bytes,
-#: the last DROP_KEEP), and STEADY, {kind: resident bytes of its running units as each probe found them, the
+#: DROPS, how far the low of MemAvailable in the DROP_SPAN seconds after a probe fell under its low in the
+#: DROP_SPAN seconds up to it, while the ceiling stood still (bytes, the last DROP_KEEP; a step up is held to
+#: that same low water: low_water, note_avail; values saved before 12-15 measured the fall from the probe's own
+#: reading, which is never less, so they stand in conservatively until DROP_KEEP newer ones replace them), and STEADY, {kind: resident bytes of its running units as each probe found them, the
 #: last STEADY_KEEP}: a probe meets a unit at a random age, so their mean is what a unit of the kind holds
 #: averaged over its life, which is what one more slot costs the pool. Both survive restarts in pool_path()
 #: once load_pool() (the queue's `run`) turned saving on.
@@ -423,15 +425,21 @@ def save_pool(path=None, drops=None, steady=None):
         return False
 
 
-def note_avail(history, now, avail, ceiling, drops=None, span=None, full=True):
+def note_avail(history, now, avail, ceiling, drops=None, span=None, full=True, past=None):
     """One probe's MemAvailable (`avail` bytes; None: nothing) at `ceiling`, added to `history` (the
     caller's deque of (time, avail, ceiling, full)). Each probe now `span` (DROP_SPAN) seconds old leaves
     history and, when every probe within `span` after it ran at its ceiling and they reach at least half the
-    span, records in `drops` (DROPS) how far MemAvailable fell under its own reading in that time (0: it
-    never did). A window the ceiling moved in says what the step did, not how the pool swings, and is left
-    out; so is one begun on a pool that was not `full` (running units more than IDLE_SLACK under the
-    ceiling, as after a re-exec's plan): its fall is the pool refilling (11-26 20:29: 4-5.8 GB in 5 min
-    after a re-exec), which up_reserve charges by the empty slots instead."""
+    span, records in `drops` (DROPS) how far the low of the span after it fell under the low of the span
+    up to and including it (0: it did not): the low water, which is what a step up is later held to
+    (low_water), so what is measured and what is charged are the same thing. Measuring from the probe's own
+    reading instead charged a fall begun at a crest against a reading that may already be in a trough
+    (12-15: 4-5 GB charged against a pool whose reading sat 1-3 GB under its recent mean). `past` (a deque the
+    caller keeps; None: none) holds the probes that left history, newest last, for the span before; without
+    it the low water is the probe's own reading, the old fall (an upper bound of this one). A window the
+    ceiling moved in says what the step did, not how the pool swings, and is left out; so is one begun on a
+    pool that was not `full` (running units more than IDLE_SLACK under the ceiling, as after a re-exec's
+    plan): its fall is the pool refilling (11-26 20:29: 4-5.8 GB in 5 min after a re-exec), which up_reserve
+    charges by the empty slots instead."""
     drops = DROPS if drops is None else drops
     span = DROP_SPAN if span is None else span
     if avail is None:
@@ -441,7 +449,29 @@ def note_avail(history, now, avail, ceiling, drops=None, span=None, full=True):
         t0, a0, c0, was_full = history.popleft()
         window = [(t, a, c) for t, a, c, _ in history if t - t0 <= span]
         if was_full and window and window[-1][0] - t0 >= span / 2 and all(c == c0 for _, _, c in window):
-            drops.append(max(0, a0 - min(a for _, a, _ in window)))
+            before = min([a0] + [a for t, a in (past or ()) if t0 - t < span])
+            drops.append(max(0, before - min(a for _, a, _ in window)))
+        if past is not None:
+            past.append((t0, a0))
+            while past and t0 - past[0][0] >= span:
+                past.popleft()
+
+
+def low_water(window, now, current, span=None):
+    """The low of the last `span` (DROP_SPAN) seconds, per figure: `current` is a tuple of this probe's
+    figures (bytes, or None: not read) that goes onto `window` (the caller's deque of (time, figures)),
+    which keeps only the span; returns the tuple of the lowest of each over the window, current included
+    (a figure never read: None). A step up is held to this, not to the one reading: the reserve's fall is
+    measured from the low of the span before a probe (note_avail)."""
+    span = DROP_SPAN if span is None else span
+    window.append((now, tuple(current)))
+    while window and now - window[0][0] >= span:
+        window.popleft()
+    out = []
+    for i in range(len(current)):
+        vals = [f[i] for _, f in window if f[i] is not None]
+        out.append(min(vals) if vals else None)
+    return tuple(out)
 
 
 def record_steady(kind, rss, steady=None):
@@ -493,7 +523,7 @@ def _reserve(total, parts, swing=0):
 def up_reserve(running, adding, peaks=None, drops=None, steady=None):
     """(reserve bytes, parts text) a step up of `adding` units needs the VM to have free over FLOOR.
 
-    Rule: a pool of units at a fixed ceiling is stationary (as one unit grows another ends and a small one
+    Rule (the VM and room figures it is held against are their lows over DROP_SPAN, step_up_held's caller): a pool of units at a fixed ceiling is stationary (as one unit grows another ends and a small one
     starts), so what a step up costs is not every running unit's growth to its peak but three things, each
     measured here and none assumed:
       new     `adding` x steady_size(None): what one more slot holds averaged over a unit's life (the
@@ -502,8 +532,9 @@ def up_reserve(running, adding, peaks=None, drops=None, steady=None):
       young   how far the `running` units ([(kind, resident bytes)]) are, together, under the sum of their
               kinds' steady sizes (a pool just started, or stepped up a probe ago, has that growth still to
               come; a grown pool has none);
-      swing   the RESERVE_Q (95%) quantile of DROPS, how far MemAvailable really fell within DROP_SPAN of a
-              probe at a standing ceiling (everything on the VM: units, the plan fork, page cache), scaled
+      swing   the RESERVE_Q (95%) quantile of DROPS, how far the low of MemAvailable in the DROP_SPAN after a
+              probe at a standing ceiling (everything on the VM: units, the plan fork, page cache) fell under
+              its low in the DROP_SPAN before it, scaled
               by (running + adding) / running, at most 2, as the larger pool swings more; DROP_DEFAULT until
               DROP_MIN falls are measured.
     reserve = new + young + swing. It is a 95% figure on top of FLOOR, not a bound: the ceiling's swap and
@@ -550,7 +581,7 @@ def step_up_held(cur, new, now, cool_until, vm_avail, reserve=None, room=None):
         return f"swap cool-down, {int(cool_until - now)} s left"
     size, parts = reserve if reserve is not None else (VM_UP_UNITS * UNIT, f"fixed {VM_UP_UNITS} x {UNIT >> 20} MB units")
     if vm_avail is not None and vm_avail < FLOOR + size:
-        return f"VM has {vm_avail >> 20} MB available, under {(FLOOR + size) >> 20} MB (floor {FLOOR >> 20} MB + {parts})"
+        return f"VM has {vm_avail >> 20} MB available at its low of {DROP_SPAN} s, under {(FLOOR + size) >> 20} MB (floor {FLOOR >> 20} MB + {parts})"
     if room is not None:
         swing = min(size, getattr(reserve, "swing", 0)) if reserve is not None else 0
         high, mx = room
@@ -754,6 +785,8 @@ class CeilingController:
         self.kinds = {}  # {pid: slot} of the unit children running, given to poll() (their sizes are the reserve's growth)
         self.running = None  # unit children running, given to poll() by the queue (None: unknown)
         self.seen = collections.deque()  # (monotonic, MemAvailable, ceiling) of the probes of the last DROP_SPAN (note_avail)
+        self.past = collections.deque()  # (monotonic, MemAvailable) of the probes that left `seen`, a DROP_SPAN back (note_avail)
+        self.lows = collections.deque()  # (monotonic, (VM MemAvailable, room headroom to high, to max)) of the last DROP_SPAN (low_water)
         self.away = False  # the owner is off the desktop: the Windows free lines are the small away ones (ceiling_step)
         self.away_lock = threading.Lock()
         self.unsure = 0  # probes in a row that could not say whether he is away (the idle file or the desktop did not answer)
@@ -779,7 +812,8 @@ class CeilingController:
         vm = vm_available()
         avail, room_bound = bound_avail(vm, None if limits is None else limits[0] - limits[1])
         note_avail(self.seen, time.monotonic(), avail, at,
-                   full=self.running is None or self.running >= at - IDLE_SLACK)
+                   full=self.running is None or self.running >= at - IDLE_SLACK, past=self.past)
+        low_water(self.lows, time.monotonic(), (vm,) + (room_hr or (None, None)))
         for p, r in (tree_rss(list(self.kinds)) if self.kinds else {}).items():
             record_steady(self.kinds.get(p, ""), r)
         swap = self._swap_rate()
@@ -805,6 +839,9 @@ class CeilingController:
             limits, room_hr = _room_view(caps)
             vm = vm_available()
             avail, room_bound = bound_avail(vm, None if limits is None else limits[0] - limits[1])
+        # What the step up is held to is the low of the last DROP_SPAN seconds (the reserve's fall is measured from it).
+        vm_low, high_low, max_low = low_water(self.lows, time.monotonic(), (vm,) + (room_hr or (None, None)))
+        room_low = None if room_hr is None else (high_low, max_low)
         if free is None:
             return
         env = os.environ.get
@@ -840,10 +877,10 @@ class CeilingController:
             # A step the memory cannot hold whole is shortened to the largest one it can, not dropped: from a
             # low ceiling the first step fills every empty slot at once (1 -> 5 asked 4 units' room, 12-02
             # 00:03 UTC), so all-or-nothing held the queue at 1 unit with room for 3.
-            while new > cur + 1 and step_up_held(cur, new, now, self.cool_until, vm, reserve, room_hr):
+            while new > cur + 1 and step_up_held(cur, new, now, self.cool_until, vm_low, reserve, room_low):
                 new -= 1
                 reserve = up_reserve(rows, fill_slots(cur, new, len(sizes)))
-        held = step_up_held(cur, new, now, self.cool_until, vm, reserve, room_hr)
+        held = step_up_held(cur, new, now, self.cool_until, vm_low, reserve, room_low)
         if held is None and new == cur and swap and swap > SWAP_HOLD_MB and ceiling_step(
                 cur, free, cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
                 int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), 0, faults, low, self.running, away) > cur:
@@ -852,7 +889,7 @@ class CeilingController:
         if held:
             self.lines.append(f"ceiling: step up from {cur} held: {held}{bound} (win free {free} MB, cpu {cpu}%, "
                               f"swap {swap} MB/min, faults {faults}/s)")
-        new = hold_step_up(cur, new, now, self.cool_until, vm, reserve, room_hr)
+        new = hold_step_up(cur, new, now, self.cool_until, vm_low, reserve, room_low)
         if new != cur:
             path = os.path.expanduser(env("CT_UNIT_CEILING_FILE") or CEILING_FILE)
             try:

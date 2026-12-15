@@ -124,6 +124,44 @@ mg.record_steady("read", 0, h)
 mg.record_steady("read", 5 * M, h)
 check("record_steady keeps positive readings only", [5 * M], list(h["read"]))
 
+# The fall is measured from the low of the span before a probe (the low water a step up is held to), not from the
+# probe's own reading: a crest followed by a pool that settles at the level it was at before leaves no fall to
+# charge a reading taken in that level (12-15: p95 falls of 4-5 GB charged against readings in a trough).
+for with_past in (False, True):
+    seen, got, past = collections.deque(), [], collections.deque() if with_past else None
+    for i, a in enumerate([5000, 5000, 5000, 9000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000]):
+        mg.note_avail(seen, i * 120, a * M, 14, got, 600, past=past)
+    check("crest then settled: the fall from the probe's own reading" if not with_past else
+          "crest then settled: no fall under the low water before it",
+          [0, 0, 0, 4000 * M, 0, 0, 0] if not with_past else [0] * 7, got)
+seen, got, past = collections.deque(), [], collections.deque()
+for i, a in enumerate([7000] * 6 + [5000] * 7):
+    mg.note_avail(seen, i * 120, a * M, 14, got, 600, past=past)
+check("a real step down still records its fall, from the low before it", [0] + [2000 * M] * 5 + [0, 0], got)
+check("past keeps the span before the latest probe that left", True, all(past[-1][0] - t < 600 for t, _ in past))
+
+w = collections.deque()
+check("low water: the first reading is its own low", (5000 * M, None, 3000 * M),
+      mg.low_water(w, 0, (5000 * M, None, 3000 * M), 600))
+check("low water: the lowest of each figure over the span, a figure never read stays None",
+      (5000 * M, 100 * M, 3000 * M), mg.low_water(w, 120, (9000 * M, 100 * M, 4000 * M), 600))
+check("low water: a reading a span old leaves the window",
+      (8000 * M, 100 * M, 4000 * M), mg.low_water(w, 700, (8000 * M, 200 * M, 5000 * M), 600))
+check("low water: no vm reading is no vm figure", (None, 200 * M, 5000 * M),
+      mg.low_water(collections.deque(), 0, (None, 200 * M, 5000 * M), 600))
+
+# Replay of logged readings (full_pass.log 12-15 00:49-00:59, "VM has N MB available" on held step ups at 12 and 10
+# units): the one reading the step was held to against the low water of the same ticks. A reading above the low
+# water is held to the low, so a crest (9696) no longer passes what the trough just before it (5985) would not.
+logged = [(0, 7691), (122, 6276), (370, 5985), (490, 7875), (665, 9696)]
+w = collections.deque()
+lows = [mg.low_water(w, t, (mb * M,), 600)[0] // M for t, mb in logged]
+check("replay: low water of the logged readings", [7691, 6276, 5985, 5985, 5985], lows)
+need = 5985 * M - mg.FLOOR  # a reserve the trough just meets
+check("replay: the crest is held to the low water, the reading alone would pass a larger reserve",
+      (None, True), (mg.step_up_held(10, 11, 0, None, lows[-1] * M, (need, "")),
+                     mg.step_up_held(10, 11, 0, None, lows[-1] * M, (need + M, "")) is not None))
+
 # Fallbacks: kind without history uses all kinds; record_peak keeps the last PEAK_KEEP.
 check("unknown kind falls back to all kinds", 800 * M, mg.expected_peak("trove", peaks))
 check("no history at all falls back to UNIT", mg.UNIT, mg.expected_peak("read", {}))
