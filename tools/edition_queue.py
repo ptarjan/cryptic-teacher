@@ -1379,7 +1379,8 @@ _DOUBTED = set()
 
 
 def doubted_unit(unit):
-    """Whether read `unit` is for an open request that names a doubted answer (its plan's "doubted" stamp, or _DOUBTED)."""
+    """Whether read `unit` is for an open request that names a doubted answer, or for a Jumbo page whose answers are held already
+    (its plan's "doubted" stamp, or _DOUBTED)."""
     return unit.get("kind") == "read" and (bool(unit.get("doubted")) or (unit.get("paper"), unit.get("rel")) in _DOUBTED)
 
 
@@ -1467,6 +1468,9 @@ def _asked_now():
                 why.setdefault(("trove", req["source"]), []).append(_ask_detail(req))
         # A Jumbo page asked to be read again (gale_jumbo_read.request_page) leads with the hintRedo pages.
         redo.update(("listener", rel) for rel in gale_jumbo_read.asked_units())
+        # One whose answers a blog gives files whole on that read, so it goes with the doubted answers, before the solution
+        # rereads (urgency_tier -1): 12-15, 88 such pages had no start in 3 hours behind the solution tiers.
+        doubted.update(("listener", rel) for rel in gale_jumbo_read.asked_units(why=gale_jumbo_read.ANSWERS_KNOWN))
     except (OSError, ValueError) as e:
         log(f"the annotation re-read requests did not load ({type(e).__name__}: {e}); planned without them")
     _REDO.clear()
@@ -3390,7 +3394,7 @@ def urgency_tier(unit, serves=frozenset()):
     across papers), which put their old editions at places 2,300-13,000 behind newer pages that merely serve; and the ~125 box-conflict rereads,
     which correct wrong answers off a published solution, stood at 16,700-34,500 with the other fixes."""
     if doubted_unit(unit):
-        return -1  # an open request names a doubted answer: before every other tier
+        return -1  # an open request names a doubted answer, or a Jumbo page whose answers are held: before every other tier
     if (unit.get("reason") or "") in CHECKS_MODEL:
         return 5  # the printed solution read to check a model's solve: after all other work, however its edition serves
     if supplies_answerless(unit):

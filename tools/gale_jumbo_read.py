@@ -773,9 +773,15 @@ def request_page(number, why, store=STORE):
     return {"id": f"timesjumbo-{number}", "filer": "jumbo", "source": row["file"], "why": sorted(set(why))}
 
 
-def asked_units(store=STORE):
-    """The units (PREFIX + page name) of the pages whose newest row is a request not read since."""
-    return [PREFIX + n for n, r in load_ledger(store).items() if r.get("asked") and not read_done(r)]
+#: The `why` of a request (request_page) for a page whose puzzle's answers are held already (a blog gives them): its read files the
+#: puzzle whole, with no solve and no solution page.
+ANSWERS_KNOWN = "blog answers known"
+
+
+def asked_units(store=STORE, why=None):
+    """The units (PREFIX + page name) of the pages whose newest row is a request not read since; with `why`, those asked for it."""
+    return [PREFIX + n for n, r in load_ledger(store).items()
+            if r.get("asked") and not read_done(r) and (why is None or why in r["asked"])]
 
 
 def plan_pages(saved=SAVED, store=STORE):
