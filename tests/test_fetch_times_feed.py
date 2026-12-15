@@ -232,7 +232,7 @@ def miscopied_count():
 
 check("a plain count that disagrees with an agreeing answer and light is corrected and noted; "
       "a multi-part count, or an answer that disagrees with its light, is left alone",
-      """('3', 'CAT', '1-across: the feed's count (2) disagrees with its 3-letter answer and light; filed (3)')
+      """('3', 'CAT', "1-across: the feed's count (2) disagrees with its 3-letter answer and light; filed (3)")
 ('2-1', 'CAT', None)
 ('2', None, None)
 ('3', 'CAT', None)""", miscopied_count())
