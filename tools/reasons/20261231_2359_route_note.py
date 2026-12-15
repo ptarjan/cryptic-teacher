@@ -6,16 +6,16 @@ filed the same text. Cached words with a first window cut at x 493-513 reproduce
 cached words gives that cut (over 1428 by overhang(): cuts 560/1049, clean; indy_under_columns on the word-level reader alone: 402/570/758).
 This reread makes the live read say how the winning window was chosen: the verdict's "route" (kind, words, over, right, third, split,
 window edges) and one unit-log line "route <edition>: window <kind>: ...".
-Due: a row read before REREAD with a verdict for a puzzle of tools/data/garbled_route_puzzles.json: independent-326 and the 144 filed
-Independents whose clues lack whole words that the cached ch and en5 lines hold (unfiled_rounds/garbled_ids.tsv; eye-read precision
-23 of 24). Reading them again cannot make a clue worse (improves() keeps the held file unless the reread is better)."""
+Due: a row read before REREAD with a verdict for a puzzle of tools/data/garbled_route_puzzles.json: independent-326 and the 11 worst
+of the 144 other filed Independents whose clues lack whole words that the cached ch and en5 lines hold (unfiled_rounds/garbled_ids.tsv; eye-read precision
+23 of 24): enough to name the route, the rest wait for the fix it points to. Reading them again cannot make a clue worse (improves() keeps the held file unless the reread is better)."""
 import json
 from pathlib import Path
 
 from fix_reasons import Reason
 
 TEXT = "Gale Independent page whose clue lines lost their ends, read again to log how its window was chosen"
-REREAD = "2026-12-15T10:30:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-31T23:59:00+00:00"
 PUZZLES = Path(__file__).resolve().parent.parent / "data" / "garbled_route_puzzles.json"
 
 
@@ -26,6 +26,8 @@ def puzzles():
 
 
 def due(row):
+    if not str((row or {}).get("edition") or "").startswith("GaleIndependent"):
+        return False
     import edition_commit
     import file_archive_org_puzzles as fa
     row = edition_commit.full_row(row) if row else row
