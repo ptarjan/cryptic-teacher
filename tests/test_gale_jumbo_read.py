@@ -393,6 +393,27 @@ check("only a light with an answer is laid by it", {"1-down"}, _got)
 check("the light with no answer stays blank", ["2-down"], sorted(_blank))
 gj._BLOG_ANSWERS.pop("all")
 
+# TITLE_FIX: a title the OCR garbled ("oryptio clues", "times clues") is told by its size and its spelling's nearest name
+def _w(x, y, text, h=40):
+    return (x, y, x + 20 * len(text), y + h, text)
+
+
+_body = [_w(100, 2000 + 60 * i, "clue", 40) for i in range(12)]
+_page = _body + [_w(100, 1000, "oryptio", 70), _w(360, 1000, "clues", 70), _w(100, 4000, "times", 70), _w(330, 4000, "clues", 70)]
+check("a garbled cryptic title is found by its size and spelling", [(100, 1000, 460, 1070)], gj.cryptic_titles(_page))
+check("a garbled concise title is found too", [(100, 4000, 430, 4070)], gj.concise_titles(_page))
+_prose = _body + [_w(100, 1000, "four", 40), _w(200, 1000, "clues", 40), _w(100, 4000, "times", 40), _w(300, 4000, "clues", 40)]
+check("clues in prose set at the lines' size is no title", [], gj.cryptic_titles(_prose) + gj.concise_titles(_prose))
+check("the exact title still reads", 1, len(gj.cryptic_titles(_body + [_w(100, 1000, "Cryptic", 70), _w(330, 1000, "clues", 70)])))
+check("a digit word is the Concise's", True, gj.concise_alike("12"))
+check("a word near cryptic is not the Concise's", False, gj.concise_alike("oryptio"))
+check("Jumbo is no cryptic title", False, gj.cryptic_alike("Jumbo"))
+_t = {"file": "x", "version": gj.VERSION, "refused": gj.CONCISE_REFUSAL}
+check("concise-refused, unstamped: due", False, gj.read_done(_t))
+check("concise-refused, stamped: done", True, gj.read_done({**_t, "titleFix": gj.TITLE_FIX}))
+check("no-lists refusal, unstamped: due", False, gj.read_done({**_t, "refused": gj.NO_LISTS}))
+check("another refusal is no title row", False, gj.title_due({**_t, "refused": gj.NO_NUMBER}))
+
 print("FAILED" if fails else "all ok")
 # DISPUTE_FIX: a disputed word's blank light, or a lists-found page with no blank light, is read again once
 _d = {"file": "x", "version": 1, "agreed": 29, "lights": 30, "whole": False, "blank": ["5-down"],

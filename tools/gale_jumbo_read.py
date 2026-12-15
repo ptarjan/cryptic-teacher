@@ -55,6 +55,7 @@ NUMBERS = range(100, 1200)
 #: Bumped when the number reading changes: only the pages refused for want of a number are read again.
 NUMBER_FIX = 2
 NO_NUMBER = "no Jumbo number in the citation or the prize text"
+NO_LISTS = "no Jumbo clue lists found on the page"
 #: Bumped when the grid reading changes (GRID_SCALED: the crop read at the narrower widths and the pale
 #: reading too, as every other paper's grid is): only the pages refused "grid unread" are read again.
 GRID_FIX = 1
@@ -198,6 +199,8 @@ def read_done(row):
     if row and row.get("headsFix", 0) < CRYPTIC_HEADS_FIX and row.get("refused") == CONCISE_REFUSAL \
             and row.get("file") in cryptic_heads_names():
         return False  # refused as the Concise's before a "Cryptic clues" title's lost headings were supplied (CRYPTIC_HEADS_FIX)
+    if title_due(row):
+        return False  # refused as the Concise's or for no lists before the page's titles were told by their measures (TITLE_FIX)
     if origin_due(row):
         return False  # a corrected write read before each clue's line was asked its list (ORIGIN_FIX)
     if pick_due(row):
@@ -1363,10 +1366,66 @@ CRYPTIC_WORD = re.compile(r"^\W*cryptic\W*$", re.IGNORECASE)
 CLUES_WORD = re.compile(r"^\W*clues\W*$", re.IGNORECASE)
 
 
+#: TITLE_FIX 1: the "Cryptic clues" and "times2 clues" titles are set in a typewriter face the page OCR often garbles
+#: ("oryptio clues", "times clues"), so the exact words above are missed and the page's one readable ACROSS / DOWN pair, the
+#: Concise's, is cut as the Jumbo's (779, 750: refused as the Concise's with the cryptic lists on the page). A title is told by
+#: its own measures: its "clues" word is set larger than the page's lines (`titled`: 0.62 to 1.04 line heights for "clues" in
+#: the prose of the 86 pages measured, 1.21 or more for every title), and its word before is alike the Concise's names
+#: (concise_alike: a digit, or LINE_ALIKE of the spelling of one) or nearer "cryptic" than any of them (cryptic_alike). The
+#: loose titles are looked for only where the exact ones are missing. A page whose clue lists the headings find none of is no
+#: longer refused at once: its lists are looked for by shape (layout_retry) and over the whole page (window_retry) first.
+TITLE_TALLER = 1.1
+TITLE_FIX = 1
+
+
+def title_due(row):
+    """Whether a ledger row is a read TITLE_FIX is due on: a page refused as the Concise's or for no clue lists, read before the
+    page's titles were told by their measures (the measured symptom, no page list)."""
+    return bool(row and row.get("titleFix", 0) < TITLE_FIX and not row.get("failed")
+                and row.get("refused") in (CONCISE_REFUSAL, NO_LISTS))
+CONCISE_NAMES = ("t2", "times2", "concise", "quick")
+
+
+def concise_alike(text):
+    """Whether a title word read as `text` is the Concise's ("times" for "times2", "tumes2", "12"): CONCISE_TITLE, a digit,
+    or a spelling alike one of CONCISE_NAMES (LINE_ALIKE, text_alike_line's measure)."""
+    import difflib
+    letters = re.sub(r"[^a-z0-9]", "", (text or "").lower())
+    return bool(letters) and (bool(CONCISE_TITLE.match(text or "")) or any(c.isdigit() for c in letters)
+                              or any(difflib.SequenceMatcher(None, letters, n).ratio() >= LINE_ALIKE for n in CONCISE_NAMES))
+
+
+def cryptic_alike(text):
+    """Whether a title word read as `text` is nearer "cryptic" than any of CONCISE_NAMES (by spelling, no bar on how near: "oryptio",
+    "ryDtc") and is not the Concise's (concise_alike)."""
+    import difflib
+    letters = re.sub(r"[^a-z]", "", (text or "").lower())
+    near = lambda name: difflib.SequenceMatcher(None, letters, name).ratio()
+    return bool(letters) and not concise_alike(text) and near("cryptic") > max(near(n) for n in CONCISE_NAMES)
+
+
+def titled(words):
+    """[(word before, box)] of the "clues" lines of `words` set larger than the page's lines (a title): the word just left of
+    each "clues" word on its line (None when there is none) and the line's box (its first word to the "clues")."""
+    import gale_listener as gl
+    lh = gl.line_height(words)
+    out = []
+    for c in words:
+        if not CLUES_WORD.match(c[4]) or c[3] - c[1] <= TITLE_TALLER * lh:
+            continue
+        mid = (c[1] + c[3]) / 2
+        h = c[3] - c[1]
+        before = [o for o in words if abs((o[1] + o[3]) / 2 - mid) < h / 2 and 0 <= c[0] - o[2] < 2 * h and re.search(r"\w", o[4])]
+        w = max(before, key=lambda o: o[0]) if before else None
+        out.append((w[4] if w else None, (w[0] if w else c[0], c[1], c[2], c[3])))
+    return out
+
+
 def cryptic_titles(words):
     """The boxes of each "Cryptic clues" line on a page's words (a "Cryptic Jumbo" in the prize text has no
     "clues" after it). Some Jumbo pages (2009's) print the Times2 Concise's lists beside the cryptic's, each
-    headed "Cryptic clues" or "Concise clues" over its ACROSS heading, at the same height."""
+    headed "Cryptic clues" or "Concise clues" over its ACROSS heading, at the same height. Where none reads so (TITLE_FIX),
+    the large "clues" lines (titled) whose word is nearer "cryptic" than a Concise name (cryptic_alike) are the cryptic's."""
     out = []
     for w in words:
         if not CRYPTIC_WORD.match(w[4]):
@@ -1377,7 +1436,9 @@ def cryptic_titles(words):
                and 0 <= o[0] - w[2] < 2 * h]
         if nxt:
             out.append((w[0], w[1], max(o[2] for o in nxt), w[3]))
-    return out
+    if out:
+        return out
+    return [box for t, box in titled(words) if t and cryptic_alike(t)]
 
 
 #: A "Cryptic clues" title's ACROSS and DOWN headings stand within this many line heights under it.
@@ -1584,7 +1645,7 @@ def concise_titles(words):
                and 0 <= o[0] - w[2] < 2 * h]
         if nxt:
             out.append((w[0], w[1], max(o[2] for o in nxt), w[3]))
-    return out
+    return out or [box for t, box in titled(words) if t and concise_alike(t)]
 
 
 #: A list restarts where its clue numbers fall to RESTART_TO or under from RESTART_FALL above (down's 1 under across's last).
@@ -2360,6 +2421,7 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     verdict["hangFix"] = HANG_FIX
     verdict["pickFix"] = PICK_FIX
     verdict["headsFix"] = CRYPTIC_HEADS_FIX  # the headings are supplied on every read now (cut_blocks)
+    verdict["titleFix"] = TITLE_FIX
     if masked:
         masks = concise_masks(words, box, gl, img.height)
         if masks:
@@ -2381,12 +2443,15 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
             gl.TITLE_WORD, gl.times_titles, gl.times_cuts, gl.times_heads = old, old_titles, old_cuts, old_heads
 
     blocks = cut_blocks(True)
-    if not blocks:
-        verdict["refused"] = "no Jumbo clue lists found on the page"
-        return verdict, None
     # The grid's light lengths give the vote a count for a clue whose own the OCR lost.
     lengths = {f"{n}-{d}": len(cells) for (n, d), cells in aj.rg.light_cells(g).items()}
-    read, laid = gl.times_read(blocks, lengths)
+    headed = bool(blocks)
+    if headed:
+        read, laid = gl.times_read(blocks, lengths)
+    else:
+        # TITLE_FIX: no title and heading pair read (the OCR lost both): the lists are looked for by their own shape
+        # (layout_retry) and over the whole page (window_retry) before the page is refused
+        read, laid = {"refused": NO_LIST_REFUSAL}, None
     def score(r, lid):
         return blank_score(aj, g, lengths, r, lid)
 
@@ -2418,6 +2483,8 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
         verdict["resumed"] = True
     verdict.update({k: v for k, v in read.items() if k in ("agreed", "clues", "refused")})
     if laid is None:
+        if not headed:
+            verdict["refused"] = NO_LISTS
         return verdict, None
     voted = dict(laid)
     laid, blank = aj.lay_on(dict(laid), g)
