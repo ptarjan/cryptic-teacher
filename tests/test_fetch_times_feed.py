@@ -119,6 +119,39 @@ check("the narrow search probes only the window round the Quick, skips Sundays, 
 64 probed, (64, 1), cached ['20150602-5429.json']
 5405 5041 801 5436 802 True True""", narrow())
 
+def jumbo():
+    """A Jumbo shares the Daily's crosswordtype but files as timesjumbo, is
+    never a Daily, and the Concise Jumbo is refused."""
+    def feed(title, kind):
+        return {"headline": title, "copy": {
+            "title": title, "id": "26027", "setter": "", "crosswordtype": kind,
+            "gridsize": {"cols": "3", "rows": "3"}, "settings": {"solution": "CATO EWED"},
+            "clues": [
+                {"title": "Across", "clues": [
+                    {"number": "1", "clue": "Pet", "format": "3", "answer": "CAT"},
+                    {"number": "3", "clue": "Married", "format": "1-2", "answer": "W-ED"}]},
+                {"title": "Down", "clues": [
+                    {"number": "1", "clue": "Dairy animal", "format": "3", "answer": "COW"},
+                    {"number": "2", "clue": "Digit", "format": "3", "answer": "TED"}]}]}}
+
+    j = feed("Times Cryptic Jumbo No 1284", "Cryptic")
+    d = feed("Times Cryptic No 26826", "Cryptic")
+    c = feed("Times Concise Jumbo No 1284", "Concise")
+    p, why = f.convert(j, datetime.date(2017, 9, 9))
+    kinds = [f.kind_of(x) for x in (j, d, c)]
+    refused = f.convert(c, datetime.date(2017, 9, 9))[1]
+    known = {1283: datetime.date(2017, 9, 2)}
+    dates = [x.isoformat() for x in f.jumbo_dates(1284, known, {})[:3]]
+    return f"{why or (p['id'], p['series'], p['number'])}\n{kinds}\n{refused}\n{dates}"
+
+
+check("a Jumbo is told from a Daily by its title and files as timesjumbo; the Concise Jumbo "
+      "is no kind and refused; candidate dates run weekly from the neighbour, Saturday first",
+      """('timesjumbo-1284', 'timesjumbo', 1284)
+['Cryptic Jumbo', 'Cryptic', None]
+not a puzzle this tool files (Concise)
+['2017-09-09', '2017-09-08', '2017-09-07']""", jumbo())
+
 if fails:
     print(f"{fails} check(s) failed")
     sys.exit(1)
