@@ -610,7 +610,6 @@ def collect_one(a, fa, header, payload, pending):
     import ocr_remote
     import scan_queue
     paper, rel, kind = pending["paper"], pending["rel"], pending["kind"]
-    cache = fa.CACHE
     if kind == "scan":
         if pending.get("compare") or a.compare:
             return "compared: scan not compared"
@@ -622,7 +621,7 @@ def collect_one(a, fa, header, payload, pending):
         was = os.environ.get("CT_GRID_FIRST")
         os.environ["CT_GRID_FIRST"] = "0"
         try:
-            got = fa.scan_unit(fa.FILERS[paper], rel, cache)
+            got = fa.scan_unit(fa.FILERS[paper], rel, fa.CACHE)
         finally:
             if was is None:
                 del os.environ["CT_GRID_FIRST"]
@@ -642,7 +641,7 @@ def collect_one(a, fa, header, payload, pending):
     write_atomic(answer, json.dumps({"edition": rel, "results": header["got"]["results"], "vlm": header["got"]["vlm"]}).encode())
     os.environ["CT_EDITION_ANSWER"] = str(answer)
     try:
-        got = fa.read_unit(fa.FILERS[paper], rel, cache, puzzles=pending.get("puzzles") and Path(pending["puzzles"]),
+        got = fa.read_unit(fa.FILERS[paper], rel, fa.CACHE, puzzles=pending.get("puzzles") and Path(pending["puzzles"]),
                            reread=pending.get("reread") and scan_queue.when(pending["reread"]), force=pending.get("force"))
     finally:
         os.environ.pop("CT_EDITION_ANSWER", None)
