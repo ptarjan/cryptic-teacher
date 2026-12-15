@@ -3061,7 +3061,7 @@ def fix_split(rows, due, ceiling, cap, now, past=None):
     first, the lot held to fix_quota's share of `ceiling` at the earners' mean rate. A reason that writes less holds none,
     but for the class's one slot (the best of them, when none earns and none is being measured): never-read reads, which pay
     better, take the rest. So never-read keeps all but one slot (and the exploring ones, at most a third) while it
-    pays better than every due reason, which is Paul's 12-08 half and more (never_read_floor, three quarters since, holds only
+    pays better than every due reason, which is Paul's 12-08 half and more (never_read_floor, half again since 12-15, holds only
     solution reads back); where reasons pay better, the two classes share by fix_quota's proportion of their rates.
     A reason not yet measured (`measured`: FIRST_READS reads covering settle_hours, the prior's unit-hour or less where it plainly cannot
     write what never-read does) has no rate yet: `need` is how many of its reads are still to run,
@@ -3139,10 +3139,12 @@ def never_read_floor_held(ceiling_left, never_live, never_wait, floor=1):
 
 
 def never_read_floor(ceiling):
-    """The slots solution reads leave to never-read pages: three quarters of the unit ceiling, at least one. 12-08: behind the
+    """The slots solution reads leave to never-read pages: half of the unit ceiling, at least one. 12-08: behind the
     solution reads, first reads fell from ~1,000 a day to 81-290 with ~13,000 pages waiting (owner: "scans being that slow
-    sucks"). 12-10: at half, ~5 first reads at once gave ~50 new puzzles an hour (owner: "try to keep it over 100")."""
-    return max(1, ceiling * 3 // 4)
+    sucks"). 12-10 to 12-15 it was three quarters, for new puzzles an hour; with the pages that file easily read, a day measured
+    6.9 puzzles made whole per slot-hour of solution reads against 0.6 (2.5 new files) of never-read ones, while 3,301 solution
+    reads waited on about one slot. Fix rereads yield to solution reads (fix_yields_to_solutions), so the slots come from them first."""
+    return max(1, ceiling // 2)
 
 
 def fix_yields_to_solutions(ready, slots):
