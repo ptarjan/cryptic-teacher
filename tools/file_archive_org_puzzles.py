@@ -29214,6 +29214,15 @@ BLOCKS_REFUSED = "its blocks are not the puzzle's"
 REFRAME_SIDES = (200, 800)
 
 
+def integral(p):
+    """The summed-area table of `p`, so the sum over any box of it is four lookups: partial_lattice and own_lattice, over every
+    lattice they try."""
+    import numpy as np
+    out = np.zeros((p.shape[0] + 1, p.shape[1] + 1))
+    out[1:, 1:] = p.cumsum(0).cumsum(1)
+    return out
+
+
 def partial_lattice(gray, grid, sides=REFRAME_SIDES, keep=3):
     """(score, agreement, overlap, box, pitch) of the lattice of `grid` (rows of "#" blocks) in `gray` (a window's grey
     levels) whose cells lying wholly inside the window are paper or block most nearly where `grid` has them, its side
@@ -29227,11 +29236,6 @@ def partial_lattice(gray, grid, sides=REFRAME_SIDES, keep=3):
     rows, cols = len(grid), len(grid[0])
     want = np.array([[ch != "#" for ch in row] for row in grid])
     paper = (gray >= trove_grid.otsu(gray)).astype(np.float64)
-
-    def integral(p):
-        out = np.zeros((p.shape[0] + 1, p.shape[1] + 1))
-        out[1:, 1:] = p.cumsum(0).cumsum(1)
-        return out
 
     def cells_light(inte, pitch, ox, oy):
         """The cells of the lattice at (ox, oy) lying wholly inside, True where the middle of the cell is mostly paper."""
@@ -29344,11 +29348,6 @@ def own_lattice(gray, grid, sides=REFRAME_SIDES, keep=3):
     light = np.array([[ch != "#" for ch in row] for row in grid])
     n_light, n_block = int(light.sum()), int((~light).sum())
     paper = (gray >= trove_grid.otsu(gray)).astype(np.float64)
-
-    def integral(p):
-        out = np.zeros((p.shape[0] + 1, p.shape[1] + 1))
-        out[1:, 1:] = p.cumsum(0).cumsum(1)
-        return out
 
     def shares(inte, pitch, ox, oy):
         h, w = inte.shape[0] - 1, inte.shape[1] - 1
