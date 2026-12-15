@@ -28,6 +28,11 @@ counts. The signals:
                beside the Jumbo on the same grid (timesjumbo-798's 30 downs), or a
                direction with CONCISE_SHORT_CLUES plain clues of 3 words or fewer
                among cryptic ones (timesjumbo-1068's downs)
+  digits       the text holds no letter and DIGIT_RUN or more numbers: a sudoku grid printed on the page ran into the
+               clue (ftcryptic-13031's 23-down). The model's safety filter stops a hint session on it. A clue with words
+               among its numbers (cryptic-22147's "...first picked from 10 11 5 6 7 14 12 15 4") is a real clue.
+  digits-blank a light in HELD_BLANK whose text is blank or digits: the reader now leaves such a clue blank, and a blank
+               is otherwise legitimate. Real words in the text lift the hold by themselves.
   blog         the puzzle's .blog file quotes a clue fragment ("clueFragment")
                with a word the held clue does not contain: the blog saw words
                the file lost (toughie-144's "cad")
@@ -84,6 +89,22 @@ def exempt():
     return set(fetch_puzzle.SOURCE_CLUE_WRONG) | set(validate_annotations.SETTER_ERROR)
 
 
+#: A clue of no letters with this many numbers is a block of sudoku digits, not a clue (measured over origin/master
+#: puzzles: 13031, 13084, 12890, 13386 hold 20 to 30; cryptic-27220's "9 6 16", everyman-3846's cubes hold 3 to 6).
+DIGIT_RUN = 8
+#: {puzzle id: {light}} whose printed clue was digits and is (or is about to be) blank until the real text is filed.
+HELD_BLANK = {"ftcryptic-13031": {"23-down"}, "ftcryptic-13084": {"25-down"}}
+
+
+def digits_why(text):
+    """Why `text` is a block of digits (no letter, DIGIT_RUN or more numbers), or None. The one rule: validate_annotations
+    and the filing path call this too."""
+    text = text or ""
+    if not re.search(r"[^\W\d_]", text) and len(re.findall(r"\d+", text)) >= DIGIT_RUN:
+        return f"its text is a block of digits ({text.strip()[:30]!r}...), a sudoku grid printed in place of the clue"
+    return None
+
+
 def _letters(enum):
     return sum(int(n) for n in re.findall(r"\d+", enum or ""))
 
@@ -92,6 +113,8 @@ def clue_why(text, enum, ocr=False):
     """Why this clue looks cut short or garbled, or None. Never for an empty,
     short or "See N" clue: those are legitimate."""
     text = (text or "").strip()
+    if digits_why(text):
+        return digits_why(text)
     if not text or re.match(r"see\b", text, re.IGNORECASE) or re.search(r"\bsee\s+\d", text, re.IGNORECASE):
         return None
     tokens = re.findall(r"[^\W\d_]+(?:['’-][^\W\d_]+)*", text)
@@ -235,6 +258,8 @@ def raw_suspects(puzzle):
         clue = e.get("clue") if isinstance(e.get("clue"), dict) else {}
         eid = entry_id(e)
         why = clue_why(clue.get("text"), clue.get("enumeration"), ocr)
+        if not why and eid in HELD_BLANK.get(puzzle.get("id"), ()) and not re.search(r"[^\W\d_]", clue.get("text") or ""):
+            why = "its clue was a block of sudoku digits and is blank: held until the real clue text is filed"
         if not why and eid in frags and (clue.get("text") or "").strip():
             miss = blog_missing(clue["text"], frags[eid])
             if miss:
