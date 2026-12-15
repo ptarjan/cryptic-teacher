@@ -361,7 +361,7 @@ def convert(data, date):
         return None, "no number in the title"
     grid = grid_of(data)
     lights = rg.light_cells(grid)
-    entries = []
+    entries, notes = [], []
     for block in data["copy"]["clues"]:
         direction = block["title"].strip().lower()
         for c in block["clues"]:
@@ -374,6 +374,14 @@ def convert(data, date):
                 return None, f"{key[0]} {direction} has no clue"
             fmt = (c.get("format") or "").strip()
             answer = re.sub(r"[^A-Z]", "", (c.get("answer") or "").upper())
+            if (re.fullmatch(r"\d+", fmt) and int(fmt) != len(cells)
+                    and len(answer) == len(cells)):
+                # A miscopied count: the answer and the grid agree on the length
+                # and only the plain single number differs (a multi-part count,
+                # or an answer that disagrees with the light, is left to refuse).
+                notes.append(f"{key[0]}-{direction}: the feed's count ({fmt}) disagrees with its "
+                             f"{len(cells)}-letter answer and light; filed ({len(cells)})")
+                fmt = str(len(cells))
             entry = {
                 "number": key[0], "direction": direction,
                 "position": {"x": cells[0][1], "y": cells[0][0]},
@@ -402,7 +410,7 @@ def convert(data, date):
         "dimensions": {"cols": len(grid[0]), "rows": len(grid)},
         "source": {"url": URL.format(date=f"{date:%Y%m%d}", id=data["copy"]["id"])
                    .removesuffix("data.json")},
-        "solutions": {"origin": "published"},
+        "solutions": {"origin": "published", **({"check": "; ".join(notes)} if notes else {})},
         "entries": entries,
     }, None
 

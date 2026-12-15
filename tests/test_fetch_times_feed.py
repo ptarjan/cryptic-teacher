@@ -208,6 +208,35 @@ def listed_once():
 check("a folder is listed once and reused until forgotten; non-puzzle files are skipped",
       "1 1 2", listed_once())
 
+def miscopied_count():
+    """A plain count that disagrees with an answer and light that agree is corrected and
+    recorded; a multi-part count, or an answer that disagrees with its light, is not."""
+    def go(fmt_cat, answer_cat):
+        data = {"headline": "Times Cryptic Jumbo No 1274", "copy": {
+            "title": "Times Cryptic Jumbo No 1274", "id": "1", "setter": "",
+            "crosswordtype": "Cryptic", "gridsize": {"cols": "3", "rows": "3"},
+            "settings": {"solution": "CATO EWED"},
+            "clues": [
+                {"title": "Across", "clues": [
+                    {"number": "1", "clue": "Pet", "format": fmt_cat, "answer": answer_cat},
+                    {"number": "3", "clue": "Married", "format": "1-2", "answer": "W-ED"}]},
+                {"title": "Down", "clues": [
+                    {"number": "1", "clue": "Dairy animal", "format": "3", "answer": "COW"},
+                    {"number": "2", "clue": "Digit", "format": "3", "answer": "TED"}]}]}}
+        p, why = f.convert(data, datetime.date(2017, 7, 8))
+        e = p["entries"][0]
+        return (e["clue"]["enumeration"], e.get("solution"), p["solutions"].get("check"))
+
+    return "\n".join(map(str, (go("2", "CAT"), go("2-1", "CAT"), go("2", "COWS"), go("3", "CAT"))))
+
+
+check("a plain count that disagrees with an agreeing answer and light is corrected and noted; "
+      "a multi-part count, or an answer that disagrees with its light, is left alone",
+      """('3', 'CAT', '1-across: the feed's count (2) disagrees with its 3-letter answer and light; filed (3)')
+('2-1', 'CAT', None)
+('2', None, None)
+('3', 'CAT', None)""", miscopied_count())
+
 check("a title with the number alone still numbers the puzzle",
       "[1296, 3000, 26826, 1284]",
       str([f.number_of({"copy": {"title": t}}) for t in (
