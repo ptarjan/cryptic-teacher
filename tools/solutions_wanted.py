@@ -515,9 +515,10 @@ def self_test_mostly(sw, rows, cl, tmp):
     today = sw.HOLD_END - datetime.timedelta(days=1)
     try:
         counts = {"times-1": (8, 10), "times-2": (7, 10), "times-3": (10, 10), "times-4": (9, 10), "times-5": None}
-        cs = [dict(c, status="a" if c["id"] == "times-4" else "c") for c in cl[:5]]
-        sw.refresh(rows[:5], today=today, state=st, classified=cs, answered=counts.get)
-        got = sw.released(rows[:5], today, st)
+        cs = [dict(c, status="a" if c["id"] == "times-4" else "c") for c in cl if c["id"] != "book-1"]
+        rows = [r for r in rows if r["id"] != "book-1"]
+        sw.refresh(rows, today=today, state=st, classified=cs, answered=counts.get)
+        got = sw.released(rows, today, st)
         if got != {"times-1", "times-3", "times-4", "times-5"}:
             bad.append(("mostly answered", sorted(got), "want times-1 (80% and listed), times-3, the status a and unlisted times-5"))
         if sw.mostly_ids(st) != {"times-1", "times-3"}:

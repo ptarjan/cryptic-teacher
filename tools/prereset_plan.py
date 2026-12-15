@@ -2478,9 +2478,19 @@ def reread_pending_self_test():
 def mostly_order_self_test():
     """Among the cold solves, a recent puzzle keeps its lead, then come those released with most of their answers filed
     (`mostly`), a pending one of them too, then the rest in their order."""
+    # self_test() sets TODAY to 1950 so no fixture counts as recent; this one needs a recent puzzle.
+    global TODAY
+    saved, TODAY = TODAY, dt.date(2026, 12, 1)
+    try:
+        return _mostly_order_failures()
+    finally:
+        TODAY = saved
+
+
+def _mostly_order_failures():
     bad = 0
     rows = [_row(f"cryptic-{n}", day, solved=False)
-            for n, day in ((1, "2020-01-01"), (2, "2020-01-02"), (3, "2020-01-03"), (4, dt.date.today().isoformat()),
+            for n, day in ((1, "2020-01-01"), (2, "2020-01-02"), (3, "2020-01-03"), (4, TODAY.isoformat()),
                            (5, "2020-01-05"))]
     ids = [r["id"] for r in rows]
     plain = head_of_queue(ids, [], rows)[0]
