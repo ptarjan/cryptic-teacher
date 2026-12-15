@@ -227,6 +227,60 @@ check("a reason with a star import is a doubt: the files' identity stands in", p
 os.environ["CT_PLAN_IDENTITY"] = "files"
 check("CT_PLAN_IDENTITY=files: the files' identity", plan_saved.files_identity(reach_tools), plan_saved.code_identity(reach_tools))
 os.environ.pop("CT_PLAN_IDENTITY")
+
+# --- a plan made before reasons were added: it stands while none of the new reasons claims a row of the paper
+import types
+import fix_reasons
+put("reasons/20261202_0000_b.py", REASON_TEXT.replace("'a'", "'b'"))
+only_a = plan_saved.reach_identity(reach_tools, only={"20261201_0000_a"})
+check("only= : the identity the tree had with just the older reason is the one before the new file", r0, only_a)
+check("... and not the one with both", True, plan_saved.reach_identity(reach_tools) != only_a)
+check("reasons_state names each file's bytes", ["20261201_0000_a", "20261202_0000_b"], sorted(plan_saved.reasons_state(reach_tools)))
+old_state, old_mode, old_reach, old_id = plan_saved.state, plan_saved.mode, plan_saved.reach_identity, plan_saved.identity
+now_state = {"a": "1", "b": "2"}
+plan_saved.state, plan_saved.mode = (lambda: now_state), (lambda: "reach")
+plan_saved.identity = lambda: "full-now"
+plan_saved.reach_identity = lambda tools=None, only=None: "full-now" if only is None else "saved-code"
+rec = {"code": "saved-code", "reasons": {"a": "1"}}
+check("a record made without reason b: b is the added one", ["b"], plan_saved.added_reasons(rec))
+check("a record with every reason as now: nothing added", None, plan_saved.added_reasons({"code": "saved-code", "reasons": dict(now_state)}))
+check("a reason changed since: not additive", None, plan_saved.added_reasons({"code": "saved-code", "reasons": {"a": "9"}}))
+check("a reason removed since: not additive", None, plan_saved.added_reasons({"code": "saved-code", "reasons": {"a": "1", "z": "3"}}))
+check("a record from before reasons were noted: not additive", None, plan_saved.added_reasons({"code": "saved-code"}))
+check("other planner code than the record's (only= identity differs): not additive", None, plan_saved.added_reasons({"code": "other", "reasons": {"a": "1"}}))
+plan_saved.reach_identity = lambda tools=None, only=None: "moved-on-disk" if only is None else "saved-code"
+check("a tree that moved since this process started: not additive", None, plan_saved.added_reasons(rec))
+plan_saved.reach_identity = lambda tools=None, only=None: "full-now" if only is None else "saved-code"
+# reuse: the saved plan is taken when the added reasons claim no row, planned afresh when one does
+plan_saved.save("addp", tmp, None, (), st2, ledger, scans, reads, dirs, code="saved-code")
+rec_now = plan_saved.load("addp"); rec_now["reasons"] = {"a": "1"}; plan_saved._rewrite("addp", rec_now)
+claimed = []
+def reg(claim_rows):
+    return {"b": fix_reasons.Reason("b text", rank=1, due=lambda r: bool(r) and r.get("edition") in claim_rows)}
+real_registered = fix_reasons.registered
+fix_reasons.registered = lambda: reg({"item/zzz"})
+rows_now = lambda: [{}, {"edition": "item/a"}, {"edition": "item/b"}]
+got = plan_saved.reuse("addp", tmp, None, (), st2, rows=rows_now)
+check("a new reason that claims none of the rows: the saved plan is taken", (scans, reads), got[:2] if got else None)
+check("... the note says so", True, bool(got) and "claim none of its rows" in got[3])
+check("... and the record is now the new code's, with its reasons", ("full-now", now_state), (lambda r: (r["code"], r["reasons"]))(plan_saved.load("addp")))
+plan_saved.save("addq", tmp, None, (), st2, ledger, scans, reads, dirs, code="saved-code")
+rec_now = plan_saved.load("addq"); rec_now["reasons"] = {"a": "1"}; plan_saved._rewrite("addq", rec_now)
+fix_reasons.registered = lambda: reg({"item/b"})
+check("a new reason that claims a row: a miss that says why", (None, True),
+      (plan_saved.reuse("addq", tmp, None, (), st2, rows=rows_now), "claim rows of this paper" in plan_saved.why_not()))
+check("... and the record is left as it was", "saved-code", plan_saved.load("addq")["code"])
+fix_reasons.registered = lambda: {"b": fix_reasons.Reason("b", rank=1, due=lambda r: not r)}
+check("a reason that claims only the empty row {} (an edition with no ledger row) is a claim", True, plan_saved.claims(["b"], [{}]))
+fix_reasons.registered = lambda: {"b": fix_reasons.Reason("b", rank=1, due=lambda r: 1 / 0)}
+check("a due() that raises is a claim (cannot be told)", True, plan_saved.claims(["b"], [{"edition": "x"}]))
+fix_reasons.registered = lambda: {"b": fix_reasons.Reason("b", rank=1, rescan=lambda r: r.get("edition") == "item/a")}
+check("a rescan() that holds for a row is a claim", True, plan_saved.claims(["b"], [{"edition": "item/a"}]))
+fix_reasons.registered = lambda: {}
+check("a reason that is not loaded is a claim", True, plan_saved.claims(["b"], []))
+fix_reasons.registered = real_registered
+plan_saved.state, plan_saved.mode, plan_saved.reach_identity, plan_saved.identity = old_state, old_mode, old_reach, old_id
+(reach_tools / "reasons" / "20261202_0000_b.py").unlink()
 code_reach.TOOLS, code_reach.STORE = real
 
 print("test_plan_saved: " + ("failed" if fails else "all passed"))

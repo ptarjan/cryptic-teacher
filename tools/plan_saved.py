@@ -116,13 +116,18 @@ FA = "file_archive_org_puzzles"
 _DEFS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Import, ast.ImportFrom)
 
 
-def _reason_facts(tools, mods):
+def _reason_files(tools, only=None):
+    """tools/reasons/*.py in name order, or only those whose stem is in `only`."""
+    return [p for p in sorted((Path(tools) / "reasons").glob("*.py")) if only is None or p.stem in only]
+
+
+def _reason_facts(tools, mods, only=None):
     """(the fa names, the other tools modules) the registered reasons use: every `fa.X` (any alias of fa), every
     `from fa import X`, every tools module they import or read through fa (`fa.scan_queue`). A reason's due() is the
     planner's code too, and fix_reasons.registered() loads it by file name, so no import reaches it. Raises for what it
     cannot tell (a star import, a file that does not parse): the identity then falls back to the files'."""
     names, modules = set(), {"fix_reasons"}
-    for path in sorted((tools / "reasons").glob("*.py")):
+    for path in _reason_files(tools, only):
         tree = ast.parse(path.read_bytes())
         aliases = {FA}
         for n in ast.walk(tree):
@@ -160,26 +165,32 @@ def _top_level(tools):
     return code_reach._kept(["plan_saved.top", FA], answer)
 
 
-def reach_identity(tools=TOOLS):
+def reach_identity(tools=TOOLS, only=None):
     """A hash of the code a plan is made of and no more: the definitions fa.plan reaches by name (code_reach.key: across
     this repo's modules, a def's syntax tree with comments and docstrings left out), those the registered reasons name, fa's
     own module-level statements, the registry and each reason file's bytes, and whole the other modules a reason loads.
     An edit of the reader (read_page, scan, a filer's own helpers) moves none of it: the plan's inputs it changes are in
     the stamp (the scan and solution keys) already. Raises when `tools` is not the tree code_reach reads, or on any
-    doubt (reason_facts): the caller falls back to files_identity."""
+    doubt (reason_facts): the caller falls back to files_identity. `only` (a set of reason file stems): the identity the planner
+    had with just those reasons registered (what a saved plan made before later reasons were added was made by)."""
     import code_reach
     if Path(tools).resolve() != Path(code_reach.TOOLS).resolve():
         raise ValueError("not code_reach's tree")
     mods = {p.stem for p in Path(tools).glob("*.py")}
-    names, modules = _reason_facts(Path(tools), mods)
+    names, modules = _reason_facts(Path(tools), mods, only)
     h = hashlib.sha1(f"plan_saved {VERSION} reach".encode())
     h.update(code_reach.key(FA, sorted(set(ROOTS) | names)).encode())
     h.update(_top_level(Path(tools)).encode())
     for m in sorted(modules):
         h.update(m.encode() + b"\0" + hashlib.sha1((Path(tools) / f"{m}.py").read_bytes()).digest())
-    for p in sorted((Path(tools) / "reasons").glob("*.py")):
+    for p in _reason_files(tools, only):
         h.update(p.name.encode() + b"\0" + hashlib.sha1(p.read_bytes()).digest())
     return h.hexdigest()
+
+
+def reasons_state(tools=TOOLS):
+    """{reason file stem: sha1 of its bytes} of tools/reasons/*.py."""
+    return {p.stem: hashlib.sha1(p.read_bytes()).hexdigest() for p in _reason_files(tools)}
 
 
 def code_identity(tools=TOOLS):
@@ -209,9 +220,20 @@ def identity():
     if not _ID:
         try:
             _ID.append(code_identity())
+            _STATE.append(reasons_state() if mode() == "reach" else None)
         except Exception:
-            _ID.append("")
+            _ID[:] = [""]
+            _STATE[:] = [None]
     return _ID[0]
+
+
+#: reasons_state() as of the same moment as identity() (once a process), or None when the identity is not the reach one.
+_STATE = []
+
+
+def state():
+    identity()
+    return _STATE[0] if _STATE else None
 
 
 def tally_identity():
@@ -251,7 +273,7 @@ def save(paper_key, cache, reread, asked, stamp, ledger, scans, reads, planned_d
     try:
         size = stamp[0][1] if stamp[0] else None
         rec = {"v": VERSION, "code": code or identity(), "req": _request(cache, paper_key, reread, asked), "stamp": stamp,
-               "at": time.time(), "ledger": str(ledger), "size": size,
+               "at": time.time(), "ledger": str(ledger), "size": size, "reasons": state() if code is None else None,
                "tail": None if size is None else _tail(ledger, size), "dirs": planned_dirs,
                "scans": scans, "reads": reads}
         d = dir_()
@@ -326,6 +348,76 @@ def _ends_line(ledger, size):
         return False
 
 
+def added_reasons(rec, tools=TOOLS):
+    """The stems of the reasons registered now that the saved plan `rec` was made without, when they are the only difference
+    between its code and this process's: every reason it was made with is here with the same bytes, and the planner's code
+    with just those reasons is the identity it was saved under (reach_identity(only=)), and the tools tree is still what this
+    process started on. Else None. What an added reason can change is claims()."""
+    old, now = rec.get("reasons"), state()
+    if not old or not now or mode() != "reach" or any(now.get(s) != h for s, h in old.items()):
+        return None
+    added = sorted(set(now) - set(old))
+    if not added:
+        return None
+    try:
+        if reach_identity(tools, only=set(old)) != rec.get("code") or reach_identity(tools) != identity():
+            return None
+    except Exception:
+        return None
+    return added
+
+
+def claims(stems, rows):
+    """Whether the registered reasons `stems` (added since a plan was made, added_reasons) claim any of `rows`, the paper's
+    ledger rows as the planner reads them ({} for an edition with none): True when one's due() holds for a row or its
+    full_row, or its rescan() for the row, or when it cannot be told (a reason not loaded, a call that raises).
+
+    Why False means the plan stands: a registered reason reaches the planner by four doors. fix_reasons.due(row), asked by
+    fa.fix_reason of the row and its full_row (every caller passes a ledger row of the paper: due_reason, _edition_reason,
+    unit_skip, keeps_vlm), answers the first reason, in file order, whose due() holds, so a reason whose due() holds for
+    neither moves no answer; fix_reasons.rescans(row), asked by scan_current, the same through rescan(); the lists
+    (BLANKET_PASSES, SOLUTION_FIXES, corrects ...) and RANKS, which hold its text and are read by membership of a reason the
+    planner has given a unit, which this reason's text is not while it claims no row; and waits(), which the planner never asks.
+    The old reasons' answers, and everything else the plan is made of, are as they were (added_reasons)."""
+    import edition_commit
+    import fix_reasons
+    reg = fix_reasons.registered()
+    chosen = [reg[s] for s in stems if s in reg]
+    if len(chosen) != len(stems):
+        return True
+    for row in rows:
+        try:
+            asked = (row, edition_commit.full_row(row) if row else row)
+            for r in chosen:
+                if r.due is not None and any(r.due(a) for a in asked):
+                    return True
+                if r.rescan is not None and r.rescan(row):
+                    return True
+        except Exception:
+            return True
+    return False
+
+
+def _rewrite(paper_key, rec):
+    """Keep `rec` (a loaded record, changed) as the paper's saved plan; False when it cannot be written."""
+    try:
+        d = dir_()
+        fd, tmp = tempfile.mkstemp(dir=d, prefix=".plan.", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "wb") as f:
+                pickle.dump(rec, f, protocol=pickle.HIGHEST_PROTOCOL)
+            os.replace(tmp, _path(paper_key))
+        except BaseException:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+            raise
+        return True
+    except Exception:
+        return False
+
+
 def why_not():
     """Why the last reuse() gave None, in a few words ("" when it did not refuse)."""
     return _MISS[0] if _MISS else ""
@@ -351,9 +443,11 @@ def asked_blocked(then, now, gone, reads):
     return None
 
 
-def reuse(paper_key, cache, reread, asked, stamp, now=None, code=None):
+def reuse(paper_key, cache, reread, asked, stamp, now=None, code=None, rows=None):
     """(scans, reads, planned dirs, note) of the saved plan of `paper_key` when it stands, else None (why_not() says why).
-    The scans and reads the ledger rows appended since record are left out; `note` says what was done."""
+    The scans and reads the ledger rows appended since record are left out; `note` says what was done.
+    `rows`: a function giving the paper's ledger rows as the planner reads them ({} among them), asked only when the plan
+    was made by the same code less some reasons registered since (added_reasons): it stands when none of them claims a row."""
     _MISS[:] = []
     if not enabled():
         return _miss("CT_PLAN_SAVED=0")
@@ -363,8 +457,19 @@ def reuse(paper_key, cache, reread, asked, stamp, now=None, code=None):
         rec = load(paper_key)
         if rec is None:
             return _miss("none saved")
+        extra = ""
         if rec["code"] != (code or identity()) or not rec["code"]:
-            return _miss(f"made by other code (this one's identity: {mode() or 'not worked out'})")
+            added = added_reasons(rec) if code is None and rows is not None and rec["code"] else None
+            if not added:
+                return _miss(f"made by other code (this one's identity: {mode() or 'not worked out'})")
+            if claims(added, rows()):
+                return _miss(f"made before {len(added)} reasons now registered, which claim rows of this paper ({added[0]}...)")
+            extra = f", made before {len(added)} reasons that claim none of its rows"
+            rec["code"], rec["reasons"] = identity(), state()
+            _rewrite(paper_key, rec)
+        elif code is None and rec.get("reasons") is None and state():
+            rec["reasons"] = state()  # same code, a record from before reasons were noted: noted now
+            _rewrite(paper_key, rec)
         if tuple(rec["req"][:3]) != _request(cache, paper_key, reread, ())[:3]:
             return _miss("another request")
         age = (time.time() if now is None else now) - rec["at"]
@@ -381,7 +486,7 @@ def reuse(paper_key, cache, reread, asked, stamp, now=None, code=None):
         if any(i not in MOVES for i in differ):
             return _miss("stamp part " + ", ".join(str(i) for i in differ if i not in MOVES) + " moved")
         scans, reads = rec["scans"], rec["reads"]
-        note = f"{paper_key}: saved plan of {age / 60:.0f} min ago taken ({len(scans)} scans, {len(reads)} reads)"
+        note = f"{paper_key}: saved plan of {age / 60:.0f} min ago taken ({len(scans)} scans, {len(reads)} reads){extra}"
         gone = None
         if differ or moved:
             gone = _appended(rec)

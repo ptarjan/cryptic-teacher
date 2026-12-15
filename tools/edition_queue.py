@@ -2068,7 +2068,8 @@ def saved_paper_plan(key, cache, reread, asked, stamps, out=None):
     stamp = (stamps or {}).get(key)
     stamp = stamp[0] if stamp else None
     try:
-        got = plan_saved.reuse(key, cache, reread, asked, stamp)
+        got = plan_saved.reuse(key, cache, reread, asked, stamp,
+                               rows=lambda: [{}, *fa._planned_known(fa.ledger_of(cache, paper)).values()])
     except Exception:
         got = None
     if got is not None:
