@@ -19,7 +19,9 @@ A clue is mended only where
   * those readings carry the SAME edit of the filed words (same place, same words): words the filed text lost
     (an insertion), or a fragment or a borrowed run it holds where they read a whole (a replacement). A filed
     run a replacement drops must be a fragment of the words that replace it ("perts" of "of experts") or a run
-    another light's text holds (the clue beside it), and a deletion only that second kind;
+    another light's text holds (the clue beside it); a deletion is only that second kind and only of two words or
+    more (a lone word both readings lost is a reading's slip, not a splice); and words are never added before a
+    clue's own capital first word (a line printed above the clue: an imprint, the clue before);
   * nothing else in the clue is left in dispute: what a reading still differs in from the mended text is a
     single misread word, in one reading only (the other reading and the filed text hold the word).
 
@@ -339,8 +341,10 @@ def mend_text(text, held, rivals=()):
         last = i2
         if gone and new and not _fragment(gone, new) and not _borrowed(gone, rival_keys):
             return None, f"readings agree on {[w for _, w in new]} for {[w for _, w in gone]}, neither a fragment nor a borrowed run"
-        if gone and not new and not _borrowed(gone, rival_keys):
-            return None, f"readings agree to drop {[w for _, w in gone]}, which no other light holds"
+        if gone and not new and (len(gone) < 2 or not _borrowed(gone, rival_keys)):
+            return None, f"readings agree to drop {[w for _, w in gone]}: a lone word both lost, or words no other light holds"
+        if new and not gone and i1 == 0 and filed[0][1][:1].isupper():
+            return None, f"readings agree on {[w for _, w in new]} before the clue's capital: a line printed above it"
     mended = list(filed)
     for i1, i2, words, new in reversed(agreed):
         mended[i1:i2] = list(new)

@@ -77,6 +77,13 @@ check("a run borrowed from another light is replaced, the opening mark kept", ne
 new, why = M.mend_text("… it's not fashionable again? Churchman's fantastic!",
                        ["...it's not fashionable again? That's fantastic!"] * 2, ["Another clue altogether"])
 check("a different word that is neither a fragment nor borrowed is not written", new is None and "neither" in why)
+check("two readings that lose a lone word leave the clue, though another light holds it",
+      M.mend_text("Composer will receive praise", ["Composer will praise"] * 2, ["Receive the news"])[0] is None)
+new, why = M.mend_text("Piece of land, spot that's painting is put up talked about",
+                       ["Piece of land, spot that's talked about"] * 2, ["Gallery: painting is put up here"])
+check("a run of two words or more another light holds is cut", new == "Piece of land, spot that's talked about")
+check("words are not added before a clue's own capital first word", M.mend_text(
+    "Brave soldier trapped in cargo vessel", ["Registered as a newspaper Brave soldier trapped in cargo vessel"] * 2)[0] is None)
 check("two readings that drop a word no other light holds leave the clue",
       M.mend_text("Composer will receive praise", ["Composer will praise"] * 2)[0] is None)
 new, why = M.mend_text("Gloomy appearance has let-down", ["Gloomy appearance has to be let-down"] * 2
