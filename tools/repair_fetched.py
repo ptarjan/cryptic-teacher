@@ -140,6 +140,7 @@ import lesson_checks
 import link_see_pointers
 import punctuation
 import puzzle_paths
+import see_clue
 from groups import cells, entry_id
 from validate_committed import edit_distance
 import series as series_meta
@@ -412,6 +413,48 @@ def _other_phrase(counts, group, by_id, gid):
                for p, v in breaks.items())
 
 
+def prefer_pointers(puzzle):
+    """Put a pointer that names a head in the head's group in place of a light of its own chosen by length. Returns the
+    (head, pointer, light left out) swaps made.
+
+    A linked head's group is found by the cells its count cuts into, and a light with a clue and count of its own
+    that happens to be as long as the pointer's fills it as well: cryptic-20892's 18-down "(6,8)" CHALET BUNGALOW took
+    1-down WOOLPACK "(8)" while 15-down "See 18" (BUNGALOW) stood in no group, ftcryptic-10953's 11-across
+    "(10,3,6)" took 3-down BROWNBEAR "(5,4)" over 13-down "See 11 across". The pointer names the head, so it is the
+    tail (see_clue.unheld_pointers: a pointer listed in no group at a head whose group already fills its count),
+    and the light with its own clue goes back to being an answer of its own. Done only when exactly one light of the
+    group can give way and the count still cuts into the lights after the swap."""
+    entries = puzzle["entries"]
+    by_id = {entry_id(e): e for e in entries}
+    done = []
+    for ptr, target, how in see_clue.unheld_pointers(entries):
+        if how != "full":
+            continue
+        pid = entry_id(ptr)
+        for h in groups.holders(target):
+            group = h["group"]
+            counts = enumeration.counts((h.get("clue") or {}).get("enumeration"))
+            if not counts or (h.get("clue") or {}).get("countFrom") == "grid" or entry_id(target) != group[0]:
+                continue
+            fits = []
+            for gid in group[1:]:
+                tail = by_id.get(gid)
+                tc = (tail or {}).get("clue")
+                if (tail is None or not isinstance(tc, dict) or gid in groups.self_clued(h) or tc.get("countFrom") == "grid"
+                        or not fetcher.has_words(tc.get("text") or "") or groups.is_pointer(tc.get("text"), counted=True)
+                        or not tc.get("enumeration") or sum(enumeration.counts(tc["enumeration"])) != tail["length"]):
+                    continue
+                now = [pid if g == gid else g for g in group]
+                if fetcher._cuts_into(counts, [by_id[g]["length"] for g in now]):
+                    fits.append((gid, now))
+            if len(fits) == 1:
+                gid, now = fits[0]
+                h["group"] = now
+                done.append((entry_id(target), pid, gid))
+            break
+    return done
+
+
 def self_clue_tails(puzzle):
     """Name in `selfClued` each tail of a linked answer that is an answer of its own too. Returns the (head, tail)
     pairs named.
@@ -471,6 +514,10 @@ def mechanical(puzzle, filer=None):
     tails = pointer_tails(fixed)
     if tails:
         notes.append(f"{len(tails)} linked tail(s) set to their pointer: " + ", ".join(sorted(t for t, _ in tails)))
+    swaps = prefer_pointers(fixed)
+    if swaps:
+        notes.append(f"{len(swaps)} linked answer(s) given the pointer that names the head, not a light of its own: "
+                     + ", ".join(sorted(f"{h} {p}" for h, p, _ in swaps)))
     selves = self_clue_tails(fixed)
     if selves:
         notes.append(f"{len(selves)} clued tail(s) of a linked answer named in selfClued: " + ", ".join(sorted(t for _, t in selves)))
