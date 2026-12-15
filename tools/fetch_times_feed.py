@@ -428,6 +428,8 @@ def file_all(write=True, log=print, only=None, kind=QUICK):
             held += 1
             continue
         puzzle, why = convert(data, date)
+        if puzzle and puzzle["solutions"].get("check"):
+            log(f"  {puzzle['id']} {puzzle['solutions']['check']}")
         if why:
             skipped[why] = skipped.get(why, 0) + 1
             log(f"  {date} No {number}: {why}")
