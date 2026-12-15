@@ -13,7 +13,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page left blank with one clue the readers printed flawed, its line band too short for the VLM's least crop, read again with the band grown and a reply that lost its count taken only where the readers end alike"
-REREAD = "2026-12-15T23:59:00+00:00"  # placeholder: the lander stamps the push time (UTC)
+REREAD = "2026-12-15T10:57:00+00:00"  # placeholder: the lander stamps the push time (UTC)
 KINDS_CUT = "2026-12-14T14:17:00+00:00"  # garbled_kinds' stamp: rows read before it are due there
 
 

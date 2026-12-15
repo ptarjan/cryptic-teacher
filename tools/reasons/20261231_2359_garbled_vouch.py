@@ -19,7 +19,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page left blank with only clues the readers printed flawed, one flagged word a name, dialect or repeated word an OCR reader and the clue's band read again spell alike, read again from the clue's own line band"
-REREAD = "2026-12-15T23:59:00+00:00"  # placeholder: the lander stamps the push time (UTC)
+REREAD = "2026-12-15T10:57:00+00:00"  # placeholder: the lander stamps the push time (UTC)
 
 
 def due(row):
