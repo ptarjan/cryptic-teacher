@@ -106,6 +106,22 @@ check("noteLetters: a second mend changes nothing", not mend("noteLetters", a, C
 check("noteLetters: a leaf that names no notes is left alone", not mend("noteLetters", {"wp": "[Beg]CADGE"}, CLUE, "CADGE"))
 check("noteLetters: an answer with letters outside A-G is left alone",
       not mend("noteLetters", {"wp": "[keys]CLOSE"}, "Keys", "CLOSE"))
+
+# notePhrase: a lone leaf whose note spells the answer re-cut is the phrase reading it describes
+CLUE = "What journalist says to make people think well of him"
+SAYS = "a reporter might announce 'I'm press', meaning a member of the media"
+a = {"wp": "[What journalist says]IMPRESS", "notes": {"What journalist says": SAYS}}
+check("notePhrase: the shape is a singleLeaf finding to begin with", V.single_leaf(wordplay.parse(a["wp"], CLUE)))
+check("notePhrase: the mend reports a change", mend("notePhrase", a, CLUE, "IMPRESS"))
+check("notePhrase: the reading is the note's own cut", a["wp"] == 'phrase([What journalist says], "IM PRESS")')
+check("notePhrase: no singleLeaf finding is left", not V.single_leaf(wordplay.parse(a["wp"], CLUE)))
+check("notePhrase: it still gives the answer", gives(a["wp"], CLUE, "IMPRESS"))
+check("notePhrase: a second mend changes nothing", not mend("notePhrase", a, CLUE, "IMPRESS"))
+check("notePhrase: a note that never spells the answer is left alone", not mend("notePhrase",
+      {"wp": "[double dose of marijuana]TEAPOT", "notes": {"double dose of marijuana": "tea and pot are both slang"}},
+      "It'll pour double dose of marijuana", "TEAPOT"))
+check("notePhrase: a note with the answer in one word is left alone", not mend("notePhrase",
+      {"wp": "[What journalist says]IMPRESS", "notes": {"What journalist says": "impress is to awe"}}, CLUE, "IMPRESS"))
 check("noteLetters: no clue or answer, no change", not mend("noteLetters", {"wp": "[keys]CADGE"}, "", ""))
 
 # doubleIndicator: two separate indicators on one op are cut to the one the corpus files under the op

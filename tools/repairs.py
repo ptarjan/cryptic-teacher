@@ -485,6 +485,30 @@ def _note_letters(tree, clue, answer, a):
     return new
 
 
+def _note_phrase(tree, clue, answer, a):
+    """singleLeaf on an answer read as a phrase ([What journalist says]IMPRESS, its note saying "a reporter
+    might announce 'I'm press'"): the whole wordplay is one leaf of two or more clue words and that leaf's
+    note spells the answer as a run of two or more words, so it is `phrase([words], "IM PRESS")`. A note
+    that never spells the answer re-cut leaves the reading unsaid: left for the model."""
+    words, notes = tree.get("words") or "", a.get("notes") if isinstance(a, dict) else None
+    if not V.single_leaf(tree) or len(words.split()) < 2 or not isinstance(notes, dict):
+        return None
+    want, readings = W.letters(answer), set()
+    for key, note in notes.items():
+        if _named(key) != _named(words):
+            continue
+        said = [x for x in (W.letters(t) for t in str(note).split()) if x]
+        for i in range(len(said)):
+            for j in range(i + 2, len(said) + 1):
+                if "".join(said[i:j]) == want:
+                    readings.add(" ".join(said[i:j]))
+    if len(readings) != 1:
+        return None
+    new = f'phrase([{words}], "{readings.pop()}")'
+    W.evaluate(W.parse(new, clue), answer)   # refuses a reading of single letters or of no known word
+    return new
+
+
 _CD_RUN = re.compile(r"(?:[ ,;:—–-]+[\w'’]+)*")   # words run on by spaces and plain punctuation, no quote or bracket
 
 
@@ -572,6 +596,8 @@ MODEL_MENDS = (
          (), _rule_mend("truncInLeaf")),
     Mend("noteLetters", "a lone leaf of notes/keys over an A-G answer, spelt out one note per letter",
          (), _note_letters),
+    Mend("notePhrase", "a lone leaf whose note spells the answer as two or more words, written as the phrase "
+         "reading it is", (), _note_phrase),
     Mend("nonWordOperand", "deletion, substitution and homophone operands that give exactly their own clue words, "
          "the words left as written", (), _rule_mend("nonWordOperand")),
     Mend("misplacedIndicator", "indicators filed on a charade that signal another op, moved onto that op",
