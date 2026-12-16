@@ -440,10 +440,15 @@ abandon_replan() {
   RELOAD_ASKED=1 PLAN_HANG="2000.$$" POOL_PLAN_SECS=60 POOL_PLAN_POLL=0.1 pool_replan
   echo "queue=${queue[*]} busy=${POOL_PLAN_BUSY:-} secs=$(( SECONDS - t0 ))"
 }
-abandoned=$(abandon_replan 2>&1)
+# stderr apart: bash writes a killed job's "Terminated" line in pieces, and one landing inside the
+# pool's own line hides it from the count (12-15, one red run; the cause is inferred, not seen).
+abandoned=$(abandon_replan 2>"$tree/abandon-err")
 check "a reload asked mid re-plan abandons it, the queue keeps its order, the busy mark is cleared" \
   "1 queue=a1 a2 a3 busy= 1" \
   "$(printf '%s\n' "$abandoned" | grep -c '^--- re-plan abandoned: a reload was asked') $(printf '%s\n' "$abandoned" | grep '^queue=' | sed 's/ secs=.*//') $(printf '%s\n' "$abandoned" | sed -n 's/.* secs=\([0-9]*\)$/\1/p' | awk '{ print ($1 < 20) }')"
+case "$abandoned" in *"--- re-plan abandoned: a reload was asked"*) ;; *)
+  printf 'the re-plan said: %s\nits stderr: %s\nevents: %s\n' "$abandoned" "$(cat "$tree/abandon-err")" "$(cat "$EVENTS")" ;;
+esac
 sleep 6   # pool_kill_tree's KILL backstop has run
 check "and the hung planner's sleep is gone" 0 "$(ps -eo args= | grep -c "[s]leep 2000.$$")"
 # The re-read backlog re-admits an id this run already finished once it is
