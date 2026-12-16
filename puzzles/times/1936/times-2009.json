@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "ASSOBERASAJUDGE",
    "1-down": "ATHANASIANCREED",
@@ -46,8 +46,18 @@
    "25-across": "ENRAGED",
    "26-across": "ORIFICE",
    "27-across": "DISPASSIONATELY"
+  },
+  "looked": {
+   "24-down": {
+    "answer": "POLO",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -79,7 +89,34 @@
      }
     ]
    },
-   "solution": "ASSOBERASAJUDGE"
+   "solution": "ASSOBERASAJUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This expression suggests that the bench has not the same effect as the bar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This expression suggests that the bench has not the same effect as the bar",
+       "at": 0,
+       "note": "the bench is where a magistrate sits, and the bar is where drinks are served, so a stock comparison makes the first a place of temperance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bench' and 'bar' look like two parts of one courtroom, the magistrates and the barristers; the bar meant is the one in a pub.",
+     "definitionFit": "The stock simile for someone who has not been drinking picks a member of the bench, hardly the effect a pub has."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 1,
@@ -90,7 +127,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Quicumque ult (two words)",
+    "text": "Quicumque vult (two words)",
     "enumeration": "10,5",
     "separators": [
      {
@@ -99,7 +136,32 @@
      }
     ]
    },
-   "solution": "ATHANASIANCREED"
+   "solution": "ATHANASIANCREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quicumque vult",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quicumque vult",
+       "at": 0,
+       "note": "these are the opening Latin words, 'Whosoever will', of a Christian statement of faith, and they serve as its title"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is a piece of knowledge. The text begins 'Whosoever will be saved' and is printed in the Church of England's Book of Common Prayer.",
+     "definitionFit": "The Latin phrase is the traditional title of this statement of Christian belief, taken from its opening words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -113,7 +175,32 @@
     "text": "Famished",
     "enumeration": "7"
    },
-   "solution": "STARVED"
+   "solution": "STARVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Famished",
+       "at": 0,
+       "note": "a plain one-word definition: extremely hungry, or made to suffer from lack of food"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay here: early Times puzzles mixed plain definitions with their cryptic clues.",
+     "definitionFit": "Both words describe someone desperately hungry through going without food."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -124,10 +211,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "When she-takes us in Elizabeth makes something to do",
+    "text": "When she takes us in Elizabeth makes something to do",
     "enumeration": "8"
    },
-   "solution": "BUSINESS"
+   "solution": "BUSINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something to do",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "When she takes",
+       "at": 0,
+       "note": "taking something in means it ends up inside the one who takes it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Elizabeth",
+       "at": 21,
+       "gives": "BESS",
+       "note": "Bess is a short form of the name Elizabeth"
+      },
+      {
+       "words": "us in",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hostess gives us shelter and then finds us a job.",
+     "walkthrough": "'Takes us in' reads as one phrase for giving shelter, but 'in' belongs with 'us' as letters to be used.",
+     "definitionFit": "A person's occupation or affairs give them work to occupy their time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 4,
@@ -141,7 +267,34 @@
     "text": "One can't lift these beams, though they are light",
     "enumeration": "4"
    },
-   "solution": "RAYS"
+   "solution": "RAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can't lift these beams, though they are light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can't lift these beams, though they are light",
+       "at": 0,
+       "note": "the beams are not timber but shafts of sunshine, so light is a noun, what they consist of, and not a matter of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Lift' and 'light' make the beams sound like timbers of little weight; they are made of light, so there is nothing to pick up.",
+     "definitionFit": "Beams of sunshine consist of light and have no substance that a person could pick up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 5,
@@ -155,7 +308,37 @@
     "text": "It sounds like a direct finish",
     "enumeration": "10"
    },
-   "solution": "STRAITENED"
+   "solution": "STRAITENED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STRAITENED",
+     "indicators": [
+      {
+       "text": "It sounds like",
+       "at": 0,
+       "note": "what follows is to be taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a direct finish",
+       "at": 15,
+       "gives": "STRAIGHTEND",
+       "note": "direct means straight, and a finish is an end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hears of a race that runs without a bend to the tape.",
+     "walkthrough": "The clue has no definition, only the sound. The word, as in 'in ... circumstances', means short of money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direct"
+    }
+   }
   },
   {
    "number": 6,
@@ -166,10 +349,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "5.Thrown over",
+    "text": "Thrown over",
     "enumeration": "6"
    },
-   "solution": "JILTED"
+   "solution": "JILTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrown over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thrown over",
+       "at": 0,
+       "note": "to throw somebody over is an old idiom for dropping a sweetheart"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Thrown over' suggests something tossed across a fence or wall; the person has been dropped by a lover.",
+     "definitionFit": "A person dropped by a sweetheart or fiancé has been thrown over, in an old-fashioned idiom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Thrown"
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +392,33 @@
     "text": "Mr. Kipling's were departmental",
     "enumeration": "7"
    },
-   "solution": "DITTIES"
+   "solution": "DITTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mr. Kipling's were departmental",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mr. Kipling's were departmental",
+       "at": 0,
+       "note": "Rudyard Kipling's first book of verse, from 1886, has Departmental as the first word of its title"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Mr. Kipling is the writer Rudyard Kipling, and 'departmental' is half a book title: light verses about British officials in India.",
+     "definitionFit": "The second word of the title of Kipling's 1886 verse collection means short, simple songs or poems."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "departmental"
+    }
+   }
   },
   {
    "number": 8,
@@ -203,7 +438,34 @@
      }
     ]
    },
-   "solution": "EXPRESSDELIVERY"
+   "solution": "EXPRESSDELIVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fast bowling will quickly bring the goods",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fast bowling will quickly bring the goods",
+       "at": 0,
+       "note": "in cricket each ball sent down by the bowler shares its name with the handing over of parcels, and a fast one suits both"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue mixes two senses: in cricket, a ball bowled at the batsman, here at great pace, and a quick parcel service.",
+     "definitionFit": "A very fast ball in cricket and a speedy service for parcels can be described in the same two words."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bowling"
+    }
+   }
   },
   {
    "number": 9,
@@ -217,7 +479,41 @@
     "text": "Bits of corn in the mown grass",
     "enumeration": "7"
    },
-   "solution": "HEARSAY"
+   "solution": "HEARSAY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mown grass",
+       "at": 16,
+       "gives": "HAY",
+       "note": "hay is grass that has been cut and dried"
+      },
+      {
+       "words": "Bits of corn",
+       "at": 0,
+       "gives": "EARS",
+       "note": "ears are the parts of a corn plant that hold the grain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A field has been cut, and some grain lies among the cuttings.",
+     "walkthrough": "The clue has no definition: every word belongs to the wordplay, a habit of early Times puzzles. The whole word means rumour or second-hand evidence."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -231,7 +527,33 @@
     "text": "This contrivance will conceal one's 3 after hours",
     "enumeration": "7"
    },
-   "solution": "ROLLTOP"
+   "solution": "ROLLTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This contrivance will conceal one's 3 after hours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This contrivance will conceal one's 3 after hours",
+       "at": 0,
+       "note": "3 stands for the solution at 3 down, and the contrivance is a sliding cover pulled down over office papers when work ends"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 3 is a cross-reference to the clue at 3 down, not a number or a time of day.",
+     "definitionFit": "A desk of this type has a slatted cover that slides down over the paperwork at the end of the day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "3"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +567,11 @@
     "text": "No nave for a period in church",
     "enumeration": "6"
    },
-   "solution": "NOVENA"
+   "solution": "NOVENA",
+   "annotationWithheld": {
+    "why": "No nave for a period in church: NO NAVE is an anagram of NOVENA and 'a period in church' defines it, but no clue word signals the rearrangement; 'for' is only the link.",
+    "clue": "No nave for a period in church"
+   }
   },
   {
    "number": 12,
@@ -265,7 +591,34 @@
      }
     ]
    },
-   "solution": "SIDELINE"
+   "solution": "SIDELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the main way to success in business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the main way to success in business",
+       "at": 0,
+       "note": "a main line is the chief railway route, so a track that is not the main one also describes a secondary occupation"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Read 'main way' as a railway's main line as well as the chief route to success, and the lesser one is a secondary trade.",
+     "definitionFit": "A secondary occupation earns extra money apart from someone's principal trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +632,34 @@
     "text": "Nelson made great use of these documents",
     "enumeration": "10"
    },
-   "solution": "BROADSIDES"
+   "solution": "BROADSIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nelson made great use of these documents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nelson made great use of these documents",
+       "at": 0,
+       "note": "Admiral Nelson's ships fired all the guns along one flank together, and the name for that is shared with large printed sheets"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nelson, the British admiral at Trafalgar, was not reading papers: the name of these printed sheets is also that of a warship's massed gunfire.",
+     "definitionFit": "The word means both large sheets printed on one face and the simultaneous firing of a warship's guns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "documents"
+    }
+   }
   },
   {
    "number": 14,
@@ -299,7 +679,11 @@
      }
     ]
    },
-   "solution": "SIDESTREET"
+   "solution": "SIDESTREET",
+   "annotationWithheld": {
+    "why": "I'd set trees in this (with a stray 41', probably the clue number 14): I'D SET TREES is an anagram of SIDESTREET, but no clue word signals the rearrangement; 'in this' only points at the answer.",
+    "clue": "41'I'd set trees in this (two words)"
+   }
   },
   {
    "number": 15,
@@ -313,7 +697,42 @@
     "text": "She seems twice a goddess",
     "enumeration": "4"
    },
-   "solution": "ISIS"
+   "solution": "ISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a goddess",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "twice",
+       "at": 10,
+       "note": "twice tells you to write the same piece two times over"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She seems",
+       "at": 0,
+       "gives": "IS",
+       "note": "seems is taken as the plain verb 'is', with 'she' as its subject"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman gives the impression of being doubly divine.",
+     "walkthrough": "'Twice' looks as if it measures how divine she is; it is an instruction about the verb.",
+     "definitionFit": "This deity was the ancient Egyptian wife of Osiris and mother of Horus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "twice"
+    }
+   }
   },
   {
    "number": 16,
@@ -327,7 +746,32 @@
     "text": "A plant from the Far East",
     "enumeration": "8"
    },
-   "solution": "JAPONICA"
+   "solution": "JAPONICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A plant from the Far East",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A plant from the Far East",
+       "at": 0,
+       "note": "a garden shrub with bright flowers, whose botanical name says which country it comes from"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is little disguise here: the plant's Latin name simply records its country of origin.",
+     "definitionFit": "This flowering shrub, also called Japanese quince, is native to eastern Asia."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -341,7 +785,33 @@
     "text": "Some people give themselves these",
     "enumeration": "4"
    },
-   "solution": "AIRS"
+   "solution": "AIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some people give themselves these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some people give themselves these",
+       "at": 0,
+       "note": "to give oneself these is to put on a grand manner and act as if better than others"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Give themselves' suggests presents or treats; it is the set phrase for behaving in a superior way.",
+     "definitionFit": "Conceited people are said to give themselves these, meaning affected and superior manners."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "give"
+    }
+   }
   },
   {
    "number": 18,
@@ -355,7 +825,54 @@
     "text": "Vessel for remains with the remainder scattered about",
     "enumeration": "7"
    },
-   "solution": "RETURNS"
+   "solution": "RETURNS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 48,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "scattered",
+         "at": 38,
+         "note": "things that are scattered are thrown out of their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the remainder",
+         "at": 24,
+         "gives": "REST",
+         "note": "the remainder is the rest, and 'with' only joins it on"
+        }
+       ]
+      },
+      {
+       "words": "Vessel for remains",
+       "at": 0,
+       "gives": "URN",
+       "note": "an urn is a vase that holds the ashes of the dead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A funeral vase stands there, with whatever is left over strewn around it.",
+     "walkthrough": "The clue has no definition: every word belongs to the wordplay. 'Scattered about' reads as one phrase but gives two separate instructions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -375,7 +892,33 @@
      }
     ]
    },
-   "solution": "BADEXAMPLE"
+   "solution": "BADEXAMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be tempting when set",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be tempting when set",
+       "at": 0,
+       "note": "conduct can be set for others to copy, and poor conduct may tempt them to follow"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Set' suggests a trap being laid or a jelly that has hardened; here it is what a person does in showing others how to behave.",
+     "definitionFit": "Someone who sets one misbehaves in front of others, who may be tempted to copy the conduct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 20,
@@ -389,7 +932,34 @@
     "text": "A one-sided view",
     "enumeration": "7"
    },
-   "solution": "PROFILE"
+   "solution": "PROFILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A one-sided view",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A one-sided view",
+       "at": 0,
+       "note": "a face seen from the side shows only one of its two halves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A one-sided view' sounds like a biased opinion; take it literally, as a face that shows you only one side.",
+     "definitionFit": "A portrait showing a face from the side lets you see only one cheek, one eye and one ear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "view"
+    }
+   }
   },
   {
    "number": 21,
@@ -404,7 +974,34 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "QUAGGA"
+   "solution": "QUAGGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Zebra's late cousin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Zebra's late cousin",
+       "at": 0,
+       "note": "late means dead, here said of a whole kind of animal, and cousin means a close relation in the horse family"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Late' does not mean unpunctual but dead: the whole kind died out in the 1880s.",
+     "definitionFit": "This South African animal, striped only on its front half, was related to the zebra and is now extinct."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 22,
@@ -418,7 +1015,41 @@
     "text": "The thief seems to ignore the place where the money is kept",
     "enumeration": "8"
    },
-   "solution": "CUTPURSE"
+   "solution": "CUTPURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The thief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "seems to ignore",
+       "at": 10,
+       "gives": "CUT",
+       "note": "to cut someone is to pretend not to see them"
+      },
+      {
+       "words": "the place where the money is kept",
+       "at": 26,
+       "gives": "PURSE",
+       "note": "a purse is a small bag for carrying coins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oddly careless burglar walks straight past the cash.",
+     "walkthrough": "To cut an acquaintance is to behave as if you have not noticed them, which is why the clue says 'seems to ignore'.",
+     "definitionFit": "This is an old word for a pickpocket, who once slit the bag hanging from a victim's belt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ignore"
+    }
+   }
   },
   {
    "number": 23,
@@ -432,7 +1063,11 @@
     "text": "I stoop in Bolivia",
     "enumeration": "6"
    },
-   "solution": "POTOSI"
+   "solution": "POTOSI",
+   "annotationWithheld": {
+    "why": "I stoop in Bolivia: I STOOP is an anagram of POTOSI, a city in Bolivia, but no clue word signals the rearrangement.",
+    "clue": "I stoop in Bolivia"
+   }
   },
   {
    "number": 24,
@@ -445,6 +1080,29 @@
    "clue": {
     "text": "Game famous in exploration",
     "enumeration": "4"
+   },
+   "solution": "POLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0,
+      "meaning": "a sport played on horseback with long-handled mallets"
+     },
+     {
+      "text": "famous in exploration",
+      "at": 5,
+      "meaning": "the surname of Marco, the Venetian who travelled to China in the thirteenth century"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half points to a person's surname, so 'famous' means someone famous.",
+     "definitionFit": "One is a mounted sport with mallets; the other is the surname of Marco, the Venetian traveller to China."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Game"
+    }
    }
   },
   {
@@ -459,7 +1117,41 @@
     "text": "Anger in the finish",
     "enumeration": "7"
    },
-   "solution": "ENRAGED"
+   "solution": "ENRAGED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the finish",
+       "at": 9,
+       "gives": "END",
+       "note": "the end is where something finishes"
+      },
+      {
+       "words": "Anger",
+       "at": 0,
+       "gives": "RAGE",
+       "note": "rage is violent anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tempers are lost in the closing stage of a race.",
+     "walkthrough": "The clue has no separate definition: every word belongs to the wordplay. 'Anger' is already spent on a piece, though it hints at the whole word, which means made furious."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -473,7 +1165,43 @@
     "text": "Opening — or possibly ice",
     "enumeration": "7"
    },
-   "solution": "ORIFICE"
+   "solution": "ORIFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 10
+      },
+      {
+       "words": "possibly",
+       "at": 13,
+       "gives": "IF",
+       "note": "if introduces something that is only a possibility"
+      },
+      {
+       "words": "ice",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders whether a gap they have noticed is really a frozen patch.",
+     "walkthrough": "'Possibly' looks like the signal for an anagram, but nothing is rearranged; it is a synonym for a short word.",
+     "definitionFit": "A mouth or nostril is one: a hole leading into something, especially the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "possibly"
+    }
+   }
   },
   {
    "number": 27,
@@ -487,7 +1215,40 @@
     "text": "A poet's daily sins are made without anger",
     "enumeration": "15"
    },
-   "solution": "DISPASSIONATELY"
+   "solution": "DISPASSIONATELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without anger",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "are made",
+       "at": 20,
+       "note": "things that are made are put together, so the letters are built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A poet's daily sins",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse does wrong every day, though never in a temper.",
+     "walkthrough": "'Are made' reads naturally as 'are committed', but it is the signal that the letters are to be rebuilt.",
+     "definitionFit": "Acting in a calm way, unmoved by strong emotion, is acting with no rage in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   }
  ]
 }
