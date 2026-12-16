@@ -23,6 +23,7 @@ import hashlib
 import json
 import os
 import threading
+import types
 import zlib
 from contextlib import contextmanager
 from pathlib import Path
@@ -77,7 +78,7 @@ def recognised(crops, variant, model, models, read):
     planned = getattr(_LOCAL, "plan", None)
     if planned is not None:  # plan(): asked what would be read, nothing read, nothing counted or touched
         if got is None:
-            planned.setdefault(k, read)
+            planned.setdefault(k, as_now(read))
             return "", []
         return got[0], list(got[1])
     if got is None:
@@ -91,6 +92,15 @@ def recognised(crops, variant, model, models, read):
     if touched is not None:
         touched[k] = got
     return got[0], list(got[1])
+
+
+def as_now(read):
+    """`read` with the enclosing variables it reads bound to what they hold now. read_lights' read is a lambda over its loop's
+    light, rendering and model: called after the loop has gone on, it would read the last light for every key."""
+    if not getattr(read, "__closure__", None):
+        return read
+    return types.FunctionType(read.__code__, read.__globals__, read.__name__, read.__defaults__,
+                              tuple(types.CellType(c.cell_contents) for c in read.__closure__))
 
 
 def plan(run):

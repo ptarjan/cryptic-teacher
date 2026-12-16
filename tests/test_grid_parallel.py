@@ -214,6 +214,33 @@ if sys.platform.startswith("linux"):
     out, _ = GP.parallel(lights, broken)(lts, crop)
     check("recognisers() raising: the real run still reads", serial, out)
 
+# The real read_lights: its read is a lambda over the loop's light, rendering and model, so a read made after the loop must
+# still be of its own light. read_word is a stand-in whose word is the image it was given and the model asked.
+if sys.platform.startswith("linux"):
+    import hashlib
+    import trove_solution_ocr as T
+
+    def fake_word(image, rec):
+        d = hashlib.sha256(image.tobytes() + bytes([rec])).digest()
+        return "".join(chr(65 + b % 26) for b in d[:3]), [0.5 + b / 512 for b in d[3:6]]
+
+    T.read_word, T.rec_models, T.recognisers = fake_word, lambda: ["m0", "m1"], lambda: [0, 1]
+    noise = np.random.default_rng(1).integers(0, 255, (21, 3, 24, 20), dtype=np.uint8)
+    T_lts = {(n, "across"): [(n, c) for c in range(3)] for n in range(1, 21)}
+    fresh()
+    want = T.read_lights(T_lts, lambda r, c: noise[r, c])
+    want_kept = dict(G._MEMO)
+    fresh()
+    P._cores = lambda: P.RESERVE + 1 + 5
+    got = GP.parallel(T.read_lights, T.recognisers)(T_lts, lambda r, c: noise[r, c])
+    check("the real read_lights: the serial answers", True, want == got)
+    check("  and every key keeps its own light's read", True, want_kept == G._MEMO)
+    check("  which are not all one word", True, len({w for w, _ in want_kept.values()}) > 20)
+    fresh()
+    late = G.plan(lambda: T.read_lights(T_lts, lambda r, c: noise[r, c]))
+    G.keep({k: one() for k, one in late.items()})
+    check("  read after the loop, on one thread: the same", True, want_kept == G._MEMO)
+
 # install(): read_lights rebound once.
 fake = types.ModuleType("trove_solution_ocr")
 fake.read_lights = lights
