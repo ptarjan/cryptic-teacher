@@ -3061,10 +3061,10 @@ def class_rate(rows, cls, now, hours=CLASS_HOURS):
     return wrote / hrs
 
 
-def fill_may_pass_cap(rows, reason, now, unmeasured=True):
+def fill_may_pass_cap(rows, reason, now, unmeasured=True, cls=None):
     """Whether a gpu_fill pick of `reason` may start past the reason cap: never for a LOW_YIELD reason (its
     low_yield_cap stands), and for any other only when its measured writes per unit-hour (rows of that reason
-    in CLASS_HOURS) are at least the never-read class's; a reason with no measured row gets `unmeasured`. 12-03
+    in CLASS_HOURS, only those of class `cls` when given) are at least the never-read class's; a reason with no measured row gets `unmeasured`. 12-03
     13:09-13:11: 7 of 15 slots (all memory-bound) held 'never read (Gale fetch)' Jumbo pages (~1,100 s each,
     188 starts in 8 h gave 31 files, ~0.66 a unit-hour) as gpu_fill picks past their cap of 0, while the
     dailies' 'never read' (~300 s, ~2.2 files a unit-hour, ~13,900 queued) sat at its cap of 5 because
@@ -3073,7 +3073,7 @@ def fill_may_pass_cap(rows, reason, now, unmeasured=True):
         return False
     wrote, hrs, seen = 0, 0.0, False
     for when, c, r, w, secs in rows:
-        if r == reason and now - when <= CLASS_HOURS * 3600:
+        if r == reason and (cls is None or c == cls) and now - when <= CLASS_HOURS * 3600:
             wrote, hrs, seen = wrote + w, hrs + secs / 3600.0, True
     if not seen:
         return unmeasured
@@ -3498,11 +3498,11 @@ class ClassYield:
             now = self.clock()
             return solution_outranked(self.rows, now, self.past, reason, fix_bar(self.rows, now, self.past, fix), feeder_reasons())
 
-    def passes_cap(self, reason, unmeasured=True):
-        """Whether a read of `reason` may pass the reason cap (fill_may_pass_cap) on the measured rows."""
+    def passes_cap(self, reason, unmeasured=True, cls=None):
+        """Whether a read of `reason` may pass the reason cap (fill_may_pass_cap) on the measured rows (of class `cls` when given)."""
         with self.lock:
             self.load()
-            return fill_may_pass_cap(self.rows, reason, self.clock(), unmeasured)
+            return fill_may_pass_cap(self.rows, reason, self.clock(), unmeasured, cls)
 
     def cap_of(self, reason, cap):
         """The per-reason `cap` as `reason`'s measured yield earns it (yield_cap)."""
@@ -4723,6 +4723,25 @@ def solution_reason(reason):
     """Whether a reread of `reason` reads or links the answers of a puzzle that lacks them (solution_unit): SOLUTION_REASONS, or
     TIMES_SOLUTION's (the short-solution rereads, answers-linked and unmerged ones, the host scans); not CORRECTS_HELD's."""
     return bool(reason) and reason not in CORRECTS_HELD and reason not in CHECKS_MODEL and (reason in SOLUTION_REASONS or reason.startswith(TIMES_SOLUTION))
+
+
+#: The slots the rereads that only correct puzzles we hold (correcting_unit) take together while work that can add a new puzzle waits.
+#: 12-16 14:55-16:30: ~13 reasons flagged `corrects` stood in tier 3, ahead of every never-read, "again" and fix reread, passed the fix
+#: share (fix_held) and each held its own reason cap of 1, so 3-4 of 8 slots (4.3 of 11.1 slot-hours) ran them for 1 new puzzle
+#: while the slots' other work wrote 6.5 an hour; the six reasons the owner listed wrote 0.
+CORRECTION_SLOTS = 1
+
+
+def correcting_unit(unit):
+    """Whether read `unit` only corrects a puzzle we hold: its reason is in CORRECTS_HELD and it supplies no puzzle (never_read_unit: a
+    first read of a page, an "again" read of one left unsaved, a "corrects" fix of a puzzle whose file is gone)."""
+    return unit.get("kind") == "read" and (unit.get("reason") or "") in CORRECTS_HELD and not never_read_unit(unit)
+
+
+def corrections_held(live, adds_wait, slots=CORRECTION_SLOTS):
+    """Whether a correcting read (correcting_unit) waits: work that can add a new puzzle waits (`adds_wait`) and the correcting reads
+    already take their `slots` together (`live` running, of every such reason)."""
+    return bool(adds_wait) and live >= slots
 
 
 #: How often (seconds) the Trove articles are planned again: stat-ing
@@ -6744,6 +6763,9 @@ class _SlotBalancer:
         self.fix_live = sum(1 for _, (v, _at) in self.units_running() if reads_class(v) == "fix" and not v.get("trial"))
         self.never_floor = never_read_floor(mem_gate.unit_ceiling())
         self.never_live = sum(1 for _, (v, _at) in self.units_running() if never_read_unit(v) and not v.get("trial"))
+        self.corrections_pay = {}  # reason -> whether its own fix rows write what never-read does (corrections_only), once a pass
+        self.corrections_n = 0  # correcting reads the joint slot held in this pass's walk
+        self.corrections_live = sum(1 for _, (v, _at) in self.units_running() if self.corrections_only(v) and not v.get("trial"))
         self.trial_live = collections.Counter(v["trial"] for _, (v, _at) in self.units_running() if v.get("trial") and v.get("kind") == "read")
         self.trial_cap = reason_trials.trial_cap(mem_gate.unit_ceiling())
         self.trial_seen = {}  # reason -> its reads since landing, once a pass (trial_pass)
@@ -6848,9 +6870,32 @@ class _SlotBalancer:
             # behind the share the solution reads themselves counted into (12-06 18:59: "5 fix rereads running of 4 slots").
             # The scans never-read reads wait on fill never-read slots too (feed_scans): else they and the floor both
             # take slots from the solution reads (12-10: none started while 16 such scans ran).
-            return never_read_floor_held(self.ceiling_left, self.never_live + self.waited_live, self.never_read_waits(), self.never_floor)
+            return (never_read_floor_held(self.ceiling_left, self.never_live + self.waited_live, self.never_read_waits(), self.never_floor)
+                    or self.corrections_capped(v))
         return self.fix_yields(v) or fix_capped(v, self.fix_split, self.fix_live_by.get(v.get("reason") or "", 0), self.fix_exploring,
                                                 self.new_reads_wait())
+
+    def corrections_only(self, v):
+        """Whether read `v` is a correcting one (correcting_unit) of a reason not measured to write what never-read does: a reason
+        whose own fix rows write at least the never-read class's (fill_may_pass_cap) adds puzzles, it is no mere correction. Asked once
+        a pass for each reason; one nothing is measured of counts as correcting."""
+        if not correcting_unit(v):
+            return False
+        reason = v["reason"]
+        if reason not in self.corrections_pay:
+            self.corrections_pay[reason] = CLASS_YIELD.passes_cap(reason, unmeasured=False, cls="fix")
+        return not self.corrections_pay[reason]
+
+    def adds_puzzles_wait(self):
+        """Whether work that can add a new puzzle is queued: a never-read or "again" read (never_read_waits), or a fix reason
+        the share gives slots (fix_split: those that write what never-read does, and those not yet measured)."""
+        return self.never_read_waits() or bool(self.fix_split.slots) or bool(self.fix_split.need)
+
+    def corrections_capped(self, v):
+        """Whether the correcting reads' joint slot (CORRECTION_SLOTS) is taken and `v` is one more (corrections_held)."""
+        held = self.corrections_only(v) and corrections_held(self.corrections_live, self.adds_puzzles_wait())
+        self.corrections_n += held
+        return held
 
     def fix_yields(self, v):
         """Whether fix reread `v` waits for the solution reads ready to start (fix_yields_to_solutions); their count is worked out
@@ -6937,6 +6982,10 @@ class _SlotBalancer:
                     f"for {len(self.fix_split.slots)} reasons that write at least what never-read does, "
                     f"{CLASS_YIELD.rates()[1]:.2f} a unit-hour); never-read reads take the rest")
             self.fix_cap_logged[0] = bool(self.fix_capped_n)
+            if self.corrections_n and not self.corrections_logged[0]:
+                log(f"corrections: {self.corrections_live} rereads that only correct held puzzles running of {CORRECTION_SLOTS} slot for them all "
+                    f"while work that adds new puzzles waits; the rest of the {mem_gate.unit_ceiling()} slots are for it")
+            self.corrections_logged[0] = bool(self.corrections_n)
             # Every reason held (not the first only: 12-03 'never read (Gale fetch)' hid 'never read' for an hour).
             reason_hit = tuple(sorted(set(self.reason_capped))) or None
             if reason_hit and reason_hit != self.reason_cap_logged[0]:
@@ -7500,6 +7549,7 @@ class _RankPicker:
             if reads_class(u) == "fix" and not trial:
                 self.fix_live_by[u.get("reason") or ""] += 1
             self.never_live += never_read_unit(u) and not trial
+            self.corrections_live += self.corrections_only(u) and not trial
             self.scout_live += bool(u.get("scout"))
             if u["kind"] == "scan":
                 self.waited_live += (u["paper"], u["rel"]) in self.waited
@@ -7664,6 +7714,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         self.idle_relax = self.idle_walked = 0  # idle_relax_level now, and the level the last walk ran at
         self.reason_cap_idle = False  # the last walk left slots empty with the reason cap refusing (others_wait)
         self.fix_cap_logged = [False]  # logged once each time the fix share holds fix rereads back
+        self.corrections_logged = [False]  # logged once each time the correcting reads' joint slot holds more back
         self.trial_live, self.trial_cap, self.trial_seen, self.trial_tally = collections.Counter(), 1, {}, {}  # reason_trials: set_caps makes them each pass
         self.non_times_bound = [False]  # logged once each time the non-Times cap holds a start back
         self.cpu_cap_bound = False  # logged once each time the CPU-only cap holds a start back
