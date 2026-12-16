@@ -1663,11 +1663,11 @@ look_live() {
     [ -e "$f" ] || continue
     p=$(cat "$f" 2>/dev/null)
     if [ -z "$p" ]; then
-      n=$((n + 1))   # just launched, its pid not yet written
+      [ -e "$f" ] && n=$((n + 1))   # just launched, its pid not yet written
     elif kill -0 "$p" 2>/dev/null && [[ "$(ps -o stat= -p "$p" 2>/dev/null)" != Z* ]]; then
       [ -n "${seen[$p]:-}" ] || n=$((n + 1))
       seen[$p]=1
-    else
+    elif [ -e "$f" ]; then   # gone with its marker left: killed. One that ended took it away itself.
       echo 1 >"${f%.run}.fail"
       rm -f "$f"
     fi

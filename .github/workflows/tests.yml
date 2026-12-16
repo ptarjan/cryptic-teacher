@@ -140,7 +140,7 @@ jobs:
   integrity:
     name: puzzle integrity
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40   # 7 usually; a slow disk with every row to make again took over 25
     defaults:
       run:
         shell: bash .github/offline.sh {0}

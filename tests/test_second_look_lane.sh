@@ -132,6 +132,15 @@ check "the picker skips every marked id, a failed bag's included" "$(look_marked
 check "a failed bag is one failed call" \
   "$(find "$LOOK_DIR" -name '*.fail' -exec grep -l '^3$' {} + | wc -l)" 1
 
+echo "a job that ends between the read of its pid and the check of it is not a killed one"
+echo 999999999 >"$LOOK_DIR/q1.run"
+# the job ends (its .done written, its .run gone) just as its pid is looked up
+kill() { if [ "$*" = "-0 999999999" ]; then : >"$LOOK_DIR/q1.done"; rm -f "$LOOK_DIR/q1.run"; return 1; fi; builtin kill "$@"; }
+look_live >/dev/null
+unset -f kill
+check "done, with no failure marker" "$(cd "$LOOK_DIR" && echo q1.*)" "q1.done"
+rm -f "$LOOK_DIR"/q1.*
+
 echo "three failed bags in 10 minutes rest the lane, whatever their sizes"
 : >"$calls"
 for id in x1 y1 z1; do echo 3 >"$LOOK_DIR/$id.fail"; done
