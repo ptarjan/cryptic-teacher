@@ -758,7 +758,11 @@ def split_run_on(parsed):
                     n = 11 if num[-1] == "]" else int(num)
                     first = c["text"][:m_start].strip()
                     see = clue_text.BARE_SEE.match(first)
-                    if not (n in missing or (after is None and n not in have and n <= 36) or (after is not None and n in have and len(re.findall(clue_text.RUN_ON_NUMBER, c["text"])) == 1)) or n <= own or not first or (m_start < 3 and not see):
+                    # TAIL_RUN_ON: the list's last clue (no head after it) holds the next number when no clue has it, up to
+                    # one past the highest number the lists name: telegraph's 37 and 38 across, run into 36's words, were
+                    # never split ("n <= 36"; the grid's numbers are not known here, the lists' own reach is).
+                    tail = after is None and n not in have and n <= max(36, max(have) + 1)
+                    if not (n in missing or tail or (after is not None and n in have and len(re.findall(clue_text.RUN_ON_NUMBER, c["text"])) == 1)) or n <= own or not first or (m_start < 3 and not see):
                         continue
                     if after is not None and n >= after:
                         continue  # a clue between two others numbers between them
