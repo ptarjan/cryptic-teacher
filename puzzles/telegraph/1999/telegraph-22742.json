@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "DRESSED",
+   "1-down": "DEPUTED",
+   "2-down": "ESCAPEE",
+   "3-down": "SOFIA",
+   "4-down": "DECKCARGO",
+   "5-across": "EVINCES",
+   "6-down": "INTHEKNOW",
+   "7-down": "CHICAGO",
+   "8-down": "SIGHTED",
+   "9-across": "PACIFIC",
+   "11-across": "TAPDANCER",
+   "12-across": "ENACT",
+   "13-across": "DUETO",
+   "14-down": "OVERTURNS",
+   "15-across": "ROBINHOOD",
+   "16-down": "BUFFALOES",
+   "17-down": "PEERAGE",
+   "18-down": "INAFLAP",
+   "19-across": "WHERE",
+   "20-down": "EMANATE",
+   "21-down": "ELDERLY",
+   "22-across": "EXACT",
+   "23-across": "BRASSBAND",
+   "23-down": "BASED",
+   "25-across": "ALLURES",
+   "26-across": "OPENAIR",
+   "27-across": "EXPOSED",
+   "28-across": "SORCERY"
+  },
+  "looked": {
+   "17-across": {
+    "answer": "PAIREDOFF",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +73,29 @@
     "text": "Lined up in uniform",
     "enumeration": "7"
    },
-   "solution": "DRESSED"
+   "solution": "DRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lined up",
+      "at": 0,
+      "meaning": "on the parade ground, soldiers brought into a straight row"
+     },
+     {
+      "text": "in uniform",
+      "at": 9,
+      "meaning": "wearing clothes, here the kind worn on duty"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one parade-ground scene. Cut it in two: the first half is the drill-sergeant's sense, as in the command 'right dress!', and the second is about clothes.",
+     "definitionFit": "Troops on parade are put into straight ranks, and anyone in uniform has clothes on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lined"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +109,48 @@
     "text": "Appointed place in a legal document",
     "enumeration": "7"
    },
-   "solution": "DEPUTED"
+   "solution": "DEPUTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appointed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a legal document",
+       "at": 19,
+       "gives": "DEED",
+       "note": "a deed is a signed legal document, often for property"
+      },
+      {
+       "words": "place",
+       "at": 10,
+       "gives": "PUT",
+       "note": "to place something is to put it somewhere"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A position has been assigned in a contract.",
+     "walkthrough": "'Appointed place' looks like one phrase, an agreed spot; split it, and 'place' becomes a verb.",
+     "definitionFit": "Someone appointed to act for another has been given that authority."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +164,59 @@
     "text": "Point to observe about international runner",
     "enumeration": "7"
    },
-   "solution": "ESCAPEE"
+   "solution": "ESCAPEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "runner",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "E",
+       "note": "E is East, a point of the compass"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 17,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "observe",
+         "at": 9,
+         "gives": "SEE",
+         "note": "to see is to observe"
+        },
+        {
+         "words": "international",
+         "at": 23,
+         "gives": "CAP",
+         "note": "a cap is a player chosen for the national team, from the cap awarded"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is something worth noting about an athlete who races for their country.",
+     "walkthrough": "'International runner' suggests an athlete, but this runner is on the run. In British sport a cap is awarded for playing for one's country.",
+     "definitionFit": "A runner can be someone who has broken out of prison and fled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runner"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +230,48 @@
     "text": "Capital piece of furniture envelops one",
     "enumeration": "5"
    },
-   "solution": "SOFIA"
+   "solution": "SOFIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "envelops",
+       "at": 27,
+       "note": "to envelop is to wrap up completely, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "piece of furniture",
+       "at": 8,
+       "gives": "SOFA",
+       "note": "a sofa is a long upholstered seat"
+      },
+      {
+       "words": "one",
+       "at": 36,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid armchair swallows up the person sitting in it.",
+     "walkthrough": "'Capital' reads as an old word for 'splendid', but it is a seat of government.",
+     "definitionFit": "It is the chief city of Bulgaria."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Capital"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +291,42 @@
      }
     ]
    },
-   "solution": "DECKCARGO"
+   "solution": "DECKCARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in view on board",
+      "at": 13,
+      "note": "the clue says only where the goods are and leaves the noun to be supplied"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pack",
+       "at": 0,
+       "gives": "DECK",
+       "note": "a deck is a pack of playing cards"
+      },
+      {
+       "words": "freight",
+       "at": 5,
+       "gives": "CARGO",
+       "note": "cargo is goods carried by ship or plane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to load goods where they can be seen on a ship.",
+     "walkthrough": "'Pack' looks like an order to load, but it is the fifty-two cards. The definition borrows its noun from 'freight': goods carried in the open on a ship.",
+     "definitionFit": "Goods stowed on a ship's open upper level, not down in the hold, can be seen by those aboard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pack"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,13 +337,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Reveals Venice's dev, astation",
-    "enumeration": "7",
-    "asPrinted": [
-     "astation"
-    ]
+    "text": "Reveals Venice's devastation",
+    "enumeration": "7"
    },
-   "solution": "EVINCES"
+   "solution": "EVINCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reveals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "devastation",
+       "at": 17,
+       "note": "devastation is ruin and wreckage, so the letters are left in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Venice's",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something lays bare the ruin of a great Italian city.",
+     "walkthrough": "The possessive S of 'Venice's' belongs to the letters being rearranged.",
+     "definitionFit": "To show or make plain a quality is to reveal it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "devastation"
+    }
+   }
   },
   {
    "number": 5,
@@ -122,6 +386,45 @@
    "clue": {
     "text": "It may still be warm at the end of three months",
     "enumeration": "5"
+   },
+   "solution": "EMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may still be warm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "at the end of",
+       "at": 21,
+       "note": "at the end of something means its closing part, so only the final stretch of letters is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "three months",
+       "at": 35,
+       "gives": "DECEMBER",
+       "note": "September, November and December all finish with the same five letters; December stands for the three here"
+      },
+      {
+       "gives": "DEC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something could keep its heat even after a quarter of a year.",
+     "walkthrough": "'Three months' suggests a length of time, but it means three named months of the calendar, September, November and December, which all finish alike.",
+     "definitionFit": "A glowing piece of coal or wood in a dying fire can keep its heat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "months"
+    }
    }
   },
   {
@@ -146,7 +449,58 @@
      }
     ]
    },
-   "solution": "INTHEKNOW"
+   "solution": "INTHEKNOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aware",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 50,
+       "note": "first says that one piece comes ahead of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "batting",
+       "at": 42,
+       "gives": "IN",
+       "note": "in cricket, the side or player batting is said to be in"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "got into difficulties",
+         "at": 15,
+         "note": "getting into difficulties means ending up in a mess, so the letters are muddled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "how Kent",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone understands why a county cricket team struggled at the start of a match.",
+     "walkthrough": "Kent is an English county with a first-class cricket side, so the cricket picture holds together; the batting term is used for its own letters.",
+     "definitionFit": "Someone aware of a matter has the inside information about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "batting"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +514,41 @@
     "text": "US city whose elegance has gone",
     "enumeration": "7"
    },
-   "solution": "CHICAGO"
+   "solution": "CHICAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "elegance",
+       "at": 14,
+       "gives": "CHIC",
+       "note": "chic is stylish elegance"
+      },
+      {
+       "words": "has gone",
+       "at": 23,
+       "gives": "AGO",
+       "note": "ago means in the past, gone by"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American town has lost its former style.",
+     "walkthrough": "'Has gone' looks like an instruction to remove something, but it supplies letters of its own.",
+     "definitionFit": "It is the largest city in Illinois."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gone"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +562,39 @@
     "text": "Hid gets disturbed and is spotted",
     "enumeration": "7"
    },
-   "solution": "SIGHTED"
+   "solution": "SIGHTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spotted",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturbed",
+       "at": 9,
+       "note": "disturbed means upset from its proper order, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hid gets",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in hiding is interrupted and seen.",
+     "definitionFit": "To have spotted something is to have caught a glimpse of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disturbed"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +608,29 @@
     "text": "Calm sea",
     "enumeration": "7"
    },
-   "solution": "PACIFIC"
+   "solution": "PACIFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calm",
+      "at": 0,
+      "meaning": "peaceful in character, not warlike"
+     },
+     {
+      "text": "sea",
+      "at": 5,
+      "meaning": "a large body of salt water, here the great ocean between Asia and America"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a description of still water; each word separately leads to the same answer, the second as a name.",
+     "definitionFit": "One sense is the adjective for peaceful, the other the name of the world's largest ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 10,
@@ -201,6 +643,48 @@
    "clue": {
     "text": "A hold-all containing spare washing",
     "enumeration": "7"
+   },
+   "solution": "BATHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "washing",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 11,
+       "note": "containing means having something within, so one piece is wrapped about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A hold-all",
+       "at": 0,
+       "gives": "BAG",
+       "note": "a hold-all is a large soft travel bag"
+      },
+      {
+       "words": "spare",
+       "at": 22,
+       "gives": "THIN",
+       "note": "spare can mean lean, as in a spare figure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller's luggage has an extra load of laundry in it.",
+     "walkthrough": "'Spare' looks like 'extra', but here it describes a lean build. 'Washing' is the act of getting clean, not the laundry.",
+     "definitionFit": "Someone who is washing is cleaning the body in a tub."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spare"
+    }
    }
   },
   {
@@ -221,7 +705,35 @@
      }
     ]
    },
-   "solution": "TAPDANCER"
+   "solution": "TAPDANCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He won't take steps to maintain silence!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He won't take steps to maintain silence!",
+       "at": 0,
+       "note": "taking steps can mean moving the feet in a routine, and these steps are noisy ones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man refuses to do anything to keep the peace and quiet.",
+     "walkthrough": "'Take steps' normally means 'take action'; here the steps are real footwork, made with metal-tipped shoes that click on the floor.",
+     "definitionFit": "A performer whose shoes click with every step cannot move about quietly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "steps"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +747,41 @@
     "text": "Some rotten actors perform",
     "enumeration": "5"
    },
-   "solution": "ENACT"
+   "solution": "ENACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perform",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rotten actors",
+       "at": 5,
+       "gives": "ENACT",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few dreadful thespians take to the stage.",
+     "definitionFit": "To perform a scene is to act it out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +801,49 @@
      }
     ]
    },
-   "solution": "DUETO"
+   "solution": "DUETO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attributable to",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "coming to",
+       "at": 41,
+       "note": "coming to means arriving at, so one piece runs up to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an act of duplicity",
+       "at": 21,
+       "gives": "DUET",
+       "note": "duplicity is read as 'twoness', so this is a performance by two people"
+      },
+      {
+       "words": "nothing",
+       "at": 51,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A failure is blamed on a piece of double-dealing that went nowhere.",
+     "walkthrough": "'Duplicity' normally means deceit; here it is taken literally as doubleness, and the 'act' is one on a stage.",
+     "definitionFit": "Both phrases mean caused by, as in a delay attributable to fog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "duplicity"
+    }
+   }
   },
   {
    "number": 14,
@@ -269,7 +857,41 @@
     "text": "Upsets open vases",
     "enumeration": "9"
    },
-   "solution": "OVERTURNS"
+   "solution": "OVERTURNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upsets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "open",
+       "at": 7,
+       "gives": "OVERT",
+       "note": "overt means done openly, not concealed"
+      },
+      {
+       "words": "vases",
+       "at": 12,
+       "gives": "URNS",
+       "note": "urns are vases, often with a foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody knocks down some uncovered flower containers.",
+     "walkthrough": "'Open' is an adjective meaning 'not secret', not a description of the top of a vase.",
+     "definitionFit": "To upset a cup or a boat is to tip it upside down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +911,35 @@
      }
     ]
    },
-   "solution": "ROBINHOOD"
+   "solution": "ROBINHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bandleader pursued by the Sheriff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bandleader pursued by the Sheriff",
+       "at": 0,
+       "note": "the band is a gang of outlaws, not musicians, and the Sheriff is Nottingham's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dance-orchestra conductor is on the run from the law in the Wild West.",
+     "walkthrough": "'Bandleader' suggests music and 'Sheriff' a Western. The band is the Merry Men of English legend, and the lawman is the Sheriff of Nottingham.",
+     "definitionFit": "The legendary outlaw led his Merry Men in Sherwood Forest and was hunted by Nottingham's Sheriff."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bandleader"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +953,47 @@
     "text": "Wild animals have to rub on trees",
     "enumeration": "9"
    },
-   "solution": "BUFFALOES"
+   "solution": "BUFFALOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild animals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 25,
+       "note": "in a down answer, a piece that is on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rub",
+       "at": 21,
+       "gives": "BUFF",
+       "note": "to buff is to polish by rubbing"
+      },
+      {
+       "words": "trees",
+       "at": 28,
+       "gives": "ALOES",
+       "note": "aloes are succulent plants, some of which grow as trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beasts with an itch need to scratch themselves against trunks.",
+     "definitionFit": "They are large, horned, ox-like beasts of Africa and Asia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rub"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +1004,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Put two and two to, gether",
+    "text": "Put two and two together",
     "enumeration": "6,3",
     "separators": [
      {
@@ -322,6 +1012,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PAIREDOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put two and two together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put two and two together",
+       "at": 0,
+       "note": "take the idiom literally: things are being arranged in couples"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone worked out the obvious conclusion from the evidence.",
+     "walkthrough": "The idiom means to draw an obvious conclusion; here it is literal, with people or things matched in twos. 'Put' is in the past tense.",
+     "definitionFit": "Matching people up as couples is literally placing them together in twos."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Put"
+    }
    }
   },
   {
@@ -336,7 +1055,35 @@
     "text": "It is bound to show the titles",
     "enumeration": "7"
    },
-   "solution": "PEERAGE"
+   "solution": "PEERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is bound to show the titles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is bound to show the titles",
+       "at": 0,
+       "note": "bound describes a book with a cover, and the titles are those of lords and ladies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is certain to display the names of films or books.",
+     "walkthrough": "'Bound to' looks like 'certain to', but this is a bound volume. The titles are duke, earl, baron and so on, listed in a reference book of the British nobility.",
+     "definitionFit": "It is a book listing the nobility with their ranks and families."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 18,
@@ -360,7 +1107,41 @@
      }
     ]
    },
-   "solution": "INAFLAP"
+   "solution": "INAFLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you might be",
+      "at": 21,
+      "note": "this points to a state a person could be in, described by the clue as a whole"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "goes awry",
+       "at": 10,
+       "note": "something that goes awry turns out wrong, so the letters end up out of place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "If a plan",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When a scheme fails, somebody is likely to be upset.",
+     "walkthrough": "The definition leans on the rest of the clue: it is how you might be when a plan fails. The phrase is informal British English for being agitated.",
+     "definitionFit": "It is a state of panic that you might be thrown into by a failed plan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "awry"
+    }
+   }
   },
   {
    "number": 19,
@@ -374,7 +1155,47 @@
     "text": "We hold her — but in what location?",
     "enumeration": "5"
    },
-   "solution": "WHERE"
+   "solution": "WHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in what location",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hold",
+       "at": 3,
+       "note": "to hold something is to have it in one's grasp, so one piece grips another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "We",
+       "at": 0,
+       "gives": "WE",
+       "note": "this word is used just as it is written"
+      },
+      {
+       "words": "her",
+       "at": 8,
+       "gives": "HER",
+       "note": "this word is used just as it is written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kidnappers have a woman captive, but nobody knows the place.",
+     "definitionFit": "Asking in what location something is means asking for its place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hold"
+    }
+   }
   },
   {
    "number": 20,
@@ -388,7 +1209,29 @@
     "text": "Spring issue",
     "enumeration": "7"
    },
-   "solution": "EMANATE"
+   "solution": "EMANATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spring",
+      "at": 0,
+      "meaning": "to spring from a source is to arise from it"
+     },
+     {
+      "text": "issue",
+      "at": 7,
+      "meaning": "to issue is to come forth or flow out"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It looks like the March edition of a magazine, but both words are verbs.",
+     "definitionFit": "Both verbs mean to come out or originate from a source."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spring"
+    }
+   }
   },
   {
    "number": 21,
@@ -402,7 +1245,58 @@
     "text": "Tree by the second half of July is getting on",
     "enumeration": "7"
    },
-   "solution": "ELDERLY"
+   "solution": "ELDERLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "getting on",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 5,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tree",
+       "at": 0,
+       "gives": "ELDER",
+       "note": "an elder is a small tree with white flowers and dark berries"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the second half of",
+         "at": 8,
+         "note": "the second half says to keep only the later part of the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "July",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tree is making good progress by the middle of the summer.",
+     "walkthrough": "'Getting on' looks like 'making progress', but it is about age. The half of July is half of the word, not of the month.",
+     "definitionFit": "To be getting on is to be advanced in years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "getting"
+    }
+   }
   },
   {
    "number": 22,
@@ -416,7 +1310,41 @@
     "text": "Spot-on old-time variety performance",
     "enumeration": "5"
    },
-   "solution": "EXACT"
+   "solution": "EXACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spot-on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old-time",
+       "at": 8,
+       "gives": "EX",
+       "note": "ex means former, as in an ex-champion"
+      },
+      {
+       "words": "variety performance",
+       "at": 17,
+       "gives": "ACT",
+       "note": "each turn on a variety bill, such as a juggler's or a comic's, is an act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old music-hall show is judged to be just right.",
+     "walkthrough": "Variety was the British equivalent of vaudeville: a bill of short turns by different entertainers.",
+     "definitionFit": "Spot-on is informal British English for precisely right."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spot-on"
+    }
+   }
   },
   {
    "number": 23,
@@ -436,7 +1364,35 @@
      }
     ]
    },
-   "solution": "BRASSBAND"
+   "solution": "BRASSBAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Group with no strings attached",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Group with no strings attached",
+       "at": 0,
+       "note": "the strings are violins, cellos and the like, which this group of musicians lacks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A set of people come together without any conditions.",
+     "walkthrough": "'No strings attached' usually means 'without conditions'. Here the strings are an orchestra's violins and cellos, missing from a group that plays cornets, horns and tubas.",
+     "definitionFit": "Its players use cornets, trombones and tubas, so there are no violins or cellos."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strings"
+    }
+   }
   },
   {
    "number": 23,
@@ -450,7 +1406,40 @@
     "text": "Rested, when a bed's made up",
     "enumeration": "5"
    },
-   "solution": "BASED"
+   "solution": "BASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rested",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made up",
+       "at": 21,
+       "note": "made up means put together, so the letters are assembled afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bed's",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody had a lie-down once the sheets and blankets were ready.",
+     "walkthrough": "'Made up' is what is done to a bed with sheets and blankets, but here it is done to letters, including the S of 'bed's'.",
+     "definitionFit": "A theory that rested on evidence had it as its foundation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rested"
+    }
+   }
   },
   {
    "number": 24,
@@ -463,6 +1452,41 @@
    "clue": {
     "text": "Being unqualified, she shows some hesitation",
     "enumeration": "5"
+   },
+   "solution": "SHEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unqualified",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "she",
+       "at": 19,
+       "gives": "SHE",
+       "note": "this word is used just as it is written"
+      },
+      {
+       "words": "shows some hesitation",
+       "at": 23,
+       "gives": "ER",
+       "note": "er is the sound of a speaker hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman without the right certificates is unsure of herself.",
+     "walkthrough": "'Unqualified' suggests having no certificates, but it means 'absolute', as in an unqualified success.",
+     "definitionFit": "Unqualified can mean utter or absolute, as in unqualified nonsense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unqualified"
+    }
    }
   },
   {
@@ -477,7 +1501,58 @@
     "text": "Tempts a number to break rules",
     "enumeration": "7"
    },
-   "solution": "ALLURES"
+   "solution": "ALLURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tempts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7,
+       "gives": "A"
+      },
+      {
+       "words": "number",
+       "at": 9,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to break",
+         "at": 16,
+         "note": "to break something is to smash it up, so its letters fall out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rules",
+         "at": 25,
+         "gives": "RULES",
+         "note": "these letters are used just as they are written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people are enticed into misbehaving.",
+     "walkthrough": "'A number' looks like 'several people', but it is the word 'a' and then a Roman numeral.",
+     "definitionFit": "To tempt someone is to entice or attract them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 26,
@@ -497,7 +1572,39 @@
      }
     ]
    },
-   "solution": "OPENAIR"
+   "solution": "OPENAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "out of doors",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Begin",
+       "at": 0,
+       "gives": "OPEN",
+       "note": "to open is to begin, as in opening a meeting"
+      },
+      {
+       "words": "a song",
+       "at": 6,
+       "gives": "AIR",
+       "note": "an air is a tune or song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone strikes up a tune in the garden.",
+     "definitionFit": "It describes something held outside, such as a concert in a park."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -511,7 +1618,41 @@
     "text": "Former spouse sat in the open",
     "enumeration": "7"
    },
-   "solution": "EXPOSED"
+   "solution": "EXPOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the open",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former spouse",
+       "at": 0,
+       "gives": "EX",
+       "note": "an ex is a divorced husband or wife"
+      },
+      {
+       "words": "sat",
+       "at": 14,
+       "gives": "POSED",
+       "note": "to sit for an artist is to pose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A divorced partner took a seat outdoors.",
+     "walkthrough": "'Sat' is what an artist's model did, not simply taking a chair.",
+     "definitionFit": "Something in the open is uncovered and without shelter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sat"
+    }
+   }
   },
   {
    "number": 28,
@@ -525,7 +1666,48 @@
     "text": "Church is miserable about witchcraft",
     "enumeration": "7"
    },
-   "solution": "SORCERY"
+   "solution": "SORCERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "witchcraft",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "miserable",
+       "at": 10,
+       "gives": "SORRY",
+       "note": "sorry can mean wretched, as in a sorry state"
+      },
+      {
+       "words": "Church",
+       "at": 0,
+       "gives": "CE",
+       "note": "CE is the abbreviation for the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clergy are unhappy over black magic.",
+     "walkthrough": "'About' reads as 'concerning', but it means 'around' here.",
+     "definitionFit": "Both words mean the use of magic spells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   }
  ]
 }
