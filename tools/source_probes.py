@@ -306,6 +306,14 @@ def wp_asks(probe, target):
                 + urllib.parse.urlencode({"search": f"{term} {n}"}), "http") for n in samples(target)]
 
 
+#: (blog, series) -> why its posts are no source: they were read and carry no clue text (settled, never a hit).
+BLOG_SETTLED = {
+    ("fifteensquared", "listener"): "its Listener posts are solver commentary only: no clues, no answer list, no "
+                                    "grid table, one photo or scan (read 2026-12-16: Nos 4848, 4850, 4898, 4901, "
+                                    "4911, 4922, 4924, 4935, 4946)",
+}
+
+
 def wp_judge(probe, target, ask, reply):
     if reply.status != 200:
         return Verdict("error", [f"HTTP {reply.status}"])
@@ -315,7 +323,10 @@ def wp_judge(probe, target, ask, reply):
         return Verdict("error", ["not JSON"])
     n = int(ask.key.rsplit(" ", 1)[1])
     found = [p for p in posts if names_number(target.series, n, p["title"]["rendered"])]
-    held = cached_post_ids(probe.name.removeprefix("wp_"))
+    blog = probe.name.removeprefix("wp_")
+    if found and (blog, target.series) in BLOG_SETTLED:
+        return Verdict("miss", [f"No {n}: {found[0]['link']} - {BLOG_SETTLED[(blog, target.series)]}"])
+    held = cached_post_ids(blog)
     fresh = [p for p in found if p.get("id") not in held]
     if fresh:
         return Verdict("hit", [p["link"] for p in fresh[:3]], "fan-blog", (n,))
@@ -421,7 +432,8 @@ PROBES = [
     _probe("wayback_cdx_papers", "wayback_cdx", tuple(CDX_PREFIXES), (1996, 2010), 180, cdx_asks, cdx_judge,
            host="web.archive.org"),
     _probe("arquivo_cdx", "memento_cdx", tuple(CDX_PREFIXES), (1996, 2010), 180, cdx_asks, cdx_judge, host="arquivo.pt"),
-    *[_probe(f"wp_{name}", "wp_search", None, (year, 2030), 90, wp_asks, wp_judge, host=host, v=3)
+    *[_probe(f"wp_{name}", "wp_search", None, (year, 2030), 90, wp_asks, wp_judge, host=host,
+             v=4 if name == "fifteensquared" else 3)  # 4: its Listener posts settled (BLOG_SETTLED)
       for name, (host, year) in BLOGS.items()],
     _probe("web_search_numbered", "web_search", None, (1900, 2030), 180, search_asks, search_judge, browser=True),
     _probe("web_search_setters", "web_search", tuple(SETTERS), (1900, 2030), 365, search_asks, search_judge,

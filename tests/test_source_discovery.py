@@ -198,12 +198,13 @@ check(v.status == "candidate" and len(v.evidence) == 1, v)
 check(cdx.judge(cdx, nation, sp.Ask("k", "u", "http"), sp.Reply(403, "")).status == "blocked", "403 is blocked")
 check(cdx.asks(cdx, nation)[0].url.startswith("https://web.archive.org/cdx/search/cdx?"), "cdx url")
 
-# Fan blog: a post titled with the number is a hit for that number.
+# Fan blog: a post titled with the number is a hit for that number (a settled series, fifteensquared's
+# Listener, is a miss: its posts carry no clues).
 wp = next(p for p in sp.PROBES if p.name == "wp_fifteensquared")
 lt = sp.Target("listener", 4800, 4899, "numbers", ("2022-01-01", "2024-01-01"))
 posts = json.dumps([{"link": "https://www.fifteensquared.net/2023/x", "title": {"rendered": "Listener 4,805: Name by Setter"}}])
 v = wp.judge(wp, lt, sp.Ask("Listener 4805", "u", "http"), sp.Reply(200, posts))
-check(v.status == "hit" and v.keys == (4805,) and v.handoff == "fan-blog", v)
+check(v.status == "miss" and "commentary only" in v.evidence[0], ("settled Listener posts are no hit", v))
 check(wp.judge(wp, lt, sp.Ask("Listener 4806", "u", "http"), sp.Reply(200, posts)).status == "miss", "other number is a miss")
 check(not sp.in_era(wp, T1950), "fifteensquared starts 2008: its era skips 1950")
 
