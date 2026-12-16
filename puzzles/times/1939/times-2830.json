@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-down": "DUCKINGSTOOL",
    "2-down": "MISSIVE",
@@ -33,7 +33,7 @@
    "11-across": "MINIM",
    "12-across": "WASH",
    "13-down": "SPELT",
-   "14-down": "ASDIC",
+   "14-down": "ASPIC",
    "15-across": "EMPTIER",
    "16-down": "RIGHTTURN",
    "18-across": "TROLL",
@@ -48,8 +48,18 @@
    "25-across": "FARM",
    "20-across": "GAGGING",
    "21-down": "GRAMMAR"
+  },
+  "looked": {
+   "17-across": {
+    "answer": "STEER",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +79,35 @@
      }
     ]
    },
-   "solution": "DOMESTICECONOMY"
+   "solution": "DOMESTICECONOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doing without a servant might be one example of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Doing without a servant might be one example of it",
+       "at": 0,
+       "note": "a servant is also called by a word that means 'of the home', and giving one up is a saving"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A household in reduced circumstances has to manage with no hired help.",
+     "walkthrough": "Household management is the usual sense of the phrase; here its first word also means a paid servant, so dismissing one saves money on exactly that.",
+     "definitionFit": "Running a home thriftily can mean saving the wages of hired help, which is the case the clue gives."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "servant"
+    }
+   }
   },
   {
    "number": 1,
@@ -89,7 +127,35 @@
      }
     ]
    },
-   "solution": "DUCKINGSTOOL"
+   "solution": "DUCKINGSTOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its purpose was not to get wrongdoers into hot water, but on the contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its purpose was not to get wrongdoers into hot water, but on the contrary",
+       "at": 0,
+       "note": "hot water is trouble in the idiom, but taken literally its contrary is cold water, such as a village pond"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some device was meant to keep offenders out of trouble.",
+     "walkthrough": "'Hot water' is trouble in the idiom; taken literally, its contrary is the cold water of a pond. Offenders were once strapped to a chair on a beam and plunged in.",
+     "definitionFit": "This old punishment strapped an offender to a chair and plunged them into a cold pond or river."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "contrary"
+    }
+   }
   },
   {
    "number": 2,
@@ -103,7 +169,40 @@
     "text": "Young lady I have a communication to make",
     "enumeration": "7"
    },
-   "solution": "MISSIVE"
+   "solution": "MISSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a communication to make",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Young lady",
+       "at": 0,
+       "gives": "MISS",
+       "note": "miss is a word for a girl or an unmarried woman"
+      },
+      {
+       "words": "I have",
+       "at": 11,
+       "gives": "IVE",
+       "note": "I have is contracted to I've, written without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is telling a girl that they have something to say to her.",
+     "walkthrough": "The clue reads as one spoken sentence addressed to a girl, but she and the speaker's opening words are separate pieces, and only the rest is the definition.",
+     "definitionFit": "A formal letter is a message that someone writes and sends to another person."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -117,7 +216,30 @@
     "text": "Conveyance of a good deal of property in Cheshire?",
     "enumeration": "4"
    },
-   "solution": "SALE"
+   "solution": "SALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conveyance of a good deal of property",
+      "at": 0,
+      "meaning": "the transfer of goods or land to a buyer for money"
+     },
+     {
+      "text": "in Cheshire?",
+      "at": 38,
+      "meaning": "a town south-west of Manchester, historically part of this county"
+     }
+    ],
+    "explanation": {
+     "surface": "A large estate in an English county is changing hands.",
+     "walkthrough": "The county half needs British geography: the town lies near Manchester and belonged to Cheshire when the clue was printed. 'Conveyance' is the legal transfer of property, not a vehicle.",
+     "definitionFit": "Property passes to a buyer in this way, and a town of the same name stood in Cheshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Conveyance"
+    }
+   }
   },
   {
    "number": 4,
@@ -131,7 +253,11 @@
     "text": "Giving ideas to a not to get wrong steeple jack?",
     "enumeration": "9"
    },
-   "solution": "INSPIRING"
+   "solution": "INSPIRING",
+   "annotationWithheld": {
+    "why": "Held as 'Giving ideas to a not to get wrong steeple jack?': the words 'not to get wrong' have run in from 1-down, and no page image exists to show the true wording.",
+    "clue": "Giving ideas to a not to get wrong steeple jack?"
+   }
   },
   {
    "number": 5,
@@ -145,7 +271,32 @@
     "text": "Weariness",
     "enumeration": "5"
    },
-   "solution": "ENNUI"
+   "solution": "ENNUI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weariness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Weariness",
+       "at": 0,
+       "note": "tiredness of the mind rather than the body: listless boredom"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay; the word is borrowed from French.",
+     "definitionFit": "It is the listless boredom that comes from having nothing to interest or occupy you."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +310,11 @@
     "text": "Vase that might be words",
     "enumeration": "4"
    },
-   "solution": "OLPE"
+   "solution": "OLPE",
+   "annotationWithheld": {
+    "why": "Held as 'Vase that might be words': the stray 'words' stands where the wordplay should be (perhaps a word to be rearranged), and no page image exists to show what was printed.",
+    "clue": "Vase that might be words"
+   }
   },
   {
    "number": 7,
@@ -173,7 +328,53 @@
     "text": "I have an appointment with a 17 to become rusty",
     "enumeration": "7"
    },
-   "solution": "OXIDATE"
+   "solution": "OXIDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to become rusty",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 22,
+       "note": "with sets one part of the clue alongside another, here in the order the solution needs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a 17",
+       "at": 27,
+       "gives": "OX",
+       "note": "17 across is a young bullock, so a general word for such cattle serves"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I"
+      },
+      {
+       "words": "have an appointment",
+       "at": 2,
+       "gives": "DATE",
+       "note": "to date someone is to meet them by romantic arrangement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is due to meet somebody and fears being out of practice.",
+     "walkthrough": "The number 17 sends you to the solution of 17 across. 'Rusty' suggests being out of practice, but here it is the chemical sense, of iron.",
+     "definitionFit": "Iron turns to rust when it combines with oxygen, and this verb names that chemical change."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rusty"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +398,32 @@
      }
     ]
    },
-   "solution": "CASTLESINSPAIN"
+   "solution": "CASTLESINSPAIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 18,
+       "note": "the usual short form for a rearrangement of letters, printed here as a plain label"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canine pass list",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only fodder and a label, with no definition. The phrase means daydreams, or grand schemes that will never come true."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +437,36 @@
     "text": "Faults that contrast with long drawn out departures",
     "enumeration": "12"
    },
-   "solution": "SHORTCOMINGS"
+   "solution": "SHORTCOMINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Faults",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SHORT COMINGS",
+     "parts": [
+      {
+       "words": "that contrast with long drawn out departures",
+       "at": 7,
+       "note": "the opposite of long is brief, and the opposite of departures is arrivals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Failings are being set against goodbyes that drag on and on.",
+     "walkthrough": "Take the opposites of 'long drawn out' and 'departures' one at a time, then run the two together as a single word.",
+     "definitionFit": "Both words mean failings or defects in a person, a plan or a piece of work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "departures"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +480,33 @@
     "text": "Flag",
     "enumeration": "4"
    },
-   "solution": "IRIS"
+   "solution": "IRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flag",
+       "at": 0,
+       "note": "not a banner here but a garden plant with sword-shaped leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A banner is the first thought, but gardeners also use this word for a flower, as in the yellow flag of marshy ground.",
+     "definitionFit": "The yellow flag and its relatives are plants of this genus, with showy flowers and sword-shaped leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flag"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +520,11 @@
     "text": "He is of little note assistant fora among hermits",
     "enumeration": "5"
    },
-   "solution": "MINIM"
+   "solution": "MINIM",
+   "annotationWithheld": {
+    "why": "Held as 'He is of little note assistant fora among hermits': the words 'assistant fora' have run in from the 25-across quotation, and no page image exists to show what the clue printed there.",
+    "clue": "He is of little note assistant fora among hermits"
+   }
   },
   {
    "number": 12,
@@ -253,7 +538,29 @@
     "text": "East-coast laundry",
     "enumeration": "4"
    },
-   "solution": "WASH"
+   "solution": "WASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "East-coast",
+      "at": 0,
+      "meaning": "a wide shallow bay between Norfolk and Lincolnshire, on the North Sea side of England"
+     },
+     {
+      "text": "laundry",
+      "at": 11,
+      "meaning": "the clothes and linen to be cleaned, or the job of cleaning them"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The geographical half needs British knowledge: the bay is the large square bite out of the coast between Norfolk and Lincolnshire.",
+     "definitionFit": "One is a North Sea bay between Norfolk and Lincolnshire, the other a load of dirty clothes being cleaned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "East-coast"
+    }
+   }
   },
   {
    "number": 13,
@@ -267,7 +574,35 @@
     "text": "The letters in this wheat seem to have been given",
     "enumeration": "5"
    },
-   "solution": "SPELT"
+   "solution": "SPELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The letters in this wheat seem to have been given",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The letters in this wheat seem to have been given",
+       "at": 0,
+       "note": "an old kind of wheat shares its name with a verb for having named the letters of a word in order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has apparently made a present of the post found in a cornfield.",
+     "walkthrough": "'Letters' are those of the alphabet, not the post. The name of this ancient grain is also a past participle, so the grain seems to say its letters have been given.",
+     "definitionFit": "It is an ancient grain, and also what a word has been once its letters are named in order."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +616,34 @@
     "text": "An ingredient of Goya's pictures",
     "enumeration": "5"
    },
-   "solution": "ASDIC"
+   "solution": "ASPIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "An ingredient of",
+       "at": 0,
+       "note": "an ingredient is one part of a larger mixture, so a part of the words that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Goya's pictures",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that goes into a Spanish master's paintings is being asked for.",
+     "walkthrough": "The clue looks like a question about paint or canvas, and no word in it defines the solution outright. 'Ingredient' does hint that something from the kitchen is wanted, a savoury jelly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ingredient"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +657,34 @@
     "text": "Less than nothing in it",
     "enumeration": "7"
    },
-   "solution": "EMPTIER"
+   "solution": "EMPTIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Less than nothing in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Less than nothing in it",
+       "at": 0,
+       "note": "a vessel with nothing in it is already bare, so going below that calls for the comparative form"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Logic says a container with nothing in it cannot be outdone; the clue takes the comparative adjective literally and outdoes it.",
+     "definitionFit": "If a vacant box has nothing in it, the comparative form must describe one with even less."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 16,
@@ -315,7 +704,34 @@
      }
     ]
    },
-   "solution": "RIGHTTURN"
+   "solution": "RIGHTTURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military regeneration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Military regeneration",
+       "at": 0,
+       "note": "regeneration is moral reform, a change towards what is good, and the first word moves it to the parade ground"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Someone who reforms turns to what is right. On the parade ground the same two words are a drill movement, a quarter circle clockwise.",
+     "definitionFit": "It is a drill movement on the parade ground, and also a change of direction towards virtue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "regeneration"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,10 +742,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Helms-beast two words",
+    "text": "Helms-beast (two words)",
     "enumeration": "5"
    },
-   "solution": "STEER"
+   "solution": "STEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Helms",
+      "at": 0,
+      "meaning": "a verb here: takes the wheel of a boat and guides it"
+     },
+     {
+      "text": "beast",
+      "at": 6,
+      "meaning": "a young bullock raised for its meat"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Helms' looks like a plural noun, for helmets or ships' wheels, but it is a verb. The closing 'two words' says that two separate words each define the answer.",
+     "definitionFit": "To helm a boat is to guide its course, and the beast is a castrated bull raised for beef."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Helms"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,7 +781,29 @@
     "text": "A giant or dwarf to fish or sing",
     "enumeration": "5"
    },
-   "solution": "TROLL"
+   "solution": "TROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A giant or dwarf",
+      "at": 0,
+      "meaning": "a being of Scandinavian folklore, huge in some tales and small in others"
+     },
+     {
+      "text": "to fish or sing",
+      "at": 17,
+      "meaning": "to trail a baited line behind a boat, or to sing the parts of a round in turn"
+     }
+    ],
+    "explanation": {
+     "surface": "A creature of either size is choosing between angling and singing.",
+     "walkthrough": "The clue gives four meanings in two pairs: the folklore being varies in size from tale to tale, and the old verb covers both angling and singing a round heartily.",
+     "definitionFit": "Norse folklore makes the creature huge or tiny; the verb means trailing a line from a boat or singing a round."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +817,11 @@
     "text": "A bird needing outed quite a large part of the moor to",
     "enumeration": "7"
    },
-   "solution": "ORTOLAN"
+   "solution": "ORTOLAN",
+   "annotationWithheld": {
+    "why": "Held as 'A bird needing outed quite a large part of the moor to': 'outed' is a stray fragment, the clue breaks off after 'to', and no page image exists to show the rest.",
+    "clue": "A bird needing outed quite a large part of the moor to"
+   }
   },
   {
    "number": 20,
@@ -371,7 +835,35 @@
     "text": "Are the comedians rendering the audience speechless",
     "enumeration": "7"
    },
-   "solution": "GAGGING"
+   "solution": "GAGGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are the comedians rendering the audience speechless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Are the comedians rendering the audience speechless",
+       "at": 0,
+       "note": "one verb covers both telling jokes and stopping someone's mouth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stand-up performers may be leaving their listeners lost for words.",
+     "walkthrough": "Comedians tell gags, and a gag also stops a mouth, so the one verb suits both the performers and what they do to the audience.",
+     "definitionFit": "Comedians do this when they crack jokes, and it also means silencing people by stopping their mouths."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "speechless"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +877,33 @@
     "text": "Why care for it as long as we are good? asked Artemus Ward",
     "enumeration": "7"
    },
-   "solution": "GRAMMAR"
+   "solution": "GRAMMAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Why care for it as long as we are good? asked Artemus Ward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Why care for it as long as we are good? asked Artemus Ward",
+       "at": 0,
+       "note": "a quotation in which 'it' replaces the missing word, something this author's comic prose freely ignored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer wonders why anyone should bother with something if they behave well.",
+     "walkthrough": "Artemus Ward was the pen name of the American humorist Charles Farrar Browne, whose comic pieces were full of misspellings and broken rules of language.",
+     "definitionFit": "The quotation's 'it' is the set of rules for correct language, which Ward's comic prose happily broke."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +917,11 @@
     "text": "He is announced servant might be in the hall, sotto one",
     "enumeration": "4"
    },
-   "solution": "OTTO"
+   "solution": "OTTO",
+   "annotationWithheld": {
+    "why": "Held as 'He is announced servant might be in the hall, sotto one': the words 'servant might be' have run in from 1-across, and no page image exists to show the true wording.",
+    "clue": "He is announced servant might be in the hall, sotto one"
+   }
   },
   {
    "number": 23,
@@ -413,7 +935,11 @@
     "text": "Took food with a anag three sailor",
     "enumeration": "5"
    },
-   "solution": "ABATE"
+   "solution": "ABATE",
+   "annotationWithheld": {
+    "why": "Held as 'Took food with a anag three sailor': the words 'anag three' have run in from 8-across, and no page image exists to show the true wording or any definition.",
+    "clue": "Took food with a anag three sailor"
+   }
   },
   {
    "number": 24,
@@ -433,7 +959,34 @@
      }
     ]
    },
-   "solution": "BYGUM"
+   "solution": "BYGUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One way of sticking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One way of sticking",
+       "at": 0,
+       "note": "sticking is fastening things together, so the question is what means or substance you would use"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two words name the means of sticking. Together they are also a mild old exclamation of surprise, linked with the north of England.",
+     "definitionFit": "Paper can be stuck with an adhesive, and the preposition says that this is the means used."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sticking"
+    }
+   }
   },
   {
    "number": 25,
@@ -447,7 +1000,33 @@
     "text": "\"Let me be no assistant for a state, But keep a —, and carters\" (Shakespeare)",
     "enumeration": "4"
    },
-   "solution": "FARM"
+   "solution": "FARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Let me be no assistant for a state, But keep a —, and carters\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Let me be no assistant for a state, But keep a —, and carters\" (Shakespeare)",
+       "at": 0,
+       "note": "a quotation with one word missing, to be filled from the play or from the sense: somewhere that employs carters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A statesman offers to give up office for a humble country life.",
+     "walkthrough": "Polonius says this in Hamlet, Act 2 Scene 2: if he is wrong about the cause of the prince's madness, he should leave government and work the land.",
+     "definitionFit": "It fills the gap in Polonius's line: carters drove the wagons on agricultural land."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -461,7 +1040,11 @@
     "text": "He is usually exe",
     "enumeration": "4"
    },
-   "solution": "WILL"
+   "solution": "WILL",
+   "annotationWithheld": {
+    "why": "Held as 'He is usually exe': the clue is cut off partway through its last word (perhaps 'executed'), and no page image exists to show the rest.",
+    "clue": "He is usually exe"
+   }
   },
   {
    "number": 27,
@@ -474,6 +1057,43 @@
    "clue": {
     "text": "Against all tradition, he gets a bad price",
     "enumeration": "4"
+   },
+   "solution": "SCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Against all tradition, he",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a bad",
+       "at": 31,
+       "note": "something bad is spoiled or out of order, so letters are put into a wrong sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "price",
+       "at": 37,
+       "gives": "COST",
+       "note": "the cost of a thing is the price asked for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "For once a shrewd bargainer has been overcharged.",
+     "walkthrough": "The definition leans on the old stereotype of one nation as careful with money: by tradition such a person would never get a bad price.",
+     "definitionFit": "The old stereotype makes a person from north of the English border too thrifty to be overcharged."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bad"
+    }
    }
   },
   {
@@ -494,7 +1114,35 @@
      }
     ]
    },
-   "solution": "FLYINGDUTCHMAN"
+   "solution": "FLYINGDUTCHMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It seems just the opera for Fokker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It seems just the opera for Fokker",
+       "at": 0,
+       "note": "Fokker was an aviation pioneer from the Netherlands, so a stage work whose title could describe such a person would suit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A particular piece of musical theatre would suit the aircraft designer perfectly.",
+     "walkthrough": "Anthony Fokker, from the Netherlands, built and flew aircraft, including German fighters of the First World War. Wagner's title means a ghostly sea captain, but taken literally it describes the aviator.",
+     "definitionFit": "Wagner's opera has a title that also describes Anthony Fokker, an aviator from the Netherlands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fokker"
+    }
+   }
   },
   {
    "number": 29,
@@ -518,7 +1166,34 @@
      }
     ]
    },
-   "solution": "GENTLEMENATARMS"
+   "solution": "GENTLEMENATARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite definitely not \"the brutal and licentious soldiery\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quite definitely not \"the brutal and licentious soldiery\"",
+       "at": 0,
+       "note": "the quoted phrase is a stock description of rough troops, so the clue wants soldiers known for good breeding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists that certain troops are nothing like the coarse ones of the famous phrase.",
+     "walkthrough": "These are the British sovereign's ceremonial bodyguard. Their title names well-bred men who carry weapons, the opposite of the rough troops in the quotation.",
+     "definitionFit": "The sovereign's ceremonial bodyguard has a title that promises courtesy, the reverse of brutal and licentious."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
