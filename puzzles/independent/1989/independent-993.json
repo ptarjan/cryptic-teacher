@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "2-down": "INNERTUBE",
    "3-down": "CROWN",
@@ -46,8 +46,18 @@
    "24-across": "RETSINA",
    "25-across": "AEROSOL",
    "26-across": "CHESTERTONIAN"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "PIECESOFEIGHT",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -70,6 +80,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PIECESOFEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old coins",
+      "at": 0,
+      "meaning": "Spanish silver dollars, the money of pirate stories"
+     },
+     {
+      "text": "two circular bits",
+      "at": 12,
+      "meaning": "the figure 8 is drawn as two loops, so each loop is a bit of that number"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half asks you to look at the shape of the figure 8: one ring on top of another. The coins are the Spanish dollars that the parrot in Treasure Island squawks about.",
+     "definitionFit": "Spanish dollars were worth that many reals, and the two loops are the parts that make up the numeral 8."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bits"
+    }
    }
   },
   {
@@ -90,7 +124,31 @@
      }
     ]
    },
-   "solution": "INNERTUBE"
+   "solution": "INNERTUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may get a puncture",
+      "at": 0,
+      "meaning": "the inflated rubber ring inside a bicycle tyre, which a nail can pierce"
+     },
+     {
+      "text": "maybe the Circle Line is the answer",
+      "at": 25,
+      "meaning": "the Circle Line is a central route on the London Underground, whose trains Londoners call by a short nickname"
+     }
+    ],
+    "explanation": {
+     "surface": "A cyclist with a flat tyre considers finishing the journey by London Underground.",
+     "walkthrough": "The Circle Line is a London Underground route that runs round the centre of the city, and Londoners call the Underground 'the Tube'.",
+     "definitionFit": "A bicycle tyre holds an inflatable ring that nails can pierce, and the Circle Line is a central London Underground route."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Line"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +162,51 @@
     "text": "Top flier first in navigation",
     "enumeration": "5"
    },
-   "solution": "CROWN"
+   "solution": "CROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "flier",
+       "at": 4,
+       "gives": "CROW",
+       "note": "a crow is a bird, so it flies"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first in",
+         "at": 10,
+         "note": "what comes first in a word is its opening letter, so only that is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "navigation",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ace pilot comes top of the class at finding the way.",
+     "walkthrough": "'Top flier' reads as one phrase, an ace pilot; split it, and the flier is only a bird.",
+     "definitionFit": "The highest part of a head or a hill is its top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flier"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +220,52 @@
     "text": "Good weather is upsetting? It's damp weather that usually upsets me",
     "enumeration": "5"
    },
-   "solution": "SINUS"
+   "solution": "SINUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's damp weather that usually upsets me",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upsetting",
+       "at": 16,
+       "note": "upsetting means turning over, so in a down entry the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Good weather",
+         "at": 0,
+         "gives": "SUN",
+         "note": "sun is what people hope for in a fine spell"
+        },
+        {
+         "words": "is",
+         "at": 13,
+         "gives": "IS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grumbles about the weather whether it is fine or wet.",
+     "walkthrough": "The 'me' is the answer speaking: a cavity in the skull that gets blocked and painful.",
+     "definitionFit": "A cavity behind the nose speaks here, and many people find theirs gets congested when it is cold and wet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "upsetting"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +279,39 @@
     "text": "A fact isn't to be misrepresented as illusory",
     "enumeration": "9"
    },
-   "solution": "FANTASTIC"
+   "solution": "FANTASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "illusory",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be misrepresented",
+       "at": 13,
+       "note": "something misrepresented is given in a distorted form, so the letters appear in a false order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A fact isn't",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The truth must not be passed off as something unreal.",
+     "definitionFit": "Something existing only in fantasy is imaginary and unreal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "misrepresented"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,6 +324,58 @@
    "clue": {
     "text": "Starveling endlessly munched — getting seconds, thirds, fourths. .?",
     "enumeration": "9"
+   },
+   "solution": "INTERVALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seconds, thirds, fourths",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "munched",
+       "at": 21,
+       "note": "munched means chewed up, so the letters are broken up and mixed"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 11,
+         "note": "endlessly means without an end, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Starveling",
+         "at": 0,
+         "gives": "STARVELING",
+         "note": "the word is used as it stands; Starveling is also the tailor in A Midsummer Night's Dream"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famished person keeps eating, going back for helping after helping.",
+     "walkthrough": "After 'munched', the seconds and thirds look like extra helpings of food; they are musical terms for the distance between two notes.",
+     "definitionFit": "In music, a second, a third and a fourth are distances in pitch between two notes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seconds"
+    }
    }
   },
   {
@@ -159,7 +390,45 @@
     "text": "Breathe unhappily state of joy not quite attained",
     "enumeration": "5"
    },
-   "solution": "HEAVE"
+   "solution": "HEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breathe unhappily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not quite attained",
+       "at": 31,
+       "note": "something not quite attained stops just short, so the last letter is never reached"
+      }
+     ],
+     "parts": [
+      {
+       "words": "state of joy",
+       "at": 18,
+       "gives": "HEAVEN",
+       "note": "heaven is a state of perfect bliss"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sighs because happiness has stayed just out of reach.",
+     "walkthrough": "The definition leans on the set phrase used with 'a sigh'.",
+     "definitionFit": "To utter a sigh with effort is to let out a sad breath."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +452,31 @@
      }
     ]
    },
-   "solution": "BREAKSARECORD"
+   "solution": "BREAKSARECORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes on longer than anyone",
+      "at": 0,
+      "meaning": "achieves the greatest duration ever known, as an endurance champion does"
+     },
+     {
+      "text": "Fails as a deejay, it seems",
+      "at": 28,
+      "meaning": "a disc jockey who smashes a vinyl disc is no good at the job"
+     }
+    ],
+    "explanation": {
+     "surface": "A radio presenter talks on and on, and is no good at the job.",
+     "walkthrough": "The best performance ever and a vinyl disc share one name, so the champion's triumph is the disc jockey's accident.",
+     "definitionFit": "An endurance champion sets a new best, while a clumsy disc jockey smashes the vinyl."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fails"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +490,47 @@
     "text": "Excited one in the mind in a soppy sort of way?",
     "enumeration": "13"
    },
-   "solution": "SENTIMENTALLY"
+   "solution": "SENTIMENTALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a soppy sort of way",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Excited",
+       "at": 0,
+       "gives": "SENT",
+       "note": "sent is old slang for thrilled, as by music"
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "in the mind",
+       "at": 12,
+       "gives": "MENTALLY",
+       "note": "mentally means in the mind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is stirred by slushy romantic thoughts.",
+     "walkthrough": "'Excited one' looks like a thrilled person, but the words are separate pieces. 'Sent' for thrilled is jazz-age slang, as in Sam Cooke's 'You Send Me'.",
+     "definitionFit": "Soppy behaviour is mawkish and full of tender emotion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Excited"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +550,29 @@
      }
     ]
    },
-   "solution": "RUNDOWN"
+   "solution": "RUNDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criticise",
+      "at": 0,
+      "meaning": "to speak of someone in a belittling way"
+     },
+     {
+      "text": "decline",
+      "at": 10,
+      "meaning": "to dwindle or lose power gradually, as a battery does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words look like an instruction to attack a falling-off; each one separately is a verb for the same phrase.",
+     "definitionFit": "To disparage someone is one sense, and to dwindle gradually, like a battery, is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decline"
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +586,43 @@
     "text": "Trent A1? Chemical could spoil that",
     "enumeration": "7"
    },
-   "solution": "NITRATE"
+   "solution": "NITRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trent A1? Chemical could spoil that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could spoil that",
+       "at": 19,
+       "note": "to spoil something is to damage its form, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trent A1",
+       "at": 0,
+       "gives": "TRENTAI",
+       "note": "the figure 1 is read as the Roman numeral I; the Trent is an English river"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A first-class English river might be ruined by pollution.",
+     "walkthrough": "The whole clue also describes the answer. The Trent is a river in the English Midlands, 'A1' means first-rate, and fertiliser washing off farmland pollutes rivers.",
+     "definitionFit": "This compound is used in fertilisers, and when washed off fields it pollutes rivers such as the Trent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "A1"
+    }
+   }
   },
   {
    "number": 12,
@@ -245,7 +636,44 @@
     "text": "A river flowed in the island",
     "enumeration": "5"
    },
-   "solution": "ARRAN"
+   "solution": "ARRAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the island",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "river",
+       "at": 2,
+       "gives": "R",
+       "note": "R is the abbreviation for river on maps"
+      },
+      {
+       "words": "flowed",
+       "at": 8,
+       "gives": "RAN",
+       "note": "ran means flowed, as water does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stream made its way across a piece of land surrounded by sea.",
+     "walkthrough": "The island lies in the Firth of Clyde, off the west coast of Scotland.",
+     "definitionFit": "This is a Scottish isle in the Firth of Clyde."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -259,7 +687,48 @@
     "text": "Hangs around in the street — such a night may be most cold",
     "enumeration": "9"
    },
-   "solution": "STARRIEST"
+   "solution": "STARRIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a night may be most cold",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the street",
+       "at": 16,
+       "gives": "ST",
+       "note": "St is the abbreviation for street in addresses"
+      },
+      {
+       "words": "Hangs around",
+       "at": 0,
+       "gives": "TARRIES",
+       "note": "tarries means lingers or delays leaving"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loiters outdoors on a freezing night.",
+     "walkthrough": "The definition depends on weather: with no cloud to hold the warmth in, the clearest nights are the coldest.",
+     "definitionFit": "A night with the clearest sky, full of visible constellations, loses the most heat and so is the coldest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hangs"
+    }
+   }
   },
   {
    "number": 14,
@@ -273,7 +742,53 @@
     "text": "Composer very big around America",
     "enumeration": "5"
    },
-   "solution": "SOUSA"
+   "solution": "SOUSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 18,
+         "note": "around can mean turned about, so the letters face the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "very big",
+         "at": 9,
+         "gives": "OS",
+         "note": "OS is the abbreviation for outsize, used of clothes"
+        }
+       ]
+      },
+      {
+       "words": "America",
+       "at": 25,
+       "gives": "USA",
+       "note": "USA is the abbreviation for the United States of America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of music is hugely popular all over the United States.",
+     "walkthrough": "The surface suits John Philip, the American 'March King' who wrote The Stars and Stripes Forever. 'Around' looks like a container, but it turns 'very big'.",
+     "definitionFit": "John Philip, the American 'March King', wrote The Stars and Stripes Forever."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 15,
@@ -287,7 +802,40 @@
     "text": "What we provide must be satisfactory for soldiers or sure aim will be tricky",
     "enumeration": "9"
    },
-   "solution": "ARMOURIES"
+   "solution": "ARMOURIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What we provide must be satisfactory for soldiers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will be tricky",
+       "at": 62,
+       "note": "something tricky is awkward and not straightforward, so the letters do not come in plain order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or sure aim",
+       "at": 50
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Suppliers warn that troops need decent kit if they are to shoot straight.",
+     "walkthrough": "The 'we' is the answer speaking: the places where weapons are kept and issued.",
+     "definitionFit": "These are stores of weapons, and the arms they issue have to be good enough for troops to use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tricky"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,7 +849,63 @@
     "text": "Unfair policy to ethnic minorities has Cockney Hotelier facing exclusion",
     "enumeration": "9"
    },
-   "solution": "OSTRACISM"
+   "solution": "OSTRACISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exclusion",
+      "at": 63
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "facing",
+       "at": 56,
+       "note": "facing means standing in front of something, so one piece comes before the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Cockney",
+         "at": 39,
+         "note": "a Cockney is an East Londoner, whose accent drops the aitch at the start of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hotelier",
+         "at": 47,
+         "gives": "HOST",
+         "note": "a host is the landlord of an inn or hotel"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "Unfair policy to ethnic minorities",
+       "at": 0,
+       "gives": "RACISM",
+       "note": "racism is discrimination against people because of their ethnic origin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A London hotel owner is threatened with a ban for discriminating against guests.",
+     "walkthrough": "'Facing exclusion' reads as 'about to be banned', but 'facing' only tells you which piece stands in front.",
+     "definitionFit": "Shutting a person out of a group is exclusion; the ancient Athenians did it by a vote."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "facing"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +929,31 @@
      }
     ]
    },
-   "solution": "OUTOFDATE"
+   "solution": "OUTOFDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfashionable",
+      "at": 0,
+      "meaning": "no longer in style"
+     },
+     {
+      "text": "stone may be extracted thus",
+      "at": 14,
+      "meaning": "a certain sweet brown palm fruit has a stone, and this says where the stone comes from"
+     }
+    ],
+    "explanation": {
+     "surface": "An unpopular kind of rock can be quarried in this way.",
+     "walkthrough": "The stone is the one in a fruit, not one from a quarry: take the hyphenated phrase literally and it says where the stone comes from.",
+     "definitionFit": "Old clothes are no longer in style, and a palm fruit's stone is removed from its flesh."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stone"
+    }
+   }
   },
   {
    "number": 17,
@@ -339,7 +967,49 @@
     "text": "One has to enter 'a country in Asia'!",
     "enumeration": "9"
    },
-   "solution": "INDONESIA"
+   "solution": "INDONESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One has to enter 'a country in Asia'",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to enter",
+       "at": 8,
+       "note": "to enter is to go inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a country in Asia",
+       "at": 18,
+       "gives": "INDIA",
+       "note": "India is a country in Asia"
+      },
+      {
+       "words": "One has",
+       "at": 0,
+       "gives": "ONES",
+       "note": "one has shortens to one's, written here without its apostrophe"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A solver is told to write the name of an Asian nation in the grid.",
+     "walkthrough": "The whole clue is also the definition: what the solver must enter in the grid is an Asian country, a different one from the country in the wordplay.",
+     "definitionFit": "It is an Asian nation of many islands, and its name is what the solver has to write in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enter"
+    }
+   }
   },
   {
    "number": 18,
@@ -353,7 +1023,44 @@
     "text": "Part of house adjacent to loft, we hear, may be creaky with damp around",
     "enumeration": "9"
    },
-   "solution": "RHEUMATIC"
+   "solution": "RHEUMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may be creaky with damp around",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RHEUMATIC",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 32,
+       "note": "we hear means the words are taken by ear, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Part of house adjacent to loft",
+       "at": 0,
+       "gives": "ROOMATTIC",
+       "note": "a room is part of a house and an attic is a loft, said one straight after the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The top of an old house makes noises when the weather is wet.",
+     "walkthrough": "The creaking seems to come from floorboards, but it is a person's stiff joints. The sound match is loose: it relies on a quick, unstressed first word.",
+     "definitionFit": "People with stiff, painful joints are said to suffer more in wet weather."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "creaky"
+    }
+   }
   },
   {
    "number": 19,
@@ -367,7 +1074,41 @@
     "text": "These dancers absorb one — one may be carried away",
     "enumeration": "5"
    },
-   "solution": "SEDAN"
+   "solution": "SEDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one may be carried away",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "absorb one",
+       "at": 14,
+       "note": "to absorb something is to take it in, so the words have it inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "These dancers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spectator is enthralled by a ballet company.",
+     "walkthrough": "'Carried away' suggests being swept up by the dancing, but it is literal: two bearers lifted the poles of an enclosed chair.",
+     "definitionFit": "It is an enclosed chair for one passenger, lifted on poles by two bearers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carried"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +1122,34 @@
     "text": "Putting cones into operation?",
     "enumeration": "9"
    },
-   "solution": "COLOURFUL"
+   "solution": "COLOURFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Putting cones into operation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Putting cones into operation",
+       "at": 0,
+       "note": "cones are cells in the retina that respond to different wavelengths of light, not traffic markers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Traffic cones on a road are the picture, but the cones here are cells in the eye. They work only when there are reds, greens and blues to see.",
+     "definitionFit": "Bright hues stimulate the cone cells of the retina, which tell red, green and blue apart."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cones"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1163,54 @@
     "text": "A bar? A touch of liberalisation at church!",
     "enumeration": "5"
    },
-   "solution": "LATCH"
+   "solution": "LATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "A touch of",
+         "at": 7,
+         "note": "a touch is a very small amount, so only the opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "liberalisation",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "at",
+       "at": 33
+      },
+      {
+       "words": "church",
+       "at": 36,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinks counter in a place of worship shows how relaxed things have become.",
+     "walkthrough": "'At church' makes the bar sound like a place to drink; it is the kind that keeps a door or gate shut.",
+     "definitionFit": "It is the small strip of metal or wood that drops into a catch to fasten a door or gate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1224,43 @@
     "text": "Wasn't upright when some would abstain, it's said",
     "enumeration": "5"
    },
-   "solution": "LEANT"
+   "solution": "LEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wasn't upright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LEANT",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 40,
+       "note": "it's said means the word is spoken, so its sound matters and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "when some would abstain",
+       "at": 15,
+       "gives": "LENT",
+       "note": "Lent is the period before Easter when some Christians give up a pleasure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone behaved badly at a time when others were giving things up.",
+     "walkthrough": "'Upright' suggests moral honesty, but the sense is physical.",
+     "definitionFit": "Something that was tilting or sloping was not vertical."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upright"
+    }
+   }
   },
   {
    "number": 23,
@@ -423,7 +1274,41 @@
     "text": "Short-haired youth, away fan",
     "enumeration": "5"
    },
-   "solution": "PUNKA"
+   "solution": "PUNKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fan",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Short-haired youth",
+       "at": 0,
+       "gives": "PUNK",
+       "note": "a punk was a young follower of punk rock, often with cropped or spiky hair"
+      },
+      {
+       "words": "away",
+       "at": 20,
+       "gives": "A",
+       "note": "A is the abbreviation for away in football fixture lists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cropped young football supporter travels to a match at another ground.",
+     "walkthrough": "'Away fan' is a football supporter at the opponents' ground, but the two words do separate jobs. The fan is a large cloth one hung from an Indian ceiling.",
+     "definitionFit": "In colonial India this was a large cloth screen swung from the ceiling to stir the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fan"
+    }
+   }
   },
   {
    "number": 23,
@@ -437,7 +1322,53 @@
     "text": "President Reagan would give exercise first place",
     "enumeration": "5"
    },
-   "solution": "PERON"
+   "solution": "PERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "President",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "would give",
+       "at": 17,
+       "note": "to give something a position is to say where it stands in the order"
+      },
+      {
+       "text": "first place",
+       "at": 37,
+       "note": "first place is the front position, so one piece stands ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "exercise",
+       "at": 28,
+       "gives": "PE",
+       "note": "PE is the abbreviation for physical education, school exercise"
+      },
+      {
+       "words": "Reagan",
+       "at": 10,
+       "gives": "RON",
+       "note": "Ron is short for Ronald, the first name of the American president Reagan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American leader makes keeping fit the top priority.",
+     "walkthrough": "'President Reagan' looks like one man, but the two words are separate: the president defined is an Argentine, the husband of Evita.",
+     "definitionFit": "Juan, the husband of Evita, was three times elected head of state in Argentina."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "President"
+    }
+   }
   },
   {
    "number": 24,
@@ -451,7 +1382,45 @@
     "text": "Soaks at home having a drink",
     "enumeration": "7"
    },
-   "solution": "RETSINA"
+   "solution": "RETSINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soaks",
+       "at": 0,
+       "gives": "RETS",
+       "note": "to ret flax is to soak it so that the fibres loosen"
+      },
+      {
+       "words": "at home",
+       "at": 6,
+       "gives": "IN",
+       "note": "in means at home"
+      },
+      {
+       "words": "a",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drunkards stay in the house with a glass of something.",
+     "walkthrough": "'Soaks' looks like a noun for drunkards; it is a verb, and the rare one used for softening flax in water.",
+     "definitionFit": "This is a Greek white wine flavoured with pine resin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Soaks"
+    }
+   }
   },
   {
    "number": 25,
@@ -465,7 +1434,51 @@
     "text": "A couple of loves lost? Maybe I'll give you some deodorant!",
     "enumeration": "7"
    },
-   "solution": "AEROSOL"
+   "solution": "AEROSOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe I'll give you some deodorant",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "couple of loves",
+       "at": 2,
+       "gives": "EROS",
+       "note": "Eros is the Greek god of love"
+      },
+      {
+       "words": "couple of loves",
+       "at": 2,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, so it is written as O"
+      },
+      {
+       "words": "lost",
+       "at": 18,
+       "gives": "L",
+       "note": "L is the abbreviation for lost in sports tables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone whose romances have failed is offered help with body odour.",
+     "walkthrough": "The 'couple of loves' are two different kinds, a god and a tennis score. The 'I' is the answer speaking: a can with a spray nozzle.",
+     "definitionFit": "A spray can is speaking, and what it squirts out may be something to stop you smelling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "loves"
+    }
+   }
   },
   {
    "number": 26,
@@ -479,7 +1492,44 @@
     "text": "Like a particular writer — honest, certain, wanting reform",
     "enumeration": "13"
    },
-   "solution": "CHESTERTONIAN"
+   "solution": "CHESTERTONIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a particular writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wanting reform",
+       "at": 44,
+       "note": "something wanting reform needs to be formed again, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "honest",
+       "at": 27
+      },
+      {
+       "words": "certain",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author is truthful and sure of the need for social change.",
+     "walkthrough": "The writer is G. K., the English author of the Father Brown detective stories.",
+     "definitionFit": "The adjective describes G. K., the author of the Father Brown stories, or work in that author's manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wanting"
+    }
+   }
   }
  ]
 }
