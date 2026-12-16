@@ -20,7 +20,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale FT or Telegraph page printing the solution of an unanswered puzzle, its heading read whole-line (words run on after it, \"No.\" apart) since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-16T11:15:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 _OLDER = {}
 
