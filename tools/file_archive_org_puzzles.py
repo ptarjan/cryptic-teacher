@@ -10693,6 +10693,13 @@ def ft_sol_titled(d, found):
     return stamped
 
 
+#: The word "Solution" of a run-on heading as the readers tear it ("SOLUTIO", "SOLUTIDN", "Solutions"): its first four letters and up to
+#: three more. The number it heads must still be one the page's titles imply (run_on_solutions), so no other word is taken for it.
+SOL_RUN_WORD = r"s[o0]lut[a-z]{0,3}"
+#: What stands for the "No." between that word and its number when the readers garble it ("WO、", "ND.", "M6.", "-NO."): up to three letters.
+SOL_RUN_NO = r"(?:[a-z]{1,3}\W{0,3}\s*)?"
+#: RUN_ON_GARBLED: the stamp of a Gale FT or Telegraph scan whose run-on headings were read with SOL_RUN_WORD and SOL_RUN_NO: its rescan is done.
+RUN_ON_GARBLED = "runOnGarbled"
 #: FT_SOL_RUN_ON: the stamp of a Gale FT scan ft_sol_run_on looked over: its FT_SOL_RUN_ON rescan is done.
 FT_SOL_RUN_ON = "ftSolRunOn"
 #: How many puzzles before a Gale FT page's title the solutions it prints are, measured on the answers already read (12-06,
@@ -10702,8 +10709,8 @@ FT_SOL_RUN_ON = "ftSolRunOn"
 FT_SOL_WEEKS, FT_SOL_ISSUES, FT_SOL_HOLIDAY = (1, 2), 6, 2
 FT_RUN_ON_LAGS = (1, *sorted({FT_SOL_ISSUES * w - s for w in FT_SOL_WEEKS for s in range(FT_SOL_HOLIDAY + 1)}))
 #: "Solution" and its number glued or spaced, anywhere in a reader's word ("Solution12,187", "SOLUTION 12,187").
-FT_SOL_RUN = re.compile(r"(?<![a-z])solution\W{0,2}(\d{1,2}[,.?^]?\d{3})(?!\d)", re.IGNORECASE)
-FT_SOL_WORD = re.compile(r"(?<![a-z])solution\W*$", re.IGNORECASE)
+FT_SOL_RUN = re.compile(r"(?<![a-z])" + SOL_RUN_WORD + r"\W{0,2}\s*(\d{1,2}[,.?^]?\d{3})(?!\d)", re.IGNORECASE)
+FT_SOL_WORD = re.compile(r"(?<![a-z])" + SOL_RUN_WORD + r"\W*$", re.IGNORECASE)
 FT_SOL_FIGURES = re.compile(r"^\W{0,2}(\d{1,2}[,.?^]?\d{3})(?!\d)")
 
 
@@ -10743,8 +10750,8 @@ def ft_run_on_solutions(lines, titles):
 #: the day before's puzzle's (the Monday's Saturday prize, TELEGRAPH_PRIZE_LAGS, is telegraph_prize_headings').
 TELE_SOL_RUN_ON = "teleSolRunOn"
 TELE_RUN_ON_LAGS = (1,)
-TELE_RUN_NO = r"(?:no\W{0,3}\s*)?(\d{1,2}[,.?^]?\d{3})(?![\d,])"
-TELE_RUN = re.compile(r"(?<![a-z])solution\W{0,2}" + TELE_RUN_NO, re.IGNORECASE)
+TELE_RUN_NO = SOL_RUN_NO + r"(\d{1,2}[,.?^]?\d{3})(?![\d,])"
+TELE_RUN = re.compile(r"(?<![a-z])" + SOL_RUN_WORD + r"\W{0,2}\s*" + TELE_RUN_NO, re.IGNORECASE)
 TELE_RUN_FIGURES = re.compile(r"^\W{0,2}" + TELE_RUN_NO, re.IGNORECASE)
 
 
@@ -10787,7 +10794,7 @@ def ft_sol_run_on(d, found):
     an answer files. Stamped FT_SOL_RUN_ON. Outside scan(), whose key a change here would move."""
     if found.get("failed") or paper_of(d) is not GALE_FT or not found.get("puzzles"):
         return found
-    return run_on_added(d, found, FT_SOL_RUN_ON, ft_run_on_solutions)
+    return {**run_on_added(d, found, FT_SOL_RUN_ON, ft_run_on_solutions), RUN_ON_GARBLED: True}
 
 
 def tele_sol_run_on(d, found):
@@ -10796,7 +10803,26 @@ def tele_sol_run_on(d, found):
     and no ledger heading). Stamped TELE_SOL_RUN_ON. Outside scan()."""
     if found.get("failed") or paper_of(d) is not GALE_TELEGRAPH or not found.get("puzzles"):
         return found
-    return run_on_added(d, found, TELE_SOL_RUN_ON, tele_run_on_solutions)
+    return {**run_on_added(d, found, TELE_SOL_RUN_ON, tele_run_on_solutions), RUN_ON_GARBLED: True}
+
+
+#: {(edition dir, its titles' (leaf, number)s, its solutions' numbers): whether run_on_garbled adds a heading}, per process.
+_RUN_ON_GAINS = {}
+
+
+def run_on_garbled_gains(d, found):
+    """Whether the run-on reader of `d`'s paper (ft_sol_run_on for a Gale FT, tele_sol_run_on for a Gale Telegraph: the cached
+    whole-page reads, none made here) adds a solution heading to scan `found`: what a scan read before SOL_RUN_WORD and SOL_RUN_NO
+    lacks. False for another paper; once per (edition, titles, solutions) a process."""
+    paper = paper_of(d)
+    read = ft_sol_run_on if paper is GALE_FT else tele_sol_run_on if paper is GALE_TELEGRAPH else None
+    key = (str(d), tuple(sorted((p["leaf"], p["number"]) for p in found.get("puzzles") or ())),
+           tuple(sorted(s["number"] for s in found.get("solutions") or ())))
+    if read is None:
+        return False
+    if key not in _RUN_ON_GAINS:
+        _RUN_ON_GAINS[key] = len(read(d, found).get("solutions") or ()) > len(found.get("solutions") or ())
+    return _RUN_ON_GAINS[key]
 
 
 #: SOL_AFTER_TITLE: the stamp of a scan sol_after_title looked over: its SOL_AFTER_TITLE rescan is done.
