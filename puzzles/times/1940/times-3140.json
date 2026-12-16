@@ -15,8 +15,57 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "MANICURE",
+   "1-down": "MISHAP",
+   "2-down": "NOUGHT",
+   "3-down": "COLON",
+   "4-down": "REATA",
+   "6-down": "WHIRLIGIG",
+   "8-down": "SILKHATS",
+   "9-across": "SKULLCAP",
+   "10-across": "FILIAL",
+   "12-across": "ATHENIANS",
+   "13-across": "LEITH",
+   "14-across": "TRIFLE",
+   "15-down": "RECUMBENT",
+   "16-down": "FIDDLE",
+   "17-across": "GIGOT",
+   "18-down": "EPICURES",
+   "19-down": "ENTANGLE",
+   "20-across": "PUNIC",
+   "21-across": "DESIGN",
+   "22-down": "SIESTA",
+   "23-down": "DEEMED",
+   "24-across": "CHARM",
+   "25-across": "LAMARTINE",
+   "26-down": "MANNA",
+   "27-down": "RALLY",
+   "28-across": "RAGGED",
+   "29-across": "UNCLESAM",
+   "30-across": "SCENTS",
+   "31-across": "MARYLAND"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "DWARFS",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "RAILINGS",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +79,37 @@
     "text": "The physician's claim-in the beauty-parlour",
     "enumeration": "8"
    },
-   "solution": "MANICURE"
+   "solution": "MANICURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the beauty-parlour",
+      "at": 22,
+      "note": "the place stands for a treatment given there"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MAN I CURE",
+     "parts": [
+      {
+       "words": "The physician's claim",
+       "at": 0,
+       "note": "a doctor boasting about patients could say that he heals the human race, one short sentence in three words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor is making some boast while visiting a beauty salon.",
+     "walkthrough": "The doctor's boast is a three-word sentence that closes up into one word; the second half only tells you where that word belongs.",
+     "definitionFit": "Care of the hands and nails is a standard treatment offered by a beauty salon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "claim"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +123,52 @@
     "text": "Plan to encompass his confusion'",
     "enumeration": "6"
    },
-   "solution": "MISHAP"
+   "solution": "MISHAP",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to encompass",
+       "at": 5,
+       "note": "to encompass is to surround, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plan",
+       "at": 0,
+       "gives": "MAP",
+       "note": "a map is a plan of an area"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confusion",
+         "at": 22,
+         "note": "confusion is disorder, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is making allowance for how muddled he gets.",
+     "walkthrough": "The clue has no definition: every word goes to the wordplay, as older Times puzzles allowed. The word means 'an unlucky accident'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plan"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +182,34 @@
     "text": "Cross companion in a game",
     "enumeration": "6"
    },
-   "solution": "NOUGHT"
+   "solution": "NOUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cross companion in a game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cross companion in a game",
+       "at": 0,
+       "note": "the cross is a mark drawn on a grid, and its companion is the other mark used in the same pencil-and-paper game"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cross' looks like bad temper. The game is the one Americans call tic-tac-toe, and its British name puts the two marks side by side.",
+     "definitionFit": "It is the round mark used against the cross in the game Americans call tic-tac-toe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cross"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +223,37 @@
     "text": "Colonel Noel",
     "enumeration": "5"
    },
-   "solution": "COLON"
+   "solution": "COLON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Noel",
+       "at": 8,
+       "note": "split in two, this reads 'no' and then two letters, so those two letters are to be absent"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Colonel",
+       "at": 0
+      },
+      {
+       "gives": "EL"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Noel' looks like the officer's name; read it as 'no EL'. The clue has no definition, as older Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Noel"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +267,40 @@
     "text": "A rate for ropemaking",
     "enumeration": "5"
    },
-   "solution": "REATA"
+   "solution": "REATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rope",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "making",
+       "at": 15,
+       "note": "making is constructing, so something new is built from the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A rate",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers who make rope are paid at a particular price.",
+     "walkthrough": "'Ropemaking' has to be split: the rope is the definition and the making is the anagram signal. The word is a Spanish-American one, also spelt 'riata'.",
+     "definitionFit": "It is a Spanish-American word for a lariat, the line used for tethering or catching animals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rate"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,6 +313,33 @@
    "clue": {
     "text": "We are seven' not by Wordsworth",
     "enumeration": "6"
+   },
+   "solution": "DWARFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We are seven' not by Wordsworth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We are seven' not by Wordsworth",
+       "at": 0,
+       "note": "Wordsworth wrote a poem called 'We Are Seven', but these seven speakers come from a fairy tale and lived with Snow White"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'We Are Seven' is a Wordsworth poem about a child counting brothers and sisters. The clue rules that out, leaving another famous seven: Snow White's hosts.",
+     "definitionFit": "The fairy-tale household that sheltered Snow White numbered seven little miners, who could truthfully say this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wordsworth"
+    }
    }
   },
   {
@@ -113,7 +354,34 @@
     "text": "It might be a suitable vehicle for a good spin",
     "enumeration": "9"
    },
-   "solution": "WHIRLIGIG"
+   "solution": "WHIRLIGIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might be a suitable vehicle for a good spin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might be a suitable vehicle for a good spin",
+       "at": 0,
+       "note": "a spin can be a turning motion as well as a short drive, and the thing described is a toy or fairground ride that goes round"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'spin' sounds like a drive in the car, but this thing really turns round; its last three letters are also a light carriage.",
+     "definitionFit": "It is a spinning toy or a roundabout, so it literally gives its user a spin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spin"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,6 +394,29 @@
    "clue": {
     "text": "Abuse for the fence",
     "enumeration": "8"
+   },
+   "solution": "RAILINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abuse",
+      "at": 0,
+      "meaning": "harsh complaints and scolding shouted at someone"
+     },
+     {
+      "text": "fence",
+      "at": 14,
+      "meaning": "a barrier made of upright metal bars"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as insults hurled at a receiver of stolen goods; the 'fence' is only a barrier, and each half means the same word.",
+     "definitionFit": "Bitter complaints against someone are abuse, and a barrier of upright bars is a fence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fence"
+    }
    }
   },
   {
@@ -146,7 +437,34 @@
      }
     ]
    },
-   "solution": "SILKHATS"
+   "solution": "SILKHATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polished tiles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Polished tiles",
+       "at": 0,
+       "note": "a tile is old slang for something worn on the head, and these ones have a glossy finish"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Tile' is old British slang for a hat, so these shiny tiles belong on gentlemen's heads, not on a bathroom wall.",
+     "definitionFit": "Glossy toppers were worn by gentlemen, and 'tile' is old slang for such headgear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tiles"
+    }
+   }
   },
   {
    "number": 9,
@@ -166,7 +484,34 @@
      }
     ]
    },
-   "solution": "SKULLCAD"
+   "solution": "SKULLCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assumed by the head of a \"skeleton staff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Assumed by the head of a \"skeleton staff",
+       "at": 0,
+       "note": "assumed can mean put on, as clothes are, and the head is the part of the body, with the skeleton pointing to its bones"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Assumed' means put on, like clothing, and the 'head' is a literal one; the skeleton hints at the bone under this close-fitting piece of headgear.",
+     "definitionFit": "It is a close-fitting piece of headgear, so a head 'assumes' it by wearing it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Assumed"
+    }
+   }
   },
   {
    "number": 10,
@@ -180,7 +525,39 @@
     "text": "Liable to become ill if a change is made",
     "enumeration": "6"
    },
-   "solution": "FILIAL"
+   "solution": "FILIAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Liable to become",
+       "at": 0,
+       "note": "something liable to become another thing may turn into it, so the letters can take a new form"
+      },
+      {
+       "text": "change is made",
+       "at": 26,
+       "note": "making a change alters the order in which the letters stand"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ill if a",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's health is delicate, and any alteration could make them sick.",
+     "walkthrough": "The clue has no definition: every word goes to the wordplay, as older Times puzzles allowed. The word means 'of a son or daughter'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ill"
+    }
+   }
   },
   {
    "number": 11,
@@ -193,6 +570,29 @@
    "clue": {
     "text": "How quills are often used",
     "enumeration": "6"
+   },
+   "solution": "ASPENS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AS PENS",
+     "parts": [
+      {
+       "words": "How quills are often used",
+       "at": 0,
+       "note": "a feather's shaft was sharpened and dipped in ink, so quills served in the role of writing tools"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is describing what people commonly do with old goose feathers.",
+     "walkthrough": "The clue has no definition: say what quills are used as, in two words, and close up the gap. The result is a kind of tree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "How"
+    }
    }
   },
   {
@@ -207,7 +607,41 @@
     "text": "Annie's hat is a Greek creation",
     "enumeration": "9"
    },
-   "solution": "ATHENIANS"
+   "solution": "ATHENIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek",
+      "at": 17,
+      "note": "Greek is singular or an adjective here, while the answer names several people from one city"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "creation",
+       "at": 23,
+       "note": "a creation is something newly made, so the letters are made up into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Annie's hat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Annie is wearing a fancy piece of millinery designed in Greece.",
+     "walkthrough": "A 'creation' is milliner's talk for a showy hat, which hides its job as the anagram signal. The definition is loose, since the answer is a plural.",
+     "definitionFit": "People from the capital city of Greece are Greek."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "creation"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,13 +652,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "The boat rocks at the pier o' ,Fu 'loud the wind blaws frae the terry (Burns)",
+    "text": "The boat rocks at the pier o' ,Fu 'loud the wind blaws frae the ferry (Burns)",
     "enumeration": "5",
     "asPrinted": [
      "blaws"
     ]
    },
-   "solution": "LEITH"
+   "solution": "LEITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The boat rocks at the pier o' ,Fu 'loud the wind blaws frae the ferry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The boat rocks at the pier o' ,Fu 'loud the wind blaws frae the ferry",
+       "at": 0,
+       "note": "a quotation from a Burns song with one word left out after 'pier o'', and that missing word is a Scottish port"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a fill-the-gap quotation from the Burns song 'My Bonie Mary'. The missing word is the port of Edinburgh, on the Firth of Forth.",
+     "definitionFit": "Edinburgh's harbour district is the place whose pier Burns names in the song."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -238,7 +697,34 @@
     "text": "But one can have a large portion of it",
     "enumeration": "6"
    },
-   "solution": "TRIFLE"
+   "solution": "TRIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But one can have a large portion of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But one can have a large portion of it",
+       "at": 0,
+       "note": "the word usually means a tiny amount, but it is also a pudding, which can be served in a generous helping"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word normally means something very small, so a large portion sounds impossible until you think of the British pudding of sponge, custard and cream.",
+     "definitionFit": "It is a layered sponge and custard dessert, so a big helping is possible even though the word suggests a tiny amount."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "portion"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,7 +738,34 @@
     "text": "Such a person cannot help lying",
     "enumeration": "9"
    },
-   "solution": "RECUMBENT"
+   "solution": "RECUMBENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a person cannot help lying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a person cannot help lying",
+       "at": 0,
+       "note": "lying here is being stretched out flat, not telling untruths"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue seems to describe a compulsive fibber, but the 'lying' is a matter of posture.",
+     "definitionFit": "Someone in this position is stretched out flat, so is by nature lying down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lying"
+    }
+   }
   },
   {
    "number": 16,
@@ -266,7 +779,34 @@
     "text": "A little nonsense with sticks",
     "enumeration": "6"
    },
-   "solution": "FIDDLE"
+   "solution": "FIDDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little nonsense with sticks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A little nonsense with sticks",
+       "at": 0,
+       "note": "adding 'sticks' to the end of the word gives an old-fashioned exclamation meaning nonsense"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The sticks are letters to add, not pieces of wood: put 'sticks' on the end of the answer and you get an old-fashioned cry of 'Nonsense!'",
+     "definitionFit": "Followed by 'sticks', this word becomes a dated exclamation dismissing something as rubbish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sticks"
+    }
+   }
   },
   {
    "number": 17,
@@ -280,7 +820,34 @@
     "text": "A joint affair with the French",
     "enumeration": "5"
    },
-   "solution": "GIGOT"
+   "solution": "GIGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A joint affair with the French",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A joint affair with the French",
+       "at": 0,
+       "note": "the joint is one of meat, and it goes by a French name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'joint affair' sounds like an Anglo-French venture; the joint is a roast, and the word for it comes from French.",
+     "definitionFit": "It is a leg of mutton or lamb, a joint of meat known by its French name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "joint"
+    }
+   }
   },
   {
    "number": 18,
@@ -294,7 +861,41 @@
     "text": "Strange that pure ices upset them",
     "enumeration": "8"
    },
-   "solution": "EPICURES"
+   "solution": "EPICURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strange that pure ices upset them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 23,
+       "note": "upset means disturbed or overturned, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pure ices",
+       "at": 13
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "It is odd that wholesome ice cream should make some people ill.",
+     "walkthrough": "The whole clue doubles as the definition: 'them' are people with fine taste in food, who ought to enjoy good ices.",
+     "definitionFit": "Lovers of fine food would be expected to enjoy pure ices, so it would be odd if these disagreed with them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 19,
@@ -308,7 +909,32 @@
     "text": "Neat glen (anag.)",
     "enumeration": "8"
    },
-   "solution": "ENTANGLE"
+   "solution": "ENTANGLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "anag. is short for anagram, the plain label for letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Neat glen",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label, with no definition, as older Times puzzles allowed. The word means 'to snarl up'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -322,7 +948,32 @@
     "text": "Ancient wars",
     "enumeration": "5"
    },
-   "solution": "PUNIC"
+   "solution": "PUNIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient wars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ancient wars",
+       "at": 0,
+       "note": "a word that goes before 'wars' to name the three ancient conflicts between Rome and Carthage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer is the adjective attached to three wars between Rome and Carthage, in the third and second centuries BC.",
+     "definitionFit": "It is the label given to the three conflicts in which Rome fought Carthage."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -336,7 +987,33 @@
     "text": "For living in the theatre",
     "enumeration": "6"
    },
-   "solution": "DESIGN"
+   "solution": "DESIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For living in the theatre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For living in the theatre",
+       "at": 0,
+       "note": "the words 'for living' finish the title of a Noel Coward stage comedy, and its first word is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'For living' is the tail of a title, not a way of life: Noel Coward's 1932 comedy needs one more word in front.",
+     "definitionFit": "Put before 'for Living', it completes the title of a Noel Coward stage comedy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "living"
+    }
+   }
   },
   {
    "number": 22,
@@ -350,7 +1027,34 @@
     "text": "The rest of the afternoon",
     "enumeration": "6"
    },
-   "solution": "SIESTA"
+   "solution": "SIESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The rest of the afternoon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The rest of the afternoon",
+       "at": 0,
+       "note": "rest here is repose, taken after lunch in hot countries, not the remainder of the day"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The rest' seems to be what remains of the day, but it is the sleep taken during it.",
+     "definitionFit": "It is a nap taken after lunch, so it is a rest belonging to the afternoon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 23,
@@ -364,7 +1068,51 @@
     "text": "Half-time, indeed!",
     "enumeration": "6"
    },
-   "solution": "SEEMED"
+   "solution": "DEEMED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deed",
+       "at": 13,
+       "note": "the word deed is used exactly as it stands"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Half",
+         "at": 0,
+         "note": "half says that only two of the four letters are used, here the later two"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football supporter is surprised that the interval has come already.",
+     "walkthrough": "'Indeed' has to be split into 'in' and 'deed'. The clue has no definition, as older Times puzzles allowed; the word means 'considered'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 24,
@@ -378,7 +1126,39 @@
     "text": "Pleasing feature. of the French Army",
     "enumeration": "5"
    },
-   "solution": "CHARM"
+   "solution": "CHARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pleasing feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 18,
+       "note": "of can mean belonging to or taken from, so the answer is a run of letters within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French Army",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The soldiers of France have an attractive quality.",
+     "walkthrough": "The draft stopped the definition at 'Pleasing', an adjective; the noun phrase 'Pleasing feature' matches the answer, and 'of' alone points into the next words.",
+     "definitionFit": "An attractive quality that delights people is a pleasing feature."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -392,7 +1172,57 @@
     "text": "Market in line for a poet",
     "enumeration": "9"
    },
-   "solution": "LAMARTINE"
+   "solution": "LAMARTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poet",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "line",
+       "at": 10,
+       "gives": "LINE",
+       "note": "the word line is used exactly as it stands"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 19
+        },
+        {
+         "words": "Market",
+         "at": 0,
+         "gives": "MART",
+         "note": "a mart is a place of trade"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trade prospects are looking up for a writer of verse.",
+     "walkthrough": "The poet is Alphonse de Lamartine, a French Romantic who was also a politician. 'In line for' looks like one phrase but must be split.",
+     "definitionFit": "He was a French Romantic writer of verse, best known for 'Le Lac'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 26,
@@ -403,10 +1233,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "6A welcome drop of nourishment",
+    "text": "A welcome drop of nourishment",
     "enumeration": "5"
    },
-   "solution": "MANNA"
+   "solution": "MANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A welcome drop of nourishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A welcome drop of nourishment",
+       "at": 0,
+       "note": "the drop is a fall from above: the food that came down from heaven to feed the Israelites in the wilderness"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'drop' is not a small sip but a fall from the sky: the food sent to the Israelites in the Book of Exodus.",
+     "definitionFit": "In Exodus it is the food that fell from heaven to feed the hungry Israelites."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drop"
+    }
+   }
   },
   {
    "number": 27,
@@ -420,7 +1277,38 @@
     "text": "Literally not all there",
     "enumeration": "5"
    },
-   "solution": "RALLY"
+   "solution": "RALLY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not all there",
+       "at": 10,
+       "note": "if a word is not all there, some of its letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Literally",
+       "at": 0
+      },
+      {
+       "gives": "LITE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being called mad, in the strictest sense of the word.",
+     "walkthrough": "'Not all there' usually means a bit mad, but here it is true of the word 'Literally' itself. The clue has no definition; the word means 'to recover'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Literally"
+    }
+   }
   },
   {
    "number": 28,
@@ -434,7 +1322,34 @@
     "text": "Robin in the hedgerow",
     "enumeration": "6"
    },
-   "solution": "RAGGED"
+   "solution": "RAGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robin in the hedgerow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Robin in the hedgerow",
+       "at": 0,
+       "note": "this robin is a wild flower with tattered pink petals, not a bird, and the word wanted goes before its name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The obvious robin is the bird; this one is a wild flower of damp British meadows, and the answer is the first word of its name.",
+     "definitionFit": "It is the word before 'robin' in the name of a wild flower with tattered-looking pink petals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Robin"
+    }
+   }
   },
   {
    "number": 29,
@@ -454,7 +1369,34 @@
      }
     ]
    },
-   "solution": "UNCLESAM"
+   "solution": "UNCLESAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did the Pawnees naturally trade with him?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did the Pawnees naturally trade with him?",
+       "at": 0,
+       "note": "the Pawnee are a Native American people, and their name suggests pawning, done with a pawnbroker, who is known in slang by a family name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pawnees' suggests people who pawn things, and a pawnbroker is called 'uncle' in slang. The Pawnee are a Native American people, so the figure is an American one.",
+     "definitionFit": "He personifies the United States government, with which a Native American people would deal, and his title is slang for a pawnbroker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pawnees"
+    }
+   }
   },
   {
    "number": 30,
@@ -468,7 +1410,41 @@
     "text": "Ship laden with foreign currency",
     "enumeration": "6"
    },
-   "solution": "SCENTS"
+   "solution": "SCENTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "laden with",
+       "at": 5,
+       "note": "a laden vessel carries its cargo inside, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ship",
+       "at": 0,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      },
+      {
+       "words": "foreign currency",
+       "at": 16,
+       "gives": "CENT",
+       "note": "a cent is a coin used in the United States and elsewhere, foreign to a British reader"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel is carrying a cargo of money from overseas.",
+     "walkthrough": "The clue has no definition: every word goes to the wordplay, as older Times puzzles allowed. The word means 'perfumes' or 'smells'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -482,7 +1458,32 @@
     "text": "\"Be the battle-queen of yore, my\" (Randall)",
     "enumeration": "8"
    },
-   "solution": "MARYLAND"
+   "solution": "MARYLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be the battle-queen of yore, my",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Be the battle-queen of yore, my",
+       "at": 1,
+       "note": "a quotation that breaks off before its last word, the name of an American state"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "James Ryder Randall wrote this Civil War poem in 1861. It became a state song, and the missing last word is the state's name.",
+     "definitionFit": "The line from Randall's poem is addressed to this American state, whose name completes it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
