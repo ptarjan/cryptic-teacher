@@ -343,6 +343,13 @@ def grid_of(data):
     """The grid as rows of '#' (block) and '.' (light), from the solution."""
     copy = data["copy"]
     cols, rows = int(copy["gridsize"]["cols"]), int(copy["gridsize"]["rows"])
+    if "solution" not in copy["settings"]:
+        # Late 2016 Jumbos carry the grid as rows of squares (Blank "blank" for a
+        # block) and the solution only hashed.
+        squares = data["grid"]
+        if len(squares) != rows or any(len(r) != cols for r in squares):
+            raise ValueError(f"grid is not {cols}x{rows} squares")
+        return ["".join("#" if sq.get("Blank") else "." for sq in r) for r in squares]
     sol = copy["settings"]["solution"]
     if len(sol) != cols * rows:
         raise ValueError(f"solution holds {len(sol)} cells, not {cols}x{rows}")
@@ -359,7 +366,10 @@ def convert(data, date):
     number = number_of(data)
     if not number:
         return None, "no number in the title"
-    grid = grid_of(data)
+    try:
+        grid = grid_of(data)
+    except (KeyError, ValueError, TypeError) as e:
+        return None, f"no usable grid in the feed ({type(e).__name__}: {e})"
     lights = rg.light_cells(grid)
     entries, notes = [], []
     for block in data["copy"]["clues"]:

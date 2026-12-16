@@ -248,6 +248,16 @@ def padded_list():
 check("a NUL-padded not-found list reads as its numbers; a missing one as none",
       "[1231, 1274] set()", padded_list())
 
+def square_grid():
+    """A feed with no solution string but a grid of squares gives its blocks."""
+    row = lambda *blanks: [{"Blank": "blank" if b else "", "Letter": "" if b else "A"} for b in blanks]
+    data = {"copy": {"gridsize": {"cols": "3", "rows": "2"}, "settings": {"solution_hashed": "x"}},
+            "grid": [row(0, 1, 0), row(0, 0, 0)]}
+    return f.grid_of(data)
+
+
+check("a grid of squares (late 2016) gives its blocks", "['.#.', '...']", str(square_grid()))
+
 check("a title with the number alone still numbers the puzzle",
       "[1296, 3000, 26826, 1284]",
       str([f.number_of({"copy": {"title": t}}) for t in (
