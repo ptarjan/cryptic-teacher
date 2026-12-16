@@ -15,8 +15,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "GUNCOTTON",
+   "1-down": "GREENGROCER",
+   "2-down": "NUBIA",
+   "3-down": "OGRES",
+   "4-down": "THUNDERING",
+   "5-down": "NICE",
+   "6-across": "MYTHS",
+   "6-down": "MARCHPAST",
+   "7-down": "TRADESMAN",
+   "8-down": "SUN",
+   "9-across": "EMBER",
+   "10-across": "UNCERTAIN",
+   "11-across": "NEARSIDE",
+   "13-down": "SYDNEYSMITH",
+   "14-down": "SCORECARDS",
+   "15-across": "ROSES",
+   "16-down": "SMALLBORE",
+   "17-down": "SOMATISTS",
+   "18-across": "RECLAIMED",
+   "19-across": "COALMINER",
+   "20-across": "TINGE",
+   "21-across": "RELATE",
+   "22-across": "SCATCHES",
+   "23-down": "TIMID",
+   "24-down": "HEART",
+   "25-down": "EVIL",
+   "26-across": "CROSSOVER",
+   "26-down": "CAT",
+   "27-across": "MIAMI",
+   "28-across": "TREES",
+   "29-across": "LASTDITCH"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +69,62 @@
     "text": "One must not tug back round the N.C.O. to get it",
     "enumeration": "9"
    },
-   "solution": "GUNCOTTON"
+   "solution": "GUNCOTTON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 22,
+       "note": "round means surrounding, so one piece is wrapped about another"
+      },
+      {
+       "text": "to get it",
+       "at": 39,
+       "note": "to get it tells the solver that the finished arrangement is what is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "One must",
+         "at": 0,
+         "note": "one must is an instruction to the solver to carry out the step it goes with"
+        },
+        {
+         "text": "back",
+         "at": 17,
+         "note": "back means in the opposite direction, so the letters are taken from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not tug",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "the N.C.O.",
+       "at": 28,
+       "gives": "NCO",
+       "note": "NCO is the abbreviation for a non-commissioned officer, written here with its stops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who wants a thing is warned against a tug-of-war with a sergeant.",
+     "walkthrough": "The clue never defines its answer, a common habit in early Times puzzles: it is an explosive made by steeping cotton in acid. 'Not' belongs to the letters, not to the warning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +138,35 @@
     "text": "A 7 who seems to lack experience",
     "enumeration": "11"
    },
-   "solution": "GREENGROCER"
+   "solution": "GREENGROCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A 7 who seems to lack experience",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A 7 who seems to lack experience",
+       "at": 0,
+       "note": "7 stands for the answer at 7 down, a person in trade; one whose job title opens with a colour used of beginners would seem new to the work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A numbered someone appears to be a novice.",
+     "walkthrough": "The 7 is a cross-reference to 7 down. To be green is to be inexperienced, so the shopkeeper's very title makes a beginner of the person selling vegetables.",
+     "definitionFit": "This shopkeeper sells fruit and vegetables, and the first half of the job title is a colour that also means naive."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "experience"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +180,11 @@
     "text": "A bun I get in Africa",
     "enumeration": "5"
    },
-   "solution": "NUBIA"
+   "solution": "NUBIA",
+   "annotationWithheld": {
+    "why": "'A bun I get in Africa': A BUN I is an anagram of NUBIA and the definition is in Africa, but no word of the clue signals the anagram",
+    "clue": "A bun I get in Africa"
+   }
   },
   {
    "number": 3,
@@ -72,7 +198,40 @@
     "text": "No progress without monsters",
     "enumeration": "5"
    },
-   "solution": "OGRES"
+   "solution": "OGRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "monsters",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 12,
+       "note": "without in its old sense means outside, so the surrounding text has the wanted word inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No progress",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting anywhere depends on having some frightening creatures about.",
+     "walkthrough": "'Without' reads as 'lacking', but it is the old opposite of 'within': 'progress' stands on the outside of the monsters.",
+     "definitionFit": "These are the man-eating giants of fairy tales, frightening creatures by any standard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +245,43 @@
     "text": "Get under in the middle of the thing",
     "enumeration": "10"
    },
-   "solution": "THUNDERING"
+   "solution": "THUNDERING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Get",
+       "at": 0,
+       "note": "get is an instruction to the solver to bring one piece to a new place"
+      },
+      {
+       "text": "in the middle of the",
+       "at": 10,
+       "note": "in the middle of says that one piece sits inside another, splitting it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thing",
+       "at": 31
+      },
+      {
+       "words": "under",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to crawl beneath the centre of an object.",
+     "walkthrough": "There is no definition, as early Times clues allowed: the answer describes a storm, or a booming voice. 'Under' looks like a direction to move, but it is simply letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "under"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +295,29 @@
     "text": "A fastidious resort",
     "enumeration": "4"
    },
-   "solution": "NICE"
+   "solution": "NICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fastidious",
+      "at": 2,
+      "meaning": "very particular about small details, as in a careful distinction"
+     },
+     {
+      "text": "resort",
+      "at": 13,
+      "meaning": "a seaside holiday city on the French Riviera"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The adjective is in its older sense of precise or hard to please, which survives in 'a subtle distinction'. The resort is on the French Riviera.",
+     "definitionFit": "An old sense of the adjective is precise or hard to please, and the same letters name a holiday city on the Riviera."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fastidious"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +331,34 @@
     "text": "Not among the articles of belief",
     "enumeration": "5"
    },
-   "solution": "MYTHS"
+   "solution": "MYTHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not among the articles of belief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not among the articles of belief",
+       "at": 0,
+       "note": "articles of belief are things held to be true, so whatever is not among them is a story nobody credits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some doctrines have been left out of a creed.",
+     "walkthrough": "It sounds like theology, a list of doctrines such as the Church of England's Thirty-nine Articles. Take it plainly: these are the tales that people do not believe.",
+     "definitionFit": "Such stories are traditional fictions, so nobody includes them among the things they hold true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 6,
@@ -134,7 +378,35 @@
      }
     ]
    },
-   "solution": "MARCHPAST"
+   "solution": "MARCHPAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The April parade ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The April parade ?",
+       "at": 0,
+       "note": "a parade of troops in front of a saluting officer has a two-word name which, read as a calendar remark, says that the previous month is over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops hold a procession in the spring.",
+     "walkthrough": "April begins as soon as the month before it has gone by, and the name of the military parade says exactly that.",
+     "definitionFit": "Troops filing before a saluting officer make this parade, whose name also describes the calendar once April arrives."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "April"
+    }
+   }
   },
   {
    "number": 7,
@@ -148,7 +420,62 @@
     "text": "Dart up to the ruined manse",
     "enumeration": "9"
    },
-   "solution": "TRADESMAN"
+   "solution": "TRADESMAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to the",
+       "at": 8,
+       "note": "to the means as far as and touching, so one piece is set against the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down entry up means climbing the column, so the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dart",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruined",
+         "at": 15,
+         "note": "something ruined is broken up, so the letters lose their original order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "manse",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dashes uphill to a minister's derelict house.",
+     "walkthrough": "No definition is given, as early Times clues allowed: the answer is a shopkeeper or skilled worker. A manse is a Scottish minister's house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 8,
@@ -162,7 +489,35 @@
     "text": "The fish that rises",
     "enumeration": "3"
    },
-   "solution": "SUN"
+   "solution": "SUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fish that rises",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fish that rises",
+       "at": 0,
+       "note": "a fish rises to take a fly, but here the rising is the daily kind seen in the east, and the same short word goes before 'fish' to name a big round sea creature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler's quarry comes up to the surface.",
+     "walkthrough": "Anglers say a trout rises to a fly. Here the rising happens at dawn, and the word is also the first part of the name of a large round ocean fish.",
+     "definitionFit": "It comes up every morning, and its name is joined to 'fish' for a large disc-shaped sea creature."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rises"
+    }
+   }
   },
   {
    "number": 9,
@@ -176,7 +531,47 @@
     "text": "Should it warm the end of the month ?",
     "enumeration": "5"
    },
-   "solution": "EMBER"
+   "solution": "EMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should it warm",
+      "at": 0,
+      "note": "the phrase asks whether this glowing scrap from a fire ought to give heat"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the end of",
+       "at": 15,
+       "note": "the end of keeps only the closing part, so the opening letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the month",
+       "at": 26,
+       "gives": "NOVEMBER",
+       "note": "November is one of the months of the year; September and December finish the same way"
+      },
+      {
+       "gives": "NOV"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hopes for milder weather as the last days of the month arrive.",
+     "walkthrough": "It looks like a weather forecast, but the thing that might warm is in the grate. Three autumn and winter months share the same closing letters, so any of them will serve.",
+     "definitionFit": "A glowing piece of coal in a dying fire still gives out some heat, so it should warm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 10,
@@ -190,7 +585,32 @@
     "text": "Nicer aunt (anag.)",
     "enumeration": "9"
    },
-   "solution": "UNCERTAIN"
+   "solution": "UNCERTAIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "anag is the standard shortening of anagram, telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nicer aunt",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles sometimes printed just the letters and the label, with no definition at all. The answer means not sure."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -210,7 +630,34 @@
      }
     ]
    },
-   "solution": "NEARSIDE"
+   "solution": "NEARSIDE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stingy",
+       "at": 0,
+       "gives": "NEAR",
+       "note": "near is an old-fashioned word for mean with money"
+      },
+      {
+       "words": "team",
+       "at": 7,
+       "gives": "SIDE",
+       "note": "a side is a group of players in a match"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition, as early Times clues allowed: in Britain the answer is the part of a car by the kerb, or the left of a horse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stingy"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,6 +670,42 @@
    "clue": {
     "text": "The statesman might have belonged to them",
     "enumeration": "6"
+   },
+   "solution": "THIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The statesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might have",
+       "at": 14,
+       "note": "might have points to another possible arrangement, so the letters could be ordered differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "belonged to them",
+       "at": 25,
+       "gives": "THEIRS",
+       "note": "something that belonged to them was theirs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician may once have been a member of some group.",
+     "walkthrough": "Adolphe Thiers was a French statesman, the first president of the Third Republic. The letters to rearrange are not printed: they come from the possessive that 'belonged to them' suggests.",
+     "definitionFit": "Adolphe of that surname led France as first president of the Third Republic in the 1870s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "belonged"
+    }
    }
   },
   {
@@ -243,7 +726,33 @@
      }
     ]
    },
-   "solution": "SYDNEYSMITH"
+   "solution": "SYDNEYSMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He looked on Switzerland as an inferior sort of Scotland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He looked on Switzerland as an inferior sort of Scotland",
+       "at": 0,
+       "note": "the remark is a quotation from a letter by an English clergyman and wit of the early nineteenth century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller compares the Alps unfavourably with the Highlands.",
+     "walkthrough": "This is a literary reference to be recognised: the clergyman, a founder of the Edinburgh Review, was famous for such quips.",
+     "definitionFit": "The witty English clergyman who helped found the Edinburgh Review wrote this remark in a letter."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +772,42 @@
      }
     ]
    },
-   "solution": "SCORECARDS"
+   "solution": "SCORECARDS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are divided about",
+       "at": 5,
+       "note": "to be divided about something is to be split with that thing in the gap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "SCORES",
+       "note": "scores means a large number, from a score being twenty"
+      },
+      {
+       "words": "a Bennett character",
+       "at": 23,
+       "gives": "CARD",
+       "note": "The Card is Arnold Bennett's 1911 novel about Denry Machin, a bold and amusing character"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Readers disagree over someone in a novel by Arnold Bennett.",
+     "walkthrough": "There is no definition, as early Times clues allowed: the answer is what cricket spectators buy to follow a match. 'Divided about' suggests a difference of opinion, but it is a physical split."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divided"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +821,33 @@
     "text": "All-the-way flowers",
     "enumeration": "5"
    },
-   "solution": "ROSES"
+   "solution": "ROSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All-the-way flowers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All-the-way flowers",
+       "at": 0,
+       "note": "Robert Browning's poem The Patriot opens with a hero's path strewn with blooms, the flower's name said twice and followed by 'all the way'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Blooms line the whole length of a route.",
+     "walkthrough": "The clue leans on the opening line of Robert Browning's 'The Patriot', where the crowd throws these flowers before a returning hero.",
+     "definitionFit": "Browning's poem The Patriot has these garden blooms strewn along the hero's path all the way."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -297,7 +867,35 @@
      }
     ]
    },
-   "solution": "SMALLBORE"
+   "solution": "SMALLBORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a weapon will not weary one much",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a weapon will not weary one much",
+       "at": 0,
+       "note": "a rifle of narrow calibre has a two-word description that could also be used of a slightly tedious person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A light gun is easy to carry about all day.",
+     "walkthrough": "It suggests a gun that is light to carry. The weariness is really boredom: the measure of a gun barrel is also a word for a tedious person, and this one is little.",
+     "definitionFit": "A .22 rifle has a narrow barrel, and the term for it also describes a minor tedious person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "weary"
+    }
+   }
   },
   {
    "number": 17,
@@ -311,7 +909,35 @@
     "text": "The last people to go to a séance",
     "enumeration": "9"
    },
-   "solution": "SOMATISTS"
+   "solution": "SOMATISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last people to go to a séance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last people to go to a séance",
+       "at": 0,
+       "note": "the last people to do something are the least likely to do it; these hold that only the body exists, so they expect no spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some latecomers turn up at a medium's sitting.",
+     "walkthrough": "'The last people' is not about arriving late: it means the least likely. The rare word comes from the Greek for body, and describes those who deny that spirits exist.",
+     "definitionFit": "They believe that only the body is real, so a meeting to contact spirits would never attract them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +951,42 @@
     "text": "Demand in musical plant",
     "enumeration": "9"
    },
-   "solution": "RECLAIMED"
+   "solution": "RECLAIMED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in shows that one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "musical plant",
+       "at": 10,
+       "gives": "REED",
+       "note": "a reed is a waterside plant, and a strip of it vibrates in the mouthpiece of an oboe or clarinet"
+      },
+      {
+       "words": "Demand",
+       "at": 0,
+       "gives": "CLAIM",
+       "note": "to claim something is to demand it as a right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Customers want a factory that makes instruments.",
+     "walkthrough": "There is no definition, as early Times clues allowed: the answer describes land won back from the sea. The 'plant' is not a factory but something that grows by the water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +1000,35 @@
     "text": "His work is not without stint",
     "enumeration": "9"
    },
-   "solution": "COALMINER"
+   "solution": "COALMINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His work is not without stint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His work is not without stint",
+       "at": 0,
+       "note": "without stint usually means without limit, but a stint is also the share of the pit face allotted to one worker for a shift"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker holds back a little and gives less than full effort.",
+     "walkthrough": "'Without stint' normally means generously. In a British pit a stint is the length of the face that each worker must clear in a shift, so this job always has one.",
+     "definitionFit": "A worker underground is allotted a stint, a fixed stretch of the pit face to clear in each shift."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stint"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +1042,11 @@
     "text": "Get in for colour",
     "enumeration": "5"
    },
-   "solution": "TINGE"
+   "solution": "TINGE",
+   "annotationWithheld": {
+    "why": "'Get in for colour': GET IN rearranges to TINGE and the definition is colour, but no word of the clue signals the anagram",
+    "clue": "Get in for colour"
+   }
   },
   {
    "number": 21,
@@ -367,7 +1060,35 @@
     "text": "William Tell's alias ?",
     "enumeration": "6"
    },
-   "solution": "RELATE"
+   "solution": "RELATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "William Tell's alias ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "William Tell's alias ?",
+       "at": 0,
+       "note": "the Swiss archer's surname is also an ordinary verb, to narrate, and an alias is another name for the same thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Swiss archer goes about under a false name.",
+     "walkthrough": "William Tell is the legendary Swiss crossbowman who shot an apple from his child's head. Only the surname matters: read it as a verb and find another word for it.",
+     "definitionFit": "To narrate a story is to tell it, so this verb is another name for the archer's surname."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tell's"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1102,35 @@
     "text": "Stilted stick-in-the-muds",
     "enumeration": "8"
    },
-   "solution": "SCATCHES"
+   "solution": "SCATCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stilted stick-in-the-muds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stilted stick-in-the-muds",
+       "at": 0,
+       "note": "poles with foot-rests lift the walker over dirty ground, so they are literally sticks that stand in the mud"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some stiff, old-fashioned people refuse to change.",
+     "walkthrough": "It describes stuffy people who hate change. Taken literally, it is about stilts: this rare old word names the kind used for walking through dirty places.",
+     "definitionFit": "The rare old word means stilts for crossing dirty ground, so they are sticks planted in mud."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stilted"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,7 +1144,36 @@
     "text": "To make it less bright capsize it",
     "enumeration": "5"
    },
-   "solution": "TIMID"
+   "solution": "TIMID",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "capsize it",
+       "at": 23,
+       "note": "to capsize something is to turn it upside down, which in a down entry turns the letters the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To make it less bright",
+       "at": 0,
+       "gives": "DIMIT",
+       "note": "to dim it is to reduce its light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone overturns a lamp to lower its glare.",
+     "walkthrough": "There is no definition, as early Times clues allowed: the answer means easily frightened. The first phrase gives two words, the second being its own 'it'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capsize"
+    }
+   }
   },
   {
    "number": 24,
@@ -409,7 +1187,33 @@
     "text": "\" This is a the Queen leant on \". (Browning)",
     "enumeration": "5"
    },
-   "solution": "HEART"
+   "solution": "HEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is a the Queen leant on",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is a the Queen leant on",
+       "at": 2,
+       "note": "a line from Robert Browning's poem Misconceptions with one word left out after 'a', to be supplied from memory"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet points to something that once supported a monarch.",
+     "walkthrough": "The missing word goes after 'a'. The line is from Robert Browning's 'Misconceptions', where a spray the bird clung to is compared with the thing a queen rested on.",
+     "definitionFit": "The missing word in Browning's line is the seat of love, on which the queen rested for a while."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -423,7 +1227,35 @@
     "text": "It's just too bad",
     "enumeration": "4"
    },
-   "solution": "EVIL"
+   "solution": "EVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's just too bad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's just too bad",
+       "at": 0,
+       "note": "the phrase usually shrugs off a misfortune, but taken literally it describes something that goes beyond ordinary badness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shrugs off another person's disappointment.",
+     "walkthrough": "The phrase is usually an offhand 'hard luck'. Take it literally: what is worse than merely bad is thoroughly wicked.",
+     "definitionFit": "Wickedness is badness taken to excess, so what is literally too bad deserves this word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bad"
+    }
+   }
   },
   {
    "number": 26,
@@ -443,7 +1275,35 @@
      }
     ]
    },
-   "solution": "CROSSOVER"
+   "solution": "CROSSOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fielding side does after the second part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fielding side does after the second part",
+       "at": 0,
+       "note": "the answer has two parts: the second is a set of six balls in cricket, and the first is what the fielders do when it ends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket team in the field does something once the second session is finished.",
+     "walkthrough": "In cricket, when six balls have been bowled from one end, the fielders change ends. The 'second part' is the second word of the answer, and the first word is what they then do.",
+     "definitionFit": "In cricket the fielders change ends whenever six balls have been bowled, which the two words describe in turn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 26,
@@ -457,7 +1317,32 @@
     "text": "\"A harmless necessary 3\" (Mer, of Ven.)",
     "enumeration": "3"
    },
-   "solution": "CAT"
+   "solution": "CAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A harmless necessary 3",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A harmless necessary 3",
+       "at": 1,
+       "note": "a phrase of Shylock's from The Merchant of Venice, with the figure standing in for the missing three-letter animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The source is given in the clue: in The Merchant of Venice Shylock lists things that people cannot bear for no good reason, this household animal among them. The 3 is only its number of letters.",
+     "definitionFit": "Shylock uses these adjectives of the household mouser that some people cannot abide."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -471,7 +1356,57 @@
     "text": "A thousand and one repeated with a division",
     "enumeration": "5"
    },
-   "solution": "MIAMI"
+   "solution": "MIAMI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 28,
+       "note": "with brings an extra piece into the arrangement"
+      },
+      {
+       "text": "division",
+       "at": 35,
+       "note": "a division is something that separates, so one piece comes between parts of the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "repeated",
+         "at": 19,
+         "note": "repeated means that the same letters are written a second time"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A thousand and one",
+         "at": 0,
+         "gives": "MI",
+         "note": "M is the Roman numeral for a thousand and I for one"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sum uses the number 1001 twice and then divides.",
+     "walkthrough": "It reads as arithmetic, but the numbers are Roman and the 'division' is a separator. There is no definition, as early Times clues allowed: the answer is a city in Florida."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "division"
+    }
+   }
   },
   {
    "number": 28,
@@ -485,7 +1420,34 @@
     "text": "Tongued by Shakespeare",
     "enumeration": "5"
    },
-   "solution": "TREES"
+   "solution": "TREES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tongued by Shakespeare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tongued by Shakespeare",
+       "at": 0,
+       "note": "in As You Like It the exiled Duke says that nature speaks to him, finding tongues in the woodland around him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The playwright gives somebody a scolding.",
+     "walkthrough": "In As You Like It the banished Duke praises life in the forest, finding tongues in these, books in the brooks and sermons in stones.",
+     "definitionFit": "The Duke in As You Like It finds tongues in these woodland plants, so Shakespeare gave them speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tongued"
+    }
+   }
   },
   {
    "number": 29,
@@ -505,7 +1467,35 @@
      }
     ]
    },
-   "solution": "LASTDITCH"
+   "solution": "LASTDITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diehard's death-bed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Diehard's death-bed",
+       "at": 0,
+       "note": "someone who resists to the very end is said to die in a final trench, which is therefore where that fighter would lie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn old fighter lies in a final illness.",
+     "walkthrough": "The idiom is 'to die in' this place, meaning to fight to the bitter end; it is traditionally credited to William of Orange. The bed is a trench.",
+     "definitionFit": "A stubborn fighter proverbially dies in this final trench, so it serves as the place of death."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "death-bed"
+    }
+   }
   }
  ]
 }
