@@ -886,6 +886,7 @@ def parse_clues(text, lenient=False):
     setter = setter.title() if setter and setter.isupper() else setter
     clues, direction, last, current, note = [], None, 0, None, None
     headed = False      # a clue section's heading has been read: the note is over
+    below, note_below = False, None     # the note printed under the clues, after "Jotter pad"
 
     def finished(c):
         return c is None or ENUM.search(unentered_dropped(c["clue"])) or pointer_target(c["clue"], counted=True)
@@ -911,6 +912,11 @@ def parse_clues(text, lenient=False):
             # "placed", and its clue lines and prize text come after the heading.
             if not clues and not headed and re.search(r"[a-z]", ln) and not HEADER.search(ln):
                 note = join_lines(note, ln) if note else ln
+            elif clues and re.fullmatch(r"jotter pad", ln, re.I):
+                # A prize page prints its note below the clues, after the "Jotter pad" label (No 15,740).
+                below = True
+            elif below:
+                note_below = join_lines(note_below, ln) if note_below else ln
             continue
         h = CLUE_HEAD.match(ln)
         if h and h.group(2) is None and not re.search(r"[,/&]", h.group(1)):
@@ -935,7 +941,7 @@ def parse_clues(text, lenient=False):
         c["enumeration"] = re.sub(r"['’]s", "", e.group(1)).strip() if e else None
         if lenient and not e and not pointer_target(c["clue"], counted=True):
             c["missing_enum"] = True
-    return {"number": number, "setter": setter, "clues": clues, "preamble": note}
+    return {"number": number, "setter": setter, "clues": clues, "preamble": note or note_below}
 
 
 TAIL_COUNTS = re.compile(r"\((?=[\d,\s()-]*\d[\d,\s()-]*\)\s*$)[\d,\s()-]*\)\s*$")
@@ -1559,7 +1565,8 @@ def fill_preambles(write=True, numbers=None, log=print):
         except Exception as e:
             skipped[f"unreadable: {type(e).__name__}"] += 1
             continue
-        if pdf["number"] != n:
+        # The Christmas puzzle prints no number (as in assemble): the held PDF's pairing stands.
+        if pdf["number"] != n and not (pdf["number"] is None and pdf["setter"]):
             skipped["PDF is another number"] += 1
             continue
         note = printed_note(pdf.get("preamble"))

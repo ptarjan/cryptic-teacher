@@ -412,6 +412,14 @@ twice = F.parse_clues("CROSSWORD\nNo. 14,930 Set by LOROSO\n JOTTER PAD\nThis ne
 check("second puzzle on the page is not read", (twice["number"], len(twice["clues"]), twice["preamble"]),
       (14930, 5, "This newspaper is not mentioned in the clues"))
 
+# No. 15,740 (Gozo) prints its note under the clues, after "Jotter pad".
+below = F.parse_clues("Crossword 15,740 Set by Gozo\n1 2 3\nACROSS\n1 Fabric (5)\n4 Show (5)\nDOWN\n1 Fire (5)\n"
+                      "Solution 15,739 Solution 15,728\nA selection of reference books will be awarded to the \n"
+                      "senders of the first three correct entries.\nChristmas Crossword  Set by Gozo\nJotter pad\n"
+                      "Twenty-seven clues lack thematic definition, 13 on one theme, 14 on \nanother. Most can be verified in Brewer.\n")
+check("note below the clues after Jotter pad", below["preamble"],
+      "Twenty-seven clues lack thematic definition, 13 on one theme, 14 on another. Most can be verified in Brewer.")
+
 # A Wayback body cut short mid-stream (IncompleteRead) is resumed with Range;
 # a server that ignores Range and resends from byte 0 must not leave the first
 # cut's bytes glued on; a capture cut every time falls to another capture.
