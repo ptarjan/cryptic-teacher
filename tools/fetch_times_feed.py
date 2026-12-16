@@ -490,10 +490,20 @@ def convert(data, date):
     }, None
 
 
+def series_checked_out(folder):
+    """True where `folder` (puzzles/<series>) holds at least one puzzle file."""
+    return next(iter(Path(folder).glob("*/*.json")), None) is not None
+
+
 def file_all(write=True, log=print, only=None, kind=QUICK):
     from fetch_puzzle import puzzle_path, write_puzzle_file
 
     key = SERIES[kind]
+    if write and not series_checked_out(Path(__file__).resolve().parent.parent / "puzzles" / key):
+        log(f"puzzles/{key} holds no puzzle in this tree (a sparse checkout without it?): "
+            f"every number would look unfiled and the held copies be overwritten; "
+            f"run `git sparse-checkout add puzzles/{key}` first. Nothing filed.")
+        return 0
     filed, held, skipped = 0, 0, {}
     for date, _, data in cached(kind):
         number = number_of(data)

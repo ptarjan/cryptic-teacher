@@ -415,6 +415,19 @@ check("bank holidays are computed (2016-08-29 and Boxing Day's Tuesday included)
       "numbers than Saturdays gives its holidays, one with fewer none",
       "2016-03-27 True True True True True True [] ['2017-12-25', '2017-12-26', '2017-12-27']", holidays())
 
+def checked_out():
+    """Filing refuses a tree whose puzzles/<series> is empty."""
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    empty = f.series_checked_out(tmp)
+    (tmp / "2016").mkdir()
+    (tmp / "2016" / "timesjumbo-1.json").write_text("{}")
+    return f"{empty} {f.series_checked_out(tmp)}"
+
+
+check("filing refuses a tree with no held puzzles of the series (a sparse checkout)",
+      "False True", checked_out())
+
 check("a title with the number alone still numbers the puzzle",
       "[1296, 3000, 26826, 1284]",
       str([f.number_of({"copy": {"title": t}}) for t in (
