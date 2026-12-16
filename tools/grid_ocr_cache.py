@@ -74,6 +74,12 @@ def recognised(crops, variant, model, models, read):
         h.update(a.tobytes())
     k = h.hexdigest()
     got = _MEMO.get(k)
+    planned = getattr(_LOCAL, "plan", None)
+    if planned is not None:  # plan(): asked what would be read, nothing read, nothing counted or touched
+        if got is None:
+            planned.setdefault(k, read)
+            return "", []
+        return got[0], list(got[1])
     if got is None:
         word, probs = read()
         got = (word, tuple(probs))
@@ -85,6 +91,29 @@ def recognised(crops, variant, model, models, read):
     if touched is not None:
         touched[k] = got
     return got[0], list(got[1])
+
+
+def plan(run):
+    """{key: read} of the recogniser reads run() would make that are not kept, none of them made: within it a miss
+    answers ("", []) and is noted, a hit is as always. For the caller to read them at once (keep) and then run() again."""
+    planned = {}
+    _LOCAL.plan = planned
+    try:
+        run()
+    except Exception:  # whatever it raises, the real run raises again
+        return {}
+    finally:
+        _LOCAL.plan = None
+    return planned
+
+
+def keep(read):
+    """Keep `read`, {key: (word, probs)} of reads made at once for plan()'s keys: what recognised() finds for them (and counts
+    as read now, not as found)."""
+    for k, (word, probs) in read.items():
+        _MEMO[k] = (word, tuple(probs))
+    COUNTS["miss"] += len(read)
+    COUNTS["hit"] -= len(read)
 
 
 def _pack(got):

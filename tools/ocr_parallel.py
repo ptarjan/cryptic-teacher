@@ -16,7 +16,8 @@ non-blocking flocks on small files in CORES_DIR:
             call, so the files held are the units running;
   x_<i>     an extra thread's token, held for the length of one call.
 A call may hold tokens x_0 .. x_(n-1), n = usable cores - RESERVE - the units
-running, at most MAX_EXTRA of them. A descriptor is opened in the process that
+running: MAX_EXTRA of them, or its even share of n (share(), at most MAX_SHARE) where the groups it reads keep that
+many threads busy (busy_threads). A descriptor is opened in the process that
 uses it, close-on-exec, and closed in a forked child (register_at_fork), so a
 flock is never inherited. Without the directory, flock or Linux, or with
 CT_OCR_PARALLEL=0, a call is the library's own."""
@@ -27,8 +28,12 @@ import threading
 import time
 from pathlib import Path
 
-#: Most extra threads one recogniser call takes (the caller's thread is one more).
+#: Extra threads every recogniser call may take whatever the others do (the caller's thread is one more).
 MAX_EXTRA = 3
+#: Most extra threads a call takes when the box has idle cores beyond that (share()). Each recogniser run in flight holds its
+#: own feature maps (a unit's RSS rose a median 131 MB, 75th percentile 262, while four ran: 44 live calls, 12-16), so two
+#: more than MAX_EXTRA add ~70 MB to a unit for the seconds a call lasts, and the widest group bounds the gain (busy_threads).
+MAX_SHARE = 5
 #: Most units counted, most extra tokens.
 MAX_UNITS = 64
 MAX_TOKENS = 32
@@ -180,6 +185,37 @@ def _units():
             os.close(fd)
     _STATE["count"] = (time.monotonic(), n)
     return n
+
+
+def share():
+    """Extra threads a call may ask for: MAX_EXTRA, or where the idle cores (cores - RESERVE - units, as take counts them)
+    are more than every unit running would take at MAX_EXTRA, each unit's even share of them, at most MAX_SHARE. Tokens
+    are taken first come, so a call asking for its share leaves the others theirs."""
+    try:
+        with _LOCK:
+            if not _claim_unit():
+                return MAX_EXTRA
+            units = max(1, _units())
+            idle = min(MAX_TOKENS, _cores() - RESERVE - units)
+    except (OSError, ImportError):
+        return MAX_EXTRA
+    return max(MAX_EXTRA, min(MAX_SHARE, idle // units))
+
+
+def busy_threads(img_list, parts):
+    """How many threads the groups `parts` of img_list keep busy: their summed padded area (lines x the widest line's
+    width/height, what the model is given) over the widest group's. The widest group takes one thread that long whatever
+    the rest do, so a thread past that count has no group to read."""
+    ratio = [img.shape[1] / float(img.shape[0]) for img in img_list]
+    area = [len(g) * max(ratio[i] for i in g) for g in parts]
+    return max(1, math.ceil(sum(area) / max(area))) if area else 1
+
+
+def extras(img_list, parts):
+    """The extra threads to ask take() for over img_list cut into `parts`: never fewer than MAX_EXTRA allowed (as before),
+    more up to share() when the groups keep that many busy."""
+    base = min(MAX_EXTRA, len(parts) - 1)
+    return max(base, min(share(), busy_threads(img_list, parts) - 1, len(parts) - 1))
 
 
 def take(want):
@@ -425,7 +461,7 @@ def install():
             providers = None
         if providers != ["CPUExecutionProvider"]:
             return original(self, img_list, return_word_box)
-        held = take(min(MAX_EXTRA, math.ceil(len(img_list) / self.rec_batch_num) - 1))
+        held = take(extras(img_list, groups(img_list, self.rec_batch_num)))
         if not held:
             return original(self, img_list, return_word_box)
         try:

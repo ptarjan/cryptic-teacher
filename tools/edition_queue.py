@@ -660,6 +660,10 @@ if _spec.get("unit", {}).get("kind") in ("scan", "read"):
     # RapidOCR's detectors' answers kept by their input (a sizing: the same input, the same answer).
     import ort_memo
     ort_memo.install()
+    # The solution grid's recogniser reads made side by side on idle cores (a sizing: each read is the same function of the
+    # same input, so the same words; ocr_parallel's tokens, CT_OCR_PARALLEL=0 off).
+    import grid_parallel
+    grid_parallel.install()
     if _snapshot is not None:
         os.close(_snapshot)
     sys.exit(unit_main(_spec))
