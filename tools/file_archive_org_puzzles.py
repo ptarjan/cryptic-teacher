@@ -17104,15 +17104,38 @@ GARBLED_FLAG = re.compile(r"^(['\"])(.+)\1: (.+)$")
 GARBLED_CONTEXT = ("a digit inside a word",)
 
 
+#: LOOKALIKE_FOLD: a reread (the VLM's close-up) and an OCR reader that differ in no more than the print's lookalikes read alike: the
+#: multiplication sign and x, 1/I/l, 0/O. The text kept is always the reread's own. Measured on the VLM corpus, the readers are the
+#: ones that slip ("Iay down", "2l across", "3ft x 2ft"). A reread's own 1 or 0 folds only in a token of figures alone: in a token with
+#: letters ("E11", "M1", "1S") it is the digit inside a word that GARBLED_CONTEXT must see printed alike, not a reader's letter.
+def alike_word(word):
+    """`word` (lower case) with the lookalikes folded: the multiplication sign is x, 1 and l are i, 0 is o."""
+    return re.sub(r"[1l]", "i", str(word).replace("\u00d7", "x")).replace("0", "o")
+
+
+def alike_foldable(word):
+    """Whether a reread's `word` may stand for a reader's lookalikes: no 1 or 0 in a token that holds letters too (LOOKALIKE_FOLD)."""
+    return not (re.search(r"[01]", word) and re.search(r"[a-z]", word))
+
+
+def words_alike(text, reread=False):
+    """words_of(`text`) with the lookalikes folded (LOOKALIKE_FOLD); a `reread`'s tokens that alike_foldable refuses are left as they
+    stand. Compared with the other reading's words_alike when words_of differ."""
+    text = unicodedata.normalize("NFKD", str(text or "").lower()).replace("\u00d7", "x")
+    return "".join(alike_word(tok) if not reread or alike_foldable(tok) else tok for tok in re.findall(r"[a-z0-9]+", text))
+
+
 def context_alike(mine, key, theirs):
     """Whether the token `key` of the reread's words `mine` stands in the reader's words `theirs` between the same neighbours
-    (a neighbour absent where `key` opens or closes the clue)."""
+    (a neighbour absent where `key` opens or closes the clue). Tokens that differ only in lookalikes are the same (LOOKALIKE_FOLD)."""
+    def same(a, b):
+        return a == b or (alike_foldable(a) and alike_word(a) == alike_word(b))
     for k, word in enumerate(mine):
         if word != key:
             continue
         left, right = mine[k - 1] if k else None, mine[k + 1] if k + 1 < len(mine) else None
-        if not any(w == key and (left is None or (i and theirs[i - 1] == left))
-                   and (right is None or (i + 1 < len(theirs) and theirs[i + 1] == right)) for i, w in enumerate(theirs)):
+        if not any(same(key, w) and (left is None or (i and same(left, theirs[i - 1])))
+                   and (right is None or (i + 1 < len(theirs) and same(right, theirs[i + 1]))) for i, w in enumerate(theirs)):
             return False
     return key in mine
 
@@ -17138,12 +17161,16 @@ def garbled_ends_alike(body, readers, cells):
         closing = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", str(text))
         if closing and clue_text.count_total(closing.group(1)) != cells:
             continue
-        theirs = re.findall(r"[a-z]+(?:'[a-z]+)?", str(text)[:closing.start() if closing else None].lower())
-        n = min(GARBLED_END, len(mine), len(theirs))
-        if n >= 2 and mine[-n:] == theirs[-n:]:
-            if closing:
-                return True
-            uncounted += 1
+        cut = str(text)[:closing.start() if closing else None].lower()
+        # a word the print broke at a line's end ("Con- fucianist") is one word in the reread: the reader's text is tried as it stands and joined
+        for theirs in (cut, re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", cut)):
+            theirs = re.findall(r"[a-z]+(?:'[a-z]+)?", theirs)
+            n = min(GARBLED_END, len(mine), len(theirs))
+            if n >= 2 and mine[-n:] == theirs[-n:]:
+                if closing:
+                    return True
+                uncounted += 1
+                break
     return uncounted >= 2
 
 
@@ -17238,7 +17265,12 @@ CLUE_NUMBER_WORD = r"(?<![\w(,\-])\d{1,2}\s+[A-Za-z]"
 def reader_equals(body, readers):
     """Whether an OCR reader of `readers` (their texts of the clue) has the words of the reread `body` and no others (CLOSEUP_NUMBER:
     a number or an odd token stands only on the two readings agreeing on the whole clue, as the BAND_ASK `exact` rule asks)."""
-    return any(words_of(ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(r)))) == words_of(body) for r in readers)
+    mine = words_alike(body, reread=True)
+    for r in readers:
+        text = ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(r)))
+        if words_of(text) == words_of(body) or words_alike(text) == mine:  # LOOKALIKE_FOLD
+            return True
+    return False
 
 
 def numbers_held(body, readers):
@@ -17279,7 +17311,7 @@ def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, 
         return None  # a letter-spaced word ("A m p h i b i a n") is respaced, never filed as it stands
     if SequenceMatcher(None, words_of(body), words_of(clue_text.head_off(str(theirs)))).ratio() < AGREE_SIMILAR:
         return None
-    if exact and not any(words_of(ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(r)))) == words_of(body) for r in readers):
+    if exact and not reader_equals(body, readers):
         return None  # BAND_ASK: the reread and an OCR reader are the two readers: a word they differ on is no clue
     if vouched is not None:
         vouched.extend(taken)
