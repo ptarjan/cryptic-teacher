@@ -36,6 +36,7 @@ Filing goes through write_puzzle_file like any fetcher; a number already on
 disk (rebuilt from the timesforthetimes blog) is never rewritten.
 """
 import argparse
+import collections
 import concurrent.futures
 import datetime
 import fcntl
@@ -44,6 +45,7 @@ import json
 import re
 from pathlib import Path
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -108,10 +110,48 @@ MISSES = CACHE / "narrow-misses.txt"
 TITLE_NUMBER = re.compile(r"(?:No\.?|Number)\s*\(?\s*0*(\d+)", re.I)
 
 
-#: Every status other than 200/403/404 fetch() met (429, 5xx): the Jumbo search
-#: stops when these pile up, rather than hammer a host that is pushing back.
-REFUSED = []
-MAX_REFUSED = 5
+#: How the feed's pushback is judged. A 5xx is retried after a growing pause
+#: (BACKOFF seconds) and is a refusal only if the retries fail too; a lone refusal
+#: among answers is noise. The run stops when refusals are sustained: REFUSAL_RUN
+#: in a row with no answer between, or at least REFUSAL_SHARE of the last
+#: REFUSAL_WINDOW requests. A 401 or 429 waits AUTH_PAUSE seconds and stops the
+#: run at once if it comes again. (A 403 or 404 is the feed's answer "not a
+#: puzzle", never a refusal.)
+BACKOFF = (2, 6, 20)
+AUTH_PAUSE = 60
+REFUSAL_RUN = 20
+REFUSAL_WINDOW = 200
+REFUSAL_SHARE = 0.5
+_RECENT = collections.deque(maxlen=REFUSAL_WINDOW)
+_RUN = [0]
+_STATE = threading.Lock()
+_SEEN_REFUSED = set()
+sleep_for = time.sleep
+
+
+class FeedPushback(RuntimeError):
+    """The feed is refusing: stop the search rather than hammer it."""
+
+
+def note(answered, code=None):
+    """Record one request's outcome for the sustained-refusal test."""
+    with _STATE:
+        _RECENT.append(answered)
+        _RUN[0] = 0 if answered else _RUN[0] + 1
+        if code:
+            _SEEN_REFUSED.add(code)
+
+
+def check_refusals():
+    """Raise FeedPushback when refusals are sustained (see BACKOFF's comment)."""
+    with _STATE:
+        recent = list(_RECENT)
+        run = _RUN[0]
+        seen = sorted(_SEEN_REFUSED)
+    if run >= REFUSAL_RUN or (len(recent) >= REFUSAL_WINDOW // 2 and
+                              recent.count(False) / len(recent) >= REFUSAL_SHARE):
+        raise FeedPushback(f"the feed refused {run} requests running and "
+                           f"{recent.count(False)} of the last {len(recent)} (codes {seen}); stopped")
 
 
 def fetch(date, pid):
@@ -124,7 +164,8 @@ def fetch_result(date, pid):
     host really answered (200, or 403/404 for "not a puzzle"). A request that
     failed or was refused after its retries is (None, False): not a miss."""
     url = URL.format(date=date.strftime("%Y%m%d"), id=pid)
-    for _ in range(3):
+    waits, paused = list(BACKOFF), False
+    while True:
         try:
             # Probes run on up to 16 threads, so this takes the host's UA and
             # timeout from tools/http_fetch.py but not its per-request gap or
@@ -132,14 +173,31 @@ def fetch_result(date, pid):
             policy = http_fetch.policy_for(url)
             req = urllib.request.Request(url, headers={"User-Agent": policy.ua})
             with urllib.request.urlopen(req, timeout=policy.timeout) as r:
-                return json.loads(r.read())["data"], True
+                data = json.loads(r.read())["data"]
+            note(True)
+            return data, True
         except urllib.error.HTTPError as e:
             if e.code in (403, 404):
+                note(True)
                 return None, True
-            REFUSED.append(e.code)
+            if e.code in (401, 429):
+                note(False, e.code)
+                if paused:
+                    raise FeedPushback(f"the feed answered {e.code} again after a pause; stopped")
+                paused = True
+                sleep_for(AUTH_PAUSE)
+                continue
+            if waits:
+                sleep_for(waits.pop(0))
+                continue
+            note(False, e.code)
+            return None, False
         except (urllib.error.URLError, TimeoutError, ValueError):
-            continue
-    return None, False
+            if waits:
+                sleep_for(waits.pop(0))
+                continue
+            note(False)
+            return None, False
 
 
 def kind_of(data):
@@ -740,8 +798,7 @@ def find_jumbo(pool, number, dates, centres_of, log=print, kind=JUMBO):
                                     f"{data['copy'].get('title')!r} {date} id {i}")
                             if number_of(data) == number:
                                 got = (date, i, data)
-                    if len(REFUSED) > MAX_REFUSED:
-                        raise RuntimeError(f"the feed answered {sorted(set(REFUSED))}; stopped")
+                    check_refusals()
                     if got:
                         log(f"No {number}: {got[0]} id {got[1]} ({len(tried)} probes)")
                         return got
@@ -870,8 +927,7 @@ def control(date, lo, hi, pool, log=print):
             for i, data in zip(chunk, pool.map(lambda i, day=day: fetch(day, i), chunk)):
                 if data:
                     found.append(f"{i} {data['copy'].get('crosswordtype')!r} {data['copy'].get('title')!r}")
-            if len(REFUSED) > MAX_REFUSED:
-                raise RuntimeError(f"the feed answered {sorted(set(REFUSED))}; stopped")
+            check_refusals()
         log(f"{day} ({day:%A}) ids {lo}-{hi}: {len(found)} puzzles")
         for line in found:
             log(f"  {line}")
@@ -896,8 +952,7 @@ def probe_window(date, centre, pool, tried):
         for at in range(0, len(ids), CHUNK):
             chunk = ids[at:at + CHUNK]
             hits += [(i, d) for i, d in zip(chunk, pool.map(lambda i: fetch(date, i), chunk)) if d]
-            if len(REFUSED) > MAX_REFUSED:
-                raise RuntimeError(f"the feed answered {sorted(set(REFUSED))}; stopped")
+            check_refusals()
         if hits:
             return hits
     return []
@@ -986,8 +1041,7 @@ def sweep(dates, pool, ids_by_date, log=print):
                     hits.append((i, data))
                 elif not ok:
                     bad.append(i)
-            if len(REFUSED) > MAX_REFUSED:
-                raise RuntimeError(f"the feed answered {sorted(set(REFUSED))}; stopped")
+            check_refusals()
         for i in list(bad):
             data, ok = fetch_result(date, i)
             if ok:
@@ -1020,8 +1074,7 @@ def scan(date, lo, hi, pool, log=print):
                 durable(lambda i=i, data=data: None if cache_path(date, i).exists() else
                         cache_path(date, i).write_text(json.dumps(data, ensure_ascii=False),
                                                        encoding="utf-8"), log)
-        if len(REFUSED) > MAX_REFUSED:
-            raise RuntimeError(f"the feed answered {sorted(set(REFUSED))}; stopped")
+        check_refusals()
     return len(ids)
 
 

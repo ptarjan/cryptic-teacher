@@ -334,6 +334,68 @@ check("the sweep probes the window (known ids either side of the date, not its o
       "Christmas days are swept",
       "(1, 1110) (1, 1110, 1110, 1, 0) 2 ['20160312-1080.json'] None 5", swept())
 
+def pushback():
+    """Stray 5xx among answers never stop a run; sustained refusal does; a 429 that comes
+    again after the pause stops it at once; a 5xx is retried after growing pauses."""
+    import io
+    import urllib.error
+    out = []
+
+    def reset():
+        f._RECENT.clear()
+        f._RUN[0] = 0
+        f._SEEN_REFUSED.clear()
+
+    reset()
+    for k in range(400):  # a refusal every 10th request, for 400 requests
+        f.note(k % 10 != 0, 503 if k % 10 == 0 else None)
+        f.check_refusals()
+    out.append("stray ok")
+    reset()
+    try:
+        for _ in range(f.REFUSAL_RUN):
+            f.note(False, 503)
+            f.check_refusals()
+        out.append("run not stopped")
+    except f.FeedPushback:
+        out.append("run stops")
+    reset()
+    try:
+        for k in range(f.REFUSAL_WINDOW):  # a refusal every other request: share 0.5
+            f.note(k % 2 == 0, 503 if k % 2 else None)
+            f.check_refusals()
+        out.append("share not stopped")
+    except f.FeedPushback:
+        out.append("share stops")
+    reset()
+    pauses = []
+    f.sleep_for = pauses.append
+    codes = iter([503, 503, None])
+
+    def urlopen(req, timeout=0):
+        code = next(codes)
+        if code:
+            raise urllib.error.HTTPError("u", code, "x", {}, io.BytesIO(b""))
+        return io.BytesIO(b'{"data": {"copy": {}}}')
+
+    f.urllib.request.urlopen = urlopen
+    got = f.fetch_result(datetime.date(2016, 1, 2), 5)
+    out.append(f"{got[1]} {pauses}")
+    codes = iter([429, 429])
+    pauses.clear()
+    try:
+        f.fetch_result(datetime.date(2016, 1, 2), 6)
+        out.append("429 not stopped")
+    except f.FeedPushback:
+        out.append(f"429 stops after {pauses}")
+    reset()
+    return " | ".join(out)
+
+
+check("stray refusals never stop a run, a sustained run or share does, a 5xx is retried after "
+      "growing pauses, a repeated 429 stops it at once",
+      "stray ok | run stops | share stops | True [2, 6] | 429 stops after [60]", pushback())
+
 check("a title with the number alone still numbers the puzzle",
       "[1296, 3000, 26826, 1284]",
       str([f.number_of({"copy": {"title": t}}) for t in (
