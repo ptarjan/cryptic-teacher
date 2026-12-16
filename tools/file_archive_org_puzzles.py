@@ -17022,6 +17022,23 @@ GARBLED_VOUCH = ("not a word", "a word misread as a name", "a letter lost from a
                  "a capital inside a word", "an earlier word repeated inside the clue")
 REPEATED = "an earlier word repeated inside the clue"
 GARBLED_FLAG = re.compile(r"^(['\"])(.+)\1: (.+)$")
+#: CLOSEUP_CONTEXT: "a digit inside a word" ("IQ=150", "non-22dns", ".25 + n = 64") stands when the reread and an OCR reader print it
+#: alike between the same two words: two readings agree on it, as agreed_tokens' VLM + one reader do for a stray letter or a name.
+#: A lone letter ("s", a lost apostrophe) is not taken: the reading would have to be mended, not kept as it stands.
+GARBLED_CONTEXT = ("a digit inside a word",)
+
+
+def context_alike(mine, key, theirs):
+    """Whether the token `key` of the reread's words `mine` stands in the reader's words `theirs` between the same neighbours
+    (a neighbour absent where `key` opens or closes the clue)."""
+    for k, word in enumerate(mine):
+        if word != key:
+            continue
+        left, right = mine[k - 1] if k else None, mine[k + 1] if k + 1 < len(mine) else None
+        if not any(w == key and (left is None or (i and theirs[i - 1] == left))
+                   and (right is None or (i + 1 < len(theirs) and theirs[i + 1] == right)) for i, w in enumerate(theirs)):
+            return False
+    return key in mine
 
 
 def garbled_vouchable(why):
@@ -17071,21 +17088,24 @@ def garbled_box(box, size):
 def garbled_own(text, lid, cells):
     """`text`, a reread of a clue's band, cut to the clue's own lines when the band held more: from the line that opens on the light's
     number to the first line closing on a count that fills `cells` (a neighbour's line over it or under it, the band's overreach).
-    A reply already opening on the number, or finding no such span, is returned as it was."""
+    CLOSEUP_OWN: a reply that already opens on the number is cut too when its clue closes before the reply ends (the clue below
+    stood under it: "15 Nroht the skate (9). / 3 In fiction they went abroad / (9)"), and a line that opens on another clue's number
+    ends the span before its count is looked at (13's lost count, then "14 Easy to understand (5)" with the same count, ran
+    two clues together). A reply with no such span is returned as it was."""
     text = str(text or "")
     number = lid.split("-")[0]
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
-    if not lines or re.match(rf"\W{{0,3}}0?{number}\b", lines[0]):
+    if not lines:
         return text
     for i, ln in enumerate(lines):
         if not re.match(rf"\W{{0,3}}0?{number}\b", ln):
             continue
         for j in range(i, len(lines)):
+            if j > i and re.match(r"\W{0,3}\d{1,2}\b\s*[A-Za-z]", lines[j]):
+                break
             closing = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", lines[j])
             if closing and clue_text.count_total(closing.group(1)) == cells:
                 return " ".join(lines[i:j + 1])
-            if j > i and re.match(r"\W{0,3}\d{1,2}\b\s*[A-Za-z]", lines[j]):
-                break
         break
     return text
 
@@ -17125,12 +17145,38 @@ def garbled_vouched(body, readers, enum, cells, printed):
         if flag and flag.group(3) == REPEATED and flag.group(2) in vouched:
             why = rest(held)
             flag = GARBLED_FLAG.match(why or "")
-        if not flag or flag.group(3) not in GARBLED_VOUCH or len(vouched) > 4 or flag.group(2) in vouched:
+        if not flag or flag.group(3) not in (*GARBLED_VOUCH, *GARBLED_CONTEXT) or len(vouched) > 4 or flag.group(2) in vouched:
             return why, vouched
         key = flag.group(2).strip(ocr_clues.EDGE).lower()
-        if not any(ours(t).count(key) >= mine.count(key) for t in readers):
+        if flag.group(3) in GARBLED_CONTEXT:
+            if not any(context_alike(mine, key, ours(t)) for t in readers) or not reader_equals(body, readers):
+                return why, vouched
+        elif not any(ours(t).count(key) >= mine.count(key) for t in readers):
             return why, vouched
         vouched.append(flag.group(2))
+
+
+CLUE_NUMBER_WORD = r"(?<![\w(,\-])\d{1,2}\s+[A-Za-z]"
+
+
+def reader_equals(body, readers):
+    """Whether an OCR reader of `readers` (their texts of the clue) has the words of the reread `body` and no others (CLOSEUP_NUMBER:
+    a number or an odd token stands only on the two readings agreeing on the whole clue, as the BAND_ASK `exact` rule asks)."""
+    return any(words_of(ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(r)))) == words_of(body) for r in readers)
+
+
+def numbers_held(body, readers):
+    """Whether every number that opens a word inside the reread `body` ("with 13 expression", "5 dn. of 13 ac.") stands in an OCR
+    reader of `readers` (its texts of the clue) before the same word: the two readings print the reference alike, so it is the
+    clue's own and no neighbour's number run in (CLOSEUP_NUMBER)."""
+    def toks(t):
+        return [w.strip(ocr_clues.EDGE).lower() for w in str(t).split()]
+    mine = [w.strip(ocr_clues.EDGE).lower() for w in body.split()]
+    found = [(mine[k], mine[k + 1]) for k in range(len(mine) - 1) if re.fullmatch(r"\d{1,2}", mine[k]) and re.match(r"[a-z]", mine[k + 1])
+             and not (k and mine[k - 1].endswith((",", "-")))]
+    if not found or re.match(r"\W*(?:(?:and|or)\s+|&\s*)?\d", body):
+        return False  # a shared head's rest ("and 6 A chance", "13 & 14 What one means") is the clue's head, not its words
+    return all(any((n, w) in list(zip(toks(t), toks(t)[1:])) for t in readers) for n, w in found) and reader_equals(body, readers)
 
 
 def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, exact=False):
@@ -17150,8 +17196,8 @@ def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, 
         enum = ocr_clues.GridCount(cells)  # GARBLED_COUNTLESS: the light's own length, as a count the print lost is taken
     else:
         return None
-    if len(re.findall(r"[A-Za-z]{2,}", body)) < 2 or re.search(r"(?<![\w(,\-])\d{1,2}\s+[A-Za-z]", body):
-        return None
+    if len(re.findall(r"[A-Za-z]{2,}", body)) < 2 or (re.search(CLUE_NUMBER_WORD, body) and not numbers_held(body, readers)):
+        return None  # a number before a word is a neighbour's clue run in, unless an OCR reader holds it so too (a reference: "with 13 expression")
     why, taken = garbled_vouched(body, readers, enum, cells, printed)
     if why or not body or not ocr_clues.tokens(body) or ocr_clues.merged(body) or ocr_clues.spaced_runs(body.split()):
         return None  # a letter-spaced word ("A m p h i b i a n") is respaced, never filed as it stands
