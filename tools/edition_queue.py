@@ -720,6 +720,7 @@ import plan_fork
 import plan_parallel
 import plan_saved
 import plan_stages
+import plan_verdicts
 import refetch_purge
 import scan_queue
 import solution_serving
@@ -731,6 +732,7 @@ ask_log_fold.install(fa)
 # tallies are kept under (plan_saved.code_files), as this process loaded them, before a later pull moves the files.
 plan_saved.identity()
 plan_saved.tally_identity()
+plan_verdicts.identity()  # the verdicts' code, as this process loaded it: each paper's plan child inherits the answer
 print(f"plan code identity: {plan_saved.mode() or 'not worked out'}", flush=True)
 
 #: Modules the queue process reaches only through lazy imports of the blog filers' paths (clues_only's
@@ -2150,6 +2152,14 @@ def saved_paper_plan(key, cache, reread, asked, stamps, out=None):
             return sc, rd
     if out is not None and plan_saved.why_not() not in ("", "none saved", "CT_PLAN_SAVED=0"):
         out.append(f"{key}: saved plan not taken ({plan_saved.why_not()}); planned afresh")
+    # In a plan child's own child (it exits with the plan): each edition's verdicts the last fresh plan worked out stand while its
+    # row, held puzzles and reasons are as they were (plan_verdicts), so only what a push moved is asked of the reasons again.
+    verdicts = None
+    if _OWN_CHILD[0]:
+        try:
+            verdicts = plan_verdicts.begin(fa, paper, cache, reread, fa.ledger_of(cache, paper), stamp, out)
+        except Exception as e:
+            log(f"{key}: saved verdicts not read ({type(e).__name__}: {e}); planned afresh")
     sc, rd = fa.plan(paper, cache, reread=reread, asked=asked)
     rd = trial_also(rd, cache, paper)
     try:
@@ -2157,6 +2167,11 @@ def saved_paper_plan(key, cache, reread, asked, stamps, out=None):
                         fa._PLANNED_DIRS.get((str(cache), paper.key)))
     except Exception:
         pass
+    if verdicts is not None:
+        try:
+            verdicts.finish(out)
+        except Exception:
+            verdicts.uninstall()
     return sc, rd
 
 
