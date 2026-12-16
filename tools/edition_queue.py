@@ -704,6 +704,7 @@ import gale_mephisto_read
 import gale_tls_read
 import first_reads
 import reason_changes
+import reason_trials
 import gale_listener
 import hot_reload
 import media_manifest
@@ -1045,6 +1046,7 @@ def arrange_first_reads(planned, out=None):
         if scouts:
             scans = first_reads.scouts_scans(scans, scouts)
         new = again_forward(new)
+        new = trial_forward(new, scans, out)
         return (scans_by_first_reads(scans, new), new, *planned[2:])
     except Exception as e:
         if out is not None:
@@ -2142,6 +2144,7 @@ def saved_paper_plan(key, cache, reread, asked, stamps, out=None):
     if out is not None and plan_saved.why_not() not in ("", "none saved", "CT_PLAN_SAVED=0"):
         out.append(f"{key}: saved plan not taken ({plan_saved.why_not()}); planned afresh")
     sc, rd = fa.plan(paper, cache, reread=reread, asked=asked)
+    rd = trial_also(rd, cache, paper)
     try:
         plan_saved.save(key, cache, reread, asked, stamp, fa.ledger_of(cache, paper), sc, rd,
                         fa._PLANNED_DIRS.get((str(cache), paper.key)))
@@ -2769,6 +2772,11 @@ class BandYield:
         except (OSError, ValueError):
             return 0, 0
         self.noted(unit, got.get("puzzles", 0), got.get("filed", 0), got.get("whole"))
+        try:
+            for line in TRIALS.note(unit, got.get("whole") or 0, got.get("filed") or 0, trial_stamps()):
+                log(line)
+        except Exception:
+            pass
         wrote = max(got.get("filed", 0) or 0, got.get("whole") or 0)
         if secs is not None:
             # New whole puzzles alone: 12-04, updates to held files and files still missing answers counted as much as a
@@ -2848,6 +2856,70 @@ def again_forward(reads):
     rest = [u for u in reads if id(u) not in ids]
     at = next((i for i, u in enumerate(rest) if never_read_unit(u)), len(rest))
     return rest[:at] + sorted(mine, key=lambda u: u["again"]) + rest[at:]
+
+
+TRIALS = reason_trials.Tally()
+
+
+def trial_stamps():
+    """{reason text: when it landed (epoch seconds)} of the registered reasons that name a REREAD."""
+    if not _TRIAL_STAMPS:
+        fix_reasons.registered()
+        _TRIAL_STAMPS.append(reason_trials.stamps_of(fix_reasons.STAMPS, fix_reasons._utc))
+    return _TRIAL_STAMPS[0]
+
+
+_TRIAL_STAMPS = []
+
+
+def trial_forward(reads, scans=(), out=None, now=None):
+    """`reads` with the pages of each reason on trial (reason_trials: landed in the last TRIAL_DAYS, fewer than TRIAL_PAGES of its pages
+    read since) that it still needs marked "trial" and put ahead of every ordinary read, after the solution reads (which lead every
+    other reread), spread over papers and decades, at most FRONT_MAX of them in all; one log line in `out`. The reads since landing
+    are the class-yield rows of the reason and the trial tally (members: a page due for an older reason too counts). Marked units
+    carry the mark in the saved plan, so a re-exec keeps it, and every plan makes it again."""
+    now = time.time() if now is None else now
+    with CLASS_YIELD.lock:
+        CLASS_YIELD.load()
+        rows = list(CLASS_YIELD.rows)
+    stamps = trial_stamps()
+    need = reason_trials.needs(stamps, now, rows, TRIALS.get())
+    if not need:
+        return reads
+    waiting = {(u["paper"], u["rel"]) for u in scans}
+
+    def ready(u):
+        return (u["paper"], u["rel"]) not in waiting and not any((u["paper"], n) in waiting for n in u.get("needs") or ())
+
+    def skip(u):
+        return solution_unit(u) or u.get("rank", 0) >= fa.BLANKET or (u.get("reason") or "") in CHECKS_MODEL
+    picks = reason_trials.pick(reads, need, ready, skip)
+    if not picks:
+        return reads
+    at = next((i for i, u in enumerate(reads) if not solution_unit(u)), 0)
+    if out is not None:
+        by = collections.Counter(r for _, r in picks)
+        out.append(f"reason trials: {len(picks)} pages of {len(by)} of {len(need)} reasons on trial brought forward "
+                   f"({reason_trials.TRIAL_PAGES} reads since landing each, at most {reason_trials.FRONT_MAX}), "
+                   f"{len({reads[n].get('paper') for n, _ in picks})} papers; at most "
+                   f"{reason_trials.trial_cap(mem_gate.unit_ceiling())} run together")
+    return reason_trials.forward(reads, picks, at)
+
+
+def trial_also(reads, cache, paper):
+    """`reads` (one paper's fa.plan answer) with the trial reasons each page of a registered reason is also due for marked ("also",
+    reason_trials.also_due) from the paper's ledger rows, already folded by the plan; any failure leaves them as they are."""
+    try:
+        now = time.time()
+        stamps = trial_stamps()
+        registered = fix_reasons.registered().values()
+        dues = {r.text: r.due for r in registered if r.due is not None and reason_trials.on_trial(stamps.get(r.text), now)}
+        if not dues:
+            return reads
+        known = fa._planned_known(fa.ledger_of(cache, paper))
+        return reason_trials.also_due(reads, known.get, dues, {r.text for r in registered})
+    except Exception:
+        return reads
 
 
 def stale_rescan(unit):
@@ -6521,15 +6593,21 @@ class _SlotBalancer:
         self.cpu_capped = False
         self.reason_other = {}  # reason -> whether a unit of another reason is queued and untried
         # Fix rereads and never-read reads share the slots by measured writes per unit-hour (fix_quota).
-        self.fix_live = sum(1 for _, (v, _at) in self.units_running() if reads_class(v) == "fix")
+        # A trial read (reason_trials) is no part of either class's count: it has its own share, a quarter of the ceiling at most.
+        self.fix_live = sum(1 for _, (v, _at) in self.units_running() if reads_class(v) == "fix" and not v.get("trial"))
         self.never_floor = never_read_floor(mem_gate.unit_ceiling())
-        self.never_live = sum(1 for _, (v, _at) in self.units_running() if never_read_unit(v))
+        self.never_live = sum(1 for _, (v, _at) in self.units_running() if never_read_unit(v) and not v.get("trial"))
+        self.trial_live = collections.Counter(v["trial"] for _, (v, _at) in self.units_running() if v.get("trial") and v.get("kind") == "read")
+        self.trial_cap = reason_trials.trial_cap(mem_gate.unit_ceiling())
+        self.trial_seen = {}  # reason -> its reads since landing, once a pass (trial_pass)
+        self.trial_tally = TRIALS.get()
         self.scout_live = sum(1 for _, (v, _at) in self.units_running() if v.get("scout"))
         self.never_waits = None
         self.first_scans = None  # (paper, rel) of the pages queued never-read reads wait on (feeds_first_read), once a pass
         self.fix_exploring = sum(1 for _, (v, _at) in self.units_running()
-                                 if reads_class(v) == "fix" and not CLASS_YIELD.first_reads_done(v))
-        self.fix_live_by = collections.Counter((v.get("reason") or "") for _, (v, _at) in self.units_running() if reads_class(v) == "fix")
+                                 if reads_class(v) == "fix" and not v.get("trial") and not CLASS_YIELD.first_reads_done(v))
+        self.fix_live_by = collections.Counter((v.get("reason") or "") for _, (v, _at) in self.units_running()
+                                               if reads_class(v) == "fix" and not v.get("trial"))
         # The slots each due fix reason's own measured yield earns (fix_split), not the class's pooled rate: 12-13, the pooled
         # 4.66 against never-read 7.91 gave the whole class one slot while its best reasons wrote more than never-read.
         self.fix_split = CLASS_YIELD.split(self.fix_due(), mem_gate.unit_ceiling(), reason_cap_for(mem_gate.unit_ceiling()))
@@ -6583,6 +6661,28 @@ class _SlotBalancer:
         waiting rereads and another scan runs already (one keeps measuring it). Not the Times papers' scans."""
         return (self.idle_relax < 1 and self.scan_better(v) is False and not newest_first(v)
                 and any(w["kind"] == "scan" for _, (w, _) in self.units_running()))
+
+    def trial_pass(self, v):
+        """Whether read `v`, a page picked for its reason's trial (trial_forward, reason_trials: "trial"), starts past the class caps now
+        (the non-Times cap, the fix share, the slot reserve, the cpu-only cap, the reason cap): the trial reads running are under a quarter of
+        the unit ceiling, its reason's reads since landing and its running ones are under TRIAL_PAGES, and the slots the never-read pages'
+        floor keeps are left (the test a solution read is held by). It does not yield to waiting solution reads as a fix reread does
+        (fix_yields): with ~1,000 solution reads ready that yield never let a trial start; the quarter is the bound, and the solution
+        reads keep the rest of the ceiling beside the never-read half."""
+        reason = v.get("trial")
+        if not reason or v.get("kind") != "read":
+            return False
+        if sum(self.trial_live.values()) >= self.trial_cap:
+            return False
+        if reason not in self.trial_seen:
+            stamp = trial_stamps().get(reason)
+            self.trial_seen[reason] = (reason_trials.TRIAL_PAGES if stamp is None or not reason_trials.on_trial(stamp, time.time()) else
+                                       reason_trials.reads_since(reason, stamp, CLASS_YIELD.rows, self.trial_tally))
+        if self.trial_seen[reason] + self.trial_live.get(reason, 0) >= reason_trials.TRIAL_PAGES:
+            return False
+        if never_read_floor_held(self.ceiling_left, self.never_live + self.waited_live, self.never_read_waits(), self.never_floor):
+            return False
+        return True
 
     def fix_held(self, v):
         """Whether the fix share refuses unit `v` now (the walk's fix-share gate)."""
@@ -6972,6 +7072,8 @@ class _RankPicker:
         'never read' units (cap 2) while the only other units queued were Times fix rereads the fix share
         refused (and Gale-fetch ones at their own cap): the cap counted them as waiting work, the fix share
         held them, and 4 slots stayed empty for an hour. A held-back class that cannot start holds nothing."""
+        if self.trial_pass(v):
+            return False
         if self.non_times_gate(v):
             return True
         if self.scout_held(v):
@@ -7083,7 +7185,8 @@ class _RankPicker:
             if laptop_hold.held(u):  # on the laptop's list (tools/laptop_ocr.py): not started here until the hold's expiry
                 self.tried.add(ukey)
                 continue
-            if self.non_times_gate(u):
+            trial = self.trial_pass(u)  # a trial read passes the class caps below (the memory, load and VLM gates still hold it)
+            if not trial and self.non_times_gate(u):
                 # Times first: the slots left are for its scans and reads. A never-read read of another paper
                 # passes once the fix rereads (the Times' included) hold the share their yield earns: the
                 # slots past that share are the never-read reads', whichever paper.
@@ -7102,20 +7205,20 @@ class _RankPicker:
                 self.gate_hits["scan yield"] = self.gate_hits.get("scan yield", 0) + 1
                 continue
             # (Fill picks too: a GPU-fill fix reread starts only inside the share, or as the one exploring read.)
-            if self.fix_held(u):
+            if not trial and self.fix_held(u):
                 self.fix_capped_n += 1  # the fix rereads hold their share of slots by yield; never-read reads start
                 self.gate_hits["fix share"] = self.gate_hits.get("fix share", 0) + 1
                 continue
-            if not uslot.startswith("fetch ") and self.reserve_held(u):
+            if not trial and not uslot.startswith("fetch ") and self.reserve_held(u):
                 self.reserve_hit = True  # the last slots are for reads that ask the VLM
                 self.gate_hits["slot reserve"] = self.gate_hits.get("slot reserve", 0) + 1
                 continue
-            if (self.cpu_cap is not None and self.cpu_live >= self.cpu_cap and cpu_only_unit(u) and ukey not in self.fill_keys
+            if (not trial and self.cpu_cap is not None and self.cpu_live >= self.cpu_cap and cpu_only_unit(u) and ukey not in self.fill_keys
                     and not self.feeder_scan(u) and not (self.listener_wide and uslot == "listener")):  # no VLM-asking read is due to keep slots for
                 self.cpu_capped = True  # the GPU is underfed: the rest of the ceiling is for reads that ask the VLM
                 self.gate_hits["cpu-only cap"] = self.gate_hits.get("cpu-only cap", 0) + 1
                 continue
-            if (self.reason_cap and u["kind"] != "fetch" and u.get("reason") and not solution_unit(u) and not again_first(u) and not self.fill_bypass(u)
+            if (not trial and self.reason_cap and u["kind"] != "fetch" and u.get("reason") and not solution_unit(u) and not again_first(u) and not self.fill_bypass(u)
                     and self.reason_live.get(u["reason"], 0) >= self.cap_for(u["reason"]) and self.others_wait(u["reason"])):
                 self.reason_capped.append((self.reason_live.get(u["reason"], 0), u["reason"]))
                 self.gate_hits["reason cap"] = self.gate_hits.get("reason cap", 0) + 1
@@ -7203,10 +7306,13 @@ class _RankPicker:
             self.live_scans += u["kind"] == "scan"
             self.cpu_live += cpu_only_unit(u)
             self.non_times_live += non_times_unit(u, self.times_papers)
-            self.fix_live += reads_class(u) == "fix"
-            if reads_class(u) == "fix":
+            if trial:
+                self.trial_live[u["trial"]] += 1
+                self.trial_seen.pop(u["trial"], None)
+            self.fix_live += reads_class(u) == "fix" and not trial
+            if reads_class(u) == "fix" and not trial:
                 self.fix_live_by[u.get("reason") or ""] += 1
-            self.never_live += never_read_unit(u)
+            self.never_live += never_read_unit(u) and not trial
             self.scout_live += bool(u.get("scout"))
             if u["kind"] == "scan":
                 self.waited_live += (u["paper"], u["rel"]) in self.waited
@@ -7217,7 +7323,7 @@ class _RankPicker:
             # A fix reason's first (measuring) reads take one slot past the share together: count each one
             # begun in this walk, else every new reason in one walk got its own (12-02: four 1930s Gale
             # Times first reads started in one walk at 23:58 UTC while the share held 1 slot).
-            self.fix_exploring += reads_class(u) == "fix" and not CLASS_YIELD.first_reads_done(u)
+            self.fix_exploring += reads_class(u) == "fix" and not trial and not CLASS_YIELD.first_reads_done(u)
             if self.reason_cap and u["kind"] != "fetch" and u.get("reason"):
                 self.reason_live[u["reason"]] = self.reason_live.get(u["reason"], 0) + 1
             self.charged += cost
