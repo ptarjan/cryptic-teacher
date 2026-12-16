@@ -3308,6 +3308,72 @@ def fix_yields_to_solutions(ready, slots):
     return ready > 0 and slots <= ready
 
 
+#: The reasons whose rows are what a rescan reason's headings feed: such a reason's own read writes nothing (its edition's read is "not
+#: due" once the scan is made: 12-16 11:36-12:37, 62 of 93 starts, 64 of 73 rescans gained a solution heading), and the puzzles
+#: those headings complete are written by the "inputs changed" rereads of their editions (solutionsSeen moved), under that reason.
+FEEDS = ("inputs changed",)
+
+
+@functools.lru_cache(maxsize=None)
+def feeder_reasons():
+    """The texts of the registered reasons that rescan a page for solution headings (a `rescan` hook and `solution`): the work of their
+    reads is the scan, so their rows alone read as zero (solution_outranked pools them with FEEDS')."""
+    return frozenset(r.text for r in fix_reasons.registered().values() if r.rescan is not None and r.solution)
+
+
+def reason_seen(rows, now, past, reasons):
+    """[reads, wrote, unit-hours] of the reads of any class whose reason is one of `reasons`, ended in the last CLASS_HOURS among `rows`,
+    on top of `past` (ClassYield.past: the fix reads that left the window). fix_seen's, but for reads of a class other than "fix" too:
+    a solution read is classed "new" when it is no fix reread (reads_class)."""
+    window = now - CLASS_HOURS * 3600
+    got = [0, 0, 0.0]
+    for r in reasons:
+        for i, v in enumerate((past or {}).get(r, ())):
+            got[i] += v
+    for when, _c, r, w, s in rows:
+        if r in reasons and when >= window:
+            got[0], got[1], got[2] = got[0] + 1, got[1] + w, got[2] + s / 3600.0
+    return got
+
+
+def reason_rate(wrote, hours):
+    """New puzzles per unit-hour as fix_split rates a fix reason (the prior of CLASS_PRIOR_RATE for a unit-hour added)."""
+    return (wrote + CLASS_PRIOR_RATE) / (hours + 1.0)
+
+
+def fix_bar(rows, now, past, reason):
+    """The rate fix reason `reason` writes (reason_rate over its own fix reads; the prior alone while none is measured): the bar a
+    solution reason must reach to hold the fix reread back (solution_outranked)."""
+    _n, wrote, hrs = fix_seen(rows, now, past).get(reason, (0, 0, 0.0))
+    return reason_rate(wrote, hrs)
+
+
+def solution_outranked(rows, now, past, reason, bar, feeders=frozenset()):
+    """Whether solution reason `reason` is measured to complete fewer new puzzles per unit-hour than `bar` (fix_bar of a fix reason): its
+    reads (FIRST_READS of them, the unit-hour `measured` asks) are in the rows and rate below it. A reason not yet measured is not: it
+    leads as it did (Paul 12-06, "focus the scan readings on getting solutions"). A feeder (feeder_reasons) is rated with the
+    reasons its headings feed (FEEDS), its own rows holding no write for what its rescans made possible: the pool counts every
+    "inputs changed" write, whichever heading made it, so it flatters the feeder and never reads it as zero.
+    12-16: the two heading-rescan reasons wrote 35 in 7.1 unit-hours (4.9) beside 18-20 for the blank-page and held-clue rereads
+    that waited on them; pooled with the "inputs changed" rows (104 in 4.3) they rate 12."""
+    reads, wrote, hrs = reason_seen(rows, now, past, (reason,))
+    if reason in feeders:
+        _n, more, hours = reason_seen(rows, now, past, FEEDS)
+        wrote, hrs = wrote + more, hrs + hours
+    if not measured(reads, hrs, wrote, class_rate(rows, "new", now)):
+        return False
+    return reason_rate(wrote, hrs) < bar
+
+
+def fix_reread_gone(row):
+    """Whether a fix reread queued from an older plan finds nothing due of `row`, its edition's last ledger row now (its scan standing):
+    no fix reason at all (fa.fix_reason: the call due_reason ends on, so the unit's own process would end "not due"). 12-16 11:36-12:37:
+    71 of 502 starts of the heading-reading reasons in the log's tail were an edition a rescan (a sibling reason's, in another
+    unit) had stamped since the plan, each a process start of 13-55 s that counted as a solution read ready to start. A row whose
+    scan is to be made again (scan_current false: a rescan reason's) is not gone: that read's work is the scan."""
+    return bool(row) and "inputs" in row and fa.fix_reason(row) is None
+
+
 class ClassYield:
     """The recent finished reads per class (reads_class): [when, class, reason, wrote, secs], kept in a file
     so the hourly reload keeps them. `past` (in its own file, `past_path`): for each fix reason the reads, writes and unit-hours
@@ -3415,6 +3481,13 @@ class ClassYield:
                 self.again = (now, hours < CLASS_PRIOR_HOURS
                               or class_rate(self.rows, "again", now) >= class_rate(self.rows, "new", now))
         return self.again[1]
+
+    def solution_outranked(self, reason, fix):
+        """Whether solution reason `reason` rates below fix reason `fix` (solution_outranked)."""
+        with self.lock:
+            self.load()
+            now = self.clock()
+            return solution_outranked(self.rows, now, self.past, reason, fix_bar(self.rows, now, self.past, fix), feeder_reasons())
 
     def passes_cap(self, reason, unmeasured=True):
         """Whether a read of `reason` may pass the reason cap (fill_may_pass_cap) on the measured rows."""
@@ -6649,7 +6722,9 @@ class _SlotBalancer:
         # Paul 10-21: CPU-only units (answers-linked rereads, scans) filled the whole unit ceiling and the
         # GPU sat idle. While fills are wanted, that many ceiling slots (at most a third) are kept for them.
         self.reserve_hit = False
-        self.solutions_ready_n = None  # the solution reads ready to start, counted at the first fix reread asked this pass (fix_yields)
+        self.solutions_ready_n = None  # (unused since fix_yields counts by the fix reason asked: solutions_ready_for)
+        self.solutions_ready_for = {}  # fix reason -> the solution reads ready to start that its reason waits for, counted when first asked this pass (fix_yields)
+        self.outranked_memo = {}  # (solution reason, fix reason) -> whether the solution reason is measured to write less (solution_outranked), a pass's
         # While the GPU is underfed the CPU-only units (stale scans, answer-linked rereads) share at most a
         # third of the ceiling, so the rest goes to reads that ask the VLM.
         self.cpu_cap = mem_gate.unit_ceiling() // 3 if len(self.queued) < vlm_feed_target() and not self.vlm_off else None
@@ -6771,23 +6846,54 @@ class _SlotBalancer:
 
     def fix_yields(self, v):
         """Whether fix reread `v` waits for the solution reads ready to start (fix_yields_to_solutions); their count is worked out
-        once a pass (set_caps) and counted no further than the unit ceiling."""
+        once a pass for each fix reason (set_caps) and counted no further than the unit ceiling. Not the solution reads of a reason
+        measured to complete fewer new puzzles per unit-hour than `v`'s (solution_outranked): those no longer stand ahead of it."""
         if reads_class(v) != "fix":
             return False
-        if self.solutions_ready_n is None:
-            self.solutions_ready_n = self.solutions_ready(max(1, mem_gate.unit_ceiling()))
-        return fix_yields_to_solutions(self.solutions_ready_n, min(self.free.get("read", 0), max(0, self.ceiling_left)))
+        reason = v.get("reason") or ""
+        if reason not in self.solutions_ready_for:
+            self.solutions_ready_for[reason] = self.solutions_ready(max(1, mem_gate.unit_ceiling()), reason)
+        return fix_yields_to_solutions(self.solutions_ready_for[reason], min(self.free.get("read", 0), max(0, self.ceiling_left)))
 
-    def solutions_ready(self, limit):
-        """How many solution reads (supply_cands: not tried, running, waiting on a scan or held for the VLM) could start now,
-        counted no further than `limit`."""
+    def solutions_ready(self, limit, below=None):
+        """How many solution reads (supply_cands: not tried, running, waiting on a scan or held for the VLM, nor gone: read_gone) could
+        start now, counted no further than `limit`; with `below` (a fix reason), not those whose reason rates below it."""
         ready = 0
         for v, k in self.supply_cands:
             if ready >= limit:
                 break
-            if k not in self.tried and k not in self.busy and not self.waits(v) and not self.vlm_waits(v):
+            if k not in self.tried and k not in self.busy and not self.waits(v) and not self.vlm_waits(v) and not self.read_gone(v) \
+                    and not (below is not None and self.outranked(v.get("reason") or "", below)):
                 ready += 1
         return ready
+
+    def outranked(self, reason, fix):
+        """Whether solution reason `reason` is measured to write fewer new puzzles per unit-hour than fix reason `fix` (once a pass)."""
+        if (reason, fix) not in self.outranked_memo:
+            self.outranked_memo[reason, fix] = CLASS_YIELD.solution_outranked(reason, fix)
+        return self.outranked_memo[reason, fix]
+
+    def read_gone(self, u):
+        """Whether fix reread `u`, planned earlier, finds nothing due of its edition's row now (fix_reread_gone), its scan standing: its
+        process would start, load the ledger and end "not due" (12-16: ~15% of the heading rereads' starts). Asked of the units the
+        walk would start and of those counted as ready, once each a pass; the cost is fa.fix_reason of one row, not a plan's."""
+        if u["kind"] != "read" or u["paper"] not in fa.FILERS or not is_fix_reread(u):
+            return False
+        try:
+            row = self.stands[u["paper"]].get(u["rel"]) if self.stood(u) else None
+        except OSError:
+            return False  # the ledger or files did not answer: the walk's own check says so
+        if row is None:
+            return False  # its scan is to be made again (a rescan reason's read does that), or it has no row
+        key = key_of(u)
+        seen = self.gone_seen.get(key)
+        if seen is None or seen[0] is not row:  # asked again only when its row is another (the ledger's fold keeps a row's identity)
+            try:
+                seen = self.gone_seen[key] = (row, fix_reread_gone(row))
+            except Exception as e:  # fa.fix_reason shares a global with the brief threads: a raise leaves the unit to its process
+                log(f"read {u['rel']}: still due not checked ({type(e).__name__}: {str(e)[:80]})")
+                seen = self.gone_seen[key] = (row, False)
+        return seen[1]
 
     def reserve_held(self, v):
         """Whether the VLM-fill slot reserve refuses unit `v` now. It gives way once a walk left slots empty: the reads
@@ -7313,6 +7419,11 @@ class _RankPicker:
                 if (u["paper"], u["rel"]) in self.unscanned and (u["paper"], u["rel"]) in self.scan_failed:
                     self.tried.add(ukey)
                 continue
+            if u["kind"] == "read" and self.read_gone(u):
+                # Read or rescanned since the plan: no fix reason is due of its row now, so its process would only say "not due".
+                self.tried.add(ukey)
+                log(f"read {u['rel']}: no fix reason is due of its row now, not started ({(u.get('reason') or '')[:60]})")
+                continue
             # A game stops the VLM: no read starts (nor a scan its desktop deferred) while it yields;
             # scans and fetches go on (CPU work).
             # Nor does a scan during a game beyond CT_GAME_SCAN_WORKERS running (the rest are shed).
@@ -7536,6 +7647,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         self.defer_file = Path(f"{self.handoff or self.resume}.defer") if self.handoff or self.resume else None  # kept across re-execs
         if self.defer_file:
             self.defer_runs, self.defer_until = last_defers(self.defer_file)
+        self.gone_seen = {}  # read key -> (the ledger row it was asked of, whether its read is gone), read_gone's
         self.stage_seen = [None, float("-inf")]  # the "vlm stage" line's last (spooled, waiting) and when
         self.reason_cap_logged = [None]  # (running, reason) last logged by the per-reason cap
         self.idle_slots_logged = [None]  # (gate names, when) of the last "idle slots" line
