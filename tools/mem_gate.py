@@ -213,6 +213,17 @@ def ceiling_step(ceiling, free_mb, cpu, lo=8, hi=24, cpu_hi=90, cpu_lo=80, swap_
     return max(lo, min(hi, new))
 
 
+def faults_for_step(faults, prev):
+    """The faults reading the ceiling step may act on: one over FAULTS_DOWN cuts only when the probe before it was over
+    too, else it is held at FAULTS_DOWN (no cut, but still over FAULTS_HOLD, so a step up waits). Same shape as the
+    one-probe CPU rule. Spikes are mostly one reading (12-16 log, 159 cuts caused by faults alone, free over the down
+    line, cpu <= 90, swap <= 10): 120 of the 124 with a next reading within 5 min dropped to <= 1500 again; a large
+    model file read through a memory map counts as hard faults (73789/s at 11:51:28 with 1551 MB free)."""
+    if faults is not None and faults > FAULTS_DOWN and not (prev is not None and prev > FAULTS_DOWN):
+        return FAULTS_DOWN
+    return faults
+
+
 def desktop_idle_minutes(text, now):
     """Whole minutes since the desktop's last keyboard or mouse input, or None when the reading does not say. `text`
     is what IDLE_CMD prints: "<UTC epoch> <seconds idle>", refreshed every ~20 s in the owner's own session (quser's
@@ -922,6 +933,7 @@ class CeilingController:
         self.past_units = collections.deque()
         self.cpus = collections.deque()  # (monotonic, Windows CPU %) of the last DROP_SPAN at the ceiling `cpu_at` (window_mean)
         self.cpu_at = None
+        self.prev_faults = None  # the last probe's raw faults reading (faults_for_step)
         self.lows = collections.deque()  # (monotonic, (VM MemAvailable, room headroom to high, to max)) of the last DROP_SPAN (low_water)
         self.low_at = None  # the ceiling at the last probe, and whether units were ended since (pool_shrank)
         self.ended_since = False
@@ -973,6 +985,7 @@ class CeilingController:
         free = _win_free(self.host)
         low = free  # (the reading before a cache drop: logged, but the step is made on the settled one, below)
         faults = _win_faults(self.host)
+        step_faults, self.prev_faults = faults_for_step(faults, self.prev_faults), faults
         cpu_now = _win_cpu(self.metrics) if self.metrics else None
         if at != self.cpu_at:  # (readings from before a step say nothing of the load the new ceiling brings: the mean starts again)
             self.cpus.clear()
@@ -1022,7 +1035,7 @@ class CeilingController:
         step_cpu = min(cpu, int(env("CT_CEILING_CPU_HI") or 90)) if cpu is not None and len(self.cpus) < 2 else cpu
         new = ceiling_step(cur, free, step_cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
                            int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), swap,
-                           faults, None, self.running, away)
+                           step_faults, None, self.running, away)
         # Step down: the VM under FLOOR, or the room over memory.high (throttling). The room is not held to FLOOR.
         if new >= cur and ((vm is not None and vm < FLOOR) or (room_hr is not None and room_hr[0] is not None and room_hr[0] < 0)):
             new = max(lo, cur - 2)
@@ -1047,7 +1060,7 @@ class CeilingController:
         held = step_up_held(cur, new, now, self.cool_until, vm_low, reserve, room_low)
         if held is None and new == cur and swap and swap > SWAP_HOLD_MB and ceiling_step(
                 cur, free, step_cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
-                int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), 0, faults, None, self.running, away) > cur:
+                int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), 0, step_faults, None, self.running, away) > cur:
             held = f"VM swap traffic {swap} MB/min, over {SWAP_HOLD_MB}"
         bound = f", room headroom {room_hr[0] >> 20} MB under high" if room_bound and room_hr and room_hr[0] is not None else ""
         if held:

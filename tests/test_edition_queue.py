@@ -3071,6 +3071,13 @@ check("ceiling_step: no step up while the running units sit well under the ceili
 check("ceiling_step: faults with Windows free over the step-up line hold the ceiling, never cut it", (16, 16, 8),
       (mg.ceiling_step(16, 4447, 31, faults=7088, away=True), mg.ceiling_step(16, 9000, 10, faults=38007),
        mg.ceiling_step(16, 4447, 31, faults=7088, low_mb=1574, away=True)))
+_fd = mg.FAULTS_DOWN
+_fs = lambda f, prev: mg.faults_for_step(f, prev)
+check("faults_for_step: one reading over FAULTS_DOWN holds, two in a row cut, a first one blocks a step up, low free still cuts",
+      (20, 18, 20, 20, 18, 30),
+      (mg.ceiling_step(20, 4000, 10, faults=_fs(_fd + 1, None)), mg.ceiling_step(20, 4000, 10, faults=_fs(_fd + 1, _fd + 5)),
+       mg.ceiling_step(20, 4000, 10, faults=_fs(_fd + 1, 40)), mg.ceiling_step(20, 9000, 10, faults=_fs(73789, 10)),
+       mg.ceiling_step(20, 1500, 10, faults=_fs(73789, 10)), _fs(30, 99999)))
 check("ceiling_step: severe swap, low Windows free or double faults halve toward lo, else -2",
       (16, 16, 16, 8, 18),
       (mg.ceiling_step(32, 9000, 10, swap_mb=mg.SEVERE_SWAP_MB + 1), mg.ceiling_step(32, 900, 10),
