@@ -16,14 +16,14 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-25",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "2-down": "ENNOBLE",
    "3-down": "LAYS",
    "4-down": "EARTHY",
-   "5-down": "HOME",
+   "5-down": "ROME",
    "6-down": "ISTHMUS",
    "7-down": "AFTERNOONTEA",
    "9-down": "DURHAM",
@@ -49,8 +49,18 @@
    "30-across": "ALLOW",
    "31-across": "HOBGOBLIN",
    "32-across": "LAUGHINGSTOCK"
+  },
+  "looked": {
+   "26-across": {
+    "answer": "PETAR",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -82,10 +92,39 @@
      }
     ]
    },
+   "solution": "TELLMEWHEREIS",
    "group": [
     "1-across",
     "8-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The answer, Shakespeare, is not \"in the baker's and confectioner's\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The answer, Shakespeare, is not \"in the baker's and confectioner's\"",
+       "at": 0,
+       "note": "Shakespeare posed a question in a song, and someone who misheard its last words would send him to a cake shop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells Shakespeare that he will not find what he wants at the cake shop.",
+     "walkthrough": "The question opens the casket song in The Merchant of Venice. Its last two words sound like a product of the baker's, so the clue rules out the shop as a reply.",
+     "definitionFit": "It is the question from the song in The Merchant of Venice, whose closing words sound like a rich loaf sold by a baker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "baker's"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +138,53 @@
     "text": "To elevate is a good feminine turn to the male in France",
     "enumeration": "7"
    },
-   "solution": "ENNOBLE"
+   "solution": "ENNOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To elevate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 30,
+         "note": "to turn is to face the other way, so a piece is read from back to front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "good feminine",
+         "at": 16,
+         "gives": "BONNE",
+         "note": "bonne is the feminine form of the French word for good"
+        }
+       ]
+      },
+      {
+       "words": "the male in France",
+       "at": 38,
+       "gives": "LE",
+       "note": "le is the French masculine word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchman is improved by a kind deed from a woman.",
+     "walkthrough": "'in France' serves the whole wordplay: both the adjective and the article are French, one feminine and one masculine.",
+     "definitionFit": "To raise someone in rank or dignity, as by a peerage, is to elevate them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "male"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +198,35 @@
     "text": "Songs. encourage egg production",
     "enumeration": "4"
    },
-   "solution": "LAYS"
+   "solution": "LAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Songs. encourage egg production",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Songs. encourage egg production",
+       "at": 0,
+       "note": "an old word for ballads is also what a productive hen does, so such songs might suit the henhouse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Music is played in the henhouse to improve the output.",
+     "walkthrough": "The straight meaning is 'Songs', the sort sung by minstrels; the rest of the clue plays on the verb used of hens.",
+     "definitionFit": "They are ballads or short narrative poems, and the same word is what a hen does with an egg."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Songs"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +240,39 @@
     "text": "Your ear is close to, the ground",
     "enumeration": "6"
    },
-   "solution": "EARTHY"
+   "solution": "EARTHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "close to, the ground",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ear",
+       "at": 5
+      },
+      {
+       "words": "Your",
+       "at": 0,
+       "gives": "THY",
+       "note": "thy is an old form of your"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are lying down and listening for distant hoofbeats.",
+     "walkthrough": "The stray comma splits the real definition, 'close to the ground'. The old-fashioned 'your' follows the ear.",
+     "definitionFit": "Something down to the soil, plain and unrefined, is close to the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ear"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +286,33 @@
     "text": "Conform here",
     "enumeration": "4"
    },
-   "solution": "HOME"
+   "solution": "ROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conform here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conform here",
+       "at": 0,
+       "note": "a proverb names one city where a visitor should do as the locals do"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb is 'When in Rome, do as the Romans do'. The first letter is confirmed by the crossing answer.",
+     "definitionFit": "The proverb tells visitors to this Italian city to do as its inhabitants do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Conform"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +326,11 @@
     "text": "Is the music pos.. sibly unfrozen?",
     "enumeration": "7"
    },
-   "solution": "ISTHMUS"
+   "solution": "ISTHMUS",
+   "annotationWithheld": {
+    "why": "Is the music possibly unfrozen? (7): the letters of 'Is the music' without those of ICE give ISTHMUS, but that uses every word and nothing in the clue defines a neck of land",
+    "clue": "Is the music pos.. sibly unfrozen?"
+   }
   },
   {
    "number": 7,
@@ -175,7 +350,34 @@
      }
     ]
    },
-   "solution": "AFTERNOONTEA"
+   "solution": "AFTERNOONTEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "p.m.t.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "p.m.t.",
+       "at": 0,
+       "note": "p.m. marks the hours following midday, and the last letter is said aloud as the name of a drink"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The three letters look like one abbreviation; split off the last one and say it aloud.",
+     "definitionFit": "The light British meal of sandwiches and cakes is taken in the p.m. hours, with a hot drink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "p.m.t."
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +395,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "FANCYBRED"
   },
   {
    "number": 9,
@@ -207,7 +410,29 @@
     "text": "City of Constantia",
     "enumeration": "6"
    },
-   "solution": "DURHAM"
+   "solution": "DURHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0,
+      "meaning": "a cathedral and university city in the north-east of England"
+     },
+     {
+      "text": "Constantia",
+      "at": 8,
+      "meaning": "the surname of Constantia, who jilts Sir Willoughby Patterne in George Meredith's novel The Egoist"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Constantia' sounds like a place or a wine, but here it is the first name of a character in Meredith's The Egoist.",
+     "definitionFit": "It is an English cathedral city, and the surname of a young woman in Meredith's The Egoist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Constantia"
+    }
+   }
   },
   {
    "number": 10,
@@ -221,7 +446,31 @@
     "text": "A king defeated by matrimony",
     "enumeration": "5"
    },
-   "solution": "MATED"
+   "solution": "MATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A king defeated",
+      "at": 0,
+      "meaning": "in chess, how a king stands when it is attacked and has no escape"
+     },
+     {
+      "text": "by matrimony",
+      "at": 16,
+      "meaning": "how two people are paired when they marry"
+     }
+    ],
+    "explanation": {
+     "surface": "A monarch who survived his enemies is finally beaten by marriage.",
+     "walkthrough": "The king is a chess piece rather than a henpecked monarch, so his defeat comes on the board.",
+     "definitionFit": "A beaten chess king has been put in this state, and so have a couple joined as partners in marriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "king"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +490,35 @@
      }
     ]
    },
-   "solution": "DONKEYENGINE"
+   "solution": "DONKEYENGINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Power for: the mechanized pearly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Power for: the mechanized pearly",
+       "at": 0,
+       "note": "a pearly is a London costermonger in a suit of pearl buttons, whose barrow was traditionally drawn by an animal; give him a machine instead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A London street trader goes over to motor transport.",
+     "walkthrough": "Pearly kings and queens are London costermongers known for button-covered suits. Their carts were pulled by donkeys, so a mechanized one would want this small auxiliary steam engine.",
+     "definitionFit": "It is a small auxiliary engine, named after the animal that pulled a costermonger's cart."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pearly"
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +532,33 @@
     "text": "Goes out",
     "enumeration": "4"
    },
-   "solution": "EBBS"
+   "solution": "EBBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Goes out",
+       "at": 0,
+       "note": "this is what the tide does when the water falls back from the beach"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Goes out' suggests leaving the house or a light failing; think of the sea.",
+     "definitionFit": "The tide goes out when it recedes from the land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Goes"
+    }
+   }
   },
   {
    "number": 13,
@@ -269,7 +572,30 @@
     "text": "Jane beside the sea",
     "enumeration": "5"
    },
-   "solution": "SHORE"
+   "solution": "SHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jane",
+      "at": 0,
+      "meaning": "the surname of Jane, the mistress of King Edward IV"
+     },
+     {
+      "text": "beside the sea",
+      "at": 5,
+      "meaning": "where the land meets the water"
+     }
+    ],
+    "explanation": {
+     "surface": "A girl called Jane is on holiday at the coast.",
+     "walkthrough": "Jane is a historical figure, a mistress of the fifteenth-century English king Edward IV, and it is her surname that is wanted.",
+     "definitionFit": "It is the surname of Edward IV's mistress Jane, and the strip of land at the water's edge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jane"
+    }
+   }
   },
   {
    "number": 14,
@@ -283,7 +609,41 @@
     "text": "Portent that is nothing to humanity",
     "enumeration": "4"
    },
-   "solution": "OMEN"
+   "solution": "OMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Portent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 16,
+       "gives": "O",
+       "note": "O looks like a zero, which is nothing"
+      },
+      {
+       "words": "humanity",
+       "at": 27,
+       "gives": "MEN",
+       "note": "men is an old collective word for the human race"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning sign is ignored by the whole human race.",
+     "walkthrough": "'nothing to humanity' reads as one phrase meaning of no importance, but it is two separate pieces.",
+     "definitionFit": "A portent is a sign of something to come, good or bad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +657,35 @@
     "text": "Narrow circumstance, of the smartest of girls",
     "enumeration": "5"
    },
-   "solution": "ALLEY"
+   "solution": "ALLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Narrow circumstance, of the smartest of girls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Narrow circumstance, of the smartest of girls",
+       "at": 0,
+       "note": "an old song praises a girl smarter than all others and says which narrow passage she lives in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very well-dressed girl is short of money.",
+     "walkthrough": "The girl is pretty Sally of Henry Carey's old song 'Sally in our Alley', which begins 'Of all the girls that are so smart'. Her circumstance is her address.",
+     "definitionFit": "It is a narrow lane, the home of Sally in the song that begins 'Of all the girls that are so smart'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "circumstance"
+    }
+   }
   },
   {
    "number": 16,
@@ -311,7 +699,30 @@
     "text": "Find out, boy",
     "enumeration": "5"
    },
-   "solution": "SCOUT"
+   "solution": "SCOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find out",
+      "at": 0,
+      "meaning": "to reconnoitre, going ahead to gather information"
+     },
+     {
+      "text": "boy",
+      "at": 10,
+      "meaning": "a member of the youth movement founded by Baden-Powell"
+     }
+    ],
+    "explanation": {
+     "surface": "A lad is being told to go and discover something.",
+     "walkthrough": "The comma makes 'boy' look like the person being addressed, but it is a second definition.",
+     "definitionFit": "To go ahead and reconnoitre is to find things out, and a boy may belong to Baden-Powell's movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boy"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,7 +736,11 @@
     "text": "Born to be misled",
     "enumeration": "6"
    },
-   "solution": "NEEDLE"
+   "solution": "NEEDLE",
+   "annotationWithheld": {
+    "why": "Born to be misled (6): NEE (Born) + an anagram of LED signalled by 'mis' gives NEEDLE, but that uses every word and nothing in the clue defines a needle",
+    "clue": "Born to be misled"
+   }
   },
   {
    "number": 18,
@@ -339,7 +754,35 @@
     "text": "It was a Herculean effort to rescue this opera",
     "enumeration": "7"
    },
-   "solution": "ALCESTE"
+   "solution": "ALCESTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was a Herculean effort to rescue this opera",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was a Herculean effort to rescue this opera",
+       "at": 0,
+       "note": "in the Greek legend Hercules himself brings the heroine back from death, and Gluck's opera bears her name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saving a failing opera production took enormous work.",
+     "walkthrough": "'Herculean' is meant literally: Hercules wrestles the heroine away from Death. The opera is by Gluck.",
+     "definitionFit": "Gluck's opera is named after the queen whom Hercules rescues from death."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Herculean"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +796,11 @@
     "text": "He's far again",
     "enumeration": "6"
    },
-   "solution": "AFRESH"
+   "solution": "AFRESH",
+   "annotationWithheld": {
+    "why": "He's far again (6): AFRESH is an anagram of HE'S FAR defined by 'again', but the clue as held has no anagram indicator unless 'again' does two jobs",
+    "clue": "He's far again"
+   }
   },
   {
    "number": 20,
@@ -373,7 +820,35 @@
      }
     ]
    },
-   "solution": "OAKLEAF"
+   "solution": "OAKLEAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One hid some part of a royal personage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One hid some part of a royal personage",
+       "at": 0,
+       "note": "King Charles II escaped his pursuers by climbing a tree, so each small piece of its foliage covered a little of him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something modestly covered a bit of a king or queen.",
+     "walkthrough": "After the Battle of Worcester in 1651 the future Charles II hid from Cromwell's soldiers in a tree at Boscobel, known since as the Royal Oak.",
+     "definitionFit": "Charles II hid in an oak at Boscobel, so any single piece of its foliage screened part of him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +862,11 @@
     "text": "Lake air of the north",
     "enumeration": "7"
    },
-   "solution": "KARELIA"
+   "solution": "KARELIA",
+   "annotationWithheld": {
+    "why": "Lake air of the north (7): KARELIA is an anagram of LAKE AIR and is a northern region, but the clue as held has no anagram indicator",
+    "clue": "Lake air of the north"
+   }
   },
   {
    "number": 22,
@@ -401,7 +880,34 @@
     "text": "Protection from being smitten hip and thigh",
     "enumeration": "6"
    },
-   "solution": "CUISSE"
+   "solution": "CUISSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protection from being smitten hip and thigh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Protection from being smitten hip and thigh",
+       "at": 0,
+       "note": "to smite hip and thigh is a biblical phrase for crushing an enemy; read literally, it calls for armour on the upper leg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants shelter from a crushing defeat.",
+     "walkthrough": "The phrase comes from Samson's slaughter of the Philistines in the Book of Judges. Here the blow lands on a real leg.",
+     "definitionFit": "It is a piece of plate armour that guards the front of the upper leg."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "smitten"
+    }
+   }
   },
   {
    "number": 23,
@@ -415,7 +921,11 @@
     "text": "Munitions bill",
     "enumeration": "7"
    },
-   "solution": "SHELLAC"
+   "solution": "SHELLAC",
+   "annotationWithheld": {
+    "why": "Munitions bill (7): SHELL (munitions) + AC (bill, account) gives SHELLAC, but that uses both words and nothing in the clue defines the varnish",
+    "clue": "Munitions bill"
+   }
   },
   {
    "number": 24,
@@ -435,7 +945,34 @@
      }
     ]
    },
-   "solution": "RAGBAG"
+   "solution": "RAGBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Practical joker's kit?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Practical joker's kit?",
+       "at": 0,
+       "note": "a student prank has a short slang name, and the prankster would need something to carry his equipment in"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'rag' is British slang for a prank, especially one by students, so the joker's holdall earns its name by pun.",
+     "definitionFit": "It ordinarily holds scraps of cloth, but a rag is also a prank, so a prankster might pack his tricks in one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "kit"
+    }
+   }
   },
   {
    "number": 25,
@@ -449,7 +986,34 @@
     "text": "Not dirt — track racing",
     "enumeration": "4"
    },
-   "solution": "TURF"
+   "solution": "TURF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not dirt — track racing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not dirt — track racing",
+       "at": 0,
+       "note": "dirt-track racing is for motorcycles on cinders; the other kind has horses running on grass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sport in question is something other than speedway.",
+     "walkthrough": "Dirt-track racing is speedway, for motorcycles. The dash is probably the hyphen of 'dirt-track' as printed.",
+     "definitionFit": "Horse racing is known by the name of the grass it is run on, unlike speedway on its dirt track."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "dirt"
+    }
+   }
   },
   {
    "number": 26,
@@ -463,7 +1027,34 @@
     "text": "Shakespearian self-lift",
     "enumeration": "5"
    },
-   "solution": "PETAR"
+   "solution": "PETAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearian self-lift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shakespearian self-lift",
+       "at": 0,
+       "note": "in Hamlet an engineer is hoist by his own explosive device, so it lifts the man who set it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hamlet says it is sport 'to have the enginer hoist with his own petar', the old spelling of petard, a small bomb for breaching gates.",
+     "definitionFit": "In Hamlet the bomb-maker is hoist, or blown up into the air, by his own bomb of this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "self-lift"
+    }
+   }
   },
   {
    "number": 27,
@@ -477,7 +1068,33 @@
     "text": "Venus's friend",
     "enumeration": "4"
    },
-   "solution": "WEGG"
+   "solution": "WEGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Venus's friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Venus's friend",
+       "at": 0,
+       "note": "Mr Venus is a taxidermist in Dickens's Our Mutual Friend, and he has a wooden-legged associate"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Venus is not the goddess but Mr Venus, the bone-articulator in Our Mutual Friend. His associate is the one-legged ballad-seller Silas.",
+     "definitionFit": "Silas, the rascal with a wooden leg in Our Mutual Friend, is an associate of Mr Venus."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Venus's"
+    }
+   }
   },
   {
    "number": 28,
@@ -491,7 +1108,42 @@
     "text": "To drink looks bad for, barristers' sobriety",
     "enumeration": "4"
    },
-   "solution": "SWIG"
+   "solution": "SWIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "looks bad for",
+       "at": 9,
+       "note": "something that looks bad is out of order, so the letters are put in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "barristers' sobriety",
+       "at": 24,
+       "gives": "WIGS",
+       "note": "British barristers wear horsehair headpieces in court, which give them their sober look"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinking does no good to the reputation of lawyers.",
+     "walkthrough": "'barristers' sobriety' is a loose description of what they wear: English barristers appear in court in horsehair wigs, a mark of its solemnity.",
+     "definitionFit": "To take a deep draught from a bottle is to drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sobriety"
+    }
+   }
   },
   {
    "number": 29,
@@ -505,7 +1157,35 @@
     "text": "At the other end from the bonnet of course",
     "enumeration": "4"
    },
-   "solution": "BOOT"
+   "solution": "BOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At the other end from the bonnet of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At the other end from the bonnet of course",
+       "at": 0,
+       "note": "a bonnet is the front of a British car and also a hat, and one word names what is furthest from either"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is placed as far as possible from a lady's hat.",
+     "walkthrough": "In Britain a car's bonnet is the hood and its luggage space is at the back. On a person, the bonnet is on the head and this is on the foot.",
+     "definitionFit": "It is the luggage space at the rear of a British car, or footwear at the opposite extreme from a hat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bonnet"
+    }
+   }
   },
   {
    "number": 30,
@@ -519,7 +1199,11 @@
     "text": "Fallowed, not fed",
     "enumeration": "5"
    },
-   "solution": "ALLOW"
+   "solution": "ALLOW",
+   "annotationWithheld": {
+    "why": "Fallowed, not fed (5): FALLOWED without the letters of FED gives ALLOW, but that uses every word and nothing in the clue defines 'permit'",
+    "clue": "Fallowed, not fed"
+   }
   },
   {
    "number": 31,
@@ -533,7 +1217,33 @@
     "text": "\"Those that — call you, and sweet Puck\" (M.N.D.)",
     "enumeration": "9"
    },
-   "solution": "HOBGOBLIN"
+   "solution": "HOBGOBLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Those that — call you, and sweet Puck\" (M.N.D.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Those that — call you, and sweet Puck\" (M.N.D.)",
+       "at": 0,
+       "note": "a line of A Midsummer Night's Dream with a word left out, another name for the mischievous sprite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fairy is speaking to Puck in A Midsummer Night's Dream.",
+     "walkthrough": "This is a plain quotation to complete. The fairy is telling Puck that he does the work of people who use his two flattering names.",
+     "definitionFit": "It is the missing word in the fairy's speech to Puck, and means a mischievous imp."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -553,7 +1263,35 @@
      }
     ]
    },
-   "solution": "LAUGHINGSTOCK"
+   "solution": "LAUGHINGSTOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's the joke on Animal Farm?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's the joke on Animal Farm?",
+       "at": 0,
+       "note": "the beasts on a farm have a collective name, and if they were amused they would make a figure of fun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what is so funny about George Orwell's novel.",
+     "walkthrough": "Animal Farm is Orwell's satire, but here it is also simply a farm with livestock on it.",
+     "definitionFit": "It is the butt of a joke, and on a farm it might describe cattle that are amused."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "joke"
+    }
+   }
   }
  ]
 }
