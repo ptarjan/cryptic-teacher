@@ -20,7 +20,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "answers a paper's grid reading gave that no word one letter off makes listed, asked of the VLM once instead of left unchecked"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-16T13:23:00+00:00"  # when the fix went live
 IDS = Path(__file__).resolve().parent.parent / "data" / "second_look_flagged.json"
 
 

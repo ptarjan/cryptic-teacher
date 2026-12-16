@@ -29,7 +29,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "solution grid read short of a light blocked by a misread accepted crossing, read again with that crossing swapped for the word the same rule gives"
-REREAD = "2026-12-15T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-16T00:23:00+00:00"  # when the fix went live
 
 
 def ids():

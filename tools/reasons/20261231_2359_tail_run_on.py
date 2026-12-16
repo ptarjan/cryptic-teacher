@@ -14,7 +14,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page blank on its last across clues (37 and over), read again with the tail of the list split at the next number"
-REREAD = "2026-12-15T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-16T05:53:00+00:00"  # when the fix went live
 _IDS = None
 
 

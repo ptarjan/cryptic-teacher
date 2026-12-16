@@ -18,7 +18,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Filed page with a clue cut short of the whole clue another cached window of the page reads, a close-up asked as the second reading (CUT_POOL)"
-REREAD = "2026-12-15T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-16T13:23:00+00:00"  # when the fix went live
 LIST = Path(__file__).resolve().parent.parent / "data" / "cut_pool_ids.json"
 
 

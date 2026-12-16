@@ -14,7 +14,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale Sunday Times page whose DOWN column's first clue stood a few px over the grid's foot and went unread, the column's tops measured by their middle since"
-REREAD = "2026-12-15T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-16T02:07:00+00:00"  # when the fix went live
 EDITIONS = Path(__file__).resolve().parent.parent / "data" / "under_middle_editions.json"
 
 

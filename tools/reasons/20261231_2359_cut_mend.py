@@ -24,7 +24,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page held for a clue that lacks words of a printed line, read again with the words its two readers print laid in"
-REREAD = "2026-12-15T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-16T05:02:00+00:00"  # when the fix went live
 _IDS = None
 _DOWN = None
 
