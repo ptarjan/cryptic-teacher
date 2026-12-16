@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "POLYP",
    "1-down": "PRINCIPAL",
@@ -48,8 +48,18 @@
    "28-across": "LANDMARKS",
    "29-across": "EVENS",
    "24-down": "INGLE"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "BASIL",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,41 @@
     "text": "Marine colonist dug into roly-poly pudding",
     "enumeration": "5"
    },
-   "solution": "POLYP"
+   "solution": "POLYP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marine colonist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "dug into",
+       "at": 16,
+       "note": "to dig into something is to excavate it, so a run of letters is to be unearthed from the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "roly-poly pudding",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sea-going settler tucks heartily into a suet roll.",
+     "walkthrough": "'Dug into' suggests hearty eating; here it means excavating. Roly-poly is a British suet pudding rolled up with jam.",
+     "definitionFit": "Corals are built by colonies of these small sea creatures."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "dug"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,10 +118,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "Head -should 'show interest in loan in",
+    "text": "Head should show interest in loan",
     "enumeration": "9"
    },
-   "solution": "PRINCIPAL"
+   "solution": "PRINCIPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head",
+      "at": 0,
+      "meaning": "the person in charge of a school or college"
+     },
+     {
+      "text": "should show interest in loan",
+      "at": 5,
+      "meaning": "the capital sum lent, which ought to earn interest for the lender"
+     }
+    ],
+    "explanation": {
+     "surface": "A school's boss ought to be keener on borrowing money.",
+     "walkthrough": "'Show interest' suggests curiosity, but the interest is what a lender earns on the original sum.",
+     "definitionFit": "It is a person in charge of a college, and the sum lent on which interest is paid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "interest"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,10 +156,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Slip a quid before the 'recess",
+    "text": "Slip a quid before the recess",
     "enumeration": "5"
    },
-   "solution": "LAPSE"
+   "solution": "LAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 12,
+       "note": "before puts one part ahead of the next in the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a quid",
+       "at": 5,
+       "gives": "L",
+       "note": "a quid is British slang for a pound, written L from the Latin libra"
+      },
+      {
+       "words": "the recess",
+       "at": 19,
+       "gives": "APSE",
+       "note": "an apse is a domed or arched recess at the end of a church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone quietly passes over a pound ahead of the break.",
+     "walkthrough": "'Slip' reads as passing money on the sly, and 'recess' as a break; they are a small error and part of a church.",
+     "definitionFit": "A momentary error, as of memory or judgement, is a small failure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recess"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +214,30 @@
     "text": "Building from assumptions …",
     "enumeration": "8"
    },
-   "solution": "PREMISES"
+   "solution": "PREMISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Building",
+      "at": 0,
+      "meaning": "a property together with its land, as occupied by a business"
+     },
+     {
+      "text": "assumptions",
+      "at": 14,
+      "meaning": "propositions on which an argument is based"
+     }
+    ],
+    "explanation": {
+     "surface": "A theorist constructs an argument on things taken for granted.",
+     "walkthrough": "'Building' looks like a verb, constructing on a basis; it is a noun.",
+     "definitionFit": "The word covers a property occupied by a business and the propositions an argument starts from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Building"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +251,35 @@
     "text": "Mutual life assurance system",
     "enumeration": "9"
    },
-   "solution": "SYMBIOSIS"
+   "solution": "SYMBIOSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mutual life assurance system",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mutual life assurance system",
+       "at": 0,
+       "note": "read as two living things each helping the other to stay alive, not as an insurance scheme"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insurance company owned by its policyholders offers cover.",
+     "walkthrough": "A 'mutual' is a financial firm owned by its members and 'life assurance' is the British term for life insurance; take the words biologically instead.",
+     "definitionFit": "Two different organisms live together, each helping the other to survive."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "assurance"
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +293,53 @@
     "text": "… she would shortly drop",
     "enumeration": "4"
    },
-   "solution": "SHED"
+   "solution": "SHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drop",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "she",
+       "at": 2
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "shortly",
+         "at": 12,
+         "note": "shortly means in brief, so a word is cut down as it would be in casual speech"
+        }
+       ],
+       "parts": [
+        {
+         "words": "would",
+         "at": 6
+        },
+        {
+         "gives": "WOUL"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is about to let something fall.",
+     "walkthrough": "'Shortly' looks like 'soon', but it means 'in contracted form': restore the apostrophe and you have the everyday spoken version of 'she would'.",
+     "definitionFit": "To let leaves or a load fall is to cast them off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shortly"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +353,35 @@
     "text": "Could it throw striking light on a Lowry figure ?",
     "enumeration": "10"
    },
-   "solution": "MATCHSTICK"
+   "solution": "MATCHSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could it throw striking light on a Lowry figure ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could it throw striking light on a Lowry figure ?",
+       "at": 0,
+       "note": "it is struck to give a flame, and it also describes the thin people in the artist's pictures"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic hopes something will reveal more about a character in a painting.",
+     "walkthrough": "L. S. Lowry painted industrial northern England peopled by very thin figures, popularly described by this word. 'Striking' is literal: it is struck to make a flame.",
+     "definitionFit": "It gives light when struck, and it is the usual name for Lowry's thin painted people."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "striking"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +395,41 @@
     "text": "Foot as form of transport after midnight",
     "enumeration": "6"
    },
-   "solution": "IAMBUS"
+   "solution": "IAMBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "after midnight",
+       "at": 26,
+       "gives": "IAM",
+       "note": "1 am is a time in the small hours, with the one written as I"
+      },
+      {
+       "words": "form of transport",
+       "at": 8,
+       "gives": "BUS",
+       "note": "a bus is a public road vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has to walk home because it is late at night.",
+     "walkthrough": "'Foot' suggests going on foot; it is a unit of verse. The time is a particular hour, with its figure written as a Roman numeral.",
+     "definitionFit": "In poetry it is a metrical unit of a short syllable followed by a long one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Foot"
+    }
+   }
   },
   {
    "number": 7,
@@ -181,7 +449,41 @@
      }
     ]
    },
-   "solution": "SMASHHITS"
+   "solution": "SMASHHITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "highly successful shows",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bankruptcy",
+       "at": 0,
+       "gives": "SMASH",
+       "note": "a smash can be a financial collapse"
+      },
+      {
+       "words": "strikes",
+       "at": 11,
+       "gives": "HITS",
+       "note": "to strike is to hit, so strikes gives hits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Financial ruin befalls popular theatre productions.",
+     "walkthrough": "'Strikes' looks like the verb of the sentence, with ruin as its subject; the first half uses an older sense, a business failure.",
+     "definitionFit": "Productions that are huge popular triumphs sell out night after night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strikes"
+    }
+   }
   },
   {
    "number": 8,
@@ -195,7 +497,35 @@
     "text": "Card cases?",
     "enumeration": "5"
    },
-   "solution": "SUITS"
+   "solution": "SUITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card cases?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Card cases?",
+       "at": 0,
+       "note": "there are four of these in a pack, and the same word is used for cases brought to court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small holders are used for carrying visiting cards.",
+     "walkthrough": "The 'cases' are not containers but legal actions, and the cards are the playing kind.",
+     "definitionFit": "Hearts and spades are examples, and legal cases share the name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cases"
+    }
+   }
   },
   {
    "number": 9,
@@ -209,7 +539,30 @@
     "text": "Make effective tool",
     "enumeration": "9"
    },
-   "solution": "IMPLEMENT"
+   "solution": "IMPLEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make effective",
+      "at": 0,
+      "meaning": "to put a plan or law into practice"
+     },
+     {
+      "text": "tool",
+      "at": 15,
+      "meaning": "a utensil or instrument for doing a job"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is getting a piece of equipment to work properly.",
+     "walkthrough": "'Make' seems to govern 'tool'; cut the clue before the last word and each part defines the same word, once as a verb and once as a noun.",
+     "definitionFit": "As a verb it is to carry out a plan; as a noun it is a utensil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "effective"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,7 +576,53 @@
     "text": "One cripple gets back from US city",
     "enumeration": "5"
    },
-   "solution": "MIAMI"
+   "solution": "MIAMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US city",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "gets back",
+       "at": 12,
+       "note": "to get back is to return, so the letters run in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "cripple",
+         "at": 4,
+         "gives": "MAIM",
+         "note": "to cripple is to maim, read as a verb"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disabled traveller returns home from America.",
+     "walkthrough": "'Cripple' reads as a noun for a person, but it is needed as a verb meaning to injure badly.",
+     "definitionFit": "It is a large coastal resort in Florida."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cripple"
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +636,31 @@
     "text": "Believe this account",
     "enumeration": "6"
    },
-   "solution": "CREDIT"
+   "solution": "CREDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Believe",
+      "at": 0,
+      "meaning": "to accept a statement as true"
+     },
+     {
+      "text": "this account",
+      "at": 8,
+      "meaning": "buying on account means taking goods now and paying for them later"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is urged to accept a version of events as true.",
+     "walkthrough": "'Account' looks like a story to be believed; it is the kind held with a shop or bank.",
+     "definitionFit": "As a verb it is to accept as true; as a noun it is an arrangement to pay later."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "account"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,10 +671,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "What pansies meant, to Ophelia",
+    "text": "What pansies meant to Ophelia",
     "enumeration": "8"
    },
-   "solution": "THOUGHTS"
+   "solution": "THOUGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What pansies meant to Ophelia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What pansies meant to Ophelia",
+       "at": 0,
+       "note": "in Hamlet she hands out flowers and says what each one stands for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman looks back fondly on her favourite flowers.",
+     "walkthrough": "In Hamlet, Act 4, the mad Ophelia says 'there is pansies, that's for...' and supplies the word. The flower's name comes from the French 'pensée'.",
+     "definitionFit": "Ophelia hands out pansies as emblems of what goes on in the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meant"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +712,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Master melody in' vain",
+    "text": "Master melody in vain",
     "enumeration": "4,3,3",
     "separators": [
      {
@@ -274,6 +724,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BEATTHEAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in vain",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Master",
+       "at": 0,
+       "gives": "BEAT",
+       "note": "to master an opponent is to defeat or beat them"
+      },
+      {
+       "words": "melody",
+       "at": 7,
+       "gives": "THEAIR",
+       "note": "a melody is an air, here given with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician struggles to learn a tune without success.",
+     "walkthrough": "The idiom comes from St Paul (1 Corinthians 9:26), who says he does not fight like a boxer landing no punches.",
+     "definitionFit": "The idiom describes striving to no purpose, like a boxer whose punches meet nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Master"
+    }
    }
   },
   {
@@ -288,7 +773,35 @@
     "text": "Patterns set by case histories",
     "enumeration": "10"
    },
-   "solution": "PRECEDENTS"
+   "solution": "PRECEDENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patterns set by case histories",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Patterns set by case histories",
+       "at": 0,
+       "note": "the cases are those heard in court, whose outcomes guide later judges"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor spots trends in the records of past patients.",
+     "walkthrough": "'Case histories' suggests a doctor's notes; move to the law courts, where an earlier case guides a later one.",
+     "definitionFit": "Decisions in past lawsuits become models that later courts follow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 15,
@@ -302,7 +815,42 @@
     "text": "Duck and swallow find cover overnight",
     "enumeration": "9"
    },
-   "solution": "EIDERDOWN"
+   "solution": "EIDERDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cover overnight",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Duck",
+       "at": 0,
+       "gives": "EIDER",
+       "note": "an eider is a large northern sea duck"
+      },
+      {
+       "words": "swallow",
+       "at": 9,
+       "gives": "DOWN",
+       "note": "to down a drink is to swallow it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two birds look for shelter until morning.",
+     "walkthrough": "'Swallow' is paired with 'duck' to look like a second bird, but it is a verb.",
+     "definitionFit": "It is a quilt that keeps a sleeper warm in bed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "swallow"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,10 +861,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "A mountain near Troy provides material for musical: show",
+    "text": "A mountain near Troy provides material for musical show",
     "enumeration": "4"
    },
-   "solution": "AIDA"
+   "solution": "AIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material for musical show",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "mountain near Troy",
+       "at": 2,
+       "gives": "IDA",
+       "note": "Mount Ida stands close to the site of ancient Troy in modern Turkey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peak in the ancient world inspires a stage production.",
+     "walkthrough": "The mountain is the one from which the gods watched the Trojan War; the show is Verdi's, set in Egypt.",
+     "definitionFit": "Verdi's opera of this name is a work staged with music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 17,
@@ -330,7 +910,46 @@
     "text": "Old playwright provides learner with such easy material",
     "enumeration": "9"
    },
-   "solution": "AESCHYLUS"
+   "solution": "AESCHYLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old playwright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "material",
+       "at": 47,
+       "note": "material is stuff to be worked up into something else, so these letters are raw ingredients"
+      }
+     ],
+     "parts": [
+      {
+       "words": "learner",
+       "at": 24,
+       "gives": "L",
+       "note": "L is the abbreviation for learner, as on a learner driver's plates"
+      },
+      {
+       "words": "such easy",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dramatist of the past is ideal for a beginner to study.",
+     "walkthrough": "The surface praises his work as simple to read, though Greek tragedy is anything but. 'Material' is the signal: the letters are stuff to be remade.",
+     "definitionFit": "He was the Greek tragedian who wrote the Oresteia in the fifth century BC."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,7 +963,35 @@
     "text": "Revelation in ladies' dress design",
     "enumeration": "8"
    },
-   "solution": "CLEAVAGE"
+   "solution": "CLEAVAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revelation in ladies' dress design",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Revelation in ladies' dress design",
+       "at": 0,
+       "note": "the revelation is literal: it is what a low neckline shows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion house astonishes everyone with its new gowns.",
+     "walkthrough": "'Revelation' suggests an astonishing new style; it is literally what a low neckline reveals.",
+     "definitionFit": "A low-cut gown reveals the hollow between the breasts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Revelation"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,7 +1005,35 @@
     "text": "This common bird is regularly spotted",
     "enumeration": "4"
    },
-   "solution": "LADY"
+   "solution": "LADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This common bird is regularly spotted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This common bird is regularly spotted",
+       "at": 0,
+       "note": "put the word wanted in front of 'bird' and the result is a familiar beetle with spots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Birdwatchers often catch sight of a familiar garden species.",
+     "walkthrough": "'Regularly spotted' means marked with a neat pattern of dots, not often seen. The creature is a small red beetle, which Americans call a 'bug' rather than a 'bird'.",
+     "definitionFit": "Followed by 'bird', it names a red beetle with a neat pattern of black dots."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spotted"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +1053,41 @@
      }
     ]
    },
-   "solution": "STOCKLISTS"
+   "solution": "STOCKLISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catalogues",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "flower",
+       "at": 14,
+       "gives": "STOCK",
+       "note": "a stock is a fragrant garden plant"
+      },
+      {
+       "words": "borders",
+       "at": 21,
+       "gives": "LISTS",
+       "note": "list is an old word for a border or edging strip, especially of cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nursery sends out brochures about planting beds.",
+     "walkthrough": "'Flower-borders' looks like one garden feature; split at the hyphen, it is a plant and an old word for edges.",
+     "definitionFit": "These are inventories of the goods a business holds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "borders"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1101,30 @@
     "text": "Regular trade practice",
     "enumeration": "6"
    },
-   "solution": "CUSTOM"
+   "solution": "CUSTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regular trade",
+      "at": 0,
+      "meaning": "the business that shoppers habitually give to a shop"
+     },
+     {
+      "text": "practice",
+      "at": 14,
+      "meaning": "a habitual or traditional way of doing things"
+     }
+    ],
+    "explanation": {
+     "surface": "A business goes about its affairs in the normal way.",
+     "walkthrough": "'Trade practice' looks like one phrase; divide it there.",
+     "definitionFit": "It is the business that patrons bring to a shop, and it is also a tradition or habit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "practice"
+    }
+   }
   },
   {
    "number": 22,
@@ -405,6 +1137,60 @@
    "clue": {
     "text": "Towns backing old scholar against hooligans",
     "enumeration": "8"
+   },
+   "solution": "BOROUGHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Towns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "against",
+       "at": 26,
+       "note": "something against another thing is right up beside it, so the parts touch"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 6,
+         "note": "backing means going backwards, so letters are taken from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old scholar",
+         "at": 14,
+         "gives": "OB",
+         "note": "OB is the abbreviation for old boy, a former pupil of a school"
+        }
+       ]
+      },
+      {
+       "words": "hooligans",
+       "at": 34,
+       "gives": "ROUGHS",
+       "note": "roughs are rowdy, violent people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Communities support an elderly academic who confronts local thugs.",
+     "walkthrough": "'Backing' and 'against' look like taking sides in a dispute; both are about position. The 'old scholar' is a former pupil, not an aged professor.",
+     "definitionFit": "In Britain these are urban places with their own councils, often holding a royal charter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
    }
   },
   {
@@ -418,6 +1204,31 @@
    "clue": {
     "text": "Isabella's pot-boy, Herb",
     "enumeration": "5"
+   },
+   "solution": "BASIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isabella's pot-boy",
+      "at": 0,
+      "meaning": "in Keats's poem Isabella keeps a pot with this plant growing in it, and the plant's name is also a boy's"
+     },
+     {
+      "text": "Herb",
+      "at": 20,
+      "meaning": "a fragrant leaf used in Italian cooking and in pesto"
+     }
+    ],
+    "explanation": {
+     "surface": "Isabella employs a lad called Herbert to serve in her tavern.",
+     "walkthrough": "Keats's Isabella hides her murdered lover's head in a pot and grows a plant over it. A 'pot-boy' served in a tavern; 'Herb' poses as his name.",
+     "definitionFit": "The plant in the pot of Keats's poem has a man's name, and cooks put its leaves in pesto."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Herb"
+    }
    }
   },
   {
@@ -432,7 +1243,40 @@
     "text": "Scandinavian hand is replaced",
     "enumeration": "6"
    },
-   "solution": "DANISH"
+   "solution": "DANISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scandinavian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "replaced",
+       "at": 21,
+       "note": "replaced can be taken as placed again, so the letters take up new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hand is",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Nordic worker loses his job to someone else.",
+     "walkthrough": "'Hand' suggests a worker or a transplant; only its letters matter.",
+     "definitionFit": "Someone or something from Copenhagen comes from that northern region."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 24,
@@ -446,7 +1290,42 @@
     "text": "Famous marbles damaged by this fire",
     "enumeration": "5"
    },
-   "solution": "INGLE"
+   "solution": "INGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fire",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "damaged",
+       "at": 15,
+       "note": "something damaged is knocked out of its proper shape, so the letters end up disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Famous marbles",
+       "at": 0,
+       "gives": "ELGIN",
+       "note": "the Elgin Marbles are the Parthenon sculptures in the British Museum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blaze harms some well-known sculptures.",
+     "walkthrough": "You must think of the name of the marbles before disturbing it: they were taken from Athens by a British earl.",
+     "definitionFit": "It is an old, chiefly Scottish, word for a blaze burning in a hearth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marbles"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1339,35 @@
     "text": "Services that bring no return",
     "enumeration": "4"
    },
-   "solution": "ACES"
+   "solution": "ACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Services that bring no return",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Services that bring no return",
+       "at": 0,
+       "note": "the services are in tennis, and the opponent fails to hit the ball back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some good turns go unrewarded.",
+     "walkthrough": "'Return' suggests profit or thanks; on a tennis court it is the shot that sends the ball back.",
+     "definitionFit": "In tennis these are serves the opponent cannot reach."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 26,
@@ -474,7 +1381,30 @@
     "text": "Abnormal form of amusement",
     "enumeration": "5"
    },
-   "solution": "SPORT"
+   "solution": "SPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abnormal form",
+      "at": 0,
+      "meaning": "in biology, a plant or animal that differs strikingly from its parent type"
+     },
+     {
+      "text": "amusement",
+      "at": 17,
+      "meaning": "fun or diversion, as in doing something for the fun of it"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has a very odd idea of fun.",
+     "walkthrough": "The first sense is a biologist's word for a spontaneous mutation, such as a plant with an odd flower.",
+     "definitionFit": "Biologists use it for a mutant; in general use it is fun or recreation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 27,
@@ -488,7 +1418,41 @@
     "text": "Michael, e.g., as chief supporter of drama",
     "enumeration": "9"
    },
-   "solution": "ARCHANGEL"
+   "solution": "ARCHANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Michael, e.g.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "chief",
+       "at": 18,
+       "gives": "ARCH",
+       "note": "arch means chief or principal, as in arch-enemy"
+      },
+      {
+       "words": "supporter of drama",
+       "at": 24,
+       "gives": "ANGEL",
+       "note": "an angel is a person who puts up the money for a theatre production"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Michael is the theatre's leading patron.",
+     "walkthrough": "'Angel' is theatre slang for a financial backer, so the supporter provides money rather than applause.",
+     "definitionFit": "Michael is a leading member of the heavenly host in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supporter"
+    }
+   }
   },
   {
    "number": 28,
@@ -502,7 +1466,45 @@
     "text": "Turning-points for sterling and foreign currency",
     "enumeration": "9"
    },
-   "solution": "LANDMARKS"
+   "solution": "LANDMARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turning-points",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sterling",
+       "at": 19,
+       "gives": "L",
+       "note": "L stands for the pound, from the Latin libra"
+      },
+      {
+       "words": "and",
+       "at": 28
+      },
+      {
+       "words": "foreign currency",
+       "at": 32,
+       "gives": "MARKS",
+       "note": "marks were the money of Germany before the euro"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The exchange markets reach a critical moment.",
+     "walkthrough": "'And' looks like a mere joining word, but it supplies its own letters. The mark was still Germany's money when this clue was printed in 1978.",
+     "definitionFit": "Both are events marking an important stage in history."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 29,
@@ -516,7 +1518,60 @@
     "text": "Equalizes betting the day before polls, say",
     "enumeration": "5"
    },
-   "solution": "EVENS"
+   "solution": "EVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Equalizes",
+      "at": 0,
+      "meaning": "makes level or the same"
+     },
+     {
+      "text": "betting",
+      "at": 10,
+      "meaning": "odds at which the winnings match the stake"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the day before",
+       "at": 18,
+       "gives": "EVE",
+       "note": "an eve is the day before an event"
+      },
+      {
+       "op": "homophone",
+       "spelt": "NS",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 40,
+         "note": "say tells you to speak a word and go by its sound, not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "polls",
+         "at": 33,
+         "gives": "POLES",
+         "note": "polls sounds like poles, and the two poles are N and S, North and South"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Late wagers bring the odds level on the last day of an election campaign.",
+     "walkthrough": "The sound step needs one more move: what you hear is not spelt out but abbreviated, as the two ends of the Earth.",
+     "definitionFit": "As a verb it makes things level; as a noun it is odds where winnings match the stake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "polls"
+    }
+   }
   }
  ]
 }
