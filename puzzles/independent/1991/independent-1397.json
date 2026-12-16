@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 26-across",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "AUDIENCE",
    "1-down": "ADJUST",
@@ -51,6 +51,9 @@
    "28-across": "UNDERLAY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,29 @@
     "text": "Interview listeners",
     "enumeration": "8"
    },
-   "solution": "AUDIENCE"
+   "solution": "AUDIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interview",
+      "at": 0,
+      "meaning": "a formal meeting granted by someone important, such as a monarch or the Pope"
+     },
+     {
+      "text": "listeners",
+      "at": 10,
+      "meaning": "the people who hear a concert, talk or broadcast"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Interview' looks like a description of the listeners; each word defines the answer separately.",
+     "definitionFit": "A formal hearing with a dignitary, and the people gathered to hear a performance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Interview"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +103,41 @@
     "text": "Settle bill due",
     "enumeration": "6"
    },
-   "solution": "ADJUST"
+   "solution": "ADJUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bill",
+       "at": 7,
+       "gives": "AD",
+       "note": "a bill can be a poster, which is an ad"
+      },
+      {
+       "words": "due",
+       "at": 12,
+       "gives": "JUST",
+       "note": "just can mean due or deserved, as in 'just reward'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pays an invoice that has reached its deadline.",
+     "walkthrough": "The clue seems to be about paying what is owed, but this bill is the kind stuck on a wall.",
+     "definitionFit": "To settle into new surroundings is to adapt to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bill"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +151,39 @@
     "text": "Demote careless dog-warden",
     "enumeration": "9"
    },
-   "solution": "DOWNGRADE"
+   "solution": "DOWNGRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demote",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "careless",
+       "at": 7,
+       "note": "careless means done without proper attention, so the letters end up in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dog-warden",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slack council official who rounds up strays should be given a lower position.",
+     "definitionFit": "To demote someone is to move them to a lower rank or position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "careless"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +197,64 @@
     "text": "Cheer wildly, Len is ahead several points",
     "enumeration": "7"
    },
-   "solution": "ENLIVEN"
+   "solution": "ENLIVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is ahead",
+       "at": 18,
+       "note": "ahead means in front, so one piece stands before what follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wildly",
+         "at": 6,
+         "note": "wildly means in an uncontrolled way, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Len",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "several",
+       "at": 27,
+       "gives": "IV",
+       "note": "several is an indefinite number, here four, written in Roman numerals"
+      },
+      {
+       "words": "points",
+       "at": 35,
+       "gives": "EN",
+       "note": "E and N are the compass points east and north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fans should shout loudly because their man has a healthy lead on the scoreboard.",
+     "walkthrough": "'Points' looks like a score, but these are on the compass. 'Several' is a loose pointer to a number: nothing in the clue says it must be four.",
+     "definitionFit": "To cheer something up is to make it brighter and more lively."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +268,40 @@
     "text": "Preserve North American plant",
     "enumeration": "5"
    },
-   "solution": "CANNA"
+   "solution": "CANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Preserve",
+       "at": 0,
+       "gives": "CAN",
+       "note": "to can food is to preserve it in a sealed tin"
+      },
+      {
+       "words": "North American",
+       "at": 9,
+       "gives": "NA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Conservationists are urged to protect some flora from the United States or Canada.",
+     "walkthrough": "'North American' seems to describe the plant, but it only supplies an abbreviation.",
+     "definitionFit": "It is a tropical garden flower with large leaves and showy red or yellow blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Preserve"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +315,43 @@
     "text": "Told name of German composer",
     "enumeration": "6"
    },
-   "solution": "HANDEL"
+   "solution": "HANDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German composer",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HANDEL",
+     "indicators": [
+      {
+       "text": "Told",
+       "at": 0,
+       "note": "something told is spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "name",
+       "at": 5,
+       "gives": "HANDLE",
+       "note": "a handle is an informal word for a person's name or nickname"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is informed what a composer from Germany is called.",
+     "walkthrough": "'Told' looks like 'informed', but it is an instruction to say a word out loud.",
+     "definitionFit": "He was born in Halle in 1685 and wrote Messiah after settling in London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Told"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +365,44 @@
     "text": "Applaud a Conservative challenge",
     "enumeration": "7"
    },
-   "solution": "ACCLAIM"
+   "solution": "ACCLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Applaud",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8,
+       "gives": "A"
+      },
+      {
+       "words": "Conservative",
+       "at": 10,
+       "gives": "C",
+       "note": "C is the abbreviation for Conservative, the British political party"
+      },
+      {
+       "words": "challenge",
+       "at": 23,
+       "gives": "CLAIM",
+       "note": "to claim something, such as attention, is to challenge for it or demand it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People should clap a Tory's bid for the leadership.",
+     "definitionFit": "To applaud someone is to praise them publicly and with enthusiasm."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +416,54 @@
     "text": "Mark follows couple round cathedral",
     "enumeration": "5"
    },
-   "solution": "DUOMO"
+   "solution": "DUOMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cathedral",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 5,
+       "note": "follows means comes after, so one piece is placed later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "couple",
+       "at": 13,
+       "gives": "DUO",
+       "note": "a duo is a pair, or couple"
+      },
+      {
+       "words": "Mark",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the abbreviation for mark, the old German currency"
+      },
+      {
+       "words": "round",
+       "at": 20,
+       "gives": "O",
+       "note": "O is a round letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Mark trails behind two tourists as they visit a great church.",
+     "walkthrough": "'Mark' looks like a person's name, but it is Germany's old money; 'round' is a shape, not a direction.",
+     "definitionFit": "It is the Italian word for such a church, as in Florence or Milan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 8,
@@ -182,7 +483,43 @@
      }
     ]
    },
-   "solution": "LANDSEND"
+   "solution": "LANDSEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the Cornish coast",
+      "at": 10,
+      "note": "the clue gives the position of the place rather than naming a kind of place"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Moor",
+       "at": 0,
+       "gives": "LAND",
+       "note": "to moor a boat is to bring it to shore, or land it"
+      },
+      {
+       "words": "ship",
+       "at": 5,
+       "gives": "SEND",
+       "note": "to ship goods is to send them"
+      }
+     ]
+    },
+    "spelling": "LAND'S END",
+    "explanation": {
+     "surface": "A sailor should tie up a vessel somewhere in the far south-west of England.",
+     "walkthrough": "'Ship' looks like the vessel being moored, but both words are separate verbs. Cornwall is the county at England's south-western tip.",
+     "definitionFit": "It is a headland in Cornwall, the most westerly point of mainland England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ship"
+    }
+   }
   },
   {
    "number": 9,
@@ -196,7 +533,30 @@
     "text": "Bob discovers quick way round",
     "enumeration": "8"
    },
-   "solution": "SHORTCUT"
+   "solution": "SHORTCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bob",
+      "at": 0,
+      "meaning": "a hairstyle trimmed to about chin length, here described as two words"
+     },
+     {
+      "text": "quick way round",
+      "at": 14,
+      "meaning": "a route that saves time or distance"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Bob' looks like a man's name, but it is a hairstyle. 'Discovers' only joins the two definitions.",
+     "definitionFit": "A bob is hair trimmed to about the chin, and a quicker route saves time on a journey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bob"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +584,28 @@
      }
     ]
    },
-   "solution": "JEWELINTHECROWN"
+   "solution": "JEWELINTHECROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Highly prized",
+      "at": 0,
+      "meaning": "used figuratively, the phrase is for the most valued part of a collection or group; the clue describes it with an adjective"
+     },
+     {
+      "text": "like the Koh-i-noor?",
+      "at": 16,
+      "meaning": "taken literally, this famous diamond is a gem set in British royal regalia"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Koh-i-noor is a huge Indian diamond among Britain's royal regalia at the Tower of London, so a figure of speech for a most valued thing is literally true of it.",
+     "definitionFit": "Figuratively it is the most valued possession of all; literally it is a gem in royal headgear, as this diamond is."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +619,51 @@
     "text": "Goes wandering through Spanish town",
     "enumeration": "7"
    },
-   "solution": "SEGOVIA"
+   "solution": "SEGOVIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish town",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wandering",
+         "at": 5,
+         "note": "wandering means straying from place to place, so the letters stray from their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Goes",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "through",
+       "at": 15,
+       "gives": "VIA",
+       "note": "via means by way of, or through"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller roams the streets of a place in Spain.",
+     "walkthrough": "'Goes wandering through' reads as one phrase of travel; cut it after 'wandering', as 'through' is a piece of its own.",
+     "definitionFit": "It is a historic place north-west of Madrid, known for its Roman aqueduct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Goes"
+    }
+   }
   },
   {
    "number": 12,
@@ -252,7 +677,46 @@
     "text": "Argues for moderation by society",
     "enumeration": "7"
    },
-   "solution": "REASONS"
+   "solution": "REASONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Argues",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 22,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "moderation",
+       "at": 11,
+       "gives": "REASON",
+       "note": "reason can mean moderation, as in 'anything within reason'"
+      },
+      {
+       "words": "society",
+       "at": 25,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pleads for restraint on the part of the community.",
+     "walkthrough": "The two senses of one word are in play: thinking or debating in the definition, and sensible limits in the wordplay.",
+     "definitionFit": "To argue logically is to think a case through and put it in a rational way."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +730,48 @@
     "text": "Pulling tricks out of the bag",
     "enumeration": "8"
    },
-   "solution": "MAGNETIC"
+   "solution": "MAGNETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pulling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 15,
+       "note": "out of here means outside, so one piece stands on the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tricks",
+       "at": 8,
+       "gives": "MAGIC",
+       "note": "magic is the conjuror's art of performing tricks"
+      },
+      {
+       "words": "the bag",
+       "at": 22,
+       "gives": "NET",
+       "note": "a net can be a bag of mesh, as used for catching fish or butterflies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conjuror produces one surprise after another from a sack.",
+     "walkthrough": "'Pulling' looks like what the conjuror does with the tricks; it is an adjective for something that attracts.",
+     "definitionFit": "Something that attracts iron, or a person with great charm, exerts a pull."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pulling"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,6 +784,41 @@
    "clue": {
     "text": "Official upset workers",
     "enumeration": "8"
+   },
+   "solution": "TIPSTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Official",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "upset",
+       "at": 9,
+       "gives": "TIP",
+       "note": "to tip something over is to upset it"
+      },
+      {
+       "words": "workers",
+       "at": 15,
+       "gives": "STAFF",
+       "note": "an organisation's staff are its workers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person in authority has annoyed the labour force.",
+     "walkthrough": "'Upset' looks like 'annoyed', but it has the physical sense of knocking something over.",
+     "definitionFit": "It is an officer of an English court, once named for the metal-capped rod they carried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -293,7 +833,39 @@
     "text": "Sometimes one produces subatomic particle",
     "enumeration": "5"
    },
-   "solution": "MESON"
+   "solution": "MESON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "subatomic particle",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "produces",
+       "at": 14,
+       "note": "to produce is to bring forth, so the words bring forth an answer from within themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sometimes one",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Now and then a physicist manages to create a tiny piece of matter.",
+     "definitionFit": "It is a short-lived particle made of a quark and an antiquark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "produces"
+    }
+   }
   },
   {
    "number": 16,
@@ -307,7 +879,30 @@
     "text": "Obstruct one going across country",
     "enumeration": "9"
    },
-   "solution": "STONEWALL"
+   "solution": "STONEWALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obstruct",
+      "at": 0,
+      "meaning": "to delay or block a discussion or inquiry by refusing to co-operate"
+     },
+     {
+      "text": "one going across country",
+      "at": 9,
+      "meaning": "a field boundary built of rock, running over the landscape, here read as two words"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'One going across country' looks like a runner or rider, but it is a field boundary that stretches over the hills.",
+     "definitionFit": "To block by refusing to answer, and a rocky field boundary that runs over the countryside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "going"
+    }
+   }
   },
   {
    "number": 17,
@@ -321,7 +916,34 @@
     "text": "Relief worker?",
     "enumeration": "8"
    },
-   "solution": "SCULPTOR"
+   "solution": "SCULPTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relief worker?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Relief worker?",
+       "at": 0,
+       "note": "relief is also a form of carving in which figures stand out from a flat background, so this worker is an artist"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase suggests a person bringing aid after a disaster, but relief here is a kind of carving that stands out from its background.",
+     "definitionFit": "An artist who carves figures raised from a flat surface is working in relief."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Relief"
+    }
+   }
   },
   {
    "number": 18,
@@ -335,7 +957,29 @@
     "text": "Game show",
     "enumeration": "5"
    },
-   "solution": "CHESS"
+   "solution": "CHESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0,
+      "meaning": "a board contest for two players that ends in checkmate"
+     },
+     {
+      "text": "show",
+      "at": 5,
+      "meaning": "a stage musical of the 1980s with lyrics by Tim Rice and music by two members of Abba"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Game show' suggests a television quiz; split the phrase and each word defines the answer separately.",
+     "definitionFit": "The board contest of kings and pawns is also the title of a West End musical."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "show"
+    }
+   }
   },
   {
    "number": 19,
@@ -349,7 +993,48 @@
     "text": "Back track about New Style",
     "enumeration": "7"
    },
-   "solution": "SPONSOR"
+   "solution": "SPONSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "track",
+       "at": 5,
+       "gives": "SPOOR",
+       "note": "a spoor is the track or scent left by an animal"
+      },
+      {
+       "words": "New Style",
+       "at": 17,
+       "gives": "NS",
+       "note": "NS is the abbreviation for New Style, used of dates in the Gregorian calendar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old record is concerned with the latest fashion.",
+     "walkthrough": "'Back' looks like a direction or a signal to reverse something, but it is a verb: to support with money.",
+     "definitionFit": "To back an event or a person is to support it financially."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +1058,41 @@
      }
     ]
    },
-   "solution": "PUTUPJOB"
+   "solution": "PUTUPJOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dishonest scheme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "raise",
+       "at": 20,
+       "gives": "PUTUP",
+       "note": "to put up a price or a hand is to raise it"
+      },
+      {
+       "words": "commission",
+       "at": 26,
+       "gives": "JOB",
+       "note": "a commission is a piece of work given to someone, a job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crooked salesman plots to get a bigger percentage on sales.",
+     "walkthrough": "'Raise commission' suggests a bigger cut for a salesman, but this commission is a task someone is hired to do.",
+     "definitionFit": "Something dishonestly arranged in advance, such as a staged robbery, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "commission"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +1106,43 @@
     "text": "Artistic aide of taste we hear",
     "enumeration": "7"
    },
-   "solution": "PALETTE"
+   "solution": "PALETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artistic aide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PALETTE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 23,
+       "note": "what we hear is sound, so a word is taken as it is said, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taste",
+       "at": 17,
+       "gives": "PALATE",
+       "note": "a person's palate is their sense of taste"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a painter's assistant has a fine eye.",
+     "walkthrough": "'Aide' suggests a human assistant, but this helper is an object.",
+     "definitionFit": "It is the board on which a painter mixes colours, a help in making art."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aide"
+    }
+   }
   },
   {
    "number": 22,
@@ -401,7 +1156,48 @@
     "text": "Sore about fish getting cold",
     "enumeration": "6"
    },
-   "solution": "STEELY"
+   "solution": "STEELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cold",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sore",
+       "at": 0,
+       "gives": "STY",
+       "note": "a sty is a sore swelling on the eyelid"
+      },
+      {
+       "words": "fish",
+       "at": 11,
+       "gives": "EEL",
+       "note": "an eel is a long, snake-like fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner is annoyed that the seafood on the plate is no longer hot.",
+     "walkthrough": "'Sore about' reads as 'annoyed over', but the sore is a swelling on the eyelid.",
+     "definitionFit": "A cold stare or manner is hard and unfeeling, like metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sore"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1217,28 @@
      }
     ]
    },
-   "solution": "LOOKOUT"
+   "solution": "LOOKOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's watching",
+      "at": 0,
+      "meaning": "a person posted to keep watch, such as a burglar's accomplice; the clue describes the person in a short sentence"
+     },
+     {
+      "text": "be careful",
+      "at": 14,
+      "meaning": "a warning shouted to someone in danger"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one warning about a spy, but the first part describes a sentry and the second is a cry of alarm.",
+     "definitionFit": "A sentry is someone who keeps watch, and as two words it is a shouted warning to beware."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -436,7 +1253,39 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "OVOID"
+   "solution": "OVOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like an egg",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Round",
+       "at": 0,
+       "gives": "O",
+       "note": "O is a round letter"
+      },
+      {
+       "words": "empty",
+       "at": 10,
+       "gives": "VOID",
+       "note": "void means empty, or containing nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is curved and hollow, just as a blown eggshell is.",
+     "definitionFit": "It describes a solid shape that is rounded and wider at one end."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1299,59 @@
     "text": "Complaint arises when I'm late opening about noon",
     "enumeration": "7"
    },
-   "solution": "AILMENT"
+   "solution": "AILMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 39,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 31,
+         "note": "opening suggests unfolding or spreading out, so the letters come apart and are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm late",
+         "at": 22,
+         "note": "these letters are the raw material, used as they are written"
+        }
+       ]
+      },
+      {
+       "words": "noon",
+       "at": 45,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper who unlocks the door around midday gets grumbles from customers.",
+     "walkthrough": "The complaint looks like a customer's grumble, but it is a medical one. 'Opening about noon' reads as a time of day; 'about' is really a container.",
+     "definitionFit": "A complaint can be a minor illness, as in 'a chest complaint'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Complaint"
+    }
+   }
   },
   {
    "number": 25,
@@ -464,7 +1365,55 @@
     "text": "Pale tree stub cut back",
     "enumeration": "5"
    },
-   "solution": "ASHEN"
+   "solution": "ASHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tree",
+       "at": 5,
+       "gives": "ASH",
+       "note": "an ash is a common woodland tree"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut back",
+         "at": 15,
+         "note": "cut back means pruned or trimmed, so a piece loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stub",
+         "at": 10,
+         "gives": "END",
+         "note": "a stub is the end left over, as of a cigarette or pencil"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A light-coloured stump has been pruned by a gardener.",
+     "walkthrough": "'Tree stub' reads as a single stump, but 'tree' and 'stub' are separate pieces and only the second is trimmed.",
+     "definitionFit": "A face drained of colour is as grey as the remains of a fire."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -492,7 +1441,41 @@
      }
     ]
    },
-   "solution": "TOOLSOFTHETRADE"
+   "solution": "TOOLSOFTHETRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "equipment",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 21,
+       "note": "new suggests a fresh version, so the letters are put into a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He'd a loft to store",
+       "at": 0,
+       "note": "these letters are the raw material, used as they are written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man had an attic where he could keep his latest gear.",
+     "walkthrough": "'New' looks like a description of the equipment, but it acts on the words before it.",
+     "definitionFit": "It is the gear that someone needs in order to do a particular job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 27,
@@ -506,7 +1489,48 @@
     "text": "They attack losing first rate cavalrymen",
     "enumeration": "6"
    },
-   "solution": "RIDERS"
+   "solution": "RIDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cavalrymen",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing",
+       "at": 12,
+       "note": "losing something means being without it, so a piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "They attack",
+       "at": 0,
+       "gives": "RAIDERS",
+       "note": "raiders are people who make sudden attacks"
+      },
+      {
+       "words": "first rate",
+       "at": 19,
+       "gives": "A",
+       "note": "A is the top grade, so it stands for first-rate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Attackers are being deprived of their best mounted soldiers.",
+     "walkthrough": "'First rate' seems to praise the cavalrymen, but it is what the attackers lose.",
+     "definitionFit": "Cavalrymen are soldiers who fight on horseback."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "losing"
+    }
+   }
   },
   {
    "number": 28,
@@ -520,7 +1544,41 @@
     "text": "Flooring is secured subject to deposit",
     "enumeration": "8"
    },
-   "solution": "UNDERLAY"
+   "solution": "UNDERLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flooring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "subject to",
+       "at": 20,
+       "gives": "UNDER",
+       "note": "under can mean subject to, as in 'under certain conditions'"
+      },
+      {
+       "words": "deposit",
+       "at": 31,
+       "gives": "LAY",
+       "note": "to lay something is to put it down, or deposit it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer reserves a new carpet by paying some of the price up front.",
+     "walkthrough": "'Deposit' looks like a down payment, but it is a verb here: to put down. 'Is secured' only joins the definition to the wordplay, in the sense 'is obtained from'.",
+     "definitionFit": "It is the layer of felt or foam that goes beneath a carpet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deposit"
+    }
+   }
   }
  ]
 }
