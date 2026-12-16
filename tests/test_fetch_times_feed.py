@@ -399,6 +399,22 @@ check("stray refusals never stop a run, a sustained run or share does, a 5xx is 
       "growing pauses, a repeated 429 stops it at once",
       "stray ok | run stops | share stops | True [2, 6] | 429 stops after [60]", pushback())
 
+def holidays():
+    """UK bank holidays are computed, and a number gap with more numbers than Saturdays
+    gives its holidays."""
+    d = datetime.date
+    got = f.uk_holidays(d(2016, 1, 1), d(2016, 12, 31))
+    none = f.gap_holidays({1223: d(2016, 8, 27), 1224: d(2016, 8, 29)})
+    gap = f.gap_holidays({1301: d(2017, 12, 9), 1306: d(2018, 1, 6)})
+    return (f"{f.easter(2016)} {d(2016, 3, 25) in got} {d(2016, 3, 28) in got} {d(2016, 5, 2) in got} "
+            f"{d(2016, 5, 30) in got} {d(2016, 8, 29) in got} {d(2016, 12, 27) in got} "
+            f"{none} {[x.isoformat() for x in gap][:3]}")
+
+
+check("bank holidays are computed (2016-08-29 and Boxing Day's Tuesday included); a gap with more "
+      "numbers than Saturdays gives its holidays, one with fewer none",
+      "2016-03-27 True True True True True True [] ['2017-12-24', '2017-12-25', '2017-12-26']", holidays())
+
 check("a title with the number alone still numbers the puzzle",
       "[1296, 3000, 26826, 1284]",
       str([f.number_of({"copy": {"title": t}}) for t in (

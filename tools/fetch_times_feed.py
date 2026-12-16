@@ -990,13 +990,39 @@ def calibrate(start, weeks, pool, log=print):
     return found
 
 
-#: Dates besides Saturdays on which a Jumbo has printed: the days round Christmas
-#: and New Year, and the bank holidays of 2014-2016 (Easter, May, spring, August).
-SWEEP_HOLIDAYS = tuple(datetime.date(*d) for d in (
-    (2014, 12, 24), (2014, 12, 25), (2014, 12, 26), (2014, 12, 27), (2014, 12, 28), (2015, 1, 1),
-    (2015, 1, 2), (2015, 4, 3), (2015, 4, 6), (2015, 5, 4), (2015, 5, 25), (2015, 8, 31),
-    (2015, 12, 24), (2015, 12, 25), (2015, 12, 26), (2015, 12, 27), (2015, 12, 28), (2016, 1, 1),
-    (2016, 1, 2), (2016, 3, 25), (2016, 3, 28), (2016, 5, 2), (2016, 5, 30)))
+def easter(year):
+    """Easter Sunday (the anonymous Gregorian computus)."""
+    a, b, c = year % 19, year // 100, year % 100
+    d, e = b // 4, b % 4
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 19 * l) // 433
+    month, day = divmod(h + l - 7 * m + 114, 31)
+    return datetime.date(year, month, day + 1)
+
+
+def uk_holidays(lo, hi):
+    """The days a Jumbo may print besides a Saturday, from `lo` to `hi`: New Year's
+    Day and the 2nd, Good Friday, Easter Monday, the early and spring May and the
+    late August bank holidays, and 24-28 December (with the days they are moved to)."""
+    def last_monday(y, m):
+        d = datetime.date(y, m + 1, 1) - datetime.timedelta(days=1)
+        return d - datetime.timedelta(days=d.weekday())
+
+    out = set()
+    for y in range(lo.year, hi.year + 1):
+        e = easter(y)
+        first_may = datetime.date(y, 5, 1)
+        out |= {datetime.date(y, 1, 1), datetime.date(y, 1, 2), datetime.date(y, 1, 3),
+                e - datetime.timedelta(days=2), e + datetime.timedelta(days=1),
+                first_may + datetime.timedelta(days=(7 - first_may.weekday()) % 7),
+                last_monday(y, 5), last_monday(y, 8)}
+        out |= {datetime.date(y, 12, d) for d in range(24, 29)}
+    return sorted(d for d in out if lo <= d <= hi and d.weekday() != 6)
+
+
 #: Ids either side of the known ones (those of the days round, other types)
 #: the sweep also probes: Jumbo ids sat 700 above the Daily's in 2016 and 226
 #: below it in 2017.
@@ -1009,7 +1035,32 @@ def sweep_dates(lo, hi):
     """Every Saturday from `lo` to `hi`, and the SWEEP_HOLIDAYS in that span, in date order."""
     days = {lo + datetime.timedelta(days=k) for k in range((hi - lo).days + 1)
             if (lo + datetime.timedelta(days=k)).weekday() == 5}
-    return sorted(days | {d for d in SWEEP_HOLIDAYS if lo <= d <= hi})
+    return sorted(days | set(uk_holidays(lo, hi)))
+
+
+def swept_dates():
+    """The dates the sweep has already covered with no unanswered request."""
+    if not SWEPT.exists():
+        return set()
+    return {datetime.date.fromisoformat(line[:10]) for line in SWEPT.read_text().splitlines()
+            if line[:4].isdigit() and " 0 unanswered" in line}
+
+
+def gap_holidays(dates):
+    """Bank-holiday dates inside each gap between consecutive held Jumbo numbers
+    (`dates` {number: date}) that holds more numbers than Saturdays: the extra
+    numbers printed on another day."""
+    out = set()
+    nums = sorted(dates)
+    for a, b in zip(nums, nums[1:]):
+        da, db = dates[a], dates[b]
+        if db <= da:
+            continue
+        saturdays = sum(1 for k in range(1, (db - da).days)
+                        if (da + datetime.timedelta(days=k)).weekday() == 5)
+        if b - a - 1 > saturdays:
+            out |= set(uk_holidays(da + datetime.timedelta(days=1), db - datetime.timedelta(days=1)))
+    return sorted(out)
 
 
 def sweep_window(date, ids_by_date):
@@ -1119,6 +1170,9 @@ def main(argv=None):
     ap.add_argument("--sweep", nargs="*", metavar="DATE",
                     help="sweep by date: two dates FROM TO sweep every Saturday and holiday "
                     "between; any other number lists the dates to sweep")
+    ap.add_argument("--sweep-gaps", action="store_true",
+                    help="sweep the bank holidays in every gap between held Jumbo numbers that "
+                    "holds more numbers than Saturdays (not the dates already swept)")
     ap.add_argument("--weeks", type=int, default=-52,
                     help="weeks for --calibrate: negative walks back, positive forward")
     ap.add_argument("--ascending", action="store_true",
@@ -1186,10 +1240,24 @@ def main(argv=None):
         durable(lambda: CACHE.mkdir(parents=True, exist_ok=True))
         with concurrent.futures.ThreadPoolExecutor(a.threads) as pool:
             calibrate(start, a.weeks, pool, log=lambda s: print(s, flush=True))
+    if a.sweep_gaps:
+        held = {n: d for n, d in filed_jumbos().items() if d}
+        for date, pid, data in durable(lambda: cached(JUMBO)):
+            if number_of(data):
+                held[number_of(data)] = date  # the feed's own date beats the blog's
+        days = [d for d in gap_holidays(held) if d not in durable(swept_dates)]
+        print(f"{len(days)} bank holidays in number gaps to sweep", flush=True)
+        durable(lambda: CACHE.mkdir(parents=True, exist_ok=True))
+        ids = durable(cache_ids)
+        with concurrent.futures.ThreadPoolExecutor(a.threads) as pool:
+            sweep(days, pool, ids, log=lambda s: print(s, flush=True))
     if a.sweep:
         given = [datetime.date.fromisoformat(x) for x in a.sweep]
         days = sweep_dates(*given) if len(given) == 2 and given[0] < given[1] and \
             (given[1] - given[0]).days > 14 else sorted(given)
+        done = durable(swept_dates)
+        if len(given) > 2 or len(days) != len(given):
+            days = [d for d in days if d not in done]
         durable(lambda: CACHE.mkdir(parents=True, exist_ok=True))
         ids = durable(cache_ids)
         with concurrent.futures.ThreadPoolExecutor(a.threads) as pool:
