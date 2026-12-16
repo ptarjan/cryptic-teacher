@@ -3379,14 +3379,26 @@ def lift_strips(st, box, step):
         steps *= 2
 
 
+def lift_joined(read, low, held, strip, step):
+    """The words of the taller `strip` made of those `held` from the shorter strip `low` under it (same foot) and those `read` from
+    the rest of it alone: from its top to LIFT_REACH steps under `low`'s top, so the line `low`'s top may have cut is read whole. A word belongs to the
+    reading its middle falls in, parted half way down the overlap. Reading each taller strip from its foot again was 40% of the words
+    the lifts of a day read (867,421, 522,844 of them in the tallest strips)."""
+    foot = min(strip[3], int(low[1] + LIFT_REACH * step))
+    part = low[1] + LIFT_REACH * step / 2
+    new = [tuple(w) for w in read((strip[0], strip[1], strip[2], foot))]
+    return [w for w in new if (w[1] + w[3]) / 2 < part] + [w for w in held if (w[1] + w[3]) / 2 >= part]
+
+
 def lift_found(read, st, words, box):
     """The words of lead lines for the strip `st` of clipped_top_strips(words, box): `read(strip)` reads a strip (a list of
-    (x0, y0, x1, y1, text) in page coordinates), the shortest of lift_strips first and a taller one while the chain comes within
-    LIFT_REACH steps of the strip's top (the next line up could be missing or cut by it)."""
+    (x0, y0, x1, y1, text) in page coordinates), the shortest of lift_strips first and a taller one, its new part only (lift_joined),
+    while the chain comes within LIFT_REACH steps of the strip's top (the next line up could be missing or cut by it)."""
     step = lift_unit(words, st, box)
-    tries = lift_strips(st, box, step)
-    for strip in tries:
-        found = [tuple(w) for w in read(strip)]
+    found, low = [], None
+    for strip in lift_strips(st, box, step):
+        found = [tuple(w) for w in read(strip)] if low is None else lift_joined(read, low, found, strip, step)
+        low = strip
         if strip == tuple(st):
             return found
         tops = lift_walk(words, found, box)[1]

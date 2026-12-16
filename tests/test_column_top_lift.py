@@ -97,6 +97,9 @@ assert all(t[3] == EDGE + UNIT and t[0] == 100 and t[2] == 400 for t in tries) a
 # A column shorter than the first strip is read whole at once.
 assert fa.lift_strips((100, EDGE - 100, 400, EDGE + UNIT), CBOX, UNIT) == [(100, EDGE - 100, 400, EDGE + UNIT)]
 
+# What is read for each: the first strip whole, then each taller one's new part alone, down to LIFT_REACH steps under the last top.
+parts = tries[:1] + [(t[0], t[1], t[2], low[1] + fa.LIFT_REACH * UNIT) for low, t in zip(tries, tries[1:])]
+
 # 3 lead lines and the heading (more print above it): the chain tops out 84 px over the edge, 3 steps clear of the strip's top
 # (1776) many times over, and the heading is whole in the strip: one short read.
 page = above(3, True, 20)
@@ -113,14 +116,14 @@ assert fa.lift_found(reader_of([], asked), FULL, PAGE, CBOX) == [] and asked == 
 page = above(12, True, 20)
 asked = []
 found = fa.lift_found(reader_of(page, asked), FULL, PAGE, CBOX)
-assert asked == tries[:2], asked
+assert asked == parts[:2], asked
 assert fa.lifted_words(PAGE, found, CBOX) == fa.lifted_words(PAGE, [w for w in page if w[1] >= FULL[1]], CBOX)
 assert len(fa.lifted_words(PAGE, found, CBOX)) == len(PAGE) + 12
 # A chain that never breaks (print all the way up) is read at each height up to the whole strip's, and gives what the whole strip does.
 page = above(60, False)
 asked = []
 found = fa.lift_found(reader_of(page, asked), FULL, PAGE, CBOX)
-assert asked == tries, asked
+assert asked == parts, asked
 whole = [w for w in page if w[1] >= FULL[1]]
 assert fa.lifted_words(PAGE, found, CBOX) == fa.lifted_words(PAGE, whole, CBOX) and len(whole) == 39
 # The short strips agree with the whole one for every length of lead and every height of the first strip.
@@ -135,6 +138,12 @@ for n in range(0, 41):
             finally:
                 fa.LIFT_STEPS, fa.LIFT_REACH = was
             assert fa.lifted_words(PAGE, found, CBOX) == fa.lifted_words(PAGE, [w for w in page if w[1] >= FULL[1]], CBOX), (n, steps, reach)
+
+# A line the shorter strip's top cuts is taken from the part above it, whole; one lower in the overlap from the shorter strip; none twice.
+low, tall = (100, 1776, 400, 2028), (100, 1552, 400, 2028)
+got = fa.lift_joined(lambda s: [(100, 1764, 400, 1788, "whole"), (100, 1792, 400, 1816, "above"), (100, 1820, 400, 1844, "under")],
+                     low, [(100, 1777, 400, 1788, "cut"), (100, 1792, 400, 1816, "above, short"), (100, 1820, 400, 1844, "under, short")], tall, 28)
+assert [w[4] for w in got] == ["whole", "above", "under, short"], got
 
 # top_lifted reads the short strip, keeps it under its own name, and uses a held whole strip as it stands.
 import pathlib

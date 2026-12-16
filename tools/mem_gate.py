@@ -580,6 +580,15 @@ def low_water(window, now, current, span=None):
     return tuple(out)
 
 
+def planless(figures, planner):
+    """`figures` (bytes free, or None: not read) with what the queue's other processes hold (`planner`, queue_held's
+    reading; None: not measured, nothing added) added back to each: the low water a step up is held to, without the
+    plan. up_reserve charges the plan's p95 whole; a low read while a plan ran already lacked its memory,
+    and with no plan running at the step nothing was taken off the charge, so it was counted twice for ten minutes
+    after every plan (12-16 14:13-14:19: held at 6 units, 6338 MB at the low against 7511, 1518 MB of it the plan's)."""
+    return tuple(f if f is None or planner is None else f + planner[0] for f in figures)
+
+
 def pool_shrank(was, now, ended=False):
     """Whether the pool the lows of the last DROP_SPAN seconds were read in is bigger than the one a step up is now
     held to: the ceiling `was` at the last probe is over the one `now` (a cut), or units were ended to give
@@ -975,7 +984,7 @@ class CeilingController:
         if pool_shrank(self.low_at, at, self.ended_since):
             self.lows.clear()
         self.low_at, self.ended_since = at, False
-        low_water(self.lows, time.monotonic(), (vm,) + (room_hr or (None, None)))
+        low_water(self.lows, time.monotonic(), planless((vm,) + (room_hr or (None, None)), planner))
         for p, r in (tree_rss(list(self.kinds)) if self.kinds else {}).items():
             record_steady(self.kinds.get(p, ""), r)
         swap = self._swap_rate()
@@ -1006,8 +1015,11 @@ class CeilingController:
             limits, room_hr = _room_view(caps)
             vm = vm_available()
             avail, room_bound = bound_avail(vm, None if limits is None else limits[0] - limits[1])
-        # What the step up is held to is the low of the last DROP_SPAN seconds (the reserve's fall is measured from it).
-        vm_low, high_low, max_low = low_water(self.lows, time.monotonic(), (vm,) + (room_hr or (None, None)))
+            planner = queue_held()
+        # What the step up is held to is the low of the last DROP_SPAN seconds (the reserve's fall is measured from it), with the
+        # plan's own memory out of it (planless): the reserve charges the plan whole.
+        vm_low, high_low, max_low = low_water(self.lows, time.monotonic(),
+                                              planless((vm,) + (room_hr or (None, None)), planner))
         room_low = None if room_hr is None else (high_low, max_low)
         if free is None:
             return
@@ -1048,8 +1060,9 @@ class CeilingController:
         if new > cur:
             sizes = tree_rss(list(self.kinds)) if self.kinds else {}  # (read again: a cache drop slept DROP_SETTLE)
             rows = [(self.kinds.get(p, ""), r) for p, r in sizes.items()]
-            held_now = queue_held()  # (what the plan fork and its children hold this moment is out of MemAvailable already)
-            held_now = None if held_now is None else held_now[0]
+            # (The lows have the plan fork's and its children's memory added back, so none of it is taken off the plan term;
+            # None: not measured, the lows are as read and so is the swing.)
+            held_now = None if planner is None else 0
             reserve = up_reserve(rows, fill_slots(cur, new, len(sizes)), held_now=held_now)
             # A step the memory cannot hold whole is shortened to the largest one it can, not dropped: from a
             # low ceiling the first step fills every empty slot at once (1 -> 5 asked 4 units' room, 12-02

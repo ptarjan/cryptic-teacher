@@ -3049,10 +3049,13 @@ def listener_stamp_reread(unit):
 
 def class_rate(rows, cls, now, hours=CLASS_HOURS):
     """Writes per unit-hour of `cls` reads among `rows` ([when, class, reason, wrote, secs]) ended in the
-    last `hours`, with the prior (CLASS_PRIOR_RATE for one unit-hour)."""
+    last `hours`, with the prior (CLASS_PRIOR_RATE for one unit-hour). The "new" rate is the yardstick of what a never-read page
+    pays, so the rereads a newly found solution brings (FEEDS, classed "new" as no fix reread) are not in it: 12-16, 126 of their
+    puzzles in 5.5 unit-hours beside 84 in 18.8 of never-read pages read as 7.9 a unit-hour, not 4.1, and held back every fix
+    reason that writes between the two."""
     wrote, hrs = CLASS_PRIOR_RATE, 1.0
-    for when, c, _reason, w, secs in rows:
-        if c == cls and now - when <= hours * 3600:
+    for when, c, reason, w, secs in rows:
+        if c == cls and not (cls == "new" and reason in FEEDS) and now - when <= hours * 3600:
             wrote += w
             hrs += secs / 3600.0
     return wrote / hrs

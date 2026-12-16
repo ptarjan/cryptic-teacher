@@ -52,6 +52,10 @@ check("window", eq.class_rate(old, "new", now), eq.CLASS_PRIOR_RATE)
 # fix_split: a due reason earns slots only while its own rate is at least never-read's, not by the class's pooled rate.
 # 12-13: pooled fix 4.66 against never-read 7.91 held the class to one slot while one reason wrote 12.3 an hour.
 good, poor, fresh = eq.FIRST_FIXES[:3]
+# The rereads a found solution brings are no never-read pages: they do not raise the yardstick (12-16: 7.9 for 4.1).
+mix = [[now - 60, "new", "never read", 84, 18.8 * 3600], [now - 60, "new", "inputs changed", 126, 5.5 * 3600]]
+check("yardstick: never-read pages alone", round(eq.class_rate(mix, "new", now), 2), round((84 + eq.CLASS_PRIOR_RATE) / 19.8, 2))
+
 rows2 = ([[now - 600, "new", "", 8, 3600.0]] * 10                       # never-read: 8 an hour
          + [[now - 600, "fix", good, 3, 300.0]] * 40                    # good: 120 in 3.3 unit-hours, far over never-read
          + [[now - 600, "fix", poor, 0, 300.0]] * 40)                   # poor: nothing

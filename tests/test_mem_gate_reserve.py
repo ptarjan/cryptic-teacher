@@ -162,6 +162,13 @@ check("replay: the crest is held to the low water, the reading alone would pass 
       (None, True), (mg.step_up_held(10, 11, 0, None, lows[-1] * M, (need, "")),
                      mg.step_up_held(10, 11, 0, None, lows[-1] * M, (need + M, "")) is not None))
 
+# A plan that ran at the low and is gone is charged once: its memory is added back to the low (12-16 14:13, 6338 MB against 7511).
+check("planless: the plan's memory added back to each figure", (6000 * M, None, 3500 * M), mg.planless((4500 * M, None, 2000 * M), (1500 * M, 2)))
+check("planless: not measured, as read", (4500 * M, None), mg.planless((4500 * M, None), None))
+w = collections.deque()
+mg.low_water(w, 0, mg.planless((4838 * M,), (1500 * M, 2)), 600)
+check("planless: the low is the units' own", (6338 * M,), mg.low_water(w, 120, mg.planless((7000 * M,), (0, 0)), 600))
+
 # A cut pool does not hold its step up to the lows of the bigger one (12-16 09:37, 13 -> 10 -> 6 units, a low of 6613 MB
 # read among the 13 held 6 -> 8 for 12 minutes at a need of 6687-7145 MB).
 check("pool shrank: a cut ceiling", True, mg.pool_shrank(13, 10))
