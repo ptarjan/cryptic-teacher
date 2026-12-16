@@ -55,4 +55,50 @@ src = inspect.getsource(fa._read_window_routed)
 check("the read records it inside a guard, after blank is stored",
       'verdict["lostWhy"]' in src and src.index('verdict["blank"] = blank') < src.index("lost_why(blank")
       and "except Exception" in src[src.index("lost_why(blank"):src.index("lost_why(blank") + 300])
+
+# LOST_WHY_OTHER: an entry parsed under the other direction's heading, and a reading no list was led by.
+other = {"ch": ({(37, "down"): ("A gas", ["5"])}, None)}
+note = fa.lost_why({"37-across": UNLAID}, {"37-across": 5}, other, {"ch": "37 A gas (5)", "en5": "37 A gas (5)"})["37-across"]
+check("an entry parsed under the other direction is said so", note["ch"].startswith('down-list "A gas" (5)'))
+check("a light only one direction has is marked misfiled", note["ch"].endswith("(only this one)"))
+check("a reading no list was led by says its line was never parsed", note["en5"].endswith("(list not tried)") and note["en5"].startswith("line"))
+both_note = fa.lost_why({"3-across": UNLAID}, {"3-across": 5, "3-down": 4}, {"ch": ({(3, "down"): ("X y", ["4"])}, None)}, {"ch": ""})
+check("a number both directions bear is marked so", both_note["3-across"]["ch"].endswith("(both lights)"))
+
+# LOST_TEXT: the side file keeps the column texts and tried lists, bounded, and never raises.
+import gzip
+import json
+import tempfile
+from pathlib import Path
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    rec = fa.lost_text_record({"ch": "x" * (fa.LOST_TEXT_CHARS + 50), "en5": "37 A gas"}, tried, {"window": "w", "readings": ["ch"],
+                              "unparsed": {"en5": "no ACROSS and DOWN lists"}}, {"37-across": UNLAID}, {"37-across": 6}, "alt1")
+    check("each text is cut at the cap", len(rec["texts"]["ch"]) == fa.LOST_TEXT_CHARS and rec["texts"]["en5"] == "37 A gas")
+    check("each tried list keeps its refusal and its parsed clues",
+          rec["tried"][0]["refusal"] == refusal and rec["tried"][0]["laid"] is False and rec["tried"][0]["parsed"]["across"][0][0] == [1]
+          and rec["tried"][1]["laid"] is True)
+    check("the record is JSON", bool(json.dumps(rec)))
+    check("it is written", fa.lost_text_save("ed_1", rec, root))
+    again = dict(rec, alt="alt2")
+    check("a second window joins the first", fa.lost_text_save("ed_1", again, root))
+    with gzip.open(root / fa.LOST_TEXT_DIR / "ed_1.json.gz", "rt") as f:
+        held = json.load(f)
+    check("both windows are in the file", set(held) == {"alt1", "alt2"})
+    check("no temp file is left", [p.name for p in (root / fa.LOST_TEXT_DIR).iterdir()] == ["ed_1.json.gz"])
+    was = fa.LOST_TEXT_FILES
+    fa.LOST_TEXT_FILES = 2
+    try:
+        for i in range(2, 6):
+            fa.lost_text_save(f"ed_{i}", rec, root)
+        check("the folder keeps its newest files only", len(list((root / fa.LOST_TEXT_DIR).iterdir())) == 2)
+    finally:
+        fa.LOST_TEXT_FILES = was
+    (root / "blocker").write_text("x")
+    check("a failing write returns False, never raises", fa.lost_text_save("k", rec, root / "blocker") is False)
+check("a record of no lists and no texts does not raise", bool(fa.lost_text_record({}, [], {}, {}, {}, 0)))
+check("the read saves the side file inside the same guard",
+      "lost_text_save(key, lost_text_record(" in src and src.index("lost_text_save(") > src.index('verdict["lostWhy"]')
+      and src.index("lost_text_save(") < src.index("except Exception", src.index("lost_text_save(")))
 raise SystemExit(1 if fails else 0)

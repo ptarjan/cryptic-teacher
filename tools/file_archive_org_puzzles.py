@@ -7608,12 +7608,15 @@ def led_list(text, others, g, ones=False):
 #: LOST_WHY (record only: no clue, light or file moves): a light left blank "no reading laid a clue on it" carries, on the
 #: verdict as `lostWhy`, what each reading held for it: the entry it parsed for that number and direction (opening words,
 #: count) with why it was not laid (the count is not the light's, the whole list refused by ftp.match with its message,
-#: else voted out), or, where it parsed none, the raw line opening on that number, else "no line". Each reading's note is
+#: else voted out), or, where it parsed none under that direction, the entry it parsed for the number under the other
+#: direction's heading, else the raw line opening on that number ("(list not tried)" when no list was led by that reading,
+#: so its line was only found in its text, never parsed), else "no line". Each reading's note is
 #: cut at LOST_WHY_CHARS and at most LOST_WHY_LIGHTS lights are noted, a ledger being copied over a slow link.
 LOST_WHY_REASON = "no reading laid a clue on it"
 LOST_WHY_LIGHTS = 6
 LOST_WHY_CHARS = 80
 LOST_WHY_WORDS = 3
+OTHER_WAY = {"across": "down", "down": "across"}
 
 
 def lost_seen(tried):
@@ -7659,10 +7662,19 @@ def lost_why(blank, lengths, seen, read):
         both = f"{number}-across" in lengths and f"{number}-down" in lengths
         notes = {}
         for reading, text in read.items():
+            tried = reading in seen
             found, refusal = seen.get(reading, ({}, None))
             entry = found.get((number, way))
-            if entry is None:
+            if entry is None and (number, OTHER_WAY[way]) in found:
+                # LOST_WHY_OTHER: the reading's list holds the number under the other direction's heading (a clue of the
+                # other list, or this one's list cut short by a heading read in its words), so none is parsed for this light.
+                words, counts = found[(number, OTHER_WAY[way])]
+                note = f'{OTHER_WAY[way]}-list "{words}" ({"/".join(counts) if counts else "no count"})'
+                note += " (both lights)" if both else " (only this one)"
+            elif entry is None:
                 note = lost_line(text, number, way, both)
+                if not tried:
+                    note += " (list not tried)"  # no list led by this reading: its line was never parsed, only found in its text
             else:
                 words, counts = entry
                 note = f'"{words}" ({"/".join(counts)})' if counts else f'"{words}" (no count)'
@@ -7680,6 +7692,64 @@ def lost_why(blank, lengths, seen, read):
             notes[reading] = note[:LOST_WHY_CHARS]
         out[lid] = notes
     return out
+
+
+#: LOST_TEXT (record only, local disk): a page read with a light left blank "no reading laid a clue on it" keeps, in
+#: ~/.cache/archive_org_crops/lost_text/<edition>_<number>.json.gz, each reading's column text, each list led_list tried
+#: (its readings, whether it lay, ftp.match's refusal, the clues it parsed as [numbers, counts, opening words]) and what the
+#: read had left blank, per window read (the last read of a window stands). The real column text is not otherwise stored,
+#: and "the line is in the text but no list holds it" cannot be settled without it. Bounded: each text is cut at
+#: LOST_TEXT_CHARS, a refusal at LOST_TEXT_REFUSAL, and the folder keeps its LOST_TEXT_FILES newest files. Never raises.
+LOST_TEXT_DIR = "lost_text"
+LOST_TEXT_CHARS = 8000
+LOST_TEXT_REFUSAL = 300
+LOST_TEXT_FILES = 3000
+LOST_TEXT_WORDS = 40
+
+
+def lost_text_record(read, tried, verdict, blank, lengths, alt):
+    """The record lost_text_save keeps for one window's read: `read` {reading: column text}, `tried` _read_page's lists,
+    `verdict`, `blank` {light: why}, `lengths` {light: cells}, `alt` the window."""
+    lists = []
+    for t in tried:
+        parsed = t[5] or {}
+        lists.append({
+            "order": list(t[4]), "laid": t[6] is not None, "refusal": str(t[7])[:LOST_TEXT_REFUSAL] if t[7] else None,
+            "parsed": {way: [[sorted(n for tok in (c.get("tokens") or ()) for n in tok), sorted(str(e) for e in c.get("enums") or ()),
+                              str(c.get("text") or "")[:LOST_TEXT_WORDS]] for c in parsed.get(way) or ()]
+                       for way in ("across", "down")}})
+    return {"alt": str(alt), "window": verdict.get("window"), "readings": verdict.get("readings"), "grid": verdict.get("grid"),
+            "texts": {k: v[:LOST_TEXT_CHARS] for k, v in read.items()}, "tried": lists,
+            "unparsed": {k: str(v)[:LOST_TEXT_REFUSAL] for k, v in (verdict.get("unparsed") or {}).items()},
+            "blank": {lid: str(why)[:LOST_TEXT_REFUSAL] for lid, why in blank.items()},
+            "lengths": {lid: lengths.get(lid) for lid in blank}}
+
+
+def lost_text_save(key, record, root=None):
+    """Keep `record` (lost_text_record's) as window record_alt of the page `key`'s file, replacing that window's earlier
+    one, then drop the folder's oldest files beyond LOST_TEXT_FILES. True when written; a failure only returns False."""
+    try:
+        folder = (root or CROPS) / LOST_TEXT_DIR
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / f"{key}.json.gz"
+        held = {}
+        try:
+            with gzip.open(path, "rt") as f:
+                held = json.load(f)
+        except (OSError, ValueError, EOFError):
+            held = {}
+        held[record["alt"]] = record
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+        with gzip.open(tmp, "wt") as f:
+            json.dump(held, f)
+        os.replace(tmp, path)
+        with os.scandir(folder) as it:
+            files = [(e.stat().st_mtime, e.path) for e in it if e.name.endswith(".json.gz")]
+        for _, old in sorted(files)[:max(0, len(files) - LOST_TEXT_FILES)]:
+            os.unlink(old)
+        return True
+    except Exception:
+        return False
 
 
 def loose_lists(tried, texts):
@@ -26655,6 +26725,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         try:
             if why_lost := lost_why(blank, lengths, seen, read):
                 verdict["lostWhy"] = why_lost  # LOST_WHY: record only
+                lost_text_save(key, lost_text_record(read, tried, verdict, blank, lengths, alt))  # LOST_TEXT: record only
         except Exception:
             pass
     puzzle = build(n, day, grid, how, laid, edition_of(d, found), leaf, series=filing_series(paper),
