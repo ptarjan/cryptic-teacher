@@ -891,6 +891,23 @@ def calibrate(start, weeks, pool, log=print):
     return found
 
 
+def scan(date, lo, hi, pool, log=print):
+    """Probe every id lo..hi on the one `date`, caching and logging every puzzle
+    the feed answers (type and title). Returns the probe count."""
+    ids = list(range(max(lo, 1), hi + 1))
+    for at in range(0, len(ids), CHUNK):
+        chunk = ids[at:at + CHUNK]
+        for i, data in zip(chunk, pool.map(lambda i: fetch(date, i), chunk)):
+            if data:
+                log(f"{date} id {i} {data['copy'].get('crosswordtype')!r} {data['copy'].get('title')!r}")
+                durable(lambda i=i, data=data: None if cache_path(date, i).exists() else
+                        cache_path(date, i).write_text(json.dumps(data, ensure_ascii=False),
+                                                       encoding="utf-8"), log)
+        if len(REFUSED) > MAX_REFUSED:
+            raise RuntimeError(f"the feed answered {sorted(set(REFUSED))}; stopped")
+    return len(ids)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--walk", action="store_true", help="cache every Quick the feed has")
@@ -927,6 +944,8 @@ def main(argv=None):
     ap.add_argument("--calibrate", nargs=2, metavar=("DATE", "ID"),
                     help="walk Saturdays from this date and id, caching every puzzle the "
                     "feed has each week (see --weeks)")
+    ap.add_argument("--scan", nargs=3, metavar=("DATE", "LO", "HI"),
+                    help="probe every id LO..HI on one date, caching what answers")
     ap.add_argument("--weeks", type=int, default=-52,
                     help="weeks for --calibrate: negative walks back, positive forward")
     ap.add_argument("--retry", action="store_true",
@@ -992,6 +1011,12 @@ def main(argv=None):
         durable(lambda: CACHE.mkdir(parents=True, exist_ok=True))
         with concurrent.futures.ThreadPoolExecutor(a.threads) as pool:
             calibrate(start, a.weeks, pool, log=lambda s: print(s, flush=True))
+    if a.scan:
+        day = datetime.date.fromisoformat(a.scan[0])
+        durable(lambda: CACHE.mkdir(parents=True, exist_ok=True))
+        with concurrent.futures.ThreadPoolExecutor(a.threads) as pool:
+            n = scan(day, int(a.scan[1]), int(a.scan[2]), pool, log=lambda s: print(s, flush=True))
+        print(f"{n} probes on {day}", flush=True)
     if a.control:
         day, lo, hi = datetime.date.fromisoformat(a.control[0]), int(a.control[1]), int(a.control[2])
         with concurrent.futures.ThreadPoolExecutor(a.threads) as pool:
