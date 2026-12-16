@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "BEARDS",
    "2-down": "EREMITE",
@@ -48,8 +48,23 @@
    "26-across": "SAUTERNES",
    "27-across": "RECESS",
    "28-across": "TANDEM"
+  },
+  "looked": {
+   "11-across": {
+    "answer": "RAIL",
+    "sure": 93,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "KISSES",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +78,48 @@
     "text": "Bristles, but supports about five hundred",
     "enumeration": "6"
    },
-   "solution": "BEARDS"
+   "solution": "BEARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bristles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "supports",
+       "at": 14,
+       "gives": "BEARS",
+       "note": "to bear a weight is to support it"
+      },
+      {
+       "words": "five hundred",
+       "at": 29,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes offence, yet still backs several hundred people or causes.",
+     "walkthrough": "'Bristles' reads as a verb, getting angry, and 'about' as 'roughly'; the bristles are a noun and the number is exact.",
+     "definitionFit": "Bristles are the stiff hairs that grow on men's chins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bristles"
+    }
+   }
   },
   {
    "number": 2,
@@ -77,7 +133,48 @@
     "text": "A man withdrawn before receiving discharge",
     "enumeration": "7"
    },
-   "solution": "EREMITE"
+   "solution": "EREMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man withdrawn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "receiving",
+       "at": 23,
+       "note": "receiving is taking something in, so one piece opens to hold another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 16,
+       "gives": "ERE",
+       "note": "ere is an old or poetic word for before"
+      },
+      {
+       "words": "discharge",
+       "at": 33,
+       "gives": "EMIT",
+       "note": "to emit something is to discharge it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier or patient is pulled out before he is formally released.",
+     "walkthrough": "'Withdrawn' suggests being taken away from duty; here it describes someone who has withdrawn from the world, usually for religion.",
+     "definitionFit": "A religious recluse has withdrawn from society to live alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discharge"
+    }
+   }
   },
   {
    "number": 3,
@@ -91,7 +188,40 @@
     "text": "Soldiers in control",
     "enumeration": "4"
    },
-   "solution": "REIN"
+   "solution": "REIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "control",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldiers",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "in",
+       "at": 9,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops have taken charge, as after a coup.",
+     "walkthrough": "'In control' looks like one phrase; split it, and 'in' is simply itself.",
+     "definitionFit": "To hold a horse or a feeling in check is to control it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "control"
+    }
+   }
   },
   {
    "number": 4,
@@ -105,7 +235,47 @@
     "text": "A quarter stand the troublesome creature, though it's most difficult",
     "enumeration": "8"
    },
-   "solution": "STEEPEST"
+   "solution": "STEEPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most difficult",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A quarter",
+       "at": 0,
+       "gives": "S",
+       "note": "S is south, one of the quarters of the compass"
+      },
+      {
+       "words": "stand",
+       "at": 10,
+       "gives": "TEE",
+       "note": "a tee is the small stand that holds a golf ball"
+      },
+      {
+       "words": "the troublesome creature",
+       "at": 16,
+       "gives": "PEST",
+       "note": "a pest is an animal that causes trouble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people put up with an annoying animal, hard as that is.",
+     "walkthrough": "'Stand' reads as 'tolerate', with a quarter of people doing it; it is a noun, and the quarter is a compass point.",
+     "definitionFit": "A climb that is the hardest of all has the sharpest gradient."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 5,
@@ -119,7 +289,53 @@
     "text": "The scout having to sleep inside is grumpy",
     "enumeration": "6"
    },
-   "solution": "SNAPPY"
+   "solution": "SNAPPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grumpy",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 10,
+       "note": "having something means possessing it, so one piece holds another"
+      },
+      {
+       "text": "inside",
+       "at": 26,
+       "note": "inside says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The scout",
+       "at": 0,
+       "gives": "SPY",
+       "note": "a scout sent to observe the enemy is a spy"
+      },
+      {
+       "words": "to sleep",
+       "at": 17,
+       "gives": "NAP",
+       "note": "to nap is to sleep for a short time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy at camp is bad-tempered about being made to sleep indoors.",
+     "walkthrough": "The scout seems to be a boy in uniform who would rather be under canvas; he is one who gathers intelligence.",
+     "definitionFit": "Someone irritable and inclined to speak sharply is grumpy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scout"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +349,47 @@
     "text": "Sarcastic humour at being taken in by father",
     "enumeration": "6"
    },
-   "solution": "SATIRE"
+   "solution": "SATIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sarcastic humour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being taken in by",
+       "at": 20,
+       "note": "being taken in by something is being absorbed by it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 38,
+       "gives": "SIRE",
+       "note": "a sire is a father, especially of a horse"
+      },
+      {
+       "words": "at",
+       "at": 17,
+       "gives": "AT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child makes biting jokes after Dad has fooled them.",
+     "walkthrough": "'Taken in' suggests being deceived; read it literally as being placed within.",
+     "definitionFit": "Mocking wit aimed at folly or vice is a sarcastic form of comedy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +403,40 @@
     "text": "Very good cage in all forms",
     "enumeration": "9"
    },
-   "solution": "ANGELICAL"
+   "solution": "ANGELICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "forms",
+       "at": 22,
+       "note": "forms means shapes or moulds, so the letters are shaped into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cage in all",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A first-rate cage is available in every shape and style.",
+     "walkthrough": "'In all forms' looks like one phrase about varieties of cage; only its last word is an instruction.",
+     "definitionFit": "Someone with the virtue of a heavenly being is extremely well behaved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forms"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +450,49 @@
     "text": "A worker falling in a heap on the roof",
     "enumeration": "7"
    },
-   "solution": "PANTILE"
+   "solution": "PANTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the roof",
+      "at": 27,
+      "note": "the phrase says where the thing is found, rather than naming it as a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "falling in",
+       "at": 9,
+       "note": "falling in means dropping into something, so one piece lands within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a heap",
+       "at": 20,
+       "gives": "PILE",
+       "note": "a pile is a heap"
+      },
+      {
+       "words": "A worker",
+       "at": 0,
+       "gives": "ANT",
+       "note": "an ant is a worker in its colony"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A builder collapses in a crumpled mess up on top of a house.",
+     "walkthrough": "The worker looks like a roofer having an accident; it is an insect. The definition only tells you where to look.",
+     "definitionFit": "It is a curved piece of fired clay used as a covering on top of houses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +506,40 @@
     "text": "Trips need to be properly organised for the chief executive",
     "enumeration": "9"
    },
-   "solution": "PRESIDENT"
+   "solution": "PRESIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the chief executive",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be properly organised",
+       "at": 11,
+       "note": "organising things puts them into a new order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trips need",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss's travel arrangements have to be handled well.",
+     "walkthrough": "'Need' looks like part of the instruction to organise, but it supplies letters too.",
+     "definitionFit": "The head of a company or a republic is its top executive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "need"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +553,69 @@
     "text": "Cut in by a group of conservationists, never wavering",
     "enumeration": "11"
    },
-   "solution": "PERSEVERANT"
+   "solution": "PERSEVERANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "never wavering",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 4,
+         "note": "in places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "by",
+           "at": 7,
+           "gives": "PER",
+           "note": "per can mean by, as in per post"
+          },
+          {
+           "words": "a",
+           "at": 10,
+           "gives": "A"
+          }
+         ]
+        },
+        {
+         "words": "Cut",
+         "at": 0,
+         "gives": "SEVER",
+         "note": "to sever is to cut"
+        }
+       ]
+      },
+      {
+       "words": "group of conservationists",
+       "at": 12,
+       "gives": "NT",
+       "note": "NT is the National Trust, a British charity that looks after historic houses and countryside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Environmentalists interrupt someone and will not be put off.",
+     "walkthrough": "'Cut in' suggests interrupting or overtaking; separate the two words. The tiny words 'by a' are a piece of their own.",
+     "definitionFit": "Someone who keeps going steadily, whatever the obstacles, does not waver."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +629,47 @@
     "text": "Ace embraced by a former king -he's beyond recovery",
     "enumeration": "5"
    },
-   "solution": "GONER"
+   "solution": "GONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's beyond recovery",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraced by",
+       "at": 4,
+       "note": "being embraced means being held in someone's arms, so one piece is clasped by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a former king",
+       "at": 16,
+       "gives": "GR",
+       "note": "GR is Georgius Rex, the cipher of the Georges who were kings of Britain"
+      },
+      {
+       "words": "Ace",
+       "at": 0,
+       "gives": "ONE",
+       "note": "an ace is the one in a suit of cards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A champion is hugged by an old monarch, and will never get over it.",
+     "definitionFit": "A person who is doomed or past saving cannot recover."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ace"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,7 +689,43 @@
      }
     ]
    },
-   "solution": "RIGHTANGLES"
+   "solution": "RIGHTANGLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make all square",
+      "at": 19,
+      "note": "the phrase says what these things do to a shape's corners, rather than naming them as a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Precise",
+       "at": 0,
+       "gives": "RIGHT",
+       "note": "right can mean exact or correct"
+      },
+      {
+       "words": "old people",
+       "at": 8,
+       "gives": "ANGLES",
+       "note": "the Angles were a Germanic people who settled in Britain in the fifth century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fussy pensioners settle every debt until nobody owes anything.",
+     "walkthrough": "The old people are not elderly but an ancient tribe, and 'all square' is geometry rather than a level score.",
+     "definitionFit": "Corners of ninety degrees are what give a shape its squareness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "people"
+    }
+   }
   },
   {
    "number": 11,
@@ -236,6 +738,30 @@
    "clue": {
     "text": "Criticise the bar",
     "enumeration": "4"
+   },
+   "solution": "RAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criticise",
+      "at": 0,
+      "meaning": "to complain bitterly, usually followed by 'at' or 'against'"
+     },
+     {
+      "text": "the bar",
+      "at": 10,
+      "meaning": "a horizontal length of wood or metal, as on a fence or for hanging towels"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone complains about the pub.",
+     "walkthrough": "The bar seems to be a pub or the legal profession; it is a plain length of metal or wood.",
+     "definitionFit": "One sense is to protest strongly, the other a long piece of metal or wood fixed as a support or barrier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
    }
   },
   {
@@ -250,7 +776,71 @@
     "text": "Going round to give voice about back rent total",
     "enumeration": "10"
    },
-   "solution": "SPIRALLING"
+   "solution": "SPIRALLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean surrounding, so one piece encloses what it governs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to give voice",
+       "at": 12,
+       "gives": "SING",
+       "note": "to sing is to use the voice"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 32,
+           "note": "back means in the opposite direction, so a piece is read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rent",
+           "at": 37,
+           "gives": "RIP",
+           "note": "a rent is a tear in cloth"
+          }
+         ]
+        },
+        {
+         "words": "total",
+         "at": 42,
+         "gives": "ALL",
+         "note": "the total is the whole amount"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant or landlord does the rounds complaining about the arrears owed.",
+     "walkthrough": "'Back rent' looks like overdue payments to a landlord; here the rent is a tear.",
+     "definitionFit": "Moving in a winding curve, like smoke or a staircase, is going round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +854,48 @@
     "text": "Training cut out without hesitation",
     "enumeration": "8"
    },
-   "solution": "EXERCISE"
+   "solution": "EXERCISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Training",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 17,
+       "note": "without has an old sense of outside, so one piece stands outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cut out",
+       "at": 9,
+       "gives": "EXCISE",
+       "note": "to excise something is to remove it by cutting"
+      },
+      {
+       "words": "hesitation",
+       "at": 25,
+       "gives": "ER",
+       "note": "er is a sound made when hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drops their fitness programme at once.",
+     "walkthrough": "'Without' suggests something is missing, but it is the opposite of 'within' here, so nothing is lost.",
+     "definitionFit": "Physical activity done to keep fit is a form of training."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +909,69 @@
     "text": "Barrel-manufacturing firm wanting work -uncommonly eager for it",
     "enumeration": "9"
    },
-   "solution": "COOPERAGE"
+   "solution": "COOPERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barrel-manufacturing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "wanting",
+       "at": 26,
+       "note": "wanting something means looking to have it, so the next piece is taken on alongside"
+      },
+      {
+       "text": "for it",
+       "at": 57,
+       "note": "the 'it' points back to what was just mentioned, so the next piece goes along with that one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "firm",
+       "at": 21,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company"
+      },
+      {
+       "words": "work",
+       "at": 34,
+       "gives": "OP",
+       "note": "OP is short for opus, a musical work"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "uncommonly",
+         "at": 40,
+         "note": "uncommonly means in an unusual way, so the letters take an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eager",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business that makes casks is short of orders and desperate to get some.",
+     "walkthrough": "The whole clue reads as one story about a firm short of business, but the definition is only its trade.",
+     "definitionFit": "The craft of making casks is the manufacture of barrels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uncommonly"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +985,41 @@
     "text": "Top many others",
     "enumeration": "5"
    },
-   "solution": "CREST"
+   "solution": "CREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 4,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100, a large number"
+      },
+      {
+       "words": "others",
+       "at": 9,
+       "gives": "REST",
+       "note": "the rest are the others, those left over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Do better than a lot of rivals.",
+     "walkthrough": "'Top' looks like a verb meaning beat; it is a noun.",
+     "definitionFit": "The highest part of a hill or wave is its top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Top"
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +1033,41 @@
     "text": "Suspect damp with decay",
     "enumeration": "8"
    },
-   "solution": "MISTRUST"
+   "solution": "MISTRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suspect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "damp",
+       "at": 8,
+       "gives": "MIST",
+       "note": "mist is moisture hanging in the air"
+      },
+      {
+       "words": "decay",
+       "at": 18,
+       "gives": "RUST",
+       "note": "rust is the decay of iron"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surveyor thinks a house has moisture and rot.",
+     "walkthrough": "'Suspect' is a surveyor's guess in the story; the answer needs its sense of having doubts about someone.",
+     "definitionFit": "To have doubts about someone's honesty is to be suspicious of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Suspect"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +1081,47 @@
     "text": "Taking time to muse",
     "enumeration": "5"
    },
-   "solution": "ERATO"
+   "solution": "ERATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "muse",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Taking",
+       "at": 0,
+       "note": "taking something means acquiring it, so one piece has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 7,
+       "gives": "ERA",
+       "note": "an era is a long period of time"
+      },
+      {
+       "words": "to",
+       "at": 12,
+       "gives": "TO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sets aside a moment to think.",
+     "walkthrough": "'To muse' looks like a verb, to ponder; the muse is one of the nine Greek goddesses of the arts.",
+     "definitionFit": "She was the Greek goddess who inspired love poetry, one of nine sisters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "muse"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +1135,46 @@
     "text": "A really quiet rest can bring calm",
     "enumeration": "7"
    },
-   "solution": "APPEASE"
+   "solution": "APPEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "calm",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "really quiet",
+       "at": 2,
+       "gives": "PP",
+       "note": "PP is pianissimo, the musical instruction for very quiet"
+      },
+      {
+       "words": "rest",
+       "at": 15,
+       "gives": "EASE",
+       "note": "ease is rest or freedom from effort"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silent break can be soothing.",
+     "walkthrough": "'Calm' looks like a noun for what the rest brings; the answer needs the verb.",
+     "definitionFit": "To pacify an angry person is to calm them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "calm"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +1194,49 @@
      }
     ]
    },
-   "solution": "BILLYCAN"
+   "solution": "BILLYCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Primitive equipment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 30,
+       "note": "to get something is to gain it, so one piece is joined to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one's goat",
+       "at": 34,
+       "gives": "BILLY",
+       "note": "a billy is a male goat"
+      },
+      {
+       "words": "which may",
+       "at": 20,
+       "gives": "CAN",
+       "note": "can means may, in the sense of being allowed or able to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crude tools are enough to irritate anybody.",
+     "walkthrough": "'Get one's goat' is an idiom for annoying someone; here a real goat is meant. The equipment is a tin pot for a camp fire, best known in Australia.",
+     "definitionFit": "It is a simple tin pot for boiling water over a camp fire, so basic kit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "goat"
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +1250,49 @@
     "text": "Has an inclination when in church to get fresh!",
     "enumeration": "7"
    },
-   "solution": "CLEANSE"
+   "solution": "CLEANSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to get fresh!",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when in",
+       "at": 19,
+       "note": "when in says one piece is located within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 27,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      },
+      {
+       "words": "Has an inclination",
+       "at": 0,
+       "gives": "LEANS",
+       "note": "something that leans is inclined or tilted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worshipper tends to make improper advances during services.",
+     "walkthrough": "'Get fresh' suggests being cheeky or flirtatious; take it literally, as making something fresh.",
+     "definitionFit": "To wash away dirt is to make something fresh again."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fresh"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +1306,31 @@
     "text": "X's demonstrations of affection",
     "enumeration": "6"
    },
-   "solution": "KISSES"
+   "solution": "KISSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "X's",
+      "at": 0,
+      "meaning": "the crosses written at the end of a letter or card to a loved one"
+     },
+     {
+      "text": "demonstrations of affection",
+      "at": 4,
+      "meaning": "touches of the lips given to someone dear"
+     }
+    ],
+    "explanation": {
+     "surface": "A former partner, or an unnamed person, shows tenderness.",
+     "walkthrough": "'X's' looks possessive, as though X were a person; it is a plural, the crosses at the foot of a letter.",
+     "definitionFit": "Crosses at the foot of a letter stand for them, and touching someone with the lips shows love."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "X's"
+    }
+   }
   },
   {
    "number": 22,
@@ -396,7 +1344,42 @@
     "text": "Cite a paper's interpretation of ae in value",
     "enumeration": "10"
    },
-   "solution": "APPRECIATE"
+   "solution": "APPRECIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "value",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "interpretation of",
+       "at": 15,
+       "note": "an interpretation is a new version of something, so the letters are given a new version"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cite a paper's",
+       "at": 0,
+       "gives": "CITEAPAPER",
+       "note": "the letters are those of 'Cite a paper', and the 's is not used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar quotes how a journal explains a term.",
+     "walkthrough": "'Value' looks like a noun, but the answer needs the verb, to value something.",
+     "definitionFit": "To recognise the worth of something is to value it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "value"
+    }
+   }
   },
   {
    "number": 23,
@@ -410,7 +1393,41 @@
     "text": "Charge pounds for test",
     "enumeration": "4"
    },
-   "solution": "FEEL"
+   "solution": "FEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "test",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Charge",
+       "at": 0,
+       "gives": "FEE",
+       "note": "a fee is a charge for a service"
+      },
+      {
+       "words": "pounds",
+       "at": 7,
+       "gives": "L",
+       "note": "L is the pound sign in its plain form, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to pay money to sit an exam.",
+     "walkthrough": "'Test' looks like an exam or a cricket match; here it is a verb, to try by touch.",
+     "definitionFit": "To check the quality of cloth or the heat of water by touch is to test it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "test"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,10 +1438,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Intend to be penny-pinching 3",
+    "text": "Intend to be penny-pinching",
     "enumeration": "4"
    },
-   "solution": "MEAN"
+   "solution": "MEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intend",
+      "at": 0,
+      "meaning": "to have something in mind as a purpose"
+     },
+     {
+      "text": "penny-pinching",
+      "at": 13,
+      "meaning": "unwilling to spend money"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone plans to be careful with money.",
+     "walkthrough": "The clue reads as one plan to save money, but its two ends are separate senses of one word.",
+     "definitionFit": "One sense is to have a purpose in mind, the other is stingy with money."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -438,7 +1477,38 @@
     "text": "Jewellery from Dalmatia ragman",
     "enumeration": "5"
    },
-   "solution": "TIARA"
+   "solution": "TIARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jewellery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 10,
+       "note": "from says the letters are taken out of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dalmatia ragman",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scrap dealer on the Croatian coast sells some gems.",
+     "definitionFit": "A jewelled headdress worn by royalty or a bride is a piece of finery set with gems."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -452,7 +1522,44 @@
     "text": "Drink tea with nurses for a change",
     "enumeration": "9"
    },
-   "solution": "SAUTERNES"
+   "solution": "SAUTERNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 22,
+       "note": "a change is an alteration, so the letters are altered in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea",
+       "at": 6
+      },
+      {
+       "words": "nurses",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have a cuppa on the ward instead of the usual company.",
+     "walkthrough": "'Drink' looks like a verb, with tea as its object; the definition is a noun, and it is not tea.",
+     "definitionFit": "It is a sweet white wine from the Bordeaux region of France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drink"
+    }
+   }
   },
   {
    "number": 27,
@@ -466,7 +1573,54 @@
     "text": "Touching note followed by a letter causing a break",
     "enumeration": "6"
    },
-   "solution": "RECESS"
+   "solution": "RECESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a break",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed by",
+       "at": 14,
+       "note": "followed by says that one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Touching",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means concerning, and touching is an old word for the same"
+      },
+      {
+       "words": "note",
+       "at": 9,
+       "gives": "C",
+       "note": "C is a note in the musical scale"
+      },
+      {
+       "words": "a letter",
+       "at": 26,
+       "gives": "ESS",
+       "note": "ess is the spelled-out name of a letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moving message and then some correspondence end a relationship.",
+     "walkthrough": "'Touching note' suggests an emotional message and a split; the note is musical, and 'touching' means 'about'.",
+     "definitionFit": "Parliament or a school stops work for this pause between sessions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Touching"
+    }
+   }
   },
   {
    "number": 28,
@@ -480,7 +1634,35 @@
     "text": "If Daisy was agreeable she'd be onto it!",
     "enumeration": "6"
    },
-   "solution": "TANDEM"
+   "solution": "TANDEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If Daisy was agreeable she'd be onto it!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If Daisy was agreeable she'd be onto it!",
+       "at": 0,
+       "note": "in the old music-hall song, Daisy is asked to marry a suitor who can offer only a bicycle made for two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quick-witted woman would spot something if she were in a better mood.",
+     "walkthrough": "In the song 'Daisy Bell', her suitor offers no carriage, only a 'bicycle made for two'. 'Onto it' is literal: sitting on the seat.",
+     "definitionFit": "If she said yes to her suitor, she would be riding a bicycle built for two."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "onto"
+    }
+   }
   }
  ]
 }
