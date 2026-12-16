@@ -1032,6 +1032,8 @@ def behind_last(planned):
 
 
 FIRST_READS_TALLY = first_reads.Tally()
+#: The same tally for the "again" reads (again_first): what each paper-decade's rereads of unsaved pages bring an hour.
+AGAIN_TALLY = first_reads.Tally(lambda: first_reads.tally_path().with_name("again_reads.json"))
 
 
 def arrange_first_reads(planned, out=None):
@@ -2787,6 +2789,7 @@ class BandYield:
             # New whole puzzles alone: 12-04, updates to held files and files still missing answers counted as much as a
             # new puzzle, so rereads that only mend text (40 of 98 writes an hour were new) kept half the slots.
             CLASS_YIELD.note(unit, got.get("new", 0) or 0, secs)
+            note_again(unit, got.get("new", 0) or 0, secs)
             CLASS_YIELD.note_scan(unit, got.get("puzzles", 0) or 0, secs)
         return wrote, got.get("new", 0) or 0
 
@@ -2851,16 +2854,33 @@ def again_first(unit):
     return unit.get("kind") == "read" and bool(unit.get("again")) and not solution_reason(unit.get("reason") or "") and CLASS_YIELD.again_pays()
 
 
+def note_again(unit, new, secs):
+    """Take the end of an "again" read for its paper-decade (AGAIN_TALLY): `new` puzzles no file held before in `secs` job seconds."""
+    if again_first(unit) and not solution_unit(unit) and unit.get("paper") != "listener":
+        AGAIN_TALLY.append([AGAIN_TALLY.clock(), first_reads.group_of(unit["rel"]), int(new or 0), plan_saved.tally_identity(), 1, round(secs, 1)])
+
+
 def again_forward(reads):
-    """`reads` with the "again" units (again_first) ahead of the first never-read one, longest unread first: the more fixes
-    have landed since a page was read, the likelier its next read saves it. Every other unit keeps its order."""
+    """`reads` with the "again" units (again_first) ahead of the first never-read one, the paper-decade whose rereads bring the
+    most new puzzles a job-hour first (first_reads.value over AGAIN_TALLY), longest unread first within it: the more fixes have
+    landed since a page was read, the likelier its next read saves it. A paper-decade whose rereads bring less than never-read
+    pages do, their scans counted, waits behind the last never-read one. Every other unit keeps its order. 12-15 19:45 to 12-16
+    01:00, oldest first whatever the paper: 24 a job-hour for the Independent's 2000s, 3 for the Telegraph's 1960s, 0 for the
+    Times's 1930s, and no never-read page started in four hours."""
     mine = [u for u in reads if again_first(u) and not solution_unit(u)]
     if not mine:
         return reads
     ids = {id(u) for u in mine}
     rest = [u for u in reads if id(u) not in ids]
-    at = next((i for i, u in enumerate(rest) if never_read_unit(u)), len(rest))
-    return rest[:at] + sorted(mine, key=lambda u: u["again"]) + rest[at:]
+    unread = [i for i, u in enumerate(rest) if never_read_unit(u)]
+    at, end = (unread[0], unread[-1] + 1) if unread else (len(rest), len(rest))
+    counts, first = AGAIN_TALLY.standing(), FIRST_READS_TALLY.standing()
+    hours = sum(c[3] for c in first.values())
+    bar = sum(c[2] for c in first.values()) / hours if hours > 0 and any(c[4] for c in counts.values()) else 0.0
+    worth = {g: first_reads.value(counts, g) for g in {first_reads.group_of(u["rel"]) for u in mine}}
+    mine.sort(key=lambda u: (-worth[first_reads.group_of(u["rel"])], u["again"]))
+    good = [u for u in mine if worth[first_reads.group_of(u["rel"])] >= bar]
+    return rest[:at] + good + rest[at:end] + mine[len(good):] + rest[end:]
 
 
 TRIALS = reason_trials.Tally()
@@ -6243,6 +6263,7 @@ class _Children:
                         and rc not in (EXITS["deferred"], EXITS["lost"], EXITS["vlm"], EXITS["media"])):
                     # A failed or killed read spent its unit time and wrote nothing: its class pays for it.
                     CLASS_YIELD.note(unit, 0, time.monotonic() - t0)
+                    note_again(unit, 0, time.monotonic() - t0)
                     if rc not in (3, 4, 5, 7):  # not "busy", "held", "source down", "disk full": those say nothing of the page
                         FIRST_READS_TALLY.note(unit, 0, plan_saved.tally_identity(), time.monotonic() - t0)
                 elif not media_retry and rc not in (3, 4, 5, 7):

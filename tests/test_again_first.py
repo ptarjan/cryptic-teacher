@@ -33,6 +33,17 @@ def paying(again, never):
     return y
 
 
+class Rows:
+    """A first_reads.Tally standing on `rows` of {group: (reads, new puzzles, hours)}."""
+
+    def __init__(self, rows):
+        self.rows = rows
+
+    def standing(self):
+        return {g: [w, n, w, h, n] for g, (n, w, h) in self.rows.items()}
+
+
+Q.AGAIN_TALLY = Q.FIRST_READS_TALLY = Rows({})
 Q.CLASS_YIELD = paying(None, None)
 check("unmeasured: oldest read first, ahead of the never-read page", Q.again_forward(reads) == [fix, old, late, new], Q.again_forward(reads))
 check("such a read is a class of its own", Q.reads_class(old) == "again" and Q.never_read_unit(old))
@@ -42,6 +53,17 @@ check("paying better than never-read reads: ahead", Q.again_forward(reads) == [f
 Q.CLASS_YIELD = paying(5, 30)
 check("paying worse: the plan's order", Q.again_forward(reads) == reads)
 check("paying worse: an ordinary reread", not Q.never_read_unit(old) and Q.reads_class(old) != "again")
+
+Q.CLASS_YIELD = paying(40, 10)
+poor = unit("GaleTimes1934UKEnglish/1934-01-01", "some fix", again="2026-10-01T00:00:00+00:00")
+rich = unit("GaleIndependent2004UKEnglish/2004-01-01", "some fix", again="2026-12-10T00:00:00+00:00")
+Q.AGAIN_TALLY = Rows({"GaleTimes 1930s": (30, 1, 3.0), "GaleIndependent 2000s": (30, 20, 1.0)})
+Q.FIRST_READS_TALLY = Rows({"GaleTelegraph 1960s": (40, 20, 4.0)})
+got = Q.again_forward([fix, new, poor, rich])
+check("best paper-decade first, one under the never-read rate behind it", got == [fix, rich, new, poor], got)
+Q.FIRST_READS_TALLY = Rows({"GaleTelegraph 1960s": (40, 0, 4.0)})
+got = Q.again_forward([fix, new, poor, rich])
+check("both over the never-read rate: ahead, best first", got == [fix, rich, poor, new], got)
 
 print("again first:", "all checks passed" if not fails else f"FAILED {fails}")
 raise SystemExit(1 if fails else 0)
