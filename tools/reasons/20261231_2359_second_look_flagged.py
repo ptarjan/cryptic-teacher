@@ -9,7 +9,7 @@ Fix (read-time, full_read_answers' non-classified branch; scan boxes and keys un
 flagged light with its own count, outside a linked answer, takes a strip ask (vlm_lights, the crossings' letters known). The word read
 stands where the VLM spells it; the VLM's word replaces it where vlm_word took it (a listed word fitting the pattern) and it agrees with
 every answer it crosses; any other word stands and is recorded in the read's stats as "doubtful" (also "secondLook", "secondTook").
-Due: a row with a verdict of a puzzle in tools/data/second_look_flagged.json (stored data only: 863 filed puzzles of papers outside
+Due: a row with a verdict of a puzzle in tools/data/second_look_flagged.json (stored data only: 864 filed puzzles of papers outside
 CELLS_CLASSIFIED whose saved answers hold a light misread_word flags with its own count: Telegraph 352, Independent on Sunday 165,
 Independent 156, Sunday Times 71, Guardian 33, TLS 33, Sunday Telegraph 26, FT 24, Nation 3; the other 305 FT pages' flagged lights were
 judged by clue and are settled by ft_second_look/fixes.tsv or stand), read before the fix. A hand-read light (solutions.hand) is never
