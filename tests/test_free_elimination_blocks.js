@@ -25,8 +25,14 @@ const check = (ok, msg) => {
   if (!ok) failures++;
 };
 
+// A booted app's pending timers keep it, corpus index and all, in memory, and
+// nothing here lets one fire: stop the last app before booting the next. With
+// no paid clue in the puzzle the loop below boots once per clue, and without
+// this it ran out of heap (12-16).
+let last = null;
 function open() {
-  const d = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" }, twoTap: true });
+  if (last) last.stop();
+  const d = last = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" }, twoTap: true });
   const reg = d.registry;
   const puz = global.window.CRYPTIC_PUZZLES[ID];
   const row = () => reg["hint-rungs"].children;
