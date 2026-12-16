@@ -322,8 +322,11 @@ def swept():
     class Pool:
         map = staticmethod(lambda fn, xs: [fn(x) for x in xs])
 
-    f.fetch_result = fake
-    out = f.sweep([day], Pool, ids, log=lambda s: None)
+    real, f.fetch_result = f.fetch_result, fake
+    try:
+        out = f.sweep([day], Pool, ids, log=lambda s: None)
+    finally:
+        f.fetch_result = real
     return (f"{f.sweep_window(day, ids)} {out[day]} {calls[1080]} "
             f"{sorted(x.name for x in tmp.glob('*.json'))} {f.sweep_window(datetime.date(2010, 1, 1), ids)} "
             f"{len(f.sweep_dates(datetime.date(2015, 12, 20), datetime.date(2015, 12, 31)))}")
