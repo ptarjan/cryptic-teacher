@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "SMALLPRINT",
    "1-down": "SMELT",
@@ -47,8 +47,18 @@
    "25-across": "EVILEYE",
    "26-across": "LOTTERY",
    "28-across": "CATSCRADLE"
+  },
+  "looked": {
+   "27-across": {
+    "answer": "TEES",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +78,49 @@
      }
     ]
    },
-   "solution": "SMALLPRINT"
+   "solution": "SMALLPRINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pay it close attention",
+      "at": 23,
+      "note": "an instruction about the thing rather than a name for it: this is the text you are always told to study"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 4,
+       "note": "round can mean encircling, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Run",
+       "at": 0,
+       "gives": "SPRINT",
+       "note": "to sprint is to run at full speed"
+      },
+      {
+       "words": "precinct",
+       "at": 10,
+       "gives": "MALL",
+       "note": "a shopping precinct is a mall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jogger is told to circle the shopping centre and keep a careful eye on it.",
+     "walkthrough": "The definition is advice, not a synonym: the detailed terms of a contract are exactly what you should pay close attention to.",
+     "definitionFit": "The tiny text in a contract holds the awkward terms, so a careful signer reads every word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 1,
@@ -82,7 +134,30 @@
     "text": "The fish plainly wasn't fresh",
     "enumeration": "5"
    },
-   "solution": "SMELT"
+   "solution": "SMELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fish",
+      "at": 0,
+      "meaning": "a small silvery food fish related to the salmon"
+     },
+     {
+      "text": "plainly wasn't fresh",
+      "at": 9,
+      "meaning": "gave off a bad odour, as food does when it has gone off"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one complaint at the fishmonger's; the fish is a particular species, and the rest is a past-tense verb.",
+     "definitionFit": "One is a small silvery food fish; the other says that something stank."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fish"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +171,40 @@
     "text": "Make sure of repair set in a car",
     "enumeration": "9"
    },
-   "solution": "ASCERTAIN"
+   "solution": "ASCERTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make sure of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "repair",
+       "at": 13,
+       "note": "to repair something is to put it right, so the letters are fixed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set in a car",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Check that the mechanic has fixed the kit fitted in a vehicle.",
+     "walkthrough": "'Repair set' sounds like a toolkit; 'repair' is an instruction and 'set' belongs with the words after it.",
+     "definitionFit": "To make sure of a fact is to establish it with certainty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 3,
@@ -120,7 +228,30 @@
      }
     ]
    },
-   "solution": "LORDSANDLADIES"
+   "solution": "LORDSANDLADIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The flower",
+      "at": 0,
+      "meaning": "a wild arum of British hedgerows, also called cuckoo pint"
+     },
+     {
+      "text": "the aristocracy",
+      "at": 14,
+      "meaning": "titled men and women, the peers and their wives"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'The flower of the aristocracy' suggests the finest of the nobility; the flower is a real plant, the wild arum.",
+     "definitionFit": "It is a common name for the wild arum, and it also describes titled men and women."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 4,
@@ -134,7 +265,41 @@
     "text": "Deep rose bowl made of cedar",
     "enumeration": "7"
    },
-   "solution": "REDWOOD"
+   "solution": "REDWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cedar",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Deep rose",
+       "at": 0,
+       "gives": "RED",
+       "note": "a deep rose colour is a shade of red"
+      },
+      {
+       "words": "bowl",
+       "at": 10,
+       "gives": "WOOD",
+       "note": "in the game of bowls, each heavy ball is called a wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dark pink dish has been carved from cedar.",
+     "walkthrough": "The bowl is not a dish: in the British lawn game of bowls, the balls are known as woods.",
+     "definitionFit": "Western cedar and some similar conifers share this name, taken from the colour of their timber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bowl"
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +313,63 @@
     "text": "Vagrant given in charge after turning on maniac",
     "enumeration": "7"
    },
-   "solution": "NOMADIC"
+   "solution": "NOMADIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vagrant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 24,
+       "note": "after tells you that one piece comes later than the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 30,
+         "note": "turning means going round to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "on",
+         "at": 38
+        }
+       ]
+      },
+      {
+       "words": "maniac",
+       "at": 41,
+       "gives": "MAD",
+       "note": "maniac can be an adjective meaning mad"
+      },
+      {
+       "words": "in charge",
+       "at": 14,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tramp is arrested for attacking a lunatic.",
+     "walkthrough": "'Given in charge' is an old phrase for handed to the police, and 'turning on' suggests an attack.",
+     "definitionFit": "Both describe someone who wanders from place to place with no settled home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +383,30 @@
     "text": "An inclination to rage",
     "enumeration": "4"
    },
-   "solution": "RAMP"
+   "solution": "RAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An inclination",
+      "at": 0,
+      "meaning": "a slope, such as one built for wheelchairs"
+     },
+     {
+      "text": "to rage",
+      "at": 15,
+      "meaning": "to storm about furiously, as a heraldic lion seems to do on its hind legs"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Inclination' suggests a tendency to lose one's temper; here it is a physical slope, and 'to rage' is a separate verb.",
+     "definitionFit": "One sense is a sloping surface; the other is an old verb for behaving violently, still heard in 'rampage'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inclination"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +420,38 @@
     "text": "Prize for a protege",
     "enumeration": "5"
    },
-   "solution": "AWARD"
+   "solution": "AWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prize",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A"
+      },
+      {
+       "words": "protege",
+       "at": 12,
+       "gives": "WARD",
+       "note": "a ward is a young person under someone's protection"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trophy goes to somebody's young favourite.",
+     "definitionFit": "Both name something given to a winner in recognition of merit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -187,10 +462,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "He claims to be soft, touching, and earing",
+    "text": "He claims to be soft, touching, and caring",
     "enumeration": "9"
    },
-   "solution": "PRETENDER"
+   "solution": "PRETENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He claims to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soft",
+       "at": 16,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      },
+      {
+       "words": "touching",
+       "at": 22,
+       "gives": "RE",
+       "note": "re means about or concerning, an older sense of touching"
+      },
+      {
+       "words": "caring",
+       "at": 36,
+       "gives": "TENDER",
+       "note": "read as caring: someone tender is caring and gentle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man says he is gentle, moving and kind.",
+     "walkthrough": "The definition stops at 'to be', so the list of fine qualities is not his claim at all. 'Touching' means concerning.",
+     "definitionFit": "A claimant to a throne, such as Bonnie Prince Charlie, says he is the rightful king."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "touching"
+    }
+   }
   },
   {
    "number": 9,
@@ -222,7 +537,40 @@
      }
     ]
    },
-   "solution": "ASMADASAHATTER"
+   "solution": "ASMADASAHATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so irrational",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "function",
+       "at": 19,
+       "note": "to function is to work or operate, so the letters are set working into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shamed a star at a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone embarrassed a celebrity at a party, quite without reason.",
+     "walkthrough": "The function looks like a party, but it is a verb here, telling the letters to work. The phrase recalls Lewis Carroll's tea party host.",
+     "definitionFit": "The simile describes someone completely crazy, and is linked to mercury poisoning in an old trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "function"
+    }
+   }
   },
   {
    "number": 10,
@@ -236,7 +584,48 @@
     "text": "Called for more heart to be shown in conclusion",
     "enumeration": "7"
    },
-   "solution": "ENCORED"
+   "solution": "ENCORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Called for more",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be shown in",
+       "at": 22,
+       "note": "something shown in a place appears within it, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conclusion",
+       "at": 37,
+       "gives": "END",
+       "note": "the end is the conclusion"
+      },
+      {
+       "words": "heart",
+       "at": 16,
+       "gives": "CORE",
+       "note": "the core is the heart or centre of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone demanded a more compassionate finish.",
+     "walkthrough": "'More heart' reads as one phrase, a plea for compassion; the definition stops after 'more', leaving 'heart' to mean a centre.",
+     "definitionFit": "An audience that shouts for an extra performance is demanding a repeat from the artist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 11,
@@ -250,7 +639,41 @@
     "text": "Taking the motorway -bet that proves a blunder!",
     "enumeration": "7"
    },
-   "solution": "MISTAKE"
+   "solution": "MISTAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a blunder",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Taking the motorway",
+       "at": 0,
+       "gives": "MI",
+       "note": "the M1 is the British motorway from London to Leeds, its figure 1 written as the letter I"
+      },
+      {
+       "words": "bet",
+       "at": 21,
+       "gives": "STAKE",
+       "note": "a stake is money wagered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Choosing the motorway is a gamble that turns out badly.",
+     "walkthrough": "The M1 is Britain's first long motorway; crosswords let the figure 1 stand as a letter I.",
+     "definitionFit": "Both words mean an error, something done wrongly through poor judgement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bet"
+    }
+   }
   },
   {
    "number": 12,
@@ -264,7 +687,34 @@
     "text": "Where the married woman may get a lift",
     "enumeration": "9"
    },
-   "solution": "THRESHOLD"
+   "solution": "THRESHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the married woman may get a lift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the married woman may get a lift",
+       "at": 0,
+       "note": "the lift is not a car ride or an elevator: by custom a groom picks up his new bride and carries her into their home"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Get a lift' suggests a car ride or an elevator; by tradition a bride is carried through the front door of her new home.",
+     "definitionFit": "A groom traditionally carries his bride over the doorway of their home, so that is where she is lifted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lift"
+    }
+   }
   },
   {
    "number": 13,
@@ -278,7 +728,41 @@
     "text": "Sum up the French muddle",
     "enumeration": "5"
    },
-   "solution": "ADDLE"
+   "solution": "ADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "muddle",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sum up",
+       "at": 0,
+       "gives": "ADD",
+       "note": "to add is to find a total"
+      },
+      {
+       "words": "the French",
+       "at": 7,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give a summary of the confusion in France.",
+     "walkthrough": "'The French muddle' looks like one phrase about chaos in France; 'the French' is only the French definite article.",
+     "definitionFit": "Both verbs mean to confuse, as when drink clouds someone's brain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 14,
@@ -292,7 +776,30 @@
     "text": "Mark II",
     "enumeration": "5"
    },
-   "solution": "TWAIN"
+   "solution": "TWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark",
+      "at": 0,
+      "meaning": "the first name of the American author of Huckleberry Finn, standing for his pen surname"
+     },
+     {
+      "text": "II",
+      "at": 5,
+      "meaning": "the Roman numeral for a pair"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Mark II' looks like the second version of a machine; split it into an author's first name and a Roman numeral.",
+     "definitionFit": "The author of Tom Sawyer was called Mark, and the same word is an old one for a couple."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 14,
@@ -306,7 +813,58 @@
     "text": "An examination people will enter at will",
     "enumeration": "9"
    },
-   "solution": "TESTAMENT"
+   "solution": "TESTAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "will",
+      "at": 36,
+      "note": "the noun: a legal document saying who inherits what"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An examination",
+       "at": 0,
+       "gives": "TEST",
+       "note": "a test is an examination"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "will enter",
+         "at": 22,
+         "note": "to enter is to go in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "at",
+         "at": 33
+        },
+        {
+         "words": "people",
+         "at": 15,
+         "gives": "MEN",
+         "note": "men can mean people in general"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Candidates can sit this exam whenever they like.",
+     "walkthrough": "'At will' looks like a phrase meaning whenever you please; the last word stands alone, as a legal document.",
+     "definitionFit": "Both name the document that leaves a person's property to their heirs, as in 'last will'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "will"
+    }
+   }
   },
   {
    "number": 15,
@@ -320,7 +878,48 @@
     "text": "Made a speech, which is a challenge indeed",
     "enumeration": "9"
    },
-   "solution": "DECLAIMED"
+   "solution": "DECLAIMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made a speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deed",
+       "at": 38,
+       "gives": "DEED",
+       "note": "the word is used as it stands, once 'indeed' is split in two"
+      },
+      {
+       "words": "a challenge",
+       "at": 24,
+       "gives": "CLAIM",
+       "note": "to challenge for something is to lay claim to it, an old sense of the verb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gave a talk, and doing so is truly difficult.",
+     "walkthrough": "'Indeed' must be split into 'in deed', a common crossword trick.",
+     "definitionFit": "Someone who spoke formally and with rhetorical force was addressing an audience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 16,
@@ -340,7 +939,48 @@
      }
     ]
    },
-   "solution": "MATCHHEAD"
+   "solution": "MATCHHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prepared for friction",
+      "at": 19,
+      "note": "a description standing for the thing described: the tip that is treated so that it lights when rubbed"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dull",
+       "at": 0,
+       "gives": "MAT",
+       "note": "a mat surface is dull, not shiny; the spelling matt is also used"
+      },
+      {
+       "words": "church",
+       "at": 5,
+       "gives": "CH"
+      },
+      {
+       "words": "leader",
+       "at": 12,
+       "gives": "HEAD",
+       "note": "the head of a group is its leader"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boring bishop expects a quarrel.",
+     "walkthrough": "The friction is physical, not a church quarrel: the tip is coated with chemicals so that rubbing it makes fire.",
+     "definitionFit": "The tip of a wooden light is coated with chemicals that catch fire when it is struck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "friction"
+    }
+   }
   },
   {
    "number": 17,
@@ -354,7 +994,42 @@
     "text": "One in a suit wearing a T-shirt?",
     "enumeration": "9"
    },
-   "solution": "SINGLETON"
+   "solution": "SINGLETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One in a suit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a T-shirt",
+       "at": 22,
+       "gives": "SINGLET",
+       "note": "a singlet is a sleeveless vest or sports shirt"
+      },
+      {
+       "words": "wearing",
+       "at": 14,
+       "gives": "ON",
+       "note": "to be wearing clothes is to have them on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone formally dressed has a casual top on too.",
+     "walkthrough": "The suit is one of the four in a pack of cards, not a jacket and trousers; the term comes from bridge.",
+     "definitionFit": "In bridge, this is a card that is the only one of its suit in a player's hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 18,
@@ -368,7 +1043,39 @@
     "text": "Resets a broken section of mosaic",
     "enumeration": "7"
    },
-   "solution": "TESSERA"
+   "solution": "TESSERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "section of mosaic",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 9,
+       "note": "something broken has come to pieces, so the letters no longer stand in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Resets a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman puts a damaged piece of tiling back in place.",
+     "definitionFit": "It is one of the small tiles or cubes of stone or glass that make up such a picture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 19,
@@ -382,7 +1089,41 @@
     "text": "Puzzle 'no more!",
     "enumeration": "7"
    },
-   "solution": "NONPLUS"
+   "solution": "NONPLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puzzle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 8,
+       "gives": "NON",
+       "note": "non is the Latin and French negative"
+      },
+      {
+       "words": "more",
+       "at": 11,
+       "gives": "PLUS",
+       "note": "plus means more, or in addition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary solver cries that he has had enough of crosswords.",
+     "walkthrough": "'Puzzle' is a verb here. The word really does come from Latin for 'no more', a point where nothing further can be said.",
+     "definitionFit": "To puzzle someone is to leave them baffled and unsure how to react."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Puzzle"
+    }
+   }
   },
   {
    "number": 20,
@@ -396,7 +1137,40 @@
     "text": "A bird in motion",
     "enumeration": "5"
    },
-   "solution": "ASTIR"
+   "solution": "ASTIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in motion",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "bird",
+       "at": 2,
+       "gives": "STIR",
+       "note": "bird and stir are both British slang for prison or a prison sentence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird is flying along.",
+     "walkthrough": "'Bird' is slang for a prison sentence (rhyming slang: bird lime, time), not a winged creature.",
+     "definitionFit": "Someone up and about is moving, not at rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 21,
@@ -410,7 +1184,48 @@
     "text": "Nothing is admitted by acquisitive miss",
     "enumeration": "5"
    },
-   "solution": "AVOID"
+   "solution": "AVOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "miss",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is admitted by",
+       "at": 8,
+       "note": "to be admitted is to be let in, so one piece is allowed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "acquisitive",
+       "at": 23,
+       "gives": "AVID",
+       "note": "avid can mean greedy, eager to get things"
+      },
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like a zero, or nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grasping young woman owns up to nothing.",
+     "walkthrough": "'Acquisitive miss' looks like a greedy girl, and 'admitted' like a confession; 'miss' is really a verb.",
+     "definitionFit": "To miss something, such as the rush hour, is to keep clear of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "miss"
+    }
+   }
   },
   {
    "number": 22,
@@ -424,7 +1239,49 @@
     "text": "Wedded about. six, looking sheepish",
     "enumeration": "5"
    },
-   "solution": "OVINE"
+   "solution": "OVINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looking sheepish",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about.",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wedded",
+       "at": 0,
+       "gives": "ONE",
+       "note": "a wedded couple are said to be made one"
+      },
+      {
+       "words": "six",
+       "at": 14,
+       "gives": "VI",
+       "note": "VI is six in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody married at around six o'clock, seeming embarrassed.",
+     "walkthrough": "'Sheepish' normally means embarrassed; here it is taken literally, as like a sheep.",
+     "definitionFit": "The adjective means of or like sheep, as bovine does for cattle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sheepish"
+    }
+   }
   },
   {
    "number": 23,
@@ -435,10 +1292,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "She aimed to get a can -a burn's the unfortunate result",
+    "text": "She aimed to get a tan -a burn's the unfortunate result",
     "enumeration": "9"
    },
-   "solution": "SUNBATHER"
+   "solution": "SUNBATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She aimed to get a tan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unfortunate result",
+       "at": 37,
+       "note": "an unfortunate result is one where things have gone wrong, so the letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a burn's the",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman hoping to bronze herself ends up painfully red.",
+     "walkthrough": "The story suits the answer throughout: the woman who wanted a tan is the one who gets the burn.",
+     "definitionFit": "Someone who lies out in strong light does so in the hope of browning her skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "result"
+    }
+   }
   },
   {
    "number": 24,
@@ -452,7 +1342,34 @@
     "text": "Sound agreement",
     "enumeration": "5"
    },
-   "solution": "RHYME"
+   "solution": "RHYME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound agreement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sound agreement",
+       "at": 0,
+       "note": "the sounds themselves agree, as at the ends of lines of verse, so this is no reliable contract"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sound agreement' suggests a solid deal; here 'sound' is the noise words make, and the agreement is between line endings.",
+     "definitionFit": "Words such as 'moon' and 'June' have endings that match to the ear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sound"
+    }
+   }
   },
   {
    "number": 25,
@@ -472,7 +1389,32 @@
      }
     ]
    },
-   "solution": "EVILEYE"
+   "solution": "EVILEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A look of malevolence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A look of malevolence",
+       "at": 0,
+       "note": "the look is a glare from someone who wishes harm, which superstition says can bring bad luck"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is close to a straight definition: many cultures wear charms against this harmful stare.",
+     "definitionFit": "Superstition holds that a malicious stare can bring harm to the person it falls on."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -486,7 +1428,34 @@
     "text": "In this a draw means a win!",
     "enumeration": "7"
    },
-   "solution": "LOTTERY"
+   "solution": "LOTTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this a draw means a win",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In this a draw means a win",
+       "at": 0,
+       "note": "the draw is not a tied match but the picking of numbers or tickets, which gives somebody a prize"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A draw and a win are opposites in sport; here the draw is the picking of the numbers.",
+     "definitionFit": "Prizes go to whoever holds the tickets or numbers that are drawn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draw"
+    }
+   }
   },
   {
    "number": 27,
@@ -499,6 +1468,30 @@
    "clue": {
     "text": "River on course will go into the ground",
     "enumeration": "4"
+   },
+   "solution": "TEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0,
+      "meaning": "a river in north-east England that flows through Middlesbrough"
+     },
+     {
+      "text": "on course will go into the ground",
+      "at": 6,
+      "meaning": "small pegs pushed into the turf on a golf course to hold the ball"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface has a river vanishing underground; the course is for golf. The river runs through Middlesbrough, in north-east England.",
+     "definitionFit": "One is a river of north-east England; the others are the pegs golfers push into the turf to hold a ball."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -519,7 +1512,35 @@
      }
     ]
    },
-   "solution": "CATSCRADLE"
+   "solution": "CATSCRADLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stringy game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stringy game",
+       "at": 0,
+       "note": "the game is a pastime played with a loop of string, not tough meat from a hunted bird or animal"
+      }
+     ]
+    },
+    "spelling": "CAT'S CRADLE",
+    "explanation": {
+     "walkthrough": "'Stringy game' suggests tough venison or pheasant; the game is a children's pastime with looped string on the fingers.",
+     "definitionFit": "Children play it by weaving a loop of string into patterns between their fingers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
+   }
   }
  ]
 }
