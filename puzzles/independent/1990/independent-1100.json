@@ -15,8 +15,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "DRESSER",
+   "1-down": "DEPOSIT",
+   "2-down": "EDUCATION",
+   "3-down": "SPEED",
+   "4-down": "RESORTING",
+   "5-down": "PRESS",
+   "6-down": "REDSETTER",
+   "7-down": "EMEND",
+   "8-down": "TALLEST",
+   "9-across": "PRUNE",
+   "10-across": "SPEEDWELL",
+   "11-across": "STANDARDS",
+   "12-across": "ENDUE",
+   "13-across": "TRICE",
+   "14-down": "EGLANTINE",
+   "15-across": "IMPATIENT",
+   "16-down": "PRESIDENT",
+   "17-down": "EXAMINERS",
+   "18-across": "MONOLOGUE",
+   "18-down": "MAGICAL",
+   "19-across": "REALM",
+   "20-down": "MEGATON",
+   "21-across": "GRAIN",
+   "22-down": "ARSON",
+   "23-across": "SWITCHING",
+   "23-down": "SMART",
+   "24-down": "CRATE",
+   "25-across": "CASTIGATE",
+   "26-across": "ADEPT",
+   "27-across": "LENIENT",
+   "28-across": "TREASON"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +69,30 @@
     "text": "He'll put a good finish on wooden furniture",
     "enumeration": "7"
    },
-   "solution": "DRESSER"
+   "solution": "DRESSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'll put a good finish on",
+      "at": 0,
+      "meaning": "a worker who trims and smooths stone, leather or cloth to give it its final surface"
+     },
+     {
+      "text": "wooden furniture",
+      "at": 27,
+      "meaning": "a kitchen sideboard with shelves for plates"
+     }
+    ],
+    "explanation": {
+     "surface": "A craftsman polishes tables and chairs until they shine.",
+     "walkthrough": "It reads as one sentence about a French polisher; stop after 'on' and the furniture is a separate definition.",
+     "definitionFit": "One sense is a craftsman who finishes stone or leather, the other a sideboard with shelves for crockery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "furniture"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +106,69 @@
     "text": "Nothing is returnable in a small department store",
     "enumeration": "7"
    },
-   "solution": "DEPOSIT"
+   "solution": "DEPOSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "store",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a small department",
+       "at": 25,
+       "gives": "DEPT",
+       "note": "'small' asks for the short form, and DEPT is the abbreviation for department"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "O",
+         "note": "O looks like a zero, so it stands for nothing"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "returnable",
+           "at": 11,
+           "note": "something returnable can be sent back, so the letters go backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "is",
+           "at": 8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little shop refuses to take back anything it has sold.",
+     "walkthrough": "'Department store' looks like one phrase, but the two words do separate jobs: the first is abbreviated, the second is the definition.",
+     "definitionFit": "To put something away for safe keeping, as in a bank, is to lay it up for later."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "store"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +182,57 @@
     "text": "Learning the 5 down boss needs caution when involved",
     "enumeration": "9"
    },
-   "solution": "EDUCATION"
+   "solution": "EDUCATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Learning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needs",
+       "at": 25,
+       "note": "needs says that one piece requires another to be joined to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the 5 down boss",
+       "at": 9,
+       "gives": "ED",
+       "note": "the entry at 5 down means newspapers, whose boss is an editor, ED for short"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "when involved",
+         "at": 39,
+         "note": "involved can mean tangled or complicated, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "caution",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone finding out about the boss at 5 down should tread carefully.",
+     "definitionFit": "Schooling is the process of gaining knowledge, or the knowledge gained."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +246,47 @@
     "text": "Urge children to carry a little money",
     "enumeration": "5"
    },
-   "solution": "SPEED"
+   "solution": "SPEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Urge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to carry",
+       "at": 14,
+       "note": "to carry something is to hold it, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "children",
+       "at": 5,
+       "gives": "SEED",
+       "note": "seed is an old, biblical word for offspring"
+      },
+      {
+       "words": "a little money",
+       "at": 23,
+       "gives": "P",
+       "note": "P is the abbreviation for a penny, a small British coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parents should persuade their young to have some coins on them.",
+     "definitionFit": "To urge on a horse or a driver is to make them go faster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Urge"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +300,30 @@
     "text": "Repairing or putting in new order?",
     "enumeration": "9"
    },
-   "solution": "RESORTING"
+   "solution": "RESORTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repairing",
+      "at": 0,
+      "meaning": "going or making one's way to a place, as in 'repairing to the library'"
+     },
+     {
+      "text": "putting in new order?",
+      "at": 13,
+      "meaning": "arranging things into categories once again"
+     }
+    ],
+    "explanation": {
+     "surface": "A mechanic is either mending something or rearranging it.",
+     "walkthrough": "'Repairing' looks like mending, but it is the older verb for going to a place.",
+     "definitionFit": "One sense is having recourse or going to a place, the other is classifying things afresh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Repairing"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,6 +336,48 @@
    "clue": {
     "text": "Drink about ten — get a warning!",
     "enumeration": "7"
+   },
+   "solution": "PORTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a warning",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "PORT",
+       "note": "port is a fortified wine"
+      },
+      {
+       "words": "ten",
+       "at": 12,
+       "gives": "TEN",
+       "note": "the number is used as a word, spelt out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have roughly ten drinks and somebody will caution you.",
+     "walkthrough": "'About ten' looks like a rough number of drinks, but 'about' means surrounding.",
+     "definitionFit": "An omen gives notice that something, usually bad, is on its way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -113,7 +392,29 @@
     "text": "A crowd of reporters",
     "enumeration": "5"
    },
-   "solution": "PRESS"
+   "solution": "PRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A crowd",
+      "at": 0,
+      "meaning": "a throng of people pushed together"
+     },
+     {
+      "text": "reporters",
+      "at": 11,
+      "meaning": "journalists as a body, named after the machine that prints newspapers"
+     }
+    ],
+    "explanation": {
+     "surface": "Journalists gather in a throng outside somebody's door.",
+     "walkthrough": "It reads as one picture of a media scrum; either side of 'of' is a definition by itself.",
+     "definitionFit": "It can be a throng of people, and it is also the collective name for journalists."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -133,7 +434,42 @@
      }
     ]
    },
-   "solution": "REDSETTER"
+   "solution": "REDSETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "plainly embarrassed",
+       "at": 7,
+       "gives": "RED",
+       "note": "someone visibly embarrassed is blushing, so their face is red"
+      },
+      {
+       "words": "crossword-composer",
+       "at": 27,
+       "gives": "SETTER",
+       "note": "a setter is a person who compiles crosswords"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crossword compiler named Barker is blushing for all to see.",
+     "walkthrough": "'Barker' looks like a surname, or a fairground showman, but it is an animal that barks.",
+     "definitionFit": "It is a breed of gun dog with a chestnut coat, and dogs bark."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Barker"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,7 +483,41 @@
     "text": "Some objectionable men don't improve",
     "enumeration": "5"
    },
-   "solution": "AMEND"
+   "solution": "EMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "improve",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "objectionable men don't",
+       "at": 5,
+       "gives": "EMEND",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain unpleasant chaps never get any better.",
+     "definitionFit": "To correct the errors in a text is to make it better."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 8,
@@ -161,7 +531,48 @@
     "text": "Most preposterous trial everyone's taken in",
     "enumeration": "7"
    },
-   "solution": "TALLEST"
+   "solution": "TALLEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most preposterous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in",
+       "at": 35,
+       "note": "taken in means absorbed or swallowed, so one piece is held by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trial",
+       "at": 18,
+       "gives": "TEST",
+       "note": "a test is a trial, as of a new product"
+      },
+      {
+       "words": "everyone",
+       "at": 24,
+       "gives": "ALL",
+       "note": "all means everyone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farcical court case manages to fool the whole public.",
+     "walkthrough": "'Taken in' suggests being fooled, but here it is literal. The definition uses the sense found in 'a tall story'.",
+     "definitionFit": "A tall story is one that is hard to believe, so the superlative fits the least credible one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 9,
@@ -175,7 +586,30 @@
     "text": "Cut away some part of the fruit",
     "enumeration": "5"
    },
-   "solution": "PRUNE"
+   "solution": "PRUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut away some part of",
+      "at": 0,
+      "meaning": "to trim a tree or shrub by lopping off branches"
+     },
+     {
+      "text": "the fruit",
+      "at": 22,
+      "meaning": "a dried plum"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody slices a piece off an apple or a pear.",
+     "walkthrough": "It reads as one instruction about preparing fruit; divide it before 'the fruit' and each half defines the same word.",
+     "definitionFit": "Gardeners do this when they trim back a bush, and it is also a dried plum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 10,
@@ -189,7 +623,41 @@
     "text": "Plant 3 to excellent effect",
     "enumeration": "9"
    },
-   "solution": "SPEEDWELL"
+   "solution": "SPEEDWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "3",
+       "at": 6,
+       "gives": "SPEED",
+       "note": "the number points to the entry at 3 down, whose letters are used here"
+      },
+      {
+       "words": "to excellent effect",
+       "at": 8,
+       "gives": "WELL",
+       "note": "something done to excellent effect is done skilfully or successfully"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener puts in three of something, with splendid results.",
+     "walkthrough": "'Plant' looks like an instruction to a gardener, but it is a noun; the 3 is a clue number, not a quantity.",
+     "definitionFit": "It is a small wild flower with blue petals, also called veronica."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    }
+   }
   },
   {
    "number": 11,
@@ -203,7 +671,55 @@
     "text": "Guidelines for stalls on either side of a road",
     "enumeration": "9"
    },
-   "solution": "STANDARDS"
+   "solution": "STANDARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guidelines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on either side of",
+       "at": 22,
+       "note": "something on either side of another thing has that thing in its middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stalls",
+       "at": 15,
+       "gives": "STANDS",
+       "note": "stands are stalls, as at a market or an exhibition"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 40
+        },
+        {
+         "words": "road",
+         "at": 42,
+         "gives": "RD"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Council rules govern market traders who line both kerbs of a street.",
+     "definitionFit": "Rules or benchmarks of quality tell people what level they should be meeting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stalls"
+    }
+   }
   },
   {
    "number": 12,
@@ -217,7 +733,41 @@
     "text": "Making a couple of points, expected supply",
     "enumeration": "5"
    },
-   "solution": "ENDUE"
+   "solution": "ENDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supply",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a couple of points",
+       "at": 7,
+       "gives": "EN",
+       "note": "E and N are east and north, two points of the compass"
+      },
+      {
+       "words": "expected",
+       "at": 27,
+       "gives": "DUE",
+       "note": "a train or a baby that is expected is due"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player scores twice, and everyone thought the points would keep coming.",
+     "walkthrough": "The points are on a compass, not a scoreboard, and 'supply' is a verb.",
+     "definitionFit": "To provide a person with a quality or gift is to furnish them with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 13,
@@ -231,7 +781,58 @@
     "text": "Second cereal after Tasty Start",
     "enumeration": "5"
    },
-   "solution": "TRICE"
+   "solution": "TRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Second",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 14,
+       "note": "after says that this piece comes later in the answer than the other one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start",
+         "at": 26,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tasty",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "cereal",
+       "at": 7,
+       "gives": "RICE",
+       "note": "rice is a cereal crop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody eats another bowl of cereal following one called Tasty Start.",
+     "walkthrough": "'Tasty Start' is dressed up as a breakfast brand, and 'Second' is a noun, a moment of time.",
+     "definitionFit": "Both words mean a very brief moment, as in 'done in a second'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
+   }
   },
   {
    "number": 14,
@@ -245,7 +846,40 @@
     "text": "Rose is gentle in a rough sort of way",
     "enumeration": "9"
    },
-   "solution": "EGLANTINE"
+   "solution": "EGLANTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rough sort of way",
+       "at": 20,
+       "note": "a rough sort of way is an untidy manner, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gentle in a",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Rose is tender, though not very refined about it.",
+     "walkthrough": "'Rose' looks like a woman's name, but it is the flower.",
+     "definitionFit": "It is another name for the sweet briar, a wild pink rose with scented leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rose"
+    }
+   }
   },
   {
    "number": 15,
@@ -259,7 +893,38 @@
     "text": "In time apt maybe to get irritable",
     "enumeration": "9"
    },
-   "solution": "IMPATIENT"
+   "solution": "IMPATIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irritable",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 12,
+       "note": "maybe suggests another possibility, so these letters could be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In time apt",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Given long enough, a person may well grow bad-tempered.",
+     "definitionFit": "A person who cannot bear delay is easily annoyed and quick to snap."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -273,7 +938,40 @@
     "text": "A top man parking and staying",
     "enumeration": "9"
    },
-   "solution": "PRESIDENT"
+   "solution": "PRESIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A top man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "parking",
+       "at": 10,
+       "gives": "P",
+       "note": "P is the sign for parking"
+      },
+      {
+       "words": "staying",
+       "at": 22,
+       "gives": "RESIDENT",
+       "note": "someone resident in a place is living or staying there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An executive leaves his car and settles in for a while.",
+     "definitionFit": "The head of a republic or company holds its highest office, though the holder need not be a man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parking"
+    }
+   }
   },
   {
    "number": 17,
@@ -287,7 +985,33 @@
     "text": "Questioning people",
     "enumeration": "9"
    },
-   "solution": "EXAMINERS"
+   "solution": "EXAMINERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Questioning people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Questioning people",
+       "at": 0,
+       "note": "read 'questioning' as describing the people: those whose job is to set and ask questions"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase could mean the act of interrogating people; here 'questioning' describes the people who do it.",
+     "definitionFit": "They are the people who set questions in a test and judge the candidates' replies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Questioning"
+    }
+   }
   },
   {
    "number": 18,
@@ -301,7 +1025,34 @@
     "text": "The address of a single person",
     "enumeration": "9"
    },
-   "solution": "MONOLOGUE"
+   "solution": "MONOLOGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The address of a single person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The address of a single person",
+       "at": 0,
+       "note": "'address' is a speech rather than a place to live, and 'single' means only one person is talking"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests where an unmarried person lives, but 'address' is a speech and 'single' counts the speakers.",
+     "definitionFit": "It is a long speech delivered by one performer alone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "address"
+    }
+   }
   },
   {
    "number": 18,
@@ -315,7 +1066,51 @@
     "text": "Making many a soldier state it's absolutely wonderful!",
     "enumeration": "7"
    },
-   "solution": "MAGICAL"
+   "solution": "MAGICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "absolutely wonderful",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 7,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, a large number"
+      },
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "soldier",
+       "at": 14,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      },
+      {
+       "words": "state",
+       "at": 22,
+       "gives": "CAL",
+       "note": "CAL is an abbreviation for California, an American state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of troops are made to declare how marvellous everything is.",
+     "walkthrough": "'State' looks like a verb, with the soldiers declaring something, but it is an American state.",
+     "definitionFit": "Something enchanting, as if conjured by a wizard, is marvellous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 19,
@@ -329,7 +1124,40 @@
     "text": "Sincere member representing the country",
     "enumeration": "5"
    },
-   "solution": "REALM"
+   "solution": "REALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the country",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sincere",
+       "at": 0,
+       "gives": "REAL",
+       "note": "real can mean genuine or sincere, as in real affection"
+      },
+      {
+       "words": "member",
+       "at": 8,
+       "gives": "M",
+       "note": "M is an abbreviation for member, as in MP"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An honest politician speaks up for the nation.",
+     "definitionFit": "A kingdom is a country ruled by a monarch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 20,
@@ -343,7 +1171,55 @@
     "text": "A great weight though not a stone turned over",
     "enumeration": "7"
    },
-   "solution": "MEGATON"
+   "solution": "MEGATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A great weight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned over",
+       "at": 34,
+       "note": "something turned over is flipped round, so it reads from its far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "not",
+         "at": 22
+        },
+        {
+         "words": "a",
+         "at": 26
+        },
+        {
+         "words": "stone",
+         "at": 28,
+         "gives": "GEM",
+         "note": "a gem is a precious stone"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something very heavy lies there, but it is not a rock that anybody has flipped.",
+     "walkthrough": "A stone is also a British unit of weight, 14 pounds, so it seems to belong with 'weight'; here it is a jewel.",
+     "definitionFit": "It is a million tons, a unit used for the explosive force of nuclear bombs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stone"
+    }
+   }
   },
   {
    "number": 21,
@@ -357,7 +1233,49 @@
     "text": "Smile about article that's really corny",
     "enumeration": "5"
    },
-   "solution": "GRAIN"
+   "solution": "GRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's really corny",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Smile",
+       "at": 0,
+       "gives": "GRIN",
+       "note": "a grin is a broad smile"
+      },
+      {
+       "words": "article",
+       "at": 12,
+       "gives": "A",
+       "note": "A is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece is so full of stale jokes that it raises a smile.",
+     "walkthrough": "'Corny' normally means trite or sentimental; here it means made of corn.",
+     "definitionFit": "Cereal seed such as wheat or maize is literally corn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "corny"
+    }
+   }
   },
   {
    "number": 22,
@@ -371,7 +1289,58 @@
     "text": "Firing a boy without the right",
     "enumeration": "5"
    },
-   "solution": "ARSON"
+   "solution": "ARSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Firing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 13,
+       "note": "without has an old sense of outside, so one part stands outside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 7
+        },
+        {
+         "words": "boy",
+         "at": 9,
+         "gives": "SON",
+         "note": "a son is a male child"
+        }
+       ]
+      },
+      {
+       "words": "the right",
+       "at": 21,
+       "gives": "R",
+       "note": "R is the abbreviation for right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unauthorised person dismisses a lad from his job.",
+     "walkthrough": "'Firing' suggests the sack, but it means setting alight; 'without' here is the opposite of 'within'.",
+     "definitionFit": "It is the crime of deliberately setting fire to property."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Firing"
+    }
+   }
   },
   {
    "number": 23,
@@ -385,7 +1354,29 @@
     "text": "Punishment for deviation?",
     "enumeration": "9"
    },
-   "solution": "SWITCHING"
+   "solution": "SWITCHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punishment",
+      "at": 0,
+      "meaning": "a beating with a thin flexible cane or twig"
+     },
+     {
+      "text": "deviation?",
+      "at": 15,
+      "meaning": "a change from one course or track to another"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is penalised for straying from the proper path.",
+     "definitionFit": "One sense is whipping with a thin cane, the other is changing from one course to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deviation"
+    }
+   }
   },
   {
    "number": 23,
@@ -399,7 +1390,30 @@
     "text": "Suffer to appear chic?",
     "enumeration": "5"
    },
-   "solution": "SMART"
+   "solution": "SMART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffer",
+      "at": 0,
+      "meaning": "to feel a sharp stinging pain"
+     },
+     {
+      "text": "to appear chic?",
+      "at": 7,
+      "meaning": "looking neat, stylish and well dressed"
+     }
+    ],
+    "explanation": {
+     "surface": "Fashionable people put up with discomfort for the sake of their looks.",
+     "walkthrough": "It reads as one thought about the pains of fashion; split it after 'Suffer' and each part defines the same word.",
+     "definitionFit": "As a verb it is to sting or feel hurt, and as an adjective it is stylishly dressed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Suffer"
+    }
+   }
   },
   {
    "number": 24,
@@ -413,7 +1427,41 @@
     "text": "This will contain about 25?",
     "enumeration": "5"
    },
-   "solution": "CRATE"
+   "solution": "CRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This will contain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 18,
+       "gives": "C",
+       "note": "C is short for circa, Latin for about, used with dates"
+      },
+      {
+       "words": "25",
+       "at": 24,
+       "gives": "RATE",
+       "note": "the number points to the entry at 25 across, a verb meaning to scold severely, and this is a shorter word for the same thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A box has room for roughly two dozen bottles.",
+     "walkthrough": "The 25 looks like a quantity of bottles, but it is a clue number: the word at 25 across has a synonym that is needed here.",
+     "definitionFit": "It is a box used to hold and carry goods such as bottles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "25"
+    }
+   }
   },
   {
    "number": 25,
@@ -427,7 +1475,47 @@
     "text": "Found one entry to criticise",
     "enumeration": "9"
    },
-   "solution": "CASTIGATE"
+   "solution": "CASTIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to criticise",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Found",
+       "at": 0,
+       "gives": "CAST",
+       "note": "to found metal is to pour it into a mould, which is to cast it"
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "entry",
+       "at": 10,
+       "gives": "GATE",
+       "note": "a gate is a way in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge picks out a single competition submission to find fault with.",
+     "walkthrough": "'Found' looks like the past tense of 'find', but it is the verb used in a metal foundry.",
+     "definitionFit": "It means to reprimand or find fault with somebody severely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
+   }
   },
   {
    "number": 26,
@@ -441,7 +1529,48 @@
     "text": "Efficient, so likely to keep notes",
     "enumeration": "5"
    },
-   "solution": "ADEPT"
+   "solution": "ADEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Efficient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to keep",
+       "at": 21,
+       "note": "to keep something is to hold it, so one piece has another in its grasp"
+      }
+     ],
+     "parts": [
+      {
+       "words": "likely",
+       "at": 14,
+       "gives": "APT",
+       "note": "apt means likely, as in 'apt to forget'"
+      },
+      {
+       "words": "notes",
+       "at": 29,
+       "gives": "DE",
+       "note": "D and E are notes in the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-organised person can be relied on to write things down.",
+     "walkthrough": "The notes are musical ones, not written ones.",
+     "definitionFit": "A highly skilled person does a job well and without wasted effort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 27,
@@ -455,7 +1584,60 @@
     "text": "Clement backed a German put inside fast!",
     "enumeration": "7"
    },
-   "solution": "LENIENT"
+   "solution": "LENIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put inside",
+       "at": 24,
+       "note": "put inside says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fast",
+       "at": 35,
+       "gives": "LENT",
+       "note": "Lent is the Christian period of fasting before Easter"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backed",
+         "at": 8,
+         "note": "backed means turned to face the rear, so the letters run from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a German",
+         "at": 15,
+         "gives": "EIN",
+         "note": "'ein' is the German word for 'a'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Clement supported a German who was swiftly sent to prison.",
+     "walkthrough": "'Clement' looks like a man's name and 'put inside' like jailed. 'Fast' is a noun here, a time of going without food.",
+     "definitionFit": "Both describe a judge or ruler who is mild and merciful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clement"
+    }
+   }
   },
   {
    "number": 28,
@@ -469,7 +1651,55 @@
     "text": "The non-male think this is a crime",
     "enumeration": "7"
    },
-   "solution": "TREASON"
+   "solution": "TREASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a crime",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "non-male",
+         "at": 4,
+         "note": "a male is a 'he', and 'non-' says that this pronoun is absent"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The",
+         "at": 0,
+         "note": "the clue's own word, used for its letters"
+        },
+        {
+         "gives": "HE"
+        }
+       ]
+      },
+      {
+       "words": "think",
+       "at": 13,
+       "gives": "REASON",
+       "note": "to reason is to think logically"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women consider something to be against the law.",
+     "walkthrough": "'The non-male' looks like a phrase for women, but it is an instruction about the word 'The'.",
+     "definitionFit": "Betraying one's country is a serious offence in law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "non-male"
+    }
+   }
   }
  ]
 }
