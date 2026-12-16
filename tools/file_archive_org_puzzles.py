@@ -44916,6 +44916,11 @@ def named_lights(old):
     return {lid for lid, key in keys.items() if key in SOURCE_CLUE_WRONG or key in errors}
 
 
+#: MEND_WHOLE (mend_held, any paper): a held file mended for a fault also takes the corrected clues of a reading that improves() it.
+#: decide() lays the mended file and never goes on to the improving reading, so without this its clean clues are lost (times-852).
+MEND_WHOLE = True
+
+
 def mend_held(puzzle, path, tool=TOOL):
     """(the held file at `path` mended, {light: its clue now}), or None: each
     light the file gives a clue it gives another light too
@@ -44958,8 +44963,12 @@ def mend_held(puzzle, path, tool=TOOL):
     stray = strayed(old, spaces=False) - named
     spliced = set(interleaved_lights(old)) - named
     lost = (shared | stray | set(faults(old))) - named
-    # A reading that improves() the file replaces it, its words and all.
-    fixed = {} if not puzzle["entries"] or improves(puzzle, path, tool) else corrected_clues(puzzle, old, skip=lost)
+    # A reading that improves() the file replaces it, its words and all, where decide() goes on to lay it: it does not when this mend
+    # returns the file (a held fault, a shared or strayed clue, a run of spaces cut), so the reading's corrections are taken here
+    # (MEND_WHOLE; times-852, reread 12-16 05:16: 13 down's held fault returned the file mended, the clean reread of 9a, 10a, 19a, 21a,
+    # 21d, which improves() the file, was never laid, and the filed answer it merged left the next reread nothing to improve).
+    whole = bool(puzzle["entries"]) and improves(puzzle, path, tool) and not (MEND_WHOLE and (lost or collapsed))
+    fixed = {} if not puzzle["entries"] or whole else corrected_clues(puzzle, old, skip=lost)
     fixed = {**collapsed, **fixed}
     if not lost:
         return (old, fixed) if fixed else None
