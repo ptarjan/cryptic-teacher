@@ -17,7 +17,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Page left unfiled with 1-3 lights no reading laid a clue on, whose lines two page readers print at one place closing on a count that fits, its band read again as a close-up and taken when it equals a reader's words since"
-REREAD = "2026-12-16T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-16T13:20:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 CHAIN_LINES = 4
 
 

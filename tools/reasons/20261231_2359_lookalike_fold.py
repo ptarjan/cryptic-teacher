@@ -18,7 +18,7 @@ cannot be told from a ledger row)."""
 from fix_reasons import Reason
 
 TEXT = "Page left unfiled with a clue blank as a word with a digit in it, the close-up reread of its line taken when it differs from an OCR reader only in lookalike characters (x and the multiplication sign, 1/I/l, 0/O) since"
-REREAD = "2026-12-16T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-16T13:20:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 FLAGS = (": a digit inside a word",)
 
 
