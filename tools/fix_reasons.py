@@ -130,9 +130,25 @@ def due(row):
         cut = cutoffs().get(r.text)
         if cut is not None and read_since(row, cut):
             continue  # its due() opens on "read before the cutoff", which this row is not
-        if not answered_since(r, row) and r.due(row):
+        if not answered_since(r, row) and _holds(r, r.due, row):
             return r.text
     return None
+
+
+@functools.lru_cache(maxsize=None)
+def _tell(text, error):
+    """Print a reason's failure once a process for each error it gives."""
+    print(f"fix reason {text!r} could not judge a row ({error}); taken as no", flush=True)
+
+
+def _holds(reason, ask, row):
+    """`ask(row)`, one reason's question of one row. A reason that raises on a row's words says no for that row and is told
+    once: one misread number must not end the plan, and with it the whole queue (16 December 2026, int("1\u00b215"))."""
+    try:
+        return ask(row)
+    except Exception as e:
+        _tell(reason.text, f"{type(e).__name__}: {e}")
+        return False
 
 
 def read_since(row, cut):
@@ -239,7 +255,7 @@ def cutoffs():
 
 def rescans(row):
     """Whether a registered reason's `rescan(row)` holds: the row's scan is read again (file_archive_org_puzzles.scan_current)."""
-    return any(r.rescan is not None and r.rescan(row) for r in registered().values())
+    return any(r.rescan is not None and _holds(r, r.rescan, row) for r in registered().values())
 
 
 def waiting(pid, row):

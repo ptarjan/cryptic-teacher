@@ -170,9 +170,9 @@ def mend_count(line):
     m = TORN_COUNT.search(line)
     if not m:
         return line
-    if m[2] and m[2].isdigit() and int("1" + m[2]) <= 15:
+    if m[2] and m[2].isdecimal() and int("1" + m[2]) <= 15:
         return line  # "12)": a count of 12 lost its bracket, or of 2 its "(": unsure
-    if m[4] and m[4].isdigit() and int(m[4]) <= 15:
+    if m[4] and m[4].isdecimal() and int(m[4]) <= 15:
         return line  # "12l": a count of 12 or of 2: unsure
     return line[:m.start()] + f" ({m[1] or m[2] or m[3] or m[4][1:]})"
 
@@ -450,7 +450,7 @@ def ones_in_count(line):
             g = g.translate(str.maketrans("Ili", "111"))
             if not 10 <= int(g) <= 15:
                 return line
-        elif not g.isdigit():
+        elif not g.isdecimal():
             return line
         out.append(g)
     return line[:m.start(1)] + "".join(out) + line[m.end(1):]
@@ -895,7 +895,7 @@ def old_figures(word):
     "O." and "Oo." stay words. Returns `word` unchanged when it holds none."""
     m = OLD_FIGURES.match(word)
     n = m and as_digits(m.group(2), "8")
-    if m and n.isdigit() and n[0] != "0" and not m.group(2).isdigit():
+    if m and n.isdecimal() and n[0] != "0" and not m.group(2).isdecimal():
         return m.group(1) + n + m.group(3) + word[m.end():]
     return word
 
