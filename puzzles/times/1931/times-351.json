@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-10",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 62 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "ROBINGOODFELLOW",
    "2-down": "BOLSHIE",
@@ -46,8 +46,23 @@
    "25-across": "OMITTED",
    "26-across": "PETUNIA",
    "27-across": "SEASINCARNADINE"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "RETORTCOURTEOUS",
+    "sure": 99,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "WILLSHAKESPEARE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +82,34 @@
      }
     ]
    },
-   "solution": "ROBINGOODFELLOW"
+   "solution": "ROBINGOODFELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A song refrain if Robin were jolly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A song refrain if Robin were jolly",
+       "at": 0,
+       "note": "the party chorus 'For he's a jolly good...' praises someone; put the name Robin where 'jolly' stands and the chorus words name a sprite"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The chorus is 'For he's a jolly good fellow'. With Robin in place of 'jolly' it names the mischievous household spirit also called Puck in A Midsummer Night's Dream.",
+     "definitionFit": "The sprite's name is the familiar toast with Robin standing where 'jolly' is normally sung."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jolly"
+    }
+   }
   },
   {
    "number": 1,
@@ -81,6 +123,33 @@
     "text": "The first degree of a lie,\" according to Touchstone (two words).",
     "enumeration": "15",
     "countFrom": "grid"
+   },
+   "solution": "RETORTCOURTEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first degree of a lie,\" according to Touchstone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The first degree of a lie,\" according to Touchstone",
+       "at": 0,
+       "note": "Touchstone is the clown in As You Like It, who lists seven stages of a quarrel; the clue wants the name he gives the mildest one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Act 5 of Shakespeare's As You Like It, Touchstone ranks seven replies in a quarrel, rising from this polite one to 'the Lie Direct'.",
+     "definitionFit": "Touchstone names the Retort Courteous first in his list of seven ways to contradict an opponent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -96,7 +165,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "BOLSHIE"
+   "solution": "BOLSHIE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'He boils'. The letters are an anagram of BOLSHIE, but no word signals the anagram and nothing else in the clue defines it; a printed '(anag.)' may have been cut.",
+    "clue": "He boils"
+   }
   },
   {
    "number": 3,
@@ -111,7 +184,54 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "NUBIA"
+   "solution": "NUBIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Africa",
+      "at": 0,
+      "note": "this stands for a place in Africa, so it describes where the region lies rather than naming a kind of thing"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when look back at it",
+       "at": 46,
+       "note": "looking back at something means viewing it from the far end, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "excellent",
+         "at": 24,
+         "gives": "AI",
+         "note": "A1, meaning first-class, is written here as AI"
+        },
+        {
+         "words": "little cake",
+         "at": 34,
+         "gives": "BUN",
+         "note": "a bun is a small sweet cake"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere in Africa turns out a very good small cake.",
+     "walkthrough": "'Excellent' is the old rating A1, from the top class in Lloyd's shipping register, with its figure one read as the letter I.",
+     "definitionFit": "The region lies along the Nile in southern Egypt and northern Sudan, so it is a place on that continent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +246,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ONRUSH"
+   "solution": "ONRUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impetuous move-ment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Impetuous move-ment",
+       "at": 0,
+       "note": "a straight description: a surge forward, made with force and without pause"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The hyphen in 'move-ment' is only the newspaper's line break; the clue is a plain definition.",
+     "definitionFit": "A surge forward, such as a charging crowd or a flood, is forceful and headlong."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +286,33 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "DUMPLING"
+   "solution": "DUMPLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may conceal an apple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may conceal an apple",
+       "at": 0,
+       "note": "think of the kitchen: a whole fruit can be wrapped in pastry or dough and then baked or boiled"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Conceal' suggests a hiding place, but the apple is the filling of a traditional British pudding, wrapped in dough.",
+     "definitionFit": "A pudding of this sort can be made by wrapping a whole cored fruit in dough."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conceal"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +327,32 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "EIRENICON"
+   "solution": "EIRENICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peace proposal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Peace proposal",
+       "at": 0,
+       "note": "a straight description: an offer meant to reconcile two sides, often in a church dispute"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition of a rare word, from the Greek for peace; it is also spelt with a single I at the start.",
+     "definitionFit": "The word comes from Greek and means an offer or scheme for reconciling opponents."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -171,7 +367,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "LETHEAN"
+   "solution": "LETHEAN",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Dew hardly likely little take when nourish forget me-nots, one looks back at it.' Stray words 'little', 'take when' and 'one looks back at it' have run in from the neighbouring clue, and no scan shows the true text.",
+    "clue": "Dew hardly likely little take when nourish forget me-nots, one looks back at it."
+   }
   },
   {
    "number": 8,
@@ -186,7 +386,32 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "WILLSHAKESPEARE"
+   "solution": "WILLSHAKESPEARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author of 27 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Author of 27 across",
+       "at": 0,
+       "note": "the other entry is a phrase from a famous tragedy, and this asks for the playwright, with his first name in its short form"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The quoted phrase comes from Macbeth. The first name is shortened to fill fifteen squares.",
+     "definitionFit": "The playwright wrote Macbeth, the tragedy from which the quoted phrase comes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +431,11 @@
      }
     ]
    },
-   "solution": "TOLLBAR"
+   "solution": "TOLLBAR",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Ancient highway habit ringing.' 'Ringing' suggests TOLL and the rest an old road barrier, but 'habit' gives neither BAR nor sense; it looks misread (perhaps 'halt') and no scan can settle it.",
+    "clue": "Ancient highway habit ringing."
+   }
   },
   {
    "number": 10,
@@ -219,7 +448,47 @@
    "clue": {
     "text": "It would be warlike were it reversed in it."
    },
-   "solution": "MARITAL"
+   "solution": "MARITAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "It would be",
+       "at": 0,
+       "note": "this says the entry is one change away from another word, so a pair of letters has to be exchanged"
+      },
+      {
+       "text": "were it reversed in it",
+       "at": 20,
+       "note": "the word 'it' is found inside the entry, and turning those two letters round separates the two words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "warlike",
+       "at": 12,
+       "gives": "MARTIAL",
+       "note": "martial means warlike or military"
+      },
+      {
+       "gives": "TI"
+      },
+      {
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something would turn aggressive if only it were turned around.",
+     "walkthrough": "The clue describes the change from the entry's side: reverse its 'it' and it becomes the warlike word. Nothing in the clue defines the entry itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +503,32 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "REHEARSAL"
+   "solution": "REHEARSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A trial run",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A trial run",
+       "at": 0,
+       "note": "a practice go at something, such as a play, before it is done in front of the public"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A practice performance lets the cast try the whole thing out before opening night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 12,
@@ -249,7 +543,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "NEEDS"
+   "solution": "NEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Requires",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Requires",
+       "at": 0,
+       "note": "a straight synonym: cannot do without"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A one-word clue with no wordplay: it is simply a synonym.",
+     "definitionFit": "Both verbs mean that someone cannot do without a thing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +583,30 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "CREASE"
+   "solution": "CREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fold",
+      "at": 0,
+      "meaning": "a line or ridge made by doubling over cloth or paper"
+     },
+     {
+      "text": "that may be popping",
+      "at": 7,
+      "meaning": "in cricket, 'popping' is the name for one of the white lines marked at each end of the pitch"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The popping crease is the line a cricket batsman must stay behind to be safe from being run out or stumped.",
+     "definitionFit": "Doubled cloth shows such a line, and cricket has a marked line whose full name begins with 'popping'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "popping"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +621,11 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "SPAGHETTI"
+   "solution": "SPAGHETTI",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Foreign clous festoons.' The middle word 'clous' is garbled or cut short, so the clue cannot be read as printed, and no scan is available to restore it.",
+    "clue": "Foreign clous festoons."
+   }
   },
   {
    "number": 15,
@@ -294,7 +640,41 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "ANACONDA"
+   "solution": "ANACONDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this though fearsome creature",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 42,
+       "note": "what something may be is a form it could take, so the letters can be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anon a cad",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frightening beast may soon prove to be an unmannerly scoundrel.",
+     "walkthrough": "'Anon' reads as 'soon' and 'cad' as an insult, but only their letters matter.",
+     "definitionFit": "This huge South American snake kills by squeezing its prey, so it is a frightening animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cad"
+    }
+   }
   },
   {
    "number": 16,
@@ -307,7 +687,33 @@
    "clue": {
     "text": "I cod them (anag.)."
    },
-   "solution": "METHODIC"
+   "solution": "METHODIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "this is the standard short form of anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I cod them",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old-style clue that gives only the letters and the label 'anag.', with no definition at all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cod"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +728,34 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "UNSEATED"
+   "solution": "UNSEATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The luck of the toss may cause one to be it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The luck of the toss may cause one to be it",
+       "at": 0,
+       "note": "the toss is not of a coin: it is the jerk of a horse that throws its rider"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The luck of the toss' suggests a coin spun before a match; here the one doing the tossing is a horse.",
+     "definitionFit": "A rider tossed by a horse has been thrown out of the saddle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "toss"
+    }
+   }
   },
   {
    "number": 18,
@@ -337,7 +770,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "STAMINA"
+   "solution": "STAMINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strength",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Strength",
+       "at": 0,
+       "note": "a straight synonym, in the sense of staying power"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A one-word clue with no wordplay: it is simply a synonym.",
+     "definitionFit": "Both can mean the staying power that lets someone keep up a long effort."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +810,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ENRAGE"
+   "solution": "ENRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annoy extremely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Annoy extremely",
+       "at": 0,
+       "note": "a straight description: to make someone furious"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay.",
+     "definitionFit": "To make someone furious is to irritate them to the highest degree."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +850,49 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ASHANTI"
+   "solution": "ASHANTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Campaign",
+      "at": 0,
+      "note": "this refers to Britain's wars in West Africa, known by the name of the people fought"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "that conversely would be",
+       "at": 9,
+       "note": "conversely means the other way about, so the parts are taken in the opposite order from the clue's"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tree",
+       "at": 42,
+       "gives": "ASH",
+       "note": "the ash is a common European tree"
+      },
+      {
+       "words": "against",
+       "at": 34,
+       "gives": "ANTI",
+       "note": "anti means opposed to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A protest movement would, turned about, be opposed to a tree.",
+     "walkthrough": "Britain fought several wars in the 19th century against this West African kingdom, in what is now Ghana.",
+     "definitionFit": "British military expeditions in what is now Ghana were known by this people's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Campaign"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +907,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "PROPER"
+   "solution": "PROPER",
+   "annotationWithheld": {
+    "why": "Clue as held: 'It.' This is cut short or misread: the single word neither defines PROPER nor gives wordplay for it, and no scan is available to show what was printed.",
+    "clue": "It."
+   }
   },
   {
    "number": 22,
@@ -397,7 +926,33 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "TRASH"
+   "solution": "TRASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poor plunder of Shakespearian purse-snatchers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poor plunder of Shakespearian purse-snatchers",
+       "at": 0,
+       "note": "in Othello, Iago says what a thief really gets by stealing his purse: something worthless"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Iago's line in Othello is 'Who steals my purse steals trash', said to argue that a good name is worth more than money.",
+     "definitionFit": "Iago dismisses the contents of a stolen purse as worthless rubbish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Poor"
+    }
+   }
   },
   {
    "number": 23,
@@ -412,7 +967,34 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "HORSEWHIP"
+   "solution": "HORSEWHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accelerator not seen in motor-cars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Accelerator not seen in motor-cars",
+       "at": 0,
+       "note": "an accelerator is anything that makes you go faster; this one belongs to the older kind of transport"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Accelerator' suggests a pedal, but the clue rules out the car: this one speeds up an animal.",
+     "definitionFit": "A carriage driver used this lash to make the animal go faster, as a pedal does in a car."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Accelerator"
+    }
+   }
   },
   {
    "number": 24,
@@ -427,7 +1009,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No credit to the batsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No credit to the batsman",
+       "at": 0,
+       "note": "in cricket, some runs go to the team's total without being added to the score of the player batting"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like blame for a poor player, but 'credit' is meant as in scorekeeping: cricket byes and wides count for the team only.",
+     "definitionFit": "A run from a wide or a bye counts for the side but is not added to the striker's own score."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "credit"
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1051,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "OMITTED"
+   "solution": "OMITTED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 60,
+       "note": "something hidden is there but out of sight, so the entry lies inside the run of words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Here's your book; I got some fun from it, tedious as it is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone returns a borrowed book, saying it was dull but gave some amusement.",
+     "walkthrough": "An old-style clue: the sentence only holds the letters, '(hidden)' tells you how to find them, and nothing defines the entry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tedious"
+    }
+   }
   },
   {
    "number": 26,
@@ -457,7 +1093,33 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PETUNIA"
+   "solution": "PETUNIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You can hear the tune in this flower though it's mixed when written",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You can hear the tune in this flower though it's mixed when written",
+       "at": 0,
+       "note": "say the flower's name and its middle sounds like 'tune'; on paper those four letters stand together in the order E, T, U, N"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue describes only the middle of the name, by ear and then by eye; the first letter and the last two are left for you to supply.",
+     "definitionFit": "The garden plant's name has 'tune' in its sound, and the same letters in a different order in its spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1134,32 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "SEASINCARNADINE"
+   "solution": "SEASINCARNADINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This my hand will rather the multitudinous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This my hand will rather the multitudinous",
+       "at": 0,
+       "note": "this is a line from Macbeth that breaks off early, and the entry is the next two words"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "After killing Duncan, Macbeth fears that his bloodstained hand will redden the whole ocean. 'Incarnadine' is used there as a verb, to turn blood-red.",
+     "definitionFit": "These two words complete the line Macbeth speaks while looking at the blood on his hands."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
