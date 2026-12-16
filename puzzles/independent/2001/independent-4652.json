@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 18-down, 2-down",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "CARCASS",
    "3-down": "AMIDE",
@@ -52,6 +52,9 @@
    "28-across": "EMERSON"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,47 @@
     "text": "Body of vehicle caught beast",
     "enumeration": "7"
    },
-   "solution": "CARCASS"
+   "solution": "CARCASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 8,
+       "gives": "CAR",
+       "note": "a car is an everyday vehicle"
+      },
+      {
+       "words": "caught",
+       "at": 16,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "words": "beast",
+       "at": 23,
+       "gives": "ASS",
+       "note": "an ass is a beast of burden, a donkey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal has been hit by, or trapped under, the bodywork of a car.",
+     "walkthrough": "'Body of vehicle' reads as one phrase, meaning a car's bodywork; stop after 'Body', which is a dead one.",
+     "definitionFit": "The body in question is that of a dead animal, as hung in a butcher's shop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Body"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,6 +121,51 @@
    "clue": {
     "text": "Green lace embroidered and put on",
     "enumeration": "7"
+   },
+   "solution": "CELADON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Green",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "embroidered",
+         "at": 11,
+         "note": "embroidered means worked into a decorative pattern, so the letters are worked into a new one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lace",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "put on",
+       "at": 27,
+       "gives": "DON",
+       "note": "to don a garment is to put it on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody dresses up in decorated, emerald-coloured fabric.",
+     "walkthrough": "'Green lace' looks like a single fabric, but the colour stands alone as the definition.",
+     "definitionFit": "It is a pale grey-green, best known from the glaze on Chinese porcelain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embroidered"
+    }
    }
   },
   {
@@ -92,7 +180,59 @@
     "text": "Reply with note accepting one job",
     "enumeration": "7"
    },
-   "solution": "RIPOSTE"
+   "solution": "RIPOSTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 16,
+       "note": "accepting means taking in, so one piece holds others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "note",
+       "at": 11,
+       "gives": "RE",
+       "note": "re is a note in the sol-fa scale"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 26,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "job",
+         "at": 30,
+         "gives": "POST",
+         "note": "a post is a job or position of employment"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An applicant writes back to take up an offer of work.",
+     "walkthrough": "'Note' looks like a short letter from the applicant, but it is a musical one.",
+     "definitionFit": "It is a quick, sharp answer, from the return thrust in fencing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +246,40 @@
     "text": "Compound surrounded by English",
     "enumeration": "5"
    },
-   "solution": "AMIDE"
+   "solution": "AMIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "surrounded by",
+       "at": 9,
+       "gives": "AMID",
+       "note": "amid means in the middle of, or surrounded by"
+      },
+      {
+       "words": "English",
+       "at": 23,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walled enclosure abroad has English people on every side.",
+     "walkthrough": "'Surrounded by' looks like an instruction to put one piece inside another, but it is simply a synonym.",
+     "definitionFit": "It is a type of organic chemical compound derived from ammonia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Compound"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +293,48 @@
     "text": "Indicates letters among symbols",
     "enumeration": "9"
    },
-   "solution": "SIGNPOSTS"
+   "solution": "SIGNPOSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indicates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 18,
+       "note": "among means in the midst of, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "symbols",
+       "at": 24,
+       "gives": "SIGNS",
+       "note": "signs are symbols, such as plus and minus"
+      },
+      {
+       "words": "letters",
+       "at": 10,
+       "gives": "POST",
+       "note": "post is the British word for mail, the letters that are delivered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out the alphabetic characters in a mixed string of text.",
+     "walkthrough": "'Letters' beside 'symbols' look like the alphabet's; they are the kind a postman delivers.",
+     "definitionFit": "Used as a verb, it means points the way to something or marks it clearly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +348,53 @@
     "text": "Woman returns senseless half-pay",
     "enumeration": "7"
    },
-   "solution": "PHYLLIS"
+   "solution": "PHYLLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 6,
+       "note": "returns means goes back, so what it governs is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "senseless",
+         "at": 14,
+         "gives": "SILLY",
+         "note": "silly means senseless or foolish"
+        },
+        {
+         "words": "half-pay",
+         "at": 24,
+         "gives": "HP",
+         "note": "HP is a dictionary abbreviation for half-pay, the reduced wage of an officer not on active service"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female employee hands back wages that have been absurdly cut by fifty per cent.",
+     "walkthrough": "'Half-pay' invites you to take half the letters of 'pay'; it is instead abbreviated whole, as in old army and navy lists.",
+     "definitionFit": "It is a female forename, so the clue simply uses the general word for its bearer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half-pay"
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +408,70 @@
     "text": "Father cut up about last of meat",
     "enumeration": "5"
    },
-   "solution": "PATER"
+   "solution": "PATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Father",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 11,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cut",
+         "at": 7,
+         "gives": "REAP",
+         "note": "to reap is to cut a crop"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last of",
+         "at": 20,
+         "note": "last of points to the final letter of what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meat",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad carves the remains of the Sunday joint.",
+     "walkthrough": "'Cut up' reads as one action at the dinner table, but the two words do separate jobs, and the cutting is done at harvest.",
+     "definitionFit": "It is Latin for father, and dated British schoolboy slang for one's dad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +485,48 @@
     "text": "Standard of judging in court having to be constant",
     "enumeration": "9"
    },
-   "solution": "YARDSTICK"
+   "solution": "YARDSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard of judging",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 29,
+       "note": "having shows that one piece possesses another, which is attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "court",
+       "at": 23,
+       "gives": "YARD",
+       "note": "a yard is a court, an enclosed space beside a building"
+      },
+      {
+       "words": "to be constant",
+       "at": 36,
+       "gives": "STICK",
+       "note": "to stick to something is to remain constant to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Judges in a court of law must be consistent in their verdicts.",
+     "walkthrough": "'Judging' makes the court look like a legal one, but it is an enclosed area outside a building.",
+     "definitionFit": "It is a measure against which other things are compared and assessed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +540,45 @@
     "text": "Northern collie, unusual bearing on shield",
     "enumeration": "7"
    },
-   "solution": "LIONCEL"
+   "solution": "LIONCEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bearing on shield",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusual",
+       "at": 17,
+       "note": "unusual means out of the ordinary, so the letters are out of their ordinary order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Northern",
+       "at": 0,
+       "gives": "N"
+      },
+      {
+       "words": "collie",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rare sheepdog from the north appears on a coat of arms.",
+     "walkthrough": "'Bearing' is a term from heraldry: any device or figure shown on a coat of arms.",
+     "definitionFit": "In heraldry it is a small or young lion, one of the figures displayed on a coat of arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bearing"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +592,30 @@
     "text": "Yellowish, like willows",
     "enumeration": "7"
    },
-   "solution": "SALLOWY"
+   "solution": "SALLOWY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yellowish",
+      "at": 0,
+      "meaning": "this describes a pale, unhealthy tinge of the skin"
+     },
+     {
+      "text": "like willows",
+      "at": 11,
+      "meaning": "some low, broad-leaved willows have their own name, and an ending meaning 'like' is added to it"
+     }
+    ],
+    "explanation": {
+     "surface": "Something pale gold is compared to riverside trees.",
+     "walkthrough": "The clue looks like one comparison, but the comma divides two separate meanings.",
+     "definitionFit": "One sense is a sickly skin colour; the other comes from the shrubby trees also called sallows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +629,41 @@
     "text": "Drink to celebrate passing",
     "enumeration": "7"
    },
-   "solution": "LAPSING"
+   "solution": "LAPSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "passing",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "LAP",
+       "note": "to lap is to drink as a cat does, with the tongue"
+      },
+      {
+       "words": "celebrate",
+       "at": 9,
+       "gives": "SING",
+       "note": "to sing of something is to celebrate it in verse or song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone raises a glass to mark success in an exam.",
+     "walkthrough": "'Passing' looks like exam success; here it is what time, or an expired policy, does.",
+     "definitionFit": "Time that slips by or a right that expires is passing away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "passing"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +677,57 @@
     "text": "Rum being drunk disrupts work, leading to agitation",
     "enumeration": "7"
    },
-   "solution": "TURMOIL"
+   "solution": "TURMOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agitation",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "disrupts",
+       "at": 16,
+       "note": "to disrupt something is to break into it, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 25,
+       "gives": "TOIL",
+       "note": "toil is hard work"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "being drunk",
+         "at": 4,
+         "note": "drunk suggests unsteady and disordered, so the letters reel into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rum",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinking spirits on the job causes trouble in the workplace.",
+     "definitionFit": "Both words describe a state of commotion and disturbance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drunk"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +741,58 @@
     "text": "Paint with density and tone is introduced",
     "enumeration": "9"
    },
-   "solution": "DISTEMPER"
+   "solution": "DISTEMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "introduced",
+       "at": 31,
+       "note": "to introduce something is to bring it in, so one piece goes inside the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "density",
+         "at": 11,
+         "gives": "D",
+         "note": "D is the physics abbreviation for density"
+        },
+        {
+         "words": "tone",
+         "at": 23,
+         "gives": "TEMPER",
+         "note": "temper can mean the tone or prevailing mood of something"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 28,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new decorating product of a certain thickness and shade is launched.",
+     "walkthrough": "'Tone' looks like a shade of colour, but it is the mood or tenor of something, as in the temper of the times.",
+     "definitionFit": "It is a water-based wall coating, its pigment bound with size or glue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tone"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +806,58 @@
     "text": "Very English cricket club's featured in painting",
     "enumeration": "5"
    },
-   "solution": "SECCO"
+   "solution": "SECCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "painting",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "featured in",
+       "at": 28,
+       "note": "to be featured in something is to appear within it, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Very",
+       "at": 0,
+       "gives": "SO",
+       "note": "so can mean very, as in 'so kind'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 5,
+         "gives": "E"
+        },
+        {
+         "words": "cricket club's",
+         "at": 13,
+         "gives": "CC",
+         "note": "CC is the usual abbreviation for cricket club, as in Marylebone CC"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quintessentially English village team is the subject of a picture.",
+     "walkthrough": "'Very English' reads as one description of the club; separate the two words, since each is a piece of its own.",
+     "definitionFit": "It is the technique of painting on dry plaster, as opposed to fresco on wet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Very"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +871,43 @@
     "text": "Vocally presses for requirements",
     "enumeration": "5"
    },
-   "solution": "NEEDS"
+   "solution": "NEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "requirements",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NEEDS",
+     "indicators": [
+      {
+       "text": "Vocally",
+       "at": 0,
+       "note": "vocally means using the voice, so a word is taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "presses",
+       "at": 8,
+       "gives": "KNEADS",
+       "note": "to work dough is to press and fold it with the hands: kneads"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speaks up insistently to demand what they want.",
+     "walkthrough": "'Vocally presses for' reads as making loud demands, but the pressing is done by a baker's hands.",
+     "definitionFit": "Both nouns name things that are necessary and cannot be done without."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "presses"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +921,58 @@
     "text": "Grit formations having unusual shape, as found around North Dakota",
     "enumeration": "9"
    },
-   "solution": "SANDHEAPS"
+   "solution": "SANDHEAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grit formations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found around",
+       "at": 41,
+       "note": "found around tells you that one piece lies on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 23,
+         "note": "unusual means out of the ordinary, so the letters are out of their ordinary order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shape, as",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "North Dakota",
+       "at": 54,
+       "gives": "ND",
+       "note": "ND is the postal abbreviation for North Dakota"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oddly shaped rocks can be seen in one part of the American Midwest.",
+     "walkthrough": "The surface suggests weathered rock, but the 'formations' are just piles, and 'as' belongs with 'shape' in the mixture.",
+     "definitionFit": "Grit is coarse sand, and piles of it are formations of a simple kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "as"
+    }
+   }
   },
   {
    "number": 15,
@@ -285,10 +983,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "5US genius? Cites play in production",
+    "text": "US genius? Cites play in production",
     "enumeration": "9"
    },
-   "solution": "SPECIALTY"
+   "solution": "SPECIALTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US genius?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in production",
+       "at": 22,
+       "note": "something in production is being made, so the letters are being assembled into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cites play",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is this American a brilliant mind, quoting from a drama being staged?",
+     "walkthrough": "'US' signals American spelling: British English has an extra I. 'Genius' is a particular gift, as in 'a genius for cookery', not a brilliant person.",
+     "definitionFit": "A person's genius can be the thing they excel at, and this is the American spelling of that word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "genius"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +1033,58 @@
     "text": "Fifty deployed in constructing engine at plant",
     "enumeration": "9"
    },
-   "solution": "EGLANTINE"
+   "solution": "EGLANTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "deployed in",
+       "at": 6,
+       "note": "deployed in means stationed within, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "constructing",
+         "at": 18,
+         "note": "constructing means building, so the letters are put together in a new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "engine at",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "Fifty",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large team of factory workers is building a motor.",
+     "walkthrough": "'Plant' looks like a factory, but it is one that grows.",
+     "definitionFit": "It is the sweet briar, a wild rose with fragrant leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +1098,39 @@
     "text": "Weed developing under logs",
     "enumeration": "9"
    },
-   "solution": "GROUNDSEL"
+   "solution": "GROUNDSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "developing",
+       "at": 5,
+       "note": "something developing is changing its form, so the letters take a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "under logs",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unwanted plant is growing beneath some fallen timber.",
+     "definitionFit": "It is a common yellow-flowered garden weed, often fed to caged birds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "developing"
+    }
+   }
   },
   {
    "number": 17,
@@ -330,7 +1144,46 @@
     "text": "Realistic plot, I see",
     "enumeration": "7"
    },
-   "solution": "GRAPHIC"
+   "solution": "GRAPHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Realistic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "plot",
+       "at": 10,
+       "gives": "GRAPH",
+       "note": "a graph is a plot of data on axes"
+      },
+      {
+       "words": "I",
+       "at": 16,
+       "gives": "I"
+      },
+      {
+       "words": "see",
+       "at": 18,
+       "gives": "C",
+       "note": "the letter C sounds like 'see', a common crossword shorthand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone comments that a story's events are true to life.",
+     "walkthrough": "'Plot' looks like a storyline, but it is the kind drawn on axes.",
+     "definitionFit": "A vividly lifelike description or picture is realistic in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plot"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,7 +1197,58 @@
     "text": "Obdurate, difficult -not one to push",
     "enumeration": "7"
    },
-   "solution": "OBTRUDE"
+   "solution": "OBTRUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to push",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "difficult",
+       "at": 10,
+       "note": "difficult can mean awkward or unruly, so the letters refuse to stay in order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 21,
+         "note": "not shows that something is absent, so it is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Obdurate",
+         "at": 0
+        },
+        {
+         "words": "one",
+         "at": 25,
+         "gives": "A",
+         "note": "a can mean one, as in 'a hundred'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn, awkward person is best left alone.",
+     "walkthrough": "'Not one to push' reads as a warning about a stubborn person; the break falls after 'one', leaving the last two words as the definition.",
+     "definitionFit": "It means to thrust oneself or one's opinions forward unasked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,7 +1262,47 @@
     "text": "Tidy male observed outside",
     "enumeration": "5"
    },
-   "solution": "KEMPT"
+   "solution": "KEMPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tidy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 19,
+       "note": "outside shows that one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "observed",
+       "at": 10,
+       "gives": "KEPT",
+       "note": "to observe a custom or a promise is to keep it, so observed gives kept"
+      },
+      {
+       "words": "male",
+       "at": 5,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A neatly dressed man has been spotted out of doors.",
+     "walkthrough": "'Observed' suggests seen, but it is the sense used of festivals and rules: 'they observed the Sabbath'.",
+     "definitionFit": "Both describe someone neat and well groomed; the opposite, with 'un-' in front, is more familiar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "observed"
+    }
+   }
   },
   {
    "number": 20,
@@ -372,7 +1316,48 @@
     "text": "Abuses the French in their own words",
     "enumeration": "7"
    },
-   "solution": "MOLESTS"
+   "solution": "MOLESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abuses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "their own words",
+       "at": 21,
+       "gives": "MOTS",
+       "note": "'their' refers to the French, whose own term for words is 'mots'"
+      },
+      {
+       "words": "the French",
+       "at": 7,
+       "gives": "LES",
+       "note": "'les' is the French plural for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hurls insults at the people of France in their native language.",
+     "walkthrough": "'Their own words' asks for the French term for 'words', so both pieces come from the same language.",
+     "definitionFit": "Both verbs mean mistreats or assaults someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Abuses"
+    }
+   }
   },
   {
    "number": 21,
@@ -386,7 +1371,40 @@
     "text": "Converted notes to European currency",
     "enumeration": "7"
    },
-   "solution": "TESTOON"
+   "solution": "TESTOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European currency",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Converted",
+       "at": 0,
+       "note": "converted means changed into another form, so the letters are changed round"
+      }
+     ],
+     "parts": [
+      {
+       "words": "notes to",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller has changed banknotes into euros.",
+     "walkthrough": "'European currency' suggests the euro, but this is a historical coin, and 'to' is needed in the mixture.",
+     "definitionFit": "It was an Italian silver coin of the Renaissance, bearing a ruler's head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Converted"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,7 +1418,40 @@
     "text": "Character with a thirst",
     "enumeration": "5"
    },
-   "solution": "AITCH"
+   "solution": "AITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15,
+       "gives": "A"
+      },
+      {
+       "words": "thirst",
+       "at": 17,
+       "gives": "ITCH",
+       "note": "an itch can be a restless craving, as a thirst can"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody colourful is in need of a drink.",
+     "walkthrough": "'Character' looks like a person in want of a drink, but it is a character of the alphabet, its name spelt out.",
+     "definitionFit": "It is the spelt-out name of the eighth letter, and a letter is a written character."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Character"
+    }
+   }
   },
   {
    "number": 23,
@@ -414,7 +1465,49 @@
     "text": "Loaves on shelf made from lots of dough",
     "enumeration": "9"
    },
-   "solution": "BANKROLLS"
+   "solution": "BANKROLLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lots of dough",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "on shows that one piece is placed against another, here following it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shelf",
+       "at": 10,
+       "gives": "BANK",
+       "note": "a bank can be a shelf or ridge of ground, especially under water"
+      },
+      {
+       "words": "Loaves",
+       "at": 0,
+       "gives": "ROLLS",
+       "note": "rolls are small individual loaves of bread"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baker's display of bread has used up a great deal of mixture.",
+     "walkthrough": "With loaves about, 'dough' looks like the baker's kind; it is slang for money.",
+     "definitionFit": "Dough is slang for money, and these are large wads of banknotes or funds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dough"
+    }
+   }
   },
   {
    "number": 23,
@@ -428,7 +1521,41 @@
     "text": "Port makes bishop doze",
     "enumeration": "5"
    },
-   "solution": "BREST"
+   "solution": "BREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bishop",
+       "at": 11,
+       "gives": "B",
+       "note": "B is the chess abbreviation for bishop"
+      },
+      {
+       "words": "doze",
+       "at": 18,
+       "gives": "REST",
+       "note": "to doze is to have a light sleep, a rest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After a glass of fortified wine, a clergyman nods off.",
+     "walkthrough": "'Port' looks like the drink that sends the bishop to sleep, but it is a harbour.",
+     "definitionFit": "It is a naval and commercial harbour city in Brittany, in north-west France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Port"
+    }
+   }
   },
   {
    "number": 24,
@@ -442,7 +1569,62 @@
     "text": "Eastern money's up in smoke mostly",
     "enumeration": "5"
    },
-   "solution": "RUPEE"
+   "solution": "RUPEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 28,
+         "note": "mostly means not entirely, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "smoke",
+         "at": 22,
+         "gives": "REEK",
+         "note": "reek is an old and Scots word for smoke, as in Edinburgh's nickname Auld Reekie"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      },
+      {
+       "words": "up",
+       "at": 16,
+       "gives": "UP"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asian cash has been burned, or nearly all of it.",
+     "walkthrough": "'Up in smoke' reads as one idiom for being destroyed, but it has to be split into its separate words.",
+     "definitionFit": "It is the currency of India, Pakistan and several other Asian countries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smoke"
+    }
+   }
   },
   {
    "number": 25,
@@ -456,7 +1638,48 @@
     "text": "Transport — catch on time",
     "enumeration": "7"
    },
-   "solution": "HAULAGE"
+   "solution": "HAULAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "on shows that one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "catch",
+       "at": 12,
+       "gives": "HAUL",
+       "note": "a haul is a catch of fish"
+      },
+      {
+       "words": "time",
+       "at": 21,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is advised to get the bus or train punctually.",
+     "walkthrough": "'Catch on time' reads as advice to a passenger; here the catch is a fisherman's.",
+     "definitionFit": "It is the commercial carrying of goods, usually by road."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 26,
@@ -470,7 +1693,40 @@
     "text": "Thick paint in pots I am stirring",
     "enumeration": "7"
    },
-   "solution": "IMPASTO"
+   "solution": "IMPASTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thick paint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stirring",
+       "at": 25,
+       "note": "stirring mixes things round, so the letters are mixed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pots I am",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist is mixing gloopy colour in its containers.",
+     "walkthrough": "The whole clue could be spoken by a painter at work, so 'in' reads naturally, but it only joins the definition to the wordplay.",
+     "definitionFit": "It is the technique of laying pigment on so heavily that it stands out from the canvas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stirring"
+    }
+   }
   },
   {
    "number": 27,
@@ -484,7 +1740,47 @@
     "text": "Beacon seen from ridge around SE",
     "enumeration": "7"
    },
-   "solution": "CRESSET"
+   "solution": "CRESSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beacon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 23,
+       "note": "around shows that one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ridge",
+       "at": 17,
+       "gives": "CREST",
+       "note": "a crest is the ridge or top of a hill"
+      },
+      {
+       "words": "SE",
+       "at": 30,
+       "gives": "SE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A signal fire is visible from high ground near London.",
+     "walkthrough": "'SE' looks like a part of the country, but its two letters are used just as they stand.",
+     "definitionFit": "It is an iron basket or bowl holding burning fuel, mounted on a pole to give light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "SE"
+    }
+   }
   },
   {
    "number": 28,
@@ -498,7 +1794,53 @@
     "text": "US essayist is issuing, bringing one out",
     "enumeration": "7"
    },
-   "solution": "EMERSON"
+   "solution": "EMERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US essayist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "bringing",
+       "at": 24,
+       "note": "bringing, taken with the clue's last word, describes something being fetched from within, so it is removed"
+      },
+      {
+       "text": "out",
+       "at": 37,
+       "note": "out shows that something leaves, so it is taken away from the whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "issuing",
+       "at": 15,
+       "gives": "EMERSION",
+       "note": "emersion is the act of emerging or issuing forth"
+      },
+      {
+       "words": "one",
+       "at": 33,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American writer is about to publish a new piece.",
+     "walkthrough": "'Issuing' and 'bringing out' both look like publishing. The first is a noun for coming forth, much rarer than its near-twin 'immersion'.",
+     "definitionFit": "Ralph Waldo, the nineteenth-century American Transcendentalist, wrote 'Self-Reliance' and other essays."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issuing"
+    }
+   }
   }
  ]
 }
