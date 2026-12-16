@@ -25,4 +25,18 @@ assert fa.sol_after_span(fa.Path("GaleTelegraph1974UKEnglish/1974-10-19")) == fa
 assert fa.sol_after_span(fa.Path("GaleFT1974UKEnglish/1974-10-19")) == fa.FT_SOLUTION_SPAN
 # the stamp is distinct from the run-on stamps
 assert fa.SOL_AFTER_TITLE not in (fa.FT_SOL_RUN_ON, fa.TELE_SOL_RUN_ON)
+# 1969-07-04 (title 1,005): the heading's line goes on with the next column's words ("phone circuits."), its "No.1,004" a line under
+assert [n for n, _ in read([[(622, 4396, 946, 4434, "Solution TO PUZZLE"), (988, 4417, 1157, 4451, "phone circuits.")],
+                            [(727, 4422, 841, 4455, "No.1,004")]], [1005])] == [1004]
+# 1970-05-08 (title 1,263): the number line's middle is under the heading's middle though its top is half a pixel above it
+assert [n for n, _ in read([[(693, 4361, 1002, 4404, "Solution TO PUZZLE")], [(779, 4382, 909, 4427, "No. 1,262")]], [1263])] == [1262]
+# 1971-02-27 (title 1,506): the "No." and the number are two lines
+assert [n for n, _ in read([[(671, 4037, 992, 4079, "Solution TO PUZZLE")], [(769, 4069, 818, 4096, "No.")], [(820, 4069, 896, 4096, "1,505")]],
+                           [1506])] == [1505]
+# 1969-11-12 (title 1,116): the lone word "Solution" with "No. 1,115" overlapping it down, "resolution" no heading
+assert [n for n, _ in read([[(648, 4094, 794, 4125, "Solution")], [(743, 4112, 864, 4150, "No. 1,115")]], [1116])] == [1115]
+assert not read([[(648, 4094, 794, 4125, "resolution")], [(743, 4112, 864, 4150, "No. 1,115")]], [1116])
+# a line that starts above the heading's middle, or beside it, is no number line
+assert not read([[(693, 4361, 1002, 4404, "Solution TO PUZZLE")], [(779, 4340, 909, 4375, "No. 1,262")]], [1263])
+assert fa.SOL_OVER_NUMBER not in (fa.SOL_AFTER_TITLE, fa.FT_SOL_RUN_ON, fa.TELE_SOL_RUN_ON)
 print("ok")

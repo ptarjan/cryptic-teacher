@@ -10803,29 +10803,62 @@ def tele_sol_run_on(d, found):
 SOL_AFTER_TITLE = "solAfterTitle"
 
 
+#: SOL_OVER_NUMBER: the stamp of a scan sol_after_title read with solution_over_number's whole-line reading (the heading's own words,
+#: not the words the line runs on with; every line under it; its number line's middle under its middle): its rescan is done.
+SOL_OVER_NUMBER = "solOverNumber"
+
+
 #: The words of a two-line solution heading's first line, "Solution TO PUZZLE" (letters only), which its number line ("No. 954") follows.
 SOLUTION_TO_PUZZLE = "solutiontopuzzle"
+
+
+def solution_to_puzzle(words):
+    """Whether `words` (a line's consecutive words) read as "Solution to Puzzle", its letters alone."""
+    letters = re.sub(r"[^a-z]", "", " ".join(w[4] for w in words).lower())
+    return len(letters) >= 12 and like(letters[:8], "solution") and like(letters, SOLUTION_TO_PUZZLE)
+
+
+def solution_word(words):
+    """Whether `words` are the lone word "Solution" (8-9 letters: not "resolution"), which a reader tore the heading's
+    rest from (1969-11-12: "Solution" over "No. 1,115")."""
+    letters = re.sub(r"[^a-z]", "", " ".join(w[4] for w in words).lower())
+    return len(words) == 1 and len(letters) in (8, 9) and like(letters, "solution")
+
+
+def solution_heading_words(ws, k):
+    """The words of line `ws` from `k` that open a "Solution to Puzzle" heading, the fewest that read as it (the line goes on with
+    the next column's words: "Solution TO PUZZLE" | "phone circuits.", which three words always took in and no heading read),
+    else the lone word "Solution"; None where none does."""
+    for n in (1, 2, 3):
+        if solution_to_puzzle(ws[k:k + n]):
+            return ws[k:k + n]
+    return ws[k:k + 1] if solution_word(ws[k:k + 1]) else None
 
 
 def solution_over_number(lines, expected):
     """[(number, box)] of each heading whose first line ends in words like "Solution to Puzzle" (the tail of a row the next column
     runs on from or after: 1966-76 Gale FT, 'Solution TO PUZZLE' over a centred 'No. 1,255') and whose number, one of `expected`
-    (solution_number), is the "No N" words (NUMBER_UNDER) of the line next under it across the heading's width, its top within two heights under the heading's middle.
-    solutions_over reads only a heading of one word ("The Solution"), and solution_headings only a number on the heading's own line."""
+    (solution_number), is the "No N" words (NUMBER_UNDER) of a line under it across the heading's width (the first of them that reads),
+    its middle under the heading's middle and its top within two heights under the heading's foot. The heading is the fewest words
+    that read as it (solution_heading_words), whatever the line goes on with. solutions_over reads only a heading of one word
+    ("The Solution") lying wholly above its number line, and solution_headings only a number on the heading's own line."""
     found = []
     for ws in lines:
         for k in range(len(ws)):
-            tail = ws[k:k + 3]
-            letters = re.sub(r"[^a-z]", "", " ".join(w[4] for w in tail).lower())
-            if not (like(letters[:8], "solution") and like(letters, SOLUTION_TO_PUZZLE)) or len(letters) < 12:
+            tail = solution_heading_words(ws, k)
+            if tail is None:
                 continue
             head = box_of(tail)
             h = max(head[3] - head[1], 1)
-            # (its number line may start inside the heading's own height: 1970-04-30, heading y 4333-4376, "No. 1,255" from 4362)
-            under = sorted((u for u in lines if u is not ws and head[1] + h / 2 <= box_of(u)[1] <= head[3] + 2 * h
-                            and box_of(u)[0] < head[2] and box_of(u)[2] > head[0]), key=lambda u: box_of(u)[1])
-            for u in under[:1]:
+            # (its number line may start inside the heading's own height: 1970-04-30, heading y 4333-4376, "No. 1,255" from 4362;
+            # it is under the heading where its own middle is, 1970-05-08: heading 4361-4404, "No. 1,262" 4382-4427)
+            under = sorted((u for u in lines if u is not ws and head[1] + head[3] < box_of(u)[1] + box_of(u)[3]
+                            and box_of(u)[1] <= head[3] + 2 * h and box_of(u)[0] < head[2] and box_of(u)[2] > head[0]),
+                           key=lambda u: box_of(u)[1])
+            for u in under:
                 # the first reading only: the line's last word alone and with nothing after it are one fragment
+                # (each line under the heading in turn: the "No." of "No. 1,505" can be a line of its own, 1971-02-27)
+                n = None
                 for frag in (u[j:j + e] for j in range(len(u)) for e in (1, 2)):
                     fb = box_of(frag)
                     num = NUMBER_UNDER.match(" ".join(w[4] for w in frag))
@@ -10833,6 +10866,8 @@ def solution_over_number(lines, expected):
                     if n:
                         found.append((n, box_of(tail + frag)))
                         break
+                if n:
+                    break
             break
     return found
 
@@ -10867,7 +10902,7 @@ def sol_after_title(d, found):
     span = sol_after_span(d)
     if found.get("failed") or not found.get("puzzles") or span is None:
         return found
-    return run_on_added(d, found, SOL_AFTER_TITLE, titled_solutions(span))
+    return {**run_on_added(d, found, SOL_AFTER_TITLE, titled_solutions(span)), SOL_OVER_NUMBER: True}
 
 
 #: {(edition dir, its titles' (leaf, number)s, its solutions' numbers): whether sol_after_title adds a heading}, per process.
