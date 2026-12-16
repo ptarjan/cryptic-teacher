@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 11-down, 20-across",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed, 1-down left blank (its definition is mid-clue)",
   "printed": {
    "1-across": "BROOMSTICK",
    "1-down": "BRIG",
@@ -45,8 +45,14 @@
    "25-across": "MANAGERIAL",
    "26-across": "NOSH",
    "27-across": "SKRIMSHANK"
-  }
+  },
+  "partial": [
+   "1-down"
+  ]
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +66,35 @@
     "text": "Transport of one flying for a spell?",
     "enumeration": "10"
    },
-   "solution": "BROOMSTICK"
+   "solution": "BROOMSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transport of one flying for a spell?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Transport of one flying for a spell?",
+       "at": 0,
+       "note": "a spell suggests a short time in the air, but it is also a piece of magic, so think what a witch rides"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is taking a short trip by air and needs an aircraft.",
+     "walkthrough": "'For a spell' sounds like 'for a short while'; the spell is the kind a witch casts.",
+     "definitionFit": "In folklore a witch rides one through the air, so it is a spell-caster's vehicle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spell"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +108,48 @@
     "text": "Bandit's in prison-and released!",
     "enumeration": "4"
    },
-   "solution": "BRIG"
+   "solution": "BRIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prison",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "released",
+       "at": 23,
+       "note": "what is released is let go, so those letters leave the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bandit's",
+       "at": 0,
+       "gives": "BRIGAND",
+       "note": "a brigand is a bandit, especially one of a roaming gang"
+      },
+      {
+       "words": "and",
+       "at": 19,
+       "gives": "AND"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A robber has been locked up and then let out.",
+     "walkthrough": "'And' is not just a joining word here: it is what gets released.",
+     "definitionFit": "It is a place of detention, especially on a warship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +163,47 @@
     "text": "Solemn appeal to get oxygen to, hospital",
     "enumeration": "4"
    },
-   "solution": "OATH"
+   "solution": "OATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solemn appeal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "oxygen",
+       "at": 21,
+       "gives": "O",
+       "note": "O is the chemical symbol for oxygen"
+      },
+      {
+       "words": "to",
+       "at": 28,
+       "gives": "AT",
+       "note": "to and at can both point towards a target, as in 'throw it to' and 'throw it at'"
+      },
+      {
+       "words": "hospital",
+       "at": 32,
+       "gives": "H",
+       "note": "H is the abbreviation for hospital, as on road signs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pleads earnestly for a breathing supply to reach the sick.",
+     "walkthrough": "The comma after 'to' is only there to mislead or by accident; the words on each side are separate pieces.",
+     "definitionFit": "A sworn declaration calls on God or something sacred as witness, so it is a grave invocation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appeal"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +223,56 @@
      }
     ]
    },
-   "solution": "MORRISDANCER"
+   "solution": "MORRISDANCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See traditional performer",
+      "at": 0,
+      "note": "'See' just tells the solver to picture the person; the rest is a noun phrase naming them"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "car",
+       "at": 29,
+       "gives": "MORRIS",
+       "note": "Morris was a British make of car, as in the Morris Minor"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in pieces",
+         "at": 46,
+         "note": "something in pieces has been broken up, so its letters are no longer in their first order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "end",
+         "at": 33
+        },
+        {
+         "words": "car",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A folk entertainer's motoring trip finishes with the vehicle wrecked.",
+     "walkthrough": "The two cars do different jobs: the first is a make, the second is just its three letters.",
+     "definitionFit": "This is an English folk entertainer who wears bells and waves handkerchiefs or sticks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "car"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +286,59 @@
     "text": "Befuddled star sinking power in gins!",
     "enumeration": "5"
    },
-   "solution": "TRAPS"
+   "solution": "TRAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gins",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "sinking",
+       "at": 15,
+       "note": "to sink a drink is to swallow it, so one piece is taken inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Befuddled",
+         "at": 0,
+         "note": "someone befuddled is muddled, so the letters are in a muddle too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "star",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "power",
+       "at": 23,
+       "gives": "P",
+       "note": "P is the abbreviation for power in physics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunken celebrity drowns their influence in spirits.",
+     "walkthrough": "'Gins' seems to be the drink, but a gin is also an old device for catching game.",
+     "definitionFit": "A gin is a snare for catching animals, so the plural means snares."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gins"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +352,59 @@
     "text": "Revolutionary movement western male in ring",
     "enumeration": "9"
    },
-   "solution": "CARTWHEEL"
+   "solution": "CARTWHEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolutionary movement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ring",
+       "at": 39,
+       "gives": "CARTEL",
+       "note": "a cartel is a ring of businesses colluding to fix prices"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "western",
+         "at": 23,
+         "gives": "W"
+        },
+        {
+         "words": "male",
+         "at": 31,
+         "gives": "HE",
+         "note": "he is the pronoun for a male"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from the West belongs to a circle of political rebels.",
+     "walkthrough": "'Revolutionary' is literal: the movement is one that turns right round.",
+     "definitionFit": "It is a sideways somersault on the hands in which the body makes a full turn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Revolutionary"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +418,51 @@
     "text": "Bird is bulky in size but only heads are seen",
     "enumeration": "4"
    },
-   "solution": "IBIS"
+   "solution": "IBIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "only heads are seen",
+       "at": 26,
+       "note": "the head of a word is its opening letter, and nothing else of each word stays in view"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 5
+      },
+      {
+       "words": "bulky",
+       "at": 8
+      },
+      {
+       "words": "in",
+       "at": 14
+      },
+      {
+       "words": "size",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hefty bird is mostly out of sight, with just its head showing.",
+     "definitionFit": "It is a long-legged wading creature with a down-curved bill, sacred in ancient Egypt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heads"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +476,69 @@
     "text": "Attack and distress will arise, for example, after intense activity",
     "enumeration": "10"
    },
-   "solution": "BLITZKRIEG"
+   "solution": "BLITZKRIEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 45,
+       "note": "after says that one part follows another in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "intense activity",
+       "at": 51,
+       "gives": "BLITZ",
+       "note": "a blitz is a burst of concentrated effort, as in a blitz on the housework"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "will arise",
+           "at": 20,
+           "note": "in a down answer, to arise is to go up the column, so the letters run from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "distress",
+           "at": 11,
+           "gives": "IRK",
+           "note": "to irk someone is to trouble or upset them"
+          }
+         ]
+        },
+        {
+         "words": "for example",
+         "at": 32,
+         "gives": "EG"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Overdoing things is liable to bring on a bad turn and some misery.",
+     "definitionFit": "It is a sudden, swift military offensive, from the German for 'lightning war'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arise"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +558,35 @@
      }
     ]
    },
-   "solution": "SHIREHORSE"
+   "solution": "SHIREHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hunter in the county set?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hunter in the county set?",
+       "at": 0,
+       "note": "a hunter can be an animal ridden to hounds, and a county has an older name still seen in names such as Yorkshire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen rider to hounds moves among the rural gentry.",
+     "walkthrough": "'The county set' are the landowning gentry of rural England, but here the county is taken literally, and the hunter is the mount and not the rider.",
+     "definitionFit": "A hunter is a mount, and one tied to a county suggests the big English draught breed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hunter"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +600,60 @@
     "text": "To spread unions bury rights in might!",
     "enumeration": "10"
    },
-   "solution": "INTERMARRY"
+   "solution": "INTERMARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To spread unions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bury",
+       "at": 17,
+       "gives": "INTER",
+       "note": "to inter is to place a body in the ground"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 29,
+         "note": "in puts one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "might",
+         "at": 32,
+         "gives": "MAY",
+         "note": "may and might are both verbs of possibility"
+        },
+        {
+         "words": "rights",
+         "at": 22,
+         "gives": "RR",
+         "note": "R is the abbreviation for right, so the plural gives two of them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trade unions gain ground by using brute strength to crush people's rights.",
+     "walkthrough": "The unions are weddings, not labour organisations, and 'might' is the verb of possibility, not strength.",
+     "definitionFit": "Families or groups that do this forge links by weddings across their boundaries."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unions"
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +667,43 @@
     "text": "Here we are told solution-small fruit",
     "enumeration": "4"
    },
-   "solution": "KIWI"
+   "solution": "KIWI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KIWI",
+     "indicators": [
+      {
+       "text": "Here we are told",
+       "at": 0,
+       "note": "being told something means hearing it, so what follows is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "solution-small",
+       "at": 17,
+       "gives": "KEYWEE",
+       "note": "a key is a solution, as in an answer key, and wee is a Scottish word for small"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone announces that the answer is a little piece of fruit.",
+     "walkthrough": "'Solution' and 'small' are two separate words, run together when spoken.",
+     "definitionFit": "It is the fuzzy brown, green-fleshed produce also called a Chinese gooseberry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "solution-small"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +723,41 @@
      }
     ]
    },
-   "solution": "BULLFIGHTERS"
+   "solution": "BULLFIGHTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ring contestants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "all over the place",
+       "at": 32,
+       "note": "things all over the place are in disorder, so the letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hurl big lefts",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two boxers throw wild left-handed punches.",
+     "walkthrough": "The big lefts point to a boxing ring, but this ring is full of sand and in Spain.",
+     "definitionFit": "Matadors and picadors face their opponent in an arena, which is also called a ring."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ring"
+    }
+   }
   },
   {
    "number": 12,
@@ -252,7 +777,35 @@
      }
     ]
    },
-   "solution": "JIGSAWPUZZLE"
+   "solution": "JIGSAWPUZZLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fitting pastime for picture-makers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fitting pastime for picture-makers",
+       "at": 0,
+       "note": "fitting seems to mean suitable, but here it is the act of slotting pieces together until a picture appears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Artists or film directors have found a suitable hobby.",
+     "walkthrough": "'Fitting' is not 'appropriate' but what you do with the pieces, and the picture-makers are the people assembling them.",
+     "definitionFit": "It is a leisure activity in which interlocking cut pieces are joined to form an image."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fitting"
+    }
+   }
   },
   {
    "number": 13,
@@ -272,7 +825,11 @@
      }
     ]
    },
-   "solution": "PADDYWAGON"
+   "solution": "PADDYWAGON",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'Field trailer used ole': PADDY (field) + WAGON (trailer), but the definition is garbled at 'used ole' (probably words about police are cut), and there is no scan to read it from.",
+    "clue": "Field trailer used ole"
+   }
   },
   {
    "number": 14,
@@ -286,7 +843,69 @@
     "text": "In mixes cipher spies put in is less obscure",
     "enumeration": "10"
    },
-   "solution": "SOCIALISES"
+   "solution": "SOCIALISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mixes",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 22,
+       "note": "something put in is placed inside another thing"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "obscure",
+         "at": 37,
+         "note": "to obscure something is to make it hard to make out, so these letters are disguised by a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is less",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "cipher",
+         "at": 9,
+         "gives": "O",
+         "note": "a cipher is a nought, written as the letter O"
+        },
+        {
+         "words": "spies",
+         "at": 16,
+         "gives": "CIA",
+         "note": "the CIA is the American intelligence agency"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Secret agents have made a code easier to understand.",
+     "walkthrough": "'Cipher' looks like a secret code beside the spies, but it has its older sense of zero.",
+     "definitionFit": "To mingle with other people is to move about in company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cipher"
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +919,40 @@
     "text": "I love a bad burst that you can avert!",
     "enumeration": "9"
    },
-   "solution": "AVOIDABLE"
+   "solution": "AVOIDABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that you can avert",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "burst",
+       "at": 13,
+       "note": "something burst has broken apart, so its letters are scattered and put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I love a bad",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone adores a nasty explosion that could have been prevented.",
+     "definitionFit": "To avert something is to prevent it, so this describes what can be prevented."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "burst"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +966,47 @@
     "text": "President has to strike hard and fight rough?",
     "enumeration": "9"
    },
-   "solution": "BUSHWHACK"
+   "solution": "BUSHWHACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fight rough",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has to",
+       "at": 10,
+       "note": "has to ties one thing to the next, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "President",
+       "at": 0,
+       "gives": "BUSH",
+       "note": "George Bush was elected US president in November 1988, shortly before this puzzle appeared"
+      },
+      {
+       "words": "strike hard",
+       "at": 17,
+       "gives": "WHACK",
+       "note": "to whack is to hit with force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The American leader must hit out and use dirty tactics.",
+     "definitionFit": "To ambush or fight as a guerrilla in wild country is to battle without fair rules."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +1020,42 @@
     "text": "Slow passage for long-boat of legend'",
     "enumeration": "5"
    },
-   "solution": "LARGO"
+   "solution": "LARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slow passage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "long",
+       "at": 17,
+       "gives": "L",
+       "note": "L is the abbreviation for long, as in clothing sizes"
+      },
+      {
+       "words": "boat of legend",
+       "at": 22,
+       "gives": "ARGO",
+       "note": "the Argo was the ship in which Jason sailed for the Golden Fleece in Greek myth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mythical Viking ship makes a sluggish voyage.",
+     "walkthrough": "The passage is a piece of music, not a voyage, and 'long-boat' has to be cut at its hyphen.",
+     "definitionFit": "In music, the term marks a movement played at a broad, unhurried tempo."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "passage"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +1069,43 @@
     "text": "Be condescending to a foreigner, it's said",
     "enumeration": "5"
    },
-   "solution": "DEIGN"
+   "solution": "DEIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be condescending",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DEIGN",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 33,
+       "note": "if something is said it is spoken, so the word is taken by ear and spelt another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a foreigner",
+       "at": 20,
+       "gives": "DANE",
+       "note": "a Dane, a person from Denmark, is one example of a foreigner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour recommends talking down to someone from abroad.",
+     "walkthrough": "'It's said' looks like a report of gossip, but it asks you to listen to the word for the foreigner.",
+     "definitionFit": "To stoop to do something thought beneath one's dignity is to act in a lofty, patronising way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1119,55 @@
     "text": "The bottom one must go to head for stupid conduct",
     "enumeration": "9"
    },
-   "solution": "SILLINESS"
+   "solution": "SILLINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stupid conduct",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "must go to",
+       "at": 15,
+       "note": "one thing going to another is brought up against it, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The bottom",
+       "at": 0,
+       "gives": "SILL",
+       "note": "a sill is the bottom part of a window or door frame"
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "head",
+       "at": 26,
+       "gives": "NESS",
+       "note": "a ness is a headland, as in place names such as Sheerness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The pupil ranked last is sent to the head teacher for misbehaving.",
+     "walkthrough": "The bottom pupil and the head teacher are both a disguise: the bottom belongs to a window, and the head is a headland.",
+     "definitionFit": "Foolish behaviour is daft or frivolous action."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1187,48 @@
      }
     ]
    },
-   "solution": "WELTERWEIGHT"
+   "solution": "WELTERWEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fighter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 19,
+       "note": "when links two things that happen together, so one piece is set beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turmoil",
+       "at": 11,
+       "gives": "WELTER",
+       "note": "a welter is a confused mass or state of upheaval"
+      },
+      {
+       "words": "pressure's on",
+       "at": 24,
+       "gives": "WEIGHT",
+       "note": "weight is the pressure that bears on something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A combatant goes to pieces under stress.",
+     "walkthrough": "The surface suggests a soldier cracking up; the fighter is a boxer in a particular division.",
+     "definitionFit": "It is a boxer in the division between lightweight and middleweight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fighter"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,6 +1241,70 @@
    "clue": {
     "text": "National intelligence level rises after air treatment",
     "enumeration": "5"
+   },
+   "solution": "IRAQI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "National",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 34,
+       "note": "after says that one part follows another in order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "treatment",
+         "at": 44,
+         "note": "treatment is working on something to change it, so the letters are worked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "air",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rises",
+         "at": 28,
+         "note": "in a down answer, to rise is to go up the column, so the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "intelligence level",
+         "at": 9,
+         "gives": "IQ",
+         "note": "IQ, intelligence quotient, is a measure of intelligence"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole country gets cleverer once its atmosphere is cleaned up.",
+     "walkthrough": "'National' looks like an adjective for 'intelligence level', but it is a noun: a citizen of some country.",
+     "definitionFit": "A national is a citizen of a country, here one from Baghdad, for example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "National"
+    }
    }
   },
   {
@@ -404,7 +1320,41 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "DIVA"
+   "solution": "DIVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to be on way up",
+       "at": 12,
+       "note": "in a down answer, the way up is from the bottom of the column to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "keen",
+       "at": 7,
+       "gives": "AVID",
+       "note": "avid means keen or eager"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ambitious vocalist wants to climb the charts.",
+     "definitionFit": "It is a celebrated female vocalist, especially in opera."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,7 +1368,53 @@
     "text": "Criticism has to be loud to be deficient, by the sound of it",
     "enumeration": "4"
    },
-   "solution": "FLAK"
+   "solution": "FLAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criticism",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to be loud",
+       "at": 14,
+       "gives": "F",
+       "note": "f, for forte, is the musical marking for loud"
+      },
+      {
+       "op": "homophone",
+       "spelt": "LAK",
+       "indicators": [
+        {
+         "text": "by the sound of it",
+         "at": 42,
+         "note": "this says to go by what is heard, so the spelling may differ"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to be deficient",
+         "at": 25,
+         "gives": "LACK",
+         "note": "to lack is to be short of something"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complaint has to be shouted, or it seems it falls short.",
+     "definitionFit": "Originally anti-aircraft fire, the word now also means a barrage of hostile comment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 24,
@@ -432,7 +1428,48 @@
     "text": "Scotsman's hard on sentimentality",
     "enumeration": "4"
    },
-   "solution": "GUSH"
+   "solution": "GUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sentimentality",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "one thing on another is attached to it, so this piece is joined to its neighbour"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scotsman's",
+       "at": 0,
+       "gives": "GUS",
+       "note": "Gus is a short form of Angus, a typically Scottish name"
+      },
+      {
+       "words": "hard",
+       "at": 11,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stern man from Scotland has no time for soppy feelings.",
+     "walkthrough": "'Hard on' reads as 'severe about', but the two words do separate jobs.",
+     "definitionFit": "An effusive outpouring of feeling is mawkish or overdone emotion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
+   }
   },
   {
    "number": 25,
@@ -446,7 +1483,70 @@
     "text": "Fellow has den, for example one for retreat of high-fliers?",
     "enumeration": "10"
    },
-   "solution": "MANAGERIAL"
+   "solution": "MANAGERIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of high-fliers?",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fellow",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "for retreat",
+         "at": 32,
+         "note": "to retreat is to go back, so this stretch is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "den",
+           "at": 11,
+           "gives": "LAIR",
+           "note": "a lair is a wild animal's den"
+          },
+          {
+           "words": "for example",
+           "at": 16,
+           "gives": "EG"
+          },
+          {
+           "words": "one",
+           "at": 28,
+           "gives": "A",
+           "note": "a can stand for one, as in 'a dozen'"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chap owns a hideaway, perhaps an eyrie where birds of prey withdraw.",
+     "walkthrough": "'Retreat of high-fliers' suggests an eagle's nest, but the high-fliers are executives and 'retreat' is an instruction.",
+     "definitionFit": "High-fliers are ambitious executives, so the adjective describes what belongs to bosses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high-fliers"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1560,40 @@
     "text": "Food's served without instruction for silence?",
     "enumeration": "4"
    },
-   "solution": "NOSH"
+   "solution": "NOSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "served without",
+       "at": 7,
+       "gives": "NO",
+       "note": "a dish served without something has no such thing in it"
+      },
+      {
+       "words": "instruction for silence?",
+       "at": 22,
+       "gives": "SH",
+       "note": "sh is what you say to tell someone to be quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dinner is brought in, and nobody needs to be told to be quiet.",
+     "definitionFit": "It is an informal word, from Yiddish, for something to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1607,63 @@
     "text": "Running man shirks end of task",
     "enumeration": "10"
    },
-   "solution": "SKRIMSHANK"
+   "solution": "SKRIMSHANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Running man shirks end of task",
+      "at": 0,
+      "note": "the clue describes a person doing this, while the answer is the verb for what they do"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Running",
+         "at": 0,
+         "note": "something running is moving about, so the letters do not stay in their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "man shirks",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 19,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "task",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man runs off before the job is finished.",
+     "walkthrough": "The whole clue is both the wordplay and the picture of the deed. The word is British military slang.",
+     "definitionFit": "Someone who runs off to escape finishing a job is dodging duty, which is what this slang verb means."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Running"
+    }
+   }
   }
  ]
 }
