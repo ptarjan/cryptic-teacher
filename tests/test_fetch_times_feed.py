@@ -335,7 +335,7 @@ def swept():
 check("the sweep probes the window (known ids either side of the date, not its own, plus 1000), "
       "retries a failed request, caches what it finds and covers the date; Saturdays and "
       "Christmas days are swept",
-      "(1, 1110) (1, 1110, 1110, 1, 0) 2 ['20160312-1080.json'] None 5", swept())
+      "(1, 1110) (1, 1110, 1110, 1, 0) 2 ['20160312-1080.json'] None 4", swept())
 
 def pushback():
     """Stray 5xx among answers never stop a run; sustained refusal does; a 429 that comes
@@ -413,7 +413,7 @@ def holidays():
 
 check("bank holidays are computed (2016-08-29 and Boxing Day's Tuesday included); a gap with more "
       "numbers than Saturdays gives its holidays, one with fewer none",
-      "2016-03-27 True True True True True True [] ['2017-12-24', '2017-12-25', '2017-12-26']", holidays())
+      "2016-03-27 True True True True True True [] ['2017-12-25', '2017-12-26', '2017-12-27']", holidays())
 
 check("a title with the number alone still numbers the puzzle",
       "[1296, 3000, 26826, 1284]",

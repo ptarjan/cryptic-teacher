@@ -1006,7 +1006,8 @@ def easter(year):
 def uk_holidays(lo, hi):
     """The days a Jumbo may print besides a Saturday, from `lo` to `hi`: New Year's
     Day and the 2nd, Good Friday, Easter Monday, the early and spring May and the
-    late August bank holidays, and 24-28 December (with the days they are moved to)."""
+    late August bank holidays, and 24-28 December (with the days they are moved to).
+    Never a Sunday, when The Times does not print."""
     def last_monday(y, m):
         d = datetime.date(y, m + 1, 1) - datetime.timedelta(days=1)
         return d - datetime.timedelta(days=d.weekday())
@@ -1032,7 +1033,7 @@ SWEPT = CACHE / "jumbo-sweep-covered.txt"
 
 
 def sweep_dates(lo, hi):
-    """Every Saturday from `lo` to `hi`, and the SWEEP_HOLIDAYS in that span, in date order."""
+    """Every Saturday from `lo` to `hi`, and the uk_holidays in that span, in date order."""
     days = {lo + datetime.timedelta(days=k) for k in range((hi - lo).days + 1)
             if (lo + datetime.timedelta(days=k)).weekday() == 5}
     return sorted(days | set(uk_holidays(lo, hi)))
