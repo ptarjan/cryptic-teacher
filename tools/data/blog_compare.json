@@ -1,27 +1,27 @@
 {
  "_why": "Our annotations against the blogs' marked facts (tools/blog_compare.py). Rates are disagreements per clue where both sides mark that fact; `due` is each puzzle's clues still disagreeing, unfiled in blog_disagree, which tools/prereset_backfill.sh re-checks. A disagreement is a prompt to check, not an overwrite.",
  "coverage": {
-  "blog_hinted_clues": 2356,
+  "blog_hinted_clues": 2230,
   "blog_hinted_partial_puzzles": 320,
-  "blog_hinted_puzzles": 66,
-  "blog_marked_clues": 2316,
-  "clues": 3264202,
-  "puzzles": 108133,
-  "unhinted_clues": 277883,
-  "unhinted_puzzles": 6783
+  "blog_hinted_puzzles": 62,
+  "blog_marked_clues": 2190,
+  "clues": 3267688,
+  "puzzles": 108243,
+  "unhinted_clues": 270231,
+  "unhinted_puzzles": 6510
  },
  "summary": {
   "azed": {
-   "blocks_compared": 10765,
-   "blocks_disagree": 1,
+   "blocks_compared": 10842,
+   "blocks_disagree": 2,
    "blocks_kept": 72,
-   "clues": 19120,
-   "definition_compared": 17200,
+   "clues": 19249,
+   "definition_compared": 17298,
    "definition_kept": 112,
-   "type_compared": 11286,
+   "type_compared": 11374,
    "type_kept": 65,
    "definition_rate": 0.0,
-   "blocks_rate": 0.01,
+   "blocks_rate": 0.02,
    "type_rate": 0.0
   },
   "cryptic": {
@@ -90,7 +90,7 @@
    "clues": 122154,
    "definition_compared": 97610,
    "definition_kept": 191,
-   "type_compared": 67494,
+   "type_compared": 67495,
    "type_kept": 474,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -133,12 +133,12 @@
    "type_rate": 0.0
   },
   "sundaytel": {
-   "blocks_compared": 14965,
+   "blocks_compared": 14985,
    "blocks_kept": 4,
-   "clues": 23803,
-   "definition_compared": 19466,
+   "clues": 23812,
+   "definition_compared": 19480,
    "definition_kept": 23,
-   "type_compared": 10510,
+   "type_compared": 10525,
    "type_kept": 82,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -156,10 +156,10 @@
    "type_rate": 0.0
   },
   "sundaytough": {
-   "blocks_compared": 441,
-   "clues": 4267,
-   "definition_compared": 4196,
-   "type_compared": 691,
+   "blocks_compared": 445,
+   "clues": 4279,
+   "definition_compared": 4212,
+   "type_compared": 698,
    "type_kept": 15,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -205,8 +205,8 @@
   "timesjumbo": {
    "blocks_compared": 22536,
    "blocks_kept": 2,
-   "clues": 32561,
-   "definition_compared": 32014,
+   "clues": 32562,
+   "definition_compared": 32015,
    "definition_kept": 22,
    "type_compared": 20626,
    "type_kept": 76,
@@ -229,8 +229,8 @@
   "tls": {
    "blocks_compared": 600,
    "blocks_kept": 2,
-   "clues": 1183,
-   "definition_compared": 1081,
+   "clues": 1188,
+   "definition_compared": 1086,
    "definition_kept": 7,
    "type_compared": 291,
    "type_kept": 1,
@@ -241,25 +241,25 @@
   "toughie": {
    "blocks_compared": 28681,
    "blocks_kept": 45,
-   "clues": 94191,
+   "clues": 94218,
    "definition_compared": 79531,
    "definition_kept": 119,
-   "type_compared": 16789,
-   "type_kept": 305,
+   "type_compared": 16795,
+   "type_kept": 306,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
   },
   "ALL": {
-   "blocks_compared": 541161,
-   "blocks_disagree": 1,
+   "blocks_compared": 541262,
+   "blocks_disagree": 2,
    "blocks_kept": 575,
-   "clues": 961989,
-   "definition_compared": 848745,
+   "clues": 962172,
+   "definition_compared": 848879,
    "definition_kept": 1151,
-   "type_compared": 493253,
+   "type_compared": 493370,
    "type_disagree": 2,
-   "type_kept": 3539,
+   "type_kept": 3540,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
@@ -267,6 +267,13 @@
  },
  "examples": {
   "blocks": [
+   {
+    "puzzle": "azed-2205",
+    "entry": "28-across",
+    "clue": "Undiluted Scotch pros knocked back, holding in drunken 'hic'",
+    "answer": "STRAICHT",
+    "warning": "Fifteensquared reads 'Undiluted' as STRAIGHT, and no block of ours spells it or takes those words (https://fifteensquared.net/2014/09/14/azed-2205/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
+   },
    {
     "puzzle": "azed-2211",
     "entry": "8-down",
@@ -293,6 +300,12 @@
   ]
  },
  "due": {
+  "azed-2205": [
+   [
+    "28-across",
+    "blocks"
+   ]
+  ],
   "azed-2211": [
    [
     "8-down",
