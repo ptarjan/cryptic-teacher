@@ -764,14 +764,29 @@ def durable(action, log=print):
 
 #: The feed's first Saturday with any puzzle (--calibrate found none on the 38
 #: Saturdays before, within 1,500 ids of the weekly centre; 2014-11-01 holds a
-#: Concise and a Daily at ids 313 and 321). A Jumbo dated a week or more before
-#: it is not in the feed: it is recorded, not probed.
+#: Concise and a Daily at ids 313 and 321, and no Jumbo).
 FEED_START = datetime.date(2014, 11, 1)
+#: The weekly estimate of a Jumbo's date can be about 11 numbers (weeks) off, so a
+#: number estimated within FEED_UNCERTAIN of the start is searched over the
+#: feed's first FEED_FIRST_WEEKS Saturdays instead; only one estimated earlier
+#: than that is recorded as before the feed starts.
+FEED_UNCERTAIN = datetime.timedelta(weeks=12)
+FEED_FIRST_WEEKS = 12
 
 
 def before_feed(dates):
-    """True where the likeliest print date of a number is a week before the feed starts."""
-    return bool(dates) and dates[0] < FEED_START - datetime.timedelta(days=7)
+    """True where the likeliest print date of a number is more than FEED_UNCERTAIN before the feed starts."""
+    return bool(dates) and dates[0] < FEED_START - FEED_UNCERTAIN
+
+
+def near_feed_start(dates):
+    """True where it is before the start, but within FEED_UNCERTAIN of it: the estimate may be wrong."""
+    return bool(dates) and FEED_START - FEED_UNCERTAIN <= dates[0] < FEED_START
+
+
+def first_saturdays():
+    """The feed's first FEED_FIRST_WEEKS Saturdays, from FEED_START."""
+    return [FEED_START + datetime.timedelta(weeks=k) for k in range(FEED_FIRST_WEEKS)]
 
 
 def not_found_numbers(path):
@@ -813,6 +828,10 @@ def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREA
             if kind == JUMBO and before_feed(dates):
                 log(f"No {n}: before the feed starts (dated {dates[0]}, feed from {FEED_START}); not probed")
                 continue
+            if kind == JUMBO and near_feed_start(dates):
+                log(f"No {n}: dated {dates[0]}, within 12 weeks of the feed's start; "
+                    f"searching its first {FEED_FIRST_WEEKS} Saturdays")
+                dates = first_saturdays()
             near = min(ids_of, key=lambda m: abs(m - n), default=None)
             last = ids_of[near] if near is not None and abs(near - n) <= 3 else None
             projected = (ids_of[near] + JUMBO_ID_STEP * (n - near)

@@ -295,9 +295,12 @@ def projected_last():
 check("a projected centre comes after the interpolation between two anchors",
       "[38147, 40000]", projected_last())
 
-check("a number dated a week before the feed starts is not probed; one after it is",
-      "[True, False]",
-      str([f.before_feed([datetime.date(2014, 10, 18)]), f.before_feed([datetime.date(2014, 10, 25)])]))
+check("a number dated more than 12 weeks before the feed starts is before it; within 12 weeks it is "
+      "uncertain and searched over the first Saturdays",
+      "[True, False, False] [False, True, False] 12 2014-11-01",
+      f"{[f.before_feed([datetime.date(2014, m, d)]) for m, d in ((7, 1), (9, 6), (11, 8))]} "
+      f"{[f.near_feed_start([datetime.date(2014, m, d)]) for m, d in ((7, 1), (9, 6), (11, 8))]} "
+      f"{len(f.first_saturdays())} {f.first_saturdays()[0]}")
 
 check("a title with the number alone still numbers the puzzle",
       "[1296, 3000, 26826, 1284]",
