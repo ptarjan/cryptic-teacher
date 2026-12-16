@@ -11,7 +11,7 @@ writes only what Paul reads, one line each, every line starting with the clock (
 queue's own stamps:
 
     09:41 ✓ Times 1947-05-10: puzzle No 5355 filed as times-5355
-    09:42 ✗ Times 1947-04-03: No 5324 read, but 4 answers are still blank, so it was not filed
+    09:42 ✗ Times 1947-04-03: No 5324 read, but 4 clues are still blank, so it was not filed
     09:42 ✗ 14 pages: image reader busy, each page waits its turn (nothing lost)
     09:45 ── 10 units at once · 12 Times filed/h · 3 puzzles updated/h · 41 image-reader asks/10 min · 5 reads queued
 
@@ -518,8 +518,12 @@ class Log:
                 continue
             if w or what == "read":
                 if w and w.group(2):
-                    out.append(self.out("✗", f"{pretty(unit)}: No {no} read, but {plural(int(w.group(2)), 'answer')} "
-                                             "are still blank, so it was not filed (still missing)"))
+                    # The count is the clues with no text (edition_commit: entries less clues with text), not blank answers; none
+                    # blank means the file is held by a word the checks refuse (a garbled word, a cut clue), not by a blank.
+                    n = int(w.group(2))
+                    held = (f"{plural(n, 'clue')} {'is' if n == 1 else 'are'} still blank" if n
+                            else "none of its clues is blank, yet one holds a garbled or cut word")
+                    out.append(self.out("✗", f"{pretty(unit)}: No {no} read, but {held}, so it was not filed (still missing)"))
                 elif w:
                     self.filed.append(self.t)
                     out.append(self.out("✓", f"{pretty(unit)}: puzzle No {no} filed"))

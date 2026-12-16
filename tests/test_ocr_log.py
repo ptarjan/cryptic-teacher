@@ -41,8 +41,11 @@ check(bare(run([f"09:41:02 read {UNIT}: 5355 wrote times-5355 (vlm 0)",
                 f"read {UNIT}: 5355 wrote times-5355 (vlm 0)"])),
       ["✓ Times 1947-05-10: puzzle No 5355 filed"], "the same result printed twice is one line")
 check(bare(run([f"09:41:02 read {UNIT}: 5324 wrote times-5324 (incomplete: 4 blank, unfiled) (vlm 8 cached)"])),
-      ["✗ Times 1947-05-10: No 5324 read, but 4 answers are still blank, so it was not filed (still missing)"],
+      ["✗ Times 1947-05-10: No 5324 read, but 4 clues are still blank, so it was not filed (still missing)"],
       "an incomplete read says what was lost")
+check(bare(run([f"09:41:02 read {UNIT}: 5324 wrote times-5324 (incomplete: 0 blank, unfiled) (vlm 8 cached)"])),
+      ["✗ Times 1947-05-10: No 5324 read, but none of its clues is blank, yet one holds a garbled or cut word, so it was not filed (still missing)"],
+      "no blank clue is not called a blank answer count")
 check(bare(run([f"09:41:02 read {UNIT}: 5324 times-5324 (vlm 0)"])),
       ["✗ Times 1947-05-10: No 5324 read again, nothing new to write (not filed)"],
       "a bare id (nothing written) is not called a filing")

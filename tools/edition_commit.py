@@ -266,6 +266,8 @@ def row(rel, inputs_key, found, files_hash, scan_key, sol_seen, verdicts, vlm=No
 def read_line(rel, verdicts):
     """The log line of an edition's read, ending with its VLM asks (vlm_reader.vlm_note)."""
     import vlm_reader
+    # "(incomplete: N blank, unfiled)": N is the clues with no text (verdict "unfiled" = entries less clues with text; answers
+    # are no part of it), 0 when the file is held by a garbled or cut word instead. The token stays this short: the line is cut at 60.
     return f"read {rel}: " + ("; ".join(
         f"{v['number']} " + ("wrote " + v["id"] + (f" (incomplete: {v['unfiled']} blank, unfiled)" if v.get("unfiled") is not None else " (new)" if v.get("newWhole") else "")
                              if v.get("wrote") else
