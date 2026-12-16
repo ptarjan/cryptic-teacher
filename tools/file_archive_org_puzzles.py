@@ -44254,6 +44254,16 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
             verdict["answered"] = answered
         commit(held_at, mended[0], verdict)
         return
+    # JOIN_UNFILED: a reading short of clues that fills a light the stored unfiled copy leaves blank is taken with the copy's own clues.
+    if puzzles and not verdict.get("answersOnly") and not complete(puzzle):
+        try:
+            out_copy = path(("out", puzzle["id"]), series, puzzles)
+            joined = joined_unfiled(puzzle, json.loads(out_copy.read_text()), verdict) if out_copy.exists() else None
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            joined = None  # the reading files as it did
+        if joined is not None:
+            puzzle, took = joined
+            verdict["joinedUnfiled"] = took
     # An answers-only reading (answers_only) is the held file's own clues, already in the corpus: its
     # answers merge into the held file whatever complete() says of those clues. complete() also refuses
     # a clue with a word OCR made up (suspect), which answers_only does not check, so with --out such a
@@ -44953,6 +44963,69 @@ def guard_held(puzzle, path, verdict, tool=TOOL):
     if kept:
         verdict["heldClues"] = sorted({*verdict.get("heldClues", ()), *kept})
     return kept
+
+
+#: JOIN_UNFILED (decide, any paper): a reading that is not complete() and fills a light the stored unfiled copy of the same puzzle
+#: leaves blank is taken together with the copy. improves() refuses such a reading whenever it blanks a clue the copy holds, so the
+#: copy stood with the clue the reread laid never filed (12-16: 213 unfiled pages whose last clue read blanked other lights than the copy).
+#: Each light takes the clue of whichever file holds it clean; where both hold one keep_held_clues (today's rule) decides. A clue
+#: that a file doubts (duplicated, strayed, a fault, bled, or one of the reading's cutClues) is never carried over. The two must be one
+#: puzzle: the same id, number, grid and lights, the shared clues' counts alike and more of them alike in words than not. The
+#: copy's answers all stay (the join never loses one improves() would keep). Whether the union is complete() and unclipped is
+#: decide's own gate afterwards; a union still short only improves the copy.
+JOIN_UNFILED = True
+
+
+def joined_unfiled(puzzle, old, verdict=None):
+    """(`puzzle` joined with the unfiled copy `old`, [lights whose clue is the copy's]), or None when the two are not one puzzle on one
+    grid, the copy is not this tool's or holds a hand-read light, the reading fills no light the copy leaves blank, or the join would
+    lose an answer the copy holds. `puzzle` is not changed."""
+    if not JOIN_UNFILED or not isinstance(old, dict) or not old.get("entries"):
+        return None
+    verdict = verdict or {}
+    if (old.get("source") or {}).get("acquiredBy") != TOOL or old.get("id") != puzzle.get("id") \
+            or old.get("number") != puzzle.get("number") or provenance.hand_lights(old) \
+            or trove_solution_ocr.puzzle_grid(old) != trove_solution_ocr.puzzle_grid(puzzle) or quick_held(puzzle, old):
+        return None
+    mine = {entry_id(e): e for e in puzzle["entries"]}
+    was = {entry_id(e): e for e in old["entries"]}
+    if set(mine) != set(was):
+        return None
+
+    def text(e):
+        return ((e.get("clue") or {}).get("text") or "").strip()
+
+    from fetch_puzzle import duplicated_clues
+
+    def doubted(p):
+        times = (p.get("source") or {}).get("publisher") == "Times"
+        return {i for ids in duplicated_clues(p["entries"], times=times) for i in ids} | strayed(p, spaces=False) | set(faults(p))
+    doubt_new = doubted(puzzle) | set(verdict.get("cutClues") or ())
+    doubt_old = doubted(old) - named_lights(old)
+    take = {k for k, e in mine.items() if text(e) and not text(was[k]) and k not in doubt_new and not ocr_clues.bled(text(e))}
+    back = {k for k, e in mine.items() if not text(e) and text(was[k]) and k not in doubt_old and not ocr_clues.bled(text(was[k]))}
+    if not take:
+        return None
+    shared = [k for k in mine if text(mine[k]) and text(was[k])]
+    alike = [k for k in shared if words_of(text(mine[k])) == words_of(text(was[k]))]
+    if not shared or len(alike) * 2 <= len(shared) \
+            or any((mine[k].get("clue") or {}).get("enumeration") != (was[k].get("clue") or {}).get("enumeration") for k in shared
+                   if (mine[k].get("clue") or {}).get("enumeration") and (was[k].get("clue") or {}).get("enumeration")):
+        return None
+    joined = copy.deepcopy(puzzle)
+    by = {entry_id(e): e for e in joined["entries"]}
+    for k in back:
+        by[k]["clue"] = copy.deepcopy(was[k]["clue"])
+        if was[k].get("annotation"):
+            by[k]["annotation"] = copy.deepcopy(was[k]["annotation"])
+    merge_answers(joined, old, keep=True)  # a blank light takes the copy's answer, crossing no letter another gives
+    if any(was[k].get("solution") and not by[k].get("solution") for k in by):
+        return None
+    kept = keep_held_clues(joined, old)  # both hold a clue: today's rule decides, light by light
+    keep_held_annotations(joined, old)
+    if old.get("preamble"):
+        joined["preamble"] = old["preamble"]
+    return joined, sorted({*back, *kept})
 
 
 def named_lights(old):
