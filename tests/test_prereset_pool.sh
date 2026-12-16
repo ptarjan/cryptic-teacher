@@ -52,7 +52,8 @@ EXHAUSTED=99        # the script exports it at its top level; pool_topup_room co
 RESET_AT=0 LANDING_FILE="$tree/landing"   # the script sets them at its top level; weekly_read records the landing in them
 eval "$(grep -E '^(declare -A )?POOL_[A-Z_]+=' "$SCRIPT")"
 declare -A NOTHING_DUE=()   # pool_nothing_due keeps its answers here; the script declares it at top level
-declare -A COLD_HELD=() LAUNCH_CHECK=() LAUNCH_PATH=()   # the launch window answers; the script declares them at top level
+COLD_HELD_TTL=600
+declare -A COLD_HELD=() COLD_HELD_AT=() LAUNCH_CHECK=() LAUNCH_PATH=()   # the launch window answers; the script declares them at top level
 REFUSED_WHY=""
 COLD_STATE_FILE=""
 pool_held_sig() { echo "sig-${HOLD_SIG:-0}"; }   # the signature of the hold's files: a git and a stat call, set by the test
@@ -64,7 +65,7 @@ NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # the script sets the
 ledger_tick() { :; }        # the sync's cost-ledger tick; run_pool calls it
 for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drain pool_interval_start pool_checkpoint run_pool \
           pool_replan pool_plan_mismatch pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_adopted_done pool_nothing_due \
-          pool_cold_held pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
+          pool_cold_held pool_cold_forget pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
           needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   if [ -z "$block" ]; then echo "FAIL tools/prereset_backfill.sh no longer defines $fn()"; exit 1; fi
@@ -517,6 +518,18 @@ out=$(run_pool "Annotate" "Annotate @ in @PATH@" 0 2>&1)
 check "held ids start no run; the others each start and commit once" "0 6 6" \
   "$(grep -c "^start pooltest-$$-hold" "$EVENTS") $(grep -c "^start pooltest-$$-n" "$EVENTS") $(grep -c "^ok pooltest-$$-n" "$EVENTS")"
 HELD_IDS="" HOLD_SIG=0
+# A kept "held" answer outlives the puzzle's solve: a finished run forgets it, so the launch asks again
+# (12-16 times-2950: solved and annotated by a run, then queued again by a reread, skipped "no answers yet").
+COLD_HELD=([pooltest-$$-stale]=1) COLD_HELD_AT=([pooltest-$$-stale]=$EPOCHSECONDS) COLD_HELD_TTL=600
+pool_cold_held "pooltest-$$-stale" 2>/dev/null; stale_kept=$?
+pool_cold_forget "pooltest-$$-stale"; pool_cold_held "pooltest-$$-stale" 2>/dev/null; stale_asked=$?
+check "a kept held answer holds the id until its run ends, then the launch asks again" "0 1" "$stale_kept $stale_asked"
+check "pool_reap forgets the held answer of the run that ended" "1" \
+  "$(sed -n '/^pool_reap() {/,/^}/p' "$SCRIPT" | grep -c 'pool_cold_forget "\$id"')"
+COLD_HELD=([pooltest-$$-stale]=1) COLD_HELD_AT=([pooltest-$$-stale]=$(( EPOCHSECONDS - 601 )))
+pool_cold_held "pooltest-$$-stale" 2>/dev/null; stale_aged=$?
+check "a held answer older than its time to live is asked again" "1" "$stale_aged"
+COLD_HELD=() COLD_HELD_AT=()
 
 # A sync that brings new shell code: the pool re-execs itself onto it at its
 # loop top, adopts the runs in flight, reaps them with the new code, and goes
@@ -530,11 +543,12 @@ set -uo pipefail
 CODE=old
 eval "$(grep -E '^(declare -A )?POOL_[A-Z_]+=' "$SCRIPT")"
 declare -A NOTHING_DUE=()   # pool_nothing_due keeps its answers here; the script declares it at top level
-declare -A COLD_HELD=() LAUNCH_CHECK=() LAUNCH_PATH=()   # the launch window answers; the script declares them at top level
+COLD_HELD_TTL=600
+declare -A COLD_HELD=() COLD_HELD_AT=() LAUNCH_CHECK=() LAUNCH_PATH=()   # the launch window answers; the script declares them at top level
 REFUSED_WHY=""
 pool_held_tick() { :; }     # the held ids' drop is tested above
 tools/low_cpu.sh() { "$@"; }   # the python3 stub below, not a niced real one
-for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adopted_done pool_nothing_due pool_cold_held pool_checks_of pool_path pool_refused pool_refuse pool_interval_start \
+for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adopted_done pool_nothing_due pool_cold_held pool_cold_forget pool_checks_of pool_path pool_refused pool_refuse pool_interval_start \
           pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_topup pool_topup_room weekly_read reload_due pool_apply_fill; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   [ -n "$block" ] || { echo "ALERT tools/prereset_backfill.sh no longer defines $fn()" >>"$EVENTS"; exit 1; }

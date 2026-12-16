@@ -838,13 +838,17 @@ pool_nothing_due() {
 # start per window of the queue ahead, as pool_nothing_due, answers kept in COLD_HELD until the hold or
 # its release list changes (pool_held_tick clears them). Same gate as the re-plan's drop, release included.
 # A failed read asks the one id (--cold-held), which fails closed: a broken gate never starts a solve.
-declare -A COLD_HELD=()
+declare -A COLD_HELD=() COLD_HELD_AT=()
+COLD_HELD_TTL=600   # a kept answer is asked again after this many seconds (a solve filed by any writer ends a hold)
 pool_cold_held() {
   local id="$1" k out win
+  # A held answer is kept for COLD_HELD_TTL only: a puzzle solved by the nightly, a hand fill or a pull after the
+  # window was read stayed "held" for the whole run (12-16 times-2950: all 30 answers filed, skipped "no answers yet").
+  [ "${COLD_HELD[$id]:-0}" != 1 ] || [ $(( EPOCHSECONDS - ${COLD_HELD_AT[$id]:-0} )) -lt "$COLD_HELD_TTL" ] || pool_cold_forget "$id"
   if [ -z "${COLD_HELD[$id]:-}" ]; then
     win=("$id" "${queue[@]:$((at + 1)):399}")
     if out=$(printf '%s\n' "${win[@]}" | tools/low_cpu.sh python3 tools/prereset_plan.py --cold-held-many 2>/dev/null); then
-      for k in "${win[@]}"; do COLD_HELD[$k]=0; done
+      for k in "${win[@]}"; do COLD_HELD[$k]=0; COLD_HELD_AT[$k]=$EPOCHSECONDS; done
       while read -r k; do [ -n "$k" ] && COLD_HELD[$k]=1; done <<<"$out"
     else
       python3 tools/prereset_plan.py --cold-held "$id" 2>/dev/null
@@ -852,6 +856,14 @@ pool_cold_held() {
     fi
   fi
   [ "${COLD_HELD[$id]:-1}" = 1 ]
+}
+
+# A run that ends has changed its puzzle's answers (a cold solve filed them, a hand fill landed): the kept "held"
+# answer for $1 is stale. Left in place it made the launch skip "no answers yet" a puzzle the run itself had
+# solved and annotated (12-16 times-2950, times-2856), when its later reread made the withheld record stale and
+# the planner rightly queued it again. The next launch asks again.
+pool_cold_forget() {
+  unset "COLD_HELD[$1]" "COLD_HELD_AT[$1]"
 }
 
 # The commit prefix for $1: the pool's own, except in the shape sweep (shape_widen),
@@ -1215,6 +1227,7 @@ pool_reap() {
   pool_mark
   id="${POOL_RUNS[$pid]}"
   unset "POOL_RUNS[$pid]"
+  pool_cold_forget "$id"
   rm -f "/tmp/ct-prereset-$id.rc"
   POOL_DONE=$((POOL_DONE + 1))
   # Refill the freed slot BEFORE committing, not after. Committing a bagged run
@@ -1438,7 +1451,7 @@ pool_held_tick() {
   POOL_HELD_CHECK_US=$now
   sig=$(pool_held_sig)
   [ "$sig" != "$POOL_HELD_SIG" ] || return 0
-  COLD_HELD=()   # the launch's window answers were for the old list
+  COLD_HELD=() COLD_HELD_AT=()   # the launch's window answers were for the old list
   POOL_HELD_F=$(mktemp "${TMPDIR:-/tmp}/ct-prereset-held.XXXXXX") || return 0
   POOL_HELD_NEW_SIG=$sig
   printf '%s\n' "${queue[@]:$at}" >"$POOL_HELD_F.in"
