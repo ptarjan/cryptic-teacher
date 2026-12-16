@@ -149,6 +149,7 @@ throughout) holds them off: a unit then ends "held", left for the next plan.
 """
 import argparse
 import ast
+import base64
 import bisect
 import collections
 import copy
@@ -29940,6 +29941,8 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     # as the recomputation left it: which picture wins can differ from window to window.
     crop_path = solution_crop(sol, sol["number"])
     held = _SOLVED_HELD.get((str(path), key))
+    if held is None:
+        held = solved_unspill(path, key)
     if held is not None:
         kept = json.loads(held[0])
         if fresh(kept):
@@ -30737,6 +30740,60 @@ def printed_stale(kept, d):
 #: few KB and its crop file a few hundred.
 SOLVED_HELD_KEEP = 12
 _SOLVED_HELD = collections.OrderedDict()
+#: SOLVED_SPILL: a read that ends deferred for the model (its first pass) leaves the readings it holds (_SOLVED_HELD) under
+#: CROPS/solution_reads/spilled, each by its file and key; the read's finishing pass, a process of its own, takes them back (and the spill
+#: file goes) instead of reading each window's grid anew: the file held one reading per puzzle, the last window's, so every other window of the
+#: finishing pass read its grid again. Taken back, a reading is judged by the same stale checks and leaves the file and crop file as the
+#: recomputation would, as in this process. A spill unused for SOLVED_SPILL_AGE seconds is swept by the next one. Speed only.
+SOLVED_SPILL_AGE = 6 * 3600
+
+
+def solved_spill_dir():
+    return CROPS / "solution_reads" / "spilled"
+
+
+def solved_spill():
+    """Leave the readings this process holds (at most SOLVED_HELD_KEEP, a few hundred KB each at most) for the finishing pass, and
+    sweep the spills nobody took within SOLVED_SPILL_AGE. Nothing when none is held; a failed write is no spill."""
+    try:
+        held = list(_SOLVED_HELD.items())
+    except RuntimeError:  # another thread changed it: a later spill leaves them
+        return
+    if not held:
+        return
+    d = solved_spill_dir()
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+        old = time.time() - SOLVED_SPILL_AGE
+        for f in d.iterdir():
+            try:
+                if f.stat().st_mtime < old:
+                    f.unlink()
+            except OSError:
+                pass
+        for (path, key), (text, crop) in held:
+            solved_write(d / f"{Path(path).stem}.{key}.json",
+                         json.dumps({"text": text, "crop": None if crop is None else base64.b64encode(crop).decode()}))
+    except OSError:
+        pass
+
+
+def solved_unspill(path, key):
+    """The held reading (text, crop bytes or None) of `path` under `key` that a read of an earlier pass spilled, put among this
+    process's (_SOLVED_HELD) and its spill file removed; None when there is none or it is unreadable."""
+    f = solved_spill_dir() / f"{Path(path).stem}.{key}.json"
+    try:
+        body = json.loads(f.read_text())
+        held = (body["text"], None if body["crop"] is None else base64.b64decode(body["crop"]))
+        if not isinstance(held[0], str):
+            return None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    _SOLVED_HELD[(str(path), key)] = held
+    while len(_SOLVED_HELD) > SOLVED_HELD_KEEP:
+        _SOLVED_HELD.popitem(last=False)
+    f.unlink(missing_ok=True)
+    return held
 
 
 def solved_write(path, content):
@@ -43956,8 +44013,12 @@ def read_unit(paper, rel, cache=CACHE, ledger=None, puzzles=None, source=SOURCE,
         dirs = _PLANNED_DIRS.get((str(cache), paper.key))
         if dirs is not None:
             dirs = [*dirs, *(Path(cache) / r for r in mine if Path(cache) / r not in dirs)]
-        _run(cache, True, ledger, out, puzzles, None, source, paper, None, 1, reread, editions=mine,
-             unit={"force": force, "dirs": dirs, "tolerant": len(mine) > 1, "shed": shed})
+        try:
+            _run(cache, True, ledger, out, puzzles, None, source, paper, None, 1, reread, editions=mine,
+                 unit={"force": force, "dirs": dirs, "tolerant": len(mine) > 1, "shed": shed})
+        finally:
+            if vlm.missed():  # deferred for the model: the finishing pass takes the readings held here (SOLVED_SPILL)
+                solved_spill()
         return "read"
 
 
