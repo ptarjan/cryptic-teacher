@@ -12,7 +12,7 @@ again (the clip is judged by the read): it files only where the read is clean. N
 from fix_reasons import Reason
 
 TEXT = "Page left unfiled with every clue read whose stored copy passes every check since (a repeated word the readers print alike, a clip or cut flag its clues no longer give, a linked clue's count its lights fill), read again and filed"
-REREAD = "2026-12-17T02:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-16T22:34:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
