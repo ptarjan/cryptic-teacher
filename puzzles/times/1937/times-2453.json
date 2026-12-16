@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-31",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "30 entries, 52 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "HEAVENLYBODIES",
    "2-down": "ANTHEM",
@@ -48,8 +48,18 @@
    "27-down": "IDLE",
    "28-across": "RAINCATSANDDOGS",
    "29-across": "BEARINGTHEPALM"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "FLAT",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +79,35 @@
      }
     ]
    },
-   "solution": "HEAVENLYBODIES"
+   "solution": "HEAVENLYBODIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The guiding stars of the health and beauty movement?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The guiding stars of the health and beauty movement?",
+       "at": 0,
+       "note": "stars are objects in the sky, and a keep-fit movement's stars would be people with superb physiques"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keep-fit organisation looks up to its inspirational leaders.",
+     "walkthrough": "The Women's League of Health and Beauty was a British mass keep-fit movement of the 1930s. 'Stars' serves both the night sky and its most shapely members.",
+     "definitionFit": "Stars are objects in the sky, and people devoted to fitness and looks might be admired for divine figures."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stars"
+    }
+   }
   },
   {
    "number": 2,
@@ -83,7 +121,48 @@
     "text": "An insect on the verge of song",
     "enumeration": "6"
    },
-   "solution": "ANTHEM"
+   "solution": "ANTHEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "song",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "on means resting on top of, so in a down entry one piece sits above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An insect",
+       "at": 0,
+       "gives": "ANT",
+       "note": "an ant is a small insect that lives in colonies"
+      },
+      {
+       "words": "the verge of",
+       "at": 13,
+       "gives": "HEM",
+       "note": "the verge of something is its edge, as a hem is the edge of a garment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small creature is just about to burst into music.",
+     "walkthrough": "'On the verge of' reads as one phrase meaning 'about to begin'; split it, and the verge is the edge of a piece of cloth.",
+     "definitionFit": "This is a particular kind of song, sung in church or for a nation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "verge"
+    }
+   }
   },
   {
    "number": 3,
@@ -97,7 +176,33 @@
     "text": "Vessel",
     "enumeration": "4"
    },
-   "solution": "EWER"
+   "solution": "EWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vessel",
+       "at": 0,
+       "note": "a vessel can be a ship or a container, and here it is a container for pouring water"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare definition with no separate wordplay, as early Times puzzles sometimes printed. The only trap is thinking of ships.",
+     "definitionFit": "It is a wide-mouthed jug, once kept on a washstand, and a jug is a container for liquid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vessel"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,7 +216,32 @@
     "text": "Sole trier (anag.)",
     "enumeration": "9"
    },
-   "solution": "LOITERERS"
+   "solution": "LOITERERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "this is the standard short form of anagram, an open instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sole trier",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles sometimes gave only the letters and the label, with no definition. The answer means people who hang about idly."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -125,7 +255,33 @@
     "text": "Nautical piper",
     "enumeration": "5"
    },
-   "solution": "BOSUN"
+   "solution": "BOSUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nautical piper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nautical piper",
+       "at": 0,
+       "note": "a piper at sea blows a whistle to give orders to the crew, and plays no bagpipes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "On a sailing ship, orders were signalled on a small high-pitched whistle called a pipe, blown by the officer in charge of the deck crew.",
+     "definitionFit": "This ship's officer calls the hands to work by blowing a whistle, known as a pipe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "piper"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +295,33 @@
     "text": "Cat's paw",
     "enumeration": "4"
    },
-   "solution": "DUPE"
+   "solution": "DUPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cat's paw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cat's paw",
+       "at": 0,
+       "note": "a cat's paw is a person used as a tool by somebody else, not only an animal's foot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The idiom comes from the fable of the monkey who used a cat's foot to pull hot chestnuts out of the fire.",
+     "definitionFit": "A person tricked into doing another's dirty work goes by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "paw"
+    }
+   }
   },
   {
    "number": 7,
@@ -153,7 +335,35 @@
     "text": "They must be shouldered",
     "enumeration": "8"
    },
-   "solution": "EPAULETS"
+   "solution": "EPAULETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They must be shouldered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They must be shouldered",
+       "at": 0,
+       "note": "to shoulder is to take on a burden, but here it means literally to wear on the shoulders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain heavy duties have to be accepted.",
+     "walkthrough": "'Shouldered' suggests burdens or rifles; take it literally and think of what is sewn on to a uniform.",
+     "definitionFit": "These ornamental pieces of military uniform are worn on the shoulders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shouldered"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +391,31 @@
      }
     ]
    },
-   "solution": "INTHEFIRSTPLACE"
+   "solution": "INTHEFIRSTPLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For one thing",
+      "at": 0,
+      "meaning": "a phrase that introduces the opening reason in an argument"
+     },
+     {
+      "text": "the winning horse is",
+      "at": 14,
+      "meaning": "this says where the victor stands when the race is over, ahead of all the rest"
+     }
+    ],
+    "explanation": {
+     "surface": "One reason is offered for thinking about the horse that won.",
+     "walkthrough": "The first sense opens a list of reasons. The second takes the same words literally, as a position in a race.",
+     "definitionFit": "A speaker giving an opening reason says this, and the winner of a race is literally there in the finishing order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "thing"
+    }
+   }
   },
   {
    "number": 8,
@@ -201,7 +435,35 @@
      }
     ]
    },
-   "solution": "INDEXFINGER"
+   "solution": "INDEXFINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's handy for turning up the list of the book's contents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's handy for turning up the list of the book's contents",
+       "at": 0,
+       "note": "handy can mean part of the hand, and the list at the back of a book gives that part its name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something useful helps a reader to look up a topic in a book.",
+     "walkthrough": "'Handy' seems to mean useful, but it also says where the thing is found: on the hand. A book's alphabetical list supplies the other half of the pun.",
+     "definitionFit": "It belongs to the hand, turns pages, and shares its name with the alphabetical list in a book."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "handy"
+    }
+   }
   },
   {
    "number": 9,
@@ -215,7 +477,11 @@
     "text": "Hamlet referred to those of great pitch and moment shouldered",
     "enumeration": "11"
    },
-   "solution": "ENTERPRISES"
+   "solution": "ENTERPRISES",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'Hamlet referred to those of great pitch and moment shouldered': the last word, 'shouldered', is a stray from the clue to 7 down run into this one, and there is no scan to read the true ending from.",
+    "clue": "Hamlet referred to those of great pitch and moment shouldered"
+   }
   },
   {
    "number": 10,
@@ -229,7 +495,30 @@
     "text": "Suffices for the deer",
     "enumeration": "4"
    },
-   "solution": "DOES"
+   "solution": "DOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffices",
+      "at": 0,
+      "meaning": "is enough, as in 'that will do'"
+     },
+     {
+      "text": "the deer",
+      "at": 13,
+      "meaning": "female deer, taking deer as a plural"
+     }
+    ],
+    "explanation": {
+     "surface": "There is just enough to feed the animals.",
+     "walkthrough": "The two senses are spelt alike but pronounced differently, one like 'duzz' and one like 'doze'.",
+     "definitionFit": "What is enough 'will do', and the plural name for female deer is spelt the same way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deer"
+    }
+   }
   },
   {
    "number": 11,
@@ -243,7 +532,34 @@
     "text": "Vegetarian repast?",
     "enumeration": "5"
    },
-   "solution": "BEANO"
+   "solution": "BEANO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetarian repast?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vegetarian repast?",
+       "at": 0,
+       "note": "a repast is a feast, and a slang word for a feast happens to begin with a meatless food"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer is British slang for a lively party or feast. It has nothing to do with vegetarians except that it seems to be named after a pulse.",
+     "definitionFit": "It is a slang name for a feast, and it sounds as though the menu were all pulses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Vegetarian"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,6 +572,30 @@
    "clue": {
     "text": "One note of music or a complete suite",
     "enumeration": "4"
+   },
+   "solution": "FLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One note of music",
+      "at": 0,
+      "meaning": "a note lowered by a semitone, such as the one written B with a small b-shaped sign"
+     },
+     {
+      "text": "a complete suite",
+      "at": 21,
+      "meaning": "a set of rooms forming a home on one floor"
+     }
+    ],
+    "explanation": {
+     "surface": "A composer may write a single sound or a whole set of pieces.",
+     "walkthrough": "After 'music', 'suite' looks like a set of dances by Bach; it is really a set of rooms.",
+     "definitionFit": "A note lowered by a semitone has this name, and so does a self-contained set of rooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suite"
+    }
    }
   },
   {
@@ -270,7 +610,11 @@
     "text": "\"Sh the Like in car\"",
     "enumeration": "5"
    },
-   "solution": "JEWEL"
+   "solution": "JEWEL",
+   "annotationWithheld": {
+    "why": "The clue as held reads '\"Sh the Like in car\"', a garbled remnant of a quotation, apparently Romeo's lines ending 'in an Ethiope's ear'; most of the words are missing and there is no scan to restore them from.",
+    "clue": "\"Sh the Like in car\""
+   }
   },
   {
    "number": 14,
@@ -284,7 +628,32 @@
     "text": "Raged",
     "enumeration": "5"
    },
-   "solution": "FUMED"
+   "solution": "FUMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Raged",
+       "at": 0,
+       "note": "was furiously angry, or seethed with temper"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare definition with no separate wordplay, as early Times puzzles sometimes printed.",
+     "definitionFit": "A person in a temper is pictured as giving off smoke, so the verb came to mean was furious."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +667,40 @@
     "text": "The families of plants one finds in a green",
     "enumeration": "6"
    },
-   "solution": "GENERA"
+   "solution": "GENERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The families of plants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "one finds in",
+       "at": 23,
+       "note": "this says that something can be found among a set of letters once they are sorted differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a green",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A botanist looks at what grows on a village lawn.",
+     "walkthrough": "The anagram signal is very light by modern standards: the clue only says that the answer can be found in those letters.",
+     "definitionFit": "Botanists sort plants into these groups of related species, so 'families' is meant loosely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +720,35 @@
      }
     ]
    },
-   "solution": "APPLECART"
+   "solution": "APPLECART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The play to give its audience the pip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The play to give its audience the pip",
+       "at": 0,
+       "note": "to give someone the pip is to annoy them, but a pip is also a seed found in fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiresome drama irritates everyone who goes to see it.",
+     "walkthrough": "The play is Bernard Shaw's political comedy of 1929. 'Give the pip' is old British slang for annoy, and the title contains a fruit with pips.",
+     "definitionFit": "Bernard Shaw wrote a comedy with this title, and a barrow of fruit could supply plenty of seeds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pip"
+    }
+   }
   },
   {
    "number": 17,
@@ -329,10 +759,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Perhaps only out-and-outforgers do",
+    "text": "Perhaps only out-and-out forgers do",
     "enumeration": "5"
    },
-   "solution": "UTTER"
+   "solution": "UTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps only out-and-out forgers do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Perhaps only out-and-out forgers do",
+       "at": 0,
+       "note": "out-and-out means complete, and what forgers do with false money is put it into circulation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only the most thoroughgoing counterfeiters would go that far.",
+     "walkthrough": "In law, passing forged money as genuine has its own verb, which is also an adjective meaning 'out-and-out'. The clue uses both senses.",
+     "definitionFit": "Criminals who pass counterfeit money are said to do this, and the same word describes something complete or absolute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "out-and-out"
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +804,41 @@
     "text": "A peach seldom fit to be eaten",
     "enumeration": "8"
    },
-   "solution": "RARERIPE"
+   "solution": "RARERIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A peach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "seldom",
+       "at": 8,
+       "gives": "RARE",
+       "note": "seldom means not often, and this is an old adverb for the same thing"
+      },
+      {
+       "words": "fit to be eaten",
+       "at": 15,
+       "gives": "RIPE",
+       "note": "fruit that is fit to be eaten has matured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain fruit is hardly ever good enough to eat.",
+     "walkthrough": "The whole clue reads as a complaint about one bad fruit, but only its first two words define the answer, a term used mainly in America.",
+     "definitionFit": "It is a variety of the fruit that matures early in the season."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seldom"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +852,33 @@
     "text": "\"A twofold — on a grassy bank A snow-white ram, and in the crystal flood Another and the same!\" (Wordsworth)",
     "enumeration": "5"
    },
-   "solution": "IMAGE"
+   "solution": "IMAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"A twofold — on a grassy bank A snow-white ram, and in the crystal flood Another and the same!\" (Wordsworth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"A twofold — on a grassy bank A snow-white ram, and in the crystal flood Another and the same!\" (Wordsworth)",
+       "at": 0,
+       "note": "the dash marks a missing word, and the second ram in the water is a reflection of the first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A white ram stands on a river bank above its own reflection.",
+     "walkthrough": "This is a quotation with one word left out, a common clue type in early Times puzzles. The lines are from Wordsworth's long poem The Excursion.",
+     "definitionFit": "The missing word names a likeness, and the ram is seen twice, once on the bank and once reflected in water."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +892,11 @@
     "text": "Eating time for the drinking man time for",
     "enumeration": "6"
    },
-   "solution": "SUPPER"
+   "solution": "SUPPER",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'Eating time for the drinking man time for': the last two words, 'time for', are stray text run into or repeated in the clue, and there is no scan to read the true ending from.",
+    "clue": "Eating time for the drinking man time for"
+   }
   },
   {
    "number": 21,
@@ -388,7 +910,54 @@
     "text": "A hound comes up to father",
     "enumeration": "6"
    },
-   "solution": "PAGODA"
+   "solution": "PAGODA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 17,
+       "note": "to means as far as, so one piece arrives next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 20,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes up",
+         "at": 8,
+         "note": "in a down entry, something that comes up is read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A hound",
+         "at": 0,
+         "gives": "ADOG",
+         "note": "a hound is a dog, and the article is kept with it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet trots over to its owner's dad.",
+     "walkthrough": "Nothing in the clue defines the answer, a tiered Eastern temple; early Times puzzles sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 22,
@@ -402,7 +971,34 @@
     "text": "Suitable for a choir in lighter mood",
     "enumeration": "4"
    },
-   "solution": "GLEE"
+   "solution": "GLEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable for a choir in lighter mood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable for a choir in lighter mood",
+       "at": 0,
+       "note": "a cheerful part-song suits a choir, and its name is also a word for merriment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Singers want something less solemn than usual.",
+     "walkthrough": "The answer is both a kind of unaccompanied part-song, popular in eighteenth-century England, and a word for high spirits.",
+     "definitionFit": "It is a part-song for several voices, and its name also means mirth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lighter"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1012,31 @@
     "text": "The doorkeeper with the jerrybuilt house",
     "enumeration": "5"
    },
-   "solution": "USHER"
+   "solution": "USHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The doorkeeper",
+      "at": 0,
+      "meaning": "an attendant who stands at an entrance and shows people in"
+     },
+     {
+      "text": "the jerrybuilt house",
+      "at": 20,
+      "meaning": "the family mansion that collapses at the end of a story by Edgar Allan Poe"
+     }
+    ],
+    "explanation": {
+     "surface": "A porter lives in a badly constructed home.",
+     "walkthrough": "'Jerrybuilt' means put up cheaply and badly. The house is the one whose fall gives Poe's famous tale its title.",
+     "definitionFit": "This attendant minds an entrance, and Poe's doomed family of the same name had a mansion that fell down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1050,35 @@
     "text": "Undesirable employer of 27 hands",
     "enumeration": "5"
    },
-   "solution": "SATAN"
+   "solution": "SATAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undesirable employer of 27 hands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Undesirable employer of 27 hands",
+       "at": 0,
+       "note": "27 points to the answer at that number, and the hands are those of people with nothing to do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad boss has a small workforce of twenty-seven.",
+     "walkthrough": "The number is a clue number, not a headcount. The proverb, from a hymn by Isaac Watts, says who finds mischief for such hands to do.",
+     "definitionFit": "In the proverb the Devil finds work for people who have none, which makes him a boss to avoid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "27"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1092,34 @@
     "text": "Singer of scales",
     "enumeration": "4"
    },
-   "solution": "BASS"
+   "solution": "BASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singer of scales",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Singer of scales",
+       "at": 0,
+       "note": "scales can be runs of musical notes or the plates on a fish's skin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A vocalist practises scales; a fish is covered in them. One spelling serves the low voice and the fish, though they are pronounced differently.",
+     "definitionFit": "A man with a low voice sings scales, and the fish spelt the same way is covered in them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scales"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1133,34 @@
     "text": "City of famine",
     "enumeration": "4"
    },
-   "solution": "SCAR"
+   "solution": "SCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City of famine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "City of famine",
+       "at": 0,
+       "note": "put the clue's first word straight after the name wanted, and the two together make a word for dearth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The name is wanted as in 'Kansas City' or 'Mexico City': say it with 'City' after it and a word for shortage appears.",
+     "definitionFit": "Named in the manner of Kansas City, this imaginary place would spell out a shortage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "City"
+    }
+   }
   },
   {
    "number": 27,
@@ -502,7 +1204,35 @@
      }
     ]
    },
-   "solution": "RAINCATSANDDOGS"
+   "solution": "RAINCATSANDDOGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is by no means a petty downpour when it does!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is by no means a petty downpour when it does!",
+       "at": 0,
+       "note": "petty means trivial, but it also hints at pets, and the weather idiom wanted is full of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks on an extremely heavy storm.",
+     "walkthrough": "'Petty' is the sly word: it looks as if it means 'trivial', but it brings household animals to mind.",
+     "definitionFit": "This is the idiom for a very heavy storm, and it names two kinds of household animal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "petty"
+    }
+   }
   },
   {
    "number": 29,
@@ -526,7 +1256,31 @@
      }
     ]
    },
-   "solution": "BEARINGTHEPALM"
+   "solution": "BEARINGTHEPALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pre-eminence",
+      "at": 0,
+      "meaning": "holding the leaf that was the ancient symbol of victory"
+     },
+     {
+      "text": "being spanked",
+      "at": 16,
+      "meaning": "putting up with blows from the flat of somebody's hand"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone stands out as the most often punished child.",
+     "walkthrough": "A victor in ancient times carried a leaf as a prize, so the phrase came to mean being the best. The other sense turns on the hand.",
+     "definitionFit": "A victor carried a leaf as a sign of supremacy, and a smacked child has to endure the flat of a hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spanked"
+    }
+   }
   }
  ]
 }
