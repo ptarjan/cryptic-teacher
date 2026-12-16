@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 31 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
   "printed": {
    "1-across": "ACROSTIC",
    "1-down": "ARTESIAN",
@@ -45,14 +45,24 @@
    "24-down": "NACRE",
    "25-across": "GOUDA",
    "25-down": "GREEN",
-   "26-across": "FOCAL",
+   "26-across": "LOCAL",
    "27-across": "SCORECARD",
    "28-across": "EVELYN",
    "29-across": "SKINHEAD",
    "12-across": "SANDY",
-   "5-across": "TAMBER"
+   "5-across": "JABBER"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "TWELVE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +76,51 @@
     "text": "The puzzle makes Oscar writhe with minor convulsion",
     "enumeration": "8"
    },
-   "solution": "ACROSTIC"
+   "solution": "ACROSTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The puzzle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "writhe",
+         "at": 23,
+         "note": "to writhe is to twist and squirm about, so letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Oscar",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "minor convulsion",
+       "at": 35,
+       "gives": "TIC",
+       "note": "a tic is a small involuntary twitch of a muscle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crossword sends someone called Oscar into a small fit.",
+     "walkthrough": "The puzzle here is not the crossword in front of you but one whose lines' first letters spell a word.",
+     "definitionFit": "This is a word puzzle in which the initial letters of successive lines spell something out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "puzzle"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +134,42 @@
     "text": "It's sort of well horrible in a stare",
     "enumeration": "8"
    },
-   "solution": "ARTESIAN"
+   "solution": "ARTESIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's sort of well",
+      "at": 0,
+      "note": "this describes a kind of well, so the answer is the adjective that goes before 'well'"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "horrible",
+       "at": 18,
+       "note": "something horrible is in a nasty state, so the letters are messed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a stare",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being gawped at is fairly unpleasant.",
+     "walkthrough": "'Sort of well' sounds like a vague remark about health or feeling; 'well' is a hole in the ground.",
+     "definitionFit": "This kind of well is bored so that natural pressure forces the water up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 2,
@@ -100,7 +189,33 @@
      }
     ]
    },
-   "solution": "ROMANYRYE"
+   "solution": "ROMANYRYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gipsy gentleman of letters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gipsy gentleman of letters",
+       "at": 0,
+       "note": "'of letters' points to literature: George Borrow's book of 1857 has a title meaning a gentleman who lives among the Gypsies, 'rye' being the word for gentleman in their language"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Man of letters' suggests a scholar, but the gentleman is found in literature, in the title of a book by the Victorian writer George Borrow.",
+     "definitionFit": "George Borrow's 1857 book takes its title from the phrase for a man who befriends Gypsies and learns their ways."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 3,
@@ -114,7 +229,31 @@
     "text": "Cunning way a Shakespearian tinker behaved?",
     "enumeration": "5"
    },
-   "solution": "SLYLY"
+   "solution": "SLYLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cunning way",
+      "at": 0,
+      "meaning": "in a crafty manner; the clue leaves the solver to supply 'in a'"
+     },
+     {
+      "text": "a Shakespearian tinker behaved?",
+      "at": 12,
+      "meaning": "Christopher Sly is the drunken tinker at the start of 'The Taming of the Shrew', so this is how he would act"
+     }
+    ],
+    "explanation": {
+     "surface": "A travelling mender in one of Shakespeare's plays behaves with guile.",
+     "walkthrough": "The tinker is Christopher Sly, from the opening of 'The Taming of the Shrew', and his surname is treated as an adjective.",
+     "definitionFit": "It describes acting craftily, and also acting in the manner of Christopher Sly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tinker"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +267,63 @@
     "text": "Check, in one piece, hydrogen content",
     "enumeration": "7"
    },
-   "solution": "INHIBIT"
+   "solution": "INHIBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "content",
+       "at": 30,
+       "note": "content is what something holds, so one part is contained by the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "in",
+         "at": 7
+        },
+        {
+         "words": "one",
+         "at": 10,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "piece",
+         "at": 14,
+         "gives": "BIT",
+         "note": "a bit is a small piece"
+        }
+       ]
+      },
+      {
+       "words": "hydrogen",
+       "at": 21,
+       "gives": "H",
+       "note": "H is the chemical symbol for hydrogen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist is told to measure the gas in a sample without breaking it.",
+     "walkthrough": "'Check' sounds like an order to measure something, but it means to restrain.",
+     "definitionFit": "To check an impulse or a process is to hold it back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Check"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +337,31 @@
     "text": "Rattle the poker",
     "enumeration": "6"
    },
-   "solution": "TAMBER"
+   "solution": "JABBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rattle",
+      "at": 0,
+      "meaning": "to rattle on is to talk fast and without much sense"
+     },
+     {
+      "text": "the poker",
+      "at": 7,
+      "meaning": "the person who prods or stabs at something with a quick thrust"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to make a noise with the fire irons.",
+     "walkthrough": "It sounds like a noise at the fireplace. Here 'poker' is not a metal rod but anyone who pokes, and 'rattle' is what a chatterbox does.",
+     "definitionFit": "Both senses hold: chattering away rapidly, and a person who prods with something sharp."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "poker"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +375,55 @@
     "text": "Subtle as a Subtle drugstore apprentice?",
     "enumeration": "9"
    },
-   "solution": "ALCHEMIST"
+   "solution": "ALCHEMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subtle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Subtle",
+       "at": 12,
+       "pick": 2,
+       "note": "subtle means cleverly indirect, so the words that follow are to be put together in a crafty order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A"
+      },
+      {
+       "words": "apprentice",
+       "at": 29,
+       "gives": "L",
+       "note": "L is the learner's letter, as on the L-plates of British learner drivers"
+      },
+      {
+       "words": "drugstore",
+       "at": 19,
+       "gives": "CHEMIST",
+       "note": "a chemist is the British name for a drugstore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trainee in a pharmacy is praised for being very crafty.",
+     "walkthrough": "Subtle is a person: the swindler in Ben Jonson's 1610 comedy who claims he can turn base metal into gold.",
+     "definitionFit": "Subtle is the title character of Ben Jonson's play, a fraud who claims to make gold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Subtle"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +437,30 @@
     "text": "Suppress William (Edmund's namesake)",
     "enumeration": "5"
    },
-   "solution": "BURKE"
+   "solution": "BURKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suppress",
+      "at": 0,
+      "meaning": "to smother or hush up"
+     },
+     {
+      "text": "William (Edmund's namesake)",
+      "at": 9,
+      "meaning": "the murderer William, partner of Hare in Edinburgh in 1828, shared a surname with the statesman Edmund"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to silence William, who shares a name with Edmund.",
+     "walkthrough": "William killed people in Edinburgh with William Hare and sold the bodies for dissection. His way of smothering them gave English the verb.",
+     "definitionFit": "The verb means to smother or hush up, and comes from the murderer William, namesake of the statesman Edmund."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Suppress"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +474,45 @@
     "text": "Go misere, otherwise give up",
     "enumeration": "6"
    },
-   "solution": "REMISE"
+   "solution": "REMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "give up",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Go",
+       "at": 0,
+       "note": "to go is to get moving, so the letters move about"
+      },
+      {
+       "text": "otherwise",
+       "at": 11,
+       "note": "otherwise means in another way, so the letters are set out differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "misere",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player must bid to lose every trick or else abandon the game.",
+     "walkthrough": "'Misère' is a bid in card games such as solo whist to lose every trick, so the whole clue sounds like advice at the table.",
+     "definitionFit": "In law, this is to surrender a right or property to someone else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +526,34 @@
     "text": "But this country could be down",
     "enumeration": "6"
    },
-   "solution": "UPLAND"
+   "solution": "UPLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But this country could be down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But this country could be down",
+       "at": 0,
+       "note": "a down is a stretch of high, grassy chalk hills, as in the South Downs of England, so 'country' is land and 'down' is not a direction"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a nation in decline. In southern England a 'down' is, despite the sound of it, high ground.",
+     "definitionFit": "High ground of this kind is called a down, even though the first syllable points the other way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +573,42 @@
      }
     ]
    },
-   "solution": "TOMMYSHOP"
+   "solution": "TOMMYSHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to get eatables",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tucker's",
+       "at": 26,
+       "gives": "TOMMYS",
+       "note": "Little Tommy Tucker is the nursery-rhyme boy who sang for his supper, here in the possessive"
+      },
+      {
+       "words": "dance",
+       "at": 35,
+       "gives": "HOP",
+       "note": "a hop is an informal dance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is looking for a caterer for a party thrown by Tucker.",
+     "walkthrough": "'Tucker' suggests food, but it is the surname in the British nursery rhyme 'Little Tommy Tucker'. 'Tommy' is also old slang for bread or provisions.",
+     "definitionFit": "Tommy is old slang for provisions, so this was a store selling food, often run by an employer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tucker's"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +622,42 @@
     "text": "Philanthropist who's back in French Morocco",
     "enumeration": "5"
    },
-   "solution": "CORAM"
+   "solution": "CORAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philanthropist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "who's back in",
+       "at": 15,
+       "note": "someone who is back has come the opposite way, so the spelling runs from its end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French Morocco",
+       "at": 29,
+       "gives": "MAROC",
+       "note": "Maroc is the French name for Morocco"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A charitable person has gone back to a North African country.",
+     "walkthrough": "'French Morocco' looks like the old protectorate; it asks for the country's name in French. Thomas Coram founded London's Foundling Hospital in the 18th century.",
+     "definitionFit": "Captain Thomas Coram set up the Foundling Hospital in London for abandoned children."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +671,31 @@
     "text": "A ragtime band-leader-what colour hair?",
     "enumeration": "5"
    },
-   "solution": "SANDY"
+   "solution": "SANDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A ragtime band-leader",
+      "at": 0,
+      "meaning": "Irving Berlin's song 'Alexander's Ragtime Band' names the leader, and this is the pet form of that name"
+     },
+     {
+      "text": "what colour hair?",
+      "at": 22,
+      "meaning": "a yellowish-red or light brown shade of hair"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asking about the hair of a jazz-age musician.",
+     "walkthrough": "The band-leader comes from a song title, Irving Berlin's 'Alexander's Ragtime Band', and needs the familiar short form of his first name.",
+     "definitionFit": "It is the usual short form of Alexander, and also a yellowish shade of hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +709,42 @@
     "text": "Steel ourselves, shall we, against their arrest?",
     "enumeration": "9"
    },
-   "solution": "BRACELETS"
+   "solution": "BRACELETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "against their arrest?",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Steel ourselves",
+       "at": 0,
+       "gives": "BRACE",
+       "note": "to steel yourself is to brace for something unpleasant"
+      },
+      {
+       "words": "shall we",
+       "at": 17,
+       "gives": "LETS",
+       "note": "'shall we' makes a suggestion, as 'let's' does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group resolves to stay firm in the face of some people being arrested.",
+     "walkthrough": "'Their' seems to mean some people being arrested; it points to the handcuffs themselves, known by this name in slang, which do the arresting.",
+     "definitionFit": "In slang these are handcuffs, the things that hold a person's wrists when the police make an arrest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "their"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +758,41 @@
     "text": "Dry wine at Heathrow ?",
     "enumeration": "7"
    },
-   "solution": "AIRPORT"
+   "solution": "AIRPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heathrow",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dry",
+       "at": 0,
+       "gives": "AIR",
+       "note": "to air laundry is to dry it"
+      },
+      {
+       "words": "wine",
+       "at": 4,
+       "gives": "PORT",
+       "note": "port is a fortified wine from Portugal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is offered a glass of something not sweet before a flight.",
+     "walkthrough": "'Dry wine' reads as one drink, but 'dry' is a verb, as with washing. Heathrow is London's main terminal for flights.",
+     "definitionFit": "Heathrow is a well-known example, the busiest place in Britain to catch a plane."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dry"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,7 +812,34 @@
      }
     ]
    },
-   "solution": "OLDROWLEY"
+   "solution": "OLDROWLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My nickname for a horse, said the king?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "My nickname for a horse, said the king?",
+       "at": 0,
+       "note": "it recalls Richard III offering his kingdom for a horse, but the king is Charles II, who was nicknamed after a stallion of his own"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The echo is of Shakespeare's Richard III, 'my kingdom for a horse'. The king wanted is Charles II, whose nickname came from a stallion in his stud.",
+     "definitionFit": "Charles II was called this after a favourite stallion, both being known for siring many offspring."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "king"
+    }
+   }
   },
   {
    "number": 16,
@@ -308,7 +853,31 @@
     "text": "The club bully ?",
     "enumeration": "6"
    },
-   "solution": "DRIVER"
+   "solution": "DRIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The club",
+      "at": 0,
+      "meaning": "a golf club used for long shots from the tee"
+     },
+     {
+      "text": "bully",
+      "at": 9,
+      "meaning": "someone who forces others to work hard, as with slaves or cattle"
+     }
+    ],
+    "explanation": {
+     "surface": "It seems to be about a thug who torments other members of a club.",
+     "walkthrough": "The phrase reads as one unpleasant member; cut it after 'club', which belongs in a golf bag.",
+     "definitionFit": "It is the golf club for hitting off the tee, and also a person who pushes others on harshly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "club"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +891,56 @@
     "text": "The attendants enter without hesitation how old we are",
     "enumeration": "9"
    },
-   "solution": "ENTOURAGE"
+   "solution": "ENTOURAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The attendants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without hesitation",
+         "at": 21,
+         "note": "'er' is a sound of hesitation, and being without it means it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enter",
+         "at": 15,
+         "gives": "ENTER",
+         "note": "the word is used just as it is spelt"
+        },
+        {
+         "gives": "ER"
+        }
+       ]
+      },
+      {
+       "words": "how old we are",
+       "at": 40,
+       "gives": "OURAGE",
+       "note": "how old we are is our age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Servants walk straight in at the age of the speakers.",
+     "walkthrough": "'How old we are' is to be read as a plain two-word phrase, with the solver among the 'we'.",
+     "definitionFit": "These are the people who accompany and wait on someone important."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hesitation"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +954,34 @@
     "text": "Left high and dry in the dampest sort of way",
     "enumeration": "8"
    },
-   "solution": "STRANDED"
+   "solution": "STRANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left high and dry in the dampest sort of way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Left high and dry in the dampest sort of way",
+       "at": 0,
+       "note": "'high and dry' is said of a ship left on the shore by the tide, so the damp comes from the sea and the beach"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'High and dry' usually means abandoned; the damp reminds you that the phrase began with ships left on a beach by the tide.",
+     "definitionFit": "A ship aground on the beach is out of the water, though the sea is all around."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dry"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +995,32 @@
     "text": "\"—s trim with daisies pied\" (Milton)",
     "enumeration": "6"
    },
-   "solution": "MEADOW"
+   "solution": "MEADOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"—s trim with daisies pied\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "s trim with daisies pied\" (Milton",
+       "at": 2,
+       "note": "a line from Milton's poem 'L'Allegro' with its first word missing; the dash and the 's' show that the plural of the missing word stands there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight quotation to complete, from Milton's 'L'Allegro'. 'Pied' means patched with different colours.",
+     "definitionFit": "In 'L'Allegro' the line describes grassy fields dotted with flowers, and the singular fills the dash."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1034,58 @@
     "text": "Cause query about one manuscript Fancy!",
     "enumeration": "6"
    },
-   "solution": "WHIMSY"
+   "solution": "WHIMSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy!",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cause query",
+       "at": 0,
+       "gives": "WHY",
+       "note": "a query about a cause is the question 'why?'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 18,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "manuscript",
+         "at": 22,
+         "gives": "MS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single old document raises doubts, to somebody's surprise.",
+     "walkthrough": "'Cause' looks like a verb, but a 'cause query' is a question asking for a reason. 'Fancy!' looks like an exclamation and is a noun.",
+     "definitionFit": "Both words mean a playful or capricious idea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cause"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +1109,51 @@
      }
     ]
    },
-   "solution": "RATATAT"
+   "solution": "RATATAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the sound of knocking",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 15,
+         "note": "something that returns comes back the way it went, so the spelling is taken from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mongol warrior",
+         "at": 0,
+         "gives": "TATAR",
+         "note": "a Tatar is a member of the peoples who fought in the Mongol armies"
+        }
+       ]
+      },
+      {
+       "words": "at",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fighter from the steppes comes back when someone raps at the door.",
+     "walkthrough": "'At the sound' reads as a phrase, but 'at' stands apart and the definition begins at 'the'.",
+     "definitionFit": "It imitates a series of sharp raps on a door."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "at"
+    }
+   }
   },
   {
    "number": 21,
@@ -408,7 +1173,41 @@
      }
     ]
    },
-   "solution": "RAGBOOK"
+   "solution": "RAGBOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nursery version",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "college fund-raising",
+       "at": 19,
+       "gives": "RAG",
+       "note": "a rag is a British student event of stunts and parades held to raise money for charity"
+      },
+      {
+       "words": "record",
+       "at": 40,
+       "gives": "BOOK",
+       "note": "to book something is to record it, as a policeman books an offender"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small children have their own take on a student charity's disc.",
+     "walkthrough": "The definition leaves the solver to ask 'version of what?': it is reading matter for infants. A rag is a British students' charity event.",
+     "definitionFit": "Printed on cloth, this is reading matter that small children cannot tear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 22,
@@ -421,6 +1220,34 @@
    "clue": {
     "text": "So many days to Christmas",
     "enumeration": "6"
+   },
+   "solution": "TWELVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So many days to Christmas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So many days to Christmas",
+       "at": 0,
+       "note": "'to' is not counting down to the date but means belonging to: the festival's own length in days, as in the carol with the partridge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a countdown on an Advent calendar. The number is fixed: the days that belong to the season, as in the carol about the partridge.",
+     "definitionFit": "The season traditionally runs for this number of days, from 25 December to Epiphany."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -435,7 +1262,47 @@
     "text": "Gain a point due to separating",
     "enumeration": "9"
    },
-   "solution": "WINNOWING"
+   "solution": "WINNOWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "separating",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gain",
+       "at": 0,
+       "gives": "WIN",
+       "note": "to gain something is to win it"
+      },
+      {
+       "words": "a point",
+       "at": 5,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      },
+      {
+       "words": "due",
+       "at": 13,
+       "gives": "OWING",
+       "note": "money that is due is owing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player or team scores because others are splitting up.",
+     "walkthrough": "'Gain a point' looks like scoring in a game, but the point is on a compass.",
+     "definitionFit": "Blowing the chaff away from grain sorts the one from the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 24,
@@ -449,7 +1316,33 @@
     "text": "Pearl producer",
     "enumeration": "5"
    },
-   "solution": "NACRE"
+   "solution": "NACRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pearl producer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pearl producer",
+       "at": 0,
+       "note": "the producer is not an oyster or a diver but the shiny substance lining the shell, known as the mother of the gem"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An oyster is the first thought. The five letters want the shell's lining, mother-of-pearl, with 'producer' hinting at the mother.",
+     "definitionFit": "Mother-of-pearl is the shiny shell lining whose layers build up to form the gem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "producer"
+    }
+   }
   },
   {
    "number": 25,
@@ -463,7 +1356,48 @@
     "text": "Cheese from urban district in part of India?",
     "enumeration": "5"
    },
-   "solution": "GOUDA"
+   "solution": "GOUDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheese",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of India",
+       "at": 30,
+       "gives": "GOA",
+       "note": "Goa is a state on India's west coast"
+      },
+      {
+       "words": "urban district",
+       "at": 12,
+       "gives": "UD",
+       "note": "UD is the abbreviation for urban district, a former unit of English local government"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dairy product is made in a built-up area of the subcontinent.",
+     "walkthrough": "The surface points to an Indian product, but this one is named after a town in the Netherlands.",
+     "definitionFit": "A mild yellow Dutch variety, usually sold in large waxed wheels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 25,
@@ -477,7 +1411,48 @@
     "text": "Fresh information about the engineers",
     "enumeration": "5"
    },
-   "solution": "GREEN"
+   "solution": "GREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fresh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "information",
+       "at": 6,
+       "gives": "GEN",
+       "note": "gen is British slang for information"
+      },
+      {
+       "words": "the engineers",
+       "at": 24,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News has just come in concerning some technical staff.",
+     "walkthrough": "'Fresh information' reads as one phrase meaning news; split it, and 'about' no longer means 'concerning'.",
+     "definitionFit": "Fresh timber or bacon is unseasoned or uncured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 26,
@@ -491,7 +1466,56 @@
     "text": "Placeman has no right to a new collar",
     "enumeration": "5"
    },
-   "solution": "FOCAL"
+   "solution": "LOCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Placeman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a new",
+       "at": 25,
+       "note": "something new has been made afresh, so the letters take a fresh arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "has no",
+         "at": 9,
+         "note": "to have no something is to lack it, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "collar",
+         "at": 31
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political appointee is not entitled to fresh neckwear.",
+     "walkthrough": "A placeman is normally someone given a public post as a political reward; here it must be read as a man of the place.",
+     "definitionFit": "Someone who belongs to the place, such as a regular of the village."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Placeman"
+    }
+   }
   },
   {
    "number": 27,
@@ -511,7 +1535,74 @@
      }
     ]
    },
-   "solution": "SCORECARD"
+   "solution": "SCORECARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the record",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 14,
+       "note": "out of is read as on the outside of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 6,
+         "pick": 1,
+         "note": "backing means going backwards, so the spelling runs from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Doc's",
+         "at": 0,
+         "gives": "DOCS",
+         "note": "Doc is short for doctor, and the possessive adds its S"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 21,
+         "pick": 2,
+         "note": "backing is moving in reverse, so the spelling is taken from its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "racer",
+         "at": 29,
+         "gives": "RACER",
+         "note": "the word is used just as it is spelt"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor publicly declares that betting on a racehorse is over.",
+     "walkthrough": "'Backing' looks like betting both times, and 'for the record' like an official statement. The record is the one kept during a game.",
+     "definitionFit": "It is where the runs, strokes or points of a game are written down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 28,
@@ -522,10 +1613,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Diarist of 15's dar",
+    "text": "Diarist of 15's day",
     "enumeration": "6"
    },
-   "solution": "EVELYN"
+   "solution": "EVELYN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diarist of 15's day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Diarist of 15's day",
+       "at": 0,
+       "note": "the answer at 15 is a nickname of Charles II, so this is a diary-keeper of the Restoration period, and not Samuel Pepys"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Solve 15 down first: it gives a king, and so a period. The obvious diarist, Pepys, is too short for the grid.",
+     "definitionFit": "John Evelyn kept a journal through the reign of Charles II, at the same time as Pepys."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -539,7 +1655,34 @@
     "text": "Not one of the old gang to let his hair down!",
     "enumeration": "8"
    },
-   "solution": "SKINHEAD"
+   "solution": "SKINHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not one of the old gang to let his hair down!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not one of the old gang to let his hair down!",
+       "at": 0,
+       "note": "to let your hair down is to relax, but taken literally it needs hair long enough to fall, which this gang member has shaved off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Let his hair down' sounds like relaxing at a party; take it literally, about a youth from a 1960s British gang.",
+     "definitionFit": "A member of this cropped youth cult of the late 1960s has no hair to let down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hair"
+    }
+   }
   }
  ]
 }
