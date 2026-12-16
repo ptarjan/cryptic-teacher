@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 70 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "RECKONING",
    "3-down": "OSSEOUS",
@@ -48,8 +48,18 @@
    "27-across": "INTROVERT",
    "28-across": "LIEDOWN",
    "29-across": "SEAHORSES"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "CROSSINGSWEEPER",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,34 @@
     "text": "Given the parting guest.",
     "enumeration": "9"
    },
-   "solution": "RECKONING"
+   "solution": "RECKONING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given the parting guest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Given the parting guest",
+       "at": 0,
+       "note": "what a hotel hands to someone checking out, not a present or a farewell"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A leaving guest might expect a gift or a kind word; what an innkeeper hands over is a demand for payment.",
+     "definitionFit": "An old word for the bill at an inn, presented when a visitor leaves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Given"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,6 +113,11 @@
    "clue": {
     "text": "Rear mice for a famous Frenchwoman.",
     "enumeration": "8"
+   },
+   "solution": "RECAMIER",
+   "annotationWithheld": {
+    "why": "'Rear mice for a famous Frenchwoman': RECAMIER is an anagram of 'Rear mice', but the clue as held prints no anagram indicator; 'Rear' would have to be both signal and fodder.",
+    "clue": "Rear mice for a famous Frenchwoman."
    }
   },
   {
@@ -89,6 +131,34 @@
    "clue": {
     "text": "He used to clear the way for us (two words).",
     "enumeration": "15"
+   },
+   "solution": "CROSSINGSWEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He used to clear the way for us",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He used to clear the way for us",
+       "at": 0,
+       "note": "a man who once brushed dirt from the road so that walkers could get over it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests a herald or a pioneer going ahead. The way is literally a muddy street: in Victorian towns a poor man or boy brushed a path through the dirt for tips.",
+     "definitionFit": "A street worker of former times who brushed a clean path for pedestrians."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clear"
+    }
    }
   },
   {
@@ -104,7 +174,33 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "OSSEOUS"
+   "solution": "OSSEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skeleton word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Skeleton word",
+       "at": 0,
+       "note": "a word used to describe what a skeleton is made of"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A skeleton word sounds like one with its letters missing; here it is simply an adjective that suits a skeleton.",
+     "definitionFit": "The adjective means bony, so it is a fitting word for a skeleton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Skeleton"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +215,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "IRONIC"
+   "solution": "IRONIC",
+   "annotationWithheld": {
+    "why": "'words less than changed…' is a fragment of a clue: the opening words are missing, so neither a definition nor any wordplay for the six letters can be established.",
+    "clue": "words less than changed…"
+   }
   },
   {
    "number": 5,
@@ -133,7 +233,29 @@
     "text": "Pivotal fish.",
     "enumeration": "7"
    },
-   "solution": "GUDGEON"
+   "solution": "GUDGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pivotal",
+      "at": 0,
+      "meaning": "to do with a pivot: the metal pin on which a wheel or hinge turns; the clue uses an adjective for a noun"
+     },
+     {
+      "text": "fish",
+      "at": 8,
+      "meaning": "a small freshwater fish of the carp family, used as bait"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Pivotal' looks like 'crucial', but it is meant mechanically, as something to do with a pivot.",
+     "definitionFit": "One word names both a metal pin on which something turns and a small freshwater swimmer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pivotal"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +269,35 @@
     "text": "Labour conclusions.",
     "enumeration": "7"
    },
-   "solution": "FAGENDS"
+   "solution": "FAGENDS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Labour",
+       "at": 0,
+       "gives": "FAG",
+       "note": "fag is an old word for hard or tiresome work"
+      },
+      {
+       "words": "conclusions",
+       "at": 7,
+       "gives": "ENDS",
+       "note": "conclusions are the points at which things finish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political party, or its enquiry, reaches its findings.",
+     "walkthrough": "The capital letter suggests the British political party, but labour here is drudgery. The whole clue is wordplay, with no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Labour"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +308,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "A church dignitary on a book of the Bible two words",
+    "text": "A church dignitary on a book of the Bible (two words)",
     "enumeration": "8,7",
     "separators": [
      {
@@ -167,7 +317,42 @@
      }
     ]
    },
-   "solution": "CARDINALNUMBERS"
+   "solution": "CARDINALNUMBERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 19,
+       "note": "in a down entry, one thing on another stands above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A church dignitary",
+       "at": 0,
+       "gives": "CARDINAL",
+       "note": "a cardinal is a senior Roman Catholic churchman"
+      },
+      {
+       "words": "a book of the Bible",
+       "at": 22,
+       "gives": "NUMBERS",
+       "note": "Numbers is the fourth book of the Old Testament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior cleric writes or speaks about a part of scripture.",
+     "walkthrough": "The clue gives only the two parts; the whole is the mathematical name for one, two, three and so on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +366,32 @@
     "text": "\"There's — for you and columbines\" (Shakespeare).",
     "enumeration": "6"
    },
-   "solution": "FENNEL"
+   "solution": "FENNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's — for you and columbines",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's — for you and columbines",
+       "at": 1,
+       "note": "a line from Hamlet with one word left out, to be supplied by the solver"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is Ophelia's in Hamlet, Act 4, as she hands out flowers and herbs in her madness.",
+     "definitionFit": "The missing word is the aniseed-scented herb that Ophelia gives away along with the columbines."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +405,32 @@
     "text": "Ignorant.",
     "enumeration": "7"
    },
-   "solution": "UNAWARE"
+   "solution": "UNAWARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ignorant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ignorant",
+       "at": 0,
+       "note": "not knowing about something, rather than rude or uneducated"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay, as was common in early Times puzzles.",
+     "definitionFit": "Both describe someone who does not know about a thing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +444,43 @@
     "text": "An angry remark which is meant to amuse.",
     "enumeration": "9"
    },
-   "solution": "CROSSWORD"
+   "solution": "CROSSWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which is meant to amuse",
+      "at": 16,
+      "note": "a clause describing a thing made for entertainment, so it stands for a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An angry",
+       "at": 0,
+       "gives": "CROSS",
+       "note": "cross means angry"
+      },
+      {
+       "words": "remark",
+       "at": 9,
+       "gives": "WORD",
+       "note": "a word can be a brief remark, as in 'a word of advice'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered comment is intended to be funny.",
+     "walkthrough": "The thing meant to amuse is the very puzzle you are solving.",
+     "definitionFit": "It is a puzzle printed in a newspaper for the reader's entertainment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "amuse"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +494,32 @@
     "text": "Reward.",
     "enumeration": "7"
    },
-   "solution": "GUERDON"
+   "solution": "GUERDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reward",
+       "at": 0,
+       "note": "something given in return for service or merit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay; the word wanted is an old literary one.",
+     "definitionFit": "A literary and archaic term for a recompense or prize."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -238,7 +534,32 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "MUSCOVITE"
+   "solution": "MUSCOVITE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the standard abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Veto music",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the result is a native of Moscow, and also a kind of mica."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +573,11 @@
     "text": "Unlike this",
     "enumeration": "7"
    },
-   "solution": "ORDINAL"
+   "solution": "ORDINAL",
+   "annotationWithheld": {
+    "why": "'Unlike this' is held without its ending (no full stop, unlike the complete clues): whatever it goes on to contrast with the answer ORDINAL is missing.",
+    "clue": "Unlike this"
+   }
   },
   {
    "number": 14,
@@ -266,7 +591,34 @@
     "text": "You might get four with one cut. -",
     "enumeration": "4"
    },
-   "solution": "RUNS"
+   "solution": "RUNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You might get four with one cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You might get four with one cut",
+       "at": 0,
+       "note": "a cut is a cricket stroke, and a ball hit to the boundary scores four"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like slicing a cake. The cut is a batting stroke in cricket, and hitting the ball to the edge of the field scores four.",
+     "definitionFit": "These are the units scored in cricket, four of them for a stroke that reaches the boundary."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,6 +631,34 @@
    "clue": {
     "text": "Alias Sterne.",
     "enumeration": "6"
+   },
+   "solution": "ERNEST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Alias",
+       "at": 0,
+       "note": "alias means otherwise known as, so the letters take on another identity in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sterne",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The novelist Laurence Sterne is going under another name.",
+     "walkthrough": "Sterne wrote Tristram Shandy. There is no separate definition: the result is simply a man's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Alias"
+    }
    }
   },
   {
@@ -293,7 +673,34 @@
     "text": "Call from the bar.",
     "enumeration": "4"
    },
-   "solution": "TIME"
+   "solution": "TIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call from the bar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Call from the bar",
+       "at": 0,
+       "note": "what a pub landlord shouts when drinking must stop"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It might be a barrister's summons or a phone call. In a British pub, the landlord shouts this one word at closing.",
+     "definitionFit": "The single word a British publican shouts to announce that the pub is closing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +715,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "ONUS"
+   "solution": "ONUS",
+   "annotationWithheld": {
+    "why": "'Forward to the' is cut short: the words after 'the' are missing, so nothing in the clue as held defines or builds ONUS.",
+    "clue": "Forward to the"
+   }
   },
   {
    "number": 18,
@@ -322,7 +733,33 @@
     "text": "Controlling thoughts.",
     "enumeration": "8"
    },
-   "solution": "KEYNOTES"
+   "solution": "KEYNOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Controlling thoughts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Controlling thoughts",
+       "at": 0,
+       "note": "ideas that govern a speech or policy; 'controlling' describes the thoughts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as keeping one's mind in check, but 'controlling' is an adjective: these are the thoughts that do the governing.",
+     "definitionFit": "These are the central ideas that set the tone of a speech or policy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Controlling"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +773,11 @@
     "text": "States.",
     "enumeration": "4"
    },
-   "solution": "SMUG"
+   "solution": "SMUG",
+   "annotationWithheld": {
+    "why": "'States.' does not define SMUG and has no wordplay for it: the clue as held appears to have lost its other words.",
+    "clue": "States."
+   }
   },
   {
    "number": 19,
@@ -350,7 +791,45 @@
     "text": "Elemental suggestion that Constance is foolish.",
     "enumeration": "7"
    },
-   "solution": "SILICON"
+   "solution": "SILICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elemental",
+      "at": 0,
+      "note": "to do with a chemical element; the clue uses an adjective for a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SILICON",
+     "indicators": [
+      {
+       "text": "suggestion that",
+       "at": 10,
+       "note": "a suggestion only hints at its words, so they are caught by ear and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Constance is foolish",
+       "at": 26,
+       "gives": "SILLYCON",
+       "note": "Con is short for Constance, and silly means foolish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes a basic hint that a woman called Constance is stupid.",
+     "walkthrough": "'Elemental' looks like 'basic', but points to the chemical elements. The name has to be shortened to its pet form.",
+     "definitionFit": "It is one of the chemical elements, number 14 in the periodic table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Elemental"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +843,30 @@
     "text": "Prickly in the sea, dirty on land",
     "enumeration": "7"
    },
-   "solution": "URCHINS"
+   "solution": "URCHINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prickly in the sea",
+      "at": 0,
+      "meaning": "spiny creatures of the sea bed; the clue describes them without a noun"
+     },
+     {
+      "text": "dirty on land",
+      "at": 20,
+      "meaning": "ragged, grubby street children; again a description without a noun"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Both halves are descriptions that leave out the noun, so think of things that are prickly in one place and dirty in the other.",
+     "definitionFit": "The same name covers spiny marine creatures and scruffy street children."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Prickly"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +880,33 @@
     "text": "Study this attitude for a girl.",
     "enumeration": "6"
    },
-   "solution": "STANCE"
+   "solution": "STANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Study this attitude for a girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Study this attitude for a girl",
+       "at": 0,
+       "note": "a word for an attitude which, put after a short word for 'study', makes a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Study' is an instruction to put 'con', an old word for study, in front of the answer: the two together make the name Constance.",
+     "definitionFit": "It is a posture or point of view, and adding a short verb for 'learn' turns it into a girl's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Study"
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +920,11 @@
     "text": "The Venetian painter is made up of a cravat and a",
     "enumeration": "7"
    },
-   "solution": "TIEPOLO"
+   "solution": "TIEPOLO",
+   "annotationWithheld": {
+    "why": "'The Venetian painter is made up of a cravat and a' is cut short: 'cravat' gives TIE, but the word after 'a' that gives POLO is missing.",
+    "clue": "The Venetian painter is made up of a cravat and a"
+   }
   },
   {
    "number": 23,
@@ -406,7 +938,33 @@
     "text": "Comparatively sly in Scotland.",
     "enumeration": "7"
    },
-   "solution": "PAWKIER"
+   "solution": "PAWKIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comparatively sly in Scotland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Comparatively sly in Scotland",
+       "at": 0,
+       "note": "the comparative form of a Scots adjective for sly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Comparatively' is meant grammatically: it asks for the comparative form, ending in -er, of a Scots word for drily cunning.",
+     "definitionFit": "The Scots adjective means shrewd or crafty, and the ending makes it 'more so'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Comparatively"
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +978,34 @@
     "text": "This is worn by the water",
     "enumeration": "6"
    },
-   "solution": "PEBBLE"
+   "solution": "PEBBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is worn by the water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is worn by the water",
+       "at": 0,
+       "note": "something rubbed smooth by the sea or a stream, not something put on"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a swimming costume, with 'by the water' meaning at the seaside. Here 'worn' means eroded, and the water does the wearing.",
+     "definitionFit": "It is a small stone rubbed round and smooth by the action of waves or a stream."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worn"
+    }
+   }
   },
   {
    "number": 24,
@@ -434,7 +1019,11 @@
     "text": "A place where bonds are forged. No",
     "enumeration": "6"
    },
-   "solution": "GRETNA"
+   "solution": "GRETNA",
+   "annotationWithheld": {
+    "why": "'A place where bonds are forged. No' ends in a stray or cut-off 'No': it is either the start of a lost sentence or text run in from elsewhere, and no page image can settle it.",
+    "clue": "A place where bonds are forged. No"
+   }
   },
   {
    "number": 25,
@@ -448,7 +1037,41 @@
     "text": "Hem in a person; he's a minstrel.",
     "enumeration": "9"
    },
-   "solution": "CORNERMAN"
+   "solution": "CORNERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's a minstrel",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hem in",
+       "at": 0,
+       "gives": "CORNER",
+       "note": "to hem someone in is to trap them with no way out"
+      },
+      {
+       "words": "a person",
+       "at": 7,
+       "gives": "MAN",
+       "note": "man is used for a person in general"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone surrounds a travelling musician so that he cannot get away.",
+     "walkthrough": "The minstrel is not a medieval singer but a performer at the end of the row in an old-time minstrel troupe.",
+     "definitionFit": "He was the performer at the end of the row in a minstrel show, often playing the bones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minstrel"
+    }
+   }
   },
   {
    "number": 26,
@@ -462,7 +1085,32 @@
     "text": "It was ordained that sacrifices should have none.",
     "enumeration": "7"
    },
-   "solution": "BLEMISH"
+   "solution": "BLEMISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was ordained that sacrifices should have none",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was ordained that sacrifices should have none",
+       "at": 0,
+       "note": "Old Testament law required that an animal offered to God be free of any defect"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The rule is in the Old Testament, in Leviticus for example, where an animal for the altar had to be perfect.",
+     "definitionFit": "It is a flaw, which biblical law said an animal offered to God must not possess."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -476,7 +1124,32 @@
     "text": "Turn inwards.",
     "enumeration": "9"
    },
-   "solution": "INTROVERT"
+   "solution": "INTROVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn inwards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Turn inwards",
+       "at": 0,
+       "note": "to direct one's mind or thoughts upon oneself"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word is better known as a noun for a shy person, but here it is a verb, and its Latin roots mean just what the clue says.",
+     "definitionFit": "As a verb it means to direct one's thoughts upon oneself."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -490,7 +1163,34 @@
     "text": "Common canine order (two words).",
     "enumeration": "7"
    },
-   "solution": "LIEDOWN"
+   "solution": "LIEDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Common canine order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Common canine order",
+       "at": 0,
+       "note": "a command often given to a dog"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a biological class of dogs or an arrangement of teeth, but the order is a command to a pet.",
+     "definitionFit": "It is a command that owners often give to their dogs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 29,
@@ -504,7 +1204,34 @@
     "text": "Do these explain why the Romans called the ocean a mare? (two words)",
     "enumeration": "9"
    },
-   "solution": "SEAHORSES"
+   "solution": "SEAHORSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do these explain why the Romans called the ocean a mare?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do these explain why the Romans called the ocean a mare?",
+       "at": 0,
+       "note": "'mare' is Latin for ocean and English for a female animal, so the things wanted link the two"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Mare' is the Latin word for the ocean, but in English it is a female horse; the clue pretends that some marine animals account for the Latin.",
+     "definitionFit": "These small upright fish have equine heads, which would supply a fanciful reason for the Latin word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mare"
+    }
+   }
   }
  ]
 }
