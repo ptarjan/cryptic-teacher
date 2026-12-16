@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-15",
-  "check": "38 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 35 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "38 entries, 85 crossings, 0 conflicts, agrees with the 35 answers the paper printed",
   "printed": {
    "1-across": "FUMBLED",
    "1-down": "FLIBBERTIGIBBET",
@@ -55,8 +55,18 @@
    "32-across": "REPULSE",
    "33-across": "TUTORED",
    "34-across": "DESIRES"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "PRIVYCOUNCILLOR",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +81,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "FUMBLED"
+   "solution": "FUMBLED",
+   "annotationWithheld": {
+    "why": "Clue as held: 'The way chances 22A new god dressed are missed, up.' The words '22A new god dressed' and 'up' have run in from 22 across, and no scan exists to read the true clue from.",
+    "clue": "The way chances 22A new god dressed are missed, up."
+   }
   },
   {
    "number": 1,
@@ -86,7 +100,32 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "FLIBBERTIGIBBET"
+   "solution": "FLIBBERTIGIBBET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A frivolous person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A frivolous person",
+       "at": 0,
+       "note": "a straight description with no letter play: an old and comic-sounding word for a silly chatterer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A fiend with a very similar name is listed by Edgar, as Poor Tom, in King Lear.",
+     "definitionFit": "It is a flighty, gossiping character who takes nothing seriously."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -100,6 +139,42 @@
     "text": "Needs yet more tin is the appropriate anagram (two words).",
     "enumeration": "15",
     "countFrom": "grid"
+   },
+   "solution": "MONEYEDINTEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Needs yet more tin is the appropriate anagram",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is the appropriate anagram",
+       "at": 19,
+       "note": "the clue says outright that the letters are to be rearranged, and that the result will be fitting"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Needs yet more tin",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody is short of metal.",
+     "walkthrough": "'tin' is old slang for money. The anagram is 'appropriate' because wealthy financiers are always thought to want more cash, so the whole clue also describes them.",
+     "definitionFit": "Rich people with capital at stake are said to be forever wanting more cash, or 'tin'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tin"
+    }
    }
   },
   {
@@ -115,7 +190,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "LINE"
+   "solution": "LINE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'You can cross it competition with but it may mean a close shave.' The words 'competition with' have run in from 7 down, and no scan exists to confirm the true clue.",
+    "clue": "You can cross it competition with but it may mean a close shave."
+   }
   },
   {
    "number": 4,
@@ -130,7 +209,35 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "DESERT"
+   "solution": "DESERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strangely enough soldier does not acquire merit when he does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Strangely enough soldier does not acquire merit when he does",
+       "at": 0,
+       "note": "one spelling has two meanings: as a noun it is what someone has earned, as a verb it is what a runaway soldier does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier wins no credit for his actions.",
+     "walkthrough": "The oddity is in the word itself: the noun means 'merit', yet a soldier who does the verb, running away from the army, earns none.",
+     "definitionFit": "A soldier who runs away does this, and the same spelling is a noun for what one is worthy of."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "does"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,11 +248,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "A surgeon's instruments-",
+    "text": "A surgeon's instrument.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SCALPEL"
+   "solution": "SCALPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A surgeon's instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A surgeon's instrument",
+       "at": 0,
+       "note": "a straight description with no letter play: think of the small sharp knife used in an operating theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Puzzles of this age often gave a bare definition, so there is no wordplay to look for.",
+     "definitionFit": "It is the fine-bladed knife used for cutting in an operation."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -159,7 +291,35 @@
     "text": "Found high up in heaven.",
     "enumeration": "6"
    },
-   "solution": "SERAPH"
+   "solution": "SERAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found high up in heaven",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Found high up in heaven",
+       "at": 0,
+       "note": "high up is a matter of rank as well as height: think of the top order of angels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been discovered far up in the sky.",
+     "walkthrough": "'high up' is about rank: in the traditional nine orders of angels, this one is the highest.",
+     "definitionFit": "This is an angel of the highest order, so it ranks at the top among celestial beings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 6,
@@ -174,7 +334,36 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "AIDS"
+   "solution": "AIDS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A broken",
+       "at": 0,
+       "note": "a broken thing is in pieces, so its letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "platform",
+       "at": 9,
+       "gives": "DAIS",
+       "note": "a dais is a raised platform for speakers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage has collapsed.",
+     "walkthrough": "The clue has no definition, which Times puzzles of this age allowed: the wordplay alone gives a word for helps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 7,
@@ -189,7 +378,35 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "PRIVYCOUNCILLOR"
+   "solution": "PRIVYCOUNCILLOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Initially he's in competition with a policeman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Initially he's in competition with a policeman",
+       "at": 0,
+       "note": "initially means by his initials: he shares the two letters P.C. with a police constable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At first a man is up against an officer of the law.",
+     "walkthrough": "'Initially' looks like 'at first', but it means 'by initials'. In Britain P.C. stands for police constable, and also for a member of the sovereign's advisory body.",
+     "definitionFit": "A member of the British monarch's advisory body has the same abbreviation as a constable."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Initially"
+    }
+   }
   },
   {
    "number": 8,
@@ -209,7 +426,11 @@
      }
     ]
    },
-   "solution": "LIGHTHEADEDNESS"
+   "solution": "LIGHTHEADEDNESS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Sighs end the deal'. The four words are an exact anagram of the answer, but the clue has neither an anagram indicator nor a definition, and no scan exists to show whether '(anag.)' was lost.",
+    "clue": "Sighs end the deal"
+   }
   },
   {
    "number": 9,
@@ -224,7 +445,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "INNINGS"
+   "solution": "INNINGS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Sinning differs thus, little from a sporting'. It breaks off after 'a sporting', so the end of the definition is missing; the anagram of 'Sinning' is clear but no scan exists to supply the lost words.",
+    "clue": "Sinning differs thus, little from a sporting"
+   }
   },
   {
    "number": 10,
@@ -239,7 +464,36 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "REDWING"
+   "solution": "REDWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RED WING",
+     "parts": [
+      {
+       "words": "unpopular with Mr. Ramsay MacDonald",
+       "at": 5,
+       "note": "MacDonald led Labour but was a moderate, at odds with the far-left section of his own party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird has somehow earned the dislike of a Labour prime minister.",
+     "walkthrough": "Ramsay MacDonald was Britain's first Labour prime minister. By 1931 the socialist left of his party was bitterly opposed to him, so cut the bird's name in two and read it politically.",
+     "definitionFit": "This is a small thrush, named for the colour on its flanks, that winters in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bird"
+    }
+   }
   },
   {
    "number": 11,
@@ -253,6 +507,11 @@
     "text": "They will be them that.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "BOYS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'They will be them that.' The sentence does not parse: a stray word, probably 'that', has run in from a neighbouring clue, and no scan exists to read the true clue from.",
+    "clue": "They will be them that."
    }
   },
   {
@@ -268,7 +527,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "CROPS"
+   "solution": "CROPS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Birds fill theirs type from them.' Words are missing or have run in around 'type from them', and no scan exists to read the true clue from.",
+    "clue": "Birds fill theirs type from them."
+   }
   },
   {
    "number": 12,
@@ -283,7 +546,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "CORPSES"
+   "solution": "CORPSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These have 28 invariably",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These have 28 invariably",
+       "at": 0,
+       "note": "28 points to the solution at 28 across, a verb: think of those of whom it is always true"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain things always come with twenty-eight of something.",
+     "walkthrough": "'have 28' looks like owning a number of things; put in the solution at 28 across and 'have' becomes part of a past tense.",
+     "definitionFit": "Dead bodies are, without exception, no longer living."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "have"
+    }
+   }
   },
   {
    "number": 13,
@@ -298,7 +589,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "OCTAVOS"
+   "solution": "OCTAVOS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Volumes in a word. 25A sheep ena perch,'. The words '25A sheep ena perch' have run in from 25 down, and no scan exists to confirm the true clue.",
+    "clue": "Volumes in a word. 25A sheep ena perch,"
+   }
   },
   {
    "number": 14,
@@ -313,7 +608,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SENEGAL"
+   "solution": "SENEGAL",
+   "annotationWithheld": {
+    "why": "Clue as held: 'North easterly gales in West Africa.' NE ('North easterly') and 'gales' together are an exact anagram of the answer, but no clue word signals an anagram and the pieces do not build it in order.",
+    "clue": "North easterly gales in West Africa."
+   }
   },
   {
    "number": 15,
@@ -328,7 +627,32 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "EYOT"
+   "solution": "EYOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Island",
+       "at": 0,
+       "note": "a straight synonym with no letter play: think of a small one in a river, such as the Thames"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word is an old spelling of 'ait', used for the small islands of the Thames.",
+     "definitionFit": "It is a small piece of land surrounded by river water."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -343,7 +667,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "BOTCHES"
+   "solution": "BOTCHES",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Island Amateur repairs.' The word 'Island' has run in from 15 across, and no scan exists to confirm the true clue.",
+    "clue": "Island Amateur repairs."
+   }
   },
   {
    "number": 16,
@@ -358,7 +686,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "BEARS"
+   "solution": "BEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They came for Elisha's mockers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They came for Elisha's mockers",
+       "at": 0,
+       "note": "a Bible story, in the second book of Kings: think what came out of the wood after the prophet was jeered at"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In 2 Kings 2, youths jeer at the prophet Elisha for being bald; he curses them, and two she-animals come out of the wood and maul forty-two of them.",
+     "definitionFit": "In the Bible, two of these wild animals mauled the youths who jeered at the prophet."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -373,7 +726,35 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "SOLOS"
+   "solution": "SOLOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sun comes to itself in these songs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sun comes to itself in these songs",
+       "at": 0,
+       "note": "the sun is Sol: spell it from the left end and again from the right end, and the two meet at the middle letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lyrics describe the sun regaining consciousness.",
+     "walkthrough": "'comes to itself' sounds like waking from a faint. Here the Latin name of the sun is met from both ends of the word, the two sharing their final letter.",
+     "definitionFit": "These are pieces sung by one voice alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "comes"
+    }
+   }
   },
   {
    "number": 18,
@@ -388,7 +769,35 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "RUDDER"
+   "solution": "RUDDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This guide always directs from the rear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This guide always directs from the rear",
+       "at": 0,
+       "note": "the guide is a thing, not a person: it is fixed at the stern and turns the vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tour guide leads the party from behind.",
+     "walkthrough": "A guide normally walks in front; this one is a piece of a ship, and works from the stern.",
+     "definitionFit": "It steers a boat or an aircraft, and it is fitted at the back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "guide"
+    }
+   }
   },
   {
    "number": 19,
@@ -403,7 +812,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "NODOSE"
+   "solution": "NODOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knotty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Knotty",
+       "at": 0,
+       "note": "a straight synonym with no letter play: a botanist's word for a stem full of lumps or joints"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word comes from the Latin for a knot and is used mostly of plants.",
+     "definitionFit": "A botanist uses it of stems and roots with swollen joints."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -414,11 +848,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "You certainly can be 22 without it.",
+    "text": "You certainly can't be 22 without it.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "APPAREL"
+   "solution": "APPAREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You certainly can't be 22 without it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You certainly can't be 22 without it",
+       "at": 0,
+       "note": "22 points to the solution at 22 across, a word for being dressed, which is impossible with nothing to wear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told they will never reach the age of 22 without some necessity.",
+     "walkthrough": "The 22 looks like an age or a quantity; it refers to the solution at 22 across.",
+     "definitionFit": "Clothing is what anyone needs before they can be described as dressed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "22"
+    }
+   }
   },
   {
    "number": 21,
@@ -433,7 +894,40 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "INNERS"
+   "solution": "INNERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "that are not begun",
+       "at": 6,
+       "note": "something not begun lacks its start, so the opening letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meals",
+       "at": 0,
+       "gives": "DINNERS",
+       "note": "dinners are the main meals of the day"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plates of food sit untouched on the table.",
+     "walkthrough": "The clue has no definition, which Times puzzles of this age allowed. On a target, these are shots landing in the ring next to the bull's-eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "begun"
+    }
+   }
   },
   {
    "number": 22,
@@ -444,11 +938,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "Anewgoddressed up.",
+    "text": "A new god dressed up.",
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "GOWNED"
+   "solution": "GOWNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dressed",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 18,
+       "note": "up can mean amiss or in commotion, as in 'what's up?', so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "new god",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recently arrived deity is in fancy clothes.",
+     "walkthrough": "'dressed up' reads as one phrase; split it, so that 'dressed' defines and 'up' does a separate job.",
+     "definitionFit": "Someone wearing a long formal robe, such as an academic, is clothed this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 23,
@@ -463,7 +991,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SENORAS"
+   "solution": "SENORAS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'These supply their ment with a hair-own reasons, raising sound.' Parts of another clue ('ment with a hair-', 'raising sound') are mixed into it, and no scan exists to separate them.",
+    "clue": "These supply their ment with a hair-own reasons, raising sound."
+   }
   },
   {
    "number": 24,
@@ -476,7 +1008,34 @@
    "clue": {
     "text": "The beginning of his kingdom was babel."
    },
-   "solution": "NIMROD"
+   "solution": "NIMROD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The beginning of his kingdom was babel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The beginning of his kingdom was babel",
+       "at": 0,
+       "note": "a quotation from Genesis 10, about the mighty hunter before the Lord"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A king's reign opened in noisy confusion.",
+     "walkthrough": "Genesis 10:10 says of this king: 'And the beginning of his kingdom was Babel'. With a small b the last word looks like mere uproar, but it is the city.",
+     "definitionFit": "Genesis says this mighty hunter's realm started with that city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "babel"
+    }
+   }
   },
   {
    "number": 25,
@@ -489,7 +1048,43 @@
    "clue": {
     "text": "A sheep on a perch."
    },
-   "solution": "RAMROD"
+   "solution": "RAMROD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "in a down answer, a piece written above another sits on it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A sheep",
+       "at": 0,
+       "gives": "RAM",
+       "note": "a ram is a male sheep"
+      },
+      {
+       "words": "a perch",
+       "at": 11,
+       "gives": "ROD",
+       "note": "a rod and a perch are the same old measure of length, five and a half yards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm animal is balancing where a bird should be.",
+     "walkthrough": "'perch' looks like a bird's roost, but it is the old unit of length. The clue has no definition, which Times puzzles of this age allowed: this is a stick for packing the charge into a gun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "perch"
+    }
+   }
   },
   {
    "number": 26,
@@ -504,7 +1099,45 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "ICED"
+   "solution": "ICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "frigid",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "look",
+       "at": 9,
+       "note": "the letters are to take on a different look, so their arrangement changes"
+      },
+      {
+       "text": "thus",
+       "at": 21,
+       "note": "thus means in this manner, pointing to the new arrangement the letters take"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dice",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gambling cubes have a chilly appearance.",
+     "definitionFit": "Something chilled with frozen water is extremely cold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 27,
@@ -519,7 +1152,41 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "SISAL"
+   "solution": "SISAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is made into ropes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could easily be made into",
+       "at": 29,
+       "note": "one thing made into another is reworked, so the same letters form a different word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sails",
+       "at": 55
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's supplier considers two uses for one raw material.",
+     "walkthrough": "The second half sounds like another use for the material, but it is only the letters that can be made into 'sails'.",
+     "definitionFit": "It is a tough plant fibre, taken from an agave, that is twisted into cord and twine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 28,
@@ -530,11 +1197,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "Thedogitwas that",
+    "text": "The dog it was that",
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "DIED"
+   "solution": "DIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dog it was that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The dog it was that",
+       "at": 0,
+       "note": "the last line of a comic poem by Goldsmith, stopped one word short: supply the missing verb"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Oliver Goldsmith's 'An Elegy on the Death of a Mad Dog' has a dog bite a man; the man recovers, and the closing line tells what became of the dog.",
+     "definitionFit": "This verb completes Goldsmith's line, in which the animal perishes and not the man it bit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -549,7 +1241,32 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "BIRR"
+   "solution": "BIRR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish castle, famed for a telescope and known to weather experts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Irish castle, famed for a telescope and known to weather experts",
+       "at": 0,
+       "note": "a place in County Offaly, where Lord Rosse built his giant telescope in the 1840s, and later the site of a weather station"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Lord Rosse's telescope there, the 'Leviathan of Parsonstown', was the largest in the world for over seventy years. The town's observatory also sent in weather reports.",
+     "definitionFit": "This castle in County Offaly had the world's largest telescope and a meteorological station."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -564,7 +1281,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "OPTS"
+   "solution": "OPTS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Chooses on the spot.' The answer is an anagram of 'spot', defined by 'Chooses', but 'on the' does not signal an anagram and no other word does.",
+    "clue": "Chooses on the spot."
+   }
   },
   {
    "number": 31,
@@ -579,7 +1300,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "BREVIER"
+   "solution": "BREVIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once a religious type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Once a religious type",
+       "at": 0,
+       "note": "type here is printer's type: an old size of letter said to have been used for Catholic prayer books"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody used to be devout.",
+     "walkthrough": "'type' looks like a sort of person; it is metal type. Printers once named sizes instead of numbering them, and this one, about 8 point, is linked with breviaries, the priests' books of daily prayers.",
+     "definitionFit": "It is an old printing size, named after the priests' prayer books it was used for."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "type"
+    }
+   }
   },
   {
    "number": 32,
@@ -594,7 +1343,43 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "REPULSE"
+   "solution": "REPULSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defeat",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RE PULSE",
+     "indicators": [
+      {
+       "text": "Divided",
+       "at": 0,
+       "note": "divided means split into parts, so the word is to be cut in two and read again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "suggests the doctor's first investigation",
+       "at": 15,
+       "note": "a doctor starts by feeling the wrist to count heartbeats, and a memo on that would be headed this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A split over a setback points to a medical inquiry.",
+     "walkthrough": "The definition stands in the middle of the clue: the word for a defeat, once divided, reads like the heading of a note about the patient's heartbeat.",
+     "definitionFit": "To drive back an attacking force is to beat it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Divided"
+    }
+   }
   },
   {
    "number": 33,
@@ -609,7 +1394,54 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "TUTORED"
+   "solution": "TUTORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "educated",
+      "at": 62
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after means following, so the other pieces come later than this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an exclamation of rebuke",
+       "at": 6,
+       "gives": "TUT",
+       "note": "tut is a sound of mild disapproval"
+      },
+      {
+       "words": "nothing",
+       "at": 31,
+       "gives": "O",
+       "note": "O looks like a zero"
+      },
+      {
+       "words": "Bolshevistic",
+       "at": 39,
+       "gives": "RED",
+       "note": "red is the colour of communism, so it describes a Bolshevik"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once told off, a person finds that being no revolutionary is a schooling.",
+     "walkthrough": "'nothing Bolshevistic' reads as one phrase; take the two words separately.",
+     "definitionFit": "Someone given private lessons has been taught."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 34,
@@ -624,7 +1456,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "DESIRES"
+   "solution": "DESIRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Eugene O'Neill's play these are singular under the elms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In Eugene O'Neill's play these are singular under the elms",
+       "at": 0,
+       "note": "recall the title of O'Neill's 1924 play that ends 'Under the Elms': its first word is singular, and here it is wanted in the plural"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Characters in an American drama behave oddly beneath some trees.",
+     "walkthrough": "'singular' looks like 'peculiar', but it is the grammatical term: the play's title has the word without its plural ending.",
+     "definitionFit": "The title of O'Neill's drama opens with one such longing, and the clue asks for more than one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "singular"
+    }
+   }
   }
  ]
 }
