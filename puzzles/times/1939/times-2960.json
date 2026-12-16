@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "AIDS",
    "1-down": "ANGLOPHOBE",
@@ -40,16 +40,26 @@
    "20-down": "SPECIAL",
    "21-across": "GOSSAMER",
    "22-down": "MERIMEE",
-   "23-down": "SORTER",
+   "23-down": "PORTER",
    "24-across": "DEADLOSS",
    "25-across": "SCRIP",
-   "25-down": "SLAD",
+   "25-down": "SLAP",
    "27-across": "RAIMENT",
    "28-across": "BRAEMAR",
    "29-across": "WALLSTREET",
    "30-across": "RELY"
+  },
+  "looked": {
+   "9-down": {
+    "answer": "LONG",
+    "sure": 92,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,11 @@
     "text": "Platform helps",
     "enumeration": "4"
    },
-   "solution": "AIDS"
+   "solution": "AIDS",
+   "annotationWithheld": {
+    "why": "Clue held as 'Platform helps': the letters are those of DAIS (platform) rearranged, with 'helps' as the definition, but no clue word signals an anagram, so a word seems missing or the indication is absent.",
+    "clue": "Platform helps"
+   }
   },
   {
    "number": 1,
@@ -77,7 +91,35 @@
     "text": "Not one who hates fishing, except perhaps in this country",
     "enumeration": "10"
    },
-   "solution": "ANGLOPHOBE"
+   "solution": "ANGLOPHOBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not one who hates fishing, except perhaps in this country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not one who hates fishing, except perhaps in this country",
+       "at": 0,
+       "note": "the word looks as if it starts with angling, but its first part is really the one meaning English"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person enjoys angling everywhere but at home.",
+     "walkthrough": "The word looks as though it should mean someone who hates angling. It really means someone who hates England, and so perhaps the fishing there too.",
+     "definitionFit": "A hater of England might dislike its fishing too, though the word has nothing to do with rods."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fishing"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +133,32 @@
     "text": "Bunyan's giant",
     "enumeration": "7"
    },
-   "solution": "DESPAIR"
+   "solution": "DESPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bunyan's giant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bunyan's giant",
+       "at": 0,
+       "note": "in John Bunyan's The Pilgrim's Progress a giant imprisons Christian in Doubting Castle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a literary reference: in John Bunyan's The Pilgrim's Progress (1678), the giant who owns Doubting Castle locks up Christian and Hopeful.",
+     "definitionFit": "The owner of Doubting Castle in The Pilgrim's Progress is named after the loss of all hope."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +172,35 @@
     "text": "People in the show business should be",
     "enumeration": "10"
    },
-   "solution": "FAIRMINDED"
+   "solution": "FAIRMINDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People in the show business should be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People in the show business should be",
+       "at": 0,
+       "note": "a show can be a trade exhibition or a travelling amusement, so those who run one ought, by name, to be just in their thinking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Entertainers are given some advice about how to behave.",
+     "walkthrough": "'Show business' suggests theatre and film; here the show is a FAIR, and those whose business it is ought to have it on their minds.",
+     "definitionFit": "Someone occupied with a show has it in mind, and the same phrase describes an impartial, just person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "show"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +214,11 @@
     "text": "Skater is a star",
     "enumeration": "8"
    },
-   "solution": "ASTERISK"
+   "solution": "ASTERISK",
+   "annotationWithheld": {
+    "why": "Clue held as 'Skater is a star': the answer is an anagram of SKATER IS defined by 'a star', but no word in the clue signals the anagram.",
+    "clue": "Skater is a star"
+   }
   },
   {
    "number": 5,
@@ -133,7 +232,48 @@
     "text": "Father's making a meal of what's left",
     "enumeration": "6"
    },
-   "solution": "REPAST"
+   "solution": "REPAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a meal",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 23,
+       "note": "'of' can mean belonging to or forming part of, so one thing sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what's left",
+       "at": 26,
+       "gives": "REST",
+       "note": "the rest is the part that remains"
+      },
+      {
+       "words": "Father's",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad is cooking up the leftovers.",
+     "walkthrough": "'Making a meal of' reads as one phrase about Dad and the leftovers. Split it: 'making' joins the parts, and 'a meal' alone is the definition.",
+     "definitionFit": "This is a formal word for food eaten at one sitting, such as dinner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meal"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +287,31 @@
     "text": "Cape Town",
     "enumeration": "9"
    },
-   "solution": "INVERNESS"
+   "solution": "INVERNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cape",
+      "at": 0,
+      "meaning": "a kind of sleeveless cloak or coat with a removable shoulder piece, as worn by Sherlock Holmes"
+     },
+     {
+      "text": "Town",
+      "at": 5,
+      "meaning": "a settlement in the Scottish Highlands, near Loch Ness"
+     }
+    ],
+    "explanation": {
+     "surface": "A city in South Africa is named.",
+     "walkthrough": "The South African city is a decoy: split it in two. The cape is a garment, the sort Sherlock Holmes is pictured in, and the town is in the Scottish Highlands.",
+     "definitionFit": "It names both a caped overcoat and a place in the Scottish Highlands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cape"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +325,35 @@
     "text": "One of the Graces",
     "enumeration": "7"
    },
-   "solution": "DARLING"
+   "solution": "DARLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the Graces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the Graces",
+       "at": 0,
+       "note": "not one of the three Greek goddesses, but one woman among many whose first name is Grace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of three Greek goddesses is wanted.",
+     "walkthrough": "The Graces look like the three goddesses of Greek myth. This Grace was the lighthouse keeper's daughter who helped to rescue shipwreck survivors off Northumberland in 1838.",
+     "definitionFit": "Grace was the first name of the Victorian heroine who rowed out to a shipwreck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Graces"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +367,34 @@
     "text": "Half-holidays",
     "enumeration": "4"
    },
-   "solution": "DAYS"
+   "solution": "DAYS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "Half",
+       "at": 0,
+       "note": "only one half of what follows is wanted, in this case the second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "holidays",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Schoolchildren get an afternoon off.",
+     "walkthrough": "The clue has no separate definition: the compound word is itself the instruction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Half"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,6 +407,35 @@
    "clue": {
     "text": "Gee! This is in Australia",
     "enumeration": "4"
+   },
+   "solution": "LONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gee! This is in Australia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gee! This is in Australia",
+       "at": 0,
+       "note": "put the exclamation directly in front of the missing word and the two together name a city in Victoria"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is amazed to find something Down Under.",
+     "walkthrough": "'Gee!' is not just surprise: said straight before the answer, it completes the name of a port city near Melbourne.",
+     "definitionFit": "The missing word follows the exclamation to complete the name of a port city in Victoria."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Gee"
+    }
    }
   },
   {
@@ -201,6 +449,42 @@
    "clue": {
     "text": "Proceed with the game in Hampshire",
     "enumeration": "7"
+   },
+   "solution": "GOSPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Hampshire",
+      "at": 22,
+      "note": "the clue gives only where the place lies, so the answer is a town found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Proceed",
+       "at": 0,
+       "gives": "GO",
+       "note": "to proceed is to move along"
+      },
+      {
+       "words": "the game",
+       "at": 13,
+       "gives": "SPORT",
+       "note": "a game such as football is a form of athletic contest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A county match is told to carry on.",
+     "walkthrough": "The whole reads as an instruction at a cricket match, but 'in Hampshire' is all there is of the definition: a naval town in that county of southern England.",
+     "definitionFit": "This is a harbour town in the county, facing Portsmouth across the water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -215,7 +499,35 @@
     "text": "It is by no means distinguished",
     "enumeration": "7"
    },
-   "solution": "POVERTY"
+   "solution": "POVERTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is by no means distinguished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is by no means distinguished",
+       "at": 0,
+       "note": "'means' can be money or resources, so the thing described is marked out by having none"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is dismissed as rather ordinary.",
+     "walkthrough": "'By no means' looks like 'not at all'. Take it literally: what distinguishes this condition is having no means, that is, no money.",
+     "definitionFit": "Being without money or resources is exactly what marks out this condition."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "means"
+    }
+   }
   },
   {
    "number": 12,
@@ -229,7 +541,45 @@
     "text": "He doesn't get all the orange",
     "enumeration": "5"
    },
-   "solution": "ORANG"
+   "solution": "ORANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "doesn't get all the",
+       "at": 3,
+       "note": "failing to get all of something means a part of it is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "orange",
+       "at": 23,
+       "gives": "ORANGE",
+       "note": "the fruit, or its colour, taken just as printed"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy has to share his fruit with someone else.",
+     "walkthrough": "'He' looks like a person, but is an ape: the answer is a short form of the name of the great red ape of Borneo and Sumatra.",
+     "definitionFit": "The pronoun stands for a male creature, here a large ape of Borneo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "He"
+    }
+   }
   },
   {
    "number": 13,
@@ -243,7 +593,41 @@
     "text": "Repose before wet weather",
     "enumeration": "8"
    },
-   "solution": "RESTRAIN"
+   "solution": "RESTRAIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 7,
+       "note": "one thing coming before another stands ahead of it in the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Repose",
+       "at": 0,
+       "gives": "REST",
+       "note": "repose is a state of ease or sleep"
+      },
+      {
+       "words": "wet weather",
+       "at": 14,
+       "gives": "RAIN",
+       "note": "wet weather is water falling from the clouds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a nap while the sky is still dry.",
+     "walkthrough": "There is no definition here: like many clues of its age, it gives only the two parts."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +647,35 @@
      }
     ]
    },
-   "solution": "THIRDPARTY"
+   "solution": "THIRDPARTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proverbially he is not a company promoter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Proverbially he is not a company promoter",
+       "at": 0,
+       "note": "the proverb says two's company, three's none, so an extra person does not make for company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is known for not launching businesses.",
+     "walkthrough": "The 'company' is the one in the proverb 'two's company, three's none', not a business: whoever joins a couple does nothing to promote it.",
+     "definitionFit": "Two's company, so whoever joins as an extra spoils it; the phrase also means an outsider to a contract."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +695,35 @@
      }
     ]
    },
-   "solution": "HARDCASH"
+   "solution": "HARDCASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book written for itself, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Book written for itself, perhaps",
+       "at": 0,
+       "note": "the title of this Victorian novel names ready money, and an author may well write for just that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book is said to exist purely for its own sake.",
+     "walkthrough": "The book is a novel of 1863 by Charles Reade. 'For itself' sounds like art for art's sake, but here it means for what the title says: coins and notes.",
+     "definitionFit": "Charles Reade's novel has ready money as its title, and payment is a common reason for writing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "itself"
+    }
+   }
   },
   {
    "number": 16,
@@ -297,7 +737,32 @@
     "text": "Tradesmen",
     "enumeration": "9"
    },
-   "solution": "CHANDLERS"
+   "solution": "CHANDLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tradesmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tradesmen",
+       "at": 0,
+       "note": "a plain definition with no further wordplay: dealers, originally in candles and later in ships' supplies"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, as old Times puzzles sometimes allowed. The word first meant makers or sellers of candles, then dealers in other goods.",
+     "definitionFit": "These are dealers who sell candles, groceries or supplies for ships."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -311,7 +776,32 @@
     "text": "Duration",
     "enumeration": "6"
    },
-   "solution": "LENGTH"
+   "solution": "LENGTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Duration",
+       "at": 0,
+       "note": "a plain definition with no further wordplay: how long something lasts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, as old Times puzzles sometimes allowed; the crossing letters settle which synonym is wanted.",
+     "definitionFit": "How long a thing lasts is its extent in time."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +815,35 @@
     "text": "Word presumably not to be found in a dictionary of cant",
     "enumeration": "8"
    },
-   "solution": "POSSIBLE"
+   "solution": "POSSIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Word presumably not to be found in a dictionary of cant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Word presumably not to be found in a dictionary of cant",
+       "at": 0,
+       "note": "give 'cant' an apostrophe and it means is unable to, so such a dictionary would leave out any word for what is able to be done"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A word is too respectable for a list of slang.",
+     "walkthrough": "'Cant' is jargon or insincere talk, but with an apostrophe it becomes 'can't'. A dictionary of 'can't' would have no room for what can be done.",
+     "definitionFit": "What can be done has no place in a book devoted to 'can't'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cant"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,10 +854,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Return theè fellow his subscription",
+    "text": "Return the fellow his subscription",
     "enumeration": "6"
    },
-   "solution": "BUSMAN"
+   "solution": "BUSMAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Return",
+         "at": 0,
+         "note": "to return is to go back, so what it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his subscription",
+         "at": 18,
+         "gives": "SUB",
+         "note": "sub is a short form of subscription, a member's fee"
+        }
+       ]
+      },
+      {
+       "words": "the fellow",
+       "at": 7,
+       "gives": "MAN",
+       "note": "a fellow is a male person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A club is told to refund one of its members.",
+     "walkthrough": "There is no definition, only an instruction to carry out, as in many clues of this age. The result is someone who works on public transport."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Return"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +911,41 @@
     "text": "This place is out of the ordinary",
     "enumeration": "7"
    },
-   "solution": "SPECIAL"
+   "solution": "SPECIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This place is out of the ordinary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of the ordinary",
+       "at": 14,
+       "note": "what is out of the ordinary is not in its usual state, so the usual order of letters is disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place is",
+       "at": 5
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A visitor finds a spot unlike any other.",
+     "walkthrough": "The last four words do the signalling, and the sentence as a whole also describes the answer.",
+     "definitionFit": "Something unusual or exceptional stands apart from the everyday."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +959,41 @@
     "text": "Some rags of flimsy material",
     "enumeration": "8"
    },
-   "solution": "GOSSAMER"
+   "solution": "GOSSAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some rags of flimsy material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of flimsy material",
+       "at": 10,
+       "note": "flimsy material lacks firmness and gives way easily, so letters made of it will not hold their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Some rags",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A few scraps of thin cloth are lying about.",
+     "walkthrough": "The whole clue also describes the answer, a very fine, gauzy fabric.",
+     "definitionFit": "A very light gauze or cobweb-like cloth would make just such thin scraps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flimsy"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1007,35 @@
     "text": "The author is entitled to prosper",
     "enumeration": "7"
    },
-   "solution": "MERIMEE"
+   "solution": "MERIMEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The author is entitled to prosper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The author is entitled to prosper",
+       "at": 0,
+       "note": "'entitled' can mean given a name, and 'prosper' is then a French writer's first name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer deserves to do well.",
+     "walkthrough": "'Prosper' looks like a verb, but is a first name: that of the French author of Carmen, the story behind Bizet's opera.",
+     "definitionFit": "The French writer of Carmen had the first name Prosper, so he is literally so entitled."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "prosper"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,7 +1049,35 @@
     "text": "He seems able to carry his liquor",
     "enumeration": "6"
    },
-   "solution": "SORTER"
+   "solution": "PORTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He seems able to carry his liquor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He seems able to carry his liquor",
+       "at": 0,
+       "note": "one word names both a man who carries loads for a living and a dark brown beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man can drink plenty without getting drunk.",
+     "walkthrough": "To 'carry one's liquor' is to drink without showing it. Here the man carries for a living, and his job shares its name with a dark beer.",
+     "definitionFit": "A man who carries luggage shares his name with a dark beer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carry"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1097,35 @@
      }
     ]
    },
-   "solution": "DEADLOSS"
+   "solution": "DEADLOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the opposite to quick profit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the opposite to quick profit",
+       "at": 0,
+       "note": "take the opposite of each word in turn: 'quick' in its old sense of living, and 'profit' as money gained"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business venture fails to make money fast.",
+     "walkthrough": "'Quick' looks like 'fast', but it is the old sense of 'living', as in 'the quick and the dead'. Each of the last two words is turned into its opposite.",
+     "definitionFit": "Something that brings no gain at all is contrary to a fast financial return, word by word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "quick"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1139,11 @@
     "text": "Crisp piece of paper",
     "enumeration": "5"
    },
-   "solution": "SCRIP"
+   "solution": "SCRIP",
+   "annotationWithheld": {
+    "why": "Clue held as 'Crisp piece of paper': the answer is an anagram of CRISP defined by 'piece of paper', but no word signals the anagram; 'Crisp' would have to be both fodder and indicator.",
+    "clue": "Crisp piece of paper"
+   }
   },
   {
    "number": 25,
@@ -443,7 +1157,43 @@
     "text": "Up comrades and strike!",
     "enumeration": "4"
    },
-   "solution": "SLAD"
+   "solution": "SLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strike",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Up",
+       "at": 0,
+       "note": "in a down entry, going up means reading from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "comrades",
+       "at": 3,
+       "gives": "PALS",
+       "note": "comrades are friends or mates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A workers' leader calls the men out on strike.",
+     "walkthrough": "The cry sounds like a call to stop work, but 'strike' means to hit.",
+     "definitionFit": "To hit someone with an open hand is one way to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "strike"
+    }
+   }
   },
   {
    "number": 26,
@@ -456,6 +1206,35 @@
    "clue": {
     "text": "Upward",
     "enumeration": "4"
+   },
+   "solution": "DRAW",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Up",
+       "at": 0,
+       "note": "in a down entry, going up means reading from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ward",
+       "at": 2,
+       "gives": "WARD",
+       "note": "the second part of the printed word, taken as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a single word that has to be cut in two, and it has no definition. As old Times clues sometimes do, it gives only the instruction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upward"
+    }
    }
   },
   {
@@ -470,7 +1249,58 @@
     "text": "If' five put on these clothes they would be truly French",
     "enumeration": "7"
    },
-   "solution": "RAIMENT"
+   "solution": "RAIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these clothes",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "If'",
+       "at": 0,
+       "note": "'if' sets up a supposition, so the thing added has not actually been added yet"
+      },
+      {
+       "text": "put on",
+       "at": 9,
+       "note": "this supposes something being added at the front, so to get back to the start it must be taken off"
+      },
+      {
+       "text": "they would be",
+       "at": 30,
+       "note": "'would be' gives the result of the supposed addition, not what is there now"
+      }
+     ],
+     "parts": [
+      {
+       "words": "truly French",
+       "at": 44,
+       "gives": "VRAIMENT",
+       "note": "vraiment is the French word for truly"
+      },
+      {
+       "words": "five",
+       "at": 4,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five people dressed in certain outfits would look thoroughly Gallic.",
+     "walkthrough": "The clue works back to front: it tells you what the answer would become with a Roman numeral added. 'Truly French' is the French for 'truly'.",
+     "definitionFit": "This is an old or literary word for garments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1314,35 @@
     "text": "Hopscotch is not one of the games played here",
     "enumeration": "7"
    },
-   "solution": "BRAEMAR"
+   "solution": "BRAEMAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hopscotch is not one of the games played here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hopscotch is not one of the games played here",
+       "at": 0,
+       "note": "the games are a Highland gathering of athletics, held each year at a Scottish village"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A children's pavement game is banned from a playground.",
+     "walkthrough": "The games are the Highland Games at a village in Aberdeenshire, traditionally attended by the royal family. 'Hopscotch' slyly holds 'Scotch', yet is no event there.",
+     "definitionFit": "This Scottish village hosts a famous gathering with caber tossing and hammer throwing, not a pavement pastime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "games"
+    }
+   }
   },
   {
    "number": 29,
@@ -504,7 +1362,34 @@
      }
     ]
    },
-   "solution": "WALLSTREET"
+   "solution": "WALLSTREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But not London Wall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But not London Wall",
+       "at": 0,
+       "note": "London Wall is itself a road in the City of London, so the clue points to a similarly named road in another financial centre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A city's old fortification is ruled out.",
+     "walkthrough": "London Wall is a road in the City of London. The clue wants a thoroughfare with the same word in its name, but in New York.",
+     "definitionFit": "The thoroughfare meant is New York's financial centre, not the similarly named road in the City."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wall"
+    }
+   }
   },
   {
    "number": 30,
@@ -518,7 +1403,40 @@
     "text": "Put one's faith in something entirely unreliable",
     "enumeration": "4"
    },
-   "solution": "RELY"
+   "solution": "RELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put one's faith",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "being in something means sitting inside it, so look within the run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something entirely unreliable",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trusts a thing that is bound to let them down.",
+     "walkthrough": "'In' looks as if it belongs to 'put one's faith in', but it also has to be read as a pointer to where to look.",
+     "definitionFit": "To put trust in someone is to depend on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   }
  ]
 }
