@@ -15,8 +15,60 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "3-down": "LANDS",
+   "4-down": "ARCHITECTS",
+   "6-across": "FEOFF",
+   "6-down": "FREQUENCY",
+   "7-down": "OUTPOST",
+   "8-down": "FIREESCAPE",
+   "9-across": "BARON",
+   "10-across": "CARPENTER",
+   "11-across": "WASSAIL",
+   "13-down": "UPSIDEDOWN",
+   "14-down": "FLATTERERS",
+   "15-across": "PENNAME",
+   "16-down": "ALCHEMIST",
+   "17-across": "LUNATIC",
+   "18-across": "ILLICIT",
+   "19-down": "LACKING",
+   "20-across": "TOYSHOP",
+   "21-down": "HIGHEST",
+   "22-across": "ESCHEW",
+   "23-across": "BENDIGO",
+   "24-down": "DEFOE",
+   "25-down": "LAID",
+   "26-down": "ASAR",
+   "27-across": "ORIGINATE",
+   "28-across": "FLEAS",
+   "29-across": "NIGHT",
+   "30-across": "DISSENTER"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "REBELMAID",
+    "sure": 96,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "RUBY",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "DARK",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +87,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REBELMAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the housewife's favourite",
+      "at": 0,
+      "meaning": "a servant who mutinies would not be popular with the lady of the house"
+     },
+     {
+      "text": "opera",
+      "at": 30,
+      "meaning": "a light opera by Montague Phillips, first staged in London in 1921"
+     }
+    ],
+    "explanation": {
+     "surface": "A woman who runs a home dislikes one particular piece of music theatre.",
+     "walkthrough": "'Favourite opera' reads as one phrase; stop before 'opera' and the first part is about domestic staff, not music.",
+     "definitionFit": "A mutinous servant would displease the mistress of the house, and Montague Phillips gave the same name to his 1921 light opera."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "favourite"
+    }
    }
   },
   {
@@ -48,6 +125,31 @@
    "clue": {
     "text": "She's a gem",
     "enumeration": "4"
+   },
+   "solution": "RUBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0,
+      "meaning": "a woman's first name"
+     },
+     {
+      "text": "a gem",
+      "at": 6,
+      "meaning": "a red precious stone"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone praises a wonderful woman.",
+     "walkthrough": "'She's a gem' sounds like praise; take it literally, as a woman's name that is also a stone.",
+     "definitionFit": "It is both a girl's name and a red precious stone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gem"
+    }
    }
   },
   {
@@ -61,6 +163,30 @@
    "clue": {
     "text": "A barrister's refresher, perhaps",
     "enumeration": "7"
+   },
+   "solution": "BARGAIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BAR GAIN",
+     "parts": [
+      {
+       "words": "A barrister's refresher, perhaps",
+       "at": 0,
+       "note": "a refresher is an extra fee paid to counsel in a long case, so it is profit for someone in that branch of the law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer in court may be enjoying a reviving drink.",
+     "walkthrough": "In English law a refresher is a further daily fee paid to a barrister when a case runs on; barristers belong to 'the Bar'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "refresher"
+    }
    }
   },
   {
@@ -75,7 +201,45 @@
     "text": "Property worth pounds and shillings",
     "enumeration": "5"
    },
-   "solution": "LANDS"
+   "solution": "LANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Property",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "worth pounds",
+       "at": 9,
+       "gives": "L",
+       "note": "a value in pounds is written with L, from the Latin libra"
+      },
+      {
+       "words": "and",
+       "at": 22
+      },
+      {
+       "words": "shillings",
+       "at": 26,
+       "gives": "S",
+       "note": "S stands for shillings in pre-decimal British money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An estate is valued in old British money.",
+     "walkthrough": "Before 1971 British sums were written in L, s and d: pounds, shillings and pence.",
+     "definitionFit": "Estates are holdings of real property."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worth"
+    }
+   }
   },
   {
    "number": 4,
@@ -89,7 +253,34 @@
     "text": "They plan to put people in their places, as it were",
     "enumeration": "10"
    },
-   "solution": "ARCHITECTS"
+   "solution": "ARCHITECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They plan to put people in their places, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They plan to put people in their places, as it were",
+       "at": 0,
+       "note": "to put people in their places is normally to humble them; here the places are homes and offices, and the plans are drawings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The idiom means humbling the conceited; read it literally, with 'places' as buildings and 'plan' as drawing plans.",
+     "definitionFit": "These professionals draw up plans for the buildings people will live and work in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "places"
+    }
+   }
   },
   {
    "number": 5,
@@ -102,6 +293,32 @@
    "clue": {
     "text": "\"——and true and tender is the North\" (Tennyson)",
     "enumeration": "4"
+   },
+   "solution": "DARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and true and tender is the North\" (Tennyson)",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "and true and tender is the North\" (Tennyson)",
+       "at": 3,
+       "note": "a quotation with its first word missing, from a song in Tennyson's long poem The Princess"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dash marks the missing first word of a line from 'O Swallow, Swallow' in 'The Princess', where the South is 'bright and fierce and fickle'.",
+     "definitionFit": "Tennyson contrasts the bright South with the North, and this adjective opens his description."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -116,7 +333,39 @@
     "text": "In a matter investment the first Lord Birkenhead gets off",
     "enumeration": "5"
    },
-   "solution": "FEOFF"
+   "solution": "FEOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a matter investment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the first Lord Birkenhead",
+       "at": 23,
+       "gives": "FE",
+       "note": "the politician F. E. Smith, widely known by his initials, became the first Lord Birkenhead"
+      },
+      {
+       "words": "off",
+       "at": 54
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peer escapes punishment in some business over money.",
+     "walkthrough": "F. E. Smith, a British barrister and Lord Chancellor, was known simply by his initials. 'Investment' is feudal here, not financial.",
+     "definitionFit": "Investment in the feudal sense is putting someone in possession of land, and this is the old word for a fief so granted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "investment"
+    }
+   }
   },
   {
    "number": 6,
@@ -130,7 +379,34 @@
     "text": "Term often used in current talk?",
     "enumeration": "9"
    },
-   "solution": "FREQUENCY"
+   "solution": "FREQUENCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Term often used in current talk?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Term often used in current talk?",
+       "at": 0,
+       "note": "current can be electrical, so this is technical vocabulary about the rate at which an alternating supply cycles"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Current talk' looks like today's conversation; it is talk about electricity. 'Often' also hints at how many times something happens.",
+     "definitionFit": "Engineers discussing alternating electricity measure how many cycles it makes each second."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 7,
@@ -144,7 +420,34 @@
     "text": "Not the inward mail",
     "enumeration": "7"
    },
-   "solution": "OUTPOST"
+   "solution": "OUTPOST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not the inward",
+       "at": 0,
+       "gives": "OUT",
+       "note": "what is not inward is going out"
+      },
+      {
+       "words": "mail",
+       "at": 15,
+       "gives": "POST",
+       "note": "post is the British word for mail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office clerk is sorting letters that are being sent away.",
+     "walkthrough": "There is no separate definition: the whole clue describes the two parts. British people say 'post' where Americans say 'mail'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -164,7 +467,34 @@
      }
     ]
    },
-   "solution": "FIREESCAPE"
+   "solution": "FIREESCAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The device Burns seems to have lacked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The device Burns seems to have lacked",
+       "at": 0,
+       "note": "the surname is also a verb, suggesting someone who was caught in a blaze with no way out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Burns looks like the Scottish poet Robert Burns; his name read as a verb suggests he was trapped in a blaze.",
+     "definitionFit": "Someone who burns evidently had no emergency staircase by which to get out of the building."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Burns"
+    }
+   }
   },
   {
    "number": 9,
@@ -178,7 +508,34 @@
     "text": "Superior to sirloin",
     "enumeration": "5"
    },
-   "solution": "RADON"
+   "solution": "BARON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superior to sirloin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Superior to sirloin",
+       "at": 0,
+       "note": "a larger and grander joint of beef, whose name is also a rank above a knight's 'Sir'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The sirloin was said in legend to have been knighted as 'Sir Loin'; the bigger double joint bears a title from the peerage, which outranks a knight.",
+     "definitionFit": "The joint of this name is a double sirloin left uncut at the backbone, and as a nobleman he outranks any 'Sir'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Superior"
+    }
+   }
   },
   {
    "number": 10,
@@ -192,7 +549,41 @@
     "text": "Go in and find fault with a workman",
     "enumeration": "9"
    },
-   "solution": "CARPENTER"
+   "solution": "CARPENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a workman",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "find fault with",
+       "at": 10,
+       "gives": "CARP",
+       "note": "to carp is to complain or criticise pettily"
+      },
+      {
+       "words": "Go in",
+       "at": 0,
+       "gives": "ENTER",
+       "note": "to go in is to enter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone walks in and criticises a labourer.",
+     "walkthrough": "The two instructions are printed in the opposite order to the one the answer needs.",
+     "definitionFit": "Someone who works in wood is one kind of skilled manual worker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fault"
+    }
+   }
   },
   {
    "number": 11,
@@ -206,7 +597,48 @@
     "text": "Lament about a stupid fellow in drink",
     "enumeration": "7"
    },
-   "solution": "WASSAIL"
+   "solution": "WASSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lament",
+       "at": 0,
+       "gives": "WAIL",
+       "note": "to lament is to wail"
+      },
+      {
+       "words": "a stupid fellow",
+       "at": 13,
+       "gives": "ASS",
+       "note": "an ass is a foolish person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bemoans a fool who has had too much alcohol.",
+     "walkthrough": "'In drink' looks like 'drunk', and 'about' like 'concerning'; here the drink is a festive one.",
+     "definitionFit": "It is the spiced ale or mulled wine traditionally drunk to people's health at Christmas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 12,
@@ -219,6 +651,36 @@
    "clue": {
     "text": "It would cause a sensation to suggest that pelts are metallic",
     "enumeration": "6"
+   },
+   "solution": "FURORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It would cause a sensation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FUR ORE",
+     "parts": [
+      {
+       "words": "to suggest that pelts are metallic",
+       "at": 27,
+       "note": "pelts are animal coats, and a metal-bearing rock is named straight after them, as if the one were the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Claiming that animal skins are made of metal would astonish everyone.",
+     "walkthrough": "The whole sentence sounds like one silly claim; only its second half builds the letters.",
+     "definitionFit": "A public uproar or craze is what something sensational stirs up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "metallic"
+    }
    }
   },
   {
@@ -239,7 +701,34 @@
      }
     ]
    },
-   "solution": "UPSIDEDOWN"
+   "solution": "UPSIDEDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dial this for 25",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dial this for 25",
+       "at": 0,
+       "note": "not a telephone number: it says how the four letters of 'Dial' must be turned to give the answer at 25"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dial' is not an instruction to telephone but a set of letters: stand them on their head in a down column and they give the answer at 25.",
+     "definitionFit": "Written inverted, the word 'Dial' supplies the answer to 25 Down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dial"
+    }
+   }
   },
   {
    "number": 14,
@@ -253,7 +742,32 @@
     "text": "Caesar claimed to hate them",
     "enumeration": "10"
    },
-   "solution": "FLATTERERS"
+   "solution": "FLATTERERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caesar claimed to hate them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Caesar claimed to hate them",
+       "at": 0,
+       "note": "a reference to Shakespeare's Julius Caesar, where Decius describes how to win the dictator over"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Shakespeare's 'Julius Caesar' (Act 2, Scene 1) Decius tells Caesar that he hates such people; Caesar agrees, and is thereby won over.",
+     "definitionFit": "Decius says Caesar professes to loathe people who offer insincere praise."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -273,7 +787,31 @@
      }
     ]
    },
-   "solution": "PENNAME"
+   "solution": "PENNAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's the author's",
+      "at": 0,
+      "meaning": "a writer may publish under an assumed identity"
+     },
+     {
+      "text": "is generally printed on what he writes with",
+      "at": 22,
+      "meaning": "the maker's brand usually appears on a writing instrument"
+     }
+    ],
+    "explanation": {
+     "surface": "A writer owns something that is marked on his writing instrument.",
+     "walkthrough": "The second half takes the words literally: the brand stamped on a fountain pen or biro.",
+     "definitionFit": "A writer's pseudonym belongs to the author, and the manufacturer's brand is what is marked on the instrument."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "author's"
+    }
+   }
   },
   {
    "number": 16,
@@ -287,7 +825,32 @@
     "text": "St. Michael (anag.)",
     "enumeration": "9"
    },
-   "solution": "ALCHEMIST"
+   "solution": "ALCHEMIST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the printed label is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "St. Michael",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the label alone tells the solver what to do with the saint's name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -301,7 +864,33 @@
     "text": "At large in fiction",
     "enumeration": "7"
    },
-   "solution": "LUNATIC"
+   "solution": "LUNATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At large in fiction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At large in fiction",
+       "at": 0,
+       "note": "a comic novel by J. Storer Clouston, published in 1899, has a title about an escaped asylum patient being at large"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'At large' is part of a book title: J. Storer Clouston's comic novel of 1899 about a man escaped from an asylum.",
+     "definitionFit": "Clouston's novel is called 'The Lunatic at Large', so this is who is on the loose in the story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "large"
+    }
+   }
   },
   {
    "number": 18,
@@ -315,7 +904,32 @@
     "text": "Unlawful",
     "enumeration": "7"
    },
-   "solution": "ILLICIT"
+   "solution": "ILLICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlawful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unlawful",
+       "at": 0,
+       "note": "a plain definition: forbidden by rule or statute"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare synonym with no wordplay, as old Times puzzles sometimes printed; the crossing letters confirm it.",
+     "definitionFit": "Both words describe something forbidden by statute or by custom."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -329,7 +943,48 @@
     "text": "The ruler gets a great deal and yet seems to be in want",
     "enumeration": "7"
    },
-   "solution": "LACKING"
+   "solution": "LACKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seems to be in want",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 10,
+       "note": "to get something is to have it added on, so one piece is joined to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a great deal",
+       "at": 15,
+       "gives": "LAC",
+       "note": "a lac (or lakh) is an Indian word for a hundred thousand, so a very large amount"
+      },
+      {
+       "words": "The ruler",
+       "at": 0,
+       "gives": "KING",
+       "note": "a king is a ruler"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is given plenty but still appears to be poor.",
+     "walkthrough": "A lac, also spelt lakh, is 100,000 in Indian counting, often said of rupees.",
+     "definitionFit": "Someone in want is without the things they need."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 20,
@@ -343,7 +998,34 @@
     "text": "The last place in which to do serious business",
     "enumeration": "7"
    },
-   "solution": "TOYSHOP"
+   "solution": "TOYSHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last place in which to do serious business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last place in which to do serious business",
+       "at": 0,
+       "note": "a retailer whose whole stock is for play, the opposite of being serious"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The last place' suggests the least suitable one: everything bought and sold there is meant for play.",
+     "definitionFit": "A retailer of playthings trades only in fun, so its business is never serious."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "serious"
+    }
+   }
   },
   {
    "number": 21,
@@ -357,7 +1039,33 @@
     "text": "All this in Doorn",
     "enumeration": "7"
    },
-   "solution": "HIGHEST"
+   "solution": "HIGHEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All this in Doorn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All this in Doorn",
+       "at": 0,
+       "note": "'this' stands for the word that follows 'All' in a title of the exiled German Kaiser, who lived at Doorn"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Doorn is the Dutch town where Kaiser Wilhelm II lived in exile after 1918; as emperor he had been styled the 'All-' something.",
+     "definitionFit": "Kaiser Wilhelm II, exiled to Doorn, was known as the 'All-Highest', so this word completes his title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "All"
+    }
+   }
   },
   {
    "number": 22,
@@ -371,7 +1079,32 @@
     "text": "Shun",
     "enumeration": "6"
    },
-   "solution": "ESCHEW"
+   "solution": "ESCHEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shun",
+       "at": 0,
+       "note": "a plain definition: to avoid or keep away from on purpose"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare synonym with no wordplay, as old Times puzzles sometimes printed; the crossing letters confirm it.",
+     "definitionFit": "Both verbs mean to avoid something deliberately."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -385,7 +1118,45 @@
     "text": "In Australia I follow the curve",
     "enumeration": "7"
    },
-   "solution": "BENDIGO"
+   "solution": "BENDIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Australia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the curve",
+       "at": 22,
+       "gives": "BEND",
+       "note": "a curve in a road is a bend"
+      },
+      {
+       "words": "I",
+       "at": 13
+      },
+      {
+       "words": "follow",
+       "at": 15,
+       "gives": "GO",
+       "note": "to follow a road or course is to go along it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver down under steers round a corner.",
+     "walkthrough": "The curve comes first because 'I follow' it. The place is a gold-rush city in Victoria.",
+     "definitionFit": "This is a city in the state of Victoria, so it is found in that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,7 +1169,34 @@
    "clue": {
     "text": "Originator of \"Black Friday\"?"
    },
-   "solution": "DEFOE"
+   "solution": "DEFOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Originator of \"Black Friday\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Originator of \"Black Friday\"?",
+       "at": 0,
+       "note": "Friday is a person here: the islander who becomes Robinson Crusoe's companion, so his creator is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Black Friday' suggests a day of financial disaster; Friday is the islander befriended by the castaway Robinson Crusoe.",
+     "definitionFit": "The novelist who wrote 'Robinson Crusoe' invented the character called Man Friday."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Friday"
+    }
+   }
   },
   {
    "number": 25,
@@ -412,7 +1210,42 @@
     "text": "Deposited face upwards",
     "enumeration": "4"
    },
-   "solution": "LAID"
+   "solution": "LAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deposited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upwards",
+       "at": 15,
+       "note": "upwards in a down entry means reading from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "face",
+       "at": 10,
+       "gives": "DIAL",
+       "note": "a dial is the face of a clock, and slang for a person's face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been put down with its front showing.",
+     "walkthrough": "'Face upwards' looks like a position, as with a playing card; split it into a thing and a direction.",
+     "definitionFit": "To deposit something is to put it down, and this is the past tense of such a verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "face"
+    }
+   }
   },
   {
    "number": 26,
@@ -426,7 +1259,39 @@
     "text": "A saraband performed without an orchestra",
     "enumeration": "4"
    },
-   "solution": "ASAR"
+   "solution": "ASAR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "performed without",
+       "at": 11,
+       "note": "doing without something means it is absent, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A saraband",
+       "at": 0
+      },
+      {
+       "words": "an orchestra",
+       "at": 29,
+       "gives": "ABAND",
+       "note": "an orchestra is a band, here with its article 'a'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stately Spanish dance takes place with no musicians playing.",
+     "walkthrough": "There is no definition. The result is a geologist's plural for long ridges of glacial gravel, also called eskers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -440,7 +1305,32 @@
     "text": "Riot in age (anag.)",
     "enumeration": "9"
    },
-   "solution": "ORIGINATE"
+   "solution": "ORIGINATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the printed label is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Riot in age",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the label alone tells the solver what to do with the three words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -454,7 +1344,45 @@
     "text": "They sound more likely to bolt than hop",
     "enumeration": "5"
    },
-   "solution": "FLEAS"
+   "solution": "FLEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They sound more likely to bolt than hop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FLEAS",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 5,
+       "note": "to sound like something is to share its pronunciation, though the spelling differs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more likely to bolt than hop",
+       "at": 11,
+       "gives": "FLEES",
+       "note": "someone who bolts flees, or runs away"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some creatures seem readier to run away than to jump.",
+     "walkthrough": "Going by the ear they run away; in fact these insects are famous for jumping.",
+     "definitionFit": "These tiny insects travel by hopping, though their name heard aloud suggests running away."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bolt"
+    }
+   }
   },
   {
    "number": 29,
@@ -468,7 +1396,33 @@
     "text": "Young's thoughts",
     "enumeration": "5"
    },
-   "solution": "NIGHT"
+   "solution": "NIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young's thoughts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Young's thoughts",
+       "at": 0,
+       "note": "Edward Young was an eighteenth-century English poet; the missing word begins the usual title of his best-known work, before 'Thoughts'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Young is a surname, not youth: Edward Young, an English poet of the 1740s, wrote a long meditation on death.",
+     "definitionFit": "Edward Young's famous poem is known as 'Night Thoughts', so this is the kind of thoughts he had."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Young's"
+    }
+   }
   },
   {
    "number": 30,
@@ -482,7 +1436,34 @@
     "text": "He is not likely to do business on the nod",
     "enumeration": "9"
    },
-   "solution": "DISSENTER"
+   "solution": "DISSENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is not likely to do business on the nod",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is not likely to do business on the nod",
+       "at": 0,
+       "note": "'on the nod' means by general agreement without a formal vote, which a person who disagrees would prevent"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'On the nod' is British slang for passing something by silent agreement, and also for buying on credit; someone who objects never nods.",
+     "definitionFit": "A person who disagrees will not give the silent assent that lets a matter pass."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nod"
+    }
+   }
   }
  ]
 }
