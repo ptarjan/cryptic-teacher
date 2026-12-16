@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 32 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "34 entries, 70 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
   "printed": {
    "1-down": "ALSORAN",
    "2-across": "CONFIDENTIAL",
@@ -52,8 +52,18 @@
    "31-across": "PANTECHNICON",
    "32-across": "METRE",
    "33-across": "SCENESHIFTER"
+  },
+  "looked": {
+   "25-down": {
+    "answer": "DEVERE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -73,7 +83,34 @@
      }
     ]
    },
-   "solution": "ALSORAN"
+   "solution": "ALSORAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no place for him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's no place for him",
+       "at": 0,
+       "note": "a place in racing is a finish in the first few, so this is a runner who does not get one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like someone unwanted or left out; 'place' is the racing word for finishing among the first three or so.",
+     "definitionFit": "A horse listed at the foot of a race result finished outside the places."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +134,34 @@
    "group": [
     "2-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable office employee in a trust company",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable office employee in a trust company",
+       "at": 0,
+       "note": "trust is meant as reliance on someone's discretion, and the employee is one who handles private papers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A trust company is a financial firm, but 'trust' is also what you place in someone who keeps secrets.",
+     "definitionFit": "An office worker given secret correspondence to handle must be trusted, so suits a company built on trust."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trust"
+    }
+   }
   },
   {
    "number": 2,
@@ -111,7 +175,33 @@
     "text": "What the other sort of clue does",
     "enumeration": "7"
    },
-   "solution": "CROSSES"
+   "solution": "CROSSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the other sort of clue does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the other sort of clue does",
+       "at": 0,
+       "note": "this clue runs down the grid, so the other sort is one whose answer runs the other way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The other sort' suggests a different style of clue, such as a plain one. This is a down clue, so think of the direction of the rest.",
+     "definitionFit": "An answer running the other way intersects this one in the grid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 3,
@@ -122,10 +212,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "State 'of the musical comedy stage",
+    "text": "State of the musical comedy stage",
     "enumeration": "8"
    },
-   "solution": "OKLAHOMA"
+   "solution": "OKLAHOMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State of the musical comedy stage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "State of the musical comedy stage",
+       "at": 0,
+       "note": "state is meant as one of the fifty in America, and the stage is where a famous show bears its name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as a report on the condition of musical theatre. 'State' is an American one, and the show is by Rodgers and Hammerstein, from 1943.",
+     "definitionFit": "This member of the USA gave its name to a hit Broadway show."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 4,
@@ -145,7 +262,50 @@
      }
     ]
    },
-   "solution": "FAMILYLIFE"
+   "solution": "FAMILYLIFE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fife",
+       "at": 20
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "It makes",
+         "at": 0,
+         "note": "whatever makes something puts the parts together in a new form, so these letters are to be rebuilt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Amy ill",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish county's domestic pressures are damaging a woman's health.",
+     "walkthrough": "'Ill' looks like the anagram signal but its letters are needed in the mixture. Fife is a Scottish county, and the clue has no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ill"
+    }
+   }
   },
   {
    "number": 5,
@@ -159,7 +319,34 @@
     "text": "Not Byron's \"arrowy\" river",
     "enumeration": "4"
    },
-   "solution": "DART"
+   "solution": "DART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not Byron's \"arrowy\" river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not Byron's \"arrowy\" river",
+       "at": 0,
+       "note": "a river whose name is also that of a small pointed missile, though not the river the poet called arrowy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Byron wrote of 'the blue rushing of the arrowy Rhone' in Childe Harold. The river wanted is in Devon, in south-west England, and is arrowy in name.",
+     "definitionFit": "This Devon river shares its name with a small missile thrown or shot like an arrow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arrowy"
+    }
+   }
   },
   {
    "number": 6,
@@ -170,10 +357,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Obviously' she needed a comb",
+    "text": "Obviously she needed a comb",
     "enumeration": "6"
    },
-   "solution": "NEAERA"
+   "solution": "NEAERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously she needed a comb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obviously she needed a comb",
+       "at": 0,
+       "note": "this points to a woman in poetry who is remembered for her tangled hair"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It depends on Milton's Lycidas, where shepherds sport 'with the tangles' of a nymph's hair. Tangles call for a comb.",
+     "definitionFit": "Milton's nymph is famous for the tangles in her hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 7,
@@ -193,7 +406,32 @@
      }
     ]
    },
-   "solution": "IDIOTBOY"
+   "solution": "IDIOTBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young Foy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Young Foy",
+       "at": 0,
+       "note": "Foy is the surname of Betty and her son Johnny in a ballad by Wordsworth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It is a literary reference. Wordsworth's poem of 1798 tells how Betty Foy sends her son Johnny by night to fetch a doctor; its title describes him.",
+     "definitionFit": "Johnny Foy, the simple lad sent on horseback for the doctor, is the title character of Wordsworth's ballad."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -207,7 +445,32 @@
     "text": "Early gin (anag.)",
     "enumeration": "8"
    },
-   "solution": "LAYERING"
+   "solution": "LAYERING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 10,
+       "note": "anag. is the standard short form of anagram, so the letters beside it are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Early gin",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram with no definition, common in older puzzles. The result is a gardener's way of growing new plants from bent-down shoots."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -240,7 +503,34 @@
      }
     ]
    },
-   "solution": "OLDMORTALITY"
+   "solution": "OLDMORTALITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel opposite of the birthrate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Novel opposite of the birthrate",
+       "at": 0,
+       "note": "novel is a noun here, a work of fiction, and its title contains the word for the rate at which people die"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Novel' looks like an adjective meaning new, but it is a book: one by Walter Scott, published in 1816. The first word of its title is not separately clued.",
+     "definitionFit": "Scott's book has a title naming the death rate, which is what one sets against births."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Novel"
+    }
+   }
   },
   {
    "number": 11,
@@ -251,10 +541,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "So Pam has become a shepherdess'",
+    "text": "So Pam has become a shepherdess",
     "enumeration": "5"
    },
-   "solution": "MOPSA"
+   "solution": "MOPSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a shepherdess",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "has become",
+       "at": 7,
+       "note": "to become is to turn into something else, so the letters take a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So Pam",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Pam has taken up a new career looking after sheep.",
+     "walkthrough": "The shepherdess is a minor character in Shakespeare's The Winter's Tale.",
+     "definitionFit": "In The Winter's Tale she is one of the country girls at the sheep-shearing feast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "become"
+    }
+   }
   },
   {
    "number": 12,
@@ -278,7 +601,34 @@
    "group": [
     "12-across",
     "13-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result of a really big blow-out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Result of a really big blow-out",
+       "at": 0,
+       "note": "blow-out is taken as an explosion that blows the earth out, not a burst tyre or a huge meal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A blow-out is usually a burst tyre or, in British slang, a lavish meal. Here earth is blown out by artillery.",
+     "definitionFit": "When a large artillery round explodes it leaves a hole in the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow-out"
+    }
+   }
   },
   {
    "number": 13,
@@ -302,10 +652,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Artistically it is something, of a relief",
+    "text": "Artistically it is something of a relief",
     "enumeration": "5"
    },
-   "solution": "CAMEO"
+   "solution": "CAMEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artistically it is something of a relief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Artistically it is something of a relief",
+       "at": 0,
+       "note": "relief is meant as raised carving, where the design stands out from its background"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Something of a relief' normally means a comfort. In art, relief is carving that stands out from its background.",
+     "definitionFit": "A small gem or shell carved with a raised design is a kind of relief work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relief"
+    }
+   }
   },
   {
    "number": 15,
@@ -325,7 +702,34 @@
      }
     ]
    },
-   "solution": "SNEAKTHIEF"
+   "solution": "SNEAKTHIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who steals along and steals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who steals along and steals",
+       "at": 0,
+       "note": "the first steals means moves quietly, and the second means takes what belongs to others"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Steals' is used in two senses: creeping about, then robbing.",
+     "definitionFit": "Such a robber creeps in unnoticed, without force, and takes things."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "steals"
+    }
+   }
   },
   {
    "number": 16,
@@ -336,7 +740,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Hailed in song-",
+    "text": "Hailed in song",
     "enumeration": "7,4",
     "separators": [
      {
@@ -349,7 +753,32 @@
    "group": [
     "16-across",
     "17-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hailed in song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hailed in song",
+       "at": 0,
+       "note": "this points to an old part-song whose opening words greet the start of the day"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Hail' is the first word of a once popular glee by Reginald Spofforth, about 1810. The next two words of its first line are wanted.",
+     "definitionFit": "Spofforth's glee opens by greeting the cheerful dawn with the word 'Hail'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -376,7 +805,34 @@
     "text": "Councils who get them would doubtless prefer better examples",
     "enumeration": "8"
    },
-   "solution": "PRECEPTS"
+   "solution": "PRECEPTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Councils who get them would doubtless prefer better examples",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Councils who get them would doubtless prefer better examples",
+       "at": 0,
+       "note": "this plays on an official demand for money sent to a council, and on the proverb ranking example above moral instruction"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Britain, one authority can issue a council with a demand for money to be raised from local rates. The proverb says that example is better than moral instruction.",
+     "definitionFit": "Councils receive these as demands for funds; the proverb holds that a good example is better than such instructions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "examples"
+    }
+   }
   },
   {
    "number": 19,
@@ -390,7 +846,33 @@
     "text": "One who can strikes with impunity",
     "enumeration": "8"
    },
-   "solution": "OUTRANGE"
+   "solution": "OUTRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who can strikes with impunity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who can strikes with impunity",
+       "at": 0,
+       "note": "a verb is to be understood after can: to be able to hit from farther away than the enemy can"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Can' seems to run into 'strikes', as if the grammar were wrong. Pause after 'can': the answer is the verb left out there.",
+     "definitionFit": "A gun able to fire farther than the enemy's can hit without being hit back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strikes"
+    }
+   }
   },
   {
    "number": 20,
@@ -401,10 +883,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Chaff, with: volume in-town",
+    "text": "Chaff with volume in town",
     "enumeration": "8"
    },
-   "solution": "BRANTOME"
+   "solution": "BRANTOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chaff",
+       "at": 0,
+       "gives": "BRAN",
+       "note": "bran is husk separated from grain, loosely the same stuff as chaff"
+      },
+      {
+       "words": "volume",
+       "at": 11,
+       "gives": "TOME",
+       "note": "a tome is a large book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noisy teasing is going on in the streets of a town.",
+     "walkthrough": "'Chaff' suggests banter and 'volume' loudness, but they are husks and a book. The town is in the Dordogne, in south-west France.",
+     "definitionFit": "It is a small place in the Dordogne, known for its abbey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "volume"
+    }
+   }
   },
   {
    "number": 21,
@@ -415,10 +931,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Profligate a wheel in France",
+    "text": "Profligate a-wheel in France",
     "enumeration": "4"
    },
-   "solution": "ROUE"
+   "solution": "ROUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profligate",
+      "at": 0,
+      "meaning": "a noun here: a dissolute man, a rake"
+     },
+     {
+      "text": "a-wheel in France",
+      "at": 11,
+      "meaning": "the French word for a wheel, which has an acute accent when it means broken on one"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'A-wheel' suggests a rake on a cycling tour, but 'in France' asks for the French word. The English sense comes from it: such a man was said to deserve breaking on the wheel.",
+     "definitionFit": "A debauched man in English; in French the same letters, without an accent, name the round thing on a cart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "a-wheel"
+    }
+   }
   },
   {
    "number": 22,
@@ -432,7 +970,33 @@
     "text": "According to Brutus men's are tidal",
     "enumeration": "7"
    },
-   "solution": "AFFAIRS"
+   "solution": "AFFAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "According to Brutus men's are tidal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "According to Brutus men's are tidal",
+       "at": 0,
+       "note": "this points to a line of Brutus in Shakespeare's Julius Caesar about a tide that men must take at the flood"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Julius Caesar, Brutus says 'There is a tide' in something belonging to men, 'which, taken at the flood, leads on to fortune'. The missing noun is wanted.",
+     "definitionFit": "Brutus says men's business and dealings have a tide that should be taken at the flood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tidal"
+    }
+   }
   },
   {
    "number": 23,
@@ -446,7 +1010,33 @@
     "text": "Like the stuff of ambition",
     "enumeration": "7"
    },
-   "solution": "STERNER"
+   "solution": "STERNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the stuff of ambition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the stuff of ambition",
+       "at": 0,
+       "note": "this points to Mark Antony's remark on what ambition should be made of, in Julius Caesar"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Shakespeare's Julius Caesar, Antony says Caesar wept for the poor, and that ambition should be made of tougher 'stuff'. His adjective is wanted.",
+     "definitionFit": "Antony's comparative describes the harder material from which ambition ought to be made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
+   }
   },
   {
    "number": 24,
@@ -460,7 +1050,42 @@
     "text": "Weep about a dead queen",
     "enumeration": "7"
    },
-   "solution": "CANNERY"
+   "solution": "CANNERY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Weep",
+       "at": 0,
+       "gives": "CRY",
+       "note": "to cry is to weep"
+      },
+      {
+       "words": "a dead queen",
+       "at": 11,
+       "gives": "ANNE",
+       "note": "Anne reigned in Britain from 1702 to 1714, and 'Queen Anne's dead' is a British saying for stale news"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is in tears over the death of a monarch.",
+     "walkthrough": "'About' looks like the cause of the tears. The clue has no definition; the result is a factory that packs food in tins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -471,7 +1096,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Name, it seems, of a hundred carls",
+    "text": "Name, it seems, of a hundred earls",
     "enumeration": "2,4",
     "separators": [
      {
@@ -479,6 +1104,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name, it seems, of a hundred earls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Name, it seems, of a hundred earls",
+       "at": 0,
+       "note": "this points to a proud lady in a Tennyson poem, called the daughter of a hundred earls"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Tennyson's poem addresses Lady Clara, 'the daughter of a hundred earls'. Her surname is therefore, it seems, theirs too; it was also that of the real Earls of Oxford.",
+     "definitionFit": "Tennyson's haughty Lady Clara bears this surname, and he calls her the daughter of a hundred earls."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -490,10 +1141,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "Not quite finally in the' mountains",
+    "text": "Not quite finally in the mountains",
     "enumeration": "5"
    },
-   "solution": "ATLAS"
+   "solution": "ATLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the mountains",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not quite",
+       "at": 0,
+       "note": "not quite means falling just short of complete, so the end is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finally",
+       "at": 10,
+       "gives": "ATLAST",
+       "note": "at last means finally"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Climbers have almost reached the peaks after a long journey.",
+     "walkthrough": "The mountains are a range in north-west Africa.",
+     "definitionFit": "This is the range running through Morocco, Algeria and Tunisia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finally"
+    }
+   }
   },
   {
    "number": 27,
@@ -517,7 +1206,34 @@
    "group": [
     "27-across",
     "28-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's laid at an angle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's laid at an angle",
+       "at": 0,
+       "note": "an angle is taken as the place where two walls of a building meet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'At an angle' usually means slanting. Here it is the angle where two walls meet, and 'laid' is the builder's word.",
+     "definitionFit": "This block is set where two walls of a building meet, often with a ceremony."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "angle"
+    }
+   }
   },
   {
    "number": 28,
@@ -541,10 +1257,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "He's concealed in the bush, ahead .",
+    "text": "He's concealed in the bush ahead",
     "enumeration": "4"
    },
-   "solution": "SHAH"
+   "solution": "SHAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "concealed in",
+       "at": 5,
+       "note": "something concealed in a phrase lies out of sight within its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bush ahead",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is lying in wait among the shrubs in front.",
+     "walkthrough": "'He' is all the definition there is, so the hiding place must supply the rest: a title once used by the ruler of Iran.",
+     "definitionFit": "The pronoun stands for a male person, here the former monarch of Iran."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -555,10 +1303,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Sort 'of call from the elephant house",
+    "text": "Sort of call from the elephant house",
     "enumeration": "5"
    },
-   "solution": "TRUNK"
+   "solution": "TRUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of call from the elephant house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of call from the elephant house",
+       "at": 0,
+       "note": "the call is by telephone over a long distance, and the elephant house suggests the animal's long nose"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like an animal's trumpeting at the zoo. In Britain a long-distance telephone call once went by the name of the elephant's nose.",
+     "definitionFit": "Long-distance telephone calls in Britain had this name, which is also that of an elephant's nose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 31,
@@ -572,7 +1347,30 @@
     "text": "Vehicle of all trades",
     "enumeration": "12"
    },
-   "solution": "PANTECHNICON"
+   "solution": "PANTECHNICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle",
+      "at": 0,
+      "meaning": "a large van for moving furniture, in British use"
+     },
+     {
+      "text": "of all trades",
+      "at": 8,
+      "meaning": "the word's Greek parts mean all and relating to the arts or crafts"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It echoes 'jack of all trades'. The van was named after a London building of the 1830s meant for selling all kinds of craft work, later a furniture store.",
+     "definitionFit": "A British furniture van; its name comes from the Greek for 'all' and 'belonging to the crafts'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trades"
+    }
+   }
   },
   {
    "number": 32,
@@ -586,7 +1384,41 @@
     "text": "Where engineers are encountered in a measure",
     "enumeration": "5"
    },
-   "solution": "METRE"
+   "solution": "METRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a measure",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "encountered",
+       "at": 20,
+       "gives": "MET",
+       "note": "met means encountered"
+      },
+      {
+       "words": "engineers",
+       "at": 6,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Technical staff are to be found taking part in some planned action.",
+     "walkthrough": "'Engineers are encountered' gives the two pieces in the other order: they are met.",
+     "definitionFit": "It is a unit of length, a little over a yard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 33,
@@ -597,7 +1429,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "He.. makes set changes",
+    "text": "He makes set changes",
     "enumeration": "5,7",
     "separators": [
      {
@@ -606,7 +1438,34 @@
      }
     ]
    },
-   "solution": "SCENESHIFTER"
+   "solution": "SCENESHIFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He makes set changes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He makes set changes",
+       "at": 0,
+       "note": "set is meant as the scenery on a stage, and the changes are those between parts of a play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Set changes' could be fixed alterations, or the end of a set in tennis. This set is stage scenery.",
+     "definitionFit": "A theatre stagehand moves the scenery between parts of a play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "set"
+    }
+   }
   }
  ]
 }
