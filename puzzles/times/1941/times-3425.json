@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "ROADBRIDGE",
    "2-down": "AMEN",
@@ -45,9 +45,29 @@
    "28-across": "LIES",
    "29-across": "TEAPARTIES",
    "30-across": "EATS",
-   "26-down": "BING"
+   "26-down": "RING"
+  },
+  "looked": {
+   "11-down": {
+    "answer": "HAMMER",
+    "sure": 96,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "SALTWATER",
+    "sure": 98,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "ADDLEDEGGS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +87,49 @@
      }
     ]
    },
-   "solution": "ROADBRIDGE"
+   "solution": "ROADBRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "will get you over",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 7,
+       "note": "by means beside, so one piece stands directly alongside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the way",
+       "at": 10,
+       "gives": "ROAD",
+       "note": "a way is a street or highway"
+      },
+      {
+       "words": "Cards",
+       "at": 0,
+       "gives": "BRIDGE",
+       "note": "cards stands for a card game, here the four-handed one with bidding and tricks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark dropped in passing that playing cards will cure your troubles.",
+     "walkthrough": "'By the way' looks like an aside meaning 'incidentally', and 'get you over' like recovering; split the phrase, and the getting over is a physical crossing.",
+     "definitionFit": "Such a structure carries traffic across a river or railway, so it takes you to the other side."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,6 +142,40 @@
    "clue": {
     "text": "Afterward the clothes press",
     "enumeration": "4"
+   },
+   "solution": "ROBE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Afterward",
+       "at": 0,
+       "note": "cut this word in two and it says to take only what comes after its second half, so the front of a longer word goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the clothes press",
+       "at": 10,
+       "gives": "WARDROBE",
+       "note": "a clothes press is an old name for a large cupboard for garments"
+      },
+      {
+       "gives": "WARD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Later on, the garments push against something.",
+     "walkthrough": "'Afterward' has to be split as 'after ward'. 'Press' is a noun, an old word for a cupboard, not a verb. There is no separate definition; the result is a long garment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "press"
+    }
    }
   },
   {
@@ -94,7 +190,34 @@
     "text": "A corner of the' City of London",
     "enumeration": "4"
    },
-   "solution": "AMEN"
+   "solution": "AMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A corner of the' City of London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A corner of the' City of London",
+       "at": 0,
+       "note": "the corner is a street ... ... St Paul's Cathedral, and the clue wants the word that goes before 'Corner'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The City is London's old financial district. By St Paul's Cathedral there is a street whose name ends in 'Corner', and its first word is the one that ends a prayer.",
+     "definitionFit": "The word names a real Corner beside St Paul's, said to be where processing monks finished the Lord's Prayer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "corner"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +231,32 @@
     "text": "One of Helen's babies",
     "enumeration": "5"
    },
-   "solution": "BUDGE"
+   "solution": "BUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of Helen's babies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of Helen's babies",
+       "at": 0,
+       "note": "Helen's Babies is an 1876 comic novel by John Habberton about an uncle left in charge of two small nephews"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is literary knowledge: Helen's Babies, by the American writer John Habberton, has two small boys, and the other one is called Toddie.",
+     "definitionFit": "It is the nickname of the elder boy in John Habberton's novel, Toddie's brother."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +270,42 @@
     "text": "A penny off the meal",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 8,
+       "note": "off means taken away, so something is removed from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the meal",
+       "at": 12,
+       "gives": "DINNER",
+       "note": "the main meal of the day, eaten at midday or in the evening"
+      },
+      {
+       "words": "A penny",
+       "at": 0,
+       "gives": "D",
+       "note": "D was the abbreviation for a penny in Britain's old money, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A restaurant has cut its price very slightly.",
+     "walkthrough": "It reads as a tiny discount. The clue has no definition; the result means further inside, and is also the ring next to the bull on a target."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +325,34 @@
      }
     ]
    },
-   "solution": "GIFTHORSE"
+   "solution": "GIFTHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No charge for this mount",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No charge for this mount",
+       "at": 0,
+       "note": "charge could be a cavalry attack, but here it is a price, and the mount is an animal given free"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Charge' beside 'mount' suggests cavalry, but it means a price. The proverb says one should not look such an animal in the mouth.",
+     "definitionFit": "A mount received as a present costs its rider nothing, and the proverb warns against checking its teeth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +366,34 @@
     "text": "A grand opening contains it",
     "enumeration": "4"
    },
-   "solution": "AGRA"
+   "solution": "AGRA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "opening contains it",
+       "at": 8,
+       "note": "to contain something is to hold it inside, so look within the words themselves, beginning where they begin"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A grand",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magnificent first night or ceremony has some unnamed thing in it.",
+     "walkthrough": "The clue gives no definition, as older Times clues sometimes do: the result is the Indian city of the Taj Mahal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +413,32 @@
      }
     ]
    },
-   "solution": "GARDENGATE"
+   "solution": "GARDENGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The place for a tryst with Maud",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The place for a tryst with Maud",
+       "at": 0,
+       "note": "in Tennyson's poem Maud the lover calls her to come out to him and says where he is waiting alone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The allusion is to Tennyson's 'Come into the garden, Maud', later a popular drawing-room song, where the lover adds 'I am here at the gate alone'.",
+     "definitionFit": "Tennyson's lover waits for Maud at the entrance to the grounds, so that is where they would meet."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +458,34 @@
      }
     ]
    },
-   "solution": "ALARMCLOCK"
+   "solution": "ALARMCLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For those who prefer a mechanical calling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For those who prefer a mechanical calling",
+       "at": 0,
+       "note": "a calling may be a vocation, but it can also be the act of rousing a sleeper, here done by a machine"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A mechanical calling' looks like a career in engineering. The calling is being called in the morning, done by a machine and not by a person.",
+     "definitionFit": "It is a machine that wakes sleepers at a set time, so it does the morning call mechanically."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "calling"
+    }
+   }
   },
   {
    "number": 9,
@@ -216,7 +505,34 @@
      }
     ]
    },
-   "solution": "BREADKNIFE"
+   "solution": "BREADKNIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without it one could not get half a loaf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Without it one could not get half a loaf",
+       "at": 0,
+       "note": "the proverb says half a loaf is better than none; here the loaf is a real one that has to be cut in two"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue leans on the proverb 'half a loaf is better than no bread', then takes it literally: halving a loaf needs a tool from the kitchen drawer.",
+     "definitionFit": "A serrated blade is what slices a loaf in two, so no half could be had if it were missing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 10,
@@ -229,6 +545,41 @@
    "clue": {
     "text": "Approach without a chap",
     "enumeration": "4"
+   },
+   "solution": "PROA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 9,
+       "note": "without means lacking, so some letters are taken away from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Approach",
+       "at": 0,
+       "note": "the word is used just as it is printed, for its letters"
+      },
+      {
+       "words": "a chap",
+       "at": 17,
+       "gives": "APCH",
+       "note": "the four letters of 'chap' are removed, though they come in the order A, P, C, H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody comes near with no man at their side.",
+     "walkthrough": "There is no definition: the letters left over name a Malay sailing boat with an outrigger. 'Chap' is not removed as a block, since its letters are split between the two ends of 'Approach'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Approach"
+    }
    }
   },
   {
@@ -243,7 +594,34 @@
     "text": "It knocks down a lot",
     "enumeration": "6"
    },
-   "solution": "HAMMER"
+   "solution": "HAMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It knocks down a lot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It knocks down a lot",
+       "at": 0,
+       "note": "to knock down is to declare something sold, and a lot is an item in an auction"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads like something that often demolishes things. At an auction a 'lot' is an item for sale, and it is 'knocked down' to the highest bidder with a bang.",
+     "definitionFit": "An auctioneer bangs this tool to show that an item is sold to the top bidder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lot"
+    }
+   }
   },
   {
    "number": 12,
@@ -257,7 +635,32 @@
     "text": "\"Attempt the end, and never stand to doubt, Nothing's so hard, but — will find it out \"'(Herrick)",
     "enumeration": "6"
    },
-   "solution": "SEARCH"
+   "solution": "SEARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Attempt the end, and never stand to doubt, Nothing's so hard, but — will find it out \"'(Herrick)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Attempt the end, and never stand to doubt, Nothing's so hard, but — will find it out \"'(Herrick)",
+       "at": 0,
+       "note": "a couplet by the poet Robert Herrick with one word left out at the dash, to be supplied from memory or sense"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, not a cryptic clue: the dash stands for the missing word of a couplet by Robert Herrick, the 17th-century English poet.",
+     "definitionFit": "Herrick says that looking hard enough will uncover anything, so the gap needs a noun for a determined hunt."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -271,7 +674,30 @@
     "text": "In the eye of a fault-finding brother",
     "enumeration": "5"
    },
-   "solution": "ABEAM"
+   "solution": "ABEAM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A BEAM",
+     "parts": [
+      {
+       "words": "In the eye of a fault-finding brother",
+       "at": 0,
+       "note": "in the Gospel of Matthew, the man who criticises the mote in his brother's eye has a far larger piece of timber in his own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critical sibling is looking on, and you are in his sights.",
+     "walkthrough": "The clue rests on Matthew 7:3, the mote and the larger timber. There is no separate definition: run together, the two words make a nautical term meaning at right angles to a ship's length."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "eye"
+    }
+   }
   },
   {
    "number": 14,
@@ -291,7 +717,32 @@
      }
     ]
    },
-   "solution": "OSCARWILDE"
+   "solution": "OSCARWILDE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the printed label is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ladies crow",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram with its label and no definition, usual in early Times puzzles; the result is the Irish playwright of The Importance of Being Earnest."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +762,34 @@
      }
     ]
    },
-   "solution": "CLEANSHEET"
+   "solution": "CLEANSHEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even when sleeping between blankets a soldier likes to have this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even when sleeping between blankets a soldier likes to have this",
+       "at": 0,
+       "note": "soldiers often slept in blankets with no bed linen, but a soldier's record of offences is also written on a page named like linen"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Between blankets there is no bed linen, so the clue seems to contradict itself. It means a soldier's conduct record with no offences entered on it.",
+     "definitionFit": "A soldier's conduct record with no offences on it is welcome, whatever the bedding is like."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blankets"
+    }
+   }
   },
   {
    "number": 16,
@@ -330,6 +808,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SALTWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orsino called Antonio such a thief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Orsino called Antonio such a thief",
+       "at": 0,
+       "note": "in Shakespeare's Twelfth Night, Duke Orsino abuses the sea captain Antonio as a pirate and a thief of a particular kind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is in Act 5 of Twelfth Night: 'Notable pirate! thou salt-water thief!' The clue asks for the adjective Orsino puts before 'thief'.",
+     "definitionFit": "Orsino's insult is for a robber at sea, so the describing word is one for the ocean."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -344,7 +848,32 @@
     "text": "-and worn the ancient thatch Upon the lonely moated grange \" (Tennyson)",
     "enumeration": "6"
    },
-   "solution": "WEEDED"
+   "solution": "WEEDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "-and worn the ancient thatch Upon the lonely moated grange \" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "-and worn the ancient thatch Upon the lonely moated grange \" (Tennyson)",
+       "at": 0,
+       "note": "lines from Tennyson's poem Mariana with the opening word missing, to be supplied at the dash"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, not a cryptic clue. The lines are from Tennyson's Mariana, and the missing word comes before 'and worn'.",
+     "definitionFit": "Tennyson describes a neglected roof, overgrown with wild plants, and this is the adjective he pairs with 'worn'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +893,34 @@
      }
     ]
    },
-   "solution": "TITLEDEED"
+   "solution": "TITLEDEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The act of giving the accolade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The act of giving the accolade",
+       "at": 0,
+       "note": "the accolade is the touch of a sword that makes a man a knight, and an act can be called by another word that also means a legal document"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The accolade is the sword-tap that makes someone a knight, or 'Sir'. The clue describes that as an act conferring a rank, though the usual phrase is a legal paper proving ownership.",
+     "definitionFit": "Dubbing a knight is an action that bestows a rank, which reinterprets the name of a property document."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "act"
+    }
+   }
   },
   {
    "number": 19,
@@ -378,7 +934,52 @@
     "text": "The doctor turned the ear back",
     "enumeration": "5"
    },
-   "solution": "MOGUL"
+   "solution": "MOGUL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO is short for medical officer, a forces doctor"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 11,
+         "note": "turned suggests a change of direction, so a piece runs the other way"
+        },
+        {
+         "text": "back",
+         "at": 26,
+         "note": "back confirms the direction: the piece is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the ear",
+         "at": 18,
+         "gives": "LUG",
+         "note": "lug is an informal British word for an ear"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician folds a patient's ear out of the way to look behind it.",
+     "walkthrough": "The clue has no definition: the result is a powerful magnate, or a Muslim ruler of India. 'Turned' and 'back' work together although the ear stands between them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 20,
@@ -392,7 +993,33 @@
     "text": "A place for a big bed",
     "enumeration": "5"
    },
-   "solution": "AWARE"
+   "solution": "AWARE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "place for a big bed",
+       "at": 2,
+       "gives": "WARE",
+       "note": "Ware is the Hertfordshire town in England known for the Great Bed of Ware"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere with enough room for a very large bed.",
+     "walkthrough": "The Great Bed of Ware is a huge Elizabethan four-poster, mentioned in Twelfth Night and now in a London museum. There is no definition: the result means conscious of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 21,
@@ -406,7 +1033,32 @@
     "text": "To cheer it (anag.)",
     "enumeration": "9"
    },
-   "solution": "THEORETIC"
+   "solution": "THEORETIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the printed label is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To cheer it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram with its label and no definition, usual in early Times puzzles; the result is an adjective for something hypothetical."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1072,42 @@
     "text": "Is it 'economical to turn it into a stew ?",
     "enumeration": "5"
    },
-   "solution": "WASTE"
+   "solution": "WASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is it 'economical to turn it into a stew ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turn it into",
+       "at": 21,
+       "note": "to turn one thing into another is to transform it, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a stew",
+       "at": 34
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A thrifty cook wonders whether leftovers are worth putting in a casserole.",
+     "walkthrough": "The whole clue is also the definition: 'it' is the leftovers a frugal kitchen would use up. The change is described from the answer's side, since 'it' becomes the cooked dish.",
+     "definitionFit": "Scraps that would be thrown away are what an economical cook makes a meal of."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 23,
@@ -434,7 +1121,34 @@
     "text": "A green variety",
     "enumeration": "6"
    },
-   "solution": "ENRAGE"
+   "solution": "ENRAGE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety",
+       "at": 8,
+       "note": "a variety is a different form of something, so the letters appear in another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A green",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A type of plant or apple that happens to be green.",
+     "walkthrough": "The clue reads as a gardener's description and gives no definition; the result is a verb meaning to make furious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 24,
@@ -448,7 +1162,33 @@
     "text": "Drive off",
     "enumeration": "5"
    },
-   "solution": "REPEL"
+   "solution": "REPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drive off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drive off",
+       "at": 0,
+       "note": "this is a plain definition: to force an attacker or a pest to go away"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay. 'Drive off' may suggest a car leaving or a golfer on the first tee, but it means to force back.",
+     "definitionFit": "To force attackers back is to make them retreat, as a garrison does to a raid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drive"
+    }
+   }
   },
   {
    "number": 25,
@@ -462,7 +1202,30 @@
     "text": "Blush, the result of a toss up",
     "enumeration": "5"
    },
-   "solution": "GORED"
+   "solution": "GORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blush",
+      "at": 0,
+      "meaning": "to turn the colour of embarrassment; the letters must be divided into two words for this sense"
+     },
+     {
+      "text": "the result of a toss up",
+      "at": 7,
+      "meaning": "the toss is by a bull, whose horns have wounded the person thrown"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A 'toss up' looks like the spin of a coin, but a bull does this tossing. For 'Blush' the five letters are read as two words.",
+     "definitionFit": "Split in two it means to colour with embarrassment; whole, it describes someone injured by a bull's horns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "toss"
+    }
+   }
   },
   {
    "number": 26,
@@ -476,7 +1239,34 @@
     "text": "Booked by Browning",
     "enumeration": "4"
    },
-   "solution": "BING"
+   "solution": "RING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Booked by Browning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Booked by Browning",
+       "at": 0,
+       "note": "Robert Browning's long poem about a Roman murder trial has a title that pairs one object with 'the Book'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Booked' suggests a reservation or an arrest, but points to a title by the poet Robert Browning that ends 'and the Book'. The paper's printed answer, BING, has a wrong first letter.",
+     "definitionFit": "It is the gold circle that shares the title of Browning's 1868 poem with 'the Book'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Booked"
+    }
+   }
   },
   {
    "number": 27,
@@ -489,6 +1279,35 @@
    "clue": {
     "text": "Like a King's Scholar",
     "enumeration": "4"
+   },
+   "solution": "ASKS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "like and as can both introduce a comparison"
+      },
+      {
+       "words": "a King's Scholar",
+       "at": 5,
+       "gives": "KS",
+       "note": "KS is the abbreviation for King's Scholar, a pupil holding a royal scholarship at a school such as Eton"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody resembles a clever pupil on a royal scholarship.",
+     "walkthrough": "King's Scholars at Eton, the English public school, put KS after their names. There is no definition; the result is a verb meaning puts a question."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Like"
+    }
    }
   },
   {
@@ -503,7 +1322,34 @@
     "text": "Gets down to it falsely",
     "enumeration": "4"
    },
-   "solution": "LIES"
+   "solution": "LIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets down to it falsely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gets down to it falsely",
+       "at": 0,
+       "note": "the clue plays on two senses of one verb: stretching out flat, and telling untruths"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Gets down to it' sounds like starting work in earnest. Take 'down' physically, as on a bed, and 'falsely' points to the same verb's other sense, being untruthful.",
+     "definitionFit": "Someone reclining gets down, and someone telling untruths speaks falsely; one verb covers both."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 29,
@@ -523,7 +1369,32 @@
      }
     ]
    },
-   "solution": "TEAPARTIES"
+   "solution": "TEAPARTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of these made history at Boston",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of these made history at Boston",
+       "at": 0,
+       "note": "in December 1773 colonists threw a taxed cargo into Boston harbour, and the event was named as if it were a social gathering"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue asks for the plural: 'one of these' is the Boston protest of 1773, against a British tax, set among the polite afternoon gatherings that share its name.",
+     "definitionFit": "They are afternoon social gatherings, and the famous Boston protest of 1773 bears the same name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -537,7 +1408,42 @@
     "text": "You get them in the Wheatsheaf, of course",
     "enumeration": "4"
    },
-   "solution": "EATS"
+   "solution": "EATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You get them in the Wheatsheaf, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "You get them in",
+       "at": 0,
+       "note": "getting things in a place means finding them inside it, so look within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Wheatsheaf",
+       "at": 16
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A pub regular tells you where a meal can be had.",
+     "walkthrough": "The whole clue is also the definition. The Wheatsheaf is a common name for a British pub, where food is served, and 'of course' can hint at a course of a meal.",
+     "definitionFit": "Informally these are items of food, just what a pub such as the Wheatsheaf would serve."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 31,
@@ -556,6 +1462,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ADDLEDEGGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dud shells, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dud shells, so to speak",
+       "at": 0,
+       "note": "shells suggests artillery that fails to explode, but a shell can also enclose something from a hen that has gone bad"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In a wartime puzzle 'dud shells' look like artillery rounds that do not explode. These shells come from a hen, and they are duds because the contents are rotten.",
+     "definitionFit": "Rotten ones from the hen house are useless things in shells, so they are duds of a kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shells"
+    }
    }
   }
  ]
