@@ -4517,20 +4517,37 @@ def vlm_note_cut(text):
     return VLM_NOTE.sub("", text or "")
 
 
+def four_plan(boxes, only, width):
+    """[(heading, box)] of vlm_four's reading, in its order: `boxes` (vlm.boxes() of the four columns) each kept when `only`
+    (the indexes to read; None: all) holds its index, the list heading ("ACROSS", "DOWN") that opens the first and third of
+    the `width` columns standing before it, `box` None for a column the VLM is shown nothing of."""
+    plan = []
+    for k, box in enumerate(boxes):
+        if only is not None and k not in only:
+            continue
+        heading = ("ACROSS", "DOWN")[k // 2] if k in (0, 2) and k < width else None
+        if heading or box:
+            plan.append((heading, box))
+    return plan
+
+
 def vlm_four(img, cols, only=None):
     """The VLM's reading of the 1930 clues: each of columns_of_four()'s
     columns (`cols`, every reading's) read on its own, in that order, the
     list headings put back where they open the first and third. `only`:
-    the indexes of the columns to read (None: all)."""
-    wins = [None] * max(len(c) for c in cols)
+    the indexes of the columns to read (None: all). The columns are
+    independent asks: all are spooled in one pass and waited for once
+    (vlm.read_all), not each alone (WAIT_ONCE: a page's 4-7 columns waited
+    one after another held a unit's slot ~220 s of a ~440 s read)."""
+    width = max(len(c) for c in cols)
+    plan = four_plan(vlm.boxes(img, [None] * width, cols), only, width)
+    read = iter(vlm.read_all([vlm.crop(img, box) for _, box in plan if box]))
     parts = []
-    for k, box in enumerate(vlm.boxes(img, wins, cols)):
-        if only is not None and k not in only:
-            continue
-        if k in (0, 2) and k < len(wins):
-            parts.append(("ACROSS", "DOWN")[k // 2])
+    for heading, box in plan:
+        if heading:
+            parts.append(heading)
         if box:
-            parts.append(vlm.read(vlm.crop(img, box)))
+            parts.append(next(read))
     return "\n".join(p for p in parts if p)
 
 
@@ -23622,9 +23639,10 @@ def list_texts(sol):
     img = page(sol["dir"], sol["leaf"])
     if paper_of(sol["dir"]).key == NATION.key:
         # The Nation's list is one column of the page, its ACROSS and DOWN headings run on to the first answer by dashes.
-        return [nation_list_text(vlm.read(vlm.crop(img, box))) for box in nation_list_windows(img, sol["box"])
-                if not vlm.too_small(box)]
-    return [vlm.read(vlm.crop(img, box)) for box in list_windows(img, sol["box"]) if not vlm.too_small(box)]
+        return [nation_list_text(t) for t in vlm.read_all(
+            [vlm.crop(img, box) for box in nation_list_windows(img, sol["box"]) if not vlm.too_small(box)])]
+    # WAIT_ONCE: the windows are independent asks: spooled together, waited for once.
+    return vlm.read_all([vlm.crop(img, box) for box in list_windows(img, sol["box"]) if not vlm.too_small(box)])
 
 
 def _list_answers_only(d, found, hit, solutions):

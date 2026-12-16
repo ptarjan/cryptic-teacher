@@ -1031,19 +1031,26 @@ def because(why):
         _WHY.reset(tok)
 
 
-def _log_ask(key, entry):
-    """One line in vlm_asks.log per real server call the drainer made: when, key, kind, the unit
-    that spooled it (so a page's real asks can be tallied against its final outcome), and last
-    `why=<trigger>` (no spaces) when the caller said why (because)."""
+def _log_ask(key, entry, queued=None, served=None):
+    """One line in vlm_asks.log per real server call the drainer made: when (UTC, as the ask was answered), key, kind, the
+    unit that spooled it (so a page's real asks can be tallied against its final outcome), `why=<trigger>` (no spaces) when
+    the caller said why (because), and last, when known, ` q=<seconds>` the ask waited in the spool before the server was
+    sent it and ` s=<seconds>` the server took to answer it. The extra fields come after everything the readers match on
+    (drain_gap, ocr_log's ASK_LINE, ask_log_fold, the filer's why= patterns), so a reader of the old line reads the new."""
     try:
         p = Path(os.path.expanduser(os.environ.get("CT_VLM_ASK_LOG") or "~/.cache/corpus_queue/vlm_asks.log"))
         p.parent.mkdir(parents=True, exist_ok=True)
         why = "".join(str(entry.get("why") or "").split())
         with open(p, "a") as f:
             f.write(f"{time.strftime('%H:%M:%S', time.gmtime())} vlm ask {entry.get('unit') or '?'} "
-                    f"{_kind(entry.get('prompt', ''))} {key[:12]}{' why=' + why if why else ''}\n")
+                    f"{_kind(entry.get('prompt', ''))} {key[:12]}{' why=' + why if why else ''}{seconds_note(queued, served)}\n")
     except OSError:
         pass
+
+
+def seconds_note(queued, served):
+    """` q=<queued> s=<served>` (seconds, one decimal; each left out when None), the tail of an ask's log line."""
+    return "".join(f" {name}={max(0.0, secs):.1f}" for name, secs in (("q", queued), ("s", served)) if secs is not None)
 
 
 def put_spool(key, data, prompt, max_tokens):
@@ -1269,8 +1276,10 @@ def _drain_claimed(d, f, claim):
     try:
         if got is None:
             raise OSError("entry unreadable")
+        began, t0 = time.time(), time.monotonic()
         ask_png(data, got["prompt"], got["max_tokens"], spool=False, held=True)
-        _log_ask(key, got)
+        _log_ask(key, got, queued=began - got["at"] if isinstance(got.get("at"), (int, float)) else None,
+                 served=time.monotonic() - t0)
     except (RuntimeError, OSError, ValueError, KeyError) as e:
         MISS[0] = f"the ask failed: {cause() or type(e).__name__} ({str(e)[:120]})"
         try:
