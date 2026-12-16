@@ -12,7 +12,9 @@ busy while
   GPU's video decoder is working for a program (a video playing in Chrome,
   paused ones not), or
 - its 3D engines are more than GPU_3D percent busy, summed over every
-  process but VLM_SERVERS (llama-server's CUDA work shows there as 3D).
+  process but VLM_SERVERS (llama-server's CUDA work shows there as 3D) and
+  Python scripts in NOT_GAME_DIRS (another room's image render is no game;
+  the VLM it displaces says so itself, and reads that ask no VLM go on).
 
 desktop_probe.ps1 reads these, and the desktop's free memory (free_mb), over ssh at low priority, at most once every
 PROBE_EVERY seconds: the reading is shared by every process on this host
