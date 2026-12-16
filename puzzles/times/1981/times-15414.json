@@ -15,9 +15,53 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-across": "TRIBUNAL",
+   "2-down": "RENEGADE",
+   "4-down": "NAUTILUS",
+   "5-down": "LOWDOWN",
+   "6-down": "MEALIE",
+   "7-down": "KEPI",
+   "8-down": "SPANDREL",
+   "9-across": "OVERLEAP",
+   "10-across": "KNOB",
+   "11-across": "ANTEDILUVIAN",
+   "12-down": "VITUPERATION",
+   "13-across": "VANDAL",
+   "14-across": "WHEATEAR",
+   "15-across": "BEQUEST",
+   "15-down": "BUCKSKIN",
+   "16-across": "GRAPNEL",
+   "17-down": "RESOURCE",
+   "18-down": "ENVELOPE",
+   "19-down": "FLORIST",
+   "20-across": "COCKTAIL",
+   "21-down": "ARCHON",
+   "22-across": "STROVE",
+   "25-across": "IGOR",
+   "26-across": "ILLINOIS",
+   "27-across": "TWEENIES"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "BIBANDTUCKER",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SHORTCIRCUIT",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +75,11 @@
     "text": "Scene of legal proceedings about hair-do",
     "enumeration": "8"
    },
-   "solution": "TRIBUNAL"
+   "solution": "TRIBUNAL",
+   "annotationWithheld": {
+    "why": "'Scene of legal proceedings about hair-do': BUN (hair-do) goes inside TRIAL, but 'legal proceedings' must give TRIAL and also complete the definition 'Scene of legal proceedings'; 'Scene' alone does not define the answer, so those words do two jobs",
+    "clue": "Scene of legal proceedings about hair-do"
+   }
   },
   {
    "number": 2,
@@ -45,7 +93,44 @@
     "text": "To an unusual degree, an apostate",
     "enumeration": "8"
    },
-   "solution": "RENEGADE"
+   "solution": "RENEGADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an apostate",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusual",
+       "at": 6,
+       "note": "unusual means out of the ordinary, so the letters appear in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an",
+       "at": 3
+      },
+      {
+       "words": "degree",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has abandoned their faith to a quite remarkable extent.",
+     "walkthrough": "'To an unusual degree' reads as one phrase meaning 'remarkably'; 'unusual' has to be taken apart from the words around it.",
+     "definitionFit": "An apostate is someone who deserts a religion or cause, a turncoat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
+   }
   },
   {
    "number": 3,
@@ -68,6 +153,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BIBANDTUCKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Best wear for a messy eater",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Best wear for a messy eater",
+       "at": 0,
+       "note": "the phrase means one's finest clothes, and its first item is also what protects a diner's front from spills"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what a sloppy diner should put on for a meal.",
+     "walkthrough": "'Best wear' is the idiom for one's smartest clothes. Taken literally, the first garment catches spilt food, and the last word suggests somebody who tucks in.",
+     "definitionFit": "The idiom means one's smartest clothes, and its first item is what keeps food off a diner's front."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Best"
+    }
    }
   },
   {
@@ -82,7 +196,28 @@
     "text": "Captain Nemo's submarine cephalopod",
     "enumeration": "8"
    },
-   "solution": "NAUTILUS"
+   "solution": "NAUTILUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Captain Nemo's submarine",
+      "at": 0,
+      "meaning": "the vessel in Jules Verne's Twenty Thousand Leagues Under the Sea"
+     },
+     {
+      "text": "cephalopod",
+      "at": 25,
+      "meaning": "a sea creature of the class that includes squid and octopus, here one with a spiral shell"
+     }
+    ],
+    "explanation": {
+     "surface": "Jules Verne's captain keeps a many-armed sea creature aboard his vessel.",
+     "definitionFit": "Jules Verne gave this name to the fictional vessel, and it also belongs to a spiral-shelled relative of the squid."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -102,7 +237,30 @@
      }
     ]
    },
-   "solution": "LOWDOWN"
+   "solution": "LOWDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inferior",
+      "at": 0,
+      "meaning": "of humble rank or mean quality"
+     },
+     {
+      "text": "dope",
+      "at": 9,
+      "meaning": "slang for inside information"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has been sold drugs of poor quality.",
+     "walkthrough": "'Dope' suggests drugs, but here it is slang for inside information.",
+     "definitionFit": "As an adjective it means mean or base, and as a noun it is slang for the inside facts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dope"
+    }
+   }
   },
   {
    "number": 6,
@@ -116,7 +274,48 @@
     "text": "Corn-on-the-cob for dinner perhaps ? That's the end",
     "enumeration": "6"
    },
-   "solution": "MEALIE"
+   "solution": "MEALIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corn-on-the-cob",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "the end",
+       "at": 44,
+       "note": "the end says that a piece comes last, after everything else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dinner perhaps",
+       "at": 20,
+       "gives": "MEAL",
+       "note": "dinner is an example of a meal"
+      },
+      {
+       "words": "That's",
+       "at": 37,
+       "gives": "IE",
+       "note": "i.e. stands for the Latin id est, that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offered maize for the evening has had quite enough.",
+     "walkthrough": "'That's the end' sounds like exasperation, but 'That's' has to be read as 'that is'. The answer is a South African word.",
+     "definitionFit": "It is the South African name for an ear of maize."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "That's"
+    }
+   }
   },
   {
    "number": 7,
@@ -130,7 +329,42 @@
     "text": "Pike, possibly, with the peak on top",
     "enumeration": "4"
    },
-   "solution": "KEPI"
+   "solution": "KEPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the peak on top",
+      "at": 21,
+      "note": "a peak is the projecting brim of a cap, and this cap is worn on top"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 6,
+       "note": "possibly suggests one of several ways things could be, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pike",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountain, perhaps a pike, rises to its summit.",
+     "walkthrough": "'Pike' and 'peak' suggest mountains, but the peak is the stiff brim of a cap worn on top of the head.",
+     "definitionFit": "It is a French military cap with a flat crown and a projecting brim, worn on the head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "peak"
+    }
+   }
   },
   {
    "number": 8,
@@ -144,7 +378,51 @@
     "text": "Springer, e g, one replaced by doctor in this space next to the arch",
     "enumeration": "8"
    },
-   "solution": "SPANDREL"
+   "solution": "SPANDREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this space next to the arch",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "replaced by",
+       "at": 19,
+       "note": "replaced by means one thing is taken out and another is put where it was"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Springer, e g",
+       "at": 0,
+       "gives": "SPANIEL",
+       "note": "a springer is a breed of spaniel"
+      },
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "gives": "DR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic takes over from somebody in a spot beside an archway.",
+     "walkthrough": "'Springer' is also the stone from which an arch rises, so it looks architectural, but here it is a gun dog.",
+     "definitionFit": "It is the roughly triangular area between the curve of an arch and the rectangle around it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Springer"
+    }
+   }
   },
   {
    "number": 9,
@@ -158,7 +436,41 @@
     "text": "Where the lowing herd wind quietly — clear ?",
     "enumeration": "8"
    },
-   "solution": "OVERLEAP"
+   "solution": "OVERLEAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clear",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Where the lowing herd wind",
+       "at": 0,
+       "gives": "OVERLEA",
+       "note": "in Gray's Elegy 'The lowing herd wind slowly o'er the lea'"
+      },
+      {
+       "words": "quietly",
+       "at": 27,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, quietly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cattle amble softly along, and someone asks whether the path is open.",
+     "walkthrough": "The first words recall Thomas Gray's 'Elegy Written in a Country Churchyard', whose second line tells where the cattle wander. 'Clear' looks like an adjective but is a verb.",
+     "definitionFit": "To clear a fence is to jump right across it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
+   }
   },
   {
    "number": 10,
@@ -172,7 +484,43 @@
     "text": "Boss sounds a toff",
     "enumeration": "4"
    },
-   "solution": "KNOB"
+   "solution": "KNOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNOB",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 5,
+       "note": "sounds tells you to take a word as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a toff",
+       "at": 12,
+       "gives": "NOB",
+       "note": "a nob is British slang for a rich or upper-class person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person in charge at work comes across as very upper-class.",
+     "walkthrough": "'Boss' looks like an employer, but here it is a raised stud, as on a shield.",
+     "definitionFit": "A boss is a rounded stud or protuberance, such as the one on a shield or a door."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Boss"
+    }
+   }
   },
   {
    "number": 11,
@@ -186,7 +534,30 @@
     "text": "So old-fashioned, Methuselah !",
     "enumeration": "12"
    },
-   "solution": "ANTEDILUVIAN"
+   "solution": "ANTEDILUVIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So old-fashioned",
+      "at": 0,
+      "meaning": "extremely out of date, as if from before Noah's time"
+     },
+     {
+      "text": "Methuselah",
+      "at": 18,
+      "meaning": "the biblical patriarch said to have lived 969 years, all of them before Noah's Flood"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone teases the oldest man in the Bible for being out of date.",
+     "walkthrough": "The second half uses the noun: a person who lived before the Flood. Methuselah, Noah's grandfather, is the best-known example.",
+     "definitionFit": "The word describes anything absurdly out of date, and as a noun it names a person from before Noah's Flood, as Methuselah was."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 12,
@@ -200,7 +571,44 @@
     "text": "What may come out in private abuse",
     "enumeration": "12"
    },
-   "solution": "VITUPERATION"
+   "solution": "VITUPERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abuse",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What may come",
+       "at": 0,
+       "note": "what may come is what could result, so the letters are turned into a possible new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "out",
+       "at": 14
+      },
+      {
+       "words": "in private",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cruel treatment behind closed doors may finally be revealed.",
+     "walkthrough": "'Come out' reads as one phrase meaning 'be revealed', but it has to be split: 'out' is part of the raw material.",
+     "definitionFit": "It is bitter, insulting language, which is abuse in its verbal sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 13,
@@ -214,7 +622,40 @@
     "text": "One who sacked a famous museum and left",
     "enumeration": "6"
    },
-   "solution": "VANDAL"
+   "solution": "VANDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who sacked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a famous museum",
+       "at": 15,
+       "gives": "VANDA",
+       "note": "the V and A is the Victoria and Albert Museum in London, written out in full"
+      },
+      {
+       "words": "left",
+       "at": 35,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A robber plundered a well-known gallery and then made off.",
+     "walkthrough": "London's Victoria and Albert Museum is usually called by its initials, with the joining word spoken in the middle. 'Left' is a direction, not a departure.",
+     "definitionFit": "This Germanic people plundered Rome in 455, so one of them was a sacker of the city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 14,
@@ -228,7 +669,36 @@
     "text": "Bird-one of many needing a thrashing?",
     "enumeration": "8"
    },
-   "solution": "WHEATEAR"
+   "solution": "WHEATEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WHEAT EAR",
+     "parts": [
+      {
+       "words": "one of many needing a thrashing",
+       "at": 5,
+       "note": "a single head of a cereal crop, which must be beaten to free the grain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One badly behaved bird among many deserves a good beating.",
+     "walkthrough": "'Thrashing' looks like a punishment, but it is an older form of 'threshing', beating corn to separate the grain.",
+     "definitionFit": "It is a small songbird with a white rump, related to the chats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "thrashing"
+    }
+   }
   },
   {
    "number": 15,
@@ -242,7 +712,35 @@
     "text": "Will's second best bed for instance",
     "enumeration": "7"
    },
-   "solution": "BEQUEST"
+   "solution": "BEQUEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will's second best bed for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Will's second best bed for instance",
+       "at": 0,
+       "note": "Will is William Shakespeare, who left his wife his second best bed; a will is also the document that did it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody called Will has a spare bed that is not quite his finest.",
+     "walkthrough": "Shakespeare's will famously left his wife, Anne Hathaway, his 'second best bed', so 'Will' is both the man and the document.",
+     "definitionFit": "The bed was something left to Anne Hathaway under Shakespeare's will, so it is an example of a legacy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Will's"
+    }
+   }
   },
   {
    "number": 15,
@@ -256,7 +754,42 @@
     "text": "Worn by old American soldier of county family",
     "enumeration": "8"
    },
-   "solution": "BUCKSKIN"
+   "solution": "BUCKSKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worn by old American soldier",
+      "at": 0,
+      "note": "this describes the material or clothing that such a soldier wore"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "county",
+       "at": 32,
+       "gives": "BUCKS",
+       "note": "Bucks is the usual short form of Buckinghamshire, an English county"
+      },
+      {
+       "words": "family",
+       "at": 39,
+       "gives": "KIN",
+       "note": "kin are one's relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran from a landed background is dressed in something.",
+     "walkthrough": "'County family' is a British phrase for landed gentry, but here it splits into an English county and a word for relatives.",
+     "definitionFit": "Soft deer leather clothed American troops of the Revolutionary War, who even took their nickname from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "county"
+    }
+   }
   },
   {
    "number": 16,
@@ -270,7 +803,51 @@
     "text": "Right plan, e g, devised to get hold of a ship",
     "enumeration": "7"
    },
-   "solution": "GRAPNEL"
+   "solution": "GRAPNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to get hold of a ship",
+      "at": 25,
+      "note": "this gives the purpose of the object: it is the thing used to do this"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "devised",
+       "at": 17,
+       "note": "devised means worked out or contrived, so the letters are arranged in a new way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "R"
+      },
+      {
+       "words": "plan",
+       "at": 6
+      },
+      {
+       "words": "e g",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has come up with the proper scheme for acquiring a vessel.",
+     "walkthrough": "'Get hold of' suggests buying or obtaining a ship, but the sense is physical: seizing it with hooks.",
+     "definitionFit": "This hooked iron device is thrown to seize an enemy vessel and hold it fast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hold"
+    }
+   }
   },
   {
    "number": 17,
@@ -284,7 +861,41 @@
     "text": "About spring this is expedient",
     "enumeration": "8"
    },
-   "solution": "RESOURCE"
+   "solution": "RESOURCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "expedient",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning, as in the heading of a letter"
+      },
+      {
+       "words": "spring",
+       "at": 6,
+       "gives": "SOURCE",
+       "note": "a spring is where a stream rises, its source"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When the season of flowers arrives, this becomes the practical thing to do.",
+     "walkthrough": "'Spring' looks like the season but is the place where water rises. 'Expedient' looks like an adjective but is a noun here.",
+     "definitionFit": "As a noun, an expedient is a means one can turn to when in difficulty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 18,
@@ -298,7 +909,57 @@
     "text": "It bears the stamp of sin, almost, to run away",
     "enumeration": "8"
    },
-   "solution": "ENVELOPE"
+   "solution": "ENVELOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It bears the stamp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 27,
+         "note": "almost means not quite all, so a word falls short of its full length"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sin",
+         "at": 22,
+         "gives": "ENVY",
+         "note": "envy is one of the seven deadly sins"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      },
+      {
+       "words": "to run away",
+       "at": 35,
+       "gives": "ELOPE",
+       "note": "to elope is to run off secretly with a lover"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Running away is close to being a wicked act.",
+     "walkthrough": "'Bears the stamp of' usually means 'shows the mark of', but this stamp is the sort you buy at a post office.",
+     "definitionFit": "A letter is posted inside this paper cover, and the postage goes on its front."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stamp"
+    }
+   }
   },
   {
    "number": 19,
@@ -312,7 +973,35 @@
     "text": "He sells Joyce's Ulysses, modern version",
     "enumeration": "7"
    },
-   "solution": "FLORIST"
+   "solution": "FLORIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He sells Joyce's Ulysses, modern version",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He sells Joyce's Ulysses, modern version",
+       "at": 0,
+       "note": "the modern counterpart of Ulysses in Joyce's novel is Leopold Bloom, whose surname is also an ordinary word for a flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookseller stocks an up-to-date edition of James Joyce's great novel.",
+     "walkthrough": "The goods are not books. Joyce's present-day Ulysses is Leopold Bloom, and a trader in blooms keeps a different kind of shop.",
+     "definitionFit": "He is a shopkeeper whose stock is blooms, and Bloom is Joyce's present-day Ulysses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ulysses"
+    }
+   }
   },
   {
    "number": 20,
@@ -326,7 +1015,35 @@
     "text": "Fine feathers for such a dress ?",
     "enumeration": "8"
    },
-   "solution": "COCKTAIL"
+   "solution": "COCKTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a dress",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COCK TAIL",
+     "parts": [
+      {
+       "words": "Fine feathers",
+       "at": 0,
+       "note": "a male bird's showy plumes, found at his rear end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether elegant plumes would suit a particular frock.",
+     "walkthrough": "The proverb 'fine feathers make fine birds' is about clothes, but here the plumage is a real bird's. 'Such a dress' points to the kind worn at early-evening drinks parties.",
+     "definitionFit": "The word names a style of dress, a smart short one worn to early-evening parties."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feathers"
+    }
+   }
   },
   {
    "number": 21,
@@ -340,7 +1057,54 @@
     "text": "Athenian VIP. Chief one ? Not quite",
     "enumeration": "6"
    },
-   "solution": "ARCHON"
+   "solution": "ARCHON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Athenian VIP",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chief",
+       "at": 14,
+       "gives": "ARCH",
+       "note": "arch means chief or principal, as in arch-enemy"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not quite",
+         "at": 26,
+         "note": "not quite means incompletely, so a word stops short of its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 20,
+         "gives": "ONE"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a grand Athenian was the top man, and is told he fell just short.",
+     "walkthrough": "'Chief one' reads as a single phrase for the leader, and 'Not quite' as the reply; each has its own work to do.",
+     "definitionFit": "He was one of the chief magistrates of ancient Athens."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -354,7 +1118,51 @@
     "text": "Tried hard to find way over difficulty",
     "enumeration": "6"
    },
-   "solution": "STROVE"
+   "solution": "STROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tried hard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "way",
+       "at": 19,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street, a way"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "difficulty",
+         "at": 28,
+         "note": "difficulty suggests trouble or disorder, so letters are thrown out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "over",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone made a great effort to get past an obstacle.",
+     "walkthrough": "'Over difficulty' reads like getting past an obstacle, but 'over' is only a supply of letters. 'Difficulty' is an unusually loose signal for disturbing them.",
+     "definitionFit": "To have made a great effort is to have struggled or laboured towards a goal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 23,
@@ -373,6 +1181,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHORTCIRCUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Electrical fault",
+      "at": 0,
+      "meaning": "current taking an unintended path of low resistance, often blowing a fuse"
+     },
+     {
+      "text": "Soon get round that",
+      "at": 19,
+      "meaning": "a lap or racing track of little length is one you can complete quickly"
+     }
+    ],
+    "explanation": {
+     "surface": "An electrician is confident that a wiring problem can quickly be overcome.",
+     "walkthrough": "'Get round' looks like overcoming a problem, but it means completing a lap.",
+     "definitionFit": "Current taking an unintended low-resistance path is a wiring fault, and a lap of little length is quickly completed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -386,6 +1219,54 @@
    "clue": {
     "text": "Capital thus shows a return, see ?",
     "enumeration": "4"
+   },
+   "solution": "OSLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "shows a return",
+         "at": 13,
+         "note": "a return is a journey back, so something is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thus",
+         "at": 8,
+         "gives": "SO",
+         "note": "so means thus, in this way"
+        }
+       ]
+      },
+      {
+       "words": "see",
+       "at": 29,
+       "gives": "LO",
+       "note": "lo is an old exclamation meaning look or see"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor points out that money put in has made a profit.",
+     "walkthrough": "'Capital' and 'return' suggest investment, but this capital is a city.",
+     "definitionFit": "It is the seat of government of Norway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Capital"
+    }
    }
   },
   {
@@ -400,7 +1281,35 @@
     "text": "At parting of ways \" You go left says Prince",
     "enumeration": "4"
    },
-   "solution": "IGOR"
+   "solution": "IGOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prince",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I GO R",
+     "parts": [
+      {
+       "words": "At parting of ways \" You go left says",
+       "at": 0,
+       "note": "if you take the left fork, the speaker takes the other one, with right abbreviated to R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a fork in the road, a royal sends his companion off to the left.",
+     "walkthrough": "The prince leaves his own route unsaid: the companion goes left, so he must take the other way. He is the hero of Borodin's opera.",
+     "definitionFit": "He is the Russian prince of Borodin's opera, a medieval ruler who fought the Polovtsians."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -414,7 +1323,53 @@
     "text": "Sick and in love, one's in a state",
     "enumeration": "8"
    },
-   "solution": "ILLINOIS"
+   "solution": "ILLINOIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a state",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sick",
+       "at": 0,
+       "gives": "ILL",
+       "note": "ill means sick or unwell"
+      },
+      {
+       "words": "in",
+       "at": 9,
+       "gives": "IN"
+      },
+      {
+       "words": "love",
+       "at": 12,
+       "gives": "O",
+       "note": "love is a score of zero in tennis, written as O"
+      },
+      {
+       "words": "one's",
+       "at": 18,
+       "gives": "IS",
+       "note": "one is the Roman numeral I, and 's supplies the S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone unwell and besotted is in a terrible emotional mess.",
+     "walkthrough": "'In a state' reads as being upset, but the state is a place on the map of America.",
+     "definitionFit": "It is one of the fifty in the USA, with Chicago as its largest city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 27,
@@ -428,7 +1383,49 @@
     "text": "What servants deem old-fashioned in neckwear ?",
     "enumeration": "8"
    },
-   "solution": "TWEENIES"
+   "solution": "TWEENIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What servants",
+      "at": 0,
+      "note": "the question word simply asks which servants are meant"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "neckwear",
+       "at": 36,
+       "gives": "TIES",
+       "note": "ties are worn round the neck"
+      },
+      {
+       "words": "deem old-fashioned",
+       "at": 14,
+       "gives": "WEEN",
+       "note": "ween is an archaic verb meaning to think or suppose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Domestic staff have views on which collars and cravats are out of date.",
+     "walkthrough": "'Deem old-fashioned' looks like a judgement on taste, but it asks for an old-fashioned word meaning 'deem'.",
+     "definitionFit": "These were maids who helped both the cook and the housemaid in large British households."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old-fashioned"
+    }
+   }
   }
  ]
 }
