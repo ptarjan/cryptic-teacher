@@ -17287,32 +17287,39 @@ def numbers_held(body, readers):
     return all(any((n, w) in list(zip(toks(t), toks(t)[1:])) for t in readers) for n, w in found) and reader_equals(body, readers)
 
 
-def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, exact=False):
+def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, exact=False, refused=None):
     """(body, count) of reread `text` of clue `lid` (a light of `cells` squares) when it is whole, clean and like `theirs`, else None.
     The reread is cut to the clue's own lines (garbled_own). With `readers` (the OCR readers' texts of the clue) a flagged word an
-    OCR reader prints just so stands (garbled_vouched), and the words so taken are appended to the `vouched` list given."""
+    OCR reader prints just so stands (garbled_vouched), and the words so taken are appended to the `vouched` list given.
+    CLOSEUP_WHY: a refusal appends the test that refused the reread to the `refused` list given (record only)."""
+
+    def no(test):
+        if refused is not None:
+            refused.append(test)
+        return None
+
     text = re.sub(r"\s+", " ", str(garbled_own(text, lid, cells) or "")).strip()
     if not re.match(rf"\W{{0,3}}0?{lid.split('-')[0]}\b", text):
-        return None
+        return no("reply does not open on the number")
     count = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", text)
     if count and clue_text.count_total(count.group(1)) != cells:
-        return None
+        return no("its count does not fill the light")
     body = ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(text)))
     if count:
         enum = re.sub(r"\s", "", count.group(1))
     elif garbled_ends_alike(body, readers, cells):
         enum = ocr_clues.GridCount(cells)  # GARBLED_COUNTLESS: the light's own length, as a count the print lost is taken
     else:
-        return None
+        return no("no count, and two readers' lines do not end as it does")
     if len(re.findall(r"[A-Za-z]{2,}", body)) < 2 or (re.search(CLUE_NUMBER_WORD, body) and not numbers_held(body, readers)):
-        return None  # a number before a word is a neighbour's clue run in, unless an OCR reader holds it so too (a reference: "with 13 expression")
+        return no("fewer than two words, or a number before a word no reader holds")  # a number before a word is a neighbour's clue run in, unless an OCR reader holds it so too (a reference: "with 13 expression")
     why, taken = garbled_vouched(body, readers, enum, cells, printed)
     if why or not body or not ocr_clues.tokens(body) or ocr_clues.merged(body) or ocr_clues.spaced_runs(body.split()):
-        return None  # a letter-spaced word ("A m p h i b i a n") is respaced, never filed as it stands
+        return no(f"word check: {why}" if why else "merged or letter-spaced words")  # a letter-spaced word ("A m p h i b i a n") is respaced, never filed as it stands
     if SequenceMatcher(None, words_of(body), words_of(clue_text.head_off(str(theirs)))).ratio() < AGREE_SIMILAR:
-        return None
+        return no("unlike the reader's words")
     if exact and not reader_equals(body, readers):
-        return None  # BAND_ASK: the reread and an OCR reader are the two readers: a word they differ on is no clue
+        return no("no OCR reader's words equal it")  # BAND_ASK: the reread and an OCR reader are the two readers: a word they differ on is no clue
     if vouched is not None:
         vouched.extend(taken)
     return body, enum
@@ -17421,26 +17428,41 @@ def band_readers(cols, lid, lengths, two=False):
     return out
 
 
-def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False):
+def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False, notes=None):
     """(laid, blank, {light}) with each blank light a flagged word blocks (GARBLED_LINE) filled from its own line band's reread.
-    A light whose band is not found, or whose reread is not accepted, stays blank as it was; the VLM is asked when `ask`."""
+    A light whose band is not found, or whose reread is not accepted, stays blank as it was; the VLM is asked when `ask`.
+    CLOSEUP_WHY (record only): `notes`, when given, is filled {light: why it stayed blank} for each blank light this path handles."""
     todo = sorted(blank)
-    if not todo or len(todo) > LOST_LINE_MOST or not all(
-            (garbled_blank(blank[lid]) or str(blank[lid]).startswith(LOST_WHY_REASON)) and lid in lengths for lid in todo):
+    mine = [lid for lid in todo if garbled_blank(blank[lid]) or str(blank[lid]).startswith(LOST_WHY_REASON)]
+
+    def note(lid, why):
+        if notes is not None and lid in mine:
+            notes[lid] = why
+
+    if not todo or len(todo) > LOST_LINE_MOST or not all(lid in mine and lid in lengths for lid in todo):
+        gate = f"page not asked: {len(todo)} blanks, at most {LOST_LINE_MOST}" if len(todo) > LOST_LINE_MOST else \
+            "page not asked: a blank of another kind" if todo else ""
+        for lid in mine:
+            note(lid, gate)
         return laid, blank, set()
     # BAND_ASK: a light no reading laid is read from the band of the lines a reader holds for it, tiled between its neighbours'; one
     # whose lines no reader holds so is no band, and a page with such a blank is not asked (it could not be made whole).
     own = {lid: band_readers(cols, lid, lengths, two=True) for lid in todo if not garbled_blank(blank[lid])}
     if not all(own.values()):
+        for lid in todo:
+            note(lid, "page not asked: " + ("no band for this light" if lid in own and not own[lid] else "another light has no band"))
         return laid, blank, set()
     laid, blank, got = dict(laid), dict(blank), set()
     for lid in todo:
         enum_group = laid.get(lid) or ("", None, None)
         cells = sum(lengths.get(i, 0) for i in enum_group[2] or [lid])
         exact = lid in own
+        refused = []
         try:
             found = garbled_band(own.get(lid, cols), lid)
             if not found:
+                held = any(ocr_retry.clue_lines({reader: cols[reader]}, lid)[0] for reader in cols)
+                note(lid, "lines but no band (too narrow)" if held else "no reader line")
                 continue
             band, theirs = found
             read = None
@@ -17456,9 +17478,16 @@ def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False):
                 if not vlm.too_small(box):
                     with vlm.because("garbled:" + lid):
                         reply = vlm.read(vlm.crop(img, box))
-                    read = garbled_accept(reply, lid, cells, printed.get(lid, ()), theirs, readers, vouched, exact)
+                    read = garbled_accept(reply, lid, cells, printed.get(lid, ()), theirs, readers, vouched, exact, refused)
+                else:
+                    note(lid, "band found, not asked: crop too small")
+            elif not read:
+                note(lid, "band found, not asked: VLM off")
+            if not read and refused:
+                note(lid, "reply refused: " + refused[0])
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
             read = None
+            note(lid, "band found, close-up failed to run")
         if read:
             laid[lid] = (read[0], read[1], enum_group[2])
             if vouched:
@@ -17466,6 +17495,16 @@ def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False):
             del blank[lid]
             got.add(lid)
     return laid, blank, got
+
+
+def closeup_why(why_lost, notes, blank):
+    """`why_lost` (lost_why's {light: {reading: note}}) with each blank light's close-up note of `notes` added as the reading "close-up"
+    (CLOSEUP_WHY: record only; the one lostWhy field carries it)."""
+    out = {lid: dict(v) for lid, v in why_lost.items()}
+    for lid, why in notes.items():
+        if lid in blank and why:
+            out.setdefault(lid, {})["close-up"] = why[:LOST_WHY_CHARS]
+    return out
 
 
 #: CUT_CLOSEUP (read-time, any paper whose page has its columns' lines; no scan, solution or key reads it). A filed clue that one cached
@@ -26980,9 +27019,10 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         laid = {lid: (("", None, None) if lid in again else v) for lid, v in laid.items()}
         blank = {**blank, **{lid: f"glued: {why}" for lid, why in again.items()}}
         alike = {lid: got for lid, got in alike.items() if lid not in again}
+    closeup = {}  # CLOSEUP_WHY: why a garbled blank was not filled, merged into lostWhy below
     if blank and img is not None and not paper.four:
         # GARBLED_LINE: the only blanks are clues one flagged word blocks, read again from each clue's own line band.
-        laid, blank, found_garbled = garbled_lines(img, cols, laid, blank, lengths, alike, ask=vlm_on and vlm.wanted())
+        laid, blank, found_garbled = garbled_lines(img, cols, laid, blank, lengths, alike, ask=vlm_on and vlm.wanted(), notes=closeup)
         if found_garbled:
             verdict["garbledLine"] = sorted(found_garbled)
     if img is not None and not paper.four and vlm_on and vlm.wanted():
@@ -27008,7 +27048,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     if blank:
         verdict["blank"] = blank
         try:
-            if why_lost := lost_why(blank, lengths, seen, read):
+            if why_lost := closeup_why(lost_why(blank, lengths, seen, read), closeup, blank):
                 verdict["lostWhy"] = why_lost  # LOST_WHY: record only
                 lost_text_save(key, lost_text_record(read, tried, verdict, blank, lengths, alt))  # LOST_TEXT: record only
         except Exception:
