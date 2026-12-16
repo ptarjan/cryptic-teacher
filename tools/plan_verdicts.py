@@ -283,12 +283,7 @@ class _Memo:
 # ---------------------------------------------------------------- a paper's session
 
 def load(paper_key):
-    try:
-        with open(_path(paper_key), "rb") as f:
-            rec = pickle.load(f)
-        return rec if isinstance(rec, dict) and rec.get("v") == VERSION else None
-    except Exception:
-        return None
+    return plan_saved.read_record(_path(paper_key), VERSION)
 
 
 def _write(paper_key, rec):

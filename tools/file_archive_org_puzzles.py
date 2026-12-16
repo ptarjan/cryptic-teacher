@@ -440,9 +440,9 @@ def solution_number(text, expected):
     but not it ("15,683" under the title 15,683) is the title or the
     heading misread, and which is unknowable: None."""
     read = clue_text.number_figures(text)
-    if read.isdecimal() and int(read) in expected:
+    if read.isdigit() and int(read) in expected:
         return int(read)
-    if read.isdecimal() and any(abs(int(read) - e) < 10 for e in expected):
+    if read.isdigit() and any(abs(int(read) - e) < 10 for e in expected):
         return None
     costs = sorted((read_cost(read, str(e)), e) for e in expected if e > 0)
     if costs and costs[0][0] <= REPAIR_COST and (len(costs) == 1 or costs[1][0] > costs[0][0]):
@@ -529,7 +529,7 @@ def solution_at(ws, k, expected, clean=(), prize=(), champion=()):
         if s and number_of(s[1]) in expected:
             n = number_of(s[1])
         read = re.sub(r"[\s,.]", "", m[4])
-        if n is None and read.isdecimal() and int(read) in clean:
+        if n is None and read.isdigit() and int(read) in clean:
             n = int(read)
         if n is not None:
             return n, j
@@ -7121,12 +7121,12 @@ LOST_REFER = re.compile(r"\s?(?:Across|Down|Ac|Dn)\b", re.I)
 def number_value(token):
     """The clue number `token` (one or two characters) reads as, or None: a lone digit, or two characters of which one is a digit or
     both are the strokes a 1 is misread as (l, I, i, |: clue_text.digits_read); a letter alone is no number."""
-    if len(token) == 1 and not token.isdecimal():
+    if len(token) == 1 and not token.isdigit():
         return None
-    if len(token) == 2 and not (any(c.isdecimal() for c in token) or all(c in "lIi|" for c in token)):
+    if len(token) == 2 and not (any(c.isdigit() for c in token) or all(c in "lIi|" for c in token)):
         return None
     digits = clue_text.digits_read(token)
-    return int(digits) if digits.isdecimal() and digits[0] != "0" else None
+    return int(digits) if digits.isdigit() and digits[0] != "0" else None
 
 
 def lost_numbers_inside(text):
@@ -7137,7 +7137,7 @@ def lost_numbers_inside(text):
         value = number_value(token)
         # Strokes alone ("ll", "ii") glued to a letter are the word's own ("Bill Smith", "Hawaii").
         if value is not None and text[:m.start()].strip() and not LOST_REFER.match(text, m.end()) \
-                and (any(c.isdecimal() for c in token) or not text[m.start() - 1].isalpha()):
+                and (any(c.isdigit() for c in token) or not text[m.start() - 1].isalpha()):
             out.append((m.start(), m.end(), value))
     return out
 
@@ -7441,7 +7441,7 @@ def numbers_joined(words):
         j = min(beside, key=lambda j: words[j][0])
         digits, text = bare.group(1), str(words[j][4]).lstrip()
         for k in range(len(digits), 0, -1):
-            if text.startswith(digits[-k:]) and not text[k:k + 1].isdecimal():
+            if text.startswith(digits[-k:]) and not text[k:k + 1].isdigit():
                 text = text[k:].lstrip()
                 break
         w = words[j]
@@ -8782,7 +8782,7 @@ def footer_titles(words, sols, leaf):
             agreed.setdefault(n, set()).update(why)
     for t in figures:
         read = clue_text.number_figures(t)
-        if read.isdecimal() and any(spelt_agrees(s, int(read) + 1) for s in spelt):
+        if read.isdigit() and any(spelt_agrees(s, int(read) + 1) for s in spelt):
             agreed.setdefault(int(read), set()).update(("figures", "spelt"))
     if len(agreed) != 1:
         return []
@@ -8960,7 +8960,7 @@ def tele_sol_titled(d, found):
                             break
                 for digits, plus in heads:
                     figures = clue_text.number_figures(digits)
-                    if figures.isdecimal():
+                    if figures.isdigit():
                         votes.setdefault(int(figures) + plus, set()).add(ri)
         agreed = [n for n, v in votes.items() if len(v) >= len(reads)]
         if len(agreed) != 1 or len(votes) != 1 or min(counts) < TELE_SOL_CLUES or not across:
@@ -9053,7 +9053,7 @@ def tele_head_titled(d, stamped, leaves):
                         break
                 for digits, plus in heads:
                     figures = clue_text.number_figures(digits)
-                    if figures.isdecimal() and (abs(int(figures) + plus - want) <= GALE_TELEGRAPH.slack or int(figures) + plus == near):
+                    if figures.isdigit() and (abs(int(figures) + plus - want) <= GALE_TELEGRAPH.slack or int(figures) + plus == near):
                         votes.setdefault(int(figures) + plus, []).append(ri)
         if len(votes) != 1 or not (across or blocks) or not counts \
                 or max(counts) < (TELE_NEAR_CLUES if next(iter(votes)) == near else TELE_SOL_CLUES):
@@ -9135,7 +9135,7 @@ def tele_loose_heading(ws):
         m = TELE_LOOSE_SOLUTION.match(" ".join(w[4] for w in ws[k:]))
         if m and SequenceMatcher(None, m.group(1).lower(), "solution").ratio() >= SUNDAY_HEAD_LIKE:
             figures = clue_text.number_figures(m.group(2))
-            if figures.isdecimal():
+            if figures.isdigit():
                 return int(figures)
     return None
 
@@ -9336,7 +9336,7 @@ def tele_prize_line_numbers(lines, day):
                         figures = clue_text.number_figures(m.group(1))
                         printed = next((x for x in (tele_prize_line_date(tail, day.year), tele_prize_line_date(tail, day.year - 1))
                                         if x is not None and x.weekday() == 5 and 0 < (day - x).days <= 14), None)
-                        if figures.isdecimal() and printed is not None:
+                        if figures.isdigit() and printed is not None:
                             found.add(int(figures) + issues_between(printed, day))
                         break
     return found
@@ -9439,7 +9439,7 @@ def tele_numbered_heads(lines, quick=()):
             continue
         figures = clue_text.number_figures(m.group(1))
         word = next((w for w in reversed(ws) if re.search(r"[a4]cr\w{0,3}\W*$", w[4], re.IGNORECASE)), None)
-        if not figures.isdecimal() or word is None:
+        if not figures.isdigit() or word is None:
             continue
         box = tuple(word[:4])
         if on_quick_row_or_under(box, quick):
@@ -10488,7 +10488,7 @@ def ft_tolerant_lines(lines, want):
     def number(m):
         chars = m.group(1) + m.group(2)
         # A letter that stands for no figure (the pattern is case-blind): the line as read.
-        if any(not (c.isdecimal() or c in FT_FIGURES) for c in chars):
+        if any(not (c.isdigit() or c in FT_FIGURES) for c in chars):
             return m.group(0)
         return f"No. {figures(chars):,}"
 
@@ -10999,7 +10999,7 @@ def tele_prize_whole_headings(lines, titles):
                             if not m:
                                 continue
                             read = clue_text.number_figures(m.group(1))
-                            if read.isdecimal() and int(read) in want:
+                            if read.isdigit() and int(read) in want:
                                 found.append((int(read), centred(box_of(head + rest[s:e + 1]), TELEGRAPH_SOLUTION_SPAN)))
                             break
                 break
@@ -11680,7 +11680,7 @@ def cited_heading_number(texts, evidence, number):
         found = [re.sub(r"\D", "", r) for r in re.findall(r"\d(?:[\d,.\s]*\d)?", text)]
         found = [f for f in found if len(f) >= 3]
         runs.append(max(found, key=len) if found else "")
-    clean = {int(r) for r in runs if r.isdecimal() and number - int(r) in lags}
+    clean = {int(r) for r in runs if r.isdigit() and number - int(r) in lags}
     if len(clean) == 1:
         return clean.pop()
     if clean:
@@ -13964,7 +13964,7 @@ def telegraph_prize_headings(lines, titles):
                             if not m:
                                 continue
                             read = clue_text.number_figures(m.group(1))
-                            if read.isdecimal() and int(read) in want:
+                            if read.isdigit() and int(read) in want:
                                 found.append((int(read), centred(box_of(head + rest[s:e + 1]), TELEGRAPH_SOLUTION_SPAN)))
                             break
                 break
@@ -14055,7 +14055,7 @@ def telegraph_winners_title(lines, day=None):
     for ws in lines:
         m = TELEGRAPH_WINNERS.match(" ".join(w[4] for w in ws))
         read = clue_text.number_figures(m.group(1)) if m else ""
-        if read.isdecimal():
+        if read.isdigit():
             found.append((int(read) + TELEGRAPH_WINNERS_LEAD, box_of(ws)))
     if day is not None:
         want = telegraph_expected_number(day)
@@ -15764,7 +15764,7 @@ def telegraph_vetted(found, held=None):
     out = []
     for s in found["solutions"]:
         read = clue_text.number_figures(str(s["number"]))
-        if not read.isdecimal() or int(read) in window:
+        if not read.isdigit() or int(read) in window:
             out.append(s)
             continue
         n = solution_number(str(s["number"]), window)
@@ -15796,7 +15796,7 @@ def ft_vetted(found, held=None):
     out = []
     for s in found["solutions"]:
         read = clue_text.number_figures(str(s["number"]))
-        if not read.isdecimal() or int(read) in window:
+        if not read.isdigit() or int(read) in window:
             out.append(s)
     return out
 
@@ -21537,7 +21537,7 @@ def foreign_owner(entries, read, series, number):
 
     def load(pid):
         tail = pid.rsplit("-", 1)[1]
-        return held_file(series, int(tail)) if tail.isdecimal() else None
+        return held_file(series, int(tail)) if tail.isdigit() else None
     found = puzzle_integrity.foreign_answers(mine, load)
     if found:
         return f"{len(found[1])} of its answers are {found[0]}'s held ones at the same lights"
@@ -21644,7 +21644,7 @@ def settle_held(entries, answers, enums=None, blog=False):
 def _light_key(lid):
     """(number, direction) of a light id "12-down"."""
     n, _, d = lid.partition("-")
-    return (int(n), d) if n.isdecimal() else (lid, d)
+    return (int(n), d) if n.isdigit() else (lid, d)
 
 
 def misread_word(word, enum=None):
@@ -27334,7 +27334,7 @@ def vlm_laid_plain(texts, laid, blank, lengths):
         number, way = lid.split("-")
         if any(o != lid and o.split("-")[0] == number for o in lengths):
             continue
-        same = sorted(int(o.split("-")[0]) for o in lengths if o.endswith("-" + way) and o.split("-")[0].isdecimal())
+        same = sorted(int(o.split("-")[0]) for o in lengths if o.endswith("-" + way) and o.split("-")[0].isdigit())
         below = [x for x in same if x < int(number)]
         above = [x for x in same if x > int(number)]
         found = set()
@@ -32984,7 +32984,7 @@ def indy_down_foot_due(row):
         if v.get("refused") or v.get("skip") or not v.get("id") or v.get("number") is None or not isinstance(blank, dict):
             continue
         firsts = [k for k, why in blank.items() if "no reading laid a clue" in str(why) and k.endswith("-down")
-                  and k.split("-")[0].isdecimal() and int(k.split("-")[0]) <= 3]
+                  and k.split("-")[0].isdigit() and int(k.split("-")[0]) <= 3]
         if not firsts or not indy_down_foot_read(f"{Path(rel).name}_{v['number']}"):
             continue
         if not (filed_state(v["id"].rsplit("-", 1)[0], v.get("number")) or (False, False))[1]:
@@ -34983,7 +34983,7 @@ def third_column_first(row):
     """Whether `row` is a short Gale Times page of THREE_COLUMNS_YEARS read before the third column was."""
     scan = row.get("scan") or {}
     year = str(scan.get("date", ""))[:4]
-    return year.isdecimal() and THREE_COLUMNS_YEARS[0] <= int(year) <= THREE_COLUMNS_YEARS[1] \
+    return year.isdigit() and THREE_COLUMNS_YEARS[0] <= int(year) <= THREE_COLUMNS_YEARS[1] \
         and short_three_columns(row) and scan_queue.read_before(row, scan_queue.when(REREAD_THREE_COLUMNS[2]))
 
 
@@ -35393,7 +35393,7 @@ def marked_next_due(row):
                 or v.get("number") is None:
             continue
         unlaid = {int(lid.split("-")[0]) for lid, why in v["blank"].items()
-                  if "no reading laid a clue" in str(why) and lid.split("-")[0].isdecimal()}
+                  if "no reading laid a clue" in str(why) and lid.split("-")[0].isdigit()}
         if not unlaid or not unlaid & marked_numbers(f"{Path(rel).name}_{v['number']}"):
             continue
         if not v.get("unfiled") and not (CROPS / "unfiled" / f"{v['id']}.json").exists():
@@ -35450,7 +35450,7 @@ def linked_count_due(row):
                 or v.get("number") is None:
             continue
         unlaid = {int(lid.split("-")[0]) for lid, why in v["blank"].items()
-                  if "no reading laid a clue" in str(why) and lid.split("-")[0].isdecimal()}
+                  if "no reading laid a clue" in str(why) and lid.split("-")[0].isdigit()}
         if not unlaid or not unlaid & linked_numbers(f"{Path(rel).name}_{v['number']}"):
             continue
         if not v.get("unfiled") and not (CROPS / "unfiled" / f"{v['id']}.json").exists():
@@ -35505,7 +35505,7 @@ def stray_link_due(row):
                 or v.get("number") is None:
             continue
         unlaid = {int(lid.split("-")[0]) for lid, why in v["blank"].items()
-                  if LINKED_UNLAID in str(why) and lid.split("-")[0].isdecimal()}
+                  if LINKED_UNLAID in str(why) and lid.split("-")[0].isdigit()}
         if not unlaid or not unlaid & stray_link_numbers(f"{Path(rel).name}_{v['number']}"):
             continue
         if not v.get("unfiled") and not (CROPS / "unfiled" / f"{v['id']}.json").exists():
@@ -36647,7 +36647,7 @@ def alone_lost(row):
         if seen is None:
             continue
         lost = {int(lid.split("-")[0]) for lid, why in v["blank"].items()
-                if str(why) in ALONE_BLANKS and lid.split("-")[0].isdecimal()} - seen
+                if str(why) in ALONE_BLANKS and lid.split("-")[0].isdigit()} - seen
         if not lost or len(lost) > ALONE_MOST:
             continue
         if not (filed_state(v["id"].rsplit("-", 1)[0], v.get("number")) or (False, False))[1]:
@@ -36922,7 +36922,7 @@ def linked_lead_lost(row):
         if not v.get("unfiled") and not (CROPS / "unfiled" / f"{v['id']}.json").exists():
             continue
         lost = {int(lid.split("-")[0]) for lid, why in v["blank"].items()
-                if "no reading laid a clue" in str(why) and lid.split("-")[0].isdecimal()}
+                if "no reading laid a clue" in str(why) and lid.split("-")[0].isdigit()}
         if not lost or not lost & linked_leads(f"{Path(rel).name}_{v['number']}"):
             continue
         if not (filed_state(v["id"].rsplit("-", 1)[0], v.get("number")) or (False, False))[1]:
@@ -43505,7 +43505,7 @@ def prize_headings(lines, prize):
                 if not m or not like(m[1], "solution") or not (m[3] and like(m[3], "crossword")):
                     continue
                 read = re.sub(r"[\s,.]", "", m[4])
-                if read.isdecimal() and int(read) in prize:
+                if read.isdigit() and int(read) in prize:
                     found.append((int(read), box_of(ws[k:j + 1])))
                 break
     return found
@@ -44495,7 +44495,7 @@ def foreign_cleared(verdict, puzzle, series, held_path, load=None):
 
     def held_of(pid):
         tail = pid.rsplit("-", 1)[1]
-        return held_file(series, int(tail)) if tail.isdecimal() else None
+        return held_file(series, int(tail)) if tail.isdigit() else None
     found = puzzle_integrity.foreign_answers({**old, "id": puzzle["id"]}, load or held_of)
     if not found:
         return None
@@ -44968,10 +44968,10 @@ def mends(w, v, was):
     ("2to", "E25"). A figure that loses or gains a digit ("1961" to "196")
     is no mend."""
     lw, lv = w.lower(), v.lower()
-    if any(c.isdecimal() for c in lw + lv):
-        if lw.isdecimal() and lv.isdecimal():
+    if any(c.isdigit() for c in lw + lv):
+        if lw.isdigit() and lv.isdigit():
             return len(lw) == len(lv) and ocr_clues.within_one(lw, lv)
-        if lw.isdecimal():
+        if lw.isdigit():
             return ocr_clues.digit_word(lw, lv) and not re.search(r"[£$€]\s*" + re.escape(w) + r"\b", was)
         return re.sub(r"\d", "", lw) == lv and ocr_clues.known(lv) or re.sub(r"\D", "", lw) == lv
     return not ocr_clues.known(lw) and ocr_clues.within_one(lw, lv) and ocr_clues.known(lv)
@@ -45230,8 +45230,8 @@ def own_words(words, names=()):
     number standing after a gained word in the same run ("sort of 26"), or a name (`names`: a word the reread sets with a capital and
     lower-case letters after it, three letters or more: "Wilson", "Shavian"), never a stray letter or figure, a joined line or a speck."""
     for n, w in enumerate(words):
-        if w.isdecimal():
-            if n == 0 or words[n - 1].isdecimal() or not ocr_clues.is_word(words[n - 1]):
+        if w.isdigit():
+            if n == 0 or words[n - 1].isdigit() or not ocr_clues.is_word(words[n - 1]):
                 return False
         elif not (ocr_clues.is_word(w) or w in ("a", "i") or w in names) or len(w) == 1 and w not in ("a", "i"):
             return False
@@ -45296,7 +45296,7 @@ def fuller_reading(was, now, others, printed=()):
         return False
     if any(w in ("across", "down") and w not in a[:2] for w in b[:2]):
         return False  # a list's heading ahead of the clue ("And across Dramatic ...") is the page's furniture
-    if any(w.isdecimal() and w not in a and k + 1 < len(b) and b[k + 1] not in ("across", "down") for k, w in enumerate(b)):
+    if any(w.isdigit() and w not in a and k + 1 < len(b) and b[k + 1] not in ("across", "down") for k, w in enumerate(b)):
         return False
     pool = {w for t in others.values() for w in CLUE_TOKEN.findall((t or "").lower())}
     new = content_words(" ".join(gained))
@@ -45721,7 +45721,7 @@ def stray_only(was, now, level):
     old, new = toks(was), toks(now)
     ops = [o for o in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes() if o[0] != "equal"]
     return bool(ops) and all(i1 > i0 and " ".join(old[i0:i1]) in level
-                             and (j1 > j0 or all(w.isdecimal() for w in old[i1:])) for _, i0, i1, j0, j1 in ops)
+                             and (j1 > j0 or all(w.isdigit() for w in old[i1:])) for _, i0, i1, j0, j1 in ops)
 
 
 def crossed_replaced(old, now, level=None):
@@ -46307,7 +46307,7 @@ def ft_fragments_mended(publisher, was, now, printed=()):
         elif j < len(new) and ft_fragment_of(w, new[j]):
             k, take = j, 1
             damage += 1
-        elif any(c.isdecimal() for c in w):
+        elif any(c.isdigit() for c in w):
             specks.append(i)
             i += 1
             continue

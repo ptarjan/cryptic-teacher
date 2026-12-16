@@ -3,6 +3,8 @@
 import os
 import sys
 
+from PIL import Image
+
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, "..", "tools"))
 import file_archive_org_puzzles as fa
@@ -19,11 +21,11 @@ assert sorted(fa.band_readers({"ch": ch, "en5": en5}, "6-down", lengths, two=Tru
 # one reader alone places nothing
 assert fa.band_readers({"ch": ch}, "6-down", lengths, two=True) == {}
 # a count that does not fill the light (4 cells) is no band
-assert fa.band_readers({"ch": ch, "en5": en5}, "6-down", {"6-down": 4}, two=True) == {}
+assert fa.band_readers({"ch": ch, "en5": en5}, "6-down", {"5-down": 3, "6-down": 4}, two=True) == {}
 # the other reader's lines at another place are not the same clue
 far = [[head, (400, 420, 0, 300, "6 Small bird seen on river bank (5)")]]
 assert fa.band_readers({"ch": ch, "en5": far}, "6-down", lengths, two=True) == {}
-# a page whose blank two readers place is asked (img None: no read, the blank stays) and one with no band is not
-laid, blank, got = fa.garbled_lines(None, {"ch": ch, "en5": en5}, {}, {"6-down": LOST}, lengths, {}, ask=False)
+# a page whose blank two readers place is asked (a blank image: no read, the blank stays) and one with no band is not
+laid, blank, got = fa.garbled_lines(Image.new("L", (400, 500), 255), {"ch": ch, "en5": en5}, {}, {"6-down": LOST}, lengths, {}, ask=False)
 assert blank == {"6-down": LOST} and not got
 print("ok")

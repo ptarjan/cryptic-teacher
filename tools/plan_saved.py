@@ -360,13 +360,18 @@ def save(paper_key, cache, reread, asked, stamp, ledger, scans, reads, planned_d
         return False
 
 
-def load(paper_key):
+def read_record(path, version):
+    """The record saved at `path` by this `version`; None when there is none, it is another version's or it cannot be read."""
     try:
-        with open(_path(paper_key), "rb") as f:
+        with open(path, "rb") as f:
             rec = pickle.load(f)
-        return rec if isinstance(rec, dict) and rec.get("v") == VERSION else None
+        return rec if isinstance(rec, dict) and rec.get("v") == version else None
     except Exception:
         return None
+
+
+def load(paper_key):
+    return read_record(_path(paper_key), VERSION)
 
 
 def _appended(rec):
