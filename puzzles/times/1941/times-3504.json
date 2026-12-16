@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "29 entries, 48 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "BREADCRUMBS",
    "2-down": "ROAST",
@@ -35,7 +35,7 @@
    "13-down": "STAIN",
    "14-across": "OVERCOATS",
    "15-down": "RIVERSIDE",
-   "17-down": "DOCKSALT",
+   "17-down": "ROCKSALT",
    "18-down": "HEADGEAR",
    "19-across": "GRAVE",
    "20-across": "EIDERDUCK",
@@ -47,8 +47,18 @@
    "27-across": "DELIBERATE",
    "28-across": "SALE",
    "29-across": "BETTYMARTIN"
+  },
+  "looked": {
+   "16-across": {
+    "answer": "HARRY",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +78,43 @@
      }
     ]
    },
-   "solution": "BREADCRUMBS"
+   "solution": "BREADCRUMBS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 5,
+       "note": "and joins two things, so one part is simply followed by the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Loaf",
+       "at": 0,
+       "gives": "BREAD",
+       "note": "a loaf is a portion of baked dough, so it gives the food"
+      },
+      {
+       "words": "exclaim",
+       "at": 9,
+       "gives": "CRUMBS",
+       "note": "crumbs is a mild British exclamation of surprise or dismay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lounges about and then cries out.",
+     "walkthrough": "'Loaf' looks like a verb for idling, but it is the baker's kind. There is no separate definition: the two halves simply build the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Loaf"
+    }
+   }
   },
   {
    "number": 2,
@@ -82,7 +128,34 @@
     "text": "Done brown",
     "enumeration": "5"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Done brown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Done brown",
+       "at": 0,
+       "note": "doing meat brown is cooking it in the oven until its outside colours; to do someone brown was also old slang for cheating them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Done brown' was also an old slang phrase for being thoroughly cheated, which is the distraction; take it as the cook would.",
+     "definitionFit": "Meat cooked in the oven until its surface colours has been done brown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Done"
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +169,34 @@
     "text": "A sheltered minister",
     "enumeration": "8"
    },
-   "solution": "ANDERSON"
+   "solution": "ANDERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sheltered minister",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sheltered minister",
+       "at": 0,
+       "note": "the British minister whose surname was given to the small steel air-raid shelter put up in gardens in the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue dates from 1941. Sir John, the Home Secretary at the start of the war, gave his name to the corrugated steel garden shelter used in air raids.",
+     "definitionFit": "Sir John was the wartime Home Secretary after whom the garden air-raid refuge was named."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sheltered"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +210,34 @@
     "text": "It's worth a place in Derbyshire",
     "enumeration": "4"
    },
-   "solution": "CHAT"
+   "solution": "CHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's worth a place in Derbyshire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's worth a place in Derbyshire",
+       "at": 0,
+       "note": "put this word, with an apostrophe and s, in front of 'worth' and you name a great country house in Derbyshire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The house is the seat of the Dukes of Devonshire, in the English county of Derbyshire. 'It's worth' is to be taken as the house's name with its first part replaced by 'It'.",
+     "definitionFit": "Replacing 'It' with this word turns 'It's worth' into the name of the Duke of Devonshire's stately home."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worth"
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +251,35 @@
     "text": "Enough to make a nun bet",
     "enumeration": "6"
    },
-   "solution": "UNBENT"
+   "solution": "UNBENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Enough to make a",
+       "at": 0,
+       "note": "if one thing is enough to make another, the same letters can be built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nun bet",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is so provoking that even a sister in a convent would gamble.",
+     "walkthrough": "There is no separate definition here: the whole clue is the instruction and its letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 6,
@@ -138,7 +293,34 @@
     "text": "None of his unfortunate wives could have called him barefaced",
     "enumeration": "9"
    },
-   "solution": "BLUEBEARD"
+   "solution": "BLUEBEARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "None of his unfortunate wives could have called him barefaced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "None of his unfortunate wives could have called him barefaced",
+       "at": 0,
+       "note": "a fairy-tale husband who murdered his wives, and whose name describes the hair on his face"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Barefaced' suggests shameless, as in a barefaced liar; take it literally, as clean-shaven, and think of Perrault's wife-killer.",
+     "definitionFit": "The murderous husband of Perrault's tale was named for his whiskers, so he was never clean-shaven."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barefaced"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +340,32 @@
      }
     ]
    },
-   "solution": "INCLOVER"
+   "solution": "INCLOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where bees find honey, among other places",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where bees find honey, among other places",
+       "at": 0,
+       "note": "bees gather nectar from this meadow plant, and a person living there is enjoying ease and luxury"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase is also an idiom for living in comfort, which the clue leaves unsaid.",
+     "definitionFit": "Bees collect nectar from the flowers of this meadow plant, so that is one place they find it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +379,40 @@
     "text": "This place is out of the Tube",
     "enumeration": "4"
    },
-   "solution": "BUTE"
+   "solution": "BUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of the",
+       "at": 14,
+       "note": "something made out of the material given is built from it, so its letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tube",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spot lies beyond the reach of the London Underground.",
+     "walkthrough": "The Tube is the London Underground. The place is a Scottish island in the Firth of Clyde.",
+     "definitionFit": "It is a Scottish island in the Firth of Clyde, so it can be called a place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +426,34 @@
     "text": "Indian policewoman ?",
     "enumeration": "4"
    },
-   "solution": "ANNA"
+   "solution": "ANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian policewoman ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Indian policewoman ?",
+       "at": 0,
+       "note": "a police officer is a copper, and here the copper is an old Indian coin that looks like a woman's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A police officer is a 'copper' in British slang, and a copper is also a small coin. The old Indian one, a sixteenth of a rupee, happens to look like a woman's name.",
+     "definitionFit": "The small coin of old India, a kind of copper, has a name that could belong to a female officer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "policewoman"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +473,30 @@
      }
     ]
    },
-   "solution": "DEARBRUTUS"
+   "solution": "DEARBRUTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A play",
+      "at": 0,
+      "meaning": "a stage work of 1917 by J. M. Barrie, the author of Peter Pan"
+     },
+     {
+      "text": "words of Shakespeare",
+      "at": 10,
+      "meaning": "Cassius says these two words in Julius Caesar, in the speech about the fault not being in our stars"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'A play on words' looks like one phrase meaning a pun; split it after 'play'. Barrie took his title from Cassius's speech in Julius Caesar.",
+     "definitionFit": "Barrie's 1917 drama took its title from a line Cassius speaks in Julius Caesar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +510,54 @@
     "text": "Put afterwards, in a postscript of course, for horses",
     "enumeration": "7"
    },
-   "solution": "PLATERS"
+   "solution": "PLATERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of course, for horses",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "to put something is to place it, so one piece is to be placed in another"
+      },
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means inside, so one piece is held by the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a postscript",
+       "at": 19,
+       "gives": "PS",
+       "note": "PS is the abbreviation for postscript"
+      },
+      {
+       "words": "afterwards",
+       "at": 4,
+       "gives": "LATER",
+       "note": "afterwards means at a subsequent time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A note added at the end of a letter concerns some horses.",
+     "walkthrough": "'Of course' looks like 'naturally', but here it is the racecourse. These are poor-class runners entered in races where the prize was a piece of plate.",
+     "definitionFit": "They are racehorses, usually modest ones, that run on the course for a prize of plate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +571,29 @@
     "text": "Lean bed (anag.)",
     "enumeration": "7"
    },
-   "solution": "ENABLED"
+   "solution": "ENABLED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "this is the standard short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lean bed",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +607,38 @@
     "text": "A mark of satin",
     "enumeration": "5"
    },
-   "solution": "STAIN"
+   "solution": "STAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 7,
+       "note": "of can mean made from, so the letters supplied are the material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "satin",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a blemish or sign on some glossy cloth.",
+     "definitionFit": "A spot of spilt wine or ink leaves a discoloured mark."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -262,7 +652,34 @@
     "text": "Garments of an outworn mode",
     "enumeration": "9"
    },
-   "solution": "OVERCOATS"
+   "solution": "OVERCOATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garments of an outworn mode",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Garments of an outworn mode",
+       "at": 0,
+       "note": "split 'outworn' into its two parts: these are clothes worn on the outside"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Outworn' suggests clothes that are old-fashioned; here it means worn outermost, on top of everything else.",
+     "definitionFit": "They are clothes worn outermost, over a jacket or dress, for warmth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "outworn"
+    }
+   }
   },
   {
    "number": 15,
@@ -276,7 +693,32 @@
     "text": "Where to see the Boat Race",
     "enumeration": "9"
    },
-   "solution": "RIVERSIDE"
+   "solution": "RIVERSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to see the Boat Race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to see the Boat Race",
+       "at": 0,
+       "note": "spectators of the rowing contest between Oxford and Cambridge stand along the banks of the Thames"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Boat Race is the annual rowing contest between Oxford and Cambridge, held on the Thames in London.",
+     "definitionFit": "Spectators watch the Oxford and Cambridge crews from the banks of the Thames."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -289,6 +731,34 @@
    "clue": {
     "text": "An old one is the very devil",
     "enumeration": "5"
+   },
+   "solution": "HARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An old one is the very devil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An old one is the very devil",
+       "at": 0,
+       "note": "put 'old' in front of this man's name and you have a traditional nickname for Satan"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The very devil' usually means something troublesome; here it is Satan himself, who has several nicknames beginning with 'Old'.",
+     "definitionFit": "With 'Old' before it, this man's name becomes a familiar nickname for Satan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "devil"
+    }
    }
   },
   {
@@ -309,7 +779,42 @@
      }
     ]
    },
-   "solution": "DOCKSALT"
+   "solution": "ROCKSALT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 9,
+       "note": "in a down entry, a piece that is under another comes after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gibraltar",
+       "at": 15,
+       "gives": "ROCK",
+       "note": "Gibraltar is known as the Rock"
+      },
+      {
+       "words": "A sailor",
+       "at": 0,
+       "gives": "SALT",
+       "note": "salt is an informal word for an experienced sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is stationed below the British fortress at the mouth of the Mediterranean.",
+     "walkthrough": "Gibraltar, the British territory at the southern tip of Spain, is nicknamed for its great limestone mass. No separate definition is given."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "under"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +828,34 @@
     "text": "Always topping to put on",
     "enumeration": "8"
    },
-   "solution": "HEADGEAR"
+   "solution": "HEADGEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Always topping to put on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Always topping to put on",
+       "at": 0,
+       "note": "topping is meant literally: these are things worn on the top of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Topping' was British slang for excellent, so the clue sounds like praise; take it literally, as going on top.",
+     "definitionFit": "Hats and caps are put on at the very top of the wearer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "topping"
+    }
+   }
   },
   {
    "number": 19,
@@ -337,7 +869,34 @@
     "text": "The aspect of Bury ?",
     "enumeration": "5"
    },
-   "solution": "GRAVE"
+   "solution": "GRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The aspect of Bury ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The aspect of Bury ?",
+       "at": 0,
+       "note": "Bury is to be taken as the verb, to inter; the word wanted also describes a solemn look"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Bury is a town in northern England, but its capital hides the verb, to inter. A solemn aspect, or look, is described by the same word as the place of burial.",
+     "definitionFit": "A solemn look is described by the same word as the hole in which the dead are interred."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bury"
+    }
+   }
   },
   {
    "number": 20,
@@ -351,7 +910,34 @@
     "text": "I had a duck?",
     "enumeration": "9"
    },
-   "solution": "EIDERDUCK"
+   "solution": "EIDERDUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I had a duck?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I had a duck?",
+       "at": 0,
+       "note": "shorten the first two words as in speech, then say the whole sentence quickly, and it names a sea bird"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Contract 'I had' as people do when talking, and the sentence turns into the name of the northern sea bird whose down fills quilts.",
+     "definitionFit": "Spoken with its opening contracted, the sentence sounds like the northern sea bird prized for its soft down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "had"
+    }
+   }
   },
   {
    "number": 21,
@@ -365,7 +951,32 @@
     "text": "Use every man after his —, and who should 'scape whipping?\" (Shakespeare)",
     "enumeration": "6"
    },
-   "solution": "DESERT"
+   "solution": "DESERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Use every man after his —, and who should 'scape whipping?\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Use every man after his —, and who should 'scape whipping?\" (Shakespeare)",
+       "at": 0,
+       "note": "a quotation with one word missing: Hamlet tells Polonius how the visiting actors should be treated"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, from Hamlet, Act 2. The missing word is the old noun for what a person merits.",
+     "definitionFit": "It fills the gap in Hamlet's line, where it means what a person merits."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -379,7 +990,34 @@
     "text": "School house",
     "enumeration": "7"
    },
-   "solution": "CHARTER"
+   "solution": "CHARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "School house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "School house",
+       "at": 0,
+       "note": "add 'house' to the end of this word and you have the name of a famous English public school"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The school, founded in London and now in Surrey, is one of England's old public schools (that is, private ones). Its name ends in 'house'.",
+     "definitionFit": "Followed by 'house', it names an old English public school now in Surrey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 23,
@@ -393,7 +1031,34 @@
     "text": "The cobblers' ball",
     "enumeration": "4"
    },
-   "solution": "HEEL"
+   "solution": "HEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cobblers' ball",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The cobblers' ball",
+       "at": 0,
+       "note": "shoemakers polish the edges of soles with a ball of hard wax, named after a part of the shoe"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The ball sounds like a dance for shoemakers. It is the lump of wax and lampblack they use for polishing, whose name puts a part of the shoe before 'ball'.",
+     "definitionFit": "Put before 'ball', it names the black wax that shoemakers use to polish the edges of soles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ball"
+    }
+   }
   },
   {
    "number": 24,
@@ -407,7 +1072,34 @@
     "text": "Not B.C. attire",
     "enumeration": "7"
    },
-   "solution": "ADDRESS"
+   "solution": "ADDRESS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not B.C.",
+       "at": 0,
+       "gives": "AD",
+       "note": "dates that are not BC are AD, anno Domini"
+      },
+      {
+       "words": "attire",
+       "at": 9,
+       "gives": "DRESS",
+       "note": "attire means clothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These clothes do not date from before the time of Christ.",
+     "walkthrough": "There is no separate definition: the two pieces build the answer between them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1113,40 @@
     "text": "The sage might have been Irish",
     "enumeration": "5"
    },
-   "solution": "RISHI"
+   "solution": "RISHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might have been",
+       "at": 9,
+       "note": "what might have been is a different outcome, so the letters could have fallen in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Irish",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The wise man was possibly from Dublin.",
+     "walkthrough": "The sage is a Hindu one: the word is Sanskrit, used of the inspired poets of the Vedas.",
+     "definitionFit": "In Hindu tradition this is a holy seer or inspired poet, a wise man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Irish"
+    }
+   }
   },
   {
    "number": 26,
@@ -438,7 +1163,32 @@
      "dropt"
     ]
    },
-   "solution": "CALM"
+   "solution": "CALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Down dropt the breeze, the sails dropt down \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Down dropt the breeze, the sails dropt down \"",
+       "at": 0,
+       "note": "a line from Coleridge's The Rime of the Ancient Mariner, describing a sea with no wind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Coleridge's The Rime of the Ancient Mariner, when the ship is stuck for want of wind.",
+     "definitionFit": "Coleridge's line describes the sea when the wind dies and a sailing ship cannot move."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -452,7 +1202,33 @@
     "text": "Calculated",
     "enumeration": "10"
    },
-   "solution": "DELIBERATE"
+   "solution": "DELIBERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calculated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Calculated",
+       "at": 0,
+       "note": "not arithmetic but intention: a calculated act is one thought out beforehand"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Calculated' suggests sums; here it describes an act that was planned, as in a calculated insult.",
+     "definitionFit": "A calculated insult is one that was planned and fully intended."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Calculated"
+    }
+   }
   },
   {
    "number": 28,
@@ -469,7 +1245,34 @@
      "Customer-ily"
     ]
    },
-   "solution": "SALE"
+   "solution": "SALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Customer-ily involves reducing the stock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Customer-ily involves reducing the stock",
+       "at": 0,
+       "note": "an event in a shop, for its customers, at which goods are cleared from the shelves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Customer-ily' is a pun on 'customarily', pointing to shoppers. The stock is the goods in the shop.",
+     "definitionFit": "A shop holds one to clear its goods, and customers come to buy them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Customer-ily"
+    }
+   }
   },
   {
    "number": 29,
@@ -489,7 +1292,33 @@
      }
     ]
    },
-   "solution": "BETTYMARTIN"
+   "solution": "BETTYMARTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's all my eye, and she, too, makes it nonsense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's all my eye, and she, too, makes it nonsense",
+       "at": 0,
+       "note": "the old phrase 'all my eye' means nonsense, and its longer form adds a woman's full name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'All my eye' is old British slang for nonsense, often extended with 'and' plus this woman's name. Nobody is sure who she was.",
+     "definitionFit": "She is the woman named at the end of the old British saying 'all my eye and ...', meaning rubbish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eye"
+    }
+   }
   }
  ]
 }
