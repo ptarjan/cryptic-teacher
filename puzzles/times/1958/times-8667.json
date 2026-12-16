@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-11",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "BATTERINGRAM",
    "1-down": "BUTCHER",
@@ -50,6 +50,9 @@
    "28-across": "LEFTANDRIGHT"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +72,34 @@
      }
     ]
    },
-   "solution": "BATTERINGRAM"
+   "solution": "BATTERINGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It sounds like that sheepish postman at the door",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It sounds like that sheepish postman at the door",
+       "at": 0,
+       "note": "a postman pounds noisily on the door, and one who is like a male sheep would do it with his head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sheepish' looks like shy, but it means 'like a sheep', and a male one at that. The noisy knocking at the door belongs to a siege engine.",
+     "definitionFit": "The siege engine pounds a door as a noisy postman does, and is named after a male sheep."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sheepish"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +113,41 @@
     "text": "Tradesman however dear in Paris",
     "enumeration": "7"
    },
-   "solution": "BUTCHER"
+   "solution": "BUTCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tradesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "however",
+       "at": 10,
+       "gives": "BUT",
+       "note": "however means but, introducing a contrast"
+      },
+      {
+       "words": "dear in Paris",
+       "at": 18,
+       "gives": "CHER",
+       "note": "cher is the French word for dear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper in the French capital charges high prices.",
+     "walkthrough": "'Dear in Paris' looks like a complaint about prices; it asks for a French word.",
+     "definitionFit": "He keeps a shop selling meat, so he is one example of a tradesman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dear"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +161,40 @@
     "text": "Great as a protection",
     "enumeration": "5"
    },
-   "solution": "TARGE"
+   "solution": "TARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a protection",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as",
+       "at": 6,
+       "note": "as can mean in the form of, so the letters take on a different form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Great",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is praised as an excellent safeguard.",
+     "walkthrough": "The only signal is the small word 'as', which is easily passed over as a joining word.",
+     "definitionFit": "It is an old word for a light shield, carried to guard the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "as"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +208,34 @@
     "text": "Never date should have this outcome",
     "enumeration": "9"
    },
-   "solution": "ENERVATED"
+   "solution": "ENERVATED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "should have this outcome",
+       "at": 11,
+       "note": "an outcome is what something turns into, so the letters end up as something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Never date",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who refuses all romantic invitations is warned of the consequences.",
+     "walkthrough": "No word defines the answer directly: the clue only says what its first two words turn into. The answer means drained of energy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "date"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +249,34 @@
     "text": "Inevitable ingredient of a pint or more",
     "enumeration": "4"
    },
-   "solution": "INTO"
+   "solution": "INTO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Inevitable ingredient of",
+       "at": 0,
+       "note": "an ingredient is contained in the thing it helps to make, so look for letters contained in the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pint or more",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every drinker's large glass of beer is sure to contain one thing.",
+     "walkthrough": "The surface suggests something in the beer, but the ingredient is in the words themselves. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ingredient"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +290,33 @@
     "text": "\" The whole night long, their high-built came\" (Tennyson)",
     "enumeration": "8"
    },
-   "solution": "GALLEONS"
+   "solution": "GALLEONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" The whole night long, their high-built came\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The whole night long, their high-built came",
+       "at": 2,
+       "note": "a line of verse with its noun missing after 'high-built'; supply the tall Spanish warships"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Tennyson's 'The Revenge', about one English ship fighting a Spanish fleet in 1591. The missing word comes after 'high-built'.",
+     "definitionFit": "In the poem 'The Revenge' these are the towering Spanish warships that attack through the night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "high-built"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +330,40 @@
     "text": "Ah me, only a penny more, he says",
     "enumeration": "5"
    },
-   "solution": "AHMED"
+   "solution": "AHMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he says",
+      "at": 26,
+      "note": "the speaker is a man, and it is his name that is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ah me",
+       "at": 0
+      },
+      {
+       "words": "only a penny more",
+       "at": 7,
+       "gives": "D",
+       "note": "d was the abbreviation for an old British penny, from the Latin denarius, and it is added on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man sighs at yet another small price rise.",
+     "walkthrough": "Before 1971 Britain wrote a penny as 'd'. The definition is only 'he says', pointing to a man's name.",
+     "definitionFit": "The speaker is simply some man, and this is a common Arabic forename."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "penny"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +383,34 @@
      }
     ]
    },
-   "solution": "WESTEND"
+   "solution": "WESTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where and what prophets of doom foretell ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where and what prophets of doom foretell",
+       "at": 0,
+       "note": "gloomy forecasters say which part of the world will perish, a compass direction, and what will befall it, its finish"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The place and the event, put side by side, name London's theatre and shopping district.",
+     "definitionFit": "Prophets of doom predict the finish of our half of the world; the two words also name London's theatre district."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Where"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +424,53 @@
     "text": "Jolly about age getting into a pickle",
     "enumeration": "8"
    },
-   "solution": "MARINADE"
+   "solution": "MARINADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pickle",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      },
+      {
+       "text": "getting into",
+       "at": 16,
+       "note": "getting into something means entering it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jolly",
+       "at": 0,
+       "gives": "MARINE",
+       "note": "a jolly is old naval slang for a Royal Marine"
+      },
+      {
+       "words": "age",
+       "at": 12,
+       "gives": "AD",
+       "note": "AD, Anno Domini, marks the Christian era, and is also used informally for advancing age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person cheerful about growing old lands in trouble.",
+     "walkthrough": "'Jolly' looks like cheerful, but it is a noun: sailors' slang for a soldier who serves at sea.",
+     "definitionFit": "It is a liquid of oil, vinegar and spices in which food is steeped, as it is in a pickle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jolly"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +484,48 @@
     "text": "Growing unfit after acute anguish",
     "enumeration": "9"
    },
-   "solution": "TORMENTIL"
+   "solution": "TORMENTIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Growing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 14,
+       "note": "after puts one piece later in the answer than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "acute anguish",
+       "at": 20,
+       "gives": "TORMENT",
+       "note": "torment is severe suffering"
+      },
+      {
+       "words": "unfit",
+       "at": 8,
+       "gives": "IL",
+       "note": "ill means unwell or unfit; the setter needs it one L short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has suffered badly is becoming less and less healthy.",
+     "walkthrough": "'Growing' means a thing that grows: a yellow-flowered wild plant. The setter has slipped, since 'unfit' is ILL and the plant is spelt with a single final L.",
+     "definitionFit": "It is a low yellow-flowered herb of heaths and moors, so it is something found growing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Growing"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +539,33 @@
     "text": "\"The deep round with many voices \" (Tennyson)",
     "enumeration": "5"
    },
-   "solution": "MOANS"
+   "solution": "MOANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The deep round with many voices \" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The deep round with many voices",
+       "at": 1,
+       "note": "a line of verse with its verb missing after 'The deep'; supply the sound that the sea makes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Tennyson's 'Ulysses', where the old king looks out to sea before sailing again. The missing word comes after 'deep'.",
+     "definitionFit": "The missing verb in the line from 'Ulysses' describes the low, mournful sound of the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deep"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +579,51 @@
     "text": "Aspirated vague value of a reputed navigator",
     "enumeration": "6"
    },
-   "solution": "HUELVA"
+   "solution": "HUELVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a reputed navigator",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Aspirated",
+       "at": 0,
+       "gives": "H",
+       "note": "an aspirated sound is one spoken with an H at its front"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "vague",
+         "at": 10,
+         "note": "vague means unclear or ill-defined, so the letters lose their settled order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "value",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A breathy, uncertain estimate is put on a supposedly great sailor.",
+     "walkthrough": "Alonso Sánchez, a sailor known by the name of his Spanish home port, was said to have reached America before Columbus; hence 'reputed'.",
+     "definitionFit": "Alonso Sánchez, named after this Spanish port, is the sailor legend says reached America before Columbus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Aspirated"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +637,42 @@
     "text": "Principal range in journalism",
     "enumeration": "8"
    },
-   "solution": "HEADLINE"
+   "solution": "HEADLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in journalism",
+      "at": 16,
+      "note": "the phrase says where the thing is found, not what it is"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Principal",
+       "at": 0,
+       "gives": "HEAD",
+       "note": "the principal of a school is its head"
+      },
+      {
+       "words": "range",
+       "at": 10,
+       "gives": "LINE",
+       "note": "a range of goods is a line, as in a line of clothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The main scope of a newspaper reporter's work is described.",
+     "walkthrough": "'Principal' looks like an adjective, but it is a noun, the person in charge of a school.",
+     "definitionFit": "It is the large-type title above a newspaper story, so it is something found in the press."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Principal"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +686,40 @@
     "text": "They hold together making one strive",
     "enumeration": "6"
    },
-   "solution": "RIVETS"
+   "solution": "RIVETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They hold together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "making one",
+       "at": 19,
+       "note": "making one thing out of another means building it from the same parts, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strive",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A united couple inspire somebody to try harder.",
+     "walkthrough": "'They' looks like people who stay united, but these are metal fastenings.",
+     "definitionFit": "These metal pins fasten plates to each other, as in a ship's hull."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "They"
+    }
+   }
   },
   {
    "number": 14,
@@ -271,7 +733,34 @@
     "text": "Design is very flourishing in it",
     "enumeration": "8"
    },
-   "solution": "VIGNETTE"
+   "solution": "VIGNETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Design is very flourishing in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Design is very flourishing in it",
+       "at": 0,
+       "note": "flourishing suggests both thriving growth and the curling strokes of a decorated page, where vine tendrils were the usual pattern"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Flourishing' looks like thriving, but a flourish is also a decorative curl. Printers put such ornaments at the start or end of a chapter.",
+     "definitionFit": "It is a small ornamental drawing in a book, originally of vine leaves and full of decorative flourishes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flourishing"
+    }
+   }
   },
   {
    "number": 15,
@@ -285,7 +774,54 @@
     "text": "Fellows come back to earth in Kent",
     "enumeration": "8"
    },
-   "solution": "SNODLAND"
+   "solution": "SNODLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Kent",
+      "at": 27,
+      "note": "the phrase says where the place is, not what it is"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "come back",
+         "at": 8,
+         "note": "coming back means returning the way one came, so the letters run from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fellows",
+         "at": 0,
+         "gives": "DONS",
+         "note": "dons are senior members, or fellows, of a university college"
+        }
+       ]
+      },
+      {
+       "words": "earth",
+       "at": 21,
+       "gives": "LAND",
+       "note": "earth is land, the solid ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some men return from space and touch down in south-east England.",
+     "walkthrough": "'Come back to earth' reads as one phrase about a landing; split it after 'back'. Kent is a county in south-east England.",
+     "definitionFit": "It is a small town on the River Medway, in the English county named."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fellows"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +835,34 @@
     "text": "In the banking world \"withdraw suitably follow him",
     "enumeration": "9"
    },
-   "solution": "DEPOSITOR"
+   "solution": "DEPOSITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the banking world \"withdraw suitably follow him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the banking world \"withdraw suitably follow him",
+       "at": 0,
+       "note": "at a bank you can only take money out after somebody has paid it in"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Withdraw' and 'follow him' suggest a retreat; in a bank, taking money out comes after a customer has put it in.",
+     "definitionFit": "He is the customer who pays money into a bank, which must happen before anyone can withdraw it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "withdraw"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,7 +876,33 @@
     "text": "\" Hath not thy rose a canker,\" (Henry VI: 1)",
     "enumeration": "8"
    },
-   "solution": "SOMERSET"
+   "solution": "SOMERSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Hath not thy rose a canker,\" (Henry VI: 1)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hath not thy rose a canker",
+       "at": 2,
+       "note": "a line from a play, cut off before the name of the nobleman it is spoken to"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Shakespeare's Temple Garden scene, Richard Plantagenet taunts a rival who has plucked a red rose, the badge of Lancaster. The missing word ends the line.",
+     "definitionFit": "The line ends by naming the Lancastrian duke whose red rose is being insulted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "canker"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +916,50 @@
     "text": "Take. Latvian port and do get on with the dance !",
     "enumeration": "8"
    },
-   "solution": "RIGADOON"
+   "solution": "RIGADOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the dance",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 26,
+       "note": "to get something is to acquire it, so one piece gains another next to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Take. Latvian port",
+       "at": 0,
+       "gives": "RIGA",
+       "note": "Riga is the capital and chief port of Latvia, and we are told to take it"
+      },
+      {
+       "words": "do",
+       "at": 23
+      },
+      {
+       "words": "on",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to drink fortified wine from the Baltic and start dancing.",
+     "walkthrough": "'Port' looks like the drink and 'get on with' like one phrase; the port is a harbour city, and 'with' only joins the wordplay to the dance.",
+     "definitionFit": "It is a lively old French jig for couples, popular in the seventeenth and eighteenth centuries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +973,41 @@
     "text": "Even a sour bed will produce it",
     "enumeration": "7"
    },
-   "solution": "ROSEBUD"
+   "solution": "ROSEBUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even a sour bed will produce it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will produce",
+       "at": 16,
+       "note": "to produce something is to bring it forth from raw material, so the letters are made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sour bed",
+       "at": 7
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Poor acid soil in a garden can still yield a bloom.",
+     "walkthrough": "The whole clue also describes the answer: a garden bed, even one with sour, acid soil, may bring forth this.",
+     "definitionFit": "It is an unopened garden bloom, which a flower bed may yield even when its soil is acid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bed"
+    }
+   }
   },
   {
    "number": 19,
@@ -355,7 +1021,31 @@
     "text": "A splendid meal to which the middle-aged are sometimes addicted",
     "enumeration": "6"
    },
-   "solution": "SPREAD"
+   "solution": "SPREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A splendid meal",
+      "at": 0,
+      "meaning": "an informal word for a feast laid out on a table"
+     },
+     {
+      "text": "to which the middle-aged are sometimes addicted",
+      "at": 16,
+      "meaning": "people in middle life are said to suffer from this when their waistlines widen"
+     }
+    ],
+    "explanation": {
+     "surface": "People in their fifties cannot resist a fine banquet.",
+     "walkthrough": "It reads as one greedy statement, but the second half is about waistlines: the 'middle-aged' one is the extra weight around the middle.",
+     "definitionFit": "A lavish feast laid on a table, and the thickening waistline that comes in middle age."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "addicted"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,7 +1059,47 @@
     "text": "Bird flies up from hindrance",
     "enumeration": "7"
    },
-   "solution": "DRIBLET"
+   "solution": "DRIBLET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "flies up from",
+         "at": 5,
+         "note": "in a down clue, going up means reading from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bird",
+         "at": 0,
+         "gives": "BIRD",
+         "note": "the word bird itself is used, letter for letter"
+        }
+       ]
+      },
+      {
+       "words": "hindrance",
+       "at": 19,
+       "gives": "LET",
+       "note": "a let is an old word for an obstruction, as in 'without let or hindrance'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A startled wild creature takes off from something in its way.",
+     "walkthrough": "Nothing in the clue defines the answer, a small drop of liquid. 'Let' in the sense of obstruction survives in tennis and in British passports."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flies"
+    }
+   }
   },
   {
    "number": 21,
@@ -383,7 +1113,33 @@
     "text": "\" And still the hum \" (Housman)",
     "enumeration": "8"
    },
-   "solution": "STEEPLES"
+   "solution": "STEEPLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" And still the hum \" (Housman)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And still the hum",
+       "at": 2,
+       "note": "a line of verse with its subject missing after 'the'; supply the church towers whose bells are ringing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from A. E. Housman's 'Bredon Hill', where church bells ring out across the shires. 'Hum' is a verb, and the missing word comes before it.",
+     "definitionFit": "In the poem 'Bredon Hill' these church towers hum with the sound of their bells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hum"
+    }
+   }
   },
   {
    "number": 22,
@@ -397,7 +1153,32 @@
     "text": "\"Home, Sweet Home\" he wrote",
     "enumeration": "5"
    },
-   "solution": "PAYNE"
+   "solution": "PAYNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Home, Sweet Home\" he wrote",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Home, Sweet Home\" he wrote",
+       "at": 0,
+       "note": "a question of fact: name the American who wrote the words of this famous song"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "John Howard wrote the words for the 1823 opera 'Clari'; Henry Bishop wrote the music. The surname is wanted.",
+     "definitionFit": "John Howard, the American playwright with this surname, wrote the song's words for the opera 'Clari'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1192,51 @@
     "text": "Inquire with an awkward air of the African soldier",
     "enumeration": "6"
    },
-   "solution": "ASKARI"
+   "solution": "ASKARI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the African soldier",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Inquire",
+       "at": 0,
+       "gives": "ASK",
+       "note": "to inquire is to ask"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "with an awkward",
+         "at": 8,
+         "note": "awkward means clumsy or ungainly, so the letters fall into a disordered arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "air",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks uneasily about a serviceman from Africa.",
+     "walkthrough": "'Air' looks like a person's manner, but only its letters matter.",
+     "definitionFit": "The word, from Arabic and Swahili, was used for a local soldier in the European colonial armies of East Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 24,
@@ -425,7 +1250,40 @@
     "text": "Imitating some noise a table-tennis ball makes",
     "enumeration": "5"
    },
-   "solution": "APING"
+   "solution": "APING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imitating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "some",
+       "at": 10,
+       "gives": "A",
+       "note": "some can stand for the indefinite article, as in 'some noise'"
+      },
+      {
+       "words": "noise a table-tennis ball makes",
+       "at": 15,
+       "gives": "PING",
+       "note": "ping is the sharp light sound of the ball, as in ping-pong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person mimics the sound of a game being played.",
+     "walkthrough": "'Imitating some noise' reads as one phrase; the definition stops after the first word.",
+     "definitionFit": "It means copying someone's behaviour, as monkeys are said to do."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -438,6 +1296,43 @@
    "clue": {
     "text": "He sounds an enthusiastic actor",
     "enumeration": "4"
+   },
+   "solution": "KEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "actor",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KEAN",
+     "indicators": [
+      {
+       "text": "He sounds",
+       "at": 0,
+       "note": "how something sounds is a matter for the ear, so a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an enthusiastic",
+       "at": 10,
+       "gives": "KEEN",
+       "note": "keen means enthusiastic or eager"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage performer comes across as full of zest.",
+     "walkthrough": "Edmund, the actor meant, was the great Shakespearean tragedian of the London stage in the early nineteenth century.",
+     "definitionFit": "Edmund, with this surname, was a celebrated Shakespearean tragedian of the early nineteenth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sounds"
+    }
    }
   },
   {
@@ -452,7 +1347,31 @@
     "text": "The bowler couldn't be so crazy",
     "enumeration": "5"
    },
-   "solution": "BATTY"
+   "solution": "BATTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bowler couldn't be so",
+      "at": 0,
+      "meaning": "in cricket the bowler delivers the ball, so he is not like the man with the wooden club who faces it"
+     },
+     {
+      "text": "crazy",
+      "at": 26,
+      "meaning": "an informal word for mad or eccentric"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricketer, or perhaps a hat, is far too sensible to act madly.",
+     "walkthrough": "In cricket the bowler delivers the ball to the batsman, so the first half makes a pun: the word is taken as 'like a batsman'.",
+     "definitionFit": "It is slang for mad, and taken as an adjective from cricket's 'bat' it could not describe a bowler."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bowler"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1391,47 @@
      }
     ]
    },
-   "solution": "SWEETWILL"
+   "solution": "SWEETWILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was it a pruned flower that delighted the legatees ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "pruned",
+       "at": 9,
+       "note": "pruning a plant cuts off its end growth, so letters at the end are cut away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flower",
+       "at": 16,
+       "gives": "SWEETWILLIAM",
+       "note": "sweet william is a garden flower, a kind of pink"
+      },
+      {
+       "gives": "IAM"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Heirs are charmed by a neatly trimmed garden plant.",
+     "walkthrough": "Legatees are people left something when someone dies, so the document that pleased them would be a pleasant one.",
+     "definitionFit": "Legatees inherit under a dead person's testament, so one that delighted them would be a pleasant document."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 28,
@@ -496,7 +1455,46 @@
      }
     ]
    },
-   "solution": "LEFTANDRIGHT"
+   "solution": "LEFTANDRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Limitation of choice in taking sides",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "resigned",
+       "at": 38,
+       "gives": "LEFT",
+       "note": "someone who resigned from a job left it"
+      },
+      {
+       "words": "and",
+       "at": 47
+      },
+      {
+       "words": "correct",
+       "at": 51,
+       "gives": "RIGHT",
+       "note": "correct means right, as of an answer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with few options in a dispute gave up the post and was justified.",
+     "walkthrough": "'Taking sides' suggests a quarrel, but the sides are directions. The wordplay is in the order of the clue, including its 'and'.",
+     "definitionFit": "If you must pick a side in the plain directional sense, these two are the only ones on offer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sides"
+    }
+   }
   }
  ]
 }
