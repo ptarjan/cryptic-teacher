@@ -69,6 +69,9 @@ try:
     check("the probe script looks for VLC windows", True, "Get-Process -Name vlc" in script and "MainWindowTitle" in script)
     check("the probe script counts programs the video decoder works for", True, "engtype_VideoDecode" in script)
     check("Chrome decoding a video makes it busy", "video: playing chrome", db.verdict(reading(video=["chrome"])))
+    check("Overwolf's adverts do not make it busy", None, db.verdict(reading(video=["OverwolfBrowser"])))
+    check("Chrome beside Overwolf's adverts does", "video: playing chrome", db.verdict(reading(video=["OverwolfBrowser", "chrome"])))
+    check("a game under Overwolf does", "game: playing Wow", db.verdict({**reading(video=["OverwolfBrowser"]), "games": ["Wow"]}))
 
     T = tmp
     db.STATE = T

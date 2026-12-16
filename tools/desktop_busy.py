@@ -46,6 +46,9 @@ GAMES = ("Wow", "WowClassic", "WowT", "WowB", "WowClassicT", "WowClassicB")
 #: (D:\\llm holds the VLM's llama-server).
 GAME_DIRS = ("D:\\",)
 NOT_GAME_DIRS = ("D:\\llm\\", "D:\\Guilds-of-WoW-Addon\\", "D:\\imagine\\")
+#: Programs whose video nobody chose to play: Overwolf's own browser loops adverts in its window
+#: while the PC stands idle (12-16: 12 pauses in 40 minutes). A game it overlays is seen as a game.
+ADVERT_PLAYERS = {"overwolfbrowser"}
 #: Summed 3D utilisation, in percent, above which some other game is running.
 GPU_3D = 20
 #: The VLM's processes (tools/vlm_reader.py), whose 3D load is our own work.
@@ -107,8 +110,9 @@ def verdict(reading):
         return "game: starting (D:\\llm\\game-pending)"
     if reading["games"]:
         return "game: playing " + ", ".join(sorted(set(reading["games"])))
-    if reading.get("video"):
-        return "video: playing " + ", ".join(sorted(set(reading["video"])))
+    video = {v for v in reading.get("video") or () if v.lower() not in ADVERT_PLAYERS}
+    if video:
+        return "video: playing " + ", ".join(sorted(video))
     if reading["gpu3d"] > GPU_3D:
         return f"3D engines {reading['gpu3d']:.0f}% busy"
     return None
