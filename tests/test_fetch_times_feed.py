@@ -295,6 +295,10 @@ def projected_last():
 check("a projected centre comes after the interpolation between two anchors",
       "[38147, 40000]", projected_last())
 
+check("a number dated a week before the feed starts is not probed; one after it is",
+      "[True, False]",
+      str([f.before_feed([datetime.date(2014, 10, 18)]), f.before_feed([datetime.date(2014, 10, 25)])]))
+
 check("a title with the number alone still numbers the puzzle",
       "[1296, 3000, 26826, 1284]",
       str([f.number_of({"copy": {"title": t}}) for t in (

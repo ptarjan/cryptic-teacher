@@ -762,13 +762,26 @@ def durable(action, log=print):
             sleep(DURABLE_WAIT)
 
 
+#: The feed's first Saturday with any puzzle (--calibrate found none on the 38
+#: Saturdays before, within 1,500 ids of the weekly centre; 2014-11-01 holds a
+#: Concise and a Daily at ids 313 and 321). A Jumbo dated a week or more before
+#: it is not in the feed: it is recorded, not probed.
+FEED_START = datetime.date(2014, 11, 1)
+
+
+def before_feed(dates):
+    """True where the likeliest print date of a number is a week before the feed starts."""
+    return bool(dates) and dates[0] < FEED_START - datetime.timedelta(days=7)
+
+
 def not_found_numbers(path):
     """The numbers a not-found list holds. A list shortened elsewhere while the
     share still held the old length is padded with NUL bytes, which are not numbers."""
     return set(map(int, path.read_text().replace("\0", " ").split())) if path.exists() else set()
 
 
-def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREADS):
+def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREADS,
+                ascending=False):
     """Find each Jumbo number in the feed, lowest first, each find anchoring
     the dates and ids of the next."""
     durable(lambda: CACHE.mkdir(parents=True, exist_ok=True), log)
@@ -788,12 +801,17 @@ def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREA
         # Nearest the Jumbos already held first: the feed's ids and the dates
         # are best known there, and each find anchors the next, outward.
         anchors = list(known)
-        for n in sorted(numbers, key=lambda n: (min((abs(n - a) for a in anchors), default=0), n)):
+        order = (sorted(numbers) if ascending else
+                 sorted(numbers, key=lambda n: (min((abs(n - a) for a in anchors), default=0), n)))
+        for n in order:
             if n in known or n in skip:
                 continue
             dates = jumbo_dates(n, known, soft, kind)
             if not dates:
                 log(f"No {n}: no neighbour to date it by")
+                continue
+            if kind == JUMBO and before_feed(dates):
+                log(f"No {n}: before the feed starts (dated {dates[0]}, feed from {FEED_START}); not probed")
                 continue
             near = min(ids_of, key=lambda m: abs(m - n), default=None)
             last = ids_of[near] if near is not None and abs(near - n) <= 3 else None
@@ -948,6 +966,8 @@ def main(argv=None):
                     help="probe every id LO..HI on one date, caching what answers")
     ap.add_argument("--weeks", type=int, default=-52,
                     help="weeks for --calibrate: negative walks back, positive forward")
+    ap.add_argument("--ascending", action="store_true",
+                    help="search the numbers lowest first, not nearest the known ones first")
     ap.add_argument("--retry", action="store_true",
                     help="search again for Jumbo numbers an earlier run did not find")
     ap.add_argument("--file", action="store_true", help="file the cached Quicks not on disk")
@@ -1005,7 +1025,7 @@ def main(argv=None):
             lo, hi = a.jumbo_missing
             numbers += [n for n in range(lo, hi + 1) if n not in filed_jumbos()]
         find_jumbos(numbers, log=lambda s: print(s, flush=True), retry=a.retry,
-                     threads=a.threads)
+                     threads=a.threads, ascending=a.ascending)
     if a.calibrate:
         start = (datetime.date.fromisoformat(a.calibrate[0]), int(a.calibrate[1]))
         durable(lambda: CACHE.mkdir(parents=True, exist_ok=True))
