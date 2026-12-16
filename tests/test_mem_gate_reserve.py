@@ -162,6 +162,19 @@ check("replay: the crest is held to the low water, the reading alone would pass 
       (None, True), (mg.step_up_held(10, 11, 0, None, lows[-1] * M, (need, "")),
                      mg.step_up_held(10, 11, 0, None, lows[-1] * M, (need + M, "")) is not None))
 
+# A cut pool does not hold its step up to the lows of the bigger one (12-16 09:37, 13 -> 10 -> 6 units, a low of 6613 MB
+# read among the 13 held 6 -> 8 for 12 minutes at a need of 6687-7145 MB).
+check("pool shrank: a cut ceiling", True, mg.pool_shrank(13, 10))
+check("pool shrank: units ended with the ceiling unchanged", True, mg.pool_shrank(6, 6, True))
+check("pool shrank: a standing or raised ceiling keeps its lows", (False, False, False),
+      (mg.pool_shrank(6, 6), mg.pool_shrank(6, 8), mg.pool_shrank(None, 6)))
+w = collections.deque()
+mg.low_water(w, 0, (6613 * M,), 600)
+if mg.pool_shrank(13, 6):
+    w.clear()
+check("after a cut the low is this pool's own reading, not the bigger pool's",
+      (8473 * M,), mg.low_water(w, 120, (8473 * M,), 600))
+
 # Fallbacks: kind without history uses all kinds; record_peak keeps the last PEAK_KEEP.
 check("unknown kind falls back to all kinds", 800 * M, mg.expected_peak("trove", peaks))
 check("no history at all falls back to UNIT", mg.UNIT, mg.expected_peak("read", {}))

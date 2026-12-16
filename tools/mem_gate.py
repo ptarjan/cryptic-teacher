@@ -569,6 +569,15 @@ def low_water(window, now, current, span=None):
     return tuple(out)
 
 
+def pool_shrank(was, now, ended=False):
+    """Whether the pool the lows of the last DROP_SPAN seconds were read in is bigger than the one a step up is now
+    held to: the ceiling `was` at the last probe is over the one `now` (a cut), or units were ended to give
+    Windows its room (`ended`, the owner's return). Those readings carry the memory of units that no longer run
+    (12-16 09:37: 13 units cut to 6, the low of 6613 MB read among the 13 held the step up for 12 minutes while
+    the pool, 8473 MB at its next 10-minute sample, had room for it), so low_water starts again from this probe."""
+    return bool(ended) or (was is not None and now < was)
+
+
 def window_mean(window, now, value, span=None):
     """The mean of `value` (this probe's reading, a number or None) and the readings of the last `span` (DROP_SPAN)
     seconds, as ints; `window` is the caller's deque of (time, reading) and keeps only the span. `value` None (not
@@ -914,6 +923,8 @@ class CeilingController:
         self.cpus = collections.deque()  # (monotonic, Windows CPU %) of the last DROP_SPAN at the ceiling `cpu_at` (window_mean)
         self.cpu_at = None
         self.lows = collections.deque()  # (monotonic, (VM MemAvailable, room headroom to high, to max)) of the last DROP_SPAN (low_water)
+        self.low_at = None  # the ceiling at the last probe, and whether units were ended since (pool_shrank)
+        self.ended_since = False
         self.away = False  # the owner is off the desktop: the Windows free lines are the small away ones (ceiling_step)
         self.away_lock = threading.Lock()
         self.unsure = 0  # probes in a row that could not say whether he is away (the idle file or the desktop did not answer)
@@ -949,6 +960,9 @@ class CeilingController:
                        drops=UNIT_DROPS, full=full, past=self.past_units)
             if planner[1]:
                 record_planner(planner[0])
+        if pool_shrank(self.low_at, at, self.ended_since):
+            self.lows.clear()
+        self.low_at, self.ended_since = at, False
         low_water(self.lows, time.monotonic(), (vm,) + (room_hr or (None, None)))
         for p, r in (tree_rss(list(self.kinds)) if self.kinds else {}).items():
             record_steady(self.kinds.get(p, ""), r)
@@ -1102,6 +1116,7 @@ class CeilingController:
                 except OSError as e:
                     self.lines.append(f"ceiling: cannot write {path}: {e}")
             if n_end:
+                self.ended_since = True
                 target = max(0, (self.running or 0) - n_end)
                 self.ends.append((n_end, f"win free {free} MB, units hold ~{each} MB each"))
                 until = time.monotonic() + RETURN_WAIT
