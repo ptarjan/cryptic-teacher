@@ -1044,6 +1044,7 @@ def arrange_first_reads(planned, out=None):
                 out.append(line)
         if scouts:
             scans = first_reads.scouts_scans(scans, scouts)
+        new = again_forward(new)
         return (scans_by_first_reads(scans, new), new, *planned[2:])
     except Exception as e:
         if out is not None:
@@ -2817,14 +2818,36 @@ EXPLORE_HOURS = 1.0
 
 
 def reads_class(unit):
-    """"fix" for a fix reread (is_fix_reread, or a Listener-pool reread of a page read before its fix: those
+    """"again" for a page whose puzzle was left unsaved by an old read (again_first), "fix" for a fix reread (is_fix_reread, or a Listener-pool reread of a page read before its fix: those
     rereads yield like any fix reread, ~0.7 writes per unit-hour against ~7.7 for a never-read page) and for a reread
     annotation asked for, "new" for any other read, None for scans and fetches. 12-04: rereads for waiting hints
     (6 of 128 wrote) counted as new held ~1,100 scanned, never-read pages of other papers to two slots."""
     if unit.get("kind") != "read":
         return None
+    if again_first(unit):
+        return "again"
     return ("fix" if is_fix_reread(unit) or listener_stamp_reread(unit) or unit.get("reason") == "annotation asked"
             else "new")
+
+
+def again_first(unit):
+    """Whether read `unit` is of a page whose last read left a puzzle unsaved for blank clues (fa.plan's "again", when that
+    read was made) while such reads write at least as many new puzzles a unit-hour as never-read ones (again_pays). 12-15: 309
+    rereads of pages short of 1-5 clues and last read before December gave 161 new puzzles, 8.3 a unit-hour against 4.7 for a
+    never-read page, and ~1,500 more stood at plan places 17,000-25,000, each behind the cap of one of ~60 fix reasons."""
+    return unit.get("kind") == "read" and bool(unit.get("again")) and not solution_reason(unit.get("reason") or "") and CLASS_YIELD.again_pays()
+
+
+def again_forward(reads):
+    """`reads` with the "again" units (again_first) ahead of the first never-read one, longest unread first: the more fixes
+    have landed since a page was read, the likelier its next read saves it. Every other unit keeps its order."""
+    mine = [u for u in reads if again_first(u) and not solution_unit(u)]
+    if not mine:
+        return reads
+    ids = {id(u) for u in mine}
+    rest = [u for u in reads if id(u) not in ids]
+    at = next((i for i, u in enumerate(rest) if never_read_unit(u)), len(rest))
+    return rest[:at] + sorted(mine, key=lambda u: u["again"]) + rest[at:]
 
 
 def stale_rescan(unit):
@@ -2862,7 +2885,7 @@ def first_read_work(unit):
     """Whether `unit` is a never-read read, or the scan a scouted one waits on (first_reads.scouts_scans). 12-04:
     the non-Times cap let never-read reads past but none of their scans, so no scan began for 2 hours and the
     scouts of seven paper-decades (12,000 pages) never ran."""
-    return reads_class(unit) == "new" or bool(unit.get("scout"))
+    return reads_class(unit) in ("new", "again") or bool(unit.get("scout"))
 
 
 def first_read_pages(reads):
@@ -3128,8 +3151,9 @@ def fix_capped(unit, split, live, exploring, reads_wait):
 
 def never_read_unit(unit):
     """Whether `unit` reads a page never read (NEW_WORK's "never read", "never read (Gale fetch)" ...), or one that supplies a
-    puzzle we hold no file of whatever its reason (fa.unheld_correction: a "corrects" fix of a puzzle whose file is gone, "unheld")."""
-    return unit.get("kind") == "read" and (unit.get("reason") in NEW_WORK or bool(unit.get("unheld")))
+    puzzle we hold no file of whatever its reason (fa.unheld_correction: a "corrects" fix of a puzzle whose file is gone, "unheld";
+    a page an old read left unsaved, again_first)."""
+    return unit.get("kind") == "read" and (unit.get("reason") in NEW_WORK or bool(unit.get("unheld")) or again_first(unit))
 
 
 def never_read_floor_held(ceiling_left, never_live, never_wait, floor=1):
@@ -3167,6 +3191,7 @@ class ClassYield:
     def __init__(self, path=None, clock=time.time, past_path=None):
         self.path, self.clock, self.rows, self.loaded = path, clock, [], False
         self.past_path, self.past = past_path, {}
+        self.again = None
         self.lock = threading.Lock()
 
     def load(self):
@@ -3252,6 +3277,19 @@ class ClassYield:
             self.load()
             now = self.clock()
             return class_rate(self.rows, "fix", now), class_rate(self.rows, "new", now)
+
+    def again_pays(self):
+        """Whether the "again" reads (again_first) write at least what never-read ones do, on the rows of the last CLASS_HOURS,
+        each with class_rate's prior; also while their own hours are under the prior's, as nothing is measured yet. Worked out once a
+        minute: asked for every unit of the plan."""
+        now = self.clock()
+        if self.again is None or not 0 <= now - self.again[0] < 60:
+            with self.lock:
+                self.load()
+                hours = sum(secs for when, c, _r, _w, secs in self.rows if c == "again" and now - when <= CLASS_HOURS * 3600) / 3600.0
+                self.again = (now, hours < CLASS_PRIOR_HOURS
+                              or class_rate(self.rows, "again", now) >= class_rate(self.rows, "new", now))
+        return self.again[1]
 
     def passes_cap(self, reason, unmeasured=True):
         """Whether a read of `reason` may pass the reason cap (fill_may_pass_cap) on the measured rows."""
@@ -7077,7 +7115,7 @@ class _RankPicker:
                 self.cpu_capped = True  # the GPU is underfed: the rest of the ceiling is for reads that ask the VLM
                 self.gate_hits["cpu-only cap"] = self.gate_hits.get("cpu-only cap", 0) + 1
                 continue
-            if (self.reason_cap and u["kind"] != "fetch" and u.get("reason") and not solution_unit(u) and not self.fill_bypass(u)
+            if (self.reason_cap and u["kind"] != "fetch" and u.get("reason") and not solution_unit(u) and not again_first(u) and not self.fill_bypass(u)
                     and self.reason_live.get(u["reason"], 0) >= self.cap_for(u["reason"]) and self.others_wait(u["reason"])):
                 self.reason_capped.append((self.reason_live.get(u["reason"], 0), u["reason"]))
                 self.gate_hits["reason cap"] = self.gate_hits.get("reason cap", 0) + 1
