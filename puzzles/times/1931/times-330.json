@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "40 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 38 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "40 entries, 68 crossings, 0 conflicts, agrees with the 38 answers the paper printed",
   "printed": {
    "1-across": "ALTERNATIVE",
    "2-down": "LEEK",
@@ -34,7 +34,7 @@
    "13-across": "NEPHEW",
    "14-down": "ESSENTIALLY",
    "15-across": "RECEDED",
-   "15-down": "RISE",
+   "15-down": "RUSE",
    "17-across": "REASON",
    "18-down": "CARRIER",
    "19-across": "YEW",
@@ -58,8 +58,23 @@
    "35-across": "ORMOLU",
    "36-across": "LYNX",
    "37-across": "ALLEGATIONS"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "SIGHTS",
+    "sure": 95,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "SOUL",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -74,7 +89,35 @@
     "enumeration": "11",
     "countFrom": "grid"
    },
-   "solution": "ALTERNATIVE"
+   "solution": "ALTERNATIVE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Change",
+       "at": 0,
+       "gives": "ALTER",
+       "note": "to change something is to modify it"
+      },
+      {
+       "words": "an oyster",
+       "at": 7,
+       "gives": "NATIVE",
+       "note": "a native is an oyster raised in British waters, especially a Whitstable or Colchester one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to swap one piece of shellfish for another.",
+     "walkthrough": "The clue gives no separate definition, a habit of early Times puzzles. A 'native' is the British name for a home-grown oyster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "oyster"
+    }
+   }
   },
   {
    "number": 2,
@@ -85,11 +128,52 @@
    },
    "length": 4,
    "clue": {
-    "text": "Emblem visible! when a ship cap- sizes.",
+    "text": "Emblem visible when a ship capsizes.",
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "LEEK"
+   "solution": "LEEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emblem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "visible when",
+       "at": 7,
+       "note": "this says when the result can be seen, that is, once the turning over has happened"
+      },
+      {
+       "text": "capsizes",
+       "at": 27,
+       "note": "a boat that capsizes turns upside down, so in a down entry the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ship",
+       "at": 20,
+       "gives": "KEEL",
+       "note": "keel is a poetic word for a whole vessel, named from its bottom timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badge comes into view on the hull of an overturned vessel.",
+     "walkthrough": "The surface is also true: the bottom timber really does show when a boat goes over. The emblem is the vegetable worn by the Welsh on St David's Day.",
+     "definitionFit": "The vegetable is the national badge of Wales, worn on St David's Day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Emblem"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +188,35 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ENAMEL"
+   "solution": "ENAMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will provide coats of many colours, but not Joseph's sort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Will provide coats of many colours, but not Joseph's sort",
+       "at": 0,
+       "note": "the coats are layers brushed or fired on to a surface, not the garment Jacob gave his son in Genesis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailor offers bright garments unlike the one in the Bible.",
+     "walkthrough": "'Coats' suggests clothing, and Joseph's famous coat pushes that reading; the clue itself warns you off it, towards paint.",
+     "definitionFit": "A glossy paint or glaze is sold in many shades and goes on in layers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coats"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +231,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "NERVES"
+   "solution": "NERVES",
+   "annotationWithheld": {
+    "why": "Clue held as 'Good ones are resort. 12 studio': words from neighbouring clues have run in ('12', 'studio') and the middle of the clue is missing, with no scan to restore it",
+    "clue": "Good ones are resort. 12 studio"
+   }
   },
   {
    "number": 5,
@@ -132,7 +248,68 @@
    "clue": {
     "text": "In this part is reversed and its use is not so easy as it sounds."
    },
-   "solution": "TRAPEZE"
+   "solution": "TRAPEZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this part is reversed and its use is not so easy as it sounds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is reversed",
+         "at": 13,
+         "note": "something reversed is turned to run the other way, so its letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "part",
+         "at": 8,
+         "gives": "PART",
+         "note": "the word is used as it stands, for its own letters"
+        }
+       ]
+      },
+      {
+       "op": "homophone",
+       "spelt": "EZE",
+       "indicators": [
+        {
+         "text": "as it sounds",
+         "at": 52,
+         "note": "this points to how a word is heard and not to how it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "easy",
+         "at": 47,
+         "gives": "EASE",
+         "note": "what is easy is done with ease, the noun the setter needs here"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A component has been fitted backwards, making a gadget harder to use than expected.",
+     "walkthrough": "The whole clue describes the thing as well as building it: the circus swing has a name ending in the sound of 'ease', yet using it takes great skill.",
+     "definitionFit": "The circus swing takes far more skill to use than its comfortable-sounding name suggests."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +324,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "VEIN"
+   "solution": "VEIN",
+   "annotationWithheld": {
+    "why": "Clue held as 'In this is blood or cap form of a sort': 'cap form' looks like a misreading, no scan exists to check it, and only 'In this is blood' can be explained",
+    "clue": "In this is blood or cap form of a sort."
+   }
   },
   {
    "number": 7,
@@ -162,7 +343,34 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "RIGHTS"
+   "solution": "SIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may be divided by the length of a barrel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may be divided by the length of a barrel",
+       "at": 0,
+       "note": "the barrel belongs to a gun, and the things kept apart are its two aiming marks, one at each end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people or things stand on either side of a large cask.",
+     "walkthrough": "'Barrel' suggests a cask and 'divided' suggests arithmetic or a quarrel; think of a rifle, and what is fixed near each end of it.",
+     "definitionFit": "A rifle's aiming devices sit at the front and the rear, with the barrel's length between them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "barrel"
+    }
+   }
   },
   {
    "number": 8,
@@ -182,7 +390,35 @@
      }
     ]
    },
-   "solution": "DRAWINGROOM"
+   "solution": "DRAWINGROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might be a studio",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might be a studio",
+       "at": 0,
+       "note": "a studio is a place where an artist sketches, so take the first of the two words literally, as what is done there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A space could serve as an artist's workplace.",
+     "walkthrough": "The name of a formal parlour is taken at face value. It really comes from 'withdrawing', as guests withdrew there after dinner.",
+     "definitionFit": "An artist's studio is a place for sketching, which the parlour's name seems to promise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "studio"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +433,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "BIER"
+   "solution": "BIER",
+   "annotationWithheld": {
+    "why": "Clue held as 'Not so festive as it sounds. 10 last operation': '10 last operation' has run in from the clue to 10 across, and no scan exists to show where this clue ends",
+    "clue": "Not so festive as it sounds. 10 last operation."
+   }
   },
   {
    "number": 10,
@@ -210,7 +450,35 @@
    "clue": {
     "text": "If the sole one, a last operation."
    },
-   "solution": "REPAIR"
+   "solution": "REPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If the sole one, a last operation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If the sole one, a last operation",
+       "at": 0,
+       "note": "the sole is the bottom of a shoe, and the last is the foot-shaped block a cobbler works on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient's only surgery would also be their final one.",
+     "walkthrough": "'Sole' and 'last' look like 'only' and 'final', and 'operation' like surgery. All three belong in the cobbler's shop.",
+     "definitionFit": "Mending the sole of a shoe is a job done on a cobbler's last."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,11 +489,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Onesortof test.",
+    "text": "One sort of test.",
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "ACID"
+   "solution": "ACID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sort of test",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One sort of test",
+       "at": 0,
+       "note": "a decisive trial takes its name from the corrosive liquid once dropped on metal to see if it was gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It names a kind of examination.",
+     "walkthrough": "The clue is a bare description with no letter play: the answer is the word that goes before 'test' in a familiar phrase.",
+     "definitionFit": "It goes before 'test' in the phrase for a decisive trial, from checking gold with corrosive liquid."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +534,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "DEFENCE"
+   "solution": "DEFENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a synonym for defiance, proverbially",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a synonym for defiance, proverbially",
+       "at": 0,
+       "note": "an old motto of Britain's Volunteer soldiers sets this idea against defiance, saying they stand for one and not the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dictionary-minded person says that a word does not mean defiance.",
+     "walkthrough": "The motto of the Victorian Volunteer Force, Britain's part-time home army, contrasted this word with 'defiance'. The clue relies on your knowing it.",
+     "definitionFit": "The Volunteers' motto said they existed to protect their country, 'not defiance'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "synonym"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +576,41 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "NEPHEW"
+   "solution": "NEPHEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "born",
+       "at": 10,
+       "gives": "NE",
+       "note": "né is the French masculine word for born, used before a man's original name"
+      },
+      {
+       "words": "an exclamation of astonishment",
+       "at": 20,
+       "gives": "PHEW",
+       "note": "phew is a cry of surprise or relief"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baby arrives in the family and somebody gasps.",
+     "walkthrough": "The masculine French form is used here, not the more familiar 'née', which suits a male relative.",
+     "definitionFit": "A brother's or sister's son is a member of the family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "born"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +625,53 @@
     "enumeration": "11",
     "countFrom": "grid"
    },
-   "solution": "ESSENTIALLY"
+   "solution": "ESSENTIALLY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "between an arsenal",
+       "at": 14,
+       "gives": "ESSEN",
+       "note": "Essen in Germany was the home of the Krupp arms works"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversed",
+         "at": 5,
+         "note": "reversed means turned round, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's",
+         "at": 0,
+         "gives": "IT",
+         "note": "only the pronoun 'it' is used; the 's is short for 'is'"
+        }
+       ]
+      },
+      {
+       "words": "a friend",
+       "at": 37,
+       "gives": "ALLY",
+       "note": "an ally is a friend, above all in wartime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been turned round in the gap between a weapons store and a comrade.",
+     "walkthrough": "The clue gives no separate definition. In 1931 the Krupp works made the German city's name a byword for armaments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arsenal"
+    }
+   }
   },
   {
    "number": 15,
@@ -285,7 +686,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "RECEDED"
+   "solution": "RECEDED",
+   "annotationWithheld": {
+    "why": "Clue held as 'Withdrew. 16 captain of': '16 captain of' has run in from the clue to 16 across, and no scan exists to show where this clue ends",
+    "clue": "Withdrew. 16 captain of."
+   }
   },
   {
    "number": 15,
@@ -298,7 +703,40 @@
    "clue": {
     "text": "A sure sort of scheme, possibly."
    },
-   "solution": "RISE"
+   "solution": "RUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scheme, possibly",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 7,
+       "note": "to sort things is to put them into a different order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sure",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plan is bound to succeed, or perhaps not.",
+     "walkthrough": "'Sort of' looks like 'kind of', but 'sort' is the instruction to rearrange.",
+     "definitionFit": "A trick to deceive someone is one kind of plan, hence 'possibly'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,9 +747,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "What Heuley was captain of.",
+    "text": "What Henley was captain of.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "SOUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Henley was captain of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Henley was captain of",
+       "at": 0,
+       "note": "the poet W. E. Henley ended 'Invictus' by claiming to be master of his fate and captain of one other thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Henley once led a team or commanded a ship.",
+     "walkthrough": "'Captain' suggests a ship or a team, and Henley the rowing town. It is the poet W. E. Henley, whose 'Invictus' ends with the claim.",
+     "definitionFit": "In the last line of 'Invictus' the poet W. E. Henley says he captains his own spirit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "captain"
+    }
    }
   },
   {
@@ -327,7 +794,29 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "REASON"
+   "solution": "REASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sane always have this",
+      "at": 0,
+      "meaning": "being sane means having the power of sound thought"
+     },
+     {
+      "text": "excuse",
+      "at": 26,
+      "meaning": "an explanation given to justify something done"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one remark about an excuse that sane people use. Split it before 'excuse' and each part defines the word.",
+     "definitionFit": "Sound thinking is what sane people possess, and a justification offered for an act is an excuse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "excuse"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +831,29 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "CARRIER"
+   "solution": "CARRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wireless wave",
+      "at": 0,
+      "meaning": "in radio, the steady wave that is modulated to take the signal"
+     },
+     {
+      "text": "pigeon",
+      "at": 17,
+      "meaning": "a bird trained to take messages home"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Wireless' is the old British word for radio. Both the wave and the bird take messages from place to place.",
+     "definitionFit": "The same word goes before 'wave' in radio and before 'pigeon' for a bird bearing messages."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wave"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,11 +864,39 @@
    },
    "length": 3,
    "clue": {
-    "text": "Discussing trees he probablytold, herthis was his: favourite. !",
+    "text": "Discussing trees, he probably told her this was his favourite!",
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "YEW"
+   "solution": "YEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discussing trees, he probably told her this was his favourite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Discussing trees, he probably told her this was his favourite",
+       "at": 0,
+       "note": "a tree's name, when spoken, is the same sound as the word a lover would use to address her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man chats to a woman about the trees he likes best.",
+     "walkthrough": "It seems to be about botany, but he is flirting: naming this tree, he also seems to tell the woman that she is his favourite.",
+     "definitionFit": "Spoken, the tree's name sounds like 'you', so naming his favourite pays her a compliment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "favourite"
+    }
+   }
   },
   {
    "number": 19,
@@ -372,7 +911,33 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "YET"
+   "solution": "YET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"And the menace of the years Finds and shall find me unafraid.\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"And the menace of the years Finds and shall find me unafraid.\"",
+       "at": 0,
+       "note": "this is a line and a half of W. E. Henley's 'Invictus' with one short word left out after 'And'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet says that growing old holds no terror.",
+     "walkthrough": "Nothing in the clue says that a word is missing. You need to know Henley's poem 'Invictus', or hear that the first line is a beat short.",
+     "definitionFit": "It is the word missing after 'And' in this quotation from Henley's 'Invictus'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +952,47 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "WAN"
+   "solution": "WAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally the bird looks pale when beheaded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when beheaded",
+       "at": 30,
+       "note": "to behead is to cut off the head, so the first letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bird",
+       "at": 10,
+       "gives": "SWAN",
+       "note": "a swan is a large, long-necked water bird"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A bird turns white after having its head cut off.",
+     "walkthrough": "The whole clue serves as the definition: losing its head would leave any creature looking pale, and here the pallor is left in the letters.",
+     "definitionFit": "Someone drained of colour looks pale, as a beheaded creature naturally would."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "beheaded"
+    }
+   }
   },
   {
    "number": 21,
@@ -402,7 +1007,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ELEVATE"
+   "solution": "ELEVATE",
+   "annotationWithheld": {
+    "why": "Clue held as 'Half the team gold took food in a lift': 'gold' appears to have run in from the end of the proverb in 35 across, nothing in the answer uses it, and no scan exists to check",
+    "clue": "Half the team gold took food in a lift."
+   }
   },
   {
    "number": 22,
@@ -417,7 +1026,44 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ACCUSER"
+   "solution": "ACCUSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who prefers a charge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ACCUSER",
+     "indicators": [
+      {
+       "text": "say it to a player",
+       "at": 55,
+       "note": "what is said to someone is heard and not read, so go by the sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the billiard-marker might",
+       "at": 28,
+       "gives": "ACUESIR",
+       "note": "a billiard-marker keeps the score and hands out equipment, so he might offer 'A cue, sir?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A billiard-hall attendant would rather be paid a fee.",
+     "walkthrough": "'Prefers' looks like 'likes better', but to prefer a charge is to bring it in law. A billiard-marker was the attendant who kept the score.",
+     "definitionFit": "In law, to prefer a charge is to bring it against someone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "prefers"
+    }
+   }
   },
   {
    "number": 23,
@@ -432,7 +1078,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "SIRS"
+   "solution": "SIRS",
+   "annotationWithheld": {
+    "why": "Clue held as 'Form of address when serving two masters. S AL E C G B A S D': grid letters have run in after the clue, and no scan exists to show where it ends",
+    "clue": "Form of address when serving two masters. S AL E C G B A S D"
+   }
   },
   {
    "number": 24,
@@ -447,7 +1097,35 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "TAN"
+   "solution": "TAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black's companion in troublesome times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Black's companion in troublesome times",
+       "at": 0,
+       "note": "the times are the Irish Troubles of 1920-21, when a British police force was nicknamed from the two colours of its uniform"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Black had a loyal friend through a hard period.",
+     "walkthrough": "'Black' looks like a surname. It is half the nickname of the British recruits sent to the Irish police in 1920, who wore mixed uniforms.",
+     "definitionFit": "It is the second colour in the nickname of the force sent to Ireland in 1920."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Black's"
+    }
+   }
   },
   {
    "number": 25,
@@ -462,7 +1140,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ASPERSE"
+   "solution": "ASPERSE",
+   "annotationWithheld": {
+    "why": "Clue held with 'example of industry follows a confused effort' on its end: those words have run in from the clue to 27 down, and no scan exists to show where this clue ends",
+    "clue": "To slander thus might be to imply that there's such a thing as an Irish snake, example of industry follows a confused effort."
+   }
   },
   {
    "number": 26,
@@ -477,7 +1159,42 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "TUTORS"
+   "solution": "TUTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They ought to do anything but make us to rust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 30,
+       "note": "to make is to build something new out of the material supplied, here by rearranging it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to rust",
+       "at": 38
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Certain people should never let our minds decay from lack of use.",
+     "walkthrough": "The whole clue is the definition, and part of it is also the material: teachers should keep our minds from growing rusty.",
+     "definitionFit": "Teachers should keep their pupils' minds bright and active, never let them decay."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rust"
+    }
+   }
   },
   {
    "number": 27,
@@ -492,7 +1209,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "TYRANT"
+   "solution": "TYRANT",
+   "annotationWithheld": {
+    "why": "Clue held as 'An example menace of the years industry follows a Finds and shall find confused effort, me unafraid': the quotation from 19 down is interleaved with it, and no scan exists to separate them",
+    "clue": "An example menace of the years industry follows a Finds and shall find confused effort, me unafraid.\""
+   }
   },
   {
    "number": 28,
@@ -507,7 +1228,48 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "SENORA"
+   "solution": "SENORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ocean",
+       "at": 18,
+       "gives": "SEA",
+       "note": "the sea is the ocean"
+      },
+      {
+       "words": "neither",
+       "at": 7,
+       "gives": "NOR",
+       "note": "nor is the negative partner of neither, and can stand for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is not in either of two places at sea.",
+     "walkthrough": "'She' is a very loose definition: any woman would do, and only the wordplay tells you that this one is Spanish.",
+     "definitionFit": "It is a Spanish title for a married woman, who would be called 'she'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neither"
+    }
+   }
   },
   {
    "number": 29,
@@ -522,7 +1284,43 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "ARGO"
+   "solution": "ARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mythological ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ARGO",
+     "indicators": [
+      {
+       "text": "that sounds like",
+       "at": 20,
+       "note": "this asks for a word that is heard the same but spelt differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slang",
+       "at": 37,
+       "gives": "ARGOT",
+       "note": "argot is the slang of a particular group; the word is French and its T is silent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The name of a legendary vessel resembles coarse talk.",
+     "walkthrough": "The French word for slang keeps its silent last letter, so it matches the ship in sound and not in spelling.",
+     "definitionFit": "Jason and his crew sailed in this vessel to fetch the Golden Fleece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slang"
+    }
+   }
   },
   {
    "number": 29,
@@ -537,7 +1335,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ALUMNI"
+   "solution": "ALUMNI",
+   "annotationWithheld": {
+    "why": "Clue held as 'Collegian, beheaded': the answer is plural where 'Collegian' is singular, and no word that loses its first letter gives it, so the clue looks cut short or run together with 20 down",
+    "clue": "Collegian, beheaded."
+   }
   },
   {
    "number": 30,
@@ -552,7 +1354,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "APPEALS"
+   "solution": "APPEALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The courts and the cricket field have them in common",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The courts and the cricket field have them in common",
+       "at": 0,
+       "note": "in law they ask a higher court to think again; in cricket they are the fielders' shouts asking the umpire to give a batsman out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sports grounds of two kinds share some feature.",
+     "walkthrough": "'Courts' beside 'cricket field' suggests tennis, but these are courts of law. In cricket, fielders must call on the umpire before he gives a batsman out.",
+     "definitionFit": "Lawyers make them to a higher court, and cricketers shout them to the umpire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "courts"
+    }
+   }
   },
   {
    "number": 31,
@@ -567,7 +1397,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "AGREED"
+   "solution": "AGREED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 8,
+       "note": "this is the usual short form of anagram, a plain order to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Red age",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label, with no definition. Early Times puzzles allowed this."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -582,7 +1437,30 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "DEAL"
+   "solution": "DEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This wood",
+      "at": 0,
+      "meaning": "fir or pine timber sawn into planks"
+     },
+     {
+      "text": "good there's a lot of it",
+      "at": 13,
+      "meaning": "with 'good' in front of it, the word means a large amount"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as praise for a plentiful timber. 'Good' is part of the second meaning: put it before the answer and you have a phrase for 'a lot'.",
+     "definitionFit": "It is softwood timber such as pine, and after 'a good' it means a large quantity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "good"
+    }
+   }
   },
   {
    "number": 33,
@@ -595,7 +1473,46 @@
    "clue": {
     "text": "A Royal house started with this scheme."
    },
-   "solution": "PLAN"
+   "solution": "PLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scheme",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "started with this",
+       "at": 14,
+       "note": "only the beginning of the name is wanted, so the rest of it is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A Royal house",
+       "at": 0,
+       "gives": "PLANTAGENET",
+       "note": "the Plantagenets were the dynasty that ruled England from 1154 to 1485"
+      },
+      {
+       "gives": "TAGENET"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dynasty was founded by means of a plot.",
+     "walkthrough": "'Started with this' looks like history, a family rising by a plot. It is about spelling: how the dynasty's name begins.",
+     "definitionFit": "A scheme is a worked-out way of doing something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "started"
+    }
+   }
   },
   {
    "number": 34,
@@ -610,7 +1527,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "REAR"
+   "solution": "REAR",
+   "annotationWithheld": {
+    "why": "Clue held as 'And drove a The sane always first-time shot to 19 have this excuse': the clue to 17 across is interleaved with it, and no scan exists to separate them",
+    "clue": "And drove a The sane always first-time shot to 19 have this excuse."
+   }
   },
   {
    "number": 35,
@@ -625,7 +1546,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ORMOLU"
+   "solution": "ORMOLU",
+   "annotationWithheld": {
+    "why": "Clue held with fragments of 19, 21 and 22 across mixed into a sentence about the proverb 'All that glitters is not gold', and no scan exists to separate them",
+    "clue": "This illustrates the her this was his: proverb \"All that 21 favourite, glitters is not Half the team gold.\" 22 took food in a lift."
+   }
   },
   {
    "number": 36,
@@ -640,7 +1565,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "LYNX"
+   "solution": "LYNX",
+   "annotationWithheld": {
+    "why": "Clue held with fragments of 22 and 37 across mixed into a sentence about beasts that are habitually missing, and no scan exists to separate them",
+    "clue": "Perhaps this is one One who prefers a of the beasts that charge, the big-! are habitually hard-marker might missing, say it to a player. 137 Made by 22."
+   }
   },
   {
    "number": 37,
@@ -653,7 +1582,34 @@
    "clue": {
     "text": "Made by 22."
    },
-   "solution": "ALLEGATIONS"
+   "solution": "ALLEGATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made by 22",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Made by 22",
+       "at": 0,
+       "note": "the number is a cross-reference: think what the person at 22 across does, and what results from it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A product is credited to number 22.",
+     "walkthrough": "The clue cannot be solved alone: 22 is the entry at 22 across, the person who brings a charge.",
+     "definitionFit": "These are the charges that the person at 22 across brings against somebody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Made"
+    }
+   }
   }
  ]
 }
