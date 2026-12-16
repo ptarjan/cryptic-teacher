@@ -202,6 +202,12 @@ def clipped_edge(img, words, box):
         while j < len(clear) and clear[j]:
             j += 1
         if j - i >= MIN_WIDTH:
+            if i == 0:
+                # GUTTER_AT_EDGE: the clear run starts at the window's own right edge, so no ink of the rows the lines span runs on
+                # past it: the window already ends in the gutter and the lines end at the column's right margin (a justified column
+                # ends every line there), clipped by nothing. The widened window of a clipped column ends in the middle of this
+                # gutter and was flagged again for it (FT 1967-70: seven pages' read clues whole, held as clipped).
+                return None
             k = next((k for k in range(j, len(share)) if share[k] >= INK), j)
             return x1 + (i + k) // 2
         i = j

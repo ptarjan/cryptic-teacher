@@ -4753,7 +4753,11 @@ def suspect(text, vouched=(), printed=()):
     k = unpaired(text)
     if k is not None and holding(text, k) not in printed:
         out.append((holding(text, k), "a bracket never closed or opened"))
-    return out + stray(text)
+    # PRINTED_REPEAT: a repeated word the clue's asPrinted keeps (every reading prints it alike: printed_alike) is the setter's pun
+    # ("Island where Persian king invested Persian capital"), as for every other flag above; the read recorded it so and the filing
+    # check held the clue for it all the same. The lone letters stay flagged whatever the readers print: two readers share a
+    # worn letter ("freed f not at a seance"), where a repeated word is a whole word set twice.
+    return out + [(t, why) for t, why in stray(text) if not (why == "an earlier word repeated inside the clue" and t in printed)]
 
 
 #: A quotation opening: a quote mark at the clue's start or after a space
