@@ -21745,7 +21745,7 @@ def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=
         cut = cut_clues(cached_readers(d, hit), puzzle)
         if cut:
             verdict = {**verdict, "cutClues": cut}
-        if paper_of(d).key == NATION.key:
+        if d is not None and paper_of(d).key == NATION.key:
             verdict = nation_checked(verdict, puzzle)
     return verdict, puzzle
 
