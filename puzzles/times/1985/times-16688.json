@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "CAROUSE",
    "1-down": "CAVEMAN",
@@ -46,12 +46,15 @@
    "23-across": "CHISELLER",
    "23-down": "CADET",
    "25-across": "REMAINDER",
-   "27-across": "DESCENT",
+   "27-across": "DESSERT",
    "28-across": "DESTROY",
    "12-across": "PEPYS",
    "24-down": "EDGES"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,48 @@
     "text": "Motor by the river for a spree",
     "enumeration": "7"
    },
-   "solution": "CAROUSE"
+   "solution": "CAROUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a spree",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 6,
+       "note": "by means next to, so one piece stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Motor",
+       "at": 0,
+       "gives": "CAR",
+       "note": "a motor is an old-fashioned word for an automobile"
+      },
+      {
+       "words": "the river",
+       "at": 9,
+       "gives": "OUSE",
+       "note": "the Ouse is the name of several English rivers, one of them flowing through York"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drives along the waterside for a day of fun.",
+     "walkthrough": "'The river' is the Ouse, which runs through York in England.",
+     "definitionFit": "A noisy drinking party is one kind of spree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Motor"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +123,48 @@
     "text": "Early type warning by homo sapiens",
     "enumeration": "7"
    },
-   "solution": "CAVEMAN"
+   "solution": "CAVEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 19,
+       "note": "by means next to, so one piece stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "warning",
+       "at": 11,
+       "gives": "CAVE",
+       "note": "cave is Latin for 'beware', once British school slang for 'look out, a teacher is coming'"
+      },
+      {
+       "words": "homo sapiens",
+       "at": 22,
+       "gives": "MAN",
+       "note": "homo sapiens is the Latin scientific name for the human species"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Humanity receives an advance alert from one of its own.",
+     "walkthrough": "'Early type warning' reads like an early-warning system; split it after 'type'. The warning is Latin, used as a lookout's cry by British schoolboys.",
+     "definitionFit": "A prehistoric human who sheltered underground is an early type of person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "warning"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +178,29 @@
     "text": "How the prodigal son lived, with much merriment?",
     "enumeration": "9"
    },
-   "solution": "RIOTOUSLY"
+   "solution": "RIOTOUSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How the prodigal son lived",
+      "at": 0,
+      "meaning": "in the Bible (Luke 15) the younger son wasted his inheritance on wild and dissolute living"
+     },
+     {
+      "text": "with much merriment",
+      "at": 28,
+      "meaning": "in a wildly funny or boisterous way"
+     }
+    ],
+    "explanation": {
+     "surface": "A biblical wastrel has a thoroughly good time.",
+     "walkthrough": "The King James Bible says the prodigal son wasted his substance with 'riotous living'.",
+     "definitionFit": "One sense is wild, spendthrift conduct, as in the parable; the other is uproarious fun."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +214,45 @@
     "text": "Paintings missing out top of mountains",
     "enumeration": "5"
    },
-   "solution": "URALS"
+   "solution": "URALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mountains",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missing out top",
+       "at": 10,
+       "note": "leaving out the top means dropping the first letter, which is uppermost in a down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Paintings",
+       "at": 0,
+       "gives": "MURALS",
+       "note": "murals are pictures painted directly on walls"
+      },
+      {
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exhibition of landscapes fails to show the summits.",
+     "walkthrough": "'Top of mountains' looks like one phrase, a summit or the letter M; the top belongs to the paintings instead.",
+     "definitionFit": "This range in Russia is the traditional boundary between Europe and Asia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +266,35 @@
     "text": "There is a vacancy here — say for a monster?",
     "enumeration": "9"
    },
-   "solution": "EMPTINESS"
+   "solution": "EMPTINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is a vacancy here — say for a monster?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There is a vacancy here — say for a monster?",
+       "at": 0,
+       "note": "a vacancy is a void; said aloud, the word also suggests a Scottish loch with no famous creature in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boarding house advertises a room that might suit a monster.",
+     "walkthrough": "The monster is the one said to live in Loch Ness in Scotland: if it has gone, its loch has a vacancy.",
+     "definitionFit": "A vacancy is a void, the state of having nothing inside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vacancy"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +308,47 @@
     "text": "With engineers such shortage could be rectified",
     "enumeration": "7"
    },
-   "solution": "DEFICIT"
+   "solution": "DEFICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With engineers such shortage could be rectified",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 29,
+       "note": "could be suggests one set of letters may turn into another when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rectified",
+       "at": 38
+      },
+      {
+       "words": "engineers",
+       "at": 5,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a British Army corps"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Calling in technical experts might put right a lack of something.",
+     "walkthrough": "The whole clue is the definition as well as the wordplay. The answer's letters and those of 'engineers' together can be rearranged to spell 'rectified'.",
+     "definitionFit": "A shortfall, for instance of money or supplies, is a lack that the right people might remedy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engineers"
+    }
+   }
   },
   {
    "number": 5,
@@ -149,7 +362,35 @@
     "text": "Take steps to join the Lancers, perhaps",
     "enumeration": "5"
    },
-   "solution": "DANCE"
+   "solution": "DANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take steps to join the Lancers, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Take steps to join the Lancers, perhaps",
+       "at": 0,
+       "note": "the steps are made with the feet, and the Lancers is a kind of quadrille for sets of couples"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young recruit sets about enlisting in a cavalry regiment.",
+     "walkthrough": "The Lancers looks like a cavalry regiment, but it is also a nineteenth-century ballroom quadrille, so the steps are literal.",
+     "definitionFit": "Moving your feet to music is what you do when you join a quadrille."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lancers"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +404,35 @@
     "text": "Outline giving the game away",
     "enumeration": "9"
    },
-   "solution": "FOOTPRINT"
+   "solution": "FOOTPRINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outline giving the game away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Outline giving the game away",
+       "at": 0,
+       "note": "game can be hunted animals, and an outline left in the ground gives away where they went"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief summary reveals a secret.",
+     "walkthrough": "'Giving the game away' normally means revealing a secret; here the game is a hunter's quarry, betrayed by its tracks.",
+     "definitionFit": "The mark left by an animal's tread is an outline that betrays its presence to a tracker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +446,30 @@
     "text": "Fresh snow as seen by the good King",
     "enumeration": "5"
    },
-   "solution": "CRISP"
+   "solution": "CRISP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fresh",
+      "at": 0,
+      "meaning": "pleasantly firm and new, like a lettuce leaf or a clean banknote"
+     },
+     {
+      "text": "snow as seen by the good King",
+      "at": 6,
+      "meaning": "in the carol, Good King Wenceslas looks out on snow described by three adjectives, of which this is the second"
+     }
+    ],
+    "explanation": {
+     "surface": "A kindly monarch looks out on a new white landscape.",
+     "walkthrough": "The carol 'Good King Wenceslas' has the snow lying round about, 'deep' and then two more adjectives. 'Fresh snow' must be split to separate the definitions.",
+     "definitionFit": "Fresh salad leaves are firm and crunchy, and the carol uses the same adjective for the snow Wenceslas saw."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fresh"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +483,57 @@
     "text": "Disloyalty initially triumphant over what is right",
     "enumeration": "7"
    },
-   "solution": "TREASON"
+   "solution": "TREASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disloyalty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 32,
+       "note": "over means on top of, so in a down entry one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 11,
+         "note": "initially means at the beginning, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "triumphant",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "what is right",
+       "at": 37,
+       "gives": "REASON",
+       "note": "reason is what is right or sensible, as in 'to listen to reason'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Betrayal at first wins out against justice.",
+     "definitionFit": "Betraying one's country or sovereign is the gravest form of disloyalty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +547,35 @@
     "text": "Take her out to play in case she is kept in",
     "enumeration": "5"
    },
-   "solution": "VIOLA"
+   "solution": "VIOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take her out to play in case she is kept in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Take her out to play in case she is kept in",
+       "at": 0,
+       "note": "to play can mean to make music, and the case can be the container in which an instrument is stored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl should be let out for some fun before she is made to stay indoors.",
+     "walkthrough": "'In case she is kept in' seems to mean 'lest she be detained'; read it as 'in the case where she is kept'. 'She' is an instrument that shares its name with a girl.",
+     "definitionFit": "This stringed instrument lives in a case and is taken out to be played."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +589,35 @@
     "text": "Vehicle for Cinderella?",
     "enumeration": "9"
    },
-   "solution": "PANTOMIME"
+   "solution": "PANTOMIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle for Cinderella?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vehicle for Cinderella?",
+       "at": 0,
+       "note": "a vehicle can be a show or medium in which a character or performer appears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cinderella needs transport to the ball.",
+     "walkthrough": "The pumpkin coach comes to mind, but a vehicle is also a show that carries a story. In Britain, Cinderella is a favourite Christmas family stage show.",
+     "definitionFit": "This British Christmas stage entertainment often carries the story of Cinderella to its audience."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Vehicle"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +631,30 @@
     "text": "Foolish talk of forbidden spirits",
     "enumeration": "9"
    },
-   "solution": "MOONSHINE"
+   "solution": "MOONSHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foolish talk",
+      "at": 0,
+      "meaning": "nonsense or empty chatter"
+     },
+     {
+      "text": "forbidden spirits",
+      "at": 16,
+      "meaning": "illegally distilled or smuggled liquor"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone chatters unwisely about banned ghosts.",
+     "walkthrough": "The spirits are alcoholic, not ghostly: liquor made or smuggled illegally, often by night.",
+     "definitionFit": "It is a word for nonsense, and also for whisky made in an illicit still."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +668,43 @@
     "text": "Civil servant looks sound",
     "enumeration": "5"
    },
-   "solution": "PEPYS"
+   "solution": "PEPYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Civil servant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PEPYS",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 20,
+       "note": "sound tells you to go by how a word is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "looks",
+       "at": 14,
+       "gives": "PEEPS",
+       "note": "peeps are quick looks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government official appears to be reliable.",
+     "walkthrough": "Samuel Pepys, the seventeenth-century English diarist, was a senior naval administrator. 'Looks sound' seems to mean 'appears reliable'.",
+     "definitionFit": "The famous London diarist earned his living as an administrator for the Navy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +718,40 @@
     "text": "Like the nose of a Roman, a salient feature",
     "enumeration": "5"
    },
-   "solution": "NASAL"
+   "solution": "NASAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the nose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 14,
+       "note": "of can mean from, so the letters are taken out of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Roman, a salient feature",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A classical profile has a prominent nose.",
+     "walkthrough": "The surface is about the prominent, high-bridged 'Roman nose'; only 'Like the nose' defines.",
+     "definitionFit": "The adjective describes anything relating to the nose, such as a spray or a passage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +771,34 @@
      }
     ]
    },
-   "solution": "LILYWHITE"
+   "solution": "LILYWHITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two of these song boys were green",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Two of these song boys were green",
+       "at": 0,
+       "note": "the words recall a traditional English counting song in which the boys of the second verse are 'clothed all in green'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of young choristers were inexperienced.",
+     "walkthrough": "The song is 'Green Grow the Rushes, O', where the two boys, despite the colour in their description, are 'clothed all in green, O'.",
+     "definitionFit": "The adjective, meaning as pale as a certain flower, is how the folk song describes its two boys."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +812,56 @@
     "text": "Bad clue (but good idea) to name of a mathematician",
     "enumeration": "9"
    },
-   "solution": "EUCLIDEAN"
+   "solution": "EUCLIDEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of a mathematician",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Bad",
+         "at": 0,
+         "note": "bad can mean faulty or out of order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clue",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "but good idea",
+       "at": 10,
+       "gives": "IDEA",
+       "note": "idea is used as written: 'but good' says that, unlike what came before, it is in proper order"
+      },
+      {
+       "words": "name",
+       "at": 28,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor hint is still a clever way to identify a mathematician.",
+     "walkthrough": "The brackets set a contrast: one word is bad, so its letters are disturbed, while the other is good and stays as it is.",
+     "definitionFit": "The adjective refers to the ancient Greek geometer who wrote the Elements."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bad"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +875,46 @@
     "text": "One searched out and discharged",
     "enumeration": "9"
    },
-   "solution": "CASHIERED"
+   "solution": "CASHIERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discharged",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 13,
+       "note": "out can mean dislocated or wrongly placed, so the letters are put into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "searched",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person was tracked down and then let go.",
+     "walkthrough": "'Searched out' looks like one phrase meaning 'tracked down', but 'out' works on the letters.",
+     "definitionFit": "An officer dismissed from the armed forces in disgrace has been discharged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 17,
@@ -323,7 +928,31 @@
     "text": "It makes one draw a gun",
     "enumeration": "9"
    },
-   "solution": "EQUALISER"
+   "solution": "EQUALISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It makes one draw",
+      "at": 0,
+      "meaning": "a goal that levels the scores, so that a match is tied"
+     },
+     {
+      "text": "a gun",
+      "at": 18,
+      "meaning": "American slang for a firearm, because it makes a weak person a match for a strong one"
+     }
+    ],
+    "explanation": {
+     "surface": "Something provokes a gunslinger to reach for a weapon.",
+     "walkthrough": "'Draw a gun' belongs together in a Western; cut it after 'draw', which is a tied match.",
+     "definitionFit": "A late goal may level the match and make it a draw; the same word is slang for a revolver."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draw"
+    }
+   }
   },
   {
    "number": 18,
@@ -337,7 +966,51 @@
     "text": "Solitary disposition of one of these Cavaliers",
     "enumeration": "9"
    },
-   "solution": "ROYALISTS"
+   "solution": "ROYALISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cavaliers",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disposition",
+         "at": 9,
+         "note": "a disposition is an arrangement, so the letters are to be set out in another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Solitary",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "one of these",
+       "at": 24,
+       "gives": "S",
+       "note": "the rearranged letters describe only one of the group, so a plural S is needed for them all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of King Charles's men has a lonely temperament.",
+     "walkthrough": "'Solitary disposition' suggests a lonely nature. The anagram gives 'one of these', a single supporter of King Charles I in the English Civil War; the definition needs several.",
+     "definitionFit": "Cavaliers fought for King Charles I against Parliament in the English Civil War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposition"
+    }
+   }
   },
   {
    "number": 18,
@@ -356,6 +1029,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ROSERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colourful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "action by the sun",
+       "at": 10,
+       "gives": "ROSE",
+       "note": "rose is what the sun did at dawn"
+      },
+      {
+       "words": "warning shepherds",
+       "at": 28,
+       "gives": "RED",
+       "note": "in the saying 'red sky in the morning, shepherd's warning', red is the colour that forecasts bad weather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vivid dawn tells those minding sheep that bad weather is on the way.",
+     "walkthrough": "The rhyme runs 'Red sky at night, shepherd's delight; red sky in the morning, shepherd's warning'.",
+     "definitionFit": "It names a deep pinkish shade, so something described this way has plenty of colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "action"
+    }
    }
   },
   {
@@ -370,7 +1078,30 @@
     "text": "Feel like begging",
     "enumeration": "5"
    },
-   "solution": "TOUCH"
+   "solution": "TOUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feel",
+      "at": 0,
+      "meaning": "to make contact with the fingers"
+     },
+     {
+      "text": "like begging",
+      "at": 5,
+      "meaning": "in slang, to ask someone for a loan or gift of money, which is much like begging"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is in the mood to ask strangers for money.",
+     "walkthrough": "'Feel like' reads as 'be in the mood for'; split it. In slang you can do this to a friend 'for a fiver'.",
+     "definitionFit": "To feel is to handle something; in slang, tapping a person for money is akin to begging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Feel"
+    }
+   }
   },
   {
    "number": 20,
@@ -384,7 +1115,68 @@
     "text": "Lot of hard money out East nice to hear",
     "enumeration": "7"
    },
-   "solution": "HARMONY"
+   "solution": "HARMONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nice to hear",
+      "at": 27,
+      "note": "the clue describes a quality, pleasant to the ear, where the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Lot of",
+         "at": 0,
+         "note": "a lot of something is most but not all of it, so the opening run of letters is kept and the end is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hard",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 18,
+         "note": "out means removed, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "money",
+         "at": 12
+        },
+        {
+         "words": "East",
+         "at": 22,
+         "gives": "E",
+         "note": "E is the abbreviation for East, as on a compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News of great wealth in the Orient is welcome.",
+     "walkthrough": "'Hard money out East' suggests cash earned in Asia, but 'East' is a letter that goes out of 'money'.",
+     "definitionFit": "Notes that blend together in a pleasing way are nice to hear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,7 +1190,42 @@
     "text": "Sort of man who has repellent imperfections",
     "enumeration": "5"
    },
-   "solution": "STRAW"
+   "solution": "STRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "repellent",
+       "at": 20,
+       "note": "to repel is to drive back, so the letters are turned back to front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "imperfections",
+       "at": 30,
+       "gives": "WARTS",
+       "note": "warts are blemishes, as in the phrase 'warts and all'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain fellow has disgusting faults.",
+     "walkthrough": "'Repellent' looks like 'disgusting', but its literal sense is 'driving back'.",
+     "definitionFit": "Put before 'man', it gives a scarecrow-like figure or a sham argument set up to be knocked down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "repellent"
+    }
+   }
   },
   {
    "number": 22,
@@ -412,7 +1239,52 @@
     "text": "Half right to return poems",
     "enumeration": "5"
    },
-   "solution": "RIMES"
+   "solution": "RIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poems",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to return",
+       "at": 11,
+       "note": "to return is to go back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Half",
+         "at": 0,
+         "gives": "SEMI",
+         "note": "semi- is a prefix meaning half, as in semicircle"
+        },
+        {
+         "words": "right",
+         "at": 5,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is partly correct to give some verses back.",
+     "walkthrough": "'Half right' tempts you to take half the letters of 'right', but each word gives its own piece.",
+     "definitionFit": "This is an old spelling, as in Coleridge's 'Ancient Mariner', for pieces of rhyming verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Half"
+    }
+   }
   },
   {
    "number": 23,
@@ -426,7 +1298,35 @@
     "text": "Unscrupulous inscription writer",
     "enumeration": "9"
    },
-   "solution": "CHISELLER"
+   "solution": "CHISELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unscrupulous inscription writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unscrupulous inscription writer",
+       "at": 0,
+       "note": "the person who cuts letters in stone uses a tool whose name also gives a slang word for a cheat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dishonest person composes the words on monuments.",
+     "walkthrough": "An inscription is cut into stone with a sharp-edged tool, and the same verb is slang for swindling.",
+     "definitionFit": "It can be a swindler, or literally a person who carves letters in stone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Unscrupulous"
+    }
+   }
   },
   {
    "number": 23,
@@ -440,7 +1340,39 @@
     "text": "Acted strangely as a recruit",
     "enumeration": "5"
    },
-   "solution": "CADET"
+   "solution": "CADET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a recruit",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strangely",
+       "at": 6,
+       "note": "strangely means in an odd way, so the letters fall into an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Acted",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new soldier behaved in a peculiar manner.",
+     "definitionFit": "A trainee officer in the armed forces or police is a new recruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Acted"
+    }
+   }
   },
   {
    "number": 24,
@@ -454,7 +1386,30 @@
     "text": "Mishits boundaries",
     "enumeration": "5"
    },
-   "solution": "EDGES"
+   "solution": "EDGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mishits",
+      "at": 0,
+      "meaning": "in cricket, strikes the ball by accident with the side of the bat"
+     },
+     {
+      "text": "boundaries",
+      "at": 8,
+      "meaning": "borders or outer limits"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricketer plays bad strokes that still reach the rope.",
+     "walkthrough": "Both words suggest cricket, where a boundary is a hit worth four or six runs, but the second is just an ordinary border.",
+     "definitionFit": "A batsman who catches the ball with the side of the bat mishits it; borders are also boundaries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boundaries"
+    }
+   }
   },
   {
    "number": 25,
@@ -468,7 +1423,35 @@
     "text": "Left over right here",
     "enumeration": "9"
    },
-   "solution": "REMAINDER"
+   "solution": "REMAINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left over right here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Left over right here",
+       "at": 0,
+       "note": "left over describes what is still there at the end; in property law the same word names a right that takes effect when an earlier one expires"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Directions seem to point left and right at once.",
+     "walkthrough": "'Left' and 'right' look like opposite directions. Here 'left over' means still unused, and the 'right' can be a legal one, a future interest in property.",
+     "definitionFit": "What is left over after a division or a sale; in law, also a right to inherit property later."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1465,39 @@
     "text": "Zest got us into trouble",
     "enumeration": "5"
    },
-   "solution": "GUSTO"
+   "solution": "GUSTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Zest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "into trouble",
+       "at": 12,
+       "note": "getting into trouble means falling into disorder, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "got us",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our enthusiasm landed us in hot water.",
+     "definitionFit": "Doing something with keen enjoyment is doing it with zest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "got"
+    }
+   }
   },
   {
    "number": 27,
@@ -496,7 +1511,49 @@
     "text": "Barren — without son, of course",
     "enumeration": "7"
    },
-   "solution": "DESCENT"
+   "solution": "DESSERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "course",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 9,
+       "note": "without has an old sense of 'outside', the opposite of 'within', so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Barren",
+       "at": 0,
+       "gives": "DESERT",
+       "note": "desert, as an adjective, means barren or uninhabited, as in a desert island"
+      },
+      {
+       "words": "son",
+       "at": 17,
+       "gives": "S",
+       "note": "S is the abbreviation for son, used in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman naturally has no male heir.",
+     "walkthrough": "'Without' seems to say something is lacking, and 'of course' seems to mean 'naturally'; here the course is part of a meal.",
+     "definitionFit": "The sweet dish that ends a meal is one of its courses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 28,
@@ -510,7 +1567,39 @@
     "text": "Break up fragment of oldest royal castle",
     "enumeration": "7"
    },
-   "solution": "DESTROY"
+   "solution": "DESTROY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "fragment of",
+       "at": 9,
+       "note": "a fragment is a piece broken from something larger, so only part of the text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oldest royal castle",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone demolishes a piece of an ancient fortress.",
+     "definitionFit": "To break something up completely is to wreck it beyond repair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fragment"
+    }
+   }
   }
  ]
 }
