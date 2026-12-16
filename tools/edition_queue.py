@@ -7501,6 +7501,12 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         if self.stop:
             log(f"stop asked: TERM to {len(self.running) + len(self.adopted)} running unit(s), up to {STOP_GRACE}s")
             self.thaw()  # SIGCONT first: a stopped filer would sit on the TERM, then be left stopped
+            for unit, _ in [*self.running.values(), *self.adopted.values()]:  # stopped half done: the next run starts them again
+                self.tried.discard(key_of(unit))
+                self.tried.difference_update(batch_mate_keys(unit))
+            # 12-15: a stop kept the plan as it was made, so the 18:58 restart started 340 units in 25 minutes that the
+            # run before it had finished ("not due"), half of all its starts.
+            self.keep_untried()
             for pid in list(self.running) + list(self.adopted):
                 try:
                     os.killpg(pid, signal.SIGTERM)
