@@ -27527,7 +27527,9 @@ def read_stretched_or_raw(cut, grid, path, read_png, blocks_of=None):
         return read_png(png)
     if stretched is cut:
         return read(cut, path)
-    side = path.with_name(f"{path.stem}.stretched.png")
+    # Named by process: two scans of one edition, read at once, share `path`, and the first to finish took the other's file away
+    # (12-15: the second read "crashed: FileNotFoundError").
+    side = path.with_name(f"{path.stem}.{os.getpid()}.stretched.png")
     sure = trove_solution_ocr.SURE_BLOCKS
     order = ["raw", "stretched"]
     seen = {}
