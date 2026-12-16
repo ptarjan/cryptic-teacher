@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-17",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 64 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "BARGAINBASEMENT",
    "2-down": "REDRESSED",
@@ -46,8 +46,18 @@
    "25-across": "TORPIDITY",
    "26-across": "MAHDI",
    "27-across": "NEWFOUNDLANDDOG"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "BACHELORSBUTTON",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +77,11 @@
      }
     ]
    },
-   "solution": "BARGAINBASEMENT"
+   "solution": "BARGAINBASEMENT",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'Underground dwelling, to be had very' and stops after 'very': the closing word or words (presumably on the lines of 'cheaply') are missing, and there is no scan to read them from.",
+    "clue": "Underground dwelling, to be had very"
+   }
   },
   {
    "number": 1,
@@ -79,6 +93,32 @@
    "length": 15,
    "clue": {
     "text": "Flower which sometimes has a bracing effect (two words)"
+   },
+   "solution": "BACHELORSBUTTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0,
+      "meaning": "a popular name for several plants with small round blooms, such as the cornflower"
+     },
+     {
+      "text": "which sometimes has a bracing effect",
+      "at": 7,
+      "meaning": "a trouser fastener fixed without sewing, to which braces can be attached"
+     }
+    ],
+    "spelling": "BACHELOR'S BUTTON",
+    "explanation": {
+     "surface": "A bloom can be as invigorating as sea air.",
+     "walkthrough": "'Bracing' suggests fresh air, but it is about braces, the British word for trouser suspenders. The fastener needed no sewing, so it suited an unmarried man.",
+     "definitionFit": "The cornflower is one bloom with this name, and a no-sew fastener that can hold up trouser braces is another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bracing"
+    }
    }
   },
   {
@@ -93,7 +133,32 @@
     "text": "Righted",
     "enumeration": "9"
    },
-   "solution": "REDRESSED"
+   "solution": "REDRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Righted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Righted",
+       "at": 0,
+       "note": "to right a wrong is to remedy it or make amends for it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One word is the whole clue. It is the verb, as in righting a wrong, not the direction.",
+     "definitionFit": "A grievance that has been remedied or compensated for has been put right."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +172,40 @@
     "text": "Can't I be a clown?",
     "enumeration": "5"
    },
-   "solution": "ANTIC"
+   "solution": "ANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a clown",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "be",
+       "at": 8,
+       "note": "be suggests what something could become, so these letters take on a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can't I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pleads to be allowed to join the circus.",
+     "walkthrough": "It reads as a plea to join the circus. The answer is now usually a prank, but it is also an old word for a buffoon.",
+     "definitionFit": "An old noun for a buffoon or grotesque performer, found in Shakespeare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Can't"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +219,35 @@
     "text": "Physically speaking they are back at the stud",
     "enumeration": "5"
    },
-   "solution": "NAPES"
+   "solution": "NAPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Physically speaking they are back at the stud",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Physically speaking they are back at the stud",
+       "at": 0,
+       "note": "the stud is the small fastener at the back of a shirt collar, so think of the body just there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some horses have returned to the breeding farm.",
+     "walkthrough": "'Back at the stud' suggests horses returning to a breeding farm. Men of the 1930s fixed a detachable collar to the shirt with a stud behind the neck.",
+     "definitionFit": "The backs of people's necks, where a collar stud sat when shirts had detachable collars."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stud"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +261,40 @@
     "text": "A sort of cakewalk in plenty-",
     "enumeration": "9"
    },
-   "solution": "ABUNDANCE"
+   "solution": "ABUNDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plenty",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "sort of cakewalk",
+       "at": 2,
+       "gives": "BUNDANCE",
+       "note": "a bun is a sort of cake and a dance is a sort of walk, so the two halves of cakewalk are replaced in turn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively dance is being performed again and again.",
+     "walkthrough": "A cakewalk was a strutting dance of African American origin, once performed for a cake as the prize. Here each half of the word is swapped for something similar.",
+     "definitionFit": "A very large quantity of something, more than enough for everyone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cakewalk"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,10 +305,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "This doesn't mean that a.building's going up",
+    "text": "This doesn't mean that a building's going up",
     "enumeration": "9"
    },
-   "solution": "ELEVATION"
+   "solution": "ELEVATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This doesn't mean that a building's going up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This doesn't mean that a building's going up",
+       "at": 0,
+       "note": "the word suggests rising, but for an architect it is a drawing of one side of a structure"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Going up' is the everyday sense of the answer, and the clue warns you off it. An architect can draw one without anything being built.",
+     "definitionFit": "An architect's drawing of the face of a structure, though the word normally suggests being raised."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +349,33 @@
     "text": "Turn out",
     "enumeration": "5"
    },
-   "solution": "EVICT"
+   "solution": "EVICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Turn out",
+       "at": 0,
+       "note": "to turn someone out is to force them to leave a house or land"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Turn out' has many senses, such as attend, produce or prove to be. Here it is what a landlord does.",
+     "definitionFit": "A landlord who expels a tenant from a property turns that person out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +386,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "This maybe enjoyed after a night's rest (two words)",
+    "text": "This may be enjoyed after a night's rest (two words)",
     "enumeration": "8,7",
     "separators": [
      {
@@ -183,7 +395,32 @@
      }
     ]
    },
-   "solution": "TOMORROWMORNING"
+   "solution": "TOMORROWMORNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may be enjoyed after a night's rest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This may be enjoyed after a night's rest",
+       "at": 0,
+       "note": "the thing to be enjoyed is a stretch of time, the one that follows the coming night"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "You may look for a breakfast or a bath. It is the time itself that comes after the night.",
+     "definitionFit": "Once tonight's sleep is over, the early part of the next day is there to enjoy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +434,40 @@
     "text": "Acted like a young soldier",
     "enumeration": "5"
    },
-   "solution": "CADET"
+   "solution": "CADET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a young soldier",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "like",
+       "at": 6,
+       "note": "like says one thing resembles another: the same letters are there, but not in the same order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Acted",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone behaved as a raw recruit would.",
+     "walkthrough": "'Acted like' reads as one phrase, meaning behaved as. Cut it after 'Acted'. A 1935 clue could signal its anagram as lightly as this.",
+     "definitionFit": "Someone training to be an officer in the armed forces, usually in their teens or early twenties."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Acted"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +481,35 @@
     "text": "Condition in which the sufferer may expect some relief",
     "enumeration": "9"
    },
-   "solution": "PAUPERISM"
+   "solution": "PAUPERISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condition in which the sufferer may expect some relief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Condition in which the sufferer may expect some relief",
+       "at": 0,
+       "note": "relief here is money or food given to the destitute, not the easing of pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient with an illness hopes that the pain will ease.",
+     "walkthrough": "'Sufferer' and 'relief' point to an illness. In Britain, poor relief was the parish or state help given to people with no means of support.",
+     "definitionFit": "Destitute people were entitled to public assistance, which was officially called relief."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relief"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +523,30 @@
     "text": "Mentally, upset in training",
     "enumeration": "9"
    },
-   "solution": "EXERCISED"
+   "solution": "EXERCISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mentally, upset",
+      "at": 0,
+      "meaning": "worried or agitated in the mind"
+     },
+     {
+      "text": "in training",
+      "at": 16,
+      "meaning": "given physical work to keep the body fit"
+     }
+    ],
+    "explanation": {
+     "surface": "An athlete is troubled in mind while preparing for an event.",
+     "walkthrough": "The clue reads as one troubled athlete. Split it after 'upset': one half is about the mind, the other about the body.",
+     "definitionFit": "A worried person is troubled by a problem, and an athlete or a horse is worked to keep fit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "training"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +560,35 @@
     "text": "To the public he is only visible in parts",
     "enumeration": "5"
    },
-   "solution": "ACTOR"
+   "solution": "ACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To the public he is only visible in parts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To the public he is only visible in parts",
+       "at": 0,
+       "note": "parts are roles in plays, not portions of a body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man can never be seen whole, only bit by bit.",
+     "walkthrough": "'In parts' suggests someone half hidden from view. The parts are the roles taken on a stage.",
+     "definitionFit": "A stage performer is seen by audiences only when playing a role."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "parts"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +602,32 @@
     "text": "One is boss (anag.)",
     "enumeration": "9"
    },
-   "solution": "OBSESSION"
+   "solution": "OBSESSION",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One is boss",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Papers of the 1930s often printed a bare anagram with its label and no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -273,7 +647,35 @@
      }
     ]
    },
-   "solution": "SANBENITO"
+   "solution": "SANBENITO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its wearer used to be sorry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its wearer used to be sorry",
+       "at": 0,
+       "note": "the garment was put on people who had to show repentance before the Spanish Inquisition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone used to regret putting on a certain garment.",
+     "walkthrough": "It sounds like regret over a bad choice of clothes. The Spanish Inquisition made penitent heretics wear this yellow garment marked with a cross.",
+     "definitionFit": "A penitential garment that the Spanish Inquisition imposed on confessed heretics who repented."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sorry"
+    }
+   }
   },
   {
    "number": 15,
@@ -287,7 +689,59 @@
     "text": "If little Diana came in taking food would produce disagreement",
     "enumeration": "9"
    },
-   "solution": "INGESTION"
+   "solution": "INGESTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taking food",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "If",
+       "at": 0,
+       "note": "if marks a supposition, so the piece it introduces is not really there in the answer"
+      },
+      {
+       "text": "came in",
+       "at": 16,
+       "note": "came in describes an arrival that has not happened, so the visitor must be left out"
+      },
+      {
+       "text": "would produce",
+       "at": 36,
+       "note": "would produce gives the result of the supposed arrival, so you work back from that result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disagreement",
+       "at": 50,
+       "gives": "INDIGESTION",
+       "note": "food that disagrees with you causes indigestion"
+      },
+      {
+       "words": "little Diana",
+       "at": 3,
+       "gives": "DI",
+       "note": "Di is the short form of the name Diana"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small girl walks in with the food and starts a quarrel.",
+     "walkthrough": "The clue runs forwards from the answer: add the girl and you get stomach trouble. 'Disagreement' is what food does to you, not a quarrel.",
+     "definitionFit": "Swallowing a meal means bringing it into the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "disagreement"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,7 +755,45 @@
     "text": "If mother should go, I go",
     "enumeration": "5"
    },
-   "solution": "IMAGO"
+   "solution": "IMAGO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "If",
+       "at": 0,
+       "note": "if sets up a supposition: imagine that the following move has been made"
+      },
+      {
+       "text": "should go",
+       "at": 10,
+       "note": "should go tells you to suppose that one piece travels into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I go",
+       "at": 21
+      },
+      {
+       "words": "mother",
+       "at": 3,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to be left behind if their mother leaves.",
+     "walkthrough": "There is no definition, as was allowed in 1935. The answer is an insect in its final, adult stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,7 +807,32 @@
     "text": "Heads boil (anag.)",
     "enumeration": "9"
    },
-   "solution": "ABOLISHED"
+   "solution": "ABOLISHED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heads boil",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Papers of the 1930s often printed a bare anagram with its label and no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +846,31 @@
     "text": "Seat of battle",
     "enumeration": "5"
    },
-   "solution": "SEDAN"
+   "solution": "SEDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seat",
+      "at": 0,
+      "meaning": "an enclosed chair for one person, carried on poles by two bearers"
+     },
+     {
+      "text": "battle",
+      "at": 8,
+      "meaning": "the Prussian victory over Napoleon III's French army in 1870, named after a town in north-east France"
+     }
+    ],
+    "explanation": {
+     "surface": "This is the place where a battle was fought.",
+     "walkthrough": "'Seat of battle' reads as the scene of the fighting. The seat is one you sit in, and the battle is a particular one.",
+     "definitionFit": "One is a chair carried on poles through the streets, the other a French defeat of 1870."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Seat"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,7 +884,34 @@
     "text": "For the 12 when he goes off",
     "enumeration": "9"
    },
-   "solution": "GREENROOM"
+   "solution": "GREENROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For the 12 when he goes off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For the 12 when he goes off",
+       "at": 0,
+       "note": "12 is the answer at 12 across, a stage performer, and going off means leaving the stage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'12' sends you to 12 across, not to a dozen people. 'Goes off' sounds like leaving or exploding, but here it is a stage direction.",
+     "definitionFit": "A theatre's backstage lounge, where performers rest when they are not on stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 20,
@@ -354,10 +922,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "Make one byre-versing it",
+    "text": "Make one by reversing it",
     "enumeration": "5"
    },
-   "solution": "UNTIE"
+   "solution": "UNTIE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "by reversing",
+       "at": 9,
+       "note": "reversing means turning back to front, and here it happens to a small stretch within a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Make one",
+       "at": 0,
+       "gives": "UNITE",
+       "note": "to unite things is to make them into one"
+      },
+      {
+       "words": "it",
+       "at": 22,
+       "note": "the pronoun is used simply as its two letters"
+      },
+      {
+       "gives": "TI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is made whole by turning it round.",
+     "walkthrough": "'It' looks like a pronoun for the whole thing, but it is the two letters to turn round. The clue has no definition, though the result undoes 'make one'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 21,
@@ -368,10 +973,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "One can do thiswith pottery andnot break it.",
+    "text": "One can do this with pottery and not break it.",
     "enumeration": "5"
    },
-   "solution": "THROW"
+   "solution": "THROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can do this with pottery and not break it.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can do this with pottery and not break it.",
+       "at": 0,
+       "note": "the action would smash a finished pot, but it is also the potter's term for shaping clay on a wheel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hurling a pot would smash it. Potters use the same verb for shaping wet clay on a turning wheel.",
+     "definitionFit": "Potters shape clay on a wheel by this action, which does no damage, unlike hurling a finished pot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 22,
@@ -385,7 +1017,32 @@
     "text": "Grins tire (anag.)",
     "enumeration": "9"
    },
-   "solution": "STRINGIER"
+   "solution": "STRINGIER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grins tire",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Papers of the 1930s often printed a bare anagram with its label and no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -399,7 +1056,35 @@
     "text": "A penny plant",
     "enumeration": "5"
    },
-   "solution": "ROYAL"
+   "solution": "ROYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A penny plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A penny plant",
+       "at": 0,
+       "note": "put the word penny in front of the missing word and you have the name of a plant of the mint family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant is on sale very cheaply.",
+     "walkthrough": "'Penny' looks like the price. It is the first part of the plant's name, pennyroyal, and the answer is the rest.",
+     "definitionFit": "Pennyroyal is a kind of mint, so this word completes the plant's name after 'penny'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "penny"
+    }
+   }
   },
   {
    "number": 24,
@@ -419,7 +1104,35 @@
      }
     ]
    },
-   "solution": "NOMAN"
+   "solution": "NOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His land was between the lines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His land was between the lines",
+       "at": 0,
+       "note": "the lines are the opposing trenches of the First World War, and the ground between them belonged to nobody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A landowner had a plot lying between two boundaries.",
+     "walkthrough": "It sounds like a farmer with an awkward plot. The strip between enemy trenches was called no man's land, so the clue asks who 'owned' it.",
+     "definitionFit": "The ground between opposing trenches was called no man's land, as if he were its owner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 25,
@@ -433,7 +1146,34 @@
     "text": "Sluggishness of Oxford oarsmen in Lent?",
     "enumeration": "9"
    },
-   "solution": "TORPIDITY"
+   "solution": "TORPIDITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sluggishness of Oxford oarsmen in Lent?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sluggishness of Oxford oarsmen in Lent?",
+       "at": 0,
+       "note": "Oxford's college rowing races held early in the year, in or near Lent, share their name with an adjective meaning sluggish"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Torpids are the bumping races rowed between Oxford colleges in the spring term. The clue treats the quality of a Torpid crew as slowness.",
+     "definitionFit": "Being torpid means being slow and lethargic, and Torpids are Oxford's early-year boat races."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lent"
+    }
+   }
   },
   {
    "number": 26,
@@ -447,7 +1187,32 @@
     "text": "Former foe in Africa",
     "enumeration": "5"
    },
-   "solution": "MAHDI"
+   "solution": "MAHDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former foe in Africa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Former foe in Africa",
+       "at": 0,
+       "note": "the foe is the religious leader whose forces fought the British and Egyptians in Sudan in the 1880s"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is general knowledge rather than wordplay. Muhammad Ahmad took the title in Sudan, and his army killed General Gordon at Khartoum in 1885.",
+     "definitionFit": "Muhammad Ahmad of Sudan, whose followers took Khartoum from General Gordon in 1885, was Britain's enemy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -467,7 +1232,49 @@
      }
     ]
    },
-   "solution": "NEWFOUNDLANDDOG"
+   "solution": "NEWFOUNDLANDDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recently discovered terrestrial creature which swims",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Recently discovered",
+       "at": 0,
+       "gives": "NEWFOUND",
+       "note": "something discovered lately is newly found, written here as one word"
+      },
+      {
+       "words": "terrestrial",
+       "at": 20,
+       "gives": "LAND",
+       "note": "terrestrial means living on the ground, as in a land animal"
+      },
+      {
+       "words": "creature which swims",
+       "at": 32,
+       "gives": "DOG",
+       "note": "a familiar four-legged pet that can paddle through water"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Explorers have just found an animal that lives on the ground but can swim.",
+     "walkthrough": "It sounds like a zoological discovery. The breed, named after the Canadian island, is a powerful swimmer with webbed feet, known for water rescue.",
+     "definitionFit": "A large Canadian breed living on the ground yet famous for swimming, with its name taken literally."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "discovered"
+    }
+   }
   }
  ]
 }
