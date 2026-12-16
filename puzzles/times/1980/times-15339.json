@@ -15,8 +15,48 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-across": "DOGLATIN",
+   "1-down": "DIPPER",
+   "2-down": "GARLIC",
+   "3-down": "ABSTAINER",
+   "4-down": "INTELLIGENCE",
+   "5-across": "ASYLUM",
+   "6-down": "SMITH",
+   "7-down": "LACROSSE",
+   "8-down": "MULBERRY",
+   "9-across": "PARASITE",
+   "10-across": "FISCAL",
+   "11-down": "PARALLELBARS",
+   "12-across": "ERICA",
+   "13-across": "LOATHSOME",
+   "14-across": "ANTIMACASSAR",
+   "15-down": "AINSWORTH",
+   "17-down": "IDENTITY",
+   "18-across": "UNDERSEALING",
+   "19-down": "LIZARD",
+   "20-down": "SEWELL",
+   "21-across": "FANATICAL",
+   "22-down": "TENSE",
+   "23-across": "WAIVE",
+   "25-across": "CARRIAGE",
+   "27-across": "ASPHODEL"
+  },
+  "looked": {
+   "26-across": {
+    "answer": "KEYNES",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +76,31 @@
      }
     ]
    },
-   "solution": "DOGLATIN"
+   "solution": "DOGLATIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Omnium gatherum, e.g.",
+      "at": 0,
+      "meaning": "a mock-classical phrase for a miscellany, 'gatherum' being English 'gather' with a Roman ending"
+     },
+     {
+      "text": "Rex or Fido",
+      "at": 26,
+      "meaning": "two traditional pet names that are also real Roman words: 'king' and 'I trust'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is getting a mixed collection of things together for a pet.",
+     "walkthrough": "Each half works alone: the first is a sample of sham Roman speech, the second gives names for pets that happen to be genuine Roman words.",
+     "definitionFit": "'Omnium gatherum' is an example of sham classical language, and Rex and Fido are classical words borne by canine pets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fido"
+    }
+   }
   },
   {
    "number": 1,
@@ -47,10 +111,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Water-ouzel, the attraction on a fair day",
+    "text": "Water-ouzel, the big attraction on a fair day",
     "enumeration": "6"
    },
-   "solution": "DIPPER"
+   "solution": "DIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water-ouzel",
+      "at": 0,
+      "meaning": "an old name for a small bird that bobs and walks under streams"
+     },
+     {
+      "text": "the big attraction on a fair day",
+      "at": 13,
+      "meaning": "the rollercoaster at a funfair, whose British name has 'big' as its first word"
+     }
+    ],
+    "explanation": {
+     "surface": "A river bird draws the crowds when the weather is fine.",
+     "walkthrough": "A 'fair day' is a day at the funfair, not a sunny one. The Big Dipper is the British name for a rollercoaster.",
+     "definitionFit": "One is the stream bird that plunges for food; the other, with 'Big' before it, is a rollercoaster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fair"
+    }
+   }
   },
   {
    "number": 2,
@@ -61,10 +149,63 @@
    },
    "length": 6,
    "clue": {
-    "text": "Pungent plant the. Italian found in rock climbing",
+    "text": "Pungent plant the Italian found in rock climbing",
     "enumeration": "6"
    },
-   "solution": "GARLIC"
+   "solution": "GARLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pungent plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "climbing",
+       "at": 40,
+       "note": "climbing means going upwards, so in a down entry the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "found in",
+         "at": 26,
+         "note": "found in says that one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rock",
+         "at": 35,
+         "gives": "CRAG",
+         "note": "a crag is a steep, rugged rock"
+        },
+        {
+         "words": "the Italian",
+         "at": 14,
+         "gives": "IL",
+         "note": "il is the Italian word for 'the'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strong-smelling herb is discovered by a mountaineer from Italy.",
+     "walkthrough": "'Rock climbing' reads as the sport, but the two words do separate jobs.",
+     "definitionFit": "It is the strong-smelling bulb used in cooking, related to the onion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "climbing"
+    }
+   }
   },
   {
    "number": 3,
@@ -75,10 +216,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "One better without beer-*-.",
+    "text": "One better without beer?",
     "enumeration": "9"
    },
-   "solution": "ABSTAINER"
+   "solution": "ABSTAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One better without beer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One better without beer",
+       "at": 0,
+       "note": "a person who is healthier or happier for leaving alcohol alone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'One better' sounds like going one better than a rival; read it as 'one who is better', a person who does well to leave drink alone.",
+     "definitionFit": "A teetotaller is a person who gets on better by not drinking alcohol."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +259,34 @@
     "text": "What I must show after the end of term ?",
     "enumeration": "12"
    },
-   "solution": "INTELLIGENCE"
+   "solution": "INTELLIGENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What I must show after the end of term ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What I must show after the end of term",
+       "at": 0,
+       "note": "the letter I placed after the closing letter of 'term' makes MI, short for the military department of spies"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads like a pupil awaiting exam results. 'I' is also just the letter: after the last letter of 'term' it makes MI, as in MI5, Britain's security service.",
+     "definitionFit": "MI stands for the military branch that gathers secrets, and a pupil hopes to show brains in the results."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +300,67 @@
     "text": "Refuge, and journey's end, in a clearance area",
     "enumeration": "6"
    },
-   "solution": "ASYLUM"
+   "solution": "ASYLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 30
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 27,
+         "note": "in places one part inside another, so something is held within its neighbour"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clearance area",
+         "at": 32,
+         "gives": "SLUM",
+         "note": "a slum is a run-down district of the kind councils clear for rebuilding"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end",
+           "at": 22,
+           "note": "the end of a word is its final letter, so only that one is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "journey",
+           "at": 12
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller reaches shelter at last in a district marked for demolition.",
+     "walkthrough": "'Clearance area' recalls the British slum clearances, when councils pulled down run-down housing.",
+     "definitionFit": "Both words mean a place of shelter and safety, as when a fugitive seeks political protection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clearance"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +374,31 @@
     "text": "Adam as forger",
     "enumeration": "5"
    },
-   "solution": "SMITH"
+   "solution": "SMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adam",
+      "at": 0,
+      "meaning": "the first name of the Scottish economist who wrote 'The Wealth of Nations'"
+     },
+     {
+      "text": "forger",
+      "at": 8,
+      "meaning": "a worker who shapes hot metal at a forge"
+     }
+    ],
+    "explanation": {
+     "surface": "The first man takes up faking documents.",
+     "walkthrough": "The forger is no criminal: he works metal at a forge. Adam is the Scottish economist, not the first man.",
+     "definitionFit": "One is the surname of the author of 'The Wealth of Nations'; the other is a metalworker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forger"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +412,48 @@
     "text": "From side to side in the French game",
     "enumeration": "8"
    },
-   "solution": "LACROSSE"
+   "solution": "LACROSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in places one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the French",
+       "at": 21,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "words": "From side to side",
+       "at": 0,
+       "gives": "ACROSS",
+       "note": "across means from one side to the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Play swings from one end of the pitch to the other in a match in Paris.",
+     "walkthrough": "'The French game' looks like one phrase, such as boules; the game stands apart from 'the French'.",
+     "definitionFit": "It is a team sport played with a ball and long-handled netted sticks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +467,34 @@
     "text": "The first fruit of 1944 invasion",
     "enumeration": "8"
    },
-   "solution": "MULBERRY"
+   "solution": "MULBERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first fruit of 1944 invasion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The first fruit of 1944 invasion",
+       "at": 0,
+       "note": "the code name of the floating harbours towed to Normandy for D-Day was also that of a fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'First fruit' usually means an early result. Here it is a real fruit whose name was the code word for the artificial harbours used after D-Day.",
+     "definitionFit": "The prefabricated harbours set up off Normandy in June 1944 shared their name with a dark, edible berry."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fruit"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +508,40 @@
     "text": "Sycophant's aspirate misplaced",
     "enumeration": "8"
    },
-   "solution": "PARASITE"
+   "solution": "PARASITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sycophant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misplaced",
+       "at": 21,
+       "note": "misplaced means put in the wrong positions, so the letters need setting in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "aspirate",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fawning person drops or adds an H in the wrong spot.",
+     "walkthrough": "An aspirate is an H sound, so the surface suggests faulty pronunciation; the word itself is what has gone astray.",
+     "definitionFit": "A toady lives off the favour of richer people, just as a hanger-on or sponger does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aspirate"
+    }
+   }
   },
   {
    "number": 10,
@@ -173,10 +552,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "As the prosecutor of a Scottish chief is called in this",
+    "text": "As the prosecutor of a Scottish thief is called in this",
     "enumeration": "6"
    },
-   "solution": "FISCAL"
+   "solution": "FISCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As the prosecutor of a Scottish thief is called in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in this",
+       "at": 48,
+       "note": "in this says that the wanted word is contained within the text just given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As the prosecutor of a Scottish thief is called",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A Scottish court official goes by a particular title when trying a thief.",
+     "walkthrough": "The whole clue both defines and conceals the answer. In Scotland the public prosecutor is the procurator fiscal.",
+     "definitionFit": "Scotland's public prosecutor is a procurator with this title, so a thief there would face one in court."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "called"
+    }
+   }
   },
   {
    "number": 11,
@@ -196,7 +609,34 @@
      }
     ]
    },
-   "solution": "PARALLELBARS"
+   "solution": "PARALLELBARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No meeting-points for drinkers, though possibly for gymnasts ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No meeting-points for drinkers, though possibly for gymnasts",
+       "at": 0,
+       "note": "lines that always stay the same distance apart never meet, and a pub counter is a place where drinkers do"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In geometry, parallel lines never meet, so pub counters of that kind would be no 'meeting-points'. Gymnasts, though, might gather at the apparatus.",
+     "definitionFit": "They are a pair of rails used in gymnastics, and geometry says such lines never meet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "meeting-points"
+    }
+   }
   },
   {
    "number": 12,
@@ -210,7 +650,67 @@
     "text": "Shrub found by a Mormon leader in the US",
     "enumeration": "5"
    },
-   "solution": "ERICA"
+   "solution": "ERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "found by",
+       "at": 6,
+       "note": "found by says the wanted word stands next to the other part, so that part is set aside to leave it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the US",
+       "at": 34,
+       "gives": "AMERICA",
+       "note": "America is the everyday name for the United States"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 15
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 24,
+           "note": "a leader comes at the front, so the opening letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Mormon",
+           "at": 17
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of a Utah church comes across a bush in America.",
+     "walkthrough": "The clue works backwards: put the shrub beside 'a Mormon leader' and you have the whole country.",
+     "definitionFit": "This is the botanical name of the heath genus, low woody plants that grow on moorland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 13,
@@ -224,7 +724,63 @@
     "text": "See Thomas confounded by East — disgusting !",
     "enumeration": "9"
    },
-   "solution": "LOATHSOME"
+   "solution": "LOATHSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disgusting",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 22,
+       "note": "by means beside, so the next part stands alongside what comes before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old exclamation telling someone to look"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confounded",
+         "at": 11,
+         "note": "confounded means thrown into confusion, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Thomas",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "East",
+       "at": 25,
+       "gives": "E",
+       "note": "E is the abbreviation for the compass point east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doubting Thomas is baffled by the Orient, and the onlooker is revolted.",
+     "definitionFit": "Both describe something repulsive that fills a person with revulsion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
+   }
   },
   {
    "number": 14,
@@ -235,10 +791,45 @@
    },
    "length": 12,
    "clue": {
-    "text": "Measure taken by old.- fashioned chairman opposed to oil",
+    "text": "Measure taken by old-fashioned chairman opposed to oil",
     "enumeration": "12"
    },
-   "solution": "ANTIMACASSAR"
+   "solution": "ANTIMACASSAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measure taken by old-fashioned chairman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "opposed to",
+       "at": 40,
+       "gives": "ANTI",
+       "note": "anti means against"
+      },
+      {
+       "words": "oil",
+       "at": 51,
+       "gives": "MACASSAR",
+       "note": "Macassar was a popular hair oil for men in the nineteenth century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traditional boardroom head acts against the petroleum business.",
+     "walkthrough": "The 'chairman' is simply a man with an armchair, and the measure he took was a cloth over its back to keep hair oil off the upholstery.",
+     "definitionFit": "It is a cloth laid over a chair back, a precaution in Victorian homes against greasy heads."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chairman"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,7 +843,56 @@
     "text": "As comprehending in merit his tale about Turpin",
     "enumeration": "9"
    },
-   "solution": "AINSWORTH"
+   "solution": "AINSWORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "his tale about Turpin",
+      "at": 26,
+      "note": "the phrase points to the man who wrote the story, not to the story"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "comprehending",
+         "at": 3,
+         "note": "comprehending can mean including, so one part takes another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "As",
+         "at": 0
+        },
+        {
+         "words": "in",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "merit",
+       "at": 20,
+       "gives": "WORTH",
+       "note": "worth is the value or merit of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader sees the value of a man's story about a highwayman.",
+     "walkthrough": "Dick Turpin was an English highwayman. William Harrison Ainsworth made him a romantic hero in the novel 'Rookwood' (1834).",
+     "definitionFit": "The Victorian novelist's 'Rookwood' tells of the highwayman's ride to York, so the tale is his."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comprehending"
+    }
+   }
   },
   {
    "number": 16,
@@ -263,8 +903,53 @@
    },
    "length": 8,
    "clue": {
-    "text": "Fault on switching king to get round opponent",
+    "text": "Fault on switching King to get round opponent",
     "enumeration": "8"
+   },
+   "solution": "OUTFLANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get round opponent",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "switching",
+         "at": 9,
+         "note": "switching means changing places, so the letters swap positions"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fault on",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "King",
+       "at": 19,
+       "gives": "K",
+       "note": "K is the chess abbreviation for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess player makes a mistake in moving a piece to evade a rival.",
+     "walkthrough": "Everything suggests chess, but the manoeuvre defined is a military one.",
+     "definitionFit": "Troops do this when they move past the side of an enemy force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "switching"
+    }
    }
   },
   {
@@ -276,10 +961,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sine qua: non for getting into Who's who",
+    "text": "Sine qua non for getting into Who's Who",
     "enumeration": "8"
    },
-   "solution": "IDENTITY"
+   "solution": "IDENTITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sine qua non for getting into Who's Who",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sine qua non for getting into Who's Who",
+       "at": 0,
+       "note": "to be listed in a book that says who people are, a person must first be somebody in particular"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Who's Who' is the British reference book of notable people. Taken literally, its title asks who somebody is, and you need an answer to that to be in it.",
+     "definitionFit": "It is what makes a person who they are, so nobody could be listed as a 'who' without one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Who's"
+    }
+   }
   },
   {
    "number": 18,
@@ -293,7 +1005,54 @@
     "text": "Below top limit quoted for anti-rust treatment",
     "enumeration": "12"
    },
-   "solution": "UNDERSEALING"
+   "solution": "UNDERSEALING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "anti-rust treatment",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Below",
+       "at": 0,
+       "gives": "UNDER",
+       "note": "under means lower than"
+      },
+      {
+       "op": "homophone",
+       "spelt": "SEALING",
+       "indicators": [
+        {
+         "text": "quoted",
+         "at": 16,
+         "note": "quoted means spoken by someone, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "top limit",
+         "at": 6,
+         "gives": "CEILING",
+         "note": "a ceiling is an upper limit, as on prices or wages"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garage offers rustproofing at less than the maximum price.",
+     "walkthrough": "'Quoted' looks like a garage giving a price, but it asks you to say something.",
+     "definitionFit": "It is the coating applied to the bottom of a car to keep out water and corrosion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quoted"
+    }
+   }
   },
   {
    "number": 19,
@@ -304,10 +1063,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Point to most ' southerly creature in England",
+    "text": "Point to most southerly creature in England",
     "enumeration": "6"
    },
-   "solution": "LIZARD"
+   "solution": "LIZARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Point to most southerly creature in England",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Point to most southerly creature in England",
+       "at": 0,
+       "note": "the southernmost headland of the English mainland, in Cornwall, shares its name with a reptile"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Point' looks like a verb, but it is a headland: Lizard Point in Cornwall is the southernmost tip of mainland England.",
+     "definitionFit": "The Cornish headland at the southern tip of mainland England has the same name as a small reptile."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Point"
+    }
+   }
   },
   {
    "number": 20,
@@ -321,7 +1107,41 @@
     "text": "Authoress has to stitch a length of cloth",
     "enumeration": "6"
    },
-   "solution": "SEWELL"
+   "solution": "SEWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Authoress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to stitch",
+       "at": 14,
+       "gives": "SEW",
+       "note": "to sew is to join with needle and thread"
+      },
+      {
+       "words": "a length of cloth",
+       "at": 24,
+       "gives": "ELL",
+       "note": "an ell is an old measure for cloth, 45 inches in England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman who writes must do some needlework on a piece of fabric.",
+     "walkthrough": "Anna Sewell wrote 'Black Beauty'. 'Has to' looks like 'must', but the author simply 'has' the parts that follow.",
+     "definitionFit": "Anna, the Victorian novelist, wrote the horse story 'Black Beauty'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "length"
+    }
+   }
   },
   {
    "number": 21,
@@ -335,7 +1155,40 @@
     "text": "Madly keen was Cain — fatal error",
     "enumeration": "9"
    },
-   "solution": "FANATICAL"
+   "solution": "FANATICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Madly keen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "error",
+       "at": 28,
+       "note": "an error is something gone wrong, so the letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cain — fatal",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The murderous brother in Genesis was over-eager, and that was his undoing.",
+     "walkthrough": "Cain killed his brother Abel in Genesis, which makes the surface fit him.",
+     "definitionFit": "Someone like this has obsessive, excessive enthusiasm for a cause or a team."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "error"
+    }
+   }
   },
   {
    "number": 22,
@@ -349,7 +1202,31 @@
     "text": "Could be imperfect if subjected to strain",
     "enumeration": "5"
    },
-   "solution": "TENSE"
+   "solution": "TENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could be imperfect",
+      "at": 0,
+      "meaning": "in grammar, the imperfect is one of the verb forms that show time"
+     },
+     {
+      "text": "if subjected to strain",
+      "at": 19,
+      "meaning": "stretched tight, or anxious under pressure"
+     }
+    ],
+    "explanation": {
+     "surface": "Something may turn out flawed when it is put under pressure.",
+     "walkthrough": "'Imperfect' is a term from grammar here, as in Latin or French verbs, not a word for something faulty.",
+     "definitionFit": "A verb form such as the past or imperfect is one sense; taut or under stress is the other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "imperfect"
+    }
+   }
   },
   {
    "number": 23,
@@ -363,7 +1240,42 @@
     "text": "Forgo the parting gesture, say ?",
     "enumeration": "5"
    },
-   "solution": "WAIVE"
+   "solution": "WAIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forgo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WAIVE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 27,
+       "note": "say is an instruction to speak, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the parting gesture",
+       "at": 6,
+       "gives": "WAVE",
+       "note": "a wave is a movement of the hand made in farewell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders about leaving without a farewell signal.",
+     "definitionFit": "Both mean to give up a right or claim voluntarily, as with a fee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 24,
@@ -374,8 +1286,47 @@
    },
    "length": 6,
    "clue": {
-    "text": "A hearing south to a city in France …",
+    "text": "A bearing south to a city in France …",
     "enumeration": "6"
+   },
+   "solution": "AMIENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a city in France",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "bearing",
+       "at": 2,
+       "gives": "MIEN",
+       "note": "mien is a person's manner or bearing"
+      },
+      {
+       "words": "south",
+       "at": 10,
+       "gives": "S",
+       "note": "S is the abbreviation for the compass point south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A navigator sets a southerly course for a French town.",
+     "walkthrough": "With 'south' beside it, 'bearing' looks like a compass direction; it is the way a person carries themselves.",
+     "definitionFit": "It is the cathedral city on the Somme in northern France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bearing"
+    }
    }
   },
   {
@@ -390,7 +1341,31 @@
     "text": "… bearing a half-crazy suitor couldn't run to",
     "enumeration": "8"
    },
-   "solution": "CARRIAGE"
+   "solution": "CARRIAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bearing",
+      "at": 2,
+      "meaning": "the way a person holds and moves the body"
+     },
+     {
+      "text": "a half-crazy suitor couldn't run to",
+      "at": 10,
+      "meaning": "in the song 'Daisy Bell' the lover is 'half crazy' and cannot afford a stylish vehicle for the wedding"
+     }
+    ],
+    "explanation": {
+     "surface": "A lovesick man is too distracted to run towards something.",
+     "walkthrough": "'Run to' means afford. The suitor sings 'Daisy Bell', the music-hall song offering his bride a bicycle made for two instead.",
+     "definitionFit": "Deportment is one sense; the other is the horse-drawn wedding vehicle the singer of 'Daisy Bell' cannot pay for."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 26,
@@ -403,6 +1378,31 @@
    "clue": {
     "text": "Milton's follower in Bucks, an economist",
     "enumeration": "6"
+   },
+   "solution": "KEYNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Milton's follower in Bucks",
+      "at": 0,
+      "meaning": "the second word in the name of a new town in Buckinghamshire, an English county"
+     },
+     {
+      "text": "an economist",
+      "at": 28,
+      "meaning": "John Maynard, the British thinker who argued for public spending in slumps"
+     }
+    ],
+    "explanation": {
+     "surface": "A disciple of the poet, living in an English county, studies finance.",
+     "walkthrough": "'Milton' looks like the poet, or the economist Milton Friedman, but it is the first word of a town name: Milton Keynes in Buckinghamshire.",
+     "definitionFit": "One sense completes the name of an English new town; the other is the author of 'The General Theory'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "follower"
+    }
    }
   },
   {
@@ -417,7 +1417,40 @@
     "text": "Flower shop deal needs replanning",
     "enumeration": "8"
    },
-   "solution": "ASPHODEL"
+   "solution": "ASPHODEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needs replanning",
+       "at": 17,
+       "note": "needs replanning means the present arrangement must be changed, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shop deal",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A florist's business agreement has to be thought out again.",
+     "walkthrough": "'Flower shop' reads as one phrase, a florist's; split it, and the flower stands alone.",
+     "definitionFit": "It is a lily-like plant, said in Greek myth to carpet the fields of the dead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shop"
+    }
+   }
   }
  ]
 }
