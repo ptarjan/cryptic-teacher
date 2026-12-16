@@ -623,6 +623,12 @@ JUMBO_SHIFT = 3
 JUMBO_RADII = (3, 120, 600)
 JUMBO_WIDE_DATES = 2
 JUMBO_THREADS = 8
+#: A Jumbo's id moves about 100-140 a number (141 over 2017, 104 from 2018 to
+#: 2020), so a Jumbo up to JUMBO_ID_REACH numbers off puts the search near by
+#: that step: a neighbour 3 off is searched at its own id, farther ones at the
+#: projected one, within the 600-id round.
+JUMBO_ID_STEP = 120
+JUMBO_ID_REACH = 40
 #: How far (days) a blog link's or cached puzzle's id is taken as a centre.
 JUMBO_CENTRE_DAYS = 3
 SEEN = set()
@@ -788,7 +794,8 @@ def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREA
                 log(f"No {n}: no neighbour to date it by")
                 continue
             near = min(ids_of, key=lambda m: abs(m - n), default=None)
-            last = ids_of[near] if near is not None and abs(near - n) <= 3 else None
+            last = (ids_of[near] + (JUMBO_ID_STEP * (n - near) if abs(near - n) > 3 else 0)
+                    if near is not None and abs(near - n) <= JUMBO_ID_REACH else None)
             hit = find_jumbo(pool, n, dates,
                              lambda d, last=last: jumbo_centres(d, last, ids_by_date), log=log,
                              kind=kind)
