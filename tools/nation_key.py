@@ -675,6 +675,116 @@ def printed_keys(date, loose=False):
     return out
 
 
+# --- the clue lists in the same text: a second reading of a filed clue (cut and spliced clues) ---
+# The djvu text of a bound volume prints the clue lists too, as archive.org's own OCR reads them: noisy (columns run
+# into each other, page headers and stray letters land in a clue) but a reading independent of ours. A clue of ours
+# that is the archive's clue with words missing, or ends in another printed clue's words, is cut or spliced. Only
+# structure decides, no similarity score: the archive clue is the text from our clue's own number to its count (or
+# the next clue's number); OCR noise (a stray token, a digit, another of our clues' words) is never evidence.
+CLUE_START = re.compile(r"^[\W_]{0,3}(\d{1,2})(?![\d,.;:])\s+(?=[A-Za-z\"“‘'(])")
+ACROSS_HEAD = re.compile(r"\bACROSS\b\s*[:;.,—-]?")
+DOWN_HEAD = re.compile(r"^\W*DOWN\b\s*[:;.,—-]?\W*$", re.M)
+CLUE_LEAD = re.compile(r"^(?:and\s+\d{1,2}(?:\s+(?:across|down|dn|ac))?[\s.,:;]*|,\s*\d{1,2}(?:\s+(?:across|down))?[\s.,:;]*)", re.I)
+CLUE_COUNT = re.compile(r"\(\s*\d[\d\s,;.'’\-–]*\)")
+
+
+def clue_windows(text, number):
+    """The stretches of volume `text` that may hold puzzle `number`'s clue lists: the characters before the key of the
+    puzzle before it, printed under them, else before the page's own "Puzzle No. N" line."""
+    out = [text[max(0, m.start() - 6500):m.start()] for m in KEY_HEAD.finditer(text) if int(m[1]) == number - 1]
+    if not out:
+        for m in re.finditer(r"Puzzle\s+N[o0]\.?\s*%d\b" % number, text):
+            nxt = KEY_HEAD.search(text, m.end())
+            end = nxt.start() if nxt and nxt.start() - m.end() < 4500 else m.end() + 2500
+            out.append(text[max(0, m.start() - 6500):end])
+    return out
+
+
+def archive_clues(window, numbers):
+    """{(number, direction): the clue's words as the archive prints them} for the lights `numbers`
+    ({"across": [n, ...], "down": [...]}) whose number starts a line of `window` in the list's order; a light whose
+    number the OCR lost is absent (no verdict, never a guess)."""
+    last = None
+    for last in ACROSS_HEAD.finditer(window):
+        pass
+    body = window[last.end():] if last else window
+    down = DOWN_HEAD.search(body)
+    parts = [("across", body[:down.start()] if down else body)] + ([("down", body[down.end():])] if down else [])
+    out = {}
+    for direction, part in parts:
+        order, at, chunks, cur = sorted(numbers[direction]), 0, [], None
+        for line in part.split("\n"):
+            m = CLUE_START.match(line)
+            hit = [k for k in range(at, len(order)) if m and order[k] == int(m[1])]
+            if hit:
+                at, cur = hit[0] + 1, [int(m[1]), line[m.end():]]
+                chunks.append(cur)
+            elif cur is not None:
+                cur[1] += "\n" + line
+        for n, t in chunks:
+            t = CLUE_LEAD.sub("", t.lstrip())
+            count = CLUE_COUNT.search(t)
+            out[(n, direction)] = clue_words(t[:count.start()] if count else t)
+    return out
+
+
+def clue_words(text):
+    """The lower-cased words of a clue, a line-end hyphen joined."""
+    text = re.sub(r"-\s*\n\s*", "", text or "").replace("’", "'").replace("‘", "'")
+    return re.findall(r"[a-z0-9]+(?:'[a-z]+)?", text.lower())
+
+
+def _common(a, b):
+    k = 0
+    while k < min(len(a), len(b)) and a[k] == b[k]:
+        k += 1
+    return k
+
+
+def _run_in(small, big):
+    return bool(small) and any(big[i:i + len(small)] == small for i in range(len(big) - len(small) + 1))
+
+
+def compare_clue(ours, theirs, others_ours, others_theirs):
+    """How our clue words `ours` stand to the archive's `theirs` (None when it has none): "same", "cut" (ours is the
+    archive's with a run of words missing at its end), "dropped" (missing inside), "spliced" (ours swaps a run for the
+    end of another printed clue), else None: no verdict. A missing run counts only with two or more words, no digit or
+    stray letter in it, and not being words of another of our clues (the archive's columns run on into each other)."""
+    if not ours or not theirs or ours == theirs:
+        return "same" if ours and ours == theirs else None
+    p = _common(ours, theirs)
+    s = _common(ours[p:][::-1], theirs[p:][::-1])
+    mine, printed = ours[p:len(ours) - s], theirs[p:len(theirs) - s]
+    if not mine and len(printed) > 1 and not any(t.isdigit() or (len(t) == 1 and t not in "ai") for t in printed) \
+            and not any(_run_in(printed, o) for o in others_ours):
+        return "cut" if p == len(ours) else "dropped"
+    if mine and printed and len(mine) > 1 and any(o[-len(mine):] == mine for o in others_theirs):
+        return "spliced"
+    return None
+
+
+def check_puzzle(puzzle, text):
+    """{"number-direction": (kind, archive words)} of the clues of filed `puzzle` that volume `text` shows cut or
+    spliced (compare_clue). Pointers are compared by their number alone."""
+    numbers = {d: [e["number"] for e in puzzle["entries"] if e["direction"] == d] for d in ("across", "down")}
+    theirs = {}
+    for window in clue_windows(text, puzzle["number"]):
+        got = archive_clues(window, numbers)
+        if len(got) > len(theirs):
+            theirs = got
+    ours = {(e["number"], e["direction"]): clue_words(e["clue"].get("text")) for e in puzzle["entries"]}
+    out = {}
+    for e in puzzle["entries"]:
+        key = (e["number"], e["direction"])
+        if key not in theirs or groups.is_pointer(e["clue"].get("text"), counted=True):
+            continue
+        kind = compare_clue(ours[key], theirs[key], [v for k, v in ours.items() if k != key],
+                            [v for k, v in theirs.items() if k != key])
+        if kind in ("cut", "dropped", "spliced"):
+            out[groups.entry_id(e)] = (kind, " ".join(theirs[key]))
+    return out
+
+
 _LEXICON = set()
 
 
