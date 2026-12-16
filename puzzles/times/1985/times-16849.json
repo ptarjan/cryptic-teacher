@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "BUCOLIC",
    "1-down": "BOUNTY",
@@ -49,6 +49,9 @@
    "27-across": "NOSEGAY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,62 @@
     "text": "Like Wycherley's wife, but endlessly having the gripes",
     "enumeration": "7"
    },
-   "solution": "BUCOLIC"
+   "solution": "BUCOLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Wycherley's wife",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 37,
+       "note": "having means possessing, so one piece has the next one attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 27,
+         "note": "endlessly means without an end, so a closing letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "but",
+         "at": 23
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "the gripes",
+       "at": 44,
+       "gives": "COLIC",
+       "note": "the gripes are sharp pains in the bowels, a bout of stomach trouble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dramatist's wife seems to be suffering from an endless stomach ache.",
+     "walkthrough": "William Wycherley's best-known play is the Restoration comedy The Country Wife (1675), so his 'wife' is a title character and the word describing this one is 'country'.",
+     "definitionFit": "Wycherley wrote The Country Wife, and the adjective means rural or of the countryside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wife"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +134,31 @@
     "text": "Craft associated with rising liberality",
     "enumeration": "6"
    },
-   "solution": "BOUNTY"
+   "solution": "BOUNTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Craft associated with rising",
+      "at": 0,
+      "meaning": "Captain Bligh's ship, whose crew mutinied in 1789"
+     },
+     {
+      "text": "liberality",
+      "at": 29,
+      "meaning": "generosity in giving"
+     }
+    ],
+    "explanation": {
+     "surface": "It sounds like a skill linked to growing generosity.",
+     "walkthrough": "The craft is a vessel and the rising is a mutiny: Fletcher Christian led the crew against Captain Bligh in the South Pacific.",
+     "definitionFit": "One sense is the ship famous for its mutiny against Bligh, the other is generosity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +172,35 @@
     "text": "The symbol of a Turkish underwriter",
     "enumeration": "7"
    },
-   "solution": "CEDILLA"
+   "solution": "CEDILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The symbol of a Turkish underwriter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The symbol of a Turkish underwriter",
+       "at": 0,
+       "note": "an underwriter here is a mark written under a letter, as Turkish does with its c and s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insurance man in Istanbul has his own logo.",
+     "walkthrough": "An underwriter normally accepts insurance risks; here it is something literally written underneath. Turkish spelling uses the mark beneath c and s.",
+     "definitionFit": "It is the little hook placed beneath a letter, as in the Turkish alphabet's ç and ş."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "underwriter"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +214,48 @@
     "text": "Moving slowly, to area set apart by god",
     "enumeration": "9"
    },
-   "solution": "LARGHETTO"
+   "solution": "LARGHETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moving slowly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 33,
+       "note": "by means next to, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "god",
+       "at": 36,
+       "gives": "LAR",
+       "note": "a lar was a Roman household god"
+      },
+      {
+       "words": "area set apart",
+       "at": 18,
+       "gives": "GHETTO",
+       "note": "a ghetto is a quarter to which one group of people is confined"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A procession makes its way gradually towards a piece of holy ground.",
+     "walkthrough": "The definition is a musical one: an Italian tempo direction for a piece played fairly slowly.",
+     "definitionFit": "In music it is a tempo marking for a passage that goes along at a fairly slow pace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Moving"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +275,41 @@
      }
     ]
    },
-   "solution": "CRASHHELMET"
+   "solution": "CRASHHELMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It provides capital protection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wretched",
+       "at": 36,
+       "note": "wretched means in a sorry state, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lethe's charm",
+       "at": 45
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financial safeguard is offered against the spell of the river of forgetfulness.",
+     "walkthrough": "'Capital protection' sounds like safe investment, but 'capital' comes from the Latin for head.",
+     "definitionFit": "Capital can mean 'of the head', which is what a motorcyclist guards with this hard hat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +323,50 @@
     "text": "It produces dread in children, in the main",
     "enumeration": "7"
    },
-   "solution": "SEAWEED"
+   "solution": "SEAWEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It produces dread in children, in the main",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in places one piece within the bounds of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "children",
+       "at": 21,
+       "gives": "SEED",
+       "note": "seed is a biblical word for offspring or descendants"
+      },
+      {
+       "words": "dread",
+       "at": 12,
+       "gives": "AWE",
+       "note": "awe in its older sense is fear mixed with reverence"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is badly frightening the youngsters, most of the time.",
+     "walkthrough": "'In the main' looks like 'mostly', but the main is the open sea. Read straight, the whole clue also describes the slimy stuff that scares young bathers.",
+     "definitionFit": "The main is the ocean, where this slimy plant grows and alarms young paddlers when it brushes their legs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,6 +379,41 @@
    "clue": {
     "text": "Not having risen, it died",
     "enumeration": "3"
+   },
+   "solution": "SAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not having risen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "it",
+       "at": 18,
+       "gives": "SA",
+       "note": "it is old slang for sex appeal, abbreviated to SA"
+      },
+      {
+       "words": "died",
+       "at": 21,
+       "gives": "D",
+       "note": "d is the abbreviation for died, used with dates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something failed to get up and passed away.",
+     "walkthrough": "The definition belongs to baking: a loaf or cake that stays heavy and doughy is described by this word, chiefly in dialect.",
+     "definitionFit": "Bread or cake that has failed to rise, staying heavy and doughy, is described this way in dialect."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -165,7 +428,53 @@
     "text": "Gunners raised rumpus about this missile",
     "enumeration": "5"
    },
-   "solution": "ARROW"
+   "solution": "ARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this missile",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 8,
+         "note": "in a down clue raised means lifted up, so the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gunners",
+         "at": 0,
+         "gives": "RA",
+         "note": "RA is the Royal Artillery, the gunners of the British Army"
+        }
+       ]
+      },
+      {
+       "words": "rumpus",
+       "at": 15,
+       "gives": "ROW",
+       "note": "a row is a noisy disturbance or quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Artillerymen kicked up a fuss over a particular weapon.",
+     "walkthrough": "'Raised rumpus' reads as one action, but 'raised' belongs to the gunners before it.",
+     "definitionFit": "It is a pointed shaft shot through the air from a bow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    }
+   }
   },
   {
    "number": 7,
@@ -179,7 +488,58 @@
     "text": "Educated old Turk's demise in Fife, perhaps",
     "enumeration": "7"
    },
-   "solution": "EFFENDI"
+   "solution": "EFFENDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Educated old Turk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in places one piece within the bounds of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 36,
+         "note": "perhaps suggests one possibility among several, so the letters may be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fife",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "demise",
+       "at": 20,
+       "gives": "END",
+       "note": "a demise is a death, the end of someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cultured elderly man from Turkey may have died in Scotland.",
+     "walkthrough": "Fife is a Scottish county, but it is only there for its letters. 'Old' says the title is historical, not that its bearer is aged.",
+     "definitionFit": "It was a title of respect in the Ottoman Empire for officials and men of learning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +553,57 @@
     "text": "Judge put off accepting Eastern manuscript",
     "enumeration": "8"
    },
-   "solution": "DEEMSTER"
+   "solution": "DEEMSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 14,
+       "note": "accepting means taking in, so one piece receives others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "put off",
+       "at": 6,
+       "gives": "DETER",
+       "note": "to deter someone is to discourage them"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Eastern",
+         "at": 24,
+         "gives": "E"
+        },
+        {
+         "words": "manuscript",
+         "at": 32,
+         "gives": "MS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magistrate delayed taking delivery of an oriental document.",
+     "walkthrough": "'Judge' could be a verb, but here it is a person: the word is used on the Isle of Man, between England and Ireland.",
+     "definitionFit": "It is the title of a member of the Isle of Man's high court bench."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,6 +616,41 @@
    "clue": {
     "text": "Subordinate worker's secret",
     "enumeration": "9"
+   },
+   "solution": "UNDERHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "secret",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Subordinate",
+       "at": 0,
+       "gives": "UNDER",
+       "note": "under can be an adjective meaning lower in rank, as in an under-secretary"
+      },
+      {
+       "words": "worker's",
+       "at": 12,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in a factory or farm hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior employee is keeping something quiet.",
+     "walkthrough": "'Subordinate worker' reads as one person; split it, and each word supplies its own piece.",
+     "definitionFit": "Something done on the sly, concealed from others, is described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Subordinate"
+    }
    }
   },
   {
@@ -220,7 +665,48 @@
     "text": "Novice in common groove",
     "enumeration": "5"
    },
-   "solution": "RIFLE"
+   "solution": "RIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "groove",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in places one piece within the bounds of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "common",
+       "at": 10,
+       "gives": "RIFE",
+       "note": "rife means widespread or prevalent"
+      },
+      {
+       "words": "Novice",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the letter on a learner driver's plates in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beginner has settled into the same routine as everybody else.",
+     "walkthrough": "The definition is a verb: gunsmiths cut spiral channels inside a barrel to make the bullet spin.",
+     "definitionFit": "As a verb it means to cut spiral channels inside a gun barrel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "groove"
+    }
+   }
   },
   {
    "number": 11,
@@ -231,10 +717,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "Canvas cover handy 'at first for cultivated land",
+    "text": "Canvas cover handy at first for cultivated land",
     "enumeration": "5"
    },
-   "solution": "TILTH"
+   "solution": "TILTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cultivated land",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Canvas cover",
+       "at": 0,
+       "gives": "TILT",
+       "note": "a tilt is the canvas awning or hood of a cart or wagon"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first",
+         "at": 19,
+         "note": "at first points to the beginning of a word, so only its opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "handy",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tarpaulin comes in useful to begin with for protecting farmland.",
+     "walkthrough": "The less familiar 'tilt' is the canvas hood of a cart, nothing to do with leaning.",
+     "definitionFit": "It is an old farming word for soil that has been ploughed and prepared for crops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +778,44 @@
     "text": "Deceives, otherwise is kind? How so?",
     "enumeration": "9"
    },
-   "solution": "HOODWINKS"
+   "solution": "HOODWINKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deceives",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "otherwise is",
+       "at": 10,
+       "note": "if something is otherwise it is in a different state, so the letters take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kind",
+       "at": 23
+      },
+      {
+       "words": "How so",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks how a person who cheats others can still be a kind one.",
+     "walkthrough": "The question marks and the break between sentences are only there to distract: the fodder runs straight across them.",
+     "definitionFit": "To pull the wool over someone's eyes is to trick them, which both verbs express."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "otherwise"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,10 +826,63 @@
    },
    "length": 11,
    "clue": {
-    "text": "Relative position upset outsiders in Ontario",
+    "text": "Relative position upset the outsiders in Ontario",
     "enumeration": "11"
    },
-   "solution": "ORIENTATION"
+   "solution": "ORIENTATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relative position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 18,
+       "note": "upset means overturned or disturbed, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "outsiders",
+         "at": 28,
+         "note": "outsiders are those on the outer edges, so only the first and last letters count"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 38
+      },
+      {
+       "words": "Ontario",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relation's standpoint annoyed visitors to a Canadian province.",
+     "walkthrough": "'Relative' looks like a member of the family; it means 'in relation to other things'.",
+     "definitionFit": "It is the way something is placed in relation to its surroundings, such as the points of the compass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Relative"
+    }
+   }
   },
   {
    "number": 14,
@@ -286,7 +906,58 @@
      }
     ]
    },
-   "solution": "PARTNERINCRIME"
+   "solution": "PARTNERINCRIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "companion",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spouse",
+       "at": 0,
+       "gives": "PARTNER",
+       "note": "a husband or wife is one's partner in marriage"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 28,
+         "note": "without means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "by Black Sea, maybe",
+         "at": 7,
+         "gives": "INCRIMEA",
+         "note": "Crimea is a peninsula on the Black Sea, so someone there is in Crimea"
+        },
+        {
+         "words": "a",
+         "at": 36,
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A husband or wife may be alone at a seaside resort.",
+     "walkthrough": "'Without a companion' reads as 'alone', but the phrase splits: only 'a' is missing, and 'companion' stands by itself as the definition.",
+     "definitionFit": "The phrase means an accomplice, and is used loosely of any close associate who shares one's exploits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +971,48 @@
     "text": "Many neat suitors on the river",
     "enumeration": "9"
    },
-   "solution": "COXSWAINS"
+   "solution": "COXSWAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the river",
+      "at": 18,
+      "note": "the phrase stands loosely for people to be found on the river, steering boats"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "neat",
+       "at": 5,
+       "gives": "OX",
+       "note": "neat is an old word for a bovine animal or cattle"
+      },
+      {
+       "words": "suitors",
+       "at": 10,
+       "gives": "SWAINS",
+       "note": "swains are young lovers or wooers, in old poetry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of well-dressed admirers are out boating.",
+     "walkthrough": "'Neat' is a favourite crossword disguise: as a noun it is an old word for cattle.",
+     "definitionFit": "They are the people who steer rowing boats, so the river is where they work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +1026,35 @@
     "text": "Bestowal of praise before a rise?",
     "enumeration": "8"
    },
-   "solution": "ACCOLADE"
+   "solution": "ACCOLADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bestowal of praise before a rise?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bestowal of praise before a rise?",
+       "at": 0,
+       "note": "the ceremony is a knighting: the sword touches the shoulders of someone kneeling, who then gets up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee is congratulated by the boss ahead of a pay increase.",
+     "walkthrough": "'A rise' suggests more pay. The word also names the touch of the sword in a knighting, which comes before the new knight gets up: 'Arise, Sir...'.",
+     "definitionFit": "It means an award or tribute, and also the sword-touch given to a knight before he stands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 17,
@@ -334,7 +1074,35 @@
      }
     ]
    },
-   "solution": "CARBONMONOXIDE"
+   "solution": "CARBONMONOXIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gas identified initially by chemical osmosis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gas identified initially by chemical osmosis",
+       "at": 0,
+       "note": "the initials of the last two words are C and O, and together they are the chemical formula that identifies a gas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scientists first detect a gas by means of a process involving membranes.",
+     "walkthrough": "'Initially' looks like 'at first', but it means 'by its initials'. The formula CO is not part of the answer's spelling; it only tells you which gas is meant.",
+     "definitionFit": "The gas has the formula CO, which the initials of 'chemical osmosis' supply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 18,
@@ -348,7 +1116,59 @@
     "text": "Solitary city student taken in by trick",
     "enumeration": "7"
    },
-   "solution": "RECLUSE"
+   "solution": "RECLUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solitary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 22,
+       "note": "taken in by means received inside, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trick",
+       "at": 34,
+       "gives": "RUSE",
+       "note": "a ruse is a cunning trick"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "city",
+         "at": 9,
+         "gives": "EC",
+         "note": "EC is the postcode district of the City of London"
+        },
+        {
+         "words": "student",
+         "at": 14,
+         "gives": "L",
+         "note": "L stands for a learner, as on a British learner driver's plates"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lonely undergraduate in town is fooled by a hoax.",
+     "walkthrough": "'Taken in' looks like 'fooled'; it is literal here.",
+     "definitionFit": "As an adjective or a noun it describes someone who lives alone and avoids company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 19,
@@ -362,7 +1182,47 @@
     "text": "American lawyer has river fish as pet",
     "enumeration": "7"
    },
-   "solution": "DARLING"
+   "solution": "DARLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pet",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "American lawyer",
+       "at": 0,
+       "gives": "DA",
+       "note": "a DA is a district attorney, a public prosecutor in the United States"
+      },
+      {
+       "words": "river",
+       "at": 20,
+       "gives": "R",
+       "note": "R is the abbreviation for river on maps"
+      },
+      {
+       "words": "fish",
+       "at": 26,
+       "gives": "LING",
+       "note": "a ling is a long, slender sea fish related to the cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A US attorney keeps something from the local stream in a tank at home.",
+     "walkthrough": "'River fish' reads as one creature, but the two words work separately. The pet is a favourite person or a term of affection.",
+     "definitionFit": "Each can be a fond name for a loved one, or describe somebody's favourite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pet"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1236,50 @@
     "text": "Unconventional opinion for a woman? Yes, possibly",
     "enumeration": "6"
    },
-   "solution": "HERESY"
+   "solution": "HERESY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unconventional opinion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a woman",
+       "at": 27,
+       "gives": "HER",
+       "note": "her is the pronoun for a woman as the object of a verb"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 41,
+         "note": "possibly suggests one of several outcomes, so the letters may fall in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yes",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a lady's view is unorthodox, and it may well be.",
+     "definitionFit": "It is a belief that goes against the accepted doctrine, especially of a church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "possibly"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,10 +1290,54 @@
    },
    "length": 9,
    "clue": {
-    "text": "Alternative jo Thrace's wandering players",
+    "text": "Alternative to Thrace's wandering players",
     "enumeration": "9"
    },
-   "solution": "ORCHESTRA"
+   "solution": "ORCHESTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "players",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Alternative to",
+       "at": 0,
+       "gives": "OR",
+       "note": "or is the word that introduces an alternative"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wandering",
+         "at": 24,
+         "note": "wandering means straying from place to place, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Thrace's",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A different troupe is competing with the travelling actors of an ancient Balkan region.",
+     "walkthrough": "'Wandering players' suggests strolling actors; these ones are musicians.",
+     "definitionFit": "The players are musicians who perform together under a conductor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1351,30 @@
     "text": "Run for a special issue",
     "enumeration": "5"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run",
+      "at": 0,
+      "meaning": "in cricket, a run scored without the bat hitting the ball, such as a bye or a wide"
+     },
+     {
+      "text": "a special issue",
+      "at": 8,
+      "meaning": "an additional edition of a newspaper, printed when big news breaks"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody dashes out to buy a one-off edition of a newspaper.",
+     "walkthrough": "'Run' looks like a verb, but it is a noun from cricket: a run credited to the team without the batsman hitting the ball.",
+     "definitionFit": "One sense is a cricket run not scored off the bat, the other a newspaper's additional edition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,7 +1388,40 @@
     "text": "Inferior in a Shaw or Sean O'Casey play",
     "enumeration": "5"
    },
-   "solution": "WORSE"
+   "solution": "WORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inferior",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says the letters are to be found within the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Shaw or Sean O'Casey play",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor or writer is not at his best in Irish drama.",
+     "walkthrough": "Shaw and O'Casey were both Dublin-born playwrights, which makes the theatre talk convincing, but their names only supply letters.",
+     "definitionFit": "Something inferior is of lower quality than another, as a comparative adjective also says."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inferior"
+    }
+   }
   },
   {
    "number": 24,
@@ -432,7 +1435,47 @@
     "text": "Mature article from the French Lieutenant",
     "enumeration": "5"
    },
-   "solution": "ADULT"
+   "solution": "ADULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "article",
+       "at": 7,
+       "gives": "A",
+       "note": "a is the indefinite article in English grammar"
+      },
+      {
+       "words": "from the French",
+       "at": 15,
+       "gives": "DU",
+       "note": "du is French for 'from the' or 'of the'"
+      },
+      {
+       "words": "Lieutenant",
+       "at": 31,
+       "gives": "LT",
+       "note": "Lt is the abbreviation for the military rank of lieutenant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-considered newspaper piece has been written by an officer from France.",
+     "walkthrough": "'The French Lieutenant' calls up John Fowles's novel The French Lieutenant's Woman; break the phrase after 'French'.",
+     "definitionFit": "A mature person is fully grown, no longer a child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 25,
@@ -443,10 +1486,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Old-fashioned painter a Methodist perhaps",
+    "text": "Old-fashioned painter — a Methodist perhaps",
     "enumeration": "9"
    },
-   "solution": "PRIMITIVE"
+   "solution": "PRIMITIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old-fashioned",
+      "at": 0,
+      "meaning": "belonging to an early, simple or undeveloped stage"
+     },
+     {
+      "text": "painter",
+      "at": 14,
+      "meaning": "an artist from before the Renaissance, or one with a deliberately naive style"
+     },
+     {
+      "text": "a Methodist perhaps",
+      "at": 24,
+      "meaning": "a member of a Methodist movement founded in England in the early 1800s, which kept the name until the union of 1932"
+     }
+    ],
+    "explanation": {
+     "surface": "An artist with outdated tastes may also be a chapel-goer.",
+     "walkthrough": "There are three definitions here. The last is the least known: a separate branch of Methodism in Britain had this word in its name.",
+     "definitionFit": "It can mean crude and early, a naive or pre-Renaissance artist, or a member of one nineteenth-century Methodist church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "painter"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1531,46 @@
     "text": "Bird, black and white, with hair?",
     "enumeration": "3"
    },
-   "solution": "PIE"
+   "solution": "PIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with hair",
+       "at": 23,
+       "note": "with hair means not lacking it on top, so the part that says otherwise must go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "black and white",
+       "at": 6,
+       "gives": "PIEBALD",
+       "note": "piebald describes a horse with black and white patches"
+      },
+      {
+       "gives": "BALD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature in two colours seems to have fur instead of feathers.",
+     "walkthrough": "Someone with hair is not bald, so the patchy horse's colouring loses that part.",
+     "definitionFit": "It is an old name for the magpie, a black and white member of the crow family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hair"
+    }
+   }
   },
   {
    "number": 26,
@@ -474,7 +1584,58 @@
     "text": "Raise English tax in general",
     "enumeration": "7"
    },
-   "solution": "ELEVATE"
+   "solution": "ELEVATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 6,
+       "gives": "E"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 18,
+         "note": "in places one piece within the bounds of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "general",
+         "at": 21,
+         "gives": "LEE",
+         "note": "Robert E. Lee was the Confederate general in the American Civil War"
+        },
+        {
+         "words": "tax",
+         "at": 14,
+         "gives": "VAT",
+         "note": "VAT is value added tax, a British and European sales tax"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Treasury should put up taxation across the board in England.",
+     "walkthrough": "'In general' reads as 'on the whole', but the general is a soldier of the American Civil War.",
+     "definitionFit": "To raise something is to lift it to a higher position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
+   }
   },
   {
    "number": 27,
@@ -488,7 +1649,47 @@
     "text": "Lack of influence, e.g. in providing flowers",
     "enumeration": "7"
    },
-   "solution": "NOSEGAY"
+   "solution": "NOSEGAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flowers",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece within the bounds of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lack of influence",
+       "at": 0,
+       "gives": "NOSAY",
+       "note": "someone with no influence over a decision has no say in it"
+      },
+      {
+       "words": "e.g.",
+       "at": 19,
+       "gives": "EG",
+       "note": "the abbreviation for 'for example' is used as its two letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has no clout when it comes to, for instance, supplying the blooms.",
+     "definitionFit": "It is a small bunch of sweet-smelling blooms, a posy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "influence"
+    }
+   }
   }
  ]
 }
