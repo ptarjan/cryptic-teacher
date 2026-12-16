@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "STOPPERS",
+   "1-down": "STITCH",
+   "2-down": "OCCURS",
+   "3-down": "PIECE",
+   "4-down": "RESTART",
+   "5-across": "WANDER",
+   "6-down": "APARTMENT",
+   "7-down": "DRAUGHTS",
+   "8-down": "RETARDED",
+   "9-across": "INCREASE",
+   "10-across": "VACANT",
+   "11-down": "MESS",
+   "12-across": "CORRELATE",
+   "13-across": "TIGER",
+   "14-across": "MINT",
+   "15-down": "INSINCERE",
+   "16-across": "SHEATHE",
+   "17-down": "APERITIF",
+   "18-down": "PASSABLE",
+   "19-across": "PLAYSUP",
+   "20-down": "PINE",
+   "21-across": "ROTA",
+   "21-down": "RIVIERA",
+   "22-down": "MERINO",
+   "23-down": "BREEZE",
+   "24-across": "RISEN",
+   "25-across": "NEVERFEAR",
+   "27-across": "TABLET",
+   "28-across": "MEANTIME",
+   "29-across": "FEELER",
+   "30-across": "BATHROBE"
+  },
+  "looked": {
+   "26-down": {
+    "answer": "RANCH",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +76,30 @@
     "text": "They pull up plugs",
     "enumeration": "8"
    },
-   "solution": "STOPPERS"
+   "solution": "STOPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They pull up",
+      "at": 0,
+      "meaning": "to pull up is to come to a halt, as a driver does, so these are people who halt"
+     },
+     {
+      "text": "plugs",
+      "at": 13,
+      "meaning": "a plug is a bung that closes a bottle or a sink"
+     }
+    ],
+    "explanation": {
+     "surface": "Workers are yanking out plugs.",
+     "walkthrough": "'Pull up plugs' looks like one action, tugging them out; here 'pull up' is what a car does at the kerb.",
+     "definitionFit": "People who come to a halt are named by the same word as the bungs that close bottles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pull"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +113,31 @@
     "text": "Pain you get when the needle jabs into you?",
     "enumeration": "6"
    },
-   "solution": "STITCH"
+   "solution": "STITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pain",
+      "at": 0,
+      "meaning": "a sharp ache in the side, often brought on by running"
+     },
+     {
+      "text": "you get when the needle jabs into you?",
+      "at": 5,
+      "meaning": "a loop of thread made by a surgeon closing a wound"
+     }
+    ],
+    "explanation": {
+     "surface": "A patient winces at an injection.",
+     "walkthrough": "The needle suggests an injection, but it is the surgeon's sewing needle.",
+     "definitionFit": "A runner's sharp ache in the side shares its name with a surgeon's loop of thread."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "needle"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +151,30 @@
     "text": "Suggests itself to, as it happens",
     "enumeration": "6"
    },
-   "solution": "OCCURS"
+   "solution": "OCCURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suggests itself",
+      "at": 0,
+      "meaning": "comes into someone's mind, as an idea does"
+     },
+     {
+      "text": "happens",
+      "at": 26,
+      "meaning": "takes place, as an event does"
+     }
+    ],
+    "explanation": {
+     "surface": "An idea presents itself, quite by chance.",
+     "walkthrough": "'As it happens' looks like a throwaway 'by the way', but its verb is a plain second definition.",
+     "definitionFit": "An idea that comes to mind and an event that takes place share one verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "happens"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +188,44 @@
     "text": "A scrap when one says \"No fighting\"",
     "enumeration": "5"
    },
-   "solution": "PIECE"
+   "solution": "PIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A scrap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PIECE",
+     "indicators": [
+      {
+       "text": "when one says",
+       "at": 8,
+       "note": "saying something makes it spoken, so a word is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No fighting",
+       "at": 23,
+       "gives": "PEACE",
+       "note": "peace is the absence of war or fighting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brawl begins just as somebody calls for calm.",
+     "walkthrough": "'Scrap' next to 'fighting' looks like a brawl, but it is a small bit of something.",
+     "definitionFit": "A scrap of paper or cloth is a small bit of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scrap"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +239,48 @@
     "text": "Take up again, after a break, painting",
     "enumeration": "7"
    },
-   "solution": "RESTART"
+   "solution": "RESTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take up again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "after says that one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "break",
+       "at": 23,
+       "gives": "REST",
+       "note": "a rest is a break from work"
+      },
+      {
+       "words": "painting",
+       "at": 30,
+       "gives": "ART",
+       "note": "painting is a form of art"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist returns to the easel following some time off.",
+     "walkthrough": "The commas make 'painting' look like the hobby being resumed; it is only a piece of the answer.",
+     "definitionFit": "To resume an activity that had stopped is to begin it once more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "painting"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +294,53 @@
     "text": "Pale and flushed by turn, speak incoherently",
     "enumeration": "6"
    },
-   "solution": "WANDER"
+   "solution": "WANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "speak incoherently",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pale",
+       "at": 0,
+       "gives": "WAN",
+       "note": "wan means pale and sickly"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "by turn",
+         "at": 17,
+         "note": "a turn can be an about-face, so letters go in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "flushed",
+         "at": 9,
+         "gives": "RED",
+         "note": "someone flushed is red in the face"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feverish patient goes white, then pink, and talks nonsense.",
+     "walkthrough": "'By turn' seems to say the two colours alternate, but it acts only on the second of them.",
+     "definitionFit": "A delirious person's talk drifts from the point, losing its thread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +354,58 @@
     "text": "Meant to pack some in side, flat",
     "enumeration": "9"
    },
-   "solution": "APARTMENT"
+   "solution": "APARTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flat",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in side",
+       "at": 19,
+       "note": "run together as 'inside', this says one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to pack",
+         "at": 6,
+         "note": "to pack cards is to arrange them dishonestly, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Meant",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "some",
+       "at": 14,
+       "gives": "PART",
+       "note": "some of a thing is part of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone planned to put a few things in a suitcase so they lay smooth.",
+     "walkthrough": "'To pack' looks like filling a suitcase, but here it is a card cheat's word: to pack the deck is to fix its order. 'In side' is 'inside'.",
+     "definitionFit": "A flat is the British word for a set of rooms on one floor of a building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +419,31 @@
     "text": "Drinks with the men",
     "enumeration": "8"
    },
-   "solution": "DRAUGHTS"
+   "solution": "DRAUGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drinks",
+      "at": 0,
+      "meaning": "swallows or servings of liquid, such as beer from the barrel"
+     },
+     {
+      "text": "with the men",
+      "at": 7,
+      "meaning": "a board game, known as checkers in America, whose playing pieces are called men"
+     }
+    ],
+    "explanation": {
+     "surface": "It is an evening in the pub with the lads.",
+     "walkthrough": "The 'men' are the round pieces on the board of a game Americans call checkers.",
+     "definitionFit": "Servings of beer share their name with the board game whose pieces are called men."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "men"
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +457,58 @@
     "text": "Commie held: development of trade is slow",
     "enumeration": "8"
    },
-   "solution": "RETARDED"
+   "solution": "RETARDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slow",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held",
+       "at": 7,
+       "note": "to have held something is to have had it in one's grasp, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Commie",
+       "at": 0,
+       "gives": "RED",
+       "note": "a Red is a slang word for a communist"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "development of",
+         "at": 13,
+         "note": "developing something changes it into a new form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trade",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A communist believed that commerce was growing sluggishly.",
+     "walkthrough": "'Held' looks like 'maintained an opinion', with the colon introducing it; it really means 'gripped'.",
+     "definitionFit": "Both were once used of someone whose development was delayed; the longer word is now considered offensive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +522,49 @@
     "text": "Might be nicer when the sea goes out more",
     "enumeration": "8"
    },
-   "solution": "INCREASE"
+   "solution": "INCREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Might be",
+       "at": 0,
+       "note": "what something might be is another form it could take, so the letters may be rearranged"
+      },
+      {
+       "text": "goes out",
+       "at": 28,
+       "note": "out can mean wrong or astray, so the letters go out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nicer",
+       "at": 9
+      },
+      {
+       "words": "sea",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The beach could be pleasanter at low tide.",
+     "walkthrough": "'More' seems to finish the remark about the tide, but it stands apart as the definition.",
+     "definitionFit": "A rise in number or size gives you a greater amount than before."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
+   }
   },
   {
    "number": 10,
@@ -170,7 +578,48 @@
     "text": "An empty box in a large container",
     "enumeration": "6"
    },
-   "solution": "VACANT"
+   "solution": "VACANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "empty",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "large container",
+       "at": 18,
+       "gives": "VAT",
+       "note": "a vat is a big tank for liquids such as beer or dye"
+      },
+      {
+       "words": "box",
+       "at": 9,
+       "gives": "CAN",
+       "note": "a can is a metal box or tin, as for food or film"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carton with nothing inside sits in a bigger one.",
+     "walkthrough": "'Empty box' reads as one thing and might suggest a box with its middle removed; the two words do separate jobs.",
+     "definitionFit": "Both describe a space with nobody or nothing occupying it, like an unused seat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "empty"
+    }
+   }
   },
   {
    "number": 11,
@@ -184,7 +633,35 @@
     "text": "Did architect designing barracks botch it?",
     "enumeration": "4"
    },
-   "solution": "MESS"
+   "solution": "MESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did architect designing barracks botch it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did architect designing barracks botch it?",
+       "at": 0,
+       "note": "think of the place where soldiers eat, which a barracks designer must include, and of a job done badly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Was the military building's designer incompetent?",
+     "walkthrough": "Barracks need a dining hall for the troops, and the Army's name for it is also what a bungler makes.",
+     "definitionFit": "Soldiers' dining quarters, part of any barracks, share their name with a bungled job."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "botch"
+    }
+   }
   },
   {
    "number": 12,
@@ -198,7 +675,58 @@
     "text": "Tie up, but later have a change of heart about",
     "enumeration": "9"
    },
-   "solution": "CORRELATE"
+   "solution": "CORRELATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tie up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 41,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heart",
+       "at": 35,
+       "gives": "CORE",
+       "note": "the core is the central part, or heart, of something"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "have a change of",
+         "at": 18,
+         "note": "a change means the letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "later",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone commits to a bond, then thinks better of it.",
+     "walkthrough": "'A change of heart' is an idiom to break apart: the change happens to one word, and the heart is a separate piece.",
+     "definitionFit": "To connect two sets of facts and show how they match is to link them together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 13,
@@ -212,7 +740,11 @@
     "text": "The draw string in it is yellow with stripes",
     "enumeration": "5"
    },
-   "solution": "TIGER"
+   "solution": "TIGER",
+   "annotationWithheld": {
+    "why": "Clue as held: 'The draw string in it is yellow with stripes'. The definition is clear and G (string) goes inside TIE (draw), but that makes only TIGE: nothing in the clue as held supplies the final R, and there is no scan to show whether a word was misread (TIER would need 'drawer' or 'row').",
+    "clue": "The draw string in it is yellow with stripes"
+   }
   },
   {
    "number": 14,
@@ -226,7 +758,30 @@
     "text": "A vast amount of money found in the garden",
     "enumeration": "4"
    },
-   "solution": "MINT"
+   "solution": "MINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vast amount of money",
+      "at": 0,
+      "meaning": "an informal word for a fortune, as in 'it cost a ...'"
+     },
+     {
+      "text": "found in the garden",
+      "at": 23,
+      "meaning": "a herb grown in gardens and used in sauce for lamb"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody digs up buried treasure behind the house.",
+     "walkthrough": "The clue reads as one lucky find; cut it after 'money' and the second half is simply a plant.",
+     "definitionFit": "An informal word for a fortune is also the name of a common herb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 15,
@@ -240,7 +795,58 @@
     "text": "Because held by a loose rein, is not to be trusted",
     "enumeration": "9"
    },
-   "solution": "INSINCERE"
+   "solution": "INSINCERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not to be trusted",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 8,
+       "note": "being held by something puts one piece in the grip of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "loose",
+         "at": 18,
+         "note": "loose things are not fixed in place, so the letters can move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rein",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "Because",
+       "at": 0,
+       "gives": "SINCE",
+       "note": "since can mean because"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse under slack control is unreliable.",
+     "walkthrough": "'Because' seems to explain the danger of slack riding, but it is itself a piece of the answer.",
+     "definitionFit": "Someone who says what they do not mean is a hypocrite whose word is unreliable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Because"
+    }
+   }
   },
   {
    "number": 16,
@@ -251,10 +857,53 @@
    },
    "length": 7,
    "clue": {
-    "text": "She has a definite ar ti ole to cover",
+    "text": "She has a definite article to cover",
     "enumeration": "7"
    },
-   "solution": "SHEATHE"
+   "solution": "SHEATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cover",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 4,
+       "note": "has shows that the first piece owns, and so is joined to, what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "definite article",
+       "at": 10,
+       "gives": "THE",
+       "note": "'the' is the definite article in English grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has a particular object that she must hide.",
+     "walkthrough": "'Definite article' sounds like a particular object, but it is the grammatical term.",
+     "definitionFit": "To put a blade into its protective case is to encase it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 17,
@@ -268,7 +917,64 @@
     "text": "Pop up and fire it off opening shot, that is",
     "enumeration": "8"
    },
-   "solution": "APERITIF"
+   "solution": "APERITIF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opening shot, that is",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pop",
+         "at": 0,
+         "gives": "PA",
+         "note": "pop and pa are both informal words for father"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 19,
+         "note": "off can mean gone wrong, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fire it",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gunman leaps from cover and is first to shoot.",
+     "walkthrough": "'Pop up' is a movement only on the surface: 'Pop' is a father. The 'shot' is of alcohol, not from a gun.",
+     "definitionFit": "It is an alcoholic drink, or shot, taken to open a meal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 18,
@@ -282,7 +988,54 @@
     "text": "See \"The Island's Fool\" on way back: it's OK",
     "enumeration": "8"
    },
-   "solution": "PASSABLE"
+   "solution": "PASSABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's OK",
+      "at": 37,
+      "note": "read as a description: the thing in question is OK"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on way back",
+       "at": 24,
+       "note": "on the way back means travelling in the return direction, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "The Island's",
+         "at": 5,
+         "gives": "ELBAS",
+         "note": "Elba is the Mediterranean island where Napoleon was exiled; the 's adds the S"
+        },
+        {
+         "words": "Fool",
+         "at": 18,
+         "gives": "SAP",
+         "note": "a sap is a foolish person"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist is advised to catch a decent play on the journey home.",
+     "walkthrough": "The quotation marks suggest the title of a play, but they only dress up an island and a simpleton.",
+     "definitionFit": "Something acceptable but not outstanding is good enough to get through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fool"
+    }
+   }
   },
   {
    "number": 19,
@@ -302,7 +1055,49 @@
      }
     ]
    },
-   "solution": "PLAYSUP"
+   "solution": "PLAYSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's a pest",
+      "at": 33,
+      "note": "read as a verb phrase, 'is a pest', so the answer is a verb too"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 20,
+       "note": "outside says that one piece stands around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little pet",
+       "at": 9,
+       "gives": "PUP",
+       "note": "a pup is a young dog, so a small pet"
+      },
+      {
+       "words": "Puts",
+       "at": 0,
+       "gives": "LAYS",
+       "note": "lays means puts or sets down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An owner sends a naughty puppy out into the yard.",
+     "walkthrough": "'Puts the little pet outside' is an everyday chore, but the pet's letters are what goes on the outside.",
+     "definitionFit": "A naughty child or a faulty machine that misbehaves is being a nuisance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 20,
@@ -316,7 +1111,35 @@
     "text": "What caged birds long to be in?",
     "enumeration": "4"
    },
-   "solution": "PINE"
+   "solution": "PINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What caged birds long to be in?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What caged birds long to be in?",
+       "at": 0,
+       "note": "think of a tree that a bird might perch in, whose name is also a verb for yearning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Captive birds dream of freedom.",
+     "walkthrough": "The verb 'long' is a hint as well as part of the question: the tree's name also means to yearn.",
+     "definitionFit": "It is an evergreen tree where a free bird could perch, and also a verb for yearning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 21,
@@ -330,7 +1153,40 @@
     "text": "Gammon and a roll",
     "enumeration": "4"
    },
-   "solution": "ROTA"
+   "solution": "ROTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "roll",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gammon",
+       "at": 0,
+       "gives": "ROT",
+       "note": "gammon is an old informal British word for nonsense, and so is rot"
+      },
+      {
+       "words": "a",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone orders a ham sandwich.",
+     "walkthrough": "The meal is a decoy: 'gammon' is ham from a pig's leg, but also old slang for humbug, and the 'roll' is a list of names.",
+     "definitionFit": "A roll can be a list of names, such as the people due for duty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "roll"
+    }
+   }
   },
   {
    "number": 21,
@@ -344,7 +1200,58 @@
     "text": "Place to arrive, flew around lunchtime",
     "enumeration": "7"
    },
-   "solution": "RIVIERA"
+   "solution": "RIVIERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 22,
+       "note": "around says that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "flew",
+         "at": 17,
+         "note": "things that flew were sent through the air, so the letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "arrive",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "lunchtime",
+       "at": 29,
+       "gives": "I",
+       "note": "one o'clock is a usual hour for lunch, and the Roman numeral for one is I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller took a midday plane to reach a destination.",
+     "walkthrough": "'Around lunchtime' looks like 'at about midday', but 'around' means surrounding, and the hour is one o'clock.",
+     "definitionFit": "It is a stretch of coast, such as the Mediterranean shore of southern France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 22,
@@ -358,7 +1265,58 @@
     "text": "Wool is fashionable more knitting about",
     "enumeration": "6"
    },
-   "solution": "MERINO"
+   "solution": "MERINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 34,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "knitting",
+         "at": 25,
+         "note": "knitting works strands into a new pattern, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "more",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "fashionable",
+       "at": 8,
+       "gives": "IN",
+       "note": "in can mean fashionable, as in 'the in thing'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Yarn is in vogue, as more people take up needles.",
+     "walkthrough": "'Knitting' fits the wool so well that its job as a signal is easy to miss.",
+     "definitionFit": "It is a fine soft yarn from a breed of sheep of the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knitting"
+    }
+   }
   },
   {
    "number": 23,
@@ -372,7 +1330,31 @@
     "text": "Current way of saying \"a piece of cake\"",
     "enumeration": "6"
    },
-   "solution": "BREEZE"
+   "solution": "BREEZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current",
+      "at": 0,
+      "meaning": "a moving stream of air"
+     },
+     {
+      "text": "way of saying \"a piece of cake\"",
+      "at": 8,
+      "meaning": "an informal word for something very easy to do"
+     }
+    ],
+    "explanation": {
+     "surface": "It is the latest slang for something easy.",
+     "walkthrough": "'Current' looks like 'up to date', describing the slang, but it is a noun: a flow of air.",
+     "definitionFit": "A light wind is a flow of air, and informally the same word means an easy task."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Current"
+    }
+   }
   },
   {
    "number": 24,
@@ -386,7 +1368,59 @@
     "text": "The wren loses its head and is caught up",
     "enumeration": "5"
    },
-   "solution": "RISEN"
+   "solution": "RISEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "up",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught",
+       "at": 31,
+       "note": "something caught is held in the grasp of something else, so one piece is inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses its head",
+         "at": 9,
+         "note": "the head is the front of a word, so the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wren",
+         "at": 4
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small bird panics and gets trapped.",
+     "walkthrough": "'Caught up' wants to be read as one phrase; split it, and the last word alone is the definition.",
+     "definitionFit": "Someone out of bed in the morning has got to their feet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 25,
@@ -406,7 +1440,29 @@
      }
     ]
    },
-   "solution": "NEVERFEAR"
+   "solution": "NEVERFEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't worry",
+      "at": 0,
+      "meaning": "a stock phrase of reassurance, meaning all will be well"
+     },
+     {
+      "text": "don't ever lose your nerve",
+      "at": 16,
+      "meaning": "taken literally, an order to be brave at all times"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gives a pep talk before a daring feat.",
+     "walkthrough": "The same two words work as a soothing set phrase and as a literal command.",
+     "definitionFit": "As a set phrase it reassures the listener; word by word it commands lifelong courage."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -419,6 +1475,35 @@
    "clue": {
     "text": "A huge parcel from America",
     "enumeration": "5"
+   },
+   "solution": "RANCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A huge parcel from America",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A huge parcel from America",
+       "at": 0,
+       "note": "a parcel can be a plot of land, so think of the vast cattle farms of the American West"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An enormous package arrives by post from overseas.",
+     "walkthrough": "'Parcel' suggests the post, but a parcel of land is a plot.",
+     "definitionFit": "It is a vast cattle farm of the American West, and a plot of land is a parcel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "parcel"
+    }
    }
   },
   {
@@ -433,7 +1518,31 @@
     "text": "Just what the doctor ordered, if you want a writing pad!",
     "enumeration": "6"
    },
-   "solution": "TABLET"
+   "solution": "TABLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just what the doctor ordered",
+      "at": 0,
+      "meaning": "taken literally, the medicine on a prescription"
+     },
+     {
+      "text": "a writing pad",
+      "at": 42,
+      "meaning": "a block of sheets of paper for notes or letters"
+     }
+    ],
+    "explanation": {
+     "surface": "Some stationery would be exactly the thing you need.",
+     "walkthrough": "'Just what the doctor ordered' is an idiom for exactly what is needed; here a real doctor is prescribing.",
+     "definitionFit": "A pill on prescription shares its name with a block of notepaper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "doctor"
+    }
+   }
   },
   {
    "number": 28,
@@ -447,7 +1556,42 @@
     "text": "Intend to count the minutes until then",
     "enumeration": "8"
    },
-   "solution": "MEANTIME"
+   "solution": "MEANTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "until then",
+      "at": 28,
+      "note": "describes the interval before some later moment"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Intend",
+       "at": 0,
+       "gives": "MEAN",
+       "note": "to mean to do something is to intend it"
+      },
+      {
+       "words": "count the minutes",
+       "at": 10,
+       "gives": "TIME",
+       "note": "to time an event is to measure how many minutes it takes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An impatient person plans to watch the clock.",
+     "walkthrough": "'Count the minutes' suggests impatience, but it is meant literally, as with a stopwatch.",
+     "definitionFit": "Both refer to the interval before a later event happens, as in 'in the ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "count"
+    }
+   }
   },
   {
    "number": 29,
@@ -461,7 +1605,30 @@
     "text": "He senses it's an overture",
     "enumeration": "6"
    },
-   "solution": "FEELER"
+   "solution": "FEELER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He senses",
+      "at": 0,
+      "meaning": "a person who perceives by touch or emotion"
+     },
+     {
+      "text": "it's an overture",
+      "at": 10,
+      "meaning": "a tentative approach put out to test another's reaction"
+     }
+    ],
+    "explanation": {
+     "surface": "A listener recognises the music that opens an opera.",
+     "walkthrough": "'Overture' suggests an orchestra, but here it is an opening move in negotiations.",
+     "definitionFit": "One who perceives something shares a name with a tentative approach made to test opinion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overture"
+    }
+   }
   },
   {
    "number": 30,
@@ -475,7 +1642,50 @@
     "text": "What you steal in to wash wearing?",
     "enumeration": "8"
    },
-   "solution": "BATHROBE"
+   "solution": "BATHROBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What you steal in to wash wearing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to wash",
+       "at": 18,
+       "gives": "BATHE",
+       "note": "to bathe is to wash the body"
+      },
+      {
+       "words": "steal",
+       "at": 9,
+       "gives": "ROB",
+       "note": "to rob is to steal from someone"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone creeps along to the bathroom in suitable clothing.",
+     "walkthrough": "To 'steal in' is to creep in quietly, and the whole clue describes the garment as well as building it.",
+     "definitionFit": "It is the loose towelling garment worn on the way to the tub."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "steal"
+    }
+   }
   }
  ]
 }
