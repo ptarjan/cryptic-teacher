@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "GIVENCREDIT",
+   "2-down": "IVAN",
+   "3-down": "ELBOWED",
+   "4-down": "CLIP",
+   "5-down": "ENGAGED",
+   "6-down": "IDES",
+   "7-down": "GAYNINETIES",
+   "8-down": "GIANTKILLER",
+   "9-down": "NEANDERTHAL",
+   "10-down": "RAINBOWSEND",
+   "11-across": "AMIN",
+   "12-across": "SETA",
+   "13-across": "NANKEEN",
+   "14-down": "NATTY",
+   "15-across": "LEBANON",
+   "15-down": "LEHAR",
+   "16-across": "DARED",
+   "17-across": "NIKE",
+   "18-across": "PESO",
+   "19-across": "STEAL",
+   "19-down": "SOLDIER",
+   "20-down": "LEGIONS",
+   "21-across": "TOLSTOY",
+   "22-across": "REBATES",
+   "23-across": "EDEN",
+   "24-down": "NASH",
+   "25-down": "AGRA",
+   "26-across": "MAIN",
+   "26-down": "METE",
+   "27-across": "RACINGMODEL",
+   "28-across": "SHORTANSWER"
+  },
+  "looked": {
+   "8-across": {
+    "answer": "GAMBLINGDEN",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +82,30 @@
      }
     ]
    },
-   "solution": "GIVENCREDIT"
+   "solution": "GIVENCREDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duly honoured",
+      "at": 0,
+      "meaning": "properly acknowledged for what one has done"
+     },
+     {
+      "text": "with a loan?",
+      "at": 14,
+      "meaning": "allowed to borrow, or to buy now and pay later"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Honoured' and 'loan' suggest a bank honouring a debt, but the two halves are separate: one is about praise, the other about borrowing.",
+     "definitionFit": "Someone acknowledged for an achievement gets recognition, and a borrower is trusted by the lender to pay later."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "honoured"
+    }
+   }
   },
   {
    "number": 2,
@@ -50,7 +119,49 @@
     "text": "Boy about five who had a terrible reputation",
     "enumeration": "4"
    },
-   "solution": "IVAN"
+   "solution": "IVAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who had a terrible reputation",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "IAN",
+       "note": "Ian is a boy's name"
+      },
+      {
+       "words": "five",
+       "at": 10,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child of roughly five is already notorious for bad behaviour.",
+     "walkthrough": "'Boy about five' reads as an age. The reputation belongs to the first Tsar of Russia, whose nickname was 'the Terrible'.",
+     "definitionFit": "The sixteenth-century Russian tsar of this name is known to history by the nickname 'the Terrible'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 3,
@@ -64,7 +175,73 @@
     "text": "Top oarsman in Leeds scrum endlessly jostled",
     "enumeration": "7"
    },
-   "solution": "ELBOWED"
+   "solution": "ELBOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jostled",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "scrum",
+         "at": 21,
+         "note": "a scrum is a disorderly struggle, so the letters are thrown into confusion"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "endlessly",
+           "at": 27,
+           "note": "endlessly means lacking an end, so the final letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Leeds",
+           "at": 15
+          },
+          {
+           "gives": "S"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Top oarsman",
+       "at": 0,
+       "gives": "BOW",
+       "note": "in a racing boat the bow is the rower nearest the front, known as number one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A champion rower is caught in a never-ending crush of people in a Yorkshire city.",
+     "walkthrough": "'Scrum' belongs to rugby, where the packs of forwards push against each other; here it is the disorder that matters, and it works on 'Leeds' once that is cut short.",
+     "definitionFit": "To jostle people is to push them aside in a crowd, typically with the arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scrum"
+    }
+   }
   },
   {
    "number": 4,
@@ -78,7 +255,30 @@
     "text": "High speed piece of film",
     "enumeration": "4"
    },
-   "solution": "CLIP"
+   "solution": "CLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High speed",
+      "at": 0,
+      "meaning": "a brisk rate of movement, as in going at a fair old lick"
+     },
+     {
+      "text": "piece of film",
+      "at": 11,
+      "meaning": "a short extract from a movie or broadcast"
+     }
+    ],
+    "explanation": {
+     "surface": "A length of cine film is made for fast shooting.",
+     "walkthrough": "'High speed' seems to describe the film, as a photographer would; cut the clue after 'speed' and each half defines the same word.",
+     "definitionFit": "A fast pace and a short extract from a movie are two senses of one word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "speed"
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +292,34 @@
     "text": "Not free to wed?",
     "enumeration": "7"
    },
-   "solution": "ENGAGED"
+   "solution": "ENGAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not free to wed?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not free to wed?",
+       "at": 0,
+       "note": "the person is spoken for, and the reason is a wedding already promised to someone else"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Not free to wed' suggests somebody already married, but this person is unavailable because they are about to marry. 'Not free' alone also fits, as of a telephone line or lavatory.",
+     "definitionFit": "Someone who has accepted a proposal is promised to one partner, so is unavailable to marry anyone else."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 6,
@@ -106,7 +333,42 @@
     "text": "The day that revealed Brutus's ugly side",
     "enumeration": "4"
    },
-   "solution": "IDES"
+   "solution": "IDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The day that revealed Brutus's ugly side",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ugly",
+       "at": 31,
+       "note": "something ugly is misshapen, so the letters are put out of their proper form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "side",
+       "at": 36
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A historic date shows how nasty Brutus could be.",
+     "walkthrough": "The whole clue is the definition: Brutus helped to stab Julius Caesar on 15 March 44 BC. Two of its words also supply the wordplay.",
+     "definitionFit": "Brutus joined Caesar's assassins on 15 March, a date the Roman calendar called by this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ugly"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +388,42 @@
      }
     ]
    },
-   "solution": "GAYNINETIES"
+   "solution": "GAYNINETIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the golden age of the music hall",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Poet",
+       "at": 0,
+       "gives": "GAY",
+       "note": "John Gay was the English poet who wrote The Beggar's Opera"
+      },
+      {
+       "words": "plenty of cravats",
+       "at": 10,
+       "gives": "NINETIES",
+       "note": "a cravat is a neckwear item, a tie, and nine of them would be plenty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-dressed poet with a large neckwear collection sums up the heyday of variety theatre.",
+     "walkthrough": "Music hall was the British form of variety theatre, at its height in the 1890s. The cravats have to be counted as well as renamed.",
+     "definitionFit": "This is a nostalgic name for the 1890s, the decade when British variety theatre flourished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cravats"
+    }
+   }
   },
   {
    "number": 8,
@@ -145,6 +442,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GAMBLINGDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Haunt of vice where they rake in the money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Haunt of vice where they rake in the money",
+       "at": 0,
+       "note": "a croupier uses a small rake to pull the lost stakes across the table"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Rake in the money' usually just means earning a lot. Here it is also literal, since croupiers gather the chips with a rake.",
+     "definitionFit": "A disreputable casino is a place of vice, and its croupiers draw in the stakes with a rake."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rake"
+    }
    }
   },
   {
@@ -165,7 +490,34 @@
      }
     ]
    },
-   "solution": "GIANTKILLER"
+   "solution": "GIANTKILLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who has to overcome enormous opposition to achieve success",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who has to overcome enormous opposition to achieve success",
+       "at": 0,
+       "note": "enormous is meant literally: the opponent is of huge physical size, as in the tale of Jack and the beanstalk"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Enormous opposition' sounds like widespread resistance, but it is the opponent who is huge. In British sport the term is used of a small team that beats a great one.",
+     "definitionFit": "Jack in the fairy tale, or a minor team in a cup match, wins by beating somebody far bigger."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "enormous"
+    }
+   }
   },
   {
    "number": 9,
@@ -179,7 +531,41 @@
     "text": "The old old man Ethel ran and harassed",
     "enumeration": "11"
    },
-   "solution": "NEANDERTHAL"
+   "solution": "NEANDERTHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old old man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "harassed",
+       "at": 30,
+       "note": "to be harassed is to be troubled and disturbed, so the letters lose their settled order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ethel ran and",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very elderly man was pestered by a woman, who chased after him.",
+     "walkthrough": "The doubled 'old' looks like a man of great age, but it is the kind of man that is ancient: he belongs to prehistory.",
+     "definitionFit": "This early human lived in Europe until about forty thousand years ago, so he is a truly ancient man."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 10,
@@ -199,7 +585,34 @@
      }
     ]
    },
-   "solution": "RAINBOWSEND"
+   "solution": "RAINBOWSEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As far as one can go with Iris?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As far as one can go with Iris?",
+       "at": 0,
+       "note": "Iris was the Greek goddess who personified the coloured arc in the sky, so the limit meant is where that arc stops"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'As far as one can go' with a girl suggests a date, but Iris is a Greek goddess. By tradition a pot of gold lies at the place in question.",
+     "definitionFit": "Iris is the goddess of the coloured arc in the sky, and its furthest point is where it touches the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Iris"
+    }
+   }
   },
   {
    "number": 11,
@@ -213,7 +626,43 @@
     "text": "Oddly careless American negro leader",
     "enumeration": "4"
    },
-   "solution": "AMIN"
+   "solution": "AMIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "negro leader",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Oddly careless",
+       "at": 0,
+       "note": "careless is read as 'without care', and oddly says those four letters do not go in their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American",
+       "at": 15
+      },
+      {
+       "gives": "ERCA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slapdash Black politician from the United States is behaving strangely.",
+     "walkthrough": "'Careless' must be split into 'care' and 'less'. 'American' belongs to the wordplay, not to the leader, who was an African dictator; the clue's wording for him is dated and now offensive.",
+     "definitionFit": "Idi, the military ruler of Uganda from 1971 to 1979, was a Black African head of state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "careless"
+    }
+   }
   },
   {
    "number": 12,
@@ -227,7 +676,39 @@
     "text": "Fixed a bristle",
     "enumeration": "4"
    },
-   "solution": "SETA"
+   "solution": "SETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bristle",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fixed",
+       "at": 0,
+       "gives": "SET",
+       "note": "something fixed is set, as in a set price"
+      },
+      {
+       "words": "a",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has mended a hair on a brush.",
+     "walkthrough": "'Fixed' looks like a repair but here means 'settled'. The answer is the biologist's Latin term, with a plural ending in E.",
+     "definitionFit": "In biology this is the technical name for a stiff hair on an animal or plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fixed"
+    }
+   }
   },
   {
    "number": 13,
@@ -241,7 +722,41 @@
     "text": "A girl full of enthusiasm for buff coloured fabric",
     "enumeration": "7"
    },
-   "solution": "NANKEEN"
+   "solution": "NANKEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "buff coloured fabric",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A girl",
+       "at": 0,
+       "gives": "NAN",
+       "note": "Nan is a girl's name, a pet form of Ann"
+      },
+      {
+       "words": "full of enthusiasm",
+       "at": 7,
+       "gives": "KEEN",
+       "note": "someone full of enthusiasm is keen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman adores cloth of a pale yellowish brown.",
+     "walkthrough": "The cloth takes its name from the Chinese city where it was first made.",
+     "definitionFit": "It is a yellowish cotton cloth, named after the Chinese city where it was originally made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "buff"
+    }
+   }
   },
   {
    "number": 14,
@@ -255,7 +770,56 @@
     "text": "A dry chap in New York, like 24 in appearance",
     "enumeration": "5"
    },
-   "solution": "NATTY"
+   "solution": "NATTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like 24 in appearance",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New York",
+       "at": 14,
+       "gives": "NY"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "dry chap",
+         "at": 2,
+         "gives": "TT",
+         "note": "TT is short for teetotaller, a person who drinks no alcohol"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with a deadpan wit in Manhattan resembles someone called 24.",
+     "walkthrough": "'Dry' means abstaining from alcohol, not witty. The number 24 points to the answer at 24 down, a famously well-dressed man.",
+     "definitionFit": "The man at 24 down was a celebrated dandy, so resembling him means being smartly turned out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    }
+   }
   },
   {
    "number": 15,
@@ -269,7 +833,56 @@
     "text": "Perplexed noble going round an East Mediterranean land",
     "enumeration": "7"
    },
-   "solution": "LEBANON"
+   "solution": "LEBANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "East Mediterranean land",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 16,
+       "note": "going round means circling, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Perplexed",
+         "at": 0,
+         "note": "to be perplexed is to be in a muddle, so the letters become muddled too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "noble",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "an",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confused aristocrat tours a country in the Levant.",
+     "walkthrough": "'Going round' reads as touring, but it is about one piece enclosing another. The 'an' before 'East' is part of the wordplay.",
+     "definitionFit": "This country lies on the eastern shore of the Mediterranean, with Beirut as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +896,51 @@
     "text": "Left to hear discord, he created harmony abroad",
     "enumeration": "5"
    },
-   "solution": "LEHAR"
+   "solution": "LEHAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he created harmony abroad",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "discord",
+         "at": 13,
+         "note": "discord is a lack of harmony, so the letters fall out of agreement with their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hear",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man abandoned to endless quarrelling at home went and made peace overseas.",
+     "walkthrough": "'Harmony' looks like peace between people, but it is the musical kind: he was the Austro-Hungarian composer of The Merry Widow.",
+     "definitionFit": "Franz, the composer of the operetta The Merry Widow, wrote his music in Vienna."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "harmony"
+    }
+   }
   },
   {
    "number": 16,
@@ -297,7 +954,49 @@
     "text": "Had the temerity to pop round the Royal Exchange?",
     "enumeration": "5"
    },
-   "solution": "DARED"
+   "solution": "DARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had the temerity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 24,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pop",
+       "at": 20,
+       "gives": "DAD",
+       "note": "pop is an informal word for a father, as dad is"
+      },
+      {
+       "words": "the Royal Exchange",
+       "at": 30,
+       "gives": "RE",
+       "note": "RE is made of the initials of Royal Exchange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was cheeky enough to pay a casual visit to a City of London landmark.",
+     "walkthrough": "'Pop round' is British for paying a quick visit, but here 'pop' is a parent. The Royal Exchange is a historic trading building in the City of London.",
+     "definitionFit": "Temerity is boldness, so to have had it is to have been bold enough to do something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pop"
+    }
+   }
   },
   {
    "number": 17,
@@ -311,7 +1010,41 @@
     "text": "Northern diminutive U.S. president creates divine Greek victor",
     "enumeration": "4"
    },
-   "solution": "NIKE"
+   "solution": "NIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "divine Greek victor",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Northern",
+       "at": 0,
+       "gives": "N"
+      },
+      {
+       "words": "diminutive U.S. president",
+       "at": 9,
+       "gives": "IKE",
+       "note": "Ike was the nickname of Dwight D. Eisenhower, US president from 1953 to 1961"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short American leader from the north makes a wonderful champion out of a Greek.",
+     "walkthrough": "'Diminutive' describes the president's name, not his height. 'Divine' is literal: the victor is a goddess.",
+     "definitionFit": "She was the Greek goddess who personified victory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "diminutive"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +1058,60 @@
     "text": "Two cardinals in the Post Office for foreign currency",
     "enumeration": "4"
    },
-   "solution": "PESO"
+   "solution": "PESO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign currency",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Post Office",
+       "at": 17,
+       "gives": "PO",
+       "note": "PO is the abbreviation for Post Office"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Two cardinals",
+         "at": 0,
+         "gives": "E",
+         "note": "the cardinal points are the compass directions, and E stands for east"
+        },
+        {
+         "words": "Two cardinals",
+         "at": 0,
+         "gives": "S",
+         "note": "the second cardinal point is south, abbreviated to S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of senior churchmen queue at a counter to get their holiday money.",
+     "walkthrough": "The cardinals look like princes of the Church, but they are points of the compass.",
+     "definitionFit": "It is the unit of money in Mexico, Argentina and several other countries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cardinals"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +1125,41 @@
     "text": "Wrong way to take garbled tales",
     "enumeration": "5"
    },
-   "solution": "STEAL"
+   "solution": "STEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrong way to take",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "garbled",
+       "at": 18,
+       "note": "garbled means jumbled or distorted, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tales",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is not how one should react to confused stories.",
+     "walkthrough": "'Take' seems to mean 'interpret', with the tales as its object; stop after 'take' and it means 'remove', wrongly because it is against the law.",
+     "definitionFit": "To take something dishonestly, without the owner's permission, is a wrongful way of getting it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +1173,47 @@
     "text": "Uncivil fellow I come in to join",
     "enumeration": "7"
    },
-   "solution": "SOLDIER"
+   "solution": "SOLDIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncivil fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "come in",
+       "at": 17,
+       "note": "to come in is to enter, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to join",
+       "at": 25,
+       "gives": "SOLDER",
+       "note": "to solder is to join pieces of metal with a melted alloy"
+      },
+      {
+       "words": "I",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I arrive to take part, and I am a rude man.",
+     "walkthrough": "'Uncivil' suggests bad manners, but it means 'not a civilian'.",
+     "definitionFit": "A member of the army is not a civilian, so he is 'uncivil' in that punning sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Uncivil"
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +1227,40 @@
     "text": "Blend of sloe-gin the Romans brought to Britain",
     "enumeration": "7"
    },
-   "solution": "LEGIONS"
+   "solution": "LEGIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Romans brought to Britain",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Blend of",
+       "at": 0,
+       "note": "a blend is a mixture, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sloe-gin",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fruity liqueur was introduced to these islands by ancient invaders.",
+     "walkthrough": "The clue seems to say that the Romans imported a drink. What they really brought was their army.",
+     "definitionFit": "The invading Romans came with their army, organised in units of several thousand men each."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blend"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1274,53 @@
     "text": "Russian writer bringing back kind of machine to play with?",
     "enumeration": "7"
    },
-   "solution": "TOLSTOY"
+   "solution": "TOLSTOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "bringing back",
+         "at": 15,
+         "note": "to bring something back is to return it, so the letters run in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "kind of machine",
+         "at": 29,
+         "gives": "SLOT",
+         "note": "a slot machine is a coin-operated device for gambling or vending"
+        }
+       ]
+      },
+      {
+       "words": "to play with?",
+       "at": 45,
+       "gives": "TOY",
+       "note": "a toy is a thing to play with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author from Moscow comes home with some sort of games console.",
+     "walkthrough": "The phrase 'machine to play with' looks like one object, but the machine and the plaything are separate pieces.",
+     "definitionFit": "Count Leo was the Russian novelist who wrote War and Peace and Anna Karenina."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "machine"
+    }
+   }
   },
   {
    "number": 22,
@@ -395,7 +1334,34 @@
     "text": "Financial returns",
     "enumeration": "7"
    },
-   "solution": "REBATES"
+   "solution": "REBATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Financial returns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Financial returns",
+       "at": 0,
+       "note": "the returns are sums of money that are handed back to the person who paid them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Financial returns' usually means profits on an investment or forms sent to the tax office; here it is money that is literally returned.",
+     "definitionFit": "These are partial refunds, so they are money coming back to whoever paid it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "returns"
+    }
+   }
   },
   {
    "number": 23,
@@ -409,7 +1375,34 @@
     "text": "Perfectly original plot?",
     "enumeration": "4"
    },
-   "solution": "EDEN"
+   "solution": "EDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perfectly original plot?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Perfectly original plot?",
+       "at": 0,
+       "note": "the plot is a piece of land, perfect and the first of its kind, and original also recalls original sin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like praise for a novelist's storyline, but this plot is a piece of ground in the Book of Genesis.",
+     "definitionFit": "The biblical garden was the first plot of ground and a perfect one, until original sin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plot"
+    }
+   }
   },
   {
    "number": 24,
@@ -423,7 +1416,42 @@
     "text": "A dandy feature of China's heritage",
     "enumeration": "4"
    },
-   "solution": "NASH"
+   "solution": "NASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dandy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "feature of",
+       "at": 8,
+       "note": "feature of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "China's heritage",
+       "at": 19,
+       "gives": "NASH",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something splendid belongs to the culture of an ancient Asian civilisation.",
+     "walkthrough": "'Dandy' looks like an adjective meaning 'excellent', but it is a man: Beau, who set the fashions in eighteenth-century Bath, an English spa town.",
+     "definitionFit": "Beau, the Master of Ceremonies at Bath, was a famous leader of fashion in eighteenth-century England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dandy"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,7 +1465,56 @@
     "text": "A river in Georgia and city in India",
     "enumeration": "4"
    },
-   "solution": "AGRA"
+   "solution": "AGRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "city in India",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 8,
+         "note": "in places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Georgia",
+         "at": 11,
+         "gives": "GA",
+         "note": "GA is the abbreviation for the US state of Georgia"
+        },
+        {
+         "words": "river",
+         "at": 2,
+         "gives": "R",
+         "note": "R is the map abbreviation for river"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geography list names a waterway in an American state and a place in Asia.",
+     "walkthrough": "Nothing here needs a named river: the map abbreviation is enough.",
+     "definitionFit": "This is the Indian city where the Taj Mahal stands."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -448,10 +1525,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Might result when 1 gets confused",
+    "text": "Might result when 11 gets confused",
     "enumeration": "4"
    },
-   "solution": "MAIN"
+   "solution": "MAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "result when",
+       "at": 6,
+       "note": "a result is what comes out of a process, here one that disturbs the letters"
+      },
+      {
+       "text": "gets confused",
+       "at": 21,
+       "note": "to get confused is to become muddled, so the letters are muddled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "11",
+       "at": 18,
+       "gives": "AMIN",
+       "note": "this number sends the solver to the entry at 11 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something may happen when the person at number 11 becomes muddled.",
+     "walkthrough": "'Might' looks like the verb 'may', but it is the noun meaning strength. The number sends you to the grid entry at 11 across.",
+     "definitionFit": "It is an old noun for strength, surviving in the phrase 'with might and ...', where the two words are synonyms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Might"
+    }
+   }
   },
   {
    "number": 26,
@@ -465,7 +1582,41 @@
     "text": "Notes a biblical measure",
     "enumeration": "4"
    },
-   "solution": "METE"
+   "solution": "METE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a biblical measure",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Notes",
+       "at": 0,
+       "gives": "ME",
+       "note": "me is a note of the tonic sol-fa scale, also spelt mi"
+      },
+      {
+       "words": "Notes",
+       "at": 0,
+       "gives": "TE",
+       "note": "te is another note of the tonic sol-fa scale, also spelt ti"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone jots down a unit of length or weight found in scripture.",
+     "walkthrough": "'Notes' looks like a verb, but these are musical notes, sung in the sol-fa scale.",
+     "definitionFit": "It is an old word for measuring, known from the biblical saying about the measure you give being measured to you again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notes"
+    }
+   }
   },
   {
    "number": 27,
@@ -485,7 +1636,32 @@
      }
     ]
    },
-   "solution": "RACINGMODEL"
+   "solution": "RACINGMODEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vehicle too fast for the road",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A vehicle too fast for the road",
+       "at": 0,
+       "note": "the vehicle is a version built for speed on a track, so it is not meant for the public highway"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Too fast for the road' sounds like a complaint about a speeding driver, but it describes a car or motorcycle built for the circuit.",
+     "definitionFit": "A car or motorcycle of this type is built for competition on a circuit and not for public highways."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -505,7 +1681,34 @@
      }
     ]
    },
-   "solution": "SHORTANSWER"
+   "solution": "SHORTANSWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Response that isn't long in coming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Response that isn't long in coming",
+       "at": 0,
+       "note": "not long can refer to the length of the reply itself as well as to the wait for it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Isn't long in coming' normally means that the reply arrives soon; here it is the reply itself that lacks length.",
+     "definitionFit": "A reply that isn't long is a brief one, whatever time it takes to arrive."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
+   }
   }
  ]
 }
