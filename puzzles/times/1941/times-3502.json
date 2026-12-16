@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-14",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 11-across",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "2-down": "AESOP",
    "3-down": "ASAFOETIDA",
@@ -45,8 +45,28 @@
    "25-across": "NOTPROVEN",
    "26-across": "RURAL",
    "27-across": "PRISONERSOFWAR"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "DEANANDCHAPTER",
+    "sure": 97,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "DOCTORSCOMMONS",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "OPPROBRIUM",
+    "sure": 90,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,6 +89,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEANANDCHAPTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They form a close association",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They form a close association",
+       "at": 0,
+       "note": "a close is the precinct round a cathedral, so this is the body of clergy who belong to one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Close' looks like an adjective for a tight-knit group; read it as the noun, rhyming with 'dose', for the enclosed grounds of an English cathedral.",
+     "definitionFit": "The clergy who govern a cathedral are a body based in its close."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "close"
+    }
    }
   },
   {
@@ -88,6 +136,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DOCTORSCOMMONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was not a medical Parliament",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was not a medical Parliament",
+       "at": 0,
+       "note": "the name suggests physicians sitting in the lower House at Westminster, but the members were doctors of civil law"
+      }
+     ]
+    },
+    "spelling": "DOCTORS' COMMONS",
+    "explanation": {
+     "walkthrough": "This was a London society of lawyers practising civil and church law, with its own courts and dining hall; it was wound up in the nineteenth century.",
+     "definitionFit": "The old London college of civil lawyers sounds like a legislature of physicians, but was neither."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "medical"
+    }
    }
   },
   {
@@ -102,7 +179,51 @@
     "text": "Set up a classical author",
     "enumeration": "5"
    },
-   "solution": "AESOP"
+   "solution": "AESOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "classical author",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "in a down entry, up means against the normal direction, so letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Set",
+         "at": 0,
+         "gives": "POSE",
+         "note": "to set a question or problem is to pose it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody helps a writer of ancient times to get established.",
+     "walkthrough": "'Set up' reads as one verb, to establish; split it, and only 'up' is the instruction.",
+     "definitionFit": "The ancient Greek credited with the famous animal fables is a writer of the classical world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
+   }
   },
   {
    "number": 3,
@@ -116,7 +237,34 @@
     "text": "An enemy lurks in this malodorous compound",
     "enumeration": "10"
    },
-   "solution": "ASAFOETIDA"
+   "solution": "ASAFOETIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An enemy lurks in this malodorous compound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An enemy lurks in this malodorous compound",
+       "at": 0,
+       "note": "the name of a stinking gum resin has a short word for an enemy in its middle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Compound' suggests a guarded enclosure with an intruder inside; it is a smelly substance, and the enemy, a FOE, is in the spelling of its name.",
+     "definitionFit": "The resin used in Indian cooking and old medicines is notorious for its foul smell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "compound"
+    }
+   }
   },
   {
    "number": 4,
@@ -130,7 +278,33 @@
     "text": "Becoming",
     "enumeration": "8"
    },
-   "solution": "DECOROUS"
+   "solution": "DECOROUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Becoming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Becoming",
+       "at": 0,
+       "note": "here an adjective meaning seemly or proper, not the verb for turning into something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One word is the whole clue, and it looks like part of the verb 'become'; take it as the adjective used of suitable behaviour.",
+     "definitionFit": "Conduct that is becoming is seemly and in good taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Becoming"
+    }
+   }
   },
   {
    "number": 5,
@@ -144,7 +318,29 @@
     "text": "Deceitful candy",
     "enumeration": "6"
    },
-   "solution": "HUMBUG"
+   "solution": "HUMBUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deceitful",
+      "at": 0,
+      "meaning": "describes false or hypocritical talk; the word for such trickery can stand before a noun as a description"
+     },
+     {
+      "text": "candy",
+      "at": 10,
+      "meaning": "the American word for sweets, here a striped boiled one flavoured with peppermint"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Split the two words: the first points to trickery, the second to a striped peppermint sweet familiar in Britain.",
+     "definitionFit": "One word covers both fraudulent nonsense and a hard striped peppermint sweet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "candy"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,7 +354,33 @@
     "text": "Just the thing for 19",
     "enumeration": "4"
    },
-   "solution": "PLAY"
+   "solution": "PLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the thing for 19",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the thing for 19",
+       "at": 0,
+       "note": "19 is the entry at 19 across, a person who gambles, so this is what such a person wants: the action at the tables"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number is a cross-reference to 19 across, not somebody's age.",
+     "definitionFit": "Gambling at the tables is exactly what a habitual better is after."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "19"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +394,34 @@
     "text": "Not the work of a brassfounder, but perhaps of a founder with brass",
     "enumeration": "9"
    },
-   "solution": "ENDOWMENT"
+   "solution": "ENDOWMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the work of a brassfounder, but perhaps of a founder with brass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the work of a brassfounder, but perhaps of a founder with brass",
+       "at": 0,
+       "note": "brass is British slang for money, and a founder may be one who sets up a school or college, so this is a wealthy person's gift"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A brassfounder casts metal. Pull the word apart and 'founder' is someone who establishes an institution, while 'brass' is northern English slang for money.",
+     "definitionFit": "A rich person setting up a college may provide the permanent fund that supports it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brass"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +441,34 @@
      }
     ]
    },
-   "solution": "CRIMSONRAMBLER"
+   "solution": "CRIMSONRAMBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was Burns's love like this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was Burns's love like this?",
+       "at": 0,
+       "note": "Robert Burns wrote that his love was like 'a red, red rose', so a red variety of that flower is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question recalls the Scottish poet's line 'O my Luve's like a red, red rose'. The plant is a well-known red climber of old gardens.",
+     "definitionFit": "A climbing rose with deep red flowers would suit the poet's famous comparison."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +482,45 @@
     "text": "He starts a waterfall",
     "enumeration": "5"
    },
-   "solution": "CASCA"
+   "solution": "CASCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "starts",
+       "at": 3,
+       "note": "the starts of something are its opening part, so the closing letters are not wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a waterfall",
+       "at": 10,
+       "gives": "CASCADE",
+       "note": "a cascade is a waterfall, often a small or stepped one"
+      },
+      {
+       "gives": "DE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man sets a torrent of water flowing.",
+     "walkthrough": "'He' is a very thin definition: the man is one of the conspirators in Shakespeare's 'Julius Caesar', and the first to stab Caesar.",
+     "definitionFit": "A male character in Shakespeare's 'Julius Caesar' can be called by this pronoun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
+   }
   },
   {
    "number": 10,
@@ -220,7 +534,34 @@
     "text": "The officer begins with a stop",
     "enumeration": "9"
    },
-   "solution": "COMMANDER"
+   "solution": "COMMANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The officer begins with a stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The officer begins with a stop",
+       "at": 0,
+       "note": "a stop can be a punctuation mark, and the name of this naval rank opens with the spelling of one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Begins with a stop' sounds like a contradiction in how the officer acts; it describes the spelling of the rank, whose first five letters name a punctuation mark.",
+     "definitionFit": "This is a naval rank, just below captain, and so a kind of officer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stop"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +575,33 @@
     "text": "It's simply disgraceful",
     "enumeration": "10"
    },
-   "solution": "OPPROBRIUM"
+   "solution": "OPPROBRIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's simply disgraceful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's simply disgraceful",
+       "at": 0,
+       "note": "take the words literally: the thing wanted is public disgrace or harsh censure, and nothing else"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like an indignant outburst about somebody's conduct, but it describes a noun: 'it' is the state of being in disgrace.",
+     "definitionFit": "Infamy or public reproach is a matter of pure disgrace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "simply"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +615,34 @@
     "text": "Does the floating population?",
     "enumeration": "4"
    },
-   "solution": "SWIM"
+   "solution": "SWIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does the floating population?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does the floating population?",
+       "at": 0,
+       "note": "'Does' asks for a verb: what people who are literally afloat might be expected to do"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A floating population is one that keeps moving from place to place. Take 'floating' literally, as being in the water, and supply the verb that finishes the question.",
+     "definitionFit": "People literally floating in water might well propel themselves through it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "floating"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +656,40 @@
     "text": "Something special in the motor line? Go on!",
     "enumeration": "10"
    },
-   "solution": "SUPERCARGO"
+   "solution": "SUPERCARGO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 40,
+       "note": "on can mean added or attached, so one part is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Something special in the motor line",
+       "at": 0,
+       "gives": "SUPERCAR",
+       "note": "a supercar is an exceptionally fast and expensive sports car"
+      },
+      {
+       "words": "Go",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eager salesman in a car showroom urges a customer to continue.",
+     "walkthrough": "No word defines the answer, which is the officer on a merchant ship who looks after the freight; the wordplay alone leads there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 14,
@@ -276,7 +703,34 @@
     "text": "Iris displays it",
     "enumeration": "8"
    },
-   "solution": "SPECTRUM"
+   "solution": "SPECTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Iris displays it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Iris displays it",
+       "at": 0,
+       "note": "Iris was the Greek goddess of the rainbow, so this is the band of colours she shows"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Iris could be a woman, a flower or part of the eye. She is the Greek goddess who personified the rainbow.",
+     "definitionFit": "A rainbow shows the full range of colours into which light divides."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Iris"
+    }
+   }
   },
   {
    "number": 15,
@@ -290,7 +744,34 @@
     "text": "A shower, perhaps, but not of rain",
     "enumeration": "9"
    },
-   "solution": "EXHIBITOR"
+   "solution": "EXHIBITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A shower, perhaps, but not of rain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A shower, perhaps, but not of rain",
+       "at": 0,
+       "note": "say the first noun to rhyme with 'lower': it is a person who shows things"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Shower' looks like a burst of weather, and 'rain' encourages that; pronounce it 'show-er' and it is someone who puts things on view.",
+     "definitionFit": "Someone who shows pictures or goods at a gallery or fair is literally a show-er."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shower"
+    }
+   }
   },
   {
    "number": 16,
@@ -304,7 +785,32 @@
     "text": "Garment we call by another name on this side of the Atlantic",
     "enumeration": "6"
    },
-   "solution": "TUXEDO"
+   "solution": "TUXEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garment we call by another name on this side of the Atlantic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Garment we call by another name on this side of the Atlantic",
+       "at": 0,
+       "note": "'we' are the British, who say dinner jacket, so the American name for it is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is from a London newspaper, so 'this side' is Britain, where the garment is called a dinner jacket.",
+     "definitionFit": "Americans use this name for the formal evening wear that the British call a dinner jacket."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +824,34 @@
     "text": "Coney Island would seem a suitable place for him",
     "enumeration": "8"
    },
-   "solution": "WARRENER"
+   "solution": "WARRENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coney Island would seem a suitable place for him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coney Island would seem a suitable place for him",
+       "at": 0,
+       "note": "coney is an old word for a rabbit, so this is a man whose work is with rabbits"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Coney Island is the seaside amusement district of New York. Take 'coney' as the old word for a rabbit, and it sounds like a place full of them.",
+     "definitionFit": "A keeper of rabbits would feel at home on an island named after them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Coney"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +865,34 @@
     "text": "Formerly calfskin",
     "enumeration": "6"
    },
-   "solution": "OXHIDE"
+   "solution": "OXHIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formerly calfskin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Formerly calfskin",
+       "at": 0,
+       "note": "a calf grows up, so the skin it once wore is later that of an adult animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Formerly calfskin' suggests a material that has been replaced by another; in fact the animal has simply grown up in the same skin.",
+     "definitionFit": "Leather from a grown bullock was a calf's skin when the animal was young."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Formerly"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +906,34 @@
     "text": "Something seems to have gone wrong with the gas meter.",
     "enumeration": "8"
    },
-   "solution": "GAMESTER"
+   "solution": "GAMESTER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Something seems to have gone wrong with the",
+       "at": 0,
+       "note": "if something has gone wrong with a thing, it is out of order, so its letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gas meter",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A householder suspects that the device recording the fuel supply is faulty.",
+     "walkthrough": "No word defines the answer, an old term for a gambler; the whole clue is the instruction and its letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +947,32 @@
     "text": "He laid the first Atlantic cable",
     "enumeration": "6"
    },
-   "solution": "KELVIN"
+   "solution": "KELVIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He laid the first Atlantic cable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He laid the first Atlantic cable",
+       "at": 0,
+       "note": "a plain question of history: the scientist who directed the electrical side of the undersea telegraph between Ireland and Newfoundland"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The man was William Thomson, a Glasgow professor knighted for his work on the telegraph cable of 1866 and later made a lord; the temperature scale carries his title.",
+     "definitionFit": "The physicist William Thomson, later a peer, was the scientific leader of the transatlantic telegraph project."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +986,34 @@
     "text": "Dick was no bird",
     "enumeration": "4"
    },
-   "solution": "MOBY"
+   "solution": "MOBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dick was no bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dick was no bird",
+       "at": 0,
+       "note": "a dicky bird is a child's name for a small bird, but this Dick was a white whale, and his other name is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dick' and 'bird' recall 'dicky bird', British nursery talk for a small bird. This Dick is the whale in Herman Melville's novel, and you supply his first name.",
+     "definitionFit": "The Dick of Herman Melville's novel was a great white whale, certainly no bird."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dick"
+    }
+   }
   },
   {
    "number": 22,
@@ -388,7 +1027,34 @@
     "text": "It changes each summer",
     "enumeration": "10"
    },
-   "solution": "MEERSCHAUM"
+   "solution": "MEERSCHAUM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It changes",
+       "at": 0,
+       "note": "something that changes takes on a different form, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "each summer",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is different every year when the warm weather comes.",
+     "walkthrough": "No word defines the answer, a white clay-like mineral used for tobacco pipes; the whole clue is the instruction and its letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1068,33 @@
     "text": "The House of the- (Mason)",
     "enumeration": "5"
    },
-   "solution": "ARROW"
+   "solution": "ARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The House of the- (Mason)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The House of the- (Mason)",
+       "at": 0,
+       "note": "fill the gap in the title of a 1924 detective novel by A. E. W. Mason"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'House' and 'Mason' suggest a builder, but Mason is the English novelist A. E. W. Mason, and the dash stands for the last word of his title.",
+     "definitionFit": "This word completes the title of A. E. W. Mason's detective story featuring Inspector Hanaud."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mason"
+    }
+   }
   },
   {
    "number": 24,
@@ -416,7 +1108,34 @@
     "text": "Even a bare statement of facts does not exclude this",
     "enumeration": "4"
    },
-   "solution": "ARES"
+   "solution": "ARES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "does not exclude this",
+       "at": 31,
+       "note": "what is not excluded is included, so look for a run of letters within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Even a bare statement of facts",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "However plainly the truth is told, there is still room for something.",
+     "walkthrough": "No word defines the answer; it can be the Greek god of war, or the metric units of land area that make up a hectare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exclude"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1155,34 @@
      }
     ]
    },
-   "solution": "NOTPROVEN"
+   "solution": "NOTPROVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe found in Scotland but not in England",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maybe found in Scotland but not in England",
+       "at": 0,
+       "note": "a jury finds a verdict, and Scottish courts long had a third one that English courts lacked"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Found' suggests a plant or animal that lives north of the border; here it is the legal sense, as when a jury finds someone guilty.",
+     "definitionFit": "Scottish juries could return this third verdict, which acquits the accused, while English juries could not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1196,32 @@
     "text": "I see the virtues leave the land\" (Goldsmith)",
     "enumeration": "5"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I see the virtues leave the land\" (Goldsmith)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I see the virtues leave the land\" (Goldsmith)",
+       "at": 0,
+       "note": "a line of verse by Oliver Goldsmith with one word left out, the adjective before 'virtues'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Oliver Goldsmith's poem 'The Deserted Village' (1770), which mourns country people driven from their homes. The missing word comes before 'virtues'.",
+     "definitionFit": "Goldsmith's poem laments the loss of country values, and this adjective describes them in the line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1245,34 @@
      }
     ]
    },
-   "solution": "PRISONERSOFWAR"
+   "solution": "PRISONERSOFWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hospitality is forced upon them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hospitality is forced upon them",
+       "at": 0,
+       "note": "they are given board and lodging by the enemy, and are not free to leave"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like guests pressed to stay by a generous host; these guests are captured servicemen, housed and fed by the other side.",
+     "definitionFit": "Captured soldiers are housed and fed by their enemy whether they like it or not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hospitality"
+    }
+   }
   }
  ]
 }
