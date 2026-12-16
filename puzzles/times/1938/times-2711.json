@@ -15,8 +15,55 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "BLUESTOCKING",
+   "2-down": "LEVEL",
+   "3-down": "ESSENTIAL",
+   "5-down": "CENTRAL",
+   "6-down": "INNER",
+   "7-down": "GUILDHALL",
+   "8-down": "GEYSER",
+   "9-down": "SKINNY",
+   "10-across": "ELVES",
+   "11-across": "PENANDINK",
+   "12-across": "SPLENDOUR",
+   "13-across": "RODIN",
+   "14-across": "REPRINT",
+   "15-down": "PIGGERIES",
+   "16-across": "LIBRARY",
+   "17-down": "BAGATELLE",
+   "18-across": "JUGGLES",
+   "18-down": "JABOTS",
+   "20-across": "HIGGLER",
+   "20-down": "HIGHTEA",
+   "21-down": "RUSSET",
+   "22-across": "BEECH",
+   "23-down": "HELLO",
+   "24-across": "VEGETATES",
+   "25-down": "TALON",
+   "26-across": "TAILLIGHT",
+   "27-across": "LILLE"
+  },
+  "looked": {
+   "19-down": {
+    "answer": "SEVIGNE",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "SHOVEHAPENNY",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +77,35 @@
     "text": "Laying in depression",
     "enumeration": "12"
    },
-   "solution": "BLUESTOCKING"
+   "solution": "BLUESTOCKING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "depression",
+       "at": 10,
+       "gives": "BLUE",
+       "note": "low spirits are called the blues, so a depressed mood is given by the colour"
+      },
+      {
+       "words": "Laying in",
+       "at": 0,
+       "gives": "STOCKING",
+       "note": "laying in supplies means building up a store of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A store of something is being built up in a slump or hollow.",
+     "walkthrough": "Old Times clues could offer wordplay with no definition. 'Laying in' is the provisioning phrase; the answer is an old name for a learned woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "depression"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +119,31 @@
     "text": "Even the most squeamish need not fear such a crossing",
     "enumeration": "5"
    },
-   "solution": "LEVEL"
+   "solution": "LEVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even",
+      "at": 0,
+      "meaning": "flat and smooth, with no rise or fall"
+     },
+     {
+      "text": "the most squeamish need not fear such a crossing",
+      "at": 5,
+      "meaning": "a place where a road crosses a railway on the flat, so no one is seasick on it"
+     }
+    ],
+    "explanation": {
+     "surface": "Even passengers with weak stomachs could face this voyage.",
+     "walkthrough": "'Crossing' suggests a rough Channel ferry, but this one is where a road meets a railway, and 'Even' is more than an idle opening word.",
+     "definitionFit": "An even surface is flat, and the crossing that makes nobody seasick is the railway kind, on one plane with the road."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crossing"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +157,32 @@
     "text": "Silent sea (anag.)",
     "enumeration": "9"
    },
-   "solution": "ESSENTIAL"
+   "solution": "ESSENTIAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the abbreviation for anagram, a bare instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Silent sea",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old Times puzzles sometimes printed only the letters and the label, with no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -71,6 +195,43 @@
    "clue": {
     "text": "Superior footwear",
     "enumeration": "7"
+   },
+   "solution": "TOPBOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superior footwear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Superior",
+       "at": 0,
+       "gives": "TOP",
+       "note": "superior means higher or uppermost"
+      },
+      {
+       "words": "footwear",
+       "at": 9,
+       "gives": "BOOT",
+       "note": "a sturdy covering for the foot and ankle"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A shop is praising its high-quality shoes.",
+     "walkthrough": "'Superior' sounds like praise for quality, but it also hints at height: this riding style reaches up the leg and has a contrasting band there.",
+     "definitionFit": "It is high riding wear with a decorative band round the upper edge, so it is superior in both height and smartness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Superior"
+    }
    }
   },
   {
@@ -85,7 +246,34 @@
     "text": "Just middling",
     "enumeration": "7"
    },
-   "solution": "CENTRAL"
+   "solution": "CENTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just middling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just middling",
+       "at": 0,
+       "note": "'just' can mean exactly, and 'middling' can be taken literally as being in the middle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase normally means no better than average; take it literally, as a matter of position.",
+     "definitionFit": "Something exactly in the middle occupies the midpoint, which is a literal way to take 'just middling'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "middling"
+    }
+   }
   },
   {
    "number": 6,
@@ -99,7 +287,36 @@
     "text": "A tavern only more so?",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A tavern",
+       "at": 0,
+       "gives": "INN",
+       "note": "a tavern is a public house that may also offer lodging"
+      },
+      {
+       "words": "only more so",
+       "at": 9,
+       "gives": "ER",
+       "note": "a comparative ending turns an adjective into its 'more so' form, as in 'taller'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub has all the usual pub qualities, but to a greater degree.",
+     "walkthrough": "The clue treats a noun as if it were an adjective with a comparative. There is no separate definition, as old Times clues allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "more"
+    }
+   }
   },
   {
    "number": 7,
@@ -113,7 +330,35 @@
     "text": "Not really gold though it has a hallmark",
     "enumeration": "9"
    },
-   "solution": "GUILDHALL"
+   "solution": "GUILDHALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not really gold though it has a hallmark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not really gold though it has a hallmark",
+       "at": 0,
+       "note": "the first part sounds like a coat of thin gold, and 'hallmark' is taken as the mark of being a hall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of jewellery is stamped but is not solid gold.",
+     "walkthrough": "A hallmark is the stamp on British precious metal. Here the thing is a building, whose opening syllable sounds like 'gild', to cover thinly with gold.",
+     "definitionFit": "This is a civic building or a meeting place of craftsmen, so its hallmark is simply that it is a hall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hallmark"
+    }
+   }
   },
   {
    "number": 8,
@@ -127,7 +372,11 @@
     "text": "Old soul as a result of whom one gets into hot water crossing",
     "enumeration": "6"
    },
-   "solution": "GEYSER"
+   "solution": "GEYSER",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Old soul as a result of whom one gets into hot water crossing'. The last word 'crossing' is a stray run in from 2-down, and there is no scan to read the printed clue from.",
+    "clue": "Old soul as a result of whom one gets into hot water crossing"
+   }
   },
   {
    "number": 9,
@@ -141,7 +390,35 @@
     "text": "Celestial tavern — it's a bit thin",
     "enumeration": "6"
    },
-   "solution": "SKINNY"
+   "solution": "SKINNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's a bit thin",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SK INN Y",
+     "parts": [
+      {
+       "words": "Celestial tavern",
+       "at": 0,
+       "note": "a pub up in the heavens: a word for a pub stands with the letters of 'sky' on either side of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavenly pub turns out to be serving rather watery beer.",
+     "walkthrough": "No separate word signals the placing: a tavern that is celestial is one found up in the heavens. 'A bit thin' sounds like a complaint about the beer, but it describes a lean figure.",
+     "definitionFit": "Someone or something with very little flesh is lean, so it can be called a bit thin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thin"
+    }
+   }
   },
   {
    "number": 10,
@@ -155,7 +432,42 @@
     "text": "They appear in flannel vests",
     "enumeration": "5"
    },
-   "solution": "ELVES"
+   "solution": "ELVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0,
+      "note": "only a pronoun, standing for the small magical beings who are to be found"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "appear in",
+       "at": 5,
+       "note": "something that appears in a phrase can be seen among its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flannel vests",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people turn up dressed in warm underwear.",
+     "walkthrough": "The definition is only the pronoun 'They', so the crossings and the letters of the underwear have to say who they are.",
+     "definitionFit": "The pronoun refers to the plural beings themselves, small fairy folk, whom the clue leaves unnamed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "appear"
+    }
+   }
   },
   {
    "number": 11,
@@ -179,7 +491,34 @@
      }
     ]
    },
-   "solution": "PENANDINK"
+   "solution": "PENANDINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collaborators in authorship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Collaborators in authorship",
+       "at": 0,
+       "note": "the partners are not people but the writer's tools, which work together on the page"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Collaborators' suggests two co-authors such as Beaumont and Fletcher; these partners are on the writer's desk.",
+     "definitionFit": "A writer's implement and the fluid it uses work together to produce every handwritten book."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Collaborators"
+    }
+   }
   },
   {
    "number": 12,
@@ -193,7 +532,32 @@
     "text": "Spurn dole (anag.)",
     "enumeration": "9"
    },
-   "solution": "SPLENDOUR"
+   "solution": "SPLENDOUR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the abbreviation for anagram, a bare instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spurn dole",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old Times puzzles sometimes printed only the letters and the label, with no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -207,7 +571,36 @@
     "text": "Frequently pickled sculptor",
     "enumeration": "5"
    },
-   "solution": "RODIN"
+   "solution": "RODIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sculptor",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ROD IN",
+     "parts": [
+      {
+       "words": "Frequently pickled",
+       "at": 0,
+       "note": "the old saying has a cane 'in pickle', meaning a punishment kept ready for someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist who carves statues is often drunk.",
+     "walkthrough": "'Pickled' suggests a drunken artist. The old expression 'a rod in pickle' means a punishment in store, so a rod is what is frequently found in pickle.",
+     "definitionFit": "Auguste, the French artist who made The Thinker and The Kiss, worked in bronze and marble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pickled"
+    }
+   }
   },
   {
    "number": 14,
@@ -221,7 +614,11 @@
     "text": "A repetition of the the French town same type",
     "enumeration": "7"
    },
-   "solution": "REPRINT"
+   "solution": "REPRINT",
+   "annotationWithheld": {
+    "why": "Clue as held: 'A repetition of the the French town same type'. The words 'the French town' are strays run in from 27-across, and there is no scan to read the printed clue from.",
+    "clue": "A repetition of the the French town same type"
+   }
   },
   {
    "number": 15,
@@ -235,7 +632,35 @@
     "text": "Not hospitals, though the inmates may ultimately get cured",
     "enumeration": "9"
    },
-   "solution": "PIGGERIES"
+   "solution": "PIGGERIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not hospitals, though the inmates may ultimately get cured",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not hospitals, though the inmates may ultimately get cured",
+       "at": 0,
+       "note": "'cured' is what happens to bacon and ham, preserved with salt or smoke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Patients in some institution may recover in the end.",
+     "walkthrough": "'Cured' suggests recovering patients, but these inmates are salted or smoked, and 'ultimately' means after slaughter.",
+     "definitionFit": "These are farm buildings whose animals may end up as bacon, which is cured by salting or smoking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cured"
+    }
+   }
   },
   {
    "number": 16,
@@ -249,7 +674,35 @@
     "text": "There ought to be a good one at Reading",
     "enumeration": "7"
    },
-   "solution": "LIBRARY"
+   "solution": "LIBRARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There ought to be a good one at Reading",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There ought to be a good one at Reading",
+       "at": 0,
+       "note": "the capitalised town has the same spelling as the activity of going through books"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Berkshire town deserves a decent example of something.",
+     "walkthrough": "Reading, pronounced 'Redding', is a town in southern England; ignore its capital and it is what people do with books.",
+     "definitionFit": "A place that lends books is exactly what a town spelt like the pastime of book lovers should have."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Reading"
+    }
+   }
   },
   {
    "number": 17,
@@ -263,7 +716,11 @@
     "text": "For this game you though it has a need a table leg at hall mark",
     "enumeration": "9"
    },
-   "solution": "BAGATELLE"
+   "solution": "BAGATELLE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'For this game you though it has a need a table leg at hall mark'. The words 'though it has a' and 'hall mark' are strays run in from 7-down, and there is no scan to read the printed clue from.",
+    "clue": "For this game you though it has a need a table leg at hall mark"
+   }
   },
   {
    "number": 18,
@@ -277,7 +734,53 @@
     "text": "Vessel with broken legs",
     "enumeration": "7"
    },
-   "solution": "JUGGLES"
+   "solution": "JUGGLES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 7,
+       "note": "with means accompanied by, so one part is set beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vessel",
+       "at": 0,
+       "gives": "JUG",
+       "note": "a vessel can be a container for liquid, such as one for milk"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 12,
+         "note": "something broken is no longer in its proper order, so letters are disarranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "legs",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship, or perhaps a pot, has damaged supports.",
+     "walkthrough": "'Vessel' may suggest a ship, but it is for pouring. There is no definition here, as old Times clues allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Vessel"
+    }
+   }
   },
   {
    "number": 18,
@@ -291,7 +794,43 @@
     "text": "A sailor in trifles",
     "enumeration": "6"
    },
-   "solution": "JABOTS"
+   "solution": "JABOTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in means within, so one part is enclosed by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trifles",
+       "at": 12,
+       "gives": "JOTS",
+       "note": "tiny amounts, as in 'not one iota'"
+      },
+      {
+       "words": "A sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman, a naval rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman has got himself into several sherry puddings.",
+     "walkthrough": "A trifle is also a British layered pudding of sponge and custard, but here the trifles are tiny amounts. The answer, frills on a shirt front, is left undefined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "trifles"
+    }
+   }
   },
   {
    "number": 19,
@@ -304,6 +843,34 @@
    "clue": {
     "text": "Famous woman of letters",
     "enumeration": "7"
+   },
+   "solution": "SEVIGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous woman of letters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Famous woman of letters",
+       "at": 0,
+       "note": "'letters' means correspondence sent by post, not literature in general"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Woman of letters' normally means a literary scholar; this French marquise is known for the actual letters she wrote to her daughter.",
+     "definitionFit": "The seventeenth-century French marquise is remembered for her lively correspondence, mostly addressed to her daughter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -318,7 +885,32 @@
     "text": "Chafferer",
     "enumeration": "7"
    },
-   "solution": "HIGGLER"
+   "solution": "HIGGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chafferer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chafferer",
+       "at": 0,
+       "note": "to chaffer is to bargain or dispute over a price"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, as old Times puzzles sometimes gave. To chaffer is an old verb for bargaining.",
+     "definitionFit": "Both are old words for a small trader who bargains over the price of goods."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -338,7 +930,35 @@
      }
     ]
    },
-   "solution": "HIGHTEA"
+   "solution": "HIGHTEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meal that might suit a golfer in the habit of topping his drive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Meal that might suit a golfer in the habit of topping his drive",
+       "at": 0,
+       "note": "a golfer who strikes the upper part of the ball could use a taller peg, and the meal sounds the same as that peg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer who mishits his opening shots needs something to eat.",
+     "walkthrough": "Topping a drive means hitting the upper part of the ball. The peg the ball sits on sounds like the drink in this early-evening British meal.",
+     "definitionFit": "It is an early-evening British meal, whose name sounds like a raised peg for a golf ball."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "topping"
+    }
+   }
   },
   {
    "number": 21,
@@ -352,7 +972,28 @@
     "text": "Apple — coloured",
     "enumeration": "6"
    },
-   "solution": "RUSSET"
+   "solution": "RUSSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apple",
+      "at": 0,
+      "meaning": "a variety of eating fruit with a rough brownish skin"
+     },
+     {
+      "text": "coloured",
+      "at": 8,
+      "meaning": "having a reddish-brown shade"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The dash separates two meanings: a rough-skinned English fruit, and the reddish-brown shade it shares its name with.",
+     "definitionFit": "It is a variety of fruit with rough brown skin, and also a reddish-brown shade."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -366,7 +1007,35 @@
     "text": "It has not a grain of sand, though",
     "enumeration": "5"
    },
-   "solution": "BEECH"
+   "solution": "BEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has not a grain of sand, though",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has not a grain of sand, though",
+       "at": 0,
+       "note": "'though' hints that the name sounds like a sandy place by the sea, but the thing meant is a tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is surprisingly free of sand.",
+     "walkthrough": "'Though' is the hint: said aloud, the name suggests the seaside, so you would expect sand.",
+     "definitionFit": "This is a tree whose name sounds like the seashore, yet unlike the shore it has no sand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "though"
+    }
+   }
   },
   {
    "number": 23,
@@ -383,7 +1052,35 @@
      "profundis"
     ]
    },
-   "solution": "HELLO"
+   "solution": "HELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A call de profundis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A call de profundis",
+       "at": 0,
+       "note": "'de profundis' is Latin for 'out of the depths', and the lowest depths are the infernal regions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cries out from the depths of despair.",
+     "walkthrough": "'De profundis' opens Psalm 130 in Latin, 'Out of the depths'. The greeting begins with the name of the deepest place of all.",
+     "definitionFit": "It is a shout used to greet someone or attract attention, and its opening letters name the infernal depths."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "profundis"
+    }
+   }
   },
   {
    "number": 24,
@@ -397,7 +1094,11 @@
     "text": "At becoming least avoids spurn becoming anag in retirement",
     "enumeration": "9"
    },
-   "solution": "VEGETATES"
+   "solution": "VEGETATES",
+   "annotationWithheld": {
+    "why": "Clue as held: 'At becoming least avoids spurn becoming anag in retirement'. Stray words from 12-across ('spurn', 'anag') and a misplaced 'becoming' are mixed in, a word seems to be missing, and there is no scan to read it from.",
+    "clue": "At becoming least avoids spurn becoming anag in retirement"
+   }
   },
   {
    "number": 25,
@@ -411,7 +1112,31 @@
     "text": "Cards ornithologically afoot",
     "enumeration": "5"
    },
-   "solution": "TALON"
+   "solution": "TALON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cards",
+      "at": 0,
+      "meaning": "in some games, the part of the pack left over after the deal"
+     },
+     {
+      "text": "ornithologically afoot",
+      "at": 6,
+      "meaning": "found on the foot of a bird, taking 'afoot' literally"
+     }
+    ],
+    "explanation": {
+     "surface": "Some jokers are out walking to watch birds.",
+     "walkthrough": "'Afoot' normally means walking or in progress; here it is literally on a foot, and a bird's one at that.",
+     "definitionFit": "It is the stock left after dealing in some card games, and also the claw on the foot of a bird of prey."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "afoot"
+    }
+   }
   },
   {
    "number": 26,
@@ -422,10 +1147,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Forahorse after dark?",
+    "text": "For a horse after dark?",
     "enumeration": "9"
    },
-   "solution": "TAILLIGHT"
+   "solution": "TAILLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For a horse after dark?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For a horse after dark?",
+       "at": 0,
+       "note": "the hind part of the animal is fancifully given a lamp so that it can be seen at night"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what a horse might need at night.",
+     "walkthrough": "The lamp belongs on the back of a vehicle, but its first part is something a horse really has at the back.",
+     "definitionFit": "It is a rear lamp used at night, and the horse is fancifully supposed to carry one on its hindmost part."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "horse"
+    }
+   }
   },
   {
    "number": 27,
@@ -439,7 +1192,48 @@
     "text": "All is not well in the French town",
     "enumeration": "5"
    },
-   "solution": "LILLE"
+   "solution": "LILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means within, so one part is enclosed by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the French",
+       "at": 19,
+       "gives": "LE",
+       "note": "the French word for 'the', in its masculine form"
+      },
+      {
+       "words": "All is not well",
+       "at": 0,
+       "gives": "ILL",
+       "note": "when all is not well, a person is sick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is trouble in a town in France.",
+     "walkthrough": "'The French town' reads as one phrase, but 'the French' is an article and only 'town' is the definition.",
+     "definitionFit": "This is an industrial place in northern France, near the Belgian border, so 'town' names its category."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 28,
@@ -452,6 +1246,35 @@
    "clue": {
     "text": "A little financial push is needed here",
     "enumeration": "12"
+   },
+   "solution": "SHOVEHAPENNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little financial push is needed here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A little financial push is needed here",
+       "at": 0,
+       "note": "the push is a physical one, given to a small coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A struggling business could do with a modest injection of cash.",
+     "walkthrough": "It is a traditional British pub game in which old halfpenny coins are pushed along a board by hand.",
+     "definitionFit": "It is a pub game in which the player knocks a small coin along a board, so the push is literally financial."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "push"
+    }
    }
   }
  ]
