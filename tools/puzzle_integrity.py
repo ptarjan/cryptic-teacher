@@ -76,7 +76,9 @@ The flags, in the order they matter:
   SWAPPED   a puzzle whose entries' `wordplaySource` (wordplay printed in another
             clue) is not a permutation: a source that is no entry, is the entry
             itself, is used twice, or lies outside the group `wordplaySwap.within`
-            declares (same initial / same length).
+            declares (same initial / same length). Likewise the `definitionSource` of a
+            puzzle whose preamble says a definition belongs to another word (the mirror:
+            the definition printed in another clue, the wordplay at home).
   SETTER    a byline that is a placeholder ("Unknown"), carries whitespace or a
             copyright notice, or is null in a series whose source prints one
             on every puzzle (series.py `bylined`).
@@ -1289,6 +1291,49 @@ def check_wordplay_sources(puzzle, flags):
                       f"permute the sourced entries: each is some entry's source exactly once"))
 
 
+def check_definition_sources(puzzle, flags):
+    """Entries' `definitionSource` (a preamble that puts a definition in another clue of the puzzle while the
+    wordplay stays home; the mirror of check_wordplay_sources): only where the preamble says a definition belongs
+    to another word (definitions.definition_elsewhere), each names an entry other than itself that has clue
+    words, no two name the same one, and a `definitionSwap.within` of `initial` / `length` holds each source to the
+    same first letter / letter count. A declared `definitionSwap` needs sourced entries, and the sources are
+    then the sourced entries (each bluff clue holds one stranger's definition, and its own is another's)."""
+    pid = puzzle.get("id")
+    entries = puzzle.get("entries") or []
+    ids = {f"{e.get('number')}-{e.get('direction')}": e for e in entries}
+    sourced = {i: e for i, e in ids.items() if e.get("definitionSource")}
+    swap = puzzle.get("definitionSwap")
+    if not sourced:
+        if swap:
+            flags.append(("SWAPPED", pid, "definitionSwap, but no entry has a definitionSource"))
+        return
+    if not definitions.definition_elsewhere(puzzle):
+        flags.append(("SWAPPED", pid, "definitionSource, but the puzzle's preamble does not say a definition "
+                      "belongs to another word"))
+    used = {}
+    for i, e in sourced.items():
+        src = e["definitionSource"]
+        if src not in ids:
+            flags.append(("SWAPPED", pid, f"{i}: definitionSource {src!r} is no entry of the puzzle"))
+        elif src == i:
+            flags.append(("SWAPPED", pid, f"{i}: definitionSource is the entry itself: leave the field out"))
+        elif not (ids[src].get("clue") or {}).get("text"):
+            flags.append(("SWAPPED", pid, f"{i}: definitionSource {src} has no clue words"))
+        elif src in used:
+            flags.append(("SWAPPED", pid, f"{i}: definitionSource {src} is also {used[src]}'s: each clue holds "
+                          f"one other entry's definition"))
+        used[src] = i
+        within = (swap or {}).get("within")
+        if src in ids and within in ("initial", "length"):
+            a, b = _alpha(e.get("solution")), _alpha(ids[src].get("solution"))
+            if a and b and ((within == "initial" and a[0] != b[0]) or (within == "length" and len(a) != len(b))):
+                flags.append(("SWAPPED", pid, f"{i}: definitionSource {src} is not in the same {within} group "
+                              f"(definitionSwap.within)"))
+    if swap and set(used) != set(sourced):
+        flags.append(("SWAPPED", pid, f"the definition sources {sorted(set(used) ^ set(sourced))} do not "
+                      f"permute the sourced entries: each is some entry's source exactly once"))
+
+
 _alpha = validate_base.letters
 
 
@@ -1436,6 +1481,7 @@ def check_puzzle(puzzle, today, flags):
     check_extra_cells(puzzle, flags)
     check_alterations(puzzle, flags)
     check_wordplay_sources(puzzle, flags)
+    check_definition_sources(puzzle, flags)
     check_puzzle_text(puzzle, flags)
     check_preamble(puzzle, flags)
     check_digits(puzzle, flags)
@@ -1489,6 +1535,16 @@ def check_annotation_quotes(puzzle, flags):
         # A wordplay swapped into another clue (wordplaySource) quotes that clue's words;
         # its definitions (and their indicators) stay in the entry's own clue.
         source_clue, own = clue, set()
+        if e.get("definitionSource"):
+            # The definition is quoted from the source's clue; the wordplay stays in this one.
+            dsrc = next((x for x in puzzle.get("entries") or [] if entry_id(x) == e["definitionSource"]), None)
+            defs = set(annotation_quotes({"definitions": ann.get("definitions")}))
+            for what, text in annotation_quotes(ann):
+                home = (dsrc.get("clue") or {}).get("text", "") if dsrc is not None and (what, text) in defs else clue
+                if text not in home:
+                    flags.append(("QUOTE", puzzle.get("id"), f"{entry_id(e)}: {what} {text!r} is not "
+                                  f"in {home!r}"))
+            continue
         if e.get("wordplaySource"):
             src = next((x for x in puzzle.get("entries") or [] if entry_id(x) == e["wordplaySource"]), None)
             if src is not None:

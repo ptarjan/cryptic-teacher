@@ -193,7 +193,7 @@ from validate_shape_base import (
     _attested, _frozen_attested, _EXTRA_PAIRS, _known_pair, _POSITION_WORD, _owner_type, CUT_WORDS, _clue_words,
     CONNECTIVE_WORDS, _accounted_words,
 )
-from definitions import misplaced_definitions, running_text_device
+from definitions import definition_elsewhere, misplaced_definitions, running_text_device
 from validate_shape_ops import (
     preamble_ops, check_device_ops, puzzle_solutions, UNCHECKED_STEP, ANAGRAM_CHARADE, _stand_in_piece, _pulled_edges, anagram_edge_pieces, anagram_charades,
     CHARADE_IN_CHARADE, NO_INDICATOR, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
@@ -451,6 +451,10 @@ def tree_view(puzzle):
                 swapped = None
             if swapped is not None:
                 shape_ann = {**shape_ann, "definitions": swapped, "_sourceDefinition": True}
+        elif held.get("definitionSource"):
+            # The definition is another clue's words: this clue holds the wordplay, and the definitions of the
+            # entries that took theirs from it (their own offsets, in this clue).
+            shape_ann = {**shape_ann, "definitions": [{"text": t, "at": at} for at, t in annotation.held_definitions(held, puzzle)]}
         if spans := preamble_grants.partner_spans(puzzle, entry_id(held)):
             shape_ann = {**shape_ann, "_partnerSpans": spans}   # the run-together partner's words are no link words here
         if running_text_device(puzzle):
@@ -718,6 +722,19 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         # with that clue's own definition as the words it leaves: `wann` and `wc` are the
         # annotation and clue every wordplay check reads (the entry's own, when not swapped).
         wann, wc = ann, clue
+        # A definition printed in another clue (definitionSource): only where the preamble says so, read against
+        # that clue; this clue's own words are the wordplay and the definitions that entries took from it.
+        dclue = clue
+        if e.get("definitionSource"):
+            if not definition_elsewhere(puzzle):
+                errors.append(f"{tag}: definitionSource, but the puzzle's preamble does not say a definition belongs to "
+                              f"another word: the definition is words of this entry's own clue")
+            try:
+                dclue = annotation.definition_clue(e, {"entries": puzzle["entries"]})
+            except wordplay.WordplayError as err:
+                errors.append(f"{tag}: {err}")
+            wann = {**ann, "definitions": [{"text": t, "at": at}
+                                           for at, t in annotation.held_definitions(e, {"entries": puzzle["entries"]})]}
         if e.get("wordplaySource"):
             try:
                 wc, kept = annotation.wordplay_clue(e, {"entries": puzzle["entries"]})
@@ -740,13 +757,13 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                 errors.append(f"{tag}: definition {text!r} is only an asterisk; the asterisk of an "
                               f"Azed competition light is no definition: give the printed words as the "
                               f"one definition and a `cryptic` wordplay on them noting the competition")
-            if text not in clue:
-                errors.append(f"{tag}: definition {text!r} not found in clue {clue!r}"
-                              + verbatim_hint(text, clue))
-            elif not definitions.span_ok(d, clue):
+            if text not in dclue:
+                errors.append(f"{tag}: definition {text!r} not found in clue {dclue!r}"
+                              + verbatim_hint(text, dclue))
+            elif not definitions.span_ok(d, dclue):
                 errors.append(f"{tag}: definition {text!r} is not at {d.get('at')!r} in "
-                              f"{clue!r}; it occurs at "
-                              f"{', '.join(map(str, definitions.candidates(text, clue)))}. "
+                              f"{dclue!r}; it occurs at "
+                              f"{', '.join(map(str, definitions.candidates(text, dclue)))}. "
                               f"`at` is the offset in code points, filled in when "
                               f"the puzzle is written, if the text occurs once")
         # A wordplay indicator or part whose `at` does not hold its words went stale when the clue text

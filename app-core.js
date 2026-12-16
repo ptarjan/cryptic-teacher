@@ -1384,7 +1384,11 @@
     if (ann && h.alteration) ann = { ...ann, alteration: h.alteration, entered: h.solution };
     // A preamble that swaps wordplay between clues: the wordplay is quoted from another entry's clue.
     const src = ann && h.wordplaySource ? byId[h.wordplaySource] : null;
-    return src ? { ...ann, wordplaySource: h.wordplaySource, wordplayClue: (src.clue && src.clue.text) || "" } : ann;
+    if (src) return { ...ann, wordplaySource: h.wordplaySource, wordplayClue: (src.clue && src.clue.text) || "" };
+    // The mirror: a preamble that prints this clue's definition in another clue (`definitionSource`), the wordplay
+    // staying in its own: the definitions' words (and their `at`) are that clue's.
+    const dsrc = ann && h.definitionSource ? byId[h.definitionSource] : null;
+    return dsrc ? { ...ann, definitionSource: h.definitionSource, definitionClue: (dsrc.clue && dsrc.clue.text) || "" } : ann;
   };
   // What the clue itself solves to: `alteration.from` where the grid holds
   // something else, else the solution.

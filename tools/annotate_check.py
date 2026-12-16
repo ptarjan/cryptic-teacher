@@ -346,6 +346,8 @@ def view_line(e, leaders, model=()):
         solution += f" (alteration from {e['alteration']['from']})"
     if e.get("wordplaySource"):
         solution += f" (wordplay in the clue of {e['wordplaySource']})"
+    if e.get("definitionSource"):
+        solution += f" (definition in the clue of {e['definitionSource']})"
     return f"{eid} | {group} | {solution} | {words}"
 
 
@@ -392,6 +394,8 @@ def in_notation(ann, entry, puzzle):
         out = annotation.to_model(ann)
         if entry.get("wordplaySource"):
             out["wordplaySource"] = entry["wordplaySource"]
+        if entry.get("definitionSource"):
+            out["definitionSource"] = entry["definitionSource"]
         return out
     except (ValueError, KeyError, TypeError, IndexError, StopIteration):
         return ann
@@ -1278,7 +1282,7 @@ def seen_as(a, entry, entries):
     """The model-shape clue `a` as the checks read it: translated
     (apply_annotations.normalize) and viewed (annotation.view)."""
     stored = normalize(a, entry, entries)
-    here = {**entry, **{k: stored[k] for k in ("alteration", "wordplaySource") if k in stored}}
+    here = {**entry, **{k: stored[k] for k in ("alteration", "wordplaySource", "definitionSource") if k in stored}}
     return annotation.view(stored, here, {"entries": entries})
 
 
@@ -1626,7 +1630,7 @@ def mend_and_lit(path, pending):
     changed = []
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):
         if not (annotation.is_model(a) and eid in by_id and isinstance(a.get("wp"), str) and isinstance(a.get("def"), str)
-                and not any(k in a for k in ("wordplayOnly", "definedByPreamble", "andLit", "wordplaySource"))):
+                and not any(k in a for k in ("wordplayOnly", "definedByPreamble", "andLit", "wordplaySource", "definitionSource"))):
             continue
         whole = letters((by_id[eid].get("clue") or {}).get("text") or "")
         if not whole or letters(a["def"]) != whole:

@@ -510,6 +510,16 @@ tree.
   are left to that entry. The puzzle's `wordplaySwap.within` (`initial`, `length`, `any`)
   names the group each wordplay is found in. `puzzle_integrity` flag SWAPPED holds the
   sources to a permutation within that group.
+- `definitionSource` (an entry field, `"<number>-<direction>"`) is the mirror, for a puzzle whose preamble
+  puts a clue's definition in another clue while the wordplay stays at the entry's own number (Listener 2310:
+  "the definition belongs to another word of the same length elsewhere in the diagram"): this entry's wordplay is
+  in its own clue, its definition in the named entry's clue, whose clue words and `at` offsets the
+  `definitions` quote; the words of this clue that define another entry are left to that entry (they are no
+  link words). Strict by default: valid only where the preamble says a definition belongs to another word
+  (`definitions.definition_elsewhere`), never beside `wordplaySource`, and a definition takes no indicator of its
+  own there. The puzzle's `definitionSwap.within` (`initial`, `length`, `any`) names the group; `puzzle_integrity`
+  flag SWAPPED holds the sources to a permutation within it. `tools/apply_solution.py` lets such a puzzle's fill
+  state a definition printed in another clue of the same length.
 - `"definedByPreamble": true` replaces `definitions` on an answer the preamble
   defines and the clue does not. It is valid only where `preambleGrants` gives
   the clue `noDefinition`, and never beside `definitions`.

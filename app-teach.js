@@ -1098,6 +1098,11 @@
       ? `<p class="wp-source">The wordplay for this answer is printed in the clue of ${esc(ann.wordplaySource.replace("-across", "A").replace("-down", "D"))}: “${escClue(ann.wordplayClue || "")}” (the preamble swaps wordplay between clues).</p>`
       : "";
     const steps = [];
+    // The mirror: the definition is printed in another entry's clue (the preamble puts it there), this clue's own
+    // words being the wordplay.
+    const defNote = ann.definitionSource
+      ? `<p class="def-source">The definition for this answer is printed in the clue of ${esc(ann.definitionSource.replace("-across", "A").replace("-down", "D"))}: “${escClue(ann.definitionClue || "")}” (the preamble puts a definition in another clue).</p>`
+      : "";
 
     // Only the dominant family: a headline names one mechanism. The others a
     // compound type is made of still grade right on this rung's quiz
@@ -1144,7 +1149,15 @@
     // Where the definition lives. For a double definition the news is not "there
     // are two" — the family rung says that, and says it later — it is WHERE the
     // clue splits, and which sense each half is read in.
-    if (ann.definedByPreamble) {
+    if (ann.definitionSource && defs.length) {
+      // The words are another clue's: tell where, and which words, rather than light this clue.
+      steps.push({
+        key: "definition",
+        label: LABELS.definition,
+        html: defNote + `<p>The definition is <mark class="def">${escClue(defs[0].text)}</mark>, in that clue; the words of
+          this clue are the wordplay.</p>`
+      });
+    } else if (ann.definedByPreamble) {
       // Nothing in the clue to point at, so the rung tells rather than asks.
       steps.push({
         key: "definition",

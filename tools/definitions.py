@@ -85,6 +85,21 @@ def definition_anywhere(puzzle):
     return bool(DEFINITION_ANYWHERE.search((puzzle or {}).get("preamble") or ""))
 
 
+#: A preamble that puts a clue's definition in another clue's sentence while the wordplay stays home (Listener 2310:
+#: "the subsidiary indications lead to the answer to be entered at the clue-number, but the definition belongs to
+#: another word of the same length elsewhere in the diagram"): the mirror of a wordplay swap. Only such a preamble lets
+#: an entry file a `definitionSource` (puzzle_integrity.check_definition_sources, validate_annotations).
+DEFINITION_ELSEWHERE = re.compile(
+    r"(?is)\bdefinitions?\b[^.;]{0,40}?\b(?:belongs?|refers?|relates?)\s+to\s+(?:another|a\s+different)\s+"
+    r"(?:word|answer|clue|light)\b")
+
+
+def definition_elsewhere(puzzle):
+    """Whether the puzzle's preamble says some clue's definition belongs to another entry
+    (DEFINITION_ELSEWHERE), so that definition is not words of the entry's own clue."""
+    return bool(DEFINITION_ELSEWHERE.search((puzzle or {}).get("preamble") or ""))
+
+
 #: A preamble that says a word of the clue (each clue, each across clue, a number of clues) is redundant:
 #: "there is a redundant word", "a word that must be removed before solving". That word is no definition,
 #: leaf, indicator or link, so an annotation files it as `removedWord`.

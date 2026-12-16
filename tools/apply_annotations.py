@@ -91,6 +91,8 @@ LANDING_COMMANDS = ("apply_annotations", "annotate_check", "annotate_bag")
 MESSAGES_KEY = "messages"
 #: The _ann file's key for the puzzle's `wordplaySwap` (a preamble that swaps wordplay between clues).
 SWAP_KEY = "wordplaySwap"
+#: The _ann file's key for the puzzle's `definitionSwap` (a preamble that puts a definition in another clue).
+DEFINITION_SWAP_KEY = "definitionSwap"
 
 
 def default_input(path):
@@ -292,6 +294,10 @@ def move_alteration(entry):
     source = ann.pop("wordplaySource", None) if isinstance(ann, dict) else None
     if source:
         entry["wordplaySource"] = source
+    # And the mirror: `definitionSource`, the clue whose printed words hold this entry's definition.
+    source = ann.pop("definitionSource", None) if isinstance(ann, dict) else None
+    if source:
+        entry["definitionSource"] = source
 
 
 def letters(text):
@@ -767,6 +773,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
     annotations = dict(annotations)
     messages = annotations.pop(MESSAGES_KEY, None)
     swap = annotations.pop(SWAP_KEY, None)
+    definition_swap = annotations.pop(DEFINITION_SWAP_KEY, None)
     withheld = take_withheld(path, annotations)
     # Which clue states the theme is filed by hand, not by the annotator.
     if "themeClue" in annotations:
@@ -969,6 +976,11 @@ def apply(path, annotations, by=None, only=None, partial=False):
             puzzle["wordplaySwap"] = swap
         else:
             puzzle.pop("wordplaySwap", None)
+    if definition_swap is not None:
+        if definition_swap:
+            puzzle["definitionSwap"] = definition_swap
+        else:
+            puzzle.pop("definitionSwap", None)
     if messages is not None:
         if messages:
             puzzle["messages"] = messages

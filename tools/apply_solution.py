@@ -68,7 +68,7 @@ import answer_typo
 import sharded_table
 import definitions
 import preamble_grants
-from definitions import LOOKALIKES, definition_anywhere, misplaced_definitions, misplaced_phrases
+from definitions import LOOKALIKES, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_phrases
 import provenance
 import groups
 from groups import entry_id
@@ -524,6 +524,10 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     misplaced = misplaced_definitions(puzzle)
     phrases = misplaced_phrases(puzzle)
     anywhere = definition_anywhere(puzzle)
+    # A preamble that says a definition belongs to another word of the puzzle (Listener 2310's bluffs): one not
+    # in the entry's own clue stands when another entry of the same length prints those words (its
+    # `definitionSource`, which the hints file); strict everywhere else.
+    elsewhere = definition_elsewhere(puzzle)
     # Nor does one that defines the answer itself leave a definition to state (nation-3331's colours).
     left_out, or_none = [], "; if the preamble defines this answer and the clue does not, give none"
     for entry in puzzle["entries"]:
@@ -543,6 +547,11 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
             continue
         text = _fold(clue)
         spots = [m.start() for m in re.finditer(re.escape(d), text)]
+        if not spots and elsewhere and any(
+                x is not entry and x.get("length") == entry.get("length")
+                and d in _fold(LINKED_PREFIX.sub("", x["clue"].get("text", "")))
+                for x in puzzle["entries"]):
+            continue    # the definition is printed in another clue of the same length
         if not spots:
             problems.append(f"{eid}: the definition {definitions[eid]!r} is not "
                             f"words of the clue {clue!r}; give them verbatim{or_none if undefined else ''}")

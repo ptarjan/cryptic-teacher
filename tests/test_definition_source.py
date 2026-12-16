@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+# A preamble that puts a clue's definition in another clue (Listener 2310's bluffs: "the definition belongs to another
+# word of the same length elsewhere in the diagram"): an entry's `definitionSource` names the entry whose printed clue
+# holds its definition, the wordplay staying in its own clue. The mirror of `wordplaySource` (test_wordplay_source.py),
+# strict by default: valid only where the preamble says so, a permutation of sources, never beside `wordplaySource`.
+import _path  # puts tools/ on sys.path
+import copy
+import os
+import sys
+os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+
+import annotation
+import apply_annotations as A
+import apply_solution
+import definitions
+import puzzle_integrity as PI
+import puzzle_schema
+import validate_annotations as v
+import wordplay
+
+fails = 0
+
+
+def check(name, want, got):
+    global fails
+    ok = want == got
+    fails += not ok
+    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+
+
+def entry(n, text, solution):
+    return {"number": n, "direction": "across", "position": {"x": 0, "y": n - 1}, "length": len(solution),
+            "clue": {"text": text, "enumeration": str(len(solution))}, "solution": solution}
+
+
+PREAMBLE = ("In each bluff the subsidiary indications lead to the answer to be entered at the clue-number, but the "
+            "definition belongs to another word of the same length elsewhere in the diagram.")
+# Clue 1's wordplay builds CAT, its printed definition "Hound" is DOG's; clue 2's wordplay builds DOG, "Pet" is CAT's.
+E1 = entry(1, "Hound; C and AT", "CAT")
+E2 = entry(2, "Pet; D plus OG", "DOG")
+PUZZLE = {"id": "t-1", "preamble": PREAMBLE, "definitionSwap": {"within": "length"}, "entries": [E1, E2]}
+
+check("the listener-2310 wording is read", True, definitions.definition_elsewhere(PUZZLE))
+check("an ordinary preamble is not", False, definitions.definition_elsewhere({"preamble": "Each clue contains a definition."}))
+check("a wordplay swap is not", False, definitions.definition_elsewhere(
+    {"preamble": "Each clue holds the wordplay of the other."}))
+check("no preamble is not", False, definitions.definition_elsewhere({}))
+
+
+def written(puzzle):
+    """Both clues annotated as a run writes them, applied as apply does (definitionSource moved onto the entry)."""
+    p = copy.deepcopy(puzzle)
+    runs = {"1-across": {"def": "Pet", "wp": "[C] + [AT]", "definitionSource": "2-across"},
+            "2-across": {"def": "Hound", "wp": "[D] + [OG]", "definitionSource": "1-across"}}
+    for e in p["entries"]:
+        eid = annotation.entry_id(e)
+        e["annotation"] = A.normalize(runs[eid], e, p["entries"])
+        A.move_alteration(e)
+    return p
+
+
+p = written(PUZZLE)
+e1, e2 = p["entries"]
+check("the source moves onto the entry", ["2-across", "1-across"], [e1.get("definitionSource"), e2.get("definitionSource")])
+check("the annotation no longer holds it", [False, False],
+      ["definitionSource" in e1["annotation"], "definitionSource" in e2["annotation"]])
+check("the definition's `at` is the source clue's", E2["clue"]["text"].index("Pet"), e1["annotation"]["definitions"][0]["at"])
+check("a leaf's `at` is the entry's own clue", E1["clue"]["text"].index("C and") , e1["annotation"]["wordplay"]["parts"][0]["at"])
+check("the definition clue is the source's", E2["clue"]["text"], annotation.definition_clue(e1, p))
+check("an entry with no source takes its own clue", E1["clue"]["text"], annotation.definition_clue(E1, p))
+check("the definitions other entries took from a clue are held there", [(0, "Pet")], annotation.held_definitions(e2, p))
+
+view = annotation.view(e1["annotation"], e1, p)
+check("link words skip the definition another entry took from this clue", ["and"], view.get("linkWords"))
+check("the second clue likewise", ["plus"], annotation.view(e2["annotation"], e2, p).get("linkWords"))
+
+
+def refused(run, entry_, entries):
+    try:
+        A.normalize(run, entry_, entries)
+        return "accepted"
+    except wordplay.WordplayError:
+        return "refused"
+
+
+bad = copy.deepcopy(PUZZLE)
+check("a definition that is not in the source clue is refused", "refused",
+      refused({"def": "Hound", "wp": "[C] + [AT]", "definitionSource": "2-across"}, bad["entries"][0], bad["entries"]))
+check("a source that is no entry is refused", "refused",
+      refused({"def": "Pet", "wp": "[C] + [AT]", "definitionSource": "9-across"}, bad["entries"][0], bad["entries"]))
+check("wordplay words of the source clue are not this clue's", "refused",
+      refused({"def": "Pet", "wp": "[D] + [OG]", "definitionSource": "2-across"}, bad["entries"][0], bad["entries"]))
+check("a source beside a wordplaySource is refused", "refused",
+      refused({"def": "Pet", "wp": "[C] + [AT]", "definitionSource": "2-across", "wordplaySource": "2-across"},
+              bad["entries"][0], bad["entries"]))
+check("a source must be a string", "refused",
+      refused({"def": "Pet", "wp": "[C] + [AT]", "definitionSource": 2}, bad["entries"][0], bad["entries"]))
+
+# the validator reads the definition against the source clue, and only where the preamble says so
+errs = [m for m in v.validate_puzzle(puzzle_schema.order(copy.deepcopy(p)))[1]
+        if "not found in clue" in m or "definitionSource" in m]
+check("no clue-quote or source error", [], errs)
+q = copy.deepcopy(p)
+q["preamble"] = "Each clue contains a definition."
+errs = [m for m in v.validate_puzzle(puzzle_schema.order(q))[1] if "definitionSource" in m]
+check("a source where the preamble does not grant it is an error", True, len(errs) >= 2)
+
+
+def flags(puzzle):
+    out = []
+    PI.check_definition_sources(puzzle, out)
+    return [f[2] for f in out]
+
+
+check("a permutation within the declared group passes", [], flags(p))
+q = copy.deepcopy(p)
+q["entries"][1]["definitionSource"] = "2-across"
+check("an entry's own clue is not a source", 1, len([f for f in flags(q) if "the entry itself" in f]))
+q = copy.deepcopy(p)
+q["entries"].append(entry(3, "Third; X", "OWL"))
+q["entries"][2]["definitionSource"] = "2-across"
+check("two entries sharing a source are refused", 1, len([f for f in flags(q) if "also" in f]))
+q = copy.deepcopy(p)
+q["entries"][0]["definitionSource"] = "7-across"
+check("a source that is no entry is flagged", 1, len([f for f in flags(q) if "no entry" in f]))
+q = copy.deepcopy(p)
+q["definitionSwap"] = {"within": "initial"}
+check("sources outside the same-initial group are flagged", 2, len([f for f in flags(q) if "same initial" in f]))
+q = copy.deepcopy(p)
+q["entries"].append(entry(3, "Third; X", "OWLS"))
+q["entries"][0]["definitionSource"] = "3-across"
+check("sources outside the same-length group are flagged", 1, len([f for f in flags(q) if "same length" in f]))
+q = copy.deepcopy(p)
+del q["entries"][1]["definitionSource"]
+check("a swap that is not a permutation is flagged", 1, len([f for f in flags(q) if "permute" in f]))
+q = copy.deepcopy(p)
+q["preamble"] = "Each clue contains a definition."
+check("a source the preamble does not grant is flagged", 1, len([f for f in flags(q) if "does not say" in f]))
+q = copy.deepcopy(p)
+del q["preamble"]
+check("a source with no preamble is flagged", 1, len([f for f in flags(q) if "does not say" in f]))
+q = copy.deepcopy(p)
+for e in q["entries"]:
+    del e["definitionSource"]
+check("a swap with no source is flagged", 1, len([f for f in flags(q) if "no entry has" in f]))
+check("a plain puzzle is clean", [], flags({"id": "t-2", "entries": [E1, E2]}))
+
+quotes = []
+PI.check_annotation_quotes(p, quotes)
+check("the definition is quoted from the source clue, the wordplay from its own", [], quotes)
+q = copy.deepcopy(p)
+q["entries"][0]["annotation"]["definitions"][0]["text"] = "Hound"
+quotes = []
+PI.check_annotation_quotes(q, quotes)
+check("a definition the source clue does not print is flagged", 1, len(quotes))
+
+check("the schema takes the field and the puzzle key", [], [m for m in puzzle_schema.validate(puzzle_schema.order(copy.deepcopy(p)))
+                                                            if not m.startswith(("$: missing required key", "$: matches none"))])
+
+# apply_solution: a fill states a definition printed in another clue of the same length only where the preamble says so
+fill_defs = {"1-across": "Pet", "2-across": "Hound"}
+answers = {"1-across": "CAT", "2-across": "DOG"}
+check("a definition printed in another clue stands where the preamble grants it", [],
+      apply_solution.check_definitions(copy.deepcopy(PUZZLE), fill_defs, answers=answers))
+plain = {**copy.deepcopy(PUZZLE), "preamble": "Each clue contains a definition."}
+check("and is refused where it does not", 2, len(apply_solution.check_definitions(plain, fill_defs, answers=answers)))
+longer = copy.deepcopy(PUZZLE)
+longer["entries"][1] = entry(2, "Pet; D plus OGS", "DOGS")
+check("a clue of another length does not hold it", 1,
+      len(apply_solution.check_definitions(longer, {"1-across": "Pet", "2-across": "Pet"}, answers={"1-across": "CAT", "2-across": "DOGS"})))
+
+if fails:
+    raise SystemExit(fails)
+print("all definitionSource checks passed")

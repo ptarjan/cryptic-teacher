@@ -646,6 +646,13 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
             `${id} ${entryId(e)}: the wordplay is quoted from ${e.wordplaySource}'s clue, but ` +
             `${cls} marks are lit in this clue: ` + registry["hint-clue"].innerHTML);
       }
+      // The mirror (definitionSource): the definition's words are another clue's, so none is lit in this one.
+      if (e.definitionSource) {
+        for (const cls of ["def", "def2"])
+          assert(!(covered[cls] && covered[cls].size),
+            `${id} ${entryId(e)}: the definition is printed in ${e.definitionSource}'s clue, but ` +
+            `${cls} marks are lit in this clue: ` + registry["hint-clue"].innerHTML);
+      }
       for (const { text: frag } of e.wordplaySource ? [] : ann.indicators || []) {
         if (!clueText(e).includes(frag)) continue;
         // An indicator is short and specific, so shortest-first guarantees it

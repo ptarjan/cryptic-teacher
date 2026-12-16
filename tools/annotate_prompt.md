@@ -217,6 +217,14 @@ own entry are left out of the wp. Across the puzzle the sources are a permutatio
 builds exactly one entry. Beside the entry ids, give `"wordplaySwap": {"within": "initial"}` (`length`,
 or `any`) naming the group the preamble finds the wordplay in.
 
+A preamble that puts a definition in another clue (Listener 2310's bluffs: "the definition belongs to another word of the
+same length elsewhere in the diagram"): the `wp` is the entry's own clue's, but its `def` is words of the clue where
+that definition is printed. Write `"definitionSource": "24-across"` (that entry's id) in the object; the `def` is then
+quoted from that clue, and the words of the entry's own clue that define another answer are left out of the wp and
+the link words. Across the puzzle the sources are a permutation; beside the entry ids, give
+`"definitionSwap": {"within": "length"}` (`initial`, or `any`). Use it only where the preamble says so: the check refuses it
+anywhere else, and never with `wordplaySource`.
+
 Letters the puzzle's preamble supplies are a bare piece with no clue words: `[can]LOO + E`.
 A puzzle's `themeClue` names the clue that states its theme; treat it as a preamble.
 

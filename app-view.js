@@ -1305,6 +1305,9 @@
   // definitions are this clue's to place: a short word the two clues share
   // would otherwise be lit, and asked about, in the wrong one.
   const wordplayQuoted = (e) => { const a = annOf(e); return !!a && a.wordplayClue != null; };
+  // The mirror: the definition is quoted from another entry's clue (`definitionSource`), so none of its words
+  // belongs to this clue's text and none is lit here.
+  const definitionQuoted = (e) => { const a = annOf(e); return !!a && a.definitionClue != null; };
   // The located tree's own leaves, each with the code-point offset the
   // annotation stored, in clue order. A word the clue uses twice has one true
   // position here, where a search can only guess.
@@ -1342,7 +1345,7 @@
     if (!ann) return [];
     const frags = [];
     const add = (text, kind, at, unit) => { if (text) frags.push({ text, kind, n: frags.length, at, unit }); };
-    (ann.definitions || []).forEach((d, k) => add(d.text, k ? "def2" : "def", d.at));
+    if (!definitionQuoted(e)) (ann.definitions || []).forEach((d, k) => add(d.text, k ? "def2" : "def", d.at));
     if (!wordplayQuoted(e)) {
       // annotation.view() says where each indicator and link word sits (markAt,
       // by index into `indicators` and `linkWords`); an annotation without it
