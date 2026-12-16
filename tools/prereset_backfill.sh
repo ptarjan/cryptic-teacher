@@ -107,7 +107,12 @@ usage_held() {
   [ -s "$USAGE_HOLD" ] && read -r until <"$USAGE_HOLD" && [ "$(date +%s)" -lt "$until" ]
 }
 if [ -z "${CT_PRERESET_STATE:-}" ] && usage_held; then
-  echo "pre-reset backfill held to save usage until $(TZ=America/Edmonton date -d "@$(cat "$USAGE_HOLD")" '+%F %H:%M') ($USAGE_HOLD) — not starting"
+  held_line="held to save usage until $(TZ=America/Edmonton date -d "@$(cat "$USAGE_HOLD")" '+%F %H:%M') ($USAGE_HOLD)"
+  echo "pre-reset backfill $held_line — not starting"
+  if [ ! -e "$USAGE_HOLD.said" ] || [ "$USAGE_HOLD" -nt "$USAGE_HOLD.said" ]; then
+    echo "$(TZ=America/Edmonton date +%H:%M) ── $held_line: pre-reset backfill is not starting" >&3
+    : >"$USAGE_HOLD.said"
+  fi
   exit 0
 fi
 # Every fire looks first at a burn that is alive but stuck, or dead with orphans
