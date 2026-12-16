@@ -149,7 +149,7 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
     counted = prints_counts(entries)
     pid = puzzle.get("id")
     # every (leader candidate -> its pointers) the numbers allow
-    cands = {}
+    cands, named = {}, set()
     for pid_, (p, n, way) in pointers.items():
         for c in entries:
             if c["number"] != n or c is p or (way and c["direction"] != way):
@@ -157,7 +157,7 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
             if groups.is_pointer(c["clue"].get("text")) or c.get("group") or c.get("alsoLeads"):
                 continue
             if _mentions(c["clue"].get("text"), p["number"]) and f"{pid}/{pid_}" not in allow:
-                continue
+                named.add(entry_id(c))  # NAMED_PARTNER: the leader's own words name the pointer's light ("and 1 across"): only a count proves it
             cands.setdefault(entry_id(c), (c, []))[1].append(p)
     if not cands:
         # Most puzzles point at no light: the data below (the lexicon's ~20 MB set) is read only for one that does.
@@ -182,6 +182,8 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
                 found[tuple(entry_id(p) for p in perm)] = got
         if len(found) == 1:
             (perm, (kind, enum)), = found.items()
+            if lid in named and kind != "count":
+                continue
             chosen[lid] = (lead, perm, kind, enum)
     # a pointer both of two same-numbered lights could take is theirs only if one leader is proved
     claims = {}

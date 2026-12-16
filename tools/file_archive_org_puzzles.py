@@ -22130,6 +22130,8 @@ def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=
         cut = cut_clues(cached_readers(d, hit), puzzle)
         if cut:
             verdict = {**verdict, "cutClues": cut}
+            if d is not None and hit and hit.get("number") is not None:
+                verdict["cutKey"] = f"{d.name}_{hit['number']}"  # decide() judges the cut lights again once a held clue replaces one
         if d is not None and paper_of(d).key == NATION.key:
             verdict = nation_checked(verdict, puzzle)
     return verdict, puzzle
@@ -22250,11 +22252,16 @@ def cached_readers(d, hit):
     as edge_extended reads them; [] with no edition dir `d` or no number."""
     if d is None or not hit or hit.get("number") is None:
         return []
+    return readers_of(f"{d.name}_{hit['number']}")
+
+
+def readers_of(key):
+    """cached_readers of the page cached under `key` ("{edition dir name}_{number}", verdict["cutKey"])."""
     readers = []
     for which in READERS:
         windows = []
         try:
-            held = json.loads((CROPS / "rapid" / f"{d.name}_{hit['number']}.{reader_key(which)}.json").read_text())
+            held = json.loads((CROPS / "rapid" / f"{key}.{reader_key(which)}.json").read_text())
             for o in [held, *(held.get("more") or ())]:
                 ws = [(w[0], w[1], w[2], w[3], str(w[4])) for w in o.get("words") or () if len(w) >= 5]
                 if ws:
@@ -31321,6 +31328,69 @@ def faults(puzzle):
     for k, why in interleaved_lights(puzzle).items():
         out.setdefault(k, why)
     return out
+
+
+#: COUNT_FAULT: the faults() reasons of a count that does not fill its light(s).
+COUNT_FAULT = "does not fill its"
+
+
+def count_faults(puzzle):
+    """{light: why} of the clues of `puzzle` faults() refuses for a count that does not fill its light or group."""
+    return {k: why for k, why in faults(puzzle).items() if COUNT_FAULT in why}
+
+
+def linked_by_count(puzzle):
+    """(`puzzle` with each answer its counts prove linked, [leaders]): the leader's count, cut at the lights' edges, fills the leader and
+    the lights whose clue is the bare pointer "See N" at it, in the one order that cuts (link_see_pointers.proposals, kind "count": no
+    answer is needed, the same group code the builder runs), the group and the separators laid through link_see_pointers.apply. The
+    leader's own words may name the partners ("and 1 across", "25 across As it happens"): only the count proves such a group. The puzzle
+    is not changed; (puzzle, []) where nothing is proved."""
+    import link_see_pointers
+    try:
+        # the count alone (as link_see_pointers.counted_groups, the builder's): the entries without their answers
+        bare = {"entries": [{k: v for k, v in e.items() if k not in ("solution", "annotation")} for e in puzzle["entries"]]}
+        plans = [p for p in link_see_pointers.proposals(bare, breaks={}, mixed=frozenset(), lexicon=frozenset()) if p["kind"] == "count"]
+        if not plans:
+            return puzzle, []
+        out = copy.deepcopy(puzzle)
+        by_id = {entry_id(e): e for e in out["entries"]}
+        for plan in plans:  # a ";" the group's cells say is a "," (enumeration.comma_misread), as the builder reads it
+            plan["enumeration"] = enumeration.comma_misread(plan["enumeration"], sum(by_id[i]["length"] for i in plan["group"]))
+        link_see_pointers.apply(out, plans)
+    except (KeyError, TypeError, AttributeError, ValueError, SystemExit):
+        return puzzle, []
+    return out, [p["leader"] for p in plans]
+
+
+#: {(unfiled copy path, edition, number): (its stat, whether whole_now)}: unfiled_whole's memo, parsed again when the copy moves.
+_WHOLE = {}
+
+
+def whole_now(puzzle, key):
+    """Whether the stored unfiled copy `puzzle` (read from the page cached under `key`, readers_of) passes every check a filing makes:
+    this tool's, every clue with text, none suspect or faulted (the answers its counts prove linked: linked_by_count), and no clue the
+    page's cached readers show cut (cut_clues). The clip flag is the page's own and is judged by a read."""
+    if not puzzle.get("entries") or (puzzle.get("source") or {}).get("acquiredBy") != TOOL:
+        return False
+    if count_faults(puzzle):
+        puzzle, _ = linked_by_count(puzzle)
+    return complete(puzzle) and not cut_clues(readers_of(key), puzzle)
+
+
+def unfiled_whole(pid, rel, number):
+    """Whether the unfiled copy CROPS/unfiled/`pid`.json of the page `rel` (an edition's ledger name) is whole_now."""
+    p = CROPS / "unfiled" / f"{pid}.json"
+    stamp = _stat_stamp(p)
+    if stamp is None:
+        return False
+    hit = _WHOLE.get((p, rel, number))
+    if hit is None or hit[0] != stamp:
+        try:
+            ok = whole_now(json.loads(p.read_text()), f"{Path(rel).name}_{number}")
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+            ok = False
+        hit = _WHOLE[p, rel, number] = (stamp, ok)
+    return hit[1]
 
 
 def check_filed(out=sys.stdout):
@@ -44254,8 +44324,13 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
             verdict["answered"] = answered
         commit(held_at, mended[0], verdict)
         return
+    # LINK_BY_COUNT at the filing: a clue whose count spans the lights that "See N" at it is a linked answer, the group its count cuts into.
+    if not verdict.get("answersOnly") and count_faults(puzzle):
+        puzzle, linked = linked_by_count(puzzle)
+        if linked:
+            verdict["linkedByCount"] = linked
     # JOIN_UNFILED: a reading short of clues that fills a light the stored unfiled copy leaves blank is taken with the copy's own clues.
-    if puzzles and not verdict.get("answersOnly") and not complete(puzzle):
+    if puzzles and not verdict.get("answersOnly") and (not complete(puzzle) or verdict.get("cutClues")):
         try:
             out_copy = path(("out", puzzle["id"]), series, puzzles)
             joined = joined_unfiled(puzzle, json.loads(out_copy.read_text()), verdict) if out_copy.exists() else None
@@ -44264,6 +44339,11 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
         if joined is not None:
             puzzle, took = joined
             verdict["joinedUnfiled"] = took
+            if verdict.get("cutClues"):
+                if cut := cut_rejudged(verdict, puzzle, set(took)):
+                    verdict["cutClues"] = cut
+                else:
+                    del verdict["cutClues"]
     # An answers-only reading (answers_only) is the held file's own clues, already in the corpus: its
     # answers merge into the held file whatever complete() says of those clues. complete() also refuses
     # a clue with a word OCR made up (suspect), which answers_only does not check, so with --out such a
@@ -45004,7 +45084,8 @@ def joined_unfiled(puzzle, old, verdict=None):
     doubt_old = doubted(old) - named_lights(old)
     take = {k for k, e in mine.items() if text(e) and not text(was[k]) and k not in doubt_new and not ocr_clues.bled(text(e))}
     back = {k for k, e in mine.items() if not text(e) and text(was[k]) and k not in doubt_old and not ocr_clues.bled(text(was[k]))}
-    if not take:
+    cut = set(verdict.get("cutClues") or ())
+    if not take and not cut:  # JOIN_CUT: a clue held cut may take the copy's whole clue instead (cut_rejudged)
         return None
     shared = [k for k in mine if text(mine[k]) and text(was[k])]
     alike = [k for k in shared if words_of(text(mine[k])) == words_of(text(was[k]))]
@@ -45025,7 +45106,23 @@ def joined_unfiled(puzzle, old, verdict=None):
     keep_held_annotations(joined, old)
     if old.get("preamble"):
         joined["preamble"] = old["preamble"]
+    if not take and not cut & {*back, *kept}:
+        return None
     return joined, sorted({*back, *kept})
+
+
+def cut_rejudged(verdict, puzzle, replaced):
+    """The verdict's cutClues once `puzzle` (a reading joined with the unfiled copy: joined_unfiled) has replaced the clues `replaced`:
+    a light whose fresh clue still stands stays cut; a light whose clue is now the copy's is cut only where the page's cached readers
+    (verdict["cutKey"]) show that clue cut (cut_clues, the very test of the read). decide() judged the fresh reading's clues before
+    keep_held_clues laid the copy's over them, so the file held whole text under a cut verdict. A page whose cuts came from the
+    archive's own text (nationCheck) is left as it was."""
+    cut = verdict.get("cutClues") or []
+    key = verdict.get("cutKey")
+    if not cut or not key or not replaced or str(verdict.get("nationCheck") or "").startswith("flagged"):
+        return list(cut)
+    again = set(cut_clues(readers_of(key), puzzle))
+    return sorted(k for k in cut if k not in replaced or k in again)
 
 
 def named_lights(old):

@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+# HELD_WHOLE: the checks that held clean pages unfiled, each by its owner (not run by the author: pure functions on made-up data).
+#
+#     python3 tests/test_held_whole.py
+#
+# - ocr_clues.suspect: a repeated word asPrinted keeps stands; a lone letter does not, whatever the readers print.
+# - crop_window.clipped_edge: a clear gutter from the window's own right edge is no clip; ink past the edge, then a gutter, is.
+# - fa.linked_by_count / count_faults: a count that cuts into the leader and the "See N" lights at it is a linked answer (the leader's own
+#   words may name the partners); a count that fits no lights is not.
+# - fa.cut_rejudged: a cut light the unfiled copy replaced is judged again by the cached readers; no key, no change.
+# - ocr_clues.unspecked: a lone underscore between words goes, a printed blank (a run) stays.
+import _path  # puts tools/ on sys.path
+import os
+import sys
+import tempfile
+
+TMP = tempfile.mkdtemp(prefix="held_whole_")
+os.environ["HOME"] = TMP
+os.environ["CT_DOWNLOADS"] = TMP
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(os.path.join(ROOT, "tools"))
+
+import crop_window
+import file_archive_org_puzzles as fa
+import numpy as np
+import ocr_clues
+from PIL import Image
+
+fails = 0
+
+
+def check(name, ok, detail=""):
+    global fails
+    fails += not ok
+    print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
+
+
+# suspect: repeated word asPrinted keeps; lone letter stays flagged
+pun = "Island where Persian king invested Persian capital"
+check("repeat flagged unprinted", [w for _, w in ocr_clues.suspect(pun)] == ["an earlier word repeated inside the clue"], ocr_clues.suspect(pun))
+check("repeat stands when asPrinted keeps it", ocr_clues.suspect(pun, printed=["Persian"]) == [], ocr_clues.suspect(pun, printed=["Persian"]))
+lone = "freed f not at a seance"
+check("lone letter stays flagged though printed", ocr_clues.suspect(lone, printed=["f"]) != [], ocr_clues.suspect(lone, printed=["f"]))
+
+# clipped_edge: white page, words ending at the window's right edge
+x0, top, x1, bottom = 100, 100, 400, 400
+words = [(150, top + 30 * k, x1, top + 30 * k + 20, f"{k + 1} Clue") for k in range(crop_window.CUT + 1)]
+page = np.full((600, 1000), 255, dtype=np.uint8)
+check("gutter at the window's own edge is no clip", crop_window.clipped_edge(Image.fromarray(page), words, (x0, top, x1, bottom)) is None)
+page[:, x1:x1 + 4] = 0  # ink runs on past the edge, the gutter after it
+got = crop_window.clipped_edge(Image.fromarray(page), words, (x0, top, x1, bottom))
+check("ink past the edge then a gutter is a clip", got is not None and got > x1, got)
+
+
+# linked_by_count
+def entry(n, d, length, text, enum=None, **more):
+    clue = {"text": text}
+    if enum:
+        clue["enumeration"] = enum
+    return {"number": n, "direction": d, "position": {"x": 0, "y": 0}, "length": length, "clue": clue, **more}
+
+
+def puzzle(lead_text, enum="4,3"):
+    return {"id": "x-1", "number": 1, "entries": [entry(1, "across", 4, lead_text, enum), entry(2, "down", 3, "See 1"),
+                                                  entry(3, "down", 5, "Another clue", "5")]}
+
+
+p = puzzle("Something old")
+check("count fault before the link", "1-across" in fa.count_faults(p), fa.count_faults(p))
+q, linked = fa.linked_by_count(p)
+check("linked by count", linked == ["1-across"] and q["entries"][0].get("group") == ["1-across", "2-down"], (linked, q["entries"][0].get("group")))
+check("no count fault once linked", not fa.count_faults(q), fa.count_faults(q))
+check("the reading itself is not changed", "group" not in p["entries"][0])
+q2, linked2 = fa.linked_by_count(puzzle("and 2 down. Something old"))
+check("a leader naming its partner is linked by its count", linked2 == ["1-across"], linked2)
+q3, linked3 = fa.linked_by_count(puzzle("Something old", "4,5"))
+check("a count that cuts into no lights links nothing", linked3 == [], linked3)
+q4, linked4 = fa.linked_by_count(puzzle("Something old", "4;3"))
+check("a semicolon the cells call a comma is linked", linked4 == ["1-across"] and q4["entries"][0]["clue"]["enumeration"] == "4,3", (linked4, q4["entries"][0]["clue"]))
+
+# cut_rejudged
+v = {"cutClues": ["3-across", "5-down"], "cutKey": "1999-01-01_1"}
+check("cut verdict unchanged where nothing was replaced", fa.cut_rejudged(v, {"entries": []}, set()) == ["3-across", "5-down"])
+check("cut verdict unchanged with no cutKey", fa.cut_rejudged({"cutClues": ["3-across"]}, {"entries": []}, {"3-across"}) == ["3-across"])
+check("cut verdict unchanged where the archive text flagged", fa.cut_rejudged({**v, "nationCheck": "flagged 3-across"}, {"entries": []}, {"3-across"}) == ["3-across", "5-down"])
+check("a replaced light with no cached readers is no longer cut; the other stays",
+      fa.cut_rejudged(v, {"entries": [entry(3, "across", 4, "A whole clue", "4")]}, {"3-across"}) == ["5-down"], fa.cut_rejudged(v, {"entries": []}, {"3-across"}))
+
+# unspecked
+check("underscore between words goes", ocr_clues.unspecked("Offal_ which is pooled") == "Offal which is pooled")
+check("underscore before a word goes", ocr_clues.unspecked("Cyclist going round the _bend?") == "Cyclist going round the bend?")
+check("a printed blank stays", ocr_clues.unspecked("Freedom and _____") == "Freedom and _____")
+
+# whole_now refuses a file not this tool's
+check("whole_now refuses another tool's file", fa.whole_now({"entries": [entry(1, "across", 4, "Something old", "4")], "source": {"acquiredBy": "x"}}, "a_1") is False)
+
+print("FAILED" if fails else "all ok")
+sys.exit(1 if fails else 0)
