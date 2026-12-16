@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "26 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "26 entries, 49 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-down": "SPINBOWLER",
    "2-down": "BLOWUP",
@@ -47,6 +47,9 @@
    "26-across": "EIRE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +69,35 @@
      }
     ]
    },
-   "solution": "SPINBOWLER"
+   "solution": "SPINBOWLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His deliveries will often have broken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His deliveries will often have broken",
+       "at": 0,
+       "note": "in cricket a delivery is a ball sent down to the batter, and it breaks when it changes direction on pitching"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless courier keeps turning up with smashed parcels.",
+     "walkthrough": "Deliveries in cricket are balls sent down to the batter. One that 'breaks' turns sideways after it bounces, which is what this man is trying to achieve.",
+     "definitionFit": "A slow cricketer who twists the ball with fingers or wrist makes it turn off the pitch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deliveries"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +117,59 @@
      }
     ]
    },
-   "solution": "BLOWUP"
+   "solution": "BLOWUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enlarge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British Library",
+       "at": 8,
+       "gives": "BL",
+       "note": "BL is the usual abbreviation for the British Library"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 29,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "work",
+         "at": 24,
+         "gives": "OP",
+         "note": "op is short for opus, a musical or artistic work"
+        },
+        {
+         "words": "Chinese emperor",
+         "at": 35,
+         "gives": "WU",
+         "note": "Wu was the name of several rulers of China, notably one of the Han dynasty"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book on an ancient ruler of China is to be reissued in a larger format.",
+     "walkthrough": "'About' looks like the subject of the British Library's book, but here it means 'around'.",
+     "definitionFit": "To enlarge a photograph is to make a bigger print of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,7 +183,52 @@
     "text": "Censure style of furniture with a decoration underneath",
     "enumeration": "8"
    },
-   "solution": "REPROACH"
+   "solution": "REPROACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Censure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "underneath",
+       "at": 45,
+       "note": "in a down entry, something underneath comes lower in the grid, so it is written later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "style of furniture",
+       "at": 8,
+       "gives": "REPRO",
+       "note": "repro is short for reproduction, describing modern furniture made in an antique style"
+      },
+      {
+       "words": "a",
+       "at": 32
+      },
+      {
+       "words": "decoration",
+       "at": 34,
+       "gives": "CH",
+       "note": "CH stands for Companion of Honour, a British award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to a design of chair with ornament on its underside.",
+     "walkthrough": "The decoration is worn by a person, not carved on a chair: the Companion of Honour is a British award.",
+     "definitionFit": "To censure someone is to express disapproval or blame, as a rebuke does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decoration"
+    }
+   }
   },
   {
    "number": 4,
@@ -113,6 +241,68 @@
    "clue": {
     "text": "Painter takes in start of Indian woman's festival",
     "enumeration": "6"
+   },
+   "solution": "DIWALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "festival",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 8,
+       "note": "to take something in is to absorb it, so one piece holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Painter",
+       "at": 0,
+       "gives": "DALI",
+       "note": "Salvador Dali was the Spanish Surrealist artist"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "start of",
+           "at": 17,
+           "note": "the start of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Indian",
+           "at": 26
+          }
+         ]
+        },
+        {
+         "words": "woman",
+         "at": 33,
+         "gives": "W"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist watches the opening of a celebration held by a woman from India.",
+     "walkthrough": "'Indian woman's festival' reads as one phrase, but only 'festival' defines; 'Indian' still hints at where it is celebrated.",
+     "definitionFit": "The Hindu celebration of lights, held each autumn, is a major religious holiday."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -127,7 +317,30 @@
     "text": "Shakespearian character, one taking the lead",
     "enumeration": "8"
    },
-   "solution": "BASSANIO"
+   "solution": "BASSANIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearian character",
+      "at": 0,
+      "meaning": "a person in one of the plays, here the suitor of Portia in The Merchant of Venice"
+     },
+     {
+      "text": "one taking the lead",
+      "at": 25,
+      "meaning": "Portia's suitors must choose between caskets of gold, silver and lead, and this man picks the one made of the dull metal"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Lead' looks like the principal part in a play, but it is the metal: in The Merchant of Venice, Portia's hand goes to the suitor who chooses the lead casket.",
+     "definitionFit": "Portia's successful suitor in The Merchant of Venice wins her by choosing the casket of base metal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 6,
@@ -141,7 +354,38 @@
     "text": "Map showing part of the upland",
     "enumeration": "4"
    },
-   "solution": "PLAN"
+   "solution": "PLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Map",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "showing part of",
+       "at": 4,
+       "note": "showing part of something means displaying only a stretch of it, so some consecutive letters are on view"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the upland",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chart covers one section of the hill country.",
+     "definitionFit": "A map of a building or town is a diagram drawn from above."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -155,7 +399,52 @@
     "text": "Surgical procedure by a student discovers stone",
     "enumeration": "4"
    },
-   "solution": "OPAL"
+   "solution": "OPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stone",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 19,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Surgical procedure",
+       "at": 0,
+       "gives": "OP",
+       "note": "op is short for operation"
+      },
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "words": "student",
+       "at": 24,
+       "gives": "L",
+       "note": "L stands for learner, as on a learner driver's plates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trainee surgeon operates and finds something lodged in the patient.",
+     "walkthrough": "After an operation, the 'stone' seems to be one in a kidney or gall bladder; it is the kind a jeweller sets.",
+     "definitionFit": "This milky, iridescent gem is used in jewellery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stone"
+    }
+   }
   },
   {
    "number": 8,
@@ -166,10 +455,55 @@
    },
    "length": 10,
    "clue": {
-    "text": "Apt to be removed, I venture ret-respectively to send a message",
+    "text": "Apt to be removed, I venture retrospectively to send a message",
     "enumeration": "10"
    },
-   "solution": "ERADICABLE"
+   "solution": "ERADICABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apt to be removed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retrospectively",
+         "at": 29,
+         "note": "retrospectively means looking backwards, so the letters concerned are read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I venture",
+         "at": 19,
+         "gives": "IDARE",
+         "note": "to venture is to dare, so a person speaking of themselves says I dare"
+        }
+       ]
+      },
+      {
+       "words": "to send a message",
+       "at": 45,
+       "gives": "CABLE",
+       "note": "to cable is to send a telegram"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone likely to be dismissed gets in touch after the event.",
+     "definitionFit": "Something that can be wiped out or rooted up is capable of being removed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retrospectively"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +527,35 @@
      }
     ]
    },
-   "solution": "ALPHAANDOMEGA"
+   "solution": "ALPHAANDOMEGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extremes shown by Aristotle and Plato?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Extremes shown by Aristotle and Plato?",
+       "at": 0,
+       "note": "the Greek names of the letters at the two far ends of their alphabet; the phrase 'Aristotle and Plato' itself starts with A and finishes with O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two philosophers are accused of holding extreme views.",
+     "walkthrough": "The extremes are alphabetical, not philosophical: both men wrote in Greek. The words 'Aristotle and Plato' also open with A and close with O.",
+     "definitionFit": "The first and last letters of the Greek alphabet stand for the beginning and the end."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Extremes"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +569,59 @@
     "text": "Show unwarranted curiosity about Welsh doctor's bloomer",
     "enumeration": "8"
    },
-   "solution": "SNOWDROP"
+   "solution": "SNOWDROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bloomer",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Show unwarranted curiosity",
+       "at": 0,
+       "gives": "SNOOP",
+       "note": "to snoop is to pry into other people's business"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Welsh",
+         "at": 33,
+         "gives": "W"
+        },
+        {
+         "words": "doctor",
+         "at": 39,
+         "gives": "DR",
+         "note": "Dr is the abbreviated title of a doctor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is nosy about an embarrassing mistake, or an undergarment, belonging to a Cardiff medic.",
+     "walkthrough": "A 'bloomer' might be a blunder or a piece of old-fashioned underwear; here it is simply something that blooms.",
+     "definitionFit": "A bloomer can be a flower, and this white one blooms in late winter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +635,39 @@
     "text": "Agree when told to go",
     "enumeration": "6"
    },
-   "solution": "ASSENT"
+   "solution": "ASSENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "when",
+       "at": 6,
+       "gives": "AS",
+       "note": "as can mean when, as in 'as I was leaving'"
+      },
+      {
+       "words": "told to go",
+       "at": 11,
+       "gives": "SENT",
+       "note": "someone sent has been ordered to go somewhere"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes no fuss on being ordered to leave.",
+     "definitionFit": "To agree to a proposal is to give it one's approval."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +687,53 @@
      }
     ]
    },
-   "solution": "HOOPLA"
+   "solution": "HOOPLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fair game",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "House",
+       "at": 0,
+       "gives": "HO"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "smashed up",
+         "at": 23,
+         "note": "something smashed up is broken into pieces, so the letters end up in a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seven characters",
+         "at": 6,
+         "gives": "OPAL",
+         "note": "the number points to the entry at seven across, whose characters are its letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A household of seven people, all badly injured, is thought a legitimate target.",
+     "walkthrough": "'Seven' is not a count but a clue number: the characters are the letters of 7 across. 'Fair game' is literal, a game at a fair.",
+     "definitionFit": "Throwing rings over prizes is a traditional stall at a funfair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fair"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +747,56 @@
     "text": "Transfer a legal right to eat bananas",
     "enumeration": "8"
    },
-   "solution": "ALIENATE"
+   "solution": "ALIENATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transfer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9
+      },
+      {
+       "words": "legal right",
+       "at": 11,
+       "gives": "LIEN",
+       "note": "a lien is a right to keep someone's property until a debt is paid"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bananas",
+         "at": 30,
+         "note": "bananas is slang for crazy, so the letters go wild and change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eat",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone signs over their lawful entitlement to consume fruit.",
+     "walkthrough": "The fruit is a distraction: 'bananas' is the slang for crazy. The definition is a sense from property law.",
+     "definitionFit": "In law, this verb means to pass ownership of property to somebody else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bananas"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +816,30 @@
      }
     ]
    },
-   "solution": "TAKEORDERS"
+   "solution": "TAKEORDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clergymen must",
+      "at": 0,
+      "meaning": "what is required of anyone entering the priesthood: being ordained"
+     },
+     {
+      "text": "do as they're told",
+      "at": 15,
+      "meaning": "to obey commands, as a junior soldier does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one sentence about obedient priests. Entering the ministry and obeying commands are described by the same phrase.",
+     "definitionFit": "Being ordained is required of priests, and the same phrase describes obeying a superior's instructions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "told"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +859,35 @@
      }
     ]
    },
-   "solution": "LAUGHINGSTOCK"
+   "solution": "LAUGHINGSTOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raised on the hyena farm?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Raised on the hyena farm?",
+       "at": 0,
+       "note": "hyenas are famous for a cry like human mirth, and animals bred on a farm are its livestock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody had an unusual childhood among wild animals kept by a farmer.",
+     "walkthrough": "Hyenas are known for a cry like human mirth, and animals reared on a farm are its stock. Put together they give an object of ridicule.",
+     "definitionFit": "Farm animals are livestock, and hyenas are noted for their giggling cry; the usual meaning is a figure of fun."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Raised"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +901,61 @@
     "text": "Implements mostly stretchy, seen in America",
     "enumeration": "8"
    },
-   "solution": "UTENSILS"
+   "solution": "UTENSILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Implements",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 28,
+       "note": "something seen in a place is located inside it, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "America",
+       "at": 36,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 11,
+         "note": "mostly means not entirely, so a word loses its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stretchy",
+         "at": 18,
+         "gives": "TENSILE",
+         "note": "tensile means capable of being stretched"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elastic tools are found chiefly in the United States.",
+     "definitionFit": "Implements are tools, especially those used in a kitchen."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -323,7 +969,35 @@
     "text": "Prepared to do a deal",
     "enumeration": "8"
    },
-   "solution": "SHUFFLED"
+   "solution": "SHUFFLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prepared to do a deal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prepared to do a deal",
+       "at": 0,
+       "note": "the deal is a distribution of playing cards, and this is what was done to the pack beforehand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A negotiator is willing to come to terms.",
+     "walkthrough": "'Prepared' looks like an adjective meaning willing, and 'deal' like business. Read 'prepared' as a past-tense verb and the deal takes place at a card table.",
+     "definitionFit": "Mixing up the pack is how a card player gets ready to hand out the cards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 18,
@@ -337,7 +1011,57 @@
     "text": "Notes made by President visiting Georgia, perhaps",
     "enumeration": "8"
    },
-   "solution": "ARPEGGIO"
+   "solution": "ARPEGGIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "visiting",
+       "at": 24,
+       "note": "a visitor goes into a place, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 42,
+         "note": "perhaps suggests that other possibilities exist, so the letters may be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Georgia",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "President",
+       "at": 14,
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A head of state jots down some thoughts on a trip to Tbilisi or Atlanta.",
+     "walkthrough": "The notes are musical, not written by a statesman on tour.",
+     "definitionFit": "The notes of a chord played one after another form this musical figure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notes"
+    }
+   }
   },
   {
    "number": 19,
@@ -351,7 +1075,47 @@
     "text": "One of three counties is supporting Macbeth",
     "enumeration": "6"
    },
-   "solution": "GLAMIS"
+   "solution": "GLAMIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Macbeth",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supporting",
+       "at": 25,
+       "note": "in a down entry, a supporting piece stands beneath the other one, so it is written later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One of three counties",
+       "at": 0,
+       "gives": "GLAM",
+       "note": "Glam is short for Glamorgan, and Wales had Mid, South and West counties of that name from 1974 to 1996"
+      },
+      {
+       "words": "is",
+       "at": 22,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local authority is backing a production of a Shakespeare play.",
+     "walkthrough": "Mid, South and West Glamorgan were Welsh counties when this clue appeared. Macbeth is the man, not the play: he is named here by his title as a Scottish thane.",
+     "definitionFit": "Macbeth is thane of this place when Shakespeare's play begins, and nobles are addressed by their lands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Macbeth"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,7 +1129,44 @@
     "text": "Result you get by undermining Trade Union shop",
     "enumeration": "6"
    },
-   "solution": "UPSHOT"
+   "solution": "UPSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result you get",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "undermining",
+       "at": 18,
+       "note": "undermining weakens a structure until it collapses, so the letters fall into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trade Union",
+       "at": 30,
+       "gives": "TU"
+      },
+      {
+       "words": "shop",
+       "at": 42
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sabotaging organised labour at a workplace has its consequences.",
+     "definitionFit": "The final outcome of a series of events is the result they bring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shop"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,7 +1180,35 @@
     "text": "Age almost always means this, trichologically",
     "enumeration": "6"
    },
-   "solution": "SILVER"
+   "solution": "SILVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Age almost always means this, trichologically",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Age almost always means this, trichologically",
+       "at": 0,
+       "note": "trichology is the study of hair, so this is the colour it tends to turn in later life; the word Age almost complete is Ag, a chemical symbol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hair specialist makes a gloomy remark about growing old.",
+     "walkthrough": "Trichology is the study of hair, so the clue asks what colour age brings. 'Age almost' is also Ag, the chemical symbol for the metal.",
+     "definitionFit": "Hair commonly turns this greyish, metallic shade as people grow old."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "almost"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +1222,41 @@
     "text": "Regular payments for every person working under water",
     "enumeration": "6"
    },
-   "solution": "SUBSEA"
+   "solution": "SUBSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "working under water",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Regular payments",
+       "at": 0,
+       "gives": "SUBS",
+       "note": "subs are subscriptions, paid regularly to a club or society"
+      },
+      {
+       "words": "for every person",
+       "at": 17,
+       "gives": "EA",
+       "note": "ea is short for each, meaning per person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every diver on the job receives a steady wage.",
+     "walkthrough": "'Working' seems to describe the people being paid, but it belongs with the definition, as in equipment for the oil industry.",
+     "definitionFit": "Equipment or engineers operating beneath the waves, as in the offshore oil industry, are described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "working"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1270,53 @@
     "text": "One uranium container overturned",
     "enumeration": "4"
    },
-   "solution": "UNIT"
+   "solution": "UNIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "uranium",
+       "at": 4,
+       "gives": "U",
+       "note": "U is the chemical symbol for uranium"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "overturned",
+         "at": 22,
+         "note": "overturned means tipped upside down, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "container",
+         "at": 12,
+         "gives": "TIN",
+         "note": "a tin is a metal container for food"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drum of nuclear material has been knocked over.",
+     "walkthrough": "'One' seems to count the containers, but it is the definition.",
+     "definitionFit": "The number one is the basic single quantity from which others are counted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 24,
@@ -418,10 +1327,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Rake with shot, fine lead parti",
+    "text": "Rake with shot, fine lead parting",
     "enumeration": "8"
    },
-   "solution": "ENFILADE"
+   "solution": "ENFILADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rake with shot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "parting",
+       "at": 26,
+       "note": "parting means separating, so the letters come away from one another and settle elsewhere"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fine lead",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garden tool and some fine pellets of metal are coming apart.",
+     "walkthrough": "'Rake' looks like a garden tool or a rogue, but with 'shot' it is a military verb: to sweep a line of troops with gunfire from end to end.",
+     "definitionFit": "To sweep a trench or line of soldiers with gunfire along its whole length is a military tactic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rake"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1377,48 @@
     "text": "Somehow inveigle a beginner into a state of servitude",
     "enumeration": "10"
    },
-   "solution": "VILLEINAGE"
+   "solution": "VILLEINAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a state of servitude",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Somehow",
+       "at": 0,
+       "note": "somehow means in one way or another, so the letters may be put in some other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inveigle",
+       "at": 8
+      },
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "words": "beginner",
+       "at": 19,
+       "gives": "L",
+       "note": "L stands for learner, as on a learner driver's plates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice is tricked into becoming a slave.",
+     "definitionFit": "Under the feudal system, a serf was bound to a lord in this condition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1432,41 @@
     "text": "Lake back in Ireland",
     "enumeration": "4"
    },
-   "solution": "EIRE"
+   "solution": "EIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ireland",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 5,
+       "note": "back means in the direction of the rear, so the letters are read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lake",
+       "at": 0,
+       "gives": "ERIE",
+       "note": "Erie is one of the Great Lakes of North America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stretch of water lies at the rear of an Irish landscape.",
+     "definitionFit": "This is the Irish-language name of the country, used on its stamps and coins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   }
  ]
 }
