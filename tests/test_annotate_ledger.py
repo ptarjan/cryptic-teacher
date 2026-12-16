@@ -57,6 +57,9 @@ check(L.should_wake(flat[:5] + [thin], None, quiet, now)[0] is not None, True,
       "a thin bad row merges with the row before and still wakes")
 check(L.should_wake([dict(thin, clues=10), dict(thin, clues=10)], None, quiet, now)[0], None,
       "under 50 clues even merged: noise, quiet")
+redo = dict(bad[-1], sessions=25)
+check(L.should_wake(flat[:5] + [redo], None, quiet, now)[0], None,
+      "a run of small redo sessions (4 clues each against 10) is not a slowdown")
 
 # 33% over best; the 0.010 rise is over 2 sigma (0.0094) of the six rolling levels
 worse = [row(i, 0.030) for i in range(1, 3)] + [row(i, 0.040) for i in range(3, 7)]

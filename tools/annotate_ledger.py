@@ -115,6 +115,9 @@ ROLL = 3              # max rows merged to reach MIN_CLUES (was: always the last
 MIN_CLUES = 50        # a window thinner than this is noise: never wakes
 AFTER_COMMIT_ROWS = 2  # re-judge this many rows after an annotate-code commit (was 3)
 REGRESS = 0.10
+SMALL_SESSIONS = 0.5  # a window whose sessions hold under this x the usual clues (redo of a few hints a puzzle)
+                      # pays the fixed start-up of a session over fewer clues: its s/clue says nothing of the code
+USUAL_ROWS = 20       # the rows whose median clues/session is "usual"
 NOISE_SIGMAS = 2      # the best of a noisy series is biased low: a rise must also clear 2 sigma of the rolling levels
 COOLDOWN_H = 1        # was 4
 # Payback gate: wake when fixing the top cause is expected to save more than the fix costs.
@@ -348,6 +351,7 @@ def should_wake(rows, since_commit, state, now, no_lever=None):
     time (wall_min, and wall_after_check_min per cause) are judged in wall time: the level is
     wall s/clue, the payback burn-hours saved vs agent-minutes to fix. Older rows fall back to
     dollars."""
+    usual = statistics.median([per_session([r]) for r in rows[-USUAL_ROWS:]] or [0])
     if since_commit:
         rows = [r for r in rows if parse(r["end"]) >= parse(since_commit)]
     need = AFTER_COMMIT_ROWS if since_commit else 1
@@ -400,6 +404,9 @@ def should_wake(rows, since_commit, state, now, no_lever=None):
         if muted(rec, per_clue, now, wall_s if timed else None):
             return None, f"{pay} - marked no-lever ({investigated(rec)}), under {NO_LEVER_RISE}x and {NO_LEVER_DAYS} days"
         return pay, facts
+    if per_session(last) < SMALL_SESSIONS * usual:
+        return None, (f"{per_session(last):.1f} clues a session against the usual {usual:.1f}: "
+                      f"small redo sessions, not comparable; {pay} - not worth a fix")
     if cur_wall is not None and best_wall:
         noise = noise_band(wall_rolls)
         if regressed(cur_wall, best_wall, noise):
@@ -419,6 +426,12 @@ def should_wake(rows, since_commit, state, now, no_lever=None):
         return None, (f"${cur:.3f}/clue is {cur / best - 1:+.0%} over best ${best:.3f} but "
                       f"{held_by(cur, best, noise, '.3f')}; {pay} - not worth a fix")
     return None, f"${cur:.3f}/clue within 10% of best ${best:.3f}; {pay} - not worth a fix"
+
+
+def per_session(rows):
+    """Clues per session over rows; 0 without sessions."""
+    n = sum(r.get("sessions") or 0 for r in rows)
+    return sum(r.get("clues") or 0 for r in rows) / n if n else 0.0
 
 
 def noise_band(levels):
