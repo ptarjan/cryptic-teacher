@@ -84,4 +84,28 @@ fheld = {13282: D("2010-01-14"), 13284: D("2010-01-16")}
 ff = {"date": "2010-01-15", "puzzles": [{"number": 13263}], "solutions": [{"number": 13263}]}
 check("FT: a heading misread with its title is dropped by the date", [], fa.ft_vetted(ff, fheld))
 check("FT without held neighbours: as before", [13263], [s["number"] for s in fa.ft_vetted(ff)])
+# telegraph-22835 (1999-06-17): 1999-10-13's page prints "Solution to No. 22,935" under its own title 22,936; the scan read the
+# heading 22,835, so 22,835 took 7 answers of 22,935's grid (CURTAIN for SEAPORT at 9-across) and its own right grid
+# (32 of 32 lights, read from 06-18's page) was refused as "other words than 7 held answers".
+oct13 = {"date": "1999-10-13", "puzzles": [{"number": 22936}], "solutions": [{"number": 22835}]}
+oheld = {22935: D("1999-10-12"), 22937: D("1999-10-14")}
+check("a heading read 22,835 under title 22,936 is the printed 22,935 (dated)", [22935],
+      [s["number"] for s in fa.telegraph_vetted(oct13, oheld)])
+check("a heading read 22,835 under title 22,936 is the printed 22,935 (no neighbours)", [22935],
+      [s["number"] for s in fa.telegraph_vetted(oct13)])
+seven = {"2-down": "PARTIAL", "7-down": "AMATEUR", "9-across": "CURTAIN", "10-across": "COLLATE", "20-down": "RIOTACT",
+         "25-across": "OLIVINE", "26-across": "TRAVAIL"}
+right = {"2-down": "MEANDER", "7-down": "CHIMERA", "9-across": "SEAPORT", "10-across": "RESPITE", "20-down": "ORATORY",
+         "25-across": "DRAUGHT", "26-across": "BLOWOUT"}
+filler = {f"{100 + i}-down": "WORD" for i in range(25)}
+lights = [(k, v) for k, v in {**right, **filler}.items()]
+ents35 = [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "position": {"x": 0, "y": 40 + i}, "length": 7,
+           "clue": {"enumeration": "7"}, "solution": seven.get(k)} for i, (k, _) in enumerate(lights)]
+read35 = {k: v for k, v in lights}
+check("22,835's own 32-light grid is not refused for the 7 stranger answers held", None,
+      fa.wrong_grid(ents35, read35, "telegraph", 22835))
+old35 = {"id": "telegraph-22835", "source": {"acquiredBy": fa.TOOL}, "solutions": {"origin": "published"},
+         "entries": [dict(e) for e in ents35]}
+new35 = {"entries": [{**e, "solution": read35[f"{e['number']}-{e['direction']}"]} for e in ents35]}
+check("the 7 stranger answers are blanked for it", sorted(seven), fa.clear_outvoted(old35, new35, {}))
 sys.exit(1 if fails else 0)
