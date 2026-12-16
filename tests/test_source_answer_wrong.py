@@ -48,7 +48,7 @@ import provenance
 import puzzle_integrity as pi
 import validate_annotations as V
 from check_source_answer_table import row_problems
-from groups import entry_id
+from groups import entry_id, is_pointer
 
 fails = 0
 
@@ -211,6 +211,12 @@ def doubled_start(served, printed, why):
                for m in re.finditer(r"([^\W\d_]{2,})[-',]*\s*", served))
 
 
+def cut_pointer(served, printed):
+    """Whether a row only cuts what ran on after a linked light's bare pointer ("See 19 words required. Copies ..."
+    to "See 19"): the pointer itself is as served, so no clue is reworded."""
+    return is_pointer(printed) and re.match(re.escape(printed) + r"(?!\w)", served) is not None
+
+
 print("every SOURCE_CLUE_WRONG key holds its printed clue on disk")
 bad = []
 for (pid, eid), (served_clue, printed, why) in fetcher.SOURCE_CLUE_WRONG.items():
@@ -229,6 +235,7 @@ for (pid, eid), (served_clue, printed, why) in fetcher.SOURCE_CLUE_WRONG.items()
     puz = path and fetcher.read_puzzle_file(path)
     if puz and puz["source"].get("retrievedFrom") in provenance.OCR_CHANNELS and \
             not V.page_read(why) and not doubled_start(served_clue, printed, why) and \
+            not cut_pointer(served_clue, printed) and \
             V.ocr_misread_edits(served_clue, printed) > V.OCR_MISREAD_EDITS:
         bad.append(f"{pid} {eid}: an OCR clue reworded, not a misread mended")
 same("every clue key holds on disk and corrects something", "; ".join(bad) or "none", "none")
@@ -237,6 +244,10 @@ same("every clue key holds on disk and corrects something", "; ".join(bad) or "n
 # a bare OCR misread row, or evidence that only resembles the prefix, may not.
 same("a scan read is a page read", V.page_read(V.SCAN_READ + "the page prints it whole"), True)
 same("a page-readings row is a page read", V.page_read(V.PAGE_READINGS + "the cached line readings ch, en5 hold it"), True)
+same("a page-text row is a page read", V.page_read(V.PAGE_TEXT + "archive.org's own text of the issue prints it"), True)
+same("words run on after a pointer are cut, not reworded", cut_pointer("See 19 words required. Copies", "See 19"), True)
+same("another pointer is a rewording", cut_pointer("See 191 words required", "See 19"), False)
+same("a clue cut short is a rewording", cut_pointer("See where you might get beat up", "See where"), False)
 same("an OCR misread row is no page read", V.page_read("OCR misread: the feed has 'x' where the clue needs 'y'"), False)
 same("the old mend evidence, unprefixed, is no page read", V.page_read("The page's cached readings ch, en5 hold it"), False)
 same("a multi-word reword is over the misread limit",

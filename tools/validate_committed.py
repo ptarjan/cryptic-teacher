@@ -393,12 +393,16 @@ SCAN_READ = "Scan reads: "
 #: OCR_MISREAD_EDITS letters; what it asserts is checked where the row is written, not by this prefix.
 PAGE_READINGS = "Page readings: "
 
+#: How the evidence opens of a row whose clue was taken from archive.org's own text of the printed page (The Nation's
+#: issues), naming the item: a second reading of the page, so it restores words our copy cut or took from a neighbour.
+PAGE_TEXT = "Page text: "
+
 
 def page_read(why):
     """Whether a SOURCE_CLUE_WRONG row's evidence says its clue was read off the printed page (SCAN_READ, by eye
-    off the crop; PAGE_READINGS, by the page's line readers), and so is no OCR misread to hold to
-    OCR_MISREAD_EDITS."""
-    return why.startswith((SCAN_READ, PAGE_READINGS))
+    off the crop; PAGE_READINGS, by the page's line readers; PAGE_TEXT, in archive.org's text of the page), and so
+    is no OCR misread to hold to OCR_MISREAD_EDITS."""
+    return why.startswith((SCAN_READ, PAGE_READINGS, PAGE_TEXT))
 
 
 def clue_row_problems(served, printed, why):
