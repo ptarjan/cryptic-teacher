@@ -69,6 +69,15 @@ rc=$?
 paused="no"
 [ "$rc" = 0 ] && grep -q "paused" <<<"$out" && [ ! -e "$pause_dir/wt" ] && paused="yes"
 check "a paused burn does not start or touch its worktree" "yes" "$paused"
+# Held to save usage until a time (tools/batch_hold.py usage): the same.
+rm "$pause_dir/prereset.pause"
+echo $(( $(date +%s) + 3600 )) >"$pause_dir/usage.hold"
+out="$(CT_PRERESET_PAUSE="$pause_dir/prereset.pause" CT_WORKTREE_ROOT="$pause_dir/wt" \
+  timeout 30 bash "$(dirname "$0")/../tools/prereset_backfill.sh" 2>&1)"
+rc=$?
+held="no"
+[ "$rc" = 0 ] && grep -q "held to save usage until" <<<"$out" && [ ! -e "$pause_dir/wt" ] && held="yes"
+check "a usage hold keeps the burn from starting" "yes" "$held"
 rm -rf "$pause_dir"
 
 if [ "$fails" -gt 0 ]; then echo "prereset lock: $fails check(s) failed"; exit 1; fi

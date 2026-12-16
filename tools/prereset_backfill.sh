@@ -99,6 +99,17 @@ if [ -z "${CT_PRERESET_STATE:-}" ] && [ -e "$PRERESET_PAUSE" ]; then
   fi
   exit 0
 fi
+# The usage hold (tools/batch_hold.py usage "<date time>"): the same, until the
+# epoch second in the file, whatever the week's usage reads or however it was reset.
+USAGE_HOLD="$(dirname "$PRERESET_PAUSE")/usage.hold"
+usage_held() {
+  local until
+  [ -s "$USAGE_HOLD" ] && read -r until <"$USAGE_HOLD" && [ "$(date +%s)" -lt "$until" ]
+}
+if [ -z "${CT_PRERESET_STATE:-}" ] && usage_held; then
+  echo "pre-reset backfill held to save usage until $(TZ=America/Edmonton date -d "@$(cat "$USAGE_HOLD")" '+%F %H:%M') ($USAGE_HOLD) — not starting"
+  exit 0
+fi
 # Every fire looks first at a burn that is alive but stuck, or dead with orphans
 # still holding its tree lease (tools/prereset_watch.sh), ahead of the lease
 # below, which would only say "holds its tree" and leave either one. It logs
@@ -559,7 +570,7 @@ STOP_AT=$(( RESET_AT - 300 ))
 echo "deadline $(python3 -c "import sys,time; print(time.strftime('%a %H:%M', time.localtime(int(sys.argv[1]))))" "$STOP_AT")"
 fi
 past_deadline() {
-  [ "$(date +%s)" -ge "$STOP_AT" ] || [ -e "$PRERESET_PAUSE" ]
+  [ "$(date +%s)" -ge "$STOP_AT" ] || [ -e "$PRERESET_PAUSE" ] || usage_held
 }
 # WAVE_FAILED_IDS is the runs that failed since the last pool checkpoint;
 # WAVE_WHAT the commit message prefix of the pool running now.
@@ -1827,7 +1838,7 @@ run_pool() {
   while :; do
     log_pipe_check
     if [ "$stop" = 0 ] && past_deadline; then
-      if [ -e "$PRERESET_PAUSE" ]; then echo "paused ($PRERESET_PAUSE) — stopping"; else echo "deadline reached — stopping"; fi
+      if [ -e "$PRERESET_PAUSE" ]; then echo "paused ($PRERESET_PAUSE) — stopping"; elif usage_held; then echo "held to save usage ($USAGE_HOLD) — stopping"; else echo "deadline reached — stopping"; fi
       weekly_read >/dev/null
       stop=1
       POOL_HOLD=1

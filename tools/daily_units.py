@@ -55,6 +55,13 @@ BACKFILLS = ("ft", "azed")
 #: short bookkeeping units (solutions, cache-sync, checks, minute, counts), none
 #: of which is the load a hold asks us to take off the machine.
 HOLD_CLS = ("claude", "backfill")
+
+
+def USAGE_HELD(unit):
+    """What the usage hold stops: every model unit but a new puzzle's hints."""
+    return unit.cls == "claude" and unit.tag != "fresh"
+
+
 #: Started from the main checkout, as the scheduler starts the tick:
 #: tools/nightly_worktree.sh takes the checkout a script runs from as the one
 #: whose state (CT_MAIN_CHECKOUT, the shared files) every tree links to.

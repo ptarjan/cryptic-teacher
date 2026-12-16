@@ -315,8 +315,12 @@ def tick(queue, dry=False):
     if hold_cls and batch_hold.say_once(queue):
         print(f"{queue}: batch hold since {batch_hold.since()} ({batch_hold.path()}): no {'/'.join(hold_cls)} "
               "unit starts until it is removed; running ones finish")
+    usage_held = getattr(mod, "USAGE_HELD", None) if batch_hold.usage_until() else None
+    if usage_held and batch_hold.say_once(queue, batch_hold.usage_path()):
+        print(f"{queue}: usage hold until {time.strftime('%F %H:%M', time.localtime(batch_hold.usage_until()))} "
+              f"({batch_hold.usage_path()}): optional model units wait")
     for unit, why in due_units(mod, ledger, now):
-        if unit.cls in hold_cls:
+        if unit.cls in hold_cls or (usage_held and usage_held(unit)):
             continue
         cap = mod.LIMITS.get(unit.cls)
         if (free is not None and free <= 0) or (cap is not None and per_cls.get(unit.cls, 0) >= cap):
