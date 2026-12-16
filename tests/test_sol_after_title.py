@@ -39,4 +39,11 @@ assert not read([[(648, 4094, 794, 4125, "resolution")], [(743, 4112, 864, 4150,
 # a line that starts above the heading's middle, or beside it, is no number line
 assert not read([[(693, 4361, 1002, 4404, "Solution TO PUZZLE")], [(779, 4340, 909, 4375, "No. 1,262")]], [1263])
 assert fa.SOL_OVER_NUMBER not in (fa.SOL_AFTER_TITLE, fa.FT_SOL_RUN_ON, fa.TELE_SOL_RUN_ON)
+# another Gale paper (not the Times): the heading's own box stands (span 0); a Gale Times page, or an edition with no Gale words, is none
+assert fa.sol_after_span(fa.Path("GaleSundayTimes1951UKEnglish/1951-02-04")) == 0
+assert fa.sol_after_span(fa.Path("GaleSundayTelegraph1982UKEnglish/1982-11-07")) == 0
+assert fa.sol_after_span(fa.Path("GaleIndependent1988UKEnglish/1988-02-10")) == 0
+assert fa.sol_after_span(fa.Path("GaleTimes1987UKEnglish/1987-01-06")) is None
+own = fa.titled_solutions(0)
+assert own([[(651, 4333, 972, 4376, "Solution TO PUZZLE"), (980, 4333, 1100, 4376, "No. 954")]], [955]) == [(954, (651, 4333, 1100, 4376))]
 print("ok")

@@ -10,7 +10,7 @@ a heading when the heading's lines are read as the print lays them out (1966-76 
   - the "No." and the number are two lines ("No." 4069, "1,505" 4069): each line under the heading is tried, not the first;
   - the heading torn to the lone word "Solution" over "No. 1,115", which solutions_over refuses as the two overlap down.
 The rest print no heading with the puzzle's number on the leaf at all (a Saturday prize on another host, a title misread by a digit).
-Due: the same rows as SOL_AFTER_TITLE's (a Gale FT or Telegraph scan under a current key with a title, of an edition that prints the
+Due: the same rows as SOL_AFTER_TITLE's (a Gale scan (not the Times) under a current key with a title, of an edition that prints the
 solution of a filed puzzle still lacking answers, read before the cutoff, whose cached words give sol_after_title a heading the scan
 lacks) but with no SOL_OVER_NUMBER stamp: the scans SOL_AFTER_TITLE already looked over gain what its narrower reading missed. A row
 the older reason is also due for stays its (specific_fix_reason)."""
@@ -50,7 +50,7 @@ def rescan(row):
     except ValueError:
         return False
     paper = fa.paper_of(d)
-    return (row.get("scanKey") in fa.current_keys(paper) and day in older().hosts(paper.series)
+    return (row.get("scanKey") in fa.current_keys(paper) and day in older().hosts(paper)
             and fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD))
             # only where the cached page words, read as sol_after_title reads them now, give a heading the scan lacks
             and fa.sol_after_title_gains(d, scan))

@@ -37,7 +37,7 @@ assert not fa.solution_over_number(above, {1004, 999})
 # the reason: a scan stamped SOL_OVER_NUMBER, a paper sol_after_title does not read, or one whose words give no heading is not due
 mod = reason("20261231_2359_sol_over_number")
 older = mod.older()
-older.hosts = lambda series: {datetime.date(1969, 7, 4)}
+older.hosts = lambda paper: {datetime.date(1969, 7, 4)}
 key = sorted(fa.current_keys(fa.GALE_FT))[0]
 row = {"edition": "GaleFT1969UKEnglish/1969-07-04", "inputs": "x", "scanKey": key, "verdicts": [], "readAt": "2026-11-01T00:00:00+00:00",
        "scan": {"date": "1969-07-04", "item": "GaleFT1969UKEnglish", "puzzles": [{"number": 1005, "leaf": 0, "box": [0, 0, 9, 9]}],

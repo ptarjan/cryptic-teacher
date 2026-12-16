@@ -10874,21 +10874,27 @@ def solution_over_number(lines, expected):
 
 def titled_solutions(span):
     """The `solutions_of` of run_on_added reading a page's solution headings by solution_headings (the loose "Solution to Puzzle
-    No N" shape, mid-line or run on from a column, its number one SOLUTION_LAGS before a title of the leaf), boxes `span` wide."""
+    No N" shape, mid-line or run on from a column, its number one SOLUTION_LAGS before a title of the leaf), boxes `span` wide (the headings' own, 0)."""
     def read(lines, titles):
         expected = {t - lag for t in titles for lag in SOLUTION_LAGS}
         found = solution_headings(lines, titles)
         have = {n for n, _ in found}
         found += [(n, b) for n, b in solution_over_number(lines, expected) if n not in have]
-        return [(n, centred(b, span)) for n, b in found]
+        return [(n, centred(b, span) if span else b) for n, b in found]
     return read
 
 
 def sol_after_span(d):
-    """The width (pixels) `d`'s paper widens its solution headings to, the grid's span (FT_SOLUTION_SPAN, TELEGRAPH_SOLUTION_SPAN), or
-    None for a paper sol_after_title does not read."""
+    """The width (pixels) `d`'s paper widens its solution headings to, the grid's span (FT_SOLUTION_SPAN, TELEGRAPH_SOLUTION_SPAN: the
+    two papers whose headings' grids were measured wider than the heading), 0 for another Gale paper (the heading's own measured
+    box stands, as every solution box the Gale Sunday papers and the Independent hold is: 12-16, 31 of 35 hosts of answerless Sunday
+    Times, Sunday Telegraph and Independent puzzles the cached words read), None for an edition with no Gale page words."""
     paper = paper_of(d)
-    return FT_SOLUTION_SPAN if paper is GALE_FT else TELEGRAPH_SOLUTION_SPAN if paper is GALE_TELEGRAPH else None
+    if paper is GALE_FT:
+        return FT_SOLUTION_SPAN
+    if paper is GALE_TELEGRAPH:
+        return TELEGRAPH_SOLUTION_SPAN
+    return 0 if paper.key.startswith("gale") and paper.series != "times" else None
 
 
 def sol_after_title(d, found):

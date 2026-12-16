@@ -24,21 +24,21 @@ REREAD = "2026-12-15T09:40:00+00:00"  # placeholder: the lander stamps the push 
 _MEMO = {}
 
 
-def hosts(series):
-    """{date} of the `series` editions that print the solution of a filed puzzle lacking answers (solution_serving), and the first edition
+def hosts(paper):
+    """{date} of the `paper`'s editions that print the solution of a filed puzzle lacking answers (solution_serving), and the first edition
     after each such date with no edition of its own (an issue a holiday took: 1970-05-25's, so the solution prints on 05-26). Measured on
     the 45 rows of 12-15's fetch_91 whose host was already on disk: all 45 are that rolled date, none in host_dates."""
     import datetime
 
     import media_manifest
     import solution_serving as ss
+    series = paper.series
     days = ss.unanswered_days(series)  # the same list while solution_serving keeps it: the set is made once
     if _MEMO.get(series, (None,))[0] is not days:
         serving = set(ss.serving_counts(series, days))
         # no manifest built (CI): no edition is known missing or rolled, the serving dates stand alone
         listed = all(map(media_manifest.built, (media_manifest.ARCHIVE_EDITIONS, media_manifest.GALE_EDITIONS)))
-        have = {k.split("/", 1)[1][:10] for k in (media_manifest.edition_rows() if listed else ())
-                if k.startswith("GaleFT" if series == "ftcryptic" else "GaleTelegraph")}
+        have = {k.split("/", 1)[1][:10] for k in (media_manifest.edition_rows() if listed else ()) if paper.item.match(k.split("/", 1)[0])}
         out = set(serving)
         for day in serving:
             if day.isoformat() in have:
@@ -68,7 +68,7 @@ def rescan(row):
     except ValueError:
         return False
     paper = fa.paper_of(d)
-    return (row.get("scanKey") in fa.current_keys(paper) and day in hosts(paper.series)
+    return (row.get("scanKey") in fa.current_keys(paper) and day in hosts(paper)
             and fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD))
             # only where the cached page words, read as sol_after_title reads them, give a heading the scan lacks
             and fa.sol_after_title_gains(d, scan))
