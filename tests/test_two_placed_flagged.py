@@ -48,8 +48,10 @@ with tempfile.TemporaryDirectory() as tmp:
 
         def put(ch, en5, number=7):
             for which, text in (("ch", ch), ("en5", en5)):
+                file = Path(tmp) / "rapid" / f"2000-01-01_{number}.{fa.reader_key(which)}.json"
+                file.unlink(missing_ok=True)  # None is a reader with no words, not the last case's
                 if text is not None:
-                    (Path(tmp) / "rapid" / f"2000-01-01_{number}.{fa.reader_key(which)}.json").write_text(json.dumps(words(text)))
+                    file.write_text(json.dumps(words(text)))
 
         def held(same=True):
             return placed.held("Item/2000-01-01", 7, 6, "down", 5, band, fa, same=same)
