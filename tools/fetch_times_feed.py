@@ -623,11 +623,11 @@ JUMBO_SHIFT = 3
 JUMBO_RADII = (3, 120, 600)
 JUMBO_WIDE_DATES = 2
 JUMBO_THREADS = 8
-#: A Jumbo's id moves about 100-140 a number (141 over 2017, 104 from 2018 to
-#: 2020), so a Jumbo up to JUMBO_ID_REACH numbers off puts the search near by
-#: that step: a neighbour 3 off is searched at its own id, farther ones at the
-#: projected one, within the 600-id round.
-JUMBO_ID_STEP = 120
+#: A Jumbo's id moves about 104 a number from 1301 (id 29597) to 1474 (id 47621),
+#: 141 over 2017: a Jumbo 4 to JUMBO_ID_REACH numbers off gives an extra,
+#: projected centre (last, after the week's known ids and the interpolation);
+#: one within 3 is searched at its own id.
+JUMBO_ID_STEP = 104
 JUMBO_ID_REACH = 40
 #: How far (days) a blog link's or cached puzzle's id is taken as a centre.
 JUMBO_CENTRE_DAYS = 3
@@ -685,7 +685,7 @@ def jumbo_dates(number, known, soft, kind=JUMBO):
     return [d for d in dict.fromkeys(out) if (d.weekday() == SUNDAY) == sunday]
 
 
-def jumbo_centres(date, last_id, ids_by_date):
+def jumbo_centres(date, last_id, ids_by_date, projected=None):
     """Ids to search round for the Jumbo of `date`: the neighbouring Jumbo's,
     then those of other puzzles cached or linked by the blog that week."""
     global HINTS
@@ -701,7 +701,9 @@ def jumbo_centres(date, last_id, ids_by_date):
         mid = {d: sorted(v)[len(v) // 2] for d, v in ids_by_date.items() if v}
         if mid:
             out.append(interpolated_id(date, mid))
-    return list(dict.fromkeys(out))
+    # A Jumbo farther off, projected by its id step, is only an extra centre,
+    # after what the week's own ids and the interpolation give.
+    return list(dict.fromkeys(out + ([projected] if projected else [])))
 
 
 def find_jumbo(pool, number, dates, centres_of, log=print, kind=JUMBO):
@@ -794,10 +796,12 @@ def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREA
                 log(f"No {n}: no neighbour to date it by")
                 continue
             near = min(ids_of, key=lambda m: abs(m - n), default=None)
-            last = (ids_of[near] + (JUMBO_ID_STEP * (n - near) if abs(near - n) > 3 else 0)
-                    if near is not None and abs(near - n) <= JUMBO_ID_REACH else None)
+            last = ids_of[near] if near is not None and abs(near - n) <= 3 else None
+            projected = (ids_of[near] + JUMBO_ID_STEP * (n - near)
+                         if near is not None and 3 < abs(near - n) <= JUMBO_ID_REACH else None)
             hit = find_jumbo(pool, n, dates,
-                             lambda d, last=last: jumbo_centres(d, last, ids_by_date), log=log,
+                             lambda d, last=last, projected=projected: jumbo_centres(
+                                 d, last, ids_by_date, projected), log=log,
                              kind=kind)
             if hit:
                 known[n], ids_of[n] = hit[0], hit[1]
@@ -828,6 +832,63 @@ def control(date, lo, hi, pool, log=print):
         for line in found:
             log(f"  {line}")
     return probes
+
+
+#: Calibration: Saturdays walked from a known (date, id), each week's window
+#: centred on the last found id moved by the measured weekly step.
+CAL_RADII = (150, 600, 1500)
+CAL_STEP = 150
+CAL_SMOOTH = 3
+
+
+def probe_window(date, centre, pool, tried):
+    """[(id, data)] of every puzzle the feed has on `date` in the first of
+    CAL_RADII (widening outward from `centre`) that holds any; [] if none."""
+    for radius in CAL_RADII:
+        ids = [i for r in range(radius + 1) for i in ((centre + r, centre - r) if r else (centre,))
+               if i > 0 and i not in tried]
+        tried.update(ids)
+        hits = []
+        for at in range(0, len(ids), CHUNK):
+            chunk = ids[at:at + CHUNK]
+            hits += [(i, d) for i, d in zip(chunk, pool.map(lambda i: fetch(date, i), chunk)) if d]
+            if len(REFUSED) > MAX_REFUSED:
+                raise RuntimeError(f"the feed answered {sorted(set(REFUSED))}; stopped")
+        if hits:
+            return hits
+    return []
+
+
+def calibrate(start, weeks, pool, log=print):
+    """Walk Saturdays from `start` (date, id) `weeks` weeks on (positive) or back
+    (negative): cache every puzzle found on each date, so cache_ids
+    centres later searches there, and learn the id step per week. Returns the
+    [(date, id)] anchors found; a week with nothing in the widest window is
+    logged empty and skipped, the next week centred on the same last id."""
+    direction = 1 if weeks > 0 else -1
+    found, per_week = [start], CAL_STEP
+    for k in range(1, abs(weeks) + 1):
+        date = start[0] + datetime.timedelta(days=7 * k * direction)
+        last_date, last_id = found[-1]
+        gap = abs((date - last_date).days) // 7
+        centre = last_id + direction * round(per_week * gap)
+        hits = probe_window(date, centre, pool, set())
+        if not hits:
+            log(f"{date}: nothing within {CAL_RADII[-1]} of id {centre}")
+            continue
+        for i, data in hits:
+            durable(lambda i=i, data=data: None if cache_path(date, i).exists() else
+                    cache_path(date, i).write_text(json.dumps(data, ensure_ascii=False),
+                                                   encoding="utf-8"), log)
+        anchor = sorted(i for i, _ in hits)[len(hits) // 2]
+        found.append((date, anchor))
+        recent = found[-(CAL_SMOOTH + 1):]
+        spans = [(abs(b[1] - a[1]) / max(1, abs((b[0] - a[0]).days) // 7))
+                 for a, b in zip(recent, recent[1:])]
+        per_week = sum(spans) / len(spans)
+        log(f"{date}: {len(hits)} puzzles, anchor id {anchor} (centre {centre}, step now "
+            f"{per_week:.0f} a week)")
+    return found
 
 
 def main(argv=None):
@@ -863,6 +924,11 @@ def main(argv=None):
     ap.add_argument("--control", nargs=3, metavar=("SUNDAY", "LO", "HI"),
                     help="probe ids LO..HI on that Sunday and the days either side, "
                     "logging every puzzle answered, whatever its type")
+    ap.add_argument("--calibrate", nargs=2, metavar=("DATE", "ID"),
+                    help="walk Saturdays from this date and id, caching every puzzle the "
+                    "feed has each week (see --weeks)")
+    ap.add_argument("--weeks", type=int, default=-52,
+                    help="weeks for --calibrate: negative walks back, positive forward")
     ap.add_argument("--retry", action="store_true",
                     help="search again for Jumbo numbers an earlier run did not find")
     ap.add_argument("--file", action="store_true", help="file the cached Quicks not on disk")
@@ -921,6 +987,11 @@ def main(argv=None):
             numbers += [n for n in range(lo, hi + 1) if n not in filed_jumbos()]
         find_jumbos(numbers, log=lambda s: print(s, flush=True), retry=a.retry,
                      threads=a.threads)
+    if a.calibrate:
+        start = (datetime.date.fromisoformat(a.calibrate[0]), int(a.calibrate[1]))
+        durable(lambda: CACHE.mkdir(parents=True, exist_ok=True))
+        with concurrent.futures.ThreadPoolExecutor(a.threads) as pool:
+            calibrate(start, a.weeks, pool, log=lambda s: print(s, flush=True))
     if a.control:
         day, lo, hi = datetime.date.fromisoformat(a.control[0]), int(a.control[1]), int(a.control[2])
         with concurrent.futures.ThreadPoolExecutor(a.threads) as pool:

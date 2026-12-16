@@ -258,6 +258,43 @@ def square_grid():
 
 check("a grid of squares (late 2016) gives its blocks", "['.#.', '...']", str(square_grid()))
 
+def calibrated():
+    """Saturdays walked back follow a drifting id, skip an empty week and cache the hits."""
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    f.CACHE, f.LIST_LOCK = tmp, tmp / "lock"
+    start = datetime.date(2020, 12, 26)
+    empty = datetime.date(2020, 12, 12)
+
+    def fake(date, pid):
+        week = (start - date).days // 7
+        want = 47621 - 110 * week - (1000 if week > 5 else 0)  # a jump of 1000 after week 5
+        return ({"copy": {"title": "Times Cryptic No 1", "crosswordtype": "Cryptic"}}
+                if date != empty and date.weekday() == 5 and pid == want else None)
+
+    class Pool:
+        map = staticmethod(lambda fn, xs: [fn(x) for x in xs])
+
+    f.fetch = fake
+    got = f.calibrate((start, 47621), -7, Pool, log=lambda s: None)
+    return f"{[(str(d), i) for d, i in got][:3]} {len(got)} {len(list(tmp.glob('*.json')))}"
+
+
+check("calibration follows the weekly step back, skips an empty week and caches each hit "
+      "(it crosses a 1000-id jump by widening)",
+      "[('2020-12-26', 47621), ('2020-12-19', 47511), ('2020-12-05', 47291)] 7 6", calibrated())
+
+
+def projected_last():
+    """A far Jumbo's projected id is the last centre, after the interpolation."""
+    f.HINTS = {}
+    ids = {datetime.date(2017, 12, 30): [29597], datetime.date(2020, 12, 26): [47621]}
+    return str(f.jumbo_centres(datetime.date(2019, 6, 1), None, ids, 40000))
+
+
+check("a projected centre comes after the interpolation between two anchors",
+      "[38147, 40000]", projected_last())
+
 check("a title with the number alone still numbers the puzzle",
       "[1296, 3000, 26826, 1284]",
       str([f.number_of({"copy": {"title": t}}) for t in (
