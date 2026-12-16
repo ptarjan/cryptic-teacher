@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 11-across",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "30 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "PEREMPTORY",
    "1-down": "PALLIEST",
@@ -49,8 +49,18 @@
    "27-across": "GRANT",
    "28-across": "WEST",
    "29-across": "BEDSITTERS"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "TROOPSHIP",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +74,47 @@
     "text": "Senior Parisian politician, right-winger not to be challenged",
     "enumeration": "10"
    },
-   "solution": "PEREMPTORY"
+   "solution": "PEREMPTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not to be challenged",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Senior Parisian",
+       "at": 0,
+       "gives": "PERE",
+       "note": "père, French for father, is put after a name in France to mean senior, as in Dumas père"
+      },
+      {
+       "words": "politician",
+       "at": 16,
+       "gives": "MP",
+       "note": "MP stands for Member of Parliament"
+      },
+      {
+       "words": "right-winger",
+       "at": 28,
+       "gives": "TORY",
+       "note": "a Tory is a member of the UK Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly politician of the French right brooks no opposition.",
+     "walkthrough": "'Senior' is the tag French uses after a father's name to tell him from his son, as in Dumas père.",
+     "definitionFit": "A command of this kind allows no argument or refusal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Senior"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +128,58 @@
     "text": "Most friendly mates needed in predicament, first and last",
     "enumeration": "8"
    },
-   "solution": "PALLIEST"
+   "solution": "PALLIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most friendly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "needed in",
+       "at": 20,
+       "note": "in tells you one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "first and last",
+         "at": 43,
+         "note": "first and last picks out the opening and closing letters of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "predicament",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "mates",
+       "at": 14,
+       "gives": "ALLIES",
+       "note": "mates on your side are allies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When you are in trouble, good friends matter above all.",
+     "walkthrough": "'First and last' reads as 'above all', but it points at particular letters. 'Mates' is British for friends.",
+     "definitionFit": "Pally is an informal word for chummy, and this is its superlative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +193,52 @@
     "text": "Salesman, audibly dishonest person as one dealing with queries?",
     "enumeration": "7"
    },
-   "solution": "REPLIER"
+   "solution": "REPLIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one dealing with queries?",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salesman",
+       "at": 0,
+       "gives": "REP",
+       "note": "a rep, short for representative, sells a company's goods"
+      },
+      {
+       "op": "homophone",
+       "spelt": "LIER",
+       "indicators": [
+        {
+         "text": "audibly",
+         "at": 10,
+         "note": "audibly means so as to be heard, so a word is taken by its sound, not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dishonest person",
+         "at": 18,
+         "gives": "LIAR",
+         "note": "a liar is someone who tells untruths"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crooked sales rep is put in charge of customer questions.",
+     "definitionFit": "Somebody who answers questions is dealing with queries."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +252,40 @@
     "text": "Limit a darn mess unfortunately produced by bungles",
     "enumeration": "14"
    },
-   "solution": "MALADMINISTERS"
+   "solution": "MALADMINISTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bungles",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unfortunately produced",
+       "at": 18,
+       "note": "something produced unfortunately has come out badly, so letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Limit a darn mess",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to contain the damage caused by blunders.",
+     "walkthrough": "'Mess' could itself signal an anagram, but here it supplies letters. 'Bungles' looks like a plural noun and is a verb.",
+     "definitionFit": "To run an organisation incompetently is to make a mess of managing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bungles"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,6 +298,35 @@
    "clue": {
     "text": "In which men in the main swear?",
     "enumeration": "9"
+   },
+   "solution": "TROOPSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which men in the main swear?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which men in the main swear?",
+       "at": 0,
+       "note": "the main is an old word for the sea, and the men who proverbially swear are soldiers, as in 'to swear like a trooper'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks where it is mostly males who use bad language.",
+     "walkthrough": "'In the main' reads as 'mostly', but the main is the sea. The swearing comes from the British saying 'to swear like a trooper'.",
+     "definitionFit": "Soldiers, famous for their swearing, are carried across the sea in this vessel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -133,7 +341,53 @@
     "text": "Arbitrator taking off two points finally to fail",
     "enumeration": "5"
    },
-   "solution": "REFER"
+   "solution": "REFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to fail",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "taking off",
+       "at": 11,
+       "note": "taking off means removing, so some letters go"
+      },
+      {
+       "text": "finally",
+       "at": 33,
+       "note": "finally means at the end, so that is where the change happens"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arbitrator",
+       "at": 0,
+       "gives": "REFEREE",
+       "note": "a referee settles disputes"
+      },
+      {
+       "words": "two points",
+       "at": 22,
+       "gives": "EE",
+       "note": "E is the abbreviation for east, a compass point, and here it comes twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge docks a competitor two marks, and the competitor fails.",
+     "walkthrough": "'Points' look like marks in a contest; they are compass points. The definition is a British examiners' term.",
+     "definitionFit": "In British exams, examiners who do this to a candidate send them away to sit the paper again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +401,51 @@
     "text": "A society girl retiring in a four-poster?",
     "enumeration": "4"
    },
-   "solution": "ABED"
+   "solution": "ABED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a four-poster?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retiring",
+         "at": 15,
+         "note": "retiring means withdrawing or going back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "society girl",
+         "at": 2,
+         "gives": "DEB",
+         "note": "a deb, short for debutante, was a young woman presented to high society"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A debutante goes off to sleep in a grand curtained bed.",
+     "walkthrough": "'Retiring' reads as turning in for the night, which suits the four-poster, but it is doing a mechanical job.",
+     "definitionFit": "A four-poster is a piece of bedroom furniture, so someone in one is tucked up for the night; the question mark admits it is only one example."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "retiring"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +459,52 @@
     "text": "Brown and lined haphazardly?",
     "enumeration": "7"
    },
-   "solution": "BRINDLE"
+   "solution": "BRINDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brown and lined haphazardly?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brown",
+       "at": 0,
+       "gives": "BR",
+       "note": "br. is a dictionary abbreviation for brown"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "haphazardly",
+         "at": 16,
+         "note": "haphazardly means in no fixed order, so letters are scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lined",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something brown has untidy stripes drawn on it.",
+     "walkthrough": "The whole clue also describes the answer: an animal's coat, often a dog's or a cow's, that is brownish with irregular streaks.",
+     "definitionFit": "It is a tawny animal colouring marked with irregular darker streaks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lined"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +518,28 @@
     "text": "Followed closely, being tenacious",
     "enumeration": "6"
    },
-   "solution": "DOGGED"
+   "solution": "DOGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Followed closely",
+      "at": 0,
+      "meaning": "tailed someone persistently, like a hound on a scent"
+     },
+     {
+      "text": "tenacious",
+      "at": 24,
+      "meaning": "stubbornly persistent, refusing to give up"
+     }
+    ],
+    "explanation": {
+     "surface": "A determined detective shadows a suspect.",
+     "definitionFit": "One sense is a past-tense verb for trailing someone; the other is an adjective for grim persistence."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -199,7 +563,40 @@
      }
     ]
    },
-   "solution": "SPARESATHOUGHT"
+   "solution": "SPARESATHOUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is having a moment's consideration",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 18,
+       "note": "around can mean in all directions, so letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The group has sat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people sit in a circle and pause to reflect.",
+     "walkthrough": "'Sat around' reads as lounging about, but 'sat' gives letters and 'around' is the signal.",
+     "definitionFit": "Someone who does this briefly turns their mind to a person or matter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +610,56 @@
     "text": "Fold two-thirds of cloth length to make part of coat",
     "enumeration": "5"
    },
-   "solution": "LAPEL"
+   "solution": "LAPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of coat",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fold",
+       "at": 0,
+       "gives": "LAP",
+       "note": "to lap is to fold or wrap over"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "two-thirds of",
+         "at": 5,
+         "note": "two-thirds is a fraction to keep, so only that much of a word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cloth length",
+         "at": 19,
+         "gives": "ELL",
+         "note": "an ell is an old measure for cloth, 45 inches in England"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailor turns over some fabric while making a garment.",
+     "walkthrough": "The ell was the old English unit for measuring cloth, 45 inches long.",
+     "definitionFit": "It is the folded flap on the front of a jacket, below the collar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "length"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +673,39 @@
     "text": "Children away with a leap",
     "enumeration": "9"
    },
-   "solution": "OFFSPRING"
+   "solution": "OFFSPRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Children",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "away",
+       "at": 9,
+       "gives": "OFF",
+       "note": "away means off, as in 'they are off on holiday'"
+      },
+      {
+       "words": "a leap",
+       "at": 19,
+       "gives": "SPRING",
+       "note": "a spring is a jump"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Youngsters bound off energetically.",
+     "definitionFit": "Both words mean someone's sons and daughters, and both can be plural."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +719,41 @@
     "text": "Commotion? Notice nothing",
     "enumeration": "3"
    },
-   "solution": "ADO"
+   "solution": "ADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commotion?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Notice",
+       "at": 11,
+       "gives": "AD",
+       "note": "a notice can be an advertisement, or ad for short"
+      },
+      {
+       "words": "nothing",
+       "at": 18,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks about a disturbance and is told to ignore it.",
+     "walkthrough": "'Notice' reads as a verb, telling you to see nothing; it is a noun, the kind placed in a newspaper.",
+     "definitionFit": "Each means fuss or bustle, as in Shakespeare's comedy about a great deal of it over nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notice"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +767,59 @@
     "text": "One youngster has taken in one long story",
     "enumeration": "5"
    },
-   "solution": "ILIAD"
+   "solution": "ILIAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "long story",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "has taken in",
+         "at": 14,
+         "note": "taking something in means it ends up inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "youngster",
+         "at": 4,
+         "gives": "LAD",
+         "note": "a lad is a boy"
+        },
+        {
+         "words": "one",
+         "at": 27,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child has absorbed a lengthy tale.",
+     "walkthrough": "'Taken in' suggests a child absorbing a book, and the two 'one's look like ordinary counting words.",
+     "definitionFit": "Homer's epic poem about the Trojan War runs to over 15,000 lines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 14,
@@ -269,7 +833,46 @@
     "text": "Bird spotted in region by hill-crest",
     "enumeration": "9"
    },
-   "solution": "PARTRIDGE"
+   "solution": "PARTRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird spotted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 23,
+       "note": "by means beside, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "region",
+       "at": 16,
+       "gives": "PART",
+       "note": "a part can be an area, as in 'in this part of the world'"
+      },
+      {
+       "words": "hill-crest",
+       "at": 26,
+       "gives": "RIDGE",
+       "note": "a ridge is the long narrow top of a hill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher sees something near the top of a hill.",
+     "definitionFit": "This plump game bird is often seen, or spotted, on farmland; it is the one in a pear tree at Christmas."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +892,50 @@
      }
     ]
    },
-   "solution": "STRAIGHTANSWER"
+   "solution": "STRAIGHTANSWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Honest response is what you want",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "when it's wrong",
+         "at": 24,
+         "note": "something wrong is out of order, so letters need putting into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Swearing 'That's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 17,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witness under oath vouches for something false when you want the truth.",
+     "walkthrough": "'Right' and 'wrong' look like opposites in an argument about truth, but one is an abbreviation and the other a signal.",
+     "definitionFit": "A frank, direct reply is what a questioner hopes to get."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +949,58 @@
     "text": "Article on French art the educational paper provided for arty people",
     "enumeration": "9"
    },
-   "solution": "AESTHETES"
+   "solution": "AESTHETES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arty people",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "in a down answer, on means sitting above what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "A",
+       "note": "A is the indefinite article in grammar"
+      },
+      {
+       "words": "French art",
+       "at": 11,
+       "gives": "ES",
+       "note": "'art' is the old form of 'are' used with thou, and the French for it is 'es', as in 'tu es'"
+      },
+      {
+       "words": "the",
+       "at": 22
+      },
+      {
+       "words": "educational paper",
+       "at": 26,
+       "gives": "TES",
+       "note": "the TES is the Times Educational Supplement, a British paper for teachers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teachers' newspaper runs a piece on French painting for art lovers.",
+     "walkthrough": "'French art' has nothing to do with painting: it is the verb in 'thou art', put into French. The TES is a British weekly for teachers.",
+     "definitionFit": "These are lovers of beauty who care deeply about the arts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "art"
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +1014,39 @@
     "text": "Incombustible fabric in seat boss ordered",
     "enumeration": "8"
    },
-   "solution": "ASBESTOS"
+   "solution": "ASBESTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incombustible fabric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 34,
+       "note": "ordered means put into an order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seat boss",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of a chair firm requested fireproof upholstery.",
+     "definitionFit": "This fibrous mineral can be woven into fireproof cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,7 +1060,58 @@
     "text": "Ailments in East Anglian community, place tucked away",
     "enumeration": "14"
    },
-   "solution": "INDISPOSITIONS"
+   "solution": "INDISPOSITIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ailments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 9,
+       "gives": "IN"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "tucked away",
+         "at": 42,
+         "note": "something tucked away is put inside something else, out of sight"
+        }
+       ],
+       "parts": [
+        {
+         "words": "East Anglian community",
+         "at": 12,
+         "gives": "DISS",
+         "note": "Diss is a market town in Norfolk, in the East Anglia region of England"
+        },
+        {
+         "words": "place",
+         "at": 36,
+         "gives": "POSITION",
+         "note": "a place is a position"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Illnesses have struck a remote village in eastern England.",
+     "walkthrough": "Diss is a small market town in Norfolk, in eastern England. 'In' looks like a joining word but gives its own letters.",
+     "definitionFit": "These are minor illnesses, the sort that keep people at home for a day or two."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tucked"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +1125,66 @@
     "text": "Blokes upset over oriental girl-retributive justice demanded",
     "enumeration": "7"
    },
-   "solution": "NEMESIS"
+   "solution": "NEMESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "retributive justice demanded",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 13,
+       "note": "in a down answer, over means above, so one piece sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 7,
+         "note": "in a down answer, upset means turned upside down, so letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Blokes",
+         "at": 0,
+         "gives": "MEN",
+         "note": "blokes is British slang for men"
+        }
+       ]
+      },
+      {
+       "words": "oriental",
+       "at": 18,
+       "gives": "E",
+       "note": "E is the abbreviation for eastern, which is what oriental means"
+      },
+      {
+       "words": "girl",
+       "at": 27,
+       "gives": "SIS",
+       "note": "sis is short for sister"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Men angry about the treatment of a young woman want revenge.",
+     "walkthrough": "'Upset over' reads as 'distressed about', but the two words do separate jobs that depend on this being a down answer.",
+     "definitionFit": "It is deserved punishment that catches up with a wrongdoer, named after the Greek goddess of vengeance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +1198,48 @@
     "text": "24 pocketing silver? It's a scandal",
     "enumeration": "7"
    },
-   "solution": "OUTRAGE"
+   "solution": "OUTRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a scandal",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "pocketing",
+       "at": 3,
+       "note": "pocketing means putting inside a pocket, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "24",
+       "at": 0,
+       "gives": "OUTRE",
+       "note": "this points to the answer at 24 across, a word for bizarre"
+      },
+      {
+       "words": "silver",
+       "at": 13,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two dozen people have shamefully stolen some silver.",
+     "walkthrough": "'24' looks like a number of thieves; it sends you to the answer at 24 across.",
+     "definitionFit": "Each is something so shocking that it makes the public angry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "24"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +1253,68 @@
     "text": "A touch of darkness coming into display?",
     "enumeration": "6"
    },
-   "solution": "SHADOW"
+   "solution": "SHADOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A touch of darkness coming into display?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coming into",
+       "at": 20,
+       "note": "coming into means entering, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "display",
+       "at": 32,
+       "gives": "SHOW",
+       "note": "a display is a show"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "touch of",
+           "at": 2,
+           "note": "a touch of something is a tiny amount, so take just its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "darkness",
+           "at": 11
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something gloomy creeps into an exhibition.",
+     "walkthrough": "The whole clue serves twice, as the parse and as a description of what appears when light is blocked.",
+     "definitionFit": "It is a patch of gloom that comes into view where something blocks the light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "touch"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +1334,35 @@
      }
     ]
    },
-   "solution": "HEMSTITCH"
+   "solution": "HEMSTITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What someone getting the needle does, being on edge?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What someone getting the needle does, being on edge?",
+       "at": 0,
+       "note": "getting the needle is slang for becoming annoyed, and on edge means nervous; take both literally, with a sewing needle and the edge of a piece of cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An irritable person is nervous and easily annoyed.",
+     "walkthrough": "In British slang, to get the needle is to become annoyed. Here someone fetches a real needle and works along the border of a fabric.",
+     "definitionFit": "Somebody sewing a decorative border has fetched a needle and is working at the fabric's edge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "needle"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1376,39 @@
     "text": "Feature of anthem-exciting melodic subject",
     "enumeration": "5"
    },
-   "solution": "THEME"
+   "solution": "THEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "melodic subject",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Feature of",
+       "at": 0,
+       "note": "a feature of something is a part of it, so the letters are found within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anthem-exciting",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stirring tune runs through a national song.",
+     "definitionFit": "In music it is the main tune on which a piece is built."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Feature"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,7 +1422,41 @@
     "text": "Opus Three — the odd bits are fantastic",
     "enumeration": "5"
    },
-   "solution": "OUTRE"
+   "solution": "OUTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fantastic",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "the odd bits",
+       "at": 13,
+       "note": "odd bits are the ones in odd-numbered places: first, third, fifth and so on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Opus Three",
+       "at": 0
+      }
+     ]
+    },
+    "spelling": "OUTRÉ",
+    "explanation": {
+     "surface": "The stranger passages of a composer's third work are superb.",
+     "walkthrough": "'Odd' suggests strange music and 'fantastic' suggests praise; here 'odd' is about counting and 'fantastic' means bizarre.",
+     "definitionFit": "Both can describe something bizarre or wildly unconventional."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1470,39 @@
     "text": "Bird encased in the museum",
     "enumeration": "3"
    },
-   "solution": "EMU"
+   "solution": "EMU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "encased in",
+       "at": 5,
+       "note": "encased means enclosed, so look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the museum",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stuffed bird sits in a glass case in a museum.",
+     "definitionFit": "It is a large flightless species from Australia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "encased"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1516,40 @@
     "text": "Ride is not organised — get confused regarding directions",
     "enumeration": "9"
    },
-   "solution": "DISORIENT"
+   "solution": "DISORIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get confused regarding directions",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "organised",
+       "at": 12,
+       "note": "organised means arranged, so letters are to be put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ride is not",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly planned outing leaves the riders lost.",
+     "walkthrough": "'Not organised' reads as chaos, but 'not' gives letters and 'organised' alone is the signal.",
+     "definitionFit": "To make someone lose their bearings is to get them confused about which way to go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organised"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1563,29 @@
     "text": "Acknowledge former US president",
     "enumeration": "5"
    },
-   "solution": "GRANT"
+   "solution": "GRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acknowledge",
+      "at": 0,
+      "meaning": "to admit that something is true, as in 'I'll give you that'"
+     },
+     {
+      "text": "former US president",
+      "at": 12,
+      "meaning": "Ulysses S., the Civil War general who led the country from 1869 to 1877"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asked to recognise an old American leader.",
+     "definitionFit": "One sense is to concede a point; the other is the surname of Ulysses S., the eighteenth man in the White House."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Acknowledge"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1599,47 @@
     "text": "The point briefly established by women",
     "enumeration": "4"
    },
-   "solution": "WEST"
+   "solution": "WEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 30,
+       "note": "by means beside, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "women",
+       "at": 33,
+       "gives": "W"
+      },
+      {
+       "words": "briefly established",
+       "at": 10,
+       "gives": "EST",
+       "note": "est. is the short form of established, as on shop signs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Female speakers made their argument in few words.",
+     "walkthrough": "'The point' looks like the gist of an argument; it is one of the points of a compass.",
+     "definitionFit": "It is one of the four main compass directions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 29,
@@ -497,7 +1659,39 @@
      }
     ]
    },
-   "solution": "BEDSITTERS"
+   "solution": "BEDSITTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "multipurpose rooms",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 14,
+       "note": "possibly suggests one of several arrangements the letters might take"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd rest best",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tired person thinks they would sleep well in flexible accommodation.",
+     "walkthrough": "A bed-sitter is a British term for a single rented room used for both sleeping and living.",
+     "definitionFit": "Each is one rented room serving as both bedroom and living room."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
