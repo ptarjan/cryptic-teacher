@@ -95,7 +95,7 @@ try:
     check("a 404 still ends the run", "SystemExit", outcome(fsq.get, "categories")[:10])
     real_base = fsq.BASE
     fsq.BASE = "http://127.0.0.1:%d/wp-json/wp/v2 bad"  # a space in the URL: ours, never retried
-    check("a malformed URL is not a deferral", False, outcome(fsq.get, "categories") == "SourceUnavailable")
+    check("a malformed URL is not a deferral", "InvalidURL", outcome(fsq.get, "categories"))
     fsq.BASE = real_base
     Site.status, Site.body = 200, json.dumps([{"id": 7, "slug": "guardian"}]).encode()  # no "name"
     check("a changed JSON shape is a KeyError, not a deferral", "KeyError", outcome(fsq.resolve_categories))

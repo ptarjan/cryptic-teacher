@@ -83,8 +83,8 @@ def get(path, **params):
     outlasts the retries and is the site's doing (it never answered, a 429 or 5xx
     that stayed, a body that stayed non-JSON) is downloads.SourceUnavailable, a
     deferral for the caller; any other HTTP error ends the run, with the reason in
-    the message, and so does a bug of ours (a malformed URL is a ValueError that
-    is not retried and not caught here)."""
+    the message, and so does a bug of ours (a malformed URL is
+    http.client.InvalidURL, raised as it is)."""
     url = f"{BASE}/{path}?" + urllib.parse.urlencode(params)
     try:
         reply = http_fetch.polite_reply(url, parse=json.loads)
@@ -95,6 +95,8 @@ def get(path, **params):
         raise SystemExit(f"{url} -> HTTP {e.code}: {e.read()[:200].decode('utf-8', 'replace')}")
     except json.JSONDecodeError as e:
         raise downloads.SourceUnavailable(f"{url} answered with a body that is not JSON after every retry ({e})") from e
+    except http.client.InvalidURL:
+        raise   # an HTTPException by class, but the URL is ours
     except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:
         raise downloads.SourceUnavailable(f"{url} unreachable after every retry ({type(e).__name__}: {e})") from e
     return reply.value, int(reply.headers.get("X-WP-TotalPages") or 1)

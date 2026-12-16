@@ -90,7 +90,7 @@ bg = (REPO / "tools" / "cache_bg.sh").read_text(encoding="utf-8")
 check("cache_bg.sh prunes after a save, never failing it",
       True, bool(re.search(r'\[ "\$mode" = save \].*GH_TOKEN.*\n\s+python3 "\$here/prune_caches.py" superseded "\$CB_KEY" \|\| ', bg)))
 check("and only after the action ran (the prune follows the node call)",
-      True, bg.index('"$node" "$entry"') < bg.rindex("prune_caches.py superseded"))
+      True, bg.index('"$node" "$entry"') < bg.rindex('prune_caches.py" superseded'))
 pages = (REPO / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
 build_env = re.search(r"\n    env:\n((?:      .*\n)+)    steps:", pages).group(1)
 check("the build job has the token the prune needs", True, "GH_TOKEN: ${{ github.token }}" in build_env)
