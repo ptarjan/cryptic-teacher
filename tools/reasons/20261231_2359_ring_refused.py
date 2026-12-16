@@ -18,7 +18,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale clues-above page refused no reading parses, its clue columns over and right of the grid read since"
-REREAD = "2026-12-16T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-16T14:25:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
