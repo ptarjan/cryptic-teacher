@@ -21136,7 +21136,61 @@ def full_read_enums(puzzle):
     return trove_solution_ocr.light_enums(puzzle["entries"])
 
 
-def full_read_answers(paper, number, puzzle, sol, grid, answers, info):
+def flagged_lights(answers, enums, entries):
+    """The lights of `answers` ({"12-across": word}) that misread_word flags (no listed word, none one letter off) and whose
+    own enumeration is known: a light of a linked answer ("See 11": a fragment no list holds, linked_reads' to judge) or
+    one with no count is not asked."""
+    grouped = {k for g, _, _ in linked_groups(entries) for k in g}
+    return sorted(k for k, a in answers.items()
+                  if k not in grouped and enums.get(_light_key(k)) and misread_word(a, enums[_light_key(k)])
+                  and sum(map(int, re.findall(r"\d+", enums[_light_key(k)]))) == len(a))
+
+
+def second_look(number, puzzle, sol, grid, answers, info, enums):
+    """(answers, info) of a reading of a paper whose cells the classifier does not read (outside CELLS_CLASSIFIED: no
+    checked_answers, so no misread_word drop), each light misread_word flags given a second look rather than a refusal:
+    its strip asked of the VLM as late_strips asks a blank light's (vlm_lights, the crossings' letters known, the
+    flagged lights themselves open). The reading's word stands when the VLM spells it letter for letter (the same
+    agreement agreed_held takes); the VLM's word replaces it when vlm_word took it (a listed word that fits the
+    pattern) and it agrees with every other answer it crosses; any other answer stands as read and is
+    info["doubtful"], with info["secondLook"] the lights whose ask was answered and info["secondTook"] {light: word}.
+    No answer is dropped. 12-16, 400 flagged lights of the 325,135 an FT filer saved (misread_word run over them):
+    about 30 of 45 judged by clue were right as read, about 9 wrong, so a refusal lost more right answers than
+    it caught. A light with no strip (no framed crop) or no answer from the server is left as read, unasked."""
+    flagged = flagged_lights(answers, enums, puzzle["entries"])
+    if not flagged or not vlm.wanted():
+        return answers, info
+    crop = solution_crop(sol, number)
+    if crop is None or not crop.exists():
+        return answers, info
+    cut = trove_solution_ocr.crop_strips(crop, grid, [_light_key(k) for k in flagged])
+    if not cut:
+        return answers, info
+    replies = {}
+    _, by = vlm_lights({k: a for k, a in answers.items() if k not in cut}, cut, grid, enums, replies,
+                       clues=clue_texts(puzzle["entries"]), groups=linked_groups(puzzle["entries"]))
+    lts = trove_solution_ocr.lights(grid)
+    took, doubtful = {}, []
+    for lid in sorted(replies):
+        word = by.get(lid)
+        if reply_word(replies[lid]) == answers[lid] or word == answers[lid]:
+            continue
+        cells = lts.get(_light_key(lid), ())
+        letters = {rc: ch for k, a in answers.items() if k != lid for rc, ch in zip(lts.get(_light_key(k), ()), a)}
+        if word and len(word) == len(cells) and all(letters.get(rc, ch) == ch for rc, ch in zip(cells, word)):
+            took[lid] = word
+            answers = {**answers, lid: word}
+        else:
+            doubtful.append(lid)
+    info = {**info, "secondLook": sorted(replies)}
+    if took:
+        info["secondTook"] = took
+    if doubtful:
+        info["doubtful"] = doubtful
+    return answers, info
+
+
+def full_read_answers(paper, number, puzzle, sol, grid, answers, info, ask=True):
     """(answers, info) of a full read's (_read_page) reading `answers` of `sol`'s solution grid for
     `puzzle` (the full read's, on `grid`), checked as answers_only checks its own (checked_answers:
     misread_word, uncrossed with the classifier's misread_rival, settle_held against the held file).
@@ -21147,7 +21201,13 @@ def full_read_answers(paper, number, puzzle, sol, grid, answers, info):
     reading as read), are returned as read. The held file's entries settle a clash only when it is
     this tool's on the same grid; else the reading's own (no held answer) do."""
     if paper.key not in CELLS_CLASSIFIED:
-        return lone_answers(answers, grid, info)
+        # SECOND_LOOK: no misread_word drop here (checked_answers never runs), but each flagged light is asked once of the VLM
+        # (`ask`: the read may ask it) and kept, mended or recorded doubtful, never refused; every paper outside CELLS_CLASSIFIED.
+        answers, info = lone_answers(answers, grid, info)
+        if ask and answers and "refused" not in info:
+            enums = trove_solution_ocr.light_enums(puzzle["entries"])
+            answers, info = second_look(number, puzzle, sol, grid, answers, info, enums)
+        return answers, info
     if not answers or "refused" in info:
         return answers, info
     old = held_file(filing_series(paper), number) or {}
@@ -26962,7 +27022,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         else:
             # The answers-only checks (misread_word, uncrossed, settle_held): before 10-25 a full read filed
             # every answer its grid gave, misreads an answers-only reread of the same grid drops.
-            answers, info = full_read_answers(paper, n, puzzle, sol, grid, answers, info)
+            answers, info = full_read_answers(paper, n, puzzle, sol, grid, answers, info, ask=vlm_on)
         verdict["solutionFrom"] = solution_source(sol)
         verdict["solution"] = info
         verdict["answers"] = trove_solution_ocr.fill(puzzle, answers)
