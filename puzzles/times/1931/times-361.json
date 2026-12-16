@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-15",
-  "check": "36 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 34 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "36 entries, 68 crossings, 0 conflicts, agrees with the 34 answers the paper printed",
   "printed": {
    "1-across": "APRILFOOLS",
    "2-down": "PURGE",
@@ -54,8 +54,23 @@
    "32-across": "DRAGONNADE",
    "33-across": "MANCHU",
    "34-across": "EXPATIATED"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "FREEBOOTER",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "MURAT",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -70,7 +85,34 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "APRILFOOLS"
+   "solution": "APRILFOOLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Now's the time to catch them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Now's the time to catch them",
+       "at": 0,
+       "note": "'now' is the day the puzzle was printed, the first of the month, when pranks are played and victims are caught out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The puzzle appeared on 1 April 1931, so 'Now' is meant literally; 'catch' is to take in with a prank, not to capture.",
+     "definitionFit": "These are the victims of hoaxes played on the first day of the fourth month."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 2,
@@ -85,7 +127,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "PURGE"
+   "solution": "PURGE",
+   "annotationWithheld": {
+    "why": "Clue as held, 'Pride was connected with famous', stops short: the words 'a' and 'one' seem to have been run into 8 down, and no scan is available to confirm the printed wording.",
+    "clue": "Pride was connected with famous"
+   }
   },
   {
    "number": 3,
@@ -100,7 +146,33 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "IDEAL"
+   "solution": "IDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I lead in perfection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I lead in perfection",
+       "at": 0,
+       "note": "the thing itself is speaking, claiming first place among all that is flawless"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is spoken by the answer. The letters of 'I lead' can also be rearranged to make it, though no word in the clue signals an anagram.",
+     "definitionFit": "A standard of flawlessness comes first, since nothing can surpass it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +187,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "FIORD"
+   "solution": "FIORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Norwegian inlet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Norwegian inlet",
+       "at": 0,
+       "note": "a plain description of a long, narrow arm of the sea between steep cliffs, typical of Norway's coast"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This early Times clue is a straight definition; the spelling with I rather than J is an accepted variant.",
+     "definitionFit": "Such narrow, cliff-lined arms of the sea are typical of Norway's coast."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +227,41 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "OFTEN"
+   "solution": "OFTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frequently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pertaining to",
+       "at": 11,
+       "gives": "OF",
+       "note": "of can mean concerning or belonging to"
+      },
+      {
+       "words": "half a score",
+       "at": 25,
+       "gives": "TEN",
+       "note": "a score is twenty, so half of it is ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something keeps being relevant to half the points or half a piece of music.",
+     "walkthrough": "'Score' suggests a game or a piece of music, but here it is the old counting word for twenty.",
+     "definitionFit": "Both words say that something happens many times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +276,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "SYRIA"
+   "solution": "SYRIA",
+   "annotationWithheld": {
+    "why": "Clue as held, 'Once a power in the three', is garbled: 'three' seems to have been exchanged with words of 16 down ('the East'), and no scan is available to confirm the printed wording.",
+    "clue": "Once a power in the three."
+   }
   },
   {
    "number": 7,
@@ -160,7 +295,33 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "BEAST"
+   "solution": "BEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His number was 666",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His number was 666",
+       "at": 0,
+       "note": "a reference to the Book of Revelation, chapter 13, where 666 is given as the number of a monstrous creature"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number sounds like a telephone or a convict's number, but it comes from the Bible: Revelation 13:18.",
+     "definitionFit": "Revelation gives 666 as the number of a monster that rises to rule the earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +336,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ADULT"
+   "solution": "ADULT",
+   "annotationWithheld": {
+    "why": "Clue as held, 'No half-ticket for netted with a him, famous one', has stray words 'netted with a' and 'famous one' run in from 2 down, and no scan is available to confirm the printed wording.",
+    "clue": "No half-ticket for netted with a him, famous one."
+   }
   },
   {
    "number": 9,
@@ -190,7 +355,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "YIELDS"
+   "solution": "YIELDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Submits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Submits",
+       "at": 0,
+       "note": "a plain definition: to submit is to give way to another's power or argument"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This early Times clue is a straight definition with no wordplay.",
+     "definitionFit": "Both verbs mean gives way or surrenders to someone stronger."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +395,34 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "FREEBOOTER"
+   "solution": "FREEBOOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No free footwear from him; he will just take your money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No free footwear from him; he will just take your money",
+       "at": 0,
+       "note": "a plunderer whose title sounds like someone giving shoes away, when in fact he robs people"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word for this robber looks as if it should mean a man handing out footwear at no charge; the clue denies that and says what he really does.",
+     "definitionFit": "This is a pirate or plunderer, who lives by robbing others."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "footwear"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +437,33 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "INSULT"
+   "solution": "INSULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contumely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Contumely",
+       "at": 0,
+       "note": "a plain definition: contumely is scornful, abusive language or treatment"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Contumely' looks like an adverb but is a noun, best known from Hamlet's 'the proud man's contumely'.",
+     "definitionFit": "Both nouns name scornful, abusive treatment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Contumely"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +478,34 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "BELLADONNA"
+   "solution": "BELLADONNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She will make your eyes shine though she may be fatal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She will make your eyes shine though she may be fatal",
+       "at": 0,
+       "note": "'she' is a poisonous plant, whose juice was once dropped in the eyes to widen the pupils"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue paints a femme fatale. 'She' is a plant, whose name comes from the Italian for 'beautiful lady'.",
+     "definitionFit": "Deadly nightshade is poisonous, but drops made from it enlarge the pupils and were used as a cosmetic."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "She"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +520,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "BEACON"
+   "solution": "BEACON",
+   "annotationWithheld": {
+    "why": "Clue as held, 'An old instrument 3 I lead in per-of broadcasting Lotions', has '3 I lead in per-' and 'Lotions' run in from other clues, and no scan is available to confirm the printed wording.",
+    "clue": "An old instrument 3 I lead in per-of broadcasting Lotions."
+   }
   },
   {
    "number": 13,
@@ -265,7 +539,30 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "LIMBER"
+   "solution": "LIMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This vehicle",
+      "at": 0,
+      "meaning": "the two-wheeled front part of a gun carriage, pulled by horses"
+     },
+     {
+      "text": "flexible enough",
+      "at": 19,
+      "meaning": "supple and able to bend easily"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is sizing up a vehicle and judging it sufficiently bendy.",
+     "walkthrough": "The vehicle is a military one: the detachable front of a gun carriage, which also held ammunition.",
+     "definitionFit": "One sense is a horse-drawn part of a gun carriage, the other is an adjective for a supple body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vehicle"
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +577,33 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ALMOND"
+   "solution": "ALMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit that may be salted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fruit that may be salted",
+       "at": 0,
+       "note": "a description of something usually called a nut, eaten with salt as a snack"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fruit' suggests something sweet and juicy; botanically this nut is the seed of a fruit related to the peach.",
+     "definitionFit": "It grows on a tree of the peach family, and its kernel is often served salted with drinks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fruit"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +618,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "OTTOMAN"
+   "solution": "OTTOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable seat when eating turkey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable seat when eating turkey",
+       "at": 0,
+       "note": "a cushioned seat without a back, whose name is also that of the old empire ruled from Constantinople"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The turkey on the plate is a bird, but the seat suits it because of the country that shares the bird's name.",
+     "definitionFit": "This low upholstered seat shares its name with the old Turkish empire."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turkey"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +660,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "NIRVANA"
+   "solution": "NIRVANA",
+   "annotationWithheld": {
+    "why": "Clue as held, 'The three down. Buddhist's the East', is garbled: its words seem mixed with those of 6 down ('Once a power in the ...'), and no scan is available to confirm the printed wording.",
+    "clue": "The three down. Buddhist's the East."
+   }
   },
   {
    "number": 17,
@@ -325,7 +679,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "BROWSE"
+   "solution": "BROWSE",
+   "annotationWithheld": {
+    "why": "Clue as held, 'This may suggest 666. was taking meal: leisure', has '666' and 'was' run in from 7 down and seems to have lost small words such as 'a' and 'at'; no scan is available to confirm the printed wording.",
+    "clue": "This may suggest 666. was taking meal: leisure."
+   }
   },
   {
    "number": 18,
@@ -340,7 +698,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "SUPINE"
+   "solution": "SUPINE",
+   "annotationWithheld": {
+    "why": "Clue as held, 'This hardly sounds part of the verb active', has its words out of order, with a line also run into 26 down, and no scan is available to confirm the printed wording.",
+    "clue": "This hardly sounds part of the verb active"
+   }
   },
   {
    "number": 19,
@@ -355,7 +717,33 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "THREAT"
+   "solution": "THREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The blackmailer's stock-in-trade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The blackmailer's stock-in-trade",
+       "at": 0,
+       "note": "stock-in-trade means the thing someone relies on for a living; for an extortioner that is the menace of exposure"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Stock-in-trade' suggests goods in a shop, but a blackmailer deals only in warnings of what will happen if he is not paid.",
+     "definitionFit": "Blackmail works by warning the victim of harm or exposure unless money is paid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "stock-in-trade"
+    }
+   }
   },
   {
    "number": 20,
@@ -375,7 +763,48 @@
      }
     ]
    },
-   "solution": "ALMAMATER"
+   "solution": "ALMAMATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a source of culture",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 7,
+       "note": "after tells you that one piece follows another in the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "battle",
+       "at": 13,
+       "gives": "ALMA",
+       "note": "the Alma was a battle of the Crimean War, fought in 1854"
+      },
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MATER",
+       "note": "mater is Latin for mother, once used as British public-school slang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman who has come through a war becomes a fount of learning.",
+     "walkthrough": "The Latin phrase means 'bountiful mother', so 'Mother' suits the whole answer as well as its own part.",
+     "definitionFit": "One's old school or university is where one gained one's learning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "battle"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +819,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ROUGH"
+   "solution": "ROUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hooligan who finishes with an expression of disgust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hooligan who finishes with an expression of disgust",
+       "at": 0,
+       "note": "a violent lout, with a hint that the word's last three letters spell a cry of revulsion"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Finishes with' is about spelling: the word ends in UGH. Nothing in the clue accounts for the first two letters, so this is a definition with a hint.",
+     "definitionFit": "As a noun this is an old word for a street thug or violent lout."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "finishes"
+    }
+   }
   },
   {
    "number": 22,
@@ -405,7 +861,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "OCEAN"
+   "solution": "OCEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ten thousand fleets, said Byron, swept over it in vain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ten thousand fleets, said Byron, swept over it in vain",
+       "at": 0,
+       "note": "a reference to Byron's Childe Harold's Pilgrimage, where the poet addresses the deep sea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Byron's line is 'Ten thousand fleets sweep over thee in vain', from Childe Harold's Pilgrimage, canto IV.",
+     "definitionFit": "Byron was addressing the deep blue sea, which ships cross without leaving a mark."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +901,34 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "MEANWHILE"
+   "solution": "MEANWHILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the interval you will find the middle at the beginning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the interval you will find the middle at the beginning",
+       "at": 0,
+       "note": "an adverb for the time between two events, with a hint that its opening letters spell a word for the midpoint"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The middle' is the mean, which is how the word starts. The remaining letters are not clued separately, so this is a definition with a hint.",
+     "definitionFit": "The adverb covers the time between one event and the next."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "middle"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,9 +939,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "A famous King of. Naples.",
+    "text": "A famous King of Naples.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "MURAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A famous King of Naples",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A famous King of Naples",
+       "at": 0,
+       "note": "a plain description of Napoleon's cavalry marshal and brother-in-law, who was given this throne in 1808"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is general knowledge: Joachim, the marshal who married Napoleon's sister Caroline, ruled Naples from 1808 to 1815.",
+     "definitionFit": "Napoleon's marshal and brother-in-law Joachim held that throne from 1808 to 1815."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -449,7 +983,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "CLICK"
+   "solution": "CLICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound of a sound lock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sound of a sound lock",
+       "at": 0,
+       "note": "the first 'sound' is a noise and the second means in good order, so this is the noise of a lock that works"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sound' is used in two senses: a noise, then 'in good condition'.",
+     "definitionFit": "A lock in good working order makes this short, sharp noise when it shuts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 26,
@@ -464,7 +1025,34 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "ENGAGEMENT"
+   "solution": "ENGAGEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An affair of love and war",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An affair of love and war",
+       "at": 0,
+       "note": "one word serves both fields: a promise to marry, and a battle between forces"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue echoes 'all's fair in love and war', but the two nouns point to two separate meanings of one word.",
+     "definitionFit": "In love it is a promise to marry; in war it is a battle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "affair"
+    }
+   }
   },
   {
    "number": 26,
@@ -479,7 +1067,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ENDUE"
+   "solution": "ENDUE",
+   "annotationWithheld": {
+    "why": "Clue as held, 'Clothe, part of the verb', has 'part of the verb' run in from 18 down, and no scan is available to confirm the printed wording.",
+    "clue": "Clothe, part of the verb"
+   }
   },
   {
    "number": 27,
@@ -490,11 +1082,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Comprehension. 2",
+    "text": "Comprehension.",
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "GRASP"
+   "solution": "GRASP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comprehension",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Comprehension",
+       "at": 0,
+       "note": "a plain definition: the mental hold a person has on a subject"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This early Times clue is a straight definition with no wordplay.",
+     "definitionFit": "Both nouns can mean a person's understanding of a subject."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -509,7 +1126,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "GROUT"
+   "solution": "GROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This method of repair only leads to disaster in the end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This method of repair only leads to disaster in the end",
+       "at": 0,
+       "note": "filling gaps with thin mortar, with a hint that the word's closing letters spell a crushing defeat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Disaster in the end' is about spelling: the word ends in ROUT. Nothing in the clue accounts for the first letter, so this is a definition with a hint.",
+     "definitionFit": "Cracks in masonry or tiling are mended by filling them with thin mortar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 29,
@@ -524,7 +1168,33 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "MANNA"
+   "solution": "MANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Providential provisions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Providential provisions",
+       "at": 0,
+       "note": "food supplied by God, as to the Israelites in the wilderness in the Book of Exodus"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Providential' is meant literally, as sent by Providence, rather than just lucky.",
+     "definitionFit": "In Exodus this was the food God sent from heaven to the Israelites in the desert."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Providential"
+    }
+   }
   },
   {
    "number": 30,
@@ -539,7 +1209,33 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "NUDGE"
+   "solution": "NUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jog",
+       "at": 0,
+       "note": "a plain definition: to push someone lightly, as in jogging an elbow or a memory"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Jog' now suggests running for exercise, but the older sense is a light push.",
+     "definitionFit": "Both words mean to give a light push, often with the elbow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jog"
+    }
+   }
   },
   {
    "number": 31,
@@ -554,7 +1250,44 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "MUSLIN"
+   "solution": "MUSLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MUSLIN",
+     "indicators": [
+      {
+       "text": "suggests",
+       "at": 14,
+       "note": "suggests means calls to mind, so a word is brought to mind by one that sounds like it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what a fierce dog needs",
+       "at": 23,
+       "gives": "MUZZLING",
+       "note": "a dog that bites needs muzzling, having its jaws strapped shut"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain cloth brings to mind the treatment required by a savage dog.",
+     "walkthrough": "The sound match relies on dropping the final G, as in 'huntin' and shootin''.",
+     "definitionFit": "This is a light, plain-woven cotton cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Material"
+    }
+   }
   },
   {
    "number": 32,
@@ -569,7 +1302,32 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "DRAGONNADE"
+   "solution": "DRAGONNADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Persecution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Persecution",
+       "at": 0,
+       "note": "a plain definition: Louis XIV oppressed French Protestants by lodging mounted troops in their homes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word comes from the dragoons whom Louis XIV quartered on the Huguenots to force them to convert.",
+     "definitionFit": "The word began with troops used to oppress French Protestants, and then widened to any such military oppression."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 33,
@@ -584,7 +1342,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "MANCHU"
+   "solution": "MANCHU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern dynasty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eastern dynasty",
+       "at": 0,
+       "note": "a plain description of the ruling house of China from 1644 to 1912, also called the Qing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This early Times clue is a straight definition; the dynasty had fallen less than twenty years before it was printed.",
+     "definitionFit": "This family from the north-east ruled China from 1644 until 1912."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 34,
@@ -599,7 +1382,32 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "EXPATIATED"
+   "solution": "EXPATIATED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 13,
+       "note": "a printed abbreviation for anagram, telling the solver to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I taxed peat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the instruction, with no definition, as early Times puzzles sometimes did."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
