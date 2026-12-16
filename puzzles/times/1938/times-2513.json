@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-11",
-  "check": "24 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "24 entries, 60 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "1-across": "GOOFFTHERAILS",
    "2-down": "OPENCOMPETITION",
@@ -42,8 +42,18 @@
    "21-across": "LASTMAN",
    "22-across": "ARITHMETICBOOKS",
    "23-across": "SNOWBLINDNESS"
+  },
+  "looked": {
+   "15-across": {
+    "answer": "CHESHAM",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +81,30 @@
      }
     ]
    },
-   "solution": "GOOFFTHERAILS"
+   "solution": "GOOFFTHERAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To act thus irregularly",
+      "at": 0,
+      "meaning": "the figurative sense: to start behaving in a wild or disorderly way"
+     },
+     {
+      "text": "suggests a train accident",
+      "at": 24,
+      "meaning": "the literal sense: what a locomotive does when it is derailed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same idiom is taken twice, once for a person's conduct and once at face value for a locomotive leaving its track.",
+     "definitionFit": "Someone who misbehaves wildly does this figuratively, and a derailed locomotive does it literally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "irregularly"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +124,34 @@
      }
     ]
    },
-   "solution": "OPENCOMPETITION"
+   "solution": "OPENCOMPETITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a case of close rivalry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a case of close rivalry",
+       "at": 0,
+       "note": "'close' is taken as 'shut' rather than 'nearly equal', so this is a contest with no bar on who enters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Close rivalry' sounds like a neck-and-neck contest; take 'close' as the opposite of unrestricted.",
+     "definitionFit": "A contest anyone may enter is not closed, so its rivalry is not 'close' in the sense of shut."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "close"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +165,32 @@
     "text": "Napoleon's month of blossoming",
     "enumeration": "7"
    },
-   "solution": "FLOREAL"
+   "solution": "FLOREAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Napoleon's month of blossoming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Napoleon's month of blossoming",
+       "at": 0,
+       "note": "the French Republican calendar, in use until Napoleon dropped it, named its spring month of April to May after flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is general knowledge rather than wordplay: the French Revolutionary calendar renamed the months after weather and crops, and Napoleon abolished it from 1806.",
+     "definitionFit": "The Republican calendar's eighth month, from late April to late May, took its name from the Latin for a flower."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +204,34 @@
     "text": "Though their votes are not cast they count",
     "enumeration": "7"
    },
-   "solution": "TELLERS"
+   "solution": "TELLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though their votes are not cast they count",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though their votes are not cast they count",
+       "at": 0,
+       "note": "'count' is taken as 'do the counting' rather than 'matter': these are the MPs who number the voters in a division"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'They count' seems to refer to the votes and to mean 'they matter'. In the House of Commons the MPs who number a division do not have their own votes included.",
+     "definitionFit": "In a parliamentary division these officials add up everyone else's votes and do not vote themselves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "count"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +245,11 @@
     "text": "Go out for a mean tea",
     "enumeration": "7"
    },
-   "solution": "EMANATE"
+   "solution": "EMANATE",
+   "annotationWithheld": {
+    "why": "Go out for a mean tea: the letters of 'mean tea' rearrange to the answer and 'Go out' defines it, but the only anagram signal is 'out', which the definition also needs, so one word does two jobs.",
+    "clue": "Go out for a mean tea"
+   }
   },
   {
    "number": 6,
@@ -147,7 +263,32 @@
     "text": "The Conqueror's mother",
     "enumeration": "7"
    },
-   "solution": "ARLETTE"
+   "solution": "ARLETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Conqueror's mother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Conqueror's mother",
+       "at": 0,
+       "note": "the Conqueror is William I of England, and his mother was a tanner's daughter from Falaise in Normandy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain history question with no wordplay: William the Conqueror was the son of Duke Robert of Normandy and a tanner's daughter, whose name is also spelt Herleva.",
+     "definitionFit": "This was the name of the tanner's daughter of Falaise who bore William I to Duke Robert of Normandy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -171,7 +312,34 @@
      }
     ]
    },
-   "solution": "LORDSANDCOMMONS"
+   "solution": "LORDSANDCOMMONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Estates in Westminster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Estates in Westminster",
+       "at": 0,
+       "note": "'Estates' is taken as the estates of the realm, the classes represented in Parliament, rather than as land"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Estates' suggests property in a wealthy part of London; here they are the political orders of the kingdom, which sit in Parliament at Westminster.",
+     "definitionFit": "Parliament's two Houses, which meet at Westminster, represent the estates of the realm: peers and people."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Estates"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +359,34 @@
      }
     ]
    },
-   "solution": "ATLANTICOCEAN"
+   "solution": "ATLANTICOCEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One could hardly regard a drop in it as trifling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One could hardly regard a drop in it as trifling",
+       "at": 0,
+       "note": "'a drop' is taken as a fall into deep water, not as the tiny bit of liquid in the proverbial saying"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A drop in the sea is proverbially negligible. If the 'drop' is your own fall into deep water, it is a serious matter.",
+     "definitionFit": "Falling into this vast body of water would be grave, though a drop of liquid in it would be nothing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drop"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +400,34 @@
     "text": "An organ without smell?",
     "enumeration": "13"
    },
-   "solution": "SENSELESSNESS"
+   "solution": "SENSELESSNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An organ without smell?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An organ without smell?",
+       "at": 0,
+       "note": "smell is one of the five faculties, so an organ such as a nose that lacks it has lost its power to perceive"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The organ is a nose, not a church instrument. Smell is the faculty it should have, and the question mark admits that the answer names the condition, not the organ.",
+     "definitionFit": "A nose that cannot smell lacks its faculty of perception, and the answer names that lack."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "organ"
+    }
+   }
   },
   {
    "number": 10,
@@ -233,7 +455,34 @@
      }
     ]
    },
-   "solution": "THEWORLDATLARGE"
+   "solution": "THEWORLDATLARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A suggestion of universal liberty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A suggestion of universal liberty",
+       "at": 0,
+       "note": "'universal' points to the whole globe and 'liberty' to being free like an escaped prisoner"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer is an everyday phrase for people in general. Its last two words also describe an escaped prisoner, so taken literally it has the whole globe roaming free.",
+     "definitionFit": "Taken literally, the phrase for people in general says that the entire globe is free."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "liberty"
+    }
+   }
   },
   {
    "number": 11,
@@ -247,7 +496,48 @@
     "text": "Collect a small account on the island",
     "enumeration": "7"
    },
-   "solution": "ACCRETE"
+   "solution": "ACCRETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "on can mean attached to, so one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a small account",
+       "at": 8,
+       "gives": "AC",
+       "note": "AC is a short form of account, usually written a/c"
+      },
+      {
+       "words": "the island",
+       "at": 27,
+       "gives": "CRETE",
+       "note": "Crete is a large Greek island in the Mediterranean"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller picks up a modest bill while staying on an island.",
+     "walkthrough": "'Small account' looks like a modest bill, but 'small' signals the shortened form of the word.",
+     "definitionFit": "To gather by gradual addition is to collect, as when deposits build up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 12,
@@ -261,7 +551,30 @@
     "text": "Where timeless cricket is played",
     "enumeration": "7"
    },
-   "solution": "ATTESTS"
+   "solution": "ATTESTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AT TESTS",
+     "parts": [
+      {
+       "words": "Where timeless cricket is played",
+       "at": 0,
+       "note": "international matches were once played to a finish with no time limit, and the clue asks where you would find them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for a ground where cricket goes on for ever.",
+     "walkthrough": "There is no separate definition: cut the answer after its second letter and it replies to 'Where'. In the 1930s some international cricket matches were 'timeless', played until one side won."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "timeless"
+    }
+   }
   },
   {
    "number": 13,
@@ -275,7 +588,34 @@
     "text": "A monument cast in antique mould",
     "enumeration": "7"
    },
-   "solution": "TUMULUS"
+   "solution": "TUMULUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A monument cast in antique mould",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A monument cast in antique mould",
+       "at": 0,
+       "note": "'mould' is taken as loose earth rather than a founder's hollow form, so this is a memorial thrown up in soil long ago"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a bronze made in a foundry; 'mould' is soil, and 'cast' is thrown up, as a worm cast is.",
+     "definitionFit": "An ancient burial mound is a memorial made of heaped earth, one sense of 'mould'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mould"
+    }
+   }
   },
   {
    "number": 14,
@@ -286,10 +626,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"This — blazon must not be to cars of flesh and blood\" (Shakespeare)",
+    "text": "\"This — blazon must not be to ears of flesh and blood\" (Shakespeare)",
     "enumeration": "7"
    },
-   "solution": "ETERNAL"
+   "solution": "ETERNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"This — blazon must not be to ears of flesh and blood\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"This — blazon must not be to ears of flesh and blood\" (Shakespeare)",
+       "at": 0,
+       "note": "the dash stands for a missing word in the Ghost's speech to the prince in Hamlet, Act 1 Scene 5"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, common in crosswords of the 1930s, with no wordplay. In Hamlet the Ghost says that secrets of the afterlife must not be told to the living.",
+     "definitionFit": "The missing adjective describes a revelation about the everlasting world beyond death, as told by Hamlet's father's ghost."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -303,7 +668,34 @@
     "text": "A place in London and Bucks",
     "enumeration": "7"
    },
-   "solution": "CHESHAM"
+   "solution": "CHESHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place in London and Bucks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A place in London and Bucks",
+       "at": 0,
+       "note": "'place' works twice: as a street title in London's Belgravia, and as a town in Buckinghamshire, shortened to Bucks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like one location in two counties. In London it is the name of a street called a Place, in Belgravia; in Bucks, short for Buckinghamshire, it is a market town.",
+     "definitionFit": "The name belongs both to a Belgravia street, a 'Place', and to a Buckinghamshire market town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 16,
@@ -323,7 +715,50 @@
      }
     ]
    },
-   "solution": "HATSHOW"
+   "solution": "HATSHOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Headwear, and how!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 10,
+       "note": "and joins one thing to another, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Headwear",
+       "at": 0,
+       "gives": "HATS",
+       "note": "hats are things worn on the head"
+      },
+      {
+       "words": "how",
+       "at": 14,
+       "gives": "HOW",
+       "note": "this word is used exactly as it is written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is hugely enthusiastic about what people are wearing on their heads.",
+     "walkthrough": "The whole clue is both wordplay and definition. 'And how!' is slang for 'very much so', fitting a lavish display, but it also supplies plain letters.",
+     "definitionFit": "A milliner's display is headwear in plenty, which the emphatic 'and how!' conveys."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "how"
+    }
+   }
   },
   {
    "number": 17,
@@ -337,7 +772,48 @@
     "text": "The poet's a double-tailed wonder",
     "enumeration": "7"
    },
-   "solution": "MARVELL"
+   "solution": "MARVELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "double-tailed",
+       "at": 13,
+       "note": "a tail is the end of something, so the final letter is made to appear twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wonder",
+       "at": 27,
+       "gives": "MARVEL",
+       "note": "a marvel is something that causes astonishment"
+      },
+      {
+       "gives": "L"
+      },
+      {
+       "gives": "LL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet owns an astonishing creature with two tails.",
+     "walkthrough": "'Double-tailed' suggests a freak animal, but the tail is the end of a word. Andrew, the seventeenth-century English poet, wrote 'To His Coy Mistress'.",
+     "definitionFit": "Andrew, who wrote 'To His Coy Mistress', was an English poet of the seventeenth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "double-tailed"
+    }
+   }
   },
   {
    "number": 18,
@@ -351,7 +827,47 @@
     "text": "Half-disturbed lettuce:",
     "enumeration": "7"
    },
-   "solution": "MEDICOS"
+   "solution": "MEDICOS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 5,
+         "note": "something disturbed has been moved out of its proper order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Half",
+         "at": 0,
+         "gives": "DEMI",
+         "note": "demi- is a prefix meaning half, as in demigod"
+        }
+       ]
+      },
+      {
+       "words": "lettuce",
+       "at": 15,
+       "gives": "COS",
+       "note": "cos is a long-leaved lettuce, also called romaine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A salad vegetable has been partly knocked about.",
+     "walkthrough": "The clue has no defining words. The answer is an informal word for doctors or medical students. 'Half-disturbed' looks like one description, but its two parts do separate jobs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Half-disturbed"
+    }
+   }
   },
   {
    "number": 18,
@@ -365,7 +881,33 @@
     "text": "It has seven letters? and seven figures",
     "enumeration": "7"
    },
-   "solution": "MILLION"
+   "solution": "MILLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has seven letters? and seven figures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has seven letters? and seven figures",
+       "at": 0,
+       "note": "the number is described by how it looks on the page: seven letters as a word, and a one followed by six noughts in digits"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue describes the number as written, not its value: count its letters as a word, then its digits as a numeral.",
+     "definitionFit": "Written 1,000,000 it has seven digits, and the word for it is also seven characters long."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "figures"
+    }
+   }
   },
   {
    "number": 19,
@@ -379,7 +921,11 @@
     "text": "Where to put double tailed broken bust amid wonder the noise",
     "enumeration": "7"
    },
-   "solution": "DUSTBIN"
+   "solution": "DUSTBIN",
+   "annotationWithheld": {
+    "why": "Where to put double tailed broken bust amid wonder the noise: the words 'double tailed' and 'wonder' have run in from the neighbouring clue 17 down, and no scan is available to confirm the clue as printed.",
+    "clue": "Where to put double tailed broken bust amid wonder the noise"
+   }
   },
   {
    "number": 20,
@@ -392,6 +938,48 @@
    "clue": {
     "text": "Is gone in to provide food on the East Coast",
     "enumeration": "7"
+   },
+   "solution": "CAISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the East Coast",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gone in",
+       "at": 3,
+       "note": "something that has gone in has entered, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to provide food",
+       "at": 11,
+       "gives": "CATER",
+       "note": "to cater is to supply meals"
+      },
+      {
+       "words": "Is",
+       "at": 0,
+       "gives": "IS",
+       "note": "this word is used exactly as it is written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has gone indoors to serve meals at a seaside resort.",
+     "walkthrough": "The definition only says where the place is: it is a Norfolk seaside village near Great Yarmouth, on England's East Coast.",
+     "definitionFit": "This is a Norfolk seaside resort near Great Yarmouth, so it lies on England's eastern shore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gone"
+    }
    }
   },
   {
@@ -412,7 +1000,34 @@
      }
     ]
    },
-   "solution": "LASTMAN"
+   "solution": "LASTMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If he's in nearly everyone's out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If he's in nearly everyone's out",
+       "at": 0,
+       "note": "'in' and 'out' are cricket terms: batting, and dismissed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like people being at home or away. In cricket, 'in' means batting and 'out' means dismissed, so when the eleventh batsman is in, nine of his side have gone.",
+     "definitionFit": "The final batsman in a cricket side comes in only when nine of his team have been dismissed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 22,
@@ -432,7 +1047,34 @@
      }
     ]
    },
-   "solution": "ARITHMETICBOOKS"
+   "solution": "ARITHMETICBOOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Sum\" volumes, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Sum\" volumes, so to speak",
+       "at": 0,
+       "note": "a sum is a school calculation and a volume is something to read, while spoken aloud the phrase sounds like 'some volumes'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Said aloud, the phrase is 'some volumes'; the spelling 'Sum' tells you that they are school texts full of calculations.",
+     "definitionFit": "School texts full of calculations are volumes of sums."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "volumes"
+    }
+   }
   },
   {
    "number": 23,
@@ -446,7 +1088,34 @@
     "text": "A glaring weakness in mountaineers",
     "enumeration": "13"
    },
-   "solution": "SNOWBLINDNESS"
+   "solution": "SNOWBLINDNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A glaring weakness in mountaineers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A glaring weakness in mountaineers",
+       "at": 0,
+       "note": "'glaring' is taken as 'caused by dazzling light' rather than 'obvious', so this is a failing of the eyes at high altitude"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Glaring weakness' usually means an obvious fault; here the glare is sunlight reflected off white slopes, which damages climbers' eyes.",
+     "definitionFit": "Climbers can lose their sight temporarily through the glare of sunlight from white slopes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "glaring"
+    }
+   }
   }
  ]
 }
