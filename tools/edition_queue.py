@@ -4876,6 +4876,16 @@ def non_times_held(unit, times_papers, times_due, live, cap):
     return times_due and live >= cap and non_times_unit(unit, times_papers)
 
 
+def fix_share_open(unit, fix_live, fix_quota, share_held):
+    """Whether fix reread `unit` (reads_class "fix") passes the non-Times cap: the fix class has a slot left in its share
+    (`fix_live` running of `fix_quota`) and the share, which orders its reasons by measured yield (fix_split), does not hold
+    this one (`share_held`, called only then). The cap held every non-Times fix reread ahead of the share while Times work
+    was due, so the share saw the Times' alone: 12-16, FT fix rereads wrote 15-22 a slot-hour (04:00-10:00) and ran 11 times
+    in four hours (never-read Telegraph pages, 2.6-3.4, took 4-5 of 10 slots and no slot sat empty for the cap to give way),
+    "fix share: 0 fix rereads running of 6 slots". The cap goes on holding scans, and reads that are no fix reread."""
+    return reads_class(unit) == "fix" and fix_live < fix_quota and not share_held()
+
+
 def startable_fills(fill, times_papers, times_due, live, cap):
     """How many of the `fill` units the non-Times cap lets start: all of the Times papers' (and the
     Listener's, Trove's), and while Times work is due only `cap` - `live` of the rest. 11-06: the slot reserve
@@ -6693,11 +6703,13 @@ class _SlotBalancer:
     def non_times_gate(self, v):
         """Whether the non-Times cap refuses unit `v` now (the walk's gate); it gives way once a walk left slots empty.
         A never-scanned scan that measures at least the waiting rereads passes it, as a never-read read does,
-        and first reads under their floor (12-08: the cap of 2 kept them from the slots never_read_floor held for them)."""
+        and first reads under their floor (12-08: the cap of 2 kept them from the slots never_read_floor held for them).
+        A fix reread the fix share lets start passes too (fix_share_open): the share, not this cap, orders the fix rereads."""
         return (self.idle_relax < 1 and non_times_held(v, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES)
                 and not ((first_read_work(v) or self.feeds_first_read(v))
                          and (self.fix_live >= self.fix_quota or self.never_live < self.never_floor))
-                and not self.scan_better(v))
+                and not self.scan_better(v)
+                and not fix_share_open(v, self.fix_live, self.fix_quota, lambda: self.fix_held(v)))
 
     def feeds_first_read(self, v):
         """Whether `v` is a scan some queued, untried never-read read waits on (its own page or in its needs): first-read
@@ -7243,7 +7255,8 @@ class _RankPicker:
             if not trial and self.non_times_gate(u):
                 # Times first: the slots left are for its scans and reads. A never-read read of another paper
                 # passes once the fix rereads (the Times' included) hold the share their yield earns: the
-                # slots past that share are the never-read reads', whichever paper.
+                # slots past that share are the never-read reads', whichever paper. A fix reread of another paper
+                # passes while the share has room and holds it not (fix_share_open): the share is measured by yield.
                 self.non_times_capped = True
                 self.gate_hits["non-Times cap"] = self.gate_hits.get("non-Times cap", 0) + 1
                 continue

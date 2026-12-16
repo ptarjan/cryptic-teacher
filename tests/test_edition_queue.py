@@ -4827,6 +4827,26 @@ _ns.first_scans = None
 _ns.tried = {eq.key_of(_nr("a"))}
 _ns.fix_live = 5
 check("non-Times cap: a read already tried waits on nothing", True, eq._SlotBalancer.non_times_gate(_ns, _ss("a")))
+# 12-16: the cap held every non-Times fix reread ahead of the fix share (never-read pages filled the slots, none sat empty for
+# the cap to give way): FT fix rereads writing 15-22 a slot-hour ran 11 times in four hours, "fix share: 0 running of 6".
+_fx = lambda rel, **kw: {"kind": "read", "paper": "ft", "rel": rel, "reason": "annotation asked", "needs": [rel], "rank": 1, **kw}
+_nf = types.SimpleNamespace(**{**vars(_ns), "tried": set(), "fix_live": 0, "fix_quota": 5, "never_live": 5, "never_floor": 5,
+                               "fix_held": lambda v: False})
+check("fix_share_open: a fix reread with room in the share, not held by it; none when the share is full or holds it, nor a never-read read",
+      (True, False, False, False),
+      (eq.fix_share_open(_fx("f"), 0, 5, lambda: False), eq.fix_share_open(_fx("f"), 5, 5, lambda: False),
+       eq.fix_share_open(_fx("f"), 0, 5, lambda: True), eq.fix_share_open(_nr("n"), 0, 5, lambda: False)))
+check("fix_share_open: the share is asked only when it has room", [], [1 for _ in [0] if eq.fix_share_open(
+    _fx("f"), 5, 5, lambda: (_ for _ in ()).throw(AssertionError("asked")))])
+check("non-Times cap: a fix reread the share lets start passes it", False, eq._SlotBalancer.non_times_gate(_nf, _fx("f")))
+_nf.fix_held = lambda v: True
+check("non-Times cap: a fix reread the share holds stays held", True, eq._SlotBalancer.non_times_gate(_nf, _fx("f")))
+_nf.fix_held, _nf.fix_live = (lambda v: False), 5
+check("non-Times cap: a fix reread past the share's quota stays held", True, eq._SlotBalancer.non_times_gate(_nf, _fx("f")))
+_nf.fix_live = 0
+check("non-Times cap: a never-read read at the floor is held whatever the share (as before)", True,
+      eq._SlotBalancer.non_times_gate(_nf, _nr("n", paper="ft")))
+check("non-Times cap: a stale scan is held whatever the share (as before)", True, eq._SlotBalancer.non_times_gate(_nf, _ss("z")))
 _rr = types.SimpleNamespace(read_cands=[(_nr("held"), "k1"), (_nr("go"), "k2"), (_nr("busy"), "k3")], tried=set(), busy={"k3"},
                             waits=lambda v: False, vlm_waits=lambda v: False, gate_refuses=lambda v: v["rel"] == "held")
 check("ready_reads: a read a gate of the walk refuses (the fix share) is not ready", ["go"],
