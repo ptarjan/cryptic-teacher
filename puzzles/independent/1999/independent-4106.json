@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "CHEQUERS",
    "1-down": "COCKLE",
@@ -46,8 +46,18 @@
    "24-across": "IGUANA",
    "25-across": "ANGELICA",
    "27-across": "ISOTHERM"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "PERSONAL",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,44 @@
     "text": "Draughts, Americans say, in this country house",
     "enumeration": "8"
    },
-   "solution": "CHEQUERS"
+   "solution": "CHEQUERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this country house",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CHEQUERS",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 20,
+       "note": "say asks for a word to be spoken, so it is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Draughts, Americans",
+       "at": 0,
+       "gives": "CHECKERS",
+       "note": "the board game draughts goes by the name checkers in the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "American visitors remark on the draughts blowing through a stately home.",
+     "walkthrough": "The draughts are a board game, not cold air. The house is the official country residence of the British Prime Minister, in Buckinghamshire.",
+     "definitionFit": "It is the Buckinghamshire mansion used as a country retreat by British prime ministers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Draughts"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +122,35 @@
     "text": "Fare (single) from Dublin, going by air",
     "enumeration": "6"
    },
-   "solution": "COCKLE"
+   "solution": "COCKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fare (single) from Dublin, going by air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fare (single) from Dublin, going by air",
+       "at": 0,
+       "note": "the fare is food, just one item of it, and the air is the song about Molly Malone, the Dublin street seller"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller asks the price of a one-way flight out of Ireland.",
+     "walkthrough": "Nothing here is about flying: 'air' is a tune. In the song 'Molly Malone', set in 'Dublin's fair city', she wheels her barrow of shellfish, sold alongside mussels.",
+     "definitionFit": "It is one of the edible shellfish that Molly Malone sells in the traditional Dublin song."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +164,42 @@
     "text": "Goldfinger, for example, upsetting Moneypenny",
     "enumeration": "6"
    },
-   "solution": "EPONYM"
+   "solution": "EPONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goldfinger, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upsetting",
+       "at": 25,
+       "note": "upsetting means disturbing or knocking over, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Moneypenny",
+       "at": 35,
+       "gives": "MONEYP",
+       "note": "split the name in two: the first half stays as it is, and penny has the abbreviation P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Bond villain is causing distress to M's secretary.",
+     "walkthrough": "Both names come from James Bond. Miss Moneypenny has to be cut in two, and only her 'penny' is abbreviated.",
+     "definitionFit": "The villain Auric Goldfinger gives his name to the title of a James Bond book and film."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upsetting"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +213,41 @@
     "text": "Riding school's trials",
     "enumeration": "6"
    },
-   "solution": "UPSETS"
+   "solution": "UPSETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trials",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Riding",
+       "at": 0,
+       "gives": "UP",
+       "note": "a rider in the saddle is said to be up"
+      },
+      {
+       "words": "school's",
+       "at": 7,
+       "gives": "SETS",
+       "note": "a set is a group, like a school of artists, and its 's is kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young equestrians are put through their tests.",
+     "walkthrough": "'Riding school' wants to stay together, but the two words do separate jobs. In racing, a jockey who is mounted is 'up'.",
+     "definitionFit": "Trials here are troubles or distressing experiences, not courtroom hearings or tests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trials"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +267,41 @@
      }
     ]
    },
-   "solution": "REALESTATE"
+   "solution": "REALESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "freehold land in America",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unaffected",
+       "at": 0,
+       "gives": "REAL",
+       "note": "unaffected means genuine, without pretence, so real"
+      },
+      {
+       "words": "condition",
+       "at": 11,
+       "gives": "ESTATE",
+       "note": "estate is an old word for condition, as in 'man's estate'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "American property has kept its original state.",
+     "walkthrough": "'Unaffected' suggests 'unchanged', but it is used of a person without airs.",
+     "definitionFit": "Americans use this term for land and buildings, which the British usually call property."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unaffected"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +315,41 @@
     "text": "The common people making students' fun flag",
     "enumeration": "6"
    },
-   "solution": "RAGTAG"
+   "solution": "RAGTAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The common people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "students' fun",
+       "at": 25,
+       "gives": "RAG",
+       "note": "a rag is a British student event of stunts and pranks, often for charity"
+      },
+      {
+       "words": "flag",
+       "at": 39,
+       "gives": "TAG",
+       "note": "to flag an item is to tag it, to mark it for attention"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ordinary folk run up a banner for the undergraduates to enjoy.",
+     "walkthrough": "The answer is usually met in the phrase 'ragtag and bobtail', meaning the rabble.",
+     "definitionFit": "It is an old collective term for the rabble, the lower orders of society."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flag"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +363,11 @@
     "text": "complexion",
     "enumeration": "8"
    },
-   "solution": "AMBIENCE"
+   "solution": "AMBIENCE",
+   "annotationWithheld": {
+    "why": "The clue as held is the single word 'complexion (8)': the words before it are missing, so there is no wordplay for AMBIENCE, and no page image exists to read the rest from.",
+    "clue": "complexion"
+   }
   },
   {
    "number": 7,
@@ -165,7 +381,58 @@
     "text": "Final expression on breaking nail?",
     "enumeration": "8"
    },
-   "solution": "TERMINAL"
+   "solution": "TERMINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Final",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "in a down answer, on can mean that one piece sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "expression",
+       "at": 6,
+       "gives": "TERM",
+       "note": "a term is a word or expression"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "breaking",
+         "at": 20,
+         "note": "breaking means smashing up, so the letters come apart and are put together differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nail",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One last swear word is uttered over a damaged fingernail.",
+     "walkthrough": "The surface reads 'final expression' as one phrase, but the two words work separately.",
+     "definitionFit": "Both mean coming at the end, as with the last stage of an illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expression"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +446,35 @@
     "text": "Does only the top drawer come out of this row?",
     "enumeration": "8"
    },
-   "solution": "GUNFIGHT"
+   "solution": "GUNFIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does only the top drawer come out of this row?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does only the top drawer come out of this row?",
+       "at": 0,
+       "note": "the drawer is someone pulling a weapon from a holster, the row is a quarrel, and to come out of it is to survive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone inspects a line of furniture in which most of the compartments are stuck.",
+     "walkthrough": "Not furniture: 'drawer' is one who draws, and 'row' rhymes with 'cow'. Only the quickest walks away.",
+     "definitionFit": "It is a violent quarrel in which the person quickest on the draw is likely to be the survivor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawer"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +488,48 @@
     "text": "Horizontal beam put out in front of pub",
     "enumeration": "8"
    },
-   "solution": "CROSSBAR"
+   "solution": "CROSSBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horizontal beam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 24,
+       "note": "in front of says that one piece stands ahead of another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "put out",
+       "at": 16,
+       "gives": "CROSS",
+       "note": "someone put out is annoyed, or cross"
+      },
+      {
+       "words": "pub",
+       "at": 36,
+       "gives": "BAR",
+       "note": "a bar is a place to drink, like a pub"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has left a length of timber lying outside the local.",
+     "walkthrough": "'Put out' reads as 'placed outside', but here it describes a person's mood.",
+     "definitionFit": "It is a bar running level from side to side, such as the top of a goal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +543,40 @@
     "text": "Little king in play from October onwards",
     "enumeration": "6"
    },
-   "solution": "OBERON"
+   "solution": "OBERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little king in play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 20,
+       "note": "from says the answer is taken out of a longer stretch of text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "October onwards",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor monarch takes the stage in the autumn and stays there.",
+     "walkthrough": "The play is A Midsummer Night's Dream, and the king is 'little' because he rules the fairies.",
+     "definitionFit": "He is the fairy ruler in Shakespeare's A Midsummer Night's Dream."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +590,35 @@
     "text": "Complete gear changes for new arrivals",
     "enumeration": "8"
    },
-   "solution": "LAYETTES"
+   "solution": "LAYETTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete gear changes for new arrivals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Complete gear changes for new arrivals",
+       "at": 0,
+       "note": "the gear is clothing, the changes are fresh outfits, and the arrivals have only just been born"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newcomers face a total overhaul of their transmission.",
+     "walkthrough": "'Gear changes' belongs to driving until you split it: gear is clothes, and a newborn needs plenty of changes.",
+     "definitionFit": "These are full sets of clothing and bedding prepared for newborn babies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gear"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +632,30 @@
     "text": "Two-star spacecraft",
     "enumeration": "6"
    },
-   "solution": "GEMINI"
+   "solution": "GEMINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two-star",
+      "at": 0,
+      "meaning": "a constellation known for its pair of bright stars, Castor and Pollux"
+     },
+     {
+      "text": "spacecraft",
+      "at": 9,
+      "meaning": "one of NASA's two-man capsules of the 1960s, flown between Mercury and Apollo"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Two-star' sounds like a modest hotel rating, but it points to the pair Castor and Pollux.",
+     "definitionFit": "The constellation is marked by the twins Castor and Pollux, and NASA gave its name to a 1960s series of two-man capsules."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Two-star"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +669,29 @@
     "text": "Bargains in compacts",
     "enumeration": "10"
    },
-   "solution": "AGREEMENTS"
+   "solution": "AGREEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bargains",
+      "at": 0,
+      "meaning": "deals struck between two sides"
+     },
+     {
+      "text": "compacts",
+      "at": 12,
+      "meaning": "formal pacts or treaties"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface suggests cut-price powder cases or small cars; both nouns are really about deals.",
+     "definitionFit": "Deals struck between parties and formal pacts are both arrangements accepted by each side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compacts"
+    }
+   }
   },
   {
    "number": 14,
@@ -269,7 +711,41 @@
      }
     ]
    },
-   "solution": "STAGECOACH"
+   "solution": "STAGECOACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old passenger vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "present",
+       "at": 24,
+       "gives": "STAGE",
+       "note": "to present a play is to stage it"
+      },
+      {
+       "words": "handler",
+       "at": 32,
+       "gives": "COACH",
+       "note": "a handler trains and manages a performer, as a coach does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person now in charge of a vintage bus is introduced.",
+     "walkthrough": "'Present' looks like 'current', but it is the verb, as in presenting a play.",
+     "definitionFit": "It is the horse-drawn public conveyance that ran between towns in fixed sections before the railways."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "present"
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +759,30 @@
     "text": "Deportation — one way of losing one's seat",
     "enumeration": "8"
    },
-   "solution": "EJECTION"
+   "solution": "EJECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deportation",
+      "at": 0,
+      "meaning": "the act of throwing someone out of a country"
+     },
+     {
+      "text": "one way of losing one's seat",
+      "at": 14,
+      "meaning": "being fired out of an aircraft cockpit, or thrown out of a place where one was sitting"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Losing a seat sounds like an election defeat, which is only one letter away from the answer.",
+     "definitionFit": "Throwing someone out of a country is one form of expulsion, and a pilot leaves a stricken aircraft by another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seat"
+    }
+   }
   },
   {
    "number": 16,
@@ -297,7 +796,29 @@
     "text": "Sir Anthony's free from limitations",
     "enumeration": "8"
    },
-   "solution": "ABSOLUTE"
+   "solution": "ABSOLUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sir Anthony",
+      "at": 0,
+      "meaning": "the surname of the domineering father in Sheridan's play The Rivals"
+     },
+     {
+      "text": "free from limitations",
+      "at": 14,
+      "meaning": "unrestricted, as a monarch's power may be"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Sir Anthony is a character in Sheridan's comedy The Rivals (1775), the overbearing father of Captain Jack.",
+     "definitionFit": "It is the surname of Sheridan's bossy baronet in The Rivals, and describes power that is unrestricted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 17,
@@ -310,6 +831,30 @@
    "clue": {
     "text": "Corporal and private",
     "enumeration": "8"
+   },
+   "solution": "PERSONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corporal",
+      "at": 0,
+      "meaning": "relating to the body, as in corporal punishment"
+     },
+     {
+      "text": "private",
+      "at": 13,
+      "meaning": "belonging to one individual and not for public view"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Two soldiers on the surface, but both words are adjectives here, and neither has anything to do with the army.",
+     "definitionFit": "It can mean of the body, as in hygiene, and also confidential or belonging to one individual."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Corporal"
+    }
    }
   },
   {
@@ -330,7 +875,59 @@
      }
     ]
    },
-   "solution": "JOBCENTRES"
+   "solution": "JOBCENTRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recent changes in occupations here?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "occupations",
+       "at": 18,
+       "gives": "JOBS",
+       "note": "occupations are jobs, what people do for a living"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes",
+         "at": 7,
+         "note": "changes says the letters are altered in order to make something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Recent",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody wonders whether working patterns have shifted lately in this place.",
+     "walkthrough": "The whole clue also describes the answer: in Britain these are government offices where unemployed people look for work, so people change occupation there.",
+     "definitionFit": "These are the British government offices where people go to find new work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "changes"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +941,42 @@
     "text": "Mad Hatter's writing on the wall",
     "enumeration": "6"
    },
-   "solution": "THREAT"
+   "solution": "THREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "writing on the wall",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mad",
+       "at": 0,
+       "note": "mad means crazy or deranged, so the letters are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hatter's",
+       "at": 4,
+       "gives": "HATTER",
+       "note": "the word is used as printed, without its 's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lewis Carroll's tea-party host has been scrawling graffiti.",
+     "walkthrough": "The writing on the wall is the biblical omen at Belshazzar's feast, which foretold his downfall.",
+     "definitionFit": "The biblical writing on the wall was a warning of impending disaster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mad"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +990,40 @@
     "text": "A steeple, slender and long",
     "enumeration": "6"
    },
-   "solution": "ASPIRE"
+   "solution": "ASPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "long",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "steeple, slender",
+       "at": 2,
+       "gives": "SPIRE",
+       "note": "a spire is a steeple that tapers to a slender point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church tower is described as tall and thin.",
+     "walkthrough": "'Long' looks like one more adjective for the steeple, but it is a verb, as in longing for something.",
+     "definitionFit": "To long for something is to yearn or have an ambition to reach it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1037,42 @@
     "text": "Equally heated, like workers taking flight?",
     "enumeration": "6"
    },
-   "solution": "ASWARM"
+   "solution": "ASWARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like workers taking flight?",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Equally",
+       "at": 0,
+       "gives": "AS",
+       "note": "as can mean equally, as in 'twice as good, just as cheap'"
+      },
+      {
+       "words": "heated",
+       "at": 8,
+       "gives": "WARM",
+       "note": "heated means made warm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Employees are just as angry and are running away.",
+     "walkthrough": "The workers are bees, which leave the hive together in a great cloud.",
+     "definitionFit": "Worker bees leaving the hive together fill the air in a moving mass."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "workers"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1086,79 @@
     "text": "Take Chaucer's first couple, so laid back in Old English",
     "enumeration": "6"
    },
-   "solution": "CHOOSE"
+   "solution": "CHOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first couple",
+         "at": 15,
+         "note": "first couple asks for the opening two letters only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Chaucer's",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 42,
+         "note": "in says one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Old English",
+         "at": 45,
+         "gives": "OE",
+         "note": "OE is the abbreviation for Old English, the language"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "laid back",
+           "at": 32,
+           "note": "laid back means set down facing the other way, so letters run backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "so",
+           "at": 29
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chaucer's opening pair of lovers are pleasantly relaxed in their ancient tongue.",
+     "walkthrough": "'Laid back' suggests a relaxed manner; break it up and 'back' gives a direction. Chaucer himself wrote in Middle English, not Old.",
+     "definitionFit": "To take one item from a range is to pick or select it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "couple"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1172,29 @@
     "text": "Importance of accent?",
     "enumeration": "8"
    },
-   "solution": "EMPHASIS"
+   "solution": "EMPHASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Importance",
+      "at": 0,
+      "meaning": "special weight or prominence given to a matter"
+     },
+     {
+      "text": "accent",
+      "at": 14,
+      "meaning": "the stress laid on a syllable or word in speech"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as a question about the way someone talks, but 'accent' here is the stress on a syllable, not a regional voice.",
+     "definitionFit": "Giving a point special weight and stressing a syllable are both covered by this noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accent"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1208,40 @@
     "text": "Lizard in Guiana that can change shape",
     "enumeration": "6"
    },
-   "solution": "IGUANA"
+   "solution": "IGUANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lizard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that can change shape",
+       "at": 17,
+       "note": "something able to change shape can take on a new form, so the letters may be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Guiana",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A South American reptile has the power to transform itself.",
+     "walkthrough": "'That can change shape' seems to describe a chameleon-like creature, but it applies to the place name.",
+     "definitionFit": "It is a large tropical American reptile, often with a spiny crest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shape"
+    }
+   }
   },
   {
    "number": 25,
@@ -428,7 +1255,40 @@
     "text": "Heavenly, a kind of cake decoration",
     "enumeration": "8"
    },
-   "solution": "ANGELICA"
+   "solution": "ANGELICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kind of cake decoration",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Heavenly",
+       "at": 0,
+       "gives": "ANGELIC",
+       "note": "heavenly means like an angel, or angelic"
+      },
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is in raptures over the icing.",
+     "walkthrough": "The comma hides the join: 'a' belongs with 'Heavenly', not with the decoration. The green candied stems of this plant are a traditional topping for cakes and trifles.",
+     "definitionFit": "The candied green stalks of this herb are used to ornament cakes and trifles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heavenly"
+    }
+   }
   },
   {
    "number": 26,
@@ -441,6 +1301,40 @@
    "clue": {
     "text": "\"Design in Black\"- O'Neill play",
     "enumeration": "6"
+   },
+   "solution": "NIELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Design in Black",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "play",
+       "at": 27,
+       "note": "play suggests free movement, so the letters may shift about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "O'Neill",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The American dramatist Eugene O'Neill wrote a stage work with a sombre title.",
+     "walkthrough": "The quotation marks pass the phrase off as a play's title, like O'Neill's 'Mourning Becomes Electra'. The black is a metallic compound set into engraved silver.",
+     "definitionFit": "It is decorative metalwork in which engraved lines are filled with a black alloy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -455,7 +1349,41 @@
     "text": "Mother is involved in making an impression on the charts",
     "enumeration": "8"
    },
-   "solution": "ISOTHERM"
+   "solution": "ISOTHERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an impression on the charts",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved in making",
+       "at": 10,
+       "note": "letters involved in making something are the ingredients, to be mixed into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mother is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum has helped to produce a hit record.",
+     "walkthrough": "The charts are weather maps, not the pop music listings.",
+     "definitionFit": "It is a line printed on a weather map joining places of equal temperature."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charts"
+    }
+   }
   }
  ]
 }
