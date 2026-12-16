@@ -120,8 +120,7 @@ check("a wider floor holds solution reads until the never-read pages have it",
 check("a fix reread waits while solution reads ready to start would take all the slots left; with room over, or none ready, it starts",
       [eq.fix_yields_to_solutions(*a) for a in ((1, 1), (3, 2), (2, 2), (1, 3), (0, 1), (0, 0), (5, 0))],
       [True, True, True, False, False, False, True])
-check("rereads_room and fix_yields share one count of the solution reads ready",
-      (hasattr(eq._Dispatch, "solutions_ready"), eq._Dispatch.solutions_ready_n), (True, None))
+check("rereads_room and fix_yields share one count of the solution reads ready", hasattr(eq._Dispatch, "solutions_ready"), True)
 # 12-15: only_evidence dropped 1,763 of 1,766 "solution short ..." / "scan stale, answers missing" reads; 113 stood for a puzzle with a blank
 # answer. Kept now when their edition is such a puzzle's page or prints its solution, with the scan they need; not for ever.
 _days = {"ftcryptic": [D(1994, 4, 26)]}

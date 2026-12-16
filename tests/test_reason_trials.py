@@ -126,7 +126,7 @@ with tempfile.TemporaryDirectory() as d:
 
 def poller(**more):
     base = dict(trial_live=__import__("collections").Counter(), trial_cap=2, trial_seen={}, trial_tally={}, ceiling_left=6,
-                never_live=4, waited_live=0, never_read_waits=lambda: True, never_floor=4, solutions_ready_n=0, free={"read": 6})
+                never_live=4, waited_live=0, never_read_waits=lambda: True, never_floor=4, solutions_ready_for={}, free={"read": 6})
     base.update(more)
     return types.SimpleNamespace(**base)
 
@@ -143,7 +143,7 @@ check("an unmarked read is not a trial read", passes(poller(), unit(1, NEW)), Fa
 check("not past the trial share of the ceiling", passes(poller(trial_live=__import__("collections").Counter({NEW: 2})), tu), False)
 check("not once its reason's reads since landing and running complete the trial",
       passes(poller(trial_tally={NEW: {"reads": RT.TRIAL_PAGES - 1}}, trial_live=__import__("collections").Counter({NEW: 1}), trial_cap=3), tu), False)
-check("solution reads waiting do not hold a trial inside its quarter", passes(poller(solutions_ready_n=3, free={"read": 2}, ceiling_left=2), tu), True)
+check("solution reads waiting do not hold a trial inside its quarter", passes(poller(solutions_ready_for={NEW: 3}, free={"read": 2}, ceiling_left=2), tu), True)
 check("not when it would take the slots the never-read pages' floor keeps", passes(poller(never_live=1, ceiling_left=3, never_floor=4), tu), False)
 check("the share is a quarter of the ceiling, at least one", (RT.trial_cap(12), RT.trial_cap(8), RT.trial_cap(2)), (3, 2, 1))
 

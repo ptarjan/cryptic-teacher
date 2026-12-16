@@ -3321,6 +3321,12 @@ def feeder_reasons():
     return frozenset(r.text for r in fix_reasons.registered().values() if r.rescan is not None and r.solution)
 
 
+@functools.lru_cache(maxsize=None)
+def registered_texts():
+    """The texts of the registered fix reasons: a unit planned under one is due by fa.fix_reason alone (read_gone)."""
+    return frozenset(r.text for r in fix_reasons.registered().values())
+
+
 def reason_seen(rows, now, past, reasons):
     """[reads, wrote, unit-hours] of the reads of any class whose reason is one of `reasons`, ended in the last CLASS_HOURS among `rows`,
     on top of `past` (ClassYield.past: the fix reads that left the window). fix_seen's, but for reads of a class other than "fix" too:
@@ -6722,7 +6728,6 @@ class _SlotBalancer:
         # Paul 10-21: CPU-only units (answers-linked rereads, scans) filled the whole unit ceiling and the
         # GPU sat idle. While fills are wanted, that many ceiling slots (at most a third) are kept for them.
         self.reserve_hit = False
-        self.solutions_ready_n = None  # (unused since fix_yields counts by the fix reason asked: solutions_ready_for)
         self.solutions_ready_for = {}  # fix reason -> the solution reads ready to start that its reason waits for, counted when first asked this pass (fix_yields)
         self.outranked_memo = {}  # (solution reason, fix reason) -> whether the solution reason is measured to write less (solution_outranked), a pass's
         # While the GPU is underfed the CPU-only units (stale scans, answer-linked rereads) share at most a
@@ -6862,8 +6867,9 @@ class _SlotBalancer:
         for v, k in self.supply_cands:
             if ready >= limit:
                 break
-            if k not in self.tried and k not in self.busy and not self.waits(v) and not self.vlm_waits(v) and not self.read_gone(v) \
-                    and not (below is not None and self.outranked(v.get("reason") or "", below)):
+            if below is not None and self.outranked(v.get("reason") or "", below):
+                continue
+            if k not in self.tried and k not in self.busy and not self.waits(v) and not self.vlm_waits(v) and not self.read_gone(v):
                 ready += 1
         return ready
 
@@ -6877,8 +6883,9 @@ class _SlotBalancer:
         """Whether fix reread `u`, planned earlier, finds nothing due of its edition's row now (fix_reread_gone), its scan standing: its
         process would start, load the ledger and end "not due" (12-16: ~15% of the heading rereads' starts). Asked of the units the
         walk would start and of those counted as ready, once each a pass; the cost is fa.fix_reason of one row, not a plan's."""
-        if u["kind"] != "read" or u["paper"] not in fa.FILERS or not is_fix_reread(u):
-            return False
+        if u["kind"] != "read" or u["paper"] not in fa.FILERS or not is_fix_reread(u) \
+                or u.get("reason") not in registered_texts():
+            return False  # (a reason due_reason gives before it asks fix_reason, as "answers linked late", is not the registry's to deny)
         try:
             row = self.stands[u["paper"]].get(u["rel"]) if self.stood(u) else None
         except OSError:
@@ -7003,7 +7010,6 @@ class _RankPicker:
     #: share holds every scan), the feeder and other scans running, the scan share; set_caps' count of running scout units.
     feeders, feeder_cap, feeders_live, plain_live, scan_base, scout_live = frozenset(), None, 0, 0, 0, 0
     waited, waited_live = frozenset(), 0
-    solutions_ready_n = None  # set_caps starts each pass with it unknown (fix_yields)
 
     def vlm_waits(self, u):
         """Whether read `u` waits for the VLM: it needs it (needs_vlm,
@@ -7647,6 +7653,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         self.defer_file = Path(f"{self.handoff or self.resume}.defer") if self.handoff or self.resume else None  # kept across re-execs
         if self.defer_file:
             self.defer_runs, self.defer_until = last_defers(self.defer_file)
+        self.solutions_ready_for, self.outranked_memo = {}, {}  # set_caps starts each pass with them empty (fix_yields)
         self.gone_seen = {}  # read key -> (the ledger row it was asked of, whether its read is gone), read_gone's
         self.stage_seen = [None, float("-inf")]  # the "vlm stage" line's last (spooled, waiting) and when
         self.reason_cap_logged = [None]  # (running, reason) last logged by the per-reason cap
