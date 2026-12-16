@@ -86,6 +86,14 @@ same("a definition-anywhere preamble is read",
      definitions.definition_anywhere({"preamble": "Each clue, presented in the form of a 10, contains a definition "
                                       "and a jumble of the letters of the solution."}), True)
 same("an ordinary preamble is not", definitions.definition_anywhere({"preamble": "Each clue contains a definition."}), False)
+same("listener-2284's wording is read",
+     definitions.definition_anywhere({"preamble": "This last clue is either a brief definition or an unmistakable confirmation or "
+                                      "an anagram of the answer, and it may appear at any point in the clue-sentence, even in "
+                                      "the middle of one of the other clues."}), True)
+same("a position limit is not",
+     definitions.definition_anywhere({"preamble": "The definition may appear at either end of the clue-sentence."}), False)
+same("any point in a grid is not",
+     definitions.definition_anywhere({"preamble": "A letter may appear at any point in the grid."}), False)
 
 themed = {"id": "x-3", "themeClue": "2-across", "preambleGrants": [
     {"grants": ["noDefinition"], "clues": ["1-down"], "words": "habitual tendency to 24 25 etc."}],
