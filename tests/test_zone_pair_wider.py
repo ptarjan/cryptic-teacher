@@ -25,6 +25,7 @@ SOL = tmp / "trove-solutions"
 CACHE.mkdir()
 SOL.mkdir()
 ftp.CACHE = CACHE
+G = ["..#", "...", "#.."]
 
 day = D(1983, 3, 3)
 puzzle = CACHE / "p"
@@ -76,4 +77,7 @@ assert ftp.due_reason(row, "h", None, short=True) == ftp.SOLUTION_ZONE_READ
 assert not ftp.zone_pair_widened({**row, ftp.ZONE_WIDER: True})
 assert ftp.due_reason({**row, ftp.ZONE_WIDER: True}, "h", None, short=True) is None
 assert ftp.zone_marks({"zoneHost": "n2"})[ftp.ZONE_WIDER] is True
+# a wrong-pair puzzle finds no zone anywhere, whatever its article holds
+assert t.find_solution_zone(puzzle, G, day, CACHE, articles, wrong)[0] is None
+assert t.find_solution_zone(puzzle, G, day, CACHE, articles, wrong)[1].endswith("canberra_wrong_pair.json)")
 print("ok")

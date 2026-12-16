@@ -4082,6 +4082,8 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
     checks (blocks_sure, filled, no rival as sure) stand. Else the search above. When neither gives a sure match (or the
     puzzle has no pair and no zone of the next days' articles is cached), the full-scale images of every article within
     WIDE_LAGS days after it are tried (wide_zone), its rivals those within WIDE_WINDOW days of the host, under the strictest rival rule."""
+    if puzzle_id in wrong_pairs():  # never filed from any article (22 of the 48 fitted blocks_sure all the same, 12-16)
+        return None, "its pair's image is another puzzle's solution (tools/data/canberra_wrong_pair.json)", 0
     articles = articles if articles is not None else _articles(cache)
     pair = solution_pairs(cache).get(puzzle_id) if puzzle_id else None
     puzzle_dir = Path(puzzle_dir)
