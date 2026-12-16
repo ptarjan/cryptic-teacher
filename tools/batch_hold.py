@@ -20,9 +20,7 @@ The usage hold is its dated twin, for a stretch when Claude usage must last:
 
 It stands in usage.hold beside the batch hold (one epoch second) and ends by
 itself at that time. Until then the burn does not start, whatever the week's
-usage reads or however it was reset, and the nightly starts no model unit but
-the hints of newly published puzzles (a queue's USAGE_HELD says which); work
-that calls no model goes on.
+usage reads or however it was reset. The nightly's units, model ones too, go on.
 """
 import datetime
 import os
@@ -47,19 +45,10 @@ def usage_path():
     return path().with_name("usage.hold")
 
 
-def usage_until():
-    """The epoch second the usage hold ends at, 0 when none stands."""
-    try:
-        until = int(usage_path().read_text())
-    except FileNotFoundError:
-        return 0
-    return until if until > time.time() else 0
-
-
-def say_once(who, hold=None):
+def say_once(who):
     """True the first time `who` sees this hold (a hold touched again counts as a new one):
     its marker is <file>.<who>.said beside it, so the burn's own .said stays the burn's."""
-    hold = hold or path()
+    hold = path()
     marker = hold.with_name(f"{hold.name}.{who}.said")
     try:
         if marker.exists() and marker.stat().st_mtime >= hold.stat().st_mtime:

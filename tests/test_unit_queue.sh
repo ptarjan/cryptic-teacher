@@ -135,21 +135,13 @@ grep -q "batch hold since" <<<"$out" && fail "the hold was announced twice: $out
 rm "$CT_PRERESET_PAUSE"
 out=$(q tick held)
 grep -q "start big" <<<"$out" || fail "a heavy unit did not start once the hold was gone: $out"
-# The usage hold stops what the queue's USAGE_HELD names, and ends by itself.
-cat >>"$tmp/q/held_units.py" <<'PY'
-def USAGE_HELD(unit):
-    return unit.cls == "heavy"
-PY
+# The usage hold (the burn's alone) sets a future date and stops no unit here.
 rm -f "$tmp/q/held.runs"
 python3 tools/batch_hold.py usage "2099-01-01 00:00" >/dev/null || fail "the usage hold was not set"
 [ "$(cat "$tmp/hold/usage.hold")" -gt 4070900000 ] || fail "the usage hold does not run to its date"
 python3 tools/batch_hold.py usage "2020-01-01 00:00" 2>/dev/null && fail "a past usage hold was accepted"
 out=$(UNIT_QUEUE_STATE="$tmp/usage-state" q tick held)
-grep -q "start small" <<<"$out" || fail "a unit that calls no model did not start under the usage hold: $out"
-grep -q "start big" <<<"$out" && fail "a model unit started under the usage hold: $out"
-echo 1 >"$tmp/hold/usage.hold"
-out=$(UNIT_QUEUE_STATE="$tmp/usage-state" q tick held)
-grep -q "start big" <<<"$out" || fail "the usage hold did not end by itself: $out"
+grep -q "start big" <<<"$out" || fail "the usage hold stopped a daily unit: $out"
 unset CT_PRERESET_PAUSE
 # Tree slots, in a scratch repo: the units run tools/nightly_worktree.sh as
 # the real ones do.
