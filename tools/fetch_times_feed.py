@@ -744,6 +744,12 @@ def durable(action, log=print):
             sleep(DURABLE_WAIT)
 
 
+def not_found_numbers(path):
+    """The numbers a not-found list holds. A list shortened elsewhere while the
+    share still held the old length is padded with NUL bytes, which are not numbers."""
+    return set(map(int, path.read_text().replace("\0", " ").split())) if path.exists() else set()
+
+
 def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREADS):
     """Find each Jumbo number in the feed, lowest first, each find anchoring
     the dates and ids of the next."""
@@ -759,8 +765,7 @@ def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREA
     soft = {n: d for n, d in filed_jumbos(SERIES[kind]).items() if d}
     NOT_FOUND = not_found_path(kind)
     ids_by_date = durable(cache_ids, log)
-    skip = set() if retry else durable(lambda: set(map(int, NOT_FOUND.read_text().split()))
-                                       if NOT_FOUND.exists() else set(), log)
+    skip = set() if retry else durable(lambda: not_found_numbers(NOT_FOUND), log)
     with concurrent.futures.ThreadPoolExecutor(threads) as pool:
         # Nearest the Jumbos already held first: the feed's ids and the dates
         # are best known there, and each find anchors the next, outward.

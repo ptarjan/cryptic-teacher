@@ -237,6 +237,17 @@ check("a plain count that disagrees with an agreeing answer and light is correct
 ('2', None, None)
 ('3', 'CAT', None)""", miscopied_count())
 
+def padded_list():
+    """A NUL-padded not-found list still reads as its numbers."""
+    import tempfile
+    path = Path(tempfile.mkdtemp()) / "jumbo-not-found.txt"
+    path.write_bytes(b"1274\n1231\n" + b"\0" * 20)
+    return f"{sorted(f.not_found_numbers(path))} {f.not_found_numbers(path.with_name('none'))}"
+
+
+check("a NUL-padded not-found list reads as its numbers; a missing one as none",
+      "[1231, 1274] set()", padded_list())
+
 check("a title with the number alone still numbers the puzzle",
       "[1296, 3000, 26826, 1284]",
       str([f.number_of({"copy": {"title": t}}) for t in (
