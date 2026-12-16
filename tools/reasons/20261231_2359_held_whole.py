@@ -7,7 +7,7 @@ against its own light (no group laid); a cut verdict judged the fresh reading's 
 Rule: those four, now each a check of its own owner. A page whose stored unfiled copy passes every check since (fa.unfiled_whole: complete() once
 the counts' own links are laid, no clue the cached readers show cut) is read again and files.
 Due, by rule (no id list): a row with a verdict that went unfiled with every clue (unfiled 0, no answers-only), whose puzzle is not filed, whose
-copy fa.unfiled_whole judges whole. Cached words only; a copy is parsed once while it stands (fa._WHOLE). A page whose clip flag stands is read
+copy fa.unfiled_whole judges whole. Cached words only; a copy is parsed once while it stands (fa._WHOLE_NOW). A page whose clip flag stands is read
 again (the clip is judged by the read): it files only where the read is clean. No older specific reason holds it."""
 from fix_reasons import Reason
 

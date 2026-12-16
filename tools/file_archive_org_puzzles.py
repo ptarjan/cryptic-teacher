@@ -31420,7 +31420,7 @@ def linked_by_count(puzzle):
 
 
 #: {(unfiled copy path, edition, number): (its stat, whether whole_now)}: unfiled_whole's memo, parsed again when the copy moves.
-_WHOLE = {}
+_WHOLE_NOW = {}
 
 
 def whole_now(puzzle, key):
@@ -31440,13 +31440,13 @@ def unfiled_whole(pid, rel, number):
     stamp = _stat_stamp(p)
     if stamp is None:
         return False
-    hit = _WHOLE.get((p, rel, number))
+    hit = _WHOLE_NOW.get((p, rel, number))
     if hit is None or hit[0] != stamp:
         try:
             ok = whole_now(json.loads(p.read_text()), f"{Path(rel).name}_{number}")
         except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
             ok = False
-        hit = _WHOLE[p, rel, number] = (stamp, ok)
+        hit = _WHOLE_NOW[p, rel, number] = (stamp, ok)
     return hit[1]
 
 
@@ -41884,7 +41884,8 @@ def load_likely(path):
     # the pickle loads, a Path at a time, not kept (CT_LIKELY_MINE=0 keeps them all).
     mine = os.fspath(ROOT / "puzzles") + os.sep if os.environ.get("CT_LIKELY_MINE", "1") not in ("", "0") else None
     for k, v in whole.items():
-        if mine is None or os.fspath(k).startswith(mine):
+        # A (path, edition, number) key is unfiled_whole's, saved here while both memos shared this name (12-16: the plan died on one).
+        if not isinstance(k, tuple) and (mine is None or os.fspath(k).startswith(mine)):
             _WHOLE.setdefault(k, v)
     del whole, snap["whole"]
     for k, v in heads.items():

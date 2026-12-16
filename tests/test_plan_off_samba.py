@@ -117,5 +117,17 @@ f._SUSPECT_VERSION[:] = ["other code"]
 f.load_likely(tmp / "likely.pickle")
 check("... but not under other code or another lexicon", False, held in f._SUSPECT)
 
+# 12-16: unfiled_whole's memo shared _WHOLE's name, so its (path, edition, number) keys were saved with it and the next plan died loading them.
+f._WHOLE.clear()
+f._WHOLE[tmp / "unfiled" / "times-1.json", "GaleTimes1950/1950-01-02", 1] = ((1, 1), True)
+mine = str(f.ROOT / "puzzles" / "times-1.json")
+f._WHOLE[mine] = ((1, 1), (True, True))
+f._LIKELY_MOVED.append(True)
+f.save_likely(tmp / "likely.pickle")
+f._WHOLE.clear()
+f.load_likely(tmp / "likely.pickle")
+check("a key of another memo in the saved file is skipped, not fatal", [mine], list(f._WHOLE))
+check("unfiled_whole keeps its own memo", False, f._WHOLE_NOW is f._WHOLE)
+
 print("test_plan_off_samba: " + ("failed" if fails else "all passed"))
 sys.exit(1 if fails else 0)
