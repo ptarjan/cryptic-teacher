@@ -15,8 +15,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "SANDWICH",
+   "2-down": "NOTORIETY",
+   "3-down": "WHISPER",
+   "4-down": "CATES",
+   "6-down": "THEOREM",
+   "7-down": "OFFAL",
+   "8-down": "STYLITES",
+   "9-down": "HELLBENT",
+   "10-across": "BATSINTHEBELFRY",
+   "11-across": "ATROPOS",
+   "12-across": "LORELEI",
+   "13-across": "DECREASE",
+   "14-down": "AGRONOMY",
+   "15-across": "MOVIE",
+   "16-down": "VENTILATE",
+   "17-down": "AFFIRMED",
+   "18-across": "FOYER",
+   "19-down": "RAMESES",
+   "20-across": "RATSBANE",
+   "21-down": "BEECHES",
+   "22-down": "HERESY",
+   "23-across": "INHUMAN",
+   "24-down": "HADES",
+   "25-across": "CHEMISE",
+   "25-down": "CAROL",
+   "26-across": "MADASAMARCHHARE",
+   "27-across": "DESIST",
+   "28-across": "BLUSTERY"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +66,31 @@
     "text": "A walking advertisement, this man in Kent",
     "enumeration": "8"
    },
-   "solution": "SANDWICH"
+   "solution": "SANDWICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A walking advertisement, this man",
+      "at": 0,
+      "meaning": "someone paid to walk the streets between two advertising boards; the word wanted goes in front of 'man'"
+     },
+     {
+      "text": "in Kent",
+      "at": 34,
+      "meaning": "a historic port in Kent, a county in south-east England"
+     }
+    ],
+    "explanation": {
+     "surface": "A Kentish man is such a fine example of something that he advertises it wherever he goes.",
+     "walkthrough": "'A walking advertisement' usually flatters someone; here it is a literal job, carrying boards front and back. The second half asks only for a place in the county of Kent.",
+     "definitionFit": "The first is the street advertiser wearing a board on chest and back; the second is an old Cinque Port town."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "advertisement"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +103,58 @@
    "clue": {
     "text": "Us underground as a rule without tube's central feature",
     "enumeration": "6"
+   },
+   "solution": "SUBWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Us underground",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 25,
+       "note": "without is used in its old sense of outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rule",
+       "at": 18,
+       "gives": "SWAY",
+       "note": "sway is rule or control over people"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "central feature",
+         "at": 40,
+         "note": "the central feature is what lies in the middle, so the outer letters are ignored"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tube",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "American underground lines generally lack the main feature of London's Tube.",
+     "walkthrough": "'As a rule' reads as 'usually', but the rule is power over people; 'without' means outside, as in 'a green hill far away, without a city wall'.",
+     "definitionFit": "New York's underground railway goes by this name, where a Londoner would say the Tube."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -57,7 +169,67 @@
     "text": "No party man goes without changing tie — bad publicity",
     "enumeration": "9"
    },
-   "solution": "NOTORIETY"
+   "solution": "NOTORIETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad publicity",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "goes without",
+         "at": 13,
+         "note": "without can mean outside, so this piece goes round the outside of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party man",
+         "at": 3,
+         "gives": "TORY",
+         "note": "a Tory is a member of the British Conservative Party"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "changing",
+           "at": 26,
+           "note": "changing means altering, so the letters take up a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tie",
+           "at": 35
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Politicians always put on a fresh tie, for fear of looking bad in the press.",
+     "walkthrough": "'Goes without' sounds like doing without something; here 'without' has its old sense, the opposite of 'within'.",
+     "definitionFit": "Being widely known for something discreditable is fame of the unwelcome kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 3,
@@ -71,7 +243,34 @@
     "text": "Gallery rumour?",
     "enumeration": "7"
    },
-   "solution": "WHISPER"
+   "solution": "WHISPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gallery rumour?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gallery rumour",
+       "at": 0,
+       "note": "a rumour is something passed on quietly, and one famous gallery, in the dome of St Paul's Cathedral, is known for carrying quiet speech round its wall"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The gallery is no art gallery: it is the one in London's St Paul's Cathedral, where a murmur against the wall can be heard on the far side.",
+     "definitionFit": "A rumour is gossip passed on under the breath, and hushed speech is what the St Paul's gallery is famous for."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Gallery"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +284,47 @@
     "text": "Dainties consumed in the Civil Service",
     "enumeration": "5"
    },
-   "solution": "CATES"
+   "solution": "CATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dainties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in places one piece between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Civil Service",
+       "at": 21,
+       "gives": "CS",
+       "note": "CS is the abbreviation for Civil Service"
+      },
+      {
+       "words": "consumed",
+       "at": 9,
+       "gives": "ATE",
+       "note": "consumed is the past tense of eat, so ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Government officials have been enjoying some delicate titbits at work.",
+     "walkthrough": "The answer is an archaic word, found in Shakespeare, for choice food.",
+     "definitionFit": "An old literary word for delicacies, the choice foods bought for a feast."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -98,6 +337,57 @@
    "clue": {
     "text": "Deigns to work on board",
     "enumeration": "6"
+   },
+   "solution": "STOOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deigns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "being on a ship is being inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "board",
+       "at": 18,
+       "gives": "SS",
+       "note": "board stands for a ship, as in 'on board', and SS is the abbreviation for steamship"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "to",
+         "at": 7
+        },
+        {
+         "words": "work",
+         "at": 10,
+         "gives": "OP",
+         "note": "op is short for opus, a musical work"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grand condescends to do a job on a ship.",
+     "walkthrough": "'On board' is the usual crossword code for being inside SS, a steamship.",
+     "definitionFit": "To deign is to lower oneself to something thought beneath one's dignity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -112,7 +402,46 @@
     "text": "Proposition them about source of metal",
     "enumeration": "7"
    },
-   "solution": "THEOREM"
+   "solution": "THEOREM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "them",
+       "at": 12
+      },
+      {
+       "words": "source of metal",
+       "at": 23,
+       "gives": "ORE",
+       "note": "ore is rock from which metal is extracted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Approach some people with an offer concerning a mine.",
+     "walkthrough": "'Proposition' looks like a verb, making somebody an offer; it is a noun from mathematics.",
+     "definitionFit": "In mathematics, a statement to be proved from axioms, as in Euclid's numbered propositions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Proposition"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +455,41 @@
     "text": "Refuse — it's just not on, Capone",
     "enumeration": "5"
    },
-   "solution": "OFFAL"
+   "solution": "OFFAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "it's just not on",
+       "at": 9,
+       "gives": "OFF",
+       "note": "something that is not on, like a light or a cancelled match, is off"
+      },
+      {
+       "words": "Capone",
+       "at": 27,
+       "gives": "AL",
+       "note": "Al Capone was the Chicago gangster of the 1920s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone urges a gangster to turn down an unacceptable offer.",
+     "walkthrough": "'Refuse' looks like an order to say no; stress the first syllable and it is a noun, meaning rubbish.",
+     "definitionFit": "Waste or rubbish, originally the parts that fall off when a carcass is butchered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Refuse"
+    }
+   }
   },
   {
    "number": 8,
@@ -140,7 +503,49 @@
     "text": "The very thing in fashions for pole-squatters",
     "enumeration": "8"
    },
-   "solution": "STYLITES"
+   "solution": "STYLITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pole-squatters",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one piece between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fashions",
+       "at": 18,
+       "gives": "STYLES",
+       "note": "fashions are styles of dress or design"
+      },
+      {
+       "words": "The very thing",
+       "at": 0,
+       "gives": "IT",
+       "note": "'it' can mean exactly what is wanted, as in 'this is it!'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ideal clothes for people who sit on top of poles.",
+     "walkthrough": "The squatters are early Christian ascetics, such as St Simeon, who lived for years on top of pillars.",
+     "definitionFit": "These hermits of the early Church spent their lives perched on pillars."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "pole-squatters"
+    }
+   }
   },
   {
    "number": 9,
@@ -160,7 +565,31 @@
      }
     ]
    },
-   "solution": "HELLBENT"
+   "solution": "HELLBENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recklessly determined",
+      "at": 0,
+      "meaning": "set on a course whatever the consequences"
+     },
+     {
+      "text": "to trample good intentions underfoot?",
+      "at": 22,
+      "meaning": "the proverb says which road is paved with good intentions, so whoever treads on them is heading that way"
+     }
+    ],
+    "explanation": {
+     "surface": "A ruthless person is set on crushing everyone's kindly plans.",
+     "walkthrough": "The second half rests on the proverb 'The road to hell is paved with good intentions': walk on them and you know where you are going.",
+     "definitionFit": "The first means set on something regardless of danger; the second describes a traveller on the proverbial road paved with good intentions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "underfoot"
+    }
+   }
   },
   {
    "number": 10,
@@ -188,7 +617,42 @@
      }
     ]
    },
-   "solution": "RATSINTHEBELFRY"
+   "solution": "BATSINTHEBELFRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crazy idea",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cricketers",
+       "at": 0,
+       "gives": "BATS",
+       "note": "bats can be batsmen, the players who hit the ball in cricket"
+      },
+      {
+       "words": "where disturbed by sound of appeal",
+       "at": 12,
+       "gives": "INTHEBELFRY",
+       "note": "'appeal' sounds like 'a peal', and a peal of bells would disturb anything living up in a church tower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cricketers are put off by the fielders shouting to the umpire for a dismissal.",
+     "walkthrough": "In cricket an appeal is the fielders' shout asking the umpire to give someone out. Hear it as 'a peal', and the disturbance comes from church bells.",
+     "definitionFit": "The idiom describes an eccentric mind, with mad notions flapping about inside the head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "appeal"
+    }
+   }
   },
   {
    "number": 11,
@@ -202,7 +666,41 @@
     "text": "Or a spot of trouble \" with th' abhorred shears '",
     "enumeration": "7"
    },
-   "solution": "ATROPOS"
+   "solution": "ATROPOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with th' abhorred shears",
+      "at": 23,
+      "note": "a quotation from Milton's 'Lycidas', describing the figure who cuts the thread of life"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of trouble",
+       "at": 10,
+       "note": "trouble is disturbance, so the letters are stirred into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Or a spot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little bother arises over some hated garden clippers.",
+     "walkthrough": "The quotation is from Milton's 'Lycidas': 'Comes the blind Fury with th' abhorred shears, And slits the thin-spun life.'",
+     "definitionFit": "Of the three Fates in Greek myth, she is the one who cuts the thread of life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shears"
+    }
+   }
   },
   {
    "number": 12,
@@ -216,7 +714,58 @@
     "text": "Garland after new role, the Rhine Maiden",
     "enumeration": "7"
    },
-   "solution": "LORELEI"
+   "solution": "LORELEI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Rhine Maiden",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 8,
+       "note": "after tells you this piece comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 14,
+         "note": "new suggests a fresh version, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "role",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "Garland",
+       "at": 0,
+       "gives": "LEI",
+       "note": "a lei is a Hawaiian garland of flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Judy Garland is chasing a fresh part, as a Wagnerian river nymph.",
+     "walkthrough": "'Garland' suggests Judy, the film star after a part, but it is the flowers worn round the neck in Hawaii.",
+     "definitionFit": "In German legend, a siren on a rock above the Rhine who lures boatmen to their deaths."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Garland"
+    }
+   }
   },
   {
    "number": 13,
@@ -230,7 +779,30 @@
     "text": "To remove wrinkles reduce number of stitches",
     "enumeration": "8"
    },
-   "solution": "DECREASE"
+   "solution": "DECREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To remove wrinkles",
+      "at": 0,
+      "meaning": "take the folds out, reading the first two letters as a prefix meaning 'undo'"
+     },
+     {
+      "text": "reduce number of stitches",
+      "at": 19,
+      "meaning": "what a knitter does to make the work narrower"
+     }
+    ],
+    "explanation": {
+     "surface": "Advice for smoothing a piece of needlework.",
+     "walkthrough": "The first half treats the word as if it had a hyphen after its second letter, like 'de-ice' or 'de-frost'.",
+     "definitionFit": "The first is ironing out folds, read as a prefixed verb; the second is the knitting term for making a row narrower."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -244,7 +816,39 @@
     "text": "Army no go?'Change to science of farming",
     "enumeration": "8"
    },
-   "solution": "AGRONOMY"
+   "solution": "AGRONOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "science of farming",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 12,
+       "note": "change means alter, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Army no go",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turned down by the military takes up agricultural studies instead.",
+     "definitionFit": "The study of soil management and crop production is an agricultural discipline."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Change"
+    }
+   }
   },
   {
    "number": 15,
@@ -258,7 +862,41 @@
     "text": "Little time to contend with it in the cinema",
     "enumeration": "5"
    },
-   "solution": "MOVIE"
+   "solution": "MOVIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it in the cinema",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little time",
+       "at": 0,
+       "gives": "MO",
+       "note": "a mo, short for moment, is a very short time"
+      },
+      {
+       "words": "to contend",
+       "at": 12,
+       "gives": "VIE",
+       "note": "to vie is to compete"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is hardly a moment to deal with something while watching a film.",
+     "walkthrough": "'Contend with it' reads as one phrase, coping with something; split it after 'with', and 'it' is what you go to the cinema to see.",
+     "definitionFit": "A film is the thing shown on the big screen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 16,
@@ -272,7 +910,47 @@
     "text": "Opening one after time for air",
     "enumeration": "9"
    },
-   "solution": "VENTILATE"
+   "solution": "VENTILATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "air",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Opening",
+       "at": 0,
+       "gives": "VENT",
+       "note": "a vent is an opening that lets out air or smoke"
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "after time",
+       "at": 12,
+       "gives": "LATE",
+       "note": "something that comes after the due time is late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone opens a window a little later than planned, to freshen the room.",
+     "walkthrough": "'Air' looks like the stuff we breathe, but it is a verb: to air a room.",
+     "definitionFit": "To air a room is to let a fresh breeze circulate through it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 17,
@@ -286,7 +964,58 @@
     "text": "Business is in fade-out, it's declared",
     "enumeration": "8"
    },
-   "solution": "AFFIRMED"
+   "solution": "AFFIRMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "declared",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in places one piece between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 20,
+         "note": "out can mean wrong or disordered, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fade",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "Business",
+       "at": 0,
+       "gives": "FIRM",
+       "note": "a firm is a business or company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An announcement says that trade is dwindling away.",
+     "walkthrough": "'Fade-out' is one word from film-making on the surface; the hyphen has to be ignored to separate its two parts.",
+     "definitionFit": "Both are past tenses for having stated something firmly and publicly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fade-out"
+    }
+   }
   },
   {
    "number": 18,
@@ -300,7 +1029,47 @@
     "text": "Theatre part you once went in for",
     "enumeration": "5"
    },
-   "solution": "FOYER"
+   "solution": "FOYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theatre part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "went in",
+       "at": 22,
+       "note": "going in means entering, so one piece is put within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for",
+       "at": 30
+      },
+      {
+       "words": "you once",
+       "at": 13,
+       "gives": "YE",
+       "note": "ye is an old word for you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former actor used to audition for roles on stage.",
+     "walkthrough": "The 'theatre part' looks like an acting role, but it is a part of the building; 'once' marks an out-of-date word.",
+     "definitionFit": "The entrance hall where the audience gathers is one area of a playhouse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 19,
@@ -314,7 +1083,68 @@
     "text": "Egypt's leader entertained in gunners' mess",
     "enumeration": "7"
    },
-   "solution": "RAMESES"
+   "solution": "RAMESES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Egypt's leader entertained in gunners' mess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gunners'",
+       "at": 30,
+       "gives": "RA",
+       "note": "RA is the abbreviation for the Royal Artillery, the British Army's gunners"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entertained in",
+         "at": 15,
+         "note": "to be entertained somewhere is to be received inside, so one piece is taken within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mess",
+         "at": 39
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 8,
+           "note": "the leader is what comes at the front, so only the opening letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Egypt's",
+           "at": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An Egyptian president is a dinner guest of artillery officers.",
+     "walkthrough": "The whole clue is the wordplay, and 'Egypt's leader' also points to the answer, though the ruler is ancient and not a modern president.",
+     "definitionFit": "Several pharaohs bore this name, so it fits a ruler of ancient Egypt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 20,
@@ -328,7 +1158,42 @@
     "text": "Ant-bears maybe to solve Hamelin's problem",
     "enumeration": "8"
    },
-   "solution": "RATSBANE"
+   "solution": "RATSBANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to solve Hamelin's problem",
+      "at": 16,
+      "note": "the clue gives the purpose, and the answer is the thing that would serve it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 10,
+       "note": "maybe suggests another possibility, so the letters could be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ant-bears",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps aardvarks could rid a German town of its plague.",
+     "walkthrough": "Ant-bears are aardvarks. Hamelin is the town in the Pied Piper story that was overrun with rodents, so it needed something to kill them.",
+     "definitionFit": "A poison for rodents would have rid the Pied Piper's town of its plague."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "problem"
+    }
+   }
   },
   {
    "number": 21,
@@ -342,7 +1207,41 @@
     "text": "Trees along the coast, we hear",
     "enumeration": "7"
    },
-   "solution": "BEECHES"
+   "solution": "BEECHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BEECHES",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 23,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "along the coast",
+       "at": 6,
+       "gives": "BEACHES",
+       "note": "beaches are found along the coast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody tells us that a wood lines the seashore.",
+     "definitionFit": "These are large smooth-barked woodland examples, with edible nuts called mast."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -356,7 +1255,52 @@
     "text": "Here is the donkey's tail, somewhat unorthodox",
     "enumeration": "6"
    },
-   "solution": "HERESY"
+   "solution": "HERESY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "somewhat unorthodox",
+      "at": 27,
+      "note": "the phrase is an adjective, while the answer is a noun for opinion of that kind"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Here is",
+       "at": 0,
+       "gives": "HERES",
+       "note": "'here is' shortens to 'here's'"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "tail",
+         "at": 21,
+         "note": "the tail is the end, so only the final letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the donkey's",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone playing pin the tail on the donkey has an unusual one to offer.",
+     "walkthrough": "The definition is loose: it describes the character of the opinion, where the answer names the opinion itself.",
+     "definitionFit": "Belief that departs from the doctrine of the Church is the opposite of orthodoxy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
+   }
   },
   {
    "number": 23,
@@ -370,7 +1314,33 @@
     "text": "How can. mankind be so brutal?",
     "enumeration": "7"
    },
-   "solution": "INHUMAN"
+   "solution": "INHUMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How can. mankind be so brutal?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How can. mankind be so brutal",
+       "at": 0,
+       "note": "the question is a paradox: the word for cruel behaviour looks as if it denies that the people doing it are people at all"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The puzzle is in the word itself: its opening looks like a 'not', so a person who deserves the description seems to contradict it.",
+     "definitionFit": "Brutal and cruel, lacking the kindness expected of a person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mankind"
+    }
+   }
   },
   {
    "number": 24,
@@ -384,7 +1354,41 @@
     "text": "Owned quarters in the underworld",
     "enumeration": "5"
    },
-   "solution": "HADES"
+   "solution": "HADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the underworld",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Owned",
+       "at": 0,
+       "gives": "HAD",
+       "note": "had is the past tense of have, meaning owned"
+      },
+      {
+       "words": "quarters",
+       "at": 6,
+       "gives": "ES",
+       "note": "E and S are the abbreviations for east and south, two quarters of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gangster had a place to live among criminals.",
+     "walkthrough": "The quarters are points of the compass rather than lodgings, and the underworld is that of Greek myth, not of organised crime.",
+     "definitionFit": "In Greek myth, the realm of the dead lies beneath the earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 25,
@@ -398,7 +1402,45 @@
     "text": "One scheme to restyle underwear",
     "enumeration": "7"
    },
-   "solution": "CHEMISE"
+   "solution": "CHEMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "underwear",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to restyle",
+       "at": 11,
+       "note": "to restyle is to give a new look, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "scheme",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A designer has a plan to give lingerie a new look.",
+     "definitionFit": "A woman's loose slip-like garment is worn beneath a dress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "restyle"
+    }
+   }
   },
   {
    "number": 25,
@@ -412,7 +1454,30 @@
     "text": "Romanian song",
     "enumeration": "5"
    },
-   "solution": "CAROL"
+   "solution": "CAROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Romanian",
+      "at": 0,
+      "meaning": "the name of two kings of Romania, the second of whom abdicated in 1940"
+     },
+     {
+      "text": "song",
+      "at": 9,
+      "meaning": "a joyful piece sung especially at Christmas"
+     }
+    ],
+    "explanation": {
+     "surface": "It sounds like a folk tune from Bucharest.",
+     "walkthrough": "'Romanian' looks like an adjective describing the song; it is a noun, a person from Romania.",
+     "definitionFit": "The first is the name borne by two of Romania's kings; the second is a festive hymn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Romanian"
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +1509,34 @@
      }
     ]
    },
-   "solution": "MADASAMARCHHARE"
+   "solution": "MADASAMARCHHARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With 10 to put butter in a watch ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With 10 to put butter in a watch",
+       "at": 0,
+       "note": "10 is the answer at 10 across, an idiom for being crazy; buttering a watch is what one guest did at the tea party in 'Alice in Wonderland'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "At the tea party in Lewis Carroll's 'Alice in Wonderland', the Hatter's watch has been treated with butter. 'It was the best butter,' his fellow host meekly replies.",
+     "definitionFit": "Totally crazy, like Lewis Carroll's tea-party host who used butter to mend a timepiece."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "watch"
+    }
+   }
   },
   {
    "number": 27,
@@ -458,7 +1550,42 @@
     "text": "This besides is terrible-cut it out",
     "enumeration": "6"
    },
-   "solution": "DESIST"
+   "solution": "DESIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This besides is terrible-cut it out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "cut it out",
+       "at": 25,
+       "note": "cut it out tells you to snip the answer from the middle of the printed words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This besides is terrible",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone objects to one more awful thing and demands that it stop.",
+     "walkthrough": "'Cut it out' is an instruction with scissors as well as a telling-off, so the whole clue works as both wordplay and definition.",
+     "definitionFit": "The whole remark is a demand to stop doing something dreadful, which is what this formal command says."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 28,
@@ -472,7 +1599,33 @@
     "text": "Like the boastful words of the Big Bad Wolf",
     "enumeration": "8"
    },
-   "solution": "BLUSTERY"
+   "solution": "BLUSTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the boastful words of the Big Bad Wolf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the boastful words of the Big Bad Wolf",
+       "at": 0,
+       "note": "the wolf in 'The Three Little Pigs' boasts 'I'll huff and I'll puff and I'll blow your house down', so his talk is both bragging and windy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The wolf threatens the Three Little Pigs with 'I'll huff, and I'll puff, and I'll blow your house in': a swaggering threat that is all about wind.",
+     "definitionFit": "Full of noisy swagger, and also windy, as befits a threat to blow a house down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
