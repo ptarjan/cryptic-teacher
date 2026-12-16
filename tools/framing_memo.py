@@ -95,10 +95,52 @@ def memoised_lattice(read_lattice, kept=None):
     return memoed
 
 
+#: opened() answers kept: each as large as the picture it opened (a solution crop's 0/1 plane, ~1-3 MB).
+KEEP_OPENED = 8
+
+_OPENED = collections.OrderedDict()
+
+
+def memoised_opened(opened, kept=None):
+    """`opened` (trove_solution_ocr's morphological opening: a function of the 0/1 plane and the square's side alone) with its
+    answers kept by the plane's bytes, shape and dtype and the side. Every cell_paper call opens the whole crop and was most of what
+    a grid's blocks cost (22 of 319 stack samples of live reads, all inside opened): block_agreement asks it of the same picture
+    once per framing in crop_blocks, again in read_framed and blocks_sure, and again for each window's enumerations (solved), and
+    the framings of one picture mostly share a side. A caller gets a copy, and the first caller's own array is not the kept one."""
+    kept = _OPENED if kept is None else kept
+
+    def memoed(a, k):
+        try:
+            import numpy as np
+            key = (a.shape, str(a.dtype), hashlib.sha1(np.ascontiguousarray(a).tobytes()).digest(), int(k))
+        except (AttributeError, TypeError, ValueError):
+            return opened(a, k)
+        got = kept.get(key)
+        if got is None:
+            out = opened(a, k)
+            kept[key] = out.copy()
+            while len(kept) > KEEP_OPENED:
+                try:
+                    kept.popitem(last=False)
+                except KeyError:
+                    break
+            return out
+        try:
+            kept.move_to_end(key)
+        except KeyError:
+            pass
+        return got.copy()
+    memoed.__doc__ = opened.__doc__
+    memoed.memoed_opened = True
+    return memoed
+
+
 def install():
-    """Rebind trove_solution_ocr.framings and read_lattice (every caller, solution_cells and the filers too, looks them up by
-    those names)."""
+    """Rebind trove_solution_ocr.framings, read_lattice and opened (every caller, solution_cells and the filers too, looks them up
+    by those names)."""
     import trove_solution_ocr
+    if not getattr(trove_solution_ocr.opened, "memoed_opened", False):
+        trove_solution_ocr.opened = memoised_opened(trove_solution_ocr.opened)
     if not getattr(trove_solution_ocr.framings, "memoed_framings", False):
         trove_solution_ocr.framings = memoised(trove_solution_ocr.framings)
     if not getattr(trove_solution_ocr.read_lattice, "memoed_lattice", False):

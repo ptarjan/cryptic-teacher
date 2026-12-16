@@ -77,4 +77,32 @@ lat(gray, [0, 2], [0, 1], grid, 0.9)
 lat(gray, [0.0, 1.0], [0, 1], grid, 0.9)
 lat(gray + 1, [0, 1], [0, 1], grid, 0.9)
 assert len(lcalls) == 5, "every input is part of the key"
+# opened: kept by the plane's bytes and the side, a copy each call, no call twice
+ocalls = []
+
+
+def opened(a, k):
+    ocalls.append(1)
+    return a * 0 + k
+
+
+plane = np.arange(12, dtype=np.uint8).reshape(3, 4) % 2
+opn = framing_memo.memoised_opened(opened, collections.OrderedDict())
+first = opn(plane, 3)
+again = opn(plane.copy(), 3)
+assert ocalls == [1] and (again == first).all() and again is not first
+again[0, 0] = 99
+assert opn(plane, 3)[0, 0] == 3, "a caller's change reached the kept answer"
+first[1, 1] = 77
+assert opn(plane, 3)[1, 1] == 3, "the first caller's own array is not the kept one"
+opn(plane, 2)
+opn(plane + 1, 3)
+opn(plane.astype(np.int8), 3)
+opn(plane[:, :3].copy(), 3)
+assert len(ocalls) == 5, "the plane's bytes, shape and dtype and the side are all the key"
+small = collections.OrderedDict()
+opn = framing_memo.memoised_opened(opened, small)
+for k in range(framing_memo.KEEP_OPENED + 3):
+    opn(plane, k + 2)
+assert len(small) <= framing_memo.KEEP_OPENED
 print("ok")

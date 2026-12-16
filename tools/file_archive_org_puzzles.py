@@ -29910,28 +29910,50 @@ def solved(sol, grid, above=False, lean=False, enums=None):
                                     + ([sorted([n, d, e] for (n, d), e in enums.items())] if enums is not None else [])
                                     ).encode()).hexdigest()[:20]
     path = CROPS / "solution_reads" / f"{d.name}_{sol['number']}.json"
+
+    def fresh(kept):
+        return (kept.get("key") == key and not ranked_stale(kept, d, sol["number"], grid)
+                and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
+                and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
+                and not reframe_stale(kept) and not latticed_stale(kept) and not raw_stale(kept, d, sol["number"])
+                and not softy_stale(kept) and not second_vote_stale(kept) and not joint_stale(kept) and not strip_stale(kept)
+                and not matched_stale(kept) and not fitted_stale(kept) and not owned_stale(kept) and not own_window_stale(kept))
     if path.exists():
         try:
             kept = json.loads(path.read_text())
         except ValueError:
             kept = {}  # an empty/torn kept read (a write cut short): read again, the write below replaces it
-        if (kept.get("key") == key and not ranked_stale(kept, d, sol["number"], grid)
-                and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
-                and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
-                and not reframe_stale(kept) and not latticed_stale(kept) and not raw_stale(kept, d, sol["number"])
-                and not softy_stale(kept) and not second_vote_stale(kept) and not joint_stale(kept) and not strip_stale(kept)
-                and not matched_stale(kept) and not fitted_stale(kept) and not owned_stale(kept) and not own_window_stale(kept)):
+        if fresh(kept):
             return few_unsure(kept["answers"], kept["stats"], grid)
+    # SOLVED_HELD: the file holds one reading per puzzle, the last window's, so a window read again in this process (the page's
+    # second pass over its windows, the chosen window's read with its picks) found another window's reading there and read its grid
+    # anew. The readings this process wrote are kept by the same key and judged by the same checks, as if the file had held them;
+    # the file is written as the recomputation would have left it. Speed only: the same reading comes back, no key moves.
+    # The crop file read_solution leaves at CROPS/solutions (the picture that won, every later check of the grid reads it) is put back
+    # as the recomputation left it: which picture wins can differ from window to window.
+    crop_path = solution_crop(sol, sol["number"])
+    held = _SOLVED_HELD.get((str(path), key))
+    if held is not None:
+        kept = json.loads(held[0])
+        if fresh(kept):
+            _SOLVED_HELD.move_to_end((str(path), key))
+            if held[1] is not None:
+                solved_write(crop_path, held[1])
+            solved_write(path, held[0])
+            return few_unsure(kept["answers"], kept["stats"], grid)
+    before = (crop_path.stat().st_mtime_ns, crop_path.read_bytes()) if crop_path.exists() else None
     img = page(d, leaf)
     answers, stats = read_solution(img, sol, grid, above=above, lean=lean, enums=enums)
     answers, stats = reframed(img, sol, grid, above, lean, enums, answers, stats)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(f".{os.getpid()}.part")
-    tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
-                               "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
-                               "clashed": True, "reframed": True, "raw": True, "softy": True,
-                               "latticed": True, "voted": True, "joint": True, "stripped": True, "gridMatched": True, "fitted": True, "owned": True, "ownWindow": True}))
-    tmp.replace(path)
+    text = json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
+                       "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
+                       "clashed": True, "reframed": True, "raw": True, "softy": True,
+                       "latticed": True, "voted": True, "joint": True, "stripped": True, "gridMatched": True, "fitted": True, "owned": True, "ownWindow": True})
+    solved_write(path, text)
+    after = (crop_path.stat().st_mtime_ns, crop_path.read_bytes()) if crop_path.exists() else None
+    _SOLVED_HELD[(str(path), key)] = (text, after[1] if after is not None and after != before else None)
+    while len(_SOLVED_HELD) > SOLVED_HELD_KEEP:
+        _SOLVED_HELD.popitem(last=False)
     return few_unsure(answers, stats, grid)
 
 
@@ -30702,6 +30724,20 @@ def printed_stale(kept, d):
                     or st.get("accepted", 0) >= st.get("lights", 0))
     return not (kept.get(mark) or paper_of(d).key not in ("times1930", "galetelegraph") or "classified" in st
                 or st.get("refused") or st.get("accepted", 0) >= st.get("lights", 0))
+
+
+#: solved()'s readings this process made, by (file, key): the text written and the crop file it left, if it wrote one (SOLVED_HELD). A page's windows are read together; a reading is a
+#: few KB and its crop file a few hundred.
+SOLVED_HELD_KEEP = 12
+_SOLVED_HELD = collections.OrderedDict()
+
+
+def solved_write(path, content):
+    """`content` (text or bytes) at `path` whole or not at all (a part file named by process, then a rename)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(f".{os.getpid()}.part")
+    tmp.write_bytes(content) if isinstance(content, bytes) else tmp.write_text(content)
+    tmp.replace(path)
 
 
 _SOLVED_CODE = []
