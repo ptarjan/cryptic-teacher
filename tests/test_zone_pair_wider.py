@@ -51,6 +51,7 @@ t.solution_zones = lambda d, cache=CACHE: zones[d.name]
 got, lacking = t.pair_zones(nxt, CACHE)
 assert [p.name for p, _ in got] == ["zone2_full.png"] and all(h == () for _, h in got) and lacking == 0
 assert t.pair_zones(pair, CACHE) == zones["n2"]
+assert t.pair_zones(pair, CACHE, wrong) == ([], 0)  # a wrong pair: the listed images alone
 
 # pair_widened: images the read before did not look at (the pair's own zones, the day after's listed images), else not
 (SOL / "pairs.tsv").write_text("canberra-830303\tn2\t1983-03-05\tlag2\ncanberra-830304\tn1\t1983-03-04\tlag1\n")

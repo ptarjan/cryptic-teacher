@@ -4037,12 +4037,15 @@ def pair_hosts(pair, puzzle_dir, day, articles, puzzle_id=None):
     return out
 
 
-def pair_zones(d, cache=CACHE):
+def pair_zones(d, cache=CACHE, puzzle_id=None):
     """([(image path, the heading's naming words)], how many zone images are not cached) of article dir `d` looked in for a
     paired puzzle: the full-scale images its readable solution_full.json lists (listed_images), else its square zones
-    (solution_zones: only the small trove-clues cuts of a "Yesterday's solution" heading are held for 24 of the 187 recheck's Canberra pages)."""
+    (solution_zones: only the small trove-clues cuts of a "Yesterday's solution" heading are held for 24 of the 187 recheck's Canberra pages).
+    A puzzle on the wrong-pair list (wrong_pairs) keeps the listed images alone: 12-16, canberra-841208's small zone fitted its blocks."""
     listed = listed_images(d.name, cache)
-    return ([(p, ()) for p in listed], 0) if listed else solution_zones(d, cache)
+    if listed or puzzle_id in wrong_pairs():
+        return [(p, ()) for p in listed], 0
+    return solution_zones(d, cache)
 
 
 def pair_widened(puzzle_id, day, cache=CACHE, articles=None):
@@ -4054,7 +4057,7 @@ def pair_widened(puzzle_id, day, cache=CACHE, articles=None):
         return False
     articles = articles if articles is not None else _articles(cache)
     here = {d.name: d for _, d, _ in articles}
-    return any(name in here and (name != pair or not listed_images(name, cache)) and pair_zones(here[name], cache)[0]
+    return any(name in here and (name != pair or not listed_images(name, cache)) and pair_zones(here[name], cache, puzzle_id)[0]
                for name in pair_hosts(pair, None, day, articles, puzzle_id))
 
 
@@ -4093,7 +4096,7 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
         if pair:
             if is_solution or d.name not in hosts:
                 continue
-            zones, lacking = pair_zones(d, cache)
+            zones, lacking = pair_zones(d, cache, puzzle_id)
         else:
             if is_solution or d == puzzle_dir or not 1 <= lag <= ZONE_WINDOW:
                 continue
