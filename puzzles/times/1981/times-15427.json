@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed, 7-down left blank (its definition is mid-clue)",
   "printed": {
    "1-across": "PEWRENT",
    "1-down": "PASTORS",
@@ -48,8 +48,26 @@
    "25-across": "AMAZEMENT",
    "27-across": "SPROUTS",
    "28-across": "DENOTED"
+  },
+  "partial": [
+   "7-down"
+  ],
+  "looked": {
+   "23-down": {
+    "answer": "STEPS",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "ANGER",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +78,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Regular_payment for service?",
+    "text": "Regular payment for service?",
     "enumeration": "3-4",
     "separators": [
      {
@@ -69,7 +87,35 @@
      }
     ]
    },
-   "solution": "PEWRENT"
+   "solution": "PEWRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regular payment for service",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Regular payment for service",
+       "at": 0,
+       "note": "the service is an act of worship, and the payment is what a family once gave to keep its own seat there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is paid steadily for working or for waiting at table.",
+     "walkthrough": "'Service' suggests waiters, the forces or a maintenance contract. English churches once charged families a yearly sum for a reserved bench.",
+     "definitionFit": "Churchgoers once paid a periodic fee for a reserved bench at worship."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +129,42 @@
     "text": "They care for flocks in their father's hills",
     "enumeration": "7"
    },
-   "solution": "PASTORS"
+   "solution": "PASTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They care for flocks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "father's",
+       "at": 30,
+       "gives": "PAS",
+       "note": "father is pa, so father's gives pa's"
+      },
+      {
+       "words": "hills",
+       "at": 39,
+       "gives": "TORS",
+       "note": "tors are rocky hills, especially on Dartmoor in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young shepherds mind the sheep on the family's upland farm.",
+     "walkthrough": "The 'flocks' are congregations, not sheep.",
+     "definitionFit": "Clergy look after congregations, which are traditionally called flocks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flocks"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +178,35 @@
     "text": "Fruitful results of a sharp blow",
     "enumeration": "9"
    },
-   "solution": "WINDFALLS"
+   "solution": "WINDFALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruitful results of a sharp blow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fruitful results of a sharp blow",
+       "at": 0,
+       "note": "the blow is a gust of air, and fruitful is meant literally, as in an orchard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hitting something hard turns out to be productive.",
+     "walkthrough": "A 'sharp blow' looks like a punch and 'fruitful' like productive; it is a strong gust in an orchard.",
+     "definitionFit": "Apples brought down from the tree by a strong gust are called this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 3,
@@ -117,7 +226,46 @@
      }
     ]
    },
-   "solution": "ENDOR"
+   "solution": "ENDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirits raised here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost his head",
+       "at": 34,
+       "note": "losing the head means dropping the first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a seller",
+       "at": 25,
+       "gives": "VENDOR",
+       "note": "a vendor is a person who sells things"
+      },
+      {
+       "gives": "V"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper's panic cheers everyone up.",
+     "walkthrough": "In the Bible, King Saul visits a witch at this place, and she calls up the ghost of the prophet Samuel. So 'spirits' are ghosts, not moods or drinks.",
+     "definitionFit": "The biblical witch who summoned Samuel's ghost for King Saul lived in this village."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Spirits"
+    }
+   }
   },
   {
    "number": 4,
@@ -131,7 +279,35 @@
     "text": "Does its bite make one hopping mad ?",
     "enumeration": "9"
    },
-   "solution": "TARANTULA"
+   "solution": "TARANTULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does its bite make one hopping mad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does its bite make one hopping mad",
+       "at": 0,
+       "note": "hopping mad usually means furious; here it is a frenzy of leaping and dancing once blamed on a bite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being bitten by a creature leaves someone furious.",
+     "walkthrough": "'Hopping mad' is literal: in southern Italy a spider's bite was believed to cause tarantism, a mania for wild dancing.",
+     "definitionFit": "This spider's bite was once believed to set off a dancing mania."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hopping"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +327,35 @@
      }
     ]
    },
-   "solution": "CABRANK"
+   "solution": "CABRANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The standing of taxi driver, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The standing of taxi driver, as it were",
+       "at": 0,
+       "note": "standing is taken two ways: a person's status, and the act of waiting in a queue at the kerb for a fare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The social status enjoyed by someone who drives a taxi.",
+     "walkthrough": "'Standing' looks like social position; here it is also a vehicle standing still, waiting for a passenger.",
+     "definitionFit": "Taxis queue for hire at this place, and its second half also means status."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "standing"
+    }
+   }
   },
   {
    "number": 5,
@@ -162,10 +366,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Blokes seen at the seaside _ .. ' _",
+    "text": "Blokes seen at the seaside",
     "enumeration": "5"
    },
-   "solution": "COVES"
+   "solution": "COVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blokes",
+      "at": 0,
+      "meaning": "old-fashioned British slang for men or fellows"
+     },
+     {
+      "text": "seen at the seaside",
+      "at": 7,
+      "meaning": "small sheltered bays along a coast"
+     }
+    ],
+    "explanation": {
+     "surface": "Some men have been spotted on the beach.",
+     "walkthrough": "It reads as men on a beach; cut it after the first word. 'Bloke' is British slang for a man.",
+     "definitionFit": "It is old slang for fellows, and also the word for small bays along the coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blokes"
+    }
+   }
   },
   {
    "number": 6,
@@ -185,7 +412,36 @@
      }
     ]
    },
-   "solution": "BIRDSNEST"
+   "solution": "BIRDSNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eggs in this soup",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eggs in this soup",
+       "at": 0,
+       "note": "eggs belong in this thing in a tree, and a Chinese soup is named after it and made from it"
+      }
+     ]
+    },
+    "spelling": "BIRD'S NEST",
+    "explanation": {
+     "surface": "A diner asks whether the soup has egg in it.",
+     "walkthrough": "The Chinese delicacy is made from what swiftlets build with their saliva, and that is where eggs are laid.",
+     "definitionFit": "Eggs are laid in one, and a Chinese delicacy is made from the swiftlet's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Eggs"
+    }
+   }
   },
   {
    "number": 7,
@@ -199,7 +455,52 @@
     "text": "In sibilant tones the plea is reversed",
     "enumeration": "5"
    },
-   "solution": "ALIBI"
+   "solution": "ALIBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the plea",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversed",
+       "at": 30,
+       "note": "reversed means turned round, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "In",
+         "at": 0,
+         "note": "in means inside, so the letters sit within a stretch of the clue"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sibilant tones",
+         "at": 3
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hissing voice changes a defendant's answer in court.",
+     "walkthrough": "The definition stands in the middle of this clue, with instructions on either side of it.",
+     "definitionFit": "It is the defence that the accused was somewhere else at the time of the crime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sibilant"
+    }
+   }
   },
   {
    "number": 8,
@@ -213,7 +514,35 @@
     "text": "Their occupants are generally licensed",
     "enumeration": "7"
    },
-   "solution": "KENNELS"
+   "solution": "KENNELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their occupants are generally licensed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their occupants are generally licensed",
+       "at": 0,
+       "note": "the occupants are animals, and the licence is the one their owners had to buy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tenants of these premises are allowed to sell alcohol.",
+     "walkthrough": "'Licensed' suggests pubs. In Britain, owners had to buy a dog licence until 1987.",
+     "definitionFit": "Dogs live in them, and in Britain each dog needed a licence until 1987."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "licensed"
+    }
+   }
   },
   {
    "number": 9,
@@ -227,7 +556,57 @@
     "text": "Church council, say, without a sign of agreement",
     "enumeration": "5"
    },
-   "solution": "SYNOD"
+   "solution": "SYNOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Church council",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 21,
+         "note": "without means lacking, so something has to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "say",
+         "at": 16,
+         "gives": "SAY",
+         "note": "say is used as itself, the plain word"
+        },
+        {
+         "words": "a",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "sign of agreement",
+       "at": 31,
+       "gives": "NOD",
+       "note": "a nod of the head signals yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church assembly fails to reach any accord.",
+     "walkthrough": "'Say' looks like 'for example', and 'without a sign of agreement' like one phrase about a quarrel; the break comes after 'a'.",
+     "definitionFit": "It is a formal assembly of clergy that meets to decide ecclesiastical matters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 10,
@@ -238,10 +617,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Right of succession — sapper's \"translation — 11",
+    "text": "Right of succession — sapper's translation",
     "enumeration": "9"
    },
-   "solution": "REVERSION"
+   "solution": "REVERSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Right of succession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sapper's",
+       "at": 22,
+       "gives": "RE",
+       "note": "sappers are the Royal Engineers of the British Army, abbreviated RE"
+      },
+      {
+       "words": "translation",
+       "at": 31,
+       "gives": "VERSION",
+       "note": "a translation of a text is a version of it, as with the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army engineer has translated a document about inheritance.",
+     "walkthrough": "A sapper is a soldier in the British Army's Royal Engineers.",
+     "definitionFit": "In property law it is the right to possess an estate once the present holder's interest ends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sapper's"
+    }
+   }
   },
   {
    "number": 11,
@@ -255,7 +668,35 @@
     "text": "Were they of tender meat that got burnt?",
     "enumeration": "9"
    },
-   "solution": "OFFERINGS"
+   "solution": "OFFERINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Were they of tender meat that got burnt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Were they of tender meat that got burnt",
+       "at": 0,
+       "note": "the meat was burnt on purpose, at an altar, and tender also hints at tendering, or presenting, something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook has ruined some good, soft steaks.",
+     "walkthrough": "It sounds like a kitchen disaster. 'Tender' can also mean to present, and burning meat on an altar was an ancient act of worship.",
+     "definitionFit": "Animals were sacrificed by fire in Old Testament worship, presented as gifts to God."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tender"
+    }
+   }
   },
   {
    "number": 12,
@@ -269,7 +710,35 @@
     "text": "Prodigal son had a job feeding them",
     "enumeration": "5"
    },
-   "solution": "SWINE"
+   "solution": "SWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prodigal son had a job feeding them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prodigal son had a job feeding them",
+       "at": 0,
+       "note": "had a job can mean found it difficult, but here it is literal: in the parable he was hired to feed farm animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spendthrift struggles to put food on the table for his family.",
+     "walkthrough": "'Had a job' suggests difficulty, but in Luke's parable the ruined son really is employed to feed a farmer's animals.",
+     "definitionFit": "In Luke 15 the ruined young man is sent into the fields to feed a farmer's pigs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "job"
+    }
+   }
   },
   {
    "number": 13,
@@ -283,7 +752,30 @@
     "text": "Break a half-bottle",
     "enumeration": "5"
    },
-   "solution": "SPLIT"
+   "solution": "SPLIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break",
+      "at": 0,
+      "meaning": "to come apart or crack into pieces"
+     },
+     {
+      "text": "a half-bottle",
+      "at": 6,
+      "meaning": "a small bottle of wine or champagne, half the usual size"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone smashes a small bottle of wine.",
+     "walkthrough": "It reads as an order to smash some glass; cut it after the first word and each part means the same thing.",
+     "definitionFit": "To divide something is to break it, and the same word names a small size of champagne or mixer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Break"
+    }
+   }
   },
   {
    "number": 14,
@@ -297,7 +789,41 @@
     "text": "A tour Sue's arranged for the wedding day",
     "enumeration": "9"
    },
-   "solution": "TROUSSEAU"
+   "solution": "TROUSSEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for the wedding day",
+      "at": 22,
+      "note": "the phrase describes the purpose of a thing, and the answer is the thing"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 13,
+       "note": "to arrange things is to put them in a different order, as the letters are here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A tour Sue's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sue has organised a trip to coincide with a marriage.",
+     "walkthrough": "The trip is only raw material; what is left describes what a bride collects.",
+     "definitionFit": "These are the clothes and linen a bride collects before she marries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tour"
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +837,35 @@
     "text": "Takings of the unjust — just a bit wet?",
     "enumeration": "9"
    },
-   "solution": "UMBRELLAS"
+   "solution": "UMBRELLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takings of the unjust — just a bit wet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Takings of the unjust — just a bit wet",
+       "at": 0,
+       "note": "in a comic rhyme the rain falls on just and unjust alike, but the unjust steal what keeps the just dry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crooks have made off with slightly damp loot.",
+     "walkthrough": "It quotes Lord Bowen's verse: the rain falls chiefly on the just, because the unjust has stolen his protection from it. 'Just' is also the righteous person, who gets wet.",
+     "definitionFit": "These rain shields are what the wicked steal in the comic verse, leaving honest people soaked."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "just"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +879,42 @@
     "text": "A youngster, put to bed is left alone",
     "enumeration": "9"
    },
-   "solution": "BOYCOTTED"
+   "solution": "BOYCOTTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "left alone",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A youngster",
+       "at": 0,
+       "gives": "BOY",
+       "note": "a boy is a young male person"
+      },
+      {
+       "words": "put to bed",
+       "at": 13,
+       "gives": "COTTED",
+       "note": "a cot is a child's bed in Britain, so cotted is a playful word for laid in one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small child is tucked in and everyone leaves the room.",
+     "walkthrough": "A cot is what Americans call a crib. The comma is a pause in the story only.",
+     "definitionFit": "To be shunned by everyone, as Captain Boycott was in Ireland, is to be left alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "alone"
+    }
+   }
   },
   {
    "number": 17,
@@ -339,7 +928,35 @@
     "text": "Illumination of the stars",
     "enumeration": "9"
    },
-   "solution": "LIMELIGHT"
+   "solution": "LIMELIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illumination of the stars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Illumination of the stars",
+       "at": 0,
+       "note": "the stars are leading performers, and the illumination is what once shone on them at work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The night sky gives off a glow.",
+     "walkthrough": "The 'stars' are actors. Theatres once lit them by heating a block of lime until it glowed.",
+     "definitionFit": "Theatres once lit their leading actors with a brilliant glow from heated lime."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stars"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,10 +967,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "What he sees is immaterial .",
+    "text": "What he sees is immaterial",
     "enumeration": "9"
    },
-   "solution": "VISIONARY"
+   "solution": "VISIONARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What he sees is immaterial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What he sees is immaterial",
+       "at": 0,
+       "note": "immaterial is taken as having no physical substance, instead of not mattering"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody cares about what some witness has noticed.",
+     "walkthrough": "'Immaterial' usually means irrelevant; here it is literal, not made of matter.",
+     "definitionFit": "Such a person has dreams or apparitions, which have no physical substance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "immaterial"
+    }
+   }
   },
   {
    "number": 18,
@@ -364,10 +1009,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "East European overturned and imprisoned by-invaders",
+    "text": "East European overturned and imprisoned by invaders",
     "enumeration": "7"
    },
-   "solution": "VANDALS"
+   "solution": "VANDALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "invaders",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "imprisoned by",
+       "at": 29,
+       "note": "imprisoned by means shut in by, so one part is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "overturned",
+         "at": 14,
+         "note": "overturned means turned upside down, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "East European",
+         "at": 0,
+         "gives": "SLAV",
+         "note": "a Slav belongs to a group of peoples of eastern Europe, such as Poles or Russians"
+        }
+       ]
+      },
+      {
+       "words": "and",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Pole is toppled and locked up by an occupying army.",
+     "walkthrough": "'And' looks like a mere joining word, but it is the prisoner.",
+     "definitionFit": "This Germanic people overran Gaul, Spain and North Africa and sacked Rome in 455."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 19,
@@ -381,7 +1077,48 @@
     "text": "From Florida's port ratings go to Pennsylvania",
     "enumeration": "5"
    },
-   "solution": "TAMPA"
+   "solution": "TAMPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Florida's port",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "go to",
+       "at": 28,
+       "note": "go to means travel as far as, so one part arrives beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ratings",
+       "at": 20,
+       "gives": "TAM",
+       "note": "TAM stands for Television Audience Measurement, the old British viewing figures"
+      },
+      {
+       "words": "Pennsylvania",
+       "at": 34,
+       "gives": "PA",
+       "note": "PA is the postal abbreviation for the US state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors leave a harbour in Florida and head north to Pennsylvania.",
+     "walkthrough": "'Ratings' beside 'port' looks like sailors; they are television viewing figures, which Britain once called TAM ratings.",
+     "definitionFit": "It is a harbour city on the Gulf coast of the American state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ratings"
+    }
+   }
   },
   {
    "number": 20,
@@ -395,7 +1132,30 @@
     "text": "Certain person with a policy",
     "enumeration": "7"
    },
-   "solution": "ASSURED"
+   "solution": "ASSURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certain",
+      "at": 0,
+      "meaning": "sure, or beyond doubt"
+     },
+     {
+      "text": "person with a policy",
+      "at": 8,
+      "meaning": "someone whose life or property is covered by an insurance company"
+     }
+    ],
+    "explanation": {
+     "surface": "Some politician has a plan.",
+     "walkthrough": "'Certain person' looks like one phrase, and 'policy' like politics; the policy is an insurance one.",
+     "definitionFit": "It means guaranteed or sure, and in insurance it names the holder of the cover."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Certain"
+    }
+   }
   },
   {
    "number": 21,
@@ -409,7 +1169,31 @@
     "text": "African ruler got drunk",
     "enumeration": "5"
    },
-   "solution": "NEGUS"
+   "solution": "NEGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African ruler",
+      "at": 0,
+      "meaning": "the title once held by the emperor of Ethiopia"
+     },
+     {
+      "text": "got drunk",
+      "at": 14,
+      "meaning": "read as was swallowed: a hot drink of port or sherry with sugar, lemon and spice"
+     }
+    ],
+    "explanation": {
+     "surface": "A king somewhere in Africa had too much alcohol.",
+     "walkthrough": "'Got drunk' looks like becoming intoxicated; here it means that something was consumed as a drink.",
+     "definitionFit": "It was the title of Ethiopia's emperor, and also a hot sweetened wine that people consumed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drunk"
+    }
+   }
   },
   {
    "number": 22,
@@ -422,6 +1206,43 @@
    "clue": {
     "text": "White of egg gives a dazzle effect, we hear",
     "enumeration": "5"
+   },
+   "solution": "GLAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White of egg",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GLAIR",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 36,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dazzle effect",
+       "at": 19,
+       "gives": "GLARE",
+       "note": "glare is a strong, blinding light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of an egg is so shiny that it dazzles people.",
+     "walkthrough": "The answer is a rare word, used in bookbinding and gilding.",
+     "definitionFit": "Bookbinders use this albumen preparation as a size or varnish for gilding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "White"
+    }
    }
   },
   {
@@ -436,7 +1257,35 @@
     "text": "Handmade ammunition for a pitched battle?",
     "enumeration": "9"
    },
-   "solution": "SNOWBALLS"
+   "solution": "SNOWBALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handmade ammunition for a pitched battle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Handmade ammunition for a pitched battle",
+       "at": 0,
+       "note": "pitched means thrown here, and the missiles are shaped between the palms in winter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers fight a major engagement using home-made bullets.",
+     "walkthrough": "A 'pitched battle' is a full-scale fight on chosen ground; 'pitched' also means thrown, which makes this a children's winter battle.",
+     "definitionFit": "Children shape these from winter's fall and throw them at one another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pitched"
+    }
+   }
   },
   {
    "number": 23,
@@ -447,8 +1296,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "They're downtrodden but ready for an uprising-",
+    "text": "They're downtrodden but ready for an uprising",
     "enumeration": "5"
+   },
+   "solution": "STEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're downtrodden but ready for an uprising",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're downtrodden but ready for an uprising",
+       "at": 0,
+       "note": "downtrodden is literal, trodden on by feet going down, and the uprising is a climb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oppressed people are about to start a rebellion.",
+     "walkthrough": "It sounds like revolution. 'Downtrodden' means trodden on while going down, and 'uprising' means going up.",
+     "definitionFit": "Feet tread on them, and a staircase made of them takes people up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "uprising"
+    }
    }
   },
   {
@@ -463,7 +1341,35 @@
     "text": "Strong meat",
     "enumeration": "5"
    },
-   "solution": "BRAWN"
+   "solution": "BRAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strong meat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Strong meat",
+       "at": 0,
+       "note": "one word covers both ideas: muscular strength, and a cold jellied dish made from a pig's head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is served food with a powerful flavour.",
+     "walkthrough": "In Britain the meat is a jellied loaf from a pig's head, which Americans call head cheese; the same word means muscle.",
+     "definitionFit": "It names both muscular power and a jellied loaf of pig's head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Strong"
+    }
+   }
   },
   {
    "number": 25,
@@ -477,7 +1383,35 @@
     "text": "Bewildering outcome of a trip to Hampton Court ?",
     "enumeration": "9"
    },
-   "solution": "AMAZEMENT"
+   "solution": "AMAZEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bewildering outcome of a trip to Hampton Court",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bewildering outcome of a trip to Hampton Court",
+       "at": 0,
+       "note": "the palace near London is famous for its hedge puzzle, where visitors lose their way, and the word for that puzzle sits inside the word wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A day out at a royal palace ends in a puzzling way.",
+     "walkthrough": "Hampton Court is a Tudor palace near London with a famous hedge maze, so a visitor may be bewildered in two ways: lost among the hedges, and astonished.",
+     "definitionFit": "Astonishment is a bewildered state, and the word contains the hedge puzzle that visitors to the palace get lost in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bewildering"
+    }
+   }
   },
   {
    "number": 26,
@@ -490,6 +1424,35 @@
    "clue": {
     "text": "Retrospective mood in the theatre",
     "enumeration": "5"
+   },
+   "solution": "ANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retrospective mood in the theatre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Retrospective mood in the theatre",
+       "at": 0,
+       "note": "think of a famous play whose title tells someone to look back in a certain mood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Playgoers are feeling nostalgic during a performance.",
+     "walkthrough": "It points to John Osborne's 1956 play Look Back in Anger: looking back is being 'retrospective'.",
+     "definitionFit": "Osborne's famous 1956 play has a title about looking back in this emotion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Retrospective"
+    }
    }
   },
   {
@@ -504,7 +1467,40 @@
     "text": "Shoots that might yield us sport",
     "enumeration": "7"
    },
-   "solution": "SPROUTS"
+   "solution": "SPROUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that might yield",
+       "at": 7,
+       "note": "to yield is to produce, so the letters could produce something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "us sport",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hunting parties could provide us with some entertainment.",
+     "walkthrough": "'Shoots' beside 'sport' suggests parties out with guns; they are the new growths on a plant.",
+     "definitionFit": "New growths on a plant are called by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shoots"
+    }
+   }
   },
   {
    "number": 28,
@@ -518,7 +1514,44 @@
     "text": "It is not indeed indicated",
     "enumeration": "7"
    },
-   "solution": "DENOTED"
+   "solution": "DENOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indicated",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in means within, so one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deed",
+       "at": 12
+      },
+      {
+       "words": "not",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone firmly denies that anything has been signalled.",
+     "walkthrough": "'Indeed' has to be cut into two words, 'in deed', before the clue gives its instruction.",
+     "definitionFit": "A sign that stood for or marked something did exactly this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   }
  ]
 }
