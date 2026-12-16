@@ -1003,7 +1003,10 @@ class CeilingController:
         # leaves that memory to the VM's cache, and Windows free after the drop did not follow the unit count (-104 MB a
         # unit over 602 probes, 2.9 GB median at 8 and 2.7 at 12). 10 of the 43 cuts in 24 h came from the dip alone
         # (post-drop 1.1-6.4 GB, over the 1000 MB away line). A drop that does not cure leaves `free` low, so it still cuts.
-        new = ceiling_step(cur, free, cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
+        # One probe alone (the first after a step) is a point sample, not a mean: it can hold the ceiling, never cut it
+        # (12-15 23:14: 11 -> 9 on the first 99% read after the step up). The next probe, CEILING_EVERY later, decides.
+        step_cpu = min(cpu, int(env("CT_CEILING_CPU_HI") or 90)) if cpu is not None and len(self.cpus) < 2 else cpu
+        new = ceiling_step(cur, free, step_cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
                            int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), swap,
                            faults, None, self.running, away)
         # Step down: the VM under FLOOR, or the room over memory.high (throttling). The room is not held to FLOOR.
@@ -1029,7 +1032,7 @@ class CeilingController:
                 reserve = up_reserve(rows, fill_slots(cur, new, len(sizes)), held_now=held_now)
         held = step_up_held(cur, new, now, self.cool_until, vm_low, reserve, room_low)
         if held is None and new == cur and swap and swap > SWAP_HOLD_MB and ceiling_step(
-                cur, free, cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
+                cur, free, step_cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
                 int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), 0, faults, None, self.running, away) > cur:
             held = f"VM swap traffic {swap} MB/min, over {SWAP_HOLD_MB}"
         bound = f", room headroom {room_hr[0] >> 20} MB under high" if room_bound and room_hr and room_hr[0] is not None else ""

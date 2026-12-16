@@ -187,7 +187,7 @@ def cpu_probes(values, ceiling=11):
     return int(open(ceiling_path).read().split()[0])
 
 
-check("cpu: one 98% reading on its own cuts, as before", 9, cpu_probes([98]))
+check("cpu: one 98% reading on its own holds, not cuts", 11, cpu_probes([98]))
 check("cpu: one 98% among four 50s does not", 11, cpu_probes([50, 50, 50, 50, 98]))
 c = mg.CeilingController("micro@h", "http://m", "")
 c.running = 11
@@ -202,7 +202,7 @@ with open(ceiling_path, "w") as f:
 cpu_reads.append(98)
 reads[:] = [3000]
 c._run()
-check("cpu: readings from before the ceiling moved do not average in (13 -> 11 on one 98%)", 11, int(open(ceiling_path).read().split()[0]))
-check("cpu: a sustained 95% cuts", 8, cpu_probes([95, 95, 95], ceiling=11))
+check("cpu: readings from before the ceiling moved do not average in, and one 98% after it holds", 13, int(open(ceiling_path).read().split()[0]))
+check("cpu: a sustained 95% cuts on the second probe", 9, cpu_probes([95, 95, 95], ceiling=11))
 
 sys.exit(1 if failed else 0)
