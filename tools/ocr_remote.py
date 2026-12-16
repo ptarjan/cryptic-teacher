@@ -1422,9 +1422,15 @@ def edition_request(d, found, solutions, wide=False):
             files[f"ed/{sd.parent.name}/{sd.name}/leaf_{sol['leaf']:04d}.jpg"] = sd / f"leaf_{sol['leaf']:04d}.jpg"
             # Its kept read (fa.solved), so a re-read there runs no solution OCR.
             files[f"crops/solution_reads/{sd.name}_{sol['number']}.json"] = fa.CROPS / "solution_reads" / f"{sd.name}_{sol['number']}.json"
+    # Cached page readings are named "<dir name>_<number>.<reader>.json" and "<date>_<number>..." (another copy of the day, an
+    # FT dir without its issue, whose puzzle number this read looks up too), for this edition and for each solution's dir: a read
+    # opens them all, so one not sent is a file it was not sent (the laptop's six FT reads). Every cached name of those days.
     rapid = fa.CROPS / "rapid"
+    starts = tuple(sorted({f"{n}_" for n in [d.name, *(Path(s["dir"]).name for s in sols.values())]}
+                          | {f"{n[:10]}_" for n in [d.name, *(Path(s["dir"]).name for s in sols.values())]
+                             if re.match(r"\d{4}-\d{2}-\d{2}", n)}))
     for name in os.listdir(rapid) if rapid.is_dir() else ():
-        if name.startswith(f"{d.name}_"):
+        if name.startswith(starts):
             files[f"crops/rapid/{name}"] = rapid / name
     titles = None
     if wide:

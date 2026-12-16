@@ -584,8 +584,24 @@ def diff_readings(laptop, desktop):
 
 
 def install_crops(fa, tar_bytes):
+    """The files the laptop's crops tar holds, written under fa.CROPS. Written one by one, not tarfile's extractall(filter="data"),
+    which refuses a file under a crops folder that is a link to another disk (grids, framed here): "would be extracted to ...,
+    which is outside the destination", and the whole collect stopped there, every page after it unfiled."""
+    root = Path(fa.CROPS)
     with tarfile.open(fileobj=io.BytesIO(tar_bytes)) as t:
-        t.extractall(fa.CROPS, filter="data")
+        for m in t.getmembers():
+            parts = Path(m.name).parts
+            if not m.isfile() or not parts or Path(m.name).is_absolute() or ".." in parts:
+                continue
+            dest = root.joinpath(*parts)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            tmp = dest.with_name(dest.name + ".part")
+            tmp.write_bytes(t.extractfile(m).read())
+            try:
+                os.utime(tmp, (m.mtime, m.mtime))
+            except OSError:  # the other disk (drvfs) takes no times
+                pass
+            tmp.replace(dest)
 
 
 def install_votes(tar_bytes):
