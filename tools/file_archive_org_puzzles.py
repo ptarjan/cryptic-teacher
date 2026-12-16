@@ -21745,7 +21745,49 @@ def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=
         cut = cut_clues(cached_readers(d, hit), puzzle)
         if cut:
             verdict = {**verdict, "cutClues": cut}
+        if paper_of(d).key == NATION.key:
+            verdict = nation_checked(verdict, puzzle)
     return verdict, puzzle
+
+
+def nation_checked(verdict, puzzle):
+    """CHECK_NATION (read-time, the Nation's pages): archive.org's own page text of the issue (nation_key.page_check) names each clue
+    of `puzzle` it shows cut, dropped from or spliced with another's. Where one of our readers' whole clue (mend_garbled_clues
+    .held_clues) is the archive's words, the clue becomes that reader's text (the archive and the reader are the two sources); else
+    the light joins verdict["cutClues"], which holds the puzzle as CUT_CLUE's do (CUT_CLOSEUP mends it later when a reader holds the
+    whole clue). Text that is absent, slow or too poor to compare names no clue; verdict["nationCheck"] says what was done."""
+    import nation_key
+    flags, note = nation_key.page_check(puzzle)
+    if note or not flags:
+        return {**verdict, "nationCheck": note or "ok"}
+    import definitions
+    import mend_garbled_clues as mg
+    try:
+        most = max(e["number"] for e in puzzle["entries"])
+        reads = mg.held_clues(puzzle, mg.readings(f"{puzzle['date']}_{puzzle['number']}", None, most))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+        reads = {}
+    held, mended = [], {}
+    for e in puzzle["entries"]:
+        lid = entry_id(e)
+        if lid not in flags:
+            continue
+        words = flags[lid][1].split()
+        text = next((t for _, t in sorted((reads.get(lid) or {}).items()) if nation_key.clue_words(t) == words), None)
+        try:
+            if text is None:
+                raise ValueError("no reader holds the archive's words")
+            was = e["clue"].get("text")
+            definitions.set_clue_text(e, text, f"{puzzle['id']} {lid}")
+            mended[lid] = [was, text]
+        except (ValueError, KeyError, TypeError):
+            held.append(lid)
+    out = {**verdict, "nationCheck": "flagged " + ", ".join(sorted(flags))}
+    if mended:
+        out["nationMended"] = mended
+    if held:
+        out["cutClues"] = sorted({*verdict.get("cutClues", ()), *held})
+    return out
 
 
 #: EDGE_EXTENDED (every paper, read-time, after the window is chosen): a clue line a window cut at its right edge ("1 Obvious fool,

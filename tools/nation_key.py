@@ -606,8 +606,8 @@ def fetch_text(ident):
     return path.read_text(errors="replace")
 
 
-def issue_ids():
-    """{date: item id} of archive.org's per-issue sim_nation items of 1948-49."""
+def issue_ids(fetch=True):
+    """{date: item id} of archive.org's per-issue sim_nation items of 1948-49 ({} when the list is not cached and `fetch` is off)."""
     import json
 
     import downloads
@@ -616,6 +616,8 @@ def issue_ids():
     cache.mkdir(parents=True, exist_ok=True)
     path = cache / "issues.json"
     if not path.exists():
+        if not fetch:
+            return {}
         url = ("https://archive.org/advancedsearch.php?q=identifier%3Asim_nation_194*"
                "&fl%5B%5D=identifier&rows=1000&output=json")
         path.write_bytes(http_fetch.polite_bytes(url))
@@ -628,14 +630,14 @@ def issue_ids():
     return out
 
 
-def item_ids(date):
+def item_ids(date, fetch=True):
     """The archive.org items that may print the key of a puzzle dated `date`
     (YYYY-MM-DD): the bound half-years around it, or the per-issue items of 1948-49."""
     import datetime
     d0 = datetime.date.fromisoformat(date)
     out = []
     if "1948" <= date[:4] <= "1949":
-        for day, ids in sorted(issue_ids().items()):
+        for day, ids in sorted(issue_ids(fetch).items()):
             if 0 <= (datetime.date.fromisoformat(day) - d0).days <= WINDOW_DAYS:
                 out += ids
     for off in (0, WINDOW_DAYS):
@@ -761,6 +763,63 @@ def compare_clue(ours, theirs, others_ours, others_theirs):
     if mine and printed and len(mine) > 1 and any(o[-len(mine):] == mine for o in others_theirs):
         return "spliced"
     return None
+
+
+#: CHECK_NATION: how long the filer waits for an item's page text (seconds, one try, no retries), and how long a failed
+#: fetch is not tried again (seconds): a slow or absent archive.org costs a read one bounded wait an hour, never a stall.
+FETCH_WAIT = 30
+FAIL_WAIT = 3600
+
+
+def bounded_text(ident):
+    """The page text of item `ident` when the cache holds it or one bounded try gets it, else None (the check is then not
+    done). A failed try leaves `ident`.failed, which stops a retry for FAIL_WAIT; an item archive.org has none of is cached
+    as an empty text, as fetch_text does."""
+    import urllib.error
+
+    import downloads
+    import http_fetch
+    global CACHE
+    CACHE = CACHE or downloads.NATION_SCANS / "key-text"
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path, failed = CACHE / f"{ident}.txt", CACHE / f"{ident}.failed"
+    if path.exists():
+        return path.read_text(errors="replace")
+    if failed.exists() and time.time() - failed.stat().st_mtime < FAIL_WAIT:
+        return None
+    url = f"https://archive.org/download/{ident}/{ident}_djvu.txt"
+    try:
+        body = http_fetch.polite_bytes(url, timeout=FETCH_WAIT, backoff=())
+    except urllib.error.HTTPError as err:
+        if err.code in http_fetch.RETRY_STATUSES:
+            failed.touch()
+            return None
+        body = b""
+    except Exception:  # a timeout, a reset, a bad host: the check is not done, the read goes on
+        failed.touch()
+        return None
+    tmp = path.with_suffix(".part")
+    tmp.write_bytes(body)
+    tmp.replace(path)
+    return body.decode(errors="replace")
+
+
+def page_check(puzzle, texts=None):
+    """(flags, note) of Nation `puzzle` against archive.org's page text: flags as check_puzzle's, from the first item whose text holds
+    the puzzle's clue lists; note says why nothing was checked ("" when it was). `texts` ({item id: text}) stands in for the cache."""
+    try:
+        if texts is None:
+            texts = {}
+            for ident in item_ids(puzzle["date"], fetch=False):
+                got = bounded_text(ident)
+                if got:
+                    texts[ident] = got
+        for ident, text in texts.items():
+            if clue_windows(text, puzzle["number"]):
+                return check_puzzle(puzzle, text), ""
+        return {}, "no page text with the clue lists" if texts else "page text not available"
+    except Exception as err:  # evidence only: a puzzle the check cannot read files as before
+        return {}, f"check failed: {type(err).__name__}"
 
 
 def check_puzzle(puzzle, text):
