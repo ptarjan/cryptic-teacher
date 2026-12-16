@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "2-down": "ORIGAMI",
    "4-down": "EXTRA",
@@ -47,8 +47,18 @@
    "26-across": "MACE",
    "27-across": "ADJUST",
    "28-across": "SCHEDULE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "HOOFBEAT",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,6 +77,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HOOFBEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound of some neat drumming?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sound of some neat drumming",
+       "at": 0,
+       "note": "neat is an old word for cattle, so the drumming is done by animals' feet on the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Neat' looks like praise for a tidy drummer; it is the old noun for an ox or cattle, and the drumming is the noise of the animals moving.",
+     "definitionFit": "Cattle running over hard ground make a rhythmic pounding with their feet, which is this noise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "neat"
+    }
    }
   },
   {
@@ -81,7 +119,34 @@
     "text": "This art is increasing, we are told",
     "enumeration": "7"
    },
-   "solution": "ORIGAMI"
+   "solution": "ORIGAMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This art is increasing, we are told",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This art is increasing, we are told",
+       "at": 0,
+       "note": "spoken aloud, 'increasing' is the same as 'in creasing', and this art consists of making folds in paper"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'We are told' asks you to listen to 'increasing': heard as 'in creasing', it says where this art lies rather than that it is growing.",
+     "definitionFit": "The Japanese craft of folding paper is an art that lies entirely in making creases."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "increasing"
+    }
+   }
   },
   {
    "number": 3,
@@ -95,7 +160,48 @@
     "text": "Pole tires on Welsh river",
     "enumeration": "9"
    },
-   "solution": "FLAGSTAFF"
+   "solution": "FLAGSTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "in a down answer, one piece on another sits above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tires",
+       "at": 5,
+       "gives": "FLAGS",
+       "note": "to flag is to grow weary, so someone who tires flags"
+      },
+      {
+       "words": "Welsh river",
+       "at": 14,
+       "gives": "TAFF",
+       "note": "the Taff is the river that flows through Cardiff"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody from Poland gets weary while out on a river in Wales.",
+     "walkthrough": "The capital on 'Pole' suggests a person from Poland, but it is only there because it starts the clue. The Taff runs through Cardiff.",
+     "definitionFit": "It is a tall post from which a banner is flown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +215,41 @@
     "text": "Half of dentists' work is inessential",
     "enumeration": "5"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inessential",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Half of",
+       "at": 0,
+       "note": "only fifty per cent of the letters are wanted, here the opening half"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dentists' work",
+       "at": 8,
+       "gives": "EXTRACTION",
+       "note": "extraction, the pulling of teeth, is a job dentists do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Much of what dentists do is not really needed.",
+     "definitionFit": "Something additional to what is needed can be done without."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Half"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +269,42 @@
      }
     ]
    },
-   "solution": "THOUSANDGUINEAS"
+   "solution": "THOUSANDGUINEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "race at Newmarket",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "MG",
+       "at": 0,
+       "gives": "THOUSAND",
+       "note": "M is the Roman numeral for 1,000"
+      },
+      {
+       "words": "MG",
+       "at": 0,
+       "gives": "GUINEAS",
+       "note": "G is an abbreviation for an old British coin worth 21 shillings, here in the plural"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Classic British sports cars compete at a Suffolk town.",
+     "walkthrough": "MG is a British sports car make, so this looks like motor racing. Newmarket is the home of English horse racing, and the letters are to be read as a sum of money.",
+     "definitionFit": "This is one of the English Classics, run each spring by three-year-old fillies over a mile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "MG"
+    }
+   }
   },
   {
    "number": 6,
@@ -142,6 +317,48 @@
    "clue": {
     "text": "Invest with reluctance in church",
     "enumeration": "6"
+   },
+   "solution": "CLOTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 26,
+       "gives": "CE",
+       "note": "CE is the abbreviation for the Church of England"
+      },
+      {
+       "words": "with reluctance",
+       "at": 7,
+       "gives": "LOTH",
+       "note": "loth, also spelt loath, means unwilling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone unwillingly puts money into a religious body.",
+     "walkthrough": "'Invest' suggests money, but its older sense comes from the Latin for a garment, as in 'vest' and 'vestments'.",
+     "definitionFit": "To invest someone can mean to dress them, especially in robes of office."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Invest"
+    }
    }
   },
   {
@@ -156,7 +373,34 @@
     "text": "Scrap paper collection in the gallery?",
     "enumeration": "7"
    },
-   "solution": "COLLAGE"
+   "solution": "COLLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scrap paper collection in the gallery?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scrap paper collection in the gallery",
+       "at": 0,
+       "note": "the scraps have been gathered and stuck down as a work of art, which is why they hang in a gallery"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a recycling round at a museum; the scraps are in fact the exhibit.",
+     "definitionFit": "A picture made by gluing bits of cut or torn material to a backing is an assembly of scraps fit for exhibition."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "collection"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +414,40 @@
     "text": "More advanced piece of soldering",
     "enumeration": "5"
    },
-   "solution": "OLDER"
+   "solution": "OLDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More advanced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "piece of",
+       "at": 14,
+       "note": "a piece of something is a part of it, so only a run of the letters is used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldering",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sample of metal joining shows greater technical skill.",
+     "walkthrough": "'More advanced' sounds like better technique, but it is about years, as in 'advanced in age'.",
+     "definitionFit": "Someone more advanced in years has lived longer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "advanced"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +461,61 @@
     "text": "Percy and his first Proust translation",
     "enumeration": "7"
    },
-   "solution": "HOTSPUR"
+   "solution": "HOTSPUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Percy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 14,
+         "note": "first asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "translation",
+         "at": 27,
+         "note": "a translation turns something into another form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Proust",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Percy produces his debut English version of a French novelist.",
+     "walkthrough": "Percy looks like any forename, but it is a surname: Sir Henry Percy, the rebel in Shakespeare's Henry IV, Part 1.",
+     "definitionFit": "It is the nickname of Sir Henry Percy, the fiery medieval nobleman killed at Shrewsbury in 1403."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Percy"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +529,46 @@
     "text": "Passport endorsement is required in Virginia",
     "enumeration": "4"
    },
-   "solution": "VISA"
+   "solution": "VISA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passport endorsement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "required in",
+       "at": 24,
+       "note": "what is required in a place has to go inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Virginia",
+       "at": 36,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for the US state of Virginia"
+      },
+      {
+       "words": "is",
+       "at": 21,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers need a stamp in their documents to enter an American state.",
+     "definitionFit": "It is a stamp or note added to a travel document, permitting entry to a country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +582,55 @@
     "text": "Hermit emerges from grotto, semi-elatedly",
     "enumeration": "10"
    },
-   "solution": "TROGLODYTE"
+   "solution": "TROGLODYTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hermit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "emerges from",
+       "at": 7,
+       "note": "what emerges from a set of letters is made out of them in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grotto",
+       "at": 20
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "semi",
+         "at": 28,
+         "note": "semi- means half, so only half of the letters are used, here the later half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "elatedly",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recluse comes out of a cave in a fairly happy mood.",
+     "definitionFit": "A cave-dweller, and so by extension anyone who lives shut away from society."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "semi"
+    }
+   }
   },
   {
    "number": 11,
@@ -226,7 +644,41 @@
     "text": "Old Nick, we hear, alarms as he runs amok",
     "enumeration": "10"
    },
-   "solution": "MARSHALSEA"
+   "solution": "MARSHALSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Nick, we hear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "runs amok",
+       "at": 32,
+       "note": "to run amok is to rush about wildly, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alarms as he",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Devil is said to frighten people as he goes on the rampage.",
+     "walkthrough": "Old Nick is the Devil, but 'we hear' asks you to ignore the capital: heard, it is an old 'nick', British slang for a prison. This one stood in Southwark, London.",
+     "definitionFit": "It was a London debtors' prison, where Dickens's father was held, and it closed in 1842."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nick"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +692,40 @@
     "text": "Mellow, split note",
     "enumeration": "4"
    },
-   "solution": "RIPE"
+   "solution": "RIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "split",
+       "at": 8,
+       "gives": "RIP",
+       "note": "to rip is to split or tear"
+      },
+      {
+       "words": "note",
+       "at": 14,
+       "gives": "E",
+       "note": "E is a note in the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soft-toned musical note is divided.",
+     "definitionFit": "Both describe fruit that is mature, soft and ready to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +739,34 @@
     "text": "Gold sovereign",
     "enumeration": "5"
    },
-   "solution": "MIDAS"
+   "solution": "MIDAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gold sovereign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gold sovereign",
+       "at": 0,
+       "note": "a sovereign is a monarch as well as a coin, and this one is known for what his touch did"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A gold sovereign is a British coin worth a pound, but here the sovereign is a king of Greek myth.",
+     "definitionFit": "He was the legendary king of Phrygia whose touch turned everything into precious metal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sovereign"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +780,42 @@
     "text": "Apprentice wearing a false smile",
     "enumeration": "9"
    },
-   "solution": "INDENTURE"
+   "solution": "INDENTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apprentice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wearing",
+       "at": 11,
+       "gives": "IN",
+       "note": "someone wearing a hat is in a hat"
+      },
+      {
+       "words": "a false smile",
+       "at": 19,
+       "gives": "DENTURE",
+       "note": "a set of artificial teeth gives its owner a smile that is literally false"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young trainee puts on an insincere grin.",
+     "walkthrough": "'Apprentice' looks like a noun for the trainee, but here it is a verb. The false smile is made by a dental technician.",
+     "definitionFit": "As a verb, to bind someone by contract to learn a trade from a master."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "smile"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +835,34 @@
      }
     ]
    },
-   "solution": "TWOROOMED"
+   "solution": "TWOROOMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bicameral in a lesser degree?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bicameral in a lesser degree",
+       "at": 0,
+       "note": "bicameral means having two chambers, like a parliament, and a lesser chamber is something more ordinary in a house"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Bicameral describes a parliament with two chambers, such as the Commons and Lords. Scale the grand word 'chamber' down to its everyday equivalent.",
+     "definitionFit": "A small flat with a pair of chambers is, on a humble scale, bicameral."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bicameral"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +876,42 @@
     "text": "Appropriate time for knocking off?",
     "enumeration": "9"
    },
-   "solution": "PILFERAGE"
+   "solution": "PILFERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "knocking off",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Appropriate",
+       "at": 0,
+       "gives": "PILFER",
+       "note": "as a verb, to appropriate is to take what is not yours"
+      },
+      {
+       "words": "time",
+       "at": 12,
+       "gives": "AGE",
+       "note": "an age is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When would be a suitable moment to stop work for the day?",
+     "walkthrough": "'Appropriate' reads as an adjective but is a verb, and 'knocking off' is not finishing work but British slang for stealing.",
+     "definitionFit": "To knock something off is slang for stealing it, and this is the noun for petty theft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Appropriate"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +925,34 @@
     "text": "Multiply without going forth?",
     "enumeration": "7"
    },
-   "solution": "INBREED"
+   "solution": "INBREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Multiply without going forth?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Multiply without going forth",
+       "at": 0,
+       "note": "'go forth and multiply' is the biblical command, but these creatures multiply while staying within the family"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It plays on the biblical 'go forth and multiply': those who do not go forth find their mates at home.",
+     "definitionFit": "To produce offspring with close relations is to multiply without venturing outside the family."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Multiply"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +966,47 @@
     "text": "Having faith, priest is engulfed by rhetoric",
     "enumeration": "7"
    },
-   "solution": "RELIANT"
+   "solution": "RELIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having faith",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "engulfed by",
+       "at": 24,
+       "note": "to be engulfed is to be swallowed up, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rhetoric",
+       "at": 36,
+       "gives": "RANT",
+       "note": "a rant is a piece of loud, bombastic rhetoric"
+      },
+      {
+       "words": "priest",
+       "at": 14,
+       "gives": "ELI",
+       "note": "Eli is the priest in the Bible who brought up Samuel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A devout clergyman is overwhelmed by fiery speechmaking.",
+     "definitionFit": "Having faith in someone means trusting and depending on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "faith"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +1020,39 @@
     "text": "Extra Sunday manners",
     "enumeration": "5"
    },
-   "solution": "MORES"
+   "solution": "MORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "manners",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Extra",
+       "at": 0,
+       "gives": "MORE",
+       "note": "extra means additional, as in 'extra helpings'"
+      },
+      {
+       "words": "Sunday",
+       "at": 6,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People behave with special politeness on the day of rest.",
+     "definitionFit": "These are the customs and ways of behaving of a society, as 'manners' is in 'a comedy of manners'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Extra"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1066,54 @@
     "text": "Decent athletic result, but out of time",
     "enumeration": "7"
    },
-   "solution": "ETHICAL"
+   "solution": "ETHICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "result",
+       "at": 16,
+       "note": "the result is what comes out once the letters have been worked on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out of",
+         "at": 28,
+         "note": "to be out of something is to have none left, so a letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "athletic",
+         "at": 7
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A respectable sporting performance was not completed within the limit.",
+     "definitionFit": "Decent behaviour is morally right and honourable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Decent"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1127,41 @@
     "text": "Coptic bishop travelling to and fro",
     "enumeration": "4"
    },
-   "solution": "ABBA"
+   "solution": "ABBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coptic bishop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "travelling to and fro",
+       "at": 14,
+       "note": "going to and fro means the same letters are met in both directions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Coptic bishop",
+       "at": 0,
+       "gives": "ABBA",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Egyptian churchman journeys back and forth.",
+     "definitionFit": "It is a title meaning 'father', given to bishops and patriarchs in the Egyptian and other Eastern churches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "travelling"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1175,54 @@
     "text": "Peter out in gold jacket for so long!",
     "enumeration": "5"
    },
-   "solution": "ADIEU"
+   "solution": "ADIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so long",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in places one piece within another"
+      },
+      {
+       "text": "jacket",
+       "at": 18,
+       "note": "a jacket is worn round the body, so one piece wraps another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gold",
+       "at": 13,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      },
+      {
+       "words": "Peter out",
+       "at": 0,
+       "gives": "DIE",
+       "note": "to peter out is to dwindle away to nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Peter has been out wearing a golden coat for ages.",
+     "walkthrough": "Peter is not a person: 'peter out' is a verb. 'So long' is not a length of time but a parting word.",
+     "definitionFit": "Both are words said to someone on parting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Peter"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1236,41 @@
     "text": "On hill, Scot changes into lower gear",
     "enumeration": "10"
    },
-   "solution": "LOINCLOTHS"
+   "solution": "LOINCLOTHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lower gear",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes into",
+       "at": 14,
+       "note": "to change into something is to take a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "On hill, Scot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver from Glasgow shifts down to get up a slope.",
+     "walkthrough": "'Changes into lower gear' reads as driving; the gear is clothing, worn on the lower part of the body.",
+     "definitionFit": "These are garments wrapped about the hips, so they are gear for the lower body."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gear"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1284,30 @@
     "text": "Go down with grippe, say?",
     "enumeration": "5"
    },
-   "solution": "CATCH"
+   "solution": "CATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go down with",
+      "at": 0,
+      "meaning": "to go down with a disease is to fall ill with it"
+     },
+     {
+      "text": "grippe, say?",
+      "at": 13,
+      "meaning": "grippe is an old name for flu, and said aloud it is 'grip', meaning to seize or hold"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Grippe' is an old word for influenza, so the whole clue reads as falling ill. 'Say' asks you to pronounce it, giving the everyday word 'grip'.",
+     "definitionFit": "To go down with flu is to contract it, and to grip a thing is to seize it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grippe"
+    }
+   }
   },
   {
    "number": 25,
@@ -428,7 +1321,51 @@
     "text": "Student at Bart's meant to mix a remedy",
     "enumeration": "10"
    },
-   "solution": "MEDICAMENT"
+   "solution": "MEDICAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a remedy",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Student at Bart's",
+       "at": 0,
+       "gives": "MEDIC",
+       "note": "Bart's is St Bartholomew's Hospital in London, so its students are training as doctors"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to mix",
+         "at": 24,
+         "note": "mixing stirs things together, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meant",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trainee at a London hospital intended to prepare a treatment.",
+     "walkthrough": "Bart's is St Bartholomew's Hospital, a London teaching hospital.",
+     "definitionFit": "It is a substance used to treat an illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meant"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1379,41 @@
     "text": "Royal staff to be male, with good service",
     "enumeration": "4"
    },
-   "solution": "MACE"
+   "solution": "MACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Royal staff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "male",
+       "at": 18,
+       "gives": "M"
+      },
+      {
+       "words": "good service",
+       "at": 29,
+       "gives": "ACE",
+       "note": "in tennis, an ace is a serve the opponent cannot touch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The palace wants only men who wait on people well.",
+     "walkthrough": "The staff is a rod, not a group of employees, and the service belongs on a tennis court.",
+     "definitionFit": "It is an ornamental rod carried as a symbol of authority, such as the one representing the Crown in Parliament."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "staff"
+    }
+   }
   },
   {
    "number": 27,
@@ -456,7 +1427,41 @@
     "text": "Harmonize, these days, with upright",
     "enumeration": "6"
    },
-   "solution": "ADJUST"
+   "solution": "ADJUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harmonize",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "these days",
+       "at": 11,
+       "gives": "AD",
+       "note": "AD marks years of the present era, so these days are AD"
+      },
+      {
+       "words": "upright",
+       "at": 28,
+       "gives": "JUST",
+       "note": "an upright person is fair and morally right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians nowadays sing along with an upright piano.",
+     "walkthrough": "'Upright' suggests a piano beside 'Harmonize', but it describes moral character.",
+     "definitionFit": "To harmonize things is to alter them until they fit together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upright"
+    }
+   }
   },
   {
    "number": 28,
@@ -470,7 +1475,44 @@
     "text": "Plan to drop Christmas reported",
     "enumeration": "8"
    },
-   "solution": "SCHEDULE"
+   "solution": "SCHEDULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SCHEDULE",
+     "indicators": [
+      {
+       "text": "reported",
+       "at": 23,
+       "note": "what is reported is passed on by word of mouth, so go by the sound and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to drop Christmas",
+       "at": 5,
+       "gives": "SHEDYULE",
+       "note": "to shed is to drop, as a tree does its leaves, and Yule is an old name for Christmas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The press says someone intends to cancel the December festivities.",
+     "walkthrough": "It depends on the British pronunciation, which starts with a 'sh' sound; the American one starts with 'sk'.",
+     "definitionFit": "It is a timetable or programme of intended events."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drop"
+    }
+   }
   }
  ]
 }
