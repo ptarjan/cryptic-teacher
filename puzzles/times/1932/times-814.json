@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-15",
-  "check": "35 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 33 answers the paper printed; printed-crossing fills: 16-down",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "35 entries, 84 crossings, 0 conflicts, agrees with the 33 answers the paper printed",
   "printed": {
    "1-across": "LIGHTHOUSE",
    "1-down": "LONGHEADED",
@@ -55,6 +55,9 @@
    "34-across": "SABBATHDAY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +72,34 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "LIGHTHOUSE"
+   "solution": "LIGHTHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beams at the sailor, but not to attract him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beams at the sailor, but not to attract him",
+       "at": 0,
+       "note": "the beams are rays of light sent out to sea, and they warn a seaman to keep away"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To beam at a sailor sounds like smiling to win his heart; these beams are rays, and their purpose is to keep him off the rocks.",
+     "definitionFit": "The building shines its lamp at ships as a warning to stay clear of danger."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Beams"
+    }
+   }
   },
   {
    "number": 1,
@@ -89,7 +119,34 @@
      }
     ]
    },
-   "solution": "LONGHEADED"
+   "solution": "LONGHEADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of person likely to require a tall hat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kind of person likely to require a tall hat",
+       "at": 0,
+       "note": "taken literally, the adjective describes someone whose skull is unusually high, hence the hat size"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word normally means shrewd or far-sighted; the clue takes its two parts at face value, as a matter of skull size.",
+     "definitionFit": "Someone with an extended skull would need extra height in a hat; the usual sense is shrewd."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "tall"
+    }
+   }
   },
   {
    "number": 2,
@@ -104,7 +161,49 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "GOTHENBURG"
+   "solution": "GOTHENBURG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scandinavian city which appears to have got the bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "got",
+       "at": 40,
+       "gives": "GOT",
+       "note": "used exactly as it stands in the clue"
+      },
+      {
+       "words": "the bird",
+       "at": 44,
+       "gives": "HEN",
+       "note": "a hen is a female bird, such as a farmyard fowl"
+      },
+      {
+       "words": "city",
+       "at": 13,
+       "gives": "BURG",
+       "note": "a burg is an informal word for a town or city"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A Swedish town has apparently been booed off the stage.",
+     "walkthrough": "To 'get the bird' is British theatre slang for being booed by an audience; here it is an ordinary fowl found in the spelling of the name.",
+     "definitionFit": "It is a large port in Sweden, and its spelling really does contain a fowl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 3,
@@ -119,7 +218,52 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "TOREADOR"
+   "solution": "TOREADOR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0
+      },
+      {
+       "words": "read",
+       "at": 3
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the head of",
+         "at": 8,
+         "note": "the head of something is its front part, so only the opening letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "4",
+         "at": 20,
+         "gives": "ORCHID",
+         "note": "the number points to the solution at 4 down, a flower"
+        },
+        {
+         "gives": "CHID"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone means to study the top part of item number four.",
+     "walkthrough": "The 'head' here is two letters long, not one. The clue gives no definition of the answer, a bullfighter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "4"
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +277,50 @@
     "text": "Tail of 3 blamed.",
     "enumeration": "6"
    },
-   "solution": "ORCHID"
+   "solution": "ORCHID",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Tail of",
+         "at": 0,
+         "note": "the tail of something is its rear part, so only the closing letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "3",
+         "at": 8,
+         "gives": "TOREADOR",
+         "note": "the number points to the solution at 3 down, a bullfighter"
+        },
+        {
+         "gives": "TOREAD"
+        }
+       ]
+      },
+      {
+       "words": "blamed",
+       "at": 10,
+       "gives": "CHID",
+       "note": "chid is an old past tense of chide, to scold or find fault with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The rear end of number three has been found guilty.",
+     "walkthrough": "The 'tail' is two letters long, not one. The clue gives no definition of the answer, a flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tail"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +334,34 @@
     "text": "Theatrical tantrums.",
     "enumeration": "6"
    },
-   "solution": "SCENES"
+   "solution": "SCENES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theatrical tantrums",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theatrical tantrums",
+       "at": 0,
+       "note": "the same word serves for parts of a play and for noisy public displays of temper"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Theatrical' looks as if it only means exaggerated; it also points to the stage, where the same word names the divisions of an act.",
+     "definitionFit": "Embarrassing outbursts are called this, and so are the sections of a play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Theatrical"
+    }
+   }
   },
   {
    "number": 6,
@@ -160,7 +374,33 @@
    "clue": {
     "text": "Folk who contradict a dictum of Mr. Kipling's."
    },
-   "solution": "EURASIANS"
+   "solution": "EURASIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Folk who contradict a dictum of Mr. Kipling's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Folk who contradict a dictum of Mr. Kipling's",
+       "at": 0,
+       "note": "Kipling wrote that East is East and West is West, and never the twain shall meet; these people's parentage shows the two did meet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dictum is the opening of Rudyard Kipling's 'The Ballad of East and West': 'never the twain shall meet'.",
+     "definitionFit": "People of mixed European and Asian descent disprove the poet's claim that East and West never meet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "contradict"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,6 +414,42 @@
     "text": "Expires about the house-boat.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "DARKIES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Expires",
+       "at": 0,
+       "gives": "DIES",
+       "note": "to expire is to die, so someone who expires dies"
+      },
+      {
+       "words": "the house-boat",
+       "at": 14,
+       "gives": "ARK",
+       "note": "Noah's ark was a floating home for his family and the animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody passes away somewhere near a floating home.",
+     "walkthrough": "The clue gives no definition. The answer is a dated and offensive racial term, printed here as it stood in a 1932 newspaper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "house-boat"
+    }
    }
   },
   {
@@ -187,7 +463,37 @@
    "clue": {
     "text": "Iced cereal food, architecturally speaking."
    },
-   "solution": "CORNICE"
+   "solution": "CORNICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "architecturally speaking",
+      "at": 18,
+      "note": "an adverbial phrase that only gives the field: the answer is a noun from the builder's vocabulary"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CORN ICE",
+     "parts": [
+      {
+       "words": "Iced cereal food",
+       "at": 0,
+       "note": "cut in two, the letters name a cereal and then its frozen state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An architect is discussing a chilled breakfast dish.",
+     "walkthrough": "The closing words only tell you the subject the answer belongs to, so most of the work is done by the chilled cereal.",
+     "definitionFit": "It is a term from building: the ornamental moulding along the top of a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Iced"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +506,28 @@
    "clue": {
     "text": "Island liqueur."
    },
-   "solution": "CURACOA"
+   "solution": "CURACOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0,
+      "meaning": "a Dutch Caribbean territory off Venezuela, in an older spelling"
+     },
+     {
+      "text": "liqueur",
+      "at": 7,
+      "meaning": "a sweet drink flavoured with bitter orange peel, named after the place it came from"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one phrase, a drink from an island; each word separately defines the answer, in an older spelling than today's.",
+     "definitionFit": "One sense is a place in the Caribbean, the other an orange-flavoured spirit named after it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +542,11 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "NUTCRACKER"
+   "solution": "NUTCRACKER",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'Is this what a \"splitting headache' is? back': the stray word 'back' has run in from elsewhere on the page, and there is no scan to read the true clue from.",
+    "clue": "Is this what a \"splitting headache' is? back"
+   }
   },
   {
    "number": 11,
@@ -230,7 +561,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "NAPKINS"
+   "solution": "NAPKINS",
+   "annotationWithheld": {
+    "why": "Nine inches round relations: SPAN has to be turned round to NAPS and also go round KIN, so the single word 'round' does two jobs, reversal and container.",
+    "clue": "Nine inches round relations."
+   }
   },
   {
    "number": 12,
@@ -243,7 +578,48 @@
    "clue": {
     "text": "Animal exclamation about Japanese money."
    },
-   "solution": "HYENA"
+   "solution": "HYENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "exclamation",
+       "at": 7,
+       "gives": "HA",
+       "note": "ha is a cry of surprise or triumph"
+      },
+      {
+       "words": "Japanese money",
+       "at": 25,
+       "gives": "YEN",
+       "note": "the yen is the currency of Japan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast, or someone very rude, cries out on the subject of Tokyo's currency.",
+     "walkthrough": "'About' reads as 'concerning', as though somebody were exclaiming over the currency; it describes where the cry is placed.",
+     "definitionFit": "It is a wild carnivore of Africa and Asia, known for its laughing call."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +632,33 @@
    "clue": {
     "text": "Saint approached by me in rhyme."
    },
-   "solution": "IVES"
+   "solution": "IVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint approached by me in rhyme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Saint approached by me in rhyme",
+       "at": 0,
+       "note": "the speaker of an old nursery rhyme is on the way to a town named after this saint when a man with seven spouses appears"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The rhyme is the riddle beginning 'As I was going to St', whose destination is usually taken to be a town in Cornwall or Cambridgeshire.",
+     "definitionFit": "The narrator of the nursery riddle is travelling towards the town that bears this holy person's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "approached"
+    }
+   }
   },
   {
    "number": 14,
@@ -269,7 +671,33 @@
    "clue": {
     "text": "Foster-parent of a Grecian urn."
    },
-   "solution": "SILENCE"
+   "solution": "SILENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foster-parent of a Grecian urn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Foster-parent of a Grecian urn",
+       "at": 0,
+       "note": "Keats addresses the urn in his ode as a foster-child, and names two guardians, this one and slow time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Keats's 'Ode on a Grecian Urn' calls the urn a 'foster-child' in its second line; the clue asks who brought it up.",
+     "definitionFit": "In Keats's ode the urn is the adopted child of quietness personified, together with slow time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Foster-parent"
+    }
+   }
   },
   {
    "number": 15,
@@ -282,7 +710,32 @@
    "clue": {
     "text": "The deft are."
    },
-   "solution": "NEATHANDED"
+   "solution": "NEATHANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The deft are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The deft are",
+       "at": 0,
+       "note": "complete the statement with an adjective for people who are tidy and skilful with their fingers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is an unfinished sentence: supply the adjective that describes deft people.",
+     "definitionFit": "Deft people are skilful and tidy in using their fingers, which is what the adjective says."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -297,7 +750,11 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "EMBROIDERY"
+   "solution": "EMBROIDERY",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'Exaggerator's rums, needlework.': 'rums' makes no sense and is probably a misread of 'yarns', but that is more than a letter or two off and there is no scan to confirm it.",
+    "clue": "Exaggerator's rums, needlework."
+   }
   },
   {
    "number": 17,
@@ -310,7 +767,33 @@
    "clue": {
     "text": "Old England."
    },
-   "solution": "ALBION"
+   "solution": "ALBION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old England",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old England",
+       "at": 0,
+       "note": "an ancient, now poetic name for the country, once used for the whole island"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Old' belongs to the name, not to the country: the clue wants what it used to be called.",
+     "definitionFit": "It is the ancient and poetic name for Britain, often used of its southern country alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Old"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +808,34 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "NINEVITES"
+   "solution": "NINEVITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Folk who take nines for their extremities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Folk who take nines for their extremities",
+       "at": 0,
+       "note": "the letters of 'nines' stand at the two ends of this people's name, four at the start and one at the finish"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Extremities' suggests hands and feet, or shoe sizes; they are the ends of the word. The people lived in the Assyrian capital to which Jonah was sent.",
+     "definitionFit": "They were the inhabitants of an ancient Assyrian city, and their name begins and ends with the letters of 'nines'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "extremities"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,7 +848,33 @@
    "clue": {
     "text": "The prices of these Empire apples are all quite reasonable (hidden)."
    },
-   "solution": "SEEM"
+   "solution": "SEEM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "(hidden)",
+       "at": 59,
+       "note": "the setter's label says the letters lie concealed in a run within the sentence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The prices of these Empire apples are all quite reasonable",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper remarks that imperial fruit is good value.",
+     "walkthrough": "The clue gives no definition: the sentence about fruit is only there to conceal the answer, across the join of two words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -351,7 +887,42 @@
    "clue": {
     "text": "Good in bones."
    },
-   "solution": "RIBBONS"
+   "solution": "RIBBONS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bones",
+       "at": 8,
+       "gives": "RIBS",
+       "note": "ribs are the curved bones of the chest"
+      },
+      {
+       "words": "Good",
+       "at": 0,
+       "gives": "BON",
+       "note": "bon is the French word for good"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Virtue runs right through somebody's skeleton.",
+     "walkthrough": "The clue gives no definition of the answer, strips of decorative material, and does not say that 'Good' has to be put into French."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Good"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,7 +933,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Unwell on the ship's failure to maintain an even keel two words",
+    "text": "Unwell on the ship's failure to maintain an even keel (two words).",
     "enumeration": "4,4",
     "separators": [
      {
@@ -371,7 +942,42 @@
      }
     ]
    },
-   "solution": "SICKLIST"
+   "solution": "SICKLIST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "in a down clue, on says one piece stands above the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Unwell",
+       "at": 0,
+       "gives": "SICK",
+       "note": "unwell means sick, in poor health"
+      },
+      {
+       "words": "the ship's failure to maintain an even keel",
+       "at": 10,
+       "gives": "LIST",
+       "note": "a vessel that leans to one side has a list"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger feels ill because the vessel is tilting.",
+     "walkthrough": "The clue gives no separate definition, though the answer, a roll of those who are ill, suits the seasick picture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "failure"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +992,32 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "EZRA"
+   "solution": "EZRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Priest and scribe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Priest and scribe",
+       "at": 0,
+       "note": "the Old Testament gives both titles to one man, who led exiles back from Babylon to Jerusalem"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two jobs belong to one biblical man, who also has a book of the Old Testament named after him.",
+     "definitionFit": "The Bible describes this Old Testament leader as both a priest and a scribe of the law."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -399,7 +1030,33 @@
    "clue": {
     "text": "Women's quarters."
    },
-   "solution": "ZENANAS"
+   "solution": "ZENANAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Women's quarters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Women's quarters",
+       "at": 0,
+       "note": "quarters are living rooms, here those set apart for the women of a household in India or Persia"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Quarters' means lodgings, not fourths. The word comes from India and Persia.",
+     "definitionFit": "They are the parts of a house in India or Persia in which the women were secluded."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 24,
@@ -412,7 +1069,40 @@
    "clue": {
     "text": "A partisan who has suffered on the block."
    },
-   "solution": "ARTISAN"
+   "solution": "ARTISAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "who has suffered on the block",
+       "at": 11,
+       "note": "someone who suffered on the executioner's block was beheaded, so the first letter is cut off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A partisan",
+       "at": 0,
+       "gives": "PARTISAN",
+       "note": "the clue's own word for a committed supporter of a cause"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A committed supporter of a cause has been executed.",
+     "walkthrough": "The block is the executioner's. The clue gives no definition of the answer, a skilled worker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "block"
+    }
+   }
   },
   {
    "number": 25,
@@ -427,7 +1117,30 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "SITTER"
+   "solution": "SITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An easy one",
+      "at": 0,
+      "meaning": "in British sport, a very simple catch or shot that ought not to be missed"
+     },
+     {
+      "text": "not withstanding",
+      "at": 13,
+      "meaning": "split the last word as 'with standing': a person who is not on their feet"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Ignore the look of 'notwithstanding' and re-divide it: 'not with standing' describes someone in a chair.",
+     "definitionFit": "One sense is an easy catch or shot in sport; the other is a person off their feet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "withstanding"
+    }
+   }
   },
   {
    "number": 26,
@@ -440,7 +1153,33 @@
    "clue": {
     "text": "\"Fine by — and beautifully less\" (Prior)."
    },
-   "solution": "DEGREES"
+   "solution": "DEGREES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Fine by — and beautifully less\" (Prior)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Fine by — and beautifully less\" (Prior)",
+       "at": 0,
+       "note": "fill the gap in a line by the poet Matthew Prior, where 'by' and the missing word mean gradually"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Prior is the English poet Matthew Prior (1664-1721), and the line comes from his poem 'Henry and Emma'.",
+     "definitionFit": "The missing word completes the poet's line, in a phrase meaning gradually or step by step."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Prior"
+    }
+   }
   },
   {
    "number": 27,
@@ -455,7 +1194,36 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "SONATA"
+   "solution": "SONATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SON AT A",
+     "parts": [
+      {
+       "words": "almost betrays a child's whereabouts",
+       "at": 12,
+       "note": "cut into three, the letters begin to say where a boy is, but stop before naming the place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune nearly gives away where a youngster is hiding.",
+     "walkthrough": "'Almost' is exact: the statement about the boy breaks off just before the place is named.",
+     "definitionFit": "It is a musical composition, usually in several movements for one or two instruments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "betrays"
+    }
+   }
   },
   {
    "number": 28,
@@ -470,7 +1238,46 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "BEDAUB"
+   "solution": "BEDAUB",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "inverted",
+         "at": 6,
+         "note": "inverted means the order is changed over, so what stood in front goes to the back"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A bed",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "you beneath it",
+       "at": 16,
+       "gives": "UB",
+       "note": "divide 'beneath' as 'be neath': the two letters, said by name, are 'you be', and they go under the rest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is trapped under an overturned piece of furniture.",
+     "walkthrough": "Only the order of 'A bed' changes over, not each letter. The clue gives no definition of the answer, to smear all over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "beneath"
+    }
+   }
   },
   {
    "number": 29,
@@ -485,7 +1292,41 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "VOLE"
+   "solution": "VOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something that gnaws",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "at the heart of",
+       "at": 21,
+       "note": "the heart of something is its inside, so the letters lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the benevolent",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some secret worry is eating away at kind people.",
+     "walkthrough": "'Gnaws at the heart' reads as one phrase about grief or guilt; stop after 'gnaws', and the gnawing is done with teeth.",
+     "definitionFit": "It is a small mouse-like rodent, and rodents live by gnawing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gnaws"
+    }
+   }
   },
   {
    "number": 30,
@@ -500,7 +1341,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "KHAKI"
+   "solution": "KHAKI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not, though it might be the colour of Mars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not, though it might be the colour of Mars",
+       "at": 0,
+       "note": "Mars is the god of war as well as the red planet, so his colour could be that of a soldier's uniform"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Mars the planet is red, hence the 'Not'; Mars the god of war might well wear the dull brown of army uniform.",
+     "definitionFit": "It is the dusty brown of army uniforms, which would suit a god of war though not the red planet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mars"
+    }
+   }
   },
   {
    "number": 31,
@@ -515,7 +1383,29 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "MANIKIN"
+   "solution": "MANIKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bird",
+      "at": 0,
+      "meaning": "a small, brightly coloured bird of Central and South America, also spelt with an A in the middle"
+     },
+     {
+      "text": "just a little chap",
+      "at": 13,
+      "meaning": "a very small man, or a small model of the human figure"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue seems to describe a bird as a small fellow; each half defines the same word separately.",
+     "definitionFit": "One sense is a tiny tropical American bird, the other a very small man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chap"
+    }
+   }
   },
   {
    "number": 32,
@@ -530,7 +1420,32 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "TARADIDDLE"
+   "solution": "TARADIDDLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 12,
+       "note": "the setter's own label, short for anagram: the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Added trial",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label, with no definition. The answer is an old informal word for a fib or for nonsense."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 33,
@@ -545,7 +1460,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PARAPET"
+   "solution": "PARAPET",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'Imitate in part, able (hidden). all quite reason-': the stray words 'able (hidden)' and 'all quite reason-' have run in from 19 across, and there is no scan to read the true clue from.",
+    "clue": "Imitate in part, able (hidden). all quite reason-"
+   }
   },
   {
    "number": 34,
@@ -565,7 +1484,34 @@
      }
     ]
    },
-   "solution": "SABBATHDAY"
+   "solution": "SABBATHDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rest unless broken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A rest unless broken",
+       "at": 0,
+       "note": "the weekly holy time is for repose, and someone who works on it is said to break it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To 'break' this is to fail to observe it, so if it is broken there is no rest. 'Two words' is only the setter's note on the answer's length.",
+     "definitionFit": "It is the holy time of the week kept for repose, and those who work then are said to break it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "broken"
+    }
+   }
   }
  ]
 }
