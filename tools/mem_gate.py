@@ -569,6 +569,21 @@ def low_water(window, now, current, span=None):
     return tuple(out)
 
 
+def window_mean(window, now, value, span=None):
+    """The mean of `value` (this probe's reading, a number or None) and the readings of the last `span` (DROP_SPAN)
+    seconds, as ints; `window` is the caller's deque of (time, reading) and keeps only the span. `value` None (not
+    read now): None, so an unknown reading stays unknown. Windows' CPU figure is one short sample (12-15: scrapes
+    20 ms apart return the same figure, 4 s apart a spread of 40-100% at a steady 47% busy VM), so the cut at 90 and the hold at 80
+    are made on what the span's probes read together (at one ceiling: the caller starts the window again when it moves), as the memory low is."""
+    span = DROP_SPAN if span is None else span
+    if value is None:
+        return None
+    window.append((now, value))
+    while window and now - window[0][0] >= span:
+        window.popleft()
+    return int(round(sum(v for _, v in window) / len(window)))
+
+
 def record_steady(kind, rss, steady=None):
     """Remember what one running unit of `kind` held (resident bytes, it and its children) at a probe; saves
     the pool file (at most every PEAKS_SAVE seconds) once load_pool() turned saving on."""
@@ -896,6 +911,8 @@ class CeilingController:
         self.past = collections.deque()  # (monotonic, MemAvailable) of the probes that left `seen`, a DROP_SPAN back (note_avail)
         self.seen_units = collections.deque()  # `seen` and `past` of MemAvailable with the queue's other processes' memory added back
         self.past_units = collections.deque()
+        self.cpus = collections.deque()  # (monotonic, Windows CPU %) of the last DROP_SPAN at the ceiling `cpu_at` (window_mean)
+        self.cpu_at = None
         self.lows = collections.deque()  # (monotonic, (VM MemAvailable, room headroom to high, to max)) of the last DROP_SPAN (low_water)
         self.away = False  # the owner is off the desktop: the Windows free lines are the small away ones (ceiling_step)
         self.away_lock = threading.Lock()
@@ -940,9 +957,13 @@ class CeilingController:
         if returned:  # (the owner is back: units ended and the cache dropped before this step reads Windows)
             self._return()
         free = _win_free(self.host)
-        low = free
+        low = free  # (the reading before a cache drop: logged, but the step is made on the settled one, below)
         faults = _win_faults(self.host)
-        cpu = _win_cpu(self.metrics) if self.metrics else None
+        cpu_now = _win_cpu(self.metrics) if self.metrics else None
+        if at != self.cpu_at:  # (readings from before a step say nothing of the load the new ceiling brings: the mean starts again)
+            self.cpus.clear()
+            self.cpu_at = at
+        cpu = window_mean(self.cpus, time.monotonic(), cpu_now)
         if free is not None and free < drop_below_mb(away) and self.drop_cmd and not returned:
             try:
                 subprocess.run(["sh", "-c", self.drop_cmd], stdin=subprocess.DEVNULL, capture_output=True, timeout=40)
@@ -977,9 +998,14 @@ class CeilingController:
             except ZeroDivisionError:
                 each = UNIT
             lo = min(lo, max(1, (limits[0] - nonunit) // each))
+        # The step reads Windows free after the cache drop has settled (`free`), not the dip before it: the drop gives the
+        # VM's cache back by the end of DROP_SETTLE (12-14/15, 256 drops in 24 h: +906 MB at the median), a cut ends no unit and
+        # leaves that memory to the VM's cache, and Windows free after the drop did not follow the unit count (-104 MB a
+        # unit over 602 probes, 2.9 GB median at 8 and 2.7 at 12). 10 of the 43 cuts in 24 h came from the dip alone
+        # (post-drop 1.1-6.4 GB, over the 1000 MB away line). A drop that does not cure leaves `free` low, so it still cuts.
         new = ceiling_step(cur, free, cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
                            int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), swap,
-                           faults, low, self.running, away)
+                           faults, None, self.running, away)
         # Step down: the VM under FLOOR, or the room over memory.high (throttling). The room is not held to FLOOR.
         if new >= cur and ((vm is not None and vm < FLOOR) or (room_hr is not None and room_hr[0] is not None and room_hr[0] < 0)):
             new = max(lo, cur - 2)
@@ -1004,7 +1030,7 @@ class CeilingController:
         held = step_up_held(cur, new, now, self.cool_until, vm_low, reserve, room_low)
         if held is None and new == cur and swap and swap > SWAP_HOLD_MB and ceiling_step(
                 cur, free, cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
-                int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), 0, faults, low, self.running, away) > cur:
+                int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), 0, faults, None, self.running, away) > cur:
             held = f"VM swap traffic {swap} MB/min, over {SWAP_HOLD_MB}"
         bound = f", room headroom {room_hr[0] >> 20} MB under high" if room_bound and room_hr and room_hr[0] is not None else ""
         if held:
@@ -1021,7 +1047,8 @@ class CeilingController:
                 self.lines.append(f"ceiling: cannot write {path}: {e}")
                 return
             self.lines.append(f"ceiling: win free {free} MB (low {low}) cpu {cpu}% swap {swap} MB/min "
-                              f"faults {faults}/s{bound}{' (owner away)' if away else ''}: {cur} -> {new}")
+                              f"faults {faults}/s{bound}{' (owner away)' if away else ''}"
+                              f"{'' if cpu_now == cpu else f' (cpu now {cpu_now}%)'}: {cur} -> {new}")
 
     def _check_away(self):
         """(away now, the owner just came back). Reads the desktop's input-idle time and, once that is long

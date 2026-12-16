@@ -6,6 +6,7 @@
 #     python3 tests/test_away_mode.py
 #
 # Fake data only: ssh and the desktop probe are replaced, nothing is run or written outside a temp dir.
+import collections
 import os
 import sys
 import tempfile
@@ -130,5 +131,78 @@ check("ctl return: the lines say the ceiling and the ends", True,
 n, why = ctl.take_ends()
 check("ctl return: the queue is asked to end 2 (round 1; the stub's free stays low, so round 2 asks again)", True, n >= 2)
 check("ctl: the ends are taken once", (0, ""), ctl.take_ends())
+
+# --- the step reads Windows free after the cache drop has settled: a dip the drop cures cuts nothing, one it does not cure does
+mg.AWAY_ON = False
+mg._win_faults = lambda host: 10
+mg.queue_held = lambda *a, **k: None
+mg.room_caps = lambda *a, **k: None
+mg.vm_available = lambda: 9000 << 20
+mg.DROP_SETTLE = 0
+reads = []
+mg._win_free = lambda host: reads.pop(0) if reads else None
+ceiling_path = os.environ["CT_UNIT_CEILING_FILE"]
+
+
+def one_probe(before, after, ceiling=11):
+    with open(ceiling_path, "w") as f:
+        f.write(f"{ceiling}\n")
+    reads[:] = [before, after]
+    c = mg.CeilingController("micro@h", None, "true")
+    c.running = ceiling
+    c._run()
+    return int(open(ceiling_path).read().split()[0]), c.lines
+
+
+got, lines = one_probe(789, 2354)
+check("settled: 789 MB before the drop, 2354 after: no cut", 11, got)
+check("settled: the drop is still logged with both readings", True, any("789 MB -> dropped cache -> 2354 MB" in l for l in lines))
+check("settled: a drop that does not cure (789 -> 1500, under the 2000 line) cuts 2", 9, one_probe(789, 1500)[0])
+check("settled: a drop that leaves it under the severe line (789 -> 900) halves toward lo", 8, one_probe(789, 900)[0])
+check("settled: 1500 before, 3000 after, the old rule's pre-drop line was 2000: no cut", 11, one_probe(1500, 3000)[0])
+check("settled: a drop whose second reading fails leaves the first reading to decide (severe)", 8, one_probe(789, None)[0])
+
+# --- Windows CPU is one short sample: the cut at 90 is made on the mean of the last DROP_SPAN seconds' probes
+w = collections.deque()
+check("cpu mean: the first reading stands alone", 98, mg.window_mean(w, 0.0, 98))
+check("cpu mean: later probes average in", (79, 66), (mg.window_mean(w, 120.0, 60), mg.window_mean(w, 240.0, 40)))
+check("cpu mean: readings older than the span leave", 50, mg.window_mean(w, 240.0 + mg.DROP_SPAN + 1, 50))
+check("cpu mean: an unread probe is unknown, not the mean", None, mg.window_mean(w, 1e6, None))
+cpu_reads = []
+mg._win_cpu = lambda url: cpu_reads.pop(0) if cpu_reads else None
+reads[:] = []
+
+
+def cpu_probes(values, ceiling=11):
+    """The ceiling after one controller probes with Windows free 3000 MB (no drop) and each CPU reading in turn."""
+    with open(ceiling_path, "w") as f:
+        f.write(f"{ceiling}\n")
+    c = mg.CeilingController("micro@h", "http://m", "")
+    c.running = ceiling
+    for v in values:
+        cpu_reads.append(v)
+        reads[:] = [3000]
+        c._run()
+        c.last = None
+    return int(open(ceiling_path).read().split()[0])
+
+
+check("cpu: one 98% reading on its own cuts, as before", 9, cpu_probes([98]))
+check("cpu: one 98% among four 50s does not", 11, cpu_probes([50, 50, 50, 50, 98]))
+c = mg.CeilingController("micro@h", "http://m", "")
+c.running = 11
+with open(ceiling_path, "w") as f:
+    f.write("11\n")
+for v in (50, 50, 50, 50):
+    cpu_reads.append(v)
+    reads[:] = [3000]
+    c._run()
+with open(ceiling_path, "w") as f:
+    f.write("13\n")
+cpu_reads.append(98)
+reads[:] = [3000]
+c._run()
+check("cpu: readings from before the ceiling moved do not average in (13 -> 11 on one 98%)", 11, int(open(ceiling_path).read().split()[0]))
+check("cpu: a sustained 95% cuts", 8, cpu_probes([95, 95, 95], ceiling=11))
 
 sys.exit(1 if failed else 0)
