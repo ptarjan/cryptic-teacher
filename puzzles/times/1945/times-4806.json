@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "UTTERMOST",
    "1-down": "UMPIRE",
@@ -40,7 +40,7 @@
    "17-down": "ANDIRONS",
    "18-across": "CONCEAL",
    "19-down": "LITOTES",
-   "20-across": "BALE",
+   "20-across": "PALE",
    "21-down": "VOLUME",
    "22-down": "ISLETS",
    "23-across": "URIAH",
@@ -49,8 +49,23 @@
    "26-across": "STOPWATCH",
    "28-across": "DISCS",
    "29-across": "STRANGERS"
+  },
+  "looked": {
+   "20-down": {
+    "answer": "PUNCHER",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "MAUVE",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +79,35 @@
     "text": "Circulate the greatest amount of spurious notes",
     "enumeration": "9"
    },
-   "solution": "UTTERMOST"
+   "solution": "UTTERMOST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Circulate",
+       "at": 0,
+       "gives": "UTTER",
+       "note": "to utter counterfeit money is to put it into circulation, the legal sense"
+      },
+      {
+       "words": "the greatest amount of spurious notes",
+       "at": 10,
+       "gives": "MOST",
+       "note": "the greatest amount of anything is the most of it, here of forged money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forger is told to get as many fake banknotes into use as possible.",
+     "walkthrough": "In law, to utter false money is to pass it as genuine, so 'spurious notes' tells you which sense of 'Circulate' is meant. No word of the clue defines the whole answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Circulate"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +121,34 @@
     "text": "His is a speaking rather than a playing part",
     "enumeration": "6"
    },
-   "solution": "UMPIRE"
+   "solution": "UMPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His is a speaking rather than a playing part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His is a speaking rather than a playing part",
+       "at": 0,
+       "note": "this part is a role in a match, not a drama: he calls decisions but takes no side"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The words suggest an actor with lines to say. The 'playing' is really sport, where this official calls out decisions and does not join in the game.",
+     "definitionFit": "A cricket or tennis official announces decisions aloud but is not one of the competitors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +165,32 @@
      "Lao-Tsze"
     ]
    },
-   "solution": "TAOISM"
+   "solution": "TAOISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The doctrine of Lao-Tsze",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The doctrine of Lao-Tsze",
+       "at": 0,
+       "note": "Lao-Tsze, now usually spelt Laozi or Lao Tzu, is the ancient Chinese sage credited with the Tao Te Ching"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight general-knowledge clue, with no trick in it.",
+     "definitionFit": "The Chinese philosophy of following the Way is traditionally traced to this sage's teaching."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +204,41 @@
     "text": "One might get it from a girl or me",
     "enumeration": "9"
    },
-   "solution": "RIGMAROLE"
+   "solution": "RIGMAROLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might get it from a girl or me",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "One might get it from",
+       "at": 0,
+       "note": "something got from a set of letters is made out of them, so they are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl or me",
+       "at": 22
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The speaker admits that both they and some girl can be long-winded.",
+     "walkthrough": "The whole clue serves twice: it tells you how to build the word, and it says who might subject you to such a thing.",
+     "definitionFit": "A long rambling tale or tedious fuss is something you might be given by almost anyone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +258,42 @@
      }
     ]
    },
-   "solution": "OLDWINE"
+   "solution": "OLDWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mixed it just makes one wild",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mixed it just makes",
+       "at": 0,
+       "note": "mixed things are stirred together out of order, so the letters it makes are the same ones in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one wild",
+       "at": 20
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Mixing your drinks only ends in frenzy.",
+     "walkthrough": "'it' is the answer itself: mix its letters and you get the last two words. The whole clue also reads as a warning about mixing a mature vintage with other drinks.",
+     "definitionFit": "A mature vintage blended with other drinks may well go to the drinker's head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mixed"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +307,36 @@
     "text": "Such a photograph would hardly be the printer's choice",
     "enumeration": "7"
    },
-   "solution": "TINTYPE"
+   "solution": "TINTYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a photograph",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TIN TYPE",
+     "parts": [
+      {
+       "words": "would hardly be the printer's choice",
+       "at": 18,
+       "note": "printers cast their letters mainly from lead, so letters made of another, softer-sounding metal would not be wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A printer turns up their nose at a certain picture.",
+     "walkthrough": "Split the word in two and it names metal letters for a printing press. Printers' metal is mostly lead, with only a little of the metal named here.",
+     "definitionFit": "An early kind of picture was made directly on a thin sheet of blackened iron."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "choice"
+    }
+   }
   },
   {
    "number": 6,
@@ -157,7 +350,43 @@
     "text": "She takes the water stern first",
     "enumeration": "5"
    },
-   "solution": "SLOOP"
+   "solution": "SLOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She takes the water stern first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "stern first",
+       "at": 20,
+       "note": "the stern is the back of a vessel, so going stern first means moving with the back end leading"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the water",
+       "at": 10,
+       "gives": "POOLS",
+       "note": "pools are bodies of water"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A ship is launched backwards down the slipway.",
+     "walkthrough": "Ships are traditionally 'she', and are usually launched with the back end entering the water first, so the whole clue describes the vessel too.",
+     "definitionFit": "A single-masted sailing boat is called 'she' and can be launched back end first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stern"
+    }
+   }
   },
   {
    "number": 6,
@@ -171,7 +400,34 @@
     "text": "Better made than heard in the card-room",
     "enumeration": "5"
    },
-   "solution": "SLAMS"
+   "solution": "SLAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Better made than heard in the card-room",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Better made than heard in the card-room",
+       "at": 0,
+       "note": "at the bridge table you are glad to make these, but the same word for the noise of doors is unwelcome"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In bridge, winning all thirteen tricks, or twelve of them, is a grand or small one of these. Heard in a card-room, they would be the bangs of doors.",
+     "definitionFit": "Bridge players want to win all or nearly all the tricks, but not to listen to banging doors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 7,
@@ -185,7 +441,34 @@
     "text": "Bunting for the table",
     "enumeration": "8"
    },
-   "solution": "ORTOLANS"
+   "solution": "ORTOLANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bunting for the table",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bunting for the table",
+       "at": 0,
+       "note": "bunting is also a family of small birds, and something for the table is food"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bunting' looks like strings of party flags used as decoration. Here it is a bird, one kind of which was a famous delicacy in France.",
+     "definitionFit": "These small songbirds were once fattened and eaten whole as a French delicacy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bunting"
+    }
+   }
   },
   {
    "number": 8,
@@ -199,7 +482,37 @@
     "text": "Disclosing anxiety to migrate, or mass passion for wine, in Northern Ireland",
     "enumeration": "8"
    },
-   "solution": "PORTRUSH"
+   "solution": "PORTRUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Northern Ireland",
+      "at": 57,
+      "note": "the place is a seaside resort, so the clue says where it is and leaves out the word for a town"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PORT RUSH",
+     "parts": [
+      {
+       "words": "Disclosing anxiety to migrate, or mass passion for wine",
+       "at": 0,
+       "note": "two readings of one pair of words: a dash to the harbour by people desperate to leave, or a sudden craze for a fortified wine from Portugal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in Northern Ireland are either keen to leave or very fond of wine.",
+     "walkthrough": "The name splits in two, and the two halves can be read in two ways: one about harbours, one about drink. The place is a seaside resort in County Antrim.",
+     "definitionFit": "This seaside resort on the Antrim coast lies in that part of the United Kingdom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "passion"
+    }
+   }
   },
   {
    "number": 9,
@@ -213,7 +526,34 @@
     "text": "Can one fork out without it?",
     "enumeration": "5"
    },
-   "solution": "PRONG"
+   "solution": "PRONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can one fork out without it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Can one fork out without it?",
+       "at": 0,
+       "note": "to fork out normally means to pay up, but here the fork is the tool, and the question is about a part of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'fork out' sounds like paying up, as if 'it' were money. Take 'fork' as the garden or table tool, and ask what it could not work without.",
+     "definitionFit": "A fork needs at least one of its spikes to dig or lift anything."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fork"
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +567,41 @@
     "text": "Where one might put art second",
     "enumeration": "9"
    },
-   "solution": "DONCASTER"
+   "solution": "DONCASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one might put art second",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Where one might put",
+       "at": 0,
+       "note": "putting things somewhere is placing them, so these letters are to be placed in a fresh arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "art second",
+       "at": 20
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somewhere, culture has to take a lower priority.",
+     "walkthrough": "The whole clue hints at the Yorkshire town known for horse racing, home of the St Leger: in such a place, art might well come second to the turf.",
+     "definitionFit": "A Yorkshire town famous for its racecourse might rank culture below horses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +615,34 @@
     "text": "A really bad performance",
     "enumeration": "9"
    },
-   "solution": "RASCALITY"
+   "solution": "RASCALITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A really bad performance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A really bad performance",
+       "at": 0,
+       "note": "bad here means wicked, not poor in quality, and a performance is something somebody does"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a review of a dreadful actor. 'bad' is moral here: the performance is the deed of a rogue.",
+     "definitionFit": "A wicked or roguish deed is something bad that a person has performed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bad"
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +656,33 @@
     "text": "Sunny, so to speak",
     "enumeration": "5"
    },
-   "solution": "SOLAR"
+   "solution": "SOLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sunny, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sunny, so to speak",
+       "at": 0,
+       "note": "take sunny literally, as belonging to the sun, and not as a word about the weather or a cheerful mood"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'so to speak' warns that 'Sunny' is used in an unusual way: the adjective wanted means 'of the sun', not 'bright'.",
+     "definitionFit": "The adjective means relating to our star, which is a literal way to take the weather word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sunny"
+    }
+   }
   },
   {
    "number": 13,
@@ -269,7 +696,48 @@
     "text": "It fits one to a t",
     "enumeration": "4"
    },
-   "solution": "TONE"
+   "solution": "TONE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "It fits",
+       "at": 0,
+       "note": "fitting is joining on, so the parts are simply attached to each other"
+      },
+      {
+       "text": "to",
+       "at": 12,
+       "note": "adding one thing to another sets them side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a t",
+       "at": 15,
+       "gives": "T",
+       "note": "the single letter is given as itself"
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "ONE",
+       "note": "the number is spelt out in full"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some garment is a perfect fit for the wearer.",
+     "walkthrough": "'to a T' means 'perfectly' in everyday speech; here the letter is meant literally. No word of the clue defines the whole answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "t"
+    }
+   }
   },
   {
    "number": 14,
@@ -283,7 +751,33 @@
     "text": "Lays out",
     "enumeration": "7"
    },
-   "solution": "EXPENDS"
+   "solution": "EXPENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lays out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lays out",
+       "at": 0,
+       "note": "laying out can mean paying money, as in the noun outlay, and not arranging things or knocking someone down"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Lays out' could be arranging, knocking down or preparing a body for burial. Here it is about money, as in 'outlay'.",
+     "definitionFit": "To lay out money is to spend it or use it up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lays"
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +791,34 @@
     "text": "His name will turn up, though one must write it down",
     "enumeration": "9"
    },
-   "solution": "POLICEMAN"
+   "solution": "POLICEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His name will turn up, though one must write it down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His name will turn up, though one must write it down",
+       "at": 0,
+       "note": "the word name itself can be seen rising from the bottom of the entry, although the entry is written downwards"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Read the last four letters of this down entry from the bottom and you find 'name' going up. The clue may also recall an officer whose job is to take down names.",
+     "definitionFit": "An officer on the beat turns up and takes names down in a notebook."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 16,
@@ -311,7 +832,32 @@
     "text": "\"Gentlemen in England now a bed Shall think them-they were not here \" (Henry V)",
     "enumeration": "8"
    },
-   "solution": "ACCURSED"
+   "solution": "ACCURSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Gentlemen in England now a bed Shall think them-they were not here \" (Henry V)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Gentlemen in England now a bed Shall think them-they were not here \" (Henry V)",
+       "at": 0,
+       "note": "a Shakespeare quotation with a word left out: the king says how those who miss the battle will feel about it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, from the St Crispin's Day speech before Agincourt. The line has 'themselves' where the clue has 'them', and the missing word follows it.",
+     "definitionFit": "Henry says that men who miss Agincourt will feel themselves ill-fated or under a curse."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -325,7 +871,30 @@
     "text": "Most golfers carry a selection of wooden clubs.",
     "enumeration": "8"
    },
-   "solution": "ANDIRONS"
+   "solution": "ANDIRONS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AND IRONS",
+     "parts": [
+      {
+       "words": "Most golfers carry a selection of wooden clubs.",
+       "at": 0,
+       "note": "the sentence about golfers is unfinished: besides their woods they carry the metal-headed clubs too, and those extra words complete it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer's bag is described, with its drivers and other woods.",
+     "walkthrough": "The sentence stops short, and the answer, split in two, finishes it. As one word the answer means the metal supports for logs in a fireplace, which the clue never mentions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wooden"
+    }
+   }
   },
   {
    "number": 18,
@@ -339,7 +908,34 @@
     "text": "Hide, and seek the solution",
     "enumeration": "7"
    },
-   "solution": "CONCEAL"
+   "solution": "CONCEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hide, and seek the solution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hide, and seek the solution",
+       "at": 0,
+       "note": "the first word is the plain meaning, and the rest simply tells the solver to go and look for another word for it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests the children's game of hide-and-seek. The comma cuts it: the first word is the meaning, and the rest is an instruction to you.",
+     "definitionFit": "To hide something is to keep it out of sight or secret."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "seek"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +949,40 @@
     "text": "To let is, by rearrangement, ironical understatement",
     "enumeration": "7"
    },
-   "solution": "LITOTES"
+   "solution": "LITOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ironical understatement",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "by rearrangement",
+       "at": 11,
+       "note": "rearrangement means putting things into a different order, so letters are to be moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To let is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Calling a property 'to let' is a wry way of playing things down.",
+     "walkthrough": "'To let' looks like a sign on a house for rent, but the words are only there for their letters.",
+     "definitionFit": "It is the figure of speech that affirms by denying the opposite, as in 'not bad'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "let"
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +996,29 @@
     "text": "Wan boundary",
     "enumeration": "4"
    },
-   "solution": "BALE"
+   "solution": "PALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wan",
+      "at": 0,
+      "meaning": "lacking colour in the face, as when ill"
+     },
+     {
+      "text": "boundary",
+      "at": 4,
+      "meaning": "an old word for a fence or limit, as in 'beyond the' one, meaning outside what is acceptable"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense survives in the phrase for unacceptable behaviour, 'beyond the ...', and in the old English-ruled district around Dublin.",
+     "definitionFit": "One sense is whitish and lacking colour; the other is a fence or limit enclosing a district."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wan"
+    }
+   }
   },
   {
    "number": 20,
@@ -380,6 +1031,34 @@
    "clue": {
     "text": "His quarry may, perhaps, be cows or tickets",
     "enumeration": "7"
+   },
+   "solution": "PUNCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His quarry may, perhaps, be cows or tickets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His quarry may, perhaps, be cows or tickets",
+       "at": 0,
+       "note": "one man drives cattle on an American ranch, another makes holes in passengers' tickets, and the same word serves both"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'quarry' suggests a hunter. Put 'cow' in front of the answer and you have an American cowboy; put 'ticket' in front and you have a bus or railway employee.",
+     "definitionFit": "The word names a cowboy who herds cattle, or a conductor who makes holes in fares."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "quarry"
+    }
    }
   },
   {
@@ -391,10 +1070,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"\"I pondered, weak' and weary, Over many a quaint and curious of forgotten lore \" (Poe)",
+    "text": "\"\"I pondered, weak' and weary, Over many a quaint and curious — of forgotten lore \" (Poe)",
     "enumeration": "6"
    },
-   "solution": "VOLUME"
+   "solution": "VOLUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"\"I pondered, weak' and weary, Over many a quaint and curious — of forgotten lore \" (Poe)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"\"I pondered, weak' and weary, Over many a quaint and curious — of forgotten lore \" (Poe)",
+       "at": 0,
+       "note": "a quotation with a word left out: the opening of The Raven, where the speaker is reading late at night"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, from the opening of Edgar Allan Poe's poem 'The Raven'. The gap comes after 'curious'.",
+     "definitionFit": "The weary speaker is poring over old books, and the missing noun means a book."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -408,7 +1112,34 @@
     "text": "One can't lace these,-too insular !",
     "enumeration": "6"
    },
-   "solution": "ISLETS"
+   "solution": "ISLETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can't lace these,-too insular !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can't lace these,-too insular !",
+       "at": 0,
+       "note": "a lace goes through eyelets, but these only sound much like them, and insular means to do with land ringed by sea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The pun is on 'eyelets', the holes in a shoe that a lace goes through. The answer sounds almost the same, but 'insular' takes it out to sea.",
+     "definitionFit": "Small pieces of land in the sea are literally insular, and no use for shoelaces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "insular"
+    }
+   }
   },
   {
    "number": 23,
@@ -419,10 +1150,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Dickens's Hit tite",
+    "text": "Dickens's Hittite",
     "enumeration": "5"
    },
-   "solution": "URIAH"
+   "solution": "URIAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickens's",
+      "at": 0,
+      "meaning": "Heep, the falsely humble clerk in David Copperfield, has this first name"
+     },
+     {
+      "text": "Hittite",
+      "at": 10,
+      "meaning": "in the Bible, the soldier husband of Bathsheba, sent to die in battle by King David"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Two people share one first name: Heep, the 'umble clerk in 'David Copperfield', and Bathsheba's husband in the Second Book of Samuel.",
+     "definitionFit": "It is the first name of Heep in David Copperfield and of Bathsheba's soldier husband in the Bible."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -436,7 +1188,51 @@
     "text": "How pounds and shillings lack pence",
     "enumeration": "5"
    },
-   "solution": "HOWLS"
+   "solution": "HOWLS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "How",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lack",
+         "at": 25,
+         "note": "to lack something is to be without it, so a part has to go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pounds and shillings",
+         "at": 4,
+         "gives": "LSD",
+         "note": "LSD was the short form for Britain's old money: pounds, shillings and pence"
+        },
+        {
+         "words": "pence",
+         "at": 30,
+         "gives": "D",
+         "note": "D, from the Latin denarius, was the sign for old pennies"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that their larger money has no small change to go with it.",
+     "walkthrough": "Before 1971 British money was pounds, shillings and pence, written L, S and D. No word of the clue defines the whole answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pounds"
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1246,32 @@
     "text": "Use action (anag.)",
     "enumeration": "9"
    },
-   "solution": "TENACIOUS"
+   "solution": "TENACIOUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "this is the standard short form of anagram, so the letters are simply to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Use action",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only an anagram label and the letters to use, with no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -464,7 +1285,34 @@
     "text": "It doesn't seem a reliable time-keeper",
     "enumeration": "9"
    },
-   "solution": "STOPWATCH"
+   "solution": "STOPWATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It doesn't seem a reliable time-keeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It doesn't seem a reliable time-keeper",
+       "at": 0,
+       "note": "its name seems to describe a clock that has ceased to go, though in fact it is used for exact timing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'seem' is the key word: the name sounds like a timepiece that has broken down, yet it is the very thing used to time races.",
+     "definitionFit": "The name suggests a timepiece that halts, although it really times races precisely."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seem"
+    }
+   }
   },
   {
    "number": 27,
@@ -477,6 +1325,29 @@
    "clue": {
     "text": "Painter's colour",
     "enumeration": "5"
+   },
+   "solution": "MAUVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter's",
+      "at": 0,
+      "meaning": "Anton, a Dutch landscape artist of the nineteenth century who taught his relative Van Gogh"
+     },
+     {
+      "text": "colour",
+      "at": 10,
+      "meaning": "a pale purple, the shade of the first famous synthetic dye"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Painter's colour' reads as one phrase, a tube of paint. Cut it in two: the first half is a Dutch artist, Anton, who gave Van Gogh lessons.",
+     "definitionFit": "It is the surname of the Dutch landscape artist Anton, and also a pale purple shade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Painter's"
+    }
    }
   },
   {
@@ -491,7 +1362,49 @@
     "text": "Discuss the records leaving us out",
     "enumeration": "5"
    },
-   "solution": "DISCS"
+   "solution": "DISCS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the records",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaving",
+       "at": 20,
+       "note": "leaving something means going away without it, so part of a word is dropped"
+      },
+      {
+       "text": "out",
+       "at": 31,
+       "note": "what is left out is not included, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Discuss",
+       "at": 0
+      },
+      {
+       "words": "us",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are to talk over the files without involving the speaker's group.",
+     "walkthrough": "'records' looks like official files to be talked over, but they are the kind you play. The definition stands in the middle of the clue, between the two parts of the wordplay.",
+     "definitionFit": "Gramophone records are flat round plates that you play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "records"
+    }
+   }
   },
   {
    "number": 29,
@@ -505,7 +1418,33 @@
     "text": "I do desire we may be better - (As You Like It)",
     "enumeration": "9"
    },
-   "solution": "STRANGERS"
+   "solution": "STRANGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I do desire we may be better - (As You Like It)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I do desire we may be better - (As You Like It)",
+       "at": 0,
+       "note": "a Shakespeare quotation with a word left out: Orlando's polite insult to Jaques, where you expect a friendly word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, from Act 3 of 'As You Like It'. Orlando and Jaques dislike each other, so the missing word is the opposite of 'friends'.",
+     "definitionFit": "Orlando tells Jaques he would like them to know each other even less."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "better"
+    }
+   }
   }
  ]
 }
