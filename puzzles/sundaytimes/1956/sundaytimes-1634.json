@@ -15,8 +15,45 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "30 entries, 70 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-down": "HOLIDAY",
+   "2-down": "SNUFFLE",
+   "3-down": "DIARIST",
+   "4-across": "TEACHTHE",
+   "4-down": "TEENS",
+   "5-down": "EASTEREGGS",
+   "6-down": "CARRIAGE",
+   "7-down": "TONNAGES",
+   "8-down": "EVENSONG",
+   "9-across": "YOUNGIDEA",
+   "10-across": "ESTRANGE",
+   "11-across": "DIFFERENT",
+   "12-across": "SEMINARS",
+   "14-down": "HOWTOSHOOT",
+   "15-across": "TOWERGREEN",
+   "16-down": "CABBAGES",
+   "17-down": "PROCURES",
+   "18-down": "SNOWLINE",
+   "19-across": "APRONSTAGE",
+   "20-down": "ENGLAND",
+   "21-down": "BEDTIME",
+   "22-down": "MEANDER",
+   "23-across": "SNEERED",
+   "24-across": "BACKWASH",
+   "25-down": "HANDS",
+   "26-across": "HAILSTONE",
+   "27-across": "GARRISON",
+   "28-across": "ODDNUMBER",
+   "29-across": "SUSPECTS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,10 +64,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "A pleasure resort, perhaps, in, the top' hay for one.",
+    "text": "A pleasure resort, perhaps, in the hay for one.",
     "enumeration": "7"
    },
-   "solution": "HOLIDAY"
+   "solution": "HOLIDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pleasure resort, perhaps, in the hay for one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hay",
+       "at": 35
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 19,
+         "note": "perhaps suggests one possibility among several, so the letters may stand in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A pleasure resort",
+         "at": 0,
+         "gives": "LIDO",
+         "note": "a lido is a bathing beach or open-air pool, named after the one at Venice"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone beds down in the hay at a seaside resort.",
+     "walkthrough": "The whole clue serves as the definition too: a resort, or a night in the hay, is one person's idea of a break.",
+     "definitionFit": "A stay at a resort, or a rural break sleeping in hay, is the sort of leisure trip described."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +133,33 @@
     "text": "A cold 'symptom.",
     "enumeration": "7"
    },
-   "solution": "SNUFFLE"
+   "solution": "SNUFFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cold 'symptom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cold 'symptom",
+       "at": 0,
+       "note": "cold is the illness here, and the sign of it is a noisy, blocked nose"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cold' could be a temperature; here it is the common ailment.",
+     "definitionFit": "Sniffing noisily through a blocked nose is a typical sign of having caught a chill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cold"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +173,11 @@
     "text": "He should make his record before every",
     "enumeration": "7"
    },
-   "solution": "DIARIST"
+   "solution": "DIARIST",
+   "annotationWithheld": {
+    "why": "The clue as held, 'He should make his record before every', is cut short after 'every'; the missing words are needed for the parse and no scan exists",
+    "clue": "He should make his record before every"
+   }
   },
   {
    "number": 4,
@@ -88,6 +207,34 @@
     "9-across",
     "14-down"
    ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to give a child some aim in life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to give a child some aim in life",
+       "at": 0,
+       "note": "aim is both a purpose and what a marksman takes; the phrase wanted is a poet's line about educating the young"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent wonders how to give a youngster a sense of purpose.",
+     "walkthrough": "The answer is a line from James Thomson's poem 'The Seasons', where the last word means to sprout like a plant; 'aim' takes it as firing a gun.",
+     "definitionFit": "Thomson's line describes educating children, and its final verb, taken as firing a gun, supplies the aim."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "aim"
+    }
+   },
    "selfClued": [
     "14-down"
    ]
@@ -104,7 +251,34 @@
     "text": "The 9, maybe, is in its.",
     "enumeration": "5"
    },
-   "solution": "TEENS"
+   "solution": "TEENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The 9, maybe, is in its",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The 9, maybe, is in its",
+       "at": 0,
+       "note": "9 points to another entry in the grid, which speaks of youth; the sentence breaks off and wants the years of youth to finish it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something numbered nine is inside something it owns.",
+     "walkthrough": "The number is a reference to the entry at 9, not a quantity; the answer completes the unfinished sentence.",
+     "definitionFit": "The sentence is completed by the years of adolescence, when a person is still young."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "9"
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +298,11 @@
      }
     ]
    },
-   "solution": "EASTEREGGS"
+   "solution": "EASTEREGGS",
+   "annotationWithheld": {
+    "why": "'Greet sages with gifts': GREET SAGES is an anagram of the answer and 'gifts' defines it, but the clue prints no anagram indicator",
+    "clue": "Greet sages with gifts."
+   }
   },
   {
    "number": 6,
@@ -138,7 +316,30 @@
     "text": "A bearing that moves one.",
     "enumeration": "8"
    },
-   "solution": "CARRIAGE"
+   "solution": "CARRIAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bearing",
+      "at": 0,
+      "meaning": "the way a person holds the body, their posture or deportment"
+     },
+     {
+      "text": "that moves one",
+      "at": 10,
+      "meaning": "a vehicle that takes a passenger from place to place"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a machine part or a stirring demeanour; split it after 'bearing' and each half defines the same word.",
+     "definitionFit": "Deportment is how people hold themselves, and a horse-drawn or railway vehicle transports its passengers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "moves"
+    }
+   }
   },
   {
    "number": 7,
@@ -152,7 +353,11 @@
     "text": "No agents are required these for these",
     "enumeration": "8"
    },
-   "solution": "TONNAGES"
+   "solution": "TONNAGES",
+   "annotationWithheld": {
+    "why": "'No agents are required these for these' is garbled as held: NO AGENTS is an anagram of the answer, but the words that should give the indicator and definition are corrupt and no scan exists",
+    "clue": "No agents are required these for these"
+   }
   },
   {
    "number": 8,
@@ -166,7 +371,35 @@
     "text": "Yet it has its ups and downs of note.",
     "enumeration": "8"
    },
-   "solution": "EVENSONG"
+   "solution": "EVENSONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yet it has its ups and downs of note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yet it has its ups and downs of note",
+       "at": 0,
+       "note": "the ups and downs are of musical pitch, though the name of this church service begins with a word meaning level"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has had notable good and bad times.",
+     "walkthrough": "'Yet' makes the contrast: the first part of the name suggests something flat, but the music rises and falls. It is the Anglican evening service.",
+     "definitionFit": "The Anglican evening service is sung, so its melodies rise and fall although its name starts by suggesting flatness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +436,11 @@
     "text": "Reagents 'to mar friendship.",
     "enumeration": "8"
    },
-   "solution": "ESTRANGE"
+   "solution": "ESTRANGE",
+   "annotationWithheld": {
+    "why": "'Reagents to mar friendship': REAGENTS is an anagram of the answer and 'mar friendship' defines it, but there is no separate anagram indicator; 'mar' would have to do two jobs",
+    "clue": "Reagents 'to mar friendship."
+   }
   },
   {
    "number": 11,
@@ -217,7 +454,41 @@
     "text": "In this form it might make a fender fit.",
     "enumeration": "9"
    },
-   "solution": "DIFFERENT"
+   "solution": "DIFFERENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this form it might make a fender fit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "In this form it might make a",
+       "at": 0,
+       "note": "in this form it might make something says that one arrangement can be turned into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fender fit",
+       "at": 29
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A mechanic considers reshaping a part so that a car's fender fits.",
+     "walkthrough": "'It' is the answer itself, whose letters can be turned into the clue's last two words. The answer also says what the new form is.",
+     "definitionFit": "A part reshaped to fit is no longer the same, so its form has changed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,7 +502,11 @@
     "text": "A near miss in education.",
     "enumeration": "8"
    },
-   "solution": "SEMINARS"
+   "solution": "SEMINARS",
+   "annotationWithheld": {
+    "why": "'A near miss in education': NEAR MISS is an anagram of the answer and 'in education' points to it, but the clue prints no anagram indicator",
+    "clue": "A near miss in education."
+   }
   },
   {
    "number": 13,
@@ -242,8 +517,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "A iDol to make a hole in a dish in Devon.",
+    "text": "A tool to make a hole in a dish in Devon.",
     "enumeration": "7"
+   },
+   "solution": "DAWLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Devon",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "pick": 1,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dish",
+       "at": 25,
+       "gives": "DISH",
+       "note": "a dish is a plate or bowl, used as written"
+      },
+      {
+       "words": "A tool to make a hole",
+       "at": 0,
+       "gives": "AWL",
+       "note": "an awl is a pointed tool for piercing leather or wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is damaging crockery in the West Country with a drill.",
+     "walkthrough": "Devon is a county in south-west England, and the answer is a seaside town on its coast.",
+     "definitionFit": "It is a seaside resort on the coast of that English county, near Teignmouth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dish"
+    }
    }
   },
   {
@@ -268,7 +586,32 @@
      }
     ]
    },
-   "solution": "HOWTOSHOOT"
+   "solution": "HOWTOSHOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pull the trigger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pull the trigger",
+       "at": 0,
+       "note": "taken as a brief lesson, the instruction a beginner with a gun would be given"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like an order to fire; it is the content of a lesson in firing.",
+     "definitionFit": "The words are the basic instruction for firing a gun, so they explain the method."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +622,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "at a high tree does in London.",
+    "text": "What a high tree does in London.",
     "enumeration": "5,5",
     "separators": [
      {
@@ -288,7 +631,35 @@
      }
     ]
    },
-   "solution": "TOWERGREEN"
+   "solution": "TOWERGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a high tree does in London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a high tree does in London",
+       "at": 0,
+       "note": "a tall tree rises high and is leafy in colour; the two ideas together suggest a spot in a London fortress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tall tree behaves in some special way in the capital.",
+     "walkthrough": "It is the lawn inside the Tower of London where Anne Boleyn was beheaded.",
+     "definitionFit": "A tall tree soars in leafy colour, and this is the famous execution site in a London fortress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "does"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +673,35 @@
     "text": "Associated with royalty in talk.",
     "enumeration": "8"
    },
-   "solution": "CABBAGES"
+   "solution": "CABBAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Associated with royalty in talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Associated with royalty in talk",
+       "at": 0,
+       "note": "the talk is the Walrus's in Lewis Carroll's poem, where a vegetable is paired with monarchs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's name is being linked with the royal family in gossip.",
+     "walkthrough": "In 'The Walrus and the Carpenter' the Walrus lists the many things to talk of, and these vegetables are paired with kings.",
+     "definitionFit": "Lewis Carroll's Walrus proposes to talk of these vegetables and kings together."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "talk"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +715,40 @@
     "text": "Obviously not amateur remedies one gets.",
     "enumeration": "8"
    },
-   "solution": "PROCURES"
+   "solution": "PROCURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one gets",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Obviously not amateur",
+       "at": 0,
+       "gives": "PRO",
+       "note": "someone who is not an amateur is a pro, short for professional"
+      },
+      {
+       "words": "remedies",
+       "at": 22,
+       "gives": "CURES",
+       "note": "remedies are cures, treatments that heal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient is plainly being given expert treatment.",
+     "definitionFit": "To obtain something, especially with some effort, is to get it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gets"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +762,35 @@
     "text": "For instance the railway up the Jungfrau.",
     "enumeration": "8"
    },
-   "solution": "SNOWLINE"
+   "solution": "SNOWLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For instance the railway up the Jungfrau",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For instance the railway up the Jungfrau",
+       "at": 0,
+       "note": "a railway is a kind of track, and this one climbs to where the mountain is always white"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist cites a famous Swiss mountain railway.",
+     "walkthrough": "The Jungfrau is a Swiss Alpine peak. The answer normally means the height above which a mountain stays white; here its second half is a railway.",
+     "definitionFit": "A railway track running up an icy Alpine peak suits the name of the height where permanent white begins."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "railway"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +810,35 @@
      }
     ]
    },
-   "solution": "APRONSTAGE"
+   "solution": "APRONSTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable place for a domestic drama",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable place for a domestic drama",
+       "at": 0,
+       "note": "domestic suggests what a cook or housemaid wears, and drama needs somewhere to be acted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family row needs somewhere fitting to happen.",
+     "walkthrough": "The answer is a theatre platform that juts out towards the audience; its first word is also a garment worn for housework.",
+     "definitionFit": "It is a theatre platform projecting into the audience, named with a garment worn for housework."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "domestic"
+    }
+   }
   },
   {
    "number": 20,
@@ -361,10 +849,65 @@
    },
    "length": 7,
    "clue": {
-    "text": "For which Scots long, perhaps, in the top' finish:",
+    "text": "For which Scots long, perhaps, in the finish:",
     "enumeration": "7"
    },
-   "solution": "ENGLAND"
+   "solution": "ENGLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For which Scots long, perhaps, in the finish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finish",
+       "at": 38,
+       "gives": "END",
+       "note": "the finish of something is its end"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 22,
+         "note": "perhaps suggests one possibility among several, so the letters may stand in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scots long",
+         "at": 10,
+         "gives": "LANG",
+         "note": "lang is the Scots form of long, as in 'Auld Lang Syne'"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "People from Scotland finally yearn for something.",
+     "walkthrough": "'Long' reads as the verb 'yearn' on the surface, but the wordplay wants the adjective in Scots. The whole clue teases Scots for wanting to move south.",
+     "definitionFit": "It is the neighbouring country to the south, which Scots are teased for yearning to reach in the end."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +921,34 @@
     "text": "Stories that precede the rest.",
     "enumeration": "7"
    },
-   "solution": "BEDTIME"
+   "solution": "BEDTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stories that precede the rest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stories that precede the rest",
+       "at": 0,
+       "note": "rest is sleep here, not the remainder, so these are tales told to a child at night"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The rest' looks like the remaining stories; it is a night's sleep.",
+     "definitionFit": "Tales of this kind are read to children just before they go to sleep."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +962,33 @@
     "text": "Only Robert Montgomery could make streams do this \"level with their fount.",
     "enumeration": "7"
    },
-   "solution": "MEANDER"
+   "solution": "MEANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only Robert Montgomery could make streams do this \"level with their fount",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Only Robert Montgomery could make streams do this \"level with their fount",
+       "at": 0,
+       "note": "the quotation comes from a poem mocked for its picture of winding water that never runs downhill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only one man could keep streams as high as their source.",
+     "walkthrough": "Robert Montgomery was a 19th-century poet. Macaulay ridiculed his line about streams winding 'level with their fount', since water on the level would not flow.",
+     "definitionFit": "Streams wind about in this way, and the verb comes from the line by Montgomery that Macaulay ridiculed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1002,35 @@
     "text": "Snake's employer did this well.",
     "enumeration": "7"
    },
-   "solution": "SNEERED"
+   "solution": "SNEERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snake's employer did this well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snake's employer did this well",
+       "at": 0,
+       "note": "Snake is a character in Sheridan's play 'The School for Scandal', and his employer's surname joins a scornful look to 'well'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whoever hired a reptile was good at something.",
+     "walkthrough": "Snake works for Lady Sneerwell, a scandalmonger in Sheridan's 'The School for Scandal'; her surname, put in the past tense, gives the action.",
+     "definitionFit": "Lady Sneerwell's surname says that she was good at showing scorn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Snake's"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1044,31 @@
     "text": "Try a loofah for this receding wave.",
     "enumeration": "8"
    },
-   "solution": "BACKWASH"
+   "solution": "BACKWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try a loofah for this",
+      "at": 0,
+      "meaning": "a loofah is a long rough sponge, handy for scrubbing behind you in the bath"
+     },
+     {
+      "text": "receding wave",
+      "at": 22,
+      "meaning": "water drawn away again after a breaker has reached the shore"
+     }
+    ],
+    "explanation": {
+     "surface": "A bather is advised to fight the ebbing sea with a sponge.",
+     "walkthrough": "The first half needs the answer cut into two words, a bath-time task; the second is the single word.",
+     "definitionFit": "A long scrubber cleans between the shoulders in the bath, and water flowing away from the shore is the retreating surge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wave"
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1082,35 @@
     "text": "Employees who should be penalised.",
     "enumeration": "5"
    },
-   "solution": "HANDS"
+   "solution": "HANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employees who should be penalised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Employees who should be penalised",
+       "at": 0,
+       "note": "workers are named after a part of the body, and using that part on the ball is a foul in football"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of the staff deserve to be punished.",
+     "walkthrough": "In football (soccer), touching the ball with this part of the body brings a free kick or penalty; the same word means workers.",
+     "definitionFit": "Workers are called this, and it is also what a football crowd shouts when the ball is illegally touched."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "penalised"
+    }
+   }
   },
   {
    "number": 26,
@@ -448,7 +1124,41 @@
     "text": "An alien host in icy form.",
     "enumeration": "9"
    },
-   "solution": "HAILSTONE"
+   "solution": "HAILSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An alien host in icy form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form",
+       "at": 21,
+       "note": "form as a shape the letters can take, so they are to be moulded into a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alien host",
+       "at": 3
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A frozen army from another world arrives.",
+     "walkthrough": "The whole clue also serves as the definition: a frozen visitor dropping from the sky.",
+     "definitionFit": "It is a lump of ice that falls from the sky like an invader."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "host"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,7 +1172,31 @@
     "text": "U.s. reformer who was a host in himself.",
     "enumeration": "8"
    },
-   "solution": "GARRISON"
+   "solution": "GARRISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "U.s. reformer",
+      "at": 0,
+      "meaning": "William Lloyd, the American campaigner against slavery who edited 'The Liberator'"
+     },
+     {
+      "text": "who was a host in himself",
+      "at": 14,
+      "meaning": "a host is an army, and his surname is also a word for a body of troops stationed in a fortress"
+     }
+    ],
+    "explanation": {
+     "surface": "One American campaigner was worth a whole crowd of people.",
+     "walkthrough": "'A host in himself' is a phrase for someone worth many others; here the man's surname is literally a body of soldiers.",
+     "definitionFit": "William Lloyd, the American abolitionist, bore this surname, which also means the troops stationed in a fortress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "host"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1216,11 @@
      }
     ]
    },
-   "solution": "ODDNUMBER"
+   "solution": "ODDNUMBER",
+   "annotationWithheld": {
+    "why": "'Strange preface to a periodical issue': ODD (strange) before NUMBER (periodical issue) uses the whole clue as wordplay, and no word defines the answer",
+    "clue": "Strange preface to a periodical issue."
+   }
   },
   {
    "number": 29,
@@ -496,7 +1234,33 @@
     "text": "Doubtful characters.",
     "enumeration": "8"
    },
-   "solution": "SUSPECTS"
+   "solution": "SUSPECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doubtful characters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Doubtful characters",
+       "at": 0,
+       "note": "characters are people here, ones the police have doubts about"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Characters' could be letters or roles in a play; here they are people under investigation.",
+     "definitionFit": "People whose innocence is in question are those the police regard with mistrust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
+   }
   }
  ]
 }
