@@ -1417,7 +1417,8 @@ def edition_request(d, found, solutions, wide=False):
         sol = solutions.get(n) if why is None else None
         if sol:
             sd = sol["dir"]
-            sols[str(n)] = {**sol, "dir": f"{sd.parent.name}/{sd.name}"}
+            # The other printed copies stay here: only answers_only reads them, and their dirs are Paths of this machine.
+            sols[str(n)] = {**{k: v for k, v in sol.items() if k != fa.SOLUTION_COPIES}, "dir": f"{sd.parent.name}/{sd.name}"}
             files[f"ed/{sd.parent.name}/{sd.name}/leaf_{sol['leaf']:04d}.jpg"] = sd / f"leaf_{sol['leaf']:04d}.jpg"
             # Its kept read (fa.solved), so a re-read there runs no solution OCR.
             files[f"crops/solution_reads/{sd.name}_{sol['number']}.json"] = fa.CROPS / "solution_reads" / f"{sd.name}_{sol['number']}.json"
