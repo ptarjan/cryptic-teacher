@@ -661,15 +661,25 @@ def build_files(name, out=sys.stdout, extra=lambda path: {}):
     return found
 
 
+def _entries(folder):
+    """The folder's directory entries; none when it does not exist. Only a missing folder is
+    empty: any other failure (a stale share) is raised, never read as "nothing there"."""
+    try:
+        return list(os.scandir(folder))
+    except FileNotFoundError:
+        return []
+
+
 def build_posts(posts_dir, out=sys.stdout):
     """List `posts_dir` once and read every post the manifest lacks into it
     (all of them the first time), oldest id first. A rerun, after the
     fetchers began recording, reads only what landed in between; it keeps
-    the rows and so the readers' cursors. Never scheduled."""
+    the rows and so the readers' cursors. Never scheduled. A folder that does not exist
+    (a runner whose cache held no posts) is an empty one: an empty manifest."""
     name = posts_name(posts_dir)
     held = posts(posts_dir) if built(name) else {}
     found = []
-    for e in os.scandir(posts_dir):
+    for e in _entries(posts_dir):
         if e.name.endswith(".json") and not e.name.startswith(".") and e.name[:-5].isdigit() \
                 and int(e.name[:-5]) not in held:
             post = json.loads(Path(e.path).read_text(encoding="utf-8"))
@@ -685,10 +695,11 @@ def build_posts(posts_dir, out=sys.stdout):
 
 
 def build_comments(comments_dir, out=sys.stdout):
-    """List `comments_dir` once into its manifest. Never scheduled."""
+    """List `comments_dir` once into its manifest. Never scheduled. A missing folder is an empty one."""
     name = comments_name(comments_dir)
     held = comment_keys(comments_dir) if built(name) else set()
-    found = sorted(({"key": e.name[:-5], "at": e.stat().st_mtime} for e in os.scandir(comments_dir)
+    found = sorted(({"key": e.name[:-5], "at": e.stat().st_mtime}
+                    for e in _entries(comments_dir)
                     if e.name.endswith(".json") and not e.name.startswith(".") and e.name[:-5] not in held),
                    key=lambda r: r["key"])
     if held:

@@ -73,9 +73,13 @@ jobs:
     # (tools/row_cache.py TIMES_ENV): what a slow step's time went to.
     # CT_VIEW_SPOOL: a cold run views each puzzle once for the four maps that read the view
     # (tools/view_spool.py); the folder is this run's alone and is never saved.
+    # GH_TOKEN: tools/cache_bg.sh prunes a cache family's older entries the moment its save
+    # lands (tools/prune_caches.py superseded), so two ~5.7GB generations never overfill the
+    # 10GB allowance and get the small daily caches evicted.
     env:
       CT_ROW_TIMES: "1"
       CT_VIEW_SPOOL: "1"
+      GH_TOKEN: ${{ github.token }}
     steps:
       # The checkout, the restored caches and the site together peak near 25GB of
       # the runner's ~90GB free, so nothing is deleted first. df is printed here
@@ -566,9 +570,11 @@ jobs:
       - name: Wait for the cache saves
         if: ${{ !cancelled() }}
         run: bash tools/cache_bg.sh wait save
-      # The repo's caches are capped at 10GB and each run saves ~3.6GB under a new
-      # key, so GitHub would evict the oldest and restores would miss. Keep only
-      # the newest entry of each family; every restore takes the newest.
+      # The repo's caches are capped at 10GB and each run saves ~5.7GB under a new
+      # key, so GitHub would evict the least recently used and restores would miss.
+      # Each save prunes its own family as it lands (tools/cache_bg.sh); this is the
+      # sweep for what that missed (a save that was cut off, an entry then in use).
+      # Keep only the newest entry of each family; every restore takes the newest.
       - name: Prune the caches
         if: ${{ !cancelled() }}
         env:

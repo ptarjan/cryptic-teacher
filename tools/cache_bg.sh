@@ -23,6 +23,8 @@
 #
 # CB_UNPACK=1: unpack the restored tar (tools/cache_tar.sh unpack CB_PATH).
 # CB_PACK: pack CB_PATH first (tools/cache_tar.sh pack CB_PACK CB_PATH).
+# A save is followed by `prune_caches.py superseded KEY` when GH_TOKEN and GITHUB_REPOSITORY are set
+# (the job needs `actions: write`).
 # CB_GATE=1: save only once the site checks (pages.yml's Start the site
 # checks, tools/bg_job.sh jobs links and indexnow) have both passed, which is what the
 # save steps' `steps.checks.outcome == 'success'` said when they ran after
@@ -73,6 +75,12 @@ run() {  # run restore|save NAME: the foreground body of a background job
   [ -z "$scratch" ] || rm -rf "$scratch"
   if [ "$mode" = restore ] && [ -n "${CB_UNPACK:-}" ]; then
     bash "$here/cache_tar.sh" unpack "$CB_PATH"
+  fi
+  # The save is in: the family's older entries go now, not at the job's end (tools/prune_caches.py
+  # says why: two generations at once overfill the 10 GB and GitHub evicts the small daily caches).
+  # Beside the deploy, in this background process; never a failure of the save.
+  if [ "$mode" = save ] && [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ]; then
+    python3 "$here/prune_caches.py" superseded "$CB_KEY" || echo "cache_bg: pruning after $CB_KEY failed" >&2
   fi
   # Where a restore's or save's seconds went: the cache service (download or
   # upload, with the archive's own tar) and then the tar of loose files.

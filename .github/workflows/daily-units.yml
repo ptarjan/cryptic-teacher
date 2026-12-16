@@ -19,6 +19,13 @@
 # Commits and the push work as in fetch-puzzles.yml: each puzzle its own "File <id>"
 # commit (tools/commit_puzzles.sh), pushed with PUSH_TOKEN when set, rebased when master
 # moved; a GITHUB_TOKEN push reaches the site on pages.yml's 15-minute tick.
+#
+# A tool that ends 75 (downloads.DEFERRED_RC: a blog that did not answer after every retry, the
+# media disk away) deferred: the step is not failed, it prints a ::warning (tools/ci_unit_rc.sh)
+# and the next tick tries again. A blog that stays away is not silent: each tick warns, and
+# series-health goes red once a series has had nothing for its STALE_AFTER_DAYS (genius 40,
+# azed 47). fifteensquared-fetch.yml, which fetches the posts, goes red itself after a day with
+# no good fetch. A traceback, a malformed URL or a changed JSON shape is rc 1.
 name: Daily units
 
 on:
@@ -32,6 +39,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # Delete the older saves of the fetchers' caches
 
 concurrency:
   group: daily-units
@@ -84,7 +92,7 @@ jobs:
             # shellcheck disable=SC2086  # a step is a script and its arguments
             # (Actions' bash runs with pipefail, so rc is python's.)
             PYTHONUNBUFFERED=1 python3 tools/$step 2>&1 | tee -a "$out" || rc=$?
-            [ "$rc" = 0 ] || { echo "::error::$step failed (rc=$rc)"; failed="$failed ${step%% *}"; }
+            bash tools/ci_unit_rc.sh "$step" "$rc" || failed="$failed ${step%% *}"
           done
           graded=$(grep -E "^BLIND SOLVE GRADED|^  miss " "$out" || true)
           if [ -n "$graded" ]; then
@@ -106,7 +114,7 @@ jobs:
         run: |
           rc=0
           python3 tools/fetch_snitch.py || rc=$?
-          [ "$rc" = 0 ] || { echo "::error::fetch_snitch failed (rc=$rc); the ratings already held stand"; echo "failed=$failed fetch_snitch" >> "$GITHUB_ENV"; }
+          bash tools/ci_unit_rc.sh fetch_snitch.py "$rc" || { echo "the ratings already held stand"; echo "failed=$failed fetch_snitch" >> "$GITHUB_ENV"; }
           git add tools/data/snitch.json
           if ! git diff --cached --quiet; then
             git commit -q -m "$(printf 'Daily ratings: snitch\n\n%s' "$(python3 tools/provenance.py trailer)")"
@@ -117,6 +125,7 @@ jobs:
       # local: its corpus is copyrighted teaching material kept uncommitted (.gitignore), so a
       # runner would have nowhere to put it.
       - name: Restore the fetchers' caches
+        id: fetchers
         if: contains(steps.due.outputs.units, ' xval-globe ') || contains(steps.due.outputs.units, ' genius ') || contains(steps.due.outputs.units, ' azed ')
         uses: actions/cache/restore@v5
         with:
@@ -130,6 +139,7 @@ jobs:
           key: fetchers-state-${{ github.run_id }}
           restore-keys: fetchers-state-
       - name: Restore the fifteensquared and Times posts
+        id: fsq
         if: contains(steps.due.outputs.units, ' xval-globe ') || contains(steps.due.outputs.units, ' genius ') || contains(steps.due.outputs.units, ' azed ')
         uses: actions/cache/restore@v5
         with:
@@ -137,11 +147,29 @@ jobs:
           key: fifteensquared-${{ github.run_id }}
           restore-keys: fifteensquared-
       - uses: actions/cache/restore@v5
+        id: times
         if: contains(steps.due.outputs.units, ' xval-globe ')
         with:
           path: /tmp/cryptic-downloads/timesforthetimes
           key: blog-timesforthetimes-${{ github.run_id }}
           restore-keys: blog-timesforthetimes-
+      # A cold cache is slow and refetches from the blogs, so it is said, not left to a log line
+      # that reads "Cache not found" (the 10GB allowance evicted these on 2026-12-16).
+      - name: Say which caches were cold
+        if: always() && (steps.fetchers.outcome == 'success' || steps.fsq.outcome == 'success' || steps.times.outcome == 'success')
+        shell: bash
+        env:
+          FETCHERS: ${{ steps.fetchers.outputs.cache-matched-key }}
+          FSQ: ${{ steps.fsq.outputs.cache-matched-key }}
+          TIMES: ${{ steps.times.outputs.cache-matched-key }}
+          RAN_FETCHERS: ${{ steps.fetchers.outcome }}
+          RAN_FSQ: ${{ steps.fsq.outcome }}
+          RAN_TIMES: ${{ steps.times.outcome }}
+        run: |
+          [ "$RAN_FETCHERS" != success ] || [ -n "$FETCHERS" ] || echo "::warning::fetchers-state cache not found: running cold"
+          [ "$RAN_FSQ" != success ] || [ -n "$FSQ" ] || echo "::warning::fifteensquared cache not found: running cold"
+          [ "$RAN_TIMES" != success ] || [ -n "$TIMES" ] || echo "::warning::blog-timesforthetimes cache not found: running cold"
+          exit 0
       - name: Fetch the English recogniser
         if: contains(steps.due.outputs.units, ' azed ')
         shell: bash
@@ -167,7 +195,8 @@ jobs:
           for step in "cross_validate.py globe --fetch" "cross_validate.py globe"; do
             rc=0
             PYTHONUNBUFFERED=1 python3 tools/$step 2>&1 | tee /tmp/xval.out || rc=$?
-            [ "$rc" = 0 ] || { echo "::error::$step failed (rc=$rc)"; echo "failed=$failed $step" >> "$GITHUB_ENV"; break; }
+            bash tools/ci_unit_rc.sh "$step" "$rc" || echo "failed=$failed $step" >> "$GITHUB_ENV"
+            [ "$rc" = 0 ] || break
           done
           git add -A
           python3 tools/renamed_ids.py --stage
@@ -181,7 +210,7 @@ jobs:
         run: |
           rc=0
           PYTHONUNBUFFERED=1 python3 tools/genius_puzzles.py all 2>&1 | tee /tmp/genius.out || rc=$?
-          [ "$rc" = 0 ] || { echo "::error::genius_puzzles.py failed (rc=$rc)"; echo "failed=$failed genius" >> "$GITHUB_ENV"; }
+          bash tools/ci_unit_rc.sh genius_puzzles.py "$rc" || echo "failed=$failed genius" >> "$GITHUB_ENV"
           git add -A
           python3 tools/renamed_ids.py --stage
           tools/commit_puzzles.sh "daily genius"
@@ -200,13 +229,13 @@ jobs:
           start=$SECONDS
           rc=0
           PYTHONUNBUFFERED=1 python3 tools/azed_puzzles.py 2>&1 | tee /tmp/azed.out || rc=$?
-          [ "$rc" = 0 ] || { echo "::error::azed_puzzles.py failed (rc=$rc)"; echo "failed=$failed azed" >> "$GITHUB_ENV"; }
+          bash tools/ci_unit_rc.sh azed_puzzles.py "$rc" || echo "failed=$failed azed" >> "$GITHUB_ENV"
           while :; do
             rm -f /tmp/azed-more
             rc=0
             UNIT_MORE=/tmp/azed-more PYTHONUNBUFFERED=1 python3 tools/andlit_azed.py nightly \
               --budget-seconds 900 --scan-seconds 1200 2>&1 | grep -v '^  No ' || rc=${PIPESTATUS[0]}
-            [ "$rc" = 0 ] || { echo "::error::andlit_azed.py failed (rc=$rc)"; echo "failed=$failed andlit_azed" >> "$GITHUB_ENV"; }
+            bash tools/ci_unit_rc.sh andlit_azed.py "$rc" || echo "failed=$failed andlit_azed" >> "$GITHUB_ENV"
             git add -A
             python3 tools/renamed_ids.py --stage
             tools/commit_puzzles.sh "daily azed"
@@ -232,6 +261,13 @@ jobs:
             /tmp/cryptic-downloads/globe-source
             ~/.cache/rapidocr
           key: fetchers-state-${{ github.run_id }}
+      # Only the newest is ever restored; the older ones would only fill the allowance.
+      - name: Delete the older saves of the fetchers' caches
+        if: "!cancelled() && (contains(steps.due.outputs.units, ' xval-globe ') || contains(steps.due.outputs.units, ' genius ') || contains(steps.due.outputs.units, ' azed '))"
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/prune_caches.py superseded "fetchers-state-$GITHUB_RUN_ID"
       # Last, so a stale series never holds back the solutions' push. Red is the alert.
       - name: series-health
         if: always() && contains(steps.due.outputs.units, ' series-health ')

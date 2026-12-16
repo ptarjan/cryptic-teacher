@@ -31,6 +31,7 @@ default User-Agent, with nothing in the error naming the header.
 """
 
 import argparse
+import http.client
 import json
 import os
 import sys
@@ -78,15 +79,24 @@ CATEGORIES = {
 def get(path, **params):
     """One polite GET: (parsed JSON, total pages). tools/http_fetch.py paces it
     at fifteensquared's crawl delay and retries a dropped connection or a 200
-    whose body is not JSON (an empty answer the site gives now and then); an
-    HTTP error that outlasts the retries ends the run, with the reason in the
-    message."""
+    whose body is not JSON (an empty answer the site gives now and then). What
+    outlasts the retries and is the site's doing (it never answered, a 429 or 5xx
+    that stayed, a body that stayed non-JSON) is downloads.SourceUnavailable, a
+    deferral for the caller; any other HTTP error ends the run, with the reason in
+    the message, and so does a bug of ours (a malformed URL is a ValueError that
+    is not retried and not caught here)."""
     url = f"{BASE}/{path}?" + urllib.parse.urlencode(params)
     try:
         reply = http_fetch.polite_reply(url, parse=json.loads)
     except urllib.error.HTTPError as e:
+        if e.code in http_fetch.RETRY_STATUSES:
+            raise downloads.SourceUnavailable(f"{url} -> HTTP {e.code} after every retry") from e
         # Put the failure in the message; a caller should never need the log.
         raise SystemExit(f"{url} -> HTTP {e.code}: {e.read()[:200].decode('utf-8', 'replace')}")
+    except json.JSONDecodeError as e:
+        raise downloads.SourceUnavailable(f"{url} answered with a body that is not JSON after every retry ({e})") from e
+    except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:
+        raise downloads.SourceUnavailable(f"{url} unreachable after every retry ({type(e).__name__}: {e})") from e
     return reply.value, int(reply.headers.get("X-WP-TotalPages") or 1)
 
 
@@ -309,15 +319,16 @@ def main():
     return 0
 
 
-UNREACHABLE = 75  # EX_TEMPFAIL: the site never answered; the workflow decides if that is red
+UNREACHABLE = downloads.DEFERRED_RC  # EX_TEMPFAIL: the site never answered; the workflow decides if that is red
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as e:
+    except downloads.SourceUnavailable as e:
         # Every retry in get() failed: the site is down, not answering GitHub's runners,
         # or answering only with a non-JSON body (an empty or challenge page) that
         # outlasted the retries. The posts fetched before it went are already cached.
+        # Only get() raises this: a JSON error reading our own cache is a bug and stays one.
         print(f"fifteensquared unreachable after retries: {e}", flush=True)
         sys.exit(UNREACHABLE)

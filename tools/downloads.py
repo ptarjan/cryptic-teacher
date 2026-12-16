@@ -253,27 +253,47 @@ def _refreshed(src, dst):
     return dst
 
 
+class SourceUnavailable(Exception):
+    """A site we read from did not answer properly after every retry: unreachable, a 5xx or 429
+    that outlasted the backoff, or a body that was not the JSON asked for (an empty or challenge
+    page). The site's fault, not ours, so a unit defers on it (deferrable, the excepthook below).
+    Raised only where the failure is known to be the site's: a malformed URL, a JSON shape that
+    changed or a bug in our own parse is never this."""
+
+
 def deferrable(main, *args):
-    """Run a filer's main(): the media disk or share not answering (media_down) is not a bug
-    but a deferral. Say so in one quiet line and return 75, which daily_update.sh's units
-    take as "never began": no alert, nothing to commit, retried at the next tick."""
+    """Run a filer's main(): the media disk or share not answering (media_down), or a source
+    site not answering (SourceUnavailable), is not a bug but a deferral. Say so in one quiet
+    line and return 75, which daily_update.sh's units take as "never began": no alert, nothing
+    to commit, retried at the next tick (and the workflows print a ::warning for it)."""
     try:
         return main(*args)
+    except SourceUnavailable as e:
+        print(f"deferred, the source is not answering ({e})", file=sys.stderr, flush=True)
+        return DEFERRED_RC
     except OSError as e:
         if not media_down(e):
             raise
         print(f"deferred, the media disk is not there ({type(e).__name__}: {e})", file=sys.stderr, flush=True)
-        return 75
+        return DEFERRED_RC
 
 
 DEFERRED_RC = 75
 
 
 def _defer_on_media_missing(prev):
-    """A sys.excepthook that ends an uncaught MediaMissing (or media_down) as one quiet line and
-    exit 75, the "never began" of daily_update.sh: no traceback for its alert scan to find.
+    """A sys.excepthook that ends an uncaught MediaMissing (or media_down), or SourceUnavailable,
+    as one quiet line and exit 75, the "never began" of daily_update.sh: no traceback for its
+    alert scan to find.
     Any other exception goes to the hook it replaced."""
     def hook(etype, value, tb):
+        if isinstance(value, SourceUnavailable):
+            print(f"deferred, the source is not answering ({value})", file=sys.stderr, flush=True)
+            try:
+                sys.stdout.flush()
+            except Exception:
+                pass
+            os._exit(DEFERRED_RC)
         if isinstance(value, MediaMissing) or (isinstance(value, OSError) and media_down(value)):
             where = getattr(value, "filename", None) or ROOT
             print(f"deferred: media disk not mounted ({where}) -- {STOP_NOW}", file=sys.stderr, flush=True)
