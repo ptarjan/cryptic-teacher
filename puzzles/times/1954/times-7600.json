@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "LODGINGTURNS",
    "2-down": "ORCHARD",
@@ -48,8 +48,18 @@
    "27-across": "THROW",
    "28-across": "SPOONBILL",
    "29-across": "SAMUELSMILES"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "STEERS",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +79,33 @@
      }
     ]
    },
-   "solution": "LODGINGTURNS"
+   "solution": "LODGINGTURNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taken by Box and Cox",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taken by Box and Cox",
+       "at": 0,
+       "note": "in the Victorian farce, a landlady lets one room to two men, one using it by day and the other by night"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Box and Cox is a one-act farce of 1847 by John Maddison Morton. Its two tenants occupy the same room at different hours, each unaware of the other.",
+     "definitionFit": "The two tenants of the farce alternate in a single rented room, so these are what each man takes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Taken"
+    }
+   }
   },
   {
    "number": 2,
@@ -83,7 +119,34 @@
     "text": "A fruitful source of profit",
     "enumeration": "7"
    },
-   "solution": "ORCHARD"
+   "solution": "ORCHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fruitful source of profit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fruitful source of profit",
+       "at": 0,
+       "note": "fruitful can be taken literally, as full of apples, pears or cherries"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fruitful' usually means productive in a general way. Take it literally, and the profit comes from what grows on the trees.",
+     "definitionFit": "A plantation of apple or cherry trees earns its owner money from the crop."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fruitful"
+    }
+   }
   },
   {
    "number": 3,
@@ -97,7 +160,29 @@
     "text": "Snares of drink",
     "enumeration": "4"
    },
-   "solution": "GINS"
+   "solution": "GINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snares",
+      "at": 0,
+      "meaning": "old-fashioned traps for catching game"
+     },
+     {
+      "text": "drink",
+      "at": 10,
+      "meaning": "a spirit flavoured with juniper; the clue's word is used collectively"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface warns of the dangers of alcohol. A poacher's trap and a juniper spirit happen to share a name.",
+     "definitionFit": "The word names both traps for catching animals and measures of a juniper-flavoured spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Snares"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,7 +196,41 @@
     "text": "Essen oils seem to banish all friction",
     "enumeration": "9"
    },
-   "solution": "NOISELESS"
+   "solution": "NOISELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "banish all friction",
+      "at": 19,
+      "note": "the clue gives a verb phrase, where the answer is an adjective for the result"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "seem to",
+       "at": 11,
+       "note": "what things seem to be may differ from what they are, so the letters take on another appearance"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Essen oils",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lubricants from a German industrial city keep machinery running smoothly.",
+     "walkthrough": "The definition gives the cause rather than the result: take away all rubbing and a machine runs silently.",
+     "definitionFit": "With no parts rubbing together, a machine runs in silence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seem"
+    }
+   }
   },
   {
    "number": 5,
@@ -125,7 +244,33 @@
     "text": "The biggest basins are",
     "enumeration": "5"
    },
-   "solution": "TIDAL"
+   "solution": "TIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The biggest basins are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The biggest basins are",
+       "at": 0,
+       "note": "a basin can be a dock or an ocean bed, where the water level rises and falls"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Basins' suggests washing or the kitchen. These are the basins of harbours and seas, whose water is moved by the moon.",
+     "definitionFit": "Harbour and ocean basins have water that rises and falls with the pull of the moon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "basins"
+    }
+   }
   },
   {
    "number": 6,
@@ -136,10 +281,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "That's left to the.2 publisher.",
+    "text": "That's left to the publisher.",
     "enumeration": "9"
    },
-   "solution": "REMAINDER"
+   "solution": "REMAINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's left to the publisher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That's left to the publisher",
+       "at": 0,
+       "note": "what is left to a publisher is the unsold stock of a book, disposed of cheaply"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a decision that the publisher must make. 'Left' means still on his hands: copies nobody bought, sold off at a reduced price.",
+     "definitionFit": "Copies of a book still unsold when demand has ended are left on the publisher's hands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 7,
@@ -153,7 +325,33 @@
     "text": "David as a member of the armed forces",
     "enumeration": "7"
    },
-   "solution": "SLINGER"
+   "solution": "SLINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "David as a member of the armed forces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "David as a member of the armed forces",
+       "at": 0,
+       "note": "the biblical David is seen as a soldier classed by the weapon he used against Goliath"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "David killed the giant Goliath with a stone. Ancient armies had whole units of men who fought with the same weapon.",
+     "definitionFit": "David felled Goliath with a stone from a strap, as certain ancient soldiers were trained to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "David"
+    }
+   }
   },
   {
    "number": 8,
@@ -167,7 +365,34 @@
     "text": "Navigational beef ?",
     "enumeration": "6"
    },
-   "solution": "STEERS"
+   "solution": "STEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Navigational beef",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Navigational beef",
+       "at": 0,
+       "note": "beef points to cattle raised for meat, and navigational to keeping a ship on course"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two words point to two senses of one word: what a helmsman does with a ship, and young bullocks raised for meat.",
+     "definitionFit": "These are cattle raised for meat, and the same word describes what a helmsman does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beef"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +416,34 @@
      }
     ]
    },
-   "solution": "ABADLOT"
+   "solution": "ABADLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black sheep for auction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Black sheep for auction",
+       "at": 0,
+       "note": "a black sheep is a disreputable person, and goods for auction are sold in numbered items"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface offers livestock at market. A black sheep is the disgrace of the family, and the auction points to the saleroom word inside the idiom.",
+     "definitionFit": "The idiom describes a disreputable person, and taken literally it is a poor item in a saleroom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sheep"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +454,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Rasher in \" the extreme",
+    "text": "Rasher in the extreme",
     "enumeration": "5,4",
     "separators": [
      {
@@ -211,7 +463,34 @@
      }
     ]
    },
-   "solution": "BACONRIND"
+   "solution": "BACONRIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rasher in the extreme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rasher in the extreme",
+       "at": 0,
+       "note": "a rasher is a slice of cured pork, and its extreme is the tough strip along the outer edge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Rasher' looks like the comparative of 'rash', describing somebody more reckless than anyone. It is the breakfast slice, and 'extreme' means its edge.",
+     "definitionFit": "The hard skin runs along the outermost edge of a breakfast slice of cured pork."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rasher"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,10 +501,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Mother's. in the East, or America",
+    "text": "Mother's in the East, or America",
     "enumeration": "5"
    },
-   "solution": "MAINE"
+   "solution": "MAINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "America",
+      "at": 25,
+      "note": "the country stands loosely for one of its states"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for a mother"
+      },
+      {
+       "words": "in",
+       "at": 9,
+       "gives": "IN"
+      },
+      {
+       "words": "East",
+       "at": 16,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent is away in the Orient, or perhaps in the United States.",
+     "walkthrough": "The definition is loose: it names the whole country where the answer is one state, which does lie in its far north-east.",
+     "definitionFit": "This is a New England state, a part of the country named."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "East"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +558,42 @@
     "text": "Poet turned dull",
     "enumeration": "4"
    },
-   "solution": "DRAB"
+   "solution": "DRAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dull",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 5,
+       "note": "turned can mean made to face the other way, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poet",
+       "at": 0,
+       "gives": "BARD",
+       "note": "a bard is a poet, as Shakespeare is the Bard of Avon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse has lost his sparkle.",
+     "walkthrough": "'Turned' reads as 'became', but it is an instruction about direction.",
+     "definitionFit": "Both words describe something colourless and lacking in brightness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,7 +613,34 @@
      }
     ]
    },
-   "solution": "BELLRINGER"
+   "solution": "BELLRINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He makes the tongues wag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He makes the tongues wag",
+       "at": 0,
+       "note": "a tongue is also the clapper that swings inside a church tower's instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a man who causes gossip. The tongues are metal clappers, and he sets them swinging by pulling a rope.",
+     "definitionFit": "Pulling the rope in a church tower sets the metal clapper, or tongue, swinging."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tongues"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +660,29 @@
      }
     ]
    },
-   "solution": "OLDTIME"
+   "solution": "OLDTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Antique",
+      "at": 0,
+      "meaning": "belonging to a bygone age"
+     },
+     {
+      "text": "a scytheman",
+      "at": 11,
+      "meaning": "the bearded figure who personifies the passing years carries a scythe"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The scytheman is no farm worker but Father Time, traditionally drawn as an aged man with a scythe and an hourglass.",
+     "definitionFit": "As an adjective it describes things from a bygone age; as a name it is the aged figure who carries a scythe and hourglass."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "scytheman"
+    }
+   }
   },
   {
    "number": 15,
@@ -303,7 +706,34 @@
      }
     ]
    },
-   "solution": "INTHESWIM"
+   "solution": "INTHESWIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in a backwater evidently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not in a backwater evidently",
+       "at": 0,
+       "note": "a backwater is a stagnant place cut off from events, so the person is where things are happening"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A backwater is both a still stretch of river and a dull, remote place. The answer is an idiom that keeps to the same watery picture.",
+     "definitionFit": "The idiom describes someone involved in current affairs and fashion, rather than stuck somewhere remote and dull."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "backwater"
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +747,32 @@
     "text": "Opposite of 14",
     "enumeration": "6"
    },
-   "solution": "MODERN"
+   "solution": "MODERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposite of 14",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opposite of 14",
+       "at": 0,
+       "note": "14 points to the answer at 14 across, and this clue wants a word meaning the contrary"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay beyond the cross-reference: solve 14 across first, then look for its antonym.",
+     "definitionFit": "The other entry describes things of a bygone age, and this one describes things of the present day."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -331,7 +786,46 @@
     "text": "Graduates to fellows are prehistoric",
     "enumeration": "9"
    },
-   "solution": "MASTODONS"
+   "solution": "MASTODONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prehistoric",
+      "at": 25,
+      "note": "the clue gives an adjective, where the answer is a plural noun for creatures of that kind"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Graduates",
+       "at": 0,
+       "gives": "MAS",
+       "note": "MAs are Masters of Arts, people with a university degree"
+      },
+      {
+       "words": "to",
+       "at": 10
+      },
+      {
+       "words": "fellows",
+       "at": 13,
+       "gives": "DONS",
+       "note": "dons are the senior teachers, or fellows, of an Oxford or Cambridge college"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young degree-holders find the senior members of their college hopelessly out of date.",
+     "walkthrough": "'Fellows' are not just chaps but members of a college. The definition is an adjective standing for a whole class of extinct beasts.",
+     "definitionFit": "These extinct relatives of the elephant lived before recorded history."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellows"
+    }
+   }
   },
   {
    "number": 17,
@@ -345,7 +839,34 @@
     "text": "Writers that take the lead",
     "enumeration": "7"
    },
-   "solution": "PENCILS"
+   "solution": "PENCILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writers that take the lead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Writers that take the lead",
+       "at": 0,
+       "note": "lead can be the graphite core of an implement, and a writer can be a thing that writes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface suggests eminent authors. 'Lead' is pronounced like the metal, and the writers are the implements, not people.",
+     "definitionFit": "These writing implements hold a core of graphite, commonly called lead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 18,
@@ -359,7 +880,28 @@
     "text": "Legendary king of Britain anti- Caesar",
     "enumeration": "6"
    },
-   "solution": "BRUTUS"
+   "solution": "BRUTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legendary king of Britain",
+      "at": 0,
+      "meaning": "a Trojan said in medieval legend to have founded Britain and been its first king"
+     },
+     {
+      "text": "anti- Caesar",
+      "at": 26,
+      "meaning": "a Roman who turned against Julius Caesar and joined the plot to kill him"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Geoffrey of Monmouth's history tells of the Trojan founder, a descendant of Aeneas. The Roman of the same name was one of Caesar's assassins.",
+     "definitionFit": "One name serves two men: the Trojan founder of Britain in medieval legend, and the Roman who helped to assassinate Julius Caesar."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -373,7 +915,34 @@
     "text": "Accounts of the shooting",
     "enumeration": "7"
    },
-   "solution": "REPORTS"
+   "solution": "REPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accounts of the shooting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Accounts of the shooting",
+       "at": 0,
+       "note": "a gun gives its own account of a shooting in the bang it makes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as newspaper stories or witness statements, which would fit. The second sense is the noise of a gun being fired.",
+     "definitionFit": "The word means written or spoken accounts, and also the bangs heard when guns are fired."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Accounts"
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +956,50 @@
     "text": "Superficially an expert on white horses",
     "enumeration": "7"
    },
-   "solution": "SURFACE"
+   "solution": "SURFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superficially",
+      "at": 0,
+      "note": "the clue gives an adverb, where the answer is an adjective or noun about the outside"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "in an across entry, a piece that is on another is written after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "white horses",
+       "at": 27,
+       "gives": "SURF",
+       "note": "white horses are foaming wave crests, and surf is the foam of breaking waves"
+      },
+      {
+       "words": "an expert",
+       "at": 14,
+       "gives": "ACE",
+       "note": "an ace is someone who excels at something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody seems to know a great deal about pale ponies.",
+     "walkthrough": "The 'white horses' are not animals but foam-topped waves at sea. The definition is an adverb, so it matches the answer only loosely.",
+     "definitionFit": "Something superficial lies only on the outside or top layer, without depth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "horses"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,10 +1010,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Nine all due to dye",
+    "text": "Nine ail due to dye",
     "enumeration": "7"
    },
-   "solution": "ANILINE"
+   "solution": "ANILINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dye",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "due to",
+       "at": 9,
+       "note": "due to can mean bound to, so the letters are destined to become something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nine ail",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of people have been made ill by a colouring agent.",
+     "walkthrough": "'Due to' looks like 'because of'. The answer is an oily chemical from which the first synthetic dyes were made.",
+     "definitionFit": "This coal-tar product is the basis of many synthetic colouring agents and gives its name to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "due"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1060,34 @@
     "text": "'man of many regrets",
     "enumeration": "6"
    },
-   "solution": "EDITOR"
+   "solution": "EDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "man of many regrets",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "man of many regrets",
+       "at": 1,
+       "note": "rejection slips traditionally open by saying that the sender regrets he cannot use the piece"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "He is not full of remorse. The regrets are the polite formula on rejection slips sent back to hopeful writers.",
+     "definitionFit": "The head of a newspaper or magazine is always regretting that he cannot publish what people send in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "regrets"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1101,34 @@
     "text": "The low — down on the weather",
     "enumeration": "10"
    },
-   "solution": "DEPRESSION"
+   "solution": "DEPRESSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The low — down on the weather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The low — down on the weather",
+       "at": 0,
+       "note": "a low is a forecaster's word for a region of reduced air pressure"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The low-down' usually means inside information. Here 'low' is the weather-map term, an area of low pressure that brings wind and rain.",
+     "definitionFit": "On a weather map, a low is an area of reduced atmospheric pressure, usually bringing rain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "low"
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1142,34 @@
     "text": "Ticklish army outfitter",
     "enumeration": "5"
    },
-   "solution": "SUSIE"
+   "solution": "SUSIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ticklish army outfitter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ticklish army outfitter",
+       "at": 0,
+       "note": "a First World War song tells of a girl who sews shirts for soldiers, which they find too itchy to wear"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The song is the 1914 tongue-twister about a sister sewing shirts for soldiers. The men say that they would sooner sleep in thistles than wear them.",
+     "definitionFit": "In the 1914 tongue-twister song, she is the sister who sews scratchy shirts for soldiers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Ticklish"
+    }
+   }
   },
   {
    "number": 25,
@@ -456,6 +1182,38 @@
    "clue": {
     "text": "It won't float, as the poet Barnes might say",
     "enumeration": "4"
+   },
+   "solution": "ZINC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ZINC",
+     "indicators": [
+      {
+       "text": "as the poet Barnes might say",
+       "at": 16,
+       "note": "William Barnes wrote in Dorset dialect, where an opening S is voiced as Z, so a word is taken as he would pronounce it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It won't float",
+       "at": 0,
+       "gives": "SINK",
+       "note": "what will not float will go to the bottom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Victorian versifier warns that some object will go straight to the bottom.",
+     "walkthrough": "William Barnes (1801-86) wrote poems in the dialect of Dorset, a county in south-west England. The metal itself does not float either, though no separate words define it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Barnes"
+    }
    }
   },
   {
@@ -470,7 +1228,41 @@
     "text": "Santiago lacks milk pudding",
     "enumeration": "4"
    },
-   "solution": "ANTI"
+   "solution": "ANTI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacks",
+       "at": 9,
+       "note": "to lack something is to be without it, so some letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Santiago",
+       "at": 0
+      },
+      {
+       "words": "milk pudding",
+       "at": 15,
+       "gives": "SAGO",
+       "note": "sago is a starchy palm product cooked in milk as a pudding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no creamy dessert to be had in the capital of Chile.",
+     "walkthrough": "Sago pudding was a staple of British school dinners. The clue gives only the wordplay, with no words to define the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lacks"
+    }
+   }
   },
   {
    "number": 27,
@@ -484,7 +1276,35 @@
     "text": "Worth having a fling",
     "enumeration": "5"
    },
-   "solution": "THROW"
+   "solution": "THROW",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "having a fling",
+       "at": 6,
+       "note": "someone having a fling is behaving wildly, so the letters are tossed about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Worth",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody deserves a brief romance.",
+     "walkthrough": "The clue gives only the anagram, though 'fling' also hints at the meaning of the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fling"
+    }
+   }
   },
   {
    "number": 28,
@@ -498,7 +1318,43 @@
     "text": "What it costs to provide tableware, ducky",
     "enumeration": "9"
    },
-   "solution": "SPOONBILL"
+   "solution": "SPOONBILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ducky",
+      "at": 36,
+      "note": "the clue gives an adjective, like a duck, for a noun naming a water bird"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tableware",
+       "at": 25,
+       "gives": "SPOON",
+       "note": "a spoon is an item of tableware"
+      },
+      {
+       "words": "What it costs to provide",
+       "at": 0,
+       "gives": "BILL",
+       "note": "a bill states what has to be paid for something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody tells a dear friend the price of cutlery.",
+     "walkthrough": "'Ducky' is an old British endearment, like 'darling', but here it means resembling a duck. The bird is a wader with a broad flat beak.",
+     "definitionFit": "This wading bird has a broad, flat beak rather like a duck's."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ducky"
+    }
+   }
   },
   {
    "number": 29,
@@ -518,7 +1374,42 @@
      }
     ]
    },
-   "solution": "SAMUELSMILES"
+   "solution": "SAMUELSMILES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the self-reliant",
+      "at": 22,
+      "note": "on means writing about, so the phrase points to an author by his subject"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prophet",
+       "at": 0,
+       "gives": "SAMUEL",
+       "note": "Samuel is a prophet of the Old Testament"
+      },
+      {
+       "words": "looks affably",
+       "at": 8,
+       "gives": "SMILES",
+       "note": "someone who smiles is looking at others in a friendly way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man beams at people who stand on their own feet.",
+     "walkthrough": "'On' belongs to the definition, meaning 'writing about'. The man was a Scottish author whose best-known book is Self-Help (1859).",
+     "definitionFit": "He was the Victorian author of Self-Help, a book about people who got on by their own efforts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   }
  ]
 }
