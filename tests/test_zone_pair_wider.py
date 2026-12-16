@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Canberra Times solution grids: a puzzle paired with an article that lists no full-scale image is looked for in that article's
-# square zones (solution_zones), and one paired two or more days on also in the articles printed the day after it; a puzzle on the
-# wrong-pair list is looked for in its pair article alone; a failed read is due once where those hold images now (zone_pair_widened).
+# square zones (solution_zones), and one paired two or more days on also in the articles printed the day after it; a failed read is due
+# once where those hold images now (zone_pair_widened).
 #
 #     python3 tests/test_zone_pair_wider.py
 #
@@ -37,11 +37,6 @@ articles = [(day, puzzle, False), (D(1983, 3, 4), nxt, False), (D(1983, 3, 5), p
 # pair_hosts: the pair article; at a lag of two or more also the day after's articles, never the puzzle's own or a Solution article
 assert t.pair_hosts("n2", puzzle, day, articles) == {"n2", "n1"}
 assert t.pair_hosts("n1", puzzle, day, articles) == {"n1"}  # a lag of one: the pair alone, as before
-# a puzzle on the wrong-pair list is looked for in its pair article alone
-wrong = sorted(t.wrong_pairs())[0]
-assert wrong.startswith("canberra-") and t.pair_hosts("n2", puzzle, day, articles, wrong) == {"n2"}
-assert t.pair_hosts("n2", puzzle, day, articles, "canberra-830303") == {"n2", "n1"} or "canberra-830303" in t.wrong_pairs()
-
 # pair_zones: the listed images when there are any, else the article's square zones
 where = SOL / "n1"
 where.mkdir()
@@ -52,7 +47,6 @@ t.solution_zones = lambda d, cache=CACHE: zones[d.name]
 got, lacking = t.pair_zones(nxt, CACHE)
 assert [p.name for p, _ in got] == ["zone2_full.png"] and all(h == () for _, h in got) and lacking == 0
 assert t.pair_zones(pair, CACHE) == zones["n2"]
-assert t.pair_zones(pair, CACHE, wrong) == ([], 0)  # a wrong pair: the listed images alone
 
 # pair_widened: images the read before did not look at (the pair's own zones, the day after's listed images), else not
 (SOL / "pairs.tsv").write_text("canberra-830303\tn2\t1983-03-05\tlag2\ncanberra-830304\tn1\t1983-03-04\tlag1\n")
@@ -77,7 +71,4 @@ assert ftp.due_reason(row, "h", None, short=True) == ftp.SOLUTION_ZONE_READ
 assert not ftp.zone_pair_widened({**row, ftp.ZONE_WIDER: True})
 assert ftp.due_reason({**row, ftp.ZONE_WIDER: True}, "h", None, short=True) is None
 assert ftp.zone_marks({"zoneHost": "n2"})[ftp.ZONE_WIDER] is True
-# a wrong-pair puzzle finds no zone anywhere, whatever its article holds
-assert t.find_solution_zone(puzzle, G, day, CACHE, articles, wrong)[0] is None
-assert t.find_solution_zone(puzzle, G, day, CACHE, articles, wrong)[1].endswith("canberra_wrong_pair.json)")
 print("ok")

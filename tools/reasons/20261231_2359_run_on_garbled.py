@@ -35,7 +35,9 @@ def rescan(row):
     import datetime
 
     import file_archive_org_puzzles as fa
-    scan = (row or {}).get("scan") or {}
+    if not row:
+        return False
+    scan = row.get("scan") or {}
     if not (str(row.get("edition") or "").startswith(("GaleFT", "GaleTelegraph")) and "inputs" in row and not scan.get("failed")
             and scan.get("puzzles") and not scan.get(fa.RUN_ON_GARBLED)):
         return False

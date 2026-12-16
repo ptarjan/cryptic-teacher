@@ -35,6 +35,9 @@ assert [n for n, _ in read([[(671, 4037, 992, 4079, "Solution TO PUZZLE")], [(76
                            [1506])] == [1505]
 # 1969-11-12 (title 1,116): the lone word "Solution" with "No. 1,115" overlapping it down, "resolution" no heading
 assert [n for n, _ in read([[(648, 4094, 794, 4125, "Solution")], [(743, 4112, 864, 4150, "No. 1,115")]], [1116])] == [1115]
+assert not read([[(648, 4094, 794, 4125, "position")], [(743, 4112, 864, 4150, "No. 1,115")]], [1116])  # like() takes "position" for "solution"
+# a word that is no heading before the real one in the same row does not hide it
+assert [n for n, _ in read([[(100, 4094, 300, 4125, "Solution"), (648, 4094, 972, 4125, "Solution TO PUZZLE")], [(743, 4112, 864, 4150, "No. 1,115")]], [1116])] == [1115]
 assert not read([[(648, 4094, 794, 4125, "resolution")], [(743, 4112, 864, 4150, "No. 1,115")]], [1116])
 # a line that starts above the heading's middle, or beside it, is no number line
 assert not read([[(693, 4361, 1002, 4404, "Solution TO PUZZLE")], [(779, 4340, 909, 4375, "No. 1,262")]], [1263])
@@ -44,6 +47,7 @@ assert fa.sol_after_span(fa.Path("GaleSundayTimes1951UKEnglish/1951-02-04")) == 
 assert fa.sol_after_span(fa.Path("GaleSundayTelegraph1982UKEnglish/1982-11-07")) == 0
 assert fa.sol_after_span(fa.Path("GaleIndependent1988UKEnglish/1988-02-10")) == 0
 assert fa.sol_after_span(fa.Path("GaleTimes1987UKEnglish/1987-01-06")) is None
+assert fa.sol_after_span(fa.Path("GaleTLS1987UKEnglish/1987-01-02")) is None  # not measured
 own = fa.titled_solutions(0)
 assert own([[(651, 4333, 972, 4376, "Solution TO PUZZLE"), (980, 4333, 1100, 4376, "No. 954")]], [955]) == [(954, (651, 4333, 1100, 4376))]
 print("ok")

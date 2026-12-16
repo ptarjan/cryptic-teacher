@@ -10845,10 +10845,11 @@ def solution_to_puzzle(words):
 
 
 def solution_word(words):
-    """Whether `words` are the lone word "Solution" (8-9 letters: not "resolution"), which a reader tore the heading's
-    rest from (1969-11-12: "Solution" over "No. 1,115")."""
-    letters = re.sub(r"[^a-z]", "", " ".join(w[4] for w in words).lower())
-    return len(words) == 1 and len(letters) in (8, 9) and like(letters, "solution")
+    """Whether `words` are the lone word "Solution" (8-9 letters opening "solut": not "resolution", nor "position", which
+    `like` takes for it), which a reader tore the heading's rest from (1969-11-12: "Solution" over "No. 1,115")."""
+    text = " ".join(w[4] for w in words)
+    letters = re.sub(r"[^a-z]", "", text.lower())
+    return len(words) == 1 and len(letters) in (8, 9) and bool(re.match(r"\W*s[o0]lut", text, re.IGNORECASE)) and like(letters, "solution")
 
 
 def solution_heading_words(ws, k):
@@ -10881,6 +10882,7 @@ def solution_over_number(lines, expected):
             under = sorted((u for u in lines if u is not ws and head[1] + head[3] < box_of(u)[1] + box_of(u)[3]
                             and box_of(u)[1] <= head[3] + 2 * h and box_of(u)[0] < head[2] and box_of(u)[2] > head[0]),
                            key=lambda u: box_of(u)[1])
+            hit = False
             for u in under:
                 # the first reading only: the line's last word alone and with nothing after it are one fragment
                 # (each line under the heading in turn: the "No." of "No. 1,505" can be a line of its own, 1971-02-27)
@@ -10891,10 +10893,13 @@ def solution_over_number(lines, expected):
                     n = num and fb[0] < head[2] and fb[2] > head[0] and solution_number(num[1], expected)
                     if n:
                         found.append((n, box_of(tail + frag)))
+                        hit = True
                         break
                 if n:
                     break
-            break
+            # (only a heading that read ends the line: a word like "Solution" in a clue must not hide the heading further along it)
+            if hit:
+                break
     return found
 
 
@@ -10910,17 +10915,21 @@ def titled_solutions(span):
     return read
 
 
+#: The series whose Gale solution boxes the ledgers hold are the headings' own (12-16: 31 of 35 hosts of answerless Sunday Times, Sunday
+#: Telegraph and Independent puzzles); the Times and the TLS were not measured, so sol_after_title does not read them.
+OWN_BOX_SERIES = frozenset(("sundaytimes", "sundaytel", "indysunday", "independent"))
+
+
 def sol_after_span(d):
     """The width (pixels) `d`'s paper widens its solution headings to, the grid's span (FT_SOLUTION_SPAN, TELEGRAPH_SOLUTION_SPAN: the
-    two papers whose headings' grids were measured wider than the heading), 0 for another Gale paper (the heading's own measured
-    box stands, as every solution box the Gale Sunday papers and the Independent hold is: 12-16, 31 of 35 hosts of answerless Sunday
-    Times, Sunday Telegraph and Independent puzzles the cached words read), None for an edition with no Gale page words."""
+    two papers whose headings' grids were measured wider than the heading), 0 for a series in OWN_BOX_SERIES (the heading's own box
+    stands), None for any other edition (the Times, the TLS, no Gale page words)."""
     paper = paper_of(d)
     if paper is GALE_FT:
         return FT_SOLUTION_SPAN
     if paper is GALE_TELEGRAPH:
         return TELEGRAPH_SOLUTION_SPAN
-    return 0 if paper.key.startswith("gale") and paper.series != "times" else None
+    return 0 if paper.series in OWN_BOX_SERIES and paper.key.startswith("gale") else None
 
 
 def sol_after_title(d, found):

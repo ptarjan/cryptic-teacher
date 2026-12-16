@@ -4013,18 +4013,7 @@ def wide_zone(puzzle_dir, grid, day, title, cache=CACHE, articles=None):
     return None, shared, best
 
 
-def wrong_pairs():
-    """{puzzle id} whose pairs.tsv article holds another puzzle's solution (tools/data/canberra_wrong_pair.json): never looked for
-    anywhere else than in that article."""
-    if "ids" not in _WRONG_PAIRS:
-        _WRONG_PAIRS["ids"] = frozenset(json.loads((TOOLS / "data" / "canberra_wrong_pair.json").read_text())["ids"])
-    return _WRONG_PAIRS["ids"]
-
-
-_WRONG_PAIRS = {}
-
-
-def pair_hosts(pair, puzzle_dir, day, articles, puzzle_id=None):
+def pair_hosts(pair, puzzle_dir, day, articles):
     """The ids of the articles a paired puzzle's zone is looked for in: its pairs.tsv article `pair`, and, where that article is
     printed two or more days after `day`, the articles printed the day after (the paper's "Yesterday's solution" is the day
     before's: a pair row of a longer lag points at an article printing another day's, 273 of 1,224 pair articles are shared by
@@ -4032,18 +4021,17 @@ def pair_hosts(pair, puzzle_dir, day, articles, puzzle_id=None):
     puzzle_dir = Path(puzzle_dir) if puzzle_dir else None
     pair_day = next((sday for sday, d, _ in articles if d.name == pair), None)
     out = {pair}
-    if pair_day is not None and (pair_day - day).days >= 2 and puzzle_id not in wrong_pairs():
+    if pair_day is not None and (pair_day - day).days >= 2:
         out |= {d.name for sday, d, is_solution in articles if not is_solution and d != puzzle_dir and (sday - day).days == 1}
     return out
 
 
-def pair_zones(d, cache=CACHE, puzzle_id=None):
+def pair_zones(d, cache=CACHE):
     """([(image path, the heading's naming words)], how many zone images are not cached) of article dir `d` looked in for a
     paired puzzle: the full-scale images its readable solution_full.json lists (listed_images), else its square zones
-    (solution_zones: only the small trove-clues cuts of a "Yesterday's solution" heading are held for 24 of the 187 recheck's Canberra pages).
-    A puzzle on the wrong-pair list (wrong_pairs) keeps the listed images alone: 12-16, canberra-841208's small zone fitted its blocks."""
+    (solution_zones: only the small trove-clues cuts of a "Yesterday's solution" heading are held for 24 of the 187 recheck's Canberra pages)."""
     listed = listed_images(d.name, cache)
-    if listed or puzzle_id in wrong_pairs():
+    if listed:
         return [(p, ()) for p in listed], 0
     return solution_zones(d, cache)
 
@@ -4057,8 +4045,8 @@ def pair_widened(puzzle_id, day, cache=CACHE, articles=None):
         return False
     articles = articles if articles is not None else _articles(cache)
     here = {d.name: d for _, d, _ in articles}
-    return any(name in here and (name != pair or not listed_images(name, cache)) and pair_zones(here[name], cache, puzzle_id)[0]
-               for name in pair_hosts(pair, None, day, articles, puzzle_id))
+    return any(name in here and (name != pair or not listed_images(name, cache)) and pair_zones(here[name], cache)[0]
+               for name in pair_hosts(pair, None, day, articles))
 
 
 def pair_widened_row(puzzle_id, aid, cache=CACHE, articles=None):
@@ -4078,12 +4066,11 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
     puzzle printed in the host's window is (a Solution article's pairing, find_solution, asks PAIR_MIN and PAIR_MARGIN of loose fits)
     and no other puzzle has its very grid where that leaves the zone unsettled (zone_window); else
     (None, why, how many zone images the hosts in the window lack). A puzzle with a row in pairs.tsv (solution_pairs,
-    `puzzle_id`) is looked for in that article alone, at whatever lag, its listed images the zones; the same
+    `puzzle_id`) is looked for in that article, at whatever lag (and, at a lag of two or more, in the day after's articles: pair_hosts), its listed
+    images (else its square zones: pair_zones) the zones; the same
     checks (blocks_sure, filled, no rival as sure) stand. Else the search above. When neither gives a sure match (or the
     puzzle has no pair and no zone of the next days' articles is cached), the full-scale images of every article within
     WIDE_LAGS days after it are tried (wide_zone), its rivals those within WIDE_WINDOW days of the host, under the strictest rival rule."""
-    if puzzle_id in wrong_pairs():  # never filed from any article (22 of the 48 fitted blocks_sure all the same, 12-16)
-        return None, "its pair's image is another puzzle's solution (tools/data/canberra_wrong_pair.json)", 0
     articles = articles if articles is not None else _articles(cache)
     pair = solution_pairs(cache).get(puzzle_id) if puzzle_id else None
     puzzle_dir = Path(puzzle_dir)
@@ -4092,13 +4079,13 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
     except (OSError, ValueError):
         title = ""
     tried, missing, shared = [], 0, 0
-    hosts = pair_hosts(pair, puzzle_dir, day, articles, puzzle_id) if pair else ()
+    hosts = pair_hosts(pair, puzzle_dir, day, articles) if pair else ()
     for sday, d, is_solution in sorted(articles, key=lambda a: a[0]):
         lag = (sday - day).days
         if pair:
             if is_solution or d.name not in hosts:
                 continue
-            zones, lacking = pair_zones(d, cache, puzzle_id)
+            zones, lacking = pair_zones(d, cache)
         else:
             if is_solution or d == puzzle_dir or not 1 <= lag <= ZONE_WINDOW:
                 continue

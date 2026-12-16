@@ -38,7 +38,9 @@ def rescan(row):
     import datetime
 
     import file_archive_org_puzzles as fa
-    scan = (row or {}).get("scan") or {}
+    if not row:
+        return False
+    scan = row.get("scan") or {}
     if not (str(row.get("edition") or "").startswith("Gale") and "inputs" in row and not scan.get("failed")
             and scan.get("puzzles") and not scan.get(fa.SOL_OVER_NUMBER)):
         return False
