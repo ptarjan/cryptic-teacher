@@ -22746,6 +22746,9 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     furniture = furniture_runs(puzzle)
     if not (weak(verdict) or furniture) or vlm.unanswered() != waiting:
         alts.clear()
+    # RING_REFUSED: the refusal measured on the default read puts the ringed window first of the others.
+    if d is not None and weak(verdict) and ring_refused(verdict, puzzle, alts, first, paper_of(d)) and vlm.unanswered() == waiting:
+        alts.insert(0, (RING_ALT, None))
     if not (alts_any(alts) or hang_blank(verdict, d, hit) or grow_blank(verdict, d, hit)) \
             or not (weak(verdict) or furniture) or vlm.unanswered() != waiting:
         verdict.pop("_laid", None)
@@ -24558,6 +24561,23 @@ def ring_start_columns(words, x0, reach):
             groups[-1].append(x)
     lefts = [g[0] for g in groups if len(g) >= RING_MIN_STARTS]
     return [(max(x0, a), (b - RING_FOOT if b is not None else reach)) for a, b in zip(lefts, lefts[1:] + [None])]
+
+
+#: RING_REFUSED: a clues-above page whose default read was refused "no reading parses" is read once more as the block over and right of
+#: its grid, a column to each gutter of the page's own print (ringed_columns): the layout's window cuts two columns over the grid, and
+#: the 1942-44 Telegraph prints three (1943-01-06: numbered lines at x 3555, 3920, 4285; the 24 of 55 refused first reads that parse in
+#: both readers from the page's own columns, 12-16; ringed_columns, fed those words, gives 3 columns on 15 of 19 such 1942-44 pages and
+#: 4 on one more). Read-time only: no scan, solution or key reads it. Tried first of the windows, outside the VLM and optional caps
+#: like every ringed window, and only by the measured refusal, so a page that reads is untouched; the window is kept only if it scores
+#: better (_read_best_windows), and ringed_columns refuses a page whose geometry is not that layout before it reads anything.
+RING_REFUSED = "Gale clues-above page refused no reading parses, its clue columns over and right of the grid read since"
+
+
+def ring_refused(verdict, puzzle, alts, first, paper):
+    """RING_REFUSED: whether the default read `verdict` (no `puzzle`) of a clues-above `paper`'s page was refused for its lists
+    ("no reading parses", not the Quick set's refusal) and the ringed window stands neither in `alts` nor as `first`."""
+    return verdict_refused_blank(verdict, puzzle) and clues_above_page(paper) \
+        and (RING_ALT, None) not in alts and first != (RING_ALT, None)
 
 
 def ring_unread(img, gbox, title, key, paper, readings):
