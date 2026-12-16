@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "FARFETCHED",
    "1-down": "FORTUNE",
@@ -50,8 +50,18 @@
    "30-across": "SKYE",
    "31-across": "GOLDBEATER",
    "7-down": "SWORN"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "DAYSTAR",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,30 @@
     "text": "Exaggerated, like imports from Australia",
     "enumeration": "10"
    },
-   "solution": "FARFETCHED"
+   "solution": "FARFETCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exaggerated",
+      "at": 0,
+      "meaning": "stretched beyond what anyone would believe"
+     },
+     {
+      "text": "like imports from Australia",
+      "at": 13,
+      "meaning": "carried home from a very distant country, taking the words literally"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half takes an everyday idiom at its word: goods shipped to Britain from Australia have been brought a long way.",
+     "definitionFit": "An overblown story is hard to credit, and Australian cargo has literally been brought from a great distance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "imports"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +116,34 @@
    "group": [
     "1-down",
     "19-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Often commissioned by those who speculate in futures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Often commissioned by those who speculate in futures",
+       "at": 0,
+       "note": "futures are contracts traded on an exchange, but here they are what lies ahead for people who pay to hear about it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Speculate in futures' is City language for trading goods to be delivered later; here the futures are people's own, and palms or crystal balls are consulted.",
+     "definitionFit": "People curious about what lies ahead pay these palm readers and crystal gazers for a prediction."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "futures"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +157,34 @@
     "text": "Just what you want for a house-warming",
     "enumeration": "9"
    },
-   "solution": "RADIATORS"
+   "solution": "RADIATORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just what you want for a house-warming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just what you want for a house-warming",
+       "at": 0,
+       "note": "a house-warming is a party in a new home, but the words can also mean making the rooms hot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A house-warming is a party for a new home, so a gift or a drink seems wanted; take the word literally and it is heating.",
+     "definitionFit": "These hot-water panels heat the rooms of a home, so they warm a house in the literal sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "house-warming"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +198,32 @@
     "text": "Portuguese city",
     "enumeration": "5"
    },
-   "solution": "EVORA"
+   "solution": "EVORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Portuguese city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Portuguese city",
+       "at": 0,
+       "note": "a walled town in the Alentejo region, east of Lisbon, known for its Roman temple"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no second reading; the place is in the Alentejo, east of Lisbon.",
+     "definitionFit": "It is a historic walled town in the Alentejo region, with a Roman temple and an old university."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +237,42 @@
     "text": "Beach the sculptor would handle differently",
     "enumeration": "6"
    },
-   "solution": "CHESIL"
+   "solution": "CHESIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "differently",
+       "at": 32,
+       "note": "differently means in another way, so the letters are to be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sculptor would handle",
+       "at": 6,
+       "gives": "CHISEL",
+       "note": "a chisel is the cutting tool a sculptor holds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sculptor has his own ideas about how to treat a stretch of shore.",
+     "walkthrough": "'Beach' looks like the thing the sculptor handles; stop after it. The beach is a long bank of shingle on the Dorset coast of England.",
+     "definitionFit": "It is the long shingle bank on the Dorset coast, one of England's best-known shores."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "handle"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +286,34 @@
     "text": "Pronouncements of Laud?",
     "enumeration": "8"
    },
-   "solution": "EULOGIES"
+   "solution": "EULOGIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pronouncements of Laud?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pronouncements of Laud?",
+       "at": 0,
+       "note": "William Laud was Archbishop of Canterbury under Charles I, but laud is also an old word for praise"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital suggests Archbishop Laud, beheaded in 1645; without it, laud is praise.",
+     "definitionFit": "Speeches of praise are pronouncements of laud, once that word is read without its capital letter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Laud"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +327,40 @@
     "text": "Mountain in Ross and Cromarty",
     "enumeration": "4"
    },
-   "solution": "OSSA"
+   "solution": "OSSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says that the letters wanted lie inside the words it points to"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ross and Cromarty",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walker looks for a peak in the Scottish Highlands.",
+     "walkthrough": "The Scottish county suggests a Highland peak, but the mountain is in Greece: the one the giants of myth piled on Olympus, with Pelion on top.",
+     "definitionFit": "It is a peak in Thessaly, famous from the Greek myth of the giants who stacked hills to reach heaven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +374,39 @@
     "text": "South-west or north",
     "enumeration": "5"
    },
-   "solution": "SWORN"
+   "solution": "SWORN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "South-west",
+       "at": 0,
+       "gives": "SW",
+       "note": "SW is the compass abbreviation for south-west"
+      },
+      {
+       "words": "or",
+       "at": 11
+      },
+      {
+       "words": "north",
+       "at": 14,
+       "gives": "N",
+       "note": "N is the compass abbreviation for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is choosing between two compass directions.",
+     "walkthrough": "The whole clue is wordplay, with no definition. 'Or' looks like a choice between directions, but its two letters are used as they stand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +420,11 @@
     "text": "War-pent city",
     "enumeration": "7"
    },
-   "solution": "ANTWERP"
+   "solution": "ANTWERP",
+   "annotationWithheld": {
+    "why": "'War-pent city': the answer is an anagram of 'War-pent' defined by 'city', but the clue prints no anagram indicator; both words before 'city' are needed as fodder.",
+    "clue": "War-pent city"
+   }
   },
   {
    "number": 9,
@@ -195,7 +438,34 @@
     "text": "Givers of gratuitous advice may have no breath to spare for this",
     "enumeration": "8"
    },
-   "solution": "PORRIDGE"
+   "solution": "PORRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Givers of gratuitous advice may have no breath to spare for this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Givers of gratuitous advice may have no breath to spare for this",
+       "at": 0,
+       "note": "a British proverb tells busybodies to save their breath for cooling their hot breakfast"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The British retort to unwanted advice is 'save your breath to cool your porridge'; those who keep talking have none left to blow on the bowl.",
+     "definitionFit": "It is the hot oatmeal dish that the proverb tells meddlers to cool with their breath instead of talking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "breath"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +485,33 @@
      }
     ]
    },
-   "solution": "REDROBE"
+   "solution": "REDROBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Under this is a dignitary or a book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Under this is a dignitary or a book",
+       "at": 0,
+       "note": "a cardinal wears a scarlet garment, and Stanley Weyman's 1896 novel about Richelieu's France has a title that begins with 'Under the'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Under' works twice: literally for the cardinal inside his scarlet clothes, and as the first word of Stanley Weyman's novel Under the Red Robe.",
+     "definitionFit": "A cardinal is dressed in this scarlet garment, and Weyman's historical novel is named as being under it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Under"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +525,32 @@
     "text": "Spotter",
     "enumeration": "7"
    },
-   "solution": "LOOKOUT"
+   "solution": "LOOKOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spotter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spotter",
+       "at": 0,
+       "note": "a person posted to watch for something, such as enemy aircraft"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no second reading; in 1941 a spotter was someone on a roof watching for enemy aircraft.",
+     "definitionFit": "A sentry or watchman is posted to see danger coming and report it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -242,6 +563,32 @@
    "clue": {
     "text": "Aunt in bag (anag.)",
     "enumeration": "9"
+   },
+   "solution": "UNABATING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the usual abbreviation telling the solver to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aunt in bag",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters to rearrange and the label saying so; it has no definition. The word means not letting up."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -256,7 +603,34 @@
     "text": "For practising pot shots?",
     "enumeration": "5"
    },
-   "solution": "RANGE"
+   "solution": "RANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For practising pot shots?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For practising pot shots?",
+       "at": 0,
+       "note": "a place where marksmen train, and also a kitchen stove where a cook tries things out with pots"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pot shots' are casual shots with a gun, but a pot also sits on a kitchen stove, and one word names both places.",
+     "definitionFit": "Marksmen train at a shooting ground of this name, and a cook's pots stand on a large stove of the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pot"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +644,11 @@
     "text": "I get so selfish",
     "enumeration": "6"
    },
-   "solution": "EGOIST"
+   "solution": "EGOIST",
+   "annotationWithheld": {
+    "why": "'I get so selfish': the answer is an anagram of 'I get so' defined by 'selfish', but the clue prints no anagram indicator; the only candidate, 'so', is needed as fodder.",
+    "clue": "I get so selfish"
+   }
   },
   {
    "number": 15,
@@ -284,7 +662,32 @@
     "text": "Sly piper (anag.)",
     "enumeration": "8"
    },
-   "solution": "SLIPPERY"
+   "solution": "SLIPPERY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the usual abbreviation telling the solver to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sly piper",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters to rearrange and the label saying so. 'Sly' happens to be close in meaning to the result, but it is needed for its letters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +701,30 @@
     "text": "Be a brick and take the plunge",
     "enumeration": "6"
    },
-   "solution": "HEADER"
+   "solution": "HEADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be a brick",
+      "at": 0,
+      "meaning": "a bricklayer's term for a brick laid with its short end showing in the face of the wall"
+     },
+     {
+      "text": "take the plunge",
+      "at": 15,
+      "meaning": "to go into the water head first, for which the noun is wanted after 'take a'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The idioms mean 'be a good sort' and 'commit yourself', but both are literal here: a brick in a wall and a dive. The answer supplies the noun for each phrase.",
+     "definitionFit": "A brick laid end-on in a wall has this name, and someone who dives head first is said to take one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "brick"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +738,34 @@
     "text": "He excelled with his needle",
     "enumeration": "9"
    },
-   "solution": "REMBRANDT"
+   "solution": "REMBRANDT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He excelled with his needle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He excelled with his needle",
+       "at": 0,
+       "note": "a needle suggests sewing, but an etcher also uses one, to draw through wax on a copper plate"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A tailor or embroiderer comes to mind; the needle is an etcher's, used to scratch a design on a coated copper plate.",
+     "definitionFit": "The Dutch master was one of the greatest etchers, and an etcher draws with a needle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "needle"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +779,60 @@
     "text": "Cats turn upon a cat, O sharply!",
     "enumeration": "8"
    },
-   "solution": "STACCATO"
+   "solution": "STACCATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sharply",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "upon a",
+       "at": 10,
+       "note": "upon means on top of, so in a down entry one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 5,
+         "note": "to turn is to go round and face the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cats",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "cat",
+       "at": 17
+      },
+      {
+       "words": "O",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several pets suddenly attack another, to the alarm of someone watching.",
+     "walkthrough": "'O' looks like a cry of alarm, but it is simply a letter. The definition is a musical direction, with each note cut short.",
+     "definitionFit": "In music it tells the player to make each note short and crisply detached."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sharply"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +859,32 @@
     "text": "Eastern religion",
     "enumeration": "6"
    },
-   "solution": "SHINTO"
+   "solution": "SHINTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern religion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eastern religion",
+       "at": 0,
+       "note": "a faith native to Japan, with shrines to many spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no second reading; the faith is the native one of Japan.",
+     "definitionFit": "It is the traditional faith of Japan, honouring ancestors and nature spirits at shrines."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +898,29 @@
     "text": "Emptied and was overflowing",
     "enumeration": "6"
    },
-   "solution": "TEEMED"
+   "solution": "TEEMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emptied",
+      "at": 0,
+      "meaning": "poured out, an old and dialect sense of the verb"
+     },
+     {
+      "text": "was overflowing",
+      "at": 12,
+      "meaning": "was full to bursting, as a river might be with fish"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves look like opposites, yet one verb covers both: the 'pour out' sense is old and now survives mainly for heavy rain.",
+     "definitionFit": "The old verb for pouring out a vessel is spelt the same as the one for being full to bursting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Emptied"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,10 +931,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "2A matin idol, perhaps",
+    "text": "A matin idol, perhaps",
     "enumeration": "7"
    },
-   "solution": "DAYSTAR"
+   "solution": "DAYSTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A matin idol, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A matin idol, perhaps",
+       "at": 0,
+       "note": "a matinee idol is a handsome actor, but matin means of the morning, so this is a bright celebrity of the dawn"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It plays on 'matinee idol', an actor adored by afternoon audiences; matin belongs to the morning, so this idol shines in the sky at dawn.",
+     "definitionFit": "The morning planet Venus, or the sun, shines at dawn, and an idol is a celebrity of the stage or screen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "idol"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,7 +975,34 @@
     "text": "What the attendants did?",
     "enumeration": "6"
    },
-   "solution": "DANCED"
+   "solution": "DANCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the attendants did?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the attendants did?",
+       "at": 0,
+       "note": "there is an old idiom for waiting on someone obsequiously, in which the noun 'attendance' follows a verb of lively movement"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To 'dance attendance' on someone is to wait on their every wish, so that is what attendants do.",
+     "definitionFit": "Those who wait on a person's every whim are said to dance attendance, so this is the verb in the past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "attendants"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1022,34 @@
      }
     ]
    },
-   "solution": "LEGUP"
+   "solution": "LEGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aid in mounting one's high horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Aid in mounting one's high horse",
+       "at": 0,
+       "note": "the idiom about being haughty is taken literally, as a rider needing a boost into the saddle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To be on one's high horse is to act superior; here the horse is real and tall, so the rider needs a helper's hands under the foot.",
+     "definitionFit": "A helper gives this boost to a rider who cannot reach the saddle of a tall animal alone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1063,34 @@
     "text": "A writing maxim",
     "enumeration": "5"
    },
-   "solution": "GORKY"
+   "solution": "GORKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A writing maxim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A writing maxim",
+       "at": 0,
+       "note": "a maxim is a wise saying, but with a capital it is a Russian first name, borne by a famous author"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a rule for authors; give 'maxim' a capital and it is the first name of the Russian who wrote The Lower Depths.",
+     "definitionFit": "The Russian author of The Lower Depths had the first name Maxim, so he was a Maxim who wrote."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "maxim"
+    }
+   }
   },
   {
    "number": 26,
@@ -443,7 +1104,36 @@
     "text": "37 gallons of herrings and a fruit",
     "enumeration": "9"
    },
-   "solution": "CRANBERRY"
+   "solution": "CRANBERRY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "37 gallons of herrings",
+       "at": 0,
+       "gives": "CRAN",
+       "note": "a cran is the old British measure for fresh herrings, about 37 gallons"
+      },
+      {
+       "words": "and a fruit",
+       "at": 23,
+       "gives": "BERRY",
+       "note": "a berry is a small juicy fruit, added after the first part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange shopping list puts a huge load of fish beside something for dessert.",
+     "walkthrough": "The whole clue is wordplay, with no separate definition, though 'fruit' also suits the finished word. The fish measure was used at British ports."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "herrings"
+    }
+   }
   },
   {
    "number": 27,
@@ -461,7 +1151,32 @@
      "litel"
     ]
    },
-   "solution": "BIBLE"
+   "solution": "BIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His studie was but litel on the\" (Chaucer)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His studie was but litel on the\" (Chaucer)",
+       "at": 2,
+       "note": "a line about the Doctor of Physic in the General Prologue to The Canterbury Tales, with its last word left out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation with its last word missing: Chaucer is describing the Doctor, who knew his medical authorities better than scripture.",
+     "definitionFit": "It completes Chaucer's line about the Doctor, who spent little time reading holy scripture."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -475,7 +1190,29 @@
     "text": "Ancient country in the Potteries",
     "enumeration": "7"
    },
-   "solution": "ETRURIA"
+   "solution": "ETRURIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient country",
+      "at": 0,
+      "meaning": "a region of central Italy that flourished before Rome"
+     },
+     {
+      "text": "in the Potteries",
+      "at": 16,
+      "meaning": "a district of Stoke-on-Trent, where Josiah Wedgwood built his china works"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Potteries is the china-making area round Stoke-on-Trent in England. Wedgwood named his works there after the old Italian land.",
+     "definitionFit": "One is the pre-Roman land in Italy, the other the Stoke-on-Trent district that Wedgwood named after it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 29,
@@ -489,7 +1226,34 @@
     "text": "It can be reshuffled, and often is",
     "enumeration": "7"
    },
-   "solution": "CABINET"
+   "solution": "CABINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can be reshuffled, and often is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It can be reshuffled, and often is",
+       "at": 0,
+       "note": "it sounds like a pack of cards, but prime ministers also reshuffle, moving their colleagues between jobs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A pack of cards comes to mind first; in British politics a reshuffle is when the prime minister moves ministers from post to post.",
+     "definitionFit": "A prime minister regularly moves senior ministers between posts, which the newspapers call a reshuffle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reshuffled"
+    }
+   }
   },
   {
    "number": 30,
@@ -503,7 +1267,34 @@
     "text": "St. Cloud is not here",
     "enumeration": "4"
    },
-   "solution": "SKYE"
+   "solution": "SKYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "St. Cloud is not here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "St. Cloud is not here",
+       "at": 0,
+       "note": "a cloud belongs overhead, but the one with 'St.' is a town near Paris, so it is not to be found on this Scottish island"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Saint-Cloud is a suburb of Paris. An ordinary cloud would be in the sky; the island's name looks like that word with a letter more, and the French town is not there.",
+     "definitionFit": "The place meant is a Hebridean island, whose name suggests the heavens where an ordinary cloud would be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cloud"
+    }
+   }
   },
   {
    "number": 31,
@@ -517,7 +1308,36 @@
     "text": "Worker akin to a yellowhammer?",
     "enumeration": "10"
    },
-   "solution": "GOLDBEATER"
+   "solution": "GOLDBEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GOLD BEATER",
+     "parts": [
+      {
+       "words": "akin to a yellowhammer?",
+       "at": 7,
+       "note": "the bird's name is split in two: the colour yellow suggests the precious metal, and a hammer is a thing that strikes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer is compared with a small yellow songbird.",
+     "walkthrough": "A yellowhammer is a bright yellow British bunting, but the clue wants its name taken as a colour and a tool.",
+     "definitionFit": "This craftsman hammers precious metal into the very thin leaf used for gilding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "yellowhammer"
+    }
+   }
   }
  ]
 }
