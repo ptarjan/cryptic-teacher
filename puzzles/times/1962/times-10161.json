@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 22-down",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "ORPHIC",
    "1-down": "OMBUDSMAN",
@@ -49,8 +49,18 @@
    "27-across": "TIGHTEN",
    "29-across": "HEDONIST",
    "30-across": "BELLIS"
+  },
+  "looked": {
+   "28-across": {
+    "answer": "MANTUAN",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,10 +71,56 @@
    },
    "length": 6,
    "clue": {
-    "text": "It's mysterious to back a professional here ancient Rome",
+    "text": "It's mysterious to back a professional here in ancient Rome",
     "enumeration": "6"
    },
-   "solution": "ORPHIC"
+   "solution": "ORPHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mysterious",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to back",
+         "at": 16,
+         "note": "to back a thing can mean to send it backwards, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a professional",
+         "at": 24,
+         "gives": "PRO",
+         "note": "pro is the everyday short form of professional"
+        }
+       ]
+      },
+      {
+       "words": "here in ancient Rome",
+       "at": 39,
+       "gives": "HIC",
+       "note": "hic is the Latin word for 'here'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is baffling that anyone should support a professional in the old imperial capital.",
+     "walkthrough": "'Back' reads as 'support', but it tells you to turn letters round. The phrase about ancient Rome asks for a Latin word.",
+     "definitionFit": "The adjective comes from the secret rites of the cult of Orpheus, so it means mystical or occult."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,10 +131,46 @@
    },
    "length": 9,
    "clue": {
-    "text": "High distinction for protective male dé- butant from Scandinavia ?",
+    "text": "High distinction for protective male débutant from Scandinavia ?",
     "enumeration": "9"
    },
-   "solution": "OMBUDSMAN"
+   "solution": "OMBUDSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Scandinavia ?",
+      "at": 46,
+      "note": "the phrase describes where the office came from, while the answer is the holder of that office"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "High distinction",
+       "at": 0,
+       "gives": "OM",
+       "note": "OM stands for the Order of Merit, a high British honour"
+      },
+      {
+       "words": "protective male débutant",
+       "at": 21,
+       "gives": "BUDSMAN",
+       "note": "a bud is an old slang word for a débutante, so her male protector is the bud's man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young Scandinavian man, new to society and gallant, is given a great honour.",
+     "walkthrough": "The whole clue also hints at the job: a protector of citizens, newly arrived in British talk from Sweden when this puzzle appeared in the 1960s.",
+     "definitionFit": "The official who investigates complaints against the state is a Swedish invention, and the word itself is Swedish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "débutant"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +184,35 @@
     "text": "Gin's no solace in this, however",
     "enumeration": "7"
    },
-   "solution": "PITFALL"
+   "solution": "PITFALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gin's no solace in this, however",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gin's no solace in this, however",
+       "at": 0,
+       "note": "a gin is also a snare for catching animals, so this is a danger in which that kind of gin brings no comfort"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinking spirits will not console you in this particular trouble.",
+     "walkthrough": "'Gin' looks like the drink, since 'solace' suggests drowning one's sorrows. The older sense is a snare, short for 'engine'.",
+     "definitionFit": "A concealed hole for catching animals is a snare, as a gin is, and no comfort to whatever drops in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Gin's"
+    }
+   }
   },
   {
    "number": 3,
@@ -116,7 +236,35 @@
      }
     ]
    },
-   "solution": "ISLEOFDOGS"
+   "solution": "ISLEOFDOGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skye perhaps ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Skye perhaps ?",
+       "at": 0,
+       "note": "Skye is a Scottish island that gave its name to a breed of terrier, so it could be described by its canine link"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue seems to ask for an example of a Scottish island.",
+     "walkthrough": "The answer is really a district of east London in a loop of the Thames. The Skye terrier lets the Scottish island claim the same title.",
+     "definitionFit": "Skye is an island known for its terrier, so the name of the London district would suit it too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Skye"
+    }
+   }
   },
   {
    "number": 4,
@@ -130,7 +278,35 @@
     "text": "Dead flower ?",
     "enumeration": "8"
    },
-   "solution": "ASPHODEL"
+   "solution": "ASPHODEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dead flower ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dead flower ?",
+       "at": 0,
+       "note": "in Greek myth one particular bloom covers the meadows of the underworld, so it belongs to the dead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom has withered in its vase.",
+     "walkthrough": "'Dead' looks like 'withered', but it points to the dead themselves, who walk among these flowers in the Greek underworld.",
+     "definitionFit": "This lily-like plant carpets the fields of Hades in Greek myth, making it the flower of the departed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dead"
+    }
+   }
   },
   {
    "number": 5,
@@ -150,7 +326,42 @@
      }
     ]
    },
-   "solution": "STANDFAST"
+   "solution": "STANDFAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just be resolute",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "How to endure",
+       "at": 0,
+       "gives": "STAND",
+       "note": "to stand something is to endure or put up with it"
+      },
+      {
+       "words": "banting",
+       "at": 14,
+       "gives": "FAST",
+       "note": "banting is an old word for slimming by diet, after William Banting, so to bant is to fast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on surviving a slimming diet: have willpower.",
+     "walkthrough": "'Banting' is dieting, named after William Banting, a Victorian undertaker who published a famous slimming plan.",
+     "definitionFit": "Someone who refuses to yield or retreat is holding firm, which is what resolution means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "banting"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,7 +375,32 @@
     "text": "Bosom'd —— in tufted trees\" (Milton)",
     "enumeration": "4"
    },
-   "solution": "HIGH"
+   "solution": "HIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bosom'd —— in tufted trees\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bosom'd —— in tufted trees\" (Milton)",
+       "at": 0,
+       "note": "this is a line of verse with one word missing, from Milton's poem L'Allegro, and the gap is what you supply"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain quotation to complete. Milton's L'Allegro describes towers and battlements set among the treetops.",
+     "definitionFit": "Milton's missing word tells how far up among the treetops the towers are set."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -178,7 +414,30 @@
     "text": "What a line may be ? A clothes-line, too",
     "enumeration": "7"
    },
-   "solution": "DRESSED"
+   "solution": "DRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a line may be ?",
+      "at": 0,
+      "meaning": "a line of soldiers may be put into straight alignment, which is a drill term"
+     },
+     {
+      "text": "A clothes-line, too",
+      "at": 21,
+      "meaning": "a line of people wearing clothes, or a line hung with garments, can be described as clothed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first line is a rank of soldiers on parade, ordered to straighten up; the second is taken as a line with clothes on.",
+     "definitionFit": "Troops brought into a straight rank, and anything that has garments on, are both described by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +451,31 @@
     "text": "Has a leaning towards schedules, it seems",
     "enumeration": "5"
    },
-   "solution": "LISTS"
+   "solution": "LISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has a leaning towards",
+      "at": 0,
+      "meaning": "an old verb for wishing or being inclined, and also the verb for a ship that tilts to one side"
+     },
+     {
+      "text": "schedules, it seems",
+      "at": 22,
+      "meaning": "a schedule is an itemised series of entries written down"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody appears to be rather fond of timetables.",
+     "walkthrough": "The clue reads as one statement about a fondness for timetables; cut it after 'towards' and each part defines the same word.",
+     "definitionFit": "A tilting ship or an inclined person leans, and itemised catalogues are schedules."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "leaning"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +489,41 @@
     "text": "Ordinary seaman quite at home with a deity",
     "enumeration": "4"
    },
-   "solution": "ODIN"
+   "solution": "ODIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a deity",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ordinary seaman",
+       "at": 0,
+       "gives": "OD",
+       "note": "OD is the Royal Navy abbreviation for an ordinary seaman"
+      },
+      {
+       "words": "quite at home",
+       "at": 16,
+       "gives": "IN",
+       "note": "someone at home is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lowly sailor is comfortable in the company of a god.",
+     "walkthrough": "The rank is a real one, the Royal Navy grade below able seaman.",
+     "definitionFit": "He is the chief god of Norse mythology."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ordinary"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,10 +534,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "What Sarah did at play rigorously",
+    "text": "What Sarah did at play rigorously ?",
     "enumeration": "7"
    },
-   "solution": "BATTLED"
+   "solution": "BATTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Sarah did at play rigorously ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Sarah did at play rigorously ?",
+       "at": 0,
+       "note": "Sarah is the whist player in one of Charles Lamb's Essays of Elia, who demanded 'the rigour of the game'; her surname suggests the verb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Sarah took her games very seriously.",
+     "walkthrough": "Lamb's essay is 'Mrs Battle's Opinions on Whist'. She wanted 'a clear fire, a clean hearth, and the rigour of the game'.",
+     "definitionFit": "Lamb's card player treated whist as a fight, and her surname turned into a past-tense verb says so."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sarah"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +579,34 @@
     "text": "Cornermen ?",
     "enumeration": "7"
    },
-   "solution": "ANGLERS"
+   "solution": "ANGLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cornermen ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cornermen ?",
+       "at": 0,
+       "note": "a corner is an angle, so these are men named after one; the real people meant are fishing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A cornerman is a boxer's second or an end man in a minstrel show. Here 'corner' is only another word for angle.",
+     "definitionFit": "Since a corner is an angle, men of the corner could be called by the name for people who fish with rods."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cornermen"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +620,60 @@
     "text": "Preceded by fire-breather, the Dean's upset by brutality",
     "enumeration": "10"
    },
-   "solution": "DRAGONNADE"
+   "solution": "DRAGONNADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brutality",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Preceded by",
+       "at": 0,
+       "note": "preceded by means having something in front, so one piece comes before another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fire-breather",
+       "at": 12,
+       "gives": "DRAGON",
+       "note": "a dragon is the fire-breathing monster of legend"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 38,
+         "note": "something upset has been knocked over and disturbed, so letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Dean's",
+         "at": 27,
+         "gives": "DEAN",
+         "note": "the word Dean is used as it stands, without its possessive ending"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fierce speaker goes first, and then the cathedral's head clergyman is distressed by violence.",
+     "walkthrough": "The word names Louis XIV's persecution of French Protestants, when dragoons were quartered in their homes.",
+     "definitionFit": "It is the persecution of people by soldiers billeted on them, hence savage treatment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +687,52 @@
     "text": "Goddess's one half-sister",
     "enumeration": "4"
    },
-   "solution": "ISIS"
+   "solution": "ISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goddess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 14,
+         "note": "half of a word of six letters is three of them, here the opening three"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sister",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity has one sibling who shares only a single parent with her.",
+     "walkthrough": "A half-sister is a relation in the surface, but the hyphen can be ignored: half of the word is all you need.",
+     "definitionFit": "She is the Egyptian deity who was wife and sister of Osiris."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 14,
@@ -276,7 +746,40 @@
     "text": "Cane screen takes on a new lease of life",
     "enumeration": "10"
    },
-   "solution": "RENASCENCE"
+   "solution": "RENASCENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a new lease of life",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "takes on",
+       "at": 12,
+       "note": "to take on can mean to assume a fresh form or appearance, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cane screen",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wickerwork partition is restored and looks as good as new.",
+     "walkthrough": "'New' looks like the anagram signal, but it belongs to the definition, so 'takes on', in the sense of assuming a form, has to do that job.",
+     "definitionFit": "A rebirth or revival gives something fresh vigour after decline."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lease"
+    }
+   }
   },
   {
    "number": 15,
@@ -290,7 +793,72 @@
     "text": "With an air, a Spanish hero returns cheering to a thousand",
     "enumeration": "7"
    },
-   "solution": "MELODIC"
+   "solution": "MELODIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With an air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 45,
+       "note": "to can mean up against, so one part is joined on to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a thousand",
+       "at": 48,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 28,
+         "note": "something that returns comes back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a Spanish hero",
+           "at": 13,
+           "gives": "CID",
+           "note": "the Cid was the medieval Spanish champion Rodrigo Díaz de Vivar"
+          },
+          {
+           "words": "cheering",
+           "at": 36,
+           "gives": "OLE",
+           "note": "olé is a Spanish shout of approval"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swaggering Spanish champion comes home to the applause of a huge crowd.",
+     "walkthrough": "'With an air' suggests a swagger, but the air is a tune. The Cid and his cheer are turned round together as a single run.",
+     "definitionFit": "An air is a tune, so something that has one is tuneful."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,10 +869,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Faithful girl melts and curses mildly",
+    "text": "Faithful girl melts, and curses mildly !",
     "enumeration": "9"
    },
-   "solution": "CONFOUNDS"
+   "solution": "CONFOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "curses mildly",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Faithful girl",
+       "at": 0,
+       "gives": "CON",
+       "note": "Con is short for Constance, a name that means constancy"
+      },
+      {
+       "words": "melts",
+       "at": 14,
+       "gives": "FOUNDS",
+       "note": "to found metal is to melt it and pour it into a mould, as in a foundry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loyal young woman softens, and swears a little.",
+     "walkthrough": "'Melts' is metalwork, not emotion: the verb behind 'foundry'.",
+     "definitionFit": "'Confound it!' is a gentle oath, so someone who says it of a thing is swearing politely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "melts"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +920,35 @@
     "text": "Bill's better as a result of being, no doubt",
     "enumeration": "7"
    },
-   "solution": "AMENDED"
+   "solution": "AMENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill's better as a result of being, no doubt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bill's better as a result of being, no doubt",
+       "at": 0,
+       "note": "a bill is a draft law, and changes made during its passage are supposed to improve it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Bill has recovered his health, simply through existing.",
+     "walkthrough": "'Bill' looks like a man, but he is a draft law before Parliament. Put the answer after 'being' and the sentence is complete.",
+     "definitionFit": "Revising a draft law in Parliament is meant to leave it improved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bill's"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +959,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Impressions of pawky items.?",
+    "text": "Impressions of pawky items ?",
     "enumeration": "3-6",
     "separators": [
      {
@@ -337,6 +967,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DRYPOINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impressions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pawky",
+       "at": 15,
+       "gives": "DRY",
+       "note": "pawky is a Scots word for slyly humorous, like dry wit"
+      },
+      {
+       "words": "items",
+       "at": 21,
+       "gives": "POINTS",
+       "note": "items on an agenda or in an argument are its points"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives their thoughts on some drily amusing objects.",
+     "walkthrough": "'Impressions' are not opinions or mimicry but prints, taken on paper from an engraved plate.",
+     "definitionFit": "These are prints made from a copper plate scratched with a needle, so each is an impression on paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Impressions"
+    }
    }
   },
   {
@@ -351,7 +1017,11 @@
     "text": "The old horse in the midday sun perhaps; almost a non-starter!",
     "enumeration": "7"
    },
-   "solution": "NONAGON"
+   "solution": "NONAGON",
+   "annotationWithheld": {
+    "why": "Clue as held: 'The old horse in the midday sun perhaps; almost a non-starter!' The wordplay is NAG inside NOON, and 'almost a non-starter' plays on the letters again; no word of the clue defines a nine-sided figure, and the scan prints the same text.",
+    "clue": "The old horse in the midday sun perhaps; almost a non-starter!"
+   }
   },
   {
    "number": 20,
@@ -365,7 +1035,35 @@
     "text": "Was Peter Pan ever so ?",
     "enumeration": "7"
    },
-   "solution": "NONAGED"
+   "solution": "NONAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was Peter Pan ever so ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was Peter Pan ever so ?",
+       "at": 0,
+       "note": "Peter Pan is J. M. Barrie's boy who never grew up, so he was always under the legal age and never got old"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue wonders whether Peter Pan was always like that.",
+     "walkthrough": "The word is a legal one for being a minor. Split after its third letter, it also says that he did not grow old.",
+     "definitionFit": "Legally it means still a minor, which the boy who never grew up remained for ever."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ever"
+    }
+   }
   },
   {
    "number": 21,
@@ -376,7 +1074,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Alice's batty five o'clock equipment",
+    "text": "Alice's batty five-o'clock equipment",
     "enumeration": "3-4",
     "separators": [
      {
@@ -385,7 +1083,35 @@
      }
     ]
    },
-   "solution": "TEATRAY"
+   "solution": "TEATRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alice's batty five-o'clock equipment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alice's batty five-o'clock equipment",
+       "at": 0,
+       "note": "the Mad Hatter sings to Alice of a bat flying 'up above the world' like a certain object, which is used for serving an afternoon drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alice uses some crazy apparatus late in the afternoon.",
+     "walkthrough": "'Batty' is not only 'mad': the Hatter's song in Alice in Wonderland begins 'Twinkle, twinkle, little bat!'",
+     "definitionFit": "It carries the cups and pot at five o'clock, and the Hatter's song compares a flying bat to one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "batty"
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1125,45 @@
     "text": "In colour or quality the finback may be observed",
     "enumeration": "7"
    },
-   "solution": "RORQUAL"
+   "solution": "RORQUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the finback",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means inside, so look within a run of words"
+      },
+      {
+       "text": "may be observed",
+       "at": 33,
+       "note": "something that may be observed is there to be seen, so look at the letters as printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "colour or quality",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You can spot this creature by its shade or by its character.",
+     "walkthrough": "The finback is a whale, not a fish; the two words share a meaning only in whaling and zoology.",
+     "definitionFit": "It is another name for the same large whale with a fin on its back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quality"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,7 +1177,29 @@
     "text": "The flower's in perfect condition",
     "enumeration": "4"
    },
-   "solution": "PINK"
+   "solution": "PINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The flower",
+      "at": 0,
+      "meaning": "a garden plant related to the carnation"
+     },
+     {
+      "text": "perfect condition",
+      "at": 16,
+      "meaning": "the peak of health or excellence, as in a phrase about being very well"
+     }
+    ],
+    "explanation": {
+     "surface": "A bloom is looking its very best.",
+     "walkthrough": "The second meaning is most familiar in the phrase 'in the pink', which means in excellent health.",
+     "definitionFit": "One sense is a garden bloom of the carnation family; the other is the peak of health."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -427,7 +1213,31 @@
     "text": "Throw down the key, will you ?",
     "enumeration": "5"
    },
-   "solution": "PITCH"
+   "solution": "PITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throw down",
+      "at": 0,
+      "meaning": "to fling or hurl something"
+     },
+     {
+      "text": "the key, will you ?",
+      "at": 11,
+      "meaning": "in music, the key fixes how high or low a tune sounds"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody locked out calls up to a person at the window.",
+     "walkthrough": "The key is a musical one, not one for the front door.",
+     "definitionFit": "To fling something is one sense; the other is the musical level at which a tune is set."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 24,
@@ -447,7 +1257,41 @@
      }
     ]
    },
-   "solution": "MONTECARLO"
+   "solution": "MONTECARLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the principality",
+      "at": 26,
+      "note": "the phrase gives the location, while the answer is the place found there"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "if confused",
+       "at": 13,
+       "note": "something confused is muddled, so letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Once mortal",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who used to be human is now bewildered in a prince's realm.",
+     "walkthrough": "The principality is Monaco. 'In' belongs to the definition, since the answer is a district and not the whole state.",
+     "definitionFit": "This district, famous for its casino, lies within Monaco, which is ruled by a prince."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mortal"
+    }
+   }
   },
   {
    "number": 25,
@@ -461,7 +1305,51 @@
     "text": "It's up to me to find it!",
     "enumeration": "4"
    },
-   "solution": "TIME"
+   "solution": "TIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to find it",
+      "at": 14,
+      "note": "the phrase describes what one has to do with the answer, not the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down answer up means towards the top, so letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker accepts that the search is their own responsibility.",
+     "walkthrough": "'It's up to me' sounds like accepting responsibility. The last 'it' is what a busy person must find.",
+     "definitionFit": "Busy people say they must find the hours for a task, so this is the thing to be found."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 26,
@@ -475,7 +1363,43 @@
     "text": "It's a shock when coals are up !",
     "enumeration": "4"
    },
-   "solution": "STUN"
+   "solution": "STUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a shock",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "are up",
+       "at": 24,
+       "note": "in a down answer, being up means going towards the top, so letters are read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coals",
+       "at": 18,
+       "gives": "NUTS",
+       "note": "nuts are small lumps of coal, a size sold for household fires"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Householders are horrified that fuel has become dearer.",
+     "walkthrough": "'Up' suggests a rise in price. 'Nuts' was a trade name for coal in small lumps.",
+     "definitionFit": "As a noun it is a dazing blow or jolt, the effect of a sudden surprise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 27,
@@ -489,7 +1413,35 @@
     "text": "Unlikely, however, the Earl would have to do it to his insignia !",
     "enumeration": "7"
    },
-   "solution": "TIGHTEN"
+   "solution": "TIGHTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlikely, however, the Earl would have to do it to his insignia !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unlikely, however, the Earl would have to do it to his insignia !",
+       "at": 0,
+       "note": "a 'belted earl' wears a belt as a sign of rank, and people short of money are said to do this to a belt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is improbable that a nobleman would need to do anything to his badges of rank.",
+     "walkthrough": "The stock phrase is 'belted earl'. Taking in one's belt means living on less, which a rich nobleman would rarely need to do.",
+     "definitionFit": "Doing this to a belt means making economies, which a wealthy belted nobleman is unlikely to need."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "insignia"
+    }
+   }
   },
   {
    "number": 28,
@@ -502,6 +1454,31 @@
    "clue": {
     "text": "Like the cloak of Virgil perhaps",
     "enumeration": "7"
+   },
+   "solution": "MANTUAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the cloak",
+      "at": 0,
+      "meaning": "a mantua is a loose gown or cloak of the 17th and 18th centuries, so this is an adjective made from it"
+     },
+     {
+      "text": "of Virgil perhaps",
+      "at": 15,
+      "meaning": "the Roman poet Virgil was born near Mantua in northern Italy"
+     }
+    ],
+    "explanation": {
+     "surface": "Something resembles a garment that the Roman poet may have worn.",
+     "walkthrough": "The garment is not Roman at all: it is a gown of the 17th and 18th centuries whose name matches the poet's home town.",
+     "definitionFit": "Virgil came from the Italian city of Mantua, and a mantua is also a loose gown or cloak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cloak"
+    }
    }
   },
   {
@@ -516,7 +1493,41 @@
     "text": "This done, he settles down to pleasure",
     "enumeration": "8"
    },
-   "solution": "HEDONIST"
+   "solution": "HEDONIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This done, he settles down to pleasure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "settles down",
+       "at": 14,
+       "note": "to settle down is to come to rest in a new arrangement, so letters take up new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This done",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "With his chores finished, a man gets on with enjoying himself.",
+     "walkthrough": "The whole clue describes the person, and it also contains the letters and the signal to rearrange them.",
+     "definitionFit": "Someone devoted to enjoyment gets the chores over and turns to fun."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "settles"
+    }
+   }
   },
   {
    "number": 30,
@@ -530,7 +1541,36 @@
     "text": "Daisy the cyclist inverted ?",
     "enumeration": "6"
    },
-   "solution": "BELLIS"
+   "solution": "BELLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Daisy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BELL IS",
+     "parts": [
+      {
+       "words": "the cyclist inverted ?",
+       "at": 6,
+       "note": "the girl in the song about 'a bicycle built for two' has the surname Bell; turn the statement 'is Bell' round and it reads as two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Daisy has gone head over heels on her bicycle.",
+     "walkthrough": "The music-hall song 'Daisy Bell' promises its heroine a seat on 'a bicycle built for two'. The cyclist's name is put before its verb.",
+     "definitionFit": "It is the botanical Latin name of the genus that includes the common lawn flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cyclist"
+    }
+   }
   }
  ]
 }
