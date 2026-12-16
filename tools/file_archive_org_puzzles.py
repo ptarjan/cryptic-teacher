@@ -17371,9 +17371,44 @@ def tiled(columns, lines, lid, lengths):
 #: lines a reader's columns hold under its heading, between its neighbours' lines (tiled), is read from that band as a flagged
 #: word's clue is (Tesseract variants, then the VLM crop), and the reread is taken only when its words are an OCR reader's words
 #: exactly (garbled_accept's `exact`): the reread and that reader are the two readers, a word they differ on is refused.
-def band_readers(cols, lid, lengths):
-    """{reader: columns} of the readers whose own lines for clue `lid` stand tiled between its neighbours' (tiled): the band's cols."""
+#: TWO_PLACED (read-time, any paper whose page has its columns' lines; no scan, solution or key reads it). BAND_ASK asked only for a light
+#: whose own lines stand tiled between its neighbours' lines in one reader, so a light whose neighbour's line a reader lost (or ends on
+#: no count, or sits in the next column) was never asked, though two page readers each printed the light's own lines. Placement is
+#: then settled by the two readers instead: each reader's own lines for the light (under its heading, ocr_retry.clue_lines) close on a
+#: count that fills the light, and lie at the same place on the page (their rows and their columns overlap). The words are not
+#: judged here: the close-up still has to equal an OCR reader's words exactly (garbled_accept's `exact`), as for a tiled band.
+def placed_alike(a, b):
+    """Whether line sets `a` and `b` ((y0, y1, x0, x1, text) lines of two readers) cover the same place: rows overlapping by more
+    than half of the shorter set's height, columns overlapping."""
+    ya, yb = (min(l[0] for l in a), max(l[1] for l in a)), (min(l[0] for l in b), max(l[1] for l in b))
+    xa, xb = (min(l[2] for l in a), max(l[3] for l in a)), (min(l[2] for l in b), max(l[3] for l in b))
+    rows = min(ya[1], yb[1]) - max(ya[0], yb[0])
+    return rows > min(ya[1] - ya[0], yb[1] - yb[0]) / 2 and min(xa[1], xb[1]) > max(xa[0], xb[0])
+
+
+def two_placed(cols, lid, cells):
+    """{reader: columns} of the readers whose own lines for clue `lid` close on a count filling its `cells` and lie where another
+    reader's do (TWO_PLACED); {} when only one reader holds such lines."""
+    own = {}
+    for reader in ("ch", "en5", "times", "djvu"):
+        if reader not in cols:
+            continue
+        try:
+            lines, _ = ocr_retry.clue_lines({reader: cols[reader]}, lid)
+            count = CROP_END.search(" ".join(str(l[4]) for l in lines)) if lines else None
+            if count and clue_text.count_total(count.group(1)) == cells:
+                own[reader] = lines
+        except (TypeError, ValueError, IndexError, AttributeError):
+            continue
+    return {r: cols[r] for r, a in own.items() if any(o != r and placed_alike(a, b) for o, b in own.items())}
+
+
+def band_readers(cols, lid, lengths, two=False):
+    """{reader: columns} of the readers whose own lines for clue `lid` stand tiled between its neighbours' (tiled): the band's cols.
+    With `two`, the readers whose lines two readers place alike (two_placed) are the band's too."""
     out = {}
+    if two and lengths.get(lid):
+        out.update(two_placed(cols, lid, lengths[lid]))
     for reader in ("ch", "en5", "times", "djvu"):
         if reader not in cols:
             continue
@@ -17395,7 +17430,7 @@ def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False):
         return laid, blank, set()
     # BAND_ASK: a light no reading laid is read from the band of the lines a reader holds for it, tiled between its neighbours'; one
     # whose lines no reader holds so is no band, and a page with such a blank is not asked (it could not be made whole).
-    own = {lid: band_readers(cols, lid, lengths) for lid in todo if not garbled_blank(blank[lid])}
+    own = {lid: band_readers(cols, lid, lengths, two=True) for lid in todo if not garbled_blank(blank[lid])}
     if not all(own.values()):
         return laid, blank, set()
     laid, blank, got = dict(laid), dict(blank), set()
