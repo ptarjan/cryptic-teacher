@@ -13,8 +13,10 @@ import annotation
 import apply_annotations as A
 import apply_solution
 import definitions
+import mend_crossref_words
 import puzzle_integrity as PI
 import puzzle_schema
+import shape_queue
 import validate_annotations as v
 import wordplay
 
@@ -168,6 +170,54 @@ longer = copy.deepcopy(PUZZLE)
 longer["entries"][1] = entry(2, "Pet; D plus OGS", "DOGS")
 check("a clue of another length does not hold it", 1,
       len(apply_solution.check_definitions(longer, {"1-across": "Pet", "2-across": "Pet"}, answers={"1-across": "CAT", "2-across": "DOGS"})))
+
+# Every reader of a definition's `at` reads the source clue (listener-2310's apply died placing them in the own clue).
+q = copy.deepcopy(p)
+for e in q["entries"]:
+    del e["annotation"]["definitions"][0]["at"]
+check("place_puzzle finds each definition in its source clue", [0, 0],
+      [e["annotation"]["definitions"][0]["at"] for e in definitions.place_puzzle(q)["entries"]])
+q = copy.deepcopy(p)
+q["entries"][0]["annotation"]["definitions"][0]["at"] = 3
+check("mend_stale_offsets reads the source clue", (["1-across 'Pet' at 0"], []), definitions.mend_stale_offsets(q))
+check("and leaves a right one alone", ([], []), definitions.mend_stale_offsets(copy.deepcopy(p)))
+q = copy.deepcopy(p)
+q["entries"][0]["clue"]["text"] = ""
+check("a blank clue of its own still has its definition placed", ["1-across"],
+      [eid for eid, _, clue in definitions.held_clues(q) if clue == E2["clue"]["text"]])
+check("and the entry defined in the blank clue is skipped", 1, len(list(definitions.held_clues(q))))
+q = copy.deepcopy(p)
+q["entries"][0]["definitionSource"] = "9-across"
+try:
+    definitions.place_puzzle(q)
+    check("a source that is no entry stops the placing", True, False)
+except ValueError as err:
+    check("a source that is no entry stops the placing", True, "9-across" in str(err))
+q = copy.deepcopy(p)
+check("the entry's own text can change without its definition in it", True,
+      definitions.set_clue_text(q["entries"][0], "Big Hound; C and AT"))
+check("its definition stays at its place in the source clue", 0, q["entries"][0]["annotation"]["definitions"][0]["at"])
+check("its wordplay moved with the text", 11, q["entries"][0]["annotation"]["wordplay"]["parts"][0]["at"])
+check("the other entry's definition follows when the puzzle is placed", 4,
+      definitions.place_puzzle(q)["entries"][1]["annotation"]["definitions"][0]["at"])
+definitions.set_clue_text(q["entries"][0], "C and AT")
+try:
+    definitions.place_puzzle(q)
+    check("a source clue that lost the definition is refused, naming the entry", True, False)
+except ValueError as err:
+    check("a source clue that lost the definition is refused, naming the entry", True, "2-across" in str(err))
+moved = copy.deepcopy(p)
+moved["entries"][0]["clue"]["text"] = "Big Hound; C and AT"
+moved = definitions.place_puzzle(definitions.carry_changed_texts(p, moved))
+check("carry_changed_texts then placing moves both", (11, 0, 4),
+      (moved["entries"][0]["annotation"]["wordplay"]["parts"][0]["at"],
+       moved["entries"][0]["annotation"]["definitions"][0]["at"], moved["entries"][1]["annotation"]["definitions"][0]["at"]))
+check("a number inside another entry's definition is no spare cross-reference", [],
+      mend_crossref_words.unquoted_numbers({}, "Form 6; C and AT", [(0, "Form 6")]))
+judged = shape_queue._judged(e1, e1["annotation"], [{"text": "Hound", "at": 0}], False)
+check("the redo queue tests the wordplay against the definitions printed in its clue", ["Hound"],
+      [d["text"] for d in judged["definitions"]])
+check("and still judges its link words", False, "_sourceDefinition" in judged)
 
 if fails:
     raise SystemExit(fails)

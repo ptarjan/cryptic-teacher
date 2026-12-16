@@ -624,9 +624,12 @@ def in_schema_order(definitions):
 
 
 def held_clues(puzzle):
-    """(entry id, holder) for each clue of `puzzle` that carries an annotation of
+    """(entry id, holder, clue text) for each clue of `puzzle` that carries an annotation of
     definitions: an entry, each further answer it starts (alsoLeads), and each
-    clue entered off the grid."""
+    clue entered off the grid. The text is the clue the definitions are quoted from
+    (annotation.definition_clue): the holder's own, or the one its `definitionSource` names.
+    Raises ValueError for a `definitionSource` the puzzle does not hold."""
+    import annotation
     held = [(entry_id(e), h) for e in puzzle.get("entries", []) for h in [e] + list(e.get("alsoLeads") or [])]
     held += groups.off_grid(puzzle)
     for eid, h in held:
@@ -635,18 +638,19 @@ def held_clues(puzzle):
             continue
         if not all(isinstance(d, dict) for d in ann["definitions"]):
             continue
-        if not (h["clue"].get("text") or "").strip():
+        clue = annotation.definition_clue(h, puzzle)
+        if not clue.strip():
             continue   # a blank clue (an OCR read left it empty) has no words to place a definition in
-        yield eid, h
+        yield eid, h, clue
 
 
 def place_puzzle(puzzle):
     """`puzzle` with every annotation's definitions placed; raises ValueError,
     naming the entry, for one `place` cannot place."""
-    for eid, h in held_clues(puzzle):
+    for eid, h, clue in held_clues(puzzle):
         ann = h["annotation"]
         try:
-            ann["definitions"] = place(ann["definitions"], h["clue"].get("text", ""))
+            ann["definitions"] = place(ann["definitions"], clue)
         except ValueError as err:
             raise ValueError(f"{puzzle.get('id')} {eid}: {err}") from None
     return puzzle
@@ -658,8 +662,7 @@ def mend_stale_offsets(puzzle):
     in its clue has its `at` set to that place, in `puzzle`; one that occurs
     several times (or not at all) is refused and left, for a person to say which."""
     mended, refused = [], []
-    for eid, h in held_clues(puzzle):
-        clue = h["clue"].get("text", "")
+    for eid, h, clue in held_clues(puzzle):
         for d in h["annotation"]["definitions"]:
             text = d.get("text")
             if not isinstance(text, str) or not text or span_ok(d, clue):
@@ -715,7 +718,11 @@ def set_clue_text(holder, text, label=""):
     ValueError naming `label` (the clue) when a definition no longer occurs
     exactly once or a span's words are no longer there; nothing is changed then. A
     features.misdirectedWord the new text does not hold is dropped
-    (drop_unheld_misdirected_word); definitions come back in the schema's key order."""
+    (drop_unheld_misdirected_word); definitions come back in the schema's key order.
+
+    A holder with a `definitionSource` keeps its definitions as they are: they are another clue's
+    words, not this text's. The other way round, a definition another entry quotes from this clue
+    is placed again when the puzzle is written (place_puzzle), which refuses one the new text lost."""
     clue = holder["clue"]
     old = clue.get("text") or ""
     if text == old:
@@ -724,7 +731,7 @@ def set_clue_text(holder, text, label=""):
     placed = None
     carried = []
     try:
-        if (isinstance(ann, dict) and isinstance(ann.get("definitions"), list)
+        if (isinstance(ann, dict) and isinstance(ann.get("definitions"), list) and not holder.get("definitionSource")
                 and all(isinstance(d, dict) for d in ann["definitions"]) and text.strip()):
             placed = place(ann["definitions"], text)
         if isinstance(ann, dict) and text.strip():

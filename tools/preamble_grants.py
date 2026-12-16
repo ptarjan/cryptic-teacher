@@ -106,7 +106,7 @@ def used(puzzle, entry):
     """The grants `entry`'s stored hint and alteration draw on."""
     ann = entry.get("annotation") or {}
     ops = {k for g in of_entry(puzzle, entry_id(entry)) for k in g["grants"]}
-    out = set(_device_kinds(ann.get("wordplay"), ops))
+    out = {k for tree in [ann.get("wordplay"), *(ann.get("alsoWordplay") or [])] for k in _device_kinds(tree, ops)}
     if ann.get("definedByPreamble") is True:
         out.add(NO_DEFINITION)
     if (entry.get("alteration") or {}).get("builds") == "entered":

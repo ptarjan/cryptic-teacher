@@ -1501,7 +1501,9 @@ def from_model(m, entry, puzzle=None):
         if not wps or not all(isinstance(w, str) and w.strip() for w in wps):
             raise wordplay.WordplayError("`wp` is one expression, or a list of expressions when the clue "
                                          "builds the answer twice from different words (each a string)")
-        if len(wps) > 3:
+        # Four only where a preamble makes each clue three clues and this one has no definition
+        # (validate_shape_ops.also_route_errors, which knows the puzzle's grants, holds the rest to three).
+        if len(wps) > (4 if m.get("definedByPreamble") is True else 3):
             raise wordplay.WordplayError("`wp` as a list holds at most three expressions, one per way the "
                                          "clue builds the answer")
     else:

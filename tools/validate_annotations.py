@@ -834,7 +834,8 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         built = wordplay_letters(ann, e)
         # A clue that builds the answer a second way: each further route is a whole wordplay (and
         # its indicators are documented like the first route's).
-        errors.extend(f"{tag}: {p}" for p in also_route_errors(ann, clue, built))
+        errors.extend(f"{tag}: {p}" for p in also_route_errors(
+            ann, clue, built, preamble_grants.of_entry(puzzle, entry_id(e))))
         for extra in ann.get(annotation.ALSO) or []:
             own = {**ann, "type": list(dict.fromkeys(annotation._types(extra))),
                    "indicators": annotation.indicator_list(extra)}

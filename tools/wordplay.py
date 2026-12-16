@@ -2749,13 +2749,20 @@ def _quote_bare_words(tree, clue, taken=()):
             used.append((a, b))
 
 
+def _preamble_letters(p):
+    """Whether the bare leaf `p` has a note saying the puzzle's preamble supplies its letters (Listener 2284:
+    "S", one letter added to the shorter word CRAM): they are no clue word's, so no mend may quote one for them."""
+    return "op" not in p and "words" not in p and bool(re.search(r"\bpreamble\b", str(p.get("note") or ""), re.I))
+
+
 def _requote_sibling_words(tree):
     """One quote that spells several pieces ([two letters]DEE + ESS for D and S spelt
     out, [Three musical neighbours]D + EFLAT + E) leaves the later pieces bare, and the
     first check's 'a block with no clueFragment' refuses them. In a charade whose quoted
     leaves all quote the same words, bare alphabetic leaves next to a run of those leaves
     take the words again (what `[two letters#2]ESS` writes). Two different quotes among the
-    siblings, or a bare piece not touching a quoted one, is ambiguous and stays refused."""
+    siblings, or a bare piece not touching a quoted one, is ambiguous and stays refused. A
+    piece noted as the preamble's letters (_preamble_letters) is left bare."""
     for node in _all_nodes(tree):
         if node.get("op") != "charade":
             continue
@@ -2765,7 +2772,7 @@ def _requote_sibling_words(tree):
             continue
         words, at = next((p["words"], p.get("at")) for p in parts if "op" not in p and "words" in p)
         have = [("op" not in p and "words" in p) for p in parts]
-        bare = [("op" not in p and "words" not in p and not p.get("unchecked")
+        bare = [("op" not in p and "words" not in p and not p.get("unchecked") and not _preamble_letters(p)
                  and str(p.get("gives") or "").isalpha()) for p in parts]
         grow = list(have)
         for _ in parts:  # a bare piece joins when it touches a quoted one
@@ -2783,9 +2790,10 @@ def _quote_lone_bare_leaf(tree, clue, taken=()):
     """One bare letter piece and exactly one clue word that nothing else covers (not a
     link word) is that piece's word: the first check's 'a block with no clueFragment'
     would send the run to quote it. Two bare pieces or two spare words stay refused. The letters
-    a deletion, substitution or move names (its later pieces) are no block and stay bare."""
+    a deletion, substitution or move names (its later pieces) are no block and stay bare, and so do
+    the preamble's (_preamble_letters)."""
     bare = [p for n in _all_nodes(tree) for i, p in enumerate(parts_of(n))
-            if "op" not in p and "words" not in p and not p.get("unchecked")
+            if "op" not in p and "words" not in p and not p.get("unchecked") and not _preamble_letters(p)
             and str(p.get("gives") or "").isalpha()
             and not (i and n.get("op") in REMOVED_LETTER_OPS)]
     if len(bare) != 1:

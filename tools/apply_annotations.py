@@ -552,11 +552,13 @@ def landed(ann, entry, entries, eid, errors, puzzle=None, fired=None):
     repairs.RULES repair kept (mend_rules)."""
     try:
         rules = []
-        new = drop_spare_preamble_flag(
-            carry_indicators(mend_rules(normalize(ann, entry, entries), entry, entries, rules), entry), puzzle)
-        # an op the puzzle's preamble itself signs (a "mixture of the letters" puzzle) is marked device
-        new = stamp_device_ops(new, (preamble_grants.of_entry(puzzle, eid or entry_id(entry)) if puzzle else []),
-                               puzzle_solutions(puzzle))
+        # An op the puzzle's preamble itself signs (a "mixture of the letters" puzzle) is marked device, before the
+        # repairs too: a bare anagram they take for one missing its indicator gets a spare clue word for it, and
+        # that word was another route's (listener-2284 22-down: "comic" of "Greek comic").
+        grants = preamble_grants.of_entry(puzzle, eid or entry_id(entry)) if puzzle else []
+        new = stamp_device_ops(normalize(ann, entry, entries), grants, puzzle_solutions(puzzle))
+        new = drop_spare_preamble_flag(carry_indicators(mend_rules(new, entry, entries, rules), entry), puzzle)
+        new = stamp_device_ops(new, grants, puzzle_solutions(puzzle))
         if fired is not None:
             for name in rules:
                 fired.setdefault(name, []).append(eid)
@@ -579,6 +581,8 @@ def carry_indicators(new, entry):
     old = entry.get("annotation")
     if not isinstance(new, dict) or not isinstance(old, dict) or sourced(new, entry):
         return new
+    if entry.get("definitionSource") or new.get("definitionSource"):
+        return new    # its definitions are offsets in another clue: no span of this one to keep clear of
     return V.carry_old_indicators(old, new, (entry.get("clue") or {}).get("text", ""))
 
 

@@ -7,6 +7,8 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import annotation
+import apply_annotations
+import preamble_grants
 import wordplay
 import validate_annotations as v
 import validate_shape_ops as shape_ops
@@ -97,5 +99,67 @@ try:
     check("four routes are refused", True, False)
 except wordplay.WordplayError:
     check("four routes are refused", True, True)
+
+# A preamble that makes each clue three clues (Listener 2284: to the answer plus a letter, to the answer less one, and to
+# the answer): a `letterStep` lets a further route hold that one bare letter, beside `noDefinition` the routes need no
+# definition and may be four. Nothing of it holds without the grants.
+STEP = [{"grants": ["letterStep"], "words": "by the omission of one letter"}]
+NODEF = [{"grants": ["noDefinition", "anagram"], "words": "an anagram of the answer"}]
+MISSING = "the one letter the preamble says is missing from the shorter word"
+SPARES = "Slander spares those who merely imitate others"
+
+
+def three(text, answer, definition, wps, notes, grants):
+    e = entry(text, answer, str(len(answer)))
+    m = {"wp": wps, "notes": notes, **({"def": definition} if definition else {"definedByPreamble": True})}
+    ann = shape_ops.stamp_device_ops(annotation.from_model(m, e, {"entries": [e]}), grants)
+    return v.also_route_errors(ann, text, answer, grants), v.shape_warnings("1A", ann, text, answer), ann
+
+
+ASPERS = (SPARES, "ASPERS", None, ["ana([spares])", "ins([those who merely imitate others]APERS, S)", "del([Slander]ASPERSE, E)"],
+          {"S": MISSING, "those who merely imitate others": "an aper mimics", "Slander": "to asperse is to slander"})
+errs, warns, ann3 = three(*ASPERS, STEP + NODEF)
+check("2284: three clues with no definition pass under both grants", [], errs)
+check("2284: and no shape finding on any route", [], warns)
+check("2284: every route's unsignalled step is marked device", [True] * 3, [t.get("device") for t in annotation.trees(ann3)])
+check("2284: which the preamble signs", [], shape_ops.check_device_ops(ann3, STEP + NODEF))
+check("2284: a further route's device is refused without the letter step", ["container", "deletion"],
+      shape_ops.check_device_ops(ann3, NODEF))
+for name, grants in (("no grant", []), ("a letter step alone", STEP), ("noDefinition alone", NODEF)):
+    check(f"2284: two routes and no definition are refused under {name}", ["alsoWordplay needs a wordplay and a definition beside it"],
+          v.also_route_errors(ann3, SPARES, "ASPERS", grants))
+
+ROCK = ("High fives for low rock", "BASAL", "low", ["ins([High fives]BAAL, S)", "del([rock]BASALQ, Q)"],
+        {"S": MISSING, "High fives": "x", "rock": "x"})
+check("2284: the longer word may be in no table under a letter step", [], three(*ROCK, STEP)[0])
+check("2284: and is refused without one", True, any("no clue word" in e for e in three(*ROCK, [])[0]))
+two = ("High fives for low rock", "BASAL", "low", ["ins([High fives]BAAL, S)", "del([rock]BASALQX, QX)"],
+       {"S": MISSING, "High fives": "x", "rock": "x"})
+check("2284: a two-letter step is not the preamble's one", True, any("no clue word" in e for e in three(*two, STEP)[0]))
+
+STUFF = ("Make believe stuff: hence a scream", "SCRAM", "hence", ["S + [Make believe stuff]CRAM", "del([a scream]SCREAM, E)"],
+         {"S": MISSING, "Make believe stuff": "to cram is to stuff", "a scream": "x"})
+errs, _, ann4 = three(*STUFF, STEP)
+check("2284: a letter noted as the preamble's is not given its neighbour's clue words", {"gives": "S", "note": MISSING},
+      ann4["wordplay"]["parts"][0])
+check("2284: and the clue passes", [], errs)
+
+four = ("Greek comic renamed dramatist The repairer", "MEANDER", None,
+        ["ana([renamed])", "ins([The repairer]MENDER, A)", "del([Greek comic]MENANDER, N)", "del([dramatist]MENANDER, N)"],
+        {"A": MISSING, "The repairer": "x", "Greek comic": "x", "dramatist": "x"})
+check("2284: the longer word clued on both sides of the anagram makes four routes", [], three(*four, STEP + NODEF)[0])
+e = {**entry(four[0], "MEANDER", "7"), "number": 22, "direction": "down"}
+puzzle = {"preamble": "x", "preambleGrants": STEP + NODEF, "entries": [e]}
+new = apply_annotations.landed({"wp": four[3], "notes": four[4], "definedByPreamble": True}, e, [e], "22-down", [], puzzle)
+check("2284: an anagram the preamble signs is given no spare clue word as its indicator", None, new["wordplay"].get("indicators"))
+STABLE = ("Port, cat and dog", "PORT", "Port", ["[cat]PO + [and]RT", "[dog]PO + [and]RT", "P + [cat]ORT", "P + [dog]ORT"], {})
+try:
+    three(*STABLE, STEP)
+    check("2284: a clue with a definition keeps the limit of three", True, False)
+except wordplay.WordplayError:
+    check("2284: a clue with a definition keeps the limit of three", True, True)
+over = {"preamble": "x", "preambleGrants": [{**STEP[0], "count": 1}, NODEF[0]],
+        "entries": [{**entry(SPARES, "ASPERS", "6"), "number": n, "annotation": ann3} for n in (1, 2)]}
+check("2284: a counted letter step counts the further routes", 1, len(preamble_grants.over_count(over)))
 
 sys.exit(1 if fails else 0)

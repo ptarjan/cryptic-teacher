@@ -51,9 +51,10 @@ def wordless_leaves(puzzle, entry):
             and n["gives"] in bare]
 
 
-def _quoted(ann, clue):
-    """(start, end) of every clue span some definition, indicator, link word or leaf quotes."""
-    spans = []
+def _quoted(ann, clue, foreign=()):
+    """(start, end) of every clue span some definition, indicator, link word or leaf quotes. `foreign`, when the
+    puzzle puts definitions in other clues (`definitionSource`), is the (at, text) other entries define by here."""
+    spans = [(at, at + len(t)) for at, t in foreign]
     for d in ann.get("definitions") or []:
         if isinstance(d, dict) and isinstance(d.get("text"), str) and isinstance(d.get("at"), int):
             spans.append((d["at"], d["at"] + len(d["text"])))
@@ -71,11 +72,11 @@ def _quoted(ann, clue):
     return spans
 
 
-def unquoted_numbers(ann, clue):
+def unquoted_numbers(ann, clue, foreign=()):
     """[(offset, text)] of the bare numbers in `clue` that no span of `ann` covers."""
     import definitions
     import validate_annotations
-    spans = _quoted(ann, clue) + [m.span() for m in validate_annotations.WORDED_HINT.finditer(clue)]
+    spans = _quoted(ann, clue, foreign) + [m.span() for m in validate_annotations.WORDED_HINT.finditer(clue)]
     if tail := definitions.ENUM_TAIL.search(clue):
         spans.append(tail.span())      # a printed count "(5, 3)" is no cross-reference
     return [(m.start(), m.group()) for m in NUMBER.finditer(clue)
@@ -92,7 +93,9 @@ def plan(puzzle, entry):
     leaves = wordless_leaves(puzzle, entry)
     if not leaves:
         return None
-    nums = unquoted_numbers(ann, clue)
+    if entry.get("definitionSource"):
+        ann = {k: v for k, v in ann.items() if k != "definitions"}    # offsets in another clue
+    nums = unquoted_numbers(ann, clue, annotation.held_definitions(entry, puzzle))
     if not nums:
         return None
     if len(nums) == 1 and len(leaves) == 1:

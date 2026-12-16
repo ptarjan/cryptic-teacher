@@ -533,7 +533,10 @@ def _whole_light(entry, puzzle):
 
 def _misplaced(entry, pid):
     """True for a wordplaySource entry of a misplaced-definition puzzle (azed-2053): the definitions on
-    the entry are its own stray word, which the wordplay printed there uses, so inDefinition has none to test."""
+    the entry are its own stray word, which the wordplay printed there uses, so inDefinition has none to test.
+    For an entry whose definition is another clue's words (`definitionSource`), the definitions printed in this one."""
+    if entry.get("definitionSource") and pid:
+        return _held_here(entry, pid)
     if not entry.get("wordplaySource") or not pid:
         return False
     import json
@@ -563,9 +566,22 @@ def _swapped(entry, pid):
         return None
 
 
+def _held_here(entry, pid):
+    """The definitions other entries quote from this clue (annotation.held_definitions), as {"text", "at"}: the ones
+    its wordplay's offsets are tested against when its own definition is another clue's words (Listener 2310)."""
+    import json
+    import annotation
+    import puzzle_paths
+    path = puzzle_paths.find_listed(pid)
+    if not path:
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [{"text": t, "at": at} for at, t in annotation.held_definitions(entry, json.load(f))]
+
+
 def _defs_for(misplaced, ann):
     """The definitions a shape rule tests: none for a misplaced-definition entry (True), the source clue's for a
-    swapped one (a list), else the annotation's own."""
+    swapped one and this clue's for one defined elsewhere (a list), else the annotation's own."""
     if isinstance(misplaced, list):
         return misplaced
     return [] if misplaced else ann.get("definitions") or []
@@ -631,8 +647,8 @@ def _judged(entry, ann, misplaced, running_text, partner=()):
     import annotation
     return {**ann, "_answer": _answer(entry),
             **({"_insertedAlteration": True} if annotation.inserted_alteration(entry) else {}),
-            **({"definitions": _defs_for(misplaced, ann), "_sourceDefinition": True} if misplaced is not False
-               and misplaced is not None else {}),
+            **({"definitions": _defs_for(misplaced, ann), **({} if entry.get("definitionSource") else {"_sourceDefinition": True})}
+               if misplaced is not False and misplaced is not None else {}),
             **({"_runningText": True} if running_text else {}),
             **({"_partnerSpans": list(partner)} if partner else {})}
 

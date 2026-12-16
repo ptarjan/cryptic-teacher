@@ -370,6 +370,14 @@ bare leaf; its leaves are clue words as written, table abbreviations or lexicon 
 clue place with the definition or another route, bar the one indicator two anagram routes may share
 when only and, or or too stand between their fodders; every shape rule runs on it
 (`annotation.routes`), and the words no route and no definition covers are still judged by linkVocab.
+A preamble may make each clue three clues: one to the answer plus a letter, one to the answer less a letter and one
+to the answer, the last a definition or an anagram (Listener 2284, "Three in One"). The longer and shorter words are
+then routes, `del([Rock]BASALT, T)` and `ins([high ...]BAAL, S)` or `S + [Make believe stuff]CRAM`, and the third
+clue is the `def`, or, when it is an anagram, the first route beside `definedByPreamble`. Only for a clue
+`preambleGrants` gives a one-letter `letterStep` may a further route hold that bare letter, and the word beside it be in
+no table; only with `noDefinition` too may the routes stand without a definition, and be four. Note the added letter
+as the preamble's (`"notes": {"S": "the one letter the preamble says is missing from the shorter word"}`): a bare letter so noted is never
+given its neighbour's clue words. A clue the third clue interrupts is a route for each half, the note saying it reads on.
 `tests/test_also_wordplay.py` holds it.
 
 The rules below are written against the derived fields (`type`, `answer`,
@@ -494,7 +502,7 @@ tree.
   file or correct one. An annotator may not (`check_hand_filed_unchanged`). `tools/preamble_grants.py` reads it.
 - `"device": true` on an indicator-less op: stamped by code (never the annotator) where `preambleGrants` signs
   the op for that clue, or, under a `letterStep`, on a deletion taking only bare letters or a container holding
-  them (`validate_shape_ops.letter_step_ops`, `letter_step_allowed`). `check_device_ops` refuses it anywhere else.
+  them (`validate_shape_ops.letter_step_ops`, `letter_step_allowed`), in `wordplay` and each `alsoWordplay` route. `check_device_ops` refuses it anywhere else.
 - `"device": true` (on a wordplay leaf with no clue words) says its letters come
   from a puzzle-level device that `preamble` or `themeClue` declares, not from a
   clue word: a Genius edge letter, the shared letters of an Azed collision, a
@@ -517,7 +525,9 @@ tree.
   `definitions` quote; the words of this clue that define another entry are left to that entry (they are no
   link words). Strict by default: valid only where the preamble says a definition belongs to another word
   (`definitions.definition_elsewhere`), never beside `wordplaySource`, and a definition takes no indicator of its
-  own there. The puzzle's `definitionSwap.within` (`initial`, `length`, `any`) names the group; `puzzle_integrity`
+  own there. Every reader of those offsets takes the clue from `annotation.definition_clue` (`definitions.held_clues`
+  yields it); the own clue's text can change without them, and an edit of the source clue places them again on write.
+  The puzzle's `definitionSwap.within` (`initial`, `length`, `any`) names the group; `puzzle_integrity`
   flag SWAPPED holds the sources to a permutation within it. `tools/apply_solution.py` lets such a puzzle's fill
   state a definition printed in another clue of the same length.
 - `"definedByPreamble": true` replaces `definitions` on an answer the preamble

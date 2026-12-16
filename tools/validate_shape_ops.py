@@ -564,39 +564,48 @@ def letter_step_ops(tree, allowed):
 def stamp_device_ops(ann, grants, solutions=None):
     """`ann` with `"device": true` set on each checked, indicator-less op the preamble signs for this clue
     (`grants`: device_ops, and letter_step_ops under a letter step), so the rules that want
-    an indicator per op count it as indicated. The
+    an indicator per op count it as indicated, in the wordplay and in each further route (`alsoWordplay`). The
     stamp is added by code, never by the annotator, and only where the preamble states the device;
     check_device_ops refuses it anywhere else. `ann` is returned as it was when nothing is stamped."""
     import puzzle_schema
     ops = device_ops(grants)
-    tree = ann.get("wordplay") if isinstance(ann, dict) else None
     step = letter_steps(grants)
-    if not (ops or step) or not isinstance(tree, dict):
+    if not (ops or step) or not isinstance(ann, dict) or not isinstance(ann.get("wordplay"), dict):
         return ann
-    new = copy.deepcopy(tree)
-    hit = False
-    stepped = letter_step_ops(new, letter_step_allowed(step, solutions)) if step else set()
-    for n in _walk(new):
-        if (n.get("op") in ops or id(n) in stepped) and not n.get("unchecked") and not n.get("indicators") \
-                and not n.get("device"):
-            n["device"] = True
-            hit = True
-    # the schema's key order (it refuses another), `device` after `op`
-    return {**ann, "wordplay": puzzle_schema.order(new, "#/$defs/wordplayNode")} if hit else ann
+
+    def stamped(tree):
+        if not isinstance(tree, dict):
+            return tree
+        new = copy.deepcopy(tree)
+        hit = False
+        stepped = letter_step_ops(new, letter_step_allowed(step, solutions)) if step else set()
+        for n in _walk(new):
+            if (n.get("op") in ops or id(n) in stepped) and not n.get("unchecked") and not n.get("indicators") \
+                    and not n.get("device"):
+                n["device"] = True
+                hit = True
+        # the schema's key order (it refuses another), `device` after `op`
+        return puzzle_schema.order(new, "#/$defs/wordplayNode") if hit else tree
+    first = stamped(ann["wordplay"])
+    was = ann.get(annotation.ALSO)
+    also = [stamped(t) for t in was] if isinstance(was, list) else []
+    if first is ann["wordplay"] and all(a is b for a, b in zip(also, was or ())):
+        return ann
+    return {**ann, "wordplay": first, **({annotation.ALSO: also} if also else {})}
 
 
 def check_device_ops(ann, grants, solutions=None):
     """Names of the ops marked `"device": true` that the preamble does not sign for this clue (an error:
     the marker is a claim about the preamble, never a blanket exemption). A deletion or container that is
-    just the preamble's letter step (letter_step_ops) is signed when the preamble has one."""
+    just the preamble's letter step (letter_step_ops) is signed when the preamble has one. Every route is read."""
     ops = device_ops(grants)
-    tree = ann.get("wordplay") if isinstance(ann, dict) else None
-    if not isinstance(tree, dict):
-        return []
     steps = letter_steps(grants)
-    step = letter_step_ops(tree, letter_step_allowed(steps, solutions)) if steps else set()
-    return sorted({n.get("op") for n in _walk(tree) if n.get("op") and n.get("device") and n.get("op") not in ops
-                   and id(n) not in step})
+    out = set()
+    for tree in annotation.trees(ann if isinstance(ann, dict) else None):
+        step = letter_step_ops(tree, letter_step_allowed(steps, solutions)) if steps else set()
+        out |= {n.get("op") for n in _walk(tree) if n.get("op") and n.get("device") and n.get("op") not in ops
+                and id(n) not in step}
+    return sorted(out)
 
 
 def preamble_ops(tree, ann=None):
@@ -1293,19 +1302,48 @@ def _route_leaf_problem(leaf):
     return f"[{words}] gives {gives}, which is no clue word as written, table abbreviation or lexicon word"
 
 
-def also_route_errors(ann, clue, built):
+def _one_letter_steps(tree, grants):
+    """ids of the leaves a preamble's one-letter step accounts for in a further route: in a deletion, container or
+    charade of two pieces, the one bare letter the preamble adds or drops and the word beside it, whose letters
+    are then the answer's but for that one. Empty without a `letterStep` grant."""
+    steps = letter_steps(grants)
+    if not steps:
+        return set()
+    allowed = letter_step_allowed(steps)
+
+    def bare(p):
+        got = wordplay.letters(p.get("gives") or "")
+        return "op" not in p and not p.get("words") and len(got) == 1 and allowed(got)
+    out = set()
+    for n in _walk(tree):
+        parts = n.get("parts") or []
+        if n.get("op") in ("deletion", "container", "charade") and not n.get("indicators") and len(parts) == 2 \
+                and sum(map(bare, parts)) == 1 and (n["op"] != "deletion" or bare(parts[1])):
+            out |= {id(p) for p in parts if "op" not in p}
+    return out
+
+
+def also_route_errors(ann, clue, built, grants=()):
     """What is wrong with the clue's further routes (`alsoWordplay`), as messages; [] for a clue with one
     route. Each route is a whole wordplay: it gives the answer `built`, is no cryptic, rebus, reverse, phrase or
     bare leaf, its leaves are clue words as written, table abbreviations or lexicon words, and it shares no clue
     place with the definition or another route. The one exception: two anagram routes with the same root
-    indicator, joined only by and, or, too. Shape rules run on every route (validate_shape_warn.shape_warnings)."""
+    indicator, joined only by and, or, too. Shape rules run on every route (validate_shape_warn.shape_warnings).
+
+    `grants` are the preamble's for this clue. A `letterStep` (Listener 2284: each clue leads to the answer's longer
+    and shorter words, one letter more and one fewer) lets a further route hold the one bare letter, and the word
+    beside it be in no table (_one_letter_steps). With `noDefinition` too (the third clue is an anagram, no
+    definition), the routes stand without a definition, and there may be four: the anagram, and one of the two
+    words clued on both sides of it."""
     extra = ann.get(annotation.ALSO)
     if not extra:
         return []
     out = []
-    if not isinstance(ann.get("wordplay"), dict) or not ann.get("definitions"):
+    undefined = ann.get("definedByPreamble") is True and bool(letter_steps(grants)) \
+        and any(preamble_grants.NO_DEFINITION in g["grants"] for g in grants)
+    if not isinstance(ann.get("wordplay"), dict) or not (ann.get("definitions") or undefined):
         return ["alsoWordplay needs a wordplay and a definition beside it"]
-    if len(extra) > 2:
+    if len(extra) > (3 if undefined else 2):
         out.append("alsoWordplay holds at most two further routes")
     ts = annotation.trees(ann)
     names = ["the wordplay"] + [f"alsoWordplay[{k}]" for k in range(len(ts) - 1)]
@@ -1319,9 +1357,10 @@ def also_route_errors(ann, clue, built):
             continue
         if not wordplay.gives(copy.deepcopy(t), built):
             out.append(f"{name} does not give {built}")
+        stepped = _one_letter_steps(t, grants) if k else ()
         for n in _walk(t) if k else ():     # the first route's leaves are the clue's own, judged by every other rule
             for i, p in enumerate(n.get("parts") or []):
-                if "op" in p:
+                if "op" in p or id(p) in stepped:
                     continue
                 got = wordplay.letters(p.get("gives") or "")
                 first = (n["parts"][0] if n.get("parts") else {})
