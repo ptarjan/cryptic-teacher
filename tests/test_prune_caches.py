@@ -62,7 +62,9 @@ check("another family is not touched", [], P.superseded(listed, f"git-store-{C}"
 check("nothing goes when the save is not listed (it failed or was skipped)", [],
       P.superseded(listed[1:], f"og-all-{C}", NOW))
 check("an entry restored in the last minutes stays (a run may be downloading it)", [f"og-all-{A}"],
-      P.superseded([entry(f"og-all-{C}", 1), entry(f"og-all-{B}", 2), entry(f"og-all-{A}", 600)], f"og-all-{C}", NOW))
+      P.superseded([entry(f"og-all-{C}", 1), entry(f"og-all-{B}", 1), entry(f"og-all-{A}", 600)], f"og-all-{C}", NOW))
+check("one the same build restored 99 s before its save goes (git-store, 2026-12-16)", [f"og-all-{B}"],
+      P.superseded([entry(f"og-all-{C}", 0), entry(f"og-all-{B}", 99 / 60)], f"og-all-{C}", NOW))
 check("a slower save of an older commit keeps the newer entry and itself",
       [f"og-all-{A}"], P.superseded([entry(f"og-all-{C}", 5), entry(f"og-all-{B}", 6), entry(f"og-all-{A}", 600)],
                                     f"og-all-{B}", NOW))
@@ -79,11 +81,11 @@ check("an entry with no access time counts as idle", [f"og-all-{A}"],
 
 # 3. The end-of-run sweep covers the run-id families now, and honours the same grace.
 swept = P.stale_families([entry("fetchers-state-2222222222", 1), entry(f"og-all-{C}", 1), entry("fetchers-state-1111111111", 900),
-                          entry(f"og-all-{B}", 2), entry(f"og-all-{A}", 900)], NOW)
+                          entry(f"og-all-{B}", 1), entry(f"og-all-{A}", 900)], NOW)
 check("the sweep takes the older run-id entry and the idle older sha entry only",
       ["fetchers-state-1111111111", f"og-all-{A}"], swept)
 check("without a clock it takes every older entry", [f"og-all-{B}", f"og-all-{A}"],
-      P.stale_families([entry(f"og-all-{C}", 1), entry(f"og-all-{B}", 2), entry(f"og-all-{A}", 900)]))
+      P.stale_families([entry(f"og-all-{C}", 1), entry(f"og-all-{B}", 1), entry(f"og-all-{A}", 900)]))
 
 # 4. The wiring: a save prunes its family at once, in the background beside the deploy.
 bg = (REPO / "tools" / "cache_bg.sh").read_text(encoding="utf-8")

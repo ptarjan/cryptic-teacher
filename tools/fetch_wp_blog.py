@@ -33,6 +33,7 @@ error naming the header — the same trap fifteensquared sets.
 """
 
 import argparse
+import http.client
 import json
 import sys
 import urllib.error
@@ -103,8 +104,21 @@ def get(url):
     """(parsed JSON, response headers). A 200 whose body is not JSON (an empty
     or half-sent answer the site gives now and then) is retried like a dropped
     connection or a busy server's 429 or 5xx (a 503 failed a whole scheduled
-    run, 2026-11-17); see tools/http_fetch.py, which also paces the blogs."""
-    reply = http_fetch.polite_reply(url, parse=json.loads)
+    run, 2026-11-17); see tools/http_fetch.py, which also paces the blogs. What
+    outlasts the retries and is the site's doing is downloads.SourceUnavailable,
+    a deferral; any other HTTP error, or a malformed URL, stays what it is."""
+    try:
+        reply = http_fetch.polite_reply(url, parse=json.loads)
+    except urllib.error.HTTPError as e:
+        if e.code in http_fetch.RETRY_STATUSES:
+            raise downloads.SourceUnavailable(f"{url} -> HTTP {e.code} after every retry") from e
+        raise
+    except json.JSONDecodeError as e:
+        raise downloads.SourceUnavailable(f"{url} answered with a body that is not JSON after every retry ({e})") from e
+    except http.client.InvalidURL:
+        raise
+    except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:
+        raise downloads.SourceUnavailable(f"{url} unreachable after every retry ({type(e).__name__}: {e})") from e
     return reply.value, reply.headers
 
 
@@ -282,7 +296,10 @@ def main():
     if a.comments:
         try:
             last = fetch_comments(blog)
-        except (FetchError, urllib.error.URLError, TimeoutError) as e:
+        except downloads.SourceUnavailable as e:
+            print(f"deferred: fetch_wp_blog {blog.name} --comments: {e}", file=sys.stderr)
+            return downloads.DEFERRED_RC
+        except FetchError as e:
             print(f"ERROR: fetch_wp_blog {blog.name} --comments: {e}", file=sys.stderr)
             return 1
         print(f"comments: {last} month(s) on disk")
@@ -298,21 +315,29 @@ def main():
             return 2
 
     before = len(cached_ids(blog))
-    failed = []
+    failed, deferred = [], []
     for cid, name in wanted.items():
         try:
             fetch_category(blog, cid, name, a.since, a.pages, a.full)
-        except (FetchError, urllib.error.URLError, TimeoutError) as e:
+        except downloads.SourceUnavailable as e:
+            deferred.append(str(e))
+        except FetchError as e:
             failed.append(str(e))
     try:
         fetch_categories(blog)
-    except (urllib.error.URLError, TimeoutError) as e:
+    except downloads.SourceUnavailable as e:
+        deferred.append(f"categories: {e}")
+    except urllib.error.HTTPError as e:
         failed.append(f"categories: {e}")
     after = len(cached_ids(blog))
     print(f"cached {after} post(s), {after - before} new")
     for why in failed:
         print(f"ERROR: fetch_wp_blog {blog.name}: {why}", file=sys.stderr)
-    return 1 if failed else 0
+    for why in deferred:
+        print(f"deferred: fetch_wp_blog {blog.name}: {why}", file=sys.stderr)
+    if failed:
+        return 1
+    return downloads.DEFERRED_RC if deferred else 0
 
 
 if __name__ == "__main__":

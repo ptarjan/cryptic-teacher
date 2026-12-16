@@ -65,6 +65,7 @@ class Site(http.server.BaseHTTPRequestHandler):
 try:
     import downloads
     import fetch_fifteensquared as fsq
+    import fetch_wp_blog as wp
     import http_fetch
     import media_manifest
 
@@ -127,6 +128,40 @@ try:
     check("deferrable returns 75 for a silent blog", 75, downloads.deferrable(silent))
     check("and 75 is DEFERRED_RC", downloads.DEFERRED_RC, 75)
     check("deferrable lets a bug through", "ZeroDivisionError", outcome(downloads.deferrable, lambda: 1 / 0))
+
+    # 4b. fetch_wp_blog.py the same: bigdave44 answered non-JSON four times and turned its fetch red (2026-12-16).
+    local = f"http://127.0.0.1:{server.server_port}/wp-json/wp/v2/posts"
+    for status, body in ((200, b""), (200, b"<html>Just a moment...</html>"), (503, b"down"), (429, b"slow down")):
+        Site.status, Site.body = status, body
+        check(f"fetch_wp_blog.get: {status} {body[:6]!r} that stays is a deferral", "SourceUnavailable", outcome(wp.get, local))
+    for status in (400, 403, 404):   # 400 is "past the last page": callers read its code
+        Site.status, Site.body = status, b"no"
+        check(f"fetch_wp_blog.get: a {status} stays an HTTPError", "HTTPError", outcome(wp.get, local))
+    check("fetch_wp_blog.get: a malformed URL is ours", "InvalidURL", outcome(wp.get, "http://127.0.0.1:%d/x bad"))
+
+    def wp_main(**fakes):
+        """main()'s status for one blog with its fetchers faked; argv and the fetchers are put back."""
+        held, argv = {k: getattr(wp, k) for k in fakes}, sys.argv
+        sys.argv = ["fetch_wp_blog.py", "bigdave44"]
+        for k, v in fakes.items():
+            setattr(wp, k, v)
+        try:
+            return wp.main()
+        finally:
+            sys.argv = argv
+            for k, v in held.items():
+                setattr(wp, k, v)
+
+    def raises(e):
+        def fake(*a):
+            raise e
+        return fake
+    quiet, bad = raises(downloads.SourceUnavailable("silent")), raises(wp.FetchError("HTTP 403"))
+    fine = {"cached_ids": lambda blog: {}, "fetch_category": lambda *a: None, "fetch_categories": lambda *a: None}
+    check("main: all well is 0", 0, wp_main(**fine))
+    check("main: a silent blog is 75", 75, wp_main(**{**fine, "fetch_category": quiet}))
+    check("main: a silent category list is 75", 75, wp_main(**{**fine, "fetch_categories": quiet}))
+    check("main: a real failure beside a silence is 1", 1, wp_main(**{**fine, "fetch_category": bad, "fetch_categories": quiet}))
 
     # 5. Uncaught, in a fresh process: exit 75 with one quiet line, no traceback; a bug exits 1 with one.
     def run(code):

@@ -36,7 +36,10 @@ import sys
 from datetime import UTC, datetime
 
 KEEP_FAMILIES = ("ci-results",)
-GRACE_SECONDS = 300
+#: The largest entry (og-all, 2.2 GB) downloads in well under a minute. The build saves each family
+#: 99 to 240 s after it restored the older entry (2026-12-16), so 300 s spared every one of them,
+#: both generations stood at once (10.6 GB) and the small caches were evicted all the same.
+GRACE_SECONDS = 90
 
 
 def listing(*args):
