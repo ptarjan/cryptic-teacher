@@ -302,6 +302,38 @@ check("a number dated more than 12 weeks before the feed starts is before it; wi
       f"{[f.near_feed_start([datetime.date(2014, m, d)]) for m, d in ((7, 1), (9, 6), (11, 8))]} "
       f"{len(f.first_saturdays())} {f.first_saturdays()[0]}")
 
+def swept():
+    """The sweep probes each id of a date's window once, retries what failed (a failure is no
+    miss), caches any puzzle and records its coverage."""
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    f.CACHE, f.LIST_LOCK, f.SWEPT = tmp, tmp / "lock", tmp / "swept.txt"
+    day = datetime.date(2016, 3, 12)
+    ids = {day - datetime.timedelta(days=2): [100], day + datetime.timedelta(days=3): [110],
+           day: [999]}
+    calls = {}
+
+    def fake(date, pid):
+        calls[pid] = calls.get(pid, 0) + 1
+        if pid == 1080:  # the first request fails, the retry answers
+            return (None, False) if calls[pid] == 1 else ({"copy": {"title": "Cryptic Jumbo 1196"}}, True)
+        return (None, True)
+
+    class Pool:
+        map = staticmethod(lambda fn, xs: [fn(x) for x in xs])
+
+    f.fetch_result = fake
+    out = f.sweep([day], Pool, ids, log=lambda s: None)
+    return (f"{f.sweep_window(day, ids)} {out[day]} {calls[1080]} "
+            f"{sorted(x.name for x in tmp.glob('*.json'))} {f.sweep_window(datetime.date(2010, 1, 1), ids)} "
+            f"{len(f.sweep_dates(datetime.date(2015, 12, 20), datetime.date(2015, 12, 31)))}")
+
+
+check("the sweep probes the window (known ids either side of the date, not its own, plus 1000), "
+      "retries a failed request, caches what it finds and covers the date; Saturdays and "
+      "Christmas days are swept",
+      "(1, 1110) (1, 1110, 1110, 1, 0) 2 ['20160312-1080.json'] None 5", swept())
+
 check("a title with the number alone still numbers the puzzle",
       "[1296, 3000, 26826, 1284]",
       str([f.number_of({"copy": {"title": t}}) for t in (

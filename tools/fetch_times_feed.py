@@ -116,6 +116,13 @@ MAX_REFUSED = 5
 
 def fetch(date, pid):
     """The feed's data for (date, id), or None where the pair is not a puzzle."""
+    return fetch_result(date, pid)[0]
+
+
+def fetch_result(date, pid):
+    """(data, answered): the feed's data for (date, id) or None, and whether the
+    host really answered (200, or 403/404 for "not a puzzle"). A request that
+    failed or was refused after its retries is (None, False): not a miss."""
     url = URL.format(date=date.strftime("%Y%m%d"), id=pid)
     for _ in range(3):
         try:
@@ -125,14 +132,14 @@ def fetch(date, pid):
             policy = http_fetch.policy_for(url)
             req = urllib.request.Request(url, headers={"User-Agent": policy.ua})
             with urllib.request.urlopen(req, timeout=policy.timeout) as r:
-                return json.loads(r.read())["data"]
+                return json.loads(r.read())["data"], True
         except urllib.error.HTTPError as e:
             if e.code in (403, 404):
-                return None
+                return None, True
             REFUSED.append(e.code)
         except (urllib.error.URLError, TimeoutError, ValueError):
             continue
-    return None
+    return None, False
 
 
 def kind_of(data):
@@ -928,6 +935,79 @@ def calibrate(start, weeks, pool, log=print):
     return found
 
 
+#: Dates besides Saturdays on which a Jumbo has printed: the days round Christmas
+#: and New Year, and the bank holidays of 2014-2016 (Easter, May, spring, August).
+SWEEP_HOLIDAYS = tuple(datetime.date(*d) for d in (
+    (2014, 12, 24), (2014, 12, 25), (2014, 12, 26), (2014, 12, 27), (2014, 12, 28), (2015, 1, 1),
+    (2015, 1, 2), (2015, 4, 3), (2015, 4, 6), (2015, 5, 4), (2015, 5, 25), (2015, 8, 31),
+    (2015, 12, 24), (2015, 12, 25), (2015, 12, 26), (2015, 12, 27), (2015, 12, 28), (2016, 1, 1),
+    (2016, 1, 2), (2016, 3, 25), (2016, 3, 28), (2016, 5, 2), (2016, 5, 30)))
+#: Ids either side of the known ones (those of the days round, other types)
+#: the sweep also probes: Jumbo ids sat 700 above the Daily's in 2016 and 226
+#: below it in 2017.
+SWEEP_MARGIN = 1000
+SWEEP_NEAR_DAYS = 10
+SWEPT = CACHE / "jumbo-sweep-covered.txt"
+
+
+def sweep_dates(lo, hi):
+    """Every Saturday from `lo` to `hi`, and the SWEEP_HOLIDAYS in that span, in date order."""
+    days = {lo + datetime.timedelta(days=k) for k in range((hi - lo).days + 1)
+            if (lo + datetime.timedelta(days=k)).weekday() == 5}
+    return sorted(days | {d for d in SWEEP_HOLIDAYS if lo <= d <= hi})
+
+
+def sweep_window(date, ids_by_date):
+    """(lo, hi) ids to probe on `date`: those the days round it (not itself) hold,
+    plus SWEEP_MARGIN either side; None where no id is known near."""
+    near = [i for k in range(-SWEEP_NEAR_DAYS, SWEEP_NEAR_DAYS + 1) if k
+            for i in ids_by_date.get(date + datetime.timedelta(days=k), [])]
+    return (max(1, min(near) - SWEEP_MARGIN), max(near) + SWEEP_MARGIN) if near else None
+
+
+def sweep(dates, pool, ids_by_date, log=print):
+    """Probe every id of each date's window once, cache every puzzle met (any
+    type), retry the requests that failed, and record the date, window, probes,
+    puzzles and unresolved errors in SWEPT: a date with errors left is not covered.
+    Returns {date: (lo, hi, probes, hits, errors)}."""
+    out = {}
+    for date in dates:
+        window = sweep_window(date, ids_by_date)
+        if window is None:
+            log(f"{date}: no id known within {SWEEP_NEAR_DAYS} days; not swept")
+            continue
+        lo, hi = window
+        ids = list(range(lo, hi + 1))
+        hits, bad = [], []
+        for at in range(0, len(ids), CHUNK):
+            chunk = ids[at:at + CHUNK]
+            for i, (data, ok) in zip(chunk, pool.map(lambda i: fetch_result(date, i), chunk)):
+                if data:
+                    hits.append((i, data))
+                elif not ok:
+                    bad.append(i)
+            if len(REFUSED) > MAX_REFUSED:
+                raise RuntimeError(f"the feed answered {sorted(set(REFUSED))}; stopped")
+        for i in list(bad):
+            data, ok = fetch_result(date, i)
+            if ok:
+                bad.remove(i)
+                if data:
+                    hits.append((i, data))
+        for i, data in hits:
+            durable(lambda i=i, data=data: None if cache_path(date, i).exists() else
+                    cache_path(date, i).write_text(json.dumps(data, ensure_ascii=False),
+                                                   encoding="utf-8"), log)
+        titles = "; ".join(f"{i} {d['copy'].get('title')!r}" for i, d in sorted(hits, key=lambda h: h[0])
+                           if "jumbo" in (d["copy"].get("title") or "").lower())
+        line = (f"{date} ids {lo}-{hi}: {len(ids)} probes, {len(hits)} puzzles, "
+                f"{len(bad)} unanswered" + (f"; Jumbos {titles}" if titles else ""))
+        log(line)
+        durable(lambda line=line: open(SWEPT, "a").write(line + "\n"), log)
+        out[date] = (lo, hi, len(ids), len(hits), len(bad))
+    return out
+
+
 def scan(date, lo, hi, pool, log=print):
     """Probe every id lo..hi on the one `date`, caching and logging every puzzle
     the feed answers (type and title). Returns the probe count."""
@@ -983,6 +1063,9 @@ def main(argv=None):
                     "feed has each week (see --weeks)")
     ap.add_argument("--scan", nargs=3, metavar=("DATE", "LO", "HI"),
                     help="probe every id LO..HI on one date, caching what answers")
+    ap.add_argument("--sweep", nargs="*", metavar="DATE",
+                    help="sweep by date: two dates FROM TO sweep every Saturday and holiday "
+                    "between; any other number lists the dates to sweep")
     ap.add_argument("--weeks", type=int, default=-52,
                     help="weeks for --calibrate: negative walks back, positive forward")
     ap.add_argument("--ascending", action="store_true",
@@ -1050,6 +1133,14 @@ def main(argv=None):
         durable(lambda: CACHE.mkdir(parents=True, exist_ok=True))
         with concurrent.futures.ThreadPoolExecutor(a.threads) as pool:
             calibrate(start, a.weeks, pool, log=lambda s: print(s, flush=True))
+    if a.sweep:
+        given = [datetime.date.fromisoformat(x) for x in a.sweep]
+        days = sweep_dates(*given) if len(given) == 2 and given[0] < given[1] and \
+            (given[1] - given[0]).days > 14 else sorted(given)
+        durable(lambda: CACHE.mkdir(parents=True, exist_ok=True))
+        ids = durable(cache_ids)
+        with concurrent.futures.ThreadPoolExecutor(a.threads) as pool:
+            sweep(days, pool, ids, log=lambda s: print(s, flush=True))
     if a.scan:
         day = datetime.date.fromisoformat(a.scan[0])
         durable(lambda: CACHE.mkdir(parents=True, exist_ok=True))
