@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "BAEDEKER",
    "2-down": "ALLOCATE",
@@ -44,8 +44,18 @@
    "24-down": "REAR",
    "26-across": "TEACHEST",
    "27-across": "SHIPYARD"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "HAWAII",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +69,61 @@
     "text": "\"Tubby\" tradesman takes in Dee's letters as a guide",
     "enumeration": "8"
    },
-   "solution": "BAEDEKER"
+   "solution": "BAEDEKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a guide",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 18,
+       "note": "to take something in is to swallow it, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "\"Tubby\" tradesman",
+       "at": 0,
+       "gives": "BAKER",
+       "note": "in the nursery rhyme 'Rub-a-dub-dub, three men in a tub', they are the butcher, the baker and the candlestick-maker"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "letters",
+         "at": 33,
+         "note": "offering only the letters, rather than the word itself, leaves their order open"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dee's",
+         "at": 27,
+         "gives": "DEE",
+         "note": "the name Dee, without its possessive ending"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plump shopkeeper uses a friend's correspondence to show the way.",
+     "walkthrough": "'Tubby' suggests a fat man, but the quotation marks hint at somebody found in a tub: one of the three men in the nursery rhyme 'Rub-a-dub-dub'.",
+     "definitionFit": "Karl Baedeker's German firm published such famous travel handbooks that his surname became a word for any of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tubby"
+    }
+   }
   },
   {
    "number": 2,
@@ -73,7 +137,39 @@
     "text": "Share out lace, a lot needing repair",
     "enumeration": "8"
    },
-   "solution": "ALLOCATE"
+   "solution": "ALLOCATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Share out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needing repair",
+       "at": 22,
+       "note": "something needing repair is broken and must be put back together, so the letters are rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lace, a lot",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Distribute the lacework, much of which is torn.",
+     "definitionFit": "To share something out is to assign portions of it to different people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Share"
+    }
+   }
   },
   {
    "number": 3,
@@ -87,7 +183,30 @@
     "text": "Removal from office recognized by Archimedes",
     "enumeration": "12"
    },
-   "solution": "DISPLACEMENT"
+   "solution": "DISPLACEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Removal from office",
+      "at": 0,
+      "meaning": "being ousted from a post and supplanted by somebody else"
+     },
+     {
+      "text": "recognized by Archimedes",
+      "at": 20,
+      "meaning": "the Greek thinker saw in his bath that a body in water pushes aside its own volume of it"
+     }
+    ],
+    "explanation": {
+     "surface": "The ancient Greek scientist notices that somebody has been sacked.",
+     "walkthrough": "Archimedes is the one who cried 'Eureka!' on seeing his bath water rise; the clue wants the physical principle, not a political observation.",
+     "definitionFit": "Ousting someone from a post is one sense; the water pushed aside by a submerged body is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recognized"
+    }
+   }
   },
   {
    "number": 4,
@@ -101,7 +220,41 @@
     "text": "Force and motion study of cows with muscular spasms",
     "enumeration": "8"
    },
-   "solution": "KINETICS"
+   "solution": "KINETICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Force and motion study",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cows",
+       "at": 26,
+       "gives": "KINE",
+       "note": "kine is an old plural word for cattle"
+      },
+      {
+       "words": "muscular spasms",
+       "at": 36,
+       "gives": "TICS",
+       "note": "tics are involuntary twitches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist investigates how twitching cattle move.",
+     "definitionFit": "This branch of mechanics deals with how bodies move under the forces acting on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cows"
+    }
+   }
   },
   {
    "number": 5,
@@ -115,7 +268,30 @@
     "text": "Sporting official may help us get a job",
     "enumeration": "7"
    },
-   "solution": "REFEREE"
+   "solution": "REFEREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sporting official",
+      "at": 0,
+      "meaning": "the person with the whistle who enforces the rules of a match"
+     },
+     {
+      "text": "may help us get a job",
+      "at": 18,
+      "meaning": "someone who vouches for a candidate's character and ability to an employer"
+     }
+    ],
+    "explanation": {
+     "surface": "A man from the world of sport might find us work.",
+     "walkthrough": "The second half is a phrase about what such a person does: in Britain, whoever writes a testimonial for a job applicant has the same title as the one with the whistle.",
+     "definitionFit": "One sense controls a football or boxing match; the other supplies a testimonial for an applicant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "official"
+    }
+   }
   },
   {
    "number": 6,
@@ -129,7 +305,41 @@
     "text": "Mobled queen, ambassador to a W Indian island",
     "enumeration": "6"
    },
-   "solution": "HECUBA"
+   "solution": "HECUBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mobled queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ambassador",
+       "at": 14,
+       "gives": "HE",
+       "note": "HE stands for His or Her Excellency, an ambassador's title"
+      },
+      {
+       "words": "W Indian island",
+       "at": 30,
+       "gives": "CUBA",
+       "note": "Cuba is the largest island of the West Indies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A muffled queen is sent as envoy to the Caribbean.",
+     "walkthrough": "'Mobled' means muffled about the head, and is remembered from Hamlet, where the First Player speaks of 'the mobled queen' and Polonius approves the phrase.",
+     "definitionFit": "In Hamlet the Player's speech on the fall of Troy uses this phrase for Priam's wife."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ambassador"
+    }
+   }
   },
   {
    "number": 7,
@@ -143,7 +353,45 @@
     "text": "Opposed to the curtailment of a singular prank",
     "enumeration": "4"
    },
-   "solution": "ANTI"
+   "solution": "ANTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposed to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the curtailment of",
+       "at": 11,
+       "note": "to curtail something is to cut it short, so the end comes off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a singular prank",
+       "at": 30,
+       "gives": "ANTIC",
+       "note": "an antic is a caper, though the word is usually met in the plural"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to a remarkable practical joke being cut short.",
+     "walkthrough": "'Singular' looks like 'remarkable', but it is grammatical: antics normally come in the plural, and here only one is wanted.",
+     "definitionFit": "Someone against a policy or a person can be described with this short prefix turned preposition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "singular"
+    }
+   }
   },
   {
    "number": 8,
@@ -157,7 +405,39 @@
     "text": "Assembly of cars here for investigation",
     "enumeration": "8"
    },
-   "solution": "RESEARCH"
+   "solution": "RESEARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "investigation",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Assembly of",
+       "at": 0,
+       "note": "assembly is putting parts together, so the letters are fitted into a new whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cars here",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vehicles are gathered in one place so that they can be examined.",
+     "definitionFit": "Both words describe a systematic inquiry to establish facts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Assembly"
+    }
+   }
   },
   {
    "number": 9,
@@ -171,7 +451,30 @@
     "text": "Refinement Pussy observed in the Owl",
     "enumeration": "8"
    },
-   "solution": "ELEGANCE"
+   "solution": "ELEGANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refinement",
+      "at": 0,
+      "meaning": "grace and good taste in style or manners"
+     },
+     {
+      "text": "Pussy observed in the Owl",
+      "at": 11,
+      "meaning": "in Edward Lear's nonsense poem the cat compliments the bird on being a graceful fowl who sings charmingly"
+     }
+    ],
+    "explanation": {
+     "surface": "A cat notices how polished a bird is.",
+     "walkthrough": "The second half quotes Lear's 'The Owl and the Pussy-cat': 'Pussy said to the Owl, \"You elegant fowl! How charmingly sweet you sing!\"'",
+     "definitionFit": "Tasteful grace is the plain sense; it is also the quality for which Lear's cat praises her feathered companion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "observed"
+    }
+   }
   },
   {
    "number": 10,
@@ -185,7 +488,45 @@
     "text": "Almost lost to charity",
     "enumeration": "4"
    },
-   "solution": "ALMS"
+   "solution": "ALMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "charity",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost",
+       "at": 7,
+       "note": "something lost has gone missing, so some letters disappear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Almost",
+       "at": 0
+      },
+      {
+       "gives": "O"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A good cause very nearly missed out on a donation.",
+     "definitionFit": "Money or food given to the poor is a form of charitable relief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Almost"
+    }
+   }
   },
   {
    "number": 11,
@@ -199,7 +540,56 @@
     "text": "It's necessary before sapper is quite organized",
     "enumeration": "12"
    },
-   "solution": "PREREQUISITE"
+   "solution": "PREREQUISITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's necessary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 15,
+       "gives": "PRE",
+       "note": "pre- is a prefix meaning earlier than"
+      },
+      {
+       "words": "sapper",
+       "at": 22,
+       "gives": "RE",
+       "note": "RE stands for Royal Engineers, the British Army corps whose soldiers are called sappers"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "organized",
+         "at": 38,
+         "note": "to organize things is to put them into a new order, so the letters are arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is quite",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army engineer needs something first in order to be efficient.",
+     "definitionFit": "Something required in advance, before anything else can happen, is a necessity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
+   }
   },
   {
    "number": 12,
@@ -212,7 +602,44 @@
    "clue": {
     "text": "Said to have observed a £500 purchase by the zoo?"
    },
-   "solution": "SPIDERMONKEY"
+   "solution": "SPIDERMONKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "purchase by the zoo",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SPIDERMONKEY",
+     "indicators": [
+      {
+       "text": "Said",
+       "at": 0,
+       "note": "something said is spoken, so it is taken by ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to have observed a £500",
+       "at": 5,
+       "gives": "SPIEDAMONKEY",
+       "note": "to have caught sight of something is to have spied it, and £500 is a monkey in British betting slang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The zoo is rumoured to have noticed something costing five hundred pounds.",
+     "walkthrough": "A 'monkey' is British betting slang for £500, so the sum of money turns into an animal as soon as the phrase is spoken.",
+     "definitionFit": "This long-limbed South American primate is an animal that a menagerie might buy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "£500"
+    }
+   }
   },
   {
    "number": 13,
@@ -226,7 +653,34 @@
     "text": "Represented by the last of fifty stars",
     "enumeration": "6"
    },
-   "solution": "HAWAII"
+   "solution": "HAWAII",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Represented by the last of fifty stars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Represented by the last of fifty stars",
+       "at": 0,
+       "note": "the American flag has one star for each state, and the fiftieth was added for the most recent to join, in 1959"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final celebrity in a long line acts on somebody's behalf.",
+     "walkthrough": "'Stars' could be film actors or lights in the sky, and 'last of fifty' could be the letter Y; they are the stars of the Stars and Stripes.",
+     "definitionFit": "This Pacific archipelago was the fiftieth state to join the Union, so the newest star on the flag is its own."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "stars"
+    }
+   }
   },
   {
    "number": 14,
@@ -240,7 +694,47 @@
     "text": "Paper producer, formerly an underground worker",
     "enumeration": "8"
    },
-   "solution": "EXAMINER"
+   "solution": "EXAMINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paper producer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "formerly",
+       "at": 16,
+       "gives": "EX",
+       "note": "ex- is a prefix meaning former"
+      },
+      {
+       "words": "an",
+       "at": 25,
+       "gives": "A",
+       "note": "the indefinite article, in its other form"
+      },
+      {
+       "words": "underground worker",
+       "at": 28,
+       "gives": "MINER",
+       "note": "a miner digs below the surface for coal or ore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who now makes paper used to work down a pit.",
+     "walkthrough": "The paper is not made in a mill: it is the kind that candidates sit in a hall and answer.",
+     "definitionFit": "Someone who sets a school or university test produces the question paper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Paper"
+    }
+   }
   },
   {
    "number": 15,
@@ -254,7 +748,41 @@
     "text": "The opposite to a Gaelic clergyman?",
     "enumeration": "7"
    },
-   "solution": "REVERSE"
+   "solution": "REVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The opposite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "clergyman",
+       "at": 25,
+       "gives": "REV",
+       "note": "Rev is short for Reverend, a minister's title"
+      },
+      {
+       "words": "Gaelic",
+       "at": 18,
+       "gives": "ERSE",
+       "note": "Erse is an old name for the Gaelic language of Scotland or Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is the very antithesis of a Scottish or Irish priest.",
+     "walkthrough": "The clue names the two pieces as English would, adjective first; the answer puts the title first, as if addressing a minister by the surname Erse.",
+     "definitionFit": "Each can mean the contrary, as in 'quite the opposite' said of a claim."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gaelic"
+    }
+   }
   },
   {
    "number": 15,
@@ -267,6 +795,41 @@
    "clue": {
     "text": "Extortionate greed takes artist to Pittsburgh, perhaps",
     "enumeration": "8"
+   },
+   "solution": "RAPACITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extortionate greed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "artist",
+       "at": 25,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of the Royal Academy of Arts in London"
+      },
+      {
+       "words": "Pittsburgh, perhaps",
+       "at": 35,
+       "gives": "PACITY",
+       "note": "Pittsburgh is in Pennsylvania, abbreviated PA, so it is an example of a PA city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter's lust for money leads to an American steel town.",
+     "walkthrough": "'Perhaps' marks Pittsburgh as one example: Philadelphia would have served as well.",
+     "definitionFit": "A grasping, predatory desire for money or goods is meant, from the Latin for 'seizing'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pittsburgh"
+    }
    }
   },
   {
@@ -281,7 +844,40 @@
     "text": "Man-eater's description, eg, or his misrepresentation",
     "enumeration": "7"
    },
-   "solution": "OGREISH"
+   "solution": "OGREISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man-eater's description",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misrepresentation",
+       "at": 36,
+       "note": "to misrepresent something is to give a false picture of it, so the letters appear in a wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eg, or his",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An account of a cannibal might be his own distortion of the facts.",
+     "walkthrough": "'Man-eater' may suggest a tiger or a seductress; it is the giant of fairy tales.",
+     "definitionFit": "An ogre is a giant of folklore that feeds on human flesh, so this adjective describes one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Man-eater's"
+    }
+   }
   },
   {
    "number": 17,
@@ -295,7 +891,65 @@
     "text": "They're blooming pleased with oil output, one understands",
     "enumeration": "8"
    },
-   "solution": "GLADIOLI"
+   "solution": "GLADIOLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're blooming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "understands",
+       "at": 46,
+       "note": "split as 'under-stands', it says that something stands beneath the rest, as it can in a down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pleased",
+       "at": 17,
+       "gives": "GLAD",
+       "note": "glad means pleased"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "output",
+         "at": 34,
+         "note": "what is put out has been turned out in some new form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oil",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 42,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems that some people are very happy with how much oil is produced.",
+     "walkthrough": "'Blooming' sounds like a mild British oath, but is meant literally, and 'understands' is to be split: in a down entry something can stand under the rest.",
+     "definitionFit": "These tall garden plants of the iris family carry spikes of showy flowers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "understands"
+    }
+   }
   },
   {
    "number": 18,
@@ -309,7 +963,48 @@
     "text": "Villainous-looking relation around Islington area",
     "enumeration": "8"
    },
-   "solution": "SINISTER"
+   "solution": "SINISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Villainous-looking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 28,
+       "note": "around means on either side of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "relation",
+       "at": 19,
+       "gives": "SISTER",
+       "note": "a sister is a member of one's family"
+      },
+      {
+       "words": "Islington area",
+       "at": 35,
+       "gives": "NI",
+       "note": "Islington is in the London postal district N1, with the figure 1 written as the letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shady family member hangs about in north London.",
+     "walkthrough": "Islington is a district of north London, and its postcode begins N1; the figure is read as a letter.",
+     "definitionFit": "Someone with a menacing, evil appearance fits both words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "area"
+    }
+   }
   },
   {
    "number": 19,
@@ -323,7 +1018,30 @@
     "text": "Poets play stringed instruments",
     "enumeration": "7"
    },
-   "solution": "LYRISTS"
+   "solution": "LYRISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poets",
+      "at": 0,
+      "meaning": "writers of short, song-like verse"
+     },
+     {
+      "text": "play stringed instruments",
+      "at": 6,
+      "meaning": "a phrase for what these musicians do: they pluck a small harp of ancient Greece"
+     }
+    ],
+    "explanation": {
+     "surface": "Writers of verse perform on violins and guitars.",
+     "walkthrough": "The second half says what such people do, so supply 'they' before it.",
+     "definitionFit": "The word covers writers of lyric verse, and also musicians who pluck the ancient Greek harp."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 20,
@@ -336,6 +1054,51 @@
    "clue": {
     "text": "Snoops half pertly, like Becket",
     "enumeration": "8"
+   },
+   "solution": "PRIESTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like Becket",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Snoops",
+       "at": 0,
+       "gives": "PRIES",
+       "note": "to pry is to snoop, so someone who snoops pries"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 7,
+         "note": "half means only three of the six letters are used, here the later three"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pertly",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pokes about rather cheekily, as Becket did.",
+     "walkthrough": "Thomas Becket was the Archbishop of Canterbury murdered in his cathedral in 1170; 'like' means 'in the manner of' such a man.",
+     "definitionFit": "Thomas Becket was a clergyman, an Archbishop of Canterbury, so this adjective describes him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Snoops"
+    }
    }
   },
   {
@@ -350,7 +1113,34 @@
     "text": "Merchant may be at sea",
     "enumeration": "6"
    },
-   "solution": "TRADER"
+   "solution": "TRADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Merchant may be at sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Merchant may be at sea",
+       "at": 0,
+       "note": "the word for a dealer is also used for a vessel that carries cargo, so this one could be sailing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper is possibly rather confused.",
+     "walkthrough": "'At sea' looks like 'confused', or an anagram signal, but it is literal: the word names a commercial vessel as well as a person.",
+     "definitionFit": "Someone who buys and sells has this name, and so does a ship engaged in commerce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 22,
@@ -364,7 +1154,41 @@
     "text": "Old man's variety of tree",
     "enumeration": "6"
    },
-   "solution": "ALMOND"
+   "solution": "ALMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tree",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety of",
+       "at": 10,
+       "note": "a variety is a different form of something, so the letters take another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old man's",
+       "at": 0,
+       "gives": "OLDMAN",
+       "note": "the two words without the possessive ending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly fellow has his own special type of tree.",
+     "definitionFit": "It is a small relative of the peach, grown for its edible nuts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 23,
@@ -378,7 +1202,34 @@
     "text": "Aeneas did love such a queen",
     "enumeration": "12"
    },
-   "solution": "CARTHAGINIAN"
+   "solution": "CARTHAGINIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aeneas did love such a queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Aeneas did love such a queen",
+       "at": 0,
+       "note": "in Virgil's epic the Trojan hero has an affair with the ruler of a North African city, and the word wanted says where she was from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Trojan hero once fell for a royal lady of this sort.",
+     "walkthrough": "Virgil's queen is named in the clue too: 'did' followed by 'love', a zero score in tennis, spells Dido. The answer is her nationality, not her name.",
+     "definitionFit": "Dido, whom Aeneas loved and left, ruled Carthage, so this adjective describes her."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 24,
@@ -392,7 +1243,30 @@
     "text": "Breed to bring up at last",
     "enumeration": "4"
    },
-   "solution": "REAR"
+   "solution": "REAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breed",
+      "at": 0,
+      "meaning": "to raise animals or children"
+     },
+     {
+      "text": "to bring up at last",
+      "at": 6,
+      "meaning": "what one is said to 'bring up' when coming last in a procession"
+     }
+    ],
+    "explanation": {
+     "surface": "A farmer finally gets round to raising animals.",
+     "walkthrough": "'Bring up' looks like a second way of saying 'raise', but with 'at last' it points to the set phrase for being at the tail of a line.",
+     "definitionFit": "To raise livestock is one sense; the back of a procession, brought up by whoever comes last, is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bring"
+    }
+   }
   },
   {
    "number": 25,
@@ -405,6 +1279,41 @@
    "clue": {
     "text": "Clothing 'e gives a bird",
     "enumeration": "4"
+   },
+   "solution": "KITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bird",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Clothing",
+       "at": 0,
+       "gives": "KIT",
+       "note": "kit is an informal British word for clothes, especially sports clothes"
+      },
+      {
+       "words": "'e",
+       "at": 9,
+       "gives": "E",
+       "note": "'he' with its H dropped, as a Cockney might say it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney makes a present of clothes to a young woman.",
+     "walkthrough": "'Bird' is British slang for a young woman, which is how it first reads; here it has feathers.",
+     "definitionFit": "This is a bird of prey with long wings and a forked tail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -425,7 +1334,31 @@
      }
     ]
    },
-   "solution": "TEACHEST"
+   "solution": "TEACHEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dost instruct",
+      "at": 0,
+      "meaning": "the old form of the verb that goes with 'thou', meaning 'give lessons'"
+     },
+     {
+      "text": "leaves to be stored herein",
+      "at": 14,
+      "meaning": "a large wooden box, lined with metal foil, in which dried leaves for a hot drink were shipped"
+     }
+    ],
+    "explanation": {
+     "surface": "Do you give orders for foliage to be kept in this place?",
+     "walkthrough": "'Dost' calls for the old verb ending that goes with 'thou'. The leaves are the kind that end up in a teapot.",
+     "definitionFit": "Thou who givest lessons dost this; split in two, it is a wooden box for a dried crop from India or China."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 27,
@@ -439,7 +1372,49 @@
     "text": "CID follow 21 perhaps on the Clyde",
     "enumeration": "8"
    },
-   "solution": "SHIPYARD"
+   "solution": "SHIPYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perhaps on the Clyde",
+      "at": 14,
+      "note": "a phrase saying where such a place may be found, not a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 4,
+       "note": "to follow is to come behind, so one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "21",
+       "at": 11,
+       "gives": "SHIP",
+       "note": "the answer at 21 down can be a merchant vessel"
+      },
+      {
+       "words": "CID",
+       "at": 0,
+       "gives": "YARD",
+       "note": "the Criminal Investigation Department is the detective branch of London's police, known from its headquarters as Scotland Yard, or the Yard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Detectives tail a suspect numbered 21, possibly by a Scottish river.",
+     "walkthrough": "The Clyde is the river that runs through Glasgow, long famous for building ocean liners.",
+     "definitionFit": "The river at Glasgow was a great centre of vessel-building, so a works of this kind may well stand there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
+   }
   }
  ]
 }
