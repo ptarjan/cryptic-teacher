@@ -15,8 +15,62 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "TOPAZ",
+   "2-down": "PATIO",
+   "3-down": "ZEPHANIAH",
+   "4-across": "CATECHISM",
+   "4-down": "CATTY",
+   "5-down": "TURNSTONE",
+   "6-down": "CABLE",
+   "7-down": "INCIDENCE",
+   "8-down": "MONEY",
+   "9-across": "ANTIPATER",
+   "10-across": "BACON",
+   "11-across": "AROMA",
+   "12-across": "YESTERDAY",
+   "15-down": "SARTORIAL",
+   "16-across": "ORDINAL",
+   "17-down": "DRIVELLER",
+   "18-down": "LYTTELTON",
+   "19-across": "RANCHER",
+   "20-across": "EMINENT",
+   "21-across": "BLACKMORE",
+   "21-down": "BUSTS",
+   "22-down": "KEDAR",
+   "23-down": "EPSOM",
+   "24-across": "EAGLE",
+   "25-down": "GREED",
+   "26-across": "SOLID",
+   "27-across": "INSOLVENT",
+   "28-across": "SUGARPLUM",
+   "29-across": "REDAN"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "TRAFALGAR",
+    "sure": 99,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "GOBLINS",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "BANDARLOG",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,10 +81,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Here one gets to the sum and then briefly has early the whole range turner",
+    "text": "Here one gets to the summit and then briefly has the whole range",
     "enumeration": "5"
    },
-   "solution": "TOPAZ"
+   "solution": "TOPAZ",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Here one gets to the summit",
+       "at": 0,
+       "gives": "TOP",
+       "note": "the summit of a hill is its highest point"
+      },
+      {
+       "words": "and then briefly has the whole range",
+       "at": 28,
+       "gives": "AZ",
+       "note": "A to Z stands for everything from start to finish, written here in its shortest form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A climber reaches the peak and has every mountain in view.",
+     "walkthrough": "'Range' and 'summit' suggest mountains, but the range is the alphabet. The clue has no definition: every word goes to building the gemstone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "range"
+    }
+   }
   },
   {
    "number": 1,
@@ -41,8 +123,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "\" Bluish mid the burning water full in face. -lay\" (Browning)",
+    "text": "\"Bluish mid the burning water full in face ____ lay\" (Browning)",
     "enumeration": "9"
+   },
+   "solution": "TRAFALGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bluish mid the burning water full in face ____ lay",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bluish mid the burning water full in face ____ lay",
+       "at": 1,
+       "note": "a line of Browning with a place name missing: a cape on the Spanish coast, seen from the sea at sunset"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from 'Home-Thoughts, from the Sea', which also names Cape St Vincent, Cadiz and Gibraltar, all with naval memories for the British.",
+     "definitionFit": "The missing word is the Spanish cape off which Nelson won his last battle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -57,7 +165,41 @@
     "text": "No occupation without it",
     "enumeration": "5"
    },
-   "solution": "PATIO"
+   "solution": "PATIO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "paired with the later words, it says the thing is always found inside the other"
+      },
+      {
+       "text": "without it",
+       "at": 14,
+       "note": "if a word cannot do without something, that something must be contained in it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "occupation",
+       "at": 3,
+       "gives": "PATIO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody could have a job unless they had this.",
+     "walkthrough": "It sounds like a riddle about work, but it is about the word itself. The clue has no definition: the answer is a paved area beside a house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "occupation"
+    }
+   }
   },
   {
    "number": 3,
@@ -71,7 +213,32 @@
     "text": "The son of Cushi",
     "enumeration": "9"
    },
-   "solution": "ZEPHANIAH"
+   "solution": "ZEPHANIAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The son of Cushi",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The son of Cushi",
+       "at": 0,
+       "note": "a Hebrew prophet whose Old Testament book opens by naming his father"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is Bible knowledge: the prophet's short book opens by tracing his family back four generations, beginning with Cushi.",
+     "definitionFit": "The first verse of this prophet's book in the Old Testament gives his father as Cushi."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +252,34 @@
     "text": "So to speak, a very questionable business",
     "enumeration": "9"
    },
-   "solution": "CATECHISM"
+   "solution": "CATECHISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So to speak, a very questionable business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So to speak, a very questionable business",
+       "at": 0,
+       "note": "'questionable' is meant literally: the business is full of questions, and it is done in speech"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Questionable' suggests something shady, but here it means full of questions: religious teaching by set question and spoken answer.",
+     "definitionFit": "Instruction in the faith given aloud through a series of questions and replies is literally full of questions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "questionable"
+    }
+   }
   },
   {
    "number": 4,
@@ -99,7 +293,32 @@
     "text": "Spiteful",
     "enumeration": "5"
    },
-   "solution": "CATTY"
+   "solution": "CATTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spiteful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spiteful",
+       "at": 0,
+       "note": "a plain definition with no wordplay: inclined to make nasty remarks about others"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, as Times puzzles of the 1940s often allowed; the crossing letters have to confirm it.",
+     "definitionFit": "Both adjectives describe someone who makes sly, malicious remarks."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -113,7 +332,34 @@
     "text": "A petrifying sort of bird",
     "enumeration": "9"
    },
-   "solution": "TURNSTONE"
+   "solution": "TURNSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A petrifying sort of bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A petrifying sort of bird",
+       "at": 0,
+       "note": "to petrify is literally to change into rock, and this bird's name seems to say it does that"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Petrifying' suggests a terrifying bird. The real one is a small wader, named for flipping pebbles on the shore to find food.",
+     "definitionFit": "This wading bird's name sounds as if it changes things into rock, the literal sense of petrify."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "petrifying"
+    }
+   }
   },
   {
    "number": 6,
@@ -127,7 +373,11 @@
     "text": "Caleb's message",
     "enumeration": "5"
    },
-   "solution": "CARLE"
+   "solution": "CABLE",
+   "annotationWithheld": {
+    "why": "'Caleb's message': the answer is an anagram of 'Caleb' defined by 'message', but the clue prints no word to signal the rearrangement.",
+    "clue": "Caleb's message"
+   }
   },
   {
    "number": 7,
@@ -141,7 +391,33 @@
     "text": "It just shows how one is taxed!",
     "enumeration": "9"
    },
-   "solution": "INCIDENCE"
+   "solution": "INCIDENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It just shows how one is taxed!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It just shows how one is taxed!",
+       "at": 0,
+       "note": "economists have a word for the way a tax falls on the people who have to bear it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'It just shows' sounds like a grumble about paying, but the clue wants a technical term from public finance.",
+     "definitionFit": "In economics this is the way the burden of a tax falls on those who pay it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shows"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,7 +431,34 @@
     "text": "No doubt Lytton hoped to make it with it",
     "enumeration": "5"
    },
-   "solution": "MONEY"
+   "solution": "MONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt Lytton hoped to make it with it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt Lytton hoped to make it with it",
+       "at": 0,
+       "note": "the first 'it' is what a successful writer earns, and the second is the title of one of Lytton's plays"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Edward Bulwer-Lytton's comedy of this name was first staged in 1840, so its title was also what he hoped to earn from it.",
+     "definitionFit": "It is both the title of Bulwer-Lytton's 1840 comedy and the earnings a playwright hopes for."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,7 +472,33 @@
     "text": "Hardly the man to exemplify filial loyalty",
     "enumeration": "9"
    },
-   "solution": "ANTIPATER"
+   "solution": "ANTIPATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardly the man to exemplify filial loyalty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hardly the man to exemplify filial loyalty",
+       "at": 0,
+       "note": "split the man's name in two and it seems to say he is against his own father"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The name belongs to several ancient figures, including a general of Alexander the Great. Its second half is the Latin word for a father.",
+     "definitionFit": "This ancient name looks as if it means someone opposed to his father, the opposite of a loyal son."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -180,10 +509,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Bringing it home is Artists, surely a greater sign of success than in the past",
+    "text": "Bringing it home is surely a greater sign of success than in the past",
     "enumeration": "5"
    },
-   "solution": "RACON"
+   "solution": "BACON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bringing it home is surely a greater sign of success than in the past",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bringing it home is surely a greater sign of success than in the past",
+       "at": 0,
+       "note": "an idiom for succeeding has you bring a kind of food home; the clue also means it literally, with the food in short supply"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The puzzle appeared in January 1948, when this meat was still rationed in Britain, so actually carrying some home was an achievement.",
+     "definitionFit": "To bring this cured meat home is an idiom for succeeding or earning a living, and rationing made it literally hard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bringing"
+    }
+   }
   },
   {
    "number": 11,
@@ -197,7 +553,32 @@
     "text": "Scent",
     "enumeration": "5"
    },
-   "solution": "AROMA"
+   "solution": "AROMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scent",
+       "at": 0,
+       "note": "a plain definition with no wordplay: a smell, usually a pleasant one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, as Times puzzles of the 1940s often allowed; the crossing letters have to confirm it.",
+     "definitionFit": "Both are nouns for a distinctive and usually pleasant smell."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -208,10 +589,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "When the word of Caesar might, according to Antony, have stood res, prints, against the world",
+    "text": "When the word of Caesar might, according to Antony, have stood against the world",
     "enumeration": "9"
    },
-   "solution": "YESTERDAY"
+   "solution": "YESTERDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When the word of Caesar might, according to Antony, have stood against the world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When the word of Caesar might, according to Antony, have stood against the world",
+       "at": 0,
+       "note": "Antony's funeral speech in Shakespeare's Julius Caesar says when this was so; the clue's 'When' asks for that time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Julius Caesar, Act 3 Scene 2, Antony contrasts Caesar's power only a day earlier with the corpse that now has 'none so poor to do him reverence'.",
+     "definitionFit": "Antony's speech places Caesar's great power on the day before he spoke."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -224,6 +630,33 @@
    "clue": {
     "text": "Poetic marketeers",
     "enumeration": "7"
+   },
+   "solution": "GOBLINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetic marketeers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poetic marketeers",
+       "at": 0,
+       "note": "traders at the market in a famous Victorian poem, where they sell dangerous fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The poem is by Christina Rossetti, published in 1862: two sisters are tempted by little creatures crying 'Come buy' with enchanted fruit.",
+     "definitionFit": "In Christina Rossetti's best-known narrative poem these mischievous creatures run the fruit market."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "marketeers"
+    }
    }
   },
   {
@@ -235,7 +668,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "\" Thou hast been talking with the-, the Monkey- People \" (Kipling)",
+    "text": "\"Thou hast been talking with the ____, the Monkey-People\" (Kipling)",
     "enumeration": "6,3",
     "separators": [
      {
@@ -243,6 +676,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BANDARLOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thou hast been talking with the ____, the Monkey-People",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thou hast been talking with the ____, the Monkey-People",
+       "at": 1,
+       "note": "a line from Kipling's The Jungle Book with the Hindi-derived name of the monkeys missing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Baloo the bear is scolding Mowgli in 'Kaa's Hunting' for mixing with the lawless monkeys of the treetops.",
+     "definitionFit": "This is Kipling's name for the monkeys, which Baloo at once explains to Mowgli."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -257,7 +716,32 @@
     "text": "Does it describe an interest of the Sage of Chelsea ?",
     "enumeration": "9"
    },
-   "solution": "SARTORIAL"
+   "solution": "SARTORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it describe an interest of the Sage of Chelsea ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it describe an interest of the Sage of Chelsea ?",
+       "at": 0,
+       "note": "the Sage of Chelsea was Thomas Carlyle, who wrote a book with a Latin title about a tailor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Carlyle lived in Chelsea, in London. His Sartor Resartus, 'the tailor re-tailored', is a mock treatise on the philosophy of clothes.",
+     "definitionFit": "The adjective means to do with tailoring, and Carlyle's Sartor Resartus is about clothes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -271,7 +755,11 @@
     "text": "Lord in a number",
     "enumeration": "7"
    },
-   "solution": "ORDINAL"
+   "solution": "ORDINAL",
+   "annotationWithheld": {
+    "why": "'Lord in a number': the answer is an anagram of 'Lord in a' defined by 'number', but the clue prints no word to signal the rearrangement.",
+    "clue": "Lord in a number"
+   }
   },
   {
    "number": 17,
@@ -285,7 +773,32 @@
     "text": "He talks such nonsense",
     "enumeration": "9"
    },
-   "solution": "DRIVELLER"
+   "solution": "DRIVELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He talks such nonsense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He talks such nonsense",
+       "at": 0,
+       "note": "a plain description of a person who talks foolishly and at length"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, with 'He' showing that the answer is a person.",
+     "definitionFit": "Such a person rambles on foolishly, pouring out silly talk."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -299,7 +812,34 @@
     "text": "His strokes were admired both in Lord's and Commons",
     "enumeration": "9"
    },
-   "solution": "LYTTELTON"
+   "solution": "LYTTELTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His strokes were admired both in Lord's and Commons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His strokes were admired both in Lord's and Commons",
+       "at": 0,
+       "note": "'Lord's' is the London cricket ground, not the House of Lords, so this man was both a batsman and a politician"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Lord's is a London cricket ground; the Commons is the elected house of Parliament. Alfred, the likely man, played cricket for England and became a Cabinet minister.",
+     "definitionFit": "Alfred of that surname batted for England at cricket and sat as a Member of Parliament."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lord's"
+    }
+   }
   },
   {
    "number": 19,
@@ -313,7 +853,35 @@
     "text": "Ran dear in France",
     "enumeration": "7"
    },
-   "solution": "RANCHER"
+   "solution": "RANCHER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ran",
+       "at": 0,
+       "gives": "RAN",
+       "note": "the clue's own word is used as it stands"
+      },
+      {
+       "words": "dear in France",
+       "at": 4,
+       "gives": "CHER",
+       "note": "the French word for dear, whether beloved or expensive, is cher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody managed an expensive business across the Channel.",
+     "walkthrough": "The clue has no definition: every word goes to building the answer, a cattle farmer of the American West."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dear"
+    }
+   }
   },
   {
    "number": 20,
@@ -327,7 +895,32 @@
     "text": "Strachey's Victorians",
     "enumeration": "7"
    },
-   "solution": "EMINENT"
+   "solution": "EMINENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strachey's Victorians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Strachey's Victorians",
+       "at": 0,
+       "note": "Lytton Strachey's 1918 book put an adjective before 'Victorians' in its title, and the clue asks for it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The book holds four irreverent short biographies: Cardinal Manning, Florence Nightingale, Thomas Arnold and General Gordon.",
+     "definitionFit": "This adjective, meaning distinguished, is how Lytton Strachey described the Victorians in the title of his 1918 book."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -341,7 +934,40 @@
     "text": "Cork, Mabel, may be the making of an author",
     "enumeration": "9"
    },
-   "solution": "BLACKMORE"
+   "solution": "BLACKMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an author",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be the making of",
+       "at": 13,
+       "note": "if some things may be the making of another, they are raw material to be worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cork, Mabel",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Mabel might find that the Irish city of Cork turns her into a writer.",
+     "walkthrough": "R. D. Blackmore was the Victorian novelist who wrote Lorna Doone, a romance set on Exmoor in south-west England.",
+     "definitionFit": "R. D. Blackmore was a Victorian novelist, best known for Lorna Doone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
+   }
   },
   {
    "number": 21,
@@ -355,7 +981,34 @@
     "text": "What the 27 sculptor does?",
     "enumeration": "5"
    },
-   "solution": "BESTS"
+   "solution": "BUSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the 27 sculptor does?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the 27 sculptor does?",
+       "at": 0,
+       "note": "27 across describes someone who has run out of funds; one short word covers both going that way and a sculptor's output"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Put the answer to 27 across in place of the number. The sculptor makes heads and shoulders, and also goes broke.",
+     "definitionFit": "As a noun these are sculpted heads and shoulders; as a verb it is slang for going broke."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "does"
+    }
+   }
   },
   {
    "number": 22,
@@ -369,7 +1022,29 @@
     "text": "Son of Ishmael in whose tents Merriman wrote",
     "enumeration": "5"
    },
-   "solution": "KEDAR"
+   "solution": "KEDAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Son of Ishmael",
+      "at": 0,
+      "meaning": "the second of Ishmael's twelve sons listed in Genesis 25"
+     },
+     {
+      "text": "in whose tents Merriman wrote",
+      "at": 15,
+      "meaning": "Henry Seton Merriman's 1897 novel has a title placing it in this man's tents"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as if Merriman sat in a tent to write; in fact the tents are in the title of his novel, which borrows a phrase from Psalm 120.",
+     "definitionFit": "Genesis lists him among Ishmael's children, and Merriman's 1897 novel is titled with his name and tents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tents"
+    }
+   }
   },
   {
    "number": 23,
@@ -383,7 +1058,30 @@
     "text": "Racing salts",
     "enumeration": "5"
    },
-   "solution": "EPSOM"
+   "solution": "EPSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racing",
+      "at": 0,
+      "meaning": "a Surrey town whose name stands for the horse races held there, the Derby above all"
+     },
+     {
+      "text": "salts",
+      "at": 7,
+      "meaning": "a bitter mineral medicine, magnesium sulphate, named after the town where it was found"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Read together it might be sailors in a regatta, 'salts' being old seamen. The town in Surrey, England, is where the Derby is run.",
+     "definitionFit": "The Surrey town is home to the Derby horse race and gave its name to magnesium sulphate, taken as a laxative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "salts"
+    }
+   }
   },
   {
    "number": 24,
@@ -394,10 +1092,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" A lover's eyes will gaze Olympia, an blind \" (L.L.L.) y.9.30 a.m.",
+    "text": "\"A lover's eyes will gaze an ____ blind\" (L.L.L.)",
     "enumeration": "5"
    },
-   "solution": "EAGLE"
+   "solution": "EAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lover's eyes will gaze an ____ blind",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lover's eyes will gaze an ____ blind",
+       "at": 1,
+       "note": "a line of Shakespeare with one word missing: the sharp-sighted creature that a lover can outstare"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "L.L.L. is Love's Labour's Lost. Berowne praises love in Act 4 Scene 3, saying it sharpens every sense.",
+     "definitionFit": "The missing word is the bird of prey proverbially able to stare at the sun, yet outstared by a lover."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -411,7 +1134,32 @@
     "text": "____ said, 'Flowers! Can this be all?'\" (Rands)",
     "enumeration": "5"
    },
-   "solution": "GREED"
+   "solution": "GREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "____ said, 'Flowers! Can this be all?'",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "____ said, 'Flowers! Can this be all?'",
+       "at": 0,
+       "note": "a line of verse with the speaker missing: a vice treated as a person, disappointed to be given only flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "W. B. Rands was a Victorian writer of verse for children. In this poem Love scatters flowers, and the grasping speaker wanted something costly.",
+     "definitionFit": "Only a personified wish for ever more would look at flowers and ask whether that was everything."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -422,10 +1170,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "Hamlet's flesh was too GS much so",
+    "text": "Hamlet's flesh was too much so",
     "enumeration": "5"
    },
-   "solution": "SOLID"
+   "solution": "SOLID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamlet's flesh was too much so",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hamlet's flesh was too much so",
+       "at": 0,
+       "note": "in his first soliloquy Hamlet wishes his flesh would melt, and says it is too much of something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line begins 'O, that this too too' and goes on to wish the flesh would 'melt, thaw and resolve itself into a dew'. Some editions print 'sullied' instead.",
+     "definitionFit": "Hamlet complains that his flesh is too firm to melt away, using this adjective."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -439,7 +1212,40 @@
     "text": "Being broke isn't novel, though it might be",
     "enumeration": "9"
    },
-   "solution": "INSOLVENT"
+   "solution": "INSOLVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being broke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "though it might be",
+       "at": 25,
+       "note": "saying something might be otherwise invites you to turn the letters into what they could become"
+      }
+     ],
+     "parts": [
+      {
+       "words": "isn't novel",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having no money is nothing new, although it could be.",
+     "walkthrough": "'Novel' reads as 'new', a remark on how common poverty is, but the two words are only there for their letters.",
+     "definitionFit": "Someone who is broke cannot pay their debts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 28,
@@ -453,7 +1259,32 @@
     "text": "Fairy from \"Casse Noisette\"",
     "enumeration": "9"
    },
-   "solution": "SUGARPLUM"
+   "solution": "SUGARPLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fairy from \"Casse Noisette\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fairy from \"Casse Noisette\"",
+       "at": 0,
+       "note": "Casse-Noisette is the French title of Tchaikovsky's ballet The Nutcracker, and the clue asks for the fairy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The fairy rules the Land of Sweets, and her dance is famous for its celesta solo.",
+     "definitionFit": "This sweet gives its name to the fairy who dances to the celesta in Tchaikovsky's Nutcracker."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -467,7 +1298,33 @@
     "text": "Stormed at Sebastopol",
     "enumeration": "5"
    },
-   "solution": "REDAN"
+   "solution": "REDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stormed at Sebastopol",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stormed at Sebastopol",
+       "at": 0,
+       "note": "'Stormed' means attacked by assault: a fortification of the Russian defences in the Crimean War"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Stormed' could mean raged, but it is the military sense. British troops attacked this strongpoint in 1855 and were driven back.",
+     "definitionFit": "This V-shaped fieldwork was the part of the Russian defences that the British assaulted in 1855."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stormed"
+    }
+   }
   }
  ]
 }
