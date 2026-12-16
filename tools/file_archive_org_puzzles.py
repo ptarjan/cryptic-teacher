@@ -23613,7 +23613,11 @@ def under_edges(boxes, gbox, c1, width):
     wide: UnderEdges [second column's left, third's, last's far edge] (the third only when its numbers stand a column's
     width on), or None when no column's numbers stand under the grid's foot."""
     gx0, gy0, gx1, gy1 = gbox
-    words = [w for w in boxes if w[1] > gy1 and re.match(r"\W{0,2}\d", w[4])]
+    # UNDER_MIDDLE: a numbered box stands under the grid when its middle does, not its top: a clue box taller than its line
+    # (merged with a notice's line beside it) opens a few px over the grid's foot, and its top at 5041 against the foot at 5047
+    # kept the second column's first clue (1956-07-08's 7 down) out of `tops`, so under_overhang's row `y` fell on the next
+    # clue and the first column took the clue's row as its own, to the grid (no reading laid it).
+    words = [w for w in boxes if (w[1] + w[3]) / 2 > gy1 and re.match(r"\W{0,2}\d", w[4])]
     lo, hi = c1 + SUNDAY_UNDER_SPAN[0] * (gx1 - c1), c1 + SUNDAY_UNDER_SPAN[1] * (gx1 - c1)
     edges = collections.Counter(int(w[0] // SUNDAY_UNDER_BIN) for w in words if lo <= w[0] < hi)
     if not edges:
