@@ -15,8 +15,50 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "BACKBITE",
+   "1-down": "BABYTALK",
+   "2-down": "CRYSTINKINGFISH",
+   "3-down": "BUNK",
+   "4-down": "THEBES",
+   "5-across": "SMACKS",
+   "6-down": "MARTIALLAW",
+   "7-down": "CONSCIENCEMONEY",
+   "8-down": "SWEDEN",
+   "9-down": "ADDISON",
+   "10-across": "BEYONDENDURANCE",
+   "11-across": "TATE",
+   "12-across": "SEMICIRCLE",
+   "13-down": "POTENTATES",
+   "14-across": "LONGON",
+   "15-across": "COALMEN",
+   "16-down": "PROFITS",
+   "17-down": "ASSESSOR",
+   "18-across": "GINEVRA",
+   "19-across": "CAUCUS",
+   "21-down": "MANCHU",
+   "22-across": "RIGHTOFWAY",
+   "23-across": "SMEE",
+   "24-down": "ABEL",
+   "25-across": "JOINTSTOCKBANKS",
+   "26-across": "SCHIST",
+   "27-across": "GUNLAYER"
+  },
+  "looked": {
+   "20-down": {
+    "answer": "FREJUS",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +72,31 @@
     "text": "It is scandalous to do this, Sir Benjamin.",
     "enumeration": "8"
    },
-   "solution": "BACKBITE"
+   "solution": "BACKBITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is scandalous to do this",
+      "at": 0,
+      "meaning": "spreading scandal means speaking ill of people who are not there"
+     },
+     {
+      "text": "Sir Benjamin",
+      "at": 29,
+      "meaning": "Sir Benjamin is a gossip in Sheridan's comedy The School for Scandal"
+     }
+    ],
+    "explanation": {
+     "surface": "A titled gentleman is told off for his shocking conduct.",
+     "walkthrough": "The scolding is addressed to a stage character: Sir Benjamin belongs to Sheridan's The School for Scandal (1777), where his surname describes his habit. 'Scandalous' points to the play.",
+     "definitionFit": "Slandering absent people is spreading scandal, and the same word is the surname of Sheridan's malicious gossip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scandalous"
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +116,34 @@
      }
     ]
    },
-   "solution": "BABYTALK"
+   "solution": "BABYTALK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very little conversation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Very little conversation",
+       "at": 0,
+       "note": "'very little' describes the size of the speaker, not the amount said"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like near silence, but 'very little' describes a tiny person, and the conversation is theirs.",
+     "definitionFit": "It is the speech of infants, or of adults imitating them, so the people conversing are very small."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 2,
@@ -74,7 +167,11 @@
      }
     ]
    },
-   "solution": "CRYSTINKINGFISH"
+   "solution": "CRYSTINKINGFISH",
+   "annotationWithheld": {
+    "why": "'One who does certainly practises an unsavoury' is cut short: the noun after 'unsavoury' is missing and no scan exists to supply it",
+    "clue": "One who does certainly practises an unsavoury"
+   }
   },
   {
    "number": 3,
@@ -88,7 +185,30 @@
     "text": "Runaway resting place.",
     "enumeration": "4"
    },
-   "solution": "BUNK"
+   "solution": "BUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Runaway",
+      "at": 0,
+      "meaning": "taken as two words, 'run away': to flee or abscond in British slang"
+     },
+     {
+      "text": "resting place",
+      "at": 8,
+      "meaning": "a narrow bed, as on a ship or in a dormitory"
+     }
+    ],
+    "explanation": {
+     "surface": "A fugitive has somewhere to lie low.",
+     "walkthrough": "'Runaway' seems to describe a fugitive; split it into 'run away'. In British slang someone who flees is said to 'do' one of these.",
+     "definitionFit": "To run away is to abscond in British slang, and a narrow bed is a place to rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Runaway"
+    }
+   }
   },
   {
    "number": 4,
@@ -102,7 +222,61 @@
     "text": "He's in the best makeup in town.",
     "enumeration": "6"
    },
-   "solution": "THEBES"
+   "solution": "THEBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "pick": 1,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "makeup",
+         "at": 17,
+         "note": "makeup is how something is put together, so the letters are assembled afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "best",
+         "at": 12,
+         "note": "the word is used as it stands, for its own letters"
+        }
+       ]
+      },
+      {
+       "words": "He's",
+       "at": 0,
+       "gives": "HE",
+       "note": "the 's is short for 'is', leaving only the pronoun to be used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man wears the finest cosmetics anyone locally can buy.",
+     "walkthrough": "'The best makeup in town' reads as one boast about cosmetics; stop before 'in town', since the last word alone is the definition.",
+     "definitionFit": "It is an ancient settlement in Greece, the city of Oedipus, and also the name of one in Egypt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "makeup"
+    }
+   }
   },
   {
    "number": 5,
@@ -116,7 +290,30 @@
     "text": "Tastes for fishing:",
     "enumeration": "6"
    },
-   "solution": "SMACKS"
+   "solution": "SMACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tastes",
+      "at": 0,
+      "meaning": "has a flavour or suggestion of something, as in 'it tastes of treachery'"
+     },
+     {
+      "text": "for fishing",
+      "at": 7,
+      "meaning": "small sailing boats used for fishing"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is fond of angling.",
+     "walkthrough": "It reads as a liking for a hobby; split it after 'Tastes' and the second half describes a type of boat.",
+     "definitionFit": "To have a hint of something is to taste of it, and the same word names small sailing vessels that catch fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tastes"
+    }
+   }
   },
   {
    "number": 6,
@@ -136,7 +333,11 @@
      }
     ]
    },
-   "solution": "MARTIALLAW"
+   "solution": "MARTIALLAW",
+   "annotationWithheld": {
+    "why": "'Mother goes to law, but not before the trial's upset': MA + anagram of TRIAL + LAW uses the whole clue, and no word is left to define military rule",
+    "clue": "Mother goes to law, but not before the trial's upset."
+   }
   },
   {
    "number": 7,
@@ -156,7 +357,34 @@
      }
     ]
    },
-   "solution": "CONSCIENCEMONEY"
+   "solution": "CONSCIENCEMONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is a sorry restitution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is a sorry restitution",
+       "at": 0,
+       "note": "'sorry' means feeling remorse, so the repayment is made out of guilt"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sorry' looks like 'pitiful', as if the repayment were too small; it describes the payer, who regrets an earlier dishonesty.",
+     "definitionFit": "It is cash paid, often anonymously, by someone whose guilt over an unpaid debt or tax troubles them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sorry"
+    }
+   }
   },
   {
    "number": 8,
@@ -170,7 +398,11 @@
     "text": "Newsed in the Peninsula.",
     "enumeration": "6"
    },
-   "solution": "SWEDEN"
+   "solution": "SWEDEN",
+   "annotationWithheld": {
+    "why": "'Newsed in the Peninsula': NEWSED is an anagram of the answer, but the clue prints no word that signals an anagram",
+    "clue": "Newsed in the Peninsula."
+   }
   },
   {
    "number": 9,
@@ -184,7 +416,11 @@
     "text": "Is put on like marked Crossword an essayist.",
     "enumeration": "7"
    },
-   "solution": "ADDISON"
+   "solution": "ADDISON",
+   "annotationWithheld": {
+    "why": "'Is put on like marked Crossword an essayist': the words 'marked Crossword' have run in from elsewhere on the page and no scan exists to restore the clue",
+    "clue": "Is put on like marked Crossword an essayist."
+   }
   },
   {
    "number": 10,
@@ -204,7 +440,34 @@
      }
     ]
    },
-   "solution": "BEYONDENDURANCE"
+   "solution": "BEYONDENDURANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overbearing, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Overbearing, as it were",
+       "at": 0,
+       "note": "split 'overbearing' into 'over' and 'bearing': past what anyone can bear"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Overbearing' looks like a word for a domineering person; 'as it were' invites you to take it apart, with 'bearing' meaning putting up with something.",
+     "definitionFit": "Something that is over bearing, taken literally, is past the point where a person can tolerate it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Overbearing"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +481,42 @@
     "text": "A cricketer among the 13:",
     "enumeration": "4"
    },
-   "solution": "TATE"
+   "solution": "TATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cricketer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 12,
+       "note": "among means in the midst of, so look for a run of letters inside something longer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the 13",
+       "at": 18,
+       "gives": "POTENTATES",
+       "note": "the number refers to the answer at 13 Down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One sportsman belongs to a group of thirteen players.",
+     "walkthrough": "A cricket team has eleven players, perhaps with a twelfth man, so 'the 13' is not a squad but another clue's number.",
+     "definitionFit": "Maurice of that surname bowled for Sussex and England between the two world wars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "13"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +530,11 @@
     "text": "Half disturbed cleric.",
     "enumeration": "10"
    },
-   "solution": "SEMICIRCLE"
+   "solution": "SEMICIRCLE",
+   "annotationWithheld": {
+    "why": "'Half disturbed cleric': SEMI (half) + anagram of CLERIC (CIRCLE) uses every word, and no word is left to define the answer",
+    "clue": "Half disturbed cleric."
+   }
   },
   {
    "number": 13,
@@ -246,7 +548,41 @@
     "text": "Poets at ten become princes.",
     "enumeration": "10"
    },
-   "solution": "POTENTATES"
+   "solution": "POTENTATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "princes",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "become",
+       "at": 13,
+       "note": "become means turn into, so the letters change into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poets at ten",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten-year-old verse writers are raised to royalty.",
+     "walkthrough": "'At ten' looks like an age or an hour; the three words are there only for their letters.",
+     "definitionFit": "Rulers with great power are monarchs, and princes in the older sense are sovereigns too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "ten"
+    }
+   }
   },
   {
    "number": 14,
@@ -266,7 +602,31 @@
      }
     ]
    },
-   "solution": "LONGON"
+   "solution": "LONGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continue yearning",
+      "at": 0,
+      "meaning": "keep pining without stopping, 'on' meaning continuing"
+     },
+     {
+      "text": "like a cricketer",
+      "at": 18,
+      "meaning": "placed as a fielder is in cricket, at a spot near the boundary behind the bowler"
+     }
+    ],
+    "explanation": {
+     "surface": "A sportsman keeps pining for something.",
+     "walkthrough": "'Like a cricketer' seems to describe the manner of the yearning, but it points to the name of a fielding position, deep on the batter's leg side.",
+     "definitionFit": "To keep pining is to yearn without stopping, and the same two words name a fielding position in cricket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 15,
@@ -280,7 +640,34 @@
     "text": "From time to time they'll bring you some produce of mine.",
     "enumeration": "7"
    },
-   "solution": "COALMEN"
+   "solution": "COALMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From time to time they'll bring you some produce of mine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "From time to time they'll bring you some produce of mine",
+       "at": 0,
+       "note": "'mine' is a pit in the ground, and its produce is fuel delivered to the house"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Mine' looks like 'belonging to me', as if a gardener were sharing vegetables; it is a colliery. Homes heated by open fires had regular deliveries of its output.",
+     "definitionFit": "These delivery workers brought sacks of fuel from the pits to people's homes at intervals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mine"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +681,11 @@
     "text": "Such gains SOLUTION TO cannot be expected from the amateur tailor.",
     "enumeration": "7"
    },
-   "solution": "PROFITS"
+   "solution": "PROFITS",
+   "annotationWithheld": {
+    "why": "'Such gains SOLUTION TO cannot be expected from the amateur tailor': the words 'SOLUTION TO' have run in from a neighbouring heading and no scan exists to restore the clue",
+    "clue": "Such gains SOLUTION TO cannot be expected from the amateur tailor."
+   }
   },
   {
    "number": 17,
@@ -308,7 +699,11 @@
     "text": "The demand E A for valuation seems to end A 20. in a threat.",
     "enumeration": "8"
    },
-   "solution": "ASSESSOR"
+   "solution": "ASSESSOR",
+   "annotationWithheld": {
+    "why": "'The demand E A for valuation seems to end A 20. in a threat': the stray 'E A' and 'A 20.' have run in from the grid or the next column and no scan exists to restore the clue",
+    "clue": "The demand E A for valuation seems to end A 20. in a threat."
+   }
   },
   {
    "number": 18,
@@ -322,7 +717,42 @@
     "text": "Vinegar in her makeup.",
     "enumeration": "7"
    },
-   "solution": "GINEVRA"
+   "solution": "GINEVRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vinegar in her makeup",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in her makeup",
+       "at": 8,
+       "note": "makeup is the way something is put together, so these are the ingredients to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vinegar",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A woman has a sour streak in her character.",
+     "walkthrough": "The whole clue describes the answer: 'her' is the woman, and the letters she is made of are those of 'Vinegar'. 'Makeup' suggests cosmetics or temperament.",
+     "definitionFit": "This is an Italian woman's name, related to Guinevere, and its letters are exactly those of the sour liquid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "makeup"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +766,11 @@
     "text": "A crow's swearword?",
     "enumeration": "6"
    },
-   "solution": "CAUCUS"
+   "solution": "CAUCUS",
+   "annotationWithheld": {
+    "why": "'A crow's swearword?' only puns on the sound of the answer (caw + cuss); no word of the clue defines a political meeting",
+    "clue": "A crow's swearword?"
+   }
   },
   {
    "number": 20,
@@ -349,6 +783,33 @@
    "clue": {
     "text": "St. Raphael's neighbour.",
     "enumeration": "6"
+   },
+   "solution": "FREJUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "St. Raphael's neighbour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "St. Raphael's neighbour",
+       "at": 0,
+       "note": "St. Raphael is a resort on the French Riviera, and the neighbour is the town next to it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "St. Raphael looks like the archangel, with another saint beside him; it is Saint-Raphaël, on the Mediterranean coast of France.",
+     "definitionFit": "This old Roman port in the Var adjoins the resort of Saint-Raphaël on the French Riviera."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neighbour"
+    }
    }
   },
   {
@@ -363,7 +824,34 @@
     "text": "But these emperors were not cannibals.",
     "enumeration": "6"
    },
-   "solution": "MANCHU"
+   "solution": "MANCHU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But these emperors were not cannibals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But these emperors were not cannibals",
+       "at": 0,
+       "note": "the dynasty's name, said aloud, suggests a person being eaten, which the clue denies"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue denies what the name seems to confess: its second syllable sounds like what teeth do, and its first is a human being.",
+     "definitionFit": "They were the people from north-east Asia whose Qing dynasty ruled China from 1644 to 1912."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cannibals"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,7 +875,34 @@
      }
     ]
    },
-   "solution": "RIGHTOFWAY"
+   "solution": "RIGHTOFWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passing precedence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Passing precedence",
+       "at": 0,
+       "note": "'passing' is going by on a road or path, and precedence is being allowed to go first"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Passing' looks like 'fleeting', as if the precedence were short-lived; it is about traffic going by.",
+     "definitionFit": "It is the traffic rule deciding who may go first when vehicles or ships meet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Passing"
+    }
+   }
   },
   {
    "number": 23,
@@ -401,7 +916,34 @@
     "text": "Hook's sewing hand.",
     "enumeration": "4"
    },
-   "solution": "SMEE"
+   "solution": "SMEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hook's sewing hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hook's sewing hand",
+       "at": 0,
+       "note": "Hook is the pirate captain in Peter Pan, and a 'hand' is a member of a ship's crew"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Captain Hook famously lost a hand, so a sewing one seems unlikely; here 'hand' is a sailor. In J. M. Barrie's play this pirate works at a sewing machine.",
+     "definitionFit": "He is the bo'sun of the pirate ship in Peter Pan, a crewman who does the needlework."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +957,11 @@
     "text": "Resident, with Ann Lee about, in a kingdom by the sea of no.",
     "enumeration": "4"
    },
-   "solution": "ABEL"
+   "solution": "ABEL",
+   "annotationWithheld": {
+    "why": "'Resident, with Ann Lee about, in a kingdom by the sea of no': the closing words 'of no' have run in from elsewhere (Poe's line ends at 'sea') and no scan exists to restore the clue",
+    "clue": "Resident, with Ann Lee about, in a kingdom by the sea of no."
+   }
   },
   {
    "number": 25,
@@ -439,7 +985,34 @@
      }
     ]
    },
-   "solution": "JOINTSTOCKBANKS"
+   "solution": "JOINTSTOCKBANKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not accumulations of meat reserves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not accumulations of meat reserves",
+       "at": 0,
+       "note": "a literal misreading of the name, word by word: a cut of meat, reserves held in store, and heaps"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue says what these businesses are not. Each of its main words matches one word of the name taken in a butcher's sense, while the real thing holds money.",
+     "definitionFit": "These are financial companies owned by shareholders, so despite the name they have no heaps of stored beef."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reserves"
+    }
+   }
   },
   {
    "number": 26,
@@ -453,7 +1026,11 @@
     "text": "This is, upset by, a little science.",
     "enumeration": "6"
    },
-   "solution": "SCHIST"
+   "solution": "SCHIST",
+   "annotationWithheld": {
+    "why": "'This is, upset by, a little science': SC (a little science) + anagram of THIS gives the answer, but no word of the clue defines a rock",
+    "clue": "This is, upset by, a little science."
+   }
   },
   {
    "number": 27,
@@ -467,7 +1044,34 @@
     "text": "His aims at sea should be excellent.",
     "enumeration": "8"
    },
-   "solution": "GUNLAYER"
+   "solution": "GUNLAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His aims at sea should be excellent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His aims at sea should be excellent",
+       "at": 0,
+       "note": "'aims' are the pointing of weapons, done here aboard a warship"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Aims' looks like noble ambitions; it is the literal pointing of a weapon, and 'at sea' places him in the navy.",
+     "definitionFit": "He is the naval crewman who points a ship's artillery at its target, so accuracy is his job."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "aims"
+    }
+   }
   }
  ]
 }
