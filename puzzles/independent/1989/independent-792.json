@@ -16,8 +16,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "COMPASS",
+   "2-down": "MEGAHERTZ",
+   "3-down": "AIRED",
+   "4-down": "SUMMARISE",
+   "5-across": "BAGGAGE",
+   "5-down": "BRUTE",
+   "6-down": "GREATNESS",
+   "7-down": "APRON",
+   "8-down": "EXPLOIT",
+   "9-across": "TIGER",
+   "10-across": "MOUSETRAP",
+   "11-across": "DEHYDRATE",
+   "12-across": "TANGO",
+   "13-across": "LORDS",
+   "14-down": "SATURATED",
+   "15-across": "INCREMENT",
+   "16-down": "CARPENTER",
+   "17-down": "EXCEPTION",
+   "18-across": "GAZETTEER",
+   "18-down": "GRIMACE",
+   "19-across": "SACKS",
+   "20-down": "SCRUPLE",
+   "21-across": "INCUR",
+   "22-down": "CHAIR",
+   "23-across": "BEEKEEPER",
+   "23-down": "BREAM",
+   "24-down": "EPSOM",
+   "25-across": "APARTMENT",
+   "26-across": "SKIMP",
+   "27-across": "EARLDOM",
+   "28-across": "ROMANCE"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "CITADEL",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +77,40 @@
     "text": "Scope of communist success",
     "enumeration": "7"
    },
-   "solution": "BUMPASS"
+   "solution": "COMPASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "communist",
+       "at": 9,
+       "gives": "COM",
+       "note": "COM is a short form of communist"
+      },
+      {
+       "words": "success",
+       "at": 19,
+       "gives": "PASS",
+       "note": "a pass is a success in an exam"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The reach of the Reds' political triumphs is being measured.",
+     "definitionFit": "Both words can mean the range or extent that something covers, as in 'within the scope of the inquiry'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "success"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,6 +123,31 @@
    "clue": {
     "text": "Strong point in Cronin's work",
     "enumeration": "7"
+   },
+   "solution": "CITADEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strong point",
+      "at": 0,
+      "meaning": "a fortress, especially one that guards a city"
+     },
+     {
+      "text": "Cronin's work",
+      "at": 16,
+      "meaning": "A. J. Cronin's 1937 novel about a young doctor in a Welsh mining village"
+     }
+    ],
+    "explanation": {
+     "surface": "A critic picks out what is best about an author's writing.",
+     "walkthrough": "'Strong point' suggests a merit of the writing, but it is literally a place that is fortified. Cronin was a Scottish doctor and novelist.",
+     "definitionFit": "A fortress is a strongly defended place, and A. J. Cronin gave his 1937 medical novel this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -58,7 +162,72 @@
     "text": "Great frequency of injuries reported after rough game",
     "enumeration": "9"
    },
-   "solution": "MEGAHERTZ"
+   "solution": "MEGAHERTZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great frequency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 37,
+       "note": "after means following, so one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 43,
+         "note": "rough means disorderly or uneven, so letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "game",
+         "at": 49,
+         "note": "the word is used for its letters"
+        }
+       ]
+      },
+      {
+       "op": "homophone",
+       "spelt": "HERTZ",
+       "indicators": [
+        {
+         "text": "reported",
+         "at": 28,
+         "note": "reported means spoken of, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "injuries",
+         "at": 19,
+         "gives": "HURTS",
+         "note": "hurts are injuries or wounds"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Players are said to be harmed very often in a violent match.",
+     "walkthrough": "'Great frequency' suggests something happening very often; it is a physicist's measurement, of waves or computer clocks.",
+     "definitionFit": "This unit is a million cycles per second, so it measures a high rate of vibration."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "frequency"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +241,47 @@
     "text": "Displayed flower by day",
     "enumeration": "5"
    },
-   "solution": "AIRED"
+   "solution": "AIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Displayed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 17,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flower",
+       "at": 10,
+       "gives": "AIRE",
+       "note": "a flower can be something that flows, and the Aire is a river in Yorkshire"
+      },
+      {
+       "words": "day",
+       "at": 20,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom was put on show while it was light.",
+     "walkthrough": "The flower has no petals: it flows. The Aire is the river that runs through Leeds in northern England.",
+     "definitionFit": "To show or voice something publicly, such as a programme or a grievance, is to put it on display."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +295,59 @@
     "text": "Money given to mother on top of increase for precis",
     "enumeration": "9"
    },
-   "solution": "SUMMARISE"
+   "solution": "SUMMARISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "precis",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 6,
+       "note": "given to means handed over to, so one piece is joined to the next"
+      },
+      {
+       "text": "on top of",
+       "at": 22,
+       "note": "in a down clue, on top of means above, so one piece is written before the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "SUM",
+       "note": "a sum is an amount of money"
+      },
+      {
+       "words": "mother",
+       "at": 15,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "increase",
+       "at": 32,
+       "gives": "RISE",
+       "note": "a rise is an increase, as in pay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum is paid extra, beyond her pay rise, for writing an abstract.",
+     "walkthrough": "'Precis' looks like a noun after 'for', but it also serves as a verb.",
+     "definitionFit": "To precis a text is to give its main points in shortened form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "precis"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +361,46 @@
     "text": "Cases of British silver fruit",
     "enumeration": "7"
    },
-   "solution": "BAGGAGE"
+   "solution": "BAGGAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cases",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British",
+       "at": 9,
+       "gives": "B"
+      },
+      {
+       "words": "silver",
+       "at": 17,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      },
+      {
+       "words": "fruit",
+       "at": 24,
+       "gives": "GAGE",
+       "note": "a gage is a kind of plum, as in greengage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crates of home-produced fruit, silver in colour, are being delivered.",
+     "walkthrough": "'Cases of' looks like crates holding the fruit; they are the kind a traveller checks in at an airport.",
+     "definitionFit": "Suitcases and the like, taken together, are a traveller's luggage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cases"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +414,31 @@
     "text": "Caesar's appeal to assassin, a vicious one?",
     "enumeration": "5"
    },
-   "solution": "BRUTE"
+   "solution": "BRUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caesar's appeal to assassin",
+      "at": 0,
+      "meaning": "the Latin form in which the dying dictator addresses his friend in Shakespeare's 'Et tu' line"
+     },
+     {
+      "text": "a vicious one?",
+      "at": 29,
+      "meaning": "a savage or cruel person"
+     }
+    ],
+    "explanation": {
+     "surface": "The dying Caesar pleads with a particularly nasty killer.",
+     "walkthrough": "In Latin the name of someone being addressed changes its ending, and Shakespeare keeps that form in Caesar's last words, 'Et tu...'.",
+     "definitionFit": "Caesar's dying words address his friend by name in the Latin vocative, and a savage, cruel person is a vicious one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "appeal"
+    }
+   }
   },
   {
    "number": 6,
@@ -128,7 +452,39 @@
     "text": "What can be achieved by remarkable sergeants",
     "enumeration": "9"
    },
-   "solution": "GREATNESS"
+   "solution": "GREATNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What can be achieved",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "remarkable",
+       "at": 24,
+       "note": "remarkable means out of the ordinary, so the letters appear in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sergeants",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Outstanding soldiers show how far they can go.",
+     "definitionFit": "Shakespeare's Malvolio reads that some are born with eminence and some achieve it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remarkable"
+    }
+   }
   },
   {
    "number": 7,
@@ -142,7 +498,46 @@
     "text": "Ace professional's new protective gear",
     "enumeration": "5"
    },
-   "solution": "APRON"
+   "solution": "APRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "protective gear",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ace",
+       "at": 0,
+       "gives": "A",
+       "note": "A is the abbreviation for ace on a playing card"
+      },
+      {
+       "words": "professional",
+       "at": 4,
+       "gives": "PRO",
+       "note": "pro is short for professional"
+      },
+      {
+       "words": "new",
+       "at": 19,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A top sportsman has just bought fresh pads and a helmet.",
+     "walkthrough": "'Ace professional' suggests a star player in pads, but the gear belongs in a kitchen or workshop.",
+     "definitionFit": "A cook or a blacksmith wears this garment to keep clothes clean or safe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ace"
+    }
+   }
   },
   {
    "number": 8,
@@ -156,7 +551,48 @@
     "text": "Arab group in way-out deed of daring",
     "enumeration": "7"
    },
-   "solution": "EXPLOIT"
+   "solution": "EXPLOIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deed of daring",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "way-out",
+       "at": 14,
+       "gives": "EXIT",
+       "note": "an exit is a way out of a place"
+      },
+      {
+       "words": "Arab group",
+       "at": 0,
+       "gives": "PLO",
+       "note": "the PLO is the Palestine Liberation Organization"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Militants from the Middle East pull off an outlandishly bold act.",
+     "walkthrough": "'Way-out' reads as an adjective meaning eccentric; take it literally, as a door.",
+     "definitionFit": "A bold or heroic feat is the kind of act celebrated in adventure stories."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way-out"
+    }
+   }
   },
   {
    "number": 9,
@@ -170,7 +606,48 @@
     "text": "Animal to touch with hesitation",
     "enumeration": "5"
    },
-   "solution": "TIGER"
+   "solution": "TIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 16,
+       "note": "with means accompanied by, so one piece stands beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "touch",
+       "at": 10,
+       "gives": "TIG",
+       "note": "tig is another name for tag, the children's chasing game, and to tig is to touch someone in it"
+      },
+      {
+       "words": "hesitation",
+       "at": 21,
+       "gives": "ER",
+       "note": "er is a sound made when someone hesitates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous visitor reaches out to stroke a beast.",
+     "walkthrough": "Tig is a British name for the playground game of tag.",
+     "definitionFit": "A large striped cat is one example of a beast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "touch"
+    }
+   }
   },
   {
    "number": 10,
@@ -190,7 +667,53 @@
      }
     ]
    },
-   "solution": "MOUSETRAP"
+   "solution": "MOUSETRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "play",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Timid person",
+       "at": 0,
+       "gives": "MOUSE",
+       "note": "a mouse is a figurative name for a shy, quiet person"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retiring",
+         "at": 15,
+         "note": "retiring means withdrawing or going back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "role",
+         "at": 24,
+         "gives": "PART",
+         "note": "a part is an actor's role"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shy actor takes a self-effacing part on stage.",
+     "walkthrough": "'Retiring' seems to describe the shy person but is an instruction. The play is Agatha Christie's whodunit, famous for its record-breaking London run.",
+     "definitionFit": "Agatha Christie's long-running London whodunit is an example of a stage work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retiring"
+    }
+   }
   },
   {
    "number": 11,
@@ -204,7 +727,45 @@
     "text": "Make heated and dry",
     "enumeration": "9"
    },
-   "solution": "DEHYDRATE"
+   "solution": "DEHYDRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make heated and dry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Make",
+       "at": 0,
+       "note": "make can mean construct, so the letters are used as material to build something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heated",
+       "at": 5
+      },
+      {
+       "words": "dry",
+       "at": 16
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is to be warmed up until no moisture is left.",
+     "walkthrough": "The whole clue does both jobs: read straight, it describes the process, and its own words also supply the letters.",
+     "definitionFit": "Removing water from food is commonly done by warming it until the moisture has gone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Make"
+    }
+   }
   },
   {
    "number": 12,
@@ -218,7 +779,42 @@
     "text": "Take steps to make sunburn disappear",
     "enumeration": "5"
    },
-   "solution": "TANGO"
+   "solution": "TANGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take steps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sunburn",
+       "at": 19,
+       "gives": "TAN",
+       "note": "a tan is the browning of skin by the sun"
+      },
+      {
+       "words": "disappear",
+       "at": 27,
+       "gives": "GO",
+       "note": "to go is to vanish or leave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with sore red skin is advised to act to get rid of it.",
+     "walkthrough": "'Take steps' sounds like taking action against the sunburn; the steps are on a dance floor.",
+     "definitionFit": "The steps are those of an Argentine ballroom dance, and the word serves as a verb for performing them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "steps"
+    }
+   }
   },
   {
    "number": 13,
@@ -232,7 +828,32 @@
     "text": "Where one sees over uncommon house?",
     "enumeration": "5"
    },
-   "solution": "LORDS"
+   "solution": "LORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one sees over",
+      "at": 0,
+      "meaning": "an over is six balls bowled in cricket, and this is the famous London ground where one can watch them"
+     },
+     {
+      "text": "uncommon house?",
+      "at": 20,
+      "meaning": "the chamber of the British Parliament that is not the Commons"
+     }
+    ],
+    "spelling": "LORD'S",
+    "explanation": {
+     "surface": "From some high spot there is a view across an unusual building.",
+     "walkthrough": "'Sees over' looks like peering across a rooftop, but an over is six deliveries in cricket. 'Uncommon' means not the Commons, the elected chamber of the British Parliament.",
+     "definitionFit": "The London cricket ground is where spectators watch overs, and the upper chamber of Parliament is the house that is not the Commons."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 14,
@@ -246,7 +867,45 @@
     "text": "South American trade union assessed as 'completely wet'?",
     "enumeration": "9"
    },
-   "solution": "SATURATED"
+   "solution": "SATURATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "completely wet",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "South American",
+       "at": 0,
+       "gives": "SA"
+      },
+      {
+       "words": "trade union",
+       "at": 15,
+       "gives": "TU"
+      },
+      {
+       "words": "assessed",
+       "at": 27,
+       "gives": "RATED",
+       "note": "to rate something is to assess it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labour organisation in Brazil or Peru is judged to be utterly feeble.",
+     "walkthrough": "In British slang 'wet' means feeble or ineffectual, which suits the union, but the definition means it literally.",
+     "definitionFit": "Something soaked through can hold no more water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wet"
+    }
+   }
   },
   {
    "number": 15,
@@ -260,7 +919,59 @@
     "text": "Incorporated me in opening to get advancement",
     "enumeration": "9"
    },
-   "solution": "INCREMENT"
+   "solution": "INCREMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "advancement",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Incorporated",
+       "at": 0,
+       "gives": "INC",
+       "note": "Inc. is the abbreviation for Incorporated in company names"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 16,
+         "note": "in means inside, so one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "opening",
+         "at": 19,
+         "gives": "RENT",
+         "note": "a rent is a tear or gap, as in cloth"
+        },
+        {
+         "words": "me",
+         "at": 13,
+         "gives": "ME",
+         "note": "the word is used as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm gave me a vacancy so that I could be promoted.",
+     "walkthrough": "'Incorporated' reads as a verb meaning included, but it is the tag after an American company's name.",
+     "definitionFit": "A step up, such as a regular rise on a pay scale, is a move forward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Incorporated"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +985,41 @@
     "text": "Craftsman's to find fault with record",
     "enumeration": "9"
    },
-   "solution": "CARPENTER"
+   "solution": "CARPENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Craftsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to find fault",
+       "at": 12,
+       "gives": "CARP",
+       "note": "to carp is to complain or criticise"
+      },
+      {
+       "words": "record",
+       "at": 31,
+       "gives": "ENTER",
+       "note": "to enter something is to record it, as in a ledger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skilled worker is going to criticise an LP.",
+     "walkthrough": "'Record' looks like a disc being criticised, but it is a verb.",
+     "definitionFit": "Someone who works skilfully in wood practises a manual trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 17,
@@ -288,7 +1033,30 @@
     "text": "What you take in offence proves the rule, they say",
     "enumeration": "9"
    },
-   "solution": "EXCEPTION"
+   "solution": "EXCEPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What you take in offence",
+      "at": 0,
+      "meaning": "to be offended by something is to 'take' this 'to' it"
+     },
+     {
+      "text": "proves the rule, they say",
+      "at": 25,
+      "meaning": "in the proverb, the odd case out is what proves the rule"
+     }
+    ],
+    "explanation": {
+     "surface": "Getting caught committing a crime shows why the law is needed, supposedly.",
+     "walkthrough": "'Offence' looks like a crime, with 'the rule' as law; it is hurt feelings. 'They say' points to a proverb, not to a sound.",
+     "definitionFit": "You take it to a remark that offends you, and proverbially the case that does not conform proves the rule."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "offence"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,7 +1070,46 @@
     "text": "Look at non-drinker always getting list of places",
     "enumeration": "9"
    },
-   "solution": "GAZETTEER"
+   "solution": "GAZETTEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "list of places",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "GAZE",
+       "note": "to gaze is to look steadily"
+      },
+      {
+       "words": "non-drinker",
+       "at": 8,
+       "gives": "TT",
+       "note": "TT stands for teetotal or teetotaller, someone who drinks no alcohol"
+      },
+      {
+       "words": "always",
+       "at": 20,
+       "gives": "EER",
+       "note": "e'er is the poetic short form of ever"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sober person is forever being handed a guide to somewhere.",
+     "definitionFit": "A geographical index or dictionary sets out the names of towns, rivers and the like."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "places"
+    }
+   }
   },
   {
    "number": 18,
@@ -316,7 +1123,40 @@
     "text": "Certainly not a smile from dour expert",
     "enumeration": "7"
    },
-   "solution": "GRIMACE"
+   "solution": "GRIMACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly not a smile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dour",
+       "at": 27,
+       "gives": "GRIM",
+       "note": "grim means stern or forbidding"
+      },
+      {
+       "words": "expert",
+       "at": 32,
+       "gives": "ACE",
+       "note": "an ace is someone who excels at something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stern specialist refuses to look cheerful.",
+     "definitionFit": "A twisted face shows pain or disgust, the opposite of a pleased look."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "expert"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +1170,30 @@
     "text": "Dispenses with shapeless containers",
     "enumeration": "5"
    },
-   "solution": "SACKS"
+   "solution": "SACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dispenses with",
+      "at": 0,
+      "meaning": "gets rid of someone from a job"
+     },
+     {
+      "text": "shapeless containers",
+      "at": 15,
+      "meaning": "large bags of coarse cloth or paper, with no fixed form of their own"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone hands things out using baggy old boxes.",
+     "walkthrough": "'Dispenses with' seems to mean gives out by means of the containers; as a phrase it means gets rid of.",
+     "definitionFit": "To dispense with staff is to fire them, and large soft bags are containers without a fixed shape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dispenses"
+    }
+   }
   },
   {
    "number": 20,
@@ -344,7 +1207,30 @@
     "text": "Show moral hesitation and wait, we hear",
     "enumeration": "7"
    },
-   "solution": "SCRUPLE"
+   "solution": "SCRUPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show moral hesitation",
+      "at": 0,
+      "meaning": "to hold back because of doubts about what is right"
+     },
+     {
+      "text": "wait, we hear",
+      "at": 26,
+      "meaning": "'wait' sounds like 'weight', and this is an old apothecaries' unit of 20 grains"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone pauses over an ethical doubt, listening.",
+     "walkthrough": "'We hear' acts on 'wait' to give 'weight', which is only a description: you still need a particular small one, once used by apothecaries.",
+     "definitionFit": "To hesitate on grounds of conscience is the verb, and the noun is a small apothecaries' weight, which 'wait' sounds like."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wait"
+    }
+   }
   },
   {
    "number": 21,
@@ -358,7 +1244,41 @@
     "text": "Become responsible for including old city",
     "enumeration": "5"
    },
-   "solution": "INCUR"
+   "solution": "INCUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Become responsible for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "including",
+       "at": 23,
+       "gives": "INC",
+       "note": "inc. is an abbreviation for including"
+      },
+      {
+       "words": "old city",
+       "at": 33,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Mesopotamia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An authority takes charge of an area that takes in the historic town.",
+     "walkthrough": "'Including' looks like an instruction to put one piece inside another, but here it is simply abbreviated.",
+     "definitionFit": "To bring a cost or debt on yourself is to become liable for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "including"
+    }
+   }
   },
   {
    "number": 22,
@@ -372,7 +1292,39 @@
     "text": "Research aircraft has a place to sit",
     "enumeration": "5"
    },
-   "solution": "CHAIR"
+   "solution": "CHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a place to sit",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 18,
+       "note": "has means possesses or contains, so the letters are found within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Research aircraft",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An experimental plane comes with a seat for the observer.",
+     "definitionFit": "It is a piece of furniture made for one person to be seated on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "has"
+    }
+   }
   },
   {
    "number": 23,
@@ -386,7 +1338,42 @@
     "text": "Gathering footballer is workers supervisor",
     "enumeration": "9"
    },
-   "solution": "BEEKEEPER"
+   "solution": "BEEKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "workers supervisor",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gathering",
+       "at": 0,
+       "gives": "BEE",
+       "note": "a bee is a social gathering for a shared task, as in a sewing bee"
+      },
+      {
+       "words": "footballer",
+       "at": 10,
+       "gives": "KEEPER",
+       "note": "a keeper is a goalkeeper in football"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player collecting the ball has a day job as a foreman.",
+     "walkthrough": "The workers are not factory hands but the insects that labour in a hive.",
+     "definitionFit": "The workers are insects in a hive, and this person looks after them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "workers"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1387,46 @@
     "text": "Trains English and American fish",
     "enumeration": "5"
    },
-   "solution": "BREAM"
+   "solution": "BREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Trains",
+       "at": 0,
+       "gives": "BR",
+       "note": "BR is British Rail, the former national train operator"
+      },
+      {
+       "words": "English",
+       "at": 7,
+       "gives": "E"
+      },
+      {
+       "words": "American",
+       "at": 19,
+       "gives": "AM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody coaches sea creatures from both sides of the Atlantic.",
+     "walkthrough": "'Trains' looks like a verb, as if someone were coaching the fish. British Rail ran the country's railways until the 1990s.",
+     "definitionFit": "It is a deep-bodied freshwater or sea creature that anglers catch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Trains"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1440,48 @@
     "text": "Course records attract honour",
     "enumeration": "5"
    },
-   "solution": "EPSOM"
+   "solution": "EPSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "attract",
+       "at": 15,
+       "note": "attract means draw towards, so one piece pulls another up beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "records",
+       "at": 7,
+       "gives": "EPS",
+       "note": "EPs are extended-play vinyl records"
+      },
+      {
+       "words": "honour",
+       "at": 23,
+       "gives": "OM",
+       "note": "the OM is the Order of Merit, a British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fast times at a track bring an athlete prizes.",
+     "walkthrough": "'Course records' looks like best times at a track; split the phrase, and the records are vinyl. The course is in Surrey, England, home of the Derby horse race.",
+     "definitionFit": "It is the English racecourse where the Derby is run."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "records"
+    }
+   }
   },
   {
    "number": 25,
@@ -428,7 +1495,57 @@
     "text": "Place where a producer absorbs transcendental meditation",
     "enumeration": "9"
    },
-   "solution": "APARTMENT"
+   "solution": "APARTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "absorbs",
+         "at": 23,
+         "note": "absorbs means takes in, so one piece swallows another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "producer",
+         "at": 14,
+         "gives": "PARENT",
+         "note": "a parent produces children"
+        },
+        {
+         "words": "transcendental meditation",
+         "at": 31,
+         "gives": "TM"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film-maker has a retreat for soaking up Eastern spiritual practice.",
+     "walkthrough": "The producer is not in films: the word is used of someone who has children.",
+     "definitionFit": "In informal speech 'my place' means my home, which may be a flat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "producer"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1559,41 @@
     "text": "Runner's representative stint",
     "enumeration": "5"
    },
-   "solution": "SKIMP"
+   "solution": "SKIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stint",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Runner",
+       "at": 0,
+       "gives": "SKI",
+       "note": "a ski is a long narrow runner for gliding over snow"
+      },
+      {
+       "words": "representative",
+       "at": 9,
+       "gives": "MP",
+       "note": "an MP, or Member of Parliament, represents a constituency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete's agent does a spell of work.",
+     "walkthrough": "'Stint' looks like a noun for a period of work, but it is a verb here.",
+     "definitionFit": "As verbs, both mean to be sparing or to supply too little of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stint"
+    }
+   }
   },
   {
    "number": 27,
@@ -456,7 +1607,58 @@
     "text": "Model upset about arrival in dominion",
     "enumeration": "7"
    },
-   "solution": "EARLDOM"
+   "solution": "EARLDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dominion",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 6,
+         "note": "upset means disturbed or thrown into disorder, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Model",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "arrival",
+       "at": 18,
+       "gives": "AR",
+       "note": "arr. or ar. is the timetable abbreviation for arrival"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion star is distressed at someone's coming to the colony.",
+     "walkthrough": "'Upset about' reads as one phrase, unhappy at; split it, and the two words give separate instructions.",
+     "definitionFit": "The lands or jurisdiction of a British nobleman are the territory over which that peer holds sway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 28,
@@ -470,7 +1672,41 @@
     "text": "It's novel, this French lie",
     "enumeration": "7"
    },
-   "solution": "ROMANCE"
+   "solution": "ROMANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lie",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "novel",
+       "at": 5,
+       "gives": "ROMAN",
+       "note": "roman is the French word for a novel"
+      },
+      {
+       "words": "this French",
+       "at": 12,
+       "gives": "CE",
+       "note": "ce is French for 'this'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fresh sort of falsehood has come over from France.",
+     "walkthrough": "'Novel' looks like an adjective meaning new, but it is a book, and 'French' applies to it as well as to 'this'.",
+     "definitionFit": "As a verb or noun, it can refer to making up a fanciful, untrue story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
+   }
   }
  ]
 }
