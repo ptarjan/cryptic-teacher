@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 17-down",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "ALIBABA",
    "2-down": "IMPERIOUS",
@@ -50,8 +50,18 @@
    "26-across": "LOGIC",
    "27-across": "MANATEE",
    "28-across": "REPLACE"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "DRONE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +81,61 @@
      }
     ]
    },
-   "solution": "ALIBABA"
+   "solution": "ALIBABA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "companion of thieves",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Incomplete",
+         "at": 0,
+         "note": "something incomplete lacks a part, so the word it describes is missing its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "excuse",
+         "at": 11,
+         "gives": "ALIBI",
+         "note": "an alibi is, loosely, an excuse"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      },
+      {
+       "words": "sailor",
+       "at": 21,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "words": "a",
+       "at": 35,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman who keeps bad company offers a feeble explanation for it.",
+     "walkthrough": "The thieves are the forty in the Arabian Nights tale, so 'companion' means a name always linked with them, not a member of the gang.",
+     "definitionFit": "The folk-tale woodcutter is forever paired with the forty thieves in the story's title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "companion"
+    }
+   }
   },
   {
    "number": 1,
@@ -84,6 +148,40 @@
    "clue": {
     "text": "One beaten up is disconcerted",
     "enumeration": "7"
+   },
+   "solution": "ABASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disconcerted",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "A",
+       "note": "one can be the indefinite article, a"
+      },
+      {
+       "words": "beaten up",
+       "at": 4,
+       "gives": "BASHED",
+       "note": "bashed means beaten up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The victim of an assault is left shaken.",
+     "definitionFit": "Someone embarrassed or put out of countenance is disconcerted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
    }
   },
   {
@@ -98,7 +196,48 @@
     "text": "Thick-skinned maybe -not against being haughty",
     "enumeration": "9"
    },
-   "solution": "IMPERIOUS"
+   "solution": "IMPERIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "haughty",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 21,
+       "note": "not says that something is absent, so a letter is missing from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thick-skinned maybe",
+       "at": 0,
+       "gives": "IMPERVIOUS",
+       "note": "a thick-skinned person is impervious to criticism"
+      },
+      {
+       "words": "against",
+       "at": 25,
+       "gives": "V",
+       "note": "V is the abbreviation for versus, meaning against"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insensitive to criticism has no objection to acting superior.",
+     "walkthrough": "'Not against' reads as 'in favour of', but the two words do separate jobs.",
+     "definitionFit": "Someone domineering and arrogant in manner is haughty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "against"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,7 +251,40 @@
     "text": "Eagle-eyed? You should spot what's askew",
     "enumeration": "5"
    },
-   "solution": "AGLEE"
+   "solution": "AGLEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "askew",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "You should spot",
+       "at": 12,
+       "note": "this asks the solver to look closely and find something in the letters already printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eagle-eyed",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sharp-sighted person is expected to notice a crooked picture.",
+     "walkthrough": "The answer is a Scots word, best known from Robert Burns's line about the best-laid schemes of mice and men, usually quoted with a y in place of the double e.",
+     "definitionFit": "This Scots word means awry or crooked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spot"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +298,46 @@
     "text": "One's amazed when a good person gets 'arassed",
     "enumeration": "9"
    },
-   "solution": "ASTOUNDED"
+   "solution": "ASTOUNDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "amazed",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 18,
+       "gives": "A"
+      },
+      {
+       "words": "good person",
+       "at": 20,
+       "gives": "ST",
+       "note": "ST is the abbreviation for saint"
+      },
+      {
+       "words": "gets 'arassed",
+       "at": 32,
+       "gives": "OUNDED",
+       "note": "hounded means harassed, and the dropped aitch in the clue is dropped here too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is surprising to see a decent soul being pestered.",
+     "walkthrough": "The apostrophe shows a speaker who drops aitches, so the synonym for 'harassed' must lose its aitch as well.",
+     "definitionFit": "Someone greatly surprised or stunned is amazed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "'arassed"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +351,40 @@
     "text": "Undergo changes to get reward",
     "enumeration": "7"
    },
-   "solution": "GUERDON"
+   "solution": "GUERDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reward",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 8,
+       "note": "changes to a set of letters put them in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Undergo",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must accept alterations before they are paid.",
+     "walkthrough": "'Undergo changes' looks like one phrase, but the first word is there only for its letters.",
+     "definitionFit": "This is an old literary word for a recompense or prize."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Undergo"
+    }
+   }
   },
   {
    "number": 5,
@@ -154,7 +398,29 @@
     "text": "Anti-pollution but naïve too",
     "enumeration": "5"
    },
-   "solution": "GREEN"
+   "solution": "GREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anti-pollution",
+      "at": 0,
+      "meaning": "concerned with protecting the environment"
+     },
+     {
+      "text": "naïve",
+      "at": 19,
+      "meaning": "inexperienced and easily taken in, like unripe fruit or young wood"
+     }
+    ],
+    "explanation": {
+     "surface": "Campaigners for clean air are well-meaning but innocent.",
+     "definitionFit": "The colour stands both for environmental politics and for a person who lacks experience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Anti-pollution"
+    }
+   }
   },
   {
    "number": 6,
@@ -168,7 +434,11 @@
     "text": "Eat morsel that's badly ford cooked-rubbery stuff",
     "enumeration": "9"
    },
-   "solution": "ELASTOMER"
+   "solution": "ELASTOMER",
+   "annotationWithheld": {
+    "why": "Clue as held: \"Eat morsel that's badly ford cooked-rubbery stuff\". The stray word 'ford' makes no sense and has no job; 'Eat morsel' is an anagram of the answer, but no scan exists to read what was printed between 'badly' and 'cooked'.",
+    "clue": "Eat morsel that's badly ford cooked-rubbery stuff"
+   }
   },
   {
    "number": 7,
@@ -182,7 +452,51 @@
     "text": "One in restaurant (one not English) produces foreign currency",
     "enumeration": "5"
    },
-   "solution": "DINAR"
+   "solution": "DINAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign currency",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 23,
+       "note": "not rules one thing out in favour of another, so one letter gives way to a different one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One in restaurant",
+       "at": 0,
+       "gives": "DINER",
+       "note": "a diner is someone eating in a restaurant"
+      },
+      {
+       "gives": "E"
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "A",
+       "note": "one can be the indefinite article, a"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer from abroad pays for a meal with money from home.",
+     "walkthrough": "The bracket reads 'A, not E': it tells you which letter to use in place of which.",
+     "definitionFit": "It is the money of several countries, including Iraq, Jordan and Tunisia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +510,53 @@
     "text": "Hurried up with speed to tell of events",
     "enumeration": "7"
    },
-   "solution": "NARRATE"
+   "solution": "NARRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tell of events",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 8,
+         "note": "in a down answer, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hurried",
+         "at": 0,
+         "gives": "RAN",
+         "note": "ran means hurried"
+        }
+       ]
+      },
+      {
+       "words": "speed",
+       "at": 16,
+       "gives": "RATE",
+       "note": "rate can mean speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A messenger dashes in, eager to report what has happened.",
+     "walkthrough": "'Hurried up' looks like one phrase, but the second word is a direction, which works because this is a down clue.",
+     "definitionFit": "To give an account of what happened is to tell of events."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 9,
@@ -210,7 +570,41 @@
     "text": "Horrify a m-mate",
     "enumeration": "5"
    },
-   "solution": "APPAL"
+   "solution": "APPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horrify",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8,
+       "gives": "A"
+      },
+      {
+       "words": "m-mate",
+       "at": 10,
+       "gives": "PPAL",
+       "note": "a mate is a pal, and the stammered first letter is copied: p-pal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stammers while asking to have a friend shocked.",
+     "walkthrough": "The stutter belongs to the meaning as well as the printed word, so the synonym stammers on its own first letter.",
+     "definitionFit": "To fill someone with shock or dismay is to horrify them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "m-mate"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +618,48 @@
     "text": "Leather-worker brought around material for old-fashioned surgeon",
     "enumeration": "9"
    },
-   "solution": "TREPANNER"
+   "solution": "TREPANNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old-fashioned surgeon",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "brought around",
+       "at": 15,
+       "note": "what is brought around something else surrounds it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Leather-worker",
+       "at": 0,
+       "gives": "TANNER",
+       "note": "a tanner turns hides into leather"
+      },
+      {
+       "words": "material",
+       "at": 30,
+       "gives": "REP",
+       "note": "rep is a corded fabric"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman delivers supplies to a doctor of the old school.",
+     "walkthrough": "The surgeon is old-fashioned because of the tool: a trepan is an early saw for boring holes in the skull.",
+     "definitionFit": "Such a person cut holes in skulls with a trepan, an early surgical saw."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +673,31 @@
     "text": "A clown on the rugby-pitch?",
     "enumeration": "9"
    },
-   "solution": "HARLEQUIN"
+   "solution": "HARLEQUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A clown",
+      "at": 0,
+      "meaning": "the masked comic servant of pantomime, dressed in diamond patterns"
+     },
+     {
+      "text": "on the rugby-pitch?",
+      "at": 8,
+      "meaning": "a member of a famous London rugby union club whose players take their name from the same comic figure"
+     }
+    ],
+    "explanation": {
+     "surface": "A buffoon seems to have wandered into a rugby match.",
+     "walkthrough": "The question mark signals a particular London rugby club, known for its multicoloured quartered shirts.",
+     "definitionFit": "The word names a pantomime comic in a diamond-patterned costume, and also a player for a well-known London rugby club."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clown"
+    }
+   }
   },
   {
    "number": 12,
@@ -252,7 +711,46 @@
     "text": "Sailor-king, a water-lover written about",
     "enumeration": "5"
    },
-   "solution": "TARKA"
+   "solution": "TARKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "water-lover written about",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "TAR",
+       "note": "tar is an old informal word for a seaman"
+      },
+      {
+       "words": "king",
+       "at": 7,
+       "gives": "K",
+       "note": "K is the abbreviation for king in chess and cards"
+      },
+      {
+       "words": "a",
+       "at": 13,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch who went to sea, and loved it, is the subject of a book.",
+     "walkthrough": "'Sailor-king' suggests William IV, who served in the Royal Navy, but the hyphen only joins two separate pieces. The book is Henry Williamson's 1927 novel about an otter.",
+     "definitionFit": "He is the otter hero of Henry Williamson's novel, so a swimmer in print."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "water-lover"
+    }
+   }
   },
   {
    "number": 13,
@@ -265,6 +763,35 @@
    "clue": {
     "text": "A buzzer that won't work",
     "enumeration": "5"
+   },
+   "solution": "DRONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A buzzer that won't work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A buzzer that won't work",
+       "at": 0,
+       "note": "the buzzer is an insect, and it won't work because it leaves all the labour to others in the hive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doorbell or alarm is out of order.",
+     "walkthrough": "'Won't work' sounds like a broken device, but it means refusing to do a job: the male honey bee gathers no nectar, unlike the female workers.",
+     "definitionFit": "The male honey bee buzzes but does none of the hive's labour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "buzzer"
+    }
    }
   },
   {
@@ -279,7 +806,45 @@
     "text": "I'm one involved with cost",
     "enumeration": "9"
    },
-   "solution": "ECONOMIST"
+   "solution": "ECONOMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm one involved with cost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved with",
+       "at": 8,
+       "note": "involved can mean tangled or complicated, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm one",
+       "at": 0
+      },
+      {
+       "words": "cost",
+       "at": 22
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone says that their work has to do with prices.",
+     "walkthrough": "The whole clue serves twice: it supplies the letters and also describes the speaker's profession.",
+     "definitionFit": "A specialist in money, prices and production is professionally concerned with cost."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 15,
@@ -299,7 +864,40 @@
      }
     ]
    },
-   "solution": "DEMIMONDE"
+   "solution": "DEMIMONDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seedy French society",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 12,
+       "note": "wrong suggests the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One Mme did",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A married Frenchwoman misbehaved among disreputable people in Paris.",
+     "walkthrough": "'Mme' is the French abbreviation for Madame, here used only for its letters.",
+     "definitionFit": "In nineteenth-century France this was the class of kept women and others of doubtful reputation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "did"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +911,47 @@
     "text": "German money (and French) always used by one in trade",
     "enumeration": "9"
    },
-   "solution": "MARKETEER"
+   "solution": "MARKETEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one in trade",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "German money",
+       "at": 0,
+       "gives": "MARK",
+       "note": "the mark was the currency of Germany before the euro"
+      },
+      {
+       "words": "and French)",
+       "at": 14,
+       "gives": "ET",
+       "note": "et is the French word for and"
+      },
+      {
+       "words": "always",
+       "at": 26,
+       "gives": "EER",
+       "note": "e'er is a poetic short form of ever, meaning always"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A merchant deals only in Deutschmarks and francs.",
+     "walkthrough": "'German money (and French)' suggests two currencies, but the bracket asks for a French word meaning 'and'.",
+     "definitionFit": "Someone who buys or sells goods commercially is engaged in trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +965,57 @@
     "text": "I sat, long troubled, having a wistful yearning",
     "enumeration": "9"
    },
-   "solution": "NOSTALGIA"
+   "solution": "NOSTALGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wistful yearning",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 22,
+       "note": "having means possessing, so what was made first has something further attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "troubled",
+         "at": 12,
+         "note": "troubled means disturbed, so the letters are unsettled from their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I sat, long",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 29,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sits for hours, sadly wishing for something.",
+     "walkthrough": "The comma suggests 'long troubled', but 'long' belongs with the words before it.",
+     "definitionFit": "It is a sentimental longing for the past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +1029,41 @@
     "text": "Cut earlier seen at the Oval",
     "enumeration": "9"
    },
-   "solution": "GASHOLDER"
+   "solution": "GASHOLDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seen at the Oval",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cut",
+       "at": 0,
+       "gives": "GASH",
+       "note": "a gash is a deep cut"
+      },
+      {
+       "words": "earlier",
+       "at": 4,
+       "gives": "OLDER",
+       "note": "older means from an earlier time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket stroke was played earlier in the day at a London ground.",
+     "walkthrough": "'Cut' sounds like a cricket stroke, as the Oval is a London cricket ground. What is seen there is the famous structure looming just outside the boundary.",
+     "definitionFit": "Large Victorian fuel-storage frames stand beside the Oval, a London cricket ground, and are its best-known landmark."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 18,
@@ -355,7 +1077,59 @@
     "text": "Metal adhesive securing aluminium and lithium",
     "enumeration": "7"
    },
-   "solution": "GALLIUM"
+   "solution": "GALLIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "securing",
+       "at": 15,
+       "note": "securing means holding fast, so one piece grips others within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "adhesive",
+       "at": 6,
+       "gives": "GUM",
+       "note": "gum is a sticky substance used as glue"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "aluminium",
+         "at": 24,
+         "gives": "AL",
+         "note": "Al is the chemical symbol for aluminium"
+        },
+        {
+         "words": "lithium",
+         "at": 38,
+         "gives": "LI",
+         "note": "Li is the chemical symbol for lithium"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A special glue bonds two light metals.",
+     "walkthrough": "'Metal adhesive' reads as a glue for metals, but the first word stands alone. Aluminium and lithium are metals too, but only their symbols are needed.",
+     "definitionFit": "It is a soft silvery element that melts in the hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "securing"
+    }
+   }
   },
   {
    "number": 19,
@@ -369,7 +1143,48 @@
     "text": "Consequence of pupil's poor result in August (one during holiday)?",
     "enumeration": "5"
    },
-   "solution": "RESIT"
+   "solution": "RESIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consequence of pupil's poor result in August",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 50,
+       "note": "during means in the course of, so one piece falls within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "holiday",
+       "at": 57,
+       "gives": "REST",
+       "note": "a holiday is a rest from work"
+      },
+      {
+       "words": "one",
+       "at": 46,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil's summer break is spoiled by disappointing exam marks.",
+     "walkthrough": "British school exam results are published in August, in the summer break.",
+     "definitionFit": "A pupil whose exam marks are bad in August may have to take the paper again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 20,
@@ -383,7 +1198,35 @@
     "text": "Well — someone told Alice it was there!",
     "enumeration": "7"
    },
-   "solution": "TREACLE"
+   "solution": "TREACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well — someone told Alice it was there!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Well — someone told Alice it was there!",
+       "at": 0,
+       "note": "the first word is a shaft in the ground, and the clue asks what was said to be at the bottom of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker hesitates before passing on something said to Alice.",
+     "walkthrough": "At the Mad Hatter's tea party in Alice's Adventures in Wonderland, the Dormouse tells of three sisters who lived at the bottom of a well and what they drew from it.",
+     "definitionFit": "In Lewis Carroll's story the Dormouse tells Alice of a well filled with this dark syrup."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Well"
+    }
+   }
   },
   {
    "number": 21,
@@ -397,7 +1240,63 @@
     "text": "Look around unending terrain, large flat area",
     "enumeration": "5"
    },
-   "solution": "LLANO"
+   "solution": "LLANO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "large flat area",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 5,
+       "note": "around means on both sides, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word meaning look"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unending",
+         "at": 12,
+         "note": "unending means having no end, so the word it describes is missing its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "terrain",
+         "at": 21,
+         "gives": "LAND",
+         "note": "land is another word for terrain"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller surveys a plain that seems to go on for ever.",
+     "walkthrough": "'Unending' reads as 'endless', but it tells you to take the end off.",
+     "definitionFit": "It is a Spanish word for a wide, treeless South American plain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unending"
+    }
+   }
   },
   {
    "number": 22,
@@ -411,7 +1310,11 @@
     "text": "Bill can get lots in the London Yerk",
     "enumeration": "5"
    },
-   "solution": "ACTON"
+   "solution": "ACTON",
+   "annotationWithheld": {
+    "why": "Clue as held: \"Bill can get lots in the London Yerk\". 'Yerk' is not a word that fits and is garbled; AC (bill) and TON (lots) give the answer, but the definition ends in the garbled word and no scan exists to read what was printed.",
+    "clue": "Bill can get lots in the London Yerk"
+   }
   },
   {
    "number": 23,
@@ -431,7 +1334,35 @@
      }
     ]
    },
-   "solution": "FREETRADE"
+   "solution": "FREETRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which one's not duty-bound to do business?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which one's not duty-bound to do business?",
+       "at": 0,
+       "note": "duty here is the tax charged on imports, so this is commerce with no such charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is under no obligation to carry on business.",
+     "walkthrough": "'Duty-bound' normally means morally obliged; here duty is customs tax, and the business is not bound by it.",
+     "definitionFit": "Commerce between countries without tariffs leaves a merchant with no customs tax to pay."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "duty-bound"
+    }
+   }
   },
   {
    "number": 23,
@@ -445,7 +1376,40 @@
     "text": "Passionate love -not quiet and feeble",
     "enumeration": "5"
    },
-   "solution": "FLAME"
+   "solution": "FLAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passionate love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not quiet",
+       "at": 17,
+       "gives": "F",
+       "note": "F is the musical abbreviation for forte, meaning loud"
+      },
+      {
+       "words": "feeble",
+       "at": 31,
+       "gives": "LAME",
+       "note": "lame can mean feeble, as of an excuse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ardent affair is noisy but weak.",
+     "definitionFit": "Fire is a common image for burning desire, as in an old sweetheart still carried in the heart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quiet"
+    }
+   }
   },
   {
    "number": 24,
@@ -459,7 +1423,41 @@
     "text": "Labour movement has cheek showing a flower",
     "enumeration": "5"
    },
-   "solution": "TULIP"
+   "solution": "TULIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Labour movement",
+       "at": 0,
+       "gives": "TU",
+       "note": "TU is the abbreviation for trade union"
+      },
+      {
+       "words": "cheek",
+       "at": 20,
+       "gives": "LIP",
+       "note": "lip is slang for cheek, meaning impudent talk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Union members insolently display a bloom as their emblem.",
+     "walkthrough": "'Cheek' might suggest the face, but it means impudence. The clue may call to mind the Labour Party's red rose, which is a different bloom.",
+     "definitionFit": "It is a spring bloom grown from a bulb and associated with the Netherlands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cheek"
+    }
+   }
   },
   {
    "number": 25,
@@ -473,7 +1471,74 @@
     "text": "It's mostly sumptuous inside fashionable art gallery complex",
     "enumeration": "9"
    },
-   "solution": "INTRICATE"
+   "solution": "INTRICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "complex",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashionable",
+       "at": 29,
+       "gives": "IN",
+       "note": "in means fashionable"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "inside",
+         "at": 22,
+         "note": "inside means within, so one piece is held by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art gallery",
+         "at": 41,
+         "gives": "TATE",
+         "note": "the Tate is a London art gallery"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 5,
+           "note": "mostly means not entirely, so the word is missing its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "sumptuous",
+           "at": 12,
+           "gives": "RICH",
+           "note": "rich can mean sumptuous"
+          },
+          {
+           "gives": "H"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trendy set of exhibition buildings has a largely luxurious interior.",
+     "walkthrough": "'Art gallery complex' reads as a group of buildings, but the last word stands apart as an adjective.",
+     "definitionFit": "Something with many tangled or detailed parts is complex."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "complex"
+    }
+   }
   },
   {
    "number": 26,
@@ -487,7 +1552,47 @@
     "text": "Record set down by one with cold reasoning",
     "enumeration": "5"
    },
-   "solution": "LOGIC"
+   "solution": "LOGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reasoning",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Record set down",
+       "at": 0,
+       "gives": "LOG",
+       "note": "a log is a written record, such as a ship's"
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "cold",
+       "at": 28,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dispassionate thinker writes an account of events.",
+     "walkthrough": "'Cold reasoning' reads as one phrase, but the two words do separate jobs.",
+     "definitionFit": "It is the discipline of drawing sound conclusions from what is given."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cold"
+    }
+   }
   },
   {
    "number": 27,
@@ -501,7 +1606,48 @@
     "text": "Mammal with coarse hair coming round took food",
     "enumeration": "7"
    },
-   "solution": "MANATEE"
+   "solution": "MANATEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mammal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coming round",
+       "at": 24,
+       "note": "what comes round something surrounds it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coarse hair",
+       "at": 12,
+       "gives": "MANE",
+       "note": "a mane is the long coarse hair on a horse's or lion's neck"
+      },
+      {
+       "words": "took food",
+       "at": 37,
+       "gives": "ATE",
+       "note": "ate means took food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shaggy animal regained consciousness and had a meal.",
+     "walkthrough": "'Coming round' suggests waking up, but here it means surrounding. The animal itself is almost hairless, unlike the one pictured.",
+     "definitionFit": "The sea cow is a large plant-eating aquatic animal that suckles its young."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 28,
@@ -515,7 +1661,41 @@
     "text": "Supplant one material with another",
     "enumeration": "7"
    },
-   "solution": "REPLACE"
+   "solution": "REPLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supplant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one material",
+       "at": 9,
+       "gives": "REP",
+       "note": "rep is a corded fabric"
+      },
+      {
+       "words": "another",
+       "at": 27,
+       "gives": "LACE",
+       "note": "another material, and lace is a delicate openwork fabric"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swaps one fabric for a different one.",
+     "walkthrough": "The whole clue reads as an example of the act it defines, yet both materials have to be named.",
+     "definitionFit": "To take the place of something is to supplant it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   }
  ]
 }
