@@ -1955,6 +1955,7 @@ def zone_marks(info):
     the image and whether the bigger cut was read or stood beside it."""
     out = {"zoneAt": scan_queue.now()}
     out["zoneReader"] = trove_solution_ocr.ZONE_READER
+    out[ZONE_WIDER] = True
     for k in ("zoneHost", "zoneImage", "zone", "zoneMissing", "zoneHosts", "zoneWide"):
         if info.get(k):
             out[k] = info[k]
@@ -1988,6 +1989,19 @@ def wide_moved(row):
     seen = row.get("zoneWide")
     return bool(row.get("zone") and seen and row.get("article")) \
         and trove_solution_ocr.wide_moved(seen, row["article"], CACHE)
+
+
+#: ZONE_WIDER: a zone read's ledger mark that it looked where pair_hosts and pair_zones look (a pair article's square zones when no
+#: full-scale image is listed; the day after's articles when the pair is two or more days on): a row without it whose read failed is due
+#: once where those hold images now.
+ZONE_WIDER = "zoneWider"
+
+
+def zone_pair_widened(row):
+    """Whether the zone read of `row` failed (`zone`) before it looked at images trove_solution_ocr.pair_widened says its pair rows now
+    look at (one read: `zoneWider`)."""
+    return bool(row.get("zone") and row.get("article") and row.get("id") and not row.get(ZONE_WIDER)
+                and trove_solution_ocr.pair_widened_row(row["id"], row["article"], CACHE))
 
 
 def zone_reader_old(row):
@@ -2048,7 +2062,8 @@ def due_reason(row, inputs, vlm_up, reread=None, zones=None, short=False):
     if reread and scan_queue.read_before(row, reread):
         return "--reread"
     if short and row.get("id") and ("zoneAt" not in row or bigger_zone_arrived(row) or pair_moved(row)
-                                   or hosts_moved(row) or zone_reader_old(row) or wide_moved(row)):
+                                   or hosts_moved(row) or zone_reader_old(row) or wide_moved(row)
+                                   or zone_pair_widened(row)):
         return SOLUTION_ZONE_READ
     return None
 

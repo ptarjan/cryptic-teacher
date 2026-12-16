@@ -4013,6 +4013,62 @@ def wide_zone(puzzle_dir, grid, day, title, cache=CACHE, articles=None):
     return None, shared, best
 
 
+def wrong_pairs():
+    """{puzzle id} whose pairs.tsv article holds another puzzle's solution (tools/data/canberra_wrong_pair.json): never looked for
+    anywhere else than in that article."""
+    if "ids" not in _WRONG_PAIRS:
+        _WRONG_PAIRS["ids"] = frozenset(json.loads((TOOLS / "data" / "canberra_wrong_pair.json").read_text())["ids"])
+    return _WRONG_PAIRS["ids"]
+
+
+_WRONG_PAIRS = {}
+
+
+def pair_hosts(pair, puzzle_dir, day, articles, puzzle_id=None):
+    """The ids of the articles a paired puzzle's zone is looked for in: its pairs.tsv article `pair`, and, where that article is
+    printed two or more days after `day`, the articles printed the day after (the paper's "Yesterday's solution" is the day
+    before's: a pair row of a longer lag points at an article printing another day's, 273 of 1,224 pair articles are shared by
+    several puzzles). Every check a zone must pass stands for each of them (find_solution_zone)."""
+    puzzle_dir = Path(puzzle_dir) if puzzle_dir else None
+    pair_day = next((sday for sday, d, _ in articles if d.name == pair), None)
+    out = {pair}
+    if pair_day is not None and (pair_day - day).days >= 2 and puzzle_id not in wrong_pairs():
+        out |= {d.name for sday, d, is_solution in articles if not is_solution and d != puzzle_dir and (sday - day).days == 1}
+    return out
+
+
+def pair_zones(d, cache=CACHE):
+    """([(image path, the heading's naming words)], how many zone images are not cached) of article dir `d` looked in for a
+    paired puzzle: the full-scale images its readable solution_full.json lists (listed_images), else its square zones
+    (solution_zones: only the small trove-clues cuts of a "Yesterday's solution" heading are held for 24 of the 187 recheck's Canberra pages)."""
+    listed = listed_images(d.name, cache)
+    return ([(p, ()) for p in listed], 0) if listed else solution_zones(d, cache)
+
+
+def pair_widened(puzzle_id, day, cache=CACHE, articles=None):
+    """Whether a zone read of paired puzzle `puzzle_id` of day `day` looks at images (pair_hosts, pair_zones) that its read before
+    pair_hosts looked at none of: the pair article's own square zones with no listed images, or the day-after articles' images
+    where the pair is two or more days on. Cached files only (meta.json, ocr.txt, solution_full.json), no image decoded."""
+    pair = solution_pairs(cache).get(puzzle_id)
+    if not pair:
+        return False
+    articles = articles if articles is not None else _articles(cache)
+    here = {d.name: d for _, d, _ in articles}
+    return any(name in here and (name != pair or not listed_images(name, cache)) and pair_zones(here[name], cache)[0]
+               for name in pair_hosts(pair, None, day, articles, puzzle_id))
+
+
+def pair_widened_row(puzzle_id, aid, cache=CACHE, articles=None):
+    """pair_widened of the puzzle `puzzle_id` of article `aid` (its print day found as wide_moved finds it); False for an article
+    with no print day."""
+    articles = articles if articles is not None else _articles(cache)
+    got = _DAY_OF.get(str(cache))
+    if got is None or got[0] is not articles:
+        got = _DAY_OF[str(cache)] = (articles, {d.name: sday for sday, d, _ in articles})
+    day = got[1].get(str(aid))
+    return day is not None and pair_widened(puzzle_id, day, cache, articles)
+
+
 def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle_id=None):
     """((zone image path, host article dir), None, missing) for a puzzle article whose solution is a grid printed in
     a later crossword article (solution_zones) whose framed lattice is surely its blocks' (zone_fits: blocks_sure) while no other
@@ -4031,12 +4087,13 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
     except (OSError, ValueError):
         title = ""
     tried, missing, shared = [], 0, 0
+    hosts = pair_hosts(pair, puzzle_dir, day, articles, puzzle_id) if pair else ()
     for sday, d, is_solution in sorted(articles, key=lambda a: a[0]):
         lag = (sday - day).days
         if pair:
-            if is_solution or d.name != pair:
+            if is_solution or d.name not in hosts:
                 continue
-            zones, lacking = [(p, ()) for p in listed_images(d.name, cache)], 0
+            zones, lacking = pair_zones(d, cache)
         else:
             if is_solution or d == puzzle_dir or not 1 <= lag <= ZONE_WINDOW:
                 continue
