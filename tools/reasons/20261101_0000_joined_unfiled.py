@@ -17,7 +17,7 @@ import json
 from fix_reasons import Reason
 
 TEXT = "Page left unfiled whose stored copy is blank only on lights its last clue read laid, read again to join the clues the copy and the read each hold since"
-REREAD = "2026-12-16T22:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-16T22:03:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def copy_of(fa, pid):
