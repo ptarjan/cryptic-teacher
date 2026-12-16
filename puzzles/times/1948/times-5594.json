@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "DEARTH",
    "2-down": "ARDEN",
@@ -45,8 +45,23 @@
    "25-across": "ENGINEERS",
    "26-across": "RULING",
    "27-across": "SCOTER"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "DIEPPE",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "PINCHED",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +75,33 @@
     "text": "Threadbare state",
     "enumeration": "6"
    },
-   "solution": "DEARTH"
+   "solution": "DEARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Threadbare state",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Threadbare state",
+       "at": 0,
+       "note": "cloth worn down to its threads has hardly anything left, so this describes a condition of not having enough"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Threadbare' suggests worn cloth, but it is meant broadly as meagre. The letters of 'Thread' also rearrange to the answer, though no word tells you to shuffle them.",
+     "definitionFit": "Threadbare can mean meagre or scanty, and a shortage is a scanty state of affairs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Threadbare"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,6 +114,32 @@
    "clue": {
     "text": "Resort that was raided",
     "enumeration": "6"
+   },
+   "solution": "DIEPPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resort that was raided",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Resort that was raided",
+       "at": 0,
+       "note": "a seaside town on the French Channel coast, attacked by a largely Canadian force in August 1942"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is general knowledge, not wordplay: the costly wartime raid of 1942 was fresh in the memory when the puzzle appeared in 1948.",
+     "definitionFit": "This Normandy seaside town was the target of a famous Allied raid in 1942."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -84,10 +151,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "It's in the Garden of ensure. England",
+    "text": "It's in the Garden of England",
     "enumeration": "5"
    },
-   "solution": "ARDEN"
+   "solution": "ARDEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's in",
+       "at": 0,
+       "note": "what you want is inside the words that come next, so look within their letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Garden of England",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is to be found in Kent, the county known as the Garden of England.",
+     "walkthrough": "Kent is called the Garden of England, but the answer is not there: it is the Warwickshire forest linked with Shakespeare's 'As You Like It'. Nothing in the clue defines it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Garden"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,10 +192,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Not a theé dansant, though perhaps the scene of one",
+    "text": "Not a thé dansant, though perhaps the scene of one",
     "enumeration": "7"
    },
-   "solution": "TEASHOP"
+   "solution": "TEASHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a thé dansant, though perhaps the scene of one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a thé dansant, though perhaps the scene of one",
+       "at": 0,
+       "note": "the French phrase means an afternoon dance with refreshments; the place wanted serves those refreshments, and a hop is a dance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A thé dansant is a tea dance. A hop is an informal dance, so the answer looks as if it names such an event, but it is really a café.",
+     "definitionFit": "This is a café rather than a dance, though an afternoon dance with refreshments might be held there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scene"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +236,47 @@
     "text": "The drunkard is a pig at heart",
     "enumeration": "6"
    },
-   "solution": "SPIGOT"
+   "solution": "SPIGOT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is",
+       "at": 13,
+       "note": "'is' works with the later phrase to say what the outer word turns out to have in its middle"
+      },
+      {
+       "text": "at heart",
+       "at": 22,
+       "note": "at heart means in the centre, so one piece sits in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The drunkard",
+       "at": 0,
+       "gives": "SOT",
+       "note": "a sot is an old word for a habitual drinker"
+      },
+      {
+       "words": "a pig",
+       "at": 16,
+       "gives": "PIG",
+       "note": "the farm animal, named outright in the clue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy drinker is, deep down, a greedy and swinish person.",
+     "walkthrough": "Every word is used in the wordplay, so nothing defines the answer, as older Times clues allowed. It is the peg or tap of a cask, which suits a drinker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +290,41 @@
     "text": "A poet to encourage in excess",
     "enumeration": "7"
    },
-   "solution": "PATMORE"
+   "solution": "PATMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "encourage",
+       "at": 10,
+       "gives": "PAT",
+       "note": "to pat someone on the back is to encourage them"
+      },
+      {
+       "words": "in excess",
+       "at": 20,
+       "gives": "MORE",
+       "note": "an amount in excess is a greater amount, over and above"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse needs to be urged into going too far.",
+     "walkthrough": "The poet is Coventry, the Victorian author of 'The Angel in the House'.",
+     "definitionFit": "This was the surname of Coventry, a Victorian English writer of verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "excess"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +344,34 @@
      }
     ]
    },
-   "solution": "GOODTASTE"
+   "solution": "GOODTASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who display it are usually not given to display",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who display it are usually not given to display",
+       "at": 0,
+       "note": "the first 'display' means to show a quality, the second means showing off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Display' changes sense: people who show this quality tend not to be showy.",
+     "definitionFit": "People with refined judgment show it by avoiding ostentation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "display"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +385,41 @@
     "text": "A number of alternatives for singers",
     "enumeration": "6"
    },
-   "solution": "TENORS"
+   "solution": "TENORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "singers",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "TEN",
+       "note": "the number meant is ten"
+      },
+      {
+       "words": "alternatives",
+       "at": 12,
+       "gives": "ORS",
+       "note": "'or' introduces an alternative, so several of them are ORs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vocalists are offered several options.",
+     "walkthrough": "'A number of' usually means several, but here it stands for one exact number.",
+     "definitionFit": "These are men with high singing voices, such as Caruso and Pavarotti."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +443,11 @@
      }
     ]
    },
-   "solution": "GOLDANDSILVER"
+   "solution": "GOLDANDSILVER",
+   "annotationWithheld": {
+    "why": "Clue as printed: 'The diver's land log is precious'. The letters of 'diver's land log' rearrange to GOLD AND SILVER, but no separate word signals an anagram: 'diver's' hints at 'divers' (various) yet is itself part of the fodder.",
+    "clue": "The diver's land log is precious"
+   }
   },
   {
    "number": 9,
@@ -207,7 +467,34 @@
      }
     ]
    },
-   "solution": "PRESSCUTTINGS"
+   "solution": "PRESSCUTTINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not those made by the ruthless subeditor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not those made by the ruthless subeditor",
+       "at": 0,
+       "note": "a subeditor trims a journalist's copy; the things wanted are instead snipped from the printed newspaper"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A subeditor makes cuts in a newspaper's copy before it is printed. The answer sounds like those cuts, but is the articles a reader snips out afterwards.",
+     "definitionFit": "These are articles clipped from newspapers, not the trims made to a story before it is printed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 10,
@@ -221,7 +508,33 @@
     "text": "Just try!",
     "enumeration": "9"
    },
-   "solution": "ENDEAVOUR"
+   "solution": "ENDEAVOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just try!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just try!",
+       "at": 0,
+       "note": "read as a plain instruction to make an attempt, with 'Just' adding only emphasis"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a dare or a threat, but it is a straight request to make an effort.",
+     "definitionFit": "To try is to make an earnest attempt at something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 11,
@@ -235,7 +548,30 @@
     "text": "It's sharp, but when black it's a blunt instrument",
     "enumeration": "5"
    },
-   "solution": "THORN"
+   "solution": "THORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's sharp",
+      "at": 0,
+      "meaning": "a pointed growth on a rose stem, which pricks"
+     },
+     {
+      "text": "but when black it's a blunt instrument",
+      "at": 12,
+      "meaning": "put 'black' in front and you have the shrub whose wood makes cudgels and walking sticks"
+     }
+    ],
+    "explanation": {
+     "surface": "Something keen-edged turns into a murder weapon once it changes colour.",
+     "walkthrough": "The Irish shillelagh, a heavy club, is traditionally cut from the shrub that the second half points to.",
+     "definitionFit": "A rose's prickle is sharp, and with 'black' before it the word names a wooden cudgel, which is blunt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "black"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,6 +584,34 @@
    "clue": {
     "text": "How the Nippy stole",
     "enumeration": "7"
+   },
+   "solution": "PINCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How the Nippy stole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How the Nippy stole",
+       "at": 0,
+       "note": "to nip is to squeeze between finger and thumb, and a slang word for stealing means the same squeeze"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A Nippy was a waitress in the Lyons teashops of Britain. Her name suggests nipping, and the slang word for stole is another word for nipped.",
+     "definitionFit": "Slang for stole, and also another word for nipped, as a Nippy might be expected to do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nippy"
+    }
    }
   },
   {
@@ -262,7 +626,34 @@
     "text": "A deadly ball, it seems",
     "enumeration": "7"
    },
-   "solution": "SHOOTER"
+   "solution": "SHOOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A deadly ball, it seems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A deadly ball, it seems",
+       "at": 0,
+       "note": "in cricket, a delivery that keeps very low after pitching and is hard to stop; its name suggests someone firing a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Ball' suggests a bullet, but this is cricket: a delivery that skids along the ground. Its name is also that of a person with a gun, hence 'deadly, it seems'.",
+     "definitionFit": "In cricket this is a ball that stays wickedly low after bouncing, and its name sounds like a gunman's."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ball"
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +673,34 @@
      }
     ]
    },
-   "solution": "POPPINGCREASE"
+   "solution": "POPPINGCREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this where the pawnbroker gets his wrinkles?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this where the pawnbroker gets his wrinkles?",
+       "at": 0,
+       "note": "pawning has a British slang name, and a wrinkle is a fold; together they name a line on a cricket pitch"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To pop something is British slang for pawning it, and a wrinkle is a crease. The real thing is the line a batsman stands behind in cricket.",
+     "definitionFit": "The cricket batsman's line has a name that can be read as a wrinkle acquired through pawning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wrinkles"
+    }
+   }
   },
   {
    "number": 15,
@@ -306,7 +724,34 @@
      }
     ]
    },
-   "solution": "ONEANDALL"
+   "solution": "ONEANDALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A singularly inclusive phrase",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A singularly inclusive phrase",
+       "at": 0,
+       "note": "'singularly' is to be taken literally, as about a single person, while 'inclusive' covers the whole lot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Singularly' normally means remarkably; here it also points to the singular number that starts the phrase.",
+     "definitionFit": "The expression means everybody, and it mentions the single individual as well as the whole group."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "singularly"
+    }
+   }
   },
   {
    "number": 16,
@@ -320,7 +765,32 @@
     "text": "No ride is quiet (anag.)",
     "enumeration": "13"
    },
-   "solution": "REQUISITIONED"
+   "solution": "REQUISITIONED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 18,
+       "note": "short for anagram, the setter's plain label telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No ride is quiet",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare anagram with no definition, common in Times puzzles of the 1940s. The answer means officially demanded or commandeered."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -334,7 +804,33 @@
     "text": "The narwhal's the sea one",
     "enumeration": "7"
    },
-   "solution": "UNICORN"
+   "solution": "UNICORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The narwhal's the sea one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The narwhal's the sea one",
+       "at": 0,
+       "note": "the narwhal is an Arctic whale with one long spiral tusk, so 'one' stands for the land creature it resembles"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'One' stands for the answer: the narwhal has long been nicknamed the sea version of a legendary beast, and its tusks were once sold as that beast's horn.",
+     "definitionFit": "The narwhal, with its single long tusk, is the marine counterpart of this fabled horned horse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 18,
@@ -348,7 +844,11 @@
     "text": "A nice commanding officer, like the sea",
     "enumeration": "7"
    },
-   "solution": "OCEANIC"
+   "solution": "OCEANIC",
+   "annotationWithheld": {
+    "why": "Clue as printed: 'A nice commanding officer, like the sea'. 'A nice' with CO or OC (commanding officer) has the letters of OCEANIC, but no word in the clue signals an anagram.",
+    "clue": "A nice commanding officer, like the sea"
+   }
   },
   {
    "number": 19,
@@ -362,7 +862,34 @@
     "text": "A case of pressing equality",
     "enumeration": "6"
    },
-   "solution": "ISOBAR"
+   "solution": "ISOBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A case of pressing equality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A case of pressing equality",
+       "at": 0,
+       "note": "'pressing' points to the weight of the atmosphere, which is the same at every point along a line on a weather map"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pressing equality' sounds like an urgent political cause; it is really about equal air pressure.",
+     "definitionFit": "This line on a weather map joins places where the atmosphere presses equally."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pressing"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +903,48 @@
     "text": "A weapon to spoil without use",
     "enumeration": "6"
    },
-   "solution": "MAUSER"
+   "solution": "MAUSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 18,
+       "note": "without has an old sense of outside, the opposite of within, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spoil",
+       "at": 12,
+       "gives": "MAR",
+       "note": "to mar something is to damage or spoil it"
+      },
+      {
+       "words": "use",
+       "at": 26,
+       "gives": "USE",
+       "note": "taken directly from the clue as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gun will go to ruin if it is never fired.",
+     "walkthrough": "'Without use' reads as 'unused', but split the two words: 'without' has its old sense of 'outside'.",
+     "definitionFit": "This is a German make of rifle and pistol."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +958,34 @@
     "text": "It is of no use in dull times",
     "enumeration": "7"
    },
-   "solution": "SUNDIAL"
+   "solution": "SUNDIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is of no use in dull times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is of no use in dull times",
+       "at": 0,
+       "note": "'dull' describes overcast weather, and 'times' hints at a device for telling the hour"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dull times' sounds like a period of boredom; take 'dull' as cloudy and 'times' as a nudge towards clocks.",
+     "definitionFit": "This garden timekeeper works by casting a shadow, so it tells you nothing when the sky is cloudy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dull"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +999,11 @@
     "text": "Torpor, that is in art",
     "enumeration": "7"
    },
-   "solution": "INERTIA"
+   "solution": "INERTIA",
+   "annotationWithheld": {
+    "why": "Clue as printed: 'Torpor, that is in art'. IE (that is) + IN + ART have exactly the letters of INERTIA, but no word in the clue signals an anagram, and the pieces do not give the answer in order.",
+    "clue": "Torpor, that is in art"
+   }
   },
   {
    "number": 23,
@@ -418,7 +1017,33 @@
     "text": "He is known for his last case",
     "enumeration": "5"
    },
-   "solution": "TRENT"
+   "solution": "TRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is known for his last case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is known for his last case",
+       "at": 0,
+       "note": "the detective in E. C. Bentley's 1913 novel, whose title joins his name to the words 'Last Case'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Case' could be luggage or a lawyer's brief; it is a detective's. The clue depends on knowing the title of E. C. Bentley's 1913 mystery novel.",
+     "definitionFit": "He is the fictional detective whose 'Last Case' is the title of E. C. Bentley's novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 24,
@@ -432,7 +1057,30 @@
     "text": "A ruffian to applaud",
     "enumeration": "5"
    },
-   "solution": "BRAVO"
+   "solution": "BRAVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A ruffian",
+      "at": 0,
+      "meaning": "an old word, from Italian, for a hired thug or assassin"
+     },
+     {
+      "text": "to applaud",
+      "at": 10,
+      "meaning": "to shout approval at a performer, as an opera audience does"
+     }
+    ],
+    "explanation": {
+     "surface": "A thug has done something that deserves a round of clapping.",
+     "walkthrough": "The villainous sense is now rare; its plural is sometimes spelt with an E before the S.",
+     "definitionFit": "The word is an old name for a hired villain, and also the cry by which an audience shows approval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "applaud"
+    }
+   }
   },
   {
    "number": 25,
@@ -446,7 +1094,32 @@
     "text": "Contrives",
     "enumeration": "9"
    },
-   "solution": "ENGINEERS"
+   "solution": "ENGINEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contrives",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Contrives",
+       "at": 0,
+       "note": "read as a verb: brings something about by skill or cunning"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay. The answer looks like a plural noun for a profession, but the clue needs it as a verb.",
+     "definitionFit": "As a verb it means arranges or brings about cleverly, which is what someone who contrives does."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -457,10 +1130,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "This decision is no doubt The straight",
+    "text": "This decision is no doubt straight",
     "enumeration": "6"
    },
-   "solution": "RULING"
+   "solution": "RULING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This decision is no doubt straight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This decision is no doubt straight",
+       "at": 0,
+       "note": "a judge's pronouncement, whose name also describes drawing lines along a straight edge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Straight' suggests an honest judgment, but it also points to lines drawn with a straight edge.",
+     "definitionFit": "A judge's formal verdict shares its name with the drawing of lines against a straight edge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "straight"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1174,41 @@
     "text": "A duck of a corset",
     "enumeration": "6"
    },
-   "solution": "SCOTER"
+   "solution": "SCOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A duck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of a",
+       "at": 7,
+       "note": "'of' can mean made out of, so the answer is built from the material that comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "corset",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admires a delightful piece of underwear.",
+     "walkthrough": "'A duck of a' is an old-fashioned way to call something a darling, which hides the bird. The anagram signal is slight: the duck is made 'of' the other word.",
+     "definitionFit": "This is a dark sea duck of northern coasts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "duck"
+    }
+   }
   }
  ]
 }
