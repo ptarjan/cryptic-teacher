@@ -5,6 +5,7 @@
 #
 #     python3 tests/test_zone_pair_wider.py
 #
+# (pairs.tsv article ids are digits, solution_pairs takes no other.)
 # No image is read: the zones are put in by hand, the cache is a folder of this run's own.
 import datetime
 import json
@@ -29,33 +30,33 @@ G = ["..#", "...", "#.."]
 
 day = D(1983, 3, 3)
 puzzle = CACHE / "p"
-nxt = CACHE / "n1"      # printed the day after
-pair = CACHE / "n2"     # the pair article, two days after
+nxt = CACHE / "101"      # printed the day after
+pair = CACHE / "102"     # the pair article, two days after
 quick = CACHE / "q"     # a solution article: never a host
 articles = [(day, puzzle, False), (D(1983, 3, 4), nxt, False), (D(1983, 3, 5), pair, False), (D(1983, 3, 4), quick, True)]
 
 # pair_hosts: the pair article; at a lag of two or more also the day after's articles, never the puzzle's own or a Solution article
-assert t.pair_hosts("n2", puzzle, day, articles) == {"n2", "n1"}
-assert t.pair_hosts("n1", puzzle, day, articles) == {"n1"}  # a lag of one: the pair alone, as before
+assert t.pair_hosts("102", puzzle, day, articles) == {"102", "101"}
+assert t.pair_hosts("101", puzzle, day, articles) == {"101"}  # a lag of one: the pair alone, as before
 # pair_zones: the listed images when there are any, else the article's square zones
-where = SOL / "n1"
+where = SOL / "101"
 where.mkdir()
 (where / "zone2_full.png").write_bytes(b"x")
 (where / "solution_full.json").write_text(json.dumps({"fetched": "2026-12-10T10:00:00+00:00", "images": ["zone2_full.png"]}))
-zones = {"n2": ([(CACHE / "n2-zone3.png", ("solution",))], 0), "n1": ([(CACHE / "n1-zone9.png", ("solution",))], 0)}
+zones = {"102": ([(CACHE / "102-zone3.png", ("solution",))], 0), "101": ([(CACHE / "101-zone9.png", ("solution",))], 0)}
 t.solution_zones = lambda d, cache=CACHE: zones[d.name]
 got, lacking = t.pair_zones(nxt, CACHE)
 assert [p.name for p, _ in got] == ["zone2_full.png"] and all(h == () for _, h in got) and lacking == 0
-assert t.pair_zones(pair, CACHE) == zones["n2"]
+assert t.pair_zones(pair, CACHE) == zones["102"]
 
 # pair_widened: images the read before did not look at (the pair's own zones, the day after's listed images), else not
-(SOL / "pairs.tsv").write_text("canberra-830303\tn2\t1983-03-05\tlag2\ncanberra-830304\tn1\t1983-03-04\tlag1\n")
+(SOL / "pairs.tsv").write_text("canberra-830303\t102\t1983-03-05\tlag2\ncanberra-830304\t101\t1983-03-04\tlag1\n")
 t._PAIRS.clear()
 assert t.pair_widened("canberra-830303", day, CACHE, articles)
 assert not t.pair_widened("canberra-830399", day, CACHE, articles)  # no pair
-zones["n2"] = ([], 0)
-zones["n1"] = ([], 0)
-assert t.pair_widened("canberra-830303", day, CACHE, articles)  # n1's listed image, the day after
+zones["102"] = ([], 0)
+zones["101"] = ([], 0)
+assert t.pair_widened("canberra-830303", day, CACHE, articles)  # 101's listed image, the day after
 (where / "solution_full.json").unlink()
 assert not t.pair_widened("canberra-830303", day, CACHE, articles)
 assert not t.pair_widened("canberra-830304", day, CACHE, articles)  # a lag of one holds no zones: nothing new
@@ -65,10 +66,10 @@ row = {"id": "canberra-830303", "article": "p", "inputs": "h", "zone": "no solut
        "zoneReader": t.ZONE_READER}
 t._DAY_OF.clear()
 t._articles = lambda cache: articles
-zones["n2"] = ([(CACHE / "n2-zone3.png", ())], 0)
+zones["102"] = ([(CACHE / "102-zone3.png", ())], 0)
 assert ftp.zone_pair_widened(row)
 assert ftp.due_reason(row, "h", None, short=True) == ftp.SOLUTION_ZONE_READ
 assert not ftp.zone_pair_widened({**row, ftp.ZONE_WIDER: True})
 assert ftp.due_reason({**row, ftp.ZONE_WIDER: True}, "h", None, short=True) is None
-assert ftp.zone_marks({"zoneHost": "n2"})[ftp.ZONE_WIDER] is True
+assert ftp.zone_marks({"zoneHost": "102"})[ftp.ZONE_WIDER] is True
 print("ok")
