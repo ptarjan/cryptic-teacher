@@ -19,13 +19,32 @@ Independent short grids: 3 puzzles whole (ftcryptic-1679, 4270, independent-3701
 FLAWLESS, FALLOUT "outcome of nuclear tests could make you have a disagreement"), no light lost, no other word changed.
 Keys: read_solution's code moved (solution_key raw f5294915f7ff3922, solved's 92a92c4ae5fa46c1), pinned to the keys they stood at
 (432a5818529a9b11, 38e723ed4569aa42): no row is due by key; scan keys unchanged.
-Due (every paper and year): a row read before the stamp with a linked solution grid whose blocks are the puzzle's (SURE_BLOCKS), not
-refused, with a light the recogniser read whole left unaccepted (fullReads over accepted), for a puzzle filed with answers still blank
-(filed_state), no specific fix due, whose kept reading has no "joint" mark. solved() reads such a kept reading again once (joint_stale)."""
+Due (12-15, chosen by replay, not by rule): only the puzzles listed in tools/data/joint_read_ids.tsv, the ones whose short solution grid,
+replayed on its cached recogniser words and kept probabilities with these rules on, swaps a light or accepts a light the filed puzzle
+holds blank (2,147 short grids of every paper replayed; broad rereads of all of them would have made about 3 puzzles whole in 100).
+A row read before the stamp, whose verdict is for a listed puzzle with a linked solution grid, filed with answers still blank (filed_state),
+no specific fix due, whose kept reading has no "joint" mark. solved() reads such a kept reading again once (joint_stale)."""
+from pathlib import Path
+
 from fix_reasons import Reason
 
 TEXT = "solution grid read short of a light blocked by a misread accepted crossing, read again with that crossing swapped for the word the same rule gives"
 REREAD = "2026-12-15T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+
+
+def ids():
+    """The listed puzzle ids (tools/data/joint_read_ids.tsv: id, host, what the replay found)."""
+    global _IDS
+    if _IDS is None:
+        path = Path(__file__).resolve().parent.parent / "data" / "joint_read_ids.tsv"
+        try:
+            _IDS = {line.split("\t")[0] for line in path.read_text().splitlines()[1:] if line.strip()}
+        except OSError:
+            _IDS = set()
+    return _IDS
+
+
+_IDS = None
 
 
 def due(row):
@@ -38,8 +57,7 @@ def due(row):
     for r in (row, full):
         for v in r.get("verdicts") or ():
             s = v.get("solution")
-            if not v.get("solutionFrom") or not v.get("id") or v.get("refused") or not isinstance(s, dict) \
-                    or not fa.joint_short(s):
+            if not v.get("solutionFrom") or v.get("id") not in ids() or v.get("refused") or not isinstance(s, dict):
                 continue
             name = str(v["solutionFrom"]).split(" leaf ")[0]
             filed = fa.filed_state(fa.filing_series(paper), v.get("number"))

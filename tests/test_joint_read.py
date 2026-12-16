@@ -85,6 +85,7 @@ same("pins chain to the keys before", ("432a5818529a9b11", "38e723ed4569aa42"),
 spec = importlib.util.spec_from_file_location("joint_read", os.path.join(ROOT, "tools", "reasons", "20261231_2359_joint_read.py"))
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
+mod.ids = lambda: {"ftcryptic-9087"}
 fa.filed_state = lambda series, number: (False,)
 fa.specific_fix_reason = lambda row: None
 fa.joint_scope = lambda name, number: True
@@ -97,6 +98,10 @@ same("due: kept reading already marked", False, mod.due(row))
 fa.joint_scope = lambda name, number: True
 fa.filed_state = lambda series, number: (True,)
 same("due: puzzle whole", False, mod.due(row))
+fa.filed_state = lambda series, number: (False,)
+mod.ids = lambda: {"ftcryptic-1"}
+same("due: puzzle not on the replay list", False, mod.due(row))
+same("ids: the data file opens with its header", "id", open(os.path.join(ROOT, "tools", "data", "joint_read_ids.tsv")).readline().split("\t")[0])
 
 if fails:
     raise SystemExit(f"{fails} failed")
