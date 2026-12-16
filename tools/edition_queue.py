@@ -100,6 +100,7 @@ A fetch unit loads only its source's module and that module's MODULES
 """
 import argparse
 import collections
+import contextlib
 import ctypes
 import datetime
 import errno
@@ -2906,6 +2907,16 @@ def trial_forward(reads, scans=(), out=None, now=None):
     return reason_trials.forward(reads, picks, at)
 
 
+@contextlib.contextmanager
+def fa_asked(row):
+    """fa.fix_reason's own setting while one row's reasons are asked: the older reasons' chain worked out once for `row`."""
+    fa._SPECIFIC_ASKED = [row, None, False]
+    try:
+        yield
+    finally:
+        fa._SPECIFIC_ASKED = None
+
+
 def trial_also(reads, cache, paper):
     """`reads` (one paper's fa.plan answer) with the trial reasons each page of a registered reason is also due for marked ("also",
     reason_trials.also_due) from the paper's ledger rows, already folded by the plan; any failure leaves them as they are."""
@@ -2913,11 +2924,14 @@ def trial_also(reads, cache, paper):
         now = time.time()
         stamps = trial_stamps()
         registered = fix_reasons.registered().values()
-        dues = {r.text: r.due for r in registered if r.due is not None and reason_trials.on_trial(stamps.get(r.text), now)}
+        # Asked as fix_reasons.due asks them (not for an answers-only reason its read already answered), in fa.fix_reason's memo of the
+        # older reasons' chain, which each registered due asks of the row (specific_fix_reason).
+        dues = {r.text: (lambda row, r=r: not fix_reasons.answered_since(r, row) and r.due(row)) for r in registered
+                if r.due is not None and reason_trials.on_trial(stamps.get(r.text), now)}
         if not dues:
             return reads
         known = fa._planned_known(fa.ledger_of(cache, paper))
-        return reason_trials.also_due(reads, known.get, dues, {r.text for r in registered})
+        return reason_trials.also_due(reads, known.get, dues, {r.text for r in registered}, around=fa_asked)
     except Exception:
         return reads
 
@@ -7475,6 +7489,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         self.idle_relax = self.idle_walked = 0  # idle_relax_level now, and the level the last walk ran at
         self.reason_cap_idle = False  # the last walk left slots empty with the reason cap refusing (others_wait)
         self.fix_cap_logged = [False]  # logged once each time the fix share holds fix rereads back
+        self.trial_live, self.trial_cap, self.trial_seen, self.trial_tally = collections.Counter(), 1, {}, {}  # reason_trials: set_caps makes them each pass
         self.non_times_bound = [False]  # logged once each time the non-Times cap holds a start back
         self.cpu_cap_bound = False  # logged once each time the CPU-only cap holds a start back
         self.reserve_bound = False  # logged once each time the VLM-fill slot reserve holds a start back

@@ -18,8 +18,7 @@ A trial does not wait for solution reads as a fix reread does (fix_yields_to_sol
 never let one start. So at most a quarter of the slots go to trials together, whatever their number; the never-read pages keep
 their half (a trial read is not counted as a never-read one, though it may be of the "again" class) and the solution reads, which
 lead the plan and every fix reread, the other quarter and what the trials leave. At most
-FRONT_MAX pages stand in front at a plan, the reasons that landed last first: about two hours of the trial slots at a
-read's measured mean (~5 min). A reason beyond it keeps its place until the ones before it are done, and the next plan
+FRONT_MAX pages stand in front at a plan, the reasons that landed last first: about two hours of the trial slots (see FRONT_MAX). A reason beyond it keeps its place until the ones before it are done, and the next plan
 brings it forward. Once its TRIAL_PAGES are read (or TRIAL_DAYS pass) a reason is back in its normal place.
 
 Membership. A page due for an older reason shows that one (a page has one reason). The plan marks it "also": [the trial reasons
@@ -28,6 +27,7 @@ every reason it is a member of (members). "Read since landing" is the larger of 
 displayed reason ended since the stamp (read_rows; what the queue holds already), and Tally's, which credits every member and
 counts the pages that became whole and that filed (a small json beside class_yield_new_puzzles.json, only what the first cannot
 tell: membership and outcomes)."""
+import contextlib
 import json
 import os
 import threading
@@ -37,12 +37,14 @@ from pathlib import Path
 #: Pages of a reason read since it landed that complete its trial (FIRST_READS of edition_queue is 3: its measure needs
 #: those and a unit-hour; five give the page spread over papers and a rate of whole puzzles a hundred rereads' worth would).
 TRIAL_PAGES = 5
-#: A reason is on trial this many days from its stamp: a reason older than that, never trialled, is not brought forward (of
-#: the 319 registered, 40 landed in the 3 days to 12-16 and none older than 12-12 stands in a trial: see FRONT_MAX).
-TRIAL_DAYS = 3
-#: Most pages the trials of one plan put in front, newest reasons first. ~24 reads at ~5 min over a quarter of 8-14 slots (2-3) is
-#: about two hours, the loop this makes short.
-FRONT_MAX = 24
+#: A reason is on trial this many days from its stamp: one that was never tried and is older than that is not brought forward. On
+#: 12-16 (plan of 12-15 22:34): 24 reasons landed in the 2 days and are on trial, 18 of them with pages due (62 pages to bring
+#: forward, 630 pages due in all); the 26 of 3 days add none; 1 day gives 14 reasons and 39 pages.
+TRIAL_DAYS = 2
+#: Most pages the trials of one plan put in front, newest reasons first. The class-yield rows of 12 h give a fix or "again" read a
+#: mean of 90 s: 40 pages are ~1 unit-hour, an hour on the quarter of 10 slots (2) and two with the margin the Times' 30-minute reads
+#: ask. A reason beyond it waits for the next plan, which brings it forward as those before it complete.
+FRONT_MAX = 40
 #: The trial reads at once are at most 1/SLOT_DIV of the unit ceiling.
 SLOT_DIV = 4
 #: The class-yield classes whose reads of a reason count for it as rows (the displayed reason).
@@ -150,23 +152,26 @@ def forward(reads, picks, at):
     return rest[:before] + front + rest[before:]
 
 
-def also_due(reads, row_of, dues, shown):
+def also_due(reads, row_of, dues, shown, around=None):
     """`reads` with each unit of a reason in `shown` (the registered fix reasons: a page that has none is a first read or a request)
     given "also": [the reasons of `dues` ({reason: due(row)}) other than its own whose due() holds for its ledger row `row_of(rel)`],
-    where there are some. Any failure of a due() is no membership; a unit with no row is left as it is."""
+    where there are some. Any failure of a due() is no membership; a unit with no row is left as it is. `around(row)`: a context
+    manager the row's dues are asked in (the queue's: fa's memo of the older reasons' chain, which each registered due asks of the
+    row again: ~40 ms a row without it, over 19,000 rows)."""
     out = []
     for u in reads:
         row = row_of(u["rel"]) if u.get("kind") == "read" and (u.get("reason") in shown or u.get("again")) else None
         also = []
         if row:
-            for text, due in dues.items():
-                if text == u.get("reason"):
-                    continue
-                try:
-                    if due(row):
-                        also.append(text)
-                except Exception:
-                    continue
+            with (around(row) if around else contextlib.nullcontext()):
+                for text, due in dues.items():
+                    if text == u.get("reason"):
+                        continue
+                    try:
+                        if due(row):
+                            also.append(text)
+                    except Exception:
+                        continue
         out.append({**u, "also": also} if also else u)
     return out
 
