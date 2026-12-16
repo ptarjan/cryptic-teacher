@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-14",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 2-down",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "BOOKISH",
    "1-down": "BARBARY",
@@ -49,8 +49,23 @@
    "26-across": "KEBLE",
    "27-across": "DIDEROT",
    "28-across": "TEMPEST"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "ISSUE",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "APPLECART",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +79,35 @@
     "text": "Like a student of Arden's running brooks ?",
     "enumeration": "7"
    },
-   "solution": "BOOKISH"
+   "solution": "BOOKISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a student of Arden's running brooks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a student of Arden's running brooks",
+       "at": 0,
+       "note": "in As You Like It, the exiled Duke in the Forest of Arden finds tongues in trees, books in the running brooks and sermons in stones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone studies the streams that flow through the Forest of Arden.",
+     "walkthrough": "The clue rests on a line from Shakespeare's As You Like It: 'books in the running brooks'. Anyone who studies those streams is therefore a great reader.",
+     "definitionFit": "A person who studies reading matter, even in a stream, is fond of reading and learning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brooks"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +121,51 @@
     "text": "Shoals-the end of many on this African coast",
     "enumeration": "7"
    },
-   "solution": "BARBARY"
+   "solution": "BARBARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this African coast",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shoals",
+       "at": 0,
+       "gives": "BARBAR",
+       "note": "a bar is a bank of sand under shallow water, and the plural calls for two of them"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 7,
+         "note": "the end of a word is the letter it finishes with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "many",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sandbanks have wrecked many ships on the shore of Africa.",
+     "walkthrough": "'The end of many' suggests the deaths of sailors, but it is a letter. 'Shoals' are sandbanks, not fish.",
+     "definitionFit": "This was the old European name for the North African shore, once notorious for pirates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +179,42 @@
     "text": "Umpire's verdict unusually audible, it's plain",
     "enumeration": "9"
    },
-   "solution": "OUTSPOKEN"
+   "solution": "OUTSPOKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plain",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Umpire's verdict",
+       "at": 0,
+       "gives": "OUT",
+       "note": "in cricket, the umpire rules whether a batsman is dismissed"
+      },
+      {
+       "words": "unusually audible",
+       "at": 17,
+       "gives": "SPOKEN",
+       "note": "the umpire normally gives this ruling silently by raising a finger, so it would be unusual to hear it said"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A match official's ruling can, for once, be heard clearly.",
+     "walkthrough": "A cricket umpire dismisses a batsman by raising one finger, without a word. That is why hearing the verdict would be unusual.",
+     "definitionFit": "Plain speech is frank and direct, holding nothing back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plain"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +228,30 @@
     "text": "A number of children",
     "enumeration": "5"
    },
-   "solution": "ISSUE"
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A number",
+      "at": 0,
+      "meaning": "one edition of a magazine or newspaper"
+     },
+     {
+      "text": "children",
+      "at": 12,
+      "meaning": "a legal and formal word for offspring"
+     }
+    ],
+    "explanation": {
+     "surface": "It reads as a vague count of youngsters; cut it in two and each half means the same word.",
+     "walkthrough": "'Number' looks like a quantity, but it is a copy of a periodical, as in 'back number'.",
+     "definitionFit": "A single edition of a magazine has this name, and so do a person's offspring in a will."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +265,53 @@
     "text": "Governor needs right element for plant collection",
     "enumeration": "9"
    },
-   "solution": "HERBARIUM"
+   "solution": "HERBARIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant collection",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needs",
+       "at": 9,
+       "note": "needs says that one piece must have the next one added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Governor",
+       "at": 0,
+       "gives": "HE",
+       "note": "HE stands for His or Her Excellency, the title of a governor"
+      },
+      {
+       "words": "right",
+       "at": 15,
+       "gives": "R"
+      },
+      {
+       "words": "element",
+       "at": 21,
+       "gives": "BARIUM",
+       "note": "barium is a metallic chemical element, symbol Ba"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colonial ruler wants suitable people to gather plants for him.",
+     "walkthrough": "'Right element' reads as one phrase, 'the proper sort of people', but it is two separate pieces, the second from the periodic table.",
+     "definitionFit": "It is a set of dried botanical specimens, or the building that houses them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "element"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +325,45 @@
     "text": "Portugal's part in Trafalgar very noticeable",
     "enumeration": "7"
    },
-   "solution": "ALGARVE"
+   "solution": "ALGARVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Portugal's part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places the letters inside a longer run of text, where they can be picked out"
+      },
+      {
+       "text": "noticeable",
+       "at": 34,
+       "note": "something noticeable can be spotted, so there is a word to be seen in the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trafalgar very",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Portuguese role in Nelson's great sea battle is easy to see.",
+     "walkthrough": "'Part' looks like a role played in the battle, but it is a part of the country on the map.",
+     "definitionFit": "This is the southernmost region of Portugal, known for its beach resorts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +377,40 @@
     "text": "A tax on a famous sporting venue",
     "enumeration": "5"
    },
-   "solution": "ASCOT"
+   "solution": "ASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a famous sporting venue",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "tax",
+       "at": 2,
+       "gives": "SCOT",
+       "note": "a scot was an old local tax or payment, as in scot-free"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The government puts a levy on a well-known sports ground.",
+     "walkthrough": "'Scot' is an old word for a tax; it survives in 'scot-free'.",
+     "definitionFit": "The racecourse in Berkshire, England, hosts the Royal Meeting every June."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tax"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +424,43 @@
     "text": "Fruit's heated up, scattered in fire",
     "enumeration": "9"
    },
-   "solution": "GRAPESHOT"
+   "solution": "GRAPESHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scattered in fire",
+      "at": 19,
+      "note": "this describes ammunition that spreads out when a cannon is fired"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fruit's",
+       "at": 0,
+       "gives": "GRAPES",
+       "note": "grapes are the fruit of the vine, and the 's supplies the final letter"
+      },
+      {
+       "words": "heated up",
+       "at": 8,
+       "gives": "HOT",
+       "note": "something heated up has a high temperature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fruit has been warmed and then strewn among the flames.",
+     "walkthrough": "The 'fire' is gunfire, not flames.",
+     "definitionFit": "Small iron balls packed together spread widely when a cannon discharged them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fire"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +474,44 @@
     "text": "Set rings in end — totally pointless",
     "enumeration": "5"
    },
-   "solution": "RIGID"
+   "solution": "RIGID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "totally pointless",
+       "at": 19,
+       "note": "the points are the compass points N, S, E and W, and being without any of them means every one is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rings in end",
+       "at": 4
+      },
+      {
+       "gives": "NSNEN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of rings ends up serving no purpose at all.",
+     "walkthrough": "'Pointless' looks like 'futile', but it means without compass points. All five of those letters go.",
+     "definitionFit": "Something that has set, like concrete, is stiff and cannot be bent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pointless"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +525,45 @@
     "text": "Intellectual, we 'ear, rises in surprise",
     "enumeration": "7"
    },
-   "solution": "EYEBROW"
+   "solution": "EYEBROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rises in surprise",
+      "at": 23,
+      "note": "this describes the part of the face that goes up when someone is astonished"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EYEBROW",
+     "indicators": [
+      {
+       "text": "we 'ear",
+       "at": 14,
+       "note": "this is 'we hear' said by a Cockney, so a word is taken by its sound, with its H dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Intellectual",
+       "at": 0,
+       "gives": "HIGHBROW",
+       "note": "a highbrow is a person of scholarly tastes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A learned person, so people say, jumps up in astonishment.",
+     "walkthrough": "The missing H in ''ear' tells you to drop one from the word you say, as a Cockney (a working-class Londoner) would.",
+     "definitionFit": "It is the strip of hair on the face that lifts when someone is astonished."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rises"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +577,39 @@
     "text": "They provide staff organization of a sort",
     "enumeration": "5"
    },
-   "solution": "ROTAS"
+   "solution": "ROTAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They provide staff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "organization of",
+       "at": 19,
+       "note": "organization is the act of arranging things, so letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sort",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people supply a kind of structure for the workforce.",
+     "definitionFit": "Duty lists say who works when, and so make sure that workers are on hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +623,35 @@
     "text": "Nicer description of Grosvenor Square?",
     "enumeration": "9"
    },
-   "solution": "RECTANGLE"
+   "solution": "RECTANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nicer description of Grosvenor Square",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nicer description of Grosvenor Square",
+       "at": 0,
+       "note": "nice can mean exact, and this London square is longer than it is wide, so a geometer would want a more precise word for its shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a more flattering account of a smart London address.",
+     "walkthrough": "Grosvenor Square is a garden square in Mayfair, London. 'Nicer' seems to ask for something more pleasant, but its older sense is 'more precise'.",
+     "definitionFit": "The so-called square has unequal sides, so this is the more accurate geometrical name for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nicer"
+    }
+   }
   },
   {
    "number": 11,
@@ -237,6 +670,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "APPLECART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play",
+      "at": 0,
+      "meaning": "a political comedy by George Bernard Shaw, first staged in 1928 and 1929"
+     },
+     {
+      "text": "which moved Jonathan, among others",
+      "at": 5,
+      "meaning": "Jonathan is a variety of eating fruit, carried to market with other varieties on a barrow"
+     }
+    ],
+    "explanation": {
+     "surface": "A drama touched the feelings of Jonathan and the rest of the audience.",
+     "walkthrough": "'Moved' suggests stirred emotions, and Jonathan a theatregoer; he is a red American fruit, and the moving is done on wheels.",
+     "definitionFit": "Shaw wrote the stage work of this name, and a fruit seller's vehicle transports Jonathans and other varieties."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jonathan"
+    }
    }
   },
   {
@@ -257,7 +715,42 @@
      }
     ]
    },
-   "solution": "ENDOR"
+   "solution": "ENDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such an enchanting place",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tip",
+       "at": 0,
+       "gives": "END",
+       "note": "the tip of something is its extremity"
+      },
+      {
+       "words": "gold",
+       "at": 9,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recommends leaving a gratuity in gold at a delightful spot.",
+     "walkthrough": "In the Bible, King Saul consults a witch here, so the place is 'enchanting' in the sense of casting spells.",
+     "definitionFit": "The biblical village was home to a witch, so enchantment in the magical sense went on there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "enchanting"
+    }
+   }
   },
   {
    "number": 13,
@@ -271,7 +764,47 @@
     "text": "Countryman left after servitude",
     "enumeration": "5"
    },
-   "solution": "YOKEL"
+   "solution": "YOKEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Countryman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "after says that one piece comes later in the answer than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "servitude",
+       "at": 22,
+       "gives": "YOKE",
+       "note": "a yoke, the beam on an ox's neck, stands for bondage or oppression"
+      },
+      {
+       "words": "left",
+       "at": 11,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow citizen departed once his time of bondage was over.",
+     "walkthrough": "'Left' looks like a verb, 'departed', but it is the direction, abbreviated.",
+     "definitionFit": "It is a mocking word for a rustic, an unsophisticated man from the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 14,
@@ -291,7 +824,58 @@
      }
     ]
    },
-   "solution": "LORDMAYOR"
+   "solution": "LORDMAYOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "VIP for a year",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "master",
+         "at": 16,
+         "gives": "LORD",
+         "note": "a lord is a master or ruler"
+        },
+        {
+         "words": "or",
+         "at": 23,
+         "gives": "OR"
+        }
+       ]
+      },
+      {
+       "words": "a month",
+       "at": 32,
+       "gives": "MAY",
+       "note": "May is the fifth month of the year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An important person holds power for a year, or perhaps only for a month or so.",
+     "walkthrough": "'About a month' looks like a length of time, but the month is a particular one.",
+     "definitionFit": "The ceremonial head of the City of London is a dignitary elected for twelve months."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +895,39 @@
      }
     ]
    },
-   "solution": "IRISHSTEW"
+   "solution": "IRISHSTEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "National dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooking",
+       "at": 25,
+       "note": "cooking changes and mixes ingredients, so letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rises with",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country's favourite food puffs up in the oven.",
+     "definitionFit": "Mutton simmered with potatoes and onions is the traditional dish of one nation, named in its title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rises"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +941,53 @@
     "text": "Rebel is pressing down under in the south",
     "enumeration": "9"
    },
-   "solution": "INSURGENT"
+   "solution": "INSURGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rebel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "down under",
+       "at": 18,
+       "note": "this is a down clue, so a piece that is down under comes lower in the grid"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 29,
+       "gives": "IN"
+      },
+      {
+       "words": "the south",
+       "at": 32,
+       "gives": "S",
+       "note": "S is the abbreviation for south"
+      },
+      {
+       "words": "pressing",
+       "at": 9,
+       "gives": "URGENT",
+       "note": "a pressing matter needs attention at once"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mutineer is pushing ahead in the southern part of Australia.",
+     "walkthrough": "'Down under' suggests Australia, but it only says where a piece goes in a down entry.",
+     "definitionFit": "This is a person who rises in revolt against a government."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pressing"
+    }
+   }
   },
   {
    "number": 17,
@@ -339,7 +1001,49 @@
     "text": "Wheel on board used to manoeuvre engines",
     "enumeration": "9"
    },
-   "solution": "TURNTABLE"
+   "solution": "TURNTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used to manoeuvre engines",
+      "at": 15,
+      "note": "this describes a piece of railway equipment by what it does"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "in a down clue, on says that one piece sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wheel",
+       "at": 0,
+       "gives": "TURN",
+       "note": "to wheel is to go round or change direction"
+      },
+      {
+       "words": "board",
+       "at": 9,
+       "gives": "TABLE",
+       "note": "a board is an old word for a piece of furniture where meals are served"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The helm of a ship controls its engines.",
+     "walkthrough": "'Wheel on board' suggests a ship's helm, but the engines are locomotives.",
+     "definitionFit": "The revolving platform in a railway yard points locomotives in a new direction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engines"
+    }
+   }
   },
   {
    "number": 18,
@@ -353,7 +1057,39 @@
     "text": "He doesn't know what's queer or amusing",
     "enumeration": "9"
    },
-   "solution": "IGNORAMUS"
+   "solution": "IGNORAMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't know",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "queer",
+       "at": 23,
+       "note": "queer means odd or out of the ordinary, so letters are in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or amusing",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man cannot tell the peculiar from the funny.",
+     "definitionFit": "The word is Latin for 'we do not know', and is used for a person who lacks knowledge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "queer"
+    }
+   }
   },
   {
    "number": 18,
@@ -367,7 +1103,46 @@
     "text": "Wanting flavour in a little drink I had",
     "enumeration": "7"
    },
-   "solution": "INSIPID"
+   "solution": "INSIPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wanting flavour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 16,
+       "gives": "IN"
+      },
+      {
+       "words": "a little drink",
+       "at": 19,
+       "gives": "SIP",
+       "note": "a sip is a small mouthful of liquid"
+      },
+      {
+       "words": "I had",
+       "at": 34,
+       "gives": "ID",
+       "note": "I had is shortened to I'd"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hoped for more taste in the small drink they were given.",
+     "walkthrough": "'Wanting' seems to mean 'desiring', but it means 'lacking'.",
+     "definitionFit": "Food that lacks flavour is bland and tasteless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wanting"
+    }
+   }
   },
   {
    "number": 19,
@@ -381,7 +1156,49 @@
     "text": "Card — one taken by knave ? \"Nothing in it",
     "enumeration": "5"
    },
-   "solution": "TAROT"
+   "solution": "TAROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 37,
+       "note": "in it says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one taken by knave",
+       "at": 7,
+       "gives": "TART",
+       "note": "in the nursery rhyme, the Knave of Hearts stole the pastries made by the Queen of Hearts"
+      },
+      {
+       "words": "Nothing",
+       "at": 29,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jack captures a card in a game, and it hardly matters.",
+     "walkthrough": "The knave looks like the jack that wins a trick; he is the thief in the rhyme 'The Queen of Hearts'.",
+     "definitionFit": "It is a type of playing card, now best known from fortune-telling packs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "knave"
+    }
+   }
   },
   {
    "number": 20,
@@ -395,7 +1212,42 @@
     "text": "Touch-and-go for Mr Brown ?",
     "enumeration": "7"
    },
-   "solution": "TANGENT"
+   "solution": "TANGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Touch-and-go",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brown",
+       "at": 20,
+       "gives": "TAN",
+       "note": "tan is a yellowish-brown colour"
+      },
+      {
+       "words": "Mr",
+       "at": 17,
+       "gives": "GENT",
+       "note": "Mr is a man's title, and gent is short for gentleman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mr Brown is in a risky situation.",
+     "walkthrough": "'Touch-and-go' normally means 'risky', but here each word is literal: in geometry the line touches a curve and goes on its way. 'Mr Brown' is a brown gentleman.",
+     "definitionFit": "This straight line meets a curve at one point and continues without crossing it there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Touch-and-go"
+    }
+   }
   },
   {
    "number": 21,
@@ -409,7 +1261,30 @@
     "text": "28 means to attack",
     "enumeration": "5"
    },
-   "solution": "STORM"
+   "solution": "STORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "28",
+      "at": 0,
+      "meaning": "the number points to the answer at 28 across, here as a word for wild weather"
+     },
+     {
+      "text": "to attack",
+      "at": 9,
+      "meaning": "to take a fortress by a sudden violent assault"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has twenty-eight ways of launching an assault.",
+     "walkthrough": "The number is a cross-reference to another answer, not a quantity, and 'means' is a verb, not a noun for methods.",
+     "definitionFit": "The word is a noun for violent weather and a verb for assaulting a stronghold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "means"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,10 +1295,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Cry of pain chap had confessed",
+    "text": "Cry of pain — chap had confessed",
     "enumeration": "5"
    },
-   "solution": "OWNED"
+   "solution": "OWNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "had confessed",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cry of pain",
+       "at": 0,
+       "gives": "OW",
+       "note": "ow is what someone says when hurt"
+      },
+      {
+       "words": "chap",
+       "at": 14,
+       "gives": "NED",
+       "note": "Ned is a man's name, short for Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man in agony finally admitted what he had done.",
+     "walkthrough": "'Had' also defines the answer by itself, in the sense of possessed.",
+     "definitionFit": "To own a fault is to admit it, as in 'own up'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chap"
+    }
+   }
   },
   {
    "number": 23,
@@ -437,7 +1346,57 @@
     "text": "Neglected, ruined grotto in the marsh",
     "enumeration": "9"
    },
-   "solution": "FORGOTTEN"
+   "solution": "FORGOTTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neglected",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the marsh",
+       "at": 28,
+       "gives": "FEN",
+       "note": "a fen is low, wet, marshy land"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruined",
+         "at": 11,
+         "note": "ruined means wrecked, so letters are broken up and left in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grotto",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An abandoned cave lies crumbling in a bog.",
+     "definitionFit": "Something neglected has slipped from people's minds and is no longer looked after."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grotto"
+    }
+   }
   },
   {
    "number": 23,
@@ -451,7 +1410,35 @@
     "text": "Piratical fire-raiser",
     "enumeration": "5"
    },
-   "solution": "FLINT"
+   "solution": "FLINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piratical fire-raiser",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Piratical fire-raiser",
+       "at": 0,
+       "note": "one name belongs both to the pirate captain who buried the treasure in Treasure Island and to a stone that makes sparks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A buccaneer is guilty of arson.",
+     "walkthrough": "In British English a 'fire-raiser' is an arsonist, but here it is a stone that makes sparks. The pirate is the dead captain in Stevenson's Treasure Island.",
+     "definitionFit": "The captain was a fictional pirate, and the stone of that name strikes sparks to light a fire."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fire-raiser"
+    }
+   }
   },
   {
    "number": 24,
@@ -462,10 +1449,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "Material picked for use on hull-609 wood",
+    "text": "Material picked for use on hull — 60% wood",
     "enumeration": "5"
    },
-   "solution": "OAKUM"
+   "solution": "OAKUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material picked for use on hull",
+      "at": 0,
+      "meaning": "old rope was picked apart into loose fibre, then used to seal the seams of wooden ships"
+     },
+     {
+      "text": "60% wood",
+      "at": 34,
+      "meaning": "three of the five letters, which is 60%, spell the name of a timber tree"
+     }
+    ],
+    "explanation": {
+     "surface": "A shipbuilder has chosen a material that is mostly timber for the hull.",
+     "walkthrough": "'Picked' looks like 'chosen', but it means pulled apart, a task once given to prisoners and workhouse inmates. The percentage counts letters: the first three name a tree.",
+     "definitionFit": "Fibre from old rope was used to caulk ships, and the first three of its five letters name a tree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "picked"
+    }
+   }
   },
   {
    "number": 25,
@@ -476,7 +1487,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Watching change — notes 8 different story ?",
+    "text": "Watching change — notes a different story ?",
     "enumeration": "5,4",
     "separators": [
      {
@@ -485,7 +1496,35 @@
      }
     ]
    },
-   "solution": "PENNYWISE"
+   "solution": "PENNYWISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watching change — notes a different story",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Watching change — notes a different story",
+       "at": 0,
+       "note": "change is small coins and notes are paper money; the proverb describes someone careful with the coins but foolish with pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An observer sees things altering and jots down another version of events.",
+     "walkthrough": "'Notes' looks like a verb, but it is banknotes. The British proverb goes on 'and pound foolish', which is the different story.",
+     "definitionFit": "The person is careful over small sums of money, though not over large ones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 26,
@@ -499,7 +1538,60 @@
     "text": "Bring back European flower to King's College",
     "enumeration": "5"
    },
-   "solution": "KEBLE"
+   "solution": "KEBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "College",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 27,
+       "note": "to says that one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "King's",
+       "at": 30,
+       "gives": "K",
+       "note": "K is the abbreviation for king"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Bring back",
+         "at": 0,
+         "note": "to bring something back is to return it, so letters run in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "European flower",
+         "at": 11,
+         "gives": "ELBE",
+         "note": "the Elbe flows through the Czech Republic and Germany, so it is a flow-er"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to return a continental bloom to a Cambridge or London college.",
+     "walkthrough": "'King's College' looks like one name, but the words must be split: the college wanted is at Oxford. The 'flower' is a thing that flows, a river.",
+     "definitionFit": "This is a college of Oxford University, founded in 1870 and known for its patterned brickwork."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 27,
@@ -513,7 +1605,58 @@
     "text": "What could set this writer back ? Rent did",
     "enumeration": "7"
    },
-   "solution": "DIDEROT"
+   "solution": "DIDEROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this writer",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "What could set",
+       "at": 0,
+       "note": "what could set asks for something that will put the letters in place"
+      },
+      {
+       "text": "back",
+       "at": 27,
+       "note": "back means in the opposite direction, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Rent",
+         "at": 34,
+         "gives": "TORE",
+         "note": "rent is the past tense of rend, to rip"
+        },
+        {
+         "words": "did",
+         "at": 39,
+         "gives": "DID"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author fell into money trouble because of what the landlord charged.",
+     "walkthrough": "'Rent' looks like a payment for lodgings, but it is a past tense meaning ripped.",
+     "definitionFit": "He was the French Enlightenment author who edited the great Encyclopédie."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rent"
+    }
+   }
   },
   {
    "number": 28,
@@ -527,7 +1670,48 @@
     "text": "Beautiful valley's got its capital in a play",
     "enumeration": "7"
    },
-   "solution": "TEMPEST"
+   "solution": "TEMPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a play",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "got",
+       "at": 19,
+       "note": "got says that one piece has another attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beautiful valley's",
+       "at": 0,
+       "gives": "TEMPES",
+       "note": "Tempe is a valley in Greece praised by poets for its beauty, and the 's is kept"
+      },
+      {
+       "words": "its capital",
+       "at": 23,
+       "gives": "T",
+       "note": "'its' refers back to the valley, whose capital is the large letter that starts its name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lovely valley has staged its chief city in a drama.",
+     "walkthrough": "'Capital' suggests a chief city, but it is a capital letter. The Vale of Tempe lies in Thessaly, Greece.",
+     "definitionFit": "Shakespeare wrote this drama about Prospero and his island, usually titled with 'The'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   }
  ]
 }
