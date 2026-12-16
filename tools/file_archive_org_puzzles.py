@@ -21926,27 +21926,39 @@ def edge_laid(text, pairs):
 
 def edge_extended(d, hit, puzzle):
     """(puzzle, n): `puzzle` with each clue a cut line of which a cached window reads whole (EDGE_EXTENDED) laid with the whole
-    line, n of them; the puzzle itself where none, or with no edition dir `d` (tests read with d None)."""
+    line, and each clue CUT_CLUE shows cut laid the words its readers print there (CUT_MEND), n of them; the puzzle itself where
+    none, or with no edition dir `d` (tests read with d None). A text is set through definitions.set_clue_text, so an annotation
+    follows it; a clue whose annotation the new text breaks stays as it was."""
     if not isinstance(puzzle, dict):
         return puzzle, 0
-    windows = cached_windows(d, hit)
+    readers = cached_readers(d, hit)
+    windows = [w for ws in readers for w in ws]
     pairs = edge_pairs(windows) if len(windows) > 1 else []
-    if not pairs:
+    lines = _cut_lines(readers)
+    if not pairs and not any(lines):
         return puzzle, 0
     entries, longer = [], 0
     for e in puzzle.get("entries") or ():
         text = str((e.get("clue") or {}).get("text") or "")
-        laid = edge_laid(text, pairs) if text.strip() else text
+        laid = edge_laid(text, pairs) if text.strip() and pairs else text
+        if laid.strip() and len(laid.split()) >= 2:
+            seen = _cut_seen(lines, e.get("number"), "".join(_clue_letters(laid)))
+            laid = cut_laid(laid, seen, [ln for by in lines for ln in by.get(e.get("number"), ())])
         if laid != text:
+            kept, e = e, copy.deepcopy(e)
+            try:
+                import definitions
+                definitions.set_clue_text(e, laid, f"{e.get('number')}-{e.get('direction')}")
+            except (ValueError, KeyError, TypeError):
+                entries.append(kept)
+                continue
             # EDGE_PRINTED: the cut line's last word was a token the readers printed alike (asPrinted: "speec" for "speech",
             # "ty" for "tyres"); the longer line holds the word whole, so the token is no word of the clue now and the write
             # gate refuses it (SHAPE "clue.asPrinted [...] is no token of the clue text"). What the new text still holds stays.
-            clue = {**e["clue"], "text": laid}
-            if clue.get("asPrinted"):
-                clue["asPrinted"] = ocr_clues.printed_in(laid, clue["asPrinted"])
-                if not clue["asPrinted"]:
-                    del clue["asPrinted"]
-            e = {**e, "clue": clue}
+            if e["clue"].get("asPrinted"):
+                e["clue"]["asPrinted"] = ocr_clues.printed_in(laid, e["clue"]["asPrinted"])
+                if not e["clue"]["asPrinted"]:
+                    del e["clue"]["asPrinted"]
             longer += 1
         entries.append(e)
     return ({**puzzle, "entries": entries} if longer else puzzle), longer
@@ -21968,22 +21980,24 @@ def _cut_alike(a, b):
 
 
 def _line_words(text):
-    """(number, the letter-only words, which of them open a capital mid-sentence) of a window line's text after its number, cut off at a
-    figure (a count, the next clue's number glued on). A capital after a lowercase word with no stop between is another print's
-    (a footer or an advertisement glued on: "unknown The Sunday", "Stygian Solution of Puzzle No"), not the clue's own next words."""
+    """(number, the letter-only words, which of them open a capital mid-sentence, those words as printed) of a window line's text after
+    its number, cut off at a figure (a count, the next clue's number glued on). A capital after a lowercase word with no stop between is
+    another print's (a footer or an advertisement glued on: "unknown The Sunday", "Stygian Solution of Puzzle No"), not the clue's own
+    next words."""
     m = _CUT_OPEN.match(text)
     if not m:
-        return None, [], []
-    ws, caps, prev = [], [], ""
+        return None, [], [], []
+    ws, caps, raw, prev = [], [], [], ""
     for w in m.group(2).split():
         if re.search(r"\d", w):
             break
         letters = re.sub(r"[\W_]+", "", w).lower()
         if letters:
             ws.append(letters)
+            raw.append(w)
             caps.append(bool(re.match(r"\W*[A-Z]", w)) and bool(prev) and not re.search(r"[.?!:;]\W*$", prev) and prev[-1:].islower())
         prev = w
-    return int(m.group(1)), ws, caps
+    return int(m.group(1)), ws, caps, raw
 
 
 def _held_word(part, word, own=False):
@@ -21993,11 +22007,12 @@ def _held_word(part, word, own=False):
     return bool(part) and (part == word or ((own or len(word) > 3) and ocr_clues.within_one(part, word)))
 
 
-def _missing_word(mine, ws, caps=()):
+def _missing_at(mine, ws, caps=()):
     """(whether the clue's letters `mine` (one string) are the clue of the line `ws` (its words), the first word of `ws` the clue does not
-    hold at the place the line leaves it, or None when it holds them all). The line's last word is never held against the clue (the
-    window's edge may cut it); a word the clue spells otherwise (a reader's "H" for the print's "li") but whose next word the clue holds
-    right after it is a misread, no word the clue lacks."""
+    hold at the place the line leaves it, that word's place in `ws`, the clue's letters before it), or None, len(ws) and the letters
+    held when it holds them all. The line's last word is never held against the clue (the window's edge may cut it); a word the clue
+    spells otherwise (a reader's "H" for the print's "li") but whose next word the clue holds right after it is a misread, no word
+    the clue lacks."""
     at = 0
     for k, w in enumerate(ws[:-1]):
         for size in (len(w), len(w) - 1, len(w) + 1):
@@ -22006,48 +22021,208 @@ def _missing_word(mine, ws, caps=()):
                 break
         else:
             if k < 2:
-                return False, None  # the line's first two words are not the clue's: another clue's line (the same number across)
+                return False, None, k, at  # the line's first two words are not the clue's: another clue's line (the same number across)
             nxt = ws[k + 1]
             skip = next((off for off in (len(w), len(w) - 1, len(w) + 1)
                          if off > 0 and mine[at + off:at + off + len(nxt)]
                          and (_held_word(mine[at + off:at + off + len(nxt)], nxt, True) or nxt.startswith(mine[at + off:at + off + len(nxt)])
                               or mine[at + off:at + off + len(nxt)].startswith(nxt))), None)
             if skip is None or len(nxt) < 2:
-                return (not (caps and caps[k])), w
+                return (not (caps and caps[k])), w, k, at
             at += skip
-    return len(ws) >= 3, None
+    return len(ws) >= 3, None, len(ws), at
+
+
+def _missing_word(mine, ws, caps=()):
+    """(whether the clue's letters `mine` are the clue of the line `ws`, the first word of `ws` the clue lacks or None): _missing_at's first two."""
+    return _missing_at(mine, ws, caps)[:2]
+
+
+def _cut_lines(readers):
+    """[{number: [(words, capitals, the words as printed, whether the line runs to its window's right edge, its box)]}] a reader of
+    `readers` (cached_readers'): each window's numbered lines (_line_words), the edge flag as edge_lines tells a line a window cut."""
+    out = []
+    for windows in readers:
+        lines = {}
+        for right, found in windows:
+            for ln in found:
+                number, ws, caps, raw = _line_words(ln[4])
+                if number is not None and ws:
+                    lines.setdefault(number, []).append((ws, caps, raw, ln[2] >= right - crop_window.EDGE, tuple(ln[:4])))
+        out.append(lines)
+    return out
+
+
+def _cut_seen(lines, number, mine):
+    """[(words, capitals, as printed, edge, the first word the clue lacks or None, its place in the words, the clue's letters before it,
+    reader, box)] for each reader of `lines` (_cut_lines') that has the clue `mine`'s line: its longest line of the clue's number that is the
+    clue's (_missing_at)."""
+    seen = []
+    for who, by in enumerate(lines):
+        best = None
+        for ws, caps, raw, edge, box in by.get(number, ()):
+            same, gone, k, at = _missing_at(mine, ws, caps)
+            if same and (best is None or len(ws) > len(best[0])):
+                best = (ws, caps, raw, edge, gone, k, at, who, box)
+        if best is not None:
+            seen.append(best)
+    return seen
+
+
+def _cut_shown(seen):
+    """Whether `seen` (_cut_seen's) shows the clue cut: two readers at least hold its line, each the clue lacking a word of it, the same
+    word (alike within a letter) in every one."""
+    shown = [s[4] for s in seen]
+    return len(shown) >= 2 and all(g is not None for g in shown) and all(_cut_alike(shown[0], g) for g in shown[1:])
+
+
+def _clue_letters(text):
+    return [re.sub(r"[\W_]+", "", w).lower() for w in text.split()]
 
 
 def cut_clues(readers, puzzle):
     """["N-direction"] of each clue of `puzzle` that every reader of `readers` ([[(right edge, lines)]] a reader, cached_readers') that
     holds the clue's line shows cut (CUT_CLUE), two readers at least holding it; [] where none."""
-    longest = []
-    for windows in readers:
-        lines = {}
-        for _, found in windows:
-            for ln in found:
-                number, ws, caps = _line_words(ln[4])
-                if number is not None and ws:
-                    lines.setdefault(number, []).append((ws, caps))
-        longest.append(lines)
+    lines = _cut_lines(readers)
     out = []
     for e in puzzle.get("entries") or ():
-        words = [re.sub(r"[\W_]+", "", w).lower() for w in str((e.get("clue") or {}).get("text") or "").split()]
-        mine = "".join(words)
-        if len(words) < 2:
-            continue
-        shown = []
-        for lines in longest:
-            best = None
-            for ws, caps in lines.get(e.get("number"), ()):
-                same, gone = _missing_word(mine, ws, caps)
-                if same and (best is None or len(ws) > best[0]):
-                    best = (len(ws), gone)
-            if best is not None:
-                shown.append(best[1])
-        if len(shown) >= 2 and all(g is not None for g in shown) and all(_cut_alike(shown[0], g) for g in shown[1:]):
+        words = _clue_letters(str((e.get("clue") or {}).get("text") or ""))
+        if len(words) >= 2 and _cut_shown(_cut_seen(lines, e.get("number"), "".join(words))):
             out.append(f"{e['number']}-{e.get('direction')}")
     return out
+
+
+#: CUT_MEND (every paper, read-time, in edge_extended): a clue CUT_CLUE shows cut (the print's first line holds words the clue lacks)
+#: gets those words. telegraph-9001's 8 across "That a skipper should have clear" for "... have one is clear": the vote dropped "one is",
+#: both readers' lines hold them (127 of the 141 clues held so are no window's edge: the line ends inside its window, so EDGE_EXTENDED's
+#: wider window has nothing to add, and its laying wants the cut line's last words in the clue). The words laid are the printed line's
+#: from the clue's break to its line's end, kept only where (1) two readers of different engines (ocr_clues.FAMILIES: RapidOCR's
+#: ch and en5 share a detector and its misreads, Tesseract is the other) print them letter for letter, (2) each is a known word (a shared
+#: misread is no word: "ia depresaion", "ngures"), none opens a capital mid-sentence (another print glued on), (3) the clue's own words
+#: after the break line up in order with the line's (a word the clue already holds, within a letter, keeps the clue's spelling; a clue
+#: word that is none of the line's, after the break, is the clue's next line, kept after the laid words, and none of those is a word
+#: laid), (4) the line's last word stands only where the line does not run to its window's right edge (the window cut it) or the clue
+#: already holds it; one that ends in a hyphen is joined to the clue's next word as a known word, else nothing is laid. The clue must
+#: then hold the line (_missing_at). Anything else stays as it was, and the page stays held.
+def _hyphen_end(word):
+    return bool(re.search(r"[-\u2010-\u2015]\W*$", word))
+
+
+def _known(raw):
+    """Whether the printed word `raw` is a known word (each part of a hyphenated one), a stop or quote off its ends."""
+    core = re.sub(r"^[^\w']+|[^\w']+$", "", raw)
+    parts = [p for p in re.split(r"[-\u2010-\u2015]", core) if p]
+    return bool(parts) and all(ocr_clues.is_word(p) for p in parts)
+
+
+def _two_off(a, b):
+    """Whether the spellings `a` and `b` are the same word misread: within a letter, or two for words of five letters or more."""
+    if ocr_clues.within_one(a, b):
+        return True
+    return min(len(a), len(b)) >= 5 and any(ocr_clues.within_one(a[:i] + a[i + 1:], b) or ocr_clues.within_one(a, b[:i] + b[i + 1:])
+                                             for i in range(max(len(a), len(b))))
+
+
+def _doubled(held, last, nxt):
+    """Whether the clue's word `held` at the break (the line's own word there) may as well have opened the clue's next line, the corpus's
+    clues printing `last` then `held` then `nxt` more often than `last` then `nxt`: the laid words would then lack it before `nxt`."""
+    _, pairs, _ = ocr_clues.clue_lm()
+    return min(pairs.get(f"{last} {held}", 0), pairs.get(f"{held} {nxt}", 0)) > pairs.get(f"{last} {nxt}", 0)
+
+
+def _cut_alignment(rest, line, cut=False):
+    """{place in `line`: place in `rest`} of the longest run of `rest`'s words that stand in order among `line`'s (a letter off for a word
+    over three letters; with `cut` (the line's last word is no whole word: a window's edge or a hyphen cut it) the line's last word may be
+    the start of the clue's)."""
+    def alike(r, t, last):
+        return r == t or (len(t) > 3 and ocr_clues.within_one(r, t)) or (cut and last and len(t) >= 2 and r.startswith(t))
+    n, m = len(rest), len(line)
+    best = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        for t in range(m - 1, -1, -1):
+            best[i][t] = max(best[i + 1][t], best[i][t + 1], best[i + 1][t + 1] + 1 if alike(rest[i], line[t], t == m - 1) else 0)
+    out, i, t = {}, 0, 0
+    while i < n and t < m:
+        if alike(rest[i], line[t], t == m - 1) and best[i][t] == best[i + 1][t + 1] + 1:
+            out[t] = i
+            i, t = i + 1, t + 1
+        elif best[i + 1][t] >= best[i][t + 1]:
+            i += 1
+        else:
+            t += 1
+    return out
+
+
+def _whole_end(group, rivals):
+    """Whether no other reading of the line `group` (_cut_seen's entries of readers that agree on it) reads its last word otherwise: each line
+    of `rivals` (every reader's and window's lines of the clue's number) at the same place (left within 6 px, top within 8, as edge_lines)
+    that no window's edge cut and that goes the same way up to the last word prints that word as the group does."""
+    ws, box = group[0][0], group[0][8]
+    whole = "".join(ws)
+    before = whole[:len(whole) - len(ws[-1])]
+    for other, _, _, edge, at in rivals:
+        found = "".join(other)
+        if not edge and abs(at[0] - box[0]) <= 6 and abs(at[1] - box[1]) <= 8 and len(found) > len(before) and found.startswith(before) \
+                and found != whole:
+            return False
+    return True
+
+
+def cut_laid(text, seen, rivals):
+    """`text` with the words CUT_MEND lays (the printed line's, from the clue's break to its end) where `seen` (_cut_seen's: each reader's
+    line of the clue) shows the clue cut and its readers agree; `text` itself where any rule holds it back. `rivals`: every reader's and
+    window's lines of the clue's number (_cut_lines')."""
+    words = text.split()
+    norm = _clue_letters(text)
+    if len(words) < 2 or not all(norm) or not _cut_shown(seen):
+        return text
+    groups = {}
+    for s in seen:
+        groups.setdefault((tuple(s[0][s[5]:]), s[6]), []).append(s)
+    sure = [g for g in groups.values() if len(g) >= 2]
+    if len(sure) != 1:
+        return text
+    group = sure[0]
+    line, at = group[0][0][group[0][5]:], group[0][6]
+    # each word as the readers print it: the spelling most print, the first of them when they split
+    printed = [max((g[2][g[5] + i] for g in group), key=lambda w: sum(o[2][o[5] + i] == w for o in group)) for i in range(len(line))]
+    printed = [re.sub(r"^[^\w'\"\u2018\u201c(\[]+", "", w) for w in printed]
+    capital = [any(g[1][g[5] + i] for g in group) for i in range(len(line))]
+    j, held = 0, 0
+    while j < len(norm) and held < at:
+        held += len(norm[j])
+        j += 1
+    if held != at:
+        return text
+    pair = _cut_alignment(norm[j:], line, any(g[3] for g in group) or _hyphen_end(printed[-1]) or not _known(printed[-1]))
+    used = max(pair.values(), default=-1) + 1
+    if len(pair) != used:
+        return text  # a word of the clue between its break and its next held word is none of the line's: no knowing which is right
+    tail = words[j + used:]
+    laid = [i for i in range(len(line)) if i not in pair]
+    last = len(line) - 1
+    joined = None
+    if last in laid:
+        if any(g[3] for g in group) or not _whole_end(group, rivals):
+            return text  # a window's edge cut the line's last word, or a reading of the line prints it otherwise
+        stem = re.sub(r"[-\u2010-\u2015]\W*$", "", printed[last])
+        if _hyphen_end(printed[last]):
+            if not tail or not _known(stem + tail[0]):
+                return text
+            joined = stem + tail[0]
+            laid.remove(last)
+        elif tail and _known(stem + tail[0]):
+            return text  # a word the line broke without a hyphen the reader saw ("twink" and "ling"): which it is cannot be told
+    if not (laid or joined) or any(capital[i] or not _known(printed[i]) for i in laid):
+        return text
+    if any(_two_off(r, line[i]) for r in norm[j + used:] for i in laid):
+        return text  # the clue goes on with a word it would then print twice (a misreading of it)
+    if joined is None and tail and j and _doubled(norm[j - 1], line[last], norm[j + used]):
+        return text  # the clue's word at the break may as well start its next line: "a stand for" and "a canopy", not "a stand for canopy"
+    out = [*words[:j], *(words[j + pair[i]] if i in pair else printed[i] for i in range(len(line)) if joined is None or i != last)]
+    new = " ".join([*out, *([joined, *tail[1:]] if joined is not None else tail)])
+    letters = "".join(_clue_letters(new))
+    return new if all(_missing_word(letters, s[0], s[1]) == (True, None) for s in group) else text
 
 
 def vlm_boxes_reach(img, wins, columns, d, hit):
