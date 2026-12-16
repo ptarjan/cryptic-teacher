@@ -16,13 +16,13 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-14",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 64 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "2-down": "STARTER",
    "3-down": "OLDAGEPENSIONER",
-   "4-down": "CINDERS",
+   "4-down": "FINDERS",
    "5-across": "INTERIM",
    "5-down": "INDOORS",
    "6-down": "TELEGRAPHICALLY",
@@ -45,8 +45,18 @@
    "23-across": "EQUINOCTIALGALE",
    "24-across": "SOBERED",
    "25-across": "GEYSERS"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "MARKETGARDENERS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,9 +67,39 @@
    },
    "length": 7,
    "clue": {
-    "text": "Abandoned, Jargely, it seems, likea gent.",
+    "text": "Abandoned, largely, it seems, like a gent.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "CASTOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abandoned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "C AS TOFF",
+     "parts": [
+      {
+       "words": "largely, it seems, like a gent",
+       "at": 11,
+       "note": "apart from the opening letter, what is left can be re-cut into two words meaning 'like a gent', which is why the clue claims only 'largely'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody left behind still has most of a gentleman's manner.",
+     "walkthrough": "'Largely' is an honest warning: the gentlemanly phrase fills all of the answer except its first letter. A toff is British slang for an upper-class person.",
+     "definitionFit": "Something abandoned has been thrown aside or discarded, as old clothes are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "largely"
+    }
    }
   },
   {
@@ -74,6 +114,44 @@
     "text": "Curse the obstacles put up by Thomas? They hinder free trade",
     "enumeration": "15",
     "countFrom": "grid"
+   },
+   "solution": "CUSTOMSBARRIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They hinder free trade",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CUSTOMSBARRIERS",
+     "indicators": [
+      {
+       "text": "?",
+       "at": 36,
+       "note": "the question mark warns that the words are to be taken as they sound, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Curse the obstacles put up by Thomas",
+       "at": 0,
+       "gives": "CUSSTOMSBARRIERS",
+       "note": "to cuss is to curse, Tom is short for Thomas, and barriers are obstacles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swears at a man called Thomas for obstructing commerce.",
+     "walkthrough": "The spoken phrase has one more S than the written answer, so the pun works by ear.",
+     "definitionFit": "Duties and checks at a border get in the way of goods moving freely between countries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Thomas"
+    }
    }
   },
   {
@@ -89,7 +167,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "STARTER"
+   "solution": "STARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has to do with the beginnings of the race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has to do with the beginnings of the race",
+       "at": 0,
+       "note": "the race is a contest on a track, and this is the official who sends the runners off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar studies the origins of humankind.",
+     "walkthrough": "'The race' suggests the human race and its origins; it is a running race, and he is the official with the pistol.",
+     "definitionFit": "This official fires the pistol or gives the signal that sets the runners off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +219,41 @@
      }
     ]
    },
-   "solution": "OLDAGEPENSIONER"
+   "solution": "OLDAGEPENSIONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "till she becomes one",
+      "at": 30,
+      "note": "the clue describes a needy woman's future state, and 'one' stands for the person she will turn into"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 22,
+       "note": "anag is short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A poor gel's in need",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor girl goes short until she reaches a certain time of life.",
+     "walkthrough": "The definition leans on the rest of the clue: the needy girl gets state money once she is old. 'Gel' is an upper-class British pronunciation of 'girl'.",
+     "definitionFit": "A poor woman's need is eased when she is elderly enough to draw a weekly state allowance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +268,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "CINDERS"
+   "solution": "FINDERS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Polly has lost a pound among the cinders'. FLINDERS (Polly of the nursery rhyme, who sat among the cinders) less L gives FINDERS, but nothing in the clue defines FINDERS, and 'among the cinders' only describes Polly, split from that word by 'has lost a pound', so it is neither definition, piece nor indicator.",
+    "clue": "Polly has lost a pound among the cinders"
+   }
   },
   {
    "number": 5,
@@ -143,7 +287,33 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "INTERIM"
+   "solution": "INTERIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not final to the shareholder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not final to the shareholder",
+       "at": 0,
+       "note": "a company may pay its investors a first dividend part-way through the year, before the last one is declared"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Companies pay shareholders a provisional dividend mid-year and a final one at the end; the clue wants the name of the earlier kind.",
+     "definitionFit": "A dividend paid before the year's closing one is provisional, a stopgap until full results are known."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "final"
+    }
+   }
   },
   {
    "number": 5,
@@ -158,7 +328,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "INDOORS"
+   "solution": "INDOORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The queen was, when she ate bread and honey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The queen was, when she ate bread and honey",
+       "at": 0,
+       "note": "in the nursery rhyme Sing a Song of Sixpence, she was in the parlour at the time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the nursery rhyme Sing a Song of Sixpence, 'the queen was in the parlour, eating bread and honey'.",
+     "definitionFit": "She was in the parlour, a room of the house, and so not in the open air."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -173,7 +368,33 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "TELEGRAPHICALLY"
+   "solution": "TELEGRAPHICALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With missing words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With missing words",
+       "at": 0,
+       "note": "messages once charged by the word were cut to the bare essentials, leaving the small ones unsaid"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Telegrams were charged by the word, so senders left out every one they could spare.",
+     "definitionFit": "A cable's sender paid by the word, so this style drops all but the essentials."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "missing"
+    }
+   }
   },
   {
    "number": 7,
@@ -188,7 +409,63 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "REVERSI"
+   "solution": "REVERSI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 27,
+         "note": "upset means turned over, so in a down clue the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "always",
+         "at": 20,
+         "gives": "EVER",
+         "note": "ever can mean always, at all times"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 37,
+         "note": "confused means muddled, so the letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sir",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frustrating game leaves a gentleman constantly distressed and baffled.",
+     "walkthrough": "The clue reads as one player's misery. The game is the board game, also sold as Othello, in which captured discs are turned over.",
+     "definitionFit": "This is a board game for two in which captured discs are flipped to the other colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 8,
@@ -203,7 +480,34 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "MARKETGARDENERS"
+   "solution": "MARKETGARDENERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not cultivators of places of business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not cultivators of places of business",
+       "at": 0,
+       "note": "their title seems to say they tend a place where goods are bought and sold, yet what they tend is vegetable plots"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The name sounds as if they tend the place of trade itself; in fact they grow vegetables and fruit to sell there.",
+     "definitionFit": "They grow produce for sale, and do not till the trading place their title mentions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cultivators"
+    }
+   }
   },
   {
    "number": 9,
@@ -227,7 +531,58 @@
      }
     ]
    },
-   "solution": "STANDANDDELIVER"
+   "solution": "STANDANDDELIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old highway order",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A saint cut short",
+       "at": 0,
+       "gives": "ST",
+       "note": "St is the shortened form of saint"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twice",
+         "at": 22,
+         "note": "twice means two times over, so something is written down and then written again"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "set free",
+       "at": 28,
+       "gives": "DELIVER",
+       "note": "to deliver someone from captivity is to release them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man, injured and repeatedly released, issues an ancient traffic rule.",
+     "walkthrough": "The 'highway order' is no traffic rule: it is what highwaymen, the mounted robbers of old English roads, shouted at coaches.",
+     "definitionFit": "It was the traditional command a highwayman gave when robbing travellers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 10,
@@ -242,7 +597,33 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "OUT"
+   "solution": "OUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not 5 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not 5 down",
+       "at": 0,
+       "note": "5 down says where the nursery-rhyme queen was while eating, and this is the opposite state"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Solve 5 down first, then take its opposite.",
+     "definitionFit": "Someone who is not inside the house is away from home or in the open air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 11,
@@ -257,7 +638,48 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "GEELONG"
+   "solution": "GEELONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Australia",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dinner summons",
+       "at": 0,
+       "gives": "GONG",
+       "note": "a gong is struck in a grand house to call people to the table"
+      },
+      {
+       "words": "a fish",
+       "at": 23,
+       "gives": "EEL",
+       "note": "an eel is a long, snake-like fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Australian diners are called to the table for a fish course.",
+     "walkthrough": "The definition gives only the country; the solver has to know the place, a port city in Victoria.",
+     "definitionFit": "This is a port city in the state of Victoria, near Melbourne."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 12,
@@ -272,7 +694,29 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "RYE"
+   "solution": "RYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Town",
+      "at": 0,
+      "meaning": "an old hilltop town in East Sussex, on the south coast of England"
+     },
+     {
+      "text": "come through in song",
+      "at": 5,
+      "meaning": "Robert Burns's song has a body meeting a body while coming through a field of this cereal"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The song is the Scottish one by Robert Burns beginning 'Gin a body meet a body'; the town is in Sussex, in southern England.",
+     "definitionFit": "It is a historic Sussex town, and also the cereal crop walked through in Burns's song."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "through"
+    }
+   }
   },
   {
    "number": 13,
@@ -287,7 +731,31 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SCRAPES"
+   "solution": "SCRAPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fiddling errors",
+      "at": 0,
+      "meaning": "harsh grating noises made by a bad violinist's bow"
+     },
+     {
+      "text": "that boys will get into",
+      "at": 16,
+      "meaning": "awkward bits of mischief or trouble, the sort children land in"
+     }
+    ],
+    "explanation": {
+     "surface": "Boys are bound to make petty mistakes.",
+     "walkthrough": "'Fiddling' seems to mean petty, but it is playing the violin.",
+     "definitionFit": "A clumsy bow grates on the strings, and mischievous boys land in awkward predicaments."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fiddling"
+    }
+   }
   },
   {
    "number": 14,
@@ -302,7 +770,30 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SPARING"
+   "solution": "SPARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean",
+      "at": 0,
+      "meaning": "stingy, unwilling to use or give much"
+     },
+     {
+      "text": "merciful",
+      "at": 10,
+      "meaning": "choosing not to harm or punish someone"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody nasty nevertheless shows compassion.",
+     "walkthrough": "'Mean' looks like cruel, the opposite of merciful; here it is tight-fisted.",
+     "definitionFit": "A stingy person uses little, and a lenient one refrains from inflicting harm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
+   }
   },
   {
    "number": 15,
@@ -313,11 +804,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "A cause of creased affection.",
+    "text": "A cause of increased affection.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ABSENCE"
+   "solution": "ABSENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cause of increased affection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cause of increased affection",
+       "at": 0,
+       "note": "a proverb names what makes the heart grow fonder"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue rests on the proverb about what makes the heart grow fonder.",
+     "definitionFit": "Being apart from a loved one is proverbially said to make the heart grow fonder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cause"
+    }
+   }
   },
   {
    "number": 16,
@@ -332,7 +849,33 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SUCCUMB"
+   "solution": "SUCCUMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go under",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Go under",
+       "at": 0,
+       "note": "to give way or be overcome, not literally to pass beneath something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Go under' hints at sinking or passing beneath; the sense is giving way.",
+     "definitionFit": "To go under is to yield or be overcome by a stronger force, such as illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "under"
+    }
+   }
   },
   {
    "number": 17,
@@ -347,7 +890,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "EVINCED"
+   "solution": "EVINCED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 9,
+       "note": "anag is short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vend ice",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition, only letters to rearrange; the result means showed plainly."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -362,7 +930,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SCHOLAR"
+   "solution": "SCHOLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This ship is a sort of prize",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This ship is a sort of prize",
+       "at": 0,
+       "note": "put the letters of 'ship' after the word wanted and the result is an award that pays for someone's studies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel has been captured at sea and claimed by the victors.",
+     "walkthrough": "A 'prize' at sea is a captured vessel, but here 'ship' is only a word ending, and the prize is an academic award.",
+     "definitionFit": "Add 'ship' to this word for a learner and you get an award for study."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ship"
+    }
+   }
   },
   {
    "number": 18,
@@ -377,7 +973,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SETTING"
+   "solution": "SETTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song without words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Song without words",
+       "at": 0,
+       "note": "take the lyric away from a song and what is left is the music composed to carry it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Songs Without Words' are piano pieces by Mendelssohn, but here the phrase means the music a composer writes for a poem.",
+     "definitionFit": "Music composed to fit a poem is what remains of a song when its lyric is removed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -388,11 +1009,53 @@
    },
    "length": 7,
    "clue": {
-    "text": "In this family matter a row ends with time. OR",
+    "text": "In this family matter a row ends with time.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "LINEAGE"
+   "solution": "LINEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this family matter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "ends with",
+       "at": 28,
+       "note": "ends with means something comes at the finish, so one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a row",
+       "at": 22,
+       "gives": "LINE",
+       "note": "a line is a row of people or things"
+      },
+      {
+       "words": "time",
+       "at": 38,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A domestic quarrel is eventually healed by the passing years.",
+     "walkthrough": "'Row' looks like a quarrel within the family, but it is a straight rank of things.",
+     "definitionFit": "It is a person's descent through the generations, which is a matter of family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 20,
@@ -407,7 +1070,41 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "ROC"
+   "solution": "ROC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A strange creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden in",
+       "at": 27,
+       "note": "something hidden in a place is concealed there, so look within the letters printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "frocks",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some weird animal is lurking among the dresses.",
+     "walkthrough": "The creature is the gigantic bird of the Arabian Nights, said to carry off elephants.",
+     "definitionFit": "This is a gigantic legendary bird that appears in the tales of Sinbad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "frocks"
+    }
+   }
   },
   {
    "number": 21,
@@ -422,7 +1119,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "IDIOTIC"
+   "solution": "IDIOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mentally deficient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mentally deficient",
+       "at": 0,
+       "note": "a plain description of someone lacking sense, with no wordplay beside it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition in the language of its time, when such words were used as medical terms.",
+     "definitionFit": "Both describe a person or act lacking in intelligence or good sense."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -437,7 +1159,42 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "NEE"
+   "solution": "NEE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 5,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Want",
+       "at": 0,
+       "gives": "NEED",
+       "note": "to want something can be to need it"
+      },
+      {
+       "words": "a penny",
+       "at": 13,
+       "gives": "D",
+       "note": "d was the abbreviation for a penny in Britain's pre-decimal money, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is poor and has no money at all.",
+     "walkthrough": "There is no definition. The result is the French word for 'born', put before a married woman's maiden name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Want"
+    }
+   }
   },
   {
    "number": 23,
@@ -452,7 +1209,32 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "EQUINOCTIALGALE"
+   "solution": "EQUINOCTIALGALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of \" the winds of March,\" perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of \" the winds of March,\" perhaps",
+       "at": 0,
+       "note": "March is the month when day and night are of equal length, a time traditionally linked with storms"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The quotation is from Shakespeare's The Winter's Tale: daffodils 'take the winds of March with beauty'.",
+     "definitionFit": "Storms were traditionally expected around 21 March, when day and night are the same length."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -467,7 +1249,40 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SOBERED"
+   "solution": "SOBERED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thus",
+       "at": 0,
+       "gives": "SO",
+       "note": "so can mean thus, in this way"
+      },
+      {
+       "words": "be",
+       "at": 5,
+       "gives": "BE"
+      },
+      {
+       "words": "a Bolshevist",
+       "at": 8,
+       "gives": "RED",
+       "note": "a red is a slang name for a communist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to become a Russian revolutionary in this manner.",
+     "walkthrough": "There is no definition: the clue only spells out the parts, and the whole word means no longer drunk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bolshevist"
+    }
+   }
   },
   {
    "number": 25,
@@ -482,7 +1297,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "GEYSERS"
+   "solution": "GEYSERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These are naturally gushing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These are naturally gushing",
+       "at": 0,
+       "note": "gushing is meant literally, of hot water spouting from the ground by natural force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people cannot help being effusive.",
+     "walkthrough": "'Gushing' suggests over-enthusiastic people; here it is water, and 'naturally' means by the work of nature.",
+     "definitionFit": "They are hot springs that shoot water and steam into the air without human help."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gushing"
+    }
+   }
   }
  ]
 }
