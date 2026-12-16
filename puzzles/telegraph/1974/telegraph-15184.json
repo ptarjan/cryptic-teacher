@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-16",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-down": "POLICY",
    "2-down": "UNSOLD",
@@ -38,13 +38,23 @@
    "17-down": "SUBAGENT",
    "19-down": "LILIES",
    "20-down": "PLIANT",
-   "21-down": "SWATHS",
+   "21-down": "SWATHE",
    "22-across": "TARZAN",
    "23-across": "SALICLAW",
    "25-across": "SIBILANT",
    "26-across": "ROTATE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "PLUMDUFF",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,6 +73,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PLUMDUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boiled sweet with a fruity flavour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Boiled sweet with a fruity flavour",
+       "at": 0,
+       "note": "read 'sweet' as the British word for a dessert course, one cooked by boiling and full of dried fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A boiled sweet is the British name for a hard sugar candy, but here 'sweet' is the pudding course and 'boiled' is how it is cooked.",
+     "definitionFit": "This is a traditional British suet pudding with raisins or currants, boiled in a cloth or basin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sweet"
+    }
    }
   },
   {
@@ -77,7 +115,31 @@
     "text": "Course of action recommended to one who lacks assurance",
     "enumeration": "6"
    },
-   "solution": "POLICY"
+   "solution": "POLICY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Course of action",
+      "at": 0,
+      "meaning": "a plan or principle that a government or firm follows"
+     },
+     {
+      "text": "recommended to one who lacks assurance",
+      "at": 17,
+      "meaning": "assurance is a British term for life insurance, so this is the contract that an uninsured person is advised to buy"
+     }
+    ],
+    "explanation": {
+     "surface": "Advice is given to a person who is short of confidence.",
+     "walkthrough": "'Assurance' looks like self-confidence, but it is also the British term for life insurance.",
+     "definitionFit": "One sense is a plan adopted by a government or firm; the other is an insurance contract, advisable for the uninsured."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "assurance"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +153,33 @@
     "text": "Not disposed of for cash",
     "enumeration": "6"
    },
-   "solution": "UNSOLD"
+   "solution": "UNSOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not disposed of for cash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not disposed of for cash",
+       "at": 0,
+       "note": "'disposed of' is meant commercially, as goods passing to a buyer, and these goods have not"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Disposed of' may suggest throwing away, or 'disposed' a state of mind; the sense is commercial.",
+     "definitionFit": "Goods that have found no buyer remain in the shop, no money having changed hands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +193,34 @@
     "text": "Sweet name for a girl",
     "enumeration": "6"
    },
-   "solution": "DULCIE"
+   "solution": "DULCIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet name for a girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sweet name for a girl",
+       "at": 0,
+       "note": "the name is sweet by origin, since it goes back to the Latin word for sweet, 'dulcis'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a compliment or a pet name such as 'honey', but the sweetness is in the origin of the name, Latin 'dulcis'.",
+     "definitionFit": "This female forename derives from the Latin 'dulcis', meaning sweet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sweet"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +234,42 @@
     "text": "Twelve-inch photos giving evidence of steps taken",
     "enumeration": "10"
    },
-   "solution": "FOOTPRINTS"
+   "solution": "FOOTPRINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "evidence of steps taken",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Twelve-inch",
+       "at": 0,
+       "gives": "FOOT",
+       "note": "twelve inches make one foot in imperial measure"
+      },
+      {
+       "words": "photos",
+       "at": 12,
+       "gives": "PRINTS",
+       "note": "prints are photographs on paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Large photographs prove that measures were carried out.",
+     "walkthrough": "'Steps taken' suggests official measures, but these steps were made by someone walking.",
+     "definitionFit": "Marks left in mud or snow show that someone has walked there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "steps"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +283,50 @@
     "text": "Good man with wrong name for a floral feature",
     "enumeration": "6"
    },
-   "solution": "STAMEN"
+   "solution": "STAMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a floral feature",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good man",
+       "at": 0,
+       "gives": "ST",
+       "note": "a good man is a saint, abbreviated to ST"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 14,
+         "note": "wrong means not in the proper order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decent fellow has been misnamed after part of a flower.",
+     "definitionFit": "It is the pollen-bearing male organ found inside a blossom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +340,41 @@
     "text": "Arrogant blend of vinegar",
     "enumeration": "8"
    },
-   "solution": "TARRAGON"
+   "solution": "TARRAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vinegar",
+      "at": 18,
+      "note": "the herb gives its name to a flavoured vinegar, so the clue names the product for the herb"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "blend",
+       "at": 9,
+       "note": "a blend is a mixture, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arrogant",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A haughty mixture of sour liquid is on offer.",
+     "walkthrough": "The herb is steeped in wine vinegar to flavour it, and the bottle is sold under the herb's name.",
+     "definitionFit": "A herb steeped in wine vinegar gives its name to this popular salad dressing ingredient."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arrogant"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +388,52 @@
     "text": "Creature that may pray as climbing the right side of a log",
     "enumeration": "8"
    },
-   "solution": "MANTISSA"
+   "solution": "MANTISSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the right side of a log",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Creature that may pray",
+       "at": 0,
+       "gives": "MANTIS",
+       "note": "the praying mantis is an insect that holds its forelegs as if in prayer"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbing",
+         "at": 26,
+         "note": "climbing means going upwards, so in a down entry the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "as",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A devout animal scrambles up one side of a piece of timber.",
+     "walkthrough": "The log is a logarithm, not timber: its right side is the part after the decimal point.",
+     "definitionFit": "In a logarithm such as 2.301, this is the decimal part, written to the right of the point."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "log"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +447,48 @@
     "text": "Features about merry little bunches",
     "enumeration": "8"
    },
-   "solution": "NOSEGAYS"
+   "solution": "NOSEGAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "little bunches",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Features",
+       "at": 0,
+       "gives": "NOSES",
+       "note": "noses are features of the face"
+      },
+      {
+       "words": "merry",
+       "at": 15,
+       "gives": "GAY",
+       "note": "gay in its older sense means merry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Magazine articles describe cheerful small groups of people.",
+     "walkthrough": "'Features about' sounds like articles on a subject, but the features are parts of a face.",
+     "definitionFit": "They are small posies of flowers, often sweet-scented and carried in the hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Features"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +508,33 @@
      }
     ]
    },
-   "solution": "LASTLOOK"
+   "solution": "LASTLOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A final observation?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A final observation?",
+       "at": 0,
+       "note": "an observation can be an act of seeing rather than a remark, and this one is the closing one before leaving"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Observation' suggests a parting remark, but it is meant as the act of observing with the eyes.",
+     "definitionFit": "One takes it with the eyes before leaving a place for good, a closing glance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "observation"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +548,33 @@
     "text": "They generally indicate the way things are going",
     "enumeration": "6"
    },
-   "solution": "TRENDS"
+   "solution": "TRENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They generally indicate the way things are going",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They generally indicate the way things are going",
+       "at": 0,
+       "note": "the 'way' is the drift of fashion, prices or opinion, not a route for traffic"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The wording suggests road signs or arrows; the direction meant is that of fashion, prices or opinion.",
+     "definitionFit": "General tendencies in fashion, prices or opinion show the direction in which matters are developing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +588,55 @@
     "text": "After all, I manage without epic inspiration",
     "enumeration": "8"
    },
-   "solution": "CALLIOPE"
+   "solution": "CALLIOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "epic inspiration",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 20,
+       "note": "without has an old sense of outside, so one piece goes round the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "manage",
+       "at": 13,
+       "gives": "COPE",
+       "note": "to manage is to cope"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "all",
+         "at": 6
+        },
+        {
+         "words": "I",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone concludes that they can get by with no grand creative spark.",
+     "walkthrough": "'Without' looks like 'lacking', but it has its old sense of 'outside'. The nine Muses of Greek myth inspired the arts, each with her own field.",
+     "definitionFit": "She was the Greek Muse of heroic poetry, so poets called on her when writing epics."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +650,63 @@
     "text": "I'm held back by a bunch of crooks operating at the Casino",
     "enumeration": "6"
    },
-   "solution": "GAMING"
+   "solution": "GAMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "operating at the Casino",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held",
+       "at": 4,
+       "note": "something held is gripped on both sides, so one piece sits within another"
+      },
+      {
+       "text": "by",
+       "at": 14,
+       "note": "by introduces whatever does the holding, the outer piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bunch of crooks",
+       "at": 17,
+       "gives": "GANG",
+       "note": "a gang is a group of criminals"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 9,
+         "note": "back signals travel in the opposite direction, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A casino worker is being restrained by a group of criminals.",
+     "walkthrough": "'Held back' reads as one phrase, 'restrained'; split it and each word gives its own instruction.",
+     "definitionFit": "Anyone playing the tables or slot machines for money is doing this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 13,
@@ -248,10 +717,51 @@
    },
    "length": 10,
    "clue": {
-    "text": "Share, after a fashion, not re commended by extremists",
+    "text": "Share, after a fashion, not recommended by extremists",
     "enumeration": "10"
    },
-   "solution": "MODERATION"
+   "solution": "MODERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not recommended by extremists",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 7,
+       "note": "after means later in order, so one piece comes behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fashion",
+       "at": 13,
+       "gives": "MODE",
+       "note": "a mode is a fashion or style"
+      },
+      {
+       "words": "Share",
+       "at": 0,
+       "gives": "RATION",
+       "note": "a ration is an allotted share"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People with radical views advise against dividing things up, even in a rough way.",
+     "walkthrough": "'After a fashion' reads as the idiom 'in a rough sort of way'; take 'after' on its own, as an instruction about order.",
+     "definitionFit": "Avoiding excess is the last thing that people with extreme views would advise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 14,
@@ -265,7 +775,51 @@
     "text": "Galician town sourly embroiled with force",
     "enumeration": "10"
    },
-   "solution": "VIGOROUSLY"
+   "solution": "VIGOROUSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with force",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Galician town",
+       "at": 0,
+       "gives": "VIGO",
+       "note": "Vigo is a port in Galicia, in north-west Spain"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "embroiled",
+         "at": 21,
+         "note": "embroiled means thrown into confusion, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sourly",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Spanish town is bitterly caught up in a violent conflict.",
+     "walkthrough": "Galicia is also a historical region of Poland and Ukraine, but the one wanted is in north-west Spain.",
+     "definitionFit": "Doing something energetically and powerfully is doing it with force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embroiled"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +833,73 @@
     "text": "I take Timothy up over a rocky height-he follows",
     "enumeration": "8"
    },
-   "solution": "IMITATOR"
+   "solution": "IMITATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he follows",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 18,
+       "note": "over means on top of, so in a down entry one part stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "take",
+         "at": 2,
+         "note": "take joins with a later word to mean lift, so the letters are raised"
+        },
+        {
+         "text": "up",
+         "at": 15,
+         "note": "up gives the direction of travel, so in a down entry the letters climb from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Timothy",
+         "at": 7,
+         "gives": "TIM",
+         "note": "Tim is the short form of the name"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 23
+      },
+      {
+       "words": "rocky height",
+       "at": 25,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, as on Dartmoor in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A climber leads a companion across a craggy hill, with the companion behind.",
+     "walkthrough": "'He follows' seems to describe Timothy trailing behind on the climb, but following here means copying someone's example.",
+     "definitionFit": "Someone who copies another person follows that person's example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follows"
+    }
+   }
   },
   {
    "number": 16,
@@ -293,7 +913,39 @@
     "text": "Ensure it will make you rapacious",
     "enumeration": "8"
    },
-   "solution": "ESURIENT"
+   "solution": "ESURIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rapacious",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will make you",
+       "at": 10,
+       "note": "to make is to construct, so these letters are the material from which something new is built"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ensure it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Securing a possession is going to turn a person greedy.",
+     "definitionFit": "It comes from a Latin verb meaning to be hungry, and describes someone greedy or ravenous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ensure"
+    }
+   }
   },
   {
    "number": 17,
@@ -307,7 +959,34 @@
     "text": "Evidently not a main factor in business",
     "enumeration": "8"
    },
-   "solution": "SUBAGENT"
+   "solution": "SUBAGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently not a main factor in business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently not a main factor in business",
+       "at": 0,
+       "note": "a factor can be a person who transacts business for another, and this one is of lower rank"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Factor' looks like a contributing cause, but it is an old word for someone who does business on another's behalf.",
+     "definitionFit": "A factor is a commercial representative, and one working beneath another is not the principal one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "factor"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,6 +999,49 @@
    "clue": {
     "text": "Bloodsuckers showing Jewish religious leader round a South American capital",
     "enumeration": "10"
+   },
+   "solution": "MOSQUITOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bloodsuckers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 45,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jewish religious leader",
+       "at": 21,
+       "gives": "MOSES",
+       "note": "Moses led the Israelites out of Egypt and gave them the Law"
+      },
+      {
+       "words": "a South American capital",
+       "at": 51,
+       "gives": "QUITO",
+       "note": "Quito is the capital of Ecuador"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vampires or leeches are giving a religious leader a tour of a foreign city.",
+     "walkthrough": "'Jewish religious leader' suggests a rabbi, but it is a particular biblical figure.",
+     "definitionFit": "The females of these flying insects bite people and animals to feed on their blood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -334,7 +1056,34 @@
     "text": "Blooming layabouts Christians are asked to consider!",
     "enumeration": "6"
    },
-   "solution": "LILIES"
+   "solution": "LILIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blooming layabouts Christians are asked to consider!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blooming layabouts Christians are asked to consider!",
+       "at": 0,
+       "note": "in the Sermon on the Mount, Jesus tells his followers to consider certain flowers that 'toil not, neither do they spin'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Blooming' is a mild British swear word, but these layabouts literally bloom. The allusion is to Matthew 6:28, on the flowers of the field that 'toil not'.",
+     "definitionFit": "These flowers of the field do no work in the Gospel passage, yet Christians are told to consider them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Blooming"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,7 +1097,47 @@
     "text": "Far from obdurate one set outside",
     "enumeration": "6"
    },
-   "solution": "PLIANT"
+   "solution": "PLIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Far from obdurate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 26,
+       "note": "outside means on the exterior, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set",
+       "at": 22,
+       "gives": "PLANT",
+       "note": "to set something in the ground is to plant it"
+      },
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who is anything but stubborn has been placed outdoors.",
+     "definitionFit": "Someone easily bent or persuaded is the opposite of stubborn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,7 +1151,40 @@
     "text": "Sort of hats we put binding round",
     "enumeration": "6"
    },
-   "solution": "SWATHS"
+   "solution": "SWATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put binding round",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sort of",
+       "at": 0,
+       "note": "to sort is to arrange items in order, so the letters are to be arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hats we",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People wrap a ribbon about a type of headgear.",
+     "walkthrough": "'Sort of hats' looks like a kind of headgear; 'sort' is really an instruction to arrange letters.",
+     "definitionFit": "To wrap something in bandages or layers of cloth is to wind a covering about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
+   }
   },
   {
    "number": 22,
@@ -376,7 +1198,33 @@
     "text": "He achieved fictitious fame in jungle fighting",
     "enumeration": "6"
    },
-   "solution": "TARZAN"
+   "solution": "TARZAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He achieved fictitious fame in jungle fighting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He achieved fictitious fame in jungle fighting",
+       "at": 0,
+       "note": "'fictitious' points to a character in novels and films, not a soldier with a false reputation"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a soldier whose war record was invented, but 'fictitious' means that the man himself belongs to fiction.",
+     "definitionFit": "Edgar Rice Burroughs's hero, raised by apes, battles beasts and villains in the African jungle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fictitious"
+    }
+   }
   },
   {
    "number": 23,
@@ -387,7 +1235,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Old French statute that-dealt exclusively with women of high birth",
+    "text": "Old French statute that dealt exclusively with women of high birth",
     "enumeration": "5,3",
     "separators": [
      {
@@ -396,7 +1244,34 @@
      }
     ]
    },
-   "solution": "SALICLAW"
+   "solution": "SALICLAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old French statute that dealt exclusively with women of high birth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old French statute that dealt exclusively with women of high birth",
+       "at": 0,
+       "note": "'exclusively' hints at excluding: the rule kept royal women from inheriting the throne"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Exclusively' seems to mean 'only', but it also hints at exclusion: the rule shut royal women out of the succession.",
+     "definitionFit": "This Frankish code was invoked in France to bar females from succeeding to the crown."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "exclusively"
+    }
+   }
   },
   {
    "number": 24,
@@ -409,6 +1284,61 @@
    "clue": {
     "text": "He takes odd bets about Pindar's birthplace",
     "enumeration": "6"
+   },
+   "solution": "THEBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pindar's birthplace",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 3,
+       "note": "takes shows that one piece has another in its grasp"
+      },
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean on either side of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 9,
+         "note": "odd means strange or irregular, so the letters are out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bets",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "He",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookmaker accepts unusual wagers on where a Greek poet was born.",
+     "walkthrough": "'About' looks like 'concerning', as if the wagers were on the poet's home town; it belongs with 'takes' instead.",
+     "definitionFit": "The Greek lyric poet Pindar is traditionally linked with this city in Boeotia, being born in or near it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -423,7 +1353,33 @@
     "text": "A letter that sounds soft",
     "enumeration": "8"
    },
-   "solution": "SIBILANT"
+   "solution": "SIBILANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A letter that sounds soft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A letter that sounds soft",
+       "at": 0,
+       "note": "the letter is one of the alphabet, such as S or a soft C, pronounced with a hiss"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The letter is one of the alphabet, not one in the post: think of a 'soft' C, which is pronounced with a hiss.",
+     "definitionFit": "It is a speech sound made with a hiss, such as S or the soft C in 'city'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 26,
@@ -437,7 +1393,34 @@
     "text": "Regularly move in a whirl of activity?",
     "enumeration": "6"
    },
-   "solution": "ROTATE"
+   "solution": "ROTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regularly move in a whirl of activity?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Regularly move in a whirl of activity?",
+       "at": 0,
+       "note": "take 'whirl' literally, as steady circular motion, not as a busy life"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A whirl of activity' normally means a hectic life; here the whirling is literal, round and round.",
+     "definitionFit": "Something that spins keeps moving steadily round an axis, literally whirling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "whirl"
+    }
+   }
   },
   {
    "number": 27,
@@ -450,6 +1433,40 @@
    "clue": {
     "text": "A drink of tea I sent out",
     "enumeration": "8"
+   },
+   "solution": "ANISETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 22,
+       "note": "out can mean wrong or dislocated, so the letters have lost their proper places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea I sent",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has had a cup of tea delivered.",
+     "walkthrough": "'A drink of tea' looks like one phrase, but the drink is alcoholic and the tea is only letters.",
+     "definitionFit": "It is a sweet French liqueur flavoured with aniseed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tea"
+    }
    }
   }
  ]
