@@ -105,5 +105,19 @@ for origin, detail in (("published", {}), ("writeup", {"blog": "fifteensquared",
 unmarked = provenance.stamp(puzzle(), archive.TOOL)
 check("an unmarked file gains no hand key", "hand" not in unmarked["solutions"])
 
+# A light entered altered by the puzzle's rule (azed-1882 1D NICAC from NICAD, genius-45) is not
+# "corrected" to its pre-alteration answer, alone or as a crossing pair in one run.
+altered = puzzle()
+altered["entries"][2]["solution"] = "TEA"
+altered["entries"][0]["alteration"] = {"from": "CAD", "steps": [{"op": "substitution"}]}
+altered["entries"][2]["alteration"] = {"from": "DEA", "steps": [{"op": "substitution"}]}
+pair = {(1, "across"), (2, "down")}
+why = H.fill(altered, 1, "across", "CAD", replace=True, today="2026-11-06", together=pair) or ""
+check("an altered light is not given its pre-alteration answer", "altered" in why)
+check("nothing of a refused altered light is written", altered["entries"][0]["solution"] == "CAT"
+      and "hand" not in altered["solutions"])
+why = H.fill(altered, 2, "down", "DEA", replace=True, today="2026-11-06", together=pair) or ""
+check("nor the crossing partner given its own", "altered" in why)
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

@@ -12,7 +12,9 @@ every letter its crossings already hold, and the light is blank (a held answer i
 with --replace). With --replace a puzzle's lines are judged together as one final state: a new word
 must agree with the other new words at shared cells and with every crossing answer not itself replaced
 in the same run, so a crossing pair goes in one run. Anything else is refused, the puzzle still
-all-or-nothing, and no crossing is ever blanked. A filled light is marked in the file's solutions.hand ({entry id: date}): the
+all-or-nothing, and no crossing is ever blanked. A light the file marks `alteration` (a Genius or
+Azed whose rule enters a letter other than the answer's) is never replaced with its alteration.from:
+that word is the answer before the puzzle's alteration, and its crossing partners are altered too. A filled light is marked in the file's solutions.hand ({entry id: date}): the
 print's answer, certain, which no reread, repair or merge changes or drops
 (file_archive_org_puzzles._merge_answers and improves, repair_fetched's blankers). The file's
 origin stays as it was; a model-solved file's solutions.printed takes the answer too.
@@ -56,6 +58,10 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
         return f"no {number} {direction} in {puzzle['id']}"
     if len(word) != light["length"]:
         return f"{number} {direction} is {light['length']} long, {word} is {len(word)}"
+    unaltered = re.sub(r"[^A-Z]", "", ((light.get("alteration") or {}).get("from") or "").upper())
+    if unaltered and word == unaltered:
+        return (f"{number} {direction} is entered altered by the puzzle's own rule: the grid holds "
+                f"{light.get('solution')}, and {word} is the answer before the alteration, not the entry")
     held = {}
     for e in puzzle["entries"]:
         if e is not light and (e["number"], e["direction"]) not in together and e.get("solution") and len(e["solution"]) == e["length"]:
