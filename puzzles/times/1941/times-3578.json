@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-28",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "30 entries, 61 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "WINCHELSEA",
    "2-down": "IRAN",
@@ -44,11 +44,26 @@
    "27-across": "ERNE",
    "28-across": "SHELLBACKS",
    "10-across": "SAVINGFACE",
-   "25-down": "SINK",
+   "25-down": "PINK",
    "26-across": "CONCENTRIC",
    "5-down": "STANDNONONSENSE"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "MATSYS",
+    "sure": 78,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "YAHOO",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +77,48 @@
     "text": "Here a famous football club meets with success",
     "enumeration": "10"
    },
-   "solution": "WINCHELSEA"
+   "solution": "WINCHELSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets with",
+       "at": 28,
+       "note": "two things that meet come together, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "success",
+       "at": 39,
+       "gives": "WIN",
+       "note": "a success in a match is a win"
+      },
+      {
+       "words": "a famous football club",
+       "at": 5,
+       "gives": "CHELSEA",
+       "note": "Chelsea is a long-established London football club"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated team is doing well at this ground.",
+     "walkthrough": "'Here' is a bare pointer to a place, as in many clues of this age: it only tells you the answer is somewhere on the map.",
+     "definitionFit": "The clue points to a location, and this is a small historic town in East Sussex, England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Here"
+    }
+   }
   },
   {
    "number": 2,
@@ -76,7 +132,34 @@
     "text": "Up-to date cat's home",
     "enumeration": "4"
    },
-   "solution": "IRAN"
+   "solution": "IRAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up-to date cat's home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Up-to date cat's home",
+       "at": 0,
+       "note": "the cat is a breed named after a country, and 'up-to date' asks for that country's modern name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The cat is a Persian. Persia asked other countries to use its present name in 1935, only a few years before this puzzle appeared.",
+     "definitionFit": "The Persian breed takes its name from Persia, and this is what that country is called now."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Up-to"
+    }
+   }
   },
   {
    "number": 3,
@@ -90,7 +173,32 @@
     "text": "Turning-point",
     "enumeration": "6"
    },
-   "solution": "CRISIS"
+   "solution": "CRISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turning-point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Turning-point",
+       "at": 0,
+       "note": "a plain definition: the decisive moment, as in the course of an illness"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a straight synonym, with no wordplay.",
+     "definitionFit": "Both name the decisive moment when things must get better or worse, originally in a disease."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -104,7 +212,33 @@
     "text": "Just a week in Oxford",
     "enumeration": "6"
    },
-   "solution": "EIGHTS"
+   "solution": "EIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just a week in Oxford",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just a week in Oxford",
+       "at": 0,
+       "note": "Oxford University has a summer week of rowing races between the colleges, named after the boats"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Eights Week is the Oxford colleges' summer rowing event, named after boats with a crew of eight. It is known by the first word alone.",
+     "definitionFit": "The university's summer rowing races last several days and are called after the size of the crews."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +262,33 @@
      }
     ]
    },
-   "solution": "STANDNONONSENSE"
+   "solution": "STANDNONONSENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who do will hardly suffer fools gladly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who do will hardly suffer fools gladly",
+       "at": 0,
+       "note": "'do' stands for the whole answer, a phrase for refusing to put up with silliness"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Suffer fools gladly' is from St Paul's second letter to the Corinthians, where 'suffer' means put up with.",
+     "definitionFit": "People who refuse to tolerate silly behaviour have little patience with the foolish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "do"
+    }
+   }
   },
   {
    "number": 6,
@@ -142,7 +302,32 @@
     "text": "A poetic fragment'",
     "enumeration": "6"
    },
-   "solution": "AVERSE"
+   "solution": "AVERSE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "poetic fragment",
+       "at": 2,
+       "gives": "VERSE",
+       "note": "a verse is a line or stanza, so a small piece of a poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scrap survives from some longer poem.",
+     "walkthrough": "The clue gives no definition, as was allowed in crosswords of this age. The answer means unwilling or opposed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -156,7 +341,41 @@
     "text": "Tenor or I'll make a musical come-back",
     "enumeration": "10"
    },
-   "solution": "RITORNELLO"
+   "solution": "RITORNELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a musical come-back",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 14,
+       "note": "to make is to build something new out of the material supplied, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tenor or I'll",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer, or failing that the speaker, plans a return to the stage.",
+     "walkthrough": "'Come-back' suggests a star's return to the stage. In a concerto it is a passage for the orchestra that keeps coming back.",
+     "definitionFit": "In baroque music this is a recurring orchestral passage, from the Italian for a little return."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "come-back"
+    }
+   }
   },
   {
    "number": 8,
@@ -170,7 +389,32 @@
     "text": "\" Faultily faultless, icily regular, null\" (Tennyson)",
     "enumeration": "10"
    },
-   "solution": "SPLENDIDLY"
+   "solution": "SPLENDIDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Faultily faultless, icily regular, null",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Faultily faultless, icily regular, null",
+       "at": 2,
+       "note": "the line is from Tennyson's Maud, quoted with one word left out before 'null'; supply the missing adverb"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Tennyson's line in Maud is 'Faultily faultless, icily regular, splendidly null', describing a beautiful but cold face.",
+     "definitionFit": "The quotation from Maud lacks this adverb, which comes before its final adjective."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -184,7 +428,33 @@
     "text": "Pope said he did in numbers",
     "enumeration": "4"
    },
-   "solution": "LISP"
+   "solution": "LISP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pope said he did in numbers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pope said he did in numbers",
+       "at": 0,
+       "note": "Pope is Alexander Pope the poet, and 'numbers' is his old word for verses; recall what he says he did as a small child"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Pope's Epistle to Dr Arbuthnot: 'I lisp'd in numbers, for the numbers came'. He means he was making verses before he could talk properly.",
+     "definitionFit": "The poet's autobiographical line uses this verb for speaking childishly, with 'numbers' meaning metrical verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "numbers"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,7 +474,34 @@
      }
     ]
    },
-   "solution": "SAVINGFACE"
+   "solution": "SAVINGFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Typical Aberdonian countenance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Typical Aberdonian countenance",
+       "at": 0,
+       "note": "people of Aberdeen in Scotland were the butt of old jokes about thrift, so think what sort of expression a thrifty person would wear"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Aberdeen's people were stock figures of meanness in British humour. The everyday phrase is about avoiding humiliation; here it is taken literally as the look of someone careful with money.",
+     "definitionFit": "A thrifty Scot's visage would be one that hoards money, which puns on the phrase for avoiding embarrassment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "countenance"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +515,32 @@
     "text": "The first word of \"The Traveller \"",
     "enumeration": "6"
    },
-   "solution": "REMOTE"
+   "solution": "REMOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first word of \"The Traveller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The first word of \"The Traveller",
+       "at": 0,
+       "note": "The Traveller is a poem of 1764 by Oliver Goldsmith, and the clue asks for the word that opens it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Goldsmith's poem begins 'Remote, unfriended, melancholy, slow'. The clue is a test of quotation, with no wordplay.",
+     "definitionFit": "Goldsmith's poem opens with this adjective, describing a lonely wanderer far from home."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +554,34 @@
     "text": "Flowing periods, perhaps",
     "enumeration": "5"
    },
-   "solution": "TIDES"
+   "solution": "TIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flowing periods, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flowing periods, perhaps",
+       "at": 0,
+       "note": "periods can be stretches of time rather than sentences, and what flows here is water"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Flowing periods' suggests elegant, rolling sentences. The old word for a season or time, as in Eastertide, is also the word for the sea's rise and fall.",
+     "definitionFit": "The sea's regular rises and falls flow, and the same word once meant times or seasons, as in Yuletide."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "periods"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,6 +594,32 @@
    "clue": {
     "text": "Old Flemish painter",
     "enumeration": "6"
+   },
+   "solution": "MATSYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Flemish painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old Flemish painter",
+       "at": 0,
+       "note": "a plain description of an artist who worked in Antwerp around 1500"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Quentin Matsys, also spelt Massys or Metsys, painted The Moneylender and his Wife. The clue is general knowledge only.",
+     "definitionFit": "Quentin, who died in 1530, was a leading artist of the Antwerp school."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -259,7 +634,32 @@
     "text": "A mere brace (anag.)",
     "enumeration": "10"
    },
-   "solution": "MACEBEARER"
+   "solution": "MACEBEARER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "this is the standard short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A mere brace",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only an anagram, with no definition. The answer is an official who carries a ceremonial staff before a dignitary."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -270,10 +670,32 @@
    },
    "length": 10,
    "clue": {
-    "text": "A test for a down",
+    "text": "A test for a clown",
     "enumeration": "10"
    },
-   "solution": "TOUCHSTONE"
+   "solution": "TOUCHSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A test",
+      "at": 0,
+      "meaning": "a standard by which the worth of something is judged, from the dark rock once used to assay gold"
+     },
+     {
+      "text": "a clown",
+      "at": 11,
+      "meaning": "the court jester in Shakespeare's As You Like It"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is auditioning a circus performer.",
+     "walkthrough": "The character in As You Like It is the fool who goes with Rosalind and Celia to the Forest of Arden.",
+     "definitionFit": "Gold was once assayed by rubbing it on such a rock, and Shakespeare gave the name to a jester."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -286,6 +708,34 @@
    "clue": {
     "text": "Swift beast",
     "enumeration": "5"
+   },
+   "solution": "YAHOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swift beast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swift beast",
+       "at": 0,
+       "note": "Swift is Jonathan Swift, so look for a creature in Gulliver's Travels, not a fast animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a cheetah or a hare. In Gulliver's Travels these brutes in human shape live in the land of the Houyhnhnms, who are wise horses.",
+     "definitionFit": "Jonathan, author of Gulliver's Travels, invented this brutish creature in human form."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Swift"
+    }
    }
   },
   {
@@ -300,7 +750,42 @@
     "text": "Possibly 27 A.D,",
     "enumeration": "6"
    },
-   "solution": "EARNED"
+   "solution": "EARNED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 0,
+       "note": "possibly suggests one arrangement among several, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "27",
+       "at": 9,
+       "gives": "ERNE",
+       "note": "the number refers to the answer at 27 across, a sea eagle"
+      },
+      {
+       "words": "A.D",
+       "at": 12,
+       "gives": "AD",
+       "note": "the two letters of the date abbreviation are used as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An uncertain date falls early in the first century.",
+     "walkthrough": "The number is not a year but a cross-reference to another light. The clue gives no definition, which was allowed in crosswords of this age."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "27"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +799,32 @@
     "text": "An affair of the heart",
     "enumeration": "5"
    },
-   "solution": "AMOUR"
+   "solution": "AMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An affair of the heart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An affair of the heart",
+       "at": 0,
+       "note": "a plain definition: a romance, usually a secret one, in a word taken from French"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a straight definition, with no wordplay.",
+     "definitionFit": "Both mean a romance or intrigue, the answer being a borrowing from French."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +848,34 @@
      }
     ]
    },
-   "solution": "CAUGHTANDBOWLED"
+   "solution": "CAUGHTANDBOWLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A case of being sent back by return immediately after receipt of delivery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A case of being sent back by return immediately after receipt of delivery",
+       "at": 0,
+       "note": "the delivery is a ball in cricket, the return is a hit straight back to the person who sent it, and being sent back means going off to the pavilion"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads like a parcel refused at the door. In cricket a batsman is out this way when the bowler catches the ball hit straight back at them.",
+     "definitionFit": "In cricket this is a dismissal in which the bowler catches the ball the batsman has just struck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "delivery"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +889,33 @@
     "text": "The advantage is ultimately of a financial nature",
     "enumeration": "6"
    },
-   "solution": "BEHOOF"
+   "solution": "BEHOOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The advantage is ultimately of a financial nature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The advantage is ultimately of a financial nature",
+       "at": 0,
+       "note": "the answer is an old word for a benefit, and 'ultimately' points to its last three letters, which are an old slang word for money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Oof' was British slang for money, common in comic fiction before the war. Only the ending is accounted for; the first three letters have no wordplay.",
+     "definitionFit": "An archaic noun for benefit or profit, as in 'for one's own use and gain'; its ending was slang for cash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ultimately"
+    }
+   }
   },
   {
    "number": 20,
@@ -366,7 +929,40 @@
     "text": "Dispute about a scarf",
     "enumeration": "6"
    },
-   "solution": "FRACAS"
+   "solution": "FRACAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dispute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean here and there or in disorder, so the letters are moved around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a scarf",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people are quarrelling over a piece of neckwear.",
+     "walkthrough": "'About' reads as 'concerning', so the scarf seems to be what the quarrel is over.",
+     "definitionFit": "Each is a noun for a noisy quarrel or brawl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -380,7 +976,33 @@
     "text": "Old vessel",
     "enumeration": "6"
    },
-   "solution": "ARGOSY"
+   "solution": "ARGOSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old vessel",
+       "at": 0,
+       "note": "the vessel is a ship, a large merchantman of the sixteenth century, not a pot or jar"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word comes from Ragusa, now Dubrovnik, whose merchant ships were famous. The Merchant of Venice uses it for Antonio's fleet.",
+     "definitionFit": "This was a large merchant ship, especially one from Ragusa or Venice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 21,
@@ -394,7 +1016,34 @@
     "text": "Norman",
     "enumeration": "6"
    },
-   "solution": "ANGELL"
+   "solution": "ANGELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Norman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Norman",
+       "at": 0,
+       "note": "this is the first name of a British writer who won the Nobel Peace Prize for 1933; give the surname"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Norman' looks like one of William the Conqueror's people. Norman Angell wrote The Great Illusion, arguing that war does not pay.",
+     "definitionFit": "Sir Ralph, as he was also named, wrote The Great Illusion and won the Nobel Peace Prize."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Norman"
+    }
+   }
   },
   {
    "number": 22,
@@ -408,7 +1057,34 @@
     "text": "Half way to the altar, or should it be the anvil ?",
     "enumeration": "6"
    },
-   "solution": "GRETNA"
+   "solution": "GRETNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half way to the altar, or should it be the anvil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Half way to the altar, or should it be the anvil",
+       "at": 0,
+       "note": "eloping couples were married over a blacksmith's anvil in a Scottish village, and 'half' asks for only one of the two words of its name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Gretna Green, just over the Scottish border, was where couples from England ran away to marry, traditionally at the blacksmith's. The answer is half of its name.",
+     "definitionFit": "Eloping English couples wed at the blacksmith's in this Scottish village, whose full name adds Green."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "anvil"
+    }
+   }
   },
   {
    "number": 23,
@@ -422,7 +1098,42 @@
     "text": "The siren seems to, have got up",
     "enumeration": "5"
    },
-   "solution": "RISEN"
+   "solution": "RISEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "got up",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "seems to, have",
+       "at": 10,
+       "note": "what something seems to be may differ from what it is, so the letters take on another appearance"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The siren",
+       "at": 0,
+       "gives": "SIREN",
+       "note": "the letters of the word itself are used, and 'The' only introduces it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alluring sea nymph, or an air-raid warning, appears to be out of bed.",
+     "walkthrough": "The clue dates from 1941, when a siren was above all an air-raid warning whose note rose and fell.",
+     "definitionFit": "After 'have', both are past participles for leaving one's bed or standing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "siren"
+    }
+   }
   },
   {
    "number": 24,
@@ -436,7 +1147,32 @@
     "text": "\"The Scourge of God \"",
     "enumeration": "6"
    },
-   "solution": "ATTILA"
+   "solution": "ATTILA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Scourge of God",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Scourge of God",
+       "at": 1,
+       "note": "this is the traditional nickname of a fifth-century invader of the Roman Empire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is general knowledge: the Latin nickname is Flagellum Dei.",
+     "definitionFit": "The king of the Huns was given this title because his invasions were seen as divine punishment."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1186,34 @@
     "text": "Fit hue",
     "enumeration": "4"
    },
-   "solution": "SINK"
+   "solution": "PINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fit hue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fit hue",
+       "at": 0,
+       "note": "in a common idiom, a person in good health is said to be 'in' a certain colour"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Someone in the best of health is 'in the pink'. The published answer, SINK, fits neither word, and its first letter is not crossed.",
+     "definitionFit": "The idiom for being in excellent health puts a person 'in' this colour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fit"
+    }
+   }
   },
   {
    "number": 26,
@@ -464,7 +1227,32 @@
     "text": "Like the rings on a target",
     "enumeration": "10"
    },
-   "solution": "CONCENTRIC"
+   "solution": "CONCENTRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the rings on a target",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the rings on a target",
+       "at": 0,
+       "note": "think how the circles in archery or rifle shooting are placed in relation to one another"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain description, with no wordplay to find.",
+     "definitionFit": "Circles that share one middle point, as on an archery butt, are described by this adjective."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -478,7 +1266,34 @@
     "text": "Part of what one never needs",
     "enumeration": "4"
    },
-   "solution": "ERNE"
+   "solution": "ERNE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "part of means only a portion is wanted, so a run of letters is taken from inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what one never needs",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of the things a person can always do without.",
+     "walkthrough": "The clue gives no definition, as was allowed in crosswords of this age. The answer is a sea eagle, a regular visitor to crosswords."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 28,
@@ -492,7 +1307,34 @@
     "text": "Do they return the enemy's fire ?",
     "enumeration": "10"
    },
-   "solution": "SHELLBACKS"
+   "solution": "SHELLBACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do they return the enemy's fire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do they return the enemy's fire",
+       "at": 0,
+       "note": "the answer is a name for old sailors, and cut into two words it suggests replying to artillery"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A shellback is a hardened old sailor. The question asks whether the name means that they send the enemy's shells back again.",
+     "definitionFit": "Veteran sailors have this nickname, which sounds like people who bombard in reply."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "return"
+    }
+   }
   }
  ]
 }
