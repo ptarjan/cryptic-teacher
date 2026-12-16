@@ -15,7 +15,7 @@ tells it."""
 from fix_reasons import Reason
 
 TEXT = "Page left unfiled with a clue blank as a word with a digit in it, the close-up reread of its line taken when an OCR reader prints the clue's words alike since"
-REREAD = "2026-12-16T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-16T07:27:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
