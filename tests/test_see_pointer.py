@@ -93,6 +93,38 @@ check("preamble_of: a real note stays",
                                 "Each answer contains a hidden animal."]),
       "Each answer contains a hidden animal.")
 
+# TAIL_SEE_SPLICE: a group's tail laid "See where you might get beat up (4)" (nation-1253's 24-down: the page prints
+# "See 22 across", the rest is 3-down's clue, spliced on with its count) is filed as the pointer at its head, with no
+# count of its own; a real pointer, a pointer with its leg's count, and a head that opens "See" are left as they are.
+import datetime
+import file_archive_org_puzzles as fa
+
+grid = ["...#...", "...#...", "......."]
+head = ("Ancient patriarch", "3,3", ["1-across", "4-across"])
+
+
+def tail_of(laid_tail, extra=None):
+    laid = {"1-across": head, "4-across": laid_tail, **(extra or {})}
+    built = fa.build(1253, datetime.date(1968, 6, 10), grid, "image", laid, "nation206jannewy", 799,
+                     series="nation", name="The Nation No 1253")
+    return next(e for e in built["entries"] if (e["number"], e["direction"]) == (4, "across"))
+
+
+for laid_tail, why in [(("See where you might get beat up", "3", None), "a spliced tail with its own count"),
+                       (("See where you might get beat up", None, None), "a spliced tail with no count"),
+                       (("see 1 across if one drinks like one", "3", None), "a tail with wordplay after See N"),
+                       (("14", None, None), "digits only (LINKED_TAIL_DIGITS)")]:
+    e = tail_of(laid_tail)
+    check(f"build: {why} files as 'See 1', no count", ("See 1", None), (e["clue"]["text"], e["clue"].get("enumeration")))
+check("build: a real pointer with a direction is left as laid", "See 1 across", tail_of(("See 1 across", "3", None))["clue"]["text"])
+check("build: a tail that is already 'See 1' stays", "See 1", tail_of(("See 1", None, None))["clue"]["text"])
+check("build: a head opening 'See' is no tail and keeps its clue",
+      "See 2 if confused about final two parts of clues",
+      next(e["clue"]["text"] for e in fa.build(
+          3257, datetime.date(2012, 10, 16), grid, "image",
+          {"1-across": ("See 2 if confused about final two parts of clues", "3", None)}, "nation206jannewy", 799,
+          series="nation", name="The Nation No 3257")["entries"] if (e["number"], e["direction"]) == (1, "across")))
+
 # The corpus: no nation light sits in a group whose clue has words of its own
 # after "See N" — that is a clue, not a continuation leg.
 bad, seen = [], 0

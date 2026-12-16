@@ -8337,6 +8337,7 @@ def build(number, day, grid, how, laid, edition, leaf, series=SERIES, name=None,
     # linked clue) is the head of the "See N" lights that count cuts into: the link is made here, before the
     # separators below drop a count that does not fit its own light (tools/link_see_pointers.py).
     import link_see_pointers
+    import groups as _linked_groups
     laid = dict(laid)
     for lead, order in link_see_pointers.counted_groups(laid, {i: e["length"] for i, e in by_id.items() if i in laid}).items():
         laid[lead] = (laid[lead][0], laid[lead][1], order)
@@ -8362,6 +8363,11 @@ def build(number, day, grid, how, laid, edition, leaf, series=SERIES, name=None,
             # LINKED_TAIL_DIGITS: a tail laid with no letter in its text (the digits of a sudoku or a page number printed
             # beside the list, "14") is no clue of its own: the head's count holds it, so it is the pointer a blank is.
             if not re.search(r"[^\W\d_]", (laid.get(tail) or ("",))[0] or ""):
+                laid[tail] = (f"See {lid.split('-')[0]}", None, None)
+            # TAIL_SEE_SPLICE: a tail whose text opens "See" and is more than a pointer ("See where you might get beat up
+            # (4)": nation-1253's 24-down printed "See 22 across", the rest is 3-down's clue, spliced on with its count)
+            # holds a page's other clue; the tail carries no clue or count of its own, so it is the pointer at its head.
+            elif re.match(r"(?i)\s*see(?![a-z])", laid[tail][0] or "") and not _linked_groups.is_pointer(laid[tail][0], counted=True):
                 laid[tail] = (f"See {lid.split('-')[0]}", None, None)
     from fetch_puzzle import has_words, source_clue
     pid = series_meta.puzzle_id(series, number)
