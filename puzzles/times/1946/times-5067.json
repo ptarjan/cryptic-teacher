@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-14",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-16",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "SARABAND",
    "1-down": "SCHIST",
@@ -48,6 +48,9 @@
    "27-across": "TRIGGERS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,48 @@
     "text": "The music for this dance is led' by a girl",
     "enumeration": "8"
    },
-   "solution": "SARABAND"
+   "solution": "SARABAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this dance",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is led' by",
+       "at": 25,
+       "note": "to be led by something is to follow it, so one piece stands behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 36,
+       "gives": "SARA",
+       "note": "Sara is a girl's name"
+      },
+      {
+       "words": "The music",
+       "at": 0,
+       "gives": "BAND",
+       "note": "a band supplies the music at a dance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman conducts the players at a ball.",
+     "walkthrough": "Read plainly, the girl is holding the baton; 'led by' only tells you who comes first in line.",
+     "definitionFit": "It is a slow, stately dance of Spanish origin, popular at court in the seventeenth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "led'"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +119,60 @@
     "text": "A little science with this mixture produces rock",
     "enumeration": "6"
    },
-   "solution": "SCHIST"
+   "solution": "SCHIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rock",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "A little",
+         "at": 0,
+         "note": "a little of something is a small part of it, here just the opening"
+        }
+       ],
+       "parts": [
+        {
+         "words": "science",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 27,
+         "note": "a mixture has its ingredients stirred together, so these letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist stirs up a concoction that turns to stone.",
+     "definitionFit": "It is a type of metamorphic stone that splits easily into thin layers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixture"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +186,46 @@
     "text": "What can be got out of this place? For example, iron",
     "enumeration": "6"
    },
-   "solution": "REGION"
+   "solution": "REGION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this place",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What can be got out of",
+       "at": 0,
+       "note": "what can be got out of something is what can be extracted or made from it, so these letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "For example",
+       "at": 35,
+       "gives": "EG",
+       "note": "e.g. is the abbreviation of the Latin for 'for example'"
+      },
+      {
+       "words": "iron",
+       "at": 48
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mining district is described by the metal it yields.",
+     "walkthrough": "'For example, iron' reads as a sample of what a mine produces, but both parts are only raw material for the letters.",
+     "definitionFit": "A place in the broad sense is an area or district of a country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "iron"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +239,35 @@
     "text": "This should be introduced in figurative language",
     "enumeration": "6"
    },
-   "solution": "BUDGET"
+   "solution": "BUDGET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This should be introduced in figurative language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This should be introduced in figurative language",
+       "at": 0,
+       "note": "'figurative' is taken as 'full of figures', meaning sums of money, and 'introduced' as 'presented to Parliament'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer is advised to bring in an idea with a metaphor.",
+     "walkthrough": "'Figurative' normally means metaphorical. Here the figures are numbers, read out by Britain's finance minister, the Chancellor of the Exchequer.",
+     "definitionFit": "The government's yearly financial plan is introduced to Parliament in a speech full of figures."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figurative"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +281,35 @@
     "text": "Leggings for men who dig or find the way ?",
     "enumeration": "10"
    },
-   "solution": "NAVIGATORS"
+   "solution": "NAVIGATORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leggings for men who dig or find the way ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leggings for men who dig or find the way ?",
+       "at": 0,
+       "note": "a British labourer who digs canals or roads, followed by a word for protective leggings, sounds very like a word for people who plot a course"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Labourers and explorers are looking for suitable legwear.",
+     "walkthrough": "The men who dig are British labourers whose short name came from the canal builders, so the long word fits both sorts of men. The leggings are gaiters.",
+     "definitionFit": "They plot the course of a ship or aircraft, and the name was once given to canal diggers too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Leggings"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +323,35 @@
     "text": "Bird almost wholly taken up with a tender passion, it seems",
     "enumeration": "6"
    },
-   "solution": "PLOVER"
+   "solution": "PLOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird almost wholly taken up with a tender passion, it seems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bird almost wholly taken up with a tender passion, it seems",
+       "at": 0,
+       "note": "the bird's name is nearly all filled by a four-letter word for tender passion, with just one letter left over on each side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lovesick bird can think of nothing but its sweetheart.",
+     "walkthrough": "The bird is not smitten: 'taken up with' is about how much of its name is filled. The two letters left over are not indicated by the clue.",
+     "definitionFit": "It is a wading bird, and the middle four letters of its name spell a word for tender passion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "passion"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +371,35 @@
      }
     ]
    },
-   "solution": "LASTPAGE"
+   "solution": "LASTPAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No more buttons, owing to the newsprint shortage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No more buttons, owing to the newsprint shortage",
+       "at": 0,
+       "note": "Buttons is a nickname for a uniformed boy attendant, and the other word for him is also something a newspaper has fewer of when newsprint is short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lack of paper has stopped the supply of shirt fasteners.",
+     "walkthrough": "'Buttons' is the British nickname for a hotel's uniformed boy, from the rows on his jacket. Newsprint was rationed in Britain in the 1940s, so papers were thin.",
+     "definitionFit": "When no more boy attendants follow, this is the final one, and a thin newspaper soon reaches its final sheet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "buttons"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +413,35 @@
     "text": "Nobody would object, surely, to being taken down like this",
     "enumeration": "8"
    },
-   "solution": "VERBATIM"
+   "solution": "VERBATIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody would object, surely, to being taken down like this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nobody would object, surely, to being taken down like this",
+       "at": 0,
+       "note": "to be taken down can mean to have one's speech written out, and here it is done with perfect accuracy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is humbled so gently that they do not mind.",
+     "walkthrough": "'Taken down' suggests being humbled; it is what a shorthand writer does to a speaker.",
+     "definitionFit": "A speaker recorded word for word has no cause to complain of being misquoted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +455,47 @@
     "text": "Make fast the middle of the reed",
     "enumeration": "8"
    },
-   "solution": "RELENTED"
+   "solution": "RELENTED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Make",
+       "at": 0,
+       "note": "an instruction to put the pieces together as the clue describes"
+      },
+      {
+       "text": "the middle of",
+       "at": 10,
+       "note": "being the middle of something means sitting inside it, with the rest on either side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the reed",
+       "at": 24,
+       "gives": "REED",
+       "note": "the word reed itself supplies the outside letters"
+      },
+      {
+       "words": "fast",
+       "at": 5,
+       "gives": "LENT",
+       "note": "Lent is the Christian period of fasting before Easter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to tie a stalk firmly round its centre.",
+     "walkthrough": "'Make fast' reads as 'tie up', but the two words work separately and 'fast' is about going without food. The clue gives no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 9,
@@ -199,7 +515,31 @@
      }
     ]
    },
-   "solution": "HIGHDIVE"
+   "solution": "HIGHDIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restaurant for American food reformers, perhaps",
+      "at": 0,
+      "meaning": "American slang has a four-letter word for a cheap eating place, and reformers with lofty principles would want a lofty one"
+     },
+     {
+      "text": "very far from dry",
+      "at": 49,
+      "meaning": "a plunge from the top board leaves you thoroughly wet"
+     }
+    ],
+    "explanation": {
+     "surface": "An American eatery run by dietary campaigners is anything but teetotal.",
+     "walkthrough": "'Dry' suggests a ban on alcohol, but here it simply means not wet: think of a swimming pool.",
+     "definitionFit": "A lofty version of a cheap American eating place, and also a plunge from the top board that ends in deep water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dry"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +553,35 @@
     "text": "Not the body to meet comin' thro' the rye",
     "enumeration": "6"
    },
-   "solution": "ASTRAL"
+   "solution": "ASTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the body to meet comin' thro' the rye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the body to meet comin' thro' the rye",
+       "at": 0,
+       "note": "the song has one body meeting another in a field of rye; this word describes a different kind of body, a ghostly one that nobody could bump into"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walker in the rye field meets the wrong person.",
+     "walkthrough": "The clue leans on Robert Burns's Scots song, 'Gin a body meet a body, comin' thro' the rye', where 'body' just means a person.",
+     "definitionFit": "Spiritualists use this adjective for a supposed ghostly body, unlike the flesh-and-blood one in Burns's song."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "body"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +601,35 @@
      }
     ]
    },
-   "solution": "STONEAGE"
+   "solution": "STONEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possible alternative title for \"Hard Times\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Possible alternative title for \"Hard Times\"",
+       "at": 0,
+       "note": "'Times' can be a period of history and 'Hard' can describe the material its tools were made of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dickens considers another name for his novel.",
+     "walkthrough": "'Hard Times' is a novel by Charles Dickens, but take the two words literally: a period, and a substance that is hard.",
+     "definitionFit": "This prehistoric period is named after the hard material used for its tools, so it was literally a hard time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hard"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +643,56 @@
     "text": "I go short of aspirin for this hurt",
     "enumeration": "6"
    },
-   "solution": "SPRAIN"
+   "solution": "SPRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hurt",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "go",
+       "at": 2,
+       "note": "to go is to be in motion, so the letters move about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short of",
+         "at": 5,
+         "note": "being short of something means lacking it, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aspirin",
+         "at": 14
+        },
+        {
+         "words": "I",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in pain has run out of tablets.",
+     "walkthrough": "'I' looks like the sufferer speaking, but it is a letter that 'aspirin' has to spare: only one of its two goes.",
+     "definitionFit": "A wrenched ankle or wrist is a common kind of injury."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,6 +711,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SLOWCANTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scarlet won, and in what",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "and in what",
+       "at": 13,
+       "note": "asks in what form the letters will come out, so they have to be put into another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scarlet won",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A racehorse called Scarlet has won, and someone asks how.",
+     "walkthrough": "The whole clue is also the definition: Scarlet is a horse that won with ease. The signal to rearrange is a slight one.",
+     "definitionFit": "A horse that wins easily can finish at this gentle pace, without needing to gallop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scarlet"
+    }
    }
   },
   {
@@ -280,7 +760,35 @@
     "text": "A good deal of dripping is required to produce, this",
     "enumeration": "10"
    },
-   "solution": "STALAGMITE"
+   "solution": "STALAGMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good deal of dripping is required to produce, this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A good deal of dripping is required to produce, this",
+       "at": 0,
+       "note": "the dripping is water falling from a cave roof over many centuries, not fat from a roasting joint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook needs plenty of fat from the roast for a recipe.",
+     "walkthrough": "In Britain 'dripping' is the fat that runs from roasting meat, used for frying or spread on bread. Here it is water falling in a cave.",
+     "definitionFit": "It is a column of mineral built up from a cave floor by centuries of falling water drops."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dripping"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,7 +802,43 @@
     "text": "What French to the French may become in Dakar.",
     "enumeration": "8"
    },
-   "solution": "AFRICANS"
+   "solution": "AFRICANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What French to the French may become in Dakar.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may become",
+       "at": 26,
+       "note": "to become something is to change into it, so the letters take on a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French to the French",
+       "at": 5,
+       "gives": "FRANCAIS",
+       "note": "the French word for 'French' is francais"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "French people who settle in Senegal may change their identity.",
+     "walkthrough": "Dakar is the capital of Senegal, a French colony when the clue appeared, so the whole clue describes the answer too.",
+     "definitionFit": "People living in Dakar, in Senegal, belong to that continent, even if they came from France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 16,
@@ -308,7 +852,35 @@
     "text": "A much more dignified errand-boy",
     "enumeration": "8"
    },
-   "solution": "EMISSARY"
+   "solution": "EMISSARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A much more dignified errand-boy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A much more dignified errand-boy",
+       "at": 0,
+       "note": "someone who is also sent on errands, but by a government or ruler rather than a shop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A delivery lad has remarkably good manners.",
+     "walkthrough": "The errand here is a diplomatic mission, so the dignity belongs to the job and not to a well-behaved lad.",
+     "definitionFit": "A representative sent on a diplomatic mission runs errands too, only for heads of state."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "errand-boy"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +894,35 @@
     "text": "If in a permanent way, one would expect them to remain what they are",
     "enumeration": "8"
    },
-   "solution": "SLEEPERS"
+   "solution": "SLEEPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If in a permanent way, one would expect them to remain what they are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If in a permanent way, one would expect them to remain what they are",
+       "at": 0,
+       "note": "the permanent way is the railway term for the finished track, and these are the beams laid under its rails"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who are set in their habits are unlikely to change.",
+     "walkthrough": "'Permanent way' is the British term for railway track. The beams that Americans call railroad ties have a British name that also suits people dozing.",
+     "definitionFit": "These beams support railway track, and anyone permanently dozing would stay one of them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +942,43 @@
      }
     ]
    },
-   "solution": "FAMILYROWS"
+   "solution": "FAMILYROWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fall out",
+      "at": 29,
+      "note": "as verbs, to fall out is to quarrel, which is what the relations do here; the answer can equally be read as a noun for such quarrels"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The relations",
+       "at": 0,
+       "gives": "FAMILY",
+       "note": "one's relations are one's family"
+      },
+      {
+       "words": "go boating",
+       "at": 14,
+       "gives": "ROWS",
+       "note": "someone who rows goes out in a boat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Relatives on a boat trip tumble into the water.",
+     "walkthrough": "'Fall out' seems to mean tumbling from the boat; it means quarrelling. The second word of the answer changes its sound between the two readings.",
+     "definitionFit": "When relatives quarrel with one another, they are having domestic arguments."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fall"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +992,35 @@
     "text": "How hot does the plumber get ?",
     "enumeration": "6"
    },
-   "solution": "PIPING"
+   "solution": "PIPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How hot does the plumber get ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How hot does the plumber get ?",
+       "at": 0,
+       "note": "one word goes before 'hot' to mean 'very', and is also the material a plumber gets and fits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders about the temperature of a tradesman at work.",
+     "walkthrough": "'Get' looks like 'become', but the plumber also obtains supplies for the job.",
+     "definitionFit": "Food straight from the oven is this hot, and a plumber fits lengths of it to carry water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1034,48 @@
     "text": "One can see round nothing in this state",
     "enumeration": "6"
    },
-   "solution": "SENILE"
+   "solution": "SENILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in this state",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 12,
+       "note": "to be round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One can see",
+       "at": 0,
+       "gives": "SEE",
+       "note": "someone who can see is able to see, and only the verb supplies letters"
+      },
+      {
+       "words": "nothing",
+       "at": 18,
+       "gives": "NIL",
+       "note": "nil is nothing, as in a football score"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in this country finds there is nothing to look at.",
+     "walkthrough": "'State' suggests a country or a part of America; here it is a person's condition.",
+     "definitionFit": "The state is a mental and physical one: showing the decline of old age."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1089,35 @@
     "text": "It meant coaching if one wanted to take these degrees",
     "enumeration": "6"
    },
-   "solution": "STAGES"
+   "solution": "STAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It meant coaching if one wanted to take these degrees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It meant coaching if one wanted to take these degrees",
+       "at": 0,
+       "note": "coaching is travel by horse-drawn coach, and the degrees are the steps or sections into which a journey was divided"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student needed private tuition to pass university examinations.",
+     "walkthrough": "'Coaching' and 'degrees' suggest a university crammer, but this is road travel in the days before railways.",
+     "definitionFit": "A coach journey was split into these sections, and degrees can likewise be steps in a progression."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coaching"
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1131,37 @@
     "text": "Pedestrian suggestion of uniformed uniformity",
     "enumeration": "6"
    },
-   "solution": "INSTEP"
+   "solution": "INSTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pedestrian",
+      "at": 0,
+      "note": "used loosely as 'to do with the foot', where the answer is a noun for one part of it"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN STEP",
+     "parts": [
+      {
+       "words": "suggestion of uniformed uniformity",
+       "at": 11,
+       "note": "soldiers in uniform march with their feet moving together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes a dull proposal that everyone in uniform should look alike.",
+     "walkthrough": "'Pedestrian' seems to mean dull; take it back to its Latin root, the foot.",
+     "definitionFit": "It is the arched upper part of the foot, so it is pedestrian in the literal sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pedestrian"
+    }
+   }
   },
   {
    "number": 23,
@@ -412,7 +1175,11 @@
     "text": "Names fit obviously",
     "enumeration": "8"
    },
-   "solution": "MANIFEST"
+   "solution": "MANIFEST",
+   "annotationWithheld": {
+    "why": "'Names fit obviously': the letters of 'Names fit' rearrange to MANIFEST, but the clue prints no anagram indicator; 'obviously' would have to be both the definition and the indicator.",
+    "clue": "Names fit obviously"
+   }
   },
   {
    "number": 24,
@@ -426,7 +1193,42 @@
     "text": "One of Fagin's apprentices has the wrong initial",
     "enumeration": "6"
    },
-   "solution": "ABATES"
+   "solution": "ABATES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "has the wrong initial",
+       "at": 27,
+       "note": "a person's initial is the first letter of a forename, and a wrong one means a different letter stands there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One of Fagin's apprentices",
+       "at": 0,
+       "gives": "CBATES",
+       "note": "Charley Bates, or C. Bates, is one of the boy pickpockets in Fagin's gang in Oliver Twist"
+      },
+      {
+       "gives": "C"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young pickpocket has been given the wrong letter on his monogram.",
+     "walkthrough": "There is no definition here. Fagin trains child thieves in Dickens's Oliver Twist; the famous one is the Artful Dodger, but this is his friend Charley."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initial"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1242,31 @@
     "text": "Such a likeness as might be expected of an idle workman",
     "enumeration": "8"
    },
-   "solution": "STRIKING"
+   "solution": "STRIKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a likeness",
+      "at": 0,
+      "meaning": "describes a resemblance that is remarkable and catches the eye"
+     },
+     {
+      "text": "as might be expected of an idle workman",
+      "at": 16,
+      "meaning": "a worker may be idle because of an industrial dispute"
+     }
+    ],
+    "explanation": {
+     "surface": "A portrait is as poor as a lazy workman would make it.",
+     "walkthrough": "The workman is not lazy: he is idle because he has withdrawn his labour.",
+     "definitionFit": "A remarkable resemblance is described this way, and so is a worker who has downed tools in a dispute."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "idle"
+    }
+   }
   },
   {
    "number": 26,
@@ -454,7 +1280,44 @@
     "text": "Yeast's got talkative",
     "enumeration": "6"
    },
-   "solution": "SAYEST"
+   "solution": "SAYEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "talkative",
+      "at": 12,
+      "note": "an adjective, matched by treating an old verb form as if it were a superlative meaning 'most given to speaking'"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "got",
+       "at": 8,
+       "note": "got can mean became, as in 'got angry', so the letters turn into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yeast's",
+       "at": 0,
+       "gives": "YEASTS",
+       "note": "with its final S included, this supplies all six letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The baker's raising agent has started to chatter.",
+     "walkthrough": "The answer is really the old form that goes with 'thou'. The definition treats its ending as the '-est' of 'loudest'.",
+     "definitionFit": "An old verb form used with 'thou' for speaking, playfully taken as a superlative for a chatterbox."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "got"
+    }
+   }
   },
   {
    "number": 27,
@@ -468,7 +1331,35 @@
     "text": "Only under pressure will they produce a report",
     "enumeration": "8"
    },
-   "solution": "TRIGGERS"
+   "solution": "TRIGGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only under pressure will they produce a report",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Only under pressure will they produce a report",
+       "at": 0,
+       "note": "the pressure is that of a finger and the report is the bang of a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lazy officials must be chased before they write anything up.",
+     "walkthrough": "'Report' is the sound of a shot, not a document, and the pressure is physical.",
+     "definitionFit": "These are the parts of guns that must be squeezed before there is a bang."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "report"
+    }
+   }
   }
  ]
 }
