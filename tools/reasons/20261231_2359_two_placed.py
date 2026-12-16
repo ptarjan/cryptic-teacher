@@ -29,8 +29,8 @@ def band_ask():
 
 
 def chains(words, number, way, cells, ba, fa):
-    """[(y0, y1, x0, x1)] of the lines of `words` opening on clue `number` under heading `way`, run on down the column to the line that closes on
-    a count, whose count fills `cells`."""
+    """[(y0, y1, x0, x1, words)] of the lines of `words` opening on clue `number` under heading `way`, run on down the column to the line that
+    closes on a count, whose count fills `cells`; `words` is their text between the number and the count."""
     out = []
     for w in words:
         if not (re.match(rf"\W{{0,2}}0?{number}(?!\d)\s*\W?\s*[A-Za-z\"'(]", w[4].strip()) and ba.way_of(words, w) == way):
@@ -46,12 +46,15 @@ def chains(words, number, way, cells, ba, fa):
             got.append(last)
         count = fa.CROP_END.search(" ".join(str(x[4]) for x in got))
         if count and fa.clue_text.count_total(count.group(1)) == cells:
-            out.append((min(x[1] for x in got), max(x[3] for x in got), min(x[0] for x in got), max(x[2] for x in got)))
+            text = " ".join(str(x[4]) for x in got)
+            out.append((min(x[1] for x in got), max(x[3] for x in got), min(x[0] for x in got), max(x[2] for x in got),
+                        re.sub(rf"^\W{{0,2}}0?{number}\W?\s*", "", text[:count.start()].strip())))
     return out
 
 
-def held(rel, number, light, way, cells, ba, fa):
-    """Whether the cached words of ch and en5 hold the light's own lines at one place, to a count that fills it."""
+def held(rel, number, light, way, cells, ba, fa, same=False):
+    """Whether the cached words of ch and en5 hold the light's own lines at one place, to a count that fills it. With `same`, the two
+    readers' words there are the same too, letters and digits alone, and are a clue's (two words of two letters or more)."""
     per = {}
     for which in fa.PAGE_READERS:
         try:
@@ -60,7 +63,12 @@ def held(rel, number, light, way, cells, ba, fa):
             return False
         per[which] = [chains([tuple(w) for w in o.get("words") or () if len(w) == 5], light, way, cells, ba, fa) for o in [got, *(got.get("more") or ())]]
     a, b = (per[w] for w in fa.PAGE_READERS[:2])
-    return any(fa.placed_alike([(y0, y1, x0, x1, "")], [(u0, u1, v0, v1, "")]) for ca, cb in zip(a, b) for y0, y1, x0, x1 in ca for u0, u1, v0, v1 in cb)
+    def letters(text):
+        return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+    return any(fa.placed_alike([(y0, y1, x0, x1, "")], [(u0, u1, v0, v1, "")])
+               and (not same or (letters(t) == letters(u) and len(re.findall(r"[A-Za-z]{2,}", t)) >= 2))
+               for ca, cb in zip(a, b) for y0, y1, x0, x1, t in ca for u0, u1, v0, v1, u in cb)
 
 
 def cells_of(verdict):
