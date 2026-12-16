@@ -29,7 +29,7 @@ import provenance
 import puzzle_integrity
 import puzzle_paths
 from fetch_puzzle import read_puzzle_file, write_puzzle_file
-from groups import cells, entry_id
+from groups import cells, entry_id, unaltered_answer
 
 LINE = re.compile(r"^(?P<id>[a-z]+-[\w.-]+)\s+(?P<num>\d+)\s*(?P<dir>[ADad]|across|down)\s+(?P<word>[A-Za-z][A-Za-z '\-]*)$", re.I)
 
@@ -58,10 +58,9 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
         return f"no {number} {direction} in {puzzle['id']}"
     if len(word) != light["length"]:
         return f"{number} {direction} is {light['length']} long, {word} is {len(word)}"
-    unaltered = re.sub(r"[^A-Z]", "", ((light.get("alteration") or {}).get("from") or "").upper())
-    if unaltered and word == unaltered:
-        return (f"{number} {direction} is entered altered by the puzzle's own rule: the grid holds "
-                f"{light.get('solution')}, and {word} is the answer before the alteration, not the entry")
+    altered = unaltered_answer(light, word)
+    if altered:
+        return altered
     held = {}
     for e in puzzle["entries"]:
         if e is not light and (e["number"], e["direction"]) not in together and e.get("solution") and len(e["solution"]) == e["length"]:

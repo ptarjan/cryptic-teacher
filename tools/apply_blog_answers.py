@@ -44,7 +44,7 @@ import parse_timesforthetimes as ptt
 import provenance
 from validate_base import letters as _letters
 from fetch_puzzle import read_puzzle_file, reindex, write_puzzle_file
-from groups import entry_id
+from groups import entry_id, unaltered_answer
 
 API = "https://timesforthetimes.co.uk/wp-json/wp/v2/posts"
 FIELDS = fetch_wp_blog.FIELDS
@@ -909,6 +909,10 @@ def judge(puzzle, rec, partial=False):
                          and len(fill) * 2 > len(puzzle["entries"])):
         return fill, ["unmatched " + problems[0].split(":", 1)[1].strip()
                       + f" ({len(problems)} lights)"]
+    for entry in puzzle["entries"]:
+        refused = unaltered_answer(entry, fill.get(entry_id(entry)))
+        if refused:
+            return fill, [refused]
     for entry in puzzle["entries"]:
         old = (entry.get("solution") or "").strip()
         # A light the post leaves out (blank in the fill) cannot disagree.

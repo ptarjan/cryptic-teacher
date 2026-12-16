@@ -2173,6 +2173,11 @@ def correct_source_answers(pid, entries):
         if not entry.get("solution"):
             continue
         if entry["solution"] == served:
+            refused = groups.unaltered_answer(entry, corrected)
+            if refused:
+                print(f"WARNING: SOURCE_ANSWER_WRONG {pid} {eid}: {refused} — leaving it as "
+                      "published, delete the key", file=sys.stderr)
+                continue
             entry["solution"] = corrected
             continue
         print(f"WARNING: SOURCE_ANSWER_WRONG {pid} {eid} is STALE: the page "

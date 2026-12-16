@@ -75,6 +75,20 @@ def entry_id(e):
     return f"{e['number']}-{e['direction']}"
 
 
+def unaltered_answer(e, word):
+    """The refusal text, else None, for writing `word` as the answer of light `e`.
+
+    A light the file marks `alteration` (a Genius or Azed whose rule enters a letter other than the
+    answer's) holds the entered word; `alteration.from` is the answer before the alteration, and its
+    crossing partners are altered too. No answer writer (hand_answers, apply_blog_answers,
+    fetch_puzzle.correct_source_answers) may put that word in the light: the rule lives here once."""
+    unaltered = "".join(c for c in ((e.get("alteration") or {}).get("from") or "").upper() if "A" <= c <= "Z")
+    if unaltered and (word or "").upper() == unaltered:
+        return (f"{entry_id(e)} is entered altered by the puzzle's own rule: the grid holds "
+                f"{e.get('solution')}, and {word} is the answer before the alteration, not the entry")
+    return None
+
+
 def cells(e):
     """The (x, y) squares entry e covers, in order."""
     x, y = e["position"]["x"], e["position"]["y"]

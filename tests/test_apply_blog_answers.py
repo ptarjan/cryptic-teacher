@@ -97,6 +97,41 @@ def main():
         a.blog_fill = real
     print("ok   apply_blog_answers: a left-out light does not clash with the file")
 
+    # A light entered altered by the puzzle's rule is never given its pre-alteration answer,
+    # whether it is blank or holds the entry (groups.unaltered_answer, shared by every writer).
+    for held_word in ("", "ABD"):
+        alt = {"entries": [
+            {"number": 1, "direction": "across", "length": 3, "solution": held_word,
+             "alteration": {"from": "ABC"}, "position": {"x": 0, "y": 0}}]}
+        try:
+            a.blog_fill = lambda p, r: ({"1-across": "ABC"}, [])
+            why = a.judge(alt, {}, True)[1]
+            assert why and "altered" in why[0], why
+        finally:
+            a.blog_fill = real
+    print("ok   apply_blog_answers refuses an altered light's pre-alteration answer")
+
+    import contextlib
+    import io
+    import fetch_puzzle
+    saved = dict(fetch_puzzle.SOURCE_ANSWER_WRONG)
+    try:
+        fetch_puzzle.SOURCE_ANSWER_WRONG.clear()
+        fetch_puzzle.SOURCE_ANSWER_WRONG[("p-1", "1-across")] = ("ABD", "ABC", "test")
+        ents = [{"number": 1, "direction": "across", "length": 3, "solution": "ABD",
+                 "alteration": {"from": "ABC"}}]
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            fetch_puzzle.correct_source_answers("p-1", ents)
+        assert ents[0]["solution"] == "ABD" and "altered" in err.getvalue(), (ents, err.getvalue())
+        del ents[0]["alteration"]
+        fetch_puzzle.correct_source_answers("p-1", ents)
+        assert ents[0]["solution"] == "ABC"
+    finally:
+        fetch_puzzle.SOURCE_ANSWER_WRONG.clear()
+        fetch_puzzle.SOURCE_ANSWER_WRONG.update(saved)
+    print("ok   correct_source_answers leaves an altered light alone")
+
     # A post whose answers differ from the annotated answers is another puzzle's.
     ann = {"entries": [
         {"number": 1, "direction": "across", "length": 4, "position": {"x": 0, "y": 0},
