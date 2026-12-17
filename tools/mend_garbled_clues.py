@@ -256,6 +256,15 @@ def _times_index(root):
     return {k: sorted(v) for k, v in out.items()}
 
 
+def _times_now(root, key):
+    """[the path of page `key`'s Tesseract reading by the model in use], [] where this machine holds no model."""
+    import ocr_clues
+    try:
+        return [Path(root) / f"{key}.{ocr_clues.reader_key(TIMES)}.json"]
+    except (OSError, KeyError):
+        return []
+
+
 #: A clue number as a reader sets it: figures, or the letters a one is misread as.
 FIGURE = re.compile(r"(?:\d{1,2}|[Il|]{1,2})")
 
@@ -309,7 +318,9 @@ def times_readings(key, crops=None, most=99):
     Tesseract reading laid on that window's line boxes, and the reader's own lines of the window, the clue numbers of the column beside
     held out of both (times_lines). A clue is read in any window (a count one window's Tesseract misreads stands whole in another);
     [] where the page has no cached Tesseract reading."""
-    paths = _times_index(str(Path(crops or CROPS) / "rapid")).get(key)
+    root = Path(crops or CROPS) / "rapid"
+    # the page's own file beside its RapidOCR readings first: the index is taken once a process, before a page read since
+    paths = sorted(str(p) for p in _times_now(root, key) if p.is_file()) or _times_index(str(root)).get(key)
     if not paths:
         return []
     try:
@@ -608,6 +619,13 @@ def restoration(e, windows, rivals=()):
     return None, None, why
 
 
+def _unknown(clue_units):
+    """How many of the words of `clue_units` (units) the lexicon lacks."""
+    import ocr_clues
+    return sum(len(w) > 1 and not ocr_clues.is_word(w)
+               for _, t in clue_units for w in re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", quotes.straight(t)))
+
+
 def _restoration_in(e, times, rivals=()):
     """(new clue, readers, None, the agreed whole clue) or (None, None, why not, the agreed whole clue or None) for light `e` read in
     one window `times` ({"times": the Tesseract reader's segments, "ch"/"en5": the RapidOCR readers' of the same window}):
@@ -663,6 +681,10 @@ def _restoration_in(e, times, rivals=()):
         why = _stray_in(head)
         if why:
             return None, None, why, whole_text
+        # the filed words stand, save where they run words together that the reading prints apart ("scrambledeggs")
+        printed = whole[len(head):]
+        if _unknown(printed) < _unknown(rest):
+            rest = printed
         new = [*head, *rest]
         if any(a[0] == b[0] for a, b in zip(new, new[1:])):
             return None, None, "a word is read twice in a row", whole_text

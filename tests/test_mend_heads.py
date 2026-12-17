@@ -48,6 +48,9 @@ fused = {"across": [], "down": [(3, "Famous 26.Greatly siege ended by doctor", [
 check("a clue number run onto a word is not put back", M.restoration(entry, {M.TIMES: fused, "ch": fused})[0] is None)
 twice = {"across": [], "down": [(3, "Famous siege siege ended by doctor", [5])]}
 check("a word read twice in a row is not put back", M.restoration(entry, {M.TIMES: twice, "ch": twice})[0] is None)
+eggs = {"across": [], "down": [(3, "Famous siege of scrambled eggs", [5])]}
+run = dict(entry, clue={"text": "scrambledeggs", "enumeration": "5"})
+check("filed words run together are set apart as the reading prints them", M.restoration(run, {M.TIMES: eggs, "ch": eggs})[0] == "Famous siege of scrambled eggs")
 puz = {"id": "test-1", "entries": [dict(entry, annotationWithheld={"why": "the first part of the clue is missing", "clue": "ended by doctor"})]}
 done, left, rows = M.mend_puzzle(puz, {}, times=both)
 check("a mend drops the withheld note that said the words were missing and quoted the cut clue",
