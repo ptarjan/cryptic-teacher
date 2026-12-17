@@ -7,6 +7,12 @@ import types
 
 import _path  # puts tools/ on sys.path
 import heap_note
+import sys
+import tempfile
+import types
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import heap_note  # noqa: E402
 
 
 def test_biggest_counts_one_level_down_and_shared_once():
