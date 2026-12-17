@@ -119,6 +119,7 @@ REPRINTS = {
         (("ftcryptic-17464", "ftcryptic-17570"), "the FT inadvertently republished Pedrock's puzzle, as the blogger and the FT editor confirmed"),
         (("ftcryptic-18275", "ftcryptic-18460"), "Mudd's puzzle republished verbatim, each blogged from its own date"),
         (("ftcryptic-16016", "ftcryptic-18479"), "Orense memorial rerun after his death in 2026-08"),
+        (("independent-3081", "independent-3117"), "the Independent of 1996-09-02, re-run on 1996-10-14 with three clues reworded (two separate scanned pages; the first's scan cuts two clues short)"),
         (("independent-8933", "independent-9036"), "Quixote rerun, one clue reworded"),
         (("independent-9623", "independent-9802"), "Punk rerun, three clues reworded"),
         (("telegraph-26049", "telegraph-26216"), "rerun, one clue reworded"),
