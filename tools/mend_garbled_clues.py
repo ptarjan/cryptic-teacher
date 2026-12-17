@@ -25,6 +25,12 @@ A clue is mended only where
   * nothing else in the clue is left in dispute: what a reading still differs in from the mended text is a
     single misread word, in one reading only (the other reading and the filed text hold the word).
 
+A clue whose FIRST lines the filing lost (a "French preacher" for "First rate job done by the French preacher") is put
+back by `heads`: the page's Tesseract reading ("times-<model>", an engine of its own: ocr_clues.FAMILIES, its words laid on
+the RapidOCR line boxes by `times_lines`) and one RapidOCR reader must print the same whole clue under the light's own
+number in its own list, closed by the light's count, the filed words its tail at a word. The words put back are the better
+spelled of the readers' (`better_spelled`), the filed tail kept as it stands.
+
 Anything else is a REFUSAL with its reason, listed, never guessed. Nothing is gated on a year, a paper or a
 threshold: a clue the readings do not both hold whole stays as filed.
 
@@ -38,6 +44,7 @@ written against the garbled text.
 """
 import argparse
 import difflib
+import functools
 import json
 import os
 import re
@@ -231,6 +238,104 @@ def readings(key, crops=None, most=99):
     return out
 
 
+# ----------------------------------------------------- the Tesseract reading: a clue's lost first lines
+
+#: The reader that is no RapidOCR (ocr_clues.READERS "times", FAMILIES "tesseract"): its cache holds one box a word, in the same
+#: windows (the same `box`) as the RapidOCR readings of the page, as <key>.times-<model>.json beside them.
+TIMES = "times"
+
+
+@functools.lru_cache(maxsize=None)
+def _times_index(root):
+    """{page key: [path of its cached Tesseract reading]} under the directory `root`."""
+    out = {}
+    for name in os.listdir(root):
+        key, _, rest = name.partition(".")
+        if rest.startswith(TIMES + "-") and rest.endswith(".json") and rest.count(".") == 1:
+            out.setdefault(key, []).append(os.path.join(root, name))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+#: A clue number as a reader sets it: figures, or the letters a one is misread as.
+FIGURE = re.compile(r"(?:\d{1,2}|[Il|]{1,2})")
+
+
+def times_lines(lines, words, most=99):
+    """([(x1, y1, x2, y2, text)], [[(n, digits)]]) `lines` (reading_lines' boxes) with the text the Tesseract `words` print on each, and
+    for each the clue numbers it held out: the words whose middle is inside the box's height, from the box's left edge on, all those
+    inside the box and, past its right edge (a window's box can end short of the printed line), those that follow each within a line's
+    height of the last one's end (the gutter before the next column is wider than a word's space). A figure that stands, past the
+    line's first word, where a numbered line of the page starts (a line's x1 within a line's height) is the number of a clue in the
+    column beside, set on this row: it is no word of this line, and (n, digits) names it, n counting the figure words of the row from
+    its first; the row from that figure on is the column beside's, and is held out as well. Where a line's box holds no word, its text is empty."""
+    ws = sorted((w for w in words if len(w) == 5 and isinstance(w[4], str) and w[4].strip()
+                 and all(isinstance(v, (int, float)) for v in w[:4])), key=lambda w: w[0])
+    heads = sorted({b[0] for b in lines if _numbered(b, most)})
+    out, held = [], []
+    for x1, y1, x2, y2, _ in lines:
+        h = y2 - y1
+        row = [w for w in ws if abs((w[1] + w[3]) / 2 - (y1 + y2) / 2) <= h / 2 and (w[0] + w[2]) / 2 >= x1 - h / 2]
+        got, edge = [], None
+        for w in row:
+            if w[0] > x2 and (edge is None or w[0] - edge > h):
+                break
+            got.append(w)
+            edge = w[2] if edge is None else max(edge, w[2])
+        figures = [w for w in got if FIGURE.fullmatch(w[4].strip())]
+        stray = [(k, w) for k, w in enumerate(figures) if w is not got[0] and any(abs(w[0] - x) <= h for x in heads)]
+        if stray:
+            # the column beside starts here: it and the rest of the row are its words, none of this line's
+            got = got[:got.index(stray[0][1])]
+            stray = [(stray[0][0], stray[0][1][4].strip())]
+        text = " ".join(w[4].strip() for w in got)
+        # Tesseract sets a stop after a count's bracket ("(5).") that the print does not have
+        out.append((x1, y1, x2, y2, re.sub(r"(\))\s*[.,;:]+$", r"\1", text)))
+        held.append(stray)
+    return out, held
+
+
+def _without_figures(text, held):
+    """`text` of a RapidOCR line cut at the figure word `held` (times_lines') names, the figure word of the same count among the
+    line's own, where it is that figure; the text as it was where the line's figures do not agree."""
+    toks = text.split()
+    at = [i for i, t in enumerate(toks) if FIGURE.fullmatch(t)]
+    if not held or any(k >= len(at) or toks[at[k]] != d for k, d in held):
+        return text
+    return " ".join(toks[:at[held[0][0]]])
+
+
+def times_readings(key, crops=None, most=99):
+    """[{"times": segments, reader: segments}] of page `key`, one for each window of each RapidOCR reader that reads both lists: the
+    Tesseract reading laid on that window's line boxes, and the reader's own lines of the window, the clue numbers of the column beside
+    held out of both (times_lines). A clue is read in any window (a count one window's Tesseract misreads stands whole in another);
+    [] where the page has no cached Tesseract reading."""
+    paths = _times_index(str(Path(crops or CROPS) / "rapid")).get(key)
+    if not paths:
+        return []
+    try:
+        theirs = json.loads(Path(paths[0]).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    wins = {json.dumps(o.get("box")): o.get("words") or [] for o in [theirs, *(theirs.get("more") or [])]}
+    out = []
+    for which in READERS:
+        path = Path(crops or CROPS) / "rapid" / f"{key}.{which}.json"
+        try:
+            d = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for o in [d, *(d.get("more") or [])]:
+            words = wins.get(json.dumps(o.get("box")))
+            if words is None:
+                continue
+            lines = reading_lines(o.get("words") or [])
+            laid_, held = times_lines(lines, words, most)
+            ours = segments([(*b[:4], _without_figures(b[4], h)) for b, h in zip(lines, held)], most)
+            if ours["across"] and ours["down"]:
+                out.append({which: ours, TIMES: segments(laid_, most)})
+    return out
+
+
 def reply_listing(texts, most=99):
     """The segments of a vision model's replies (its ACROSS list, then its DOWN list), whole text each."""
     return segments(plain_lines("\n".join(texts)), most)
@@ -400,18 +505,194 @@ def held_clues(puzzle, listings):
     return out
 
 
-def plan(puzzle, listings):
+def better_spelled(texts):
+    """The best spelled of `texts` (the same clue's letters as the readers spaced, cased and marked it): the one with fewest words the
+    lexicon lacks (a run-together "Mostwanted", a word a hyphen broke), then fewest capitals mid-sentence on a word the lexicon has in
+    lower case ("Organised"), then the most marks of print (a "?" or a comma one reader lost is the print's), then fewest words, then the
+    text itself, so the choice is the same on every run. A mark inside a word one of the other texts prints whole ("com, patriot" for
+    "compatriot": the hyphen that broke the word over a line, which Tesseract sets as a stop) is no mark of print."""
+    import ocr_clues
+
+    def breaks(t):
+        at, n = set(), 0
+        for k, _ in units(t):
+            n += len(k)
+            at.add(n)
+        return at
+
+    def score(t):
+        words = re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", t)
+        toks = t.split()
+        caps = sum(w[0].isupper() and w[1:].islower() and ocr_clues.is_word(w.lower()) and not re.search(r"[.?!:;—]\W*$", p)
+                   for p, w in zip(toks, toks[1:]))
+        others = [breaks(o) for o in texts if o != t]
+        marks, n = 0, 0
+        for tok in toks:
+            k = _key(tok)
+            n += len(k)
+            marks += sum(not c.isalnum() for c in tok) if all(n in o for o in others) else 0
+        return (sum(len(w) > 1 and not ocr_clues.is_word(w) for w in words), caps, -marks, len(toks), t)
+    return min(texts, key=score)
+
+
+#: What a withheld clue's reason says when the clue's words were the trouble ("cut short", "the opening words are missing", "its start cut
+#: off", "lost in the column split"), and not its wordplay ("one word doing two jobs", "no parse found").
+CUT_WHY = re.compile(r"\b(miss(?:ing)?|cut|lost|lacks?|truncat\w*|incomplete|opening|start|begin\w*|first (?:part|words?|line)|"
+                     r"held only|holds only|only the definition survives|the single word)\b", re.IGNORECASE)
+TWO_JOBS = re.compile(r"two jobs|both fodder|two roles", re.IGNORECASE)
+
+
+def cut_why(why):
+    """Whether a withheld clue's `why` says the clue's words were cut or missing."""
+    return bool(CUT_WHY.search(why or "")) and not TWO_JOBS.search(why or "")
+
+
+def drop_cut_withheld(e, was):
+    """Take `e`'s annotationWithheld off where its reason was the clue's missing words and its recorded clue is `was`, the cut text that
+    has just been mended (fetch_puzzle.withheld_stands: the note stands only for the words it read). True when dropped."""
+    held = e.get("annotationWithheld")
+    if isinstance(held, dict) and held.get("clue") == was and cut_why(held.get("why")):
+        del e["annotationWithheld"]
+        return True
+    return False
+
+
+def _held_text(e, listing):
+    """A reading's clue for light `e` when the reading holds it whole: the one row of the light's own direction list that opens on the
+    light's own number, closed by the light's count (`closes`); else None."""
+    rows = [r for r in listing.get(e["direction"]) or () if r[0] == e["number"]]
+    if len(rows) != 1 or not closes(e, rows[0][2]):
+        return None
+    return clue_text(rows[0][1])
+
+
+def _stray_in(head):
+    """Why the units `head` (the words to put before a filed clue) hold something that is no clue word, or None: a figure run onto the word
+    after it ("26.Greatly": the number of a clue beside), a lone mark no clue prints, or a word of lower case that the lexicon lacks
+    ("solut": the page's own furniture cut at a column's edge; a capital makes a name, which the lexicon may lack)."""
+    import ocr_clues
+    for key, text in head:
+        for tok in text.split():
+            if re.search(r"\d[.:;,]\w", tok) or re.fullmatch(r"\d{1,2}[.:;,]", tok):
+                return f"the words before the filed clue hold {tok!r}: a clue number run onto a word"
+            if re.fullmatch(r"[!|*#@~^<>=+\\/_§]+", tok):
+                return f"the words before the filed clue hold the lone mark {tok!r}"
+        parts = [p for p in re.sub(r"[^\w'-]", "", quotes.straight(text)).split("-") if p]
+        if any(p[0].islower() and not p.isdigit() and not ocr_clues.is_word(p.lower())
+               and not (ocr_clues.is_word(p.split("'")[0].lower()) and 0 < len(p.partition("'")[2]) <= 2) for p in parts):
+            return f"the words before the filed clue hold {text!r}, no word"
+    return None
+
+
+def restoration(e, windows, rivals=()):
+    """(the clue with its lost first words put back, the readers that print them, None), or (None, None, why not), for light `e`.
+    `windows` is times_readings' list (one window's dict is taken alone): the light is read in each window (_restoration_in), and any
+    one window's agreement stands, provided no other window where the two readers agree prints a different whole clue."""
+    if isinstance(windows, dict):
+        windows = [windows]
+    generic = "the Tesseract reading and a RapidOCR reading do not both hold the whole clue"
+    got, whole, why = [], set(), generic
+    for w in windows:
+        new, names, why_, agreed = _restoration_in(e, w, rivals)
+        if agreed:
+            whole.add(_spelled(agreed))
+        if new is not None:
+            got.append((new, names))
+        elif why_ and (why == generic or why_ != generic):
+            why = why_
+    if len(whole) > 1:
+        return None, None, "the windows print different whole clues"
+    if got:
+        best = better_spelled([g[0] for g in got])
+        return best, next(n for t, n in got if t == best), None
+    return None, None, why
+
+
+def _restoration_in(e, times, rivals=()):
+    """(new clue, readers, None, the agreed whole clue) or (None, None, why not, the agreed whole clue or None) for light `e` read in
+    one window `times` ({"times": the Tesseract reader's segments, "ch"/"en5": the RapidOCR readers' of the same window}):
+    Tesseract is an engine of its own, so it and one RapidOCR reader are two votes.
+
+    Both must print the same whole clue (letters and figures alike, however spaced, cased and marked), each from its own
+    direction's list at the light's own number, closed by the light's count; the filed words must be its tail, from a word's start or
+    from the tail of a word its first line broke ("cal" of "Musical"). What goes in front is the better spelled reading's
+    (`better_spelled`); the filed words stand as filed. Words that are another light's text, or none, are not put back."""
+    stored = (e.get("clue") or {}).get("text") or ""
+    mine = units(stored)
+    if not mine:
+        return None, None, "the filed clue has no words", None
+    seen = {n: t for n, ls in times.items() if (t := _held_text(e, ls))}
+    if TIMES not in seen or not set(seen) - {TIMES}:
+        return None, None, "the Tesseract reading and a RapidOCR reading do not both hold the whole clue", None
+    agree = {n: t for n, t in seen.items() if n != TIMES and _spelled(t) == _spelled(seen[TIMES])}
+    if not agree:
+        return None, None, "the Tesseract reading and the RapidOCR readings print different clues", None
+    texts = sorted({*agree.values(), seen[TIMES]})
+    whole_text = better_spelled(texts)
+    tail = "".join(k for k, _ in mine)
+    if not any(_spelled(t).endswith(tail) and len(_spelled(t)) > len(tail) for t in texts):
+        return None, None, ("the readings hold the filed words" if _spelled(texts[0]) == tail else "the filed words are not the tail of the readings"), whole_text
+    names = sorted(agree) + [TIMES]
+    for t in sorted(texts, key=lambda t: (t != better_spelled(texts), t)):
+        whole, head = units(t), None
+        if not _spelled(t).endswith(tail) or len(_spelled(t)) <= len(tail):
+            continue
+        cut = len(_spelled(t)) - len(tail)
+        before = 0
+        for i, (k, _) in enumerate(whole):
+            if before == cut:
+                head, rest = whole[:i], mine
+                break
+            if before < cut < before + len(k):
+                # the first line broke a word: the filed first word is its tail
+                if not mine[0][0] or not k.endswith(mine[0][0]):
+                    head = None
+                    break
+                head, rest = whole[:i + 1], mine[1:]
+                break
+            before += len(k)
+        else:
+            continue
+        if not head:
+            continue
+        keys = [k for k, _ in head]
+        if not any(c.isalpha() for c in "".join(w for _, w in head)):
+            return None, None, "the words before the filed clue hold no letter", whole_text
+        if len(head) > 1 and _borrowed(head, [[k for k, _ in units(r)] for r in rivals]):
+            return None, None, "the words before the filed clue are another light's text", whole_text
+        why = _stray_in(head)
+        if why:
+            return None, None, why, whole_text
+        new = [*head, *rest]
+        if any(a[0] == b[0] for a, b in zip(new, new[1:])):
+            return None, None, "a word is read twice in a row", whole_text
+        return " ".join(w for _, w in new), names, None, whole_text
+    return None, None, "the cut falls inside a word of the readings", whole_text
+
+
+def plan(puzzle, listings, times=None):
     """({light id: (new text, {reading: its clue})}, {light id: why not}) for `puzzle` read against `listings`
-    ({reading name: segments})."""
+    ({reading name: segments}). With `times` (times_readings: the Tesseract reading), a light the readings do not mend
+    gets its lost first lines put back where `restoration` proves them."""
     held = held_clues(puzzle, listings)
     texts = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in puzzle.get("entries") or ()}
     mends, refused = {}, {}
-    for lid, reads in held.items():
+    for lid, reads in (held.items() if len(listings) >= 2 else ()):
         new, why = mend_text(texts[lid], list(reads.values()), [t for k, t in texts.items() if k != lid])
         if new is not None and new != texts[lid]:
             mends[lid] = (new, reads)
         elif why and why not in ("the readings hold the filed words",):
             refused[lid] = why
+    for e in (puzzle.get("entries") or ()) if times else ():
+        lid = entry_id(e)
+        if lid in mends:
+            continue
+        new, names, why = restoration(e, times, [t for k, t in texts.items() if k != lid])
+        if new is not None:
+            mends[lid] = (new, {n: new for n in names})
+            refused.pop(lid, None)
+        elif why and why not in ("the readings hold the filed words", "the Tesseract reading and a RapidOCR reading do not both hold the whole clue"):
+            refused.setdefault(lid, why)
     return mends, refused
 
 
@@ -538,12 +819,13 @@ EVIDENCE = ("the cached line readings {names} each hold the whole clue as {text!
             "the feed text dropped or borrowed at its line ends")
 
 
-def mend_puzzle(puzzle, listings, only=None):
+def mend_puzzle(puzzle, listings, only=None, times=None):
     """Mend `puzzle` in place from `listings`: ({light: (was, now, annotated)}, {light: why left}, [(row key, was, now, readings)]).
-    With `only` (light ids) no other light is mended."""
+    With `only` (light ids) no other light is mended; with `times` (times_readings) lost first lines are put back too (plan). A clue
+    whose annotationWithheld said its words were cut and held the words just mended is no longer withheld (drop_cut_withheld)."""
     import definitions
     done, left, rows = {}, {}, []
-    mends, refused = plan(puzzle, listings)
+    mends, refused = plan(puzzle, listings, times)
     left.update(refused)
     for e in puzzle.get("entries") or ():
         lid = entry_id(e)
@@ -566,16 +848,22 @@ def mend_puzzle(puzzle, listings, only=None):
                 clue["asPrinted"] = kept
             else:
                 del clue["asPrinted"]
+        drop_cut_withheld(e, was)
         done[lid] = (was, new, isinstance(e.get("annotation"), dict))
         rows.append((f"{puzzle['id']}/{lid}", was, new, ", ".join(sorted(reads))))
     return done, left, rows
+
+
+HEADS_EVIDENCE = ("the cached line readings {names} (the Tesseract reading and RapidOCR, two engines) each print the whole clue "
+                  "as {text!r} under its own number, closed by its count, and the feed text lacks its first words")
 
 
 def evidence(names, text):
     """A row's evidence: opens validate_committed.PAGE_READINGS, which lets the row change more words than an OCR
     misread may (OCR_MISREAD_EDITS): the page's own line readings hold the clue whole."""
     import validate_committed
-    return validate_committed.PAGE_READINGS + EVIDENCE.format(names=names, text=text)
+    form = HEADS_EVIDENCE if TIMES in names.split(", ") else EVIDENCE
+    return validate_committed.PAGE_READINGS + form.format(names=names, text=text)
 
 
 def file_rows(rows):
@@ -597,11 +885,12 @@ def mend_file(path, write=False, crops=None, replies=()):
     key = f"{puzzle['date']}_{puzzle['number']}"
     most = max(e["number"] for e in puzzle["entries"])
     listings = readings(key, crops, most)
+    times = times_readings(key, crops, most)
     if replies:
         listings["vision-model reply"] = reply_listing(replies, most)
-    if len(listings) < 2:
+    if len(listings) < 2 and not (listings and times):
         return {}, {"*": "fewer than two cached readings of the page's lists"}
-    done, left, rows = mend_puzzle(puzzle, listings)
+    done, left, rows = mend_puzzle(puzzle, listings, times=times)
     if done and write:
         json_merge.save_puzzle(path, puzzle)
         fetch_puzzle.write_shim(path, puzzle)

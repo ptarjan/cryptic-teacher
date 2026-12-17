@@ -22126,9 +22126,13 @@ def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=
     puzzle, longer = edge_extended(d, hit, puzzle)
     if longer:
         verdict = {**verdict, "edgeExtended": longer}
+    puzzle, whole = heads_restored(d, hit, puzzle)
+    if whole:
+        verdict = {**verdict, "headsRestored": whole}
     if isinstance(puzzle, dict):
         # CUT_CLUE: a clue still cut at a line's end where a cached window reads that line longer files nothing as complete.
         cut = cut_clues(cached_readers(d, hit), puzzle)
+        cut += [c for c in lost_heads(d, hit, puzzle) if c not in cut]
         if cut:
             verdict = {**verdict, "cutClues": cut}
             if d is not None and hit and hit.get("number") is not None:
@@ -22483,6 +22487,57 @@ def cut_clues(readers, puzzle):
         if len(words) >= 2 and _cut_shown(_cut_seen(lines, e.get("number"), "".join(words))):
             out.append(f"{e['number']}-{e.get('direction')}")
     return out
+
+
+def heads_restored(d, hit, puzzle):
+    """(puzzle, n): `puzzle` with the first line(s) of each clue it lost whole laid (LOST_HEAD, at the filing): where the Tesseract
+    reading and a RapidOCR reader print the one whole clue, the filed words its tail (mend_garbled_clues.restoration), the clue is that
+    text, set through definitions.set_clue_text as edge_extended does, so the page is filed whole and no reread or close-up is waited
+    for. A clue whose text will not set stays as it was, and lost_heads holds it."""
+    if not isinstance(puzzle, dict) or d is None or not hit or hit.get("number") is None:
+        return puzzle, 0
+    import copy
+    import definitions
+    import mend_garbled_clues as mg
+    try:
+        times = mg.times_readings(f"{d.name}_{hit['number']}", None, max(e["number"] for e in puzzle["entries"]))
+        texts = {entry_id(e): str((e.get("clue") or {}).get("text") or "") for e in puzzle["entries"]}
+        entries, n = [], 0
+        for e in puzzle["entries"]:
+            new = mg.restoration(e, times, [t for k, t in texts.items() if k != entry_id(e)])[0] if times else None
+            if new is None:
+                entries.append(e)
+                continue
+            kept, e = e, copy.deepcopy(e)
+            try:
+                definitions.set_clue_text(e, new, f"{e.get('number')}-{e.get('direction')}")
+            except (ValueError, KeyError, TypeError):
+                entries.append(kept)
+                continue
+            if e["clue"].get("asPrinted"):
+                e["clue"]["asPrinted"] = ocr_clues.printed_in(new, e["clue"]["asPrinted"])
+                if not e["clue"]["asPrinted"]:
+                    del e["clue"]["asPrinted"]
+            entries.append(e)
+            n += 1
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+        return puzzle, 0
+    return ({**puzzle, "entries": entries} if n else puzzle), n
+
+
+def lost_heads(d, hit, puzzle):
+    """["N-direction"] of each clue of `puzzle` whose first line(s) the reading lost whole (LOST_HEAD): the Tesseract reading and a RapidOCR
+    reader print one clue under the light's own number, closed by its count, of which the clue is the tail (mend_garbled_clues.restoration).
+    CUT_CLUE cannot see it: it holds a clue to the line the number heads, and a clue with that line gone has no word of it. [] where the
+    page has no cached reading of its own."""
+    if d is None or not hit or hit.get("number") is None:
+        return []
+    import mend_garbled_clues as mg
+    try:
+        times = mg.times_readings(f"{d.name}_{hit['number']}", None, max(e["number"] for e in puzzle["entries"]))
+        return [f"{e['number']}-{e.get('direction')}" for e in puzzle["entries"] if mg.restoration(e, times)[0] is not None]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+        return []
 
 
 #: CUT_MEND (every paper, read-time, in edge_extended): a clue CUT_CLUE shows cut (the print's first line holds words the clue lacks)
