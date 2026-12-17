@@ -3369,6 +3369,15 @@ def poor_reasons(rows, now, past):
                      if measured(n, hrs, wrote, never) and reason_rate(wrote, hrs) < never)
 
 
+def owed_reason(slots, live, left):
+    """The first reason of `slots` (fix_split's awards, best rate first) whose awarded slots stand unfilled (`live`: its running reads) while a
+    read of it is still to start (`left`: its reads not yet tried, fix_due), or None: a slot freed now is owed to it."""
+    for reason, n in slots.items():
+        if live.get(reason, 0) < n and left.get(reason, 0) > live.get(reason, 0):
+            return reason
+    return None
+
+
 def fix_bar(rows, now, past, reason):
     """The rate fix reason `reason` writes (reason_rate over its own fix reads; the prior alone while none is measured): the bar a
     solution reason must reach to hold the fix reread back (solution_outranked)."""
@@ -3510,6 +3519,14 @@ class ClassYield:
                 self.again = (now, hours < CLASS_PRIOR_HOURS
                               or class_rate(self.rows, "again", now) >= class_rate(self.rows, "new", now))
         return self.again[1]
+
+    def reason_rates(self):
+        """{fix reason: reason_rate} of every fix reason measured (fix_seen; `measured` reads and unit-hours) on the rows now."""
+        with self.lock:
+            self.load()
+            now = self.clock()
+            never = class_rate(self.rows, "new", now)
+            return {r: reason_rate(w, h) for r, (n, w, h) in fix_seen(self.rows, now, self.past).items() if measured(n, h, w, never)}
 
     def poor_reasons(self):
         """poor_reasons of the rows now, worked out once a minute: asked for every unit of the plan (again_first)."""
@@ -4980,7 +4997,7 @@ def times_startable(times_reasons, taken, reason_live, cap):
 
 
 #: Gates that only order who gets a slot while it is contended, in the order they give way (idle_relax_level).
-RELAX_FIRST = ("non-Times cap", "reason cap", "scan yield", "slot reserve")
+RELAX_FIRST = ("non-Times cap", "reason cap", "scan yield", "slot reserve", "fix slots owed")
 RELAX_LAST = "fix share"
 
 
@@ -6818,6 +6835,9 @@ class _SlotBalancer:
         # 4.66 against never-read 7.91 gave the whole class one slot while its best reasons wrote more than never-read.
         self.fix_split = CLASS_YIELD.split(self.fix_due(), mem_gate.unit_ceiling(), reason_cap_for(mem_gate.unit_ceiling()))
         self.fix_quota = fix_total(self.fix_split)
+        self.reason_rates = CLASS_YIELD.reason_rates()
+        self.owed = owed_reason(self.fix_split.slots, self.fix_live_by, self.fix_left)
+        self.owed_rate = self.reason_rates.get(self.owed, 0.0) if self.owed else 0.0
         self.scan_rates = {}  # paper-decade -> its scan_value, read once a pass (scan_better)
         self.reread_now = CLASS_YIELD.reread_rate()
         self.reads_wait = None
@@ -6911,6 +6931,17 @@ class _SlotBalancer:
                     or self.corrections_capped(v))
         return self.fix_yields(v) or fix_capped(v, self.fix_split, self.fix_live_by.get(v.get("reason") or "", 0), self.fix_exploring,
                                                 self.new_reads_wait())
+
+    def slot_owed(self, v):
+        """Whether the slot `v` would take is owed to a fix reason (owed_rate): `v` is an "again" read (again_first) of a reason measured to
+        write less than the reason whose awarded slots (fix_split) stand unfilled with a read of it still to start. 12-16 18:50 on, 0 fix
+        rereads ran of 5-8 slots while "again" reads of reasons writing 2-4 a unit-hour took every freed slot and the 2,800 reads of a
+        reason writing 8 waited. Gives way as the other gates of RELAX_FIRST do: a walk that begins nothing frees it. Never-read reads, solution
+        reads and unmeasured reasons are not held."""
+        if self.idle_relax >= 1 or not self.owed or not again_first(v):
+            return False
+        mine = self.reason_rates.get(v.get("reason") or "")
+        return mine is not None and mine < self.owed_rate
 
     def corrections_only(self, v):
         """Whether read `v` is a correcting one (correcting_unit) of a reason not measured to write what never-read does: a reason
@@ -7373,11 +7404,20 @@ class _RankPicker:
         slots among. A solution read and a reread that corrects answers are no part of the fix share (fix_held), nor is a
         whole-corpus re-read behind more urgent work."""
         if self.fix_due_memo[0] is not self.queue:
-            self.fix_due_memo[:] = [self.queue, collections.Counter(
-                u.get("reason") or "" for u in self.queue
-                if u["kind"] == "read" and reads_class(u) == "fix" and (u.get("reason") or "") not in CORRECTS_HELD
-                and (u["rank"] < fa.BLANKET or newest_first(u)) and not solution_unit(u))]
-        return self.fix_due_memo[1]
+            mine = {key_of(u): u.get("reason") or "" for u in self.queue
+                    if u["kind"] == "read" and reads_class(u) == "fix" and (u.get("reason") or "") not in CORRECTS_HELD
+                    and (u["rank"] < fa.BLANKET or newest_first(u)) and not solution_unit(u)}
+            self.fix_due_memo[:] = [self.queue, collections.Counter(mine.values()), mine]
+        # Not the reads this run began (tried: running, finished or deferred ones stay in the queue until the next plan): 12-16, 4 of 7 slots
+        # stood awarded to a reason of 27 queued reads that had none left to start, and the reasons behind it were awarded none.
+        left = collections.Counter(self.fix_due_memo[1])
+        for k in self.tried:
+            if k in self.fix_due_memo[2]:
+                left[self.fix_due_memo[2][k]] -= 1
+        for reason, n in self.fix_live_by.items():  # the running ones count toward what a reason may hold
+            left[reason] += n if reason in self.fix_due_memo[1] else 0
+        self.fix_left = +left
+        return self.fix_left
 
     def new_reads_wait(self):
         """Whether a never-read (not fix) read is queued, untried and with room in its pool (computed once a
@@ -7487,6 +7527,9 @@ class _RankPicker:
             if not trial and self.fix_held(u):
                 self.fix_capped_n += 1  # the fix rereads hold their share of slots by yield; never-read reads start
                 self.gate_hits["fix share"] = self.gate_hits.get("fix share", 0) + 1
+                continue
+            if not trial and self.slot_owed(u):
+                self.gate_hits["fix slots owed"] = self.gate_hits.get("fix slots owed", 0) + 1
                 continue
             if not trial and not uslot.startswith("fetch ") and self.reserve_held(u):
                 self.reserve_hit = True  # the last slots are for reads that ask the VLM
@@ -7734,7 +7777,10 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
                     self.planned_took[0] = kept_took
                     log(f"the plan is {time.time() - self.plan_at:.0f}s old: kept, not made again now")
         self.queue = []  # the units of the last pass, started or not
-        self.fix_due_memo = [None, collections.Counter()]  # (queue, its fix_due)
+        self.fix_due_memo = [None, collections.Counter(), {}]  # (queue, its fix_due, {key: reason} of those reads)
+        self.fix_left = collections.Counter()  # fix_due net of the reads tried (what fix_split shared the slots of)
+        self.owed = None  # the fix reason whose awarded slots stand unfilled (owed_reason), once a pass
+        self.owed_rate, self.reason_rates = 0.0, {}  # its measured rate; every measured fix reason's, once a pass
         self.idle_seen = [None, True]  # when idle cores were last read (monotonic), and whether one was idle
         self.pool_width = scan_workers + workers
 

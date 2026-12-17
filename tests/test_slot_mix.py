@@ -104,5 +104,28 @@ me = picker()
 me.spool_cap_hit = False
 check("below the cap nothing is held", not Q._RankPicker.vlm_waits(me, asks))
 
+
+# An awarded slot stands owed: the first reason of the awards with slots unfilled and a read still to start.
+slots = {"best": 4, "next": 2}
+check("owed: the best reason with slots free and reads left", Q.owed_reason(slots, {"best": 1}, {"best": 9, "next": 5}) == "best")
+check("owed: its slots filled, the next", Q.owed_reason(slots, {"best": 4}, {"best": 9, "next": 5}) == "next")
+check("owed: no read of it left to start, no slot owed", Q.owed_reason(slots, {"best": 1}, {"best": 1, "next": 0}) is None)
+check("owed: nothing awarded", Q.owed_reason({}, {}, {"best": 3}) is None)
+
+slot_owed = Q._SlotBalancer.slot_owed
+# slot_owed: an "again" read of a reason measured below the owed rate does not take the slot; others do.
+def gate(owed_rate, rates, relax=0, owed="best"):
+    return types.SimpleNamespace(idle_relax=relax, owed=owed, owed_rate=owed_rate, reason_rates=rates)
+
+
+Q.CLASS_YIELD = yield_of(held)
+check("a lower-paying again read waits for the owed slot", slot_owed(gate(8.0, {GOOD: 4.0}), good))
+check("an again read paying as much goes", not slot_owed(gate(4.0, {GOOD: 4.0}), good))
+check("an unmeasured reason's read goes", not slot_owed(gate(8.0, {}), good))
+check("nothing owed: it goes", not slot_owed(gate(8.0, {GOOD: 4.0}, owed=None), good))
+check("a walk that left slots empty lifts the hold", not slot_owed(gate(8.0, {GOOD: 4.0}, relax=1), good))
+check("a never-read read is not held", not slot_owed(gate(8.0, {"never read": 1.0}), {**page, "reason": "never read", "again": None}))
+check("the hold is one of the caps a walk with empty slots gives way", "fix slots owed" in Q.RELAX_FIRST)
+
 print("slot mix:", "all checks passed" if not fails else f"FAILED {fails}")
 raise SystemExit(1 if fails else 0)
