@@ -2865,8 +2865,12 @@ def again_first(unit):
     """Whether read `unit` is of a page whose last read left a puzzle unsaved for blank clues (fa.plan's "again", when that
     read was made) while such reads write at least as many new puzzles a unit-hour as never-read ones (again_pays). 12-15: 309
     rereads of pages short of 1-5 clues and last read before December gave 161 new puzzles, 8.3 a unit-hour against 4.7 for a
-    never-read page, and ~1,500 more stood at plan places 17,000-25,000, each behind the cap of one of ~60 fix reasons."""
-    return unit.get("kind") == "read" and bool(unit.get("again")) and not solution_reason(unit.get("reason") or "") and CLASS_YIELD.again_pays()
+    never-read page, and ~1,500 more stood at plan places 17,000-25,000, each behind the cap of one of ~60 fix reasons.
+    Not while its own reason is measured (poor_reasons) to write less than never-read reads: it then stands a fix reread, held to its
+    reason's slots (fix_split) like any, not carried on the pooled rate of the reasons that pay (12-16: 8 of 28 job-hours, no
+    reason cap, no fix share, counted as never-read work)."""
+    return (unit.get("kind") == "read" and bool(unit.get("again")) and not solution_reason(unit.get("reason") or "")
+            and CLASS_YIELD.again_pays() and unit.get("reason") not in CLASS_YIELD.poor_reasons())
 
 
 def note_again(unit, new, secs):
@@ -3195,13 +3199,19 @@ def measured(reads, hours, wrote=0, rate=0.0):
     return reads >= FIRST_READS and hours >= settle_hours(wrote, rate)
 
 
+#: The classes whose reads are of a fix reason (reads_class): a reason's pages are "again" ones (again_first) while it pays and "fix" ones
+#: after, so its rows are one record whichever class they stood in (12-16: its again rows measured it for no one else, and a reason
+#: that stopped being "again" would have been explored afresh).
+FIX_ROWS = ("fix", "again")
+
+
 def fix_seen(rows, now, past=None):
-    """{reason: [reads, wrote, unit-hours]} of the fix reads among `rows` ended in the last CLASS_HOURS, on top of `past` (the same
+    """{reason: [reads, wrote, unit-hours]} of the fix reads (FIX_ROWS) among `rows` ended in the last CLASS_HOURS, on top of `past` (the same
     for the reads that left the window, ClassYield.past): a reason measured once is not measured again each time its rows age out."""
     window = now - CLASS_HOURS * 3600
     seen = {r: list(v) for r, v in (past or {}).items()}
     for when, c, r, w, s in rows:
-        if c == "fix" and when >= window:
+        if c in FIX_ROWS and when >= window:
             got = seen.setdefault(r, [0, 0, 0.0])
             got[0], got[1], got[2] = got[0] + 1, got[1] + w, got[2] + s / 3600.0
     return seen
@@ -3350,6 +3360,15 @@ def reason_rate(wrote, hours):
     return (wrote + CLASS_PRIOR_RATE) / (hours + 1.0)
 
 
+def poor_reasons(rows, now, past):
+    """The fix reasons (fix_seen) measured to write fewer new puzzles per unit-hour than never-read reads (class_rate "new"): the test
+    fix_split holds a reason with no slot by (`measured` reads and unit-hours, then reason_rate under the never-read rate), made once
+    for all of them. A reason whose reads are still few or short of settle_hours is not in it."""
+    never = class_rate(rows, "new", now)
+    return frozenset(r for r, (n, wrote, hrs) in fix_seen(rows, now, past).items()
+                     if measured(n, hrs, wrote, never) and reason_rate(wrote, hrs) < never)
+
+
 def fix_bar(rows, now, past, reason):
     """The rate fix reason `reason` writes (reason_rate over its own fix reads; the prior alone while none is measured): the bar a
     solution reason must reach to hold the fix reread back (solution_outranked)."""
@@ -3392,6 +3411,7 @@ class ClassYield:
         self.path, self.clock, self.rows, self.loaded = path, clock, [], False
         self.past_path, self.past = past_path, {}
         self.again = None
+        self.poor = None
         self.lock = threading.Lock()
 
     def load(self):
@@ -3413,7 +3433,7 @@ class ClassYield:
         """Drop the rows older than CLASS_HOURS, adding the fix reads among them to `past`. Under the lock, loaded."""
         keep = [r for r in self.rows if now - r[0] <= CLASS_HOURS * 3600]
         for when, c, r, w, s in self.rows:
-            if c == "fix" and now - when > CLASS_HOURS * 3600:
+            if c in FIX_ROWS and now - when > CLASS_HOURS * 3600:
                 got = self.past.setdefault(r, [0, 0, 0.0])
                 got[0], got[1], got[2] = got[0] + 1, got[1] + w, got[2] + s / 3600.0
         folded = len(keep) < len(self.rows)
@@ -3490,6 +3510,15 @@ class ClassYield:
                 self.again = (now, hours < CLASS_PRIOR_HOURS
                               or class_rate(self.rows, "again", now) >= class_rate(self.rows, "new", now))
         return self.again[1]
+
+    def poor_reasons(self):
+        """poor_reasons of the rows now, worked out once a minute: asked for every unit of the plan (again_first)."""
+        now = self.clock()
+        if self.poor is None or not 0 <= now - self.poor[0] < 60:
+            with self.lock:
+                self.load()
+                self.poor = (now, poor_reasons(self.rows, now, self.past))
+        return self.poor[1]
 
     def solution_outranked(self, reason, fix):
         """Whether solution reason `reason` rates below fix reason `fix` (solution_outranked)."""
@@ -6302,6 +6331,11 @@ class _Children:
                 media_retry = self.media_tries[key_of(unit)] <= MEDIA_TRIES
                 self.media.down()
             if rc == EXITS["vlm"]:
+                if unit["kind"] == "read":
+                    # Its job time is the cost of the read that finishes it: the yield rows (CLASS_YIELD, AGAIN_TALLY) charged a finishing run
+                    # alone (12-16, 8 h: 2.9 of one reason's 4.3 job-hours were such runs), so a reason that took 2-4 times the time a
+                    # never-read page does for the same puzzles read as paying. A read still waiting for its asks is charged to no one yet.
+                    self.defer_secs[key_of(unit)] = self.defer_secs.get(key_of(unit), 0.0) + (time.monotonic() - t0)
                 spooled_by = vlm_reader.spooled_by(pid)
                 # 12-09: asks the drainer answered before the unit exited are no longer spooled_by it; the unit's mark
                 # says it did spool (it was read as "the VLM is down": vlm_held, and every VLM start held 15 s).
@@ -6319,7 +6353,7 @@ class _Children:
                     if n >= 2:
                         self.defer_until[key_of(unit)] = time.monotonic() + min(DEFER_BACKOFF_MAX, DEFER_BACKOFF * 2 ** (n - 2))
                     if self.defer_file:
-                        keep_defers(self.defer_file, self.defer_runs, self.defer_until)
+                        keep_defers(self.defer_file, self.defer_runs, self.defer_until, self.defer_secs)
                 if spooled_by:
                     self.spool_wait[key_of(unit)] = set(spooled_by)  # started again once the drainer has answered them
                     for k in batch_mate_keys(unit):  # a batch's editions share its pid's asks: none reread before they are answered
@@ -6344,6 +6378,7 @@ class _Children:
             # 11-26: a read deferred for the VLM by an earlier run of the queue (defer_runs is kept across reloads,
             # new_asks is not) spooled its asks there; its finishing run here sees 0 and would mark its reason dry.
             asks_unseen = unit["kind"] == "read" and key_of(unit) in self.defer_runs and key_of(unit) not in self.new_asks
+            carried = 0.0  # the job seconds of this read's earlier runs that ended deferred for the VLM (defer_secs), charged to its end
             if rc in (EXITS["deferred"], EXITS["lost"], EXITS["vlm"]) or media_retry:
                 self.tried.discard(key_of(unit))  # started again once the desktop is idle, the VLM or the media share answers
                 self.tried.difference_update(batch_mate_keys(unit))  # ... each batched edition on its own
@@ -6356,9 +6391,10 @@ class _Children:
                 self.finished[key_of(unit)] = time.monotonic()
                 for k in batch_mate_keys(unit):
                     self.finished[k] = self.finished[key_of(unit)]
+                carried = self.defer_secs.pop(key_of(unit), 0.0)
                 if self.defer_runs.pop(key_of(unit), None) is not None and self.defer_file:
                     self.defer_until.pop(key_of(unit), None)
-                    keep_defers(self.defer_file, self.defer_runs, self.defer_until)
+                    keep_defers(self.defer_file, self.defer_runs, self.defer_until, self.defer_secs)
                 self.defer_until.pop(key_of(unit), None)
                 self.answered_runs.pop(key_of(unit), None)
             if unit["kind"] == "read" and rc not in (EXITS["deferred"], EXITS["lost"], EXITS["vlm"]) and not media_retry:
@@ -6379,7 +6415,7 @@ class _Children:
                     EXITS["vlm"]: "deferred (spooled)" if rc == EXITS["vlm"] and spooled_end
                     else "deferred: VLM spool full" if rc == EXITS["vlm"] and full_end else "deferred (the VLM is down)"}.get(rc, f"failed (rc={rc})")
             if rc == 0 and unit["kind"] in ("scan", "read"):
-                wrote, new = BANDS.reaped_yield(unit, pid, time.monotonic() - t0)
+                wrote, new = BANDS.reaped_yield(unit, pid, time.monotonic() - t0 + carried)
                 note_reread(unit, wrote)  # a reread that left no tally wrote nothing
                 # a first read that left no tally wrote nothing new; its seconds, and a never-scanned scan's, are its group's hours
                 FIRST_READS_TALLY.note(unit, new, plan_saved.tally_identity(), time.monotonic() - t0)
@@ -6388,8 +6424,8 @@ class _Children:
                 if (unit["kind"] == "read" and not media_retry
                         and rc not in (EXITS["deferred"], EXITS["lost"], EXITS["vlm"], EXITS["media"])):
                     # A failed or killed read spent its unit time and wrote nothing: its class pays for it.
-                    CLASS_YIELD.note(unit, 0, time.monotonic() - t0)
-                    note_again(unit, 0, time.monotonic() - t0)
+                    CLASS_YIELD.note(unit, 0, time.monotonic() - t0 + carried)
+                    note_again(unit, 0, time.monotonic() - t0 + carried)
                     if rc not in (3, 4, 5, 7):  # not "busy", "held", "source down", "disk full": those say nothing of the page
                         FIRST_READS_TALLY.note(unit, 0, plan_saved.tally_identity(), time.monotonic() - t0)
                 elif not media_retry and rc not in (3, 4, 5, 7):
@@ -6420,7 +6456,7 @@ class _Children:
                 if unit["kind"] in ("scan", "read"):
                     # Its exit code is not ours to read; its yield tally (if it left one) is, so units handed
                     # over at a reload (most long reads) count for their band, reason and class too.
-                    got = BANDS.reaped_yield(unit, pid, time.monotonic() - t0)
+                    got = BANDS.reaped_yield(unit, pid, time.monotonic() - t0 + self.defer_secs.pop(key_of(unit), 0.0))
                     note_reread(unit, got[0])
                     FIRST_READS_TALLY.note(unit, got[1], plan_saved.tally_identity(), time.monotonic() - t0)
                 log(f"end {unit['kind']} {unit['rel']}: ended (taken over) in {time.monotonic() - t0:.0f}s")
@@ -6574,6 +6610,7 @@ class _SlotBalancer:
         self.desk_held = False
         self.vlm_now = []  # whether the VLM answers, asked once a pass and only when a read needs it
         self.full_held = set()  # reads this pass held for a full spool (full_wait)
+        self.cap_held = set()  # of those, the fresh reads held for the spool's cap (spool_cap_hit), not for a read's own deferral
         self.scan_rates, self.reread_now = {}, CLASS_PRIOR_RATE  # set_caps, once a pass
 
 
@@ -7033,12 +7070,17 @@ class _SlotBalancer:
                 f"floor {DESKTOP_FLOOR_MB} MB; only fetches start until it has room "
                 f"({len(self.running) + len(self.adopted)} running are left alone)")
         self.desk_mem_bound = self.desk_held
+        down = self.vlm_deferred - self.cap_deferred  # the reads that wait for the VLM itself
         if self.walked:
-            self.vlm_pending[0] = self.vlm_deferred
-        if self.vlm_deferred and (self.vlm_logged[0] is None or time.monotonic() - self.vlm_logged[0] >= 600):
-            self.vlm_logged[:] = [time.monotonic(), self.vlm_deferred]
-            log(f"VLM down ({vlm_reader.cause() or 'unreachable'}): {self.vlm_deferred} scans deferred; their reads start once it answers, "
+            self.vlm_pending[0] = down
+        if down and (self.vlm_logged[0] is None or time.monotonic() - self.vlm_logged[0] >= 600):
+            self.vlm_logged[:] = [time.monotonic(), down]
+            log(f"VLM down ({vlm_reader.cause() or 'unreachable'}): {down} scans deferred; their reads start once it answers, "
                 f"scans, fetches and reads that do not ask it go on ({len(self.running) + len(self.adopted)} running)")
+        if self.cap_deferred and time.monotonic() - self.cap_logged >= 600:
+            self.cap_logged = time.monotonic()
+            log(f"VLM ask list full, the VLM is up: {self.cap_deferred} reads that may ask it wait until its {len(self.queued)} spooled asks "
+                f"drain below the cap of {vlm_spool_max()}; reads that ask it nothing go on ({len(self.running) + len(self.adopted)} running)")
         if self.cpu_held and not self.cpu_bound:
             self.cpu_bound = True
             log(f"cpu-bound: load over {mem_gate.LOAD_PER_CORE:g} per core; only units the desktop reads start until it falls "
@@ -7058,6 +7100,8 @@ class _RankPicker:
 
     #: Whether the last look found the VLM down (vlm_waits).
     vlm_off = False
+    #: Of the reads vlm_deferred counts, those held for the spool's cap (the VLM is up and answering; its ask list is full).
+    cap_deferred = 0
     #: feed_scans' state (a pass's): the pages never-read reads wait on, the never-read slots they may fill (None: the scan
     #: share holds every scan), the feeder and other scans running, the scan share; set_caps' count of running scout units.
     feeders, feeder_cap, feeders_live, plain_live, scan_base, scout_live = frozenset(), None, 0, 0, 0, 0
@@ -7075,11 +7119,15 @@ class _RankPicker:
             self.full_wait.pop(key_of(u), None)
         if u["kind"] != "read" or not (key_of(u) in self.vlm_held or needs_vlm(u)):
             return False
-        if self.spool_cap_hit and key_of(u) not in self.spool_wait and key_of(u) not in self.full_wait and not solution_unit(u):
+        if self.spool_cap_hit and key_of(u) not in self.spool_wait and key_of(u) not in self.full_wait and not solution_unit(u) \
+                and not asks_nothing(u):
             # The spool is at its cap: a fresh read that may ask would OCR its pages (~25 CPU-s),
             # be refused ("VLM spool full") and start again once held, churning while the drainer
-            # works. It waits here, free, until the spool is below its cap.
+            # works. It waits here, free, until the spool is below its cap. A read that asks nothing (asks_nothing: answers only, or
+            # its reason's last reads asked nothing new) has no ask to refuse, and the VLM-down branch below lets it start too:
+            # 12-16, the reason that filed most per job-hour (31 new in 4 h, 7 asks in 54 reads) stood held with the rest.
             self.full_held.add(key_of(u))
+            self.cap_held.add(key_of(u))
             return True
         if key_of(u) in self.spool_wait:
             if any(vlm_reader.pending(k) for k in self.spool_wait[key_of(u)]):
@@ -7106,7 +7154,7 @@ class _RankPicker:
         return not self.vlm_now[0] and (key_of(u) in self.vlm_held or ask_yield_key(u) in self.vlm_wet or not asks_nothing(u))
 
     def load_queue(self):
-        self.vlm_deferred = 0
+        self.vlm_deferred = self.cap_deferred = 0
         # The whole-corpus re-reads (fa.BLANKET) wait until nothing more
         # urgent is left to start, in any pool: new and fixed work first
         # (a read waiting for the VLM holds none back).
@@ -7380,7 +7428,7 @@ class _RankPicker:
         self.skip_walk = (self.walked and self.idle_walk[0] is not None and self.idle_key(self.idle_walk[0][-1]) == self.idle_walk[0]
                      and self.gates_again(self.idle_walk[0][-1]) == self.idle_walk[0][-1])
         if self.skip_walk:
-            self.held_back, self.desk_held, self.cpu_held, self.idle_held, self.vlm_deferred = self.idle_walk[1]
+            self.held_back, self.desk_held, self.cpu_held, self.idle_held, self.vlm_deferred, self.cap_deferred = self.idle_walk[1]
 
     def cap_for(self, reason):
         """The most units of `reason` at once while other work waits: low_yield_cap of what its yield earns."""
@@ -7491,7 +7539,9 @@ class _RankPicker:
                                          or (u["kind"] == "scan" and (not self.yield_opt_in or (self.game and self.live_scans >= game_scans()))))):
                 continue
             if self.vlm_waits(u):
-                self.vlm_deferred += ukey not in self.spool_wait and ukey not in self.full_wait and ukey not in self.defer_until  # a read for the drainer is no "VLM down"
+                counted = ukey not in self.spool_wait and ukey not in self.full_wait and ukey not in self.defer_until  # a read for the drainer is no "VLM down"
+                self.vlm_deferred += counted
+                self.cap_deferred += counted and ukey in self.cap_held  # ... nor one held for the spool's cap: the VLM answers
                 continue
             if self.vlm_full and u["kind"] == "read":
                 self.gate_hits["vlm-bound"] = self.gate_hits.get("vlm-bound", 0) + 1
@@ -7583,7 +7633,7 @@ class _RankPicker:
         if self.walked and not self.skip_walk and not self.begun_now:
             self.idle_walk[:] = [self.idle_key((tuple(sorted(self.mem_read.items())), tuple(sorted(self.cpu_read.items())),
                                       tuple(sorted(self.idle_read.items()))), self.idle_walked),
-                            (self.held_back, self.desk_held, self.cpu_held, self.idle_held, self.vlm_deferred)]
+                            (self.held_back, self.desk_held, self.cpu_held, self.idle_held, self.vlm_deferred, self.cap_deferred)]
         elif not self.skip_walk:
             self.idle_walk[:] = [None, None]
 
@@ -7636,6 +7686,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         self.answered_runs = {}  # {key_of(read): times in a row it ended deferred with its asks already answered}
         self.vlm_lost_at = [float("-inf")]  # when a read last ended deferred for it
         self.vlm_logged = [None, 0]  # (when the "VLM down" line was last logged, its count)
+        self.cap_logged = -600.0  # when the "VLM ask list full" line was last logged (monotonic)
         self.vlm_pending = [0]  # the reads waiting for it at the last pass that could start units
         self.idle_walk = [None, None]  # (idle_key, (held flags, vlm_deferred)) of the last pass whose walk began nothing
         # The media share down (a unit's EXITS["media"], or this loop's own error on a media path):
@@ -7702,10 +7753,11 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         self.full_wait = {}  # {key_of(read): None} of the reads deferred for a full spool, oldest first: released as the spool has room
         self.spool_held = [0, 0.0]  # reads the last log line said were held for a full spool, and when (once a minute, or per 10)
         self.defer_runs = {}  # {key_of(read): times in a row it ended deferred for the VLM's asks}
+        self.defer_secs = {}  # {key_of(read): job seconds of its runs that ended deferred for the VLM, charged to the run that ends it}
         self.defer_until = {}  # {key_of(read): monotonic time before which it is not started again (DEFER_BACKOFF)}
         self.defer_file = Path(f"{self.handoff or self.resume}.defer") if self.handoff or self.resume else None  # kept across re-execs
         if self.defer_file:
-            self.defer_runs, self.defer_until = last_defers(self.defer_file)
+            self.defer_runs, self.defer_until, self.defer_secs = last_defers(self.defer_file)
         self.solutions_ready_for, self.outranked_memo = {}, {}  # set_caps starts each pass with them empty (fix_yields)
         self.gone_seen = {}  # read key -> (the ledger row it was asked of, whether its read is gone), read_gone's
         self.stage_seen = [None, float("-inf")]  # the "vlm stage" line's last (spooled, waiting) and when
@@ -8103,32 +8155,34 @@ def last_plan(path, key, loose=False):
     return tuple(kept["plan"]), kept["at"], kept.get("took", 0.0)
 
 
-def keep_defers(path, runs, until):
+def keep_defers(path, runs, until, secs=None):
     """Save the deferral backoff (DEFER_BACKOFF) at `path`, beside the hand-over, so a
-    re-exec does not restart the backed-off reads at once: [key, runs, wall time until]."""
+    re-exec does not restart the backed-off reads at once: [key, runs, wall time until, job seconds of the runs (defer_secs)]."""
     now_wall, now = time.time(), time.monotonic()
-    rows = [[list(k), n, now_wall + (until[k] - now) if k in until else 0] for k, n in runs.items()]
+    rows = [[list(k), n, now_wall + (until[k] - now) if k in until else 0, round((secs or {}).get(k, 0.0), 1)] for k, n in runs.items()]
     tmp = Path(f"{path}.tmp")
     tmp.write_text(json.dumps(rows))
     tmp.replace(path)
 
 
 def last_defers(path):
-    """(defer_runs, defer_until) the last run kept at `path`; a read whose wait ended
+    """(defer_runs, defer_until, defer_secs) the last run kept at `path`; a read whose wait ended
     over DEFER_BACKOFF_MAX seconds ago is forgotten (its run count would restart too)."""
     try:
         rows = json.loads(Path(path).read_text())
     except (FileNotFoundError, ValueError):
-        return {}, {}
+        return {}, {}, {}
     now_wall, now = time.time(), time.monotonic()
-    runs, until = {}, {}
-    for k, n, at in rows:
+    runs, until, secs = {}, {}, {}
+    for k, n, at, *spent in rows:
         if at < now_wall - DEFER_BACKOFF_MAX:
             continue
         runs[tuple(k)] = n
+        if spent and spent[0]:
+            secs[tuple(k)] = float(spent[0])
         if at > now_wall:
             until[tuple(k)] = now + (at - now_wall)
-    return runs, until
+    return runs, until, secs
 
 
 def hand_over(path, units):
