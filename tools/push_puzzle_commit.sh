@@ -66,6 +66,9 @@ stamp="$common/push_batch.last"
 take_lock() {
   exec 9>>"$common/push_puzzle_commit.lock"
   python3 -c 'import fcntl; fcntl.flock(9, fcntl.LOCK_EX)'
+  # BATCH_REF is written only under fd 9, which a running git child holds too. So git's own lock file on
+  # it is a killed git's here (12-17: a container restart left one, and no later commit could join the batch).
+  rm -f "$common/$BATCH_REF.lock"
 }
 
 # window_left: seconds until the next push may go (<= 0: now).

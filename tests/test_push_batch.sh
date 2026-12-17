@@ -51,6 +51,13 @@ check "--sync-target names the batch" "$(tools/push_puzzle_commit.sh --sync-targ
 tools/push_puzzle_commit.sh HEAD~1 2>/dev/null
 check "re-pushing a batched commit adds nothing" "$(git rev-list --count origin/master..refs/push-batch/tip)" "2"
 
+# A git killed while it moved the batch (a container restart, 12-17) leaves its lock file; the next push goes on.
+keep=$(git rev-parse HEAD) batch=$(git rev-parse refs/push-batch/tip)
+touch "$(git rev-parse --path-format=absolute --git-common-dir)/refs/push-batch/tip.lock"
+file cryptic-3b; tools/push_puzzle_commit.sh 2>/dev/null; rcl=$?
+check "a dead git's lock on the batch does not stop the next commit joining" "$rcl $(git rev-list --count origin/master..refs/push-batch/tip)" "0 3"
+git reset -q --hard "$keep"; git update-ref refs/push-batch/tip "$batch"
+
 # A change and the one that undoes it each replay cleanly onto the other's result, so a re-push (every
 # sync of the burn's tree) must know them by patch (12-08: 8 copies of one reopen in a batch).
 keep=$(git rev-parse HEAD) batch=$(git rev-parse refs/push-batch/tip)
