@@ -368,7 +368,8 @@ check("joint: parts text says the plan fork is in the measured fall", True,
       "the plan fork and its children in it" in both[1] and "for the plan fork" not in both[1])
 small = collections.deque((i * M for i in range(40)), maxlen=mg.DROP_KEEP)  # p95 = 37 MB, under the units' 380
 low_joint = mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, 0, small)
-check("joint: never under the units' own p95 (scaled as before)", 1000 * M + unit_swing, low_joint[0])
+check("joint: never under the units' own p95 (scaled as before, to the byte of float rounding)", True,
+      abs(1000 * M + unit_swing - low_joint[0]) < 16)
 few = collections.deque(list(joint)[:mg.DROP_MIN - 1], maxlen=mg.DROP_KEEP)
 check("joint: fewer than DROP_MIN measured -> the units' fall and the plan's whole size as before", split[0],
       mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, 0, few)[0])
