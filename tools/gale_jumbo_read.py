@@ -142,7 +142,8 @@ CRASH_LIMIT = 3
 #: read_box read through ocr_clues.read_words, a path tesseract_safe never covered: pages re-crashed at CRASH_FIX 1).
 #: 3: gale_tls_read.row_of_columns breaks a set of columns wider than tesseract's 32767 px into rows ("Image too large: (34008, 896)").
 #: 4: gale_listener.tesseract_safe and read_words_safe read a picture over that width in parts, whichever code built it.
-CRASH_FIX = 4
+#: 5: gale_listener.times_read refuses a page no block was cut on ("list index out of range").
+CRASH_FIX = 5
 
 
 #: A read the VLM's outage cut short is a deferral, never a crash: the page stays due, uncounted (rows written before
@@ -2643,6 +2644,10 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     if wide:
         blocks = wide
         verdict["cut"] = "window"
+    elif not blocks and (block := gl.times_block(img, key, whole_page_cut(img, box), gl.page_words(img, key))):
+        # No title, heading or layout cut a block and the whole page parsed under the stopped numbers alone: the retries
+        # below, made for a page whose numbers have no stop, read the whole page too (981 raised here on no block at all).
+        blocks = [block]
     read, laid, form = opens_retry(gl, lengths, blocks, read, laid, score)
     if form is not None:
         verdict["opens"] = form

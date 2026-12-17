@@ -2633,7 +2633,9 @@ def times_read(blocks, lengths=None):
     reading (else the fullest other's), each other reading kept in its
     verdict's "alternatives" ({"cut": its index, "clues", "agreed",
     "laid"}), which the filer tries in turn where the reading's lights are not
-    the grid's (file_gale_listener.join)."""
+    the grid's (file_gale_listener.join). No block is no list: a refusal, as of a block that holds none."""
+    if not blocks:
+        return {"refused": "no clue list on the page"}, None
     read = [(i, *read_page(img, key, lengths)) for i, (img, key) in enumerate(blocks)]
     got = [r for r in read if r[2]]
     if not got:
