@@ -664,6 +664,10 @@ if _spec.get("unit", {}).get("kind") in ("scan", "read"):
     # same input, so the same words; ocr_parallel's tokens, CT_OCR_PARALLEL=0 off).
     import grid_parallel
     grid_parallel.install()
+    # trove_solution_ocr.straightened()'s 82 shear scores made side by side on idle cores (a sizing: each score is a function of
+    # the picture and one step, the first maximum wins as in the serial loop, so the same shears; ocr_parallel's tokens).
+    import shear_parallel
+    shear_parallel.install()
     if _snapshot is not None:
         os.close(_snapshot)
     sys.exit(unit_main(_spec))
