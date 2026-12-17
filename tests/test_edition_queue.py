@@ -4952,14 +4952,14 @@ check("spread_slots: never more than the budget or the sum of the mosts", [4, 3]
       sum(eq.spread_slots(9, [(3.0, "a", 1), (2.0, "b", 2)]).values())])
 _split_rows = [[900.0, "fix", f"r{i}", 6, 3600.0 * 0.5] for i in range(6) for _ in range(4)] + [[900.0, "new", "never read", 3, 3600.0]]
 _sp = eq.fix_split(_split_rows, {f"r{i}": 50 for i in range(6)}, 12, 4, 1000.0)
-check("fix_split: more than one reason that writes more than never-read holds slots", True, len([k for k in _sp.slots if _sp.slots[k]]) > 1, _sp)
-check("fix_split: no reason holds above its cap", True, all(v <= 4 for v in _sp.slots.values()), _sp)
+check("fix_split: more than one reason that writes more than never-read holds slots", True, len([k for k in _sp.slots if _sp.slots[k]]) > 1)
+check("fix_split: no reason holds above its cap", True, all(v <= 4 for v in _sp.slots.values()))
 
 _ar_rows = [[900.0, "again", "good", 8, 3600.0]] * 3 + [[900.0, "again", "few", 1, 600.0]] + [[900.0, "again", "dry", 0, 3600.0]] * 3
 _ar = eq.again_rates(_ar_rows, 1000.0, {})
-check("again_rates: a reason that pays rates above one that wrote nothing", True, _ar["good"] > _ar["dry"], _ar)
+check("again_rates: a reason that pays rates above one that wrote nothing", True, _ar["good"] > _ar["dry"])
 check("again_rates: reason_rate's own estimate (the prior counted in)", eq.reason_rate(24, 3.0), _ar["good"])
-check("again_rates: one read of 600 s that wrote 1 is held near the prior, under a reason with 3 reads at 8 each", True, _ar["few"] < _ar["good"], _ar)
+check("again_rates: one read of 600 s that wrote 1 is held near the prior, under a reason with 3 reads at 8 each", True, _ar["few"] < _ar["good"])
 _gave = {"g": [3, 27, 3.0]}
 _now3 = [[999.0, "again", "g", 0, 3600.0]] * 3
 check("again_rates: a reason with FIRST_READS recent reads is rated on them alone (it gave out)", eq.reason_rate(0, 3.0), eq.again_rates(_now3, 1000.0, _gave)["g"])
