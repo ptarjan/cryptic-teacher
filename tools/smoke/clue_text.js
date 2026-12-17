@@ -44,9 +44,11 @@ const listing = () => listed || (listed = pp.puzzleFiles().filter((f) => /^[a-z0
   const puzzleFiles = subdirs(pp.PUZZLE_DIR).filter((d) => path.basename(d) !== "authored")
     .flatMap(subdirs).flatMap((y) => fs.readdirSync(y).filter((f) => f.endsWith(".json")).map((f) => path.join(y, f)));
   const files = puzzleFiles.filter((f) => /^[a-z0-9]+-\d+\.json$/.test(path.basename(f)));
+  // A Set: the message is built on every run, and includes() over 108,000 files was quadratic.
+  const named = new Set(files);
   assert(files.length === puzzleFiles.length,
     "every puzzle file is named <series>-<number>.json, so the sweeps that filter on "
-    + "that shape see all of them: " + puzzleFiles.filter((f) => !files.includes(f)).join(", "));
+    + "that shape see all of them: " + puzzleFiles.filter((f) => !named.has(f)).join(", "));
   let withItalics = 0;
   sweptFiles(files).forEach((f) => {
     const puz = readPuzzle(f);

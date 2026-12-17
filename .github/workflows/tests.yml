@@ -236,18 +236,14 @@ jobs:
           python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$RUNNER_TEMP/first-ids"
       # --deadline: the report and the cache save after it always run, so what the
       # slices that finished passed is kept even when one is cut off.
-      # --catchup: the sample is the verdict (one slice per share, red if cut off);
-      # the owed puzzles ride in a second set of slices, started when the first set
-      # has ended and stopped --grace seconds later; what it did not reach stays owed.
       - name: Run the smoke test and the social-card test
         run: |
           fails=()
           before=$(git status --porcelain)   # the index build restamped index.html
           node tests/test_og_tags.js > "$RUNNER_TEMP/og.log" 2>&1 & og=$!
-          SMOKE_PROF="$RUNNER_TEMP/prof" node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 2 --owed 30 --catchup 1 --grace 60 --deadline 420
+          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 2 --owed 30 --deadline 420
           wait "$og" || fails+=("tests/test_og_tags.js")
           cat "$RUNNER_TEMP/og.log"
-          node tools/tmp_prof_summary.js "$RUNNER_TEMP/prof" || true   # TEMPORARY profile
           node tools/smoke_run.js report "$RUNNER_TEMP/smoke" --slices 2 \
             --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --save "$HOME/smoke-push.json" || fails+=("tools/smoke_test.js")
           if [ "$(git status --porcelain)" != "$before" ]; then git status --short | head -20; fails+=("a test left the working tree dirty"); fi
