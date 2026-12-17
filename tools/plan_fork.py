@@ -127,6 +127,11 @@ def run(fn, locks=()):
                     pass
             try:
                 answer = ("ok", fn())
+                try:  # the files its reads left in mem_frugal's window of the last read (dropped as they fall out of it)
+                    import mem_frugal
+                    mem_frugal.drop_recent()
+                except Exception:
+                    pass
             except BaseException as e:
                 try:  # the parent's traceback stops at its re-raise: ship the child's call sites with the error
                     if getattr(e, "plan_child_traceback", None) is None:  # a child's own (its child's error re-raised here) stands

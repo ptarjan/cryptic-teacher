@@ -10,8 +10,13 @@ holds about what it uses, and the VM (so Windows) gets the rest back.
 drop_read_cache(): the plan's child reads every puzzle file (138k files, ~24 KB each: ~3.3 GB a pass) and the
 cached word files of each edition (CROPS/rapid, on the local disk too) through Path.read_text; each read leaves its pages in the VM's page cache, which WSL2 never hands back
 to Windows by itself (the ceiling controller drops it, "dropped cache", and the units step down).
-Inside the child that exits when the plan is done, a read file's pages are dropped at once
-(posix_fadvise DONTNEED; clean pages only, so nothing is lost but a later re-read)."""
+Inside the child that exits when the plan is done, a read file's pages are dropped (posix_fadvise DONTNEED; clean
+pages only, so nothing is lost but a later re-read), but not at once: a file is dropped when it falls out of a small
+window of the files read last (KEEP_READ_MB). 12-16: a registered reason that parses a 75 KB data file in its due() for
+each verdict of each row (cut_pool: `listed()`) had it read ~160 times in 200 rows, and with every read dropping the
+file's pages each of those was read from the disk: a plan after a code landing read 11 GB, 8 of it the same few small
+files again. A file read again within the window is a cache hit; the window holds the cache at KEEP_READ_MB a process."""
+import collections
 import ctypes
 import os
 import threading
@@ -135,15 +140,83 @@ def drop_files(*patterns):
     return n
 
 
+#: Megabytes of the files read last that drop_read_cache leaves in the page cache (CT_KEEP_READ_MB; 0: each file is dropped
+#: as soon as it is read, as it was before 12-16), and how many files at most.
+KEEP_READ_MB = 32
+KEEP_READ_FILES = 4096
+
+#: {path: bytes} of the files read last, oldest first (a read again moves its file to the end); the lock is made again in a
+#: forked child (below), which may be forked while another thread holds it.
+_RECENT = collections.OrderedDict()
+_RECENT_BYTES = [0]
+_RECENT_LOCK = [threading.Lock()]
+
+
+def keep_bytes():
+    try:
+        return max(0, int(float(os.environ.get("CT_KEEP_READ_MB") or KEEP_READ_MB) * (1 << 20)))
+    except ValueError:
+        return KEEP_READ_MB << 20
+
+
+def _forget_recent():
+    """In a forked child: its window starts empty (the pages of its parent's are the parent's to drop) and unlocked."""
+    _RECENT.clear()
+    _RECENT_BYTES[0] = 0
+    _RECENT_LOCK[0] = threading.Lock()
+
+
+if hasattr(os, "register_at_fork"):
+    os.register_at_fork(after_in_child=_forget_recent)
+
+
+def keep_recent(path, size):
+    """Note that `path` (`size` bytes) was read: its pages stay cached while it is among the files read last, and the
+    files that fall out of the window (more than keep_bytes() or KEEP_READ_FILES of them) are dropped. A file over the
+    window by itself is dropped at once."""
+    limit = keep_bytes()
+    if size > limit:
+        with _RECENT_LOCK[0]:
+            old = _RECENT.pop(path, None)
+            if old is not None:
+                _RECENT_BYTES[0] -= old
+        drop_path(path)
+        return
+    out = []
+    with _RECENT_LOCK[0]:
+        old = _RECENT.pop(path, None)
+        if old is not None:
+            _RECENT_BYTES[0] -= old
+        _RECENT[path] = size
+        _RECENT_BYTES[0] += size
+        while _RECENT and (_RECENT_BYTES[0] > limit or len(_RECENT) > KEEP_READ_FILES):
+            gone, n = _RECENT.popitem(last=False)
+            _RECENT_BYTES[0] -= n
+            out.append(gone)
+    for gone in out:
+        drop_path(gone)
+
+
+def drop_recent():
+    """Drop the pages of every file still in the window (a plan child's end); how many."""
+    with _RECENT_LOCK[0]:
+        gone = list(_RECENT)
+        _RECENT.clear()
+        _RECENT_BYTES[0] = 0
+    return sum(drop_path(p) for p in gone)
+
+
 def read_dropping(path_read):
-    """`path_read` (Path.read_text or read_bytes) wrapped to drop the file's cached pages after the read: a local
-    file by a second open of it, a network drive's by none (a second open there is a round trip each)."""
+    """`path_read` (Path.read_text or read_bytes) wrapped to drop the file's cached pages once it leaves the window of
+    the files read last (keep_recent): a local file by a second open of it, a network drive's by none (a second open there
+    is a round trip each)."""
     def wrapped(self, *args, **kw):
         out = path_read(self, *args, **kw)
         try:
-            if os.path.abspath(self).startswith(_TREE) or local_file(self):
-                drop_path(self)
-        except (OSError, AttributeError):
+            path = os.path.abspath(self)
+            if path.startswith(_TREE) or local_file(path):
+                keep_recent(path, len(out))
+        except (OSError, AttributeError, TypeError):
             pass
         return out
     wrapped.__wrapped__ = path_read
