@@ -120,6 +120,9 @@
           // hanging would be the one "Show me" answered.
           guessing = null;
           helpOn = { key: entryKey(on), rung: b.rung, step: at };
+          // The chosen step's card is the block this tap produced, drawn at the
+          // foot of the panel like a question: bring it into view the same way.
+          focusHint("guess");
         } else {
           openStep(on, b.rung, at);
         }
@@ -921,7 +924,8 @@
     else if (chosen && !ask) {
       // A step chosen on the track that has no question to ask: its panel is
       // its card, with the help button in it, since there is no note to read yet.
-      pendingHTML += nextCardHTML(e, helpTarget(e), true);
+      const card = nextCardHTML(e, helpTarget(e), true);
+      pendingHTML += hintFocus === "guess" ? `<div id="hint-focus">${card}</div>` : card;
     }
     if (pendingHTML) bodyHTML += `<div class="hint-pending" role="tabpanel"${pendingFront ? "" : " hidden"}>${pendingHTML}</div>`;
     // No question and no chosen step: the current step still has its button,
