@@ -23,6 +23,7 @@ in the repo.
 
   python3 tools/apply_blog_answers.py --series times --check-only times-24473
   python3 tools/apply_blog_answers.py --series times --from 2006 --to 2014
+  python3 tools/apply_blog_answers.py --series timesjumbo
 """
 import argparse
 import datetime
@@ -51,9 +52,9 @@ FIELDS = fetch_wp_blog.FIELDS
 CACHE = Path.home() / ".cache" / "cryptic-teacher" / "tftt"
 PUZZLES = Path(__file__).resolve().parent.parent / "puzzles"
 #: Blog categories (parse_timesforthetimes.SERIES) that hold each series.
-CATEGORIES = {"times": (11, 21, 26)}
+CATEGORIES = {"times": (11, 21, 26), "timesjumbo": (14,)}
 #: Puzzle numbers a series' posts can carry; anything else is another puzzle.
-NUMBER_RANGE = {"times": (20000, 29999)}
+NUMBER_RANGE = {"times": (20000, 29999), "timesjumbo": (1, 3999)}
 
 
 def get(url):
@@ -567,6 +568,10 @@ def candidates(text, length):
     return list(dict.fromkeys(out))
 
 
+#: A row that ends at its enumeration is the clue with no answer beside it.
+CLUE_ALONE = re.compile(r"\(\d[\d,\s\-–’']*\)\s*$")
+
+
 def table_lines(html_text, last_only=False):
     """[(direction, number, text)] from the post's Across/Down tables."""
     direction, rows = None, []
@@ -587,6 +592,11 @@ def table_lines(html_text, last_only=False):
             if num:
                 used = cells[-1:] if last_only else cells[1:]
                 rows.append((direction, int(num.group(1)), cell_text(" ".join(c for _k, c in used))))
+            elif rows and not cell_text(cells[0][1]) and CLUE_ALONE.search(rows[-1][2]):
+                # The numbered row holds the clue, the unnumbered one under it the answer.
+                text = cell_text(" ".join(c for _k, c in cells[1:]))
+                if text:
+                    rows[-1] = (*rows[-1][:2], text)
     return rows
 
 
@@ -867,8 +877,13 @@ def settle(puzzle, fill, alts):
 
 
 #: --partial writes a puzzle the post leaves at most this many lights out of
-#: (Times for the Times leaves out one or two on purpose).
+#: (Times for the Times leaves out one or two on purpose), or a tenth of the
+#: lights of a bigger grid: a Jumbo's post leaves out four or five of its 60.
 MAX_OMITTED = 3
+
+
+def omitted_limit(puzzle):
+    return max(MAX_OMITTED, len(puzzle["entries"]) // 10)
 
 
 def annotated_answer(entry):
@@ -898,14 +913,27 @@ def annotation_clash(puzzle, fill):
     return ""
 
 
+def lone_clasher(puzzle, fill):
+    """The one light that is in every crossing clash, when there are two or more:
+    its line was read wrong ("AEgIS - being GI in SEA rev" as GISEA), and the
+    lights across it agree with each other. Else None."""
+    pairs = [set(pair) for pair in clashes(puzzle, fill)]
+    shared = set.intersection(*pairs) if len(pairs) > 1 else set()
+    return shared.pop() if len(shared) == 1 else None
+
+
 def judge(puzzle, rec, partial=False):
     """(fill, problems): the blog's answers and why they must not be written.
     With `partial`, a post that gives no line for a few lights is accepted:
     the lights missing from the fill are the ones to mark as left out."""
     fill, problems = blog_fill(puzzle, rec)
+    misread = lone_clasher(puzzle, fill) if partial else None
+    if misread:
+        problems = problems + [f"{misread}: {fill[misread]} clashes with every answer across it"]
+        fill = {k: v for k, v in fill.items() if k != misread}
     # The omitted lights are the ones whose line carries no answer of the
     # right length (the blog blanks it) or that have no line at all.
-    if problems and not (partial and len(problems) <= MAX_OMITTED
+    if problems and not (partial and len(problems) <= omitted_limit(puzzle)
                          and len(fill) * 2 > len(puzzle["entries"])):
         return fill, ["unmatched " + problems[0].split(":", 1)[1].strip()
                       + f" ({len(problems)} lights)"]
@@ -913,6 +941,13 @@ def judge(puzzle, rec, partial=False):
         refused = unaltered_answer(entry, fill.get(entry_id(entry)))
         if refused:
             return fill, [refused]
+    for entry in puzzle["entries"]:
+        old = (entry.get("solution") or "").strip()
+        new = fill.get(entry_id(entry))
+        if old and new and old != new and sorted(old) == sorted(new):
+            # The line shows the anagram's fodder ("MCC + (ARMY'S HIT)*"), not the
+            # answer; the crossings below still hold the file's own to the rest.
+            fill[entry_id(entry)] = old
     for entry in puzzle["entries"]:
         old = (entry.get("solution") or "").strip()
         # A light the post leaves out (blank in the fill) cannot disagree.
@@ -1027,7 +1062,7 @@ def main():
                     help="ask the blog's own API, not the cached posts, for a series that has both")
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--partial", action="store_true",
-                    help=f"also write a puzzle the post leaves up to {MAX_OMITTED} lights out of "
+                    help=f"also write a puzzle the post leaves up to {MAX_OMITTED} lights (a tenth of a big grid's) out of "
                          "(it gives no line for them): the checked answers plus solutions.partial "
                          "naming the blanks, which a model may then fill and no other light")
     ap.add_argument("--no-reindex", action="store_true",

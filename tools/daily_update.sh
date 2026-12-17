@@ -467,7 +467,8 @@ unit_solutions() {
   # A puzzle still holding blank answers whose write-up is among the cached fifteensquared
   # posts is filled from it (only those puzzles are opened, and no request is made); the
   # rest wait for a cold solve. A missing media disk makes a step fail: retried next tick.
-  for blog_series in ftcryptic independent cryptic genius; do
+  # timesjumbo reads its blog's months once each, then from their cache.
+  for blog_series in ftcryptic independent cryptic genius timesjumbo; do
     solutions_step apply_blog_answers.py --series "$blog_series" --partial || true
   done
   graded=$(printf %s "$refreshed" | grep -E "^BLIND SOLVE GRADED|^  miss ")

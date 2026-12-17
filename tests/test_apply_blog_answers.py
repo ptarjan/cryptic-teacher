@@ -161,6 +161,35 @@ def main():
     assert any(w.startswith("1-across") for w in why), why
     print("ok   apply_blog_answers drops a wrong-length row")
 
+    # A clue in the numbered row and its answer in the unnumbered row below.
+    table = ("<table><tr><th>Across</th></tr>"
+             "<tr><td>1</td><td>Swallow displaying feathers (4)</td></tr>"
+             "<tr><td> </td><td>Down &#8211; doubly defined</td></tr>"
+             "<tr><td>3</td><td>ABC &#8211; a note</td></tr><tr><td></td><td>more on it</td></tr></table>")
+    assert a.table_lines(table) == [("across", 1, "Down – doubly defined"), ("across", 3, "ABC – a note")], \
+        a.table_lines(table)
+    assert a.omitted_limit({"entries": [0] * 30}) == 3 and a.omitted_limit({"entries": [0] * 62}) == 6
+    # A line read as its anagram's fodder does not contradict the answer on file.
+    cross = {"dimensions": {"cols": 3, "rows": 3}, "entries": [
+        {"number": 1, "direction": "across", "length": 3, "position": {"x": 0, "y": 0}, "solution": "TEA"},
+        {"number": 1, "direction": "down", "length": 3, "position": {"x": 0, "y": 0}}]}
+    real = a.blog_fill
+    try:
+        a.blog_fill = lambda p, r: ({"1-across": "EAT", "1-down": "TOE"}, [])
+        assert a.judge(cross, {}) == ({"1-across": "TEA", "1-down": "TOE"}, []), a.judge(cross, {})
+        a.blog_fill = lambda p, r: ({"1-across": "TIN", "1-down": "TOE"}, [])
+        assert a.judge(cross, {})[1][0].startswith("disagrees with the file"), a.judge(cross, {})
+    finally:
+        a.blog_fill = real
+    three = {"entries": [
+        {"number": 1, "direction": "across", "length": 3, "position": {"x": 0, "y": 0}},
+        {"number": 1, "direction": "down", "length": 3, "position": {"x": 0, "y": 0}},
+        {"number": 2, "direction": "down", "length": 3, "position": {"x": 2, "y": 0}}]}
+    assert a.lone_clasher(three, {"1-across": "GIS", "1-down": "TOE", "2-down": "ANT"}) == "1-across"
+    assert a.lone_clasher(three, {"1-across": "TIS", "1-down": "TOE", "2-down": "ANT"}) is None   # a tie
+    assert a.lone_clasher(three, {"1-across": "TEA", "1-down": "TOE", "2-down": "ANT"}) is None
+    print("ok   apply_blog_answers reads two-row tables, a Jumbo's omissions and fodder lines")
+
     # The cached fifteensquared posts: a title names the series and the exact number.
     for title, want in [("Financial Times 15,218 by CRUX", ("ftcryptic", 15218)),
                         ("Financial Times 12476/Highlander &#8211; Gentle start", ("ftcryptic", 12476)),
