@@ -429,12 +429,49 @@ def install_blocks():
     infer_engine.OrtInferSession._init_sess_opts = staticmethod(opts)
 
 
+def install_shared():
+    """Have RapidOCR's onnxruntime sessions made once for the same model file and the same options, once: each RapidOCR engine
+    (ocr_clues.engine: ch, en5) builds a detector, a classifier and a recogniser session, and the en5 engine's detector and
+    classifier are the ch engine's model files again (a detector session held 16.2 MB resident, a classifier 2.3, an idle process,
+    glibc heap trimmed). A session is the model and its options and nothing else (its run is safe from several threads, as
+    run_groups already uses it), so the second engine runs the first's: the same outputs, 18.5 MB less in every unit that reads
+    with both readers. CT_SHARE_SESSIONS=0 leaves them."""
+    if os.environ.get("CT_SHARE_SESSIONS") == "0":
+        return
+    try:
+        from rapidocr_onnxruntime.utils import infer_engine
+    except ImportError:
+        return
+    made = infer_engine.InferenceSession
+    if getattr(made, "shared_sessions", None) is not None:
+        return
+    kept = {}
+    lock = threading.Lock()
+
+    def shared(path, sess_options=None, providers=None, *args, **kwargs):
+        try:
+            o = sess_options
+            key = (str(path), repr(providers), o.intra_op_num_threads, o.inter_op_num_threads, o.enable_mem_pattern,
+                   o.enable_cpu_mem_arena, int(o.graph_optimization_level), o.execution_mode, args, tuple(sorted(kwargs)))
+        except (AttributeError, TypeError, ValueError):
+            return made(path, sess_options=sess_options, providers=providers, *args, **kwargs)
+        with lock:
+            got = kept.get(key)
+            if got is None:
+                got = kept[key] = made(path, sess_options=sess_options, providers=providers, *args, **kwargs)
+        return got
+
+    shared.shared_sessions = kept
+    infer_engine.InferenceSession = shared
+
+
 def install():
     """Wrap rapidocr_onnxruntime's TextRecognizer.__call__ once (a no-op where
     it is missing)."""
     if not sys.platform.startswith("linux"):
         return
     install_blocks()
+    install_shared()
     text_recognize = sys.modules.get(TARGET)
     if text_recognize is None:
         try:

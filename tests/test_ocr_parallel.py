@@ -271,4 +271,33 @@ if sys.platform.startswith("linux"):
     Ort._init_sess_opts(1)
     check("CT_BIG_BLOCKS=0 leaves them", [], raised)
 
+    # install_shared(): a second engine's session for the same model file and options is the first's; other options or files
+    # are their own; CT_SHARE_SESSIONS=0 leaves the class as it was.
+    class Opts:
+        def __init__(self, intra=1, arena=False):
+            self.intra_op_num_threads, self.inter_op_num_threads, self.enable_mem_pattern = intra, 1, False
+            self.enable_cpu_mem_arena, self.graph_optimization_level, self.execution_mode = arena, 99, 0
+
+    made = []
+
+    def make(path, sess_options=None, providers=None):
+        made.append(path)
+        return object()
+
+    infer.InferenceSession = make
+    os.environ["CT_SHARE_SESSIONS"] = "0"
+    P.install_shared()
+    check("CT_SHARE_SESSIONS=0 leaves it", make, infer.InferenceSession)
+    del os.environ["CT_SHARE_SESSIONS"]
+    P.install_shared()
+    P.install_shared()
+    one = infer.InferenceSession("det.onnx", sess_options=Opts(), providers=[("CPUExecutionProvider", {"a": 1})])
+    two = infer.InferenceSession("det.onnx", sess_options=Opts(), providers=[("CPUExecutionProvider", {"a": 1})])
+    check("same file and options: one session", True, one is two)
+    check("made once, wrapped once", ["det.onnx"], made)
+    check("other threads: its own", False, one is infer.InferenceSession("det.onnx", sess_options=Opts(2), providers=[("CPUExecutionProvider", {"a": 1})]))
+    check("other file: its own", False, one is infer.InferenceSession("rec.onnx", sess_options=Opts(), providers=[("CPUExecutionProvider", {"a": 1})]))
+    check("no options to read: made as asked", ["det.onnx", "det.onnx", "rec.onnx", "x.onnx"],
+          (infer.InferenceSession("x.onnx", sess_options=None), made)[1])
+
 sys.exit(1 if fails else 0)
