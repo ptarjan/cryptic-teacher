@@ -36,6 +36,7 @@ import os
 import random
 import re
 import socket
+import struct
 import sys
 import tempfile
 import threading
@@ -1031,7 +1032,7 @@ def because(why):
         _WHY.reset(tok)
 
 
-def _log_ask(key, entry, queued=None, served=None):
+def _log_ask(key, entry, queued=None, served=None, data=None, timings=None):
     """One line in vlm_asks.log per real server call the drainer made: when (UTC, as the ask was answered), key, kind, the
     unit that spooled it (so a page's real asks can be tallied against its final outcome), `why=<trigger>` (no spaces) when
     the caller said why (because), and last, when known, ` q=<seconds>` the ask waited in the spool before the server was
@@ -1043,9 +1044,32 @@ def _log_ask(key, entry, queued=None, served=None):
         why = "".join(str(entry.get("why") or "").split())
         with open(p, "a") as f:
             f.write(f"{time.strftime('%H:%M:%S', time.gmtime())} vlm ask {entry.get('unit') or '?'} "
-                    f"{_kind(entry.get('prompt', ''))} {key[:12]}{' why=' + why if why else ''}{seconds_note(queued, served)}\n")
+                    f"{_kind(entry.get('prompt', ''))} {key[:12]}{' why=' + why if why else ''}{seconds_note(queued, served)}"
+                    f"{server_note(data, timings)}\n")
     except OSError:
         pass
+
+
+#: This thread's last server call's `timings` (llama.cpp's own: prompt_n, prompt_ms, predicted_n, predicted_ms).
+_LAST = threading.local()
+
+
+def server_note(data, timings):
+    """` px=<w>x<h>` (the ask's picture, from its PNG header) and ` pn=<prompt tokens> pms=<their ms> gn=<tokens
+    generated> gms=<their ms>` (the server's timings), the tail of an ask's log line after seconds_note's; each
+    left out when unknown. Where an ask's seconds go: the picture's tokens (~ pixels / 1024) are prefill, the
+    reply's decode."""
+    out = ""
+    try:
+        if data[:8] == b"\x89PNG\r\n\x1a\n":
+            out += " px=%dx%d" % struct.unpack(">II", data[16:24])
+    except (TypeError, struct.error):
+        pass
+    for name, key in (("pn", "prompt_n"), ("pms", "prompt_ms"), ("gn", "predicted_n"), ("gms", "predicted_ms")):
+        v = (timings or {}).get(key)
+        if isinstance(v, (int, float)):
+            out += f" {name}={v:.0f}"
+    return out
 
 
 def seconds_note(queued, served):
@@ -1277,9 +1301,10 @@ def _drain_claimed(d, f, claim):
         if got is None:
             raise OSError("entry unreadable")
         began, t0 = time.time(), time.monotonic()
+        _LAST.timings = None
         ask_png(data, got["prompt"], got["max_tokens"], spool=False, held=True)
         _log_ask(key, got, queued=began - got["at"] if isinstance(got.get("at"), (int, float)) else None,
-                 served=time.monotonic() - t0)
+                 served=time.monotonic() - t0, data=data, timings=getattr(_LAST, "timings", None))
     except (RuntimeError, OSError, ValueError, KeyError) as e:
         MISS[0] = f"the ask failed: {cause() or type(e).__name__} ({str(e)[:120]})"
         try:
@@ -1392,6 +1417,7 @@ def ask_png(data, prompt, max_tokens=1500, spool=None, held=False):
             _CAUSE[0] = cause_of(e)
             raise RuntimeError(f"VLM {MODEL} at {URL} failed ({_CAUSE[0]}): {e}") from e
     text = reply["choices"][0]["message"]["content"] or ""
+    _LAST.timings = reply.get("timings") if isinstance(reply.get("timings"), dict) else None
     CACHE.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".part")
     tmp.write_text(text)
@@ -1400,18 +1426,21 @@ def ask_png(data, prompt, max_tokens=1500, spool=None, held=False):
     return text
 
 
-def boxes(img, wins, readings):
+def boxes(img, wins, readings, tight=False):
     """One page box per clue column: the span of every reading's lines in
     that column (`readings`: each reader's columns() output), padded. None
     for a column no reading has lines in. `wins` (windows()) gives the
-    column count."""
+    column count. `tight`: a reader whose lines in the column are the page's prose
+    (prose() of that reader alone) while another reader's are not has no say in
+    the box (see unprosed): the box is the span of the other readers' lines."""
     out = []
     for i in range(len(wins)):
-        got = [line for cols in readings if i < len(cols) for line in cols[i]]
+        here = [cols[i] for cols in readings if i < len(cols)]
+        got = [line for col in (unprosed(here) if tight else here) for line in col]
         if not got:
             out.append(None)
             continue
-        if prose([cols[i] for cols in readings if i < len(cols)]):
+        if prose(here):
             print(f"vlm_reader: no ask for column {i}: lines with no clue count or number, the page's prose",
                   file=sys.stderr)
             SKIPPED_PROSE.append(i)
@@ -1444,6 +1473,16 @@ SKIPPED_PROSE = []
 COUNT_END = re.compile(r"\(\s*[\dIlOoS]{1,2}(?:\s*[,.\-\u2013]\s*[\dIlOoS]{1,2})*\s*[)1l]?\s*[.,]?\s*$")
 #: A line that opens with a clue's number and a word.
 NUMBER_OPENS = re.compile(r"\s*\d{1,2}[.,]?\s+[A-Za-z\"'(]")
+
+
+def unprosed(columns):
+    """`columns` (one clue column as each reader has it) without the readers whose lines there are
+    prose (prose() of that reader alone) when another reader's are not: the readers' windows
+    differ, so one reader's column i can be the page's obituaries and news (the 1968 Telegraph pages:
+    a crop of 2,500 x 950 page pixels for a clue column 475 wide, 16 s of the model's time for
+    one column) where another's is the clue column. Every reader's columns when none or all are prose."""
+    clue = [col for col in columns if not prose([col])]
+    return clue if clue else list(columns)
 
 
 def prose(columns):
@@ -1525,20 +1564,35 @@ def overlap(a, b):
     return inter / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter)
 
 
-def read_columns(scope, img, boxes):
+def asked(image, prompt=None):
+    """Whether the ask of `image` (a PIL crop; `prompt` the read prompt by default) is answered in the cache
+    or queued in the spool already."""
+    key = ask_key(png(image), prompt if prompt is not None else PROMPT.read_text())
+    return (CACHE / f"{key}.txt").exists() or pending(key)
+
+
+def read_columns(scope, img, boxes, instead=None):
     """read_all of each box's crop, except a box that nearly is one this process has read under
     `scope` (a page's name) takes that reading. A Spooled ask does not stop the rest, and a
-    shallow spool's answers are waited for (settled)."""
+    shallow spool's answers are waited for (settled). `instead`: for each box the box an earlier
+    version cut for the same column (None where it is the same): its crop, when that ask is
+    cached or queued, is read in the box's place, so the answers already paid for are found."""
     seen = _NEAR.setdefault(scope, [])
     while len(_NEAR) > NEAR_SCOPES:
         _NEAR.pop(next(iter(_NEAR)))
     snap, errs, boxes = flags(), [], list(boxes)
+    instead = list(instead) if instead is not None else [None] * len(boxes)
 
-    def column(box):
+    def column(box, was=None):
         near = next((t for b, t in seen if overlap(b, box) >= NEAR_BOX), None)
         if near is not None:
             return near
-        text = read(crop(img, box))
+        image = crop(img, box)
+        if was is not None and tuple(was) != tuple(box):
+            before = crop(img, was)
+            if asked(before):
+                image, box = before, was
+        text = read(image)
         if text.strip():
             seen.append((tuple(box), text))
         return text
@@ -1547,7 +1601,7 @@ def read_columns(scope, img, boxes):
     with batched():
         for i, box in enumerate(boxes):
             try:
-                out.append(column(box))
+                out.append(column(box, instead[i]))
             except Spooled as e:
                 errs.append(e)
                 left.add(i)
@@ -1555,7 +1609,7 @@ def read_columns(scope, img, boxes):
     if errs:
         if not settled(snap, errs):
             raise joined(errs)
-        out = [column(box) if i in left else t for i, (box, t) in enumerate(zip(boxes, out))]  # from the cache
+        out = [column(box, instead[i]) if i in left else t for i, (box, t) in enumerate(zip(boxes, out))]  # from the cache
     return out
 
 
@@ -1567,23 +1621,83 @@ def read(image):
     return unhyphen(ask(image, PROMPT.read_text()).strip())
 
 
+#: A line that opens on a clue's number: group 1 the number, group 2 what follows it.
+OPENING = re.compile(r"\s*(\d{1,2})(?!\d)[.,]?\s+(\S.*)")
+
+
+def first_word(text):
+    """The letters, lower case, of the first word of `text` that has any; "" when none."""
+    for w in str(text).split():
+        letters = re.sub(r"[^a-z]", "", w.lower())
+        if letters:
+            return letters
+    return ""
+
+
+def pick_column(readings, lid, candidates):
+    """The index of the one clue column that holds light `lid` ("N-across") as the pick is asked it, else None
+    (the pick is shown every column). `readings`: each reader's columns() output, `candidates`: the readings'
+    texts for the light. The crop must hold the clue, proved from the readers' own words: the number opens a
+    line in no column but this one, in two readers (one line each, standing at the same height), whose first
+    words agree, and one of the candidates opens with that word. A number printed in both lists, a clue one
+    reader lost, or readers whose columns are not the same print never prove it."""
+    number = int(lid.split("-")[0])
+    holds = {}
+    for r, cols in enumerate(readings):
+        for i, col in enumerate(cols):
+            for ln in col:
+                m = OPENING.match(str(ln[4])) if len(ln) > 4 else None
+                if m and int(m.group(1)) == number:
+                    holds.setdefault(i, {}).setdefault(r, []).append((ln, first_word(m.group(2))))
+    if len(holds) != 1:
+        return None
+    i, by = next(iter(holds.items()))
+    if len(by) < 2 or any(len(v) != 1 for v in by.values()):
+        return None
+    lines = [v[0] for v in by.values()]
+    if any(min(a[0][1], b[0][1]) <= max(a[0][0], b[0][0]) for a in lines for b in lines):
+        return None
+    heads = [w for _, w in lines]
+    agreed = {w for w in heads if w and heads.count(w) >= 2}
+    return i if agreed & {first_word(c) for c in candidates} else None
+
+
+def union_box(boxes_):
+    """The box round `boxes_` (x0, y0, x1, y1)."""
+    return (min(b[0] for b in boxes_), min(b[1] for b in boxes_), max(b[2] for b in boxes_), max(b[3] for b in boxes_))
+
+
 def pick(img, wins, readings, lid, candidates):
-    """The model's text for one clue (light "N-across"), shown the clue
-    columns and the readers' differing readings; None when it finds none."""
+    """The model's text for one clue (light "N-across"), shown the clue columns
+    and the readers' differing readings; None when it finds none. The ask an
+    earlier version made (every reader's lines, every column) is the one used
+    when it is cached or queued. Otherwise the model is shown the one column
+    that holds the clue (pick_column) when the readers prove it there, else
+    the columns without a reader's prose (boxes' `tight`)."""
     cols = [b for b in boxes(img, wins, readings) if b]
     if not cols:
         return None
-    box = (min(b[0] for b in cols), min(b[1] for b in cols), max(b[2] for b in cols), max(b[3] for b in cols))
-    return pick_in(crop(img, box), lid, candidates)
+    before = crop(img, union_box(cols))
+    if asked(before, pick_prompt(lid, candidates)):
+        return pick_in(before, lid, candidates)
+    tight = boxes(img, wins, readings, tight=True)
+    only = pick_column(readings, lid, candidates)
+    if only is not None and only < len(tight) and tight[only]:
+        return pick_in(crop(img, tight[only]), lid, candidates)
+    return pick_in(crop(img, union_box([b for b in tight if b] or cols)), lid, candidates)
+
+
+def pick_prompt(lid, candidates):
+    """The prompt of pick_in's ask for light `lid` shown `candidates`."""
+    number, direction = lid.split("-")
+    listed = "\n".join(f"{i}. {c}" for i, c in enumerate(dict.fromkeys(candidates), 1)) or "(none)"
+    return PICK_PROMPT.read_text().format(number=number, direction=direction,
+                                          heading=direction.upper(), candidates=listed)
 
 
 def pick_in(image, lid, candidates):
     """pick() shown an image of the clue columns already cropped."""
-    number, direction = lid.split("-")
-    listed = "\n".join(f"{i}. {c}" for i, c in enumerate(dict.fromkeys(candidates), 1)) or "(none)"
-    prompt = PICK_PROMPT.read_text().format(number=number, direction=direction,
-                                            heading=direction.upper(), candidates=listed)
-    text = ask(image, prompt, max_tokens=200).strip().strip('"').strip()
+    text = ask(image, pick_prompt(lid, candidates), max_tokens=200).strip().strip('"').strip()
     if not text or text.upper().startswith("NONE"):
         return None
     return unhyphen(text.splitlines()[0].strip())

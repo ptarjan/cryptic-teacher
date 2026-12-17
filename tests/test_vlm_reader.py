@@ -335,6 +335,78 @@ check("another page's columns are never reused", ["text4"],
       vlm.read_columns("p#2", None, [(100, 50, 846, 2052)]))
 vlm.read, vlm.crop = read_kept, crop_kept
 
+# TIGHT_CROP: a reader whose lines in a column are the page's prose, while another reader's are the clues, does not widen the
+# crop (Telegraph 1968-07-16: one reader's window began left of the clue column, its column 0 the obituaries: a 2,500 x 950 px crop
+# for a column 475 wide).
+_prose_rd = [_lines(_race)]
+_clue_rd = [_lines(_clues[:6], x0=230)]
+check("tight boxes span the readers whose lines are not prose; the old boxes span them all",
+      ((220, 10, 400, 205), (5, 10, 400, 300)),
+      (vlm.boxes(img, [(10, 200, 390, 0)], [_prose_rd, _clue_rd], tight=True)[0],
+       vlm.boxes(img, [(10, 200, 390, 0)], [_prose_rd, _clue_rd])[0]))
+check("tight boxes are the old boxes where no reader or every reader is prose",
+      (vlm.boxes(img, [(10, 200, 390, 0)], [_clue_rd, _clue_rd]), vlm.boxes(img, [(10, 200, 390, 0)], [_prose_rd, _prose_rd]),
+       vlm.boxes(img, [(10, 200, 390, 0)], [_clue_rd]), vlm.boxes(img, [(10, 200, 390, 0)], [_clue_rd], tight=True)),
+      (vlm.boxes(img, [(10, 200, 390, 0)], [_clue_rd, _clue_rd], tight=True),
+       vlm.boxes(img, [(10, 200, 390, 0)], [_prose_rd, _prose_rd], tight=True),
+       vlm.boxes(img, [(10, 200, 390, 0)], [_clue_rd]), vlm.boxes(img, [(10, 200, 390, 0)], [_clue_rd])))
+
+# A column read in the box the earlier version cut is read from the cache or the spool when that ask is held there; else in the new box.
+read_kept, crop_kept, asked_kept = vlm.read, vlm.crop, vlm.asked
+read_log = []
+vlm.crop = lambda im, box: tuple(box)
+vlm.read = lambda c: read_log.append(c) or "text"
+vlm.asked = lambda image, prompt=None: image == (0, 0, 500, 500)
+vlm.read_columns("held#1", None, [(10, 10, 300, 300)], instead=[(0, 0, 500, 500)])
+vlm.read_columns("held#2", None, [(10, 10, 300, 300)], instead=[(0, 0, 600, 600)])
+vlm.read_columns("held#3", None, [(10, 10, 300, 300)], instead=[(10, 10, 300, 300)])
+vlm.read_columns("held#4", None, [(10, 10, 300, 300)])
+check("a column's earlier crop is read when its ask is held, the new one when not (or when it is the same)",
+      [(0, 0, 500, 500), (10, 10, 300, 300), (10, 10, 300, 300), (10, 10, 300, 300)], read_log)
+vlm.read, vlm.crop = read_kept, crop_kept
+
+# pick_column: the one column the readers prove holds the clue.
+def _rd(texts, y=100, x0=10):
+    return [[(y, y + 20, x0, x0 + 190, texts[0]), (y + 30, y + 50, x0, x0 + 190, "8 Another one (4)")],
+            [(y + 30 * k, y + 30 * k + 20, 220, 400, f"{9 + k} Elsewhere in print (6)") for k in range(3)]]
+_a, _b = _rd(["7 Quick flight (5)"]), _rd(["7 Quick flite (5)"])
+check("a number two readers open a line on in one column, a candidate opening with their word, names that column",
+      (0, None, None, None, None, None),
+      (vlm.pick_column([_a, _b], "7-down", ["Quick flight (5)"]),
+       vlm.pick_column([_a], "7-down", ["Quick flight (5)"]),                      # one reader is no proof
+       vlm.pick_column([_a, _b], "7-down", ["Zebra crossing (5)"]),                # no candidate opens so
+       vlm.pick_column([_a, _rd(["7 Quick flite (5)"], y=300)], "7-down", ["Quick flight (5)"]),  # not the same line
+       vlm.pick_column([_a, _b[:1] + [_b[1] + [(100, 120, 230, 400, "7 Other seven (3)")]]], "7-down", ["Quick flight (5)"]),  # in two columns
+       vlm.pick_column([_a, _rd(["7 Slow flite (5)"])], "7-down", ["Quick flight (5)"])))  # the readers' words differ
+check("a number printed twice in a reader's column names no column",
+      None, vlm.pick_column([[_a[0] + [(200, 220, 10, 200, "7 Another seven (4)")]] + _a[1:],
+                              [_b[0] + [(200, 220, 10, 200, "7 Another seven (4)")]] + _b[1:]], "7-down", ["Quick flight (5)"]))
+
+# pick(): the ask an earlier version made, when held; else the one column; else the columns without a reader's prose.
+pick_kept, asked_kept2, crop_kept2 = vlm.pick_in, vlm.asked, vlm.crop
+seen_in = []
+vlm.crop = lambda im, box: tuple(box)
+vlm.pick_in = lambda image, lid, cands: seen_in.append(image) or "text"
+_wins = [(10, 200, 390, 0), (200, 390, 390, 0)]
+_before = vlm.union_box([b for b in vlm.boxes(img, _wins, [_a, _b]) if b])
+vlm.asked = lambda image, prompt=None: image == _before
+vlm.pick(img, _wins, [_a, _b], "7-down", ["Quick flight (5)"])
+vlm.asked = lambda image, prompt=None: False
+vlm.pick(img, _wins, [_a, _b], "7-down", ["Quick flight (5)"])
+vlm.pick(img, _wins, [_a, _b], "7-down", ["Zebra (5)"])
+check("pick asks the earlier union when held, else the one column that holds the clue, else the union",
+      [_before, vlm.boxes(img, _wins, [_a, _b], tight=True)[0], vlm.union_box([b for b in vlm.boxes(img, _wins, [_a, _b], tight=True) if b])],
+      seen_in)
+vlm.pick_in, vlm.asked, vlm.crop = pick_kept, asked_kept2, crop_kept2
+vlm.asked = asked_kept
+
+# The ask log line says where the seconds went: the picture's size and the server's own timings.
+_head = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + (800).to_bytes(4, "big") + (2400).to_bytes(4, "big")
+check("an ask's log line names its picture and the server's timings; unknown ones are left out",
+      (" px=800x2400 pn=2054 pms=3084 gn=447 gms=11159", " px=800x2400", " pn=5", ""),
+      (vlm.server_note(_head, {"prompt_n": 2054, "prompt_ms": 3083.6, "predicted_n": 447, "predicted_ms": 11159.3}),
+       vlm.server_note(_head, None), vlm.server_note(b"junk", {"prompt_n": 5}), vlm.server_note(None, {})))
+
 # The pick fills a blank with the reply's words, its count cut off; a reply
 # of no words, or none, leaves it blank.
 texts = {"ch": "ACROSS\n1 Stop thief (4)\nDOWN\n2 Kettle (3)", "en5": "ACROSS\n1 Stop chief (4)\nDOWN\n2 Kettle (3)"}

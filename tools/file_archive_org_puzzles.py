@@ -22673,11 +22673,12 @@ def cut_laid(text, seen, rivals):
     return new if all(_missing_word(letters, s[0], s[1]) == (True, None) for s in group) else text
 
 
-def vlm_boxes_reach(img, wins, columns, d, hit):
+def vlm_boxes_reach(img, wins, columns, d, hit, tight=False):
     """vlm.boxes(img, wins, columns), each column's crop moved out at its right edge (edge_reach) to the far end of the lines the
     page's wider cached windows read longer: the crop is the span of the lines the window read, so a window that ended inside the print
-    showed the VLM the same short lines. The same boxes with no wider line, so no ask moves."""
-    boxes = vlm.boxes(img, wins, columns)
+    showed the VLM the same short lines. The same boxes with no wider line, so no ask moves. `tight`: vlm.boxes' tight boxes (a reader
+    whose lines in a column are the page's prose, while another's are not, does not widen the crop)."""
+    boxes = vlm.boxes(img, wins, columns, tight=tight)
     windows = cached_windows(d, hit)
     if len(windows) < 2:
         return boxes
@@ -26684,8 +26685,14 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         try:
             only = columns_with(list(cols.values()), vlm_for) if vlm_for else None
             # No weak light in any column: nothing for the VLM to read.
-            asked = "\n".join(vlm.read_columns(f"{d}#{n}", img, [box for i, box in enumerate(vlm_boxes_reach(img, wins, list(cols.values()), d, hit))
-                                                                 if box and (only is None or i in only)])) if only is None or only else None
+            # TIGHT_CROP: the crop a column is asked in leaves out a reader's prose lines (vlm_boxes_reach `tight`); a column whose
+            # crop of every reader's lines is cached or queued is read in that crop as before (read_columns `instead`), so no answer
+            # already paid for is asked again.
+            tight = vlm_boxes_reach(img, wins, list(cols.values()), d, hit, tight=True)
+            before = vlm_boxes_reach(img, wins, list(cols.values()), d, hit)
+            kept = [i for i, box in enumerate(before) if box and (only is None or i in only)]
+            asked = "\n".join(vlm.read_columns(f"{d}#{n}", img, [tight[i] or before[i] for i in kept], instead=[before[i] for i in kept])) \
+                if only is None or only else None
             if asked is not None:
                 texts["vlm"] = vlm_note_cut("\n".join(numbered_heading(t) or t for t in asked.splitlines()))
         except RuntimeError:
