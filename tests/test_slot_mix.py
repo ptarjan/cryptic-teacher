@@ -6,6 +6,7 @@
 import json
 import os
 import tempfile
+import time
 import types
 
 import _path  # puts tools/ on sys.path
@@ -70,11 +71,11 @@ check("measured poor: no slot, no exploring", POOR not in split.slots and POOR n
 with tempfile.TemporaryDirectory() as d:
     path = os.path.join(d, "q.defer")
     key = ("telegraph", "a/1950-01-01", "read")
-    Q.keep_defers(path, {key: 2}, {}, {key: 321.46})
+    Q.keep_defers(path, {key: 2}, {key: time.monotonic() + 60}, {key: 321.46})
     runs, until, secs = Q.last_defers(path)
     check("deferred seconds kept", runs == {key: 2} and secs == {key: 321.5}, runs, secs)
     with open(path, "w") as f:
-        json.dump([[list(key), 1, 0]], f)
+        json.dump([[list(key), 1, time.time() + 60]], f)
     runs, until, secs = Q.last_defers(path)
     check("an older file has no seconds", runs == {key: 1} and secs == {}, runs, secs)
 

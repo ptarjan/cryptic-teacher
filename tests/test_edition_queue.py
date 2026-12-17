@@ -3734,6 +3734,7 @@ with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
 check("spool on, spool below max: reads start despite the drainer's mark", (3, 0),
       (sum(" start " in l for l in log.read_text().splitlines()), err.getvalue().count("vlm-bound:")))
 vlm_reader.spooled = lambda: [f"k{i}" for i in range(10)]
+eq.ask_yield_path().unlink(missing_ok=True); eq._ASK_YIELD[:] = [None, {}]  # the three reads above asked nothing: reads that may ask, not asks_nothing ones
 log.unlink(missing_ok=True)
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
