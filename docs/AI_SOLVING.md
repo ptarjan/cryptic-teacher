@@ -99,7 +99,9 @@ the GPU host (`tools/ocr_clues.py`):
 - **A vision-language model.** It runs in `tools/vlm_reader.py` at temperature
   0 and does two jobs. `tools/vlm_column_prompt.md` asks it to transcribe a
   whole clue column exactly as printed, and that reading becomes one more
-  voter. `tools/vlm_pick_prompt.md` shows it a clue the other readers disagree
+  voter (`tools/vlm_clues_prompt.md` asks for only the named clues of a column
+  when the lists print counts and the readers left only some lights unsettled:
+  most of a read's seconds are the reply's tokens). `tools/vlm_pick_prompt.md` shows it a clue the other readers disagree
   on, together with their readings, and asks it to repeat the right one or to
   copy the clue from the image itself. Both prompts insist it must not
   "correct" an odd clue, because cryptic clues are odd on purpose. The VLM

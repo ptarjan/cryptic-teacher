@@ -8957,6 +8957,19 @@ check("a lost number does not widen the ask to every column", {1},
       f.columns_with([[colA, colB, colC]], ["6-across", "9-down"]))
 check("the 1930 page still reads every column for a lost number", None,
       f.columns_with([[colA, colB, colC]], ["9-down"], True))
+# ASK_NUMBERS: the numbers the VLM is asked to write out of each column it is asked about.
+colD = [(0, 10, 60, 110, "6 Fish in the sea (5)"), (12, 22, 60, 110, "9 Cat on a mat (5)"), (24, 34, 60, 110, "12 Cow (3)")]
+check("a column is asked for the weak lights' numbers that open a line in it, ascending, once each",
+      ([6, 12], [], [1]),
+      (f.numbers_in([[colA, colD, colC]], ["12-down", "6-across", "6-down", "40-across"], 1),
+       f.numbers_in([[colA, colD, colC]], ["6-across"], 2),
+       f.numbers_in([[colA, colD, colC]], ["1-across", "2-down"], 0)))
+check("a number in two readings' lines of the column counts once", [6],
+      f.numbers_in([[colA, colD, colC], [colA, colB, colC]], ["6-across"], 1))
+check("a page whose lists print counts is asked for named clues, one that prints none (1930-33 Times) is read whole",
+      (True, False, False),
+      (f.lists_counted({"ch": "ACROSS\n1 Bird in a tree (5)\n6 Fish in the sea (5)\n9 Cat on a mat (3)"}),
+       f.lists_counted({"ch": "ACROSS\n1 Bird in a tree\n6 Fish in the sea\n9 Cat on a mat (3)"}), f.lists_counted({})))
 asked = []
 def fake_page(d, found, hit, sols, vlm_for=False):
     asked.append(vlm_for)

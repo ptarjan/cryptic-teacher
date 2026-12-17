@@ -335,6 +335,38 @@ check("another page's columns are never reused", ["text4"],
       vlm.read_columns("p#2", None, [(100, 50, 846, 2052)]))
 vlm.read, vlm.crop = read_kept, crop_kept
 
+# ASK_NUMBERS: a column asked for named clues is asked for those clues only; a held whole-column ask is read as before.
+check("the narrow prompt names the clue numbers, ascending, once each",
+      ("7", "7, 17 and 22"), (vlm.clues_prompt([7, 7]).split("numbered ")[1].split(",")[0].split(" exactly")[0],
+                              vlm.clues_prompt([22, 7, 17]).split("numbered ")[1].split(", exactly")[0]))
+check("the narrow prompt is a read in the log and the counts; the readings' version does not move",
+      ("read", "read", "other", vlm.version()),
+      (vlm._kind(vlm.clues_prompt([7, 9])), vlm._kind(vlm.PROMPT.read_text()), vlm._kind("something else"),
+       __import__("hashlib").sha1(vlm.MODEL.encode() + vlm.PROMPT.read_bytes() + vlm.PICK_PROMPT.read_bytes()).hexdigest()[:10]))
+read_kept, crop_kept, asked_kept, clues_kept = vlm.read, vlm.crop, vlm.asked, vlm.read_clues
+read_log = []
+vlm.crop = lambda im, box: tuple(box)
+vlm.read = lambda c: read_log.append(("whole", c)) or "whole text"
+vlm.read_clues = lambda c, nums: read_log.append(("clues", c, tuple(nums))) or "7 Seven (3)"
+vlm.asked = lambda image, prompt=None: image == (0, 0, 500, 500)
+got = vlm.read_columns("narrow#1", None, [(10, 10, 300, 300), (0, 0, 500, 500), (600, 10, 900, 300), (600, 400, 900, 700)],
+                       numbers=[[7, 9], [7], None, []])
+check("a column with numbers is asked for them, one whose whole-column ask is held or with none named is read whole",
+      [("clues", (10, 10, 300, 300), (7, 9)), ("whole", (0, 0, 500, 500)), ("whole", (600, 10, 900, 300)), ("whole", (600, 400, 900, 700))],
+      read_log)
+read_log.clear()
+vlm.read_columns("narrow#2", None, [(10, 10, 300, 300)], numbers=[[7, 9]])
+vlm.read_columns("narrow#2", None, [(12, 12, 302, 302)], numbers=[[9]])        # a near box, numbers inside the earlier ones
+vlm.read_columns("narrow#2", None, [(12, 12, 302, 302)], numbers=[[9, 11]])    # a number the earlier ask left out
+vlm.read_columns("narrow#2", None, [(12, 12, 302, 302)])                       # the whole column
+check("a narrow reading serves a near-identical box only for numbers it was asked for, never for the whole column",
+      [("clues", (10, 10, 300, 300), (7, 9)), ("clues", (12, 12, 302, 302), (9, 11)), ("whole", (12, 12, 302, 302))], read_log)
+read_log.clear()
+vlm.read_columns("narrow#3", None, [(10, 10, 300, 300)], instead=[(0, 0, 500, 500)], numbers=[[7]])
+check("the earlier version's whole-column crop, held, is read whole even when numbers are named",
+      [("whole", (0, 0, 500, 500))], read_log)
+vlm.read, vlm.crop, vlm.asked, vlm.read_clues = read_kept, crop_kept, asked_kept, clues_kept
+
 # TIGHT_CROP: a reader whose lines in a column are the page's prose, while another reader's are the clues, does not widen the
 # crop (Telegraph 1968-07-16: one reader's window began left of the clue column, its column 0 the obituaries: a 2,500 x 950 px crop
 # for a column 475 wide).

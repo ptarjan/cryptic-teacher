@@ -63,6 +63,9 @@ _RESOLVED = [False]
 MODEL = os.environ.get("VLM_READER_MODEL", "qwen3.8-vl-27b")
 PROMPT = TOOLS / "vlm_column_prompt.md"
 PICK_PROMPT = TOOLS / "vlm_pick_prompt.md"
+#: The read prompt for a column asked about named clues only (read_clues). Not in version(): a ledger row's stamp
+#: is the readings' version, and this prompt gives the same readings of the clues it names.
+CLUES_PROMPT = TOOLS / "vlm_clues_prompt.md"
 CACHE = Path(os.environ.get("CT_VLM_CACHE") or os.path.expanduser("~/.cache/vlm_reader"))  # CT_VLM_CACHE: an offline A/B's own (empty) cache
 #: The scans print ~17px a line; the model reads them better twice the size.
 UPSCALE = 2
@@ -745,7 +748,7 @@ def _moved_to_other():
 
 def _kind(prompt):
     """Which ask `prompt` is: read() or pick_in()'s."""
-    if prompt == PROMPT.read_text():
+    if prompt == PROMPT.read_text() or prompt.startswith(CLUES_PROMPT.read_text().split("{", 1)[0]):
         return "read"
     return "pick" if prompt.startswith(PICK_PROMPT.read_text().split("{", 1)[0]) else "other"
 
@@ -1571,37 +1574,43 @@ def asked(image, prompt=None):
     return (CACHE / f"{key}.txt").exists() or pending(key)
 
 
-def read_columns(scope, img, boxes, instead=None):
+def read_columns(scope, img, boxes, instead=None, numbers=None):
     """read_all of each box's crop, except a box that nearly is one this process has read under
     `scope` (a page's name) takes that reading. A Spooled ask does not stop the rest, and a
     shallow spool's answers are waited for (settled). `instead`: for each box the box an earlier
     version cut for the same column (None where it is the same): its crop, when that ask is
-    cached or queued, is read in the box's place, so the answers already paid for are found."""
+    cached or queued, is read in the box's place, so the answers already paid for are found.
+    `numbers`: for each box the clue numbers wanted of it (None or empty: the whole column). A column whose whole-column ask
+    is cached or queued is read as before (that answer names every clue); else the model is asked for those clues only
+    (read_clues). A narrow reading stands in for a near-identical box only when it names every number now wanted."""
     seen = _NEAR.setdefault(scope, [])
     while len(_NEAR) > NEAR_SCOPES:
         _NEAR.pop(next(iter(_NEAR)))
     snap, errs, boxes = flags(), [], list(boxes)
     instead = list(instead) if instead is not None else [None] * len(boxes)
+    numbers = [tuple(n) if n else None for n in numbers] if numbers is not None else [None] * len(boxes)
 
-    def column(box, was=None):
-        near = next((t for b, t in seen if overlap(b, box) >= NEAR_BOX), None)
+    def column(box, was=None, want=None):
+        near = next((t for b, t, got in seen if overlap(b, box) >= NEAR_BOX and (got is None or want and set(want) <= set(got))), None)
         if near is not None:
             return near
         image = crop(img, box)
         if was is not None and tuple(was) != tuple(box):
             before = crop(img, was)
             if asked(before):
-                image, box = before, was
-        text = read(image)
+                image, box, want = before, was, None
+        if want and asked(image):
+            want = None  # the whole column is held (or queued) already: its answer names every clue
+        text = read_clues(image, want) if want else read(image)
         if text.strip():
-            seen.append((tuple(box), text))
+            seen.append((tuple(box), text, want))
         return text
 
     out, left = [], set()
     with batched():
         for i, box in enumerate(boxes):
             try:
-                out.append(column(box, instead[i]))
+                out.append(column(box, instead[i], numbers[i]))
             except Spooled as e:
                 errs.append(e)
                 left.add(i)
@@ -1609,8 +1618,25 @@ def read_columns(scope, img, boxes, instead=None):
     if errs:
         if not settled(snap, errs):
             raise joined(errs)
-        out = [column(box, instead[i]) if i in left else t for i, (box, t) in enumerate(zip(boxes, out))]  # from the cache
+        out = [column(box, instead[i], numbers[i]) if i in left else t for i, (box, t) in enumerate(zip(boxes, out))]  # from the cache
     return out
+
+
+def clues_prompt(numbers):
+    """CLUES_PROMPT for the clue `numbers` (ints, any order): "7, 17 and 22"."""
+    nums = [str(n) for n in sorted(set(int(n) for n in numbers))]
+    return CLUES_PROMPT.read_text().format(numbers=", ".join(nums[:-1]) + " and " + nums[-1] if len(nums) > 1 else nums[0])
+
+
+def read_clues(image, numbers):
+    """read() of a column asked for the clues numbered `numbers` only: the model writes out those clues (and the headings
+    printed in the picture) and leaves the rest of the column's print unwritten, which is most of a read's seconds (a
+    reply token costs ~25 times a picture token's prefill). Cached by its own prompt, which names the numbers."""
+    return unhyphen(ask(image, clues_prompt(numbers), max_tokens=READ_CLUES_TOKENS).strip())
+
+
+#: read_clues' reply cap: a few clues of a few lines each.
+READ_CLUES_TOKENS = 800
 
 
 def read(image):

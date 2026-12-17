@@ -17783,6 +17783,22 @@ def columns_with(cols, lights, all_if_lost=False):
     return None if all_if_lost and not seen >= want else got
 
 
+def numbers_in(cols, lights, i):
+    """The clue numbers of `lights` ("N-across") that open a line in column `i` of any reading in `cols` (each reading's
+    columns() output), ascending: columns_with's test, number by number. ASK_NUMBERS: the clues the VLM is asked to
+    write out of that column (vlm.read_columns `numbers`); a number printed in both lists stays one number, and the
+    reply holds both clues, as the whole column's would."""
+    want = {int(lid.split("-")[0]) for lid in lights}
+    text = "\n".join(column_text([c[i]]) for c in cols if i < len(c))
+    return sorted({int(m.group(1)) for m in re.finditer(r"^\s*(\d{1,2})\b", text, re.M)} & want)
+
+
+def lists_counted(texts):
+    """Whether a reading in `texts` ({reader: text}) closes more than VLM_PLAIN_COUNTED clues on a count: the page's lists print
+    counts (vlm_laid_plain's own test of a page that prints none)."""
+    return any(len(vlm_clues(t)) > VLM_PLAIN_COUNTED for t in texts.values())
+
+
 def why_lights(lights, blank=(), cap=6):
     """A space-free list of `lights` ("12-across" -> "12a") for vlm_asks.log's why= field, each
     marked "(blank)" when in `blank`, else "(unsettled)"; at most `cap`, then "+N"."""
@@ -26691,7 +26707,16 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             tight = vlm_boxes_reach(img, wins, list(cols.values()), d, hit, tight=True)
             before = vlm_boxes_reach(img, wins, list(cols.values()), d, hit)
             kept = [i for i, box in enumerate(before) if box and (only is None or i in only)]
-            asked = "\n".join(vlm.read_columns(f"{d}#{n}", img, [tight[i] or before[i] for i in kept], instead=[before[i] for i in kept])) \
+            # ASK_NUMBERS: a column asked for named lights is asked for those clues only (vlm.read_clues). The reply was the whole
+            # column, ~3/4 of a read's seconds, and the clues it is asked for are the ones the readers left unsettled (the 12-17 log:
+            # their blocks are ~1/6 of the column's text; the other clues stand on the readers' own agreement). A column whose
+            # whole-column ask is held or queued is read as before, so no answer already paid for is asked again.
+            # A page whose lists print no counts (the 1930-33 Times) keeps the whole-column ask: vlm_laid_plain lays a blank light's clue
+            # from the reply's place in the list, between its neighbours' entries, which a reply of named clues lacks.
+            counted = lists_counted(texts)
+            wanted = [numbers_in(list(cols.values()), vlm_for, i) for i in kept] if only and counted else None
+            asked = "\n".join(vlm.read_columns(f"{d}#{n}", img, [tight[i] or before[i] for i in kept], instead=[before[i] for i in kept],
+                                               numbers=wanted)) \
                 if only is None or only else None
             if asked is not None:
                 texts["vlm"] = vlm_note_cut("\n".join(numbered_heading(t) or t for t in asked.splitlines()))
