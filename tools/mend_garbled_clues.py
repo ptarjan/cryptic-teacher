@@ -685,6 +685,10 @@ def _restoration_in(e, times, rivals=()):
         printed = whole[len(head):]
         if _unknown(printed) < _unknown(rest):
             rest = printed
+        # a mark between the two halves is held by both, at the end of the one and the start of the other: it is set once
+        if rest and not _key(head[-1][1].split()[-1]):
+            words = rest[0][1].split()
+            rest = [(rest[0][0], " ".join(words[next(i for i, w in enumerate(words) if _key(w)):])), *rest[1:]]
         new = [*head, *rest]
         if any(a[0] == b[0] for a, b in zip(new, new[1:])):
             return None, None, "a word is read twice in a row", whole_text
