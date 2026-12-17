@@ -49,7 +49,7 @@ check("unmeasured: oldest read first, ahead of the never-read page", Q.again_for
 check("such a read is a class of its own", Q.reads_class(old) == "again" and Q.never_read_unit(old))
 check("a page that left nothing unsaved is not", Q.reads_class(new) == "new" and not Q.again_first(fix))
 Q.CLASS_YIELD = paying(40, 10)
-check("paying better than never-read reads: ahead", Q.again_forward(reads) == [fix, old, late, new])
+check("paying better than never-read reads: ahead, the reason that pays first (an unseen one at the never-read rate)", Q.again_forward(reads) == [fix, late, old, new], Q.again_forward(reads))
 Q.CLASS_YIELD = paying(5, 30)
 check("paying worse: the plan's order", Q.again_forward(reads) == reads)
 check("paying worse: an ordinary reread", not Q.never_read_unit(old) and Q.reads_class(old) != "again")

@@ -2897,7 +2897,8 @@ def again_forward(reads):
     hours = sum(c[3] for c in first.values())
     bar = sum(c[2] for c in first.values()) / hours if hours > 0 and any(c[4] for c in counts.values()) else 0.0
     worth = {g: first_reads.value(counts, g) for g in {first_reads.group_of(u["rel"]) for u in mine}}
-    mine.sort(key=lambda u: (-worth[first_reads.group_of(u["rel"])], u["again"]))
+    rates, never = CLASS_YIELD.again_rates()
+    mine.sort(key=lambda u: (-rates.get(u.get("reason") or "", never), -worth[first_reads.group_of(u["rel"])], u["again"]))
     good = [u for u in mine if worth[first_reads.group_of(u["rel"])] >= bar]
     return rest[:at] + good + rest[at:end] + mine[len(good):] + rest[end:]
 
@@ -3261,9 +3262,7 @@ def fix_split(rows, due, ceiling, cap, now, past=None):
     if earners:
         mine = sum(a for _, _, a in earners)
         budget = fix_quota(sum(rate * a for rate, _, a in earners) / mine, new, ceiling) - explore
-        for _rate, r, a in earners:
-            slots[r] = max(0, min(a, budget))
-            budget -= slots[r]
+        slots = spread_slots(budget, earners)
     elif rated and not need:
         slots[rated[0][1]] = 1  # the class keeps its one slot, for the best of what is due
     return FixSplit(explore, {r: k for r, k in slots.items() if k > 0}, need)
@@ -3369,6 +3368,40 @@ def poor_reasons(rows, now, past):
                      if measured(n, hrs, wrote, never) and reason_rate(wrote, hrs) < never)
 
 
+def spread_slots(budget, earners):
+    """{reason: slots} of `budget` slots shared among `earners` ((rate, reason, most it may hold), best rate first) in proportion to
+    their rates, largest remainders first, none above its own most; what a reason's most leaves over goes down the list in rate
+    order. 12-17: the best reason took the whole budget up to its cap (4 of 4 slots to one reason of 13 that write 5-9 a unit-hour,
+    with 328 reads of one waiting), so none of the others held a slot however well they paid."""
+    if budget <= 0 or not earners:
+        return {}
+    total = sum(rate for rate, _r, _a in earners)
+    want = [budget * rate / total if total > 0 else budget / len(earners) for rate, _r, _a in earners]
+    got = [min(a, int(w)) for w, (_rate, _r, a) in zip(want, earners)]
+    order = sorted(range(len(earners)), key=lambda i: (-(want[i] - int(want[i])), i))
+    for i in order + list(range(len(earners))) * budget:
+        if sum(got) >= budget or all(g >= e[2] for g, e in zip(got, earners)):
+            break
+        if got[i] < earners[i][2]:
+            got[i] += 1
+    return {r: g for g, (_rate, r, _a) in zip(got, earners) if g > 0}
+
+
+def again_rates(rows, now, past):
+    """{reason: new puzzles per unit-hour} of the reasons seen (fix_seen: the fix and "again" rows) as fix_split rates them (reason_rate:
+    the prior of CLASS_PRIOR_RATE for a unit-hour, so a reason with a handful of reads is neither banned nor favoured on noise). The
+    rows of the last CLASS_HOURS alone rate a reason with FIRST_READS reads in them (a reason that gave out is read as it is now),
+    `past` (the reads that left the window) the rest. again_forward gives a reason not seen the never-read class's rate: no better
+    and no worse than what it would stand behind."""
+    recent, every = fix_seen(rows, now), fix_seen(rows, now, past)
+    out = {}
+    for r, (n, wrote, hrs) in every.items():
+        if recent.get(r, (0,))[0] >= FIRST_READS:
+            n, wrote, hrs = recent[r]
+        out[r] = reason_rate(wrote, hrs)
+    return out
+
+
 def owed_reason(slots, live, left):
     """The first reason of `slots` (fix_split's awards, best rate first) whose awarded slots stand unfilled (`live`: its running reads) while a
     read of it is still to start (`left`: its reads not yet tried, fix_due), or None: a slot freed now is owed to it."""
@@ -3421,6 +3454,7 @@ class ClassYield:
         self.past_path, self.past = past_path, {}
         self.again = None
         self.poor = None
+        self.rated = None
         self.lock = threading.Lock()
 
     def load(self):
@@ -3536,6 +3570,16 @@ class ClassYield:
                 self.load()
                 self.poor = (now, poor_reasons(self.rows, now, self.past))
         return self.poor[1]
+
+    def again_rates(self):
+        """(again_rates of the rows now, the never-read class's rate as the default), worked out once a minute: asked for the plan."""
+        now = self.clock()
+        if self.rated is None or not 0 <= now - self.rated[0] < 60:
+            with self.lock:
+                self.load()
+                never = class_rate(self.rows, "new", now)
+                self.rated = (now, again_rates(self.rows, now, self.past), never)
+        return self.rated[1], self.rated[2]
 
     def solution_outranked(self, reason, fix):
         """Whether solution reason `reason` rates below fix reason `fix` (solution_outranked)."""

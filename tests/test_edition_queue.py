@@ -4939,6 +4939,38 @@ check("doubt_listener_reads: with no set given, the Listener's share of _DOUBTED
 eq._DOUBTED.clear()
 eq._DOUBTED.update(_keep_doubted)
 
+# 12-17: "again" reads go by their reason's measured rate (again_rates), and the fix slots are spread over the earning reasons (spread_slots).
+# Live ledger of 12-17 06:00 (13 due reasons writing 5-9 an hour, never-read 2.96): the best took the whole budget of 4 slots to its cap.
+check("spread_slots: no budget, no earners, no slots", [{}, {}], [eq.spread_slots(0, [(5.0, "a", 4)]), eq.spread_slots(4, [])])
+check("spread_slots: one earner takes up to its own most", {"a": 2}, eq.spread_slots(4, [(5.0, "a", 2)]))
+check("spread_slots: four slots over earners of 8.6, 8.5, 7.9, 7.8 and 5 more: one each to the first four", {"a": 1, "b": 1, "c": 1, "d": 1},
+      eq.spread_slots(4, [(8.6, "a", 4), (8.5, "b", 4), (7.9, "c", 4), (7.8, "d", 4), (5.0, "e", 4), (4.0, "f", 4)]))
+check("spread_slots: a reason far ahead of the rest holds more, up to its most", {"a": 3, "b": 1},
+      eq.spread_slots(4, [(20.0, "a", 3), (2.0, "b", 4)]))
+check("spread_slots: what a most leaves over goes down the list", {"a": 1, "b": 3}, eq.spread_slots(4, [(9.0, "a", 1), (1.0, "b", 4)]))
+check("spread_slots: never more than the budget or the sum of the mosts", [4, 3], [sum(eq.spread_slots(4, [(3.0, str(i), 4) for i in range(7)]).values()),
+      sum(eq.spread_slots(9, [(3.0, "a", 1), (2.0, "b", 2)]).values())])
+_split_rows = [[900.0, "fix", f"r{i}", 6, 3600.0 * 0.5] for i in range(6) for _ in range(4)] + [[900.0, "new", "never read", 3, 3600.0]]
+_sp = eq.fix_split(_split_rows, {f"r{i}": 50 for i in range(6)}, 12, 4, 1000.0)
+check("fix_split: more than one reason that writes more than never-read holds slots", True, len([k for k in _sp.slots if _sp.slots[k]]) > 1, _sp)
+check("fix_split: no reason holds above its cap", True, all(v <= 4 for v in _sp.slots.values()), _sp)
+
+_ar_rows = [[900.0, "again", "good", 8, 3600.0]] * 3 + [[900.0, "again", "few", 1, 600.0]] + [[900.0, "again", "dry", 0, 3600.0]] * 3
+_ar = eq.again_rates(_ar_rows, 1000.0, {})
+check("again_rates: a reason that pays rates above one that wrote nothing", True, _ar["good"] > _ar["dry"], _ar)
+check("again_rates: reason_rate's own estimate (the prior counted in)", eq.reason_rate(24, 3.0), _ar["good"])
+check("again_rates: one read of 600 s that wrote 1 is held near the prior, under a reason with 3 reads at 8 each", True, _ar["few"] < _ar["good"], _ar)
+_gave = {"g": [3, 27, 3.0]}
+_now3 = [[999.0, "again", "g", 0, 3600.0]] * 3
+check("again_rates: a reason with FIRST_READS recent reads is rated on them alone (it gave out)", eq.reason_rate(0, 3.0), eq.again_rates(_now3, 1000.0, _gave)["g"])
+check("again_rates: with fewer recent reads the past counts too", eq.reason_rate(27, 4.0), eq.again_rates(_now3[:1], 1000.0, _gave)["g"])
+_ay = eq.ClassYield(clock=lambda: 1000.0)
+_ay.loaded = True
+_ay.rows = _ar_rows + [[900.0, "new", "never read", 3, 3600.0]]
+_rates, _never = _ay.again_rates()
+check("ClassYield.again_rates: the rates and the never-read class's as the default for a reason not seen", [True, eq.class_rate(_ay.rows, "new", 1000.0)],
+      ["good" in _rates, _never])
+
 # ci-part-end
 print("FAILS", fails)
 
