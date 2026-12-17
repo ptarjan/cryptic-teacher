@@ -212,6 +212,8 @@ def read_done(row):
         return False  # a corrected write read before each clue's line was asked its list (ORIGIN_FIX)
     if pick_due(row):
         return False  # read before the Concise's lists were told from the cryptic's by the page's own facts (PICK_FIX)
+    if position_due(row):
+        return False  # read before untitled ACROSS headings were told by their place on the page (POSITION_FIX)
     if list_due(row):
         return False  # read before a direction's lines were cut at the Concise's runs (LIST_FIX)
     if print_due(row):
@@ -1567,6 +1569,94 @@ def concise_owned(heads, words, lh):
     return out
 
 
+#: POSITION_FIX 1: a Times Jumbo page prints the Concise's lists after the cryptic's (beside them at the same height, or under
+#: them), each pair under its ACROSS heading. Where the page's titles tell them apart (concise_owned, cryptic_titles) they do; where
+#: the grey typewriter titles are lost to the OCR (891's "Cryptic clues" and "times2 clues") both pairs stand untitled and the
+#: cut under the title-less fallback took the ACROSS heading "nearest the top", a tie between two at one height that fell to the
+#: concise's strip at the right (891 downs 2-5, 928, 949, 871). The page's own layout settles it: of the untitled ACROSS headings
+#: the first in reading order (the top one, or at one height the left one) is the cryptic's, and every later one, with the DOWN
+#: heading nearest it, heads the Concise's lists (position_owned). A page that prints a "Cryptic clues" title is told by it alone.
+#: The pages of POSITION_FILE (a committed list nothing writes: the pages whose cut it changes) without positionFix are due.
+POSITION_FIX = 1
+POSITION_FILE = ROOT / "tools" / "data" / "jumbo_position_fix.json"
+_POSITION_NAMES = None
+CONCISE_HEADING = "T2"  # what position_owned leaves of a heading that heads the Concise's lists: no heading word
+SAME_HEIGHT = 2  # line heights: two headings this near in height stand side by side
+
+
+def position_names():
+    """The bare GALE_*.pdf names POSITION_FIX is due on (POSITION_FILE; none when it is missing)."""
+    global _POSITION_NAMES
+    if _POSITION_NAMES is None:
+        try:
+            _POSITION_NAMES = frozenset(json.loads(POSITION_FILE.read_text()))
+        except (OSError, ValueError):
+            _POSITION_NAMES = frozenset()
+    return _POSITION_NAMES
+
+
+def position_due(row):
+    """Whether a ledger row is a read POSITION_FIX is due on (see POSITION_FILE)."""
+    return bool(row and row.get("positionFix", 0) < POSITION_FIX and not row.get("failed") and row.get("file") in position_names())
+
+
+def position_owned(heads, words, lh, gl):
+    """`heads` ((x0, y0, x1, y1, text) boxes of a page's ACROSS / DOWN headings, none yet told by a title) with those that head
+    the Concise's lists by position (POSITION_FIX) no longer headings (their text CONCISE_HEADING). A heading that heads a list has clue-numbered lines under it (a word "AROSE"
+    in the preamble or another puzzle's "(CROSS" has none and is no list's, left as it is). Of the ACROSS headings that do, the
+    first in reading order stands (the top one; at one height, within SAME_HEIGHT line heights, the left one): every other is the
+    Concise's, with the DOWN heading each of those pairs with (the nearest under it or right of it) that no standing ACROSS pairs with. A page with a single such ACROSS heading and no DOWN heading left of it is returned as it is."""
+    def heads_list(w):
+        return gl.numbered_share(words, w[0] - lh, w[0] + 8 * lh, w[3], w[3] + 12 * lh) >= gl.TIMES_NUMBERED
+
+    across = [w for w in heads if gl.times_heading(w[4]) == "ACROSS" and heads_list(w)]
+    downs = [w for w in heads if gl.times_heading(w[4]) == "DOWN"]
+
+    def partner(a):
+        """The DOWN heading of the list pair `a` heads (gale_listener._times_box's rule): the nearest under it in its column or
+        right of it, or in a column right of it at any level."""
+        return min((w for w in downs if w[0] >= a[0] - 2 * lh and (w[1] > a[3] or w[0] > a[0] + 3 * lh)),
+                   key=lambda w: abs(w[0] - a[0]) + abs(w[1] - a[1]), default=None)
+
+    # A DOWN heading with a list under it, wholly left of every ACROSS heading and the partner of none, is the first pair's, its
+    # ACROSS heading lost to the OCR (891's, read as a word of the clue line beside it): the ACROSS headings standing are after it,
+    # and the lost one is supplied above the first of the clue numbers that run down to the DOWN heading.
+    paired = [partner(a) for a in across]
+
+    def supplied(d):
+        """The ACROSS heading lost over the DOWN heading `d`'s column: the list of clue numbers (MASK_LINES at least) running down to
+        `d` in its column, the heading just over the first of them; None where no such list stands there."""
+        numbers = sorted((w for w in words if d[0] - lh <= w[0] <= d[0] + 3 * lh and w[3] <= d[1] and gl.LINE_NUMBER.match(w[4])),
+                         key=lambda w: -w[1])
+        top, seen = d[1], 0
+        for w in numbers:
+            if top - w[3] > BAND_GAP * lh:
+                break
+            top, seen = w[1], seen + 1
+        return (d[0], top - 1.5 * lh, d[2], top - 0.5 * lh, "ACROSS") if seen >= MASK_LINES else None
+
+    orphans = [(d, got) for d in downs if across and heads_list(d) and all(d[2] <= a[0] for a in across)
+               and not any(d is q for q in paired) and (got := supplied(d))]
+
+    def before(a, b):
+        """Whether the ACROSS heading `a` stands before `b` in the page's reading order."""
+        mid = lambda w: (w[1] + w[3]) / 2
+        if abs(mid(a) - mid(b)) < SAME_HEIGHT * lh:
+            return a[2] <= b[0]
+        return mid(a) < mid(b)
+
+    if orphans:
+        later = list(across)
+    elif len(across) < 2:
+        return list(heads)
+    else:
+        later = [w for w in across if any(o is not w and before(o, w) for o in across)]
+    mine = [partner(a) for a in across if a not in later]
+    gone = [d for d in (partner(a) for a in later) if d is not None and not any(d is m for m in mine)]
+    # The Concise's headings stay on the page as boxes (the cut's right edge stops at a column that holds one) but head no list
+    return [(*w[:4], CONCISE_HEADING) if w in later or any(w is d for d in gone) else w for w in heads] + [got for _, got in orphans]
+
+
 def cryptic_heads(heads_of, gl):
     """gale_listener.times_heads as a wrapper: a "Cryptic clues" title whose headings the OCR lost (set in a
     reversed-out bar, read "es") gets them supplied just under it, at its left edge, so that the cut under that
@@ -1574,6 +1664,8 @@ def cryptic_heads(heads_of, gl):
     printed further down."""
     def wrapped(words, lh):
         out = concise_owned(list(heads_of(words, lh)), words, lh)
+        if not cryptic_titles(words):  # a page's own "Cryptic clues" title tells its lists; the layout does where none reads
+            out = position_owned(out, words, lh, gl)
         for title, missing in headless_titles(words, gl, lambda w, h: concise_owned(list(heads_of(w, h)), w, h)):
             for i, name in enumerate(("ACROSS", "DOWN")):
                 if name in missing:
@@ -2590,6 +2682,7 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     verdict["listFix"] = LIST_FIX
     verdict["hangFix"] = HANG_FIX
     verdict["pickFix"] = PICK_FIX
+    verdict["positionFix"] = POSITION_FIX
     verdict["headsFix"] = CRYPTIC_HEADS_FIX  # the headings are supplied on every read now (cut_blocks)
     verdict["titleFix"] = TITLE_FIX
     verdict["columnFix"] = COLUMN_FIX

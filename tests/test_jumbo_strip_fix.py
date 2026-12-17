@@ -31,7 +31,7 @@ check("a row of the VLM_PICK_FIX stamp's age is due too", True, gj.strip_due({k:
 
 stamps = {"lostFix": 1, "lostMany": 1, "disputeFix": 1, "lostShort": 1, "vlmAllFix": 1, "printedFix": 1, "opensFix": 1, "resumeFix": 1,
           "hangFix": 1, "answerFix": 1, "maskFix": 1, "listFix": 1, "pickFix": 1, "headsFix": 1, "titleFix": 1, "columnFix": 1,
-          "windowRead": 1}
+          "windowRead": 1, "positionFix": 1}
 check("read_done sees it due", False, gj.read_done({**row, **stamps}))
 check("read_done once stamped", True, gj.read_done({**row, **stamps, "stripFix": gj.STRIP_FIX}))
 check("a page the VLM never saw is not due", True, gj.read_done({**row, **stamps, "vlmColumns": None}))
