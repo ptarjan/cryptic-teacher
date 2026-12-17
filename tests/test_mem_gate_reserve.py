@@ -331,4 +331,56 @@ with tempfile.TemporaryDirectory() as home:
     mg.load_pool(drops=d3, steady=s3)
     check("bad pool file = empty", ([], {}), (list(d3), s3))
 
+# note_joint / JOINT_DROPS (12-17): the units' swing and the plan were two 95% figures added (2374 + 1498 MB charged at
+# the 14:49 step up, against the whole VM's falls at p95 2415 MB). One figure measured together: the whole VM's low in
+# the span after a probe under the planless low (the plan's memory added back) before it.
+seen, past, got = collections.deque(), collections.deque(), []
+# a plan starts after probe 0: the whole VM reads 6500 with the plan's 1500 in it, 8000 planless (7 probes of 120 s)
+for i, (a, plan) in enumerate([(8000, 0)] + [(6500, 1500)] * 5 + [(8000, 0)] * 8):
+    mg.note_joint(seen, i * 120, a * M, (a + plan) * M, 14, got, 600, past=past)
+check("note_joint: the plan's start counts in full (8000 planless before, 6500 whole after): 1500 MB", 1500 * M, got[0])
+check("note_joint: the planless figure is what the fall is taken from, so a window with the plan alive on both sides "
+      "does not hide it", 1500 * M, max(got[:5]))
+seen, past, got = collections.deque(), collections.deque(), []
+for i in range(14):
+    mg.note_joint(seen, i * 120, 7000 * M, 7000 * M, 14, got, 600, past=past)
+check("note_joint: a standing pool with no plan falls by nothing", True, bool(got) and set(got) == {0})
+seen, got = collections.deque(), []
+for i, c in enumerate([14] * 3 + [16] * 3 + [14] * 8):
+    mg.note_joint(seen, i * 120, 5000 * M, 5000 * M, c, got, 600)
+check("note_joint: windows the ceiling moved in are left out (3 of 9 left)", 3, len(got))
+seen, got = collections.deque(), []
+mg.note_joint(seen, 0, None, 1, 14, got, 600)
+mg.note_joint(seen, 0, 1, None, 14, got, 600)
+check("note_joint: no reading (either) records nothing", ([], 0), (got, len(seen)))
+
+joint = collections.deque((i * 30 * M for i in range(40)), maxlen=mg.DROP_KEEP)  # p95 = 1140 MB, over the units' 380
+both = mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, 0, joint)
+joint_q = mg._quantile(joint, mg.RESERVE_Q)
+unit_q = mg._quantile(unit_drops, mg.RESERVE_Q)
+want_swing = int(max(joint_q, unit_q) + unit_q * (min(2.0, 22 / 20) - 1))
+check("joint: new + the one fall figure (scaled in its units' part only), no plan term",
+      1000 * M + want_swing, both[0])
+check("joint: the fall part is that figure", want_swing, both.swing)
+check("joint: charged less than the units' p95 + the plan's p95 when the whole VM's fall is under their sum", True,
+      both[0] < split[0])
+check("joint: parts text says the plan fork is in the measured fall", True,
+      "the plan fork and its children in it" in both[1] and "for the plan fork" not in both[1])
+small = collections.deque((i * M for i in range(40)), maxlen=mg.DROP_KEEP)  # p95 = 37 MB, under the units' 380
+low_joint = mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, 0, small)
+check("joint: never under the units' own p95 (scaled as before)", 1000 * M + unit_swing, low_joint[0])
+few = collections.deque(list(joint)[:mg.DROP_MIN - 1], maxlen=mg.DROP_KEEP)
+check("joint: fewer than DROP_MIN measured -> the units' fall and the plan's whole size as before", split[0],
+      mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, 0, few)[0])
+check("joint: not measured (held_now None) -> no joint either, the whole VM's falls as before",
+      mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, None)[0],
+      mg.up_reserve(grown, 2, peaks, drops, steady, unit_drops, plan_sizes, None, joint)[0])
+# the 12-17 14:49:59 line: 2 new x 664 MB + 284 young + 2374 MB p95 + 1498 MB plan = 5485 MB, at 11 running
+# (unit p95 2008 MB x 13/11); the whole VM's own p95 then (low_drops 2415 MB) put at the same scale:
+logged_unit, logged_joint = 2008 * M, 2415 * M
+old_total = 2 * 664 * M + 284 * M + int(logged_unit * 13 / 11) + 1498 * M
+new_total = 2 * 664 * M + 284 * M + int(max(logged_joint, logged_unit) + logged_unit * (13 / 11 - 1))
+check("logged 12-17 14:49 numbers: the joint figure is under the two added (by 1.0 GB or more)", True,
+      old_total - new_total >= 1000 * M)
+
 sys.exit(1 if failed else 0)

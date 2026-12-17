@@ -402,6 +402,7 @@ DROP_DEFAULT = 2800 << 20
 STEADY_KEEP = 200
 DROPS = collections.deque(maxlen=DROP_KEEP)
 UNIT_DROPS = collections.deque(maxlen=DROP_KEEP)
+JOINT_DROPS = collections.deque(maxlen=DROP_KEEP)
 PLANNER = collections.deque(maxlen=DROP_KEEP)
 STEADY = {}
 _pool_saving = False
@@ -413,11 +414,12 @@ def pool_path():
     return Path(os.environ.get("HOME") or "/tmp") / ".cache" / "corpus_queue" / "mem_pool.json"
 
 
-def load_pool(path=None, drops=None, steady=None, unit_drops=None, planner=None):
+def load_pool(path=None, drops=None, steady=None, unit_drops=None, planner=None, joint=None):
     """Fill `drops` (DROPS), `steady` (STEADY), `unit_drops` (UNIT_DROPS) and `planner` (PLANNER) from the saved
     file (missing or bad: nothing) and, for the module's own, turn saving on."""
     global _pool_saving
-    own = drops is None and steady is None and unit_drops is None and planner is None
+    own = drops is None and steady is None and unit_drops is None and planner is None and joint is None
+    joint = JOINT_DROPS if joint is None else joint
     drops = DROPS if drops is None else drops
     steady = STEADY if steady is None else steady
     unit_drops = UNIT_DROPS if unit_drops is None else unit_drops
@@ -427,6 +429,7 @@ def load_pool(path=None, drops=None, steady=None, unit_drops=None, planner=None)
         drops.extend(int(v) for v in data.get("low_drops") or () if int(v) >= 0)
         unit_drops.extend(int(v) for v in data.get("unit_drops") or () if int(v) >= 0)
         planner.extend(int(v) for v in data.get("planner") or () if int(v) > 0)
+        joint.extend(int(v) for v in data.get("joint_drops") or () if int(v) >= 0)
         for kind, vals in (data.get("steady") or {}).items():
             vals = [int(v) for v in vals if int(v) > 0]
             if vals:
@@ -437,7 +440,7 @@ def load_pool(path=None, drops=None, steady=None, unit_drops=None, planner=None)
         _pool_saving = True
 
 
-def save_pool(path=None, drops=None, steady=None, unit_drops=None, planner=None):
+def save_pool(path=None, drops=None, steady=None, unit_drops=None, planner=None, joint=None):
     """Write `drops`, `steady`, `unit_drops` and `planner` (the module's own by default) as JSON, tmp + replace;
     False when it could not."""
     path = Path(path or pool_path())
@@ -447,6 +450,7 @@ def save_pool(path=None, drops=None, steady=None, unit_drops=None, planner=None)
         tmp.write_text(json.dumps({"low_drops": list(DROPS if drops is None else drops),
                                    "unit_drops": list(UNIT_DROPS if unit_drops is None else unit_drops),
                                    "planner": list(PLANNER if planner is None else planner),
+                                   "joint_drops": list(JOINT_DROPS if joint is None else joint),
                                    "steady": {k: list(v) for k, v in (STEADY if steady is None else steady).items()}}))
         os.replace(tmp, path)
         return True
@@ -563,6 +567,32 @@ def note_avail(history, now, avail, ceiling, drops=None, span=None, full=True, p
                 past.popleft()
 
 
+def note_joint(history, now, avail, base, ceiling, drops=None, span=None, full=True, past=None):
+    """note_avail's fall, measured as a step up is charged: how far the low of the whole VM's MemAvailable (`avail`, the
+    plan fork and its children in it) in the DROP_SPAN after a probe fell under the low of the span up to it with the
+    queue's other processes' memory added back (`base`: the planless figure low_water holds a step up to). Recorded in
+    `drops` (JOINT_DROPS) under note_avail's rules for which windows count. up_reserve charged the units' swing
+    (UNIT_DROPS, plan left out) and the plan's whole p95 (PLANNER) on top: two 95% figures added, as though the plan
+    fork's start always fell in the units' worst window; this is the one figure for both together, so a plan counts as
+    often as it fell in a window (12-17: the whole VM's falls were p95 2415 MB, the units' alone 2008 MB, and 3872 MB
+    was charged). `history` rows are (time, avail, base, ceiling, full), `past` rows (time, base)."""
+    drops = JOINT_DROPS if drops is None else drops
+    span = DROP_SPAN if span is None else span
+    if avail is None or base is None:
+        return
+    history.append((now, avail, base, ceiling, bool(full)))
+    while history and now - history[0][0] >= span:
+        t0, a0, b0, c0, was_full = history.popleft()
+        window = [(t, a, c) for t, a, _, c, _ in history if t - t0 <= span]
+        if was_full and window and window[-1][0] - t0 >= span / 2 and all(c == c0 for _, _, c in window):
+            before = min([b0] + [b for t, b in (past or ()) if t0 - t < span])
+            drops.append(max(0, before - min(a for _, a, _ in window)))
+        if past is not None:
+            past.append((t0, b0))
+            while past and t0 - past[0][0] >= span:
+                past.popleft()
+
+
 def low_water(window, now, current, span=None):
     """The low of the last `span` (DROP_SPAN) seconds, per figure: `current` is a tuple of this probe's
     figures (bytes, or None: not read) that goes onto `window` (the caller's deque of (time, figures)),
@@ -659,7 +689,8 @@ def _reserve(total, parts, swing=0):
     return r
 
 
-def up_reserve(running, adding, peaks=None, drops=None, steady=None, unit_drops=None, planner=None, held_now=None):
+def up_reserve(running, adding, peaks=None, drops=None, steady=None, unit_drops=None, planner=None, held_now=None,
+               joint=None):
     """(reserve bytes, parts text) a step up of `adding` units needs the VM to have free over FLOOR.
 
     Rule (the VM and room figures it is held against are their lows over DROP_SPAN, step_up_held's caller): a pool of units at a fixed ceiling is stationary (as one unit grows another ends and a small one
@@ -678,6 +709,8 @@ def up_reserve(running, adding, peaks=None, drops=None, steady=None, unit_drops=
       plan    what the queue's other processes (the plan fork and its per-paper children) can still take: the
               RESERVE_Q quantile of PLANNER less `held_now` (what they hold this moment, which MemAvailable
               already lacks; 0 with none running), never scaled: a plan is the same size at any ceiling.
+    With JOINT_DROPS measured (DROP_MIN, note_joint) swing and plan are one figure: the p95 of the whole VM's falls under the
+    planless low, at least the units' own p95, with the pool's growth scaling the units' p95 only; plan is then 0.
     reserve = new + young + swing + plan. When the falls, or the planner's size, have fewer than DROP_MIN
     measurements, or `held_now` is None (could not be measured), the swing is the whole VM's (DROPS, else
     DROP_DEFAULT: the planner's falls in it, scaled with the pool) and there is no plan term: the safe side.
@@ -689,6 +722,7 @@ def up_reserve(running, adding, peaks=None, drops=None, steady=None, unit_drops=
     steady = STEADY if steady is None else steady
     unit_drops = UNIT_DROPS if unit_drops is None else unit_drops
     planner = PLANNER if planner is None else planner
+    joint = JOINT_DROPS if joint is None else joint
     if VM_UP_FIXED or not (any(peaks.values()) or any(steady.values()) or drops or unit_drops):
         return _reserve(VM_UP_UNITS * UNIT, f"fixed {VM_UP_UNITS} x {UNIT >> 20} MB units")
     n, n_new = len(running), max(1, adding)
@@ -700,10 +734,22 @@ def up_reserve(running, adding, peaks=None, drops=None, steady=None, unit_drops=
     swing = _quantile(use, RESERVE_Q) if measured else DROP_DEFAULT
     swing = int(swing * min(2.0, (n + n_new) / n)) if n else swing
     plan = max(0, _quantile(planner, RESERVE_Q) - held_now) if split else 0
+    both = split and len(joint) >= DROP_MIN
+    if both:
+        # One figure for the units' swing and the plan together (note_joint): the p95 of the falls of the whole VM under the
+        # planless low, not the units' p95 plus the plan's p95. Never under the units' own p95 (a plan that falls in few windows
+        # must not lower it); the growth of the pool scales the units' part only, as the plan is the same size at any ceiling.
+        unit_q = _quantile(unit_drops, RESERVE_Q)
+        fall_q = max(_quantile(joint, RESERVE_Q), unit_q)
+        swing = int(fall_q + unit_q * (min(2.0, (n + n_new) / n) - 1)) if n else fall_q
+        plan = 0
     total = n_new * each + young + swing + plan
     fall = (f"p{int(RESERVE_Q * 100)} fall in {DROP_SPAN} s of {len(use)} measured" if measured
             else f"default fall ({len(use)} of {DROP_MIN} measured)")
-    if split:
+    if both:
+        fall = (f"p{int(RESERVE_Q * 100)} fall in {DROP_SPAN} s of {len(joint)} measured, the plan fork and its children in it "
+                f"(the units' own p{int(RESERVE_Q * 100)} {_quantile(unit_drops, RESERVE_Q) >> 20} MB)")
+    elif split:
         fall = (f"{fall} (the queue's other processes left out) + {plan >> 20} MB for the plan fork and its children "
                 f"(p{int(RESERVE_Q * 100)} of {len(planner)} readings {_quantile(planner, RESERVE_Q) >> 20} MB, {held_now >> 20} MB held now)")
     return _reserve(total, (f"{total >> 20} MB reserve: {n_new} new x {each >> 20} MB steady + {young >> 20} MB the {n} running "
@@ -940,6 +986,8 @@ class CeilingController:
         self.past = collections.deque()  # (monotonic, MemAvailable) of the probes that left `seen`, a DROP_SPAN back (note_avail)
         self.seen_units = collections.deque()  # `seen` and `past` of MemAvailable with the queue's other processes' memory added back
         self.past_units = collections.deque()
+        self.seen_joint = collections.deque()  # (monotonic, MemAvailable, planless MemAvailable, ceiling, full) (note_joint)
+        self.past_joint = collections.deque()
         self.cpus = collections.deque()  # (monotonic, Windows CPU %) of the last DROP_SPAN at the ceiling `cpu_at` (window_mean)
         self.cpu_at = None
         self.prev_faults = None  # the last probe's raw faults reading (faults_for_step)
@@ -979,6 +1027,8 @@ class CeilingController:
         if planner is not None:
             note_avail(self.seen_units, time.monotonic(), None if avail is None else avail + planner[0], at,
                        drops=UNIT_DROPS, full=full, past=self.past_units)
+            note_joint(self.seen_joint, time.monotonic(), avail, None if avail is None else avail + planner[0], at,
+                       full=full, past=self.past_joint)
             if planner[1]:
                 record_planner(planner[0])
         if pool_shrank(self.low_at, at, self.ended_since):
