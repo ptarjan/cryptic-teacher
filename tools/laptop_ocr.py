@@ -179,6 +179,14 @@ def queue_args():
     return None, None
 
 
+def refuse_corpus(fa, puzzles):
+    """Stop when `puzzles`, the folder for readings with a clue still blank, is a checkout's puzzles/ (or inside one): they were
+    published so, flat in puzzles/ (five Nations, 2026-12-16). fa.destination files a whole puzzle in the corpus by itself."""
+    if puzzles and any(p.name == "puzzles" and (p.parent / "tools" / "puzzle_paths.py").exists()
+                       for p in (Path(puzzles).resolve(), *Path(puzzles).resolve().parents)):
+        raise SystemExit(f"laptop_ocr: {puzzles} is the published corpus; incomplete readings go to {fa.CROPS / 'unfiled'}")
+
+
 def peak_ok(peaks, kind, paper, item, limit_mb):
     """Whether the recent 90th-percentile peak of `kind` units of `paper`'s `item` (mem_peaks.json) is within `limit_mb`."""
     vals = sorted(peaks.get(f"{kind} {paper} {item}") or ())
@@ -245,6 +253,7 @@ def cmd_pack(a):
     reread, out = queue_args()
     reread = a.reread or reread
     puzzles = a.puzzles or out
+    refuse_corpus(fa, puzzles)
     pages = json.loads(Path(a.pages).read_text())["units"]
     names, holds, waiting, scans_asked = [], [], 0, set()
     for u in pages:
@@ -651,6 +660,7 @@ def collect_one(a, fa, header, payload, pending):
         return compare_one(header, rel)
     if edition_commit.read_since(ledger, ctx["ledgerSize"], rel):
         return "skipped: its ledger row moved here since it was packed"
+    refuse_corpus(fa, pending.get("puzzles"))
     install_crops(fa, crops)
     install_votes(votes)
     answer = Path(a.state) / "answers" / f"{header['key']}.json"
