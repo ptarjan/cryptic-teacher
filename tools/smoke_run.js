@@ -37,16 +37,16 @@ function plan(opt) {
 }
 
 /* `run` takes the owed puzzles inside each slice, as the nightly wants. With
-   --catchup it starts two kinds of slice per share of the corpus. The REQUIRED slice
-   (slice-I) sweeps the sample alone: it is the verdict, and one that is cut off
-   leaves no results, which the report counts as a failure. The OPTIONAL slice
-   (owed-I, only when --owed is above 0) sweeps the sample and the puzzles the
-   cache is still owed a check on; it is catch-up work. It is stopped
-   `grace` seconds (--grace, default 60) after the last required slice ends,
-   and what it did not finish simply stays owed: no results, no failure. One
-   that ends by itself without results did crash, and is reported. `opt.deadline`
-   seconds (none: when they end) stop everything, so the report after it always
-   runs and the cache is always saved.
+   --catchup the owed puzzles are optional and never slow the verdict: the
+   REQUIRED slices (slice-I) sweep the sample alone and run first, by themselves;
+   one that is cut off leaves no results, which the report counts as a failure.
+   Only when they have all ended do the OPTIONAL slices (owed-I, only when --owed
+   is above 0) start, on the sample and the puzzles the cache is still owed a
+   check on. They are stopped `grace` seconds (--grace, default 60) after they
+   start, and what they did not finish simply stays owed: no results, no
+   failure. One that ends by itself without results did crash, and is reported.
+   `opt.deadline` seconds from the start (none: when they end) stop everything,
+   so the report after it always runs and the cache is always saved.
    `deps` ({ spawn, timers }) lets a test drive it with a fake clock. */
 function run(dir, opt, deps = {}) {
   const spawnFn = deps.spawn || spawn;
@@ -58,14 +58,14 @@ function run(dir, opt, deps = {}) {
   const grace = opt.grace === undefined ? 60 : +opt.grace;
   const live = new Set();          // children still running
   const stopped = new Set();       // children we killed on purpose
-  let requiredLeft = procs;
+  let timedOut = false;
   let graceTimer = null;
   const stop = (reason, pick) => {
     console.log(reason);
     for (const c of [...live].filter(pick)) { stopped.add(c); c.kill("SIGKILL"); }
   };
   const deadline = +opt.deadline > 0 ? timers.setTimeout(
-    () => stop(`(smoke: ${opt.deadline} s is up, stopping the slices still running)`, () => true),
+    () => { timedOut = true; stop(`(smoke: ${opt.deadline} s is up, stopping the slices still running)`, () => true); },
     +opt.deadline * 1000) : null;
   const launch = (k, optional) => new Promise((done) => {
     const i = shard * procs + k;
@@ -73,12 +73,11 @@ function run(dir, opt, deps = {}) {
     const log = path.join(dir, `${name}.log`);
     const out = path.join(dir, `${name}.json`);
     const fd = fs.openSync(log, "w");
-    const child = spawnFn(process.execPath, ["--max-old-space-size=3000", path.join(__dirname, "smoke_test.js")], {
+    const child = spawnFn(process.execPath, ["--max-old-space-size=3000", ...(process.env.SMOKE_PROF && !optional && k === 0 ? ["--cpu-prof", `--cpu-prof-dir=${process.env.SMOKE_PROF}`] : []), path.join(__dirname, "smoke_test.js")], {
       stdio: ["ignore", fd, fd],
       env: { ...process.env, CI: "1", CI_SLICE: `${i}/${shards * procs}`, CT_CACHE: opt.cache || "",
         CT_OWED: String(optional || !opt.catchup ? owedCap : 0), CT_RESULTS_OUT: out },
     });
-    child.smokeOptional = optional;
     live.add(child);
     child.on("close", (code, signal) => {
       live.delete(child);
@@ -91,17 +90,16 @@ function run(dir, opt, deps = {}) {
         fs.writeFileSync(out, JSON.stringify({ passed: [], left: 0, oldest: 0, shapes: {},
           failed: [{ site: "slice died", id: "", msg: `${name} ended (${signal || code}) with no results: ${text.trim().slice(-600)}` }] }));
       }
-      if (!optional && --requiredLeft === 0 && live.size && !graceTimer) {
-        graceTimer = timers.setTimeout(() => stop(
-          `(smoke: ${grace} s after the required slices ended; the puzzles the others were still on stay owed)`,
-          (c) => c.smokeOptional), grace * 1000);
-      }
       done();
     });
   });
-  const all = Array.from({ length: procs }, (_, k) => launch(k, false));
-  if (opt.catchup && owedCap > 0) for (let k = 0; k < procs; k++) all.push(launch(k, true));
-  return Promise.all(all).then(() => { timers.clearTimeout(deadline); timers.clearTimeout(graceTimer); });
+  const required = Promise.all(Array.from({ length: procs }, (_, k) => launch(k, false)));
+  return required.then(() => {
+    if (!opt.catchup || owedCap <= 0 || timedOut) return null;
+    graceTimer = timers.setTimeout(() => stop(
+      `(smoke: ${grace} s for the owed puzzles is up; what the slices were still on stays owed)`, () => true), grace * 1000);
+    return Promise.all(Array.from({ length: procs }, (_, k) => launch(k, true)));
+  }).then(() => { timers.clearTimeout(deadline); timers.clearTimeout(graceTimer); });
 }
 
 /* [site, failures, puzzles, message] for each failing assertion, most failures first. */
