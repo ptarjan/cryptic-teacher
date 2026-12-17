@@ -110,6 +110,35 @@ ask.solutions_ready = lambda limit, below=None: 3
 ask.solutions_ready_for = {}
 check("it waits when solution reads ready would take the slots left", eq._SlotBalancer.fix_yields(ask, fixed), True)
 
+# --- read_gone spends at most GONE_PASS_SECS a pass on rows read since the plan: the rest are left to their own process
+_real_gone, _real_fix, _real_reg, _real_mono, _real_log = eq.fix_reread_gone, eq.is_fix_reread, eq.registered_texts, eq.time.monotonic, eq.log
+clock, asked, said = [0.0], [], []
+
+
+def slow_gone(row):
+    asked.append(row["n"])
+    clock[0] += row.get("cost", 0.0)
+    return row["gone"]
+
+
+try:
+    eq.fix_reread_gone, eq.is_fix_reread, eq.registered_texts = slow_gone, lambda u: True, lambda: frozenset(["r since"])
+    eq.time.monotonic, eq.log = lambda: clock[0], said.append
+    ledger = {f"a/{i}": {"inputs": "x", "n": i, "gone": True, "cost": 0.0} for i in range(6)}
+    ledger["a/0"]["cost"] = eq.GONE_PASS_SECS + 40.0  # the first of a paper in a process: the cold read of its held puzzles
+    gme = types.SimpleNamespace(stands={"gale": ledger}, stood=lambda u: True, gone_seen={}, gone_spent=0.0)
+    units = [{"kind": "read", "paper": "gale", "rel": f"a/{i}", "reason": "r since", "rank": 1, "needs": []} for i in range(6)]
+    got = [eq._SlotBalancer.read_gone(gme, u) for u in units]
+    check("the check in flight is not cut short, the rows after it are not asked", (asked, got), ([0], [True] + [False] * 5))
+    check("the pass says so once", len(said), 1)
+    check("only the asked row is kept", len(gme.gone_seen), 1)
+    gme.gone_spent = 0.0  # start_reads: the next pass
+    got = [eq._SlotBalancer.read_gone(gme, u) for u in units]
+    check("the next pass asks the rest, the kept answer standing", (asked, got), ([0, 1, 2, 3, 4, 5], [True] * 6))
+    check("cheap checks never reach the bound", len(said), 1)
+finally:
+    eq.fix_reread_gone, eq.is_fix_reread, eq.registered_texts, eq.time.monotonic, eq.log = _real_gone, _real_fix, _real_reg, _real_mono, _real_log
+
 shutil.rmtree(_home, ignore_errors=True)
 if failed:
     sys.exit(1)

@@ -3462,6 +3462,14 @@ def fix_reread_gone(row):
     return bool(row) and "inputs" in row and fa.fix_reason(row) is None
 
 
+#: The seconds a pass may spend in read_gone (fa.fix_reason of rows read since the plan was made, in the parent's one loop, where no
+#: unit is started and no ended one reaped meanwhile): what one start that ends "not due" costs, the slot time a check saves. 12-17 15:58-16:40
+#: in the log: 33 units ended "not due", 9-38 s (median 21 s) each, 3% of 1,071 starts; the 192 rows checked cost 5 ms each warm but
+#: 21-90 s the first time a paper's held puzzles are read in a process, one walk of 6 minutes (16:11-16:17) with 2 of 12 slots running.
+#: A check is worth making while the pass has spent less than that on them; the one in flight is not interrupted.
+GONE_PASS_SECS = 21.0
+
+
 class ClassYield:
     """The recent finished reads per class (reads_class): [when, class, reason, wrote, secs], kept in a file
     so the hourly reload keeps them. `past` (in its own file, `past_path`): for each fix reason the reads, writes and unit-hours
@@ -7123,11 +7131,19 @@ class _SlotBalancer:
         key = key_of(u)
         seen = self.gone_seen.get(key)
         if seen is None or seen[0] is not row:  # asked again only when its row is another (the ledger's fold keeps a row's identity)
+            if self.gone_spent >= GONE_PASS_SECS:
+                return False  # not asked this pass, nor kept: its process says "not due" at the cost of GONE_PASS_SECS, or the next pass asks
+            began = time.monotonic()
             try:
                 seen = self.gone_seen[key] = (row, fix_reread_gone(row))
             except Exception as e:  # fa.fix_reason shares a global with the brief threads: a raise leaves the unit to its process
                 log(f"read {u['rel']}: still due not checked ({type(e).__name__}: {str(e)[:80]})")
                 seen = self.gone_seen[key] = (row, False)
+            self.gone_spent += time.monotonic() - began
+            if self.gone_spent >= GONE_PASS_SECS:
+                log(f"stale-plan checks: {self.gone_spent:.0f} s of this pass spent asking fa.fix_reason of rows read since the plan "
+                    f"(a start that ends \"not due\" costs a slot ~{GONE_PASS_SECS:.0f} s); the rest of the pass starts and reaps, "
+                    f"the rows not asked yet are left to their own process or the next pass")
         return seen[1]
 
     def reserve_held(self, v):
@@ -7358,6 +7374,7 @@ class _RankPicker:
         # Each ledger read once a pass, not once a queued scan: a scan unit
         # checks its row again before it scans (scan_unit's "current").
         self.stands = {}
+        self.gone_spent = 0.0  # the seconds read_gone has spent this pass (GONE_PASS_SECS)
         self.stand_keys, self.cache_s = {}, os.fspath(self.cache)  # current_keys by paper, a pass's; the cache's str, not a Path to fspath each ask
 
 
@@ -7927,6 +7944,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
             self.defer_runs, self.defer_until, self.defer_secs = last_defers(self.defer_file)
         self.solutions_ready_for, self.outranked_memo = {}, {}  # set_caps starts each pass with them empty (fix_yields)
         self.gone_seen = {}  # read key -> (the ledger row it was asked of, whether its read is gone), read_gone's
+        self.gone_spent = 0.0  # start_reads zeroes it each pass
         self.stage_seen = [None, float("-inf")]  # the "vlm stage" line's last (spooled, waiting) and when
         self.reason_cap_logged = [None]  # (running, reason) last logged by the per-reason cap
         self.idle_slots_logged = [None]  # (gate names, when) of the last "idle slots" line
