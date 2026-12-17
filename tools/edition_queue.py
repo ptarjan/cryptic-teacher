@@ -8278,6 +8278,9 @@ def give_back_memory():
         ctypes.CDLL("libc.so.6").malloc_trim(0)
     except (OSError, AttributeError):
         pass
+    if not _PLAN_CHILD[0]:
+        import heap_note  # what this process holds after the trim, one line each 15 minutes (tools/heap_note.py)
+        heap_note.note(Path(os.environ.get("HOME") or "/tmp") / ".cache" / "corpus_queue" / "parent_heap.jsonl")
 
 
 def plan_whole(fetches, sources, took):
