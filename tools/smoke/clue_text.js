@@ -3,9 +3,21 @@
 "use strict";
 const T = require("./harness");
 const { ROOT, assert, clueText, entryId, fs, inSlice, path, pp, registry } = T;
-// The sweeps below read every puzzle file there is, not only the loaded ones. Each slice
-// reads its own share (tools/ci_cache.js inSlice), so a run reads each file once.
-const mine = (f) => inSlice(path.basename(f, ".json"));
+// A pure function of one puzzle file is checked when the file has no standing pass, not on
+// every push. A push run (tools/smoke_run.js, the cache) checks the files of the puzzles it
+// sweeps: the sample and the owed ones, which new and edited files always are (corpus.js).
+// The nightly (CT_FULL) checks every file of its slice, so a file nobody swept that day is
+// still read that night. Either way each file is read and parsed once, whatever the sweeps.
+const swept = new Set(T.corpus.map((p) => p.id));
+const mine = (f) => (T.FULL ? inSlice : (id) => swept.has(id))(path.basename(f, ".json"));
+const parsed = new Map();
+const readPuzzle = (f) => {
+  if (!parsed.has(f)) parsed.set(f, JSON.parse(fs.readFileSync(f, "utf8")));
+  return parsed.get(f);
+};
+const sweptFiles = (files) => files.filter(mine);
+let listed = null;   // pp.puzzleFiles() walks and sorts the whole corpus: once
+const listing = () => listed || (listed = pp.puzzleFiles().filter((f) => /^[a-z0-9]+-\d+\.json$/.test(path.basename(f))));
 // --- clue text is text, and its italics are ranges ---
 // The papers ship clues as HTML. tools/fetch_puzzle.flatten_clue takes the tags
 // out and keeps the italics as clue.italics {at, length} ranges, because the text
@@ -36,8 +48,8 @@ const mine = (f) => inSlice(path.basename(f, ".json"));
     "every puzzle file is named <series>-<number>.json, so the sweeps that filter on "
     + "that shape see all of them: " + puzzleFiles.filter((f) => !files.includes(f)).join(", "));
   let withItalics = 0;
-  files.filter(mine).forEach((f) => {
-    const puz = JSON.parse(fs.readFileSync(f, "utf8"));
+  sweptFiles(files).forEach((f) => {
+    const puz = readPuzzle(f);
     puz.entries.forEach((e) => {
       assert(!/<\/?[a-zA-Z][^>]*>/.test(clueText(e)),
         `${puz.id} ${entryId(e)}: clue still carries markup — ${clueText(e).slice(0, 60)}`);
@@ -48,7 +60,11 @@ const mine = (f) => inSlice(path.basename(f, ".json"));
       });
     });
   });
-  assert(withItalics > 0,
+  // A statement about the whole corpus: the nightly asserts it over its slice; a push
+  // sweeps too few files to, so it reports whether it saw any, and tools/smoke_run.js
+  // fails when no run has shown italics since every puzzle was last checked.
+  T.shape("a clue with italics", withItalics);
+  if (T.FULL) assert(withItalics > 0,
     "the italics survived the flatten — a run that finds none has thrown them away");
 }
 
@@ -83,9 +99,8 @@ const mine = (f) => inSlice(path.basename(f, ".json"));
   const hasWords = (clue) => clue.trim() !== "";
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, "puzzles", "index.json"), "utf8"));
   const annotatedInIndex = new Map(index.puzzles.map((p) => [p.id, p.annotated]));
-  const files = pp.puzzleFiles().filter((f) => /^[a-z0-9]+-\d+\.json$/.test(path.basename(f)));
-  files.filter(mine).forEach((f) => {
-    const puz = JSON.parse(fs.readFileSync(f, "utf8"));
+  sweptFiles(listing()).forEach((f) => {
+    const puz = readPuzzle(f);
     puz.entries.forEach((e) => {
       assert(hasWords(clueText(e)) === !e.clue.missing,
         `${puz.id} ${entryId(e)}: clue.missing disagrees with the clue text — ${JSON.stringify(clueText(e))}`);
@@ -161,8 +176,8 @@ const mine = (f) => inSlice(path.basename(f, ".json"));
     return /[ \-–]/.test(ans[cut]) ? ans.slice(0, cut) : null;
   };
 
-  pp.puzzleFiles().filter((f) => /^[a-z0-9]+-\d+\.json$/.test(path.basename(f)) && mine(f)).forEach((f) => {
-    const puz = JSON.parse(fs.readFileSync(f, "utf8"));
+  sweptFiles(listing()).forEach((f) => {
+    const puz = readPuzzle(f);
     puz.entries.forEach((e) => {
       const ans = e.annotation && e.annotation.answer;
       const drawn = shape(e.clue.enumeration, e.length);
@@ -186,6 +201,7 @@ const mine = (f) => inSlice(path.basename(f, ".json"));
         `${puz.id} ${entryId(e)}: strip would break ${drawn} but ${text} breaks ${real}`);
     });
   });
+  parsed.clear();   // the last sweep over the files
 
   // --- and it shrinks to fit rather than stacking one word per line ---
   // Fourteen boxes at full size are wider than a phone, and flexbox moves a whole

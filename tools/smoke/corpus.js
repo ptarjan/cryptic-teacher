@@ -60,7 +60,7 @@ const mine = !CACHED ? [] : global.CRYPTIC_INDEX.puzzles.concat(global.CRYPTIC_I
 const OWED = CACHED ? ciCache.owed(cache, mine, ciCache.codeKey()) : [];
 // The least recent pass in this slice, 0 when a puzzle has none (tools/smoke_run.js lostShapes).
 const OLDEST = mine.reduce((t, [id, hash]) => Math.min(t, cache.done[id] && cache.done[id][0] === hash ? cache.done[id][2] : 0), Infinity);
-const CHANGED = new Set(OWED.slice(0, +process.env.CT_OWED || 25).map(([id]) => id));
+const CHANGED = new Set(OWED.slice(0, process.env.CT_OWED === undefined ? 25 : +process.env.CT_OWED).map(([id]) => id));
 // A run that dies without a FAIL line (killed for memory, a runner torn down)
 // leaves nothing to read; this says how far it got and how much it held.
 const stage = { at: "booting" };
