@@ -1,14 +1,14 @@
 {
  "_why": "Our annotations against the blogs' marked facts (tools/blog_compare.py). Rates are disagreements per clue where both sides mark that fact; `due` is each puzzle's clues still disagreeing, unfiled in blog_disagree, which tools/prereset_backfill.sh re-checks. A disagreement is a prompt to check, not an overwrite.",
  "coverage": {
-  "blog_hinted_clues": 2305,
+  "blog_hinted_clues": 2310,
   "blog_hinted_partial_puzzles": 320,
   "blog_hinted_puzzles": 65,
-  "blog_marked_clues": 2261,
-  "clues": 3284949,
-  "puzzles": 108810,
-  "unhinted_clues": 283877,
-  "unhinted_puzzles": 6953
+  "blog_marked_clues": 2266,
+  "clues": 3287586,
+  "puzzles": 108895,
+  "unhinted_clues": 285282,
+  "unhinted_puzzles": 6996
  },
  "summary": {
   "azed": {
@@ -61,12 +61,13 @@
    "type_rate": 0.0
   },
   "ftcryptic": {
-   "blocks_compared": 87250,
+   "blocks_compared": 87274,
+   "blocks_disagree": 1,
    "blocks_kept": 114,
-   "clues": 122348,
-   "definition_compared": 113201,
+   "clues": 122377,
+   "definition_compared": 113229,
    "definition_kept": 180,
-   "type_compared": 81390,
+   "type_compared": 81404,
    "type_kept": 709,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -90,7 +91,7 @@
    "clues": 122154,
    "definition_compared": 97610,
    "definition_kept": 191,
-   "type_compared": 67494,
+   "type_compared": 67495,
    "type_kept": 474,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -205,8 +206,8 @@
   "timesjumbo": {
    "blocks_compared": 22536,
    "blocks_kept": 2,
-   "clues": 32561,
-   "definition_compared": 32014,
+   "clues": 32562,
+   "definition_compared": 32015,
    "definition_kept": 22,
    "type_compared": 20626,
    "type_kept": 76,
@@ -230,8 +231,8 @@
   "tls": {
    "blocks_compared": 600,
    "blocks_kept": 2,
-   "clues": 1183,
-   "definition_compared": 1081,
+   "clues": 1188,
+   "definition_compared": 1086,
    "definition_kept": 7,
    "type_compared": 291,
    "type_kept": 1,
@@ -242,25 +243,25 @@
   "toughie": {
    "blocks_compared": 28684,
    "blocks_kept": 45,
-   "clues": 94220,
+   "clues": 94247,
    "definition_compared": 79559,
    "definition_kept": 119,
-   "type_compared": 16790,
-   "type_kept": 305,
+   "type_compared": 16796,
+   "type_kept": 306,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
   },
   "ALL": {
-   "blocks_compared": 541325,
-   "blocks_disagree": 2,
+   "blocks_compared": 541349,
+   "blocks_disagree": 3,
    "blocks_kept": 575,
-   "clues": 962276,
-   "definition_compared": 849009,
+   "clues": 962338,
+   "definition_compared": 849043,
    "definition_kept": 1151,
-   "type_compared": 493408,
+   "type_compared": 493429,
    "type_disagree": 3,
-   "type_kept": 3539,
+   "type_kept": 3540,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
@@ -281,6 +282,13 @@
     "clue": "Ancient quay, one circled by jackdaw on the Clyde?",
     "answer": "KAIE",
     "warning": "Fifteensquared reads 'quay' as KEY, and no block of ours spells it or takes those words (https://fifteensquared.net/2014/10/26/azed-2211/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "ftcryptic-18560",
+    "entry": "6-down",
+    "clue": "Household threat after tips on casing swapped",
+    "answer": "MENAGE",
+    "warning": "Fifteensquared reads 'casing' as CG, and no block of ours spells it or takes those words (https://fifteensquared.net/2026/12/17/financial-times-18560-by-gurney/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
    }
   ],
   "type": [
@@ -317,6 +325,12 @@
   "azed-2211": [
    [
     "8-down",
+    "blocks"
+   ]
+  ],
+  "ftcryptic-18560": [
+   [
+    "6-down",
     "blocks"
    ]
   ],
