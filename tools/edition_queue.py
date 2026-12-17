@@ -670,6 +670,7 @@ if _spec.get("unit", {}).get("kind") in ("scan", "read"):
 # The queue's own modules: imported only past the unit dispatch above, so a
 # unit's process never loads them.
 import ask_log_fold
+import unit_value
 import code_reach
 import cryptic_epoch
 import dir_cache
@@ -3630,6 +3631,20 @@ def class_past_path():
 
 
 CLASS_YIELD = ClassYield(path=class_yield_path, past_path=class_past_path)
+#: What each finished read cost in slot and card seconds and wrote new, by reason and paper-decade (unit_value): the rows' seconds
+#: are priced (slot time and card time, each half), and a reread of a reason that pays less at its paper-decade than never-read
+#: pages do waits (value_held).
+UNIT_VALUE = unit_value.UnitValue(CLASS_HOURS)
+
+
+def card_seconds(rel):
+    """The card seconds (prompt plus generation ms of each answered ask, vlm_asks.log) edition `rel` has taken so far."""
+    if not UNIT_VALUE.card_price:
+        return 0.0
+    try:
+        return dir_cache.appended(ask_log_fold._log(), dict, unit_value.fold_card).get(rel, 0.0)
+    except Exception:
+        return 0.0
 
 
 REASON_CHANGES = reason_changes.Tally()
@@ -6335,6 +6350,8 @@ class _Children:
         pid = spawn_unit(unit, argv, env)
         self.running[pid] = (unit, time.monotonic())
         self.tried.add(key_of(unit))
+        if unit["kind"] == "read" and key_of(unit) not in self.card_mark:
+            self.card_mark[key_of(unit)] = card_seconds(unit["rel"])  # its card seconds are what its edition takes from here to its end
         log(f"start {unit['kind']} {unit['rel']} ({unit['reason']}{': ' + unit['detail'] if unit.get('detail') else ''})"
             + (f" in a batch of {len(mates) + 1} ({batch_kind(unit)}: one setup, ~18 CPU-s saved a mate)" if mates else ""))
         for v in mates:
@@ -6476,19 +6493,23 @@ class _Children:
                     EXITS["vlm"]: "deferred (spooled)" if rc == EXITS["vlm"] and spooled_end
                     else "deferred: VLM spool full" if rc == EXITS["vlm"] and full_end else "deferred (the VLM is down)"}.get(rc, f"failed (rc={rc})")
             if rc == 0 and unit["kind"] in ("scan", "read"):
-                wrote, new = BANDS.reaped_yield(unit, pid, time.monotonic() - t0 + carried)
+                card = self.card_taken(unit)
+                wrote, new = BANDS.reaped_yield(unit, pid, UNIT_VALUE.priced(time.monotonic() - t0 + carried, card))
                 note_reread(unit, wrote)  # a reread that left no tally wrote nothing
                 # a first read that left no tally wrote nothing new; its seconds, and a never-scanned scan's, are its group's hours
-                FIRST_READS_TALLY.note(unit, new, plan_saved.tally_identity(), time.monotonic() - t0)
+                FIRST_READS_TALLY.note(unit, new, plan_saved.tally_identity(), UNIT_VALUE.priced(time.monotonic() - t0, card))
+                self.value_noted(unit, new, time.monotonic() - t0 + carried, card)
             elif unit["kind"] in ("scan", "read"):
                 BANDS.dropped(pid)
                 if (unit["kind"] == "read" and not media_retry
                         and rc not in (EXITS["deferred"], EXITS["lost"], EXITS["vlm"], EXITS["media"])):
                     # A failed or killed read spent its unit time and wrote nothing: its class pays for it.
-                    CLASS_YIELD.note(unit, 0, time.monotonic() - t0 + carried)
-                    note_again(unit, 0, time.monotonic() - t0 + carried)
+                    card = self.card_taken(unit)
+                    CLASS_YIELD.note(unit, 0, UNIT_VALUE.priced(time.monotonic() - t0 + carried, card))
+                    note_again(unit, 0, UNIT_VALUE.priced(time.monotonic() - t0 + carried, card))
+                    self.value_noted(unit, 0, time.monotonic() - t0 + carried, card)
                     if rc not in (3, 4, 5, 7):  # not "busy", "held", "source down", "disk full": those say nothing of the page
-                        FIRST_READS_TALLY.note(unit, 0, plan_saved.tally_identity(), time.monotonic() - t0)
+                        FIRST_READS_TALLY.note(unit, 0, plan_saved.tally_identity(), UNIT_VALUE.priced(time.monotonic() - t0, card))
                 elif not media_retry and rc not in (3, 4, 5, 7):
                     # A first read that ended deferred (its VLM asks spooled) or a scan that failed took job time and has no
                     # outcome to carry it: its group's hours (12-15: deferred runs were 24% of first reads' job-hours).
@@ -6517,10 +6538,39 @@ class _Children:
                 if unit["kind"] in ("scan", "read"):
                     # Its exit code is not ours to read; its yield tally (if it left one) is, so units handed
                     # over at a reload (most long reads) count for their band, reason and class too.
-                    got = BANDS.reaped_yield(unit, pid, time.monotonic() - t0 + self.defer_secs.pop(key_of(unit), 0.0))
+                    card = self.card_taken(unit)
+                    slot = time.monotonic() - t0 + self.defer_secs.pop(key_of(unit), 0.0)
+                    got = BANDS.reaped_yield(unit, pid, UNIT_VALUE.priced(slot, card))
                     note_reread(unit, got[0])
-                    FIRST_READS_TALLY.note(unit, got[1], plan_saved.tally_identity(), time.monotonic() - t0)
+                    FIRST_READS_TALLY.note(unit, got[1], plan_saved.tally_identity(), UNIT_VALUE.priced(time.monotonic() - t0, card))
+                    self.value_noted(unit, got[1], slot, card)
                 log(f"end {unit['kind']} {unit['rel']}: ended (taken over) in {time.monotonic() - t0:.0f}s")
+
+    def card_taken(self, unit):
+        """The card seconds read `unit`'s edition took since the read first started (card_mark), 0 for a scan."""
+        if unit["kind"] != "read":
+            return 0.0
+        now = card_seconds(unit["rel"])
+        return max(0.0, now - self.card_mark.pop(key_of(unit), now))
+
+    def value_noted(self, unit, new, slot_s, card_s):
+        """Take a finished read for its reason at its paper-decade (UNIT_VALUE), but for the reads that supply answers (solution_unit,
+        a rate of their own that would lift every reason's prior) and the Listener's."""
+        if unit["kind"] == "read" and unit.get("reason") and unit.get("paper") != "listener" and not solution_unit(unit):
+            UNIT_VALUE.note(unit["reason"], first_reads.group_of(unit["rel"]), new, slot_s, card_s)
+
+    def value_held(self, v):
+        """Whether reread `v` waits for what its reason pays at its paper-decade (unit_value.held): measured, with the benefit of one
+        standard error to a group with few reads, to write fewer new puzzles per slot-and-card second than never-read pages, while
+        never-read pages wait. 12-17: the Down-clues reason held the corrections slot at 1.6 new a unit-hour, nearly all on Sunday Times
+        pages of 1930-50s (card time 18 s an ask) that gave 11 in 9 slot-hours. It gives way as the other gates of RELAX_FIRST do."""
+        if self.idle_relax >= 1 or v["kind"] != "read" or not v.get("reason") or never_read_unit(v) or not self.never_read_waits():
+            return False
+        group = first_reads.group_of(v["rel"])
+        if not UNIT_VALUE.held(v["reason"], group, NEW_WORK):
+            return False
+        self.value_waits[(v["reason"], group)] = self.value_waits.get((v["reason"], group), 0) + 1
+        return True
 
     def limit_of(self, unit):
         """Seconds `unit` may run before the queue kills it."""
@@ -6863,6 +6913,7 @@ class _SlotBalancer:
         self.never_live = sum(1 for _, (v, _at) in self.units_running() if never_read_unit(v) and not v.get("trial"))
         self.corrections_pay = {}  # reason -> whether its own fix rows write what never-read does (corrections_only), once a pass
         self.corrections_n = 0  # correcting reads the joint slot held in this pass's walk
+        self.value_waits = {}
         self.corrections_live = sum(1 for _, (v, _at) in self.units_running() if self.corrections_only(v) and not v.get("trial"))
         self.trial_live = collections.Counter(v["trial"] for _, (v, _at) in self.units_running() if v.get("trial") and v.get("kind") == "read")
         self.trial_cap = reason_trials.trial_cap(mem_gate.unit_ceiling())
@@ -6972,8 +7023,8 @@ class _SlotBalancer:
             # The scans never-read reads wait on fill never-read slots too (feed_scans): else they and the floor both
             # take slots from the solution reads (12-10: none started while 16 such scans ran).
             return (never_read_floor_held(self.ceiling_left, self.never_live + self.waited_live, self.never_read_waits(), self.never_floor)
-                    or self.corrections_capped(v))
-        return self.fix_yields(v) or fix_capped(v, self.fix_split, self.fix_live_by.get(v.get("reason") or "", 0), self.fix_exploring,
+                    or (not supplies and self.value_held(v)) or self.corrections_capped(v))
+        return self.fix_yields(v) or self.value_held(v) or fix_capped(v, self.fix_split, self.fix_live_by.get(v.get("reason") or "", 0), self.fix_exploring,
                                                 self.new_reads_wait())
 
     def slot_owed(self, v):
@@ -7098,6 +7149,12 @@ class _SlotBalancer:
                 log(f"corrections: {self.corrections_live} rereads that only correct held puzzles running of {CORRECTION_SLOTS} slot for them all "
                     f"while work that adds new puzzles waits; the rest of the {mem_gate.unit_ceiling()} slots are for it")
             self.corrections_logged[0] = bool(self.corrections_n)
+            waits = tuple(sorted(self.value_waits))
+            if waits and waits != self.value_logged[0]:
+                for reason, group in waits[:3]:
+                    log(f"pays too little here: {self.value_waits[(reason, group)]} rereads of '{reason[:70]}' at {group} wait for never-read pages "
+                        f"({UNIT_VALUE.say(reason, group, NEW_WORK)}); they start once a walk would leave slots empty")
+            self.value_logged[0] = waits or None
             # Every reason held (not the first only: 12-03 'never read (Gale fetch)' hid 'never read' for an hour).
             reason_hit = tuple(sorted(set(self.reason_capped))) or None
             if reason_hit and reason_hit != self.reason_cap_logged[0]:
@@ -7763,6 +7820,9 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         self.losses = {}  # key_of(unit): times it ended lost (EXITS["lost"])
         self.overruns = overruns_load()  # overrun_key(unit): [kills at its limit, when last] (overrun_hold)
         self.overrun_pids = set()
+        self.card_mark = {}  # key_of(read unit): its edition's card seconds when it first started (card_taken)
+        self.value_waits = {}  # (reason, paper-decade): reads value_held refused this walk (logged when they change)
+        self.value_logged = [None]
         self.new_asks = {}  # key_of(read unit): new VLM asks its deferred runs spooled so far (ask_yield_note)
         self.unbatched = set()  # keys of the editions of a batch that ended deferred: read alone from then on (batch_mates)
         # Paul 10-13: "If the vision model is down and you need it just go onto
