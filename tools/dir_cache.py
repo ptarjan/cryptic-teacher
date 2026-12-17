@@ -229,6 +229,34 @@ _KEPT = {}
 KEEP_EVERY = 4 << 20
 #: Bytes of the appended part of a ledger appended() reads and folds at a time.
 READ_CHUNK = 8 << 20
+#: Ledger bytes a call must have folded from nothing for its acc to be built again dense (_densified). 12-17 measured
+#: (a separate process each, private bytes after gc and malloc_trim): a cold fold of filed.jsonl (56k rows) holds 450 MB,
+#: the same rows unpickled 193 MB; filed-gale.jsonl 217 against 91 MB. The 160 MB of objects a fold makes are
+#: the same either way: the cold parse's rows are spread through arenas it also filled with each line's discarded
+#: parse, which no trim returns. CT_DENSE_FOLD=0: never.
+DENSE_MIN = 16 << 20
+
+
+def _dense_blob(acc):
+    """`acc` pickled, for _appended to build it again from (one unpickle packs its objects together), or None when it
+    should stay as it is: it is no dict (a set's or a list's order could change in the copy), will not pickle, or
+    CT_DENSE_FOLD is 0. The copy has the same keys in the same order and equal values, and the strings compact() shared
+    are still one object each (pickle's memo)."""
+    if os.environ.get("CT_DENSE_FOLD", "1") in ("", "0") or type(acc) is not dict:
+        return None
+    try:
+        return pickle.dumps(acc, protocol=pickle.HIGHEST_PROTOCOL)
+    except Exception:
+        return None
+
+
+def _trim_heap():
+    """Give the heap's free pages back (glibc malloc_trim) once a fold's old objects are gone."""
+    try:
+        import ctypes
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):
+        pass
 
 
 def _keep_path(keep, ledger):
@@ -381,6 +409,7 @@ def _appended(ledger, start, fold, keep, k, copy, squeeze=False):
             if squeeze and kept and not compacted(acc):  # only a kept fold is looked at: rows folded since share per call
                 base, rewrite = {}, True
         fh.seek(done)
+        started = done
         # The appended bytes in chunks of READ_CHUNK, not whole: a cold fold of filed.jsonl held its 153 MB as one bytes object
         # beside the rows it made (12-11 profile: 146 MB at a unit's start). Each chunk is folded to its last newline; the
         # line it ends in is carried to the next, as a last line without its newline is no row yet.
@@ -410,6 +439,15 @@ def _appended(ledger, start, fold, keep, k, copy, squeeze=False):
                 last = data[end - 64:end] if end >= 64 else (last + data[:end])[-64:]
     if squeeze and copy and acc is not None:
         compact_changed(acc, base)
+    if squeeze and started == 0 and done >= DENSE_MIN:  # (squeeze: the caller says its rows are json, which a pickle gives back whole)
+        # Folded whole from the ledger, not from a kept fold: its rows lie among the arenas of every line's discarded
+        # parse (450 MB resident for 160 MB of rows). Built again from one pickle of it, with the old one freed first.
+        blob = _dense_blob(acc)
+        if blob is not None:
+            acc = base = None
+            acc = pickle.loads(blob)
+            del blob
+            _trim_heap()
     if keep and (rewrite or done - _KEPT.get(k, 0) >= KEEP_EVERY):
         _keep_save(_keep_path(keep, ledger), (st.st_ino, done, last, acc))
         _KEPT[k] = done
