@@ -94,6 +94,16 @@ check "and its rows go in that commit" 0 \
   "$(git --git-dir="$tmp/origin.git" show master:tools/data/source_clue_wrong/x-00.json | grep -c x-1)"
 check "nothing left uncommitted" "" "$(git status --porcelain)"
 
+# commit_puzzles.sh: a puzzle copied flat into puzzles/ is refused, named, and left staged.
+echo '{"id": "x-7", "entries": []}' >puzzles/x-7.json
+git add puzzles/x-7.json
+was="$(git rev-parse HEAD)"
+check "a puzzle outside a year folder is refused" 1 "$(bash tools/commit_puzzles.sh test >/dev/null 2>"$tmp/flat.err"; echo $?)"
+check "and named" 1 "$(grep -c 'puzzles/x-7.json' "$tmp/flat.err")"
+check "and nothing is committed" "$was" "$(git rev-parse HEAD)"
+mkdir -p puzzles/x/2018 && git mv puzzles/x-7.json puzzles/x/2018/x-7.json
+check "in its year folder it is committed" "0 File x-7" "$(bash tools/commit_puzzles.sh test >/dev/null 2>&1; echo "$? $(git log -1 --format=%s)")"
+
 cd "$here/.." || exit 1
 check "every real table row names a puzzle on disk" 0 "$(python3 tools/puzzle_rows.py --check; echo $?)"
 

@@ -21,7 +21,7 @@
 # answers-linked sweep is not 150 commits an hour. A new puzzle, a drop and a
 # rename keep their own commit.
 #
-# Prints nothing; returns 1 if a commit fails.
+# Prints nothing; returns 1 if a commit fails, or if a staged puzzle is not in a year folder.
 _cp_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 _cp_staged() {  # staged puzzle and clues-only files, each folder alone so a promotion is an add and a drop, not a rename
@@ -33,6 +33,14 @@ ct_commit_puzzles() {  # ct_commit_puzzles <job>
   local what="$1" trailer line subj p t gone now
   local -a upd=() upd_ids=()
   git diff --cached --quiet && return 0
+  # A puzzle goes in puzzles/<series>/<year>/ (puzzle_paths.file_for). One copied flat into puzzles/ commits
+  # and pushes, then fails CI's puzzle_integrity for everybody (five of The Nation, 12-16).
+  local flat
+  flat="$(git diff --cached --name-only --no-renames --diff-filter=AM -- puzzles | grep -E '^puzzles/[^/]*-[0-9][^/]*\.json$')"
+  if [ -n "$flat" ]; then
+    echo "commit_puzzles: not in a year folder, so nothing was committed; write it with fetch_puzzle.write_puzzle_file:" $flat >&2
+    return 1
+  fi
   trailer="$(python3 "$_cp_dir/provenance.py" trailer 2>/dev/null)"
   # One id, one state: a puzzle filed under puzzles/ takes its clues-only copy
   # (clues_only/<series>/<id>.json) with it in the same commit, whichever filer
