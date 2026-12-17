@@ -1,14 +1,14 @@
 {
  "_why": "Our annotations against the blogs' marked facts (tools/blog_compare.py). Rates are disagreements per clue where both sides mark that fact; `due` is each puzzle's clues still disagreeing, unfiled in blog_disagree, which tools/prereset_backfill.sh re-checks. A disagreement is a prompt to check, not an overwrite.",
  "coverage": {
-  "blog_hinted_clues": 2307,
+  "blog_hinted_clues": 2305,
   "blog_hinted_partial_puzzles": 320,
   "blog_hinted_puzzles": 65,
-  "blog_marked_clues": 2267,
-  "clues": 3277408,
-  "puzzles": 108564,
-  "unhinted_clues": 278427,
-  "unhinted_puzzles": 6778
+  "blog_marked_clues": 2261,
+  "clues": 3284949,
+  "puzzles": 108810,
+  "unhinted_clues": 283877,
+  "unhinted_puzzles": 6953
  },
  "summary": {
   "azed": {
@@ -66,7 +66,7 @@
    "clues": 122348,
    "definition_compared": 113201,
    "definition_kept": 180,
-   "type_compared": 81392,
+   "type_compared": 81390,
    "type_kept": 709,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -90,7 +90,7 @@
    "clues": 122154,
    "definition_compared": 97610,
    "definition_kept": 191,
-   "type_compared": 67498,
+   "type_compared": 67494,
    "type_kept": 474,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -178,12 +178,12 @@
    "type_rate": 0.0
   },
   "times": {
-   "blocks_compared": 57678,
+   "blocks_compared": 57700,
    "blocks_kept": 48,
-   "clues": 94467,
-   "definition_compared": 92414,
+   "clues": 94495,
+   "definition_compared": 92442,
    "definition_kept": 112,
-   "type_compared": 54990,
+   "type_compared": 55010,
    "type_disagree": 2,
    "type_kept": 257,
    "definition_rate": 0.0,
@@ -196,7 +196,7 @@
    "clues": 3958,
    "definition_compared": 3846,
    "definition_kept": 2,
-   "type_compared": 1543,
+   "type_compared": 1542,
    "type_kept": 11,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -205,8 +205,8 @@
   "timesjumbo": {
    "blocks_compared": 22536,
    "blocks_kept": 2,
-   "clues": 32562,
-   "definition_compared": 32015,
+   "clues": 32561,
+   "definition_compared": 32014,
    "definition_kept": 22,
    "type_compared": 20626,
    "type_kept": 76,
@@ -215,12 +215,13 @@
    "type_rate": 0.0
   },
   "timesquick": {
-   "blocks_compared": 49504,
+   "blocks_compared": 49513,
    "blocks_kept": 25,
-   "clues": 74142,
-   "definition_compared": 73146,
+   "clues": 74166,
+   "definition_compared": 73170,
    "definition_kept": 49,
-   "type_compared": 49014,
+   "type_compared": 49024,
+   "type_disagree": 1,
    "type_kept": 234,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -229,8 +230,8 @@
   "tls": {
    "blocks_compared": 600,
    "blocks_kept": 2,
-   "clues": 1188,
-   "definition_compared": 1086,
+   "clues": 1183,
+   "definition_compared": 1081,
    "definition_kept": 7,
    "type_compared": 291,
    "type_kept": 1,
@@ -241,25 +242,25 @@
   "toughie": {
    "blocks_compared": 28684,
    "blocks_kept": 45,
-   "clues": 94246,
+   "clues": 94220,
    "definition_compared": 79559,
    "definition_kept": 119,
-   "type_compared": 16796,
-   "type_kept": 306,
+   "type_compared": 16790,
+   "type_kept": 305,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
   },
   "ALL": {
-   "blocks_compared": 541294,
+   "blocks_compared": 541325,
    "blocks_disagree": 2,
    "blocks_kept": 575,
-   "clues": 962256,
-   "definition_compared": 848963,
+   "clues": 962276,
+   "definition_compared": 849009,
    "definition_kept": 1151,
-   "type_compared": 493391,
-   "type_disagree": 2,
-   "type_kept": 3540,
+   "type_compared": 493408,
+   "type_disagree": 3,
+   "type_kept": 3539,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
@@ -296,6 +297,13 @@
     "clue": "Contributor to shady effect?",
     "answer": "DYE",
     "warning": "typed cryptic definition, but Times for the Times parses it as 'hidden word' (https://timesforthetimes.co.uk/times-cryptic-29727-notable-work). If the hidden word is there, annotate it. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "timesquick-3487",
+    "entry": "2-down",
+    "clue": "Early PM? One not far off",
+    "answer": "AFTERNOON",
+    "warning": "typed cryptic definition, but Times for the Times parses it as 'anagram' (https://timesforthetimes.co.uk/times-quick-cryptic-no-3487-by-hurley-17-december-2026). If the anagram is there, annotate it. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
    }
   ]
  },
@@ -319,6 +327,12 @@
    ],
    [
     "24-down",
+    "type"
+   ]
+  ],
+  "timesquick-3487": [
+   [
+    "2-down",
     "type"
    ]
   ]
