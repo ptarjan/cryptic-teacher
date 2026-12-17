@@ -59,7 +59,7 @@ def balancer(**more):
     """A stand-in for the queue's slot balancer with its methods from _SlotBalancer."""
     b = types.SimpleNamespace(idle_relax=0, ceiling_left=6, never_live=0, waited_live=0, never_floor=4, never_read_waits=lambda: True,
                               corrections_live=1, corrections_pay={}, corrections_n=0, fix_split=Q.FixSplit(0, {}, {}),
-                              fix_yields=lambda v: False)
+                              fix_yields=lambda v: False, value_held=lambda v: False)
     for name in ("corrections_only", "adds_puzzles_wait", "corrections_capped"):
         setattr(b, name, (lambda n: lambda *a: getattr(Q._SlotBalancer, n)(b, *a))(name))
     for k, v in more.items():
