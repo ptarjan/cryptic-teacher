@@ -688,7 +688,8 @@ def _restoration_in(e, times, rivals=()):
         new = [*head, *rest]
         if any(a[0] == b[0] for a, b in zip(new, new[1:])):
             return None, None, "a word is read twice in a row", whole_text
-        return " ".join(w for _, w in new), names, None, whole_text
+        # a filed tail that opened with a hyphen ("- one will succeed") only shows it is a dash once words stand before it
+        return dashes.normal(" ".join(w for _, w in new)), names, None, whole_text
     return None, None, "the cut falls inside a word of the readings", whole_text
 
 

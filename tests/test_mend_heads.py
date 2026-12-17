@@ -51,6 +51,10 @@ check("a word read twice in a row is not put back", M.restoration(entry, {M.TIME
 eggs = {"across": [], "down": [(3, "Famous siege of scrambled eggs", [5])]}
 run = dict(entry, clue={"text": "scrambledeggs", "enumeration": "5"})
 check("filed words run together are set apart as the reading prints them", M.restoration(run, {M.TIMES: eggs, "ch": eggs})[0] == "Famous siege of scrambled eggs")
+dash = {"across": [], "down": [(3, "Man joining tax collectors - one will succeed", [5])]}
+tail = dict(entry, clue={"text": "- one will succeed", "enumeration": "5"})
+check("a filed tail's opening hyphen is set as a dash once words stand before it",
+      M.restoration(tail, {M.TIMES: dash, "ch": dash})[0] == "Man joining tax collectors \u2014 one will succeed")
 puz = {"id": "test-1", "entries": [dict(entry, annotationWithheld={"why": "the first part of the clue is missing", "clue": "ended by doctor"})]}
 done, left, rows = M.mend_puzzle(puz, {}, times=both)
 check("a mend drops the withheld note that said the words were missing and quoted the cut clue",
