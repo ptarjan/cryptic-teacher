@@ -84,7 +84,7 @@ def _slowest():
         sys.__stdout__.write(f"  {gap:7.1f}  {what}\n")
     sys.__stdout__.flush()
 atexit.register(_slowest)
-def check(what, want, got):
+def check(what, want, got, seen=None):  # seen: shown on a failure, where `got` is only True or False
     global fails
     _now = _time.monotonic()
     _slow.append((_now - _mark[0], what))
@@ -93,7 +93,7 @@ def check(what, want, got):
         print(f"ok   {what}")
     else:
         fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+        print(f"FAIL {what}: expected {want!r}, got {got!r}" + (f" ({seen!r})" if seen is not None else ""))
 
 # The plan runs in a forked child (plan_forked); the cases below stub eq.plan and watch it in this process, so
 # they plan in-process, and the fork has its cases here.
