@@ -16596,7 +16596,8 @@ REREAD_REFUSED = {"not-a-grid": "2026-10-19T02:29:00+00:00", "no-reading-parses"
                   # out-of-date-order message unpacked a missing neighbour (the first or last filed puzzle of
                   # a series, Gale Independent 1999-02..03 newly fetched: cannot unpack non-iterable NoneType).
                   # 12-04: JOINED_ROWS' window check used `strip` before it was set (NameError, under-grid Times pages).
-                  "crashed": "2026-12-10T14:27:00+00:00"}
+                  # 12-17: ASK_NUMBERS' local `counted` hid the function the four-column branch calls (UnboundLocalError).
+                  "crashed": "2026-12-18T03:15:00+00:00"}
 
 #: {writeFailed message, a puzzle's number as N: ISO time}: an edition a puzzle of which failed to
 #: write with that message and was read before that time is read again
@@ -26780,8 +26781,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             # whole-column ask is held or queued is read as before, so no answer already paid for is asked again.
             # A page whose lists print no counts (the 1930-33 Times) keeps the whole-column ask: vlm_laid_plain lays a blank light's clue
             # from the reply's place in the list, between its neighbours' entries, which a reply of named clues lacks.
-            counted = lists_counted(texts)
-            wanted = [numbers_in(list(cols.values()), vlm_for, i) for i in kept] if only and counted else None
+            prints_counts = lists_counted(texts)  # not `counted`: the four-column branch above calls the module's counted()
+            wanted = [numbers_in(list(cols.values()), vlm_for, i) for i in kept] if only and prints_counts else None
             asked = "\n".join(vlm.read_columns(f"{d}#{n}", img, [tight[i] or before[i] for i in kept], instead=[before[i] for i in kept],
                                                numbers=wanted)) \
                 if only is None or only else None

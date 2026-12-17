@@ -2,11 +2,6 @@
 """heap_note: the parent's own account of its memory."""
 import json
 import os
-import tempfile
-import types
-
-import _path  # puts tools/ on sys.path
-import heap_note
 import sys
 import tempfile
 import types
