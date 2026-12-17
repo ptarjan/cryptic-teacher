@@ -125,6 +125,49 @@ done, left, rows = M.mend_puzzle(p, reads)
 check("an annotated clue whose quoted words the new text breaks is listed, not written",
       not done and "1-across" in left and p["entries"][0]["clue"]["text"].endswith("rose ety"))
 
+# Words put back that the hint files nowhere would read as link words (sundaytimes-1967 17a, "afternoon amusement").
+import copy
+import definitions
+
+
+def charade(at):
+    return {"op": "charade", "parts": [{"words": "ultimate", "at": at, "gives": "GAS"},
+                                       {"words": "rose", "at": at + 9, "gives": "EOUS"}]}
+
+
+def hinted(text, defs, at):
+    return {"clue": {"text": text, "enumeration": "7"}, "solution": "GASEOUS",
+            "annotation": {"definitions": defs, "wordplay": charade(at)}}
+
+
+def reworded(e, text):
+    t = copy.deepcopy(e)
+    definitions.set_clue_text(t, text)
+    return definitions.settle_new_words(t, e), t
+
+
+was = hinted("Sanction ultimate rose", [{"text": "Sanction", "at": 0}], 9)
+how, t = reworded(was, "Sanction at once ultimate rose")
+check("a word the link vocabulary holds leaves the hint untouched", how == "kept" and t["annotation"]["definitions"] == [
+    {"text": "Sanction", "at": 0}])
+how, t = reworded(was, "Sanction firmly ultimate rose")
+check("a word put back beside a definition is taken into it", how == "extended" and t["annotation"]["definitions"] == [
+    {"text": "Sanction firmly", "at": 0}])
+how, t = reworded(was, "Sanction ultimate rose firmly")
+check("a word no definition touches drops the hint, so the clue is annotated afresh", how == "dropped" and "annotation" not in t)
+was = hinted("Ultimate rose sanction", [{"text": "sanction", "at": 14}], 0)
+how, t = reworded(was, "Ultimate rose sanction firmly")
+check("a definition grows over a word after it, the punctuation left out", how == "extended"
+      and t["annotation"]["definitions"] == [{"text": "sanction firmly", "at": 14}])
+wordless = {"clue": {"text": "Sanction", "enumeration": "7"}, "solution": "GASEOUS"}
+check("a clue with no hint has nothing to settle", definitions.settle_new_words(copy.deepcopy(wordless), wordless) == "kept")
+
+p = puz("Sanction ultimate rose ty")
+p["entries"][0]["annotation"] = {"definitions": [{"text": "Sanction", "at": 0}], "wordplay": charade(9)}
+done, left, rows = M.mend_puzzle(p, reads)
+check("a mend whose words the hint does not file drops the hint and does not queue the clue",
+      done["1-across"][2] is False and "annotation" not in p["entries"][0] and M.queued({"p/independent-1.json": {"done": done}}) == {})
+
 check("only a mended light that holds a hint is queued for a redo, under its clue key", M.queued({
     "p/independent-1.json": {"done": {"16-down": ("a", "b", True), "2-across": ("a", "b", False)}, "left": {}},
     "p/independent-2.json": {"done": {"1-across": ("a", "b", False)}, "left": {}}}) == {"independent-1": ["16d"]})

@@ -40,7 +40,9 @@ mended light gets a tools/data/source_clue_wrong row [the filed text, the mended
 row): a later reread or refile that reads the same garble (file_archive_org_puzzles passes the raw reading through
 fetch_puzzle.source_clue) writes the mended words back. An annotated clue is mended too when its quotes fit the
 new words (the report marks them), and --write queues it for a redo (shape_queue.TEXT_MENDED): its hint prose was
-written against the garbled text.
+written against the garbled text. Words the mend puts back that the hint files nowhere (they would read as link words)
+are taken into the definition touching them, or the hint is dropped (definitions.settle_new_words); a dropped hint is not
+queued, the clue is annotated afresh like any unannotated one.
 """
 import argparse
 import difflib
@@ -866,6 +868,9 @@ def mend_puzzle(puzzle, listings, only=None, times=None):
         except ValueError as err:
             left[lid] = f"its annotation does not fit the new words: {err}"
             continue
+        # Words the hint does not file would read as link words (the deploy refuses that): a definition takes them in,
+        # or the hint goes, and the clue is annotated afresh by the backlog (so it is not queued for a redo below).
+        definitions.settle_new_words(trial, e)
         e.clear()
         e.update(trial)
         clue = e["clue"]

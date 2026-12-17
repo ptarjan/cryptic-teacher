@@ -776,6 +776,70 @@ def drop_unheld_misdirected_word(ann, text):
     return True
 
 
+def _misused_links(holder):
+    """What validate_shape_warn.link_vocab_misuse says of `holder`'s annotation under its clue text ("" when
+    clean, or when it has no annotation): link words that are really words the hint files nowhere."""
+    ann = holder.get("annotation")
+    if not isinstance(ann, dict):
+        return ""
+    import validate_shape_warn
+    return validate_shape_warn.link_vocab_misuse(ann.get("wordplay"), ann, (holder.get("clue") or {}).get("text") or "")
+
+
+def _inserted_spans(old, new):
+    """[(start, end)] in `new` of each run of words `new` holds that `old` does not (difflib over the words)."""
+    import difflib
+    import re
+    found = [(m.start(), m.end(), m.group()) for m in re.finditer(r"\S+", new)]
+    before = old.split()
+    out = []
+    for tag, _, _, j1, j2 in difflib.SequenceMatcher(None, before, [w for _, _, w in found], autojunk=False).get_opcodes():
+        if tag in ("insert", "replace") and j2 > j1:
+            out.append((found[j1][0], found[j2 - 1][1]))
+    return out
+
+
+def settle_new_words(holder, was):
+    """After set_clue_text gave `holder` words its annotation did not hold, make sure the words are filed: "kept"
+    (nothing to do: no new link-word misuse), "extended" (a definition grew over the inserted words touching its
+    edge, which cleared it) or "dropped" (nothing cleared it, so the annotation is deleted and the clue is
+    annotated again, rather than the hint filing "afternoon" as a link word and the deploy failing).
+    `was` is the entry before set_clue_text. A hint that already misused links before the change is left as it
+    is: its words are no worse. A holder with a definitionSource has definitions that are another clue's words,
+    so it is never extended."""
+    ann = holder.get("annotation")
+    if not isinstance(ann, dict) or not _misused_links(holder) or _misused_links(was):
+        return "kept"
+    text = holder["clue"]["text"]
+    defs = ann.get("definitions")
+    if isinstance(defs, list) and not holder.get("definitionSource"):
+        spans = _inserted_spans((was.get("clue") or {}).get("text") or "", text)
+        for i, d in enumerate(defs):
+            at, words = d.get("at") if isinstance(d, dict) else None, d.get("text") if isinstance(d, dict) else None
+            if not isinstance(at, int) or not isinstance(words, str) or text[at:at + len(words)] != words:
+                continue
+            lo, hi = at, at + len(words)
+            grown = True
+            while grown:
+                grown = False
+                for a, b in spans:
+                    if (b <= lo and not text[b:lo].strip()) or (a >= hi and not text[hi:a].strip()):
+                        lo, hi, grown = min(lo, a), max(hi, b), True
+            if (lo, hi) == (at, at + len(words)):
+                continue
+            wide = text[lo:hi].rstrip(".,;:!?")
+            if not wide or text.count(wide) != 1:
+                continue
+            kept = dict(d)
+            d["text"], d["at"] = wide, lo
+            if not _misused_links(holder):
+                return "extended"
+            defs[i].clear()
+            defs[i].update(kept)
+    del holder["annotation"]
+    return "dropped"
+
+
 def carry_changed_texts(old, puzzle):
     """`puzzle` with each entry that keeps `old`'s annotation word for word, under a clue
     text that differs from `old`'s, given that annotation moved to the new text
@@ -797,9 +861,13 @@ def carry_changed_texts(old, puzzle):
             set_clue_text(moved, text)
         except ValueError:
             continue
+        settle_new_words(moved, h)
         if out is None:
             out = copy.deepcopy(puzzle)
-        out["entries"][i]["annotation"] = moved["annotation"]
+        if "annotation" in moved:
+            out["entries"][i]["annotation"] = moved["annotation"]
+        else:
+            del out["entries"][i]["annotation"]
     return puzzle if out is None else out
 
 
