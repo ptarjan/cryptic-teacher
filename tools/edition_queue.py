@@ -670,7 +670,20 @@ if _spec.get("unit", {}).get("kind") in ("scan", "read"):
     shear_parallel.install()
     if _snapshot is not None:
         os.close(_snapshot)
-    sys.exit(unit_main(_spec))
+    # Where the unit's main thread spends its wall time, one line to corpus_queue/unit_profile.jsonl when it ends (a sampler
+    # thread; errors swallowed; CT_UNIT_PROFILE=0 off). A zygote-forked unit leaves by os._exit, which skips atexit: finish()
+    # is called here, on every way out (returns, defers, errors, sys.exit).
+    import unit_profile
+    unit_profile.start(_spec["unit"])
+    _status = None
+    try:
+        _status = unit_main(_spec)
+    except SystemExit as _e:
+        _status = _e.code
+        raise
+    finally:
+        unit_profile.finish(_status)
+    sys.exit(_status)
 # The queue's own modules: imported only past the unit dispatch above, so a
 # unit's process never loads them.
 import ask_log_fold
