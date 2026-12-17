@@ -14,7 +14,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "blank light with both neighbours placed asked from the strip between them (no reader held lines for it)"
-REREAD = "2026-12-17T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-17T16:13:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 LISTED = Path(__file__).resolve().parent.parent / "data" / "strip_ask.json"
 
 
