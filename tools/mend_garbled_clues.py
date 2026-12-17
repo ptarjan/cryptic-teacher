@@ -864,6 +864,7 @@ def mend_puzzle(puzzle, listings, only=None, times=None):
         e.clear()
         e.update(trial)
         clue = e["clue"]
+        new = clue["text"]
         if clue.get("asPrinted"):
             kept = [t for t in clue["asPrinted"] if t in new.split()]
             if kept:

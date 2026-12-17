@@ -722,7 +722,11 @@ def set_clue_text(holder, text, label=""):
 
     A holder with a `definitionSource` keeps its definitions as they are: they are another clue's
     words, not this text's. The other way round, a definition another entry quotes from this clue
-    is placed again when the puzzle is written (place_puzzle), which refuses one the new text lost."""
+    is placed again when the puzzle is written (place_puzzle), which refuses one the new text lost.
+
+    The text is stored in the house dash and ellipsis spelling (dashes.normal), whatever the caller read."""
+    import dashes  # lazy: dashes imports enumeration, which this module's users import
+    text = dashes.normal(text)
     clue = holder["clue"]
     old = clue.get("text") or ""
     if text == old:

@@ -69,6 +69,9 @@ check("set_clue_text: the text is set", "Before dance, cat", h["clue"]["text"])
 check("set_clue_text: every `at` is placed again, in clue order", [7, 14], [d["at"] for d in h["annotation"]["definitions"]])
 check("set_clue_text: italics follow their words", [{"at": 14, "length": 3}], h["clue"]["italics"])
 check("set_clue_text: the same text changes nothing", False, D.set_clue_text(h, "Before dance, cat"))
+dashed = {"clue": {"text": "one will succeed"}}
+D.set_clue_text(dashed, "Man joining tax collectors - one will succeed")
+check("set_clue_text: a spaced hyphen is stored as the house dash", "Man joining tax collectors \u2014 one will succeed", dashed["clue"]["text"])
 h = held("Big cat", {"text": "cat", "at": 4})
 try:
     D.set_clue_text(h, "Big dog", "t-1 2-down")
