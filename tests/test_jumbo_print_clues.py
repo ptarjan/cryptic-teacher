@@ -61,5 +61,5 @@ for number, lights in table.items():
         text, enum = gj.fa.enumeration.split(printed)
         assert text and enum, (number, lid, printed)
         assert printed == dashes.normal(quotes.straight(printed)), (number, lid, "not in the house spelling")
-assert gj.print_clues()[891] == {"1-down": "With dressing that's tight (9)"}
+assert gj.print_clues()[891]["1-down"] == "With dressing that's tight (9)"  # 891 holds more printed lights since ed7359cb2ce
 print("ok")
