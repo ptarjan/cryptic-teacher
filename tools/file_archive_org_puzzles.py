@@ -16773,10 +16773,12 @@ def headless_clue_lines(columns, n):
     return []
 
 
-def lost_line_band(cols, lid, lengths):
+def lost_line_band(cols, lid, lengths, between=False):
     """(y0, y1, x0, x1) of the page where clue `lid`'s line stands unread, or None: its own line when a reader opens it
     on its number and count alone, else the gap between the last line of the clue of the light before it (its direction,
-    ocr_retry.clue_lines: one that ends on a count) and the first line of the one after it, in one column of one reader."""
+    ocr_retry.clue_lines: one that ends on a count) and the first line of the one after it, in one column of one reader.
+    With `between` (STRIP_ASK) the lines a reader holds for the light are not looked at: only the gap between its placed
+    neighbours is the band."""
     n, direction = lid.split("-")
     names = sorted(int(k.split("-")[0]) for k in lengths if k.endswith("-" + direction))
     before = [m for m in names if m < int(n)][-1:]
@@ -16785,7 +16787,7 @@ def lost_line_band(cols, lid, lengths):
         if reader not in cols:
             continue
         one = {reader: cols[reader]}
-        own, _ = ocr_retry.clue_lines(one, lid)
+        own, _ = ([], None) if between else ocr_retry.clue_lines(one, lid)
         found = None
         for col in cols[reader]:
             if own and any(line in col for line in own):
@@ -16970,6 +16972,30 @@ def lost_line_top(cols, lid, lengths):
         if x1 - x0 >= MIN_TILE and b[0] - top >= MIN_TILE / 2:
             return (int(top), int(b[0]), int(x0), int(x1))
     return None
+
+
+#: STRIP_ASK (read-time, any paper whose page has its columns' lines; with the VLM on): a blank light BAND_ASK could not ask for (no
+#: reader holds lines for it that stand tiled between its neighbours', "page not asked: no band for this light") whose clue before it
+#: and clue after it are both placed has its strip read by the VLM all the same: the page's pixels between them, as LOST_LINE
+#: measures them (lost_line_band without the lines a reader holds for the light, else lost_line_split's head band with the tail's
+#: words, else lost_line_top's room over the next column). The two-reader rule is BAND_ASK's own: garbled_accept takes the reply only
+#: when it opens on the light's number, closes on a count that fills the light, passes the word checks, and one Tesseract variant
+#: of the same strip (ocr_retry.read_line) has its words letter for letter. A strip with no neighbour placed on both sides is not
+#: asked.
+def placed_strip(cols, lid, lengths):
+    """((y0, y1, x0, x1), tail) of the strip between the placed neighbours of light `lid`, or None."""
+    number, way = int(lid.split("-")[0]), lid.split("-")[1]
+    names = [int(k.split("-")[0]) for k in lengths if k.endswith("-" + way)]
+    if not any(m < number for m in names) or not any(m > number for m in names):
+        return None  # a direction's first or last light has no clue on one side to stand between
+    band = lost_line_band(cols, lid, lengths, between=True)
+    if band:
+        return band, ""
+    split = lost_line_split(cols, lid, lengths)
+    if split:
+        return split
+    top = lost_line_top(cols, lid, lengths)
+    return (top, "") if top else None
 
 
 #: LOST_SIDE (LOST_LINE's band across two print columns): a gap band as wide as a column of lines that two printed columns share
@@ -17441,6 +17467,29 @@ def band_readers(cols, lid, lengths, two=False):
     return out
 
 
+def strip_asked(img, strip, lid, cells, printed, refused):
+    """(body, count) of the VLM's read of `strip` ((band, tail): placed_strip's) for light `lid` of `cells` squares when garbled_accept
+    takes it with one Tesseract variant of the same strip as the second reader (exact), else None; `refused` gets the test that refused
+    it. None, nothing appended, when the strip is under the VLM's least crop."""
+    band, tail = strip
+    box = garbled_box((max(0, int(band[2]) - ocr_retry.PAD_X), max(0, int(band[0]) - ocr_retry.PAD_Y),
+                       int(band[3]) + ocr_retry.PAD_X, int(band[1]) + ocr_retry.PAD_Y), img.size)
+    if vlm.too_small(box):
+        return None
+    mine = [re.sub(r"\s+", " ", f"{t} {tail}").strip() for t in ocr_retry.read_line(img, (*band, "")).values() if t.strip()]
+    with vlm.because("strip:" + lid):
+        reply = vlm.read(vlm.crop(img, box))
+    text = re.sub(r"\s+", " ", f"{reply} {tail}").strip()
+    if not mine:
+        refused.append("no Tesseract reading of the strip to agree with")
+        return None
+    for theirs in mine:
+        read = garbled_accept(text, lid, cells, printed.get(lid, ()), theirs, mine, None, True, refused)
+        if read:
+            return read
+    return None
+
+
 def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False, notes=None):
     """(laid, blank, {light}) with each blank light a flagged word blocks (GARBLED_LINE) filled from its own line band's reread.
     A light whose band is not found, or whose reread is not accepted, stays blank as it was; the VLM is asked when `ask`.
@@ -17461,9 +17510,12 @@ def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False, notes=Non
     # BAND_ASK: a light no reading laid is read from the band of the lines a reader holds for it, tiled between its neighbours'; one
     # whose lines no reader holds so is no band, and a page with such a blank is not asked (it could not be made whole).
     own = {lid: band_readers(cols, lid, lengths, two=True) for lid in todo if not garbled_blank(blank[lid])}
-    if not all(own.values()):
+    # STRIP_ASK: a light with no band of its own lines is asked from the strip between its placed neighbours when the VLM is on
+    strips = {lid: placed_strip(cols, lid, lengths) for lid in own if not own[lid]} if ask else {}
+    strips = {lid: got for lid, got in strips.items() if got}
+    if not all(own[lid] or lid in strips for lid in own):
         for lid in todo:
-            note(lid, "page not asked: " + ("no band for this light" if lid in own and not own[lid] else "another light has no band"))
+            note(lid, "page not asked: " + ("no band for this light" if lid in own and not own[lid] and lid not in strips else "another light has no band"))
         return laid, blank, set()
     laid, blank, got = dict(laid), dict(blank), set()
     for lid in todo:
@@ -17471,6 +17523,21 @@ def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False, notes=Non
         cells = sum(lengths.get(i, 0) for i in enum_group[2] or [lid])
         exact = lid in own
         refused = []
+        if lid in strips:
+            try:
+                read = strip_asked(img, strips[lid], lid, cells, printed, refused)
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
+                read = None
+                note(lid, "strip found, close-up failed to run")
+            if read:
+                laid[lid] = (read[0], read[1], enum_group[2])
+                del blank[lid]
+                got.add(lid)
+            elif refused:
+                note(lid, "strip reply refused: " + refused[0])
+            else:
+                note(lid, "strip found, not asked: crop too small")
+            continue
         try:
             found = garbled_band(own.get(lid, cols), lid)
             if not found:
