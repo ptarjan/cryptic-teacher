@@ -735,6 +735,7 @@ import mem_gate
 import ocr_remote
 import plan_fast
 import plan_fork
+import plan_listing
 import plan_parallel
 import plan_saved
 import plan_stages
@@ -1290,6 +1291,7 @@ def planned_paper(key, cache, reread, asked, stamps, out=None):
         drop_reads()
         loaded = process_stats()["rss"]
         stages = plan_stages.start(fa)  # where the child's time goes, noted below (None: off)
+        plan_listing.install()  # this child only: its glob calls over the big rapid/ directory list it once
         began = time.monotonic()
         stamp = fa.plan_stamp(paper, cache, reread, asked)
         mine = {key: None if stamp is None else (stamp, ledger_held(fa.ledger_of(cache, paper)))}

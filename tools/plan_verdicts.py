@@ -37,6 +37,7 @@ import pickle
 import re
 import tempfile
 import time
+import zlib
 from pathlib import Path
 
 import plan_saved
@@ -46,6 +47,10 @@ VERSION = 1
 #: Seconds the oldest answer a record holds may be, counted from its own working out (a record made from older ones keeps their
 #: date). fa.PLAN_FULL is the same backstop for a PaperPlan kept in a process.
 MAX_AGE = float(os.environ.get("CT_PLAN_VERDICTS_MAX_AGE", "86400"))
+#: Share of MAX_AGE over which an edition's answer, worked out afresh, is dated back (by a hash of its name), so the answers of one
+#: plan do not all come due on one day: each plan then works out again only the editions whose own answer is MAX_AGE old, about a
+#: 24th of the paper an hour, never the whole paper at once (12-18: the plan after the 24 h cliff took 2,946 s, all papers afresh).
+STAGGER = 0.75
 #: More reasons changed than this: the plan is as good as afresh, and asking each one of every row costs about what a row costs.
 MAX_CHANGED = 12
 FA = plan_saved.FA
@@ -261,6 +266,14 @@ class _Real:
         return edition_commit.full_row(row)
 
 
+def staggered(rel, now, span=None):
+    """The day an answer worked out `now` for edition `rel` is dated: back by a share of `span` (MAX_AGE) fixed by the name, so
+    its age cap (MAX_AGE from this day) falls anywhere in the next 1 - STAGGER of MAX_AGE to MAX_AGE, never later than a whole
+    MAX_AGE after it was worked out."""
+    span = MAX_AGE if span is None else span
+    return now - STAGGER * span * (zlib.crc32(rel.encode()) % 1000) / 1000.0
+
+
 class _Memo:
     """`fn(row)` kept by the very row object while a plan runs (a row of the planner's fold is one object a plan long):
     {id(row): (row, answer)}. A row that is empty is not kept (each ask of a missing row is a new dict)."""
@@ -317,6 +330,7 @@ class Session:
         self.seeded = self.offered = 0
         self.note = ""
         self.fix = self.rescans = None
+        self.births = {}  # edition: the day its answers (seeded ones keep theirs) were worked out
         self._undo = []
 
     # -- what a saved record still stands for
@@ -328,7 +342,10 @@ class Session:
         if tuple(rec["req"]) != (str(self.cache), self.paper.key, self.reread):
             return bool(_miss("another request"))
         age = self.now - rec["born"]
-        if not 0 <= age < MAX_AGE:
+        births = rec.get("births") or {}
+        if not age >= 0:
+            return bool(_miss(f"worked out {age / 3600:.1f} h ago"))
+        if not any(self.now - b < MAX_AGE for b in [rec["born"], *births.values()]):
             return bool(_miss(f"worked out {age / 3600:.1f} h ago"))
         code, data = self.code, self.data
         if rec["core"] != code["core"] or any(rec["data"].get(n) != data.get(n) for n in code["core_data"]):
@@ -365,29 +382,31 @@ class Session:
             ok = verdict.get(rel)
             if ok is None:
                 row = known.get(rel)
-                ok = verdict[rel] = (bool(row) and rel not in moved and rel in saved_fps and saved_fps[rel] == fps.get(rel)
+                ok = verdict[rel] = (bool(row) and 0 <= self.now - births.get(rel, rec["born"]) < MAX_AGE and rel not in moved and rel in saved_fps and saved_fps[rel] == fps.get(rel)
                                      and not (chosen and claimed(chosen, cuts, row, self.reg)))
             return ok
         st = self.fa.paper_plan(self.cache, self.paper, self.ledger, self.reread, None)
         taken = 0
+        self.births = {}
         for rel, (key, why) in rec["memo"].items():
             if why not in dead and stands(rel):
                 st.reasons[rel] = (known[rel], key, why)
+                self.births[rel] = births.get(rel, rec["born"])
                 taken += 1
         kept = 0
         for rel, why in rec["fixes"].items():
             if why not in dead and stands(rel):
                 self.fix.seen[id(known[rel])] = (known[rel], why)
+                self.births.setdefault(rel, births.get(rel, rec["born"]))
                 kept += 1
         for rel, got in rec["rescans"].items():
             # A rescan that held may have been a reason since edited or removed: only a "no" (which no removal turns into a "yes",
             # and an edit is asked in `claimed`) or a registry that is all as it was stands.
             if (not got or not (changed or removed)) and stands(rel):
                 self.rescans.seen[id(known[rel])] = (known[rel], got)
+                self.births.setdefault(rel, births.get(rel, rec["born"]))
                 kept += 1
         self.seeded, self.offered = taken, len(rec["memo"])
-        if taken or kept:
-            self.born = rec["born"]  # what was kept is as old as the record's oldest answer
         self.note = (f"{self.paper.key}: verdicts of {taken} of {len(rec['memo'])} saved editions taken "
                      f"(worked out {age / 60:.0f} min ago; {len(changed)} reasons changed, {len(moved)} editions' rows appended since)")
         return True
@@ -431,10 +450,11 @@ class Session:
             if hit is not None and hit[0] is row:
                 rescans[rel] = hit[1]
         size = stamp0[1]
+        births = {rel: self.births.get(rel) or staggered(rel, self.now) for rel in {*memo, *fixes, *rescans}}
         rec = {"v": VERSION, "req": (str(self.cache), self.paper.key, self.reread), "core": self.code["core"],
                "reasons": self.code["reasons"], "texts": self.code["texts"], "data": self.data,
                "ledger": str(self.ledger), "size": size, "tail": plan_saved._tail(self.ledger, size), "stamp": (stamp0,),
-               "at": time.time() if now is None else now, "born": self.born, "memo": memo, "fixes": fixes, "rescans": rescans,
+               "at": time.time() if now is None else now, "born": self.born, "births": births, "memo": memo, "fixes": fixes, "rescans": rescans,
                "fps": {rel: self.fps[rel] for rel in {*memo, *fixes, *rescans} if rel in self.fps}}
         return _write(self.paper.key, rec)
 
