@@ -22525,7 +22525,7 @@ def edge_extended(d, hit, puzzle):
         laid = edge_laid(text, pairs) if text.strip() and pairs else text
         if laid.strip() and len(laid.split()) >= 2:
             seen = _cut_seen(lines, e.get("number"), "".join(_clue_letters(laid)))
-            laid = cut_laid(laid, seen, [ln for by in lines for ln in by.get(e.get("number"), ())])
+            laid = cut_laid_settled(laid, seen, lines, readers, e.get("number"))
         if laid != text:
             kept, e = e, copy.deepcopy(e)
             try:
@@ -22715,7 +22715,7 @@ def cut_mended_text(readers, puzzle):
         seen = _cut_seen(lines, e.get("number"), "".join(words))
         if not _cut_shown(seen):
             continue
-        new = cut_laid(text, seen, [ln for by in lines for ln in by.get(e.get("number"), ())])
+        new = cut_laid_settled(text, seen, lines, readers, e.get("number"))
         if new != text:
             out[f"{e['number']}-{e.get('direction')}"] = new
     return out
@@ -22831,6 +22831,109 @@ def _cut_alignment(rest, line, cut=False):
         else:
             t += 1
     return out
+
+
+#: A later line of a clue: the clue's own lines under its numbered first line, in its column, down to the column's next number.
+_LATER_WIDTH = 120
+#: A line's end on the clue's count: "(7)", "(5, 4)", a reader's "\uff087)" or "7)".
+_COUNT_END = re.compile(r"[(\uff08]?\s*\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*\s*[)\uff09]\s*$")
+
+
+def _later_lines(readers, number, box):
+    """([(reader, window's right edge, the line's words, whether its window cut it, its box)] each later line of the clue `number` whose
+    first line stands at `box`, in any window of `readers` holding that first line), whether that first line ends on the clue's count (no
+    line follows). The later lines are those under the first line, in its column (left from just short of the first line's to
+    _LATER_WIDTH right of it), down to the first line headed by a number or ending on a count. A line's words are its letters
+    only, cut at a figure (as _line_words)."""
+    found_first, counted, out = False, False, []
+    for who, windows in enumerate(readers):
+        for right, found in windows:
+            ordered = sorted(found, key=lambda ln: (ln[1], ln[0]))
+            first = next((ln for ln in ordered if abs(ln[0] - box[0]) <= 6 and abs(ln[1] - box[1]) <= 8 and _line_words(ln[4])[0] == number), None)
+            if first is None:
+                continue
+            found_first = True
+            counted = counted or bool(_COUNT_END.search(first[4]))
+            if _COUNT_END.search(first[4]):
+                continue
+            for ln in ordered:
+                if ln[1] <= first[1] + 8 or not first[0] - 6 <= ln[0] <= first[0] + _LATER_WIDTH:
+                    continue
+                if _line_words(ln[4])[0] is not None:
+                    break
+                words = []
+                for w in ln[4].split():
+                    if re.search(r"\d", w):
+                        break
+                    if letters := re.sub(r"[\W_]+", "", w).lower():
+                        words.append(letters)
+                if sum(map(len, words)) >= 3:
+                    out.append((who, right, tuple(words), ln[2] >= right - crop_window.EDGE, tuple(ln[:4])))
+                if _COUNT_END.search(ln[4]):
+                    break  # the clue's last line
+    return out, found_first and counted
+
+
+def _in_clue(line, clue, at):
+    """The place in `clue`'s words after which the words of `line` (a later line) are all found in order from place `at`, or None: a word
+    is held when the clue has it, a letter off for one over three letters, the line's first word a clue word's end (a word broken at the
+    line before: "ernment" of "government") and its last word a clue word's start ("gov")."""
+    for k, w in enumerate(line):
+        for i in range(max(at - 1, 0) if k == 0 else at, len(clue)):
+            c = clue[i]
+            broken = k == 0 and len(w) >= 3 and len(c) > len(w) and c.endswith(w)  # the word the line before broke
+            if i < at and not broken:
+                continue
+            if c == w or (len(w) > 3 and ocr_clues.within_one(c, w)) or (k == len(line) - 1 and len(w) >= 2 and c.startswith(w)) or broken:
+                at = i + 1
+                break
+        else:
+            return None
+    return at
+
+
+def _later_settled(readers, number, box, new):
+    """Whether each later line of the clue `number` (first line at `box`) is settled (CUT_LATER) and the clue `new` holds its words: two
+    readers print the line alike in windows that did not cut it, and its words stand in `new` in order. A mend lays the words a cut
+    line's readers print, so a window that cut the first line cut the lines under it too; the first line's agreement says nothing of
+    them. A clue whose first line ends on its count has none; a later line no cached window covers is not settled (no line is found
+    for a clue that goes on)."""
+    lines, counted = _later_lines(readers, number, box)
+    if counted:
+        return True
+    clusters = []
+    for ln in sorted(lines, key=lambda x: x[4][1]):
+        for c in clusters:
+            if abs(c[0][4][1] - ln[4][1]) <= 8:
+                c.append(ln)
+                break
+        else:
+            clusters.append([ln])
+    if not clusters:
+        return False
+    clue = [w for w in (re.sub(r"[\W_]+", "", t).lower() for t in new.split()) if w]
+    at = 0
+    for c in clusters:
+        by = {}
+        for who, _, words, edge, _ in c:
+            if not edge:
+                by.setdefault(words, set()).add(who)
+        # the longest line two readers print alike stands for the line
+        sure = [w for w, who in by.items() if len(who) >= 2]
+        if not sure:
+            return False
+        at = _in_clue(max(sure, key=lambda w: sum(map(len, w))), clue, at)
+        if at is None:
+            return False
+    return True
+
+
+def cut_laid_settled(text, seen, lines, readers, number):
+    """cut_laid's clue (CUT_MEND), kept only where every later line of the clue is settled too (_later_settled); else `text`."""
+    new = cut_laid(text, seen, [ln for by in lines for ln in by.get(number, ())])
+    if new != text and not _later_settled(readers, number, seen[0][8], new):
+        return text
+    return new
 
 
 def _swapped(pair, used, size):

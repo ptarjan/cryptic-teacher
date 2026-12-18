@@ -134,6 +134,23 @@ check("a word no list holds, printed by one engine, fails", not fa._words_listed
 check("a word two engines print alike passes", fa._words_listed("Make pert eyes to fix ir all", [rap0, tess]))
 check("a hyphenated word's parts are each judged", fa._words_listed("A well-made thing", [rap0]) and not fa._words_listed("A well-mxde thing", [rap0]))
 
+# CUT_LATER: a mend at one line's end holds only where each later line of the clue is settled and its words stand in the clue
+clue = ["in", "parliament", "it", "might", "come", "from", "an", "opposition", "member", "governments", "supporter"]
+check("a later line's words stand in the clue in order", fa._in_clue(["an", "opposition", "member"], clue, 0) == 9)
+check("a later line with a word the clue lacks is not held by it", fa._in_clue(["an", "opposition", "member", "or", "gov"], clue, 0) is None)
+check("a word broken at the line's end is the clue word's start, the next line's first the end", fa._in_clue(["an", "opposition", "member", "gov"], clue, 0) == 10
+      and fa._in_clue(["ernment", "supporter"], ["government", "supporter"], 1) == 2)
+first = (3358, 3766, 3811, 3794, "25 In Parliament it might come from")
+rest = [(3390, 3784, 3811, 3814, "an Opposition member or gov-"), (3390, 3806, 3662, 3828, "ernment supporter (7)")]
+win = [(4019, [first, *rest])]
+check("two readers alike print the later lines: settled where the clue holds them",
+      fa._later_settled([win, win], 25, (3358, 3766, 3811, 3794), "In Parliament it might come from an Opposition member or government supporter"))
+check("the clue missing a word a later line holds is not settled",
+      not fa._later_settled([win, win], 25, (3358, 3766, 3811, 3794), "In Parliament it might come from an Opposition member governments supporter"))
+check("one reader's later lines are not two readers alike",
+      not fa._later_settled([win, []], 25, (3358, 3766, 3811, 3794), "In Parliament it might come from an Opposition member or government supporter"))
+check("a window that cut the first line and shows no later line settles nothing", not fa._later_settled([[(4019, [first])]] * 2, 25, (3358, 3766, 3811, 3794), "In Parliament it might come from"))
+
 # whole_now refuses a file not this tool's
 check("whole_now refuses another tool's file", fa.whole_now({"entries": [entry(1, "across", 4, "Something old", "4")], "source": {"acquiredBy": "x"}}, "a_1") is False)
 
