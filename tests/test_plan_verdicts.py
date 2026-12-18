@@ -214,7 +214,7 @@ got, calls, fresh_calls, sess, notes = same_as_fresh("nothing moved", BASE, code
 check("... all five editions' answers taken, no reason asked", (5, 0), (sess.seeded, calls["due"]))
 check("... a fresh plan asks them", True, fresh_calls["due"] > 0)
 check("... the note says so", True, any("5 of 5" in n for n in notes))
-check("... the record keeps the date its answers were first worked out", 1000.0, plan_verdicts.load("p")["born"])
+check("... every edition keeps the date its answers were first worked out", rec["births"], plan_verdicts.load("p")["births"])
 
 # --- a ledger row appended: that edition alone is worked out again
 append(row_line("item/c", "a", n=1))
