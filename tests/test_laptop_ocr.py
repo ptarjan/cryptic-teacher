@@ -140,7 +140,7 @@ def fake_run(argv, **kw):
 args = types.SimpleNamespace(list=str(inp / "list.txt"), indir=str(inp), out=str(out), share_root=tmp, vlm_url="http://x", tess="/t",
                              jobs=1, threads=2, min_free_mb=3072, ask_gap=1, attempts=2, retry_wait=0, max_wait=0)
 lo.subprocess = types.SimpleNamespace(run=fake_run)
-lo.gate = lambda a, say: True
+lo.gate = lambda a, say, *_: True
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf):
     rc = lo.cmd_run(args)
@@ -153,7 +153,7 @@ check("a failed page is not retried", 1, calls.count("read_D"))
 check("the finished line says what happened", f"{lo.FINISHED}: 1 done, 1 already done, 1 unfinished, 1 failed", text.strip().splitlines()[-1])
 check("it exits non-zero when a page failed", 1, rc)
 
-lo.gate = lambda a, say: False
+lo.gate = lambda a, say, *_: False
 calls.clear()
 (inp / "list.txt").write_text("read_E.req\n")
 buf = io.StringIO()
@@ -319,7 +319,7 @@ filed = []
 sys.modules["file_archive_org_puzzles"] = types.SimpleNamespace()
 lo.expectations = lambda paper=None: {"readKey": "rk"}
 lo.collect_one = lambda a, fa, h, p, pend_: filed.append(h["key"]) or "filed"
-a = types.SimpleNamespace(state=str(state), results=str(results), share=str(share), compare=False, strict=False)
+a = types.SimpleNamespace(state=str(state), results=str(results), share=str(share), compare=False, strict=False, warm=False)
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf):
     lo.cmd_collect(a)
