@@ -409,6 +409,8 @@ check("a page's neighbours are the held numbers within reach, one digit off, and
 
 # ---- warm reads: only caches go back, merged into the PC's, nothing filed
 import vlm_reader
+del sys.modules["file_archive_org_puzzles"]  # the empty stand-in above: these checks use the readers' own module
+import file_archive_org_puzzles as fa_
 
 check("the warm window cap is the readers'", fa_.MORE_WINDOWS, lo.MORE_WINDOWS)
 win = lambda x, t="w": {"box": [x, 0, x + 10, 10], "words": [[x, 0, x + 5, 5, t]]}
