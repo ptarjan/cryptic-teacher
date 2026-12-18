@@ -404,4 +404,179 @@ sol = {"dir": Path("c/Sol/1935-06-21"), "number": 3500}
 got = orr.held_neighbours(Path("c/It/1935-06-21"), {"puzzles": [{"leaf": 1}]}, {3500: sol, 1: {**sol, "dir": Path("c/Sol/1935-07-01"), "number": 3501}}, "times")
 check("a page's neighbours are the held numbers within reach, one digit off, and its day's solutions'",
       [1026, 3026, 3030, 3040, 3500, 4026], got)
+
+# ---- warm reads: only caches go back, merged into the PC's, nothing filed
+import vlm_reader
+
+check("the warm window cap is the readers'", fa_.MORE_WINDOWS, lo.MORE_WINDOWS)
+win = lambda x, t="w": {"box": [x, 0, x + 10, 10], "words": [[x, 0, x + 5, 5, t]]}
+pc = {**win(0, "pc"), "more": [win(100, "pc")]}
+laptop = {**win(0, "laptop"), "more": [win(100, "laptop"), win(200), win(300)]}
+merged, added = lo.merge_cache(pc, laptop)
+check("a merge keeps every window the PC has, in order, with the PC's reading of a box both have",
+      [[0, "pc"], [100, "pc"], [200, "w"], [300, "w"]], [[w["box"][0], w["words"][0][4]] for w in [merged, *merged["more"]]])
+check("the PC's first window stays first and its other keys stay", ([0, 0, 10, 10], True), (merged["box"], added))
+check("nothing new: the PC's file stands as it is", (pc, False), lo.merge_cache(pc, {**win(0), "more": [win(100)]}))
+full = {**win(0), "more": [win(100 * i) for i in range(1, lo.MORE_WINDOWS + 1)]}
+check("a full file gains nothing (the PC's own writes keep 1 + MORE_WINDOWS)", (full, False), lo.merge_cache(full, laptop))
+room = {**win(0), "more": [win(100 * i) for i in range(1, lo.MORE_WINDOWS)]}
+check("one place left: one window taken, the first the laptop has that the PC lacks", (1 + lo.MORE_WINDOWS, 1000),
+      (len(lo.merge_cache(room, {**win(1000), "more": [win(1100)]})[0]["more"]) + 1, lo.merge_cache(room, {**win(1000), "more": [win(1100)]})[0]["more"][-1]["box"][0]))
+check("no PC file: the laptop's as it is", (laptop, True), lo.merge_cache(None, laptop))
+lift_pc, lift_new = {"1,2,3,4": [[1, 1, 2, 2, "a"]]}, {"1,2,3,4": [[9, 9, 9, 9, "b"]], "5,6,7,8": [[1, 1, 2, 2, "c"]]}
+check("a lift gains the strips it lacks and keeps its own reading of one both have",
+      {"1,2,3,4": [[1, 1, 2, 2, "a"]], "5,6,7,8": [[1, 1, 2, 2, "c"]]}, lo.merge_cache(lift_pc, lift_new)[0])
+check("a bare list the PC holds (no crop kept) is left as it is", ([[1, 2]], False), lo.merge_cache([[1, 2]], laptop))
+
+crops_pc = tmp / "crops_pc"
+dest = crops_pc / "rapid" / "1947-08-16_224.ch.json"
+check("a new file is installed whole", "added", lo.install_cache_file(dest, json.dumps(laptop).encode()))
+check("the same again adds nothing", "kept", lo.install_cache_file(dest, json.dumps(laptop).encode()))
+dest.write_text(json.dumps({**win(0, "newer"), "more": [win(500, "newer")]}))  # the PC read it since
+check("a newer PC file gains the laptop's windows and loses none of its own", "added", lo.install_cache_file(dest, json.dumps(laptop).encode()))
+got = json.loads(dest.read_text())
+check("... its own windows first, then the laptop's other boxes", [0, 500, 100, 200, 300], [w["box"][0] for w in [got, *got["more"]]])
+check("... and no part file left", [], [p.name for p in dest.parent.iterdir() if p.name.endswith(".tmp")])
+dest.write_text("{")
+check("an unreadable PC file is a miss to the readers: replaced", ("added", laptop["box"]),
+      (lo.install_cache_file(dest, json.dumps(laptop).encode()), json.loads(dest.read_text())["box"]))
+check("a shape this does not know is refused", "refused", lo.install_cache_file(crops_pc / "rapid" / "x.json", b'{"a": 1}'))
+check("... and a file that is not JSON", "refused", lo.install_cache_file(crops_pc / "rapid" / "y.json", b"{"))
+check("... and none was written", False, (crops_pc / "rapid" / "x.json").exists() or (crops_pc / "rapid" / "y.json").exists())
+h = "ab" + "0" * 62
+wdest = tmp / "wc" / "ab" / f"{h}.json"
+check("a words file the PC lacks is added", "added", lo.install_words_file(wdest, b'{"words": []}'))
+check("one it has is never replaced", ("kept", '{"words": []}'), (lo.install_words_file(wdest, b'{"words": [[1,2,3,4,"x"]]}'), wdest.read_text()))
+check("a words file without words is refused", "refused", lo.install_words_file(tmp / "wc" / "cd" / "z.json", b"[]"))
+
+tar = lo.warm_tar({"rapid/1947-08-16_300.ch.json": json.dumps(laptop).encode(), f"words/ab/{h}.json": b'{"words": []}',
+                   "titles/It_x.json": b"{}", "rapid/../evil.json": b"{}", "words/ab/short.json": b"{}", f"words/cd/{h}.json": b"{}"})
+counts = lo.install_warm(tar, crops_pc, tmp / "wc2")
+check("only the two families are installed; a title cache, a path out of the folder, a words name that is not its hash are skipped",
+      {"rapid added": 1, "words added": 1, "skipped other": 4}, counts)
+check("... and nothing outside the two folders was made", [tmp / "wc2" / "ab" / f"{h}.json"], list((tmp / "wc2").rglob("*.json")))
+
+# which files a read sends back: asked nothing, all it wrote; asked, those at its first ask; deferred or failed still sends them
+wdir = tmp / "wdir"
+(wdir / "ab").mkdir(parents=True)
+(wdir / "ab" / f"{h}.json").write_text('{"words": []}')
+(wdir / "ab" / "x.tmp").write_text("part")
+back = lo.warm_tar({"rapid/a.ch.json": b"1", "rapid/b.lift.json": b"2", "titles/t.json": b"3", "grids/g.png": b"4"})
+files = lo.warm_files(back, None, {}, wdir)
+check("asked nothing: every window file it wrote and its words, no title, grid or part file", sorted(["rapid/a.ch.json", "rapid/b.lift.json", f"words/ab/{h}.json"]), sorted(files))
+cr = tmp / "cr" / "crops"
+snap = {cr / "rapid" / "a.ch.json": b"before", cr / "rapid" / "same.ch.json": b"s"}
+files = lo.warm_files(back, snap, {"crops": cr, "sent": {cr / "rapid" / "same.ch.json": b"s"}}, wdir)
+check("asked: the files as they stood at its first ask that differ from the PC's, not those it wrote after, and all its words",
+      {"rapid/a.ch.json": b"before", f"words/ab/{h}.json": b'{"words": []}'}, files)
+
+# a deferred read (every ask "spooled") and a read that raised: the caches made stay; one that opened an unsent file sends no window
+orr = sys.modules["ocr_remote"]
+real = orr.read_edition_here
+seen = {}
+
+
+def stub(req, blob, ask, keep=False):
+    seen["keep"] = keep
+    cr.parent.mkdir(parents=True, exist_ok=True)
+    orr.sent_crops(cr.parent)  # nothing sent: the PC had no window file
+    (cr / "rapid").mkdir(parents=True, exist_ok=True)
+    (cr / "rapid" / "a.ch.json").write_bytes(b"first")
+    seen["ask"] = ask({"ask": "p", "max_tokens": 5, "png": False}, b"png")
+    seen["more"] = ask({"ask": "q", "max_tokens": 5, "png": False}, b"png")
+    return seen["got"], lo.warm_tar({"rapid/a.ch.json": b"1"})
+
+
+orr.read_edition_here = stub
+old_crops = fa_.CROPS
+fa_.CROPS = cr
+try:
+    seen["got"] = {"results": [], "vlm": False, "decided": None}
+    got, files, asker = lo.warm_read({}, b"", wdir)
+    check("a deferred read asks the model nothing: every ask is spooled, counted", (True, 2, True), (seen["ask"].get("spooled"), asker.asks, seen["keep"]))
+    check("... and still returns its caches", sorted(["rapid/a.ch.json", f"words/ab/{h}.json"]), sorted(files))
+    seen["got"] = {"error": "a title crashed there: x"}
+    check("a failed read returns the caches it made", True, bool(lo.warm_read({}, b"", wdir)[1]))
+    seen["got"] = {"error": "opened files it was not sent: crops/rapid/q.json"}
+    check("a read that opened a file it was not sent sends words, no page window",
+          [f"words/ab/{h}.json"], sorted(lo.warm_read({}, b"", wdir)[1]))
+finally:
+    orr.read_edition_here = real
+    fa_.CROPS = old_crops
+check("the spooled ask is marked as the drainer's are", ("spooled", True), (vlm_reader._CAUSE[0], vlm_reader._UNANSWERED[0] >= 2))
+
+# the real read_edition_here: `keep` returns the crops of a read that raised; without it the raise stands
+fa_real = (fa_.read_edition, fa_.set_solutions, fa_.CROPS)
+req = {"vlm": True, "held": {}, "edition": "It/1935-06-21", "found": {"puzzles": []}, "solutions": {}, "reprints": {}, "png": None,
+       "keepVlm": True, "rapid": {"prefixes": [], "have": []}}
+
+
+def boom(d, found):
+    (fa_.CROPS / "rapid").mkdir(parents=True, exist_ok=True)
+    (fa_.CROPS / "rapid" / "new.ch.json").write_text("{}")
+    raise ValueError("boom")
+
+
+fa_.read_edition = boom
+try:
+    got, back = orr.read_edition_here(req, lo.warm_tar({}), lambda h, d: {}, keep=True)
+    check("keep: a read that raised returns its error and the crops it wrote", (True, ["rapid/new.ch.json"]),
+          (got["error"].startswith("ValueError"), [m.name for m in tarfile.open(fileobj=io.BytesIO(back)).getmembers()]))
+    try:
+        orr.read_edition_here(req, lo.warm_tar({}), lambda h, d: {})
+        check("without keep a raise stands", True, False)
+    except ValueError:
+        check("without keep a raise stands", True, True)
+finally:
+    fa_.read_edition, fa_.set_solutions, fa_.CROPS = fa_real
+
+# collect --warm: caches only, no ledger row, no read_unit, and not a result made by other code
+calls = []
+fa_.read_unit = fa_.scan_unit = lambda *a_, **k_: calls.append(a_)
+state = tmp / "wstate"
+(state / "pending").mkdir(parents=True)
+res = tmp / "wres"
+res.mkdir()
+expect = {"versions": {"v": 1}, "readKey": "k1"}
+files = {"rapid/1947-08-16_900.ch.json": json.dumps(laptop).encode(), f"words/ab/{h}.json": b'{"words": []}'}
+payload = lo.warm_tar(files)
+for key, made_key in (("warm_good_k1", "k1"), ("warm_other_k1", "k0")):
+    (state / "pending" / f"{key}.json").write_text(json.dumps({"key": key, "kind": "warm", "paper": "telegraph", "rel": "x/y", "expect": expect}))
+    (res / f"{key}.result").write_bytes(lo.dump({"v": 1, "key": key, "kind": "warm", "paper": "telegraph", "rel": "x/y", "expect": expect,
+                                                 "made": {"versions": {"v": 1}, "readKey": made_key}, "got": {"warm": {"asks": 3, "error": None}},
+                                                 "cropsBytes": len(payload), "vlmBytes": 0}, payload))
+lo.read_key = lambda: "k1"
+crops_c, words_c = tmp / "crops_c", tmp / "words_c"
+lo.main(["collect", "--warm", "--state", str(state), "--results", str(res), "--share", str(tmp / "sh"), "--crops", str(crops_c), "--words-cache", str(words_c)])
+check("collect --warm installs the result made by the packed code", True, (crops_c / "rapid" / "1947-08-16_900.ch.json").exists() and (words_c / "ab" / f"{h}.json").exists())
+check("... marks it done, and refuses the one made by other code", (True, False), ((state / "done" / "warm_good_k1.json").exists(), (state / "done" / "warm_other_k1.json").exists()))
+check("... files nothing: no read_unit, no scan_unit, no ledger", ([], []), (calls, list(tmp.rglob("filed.jsonl"))))
+lo.main(["collect", "--warm", "--state", str(state), "--results", str(res), "--share", str(tmp / "sh"), "--crops", str(crops_c), "--words-cache", str(words_c)])
+check("a second pass leaves the done one alone", True, (state / "done" / "warm_good_k1.json").exists())
+lo.read_key = lambda: "k2"
+(state / "done" / "warm_good_k1.json").unlink()
+before = (crops_c / "rapid" / "1947-08-16_900.ch.json").read_bytes()
+lo.main(["collect", "--warm", "--state", str(state), "--results", str(res), "--share", str(tmp / "sh"), "--crops", str(crops_c), "--words-cache", str(words_c)])
+check("a read key that moved here since packing refuses the caches", False, (state / "done" / "warm_good_k1.json").exists())
+
+# which pages to warm
+row = lambda reason, ort, at=9000.0, paper="ft": {"kind": "read", "paper": paper, "reason": reason, "samples": 100, "wall": 200.0,
+                                                  "at": at, "inner": {"ort_memo:memoed": ort, "vlm_reader:ask": 30, "x:y": 100 - ort - 30}}
+check("recogniser seconds of a profile row: its ort_memo samples of its samples, over its wall", 80.0, lo.ort_seconds(row("a", 40)))
+rows = [row("big", 50)] * 6 + [row("small", 5)] * 6 + [row("never read", 60)] * 6 + [row("few", 60)] * 2 + [row("old", 50, at=1.0)] * 5
+cls = lo.warm_classes(rows, now=10000.0, hours=2.0)
+check("classes: enough reads, enough recogniser seconds, rereads only", [("ft", "big"), ("ft", "old")], sorted(cls))
+check("... the PC's own pace through a class is its reads an hour lately", (3.0, 0.0), (cls[("ft", "big")]["rate"], cls[("ft", "old")]["rate"]))
+plan_reads = [{"paper": "ft", "rel": f"E/{i:03d}", "reason": r, "needs": []} for i in range(10) for r in ("big", "old")]
+units, notes = lo.pick_warm(plan_reads, cls, 4, lead_hours=2.0, skip=lambda u: u["rel"] == "E/006", horizon_hours=100)
+check("pick: a class starts rate x lead entries down its own list; one skipped (packed, held) still counts as ahead",
+      ["E/007", "E/008", "E/009"], [u["rel"] for u in units if u["reason"] == "big"][:3])
+check("... the class with the most recogniser seconds first, up to n", (3, "big"), (len(units), units[0]["reason"]))
+check("... a class the PC has not read lately is not listed (it is not reached soon)", [], lo.pick_warm(plan_reads, {("ft", "old"): {"ort": 60.0, "rate": 0.0}}, 5, 3.0, horizon_hours=100)[0])
+check("... n stops the list", 2, len(lo.pick_warm(plan_reads, {("ft", "big"): {"ort": 60.0, "rate": 1.0}, ("ft", "old"): {"ort": 50.0, "rate": 1.0}}, 2, 1.0, horizon_hours=100)[0]))
+check("... and no further than rate x (lead + horizon): 3 an hour, lead 2 h, horizon 1 h is entries 6 to 8", ["E/006", "E/007", "E/008"],
+      [u["rel"] for u in lo.pick_warm(plan_reads, {("ft", "big"): {"ort": 60.0, "rate": 3.0}}, 9, 2.0, horizon_hours=1.0)[0]])
+check("the PC's pace is counted over the span the profile covers when that is shorter than the window",
+      6.0, lo.warm_classes([row("big", 50, at=9000.0)] * 6 + [row("x", 50, at=9000.0 - 3600)], now=10000.0, hours=24.0, min_reads=1)[("ft", "big")]["rate"])
+
 sys.exit(1 if fails else 0)

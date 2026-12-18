@@ -424,7 +424,7 @@ def _audit(event, args):
         _WATCH[1].append(path)
 
 
-def read_edition_here(req, blob, ask_mac):
+def read_edition_here(req, blob, ask_mac, keep=False):
     """({"results", "vlm"}, tar of the crops it wrote) of the edition `req`
     describes, its files in the tar `blob`, read by read_edition; or
     ({"error"}, b"") when the read opened a file it was not sent or a title
@@ -432,7 +432,9 @@ def read_edition_here(req, blob, ask_mac):
     `ask_mac(head, png)`: its answers are cached there, keyed by the PNG
     that host makes (vlm_reader.png), so this one sends those bytes when it
     can make them (vlm_reader.png_as, "png" in the ask) and the Mac does no
-    image work, else a PNG the Mac re-encodes."""
+    image work, else a PNG the Mac re-encodes. `keep` (a warm read, tools/laptop_ocr.py: only the caches matter): a read that
+    raises or a title that crashed still returns the crops written so far with its {"error"}; one that opened a file it was
+    not sent never does (it may have read what the desktop would not)."""
     import datetime
     import gc
     import io
@@ -480,18 +482,26 @@ def read_edition_here(req, blob, ask_mac):
                 scans[(url, day)] = numbers
             fa.held_scans = lambda series: scans
         _WATCH[:] = [(str(root), str(TOOLS.parent)), []]
+        raised = None
         try:
-            results, vlm_ok = fa.read_edition(root / "ed" / req["edition"], req["found"])
-            decided = decide_here(results, filing, root / "filing") if filing else None
+            try:
+                results, vlm_ok = fa.read_edition(root / "ed" / req["edition"], req["found"])
+                decided = decide_here(results, filing, root / "filing") if filing else None
+            except Exception as e:
+                if not keep:
+                    raise
+                raised = f"{type(e).__name__}: {e}"
         finally:
             missing, _WATCH[:] = _WATCH[1], [None, []]
         gc.collect()  # closes the leaves' files, which Windows will not delete open
         missing = real_gaps(missing, crops, req.get("titles"), req.get("rapid"))
         if missing:
             return {"error": "opened files it was not sent: " + ", ".join(missing)}, b""
+        if raised:
+            return {"error": raised}, changed(crops, sent)
         crashed = [v["refused"] for v, _ in results if str(v.get("refused", "")).startswith("crashed")]
         if crashed:
-            return {"error": f"a title crashed there: {crashed[0]}"}, b""
+            return {"error": f"a title crashed there: {crashed[0]}"}, changed(crops, sent) if keep else b""
         return {"results": results, "vlm": vlm_ok, "decided": decided}, changed(crops, sent)
 
 

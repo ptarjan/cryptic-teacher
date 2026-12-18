@@ -23,6 +23,11 @@ The laptop has no corpus and cannot write the media share, so this is the deskto
                     A page whose ledger row moved since it was packed is skipped. `--compare` files nothing: it diffs each
                     read against the raw reading this desktop made (archiveorg-source/<id>.json).
 
+  warm    a third kind (pack --warm / one / collect --warm): a REREAD the PC is due to make, read on the laptop with no model asked
+          (every ask answers "spooled", as the PC's own first pass does when its asks go to the drainer), its recogniser work
+          sent back as cache files only (rapid windows and lifts, the words cache) and merged into the PC's; nothing is decided,
+          filed or held, and the PC's own read then finds them cached. See WARM below.
+
 A page that needs the VLM (nearly every puzzle page: grid picks, clue counts) is read only while the model answers: if it
 stops mid-page (a game on the PC) the page is left unfinished, nothing saved, and tried again.
 """
@@ -52,6 +57,12 @@ MIN_FREE_MB = 3072
 #: The shape of a page image in a request tar: left out of the file, read from the share.
 IMAGE = re.compile(r"^ed/.+/leaf_\d+\.jpg$")
 FINISHED = "LAPTOP_OCR FINISHED"
+WARM = "warm"
+#: Where a reader keeps its page windows (file_archive_org_puzzles.CROPS) and its recogniser words (ocr_clues.WORDS_CACHE).
+CROPS_DEFAULT = Path(os.path.expanduser("~/.cache/archive_org_crops"))
+WORDS_DEFAULT = Path(os.path.expanduser("~/.cache/ocr_words"))
+#: file_archive_org_puzzles.MORE_WINDOWS: the windows a page's cache file keeps beside its first (tests/test_laptop_ocr.py checks it).
+MORE_WINDOWS = 8
 
 
 def share_root():
@@ -123,16 +134,20 @@ def restore_images(tar_bytes, images, cache):
 # ----------------------------------------------------------------------------- what must match
 
 
+def read_key():
+    """The readKey of expectations(), made without importing the corpus (code_reach reads the sources): 14 s, 0.4 GB."""
+    import code_reach
+    return code_reach.key("file_archive_org_puzzles", {"read_edition"}, opaque=code_reach.TRANSPORT + code_reach.SIZING)
+
+
 def expectations(paper=None):
     """What a reading depends on, made here for a request and by the laptop for its result: {"versions" (the packages,
     tesseract and models: ocr_remote.versions() less the code hash), "readKey" (a hash of the code a read reaches, so an
     unrelated push to tools/ changes nothing), "scanKey" (of `paper`'s scan code, when given)}."""
-    import code_reach
     import file_archive_org_puzzles as fa
     import ocr_remote
     versions = {k: v for k, v in ocr_remote.versions().items() if k != "code"}
-    out = {"versions": versions,
-           "readKey": code_reach.key("file_archive_org_puzzles", {"read_edition"}, opaque=code_reach.TRANSPORT + code_reach.SIZING)}
+    out = {"versions": versions, "readKey": read_key()}
     if paper:
         out["scanKey"] = fa.scan_key(fa.FILERS[paper])
     return out
@@ -246,6 +261,8 @@ def scan_ready(fa, paper, cache, rel, own):
 
 
 def cmd_pack(a):
+    if a.warm:
+        return cmd_pack_warm(a)
     import edition_queue
     import file_archive_org_puzzles as fa
     import laptop_hold
@@ -345,11 +362,11 @@ def health_ok(url, timeout=5):
         return False
 
 
-def gate(a, say):
-    """Wait until a page may start: memory free and the model answering. False when `--max-wait` seconds pass first."""
+def gate(a, say, model=True):
+    """Wait until a page may start: memory free and the model answering (`model`; a warm read asks none). False when `--max-wait` seconds pass first."""
     began, told = time.monotonic(), 0.0
     while True:
-        mem, up = available_mb(), health_ok(a.vlm_url)
+        mem, up = available_mb(), (health_ok(a.vlm_url) if model else True)
         if mem >= a.min_free_mb and up:
             return True
         if time.monotonic() - began >= a.max_wait:
@@ -408,7 +425,7 @@ def cmd_run(a):
             key = Path(n).stem
             status = "unfinished"
             for attempt in range(a.attempts):
-                if not gate(a, say):
+                if not gate(a, say, not key.startswith(f"{WARM}_")):
                     break
                 say(f"start {key} (attempt {attempt + 1})")
                 rc = subprocess.run([sys.executable, str(Path(__file__).resolve()), "one", "--req", str(inp / n), "--out", str(out),
@@ -594,6 +611,17 @@ def cmd_one(a):
                 got["late"] = {"error": why} if why else {"found": final}
                 got["late"]["seconds"] = round(time.monotonic() - began, 1)
             payload, crops = back, len(back)
+        elif kind == WARM:
+            got, files, asker = warm_read(header["head"], tar, out / "words" / key)
+            if not files:
+                failed.write_text(f"warm read made no cache: {got.get('error') or 'nothing'}\n")
+                print(f"{key}: {got.get('error') or 'no cache made'}", file=sys.stderr)
+                return 1
+            payload = warm_tar(files)
+            crops, votes = len(payload), b""
+            got = {"warm": {"asks": asker.asks, "rapid": sum(bool(RAPID_NAME.match(n)) for n in files),
+                            "words": sum(bool(WORDS_NAME.match(n)) for n in files), "error": got.get("error"),
+                            "vlm": got.get("vlm")}}
         else:
             import vlm_reader
             if not vlm_reader.reachable():
@@ -760,6 +788,8 @@ def compare_one(header, rel):
 
 
 def cmd_collect(a):
+    if a.warm:
+        return cmd_collect_warm(a)
     import file_archive_org_puzzles as fa
     import laptop_hold
     root = batch_dir(a.share)
@@ -771,7 +801,7 @@ def cmd_collect(a):
     for f in sorted(results.glob("*.result")):
         key = f.stem
         done = state / "done" / f"{key}.json"
-        if done.exists():
+        if done.exists() or key.startswith(f"{WARM}_"):  # warm results: collect --warm
             continue
         try:
             header, payload = load(f)
@@ -805,6 +835,408 @@ def cmd_collect(a):
     return 0
 
 
+# ----------------------------------------------------------------------------- warm: pick, pack, read, merge
+#
+# A page the PC is due to REREAD spends 31% of all read time (47% on 1980s FT) in the text recogniser, always on a cache miss
+# (ocr_clues.read_words: the words cache by pixels, ocr_words/, and the page windows by box, crops/rapid/). The laptop makes
+# those caches ahead of the PC's own read; nothing is decided, filed, held or asked there.
+#
+# Why each family is safe to send back, and the others are not:
+#   ocr_words/<hash>.json  the recogniser's words for one upscaled image, named for a hash of its pixels, the reader's key and the
+#                          code and packages that read (ocr_clues._reader_identity): a pure function of its name. A read that finds
+#                          it saves the recogniser and nothing else; a page it was made on and not read on this PC is never
+#                          looked up. Always sent, whatever the read did, even when it stopped.
+#   crops/rapid/*.json     (rapid_lines) one page's windows: {"box", "words", "more": [...]}, each window's words the recogniser's
+#   crops/rapid/*.lift.json reading of crop(box) (a lift's strips: {"x0,y0,x1,y1": words}). A window is a pure function of its
+#                          box; but the set of windows is read back by cache-only readers (readers_of, indy_*_read,
+#                          heading_words.mended), so a window the PC's own read would not have made can change what it files.
+#                          The laptop's read takes the path the PC's takes from the caches it was sent, up to its first ask; past
+#                          an ask the PC may hold the answer the laptop did not (the laptop's every ask is "spooled"). So when
+#                          the read asked anything, only the files as they stood at its first ask are sent; asking nothing, all.
+#   everything else under crops (titles, grids, solutions, solution_reads, clues, framed, grid_ocr, near_strips, retry,
+#   reconstruct)           is left out: read back by existence (a missing file is another branch), made from the neighbours or the
+#                          corpus, or a reading whose answers were decided (solution_reads, titles), or growing without a rule
+#                          (grid_ocr, KEPT_MAX).
+# A read that opened a file the request did not send (ocr_remote.real_gaps) sends no rapid file: it took another path than the PC.
+
+RAPID_NAME = re.compile(r"^rapid/[^/\\\0]+\.json$")
+WORDS_NAME = re.compile(r"^words/([0-9a-f]{2})/([0-9a-f]{64})\.json$")
+LIFT_KEY = re.compile(r"^-?\d+(,-?\d+){3}$")
+
+
+def ort_seconds(row):
+    """Seconds a unit_profile.jsonl row spent in the recogniser: its `inner` samples named ort_memo*, of its `samples`, over its `wall`."""
+    n = row.get("samples") or 0
+    if not n:
+        return 0.0
+    return sum(v for k, v in (row.get("inner") or {}).items() if str(k).startswith("ort_memo")) / n * (row.get("wall") or 0)
+
+
+def warm_classes(rows, now, hours=24.0, min_reads=5, min_ort=40.0):
+    """{(paper, reason): {"reads", "ort" (mean recogniser seconds a read of it spends), "rate" (reads an hour in the last `hours`, or
+    in the whole span the rows cover when that is shorter: unit_profile.jsonl keeps only a few hours)}} of the reread classes in
+    unit_profile rows: never-read pages and annotation asks left out, as are classes under `min_reads` reads or `min_ort`
+    seconds (too little to be worth a request)."""
+    ats = [r["at"] for r in rows if r.get("kind") == "read" and r.get("at")]
+    hours = max(1.0, min(hours, (max(ats) - min(ats)) / 3600)) if ats else hours
+    got = {}
+    for r in rows:
+        if r.get("kind") != "read" or not r.get("samples") or not r.get("reason"):
+            continue
+        c = got.setdefault((r.get("paper"), r["reason"]), {"reads": 0, "ort": 0.0, "recent": 0})
+        c["reads"] += 1
+        c["ort"] += ort_seconds(r)
+        c["recent"] += r.get("at", 0) >= now - hours * 3600
+    return {k: {"reads": c["reads"], "ort": round(c["ort"] / c["reads"], 1), "rate": c["recent"] / hours}
+            for k, c in got.items()
+            if c["reads"] >= min_reads and c["ort"] / c["reads"] >= min_ort
+            and "never read" not in k[1] and not k[1].startswith("annotation asked")}
+
+
+def pick_warm(reads, classes, n, lead_hours, skip=lambda u: False, horizon_hours=6.0):
+    """([unit], [note]): up to `n` of the plan's `reads` (the queue's start order), the classes with the most recogniser seconds a
+    read first, each class from `rate x lead_hours` entries down its own list to `rate x (lead_hours + horizon_hours)`: the queue
+    starts a class's reads in plan order at about its own rate, so a page that far down is read by the PC after the laptop has made
+    it (the lead) and before the reading code has moved on (the horizon: a result is refused once the readKey moves). `skip(u)`:
+    a unit left out (packed, running, held, too big), which still counts as an entry."""
+    import math
+    by = {}
+    for u in reads:
+        if (u["paper"], u.get("reason")) in classes:
+            by.setdefault((u["paper"], u.get("reason")), []).append(u)
+    out, notes = [], []
+    for k in sorted(by, key=lambda k: -classes[k]["ort"]):
+        ahead = math.ceil(classes[k]["rate"] * lead_hours)
+        took = 0
+        for u in by[k][ahead:math.ceil(classes[k]["rate"] * (lead_hours + horizon_hours))]:
+            if len(out) >= n:
+                break
+            if not skip(u):
+                out.append({"paper": u["paper"], "rel": u["rel"], "needs": list(u.get("needs") or []), "reason": u["reason"]})
+                took += 1
+        notes.append(f"{took:4d} of {len(by[k]):5d} from entry {ahead:4d} (PC {classes[k]['rate']:.1f} an hour, {classes[k]['ort']:.0f} s recogniser a read): "
+                     f"{k[0]} {k[1][:70]}")
+    return out, notes
+
+
+def warm_key(rel, rkey):
+    """The key of a warm request: kind, edition and the first 6 of the readKey it was made for (a repack on new code is another file)."""
+    return f"{key_of(WARM, rel)}_{rkey[:6]}"
+
+
+def cmd_warm_list(a):
+    import laptop_hold
+    plan = json.loads(Path(a.plan).read_text())["plan"]
+    rows = []
+    for p in a.profile or [str(Path(os.environ.get("HOME", "/tmp")) / ".cache" / "corpus_queue" / f)
+                           for f in ("unit_profile.jsonl.1", "unit_profile.jsonl")]:
+        try:
+            for line in Path(p).read_text().splitlines():
+                try:
+                    rows.append(json.loads(line))
+                except ValueError:
+                    pass
+        except OSError:
+            pass
+    classes = warm_classes(rows, time.time(), a.rate_hours, a.min_reads, a.min_ort)
+    peaks_path = Path(os.environ.get("HOME", "/tmp")) / ".cache" / "corpus_queue" / "mem_peaks.json"
+    try:
+        peaks = json.loads(peaks_path.read_text())
+    except (OSError, ValueError):
+        peaks = {}
+    running, rkey, holds, state = running_units(), read_key(), laptop_hold.load(), Path(a.state)
+
+    def skip(u):
+        k = warm_key(u["rel"], rkey)
+        return (("read", u["paper"], u["rel"]) in running or f"read|{u['paper']}|{u['rel']}" in holds
+                or (state / "pending" / f"{k}.json").exists()
+                or not peak_ok(peaks, "read", u["paper"], u["rel"].split("/")[0], a.max_peak_mb))
+    units, notes = pick_warm(plan[1], classes, a.n, a.lead_hours, skip, a.horizon_hours)
+    Path(a.out).write_text(json.dumps({"units": units}, indent=1))
+    print("\n".join(notes))
+    print(f"{len(units)} pages listed in {a.out} (readKey {rkey})")
+    return 0
+
+
+def cmd_pack_warm(a):
+    """pack --warm: one warm request a page of --pages, no hold, no scan request: a page whose scans are stale is left out."""
+    import edition_queue
+    import file_archive_org_puzzles as fa
+    import scan_queue
+    edition_queue.load_caches()
+    root = batch_dir(a.share)
+    inp, state = root / "in", Path(a.state)
+    cache = Path(a.share or share_root()) / "archive_org_editions"
+    reread, out = queue_args()
+    reread = a.reread or reread
+    puzzles = a.puzzles or out
+    refuse_corpus(fa, puzzles)
+    names = []
+    for u in json.loads(Path(a.pages).read_text())["units"]:
+        paper, rel = u["paper"], u["rel"]
+        expect = expectations(paper)
+        k = warm_key(rel, expect["readKey"])
+        if (inp / f"{k}.req").exists() or (state / "done" / f"{k}.json").exists():
+            names.append(f"{k}.req")
+            continue
+        if not all(scan_ready(fa, paper, cache, r, r == rel) for r in [rel, *(r for r in u.get("needs") or [] if r != rel)]):
+            print(f"skipped {rel}: a scan it needs is stale")
+            continue
+        made = fa.brief(fa.FILERS[paper], rel, cache, puzzles=puzzles and Path(puzzles), reread=reread and scan_queue.when(reread),
+                        force=False, wide=True)
+        if made is None:
+            print(f"skipped {rel}: not due, or its own scan went stale")
+            continue
+        head, tar, _ = made
+        if any(p.get("heldTitle") for p in head["found"]["puzzles"]):
+            print(f"skipped {rel}: a held title is read answers-only here")
+            continue
+        tar, images = strip_images(tar)
+        write_atomic(inp / f"{k}.req", dump({"v": 1, "key": k, "kind": WARM, "paper": paper, "rel": rel,
+                                               "head": {**head, "vlm": True}, "images": images, "expect": expect}, tar))
+        write_atomic(state / "pending" / f"{k}.json", json.dumps({"key": k, "kind": WARM, "paper": paper, "rel": rel,
+                                                                  "expect": expect, "at": time.time()}).encode())
+        names.append(f"{k}.req")
+    names = list(dict.fromkeys(names))
+    write_atomic(inp / a.list_name, ("\n".join(names) + "\n").encode())
+    print(f"{len(names)} warm requests in {inp / a.list_name}")
+    return 0
+
+
+class WarmAsker:
+    """ask_mac for ocr_remote.read_edition_here in a warm read: no model is asked. Every ask is answered "spooled", the way
+    vlm_reader.ask_png ends one given to the drainer (the read goes on without the answer and ends deferred), and counted. The
+    first ask also takes the page windows then on disk (`first`): what the PC's own read has made by that point."""
+
+    def __init__(self):
+        self.asks, self.first = 0, None
+
+    def __call__(self, head, data):
+        import file_archive_org_puzzles as fa
+        import vlm_reader
+        if self.first is None:
+            rapid = Path(fa.CROPS) / "rapid"
+            self.first = {p: p.read_bytes() for p in rapid.rglob("*.json")} if rapid.is_dir() else {}
+        self.asks += 1
+        vlm_reader._CAUSE[0] = "spooled"
+        vlm_reader._UNANSWERED[0] += 1
+        return {"spooled": True, "error": "warm read: the model is not asked"}
+
+
+@contextlib.contextmanager
+def recording_sent(box):
+    """Within the block ocr_remote.sent_crops also notes (crops folder, {file: bytes} sent) in `box`."""
+    import ocr_remote
+    real = ocr_remote.sent_crops
+
+    def wrapped(root):
+        crops, sent = real(root)
+        box.update(crops=crops, sent=sent)
+        return crops, sent
+    ocr_remote.sent_crops = wrapped
+    try:
+        yield
+    finally:
+        ocr_remote.sent_crops = real
+
+
+def warm_files(back, first, box, words_dir):
+    """{name: bytes} a warm read sends: its words cache files, and the page windows (RAPID_NAME) it made: all of `back` (the tar of
+    the crops it wrote) when it asked nothing (`first` None), else only those of `first` that differ from what was sent."""
+    out = {}
+    if first is None:
+        with tarfile.open(fileobj=io.BytesIO(back)) as t:
+            for m in t.getmembers():
+                if m.isfile() and RAPID_NAME.match(m.name):
+                    out[m.name] = t.extractfile(m).read()
+    else:
+        sent, crops = box.get("sent") or {}, box.get("crops")
+        for p, data in first.items():
+            if sent.get(p) != data and crops is not None:
+                out[p.relative_to(crops).as_posix()] = data
+    for f in sorted(Path(words_dir).rglob("*.json")) if Path(words_dir).is_dir() else ():
+        if WORDS_NAME.match(f"words/{f.parent.name}/{f.name}"):
+            out[f"words/{f.parent.name}/{f.name}"] = f.read_bytes()
+    return out
+
+
+def warm_tar(files):
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w") as t:
+        for name, data in sorted(files.items()):
+            m = tarfile.TarInfo(name)
+            m.size = len(data)
+            t.addfile(m, io.BytesIO(data))
+    return buf.getvalue()
+
+
+def warm_read(head, tar, words_dir):
+    """(read_edition_here's answer, {name: bytes} to send, the WarmAsker) of one warm request. The words cache is a folder of this
+    page's own (CT_OCR_WORDS_CACHE), so what it holds afterwards is what this read made. A read that opened a file it was not sent
+    (its answer an {"error": "opened files it was not sent..."}) sends no page window: it took another path than the PC would."""
+    import ocr_remote
+    os.environ["CT_OCR_WORDS_CACHE"] = str(words_dir)
+    Path(words_dir).mkdir(parents=True, exist_ok=True)
+    asker, box = WarmAsker(), {}
+    with recording_sent(box):
+        got, back = ocr_remote.read_edition_here(head, tar, asker, keep=True)
+    files = warm_files(back, asker.first, box, words_dir)
+    if str(got.get("error", "")).startswith("opened files it was not sent"):
+        files = {n: d for n, d in files.items() if WORDS_NAME.match(n)}
+    return got, files, asker
+
+
+# -- here: merge into the PC's caches
+
+
+def windows_of(data):
+    """[{"box", "words"}, ...] (first, then "more") of a page window file's JSON, or None when it is not one."""
+    if isinstance(data, dict) and isinstance(data.get("box"), list) and isinstance(data.get("words"), list) \
+            and isinstance(data.get("more", []), list):
+        wins = [{"box": data["box"], "words": data["words"]}, *data.get("more", [])]
+        if all(isinstance(w, dict) and isinstance(w.get("box"), list) and isinstance(w.get("words", []), list) for w in wins):
+            return wins
+    return None
+
+
+def is_lift(data):
+    """Whether `data` is a *.lift.json: {"x0,y0,x1,y1": [words]}, at least one strip."""
+    return isinstance(data, dict) and bool(data) and all(LIFT_KEY.match(str(k)) and isinstance(v, list) for k, v in data.items())
+
+
+def merge_cache(old, new):
+    """(value, added): the cache file value `old` (the PC's now, None when it has none or it does not parse) with what `new` (the laptop's)
+    holds that it lacks. A window file keeps all of `old`'s windows in their order and gains `new`'s windows of another box while it has
+    room (1 + MORE_WINDOWS: the PC's own writes keep no more); a lift gains the strips it has no reading of. Nothing in `old` is
+    replaced or dropped, so a newer file stays what it is; a file of another shape, or one `old` holds in another, is left as `old`."""
+    if old is None:
+        return new, True
+    ow, nw = windows_of(old), windows_of(new)
+    if ow is not None and nw is not None:
+        have, add = {tuple(w["box"]) for w in ow}, []
+        for w in nw:
+            if tuple(w["box"]) not in have and len(ow) + len(add) < 1 + MORE_WINDOWS:
+                add.append({"box": w["box"], "words": w.get("words", [])})
+                have.add(tuple(w["box"]))
+        return ({**old, "more": [*old.get("more", []), *add]}, True) if add else (old, False)
+    if is_lift(old) and is_lift(new):
+        add = {k: v for k, v in new.items() if k not in old}
+        return ({**old, **add}, True) if add else (old, False)
+    return old, False
+
+
+def install_cache_file(dest, new_bytes, tries=5):
+    """Merge the laptop's cache file `new_bytes` into `dest` as the readers write one (fa.write_cache: a part file named for this pid, then
+    os.replace): "added", "kept" (nothing the PC lacks), "refused" (not a shape this knows) or "raced". The PC's file is read, merged and
+    read again just before the rename; if it moved meanwhile (a read of the PC wrote it) the merge is made again on the newer file."""
+    dest = Path(dest)
+    try:
+        new = json.loads(new_bytes)
+    except ValueError:
+        return "refused"
+    if windows_of(new) is None and not is_lift(new):
+        return "refused"
+    for _ in range(tries):
+        try:
+            old_bytes = dest.read_bytes()
+        except OSError:
+            old_bytes = None
+        try:
+            old = json.loads(old_bytes) if old_bytes is not None else None
+        except ValueError:
+            old = None  # unreadable: a miss to the readers (read_cache)
+        merged, added = merge_cache(old, new)
+        if not added:
+            return "kept"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp = dest.with_name(f"{dest.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(merged))
+        try:
+            now = dest.read_bytes()
+        except OSError:
+            now = None
+        if now == old_bytes:
+            os.replace(tmp, dest)
+            return "added"
+        tmp.unlink(missing_ok=True)
+    return "raced"
+
+
+def install_words_file(dest, data):
+    """A words cache file (ocr_clues.words_cache_put's shape) put at `dest` when the PC has none: "added", "kept" or "refused"."""
+    dest = Path(dest)
+    if dest.exists():
+        return "kept"
+    try:
+        ok = isinstance(json.loads(data).get("words"), list)
+    except (ValueError, AttributeError):
+        ok = False
+    if not ok:
+        return "refused"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(f"{dest.name}.{os.getpid()}.tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, dest)
+    return "added"
+
+
+def install_warm(tar_bytes, crops, words):
+    """{"rapid added|kept|refused|raced": n, "words ...": n} of a warm result's tar installed under the crops folder `crops` and the
+    words cache `words`. Only the two families (RAPID_NAME, WORDS_NAME) are taken: any other name is skipped."""
+    counts = {}
+    with tarfile.open(fileobj=io.BytesIO(tar_bytes)) as t:
+        for m in t.getmembers():
+            if not m.isfile():
+                continue
+            w = WORDS_NAME.match(m.name)
+            if w and w.group(2)[:2] == w.group(1):
+                what = "words " + install_words_file(Path(words) / w.group(1) / f"{w.group(2)}.json", t.extractfile(m).read())
+            elif RAPID_NAME.match(m.name):
+                what = "rapid " + install_cache_file(Path(crops) / "rapid" / m.name[len("rapid/"):], t.extractfile(m).read())
+            else:
+                what = "skipped other"
+            counts[what] = counts.get(what, 0) + 1
+    return counts
+
+
+def cmd_collect_warm(a):
+    """collect --warm: install the warm results' caches. No ledger row, no fa.read_unit, no corpus import (code_reach reads sources)."""
+    import fcntl
+    root = batch_dir(a.share)
+    results, state = Path(a.results or root / "out"), Path(a.state)
+    crops, words = Path(a.crops or CROPS_DEFAULT), Path(a.words_cache or WORDS_DEFAULT)
+    state.mkdir(parents=True, exist_ok=True)
+    counts, now_key = {}, None
+    with open(state / "warm.lock", "a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        for f in sorted(results.glob(f"{WARM}_*.result")):
+            key = f.stem
+            done = state / "done" / f"{key}.json"
+            if done.exists():
+                continue
+            try:
+                header, payload = load(f)
+                pending = json.loads((state / "pending" / f"{key}.json").read_text())
+            except (OSError, ValueError) as e:
+                print(f"{key}: not whole yet or no request packed for it ({e}); left")
+                counts["left"] = counts.get("left", 0) + 1
+                continue
+            why = check_result(header, payload, pending, f.name) if header.get("kind") == WARM else "not a warm result"
+            now_key = now_key or read_key()
+            if not why and pending["expect"]["readKey"] != now_key:
+                why = f"the reading code moved since it was packed ({pending['expect']['readKey']} -> {now_key})"
+            if why:
+                print(f"{key}: refused: {why}")
+                counts["refused"] = counts.get("refused", 0) + 1
+                continue
+            got = install_warm(payload, crops, words)
+            print(f"{key}: warmed {json.dumps(got, sort_keys=True)} ({header['got']['warm']['asks']} asks, {header['got']['warm'].get('error') or 'whole'})")
+            write_atomic(done, json.dumps({"outcome": "warmed", "at": time.time(), "sha1": header["sha1"], "installed": got}).encode())
+            counts["warmed"] = counts.get("warmed", 0) + 1
+    print("collect --warm: " + ", ".join(f"{n} {k}" for k, n in sorted(counts.items())) if counts else "collect --warm: nothing new")
+    return 0
+
+
 # ----------------------------------------------------------------------------- command line
 
 
@@ -828,6 +1260,21 @@ def main(argv=None):
     s.add_argument("--grid-first", action="store_true", help="the laptop's scans read only the windows a title can stand in "
                    "(fa.grid_first_scan, as this desktop's queue does while its grid_first switch is 1): faster, untried there")
     s.add_argument("--compare", action="store_true", help="pages already read here: forced, no hold, collect only compares")
+    s.add_argument("--warm", action="store_true", help="warm requests (rereads due now, caches only): no hold, no scan request; "
+                   "--pages is warm-list's file")
+    s = sub.add_parser("warm-list", help="here: the rereads to warm, the classes with the most recogniser seconds, ahead of the PC")
+    s.add_argument("--plan", required=True)
+    s.add_argument("--out", required=True)
+    s.add_argument("--state", required=True, help="the state folder pack --warm uses: a page packed for this readKey is left out")
+    s.add_argument("-n", type=int, default=100)
+    s.add_argument("--profile", action="append", help="unit_profile.jsonl files (default: the queue's, and its .1)")
+    s.add_argument("--lead-hours", type=float, default=3.0, help="how far down each class's list to start, in hours of the PC's own pace through it")
+    s.add_argument("--horizon-hours", type=float, default=6.0, help="how many hours of the PC's pace through each class to list past the lead")
+    s.add_argument("--rate-hours", type=float, default=24.0, help="the window the PC's pace is counted over")
+    s.add_argument("--min-ort", type=float, default=40.0, help="recogniser seconds a read of a class spends at least")
+    s.add_argument("--min-reads", type=int, default=5)
+    s.add_argument("--max-peak-mb", type=int, default=1800, help="the 90th-percentile peak of a read of the page's item here (mem_peaks.json), "
+                   "which holds the corpus the laptop has none of: 1,800 MB here is about 1,000 MB there")
     s = sub.add_parser("hold", help="here: add or release holds by hand")
     s.add_argument("keys", nargs="+")
     s.add_argument("--hours", type=float, default=HOLD_HOURS)
@@ -860,8 +1307,11 @@ def main(argv=None):
     s.add_argument("--share")
     s.add_argument("--compare", action="store_true")
     s.add_argument("--strict", action="store_true", help="refuse results read by code older than this tree's")
+    s.add_argument("--warm", action="store_true", help="install the warm results' caches only (merged into this PC's; no ledger, no corpus import)")
+    s.add_argument("--crops", help="the page cache folder the windows merge under (default fa.CROPS's)")
+    s.add_argument("--words-cache", help="the recogniser words cache the words files are added to (default ocr_clues.WORDS_CACHE's)")
     a = p.parse_args(argv)
-    return {"list": cmd_list, "pack": cmd_pack, "hold": cmd_hold, "run": cmd_run, "one": cmd_one, "collect": cmd_collect}[a.cmd](a)
+    return {"list": cmd_list, "pack": cmd_pack, "warm-list": cmd_warm_list, "hold": cmd_hold, "run": cmd_run, "one": cmd_one, "collect": cmd_collect}[a.cmd](a)
 
 
 if __name__ == "__main__":
