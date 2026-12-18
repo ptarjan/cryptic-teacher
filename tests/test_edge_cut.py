@@ -61,7 +61,8 @@ class Paper:
 
 ring = fa.ringed_columns(BLANK, gbox, (300, 100, 900, 140), "x_1", Paper())
 fa.rapid_lines = real_rapid
-assert ring is not None and tuple(ring.edges) == (285, 557, 817, 1077, 1340), ring and ring.edges
+# On this blank page ring_gutter's ink-free run is its whole search band, so each edge is the next column's left number (tests/test_ring_gutter.py has a page with print).
+assert ring is not None and tuple(ring.edges) == (285, 560, 820, 1080, 1340), ring and ring.edges
 
 blank = {"18-across": "no reading laid a clue on it"}
 row = {"edition": "GaleTelegraph1943UKEnglish/1943-06-28", "inputs": "x", "readAt": "2020-01-01T00:00:00+00:00",
