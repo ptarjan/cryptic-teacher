@@ -117,8 +117,16 @@ jobs:
           git init -q .
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           auth=$(printf 'x-access-token:%s' "${TOKEN:-}" | base64 -w0)
-          git -c protocol.version=2 -c "http.extraheader=AUTHORIZATION: basic $auth" \
-            fetch --no-tags --no-recurse-submodules --depth=1 origin "+$GITHUB_SHA:refs/remotes/origin/master"
+          # A connection that never opens hangs 300s and then failed the job
+          # (50394558865): each try is cut sooner, the later ones leaving time
+          # for a fetch of the whole tree (~110s).
+          limit=45
+          until timeout "$limit" git -c protocol.version=2 -c "http.extraheader=AUTHORIZATION: basic $auth" \
+            fetch --no-tags --no-recurse-submodules --depth=1 origin "+$GITHUB_SHA:refs/remotes/origin/master"; do
+            if [ "$limit" -ge 360 ]; then echo "::error::GitHub could not be fetched from in four tries"; exit 1; fi
+            limit=$((limit * 2)); echo "fetch failed; trying again for up to ${limit}s"
+            rm -f .git/shallow.lock; sleep 3
+          done
           # Writing ~54k files is inflating and writing, which parallel checkout
           # spreads over the cores (checkout.workers=0 is one per core).
           git -c checkout.workers=0 checkout -q --force -B master refs/remotes/origin/master
