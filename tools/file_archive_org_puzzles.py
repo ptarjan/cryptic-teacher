@@ -45658,8 +45658,32 @@ def cuts_of(key, puzzle):
 
 def filing_whole(puzzle, verdict):
     """Whether a reading files to the corpus: every clue with text, none suspect or faulted (complete), none clipped or cut
-    (the verdict's). The one test decide() files by and whole_now judges a page by."""
-    return complete(puzzle) and not verdict.get("clipped") and not verdict.get("cutClues")
+    (the verdict's), no clue read onto two lights (read_twice). The one test decide() files by and whole_now judges a page by."""
+    return complete(puzzle) and not verdict.get("clipped") and not verdict.get("cutClues") and not read_twice(puzzle)
+
+
+#: Words a clue needs before a second light holding them in order is that clue read twice.
+READ_TWICE_WORDS = 4
+
+
+def read_twice(puzzle):
+    """[(entry id, entry id)] of the lights of one length and count whose clues are one clue's words, one with a word or more the other
+    lacks (words_run): a clue laid on a second light, whose own clue is lost (independent-7472: 21 across held 6 down's "Rocket's hot
+    air got in spirals"). Of 108,937 filed puzzles 47 hold such a pair, nearly all of them this fault (12-18). Equal words are
+    fetch_puzzle.duplicated_clues' question; a pair that differs by a number only ("a posh carriage", "a posh 25 carriage") is the
+    setter's. Which light is wrong is not known here, so the page is held and no clue is blanked."""
+    lights = [(entry_id(e), e.get("length"), (e.get("clue") or {}).get("enumeration"),
+               re.findall(r"[a-z0-9]+", words_spaced((e.get("clue") or {}).get("text"))))
+              for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict)]
+    out = []
+    for i, (a, n, count, mine) in enumerate(lights):
+        for b, m, count_, other in lights[i + 1:]:
+            if (n, count) != (m, count_) or min(len(mine), len(other)) < READ_TWICE_WORDS:
+                continue
+            plain = [[w for w in t if not w.isdigit()] for t in (mine, other)]
+            if plain[0] != plain[1] and words_run(" ".join(mine), " ".join(other)):
+                out.append((a, b))
+    return out
 
 
 def join_copy(puzzle, old, verdict):

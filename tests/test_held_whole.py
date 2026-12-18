@@ -184,5 +184,10 @@ blank_copy = _page(["", "Fixed allowance in proportion", "Take in expert to a ve
 check("reading_whole: a reading short of a clue the copy holds, the copy short of the reading's, files whole joined", fa.reading_whole(blank_read, blank_copy, "a_1") is True)
 check("... and is not whole alone", fa.filing_whole(blank_read, {}) is False)
 check("reading_whole: a reading with a spoiled clue is held, the copy's whole one not taking its place", fa.reading_whole(suspect_p, copy, "a_1") is False)
+twice_p = _page(["Rocket's hot air got spirals", "Fixed allowance in proportion", "Rocket's hot air got in spirals"])
+check("read_twice: one clue on two lights is found", fa.read_twice(twice_p) == [("1-across", "3-across")])
+check("filing_whole: one clue on two lights is held", fa.complete(twice_p) and not fa.filing_whole(twice_p, {}))
+check("read_twice: a pair that differs by a number is the setter's",
+      not fa.read_twice(_page(["Succeed in getting a posh carriage", "Succeed in getting a posh 25 carriage"])))
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
