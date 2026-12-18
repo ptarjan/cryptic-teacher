@@ -765,15 +765,16 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
             const src = (puzzles[id].entries || []).find((x) => entryId(x) === e.wordplaySource);
             const body = registry["hint-body"].innerHTML;
             const note = (/<p class="wp-source">([\s\S]*?)<\/p>/.exec(body) || [])[1] || "";
-            const said = stripTags(note, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+            const plain = (h) => stripTags(h, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
               .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+            const said = plain(note);
             // The page curls quotes the data keeps straight (app-core.js escClue).
             const straight = (t) => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
             assert(src && straight(said).includes(straight(src.clue.text)),
               `${id} ${entryId(e)}: the indicators rung does not show the source clue ` +
               `${e.wordplaySource}'s printed words: ` + body);
             const marked = (e.annotation.indicators || []).filter((x) => body.includes(`<mark class="ind">`)
-              && stripTags(body, "").includes(x.text));
+              && straight(plain(body)).includes(straight(x.text)));
             assert(marked.length, `${id} ${entryId(e)}: the indicators rung shows no indicator marked: ` + body);
           }
         }
