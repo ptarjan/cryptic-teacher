@@ -154,5 +154,35 @@ check("a window that cut the first line and shows no later line settles nothing"
 # whole_now refuses a file not this tool's
 check("whole_now refuses another tool's file", fa.whole_now({"entries": [entry(1, "across", 4, "Something old", "4")], "source": {"acquiredBy": "x"}}, "a_1") is False)
 
+# whole/suspect fixtures for the owner tests
+def _page(texts):
+    return {"id": "x-9", "number": 9, "source": {"acquiredBy": fa.TOOL}, "dimensions": {"cols": 15, "rows": 15},
+            "entries": [{**entry(i + 1, "across", 4, t, "4"), "position": {"x": 0, "y": 2 * i}} for i, t in enumerate(texts)]}
+
+
+whole_p = _page(["Large bird to study and measure up", "Fixed allowance in proportion", "Take in expert to a very important meeting"])
+suspect_p = _page(["Large bird to study and measure up", "Fixed allowance in proportion", "Take in expert to a very impor tantx gqzx meeting"])
+
+# 12-18: one owner of "is this page whole" (filing_whole), the read's steps replayed on the page's last reading (reading_whole)
+check("words_run: a clue cut at a line's end is a run of the whole one",
+      fa.words_run("Forces one's attentions assembly of doubters", "Forces one's attentions on an assembly of doubters"))
+check("words_run: the whole clue holds the cut one either way round",
+      fa.words_run("Forces one's attentions on an assembly of doubters", "Forces one's attentions assembly of doubters"))
+check("words_run: another clue is none", not fa.words_run("Large bird sure up", "Fixed allowance in proportion"))
+check("words_run: the same words in another order are none", not fa.words_run("bird large sure", "Large bird sure"))
+check("filing_whole: a cut verdict holds a clean puzzle", not fa.filing_whole(whole_p, {"cutClues": ["1-across"]}))
+check("filing_whole: a clipped verdict holds it", not fa.filing_whole(whole_p, {"clipped": 1062}))
+check("filing_whole: a clean puzzle, no verdict flags, files", fa.filing_whole(whole_p, {}))
+check("filing_whole: a suspect clue holds it", not fa.filing_whole(suspect_p, {}))
+copy = {**whole_p, "source": {"acquiredBy": fa.TOOL}}
+check("whole_now: no reading, the copy's own text", fa.whole_now(copy, "a_1") is True)
+check("whole_now: the reading the read refused is not called whole for its copy", fa.whole_now(copy, "a_1", {**suspect_p}) is False)
+check("whole_now: a clean reading with the copy is whole", fa.whole_now(copy, "a_1", {**whole_p}) is True)
+check("whole_now: another puzzle's reading is not this page's", fa.whole_now(copy, "a_1", {**suspect_p, "number": 2}) is True)
+blank_read = _page(["Large bird to study and measure up", "", "Take in expert to a very important meeting"])
+blank_copy = _page(["", "Fixed allowance in proportion", "Take in expert to a very important meeting"])
+check("reading_whole: a reading short of a clue the copy holds, the copy short of the reading's, files whole joined", fa.reading_whole(blank_read, blank_copy, "a_1") is True)
+check("... and is not whole alone", fa.filing_whole(blank_read, {}) is False)
+check("reading_whole: a reading with a spoiled clue is held, the copy's whole one not taking its place", fa.reading_whole(suspect_p, copy, "a_1") is False)
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

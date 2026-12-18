@@ -22316,8 +22316,7 @@ def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=
         verdict = {**verdict, "headsRestored": whole}
     if isinstance(puzzle, dict):
         # CUT_CLUE: a clue still cut at a line's end where a cached window reads that line longer files nothing as complete.
-        cut = cut_clues(cached_readers(d, hit), puzzle)
-        cut += [c for c in lost_heads(d, hit, puzzle) if c not in cut]
+        cut = cuts_of(f"{d.name}_{hit['number']}", puzzle) if d is not None and hit and hit.get("number") is not None else []
         if cut:
             verdict = {**verdict, "cutClues": cut}
             if d is not None and hit and hit.get("number") is not None:
@@ -31912,32 +31911,55 @@ def linked_by_count(puzzle):
 _WHOLE_NOW = {}
 
 
-def whole_now(puzzle, key):
-    """Whether the stored unfiled copy `puzzle` (read from the page cached under `key`, readers_of) passes every check a filing makes:
-    this tool's, every clue with text, none suspect or faulted (the answers its counts prove linked: linked_by_count), and no clue the
-    page's cached readers show cut (cut_clues). The clip flag is the page's own and is judged by a read."""
+def whole_now(puzzle, key, reading=None):
+    """Whether the stored unfiled copy `puzzle` (read from the page cached under `key`, readers_of) files whole. With the page's last
+    `reading` (archiveorg-source/<id>.json) the question is the read's own: reading_whole, the very steps decide() takes on that
+    reading with the copy to join, so a page a read refuses is never called whole for what its copy holds (12-18: 13 of 28 such pages,
+    their copies merged best-of text, or mended by repair_fetched.mechanical after the check). Without a reading, the copy's own
+    text: this tool's, every clue with text, none suspect or faulted (the answers its counts prove linked: linked_by_count), and no
+    clue the page's cached readers show cut (cuts_of). The clip flag is the page's own and is judged by a read."""
     if not puzzle.get("entries") or (puzzle.get("source") or {}).get("acquiredBy") != TOOL:
         return False
+    if isinstance(reading, dict) and reading.get("entries") and reading.get("id") == puzzle.get("id") \
+            and reading.get("number") == puzzle.get("number"):
+        return reading_whole(reading, puzzle, key)
     if count_faults(puzzle):
         puzzle, _ = linked_by_count(puzzle)
-    readers = readers_of(key)
-    if mended := cut_mended_text(readers, puzzle):
-        # CUT_MEND at the read: the words two readers print alike are laid in a cut clue, as edge_extended lays them
-        puzzle = {**puzzle, "entries": [{**e, "clue": {**e["clue"], "text": mended[f"{e['number']}-{e.get('direction')}"]}}
-                                        if f"{e.get('number')}-{e.get('direction')}" in mended else e for e in puzzle["entries"]]}
-    return complete(puzzle) and not cut_clues(readers, puzzle)
+    puzzle = cut_mended_puzzle(puzzle, key)
+    return filing_whole(puzzle, {"cutClues": cuts_of(key, puzzle)})
+
+
+def cut_mended_puzzle(puzzle, key):
+    """`puzzle` with each clue cut at a line's end laid the words two readers of the page cached under `key` print alike
+    (cut_mended_text), as edge_extended lays them at the read (CUT_MEND); `puzzle` itself where none."""
+    mended = cut_mended_text(readers_of(key), puzzle)
+    if not mended:
+        return puzzle
+    return {**puzzle, "entries": [{**e, "clue": {**e["clue"], "text": mended[f"{e['number']}-{e.get('direction')}"]}}
+                                  if f"{e.get('number')}-{e.get('direction')}" in mended else e for e in puzzle["entries"]]}
+
+
+def last_reading(pid):
+    """The page's last reading (downloads.ARCHIVE_ORG_SOURCE/<pid>.json, the text decide() judged), or None where there is none."""
+    try:
+        return json.loads((downloads.ARCHIVE_ORG_SOURCE / f"{pid}.json").read_text())
+    except (OSError, ValueError):
+        return None
 
 
 def unfiled_whole(pid, rel, number):
-    """Whether the unfiled copy CROPS/unfiled/`pid`.json of the page `rel` (an edition's ledger name) is whole_now."""
+    """Whether the unfiled copy CROPS/unfiled/`pid`.json of the page `rel` (an edition's ledger name) is whole_now, judged with the page's
+    last reading (last_reading) where there is one."""
     p = CROPS / "unfiled" / f"{pid}.json"
     stamp = _stat_stamp(p)
     if stamp is None:
         return False
+    src = downloads.ARCHIVE_ORG_SOURCE / f"{pid}.json"
+    stamp = (stamp, _stat_stamp(src))
     hit = _WHOLE_NOW.get((p, rel, number))
     if hit is None or hit[0] != stamp:
         try:
-            ok = whole_now(json.loads(p.read_text()), f"{Path(rel).name}_{number}")
+            ok = whole_now(json.loads(p.read_text()), f"{Path(rel).name}_{number}", last_reading(pid))
         except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
             ok = False
         hit = _WHOLE_NOW[p, rel, number] = (stamp, ok)
@@ -44889,23 +44911,16 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
     if puzzles and not verdict.get("answersOnly") and (not complete(puzzle) or verdict.get("cutClues")):
         try:
             out_copy = path(("out", puzzle["id"]), series, puzzles)
-            joined = joined_unfiled(puzzle, json.loads(out_copy.read_text()), verdict) if out_copy.exists() else None
+            copy_now = json.loads(out_copy.read_text()) if out_copy.exists() else None
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
-            joined = None  # the reading files as it did
-        if joined is not None:
-            puzzle, took = joined
-            verdict["joinedUnfiled"] = took
-            if verdict.get("cutClues"):
-                if cut := cut_rejudged(verdict, puzzle, set(took)):
-                    verdict["cutClues"] = cut
-                else:
-                    del verdict["cutClues"]
+            copy_now = None  # the reading files as it did
+        puzzle = join_copy(puzzle, copy_now, verdict)
     # An answers-only reading (answers_only) is the held file's own clues, already in the corpus: its
     # answers merge into the held file whatever complete() says of those clues. complete() also refuses
     # a clue with a word OCR made up (suspect), which answers_only does not check, so with --out such a
     # reading filed its answers to the --out copy and the held file never took one (10-25: 111 Times
     # files, 2,390 lights; times-18329's "...like an onion.-" kept 32 read answers out).
-    dest = None if verdict.get("answersOnly") else destination(puzzles, complete(puzzle) and not verdict.get("clipped") and not verdict.get("cutClues"))
+    dest = None if verdict.get("answersOnly") else destination(puzzles, filing_whole(puzzle, verdict))
     if dest is False:
         verdict["skip"] = "a clue is blank: only a puzzle with every clue goes to the corpus"
         old = json.loads(held_path.read_text()) if held_path.exists() else None
@@ -45612,6 +45627,71 @@ def guard_held(puzzle, path, verdict, tool=TOOL):
 JOIN_UNFILED = True
 
 
+def words_run(a, b):
+    """Whether clue texts `a` and `b` are one clue's words: the same letters, or the words of one in the other's in order (a
+    clue cut at a line's end or one that lost a middle line is a run of the whole). The join of a reading with the stored
+    copy took only readings that spell most shared clues alike, so a reading cut in half its clues was no join (telegraph-18448:
+    14 of 28 clues cut, the copy whole)."""
+    if words_of(a) == words_of(b):
+        return True
+    x, y = (re.findall(r"[a-z0-9]+", words_spaced(t)) for t in (a, b))
+    if not x or not y:
+        return False
+    short, long_ = (x, y) if len(x) <= len(y) else (y, x)
+    rest = iter(long_)
+    return all(w in rest for w in short)
+
+
+def words_spaced(text):
+    """A clue's lower-case words, accents folded, marks as spaces."""
+    return re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", (text or "").lower()))
+
+
+def cuts_of(key, puzzle):
+    """["N-direction"] of the clues of `puzzle` the page cached under `key` ("{edition dir name}_{number}") shows cut or whose first
+    lines it lost whole (cut_clues, lost_heads): the read's own judgement, laid on the page's cached readers."""
+    name, _, number = key.rpartition("_")
+    cut = cut_clues(readers_of(key), puzzle)
+    cut += [c for c in lost_heads(Path(name), {"number": number}, puzzle) if c not in cut]
+    return cut
+
+
+def filing_whole(puzzle, verdict):
+    """Whether a reading files to the corpus: every clue with text, none suspect or faulted (complete), none clipped or cut
+    (the verdict's). The one test decide() files by and whole_now judges a page by."""
+    return complete(puzzle) and not verdict.get("clipped") and not verdict.get("cutClues")
+
+
+def join_copy(puzzle, old, verdict):
+    """`puzzle` joined with the unfiled copy `old` (joined_unfiled), the verdict's joinedUnfiled and cutClues set as that join leaves
+    them (cut_rejudged: a cut light now the copy's is cut only where the cached readers show that clue cut); `puzzle` itself where
+    nothing joins or `old` is None."""
+    joined = joined_unfiled(puzzle, old, verdict) if old else None
+    if joined is None:
+        return puzzle
+    puzzle, took = joined
+    verdict["joinedUnfiled"] = took
+    if verdict.get("cutClues"):
+        if cut := cut_rejudged(verdict, puzzle, set(took)):
+            verdict["cutClues"] = cut
+        else:
+            del verdict["cutClues"]
+    return puzzle
+
+
+def reading_whole(reading, copy, key):
+    """Whether a read that made `reading` (the page's last reading, archiveorg-source/<id>.json) files whole where the stored unfiled
+    copy `copy` stands: decide()'s own steps on them, the cut clues the cached readers show (cuts_of), the reading's counts linked,
+    the copy joined in (join_copy), then filing_whole. The clip flag is the page's own and is judged by a read."""
+    if count_faults(reading):
+        reading, _ = linked_by_count(reading)
+    reading = cut_mended_puzzle(reading, key)  # the read's edge_extended laid these before it judged the cut clues
+    verdict = {}
+    if cut := cuts_of(key, reading):
+        verdict["cutClues"], verdict["cutKey"] = cut, key
+    return filing_whole(join_copy(reading, copy, verdict), verdict)
+
+
 def joined_unfiled(puzzle, old, verdict=None):
     """(`puzzle` joined with the unfiled copy `old`, [lights whose clue is the copy's]), or None when the two are not one puzzle on one
     grid, the copy is not this tool's or holds a hand-read light, the reading fills no light the copy leaves blank, or the join would
@@ -45644,7 +45724,7 @@ def joined_unfiled(puzzle, old, verdict=None):
     if not take and not cut:  # JOIN_CUT: a clue held cut may take the copy's whole clue instead (cut_rejudged)
         return None
     shared = [k for k in mine if text(mine[k]) and text(was[k])]
-    alike = [k for k in shared if words_of(text(mine[k])) == words_of(text(was[k]))]
+    alike = [k for k in shared if words_run(text(mine[k]), text(was[k]))]
     if not shared or len(alike) * 2 <= len(shared) \
             or any((mine[k].get("clue") or {}).get("enumeration") != (was[k].get("clue") or {}).get("enumeration") for k in shared
                    if (mine[k].get("clue") or {}).get("enumeration") and (was[k].get("clue") or {}).get("enumeration")):
