@@ -141,6 +141,7 @@ args = types.SimpleNamespace(list=str(inp / "list.txt"), indir=str(inp), out=str
                              jobs=1, threads=2, min_free_mb=3072, ask_gap=1, attempts=2, retry_wait=0, max_wait=0)
 lo.subprocess = types.SimpleNamespace(run=fake_run)
 lo.gate = lambda a, say, *_: True
+lo.gate = lambda a, say, vlm=True: True
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf):
     rc = lo.cmd_run(args)
@@ -154,6 +155,7 @@ check("the finished line says what happened", f"{lo.FINISHED}: 1 done, 1 already
 check("it exits non-zero when a page failed", 1, rc)
 
 lo.gate = lambda a, say, *_: False
+lo.gate = lambda a, say, vlm=True: False
 calls.clear()
 (inp / "list.txt").write_text("read_E.req\n")
 buf = io.StringIO()
