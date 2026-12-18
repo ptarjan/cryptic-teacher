@@ -16597,7 +16597,7 @@ REREAD_REFUSED = {"not-a-grid": "2026-10-19T02:29:00+00:00", "no-reading-parses"
                   # a series, Gale Independent 1999-02..03 newly fetched: cannot unpack non-iterable NoneType).
                   # 12-04: JOINED_ROWS' window check used `strip` before it was set (NameError, under-grid Times pages).
                   # 12-17: ASK_NUMBERS' local `counted` hid the function the four-column branch calls (UnboundLocalError).
-                  "crashed": "2026-12-18T03:15:00+00:00"}
+                  "crashed": "2026-12-18T02:27:00+00:00"}
 
 #: {writeFailed message, a puzzle's number as N: ISO time}: an edition a puzzle of which failed to
 #: write with that message and was read before that time is read again
