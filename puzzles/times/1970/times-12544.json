@@ -26,7 +26,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
  ],
  "entries": [
   {
@@ -1266,9 +1267,40 @@
     ]
    },
    "solution": "BASELINES",
-   "annotationWithheld": {
-    "why": "Perhaps a vile poem ends in court (4-5): wordplay gives BASELINES (BASE + LINES), but the printed answer reads RASELINES (likely OCR of B), and answerTypo is refused because crossing 23-down holds the model's RHEUM, whose clue really gives BREAM",
-    "clue": "Perhaps a vile poem ends in court"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ends in court",
+      "at": 20,
+      "note": "the baselines are the lines at the two ends of a tennis court"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "vile",
+       "at": 10,
+       "gives": "BASE",
+       "note": "base means vile or ignoble"
+      },
+      {
+       "words": "poem",
+       "at": 15,
+       "gives": "LINES",
+       "note": "lines are what a poem is made of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foul verse might end in a place of law, or so the clue suggests.",
+     "walkthrough": "'Perhaps a' hedges the charade of BASE and LINES, and 'court' is a tennis court, not a court of law.",
+     "definitionFit": "On a tennis court the baselines mark the two ends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
    }
   },
   {
