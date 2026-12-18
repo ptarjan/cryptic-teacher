@@ -369,6 +369,9 @@ rapid = {"prefixes": ["1947-08-16_"], "have": ["1947-08-16_224.ch.json"]}
 check("a page reading the desktop has not cached either is normal, one it named and did not send or of another day a gap",
       sorted(looked[1:]), orr.real_gaps(looked, crops, listed, rapid))
 check("a request silent on page readings refuses every such miss", sorted(looked), orr.real_gaps(looked, crops, listed))
+notes = [str(crops / "lost_text" / "1947-08-16_224.json.gz"), str(crops / "solution_reads" / "spilled" / "x.1.json")]
+check("a read's own notes, never sent, are no gap; another solution reading is", [str(crops / "solution_reads" / "x.json")],
+      orr.real_gaps(notes + [str(crops / "solution_reads" / "x.json")], crops, None))
 check("every gap is named, not five", 9, len(orr.real_gaps([str(tmp / f"f{i}") for i in range(9)], crops)))
 titles_dir = tmp / "tt"
 titles_dir.mkdir()

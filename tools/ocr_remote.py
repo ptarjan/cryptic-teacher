@@ -507,15 +507,21 @@ def title_caches(titles, prefixes):
             for name in os.listdir(titles) if name.startswith(tuple(prefixes))} if titles.is_dir() else {}
 
 
+#: Folders under crops a read keeps for itself on its own machine: what it tried (lost_text_save, a record nothing reads
+#: back) and readings held for its second pass (solved_spill, speed only). A read opens them before it first writes them.
+OWN_NOTES = ("lost_text", "solution_reads/spilled")
+
+
 def real_gaps(missing, crops, listed="all", rapid=None):
     """The sorted, distinct paths of `missing` (files a read opened that are not there) that are files it was
     not sent, every one. A miss under crops/titles is a reading the desktop has not cached either when
     the desktop sent every one it has: "all" (a scan's request, scan_request, does) or `listed`
     {"prefixes": [...], "have": [...]} (an edition request's "titles": it sent each cached reading of those
     editions, and "have" names them: one named and not sent is a gap). `rapid` says the same of the page readings
-    under crops/rapid (an edition request's "rapid"). A request that says nothing (None, one packed before it did)
-    cannot tell the two: every miss is a gap."""
-    said = [(str(crops / "titles") + os.sep, listed), (str(crops / "rapid") + os.sep, rapid)]
+    under crops/rapid (an edition request's "rapid"). A miss under OWN_NOTES, never sent, is no gap. A request
+    that says nothing (None, one packed before it did) cannot tell the two: every miss is a gap."""
+    said = [(str(crops / "titles") + os.sep, listed), (str(crops / "rapid") + os.sep, rapid),
+            *((str(crops / name) + os.sep, "all") for name in OWN_NOTES)]
     out = set()
     for m in missing:
         for folder, had in said:
