@@ -4,7 +4,9 @@
 # runner skip a finished page, remove a half-written result, leave a page unfinished with nothing saved when the model
 # stops answering or memory is short, and print its finished line; does the collector refuse a result that is not the
 # one packed or not whole, skip a page whose ledger row moved here since, file the rest once and release its hold; and
-# does the list keep to never-read pages with a source, not running here, ordinary in memory, in plan order?
+# does the list keep to never-read pages with a source, not running here, ordinary in memory, in plan order; and does a
+# scan's late titlers' reading (late_there) send back only what it read, the laptop's answer reach fa.scan_unit with the
+# grid-first switch off and the answering put back, and a result made before late_there still collect?
 #
 #     python3 tests/test_laptop_ocr.py
 #
@@ -196,6 +198,8 @@ check("a page read here meanwhile is skipped, and it says why", "skipped: its le
       lo.collect_one(st, None, {"key": "read_X", "cropsBytes": 0}, b"", pend))
 
 # a scan's answer reaches fa.scan_unit with this desktop's grid-first switch off (on, scan_anywhere would ignore it)
+import re
+import ocr_remote as orr
 seen = {}
 empty = io.BytesIO()
 with tarfile.open(fileobj=empty, mode="w"):
@@ -203,21 +207,102 @@ with tarfile.open(fileobj=empty, mode="w"):
 
 
 def fake_scan_unit(paper, rel, cache):
-    import ocr_remote as orr
     seen["env"] = os.environ.get("CT_GRID_FIRST")
     seen["found"] = orr.scan(types.SimpleNamespace(parent=types.SimpleNamespace(name="Item"), name="1950-01-01"))
     return "scanned"
 
 
+def untimed(outcome):
+    return re.sub(r", \d+\.\d s\)$", ")", outcome)
+
+
 fa_stub = types.SimpleNamespace(CROPS=tmp / "crops", CACHE=tmp, FILERS={"telegraph": "T"}, scan_unit=fake_scan_unit)
 os.environ["CT_GRID_FIRST"] = "1"
-out_ = lo.collect_one(types.SimpleNamespace(compare=False, state=str(tmp / "s3")), fa_stub,
-                      {"key": "scan_X", "cropsBytes": len(empty.getvalue()), "got": {"found": {"puzzles": [], "solutions": []}}},
-                      empty.getvalue(), {"kind": "scan", "paper": "telegraph", "rel": "Item/1950-01-01"})
-check("a scan is filed with the grid-first switch off", ("0", "filed: scan_unit says scanned"), (seen["env"], out_))
+scan_before = orr.scan
+scan_pending = {"kind": "scan", "paper": "telegraph", "rel": "Item/1950-01-01"}
+scan_head = {"key": "scan_X", "cropsBytes": len(empty.getvalue()), "got": {"found": {"puzzles": [], "solutions": []}}}
+out_ = lo.collect_one(types.SimpleNamespace(compare=False, state=str(tmp / "s3")), fa_stub, scan_head, empty.getvalue(), scan_pending)
+check("a scan made before the late titlers ran there is filed, they are read here",
+      ("0", "filed: scan_unit says scanned (late titlers read here, the result has none)"), (seen["env"], untimed(out_)))
 check("... the laptop's found answers the scan", {"puzzles": [], "solutions": []}, seen["found"])
 check("... and the switch is back as it was", "1", os.environ.get("CT_GRID_FIRST"))
+check("... and the answering is taken off", scan_before, orr.scan)
 del os.environ["CT_GRID_FIRST"]
+late_head = {**scan_head, "got": {**scan_head["got"], "late": {"found": {"puzzles": [{"number": 7}], "solutions": []}, "seconds": 3.0}}}
+out_ = lo.collect_one(types.SimpleNamespace(compare=False, state=str(tmp / "s3")), fa_stub, late_head, empty.getvalue(), scan_pending)
+check("a scan whose late titlers ran there says so, and the scan stays the laptop's first step's found",
+      ("filed: scan_unit says scanned (late titlers read on the laptop)", {"puzzles": [], "solutions": []}), (untimed(out_), seen["found"]))
+stopped = {**scan_head, "got": {**scan_head["got"], "late": {"error": "OSError: x", "seconds": 1.0}}}
+check("a scan whose late titlers stopped there says why",
+      "filed: scan_unit says scanned (late titlers read here, the laptop's stopped: OSError: x)",
+      untimed(lo.collect_one(types.SimpleNamespace(compare=False, state=str(tmp / "s3")), fa_stub, stopped, empty.getvalue(), scan_pending)))
+scan_expect = {**expect, "scanKey": "sk"}
+check("a result with the late fields is taken as packed (its parts add up, the request and code keys are the same)", None,
+      lo.check_result({**header, "kind": "scan", "expect": scan_expect, "got": late_head["got"], "lateKey": "lk", "cropsBytes": 5,
+                       "vlmBytes": 0, "made": {"versions": {"tesseract": "5"}, "scanKey": "sk"}}, b"abcde",
+                      {**pending, "kind": "scan", "expect": scan_expect}, "read_X.result"))
+check("... other scan code is still refused", True,
+      bool(lo.check_result({**header, "kind": "scan", "expect": scan_expect, "cropsBytes": 5, "vlmBytes": 0,
+                            "made": {"versions": {"tesseract": "5"}, "scanKey": "other"}}, b"abcde",
+                           {**pending, "kind": "scan", "expect": scan_expect}, "read_X.result")))
+
+# late_there: the late titlers run over the laptop's found, on the request's files and the scan's own readings; what is sent
+# back is what was read (the scan's and theirs), not what the desktop sent; a raise keeps what was read before it
+def tar_of(files):
+    b = io.BytesIO()
+    with tarfile.open(fileobj=b, mode="w") as t_:
+        for name, body in files.items():
+            m = tarfile.TarInfo(name)
+            m.size = len(body)
+            t_.addfile(m, io.BytesIO(body))
+    return b.getvalue()
+
+
+request = tar_of({"ed/Item/1950-01-01/pages.json": b"{}", "crops/titles/Item_1950-01-01_0_sent.ch.json": b"sent"})
+first_reads = tar_of({"titles/Item_1950-01-01_0_scan.ch.json": b"scan"})
+late_seen = {}
+late_fa = types.SimpleNamespace(CROPS=None)
+
+
+def late_scan_anywhere(d):
+    late_seen.update(env=os.environ.get("CT_GRID_FIRST"), first=orr.scan(d), other=orr.scan(d.with_name("1950-01-02")),
+                     crops=late_fa.CROPS, sees=sorted(p.name for p in (late_fa.CROPS / "titles").iterdir()),
+                     pages=(d / "pages.json").read_bytes())
+    (late_fa.CROPS / "titles" / "Item_1950-01-01_0_1_2_3_4.times-x.json").write_bytes(b"late")
+    if late_seen.get("raise"):
+        raise RuntimeError("no corpus here")
+    return {"puzzles": [{"number": 7}], "solutions": []}
+
+
+late_fa.scan_anywhere = late_scan_anywhere
+real_fa = sys.modules.get("file_archive_org_puzzles")
+sys.modules["file_archive_org_puzzles"] = late_fa
+os.environ["CT_GRID_FIRST"] = "1"
+scan_found = {"puzzles": [], "solutions": []}
+try:
+    final, why, back = lo.late_there(request, "Item/1950-01-01", scan_found, first_reads)
+    check("the late titlers run on the laptop's found, the grid-first switch off", ("0", scan_found), (late_seen["env"], late_seen["first"]))
+    check("... the answer is for that edition alone", None, late_seen["other"])
+    check("... on the request's files and the scan's readings, in a folder of their own",
+          (b"{}", ["Item_1950-01-01_0_scan.ch.json", "Item_1950-01-01_0_sent.ch.json"]), (late_seen["pages"], late_seen["sees"]))
+    check("... and the folder is gone, the switch and the answering back", (False, "1", scan_before),
+          (late_seen["crops"].exists(), os.environ.get("CT_GRID_FIRST"), orr.scan))
+    with tarfile.open(fileobj=io.BytesIO(back)) as t_:
+        check("what is sent back is the scan's readings and the late ones, not what the desktop sent",
+              ["titles/Item_1950-01-01_0_1_2_3_4.times-x.json", "titles/Item_1950-01-01_0_scan.ch.json"], sorted(t_.getnames()))
+    check("... with the final found and no stop", ({"puzzles": [{"number": 7}], "solutions": []}, None), (final, why))
+    late_seen["raise"] = True
+    final, why, back = lo.late_there(request, "Item/1950-01-01", scan_found, first_reads)
+    with tarfile.open(fileobj=io.BytesIO(back)) as t_:
+        check("a step that raises stops the late titlers, says why, and what was read stays",
+              (None, "RuntimeError: no corpus here", ["titles/Item_1950-01-01_0_1_2_3_4.times-x.json", "titles/Item_1950-01-01_0_scan.ch.json"]),
+              (final, why, sorted(t_.getnames())))
+finally:
+    if real_fa is None:
+        del sys.modules["file_archive_org_puzzles"]
+    else:
+        sys.modules["file_archive_org_puzzles"] = real_fa
+    del os.environ["CT_GRID_FIRST"]
 
 # the whole collection: filed once, hold released, a result not whole left
 share = tmp / "share"

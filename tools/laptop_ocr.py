@@ -11,11 +11,15 @@ The laptop has no corpus and cannot write the media share, so this is the deskto
                     here until the hold's expiry);
   laptop  run       reads a list, 2 requests at once, niced, a page only while memory and the model's /health allow;
           one       (run's child) one request: ocr_remote.read_edition_here or _scan_there with the VLM asked directly,
-                    paced, one ask in flight; its result is written under a .part name and renamed when whole;
+                    paced, one ask in flight; a scan then runs the late titlers fa.scan_anywhere runs after it (late_there), so
+                    the title bands they read come back cached too; its result is written under a .part name and renamed
+                    when whole;
   here    collect   takes the finished result files (<share>/_requests/laptop_ocr_1215/out/), checks each is whole and made
                     by the reading code and packages the request named, then files it through the code a read here files by:
                     a read's results are handed to fa.read_unit as the desktop's answer (CT_EDITION_ANSWER), which decides
-                    and writes against THIS corpus and appends the ledger row; a scan's found is handed to fa.scan_unit.
+                    and writes against THIS corpus and appends the ledger row; a scan's found is handed to fa.scan_unit, which
+                    runs the late titlers here against this corpus and finds the bands they read cached (a result made before
+                    late_there has none cached: they are read here, as they were).
                     A page whose ledger row moved since it was packed is skipped. `--compare` files nothing: it diffs each
                     read against the raw reading this desktop made (archiveorg-source/<id>.json).
 
@@ -23,6 +27,7 @@ A page that needs the VLM (nearly every puzzle page: grid picks, clue counts) is
 stops mid-page (a game on the PC) the page is left unfinished, nothing saved, and tried again.
 """
 import argparse
+import contextlib
 import hashlib
 import io
 import json
@@ -407,7 +412,8 @@ def cmd_run(a):
                     break
                 say(f"start {key} (attempt {attempt + 1})")
                 rc = subprocess.run([sys.executable, str(Path(__file__).resolve()), "one", "--req", str(inp / n), "--out", str(out),
-                                     "--share", str(a.share_root), "--vlm-url", a.vlm_url, "--ask-gap", str(a.ask_gap)],
+                                     "--share", str(a.share_root), "--vlm-url", a.vlm_url, "--ask-gap", str(a.ask_gap),
+                                     *(["--no-late"] if getattr(a, "no_late", False) else [])],
                                     env=child_env(a, key), preexec_fn=_child_setup, check=False).returncode
                 if rc == 0:
                     status = "done"
@@ -499,6 +505,68 @@ def scan_there_grid_first(data, rel):
         return found, ocr_remote.changed(crops, sent)
 
 
+@contextlib.contextmanager
+def scan_given(found, rel):
+    """fa.scan_anywhere's first step (the scan itself) answered with `found` for edition `rel`, as the desktop's answer is
+    (ocr_remote.scan), so the late titlers it goes on to run, and fa.scan_unit's ledger row, are what a scan here makes.
+    This machine's grid-first switch (CT_GRID_FIRST, or the file ~/.cache/corpus_queue/grid_first = 1) makes scan_anywhere
+    call grid_first_scan and never ocr_remote.scan: left on, the answer would be ignored and the page scanned again."""
+    import ocr_remote
+    was, flag = ocr_remote.scan, os.environ.get("CT_GRID_FIRST")
+    ocr_remote.scan = lambda d: found if f"{d.parent.name}/{d.name}" == rel else None
+    os.environ["CT_GRID_FIRST"] = "0"
+    try:
+        yield
+    finally:
+        ocr_remote.scan = was
+        if flag is None:
+            del os.environ["CT_GRID_FIRST"]
+        else:
+            os.environ["CT_GRID_FIRST"] = flag
+
+
+def late_key():
+    """A hash of the code fa.scan_anywhere reaches, the late titlers included (scan_key's is of the scan alone: they stand
+    outside it). Kept in a result next to the code keys it was made by, to tell a desktop whose late steps differ."""
+    import code_reach
+    return code_reach.key("file_archive_org_puzzles", {"scan_anywhere"}, opaque=code_reach.TRANSPORT + code_reach.SIZING)
+
+
+def late_there(data, rel, found, back):
+    """(the final found or None, why it stopped or None, a tar of every file written under crops) of the late titlers of
+    fa.scan_anywhere run over `found`, the scan of edition `rel` (its files and cached readings in the tar `data`, the scan's
+    own cached readings in the tar `back`), with the readings they make cached beside those.
+
+    Found alone, a collect here had them to run: on a page with no title read (lattice_titled's bands round each ruled lattice
+    block, three readers each: 3-27 title readings, 10-180 s here) it read the bands the scan never did. Run there, the same
+    steps read the same bands (the band's box and the reader are the cache's key) and the desktop finds them cached; what it
+    decides it decides itself, against its own corpus, from the same step code. This machine has no corpus and not the
+    neighbouring pages' readings, so a step that needs them finds none, or raises: the steps stop there, the files read so far
+    are sent and the desktop reads the rest. What it opens is not watched (as the scan's is): a missing file only means a
+    reading the desktop makes itself."""
+    import gc
+    import tempfile
+
+    import file_archive_org_puzzles as fa
+    import ocr_remote
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        root = Path(tmp)
+        with tarfile.open(fileobj=io.BytesIO(data)) as t:
+            t.extractall(root, filter="data")
+        crops, sent = ocr_remote.sent_crops(root)  # what the desktop sent: not sent back
+        with tarfile.open(fileobj=io.BytesIO(back)) as t:
+            t.extractall(crops, filter="data")
+        fa.CROPS = crops
+        final, why = None, None
+        try:
+            with scan_given(found, rel):
+                final = fa.scan_anywhere(root / "ed" / rel)
+        except Exception as e:  # any raise, as _scan_there's caller: what was read stays
+            why = f"{type(e).__name__}: {e}"
+        gc.collect()  # closes the leaves' files, which Windows will not delete open
+        return final, why, ocr_remote.changed(crops, sent)
+
+
 def cmd_one(a):
     out = Path(a.out)
     header, tar = load(a.req)
@@ -519,8 +587,13 @@ def cmd_one(a):
         if kind == "scan":
             scanner = scan_there_grid_first if header.get("gridFirst") else ocr_remote._scan_there
             found, back = scanner(tar, rel)
-            got, payload = {"found": found}, back
-            crops, votes = len(back), b""
+            got, votes = {"found": found}, b""
+            if not a.no_late:
+                began = time.monotonic()
+                final, why, back = late_there(tar, rel, found, back)
+                got["late"] = {"error": why} if why else {"found": final}
+                got["late"]["seconds"] = round(time.monotonic() - began, 1)
+            payload, crops = back, len(back)
         else:
             import vlm_reader
             if not vlm_reader.reachable():
@@ -538,7 +611,7 @@ def cmd_one(a):
             got, payload, crops = {"results": got["results"], "vlm": True}, back + votes, len(back)
         result = {"v": 1, "key": key, "kind": kind, "paper": header["paper"], "rel": rel, "expect": header["expect"],
                   "made": mine, "got": got, "cropsBytes": crops, "vlmBytes": len(votes) if kind == "read" else 0,
-                  "requestSha1": header["sha1"]}
+                  "requestSha1": header["sha1"], **({"lateKey": late_key()} if "late" in got else {})}
         write_atomic(out / f"{key}.result", dump(result, payload))
         failed.unlink(missing_ok=True)
         print(f"{key}: result written ({len(payload)} bytes)")
@@ -632,27 +705,20 @@ def install_votes(tar_bytes):
 def collect_one(a, fa, header, payload, pending):
     """What became of one whole, expected result: "filed", "skipped: ..." or "refused: ..."."""
     import edition_commit
-    import ocr_remote
     import scan_queue
     paper, rel, kind = pending["paper"], pending["rel"], pending["kind"]
     if kind == "scan":
         if pending.get("compare") or a.compare:
             return "compared: scan not compared"
         install_crops(fa, payload[:header["cropsBytes"]])
-        found = header["got"]["found"]
-        ocr_remote.scan = lambda d: found if f"{d.parent.name}/{d.name}" == rel else None
-        # This desktop's grid_first switch (CT_GRID_FIRST, or the file ~/.cache/corpus_queue/grid_first = 1) makes scan_anywhere
-        # call grid_first_scan and never ocr_remote.scan: left on, the laptop's answer would be ignored and the page scanned here.
-        was = os.environ.get("CT_GRID_FIRST")
-        os.environ["CT_GRID_FIRST"] = "0"
-        try:
+        late = header["got"].get("late")  # absent: made before the laptop ran the late titlers, which are read here
+        began = time.monotonic()
+        with scan_given(header["got"]["found"], rel):
             got = fa.scan_unit(fa.FILERS[paper], rel, fa.CACHE)
-        finally:
-            if was is None:
-                del os.environ["CT_GRID_FIRST"]
-            else:
-                os.environ["CT_GRID_FIRST"] = was
-        return f"filed: scan_unit says {got}" if got in ("scanned", "current") else f"skipped: scan_unit says {got}"
+        how = ("late titlers read on the laptop" if late and "found" in late else
+               f"late titlers read here, the laptop's stopped: {late['error']}" if late else "late titlers read here, the result has none")
+        say = f"scan_unit says {got} ({how}, {time.monotonic() - began:.1f} s)"
+        return f"filed: {say}" if got in ("scanned", "current") else f"skipped: {say}"
     ctx = pending["ctx"]
     ledger = Path(ctx["ledger"])
     crops, votes = payload[:header["cropsBytes"]], payload[header["cropsBytes"]:]
@@ -700,6 +766,7 @@ def cmd_collect(a):
     results = Path(a.results or root / "out")
     state = Path(a.state)
     code_now = expectations()["readKey"]
+    late_now = None
     counts = {}
     for f in sorted(results.glob("*.result")):
         key = f.stem
@@ -718,6 +785,11 @@ def cmd_collect(a):
             print(f"{key}: refused: {why}")
             counts["refused"] = counts.get("refused", 0) + 1
             continue
+        if header["kind"] == "scan" and header.get("lateKey"):
+            late_now = late_now or late_key()
+            if header["lateKey"] != late_now:
+                print(f"{key}: note: the late titlers' code here moved since the laptop ran them ({header['lateKey']} -> {late_now}): "
+                      "the bands they read stay cached, any others are read here")
         if header["kind"] == "read" and code_now != pending["expect"]["readKey"]:
             print(f"{key}: note: the reading code here moved since it was packed ({pending['expect']['readKey']} -> {code_now})")
             if a.strict:
@@ -774,12 +846,14 @@ def main(argv=None):
     s.add_argument("--attempts", type=int, default=3)
     s.add_argument("--retry-wait", type=float, default=300.0)
     s.add_argument("--max-wait", type=float, default=6 * 3600.0)
+    s.add_argument("--no-late", action="store_true", help="a scan is not followed by the late titlers' readings (late_there)")
     s = sub.add_parser("one", help="laptop: one request (run's child)")
     s.add_argument("--req", required=True)
     s.add_argument("--out", required=True)
     s.add_argument("--share", required=True)
     s.add_argument("--vlm-url", default="")
     s.add_argument("--ask-gap", type=float, default=8.0)
+    s.add_argument("--no-late", action="store_true")
     s = sub.add_parser("collect", help="here: file the finished results")
     s.add_argument("--state", required=True)
     s.add_argument("--results")
