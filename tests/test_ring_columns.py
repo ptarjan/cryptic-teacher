@@ -208,11 +208,14 @@ class Paper:
 
 
 GRID, TITLE = (3283, 4409, 4009, 5169), (3273, 4071, 3560, 4121)
+PRINTED = BLANK.copy()  # the ringed window's words as ink: ring_gutter cuts at the page's own white between the columns
+for x0, y0, x1, y1, _ in RING_WORDS:
+    PRINTED.paste(0, (x0, y0, x1, y1))
 check("the default window's words: ACROSS, no DOWN", True, fa.down_unread([[DEFAULT_WORDS]]))
 check("the ringed window's words hold the DOWN heading", False, fa.down_unread([[RING_WORDS]]))
 check("no words, no heading: not this layout", False, fa.down_unread([[]]))
 fa.rapid_lines = lambda *a, **k: [RING_WORDS]
-ring = fa.ringed_columns(BLANK, GRID, TITLE, "k", Paper())
+ring = fa.ringed_columns(PRINTED, GRID, TITLE, "k", Paper())
 check("four columns, five edges", 5, len(ring.edges) if ring else None)
 if ring:
     check("the gutters fall between the columns", True,
