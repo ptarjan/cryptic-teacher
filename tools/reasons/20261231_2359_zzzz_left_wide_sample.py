@@ -4,7 +4,7 @@ Due: a row of any paper but the TLS refused "no reading parses" with a cached wi
 from fix_reasons import Reason
 
 TEXT = "page refused no reading parses with print at its window's left edge, its clue column left of the grid read from that column since (sample)"
-REREAD = "2026-12-18T12:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-18T09:48:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

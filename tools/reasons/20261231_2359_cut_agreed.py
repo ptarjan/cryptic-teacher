@@ -9,7 +9,7 @@ read once after the stamp. No older specific reason holds it."""
 from fix_reasons import Reason
 
 TEXT = "Page left unfiled with every clue read, a clue held for the multiplication sign between figures or cut at a line's end whose words two readers print alike, read again and filed"
-REREAD = "2026-12-18T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-18T09:48:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

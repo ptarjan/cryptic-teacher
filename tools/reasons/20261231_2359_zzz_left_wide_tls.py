@@ -14,7 +14,7 @@ Due: the TLS's rows (every one: rank 1, first); the other papers' rows are the s
 from fix_reasons import Reason
 
 TEXT = "TLS page refused no reading parses with its clue column left of the grid cut by the window's edge, read from that column since"
-REREAD = "2026-12-18T12:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-18T09:48:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
