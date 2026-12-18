@@ -4335,6 +4335,10 @@ def spaced_joined(text):
     return " ".join(out + raw[k:])
 
 
+#: FIGURE: a figure a clue counts with ("500", "3,000", "\u00a35", "1.5"): what a lone "x" between two of them multiplies.
+FIGURE = re.compile(r"[\u00a3$\u20ac]?\d[\d,.]*")
+
+
 def strays(text):
     """[(k, why)] for each whitespace token `text.split()[k]` of a voted clue
     that no print has there:
@@ -4383,6 +4387,8 @@ def strays(text):
         nxt = bare[k + 1].lower() if k + 1 < len(raw) else ""
         if (s, nxt) in LETTER_PAIRS or (prev, s) in LETTER_PAIRS or prev in NAMES_LETTER:
             continue
+        if s == "x" and FIGURE.fullmatch(prev) and FIGURE.fullmatch(nxt):
+            continue  # TIMES_SIGN: "500 x 500 sheets", "3 x 3": the multiplication sign set between two figures, no worn letter
         out.append((k, "a stray letter"))
     out += [(k, "a speck read as an underscore") for k, r in enumerate(raw) if SPECK_UNDERSCORE.search(r)]
     return sorted(out)

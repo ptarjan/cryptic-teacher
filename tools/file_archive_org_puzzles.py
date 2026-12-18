@@ -22639,16 +22639,44 @@ def _cut_seen(lines, number, mine):
     """[(words, capitals, as printed, edge, the first word the clue lacks or None, its place in the words, the clue's letters before it,
     reader, box)] for each reader of `lines` (_cut_lines') that has the clue `mine`'s line: its longest line of the clue's number that is the
     clue's (_missing_at)."""
-    seen = []
+    seen, held = [], []
     for who, by in enumerate(lines):
-        best = None
+        best, own = None, []
         for ws, caps, raw, edge, box in by.get(number, ()):
             same, gone, k, at = _missing_at(mine, ws, caps)
-            if same and (best is None or len(ws) > len(best[0])):
-                best = (ws, caps, raw, edge, gone, k, at, who, box)
+            if same:
+                own.append((ws, caps, raw, edge, gone, k, at, who, box))
+                if best is None or len(ws) > len(best[0]):
+                    best = own[-1]
         if best is not None:
             seen.append(best)
-    return seen
+            held.append(own)
+    return _cut_agreed(seen, held)
+
+
+def _cut_agreed(seen, held):
+    """`seen` (_cut_seen's, a reader's longest line of the clue) with each reader's line another reader's line repeats in place of
+    its longest (CUT_AGREED): `held` is every line of the clue each reader of `seen` has, in any window. A reader's longest line is
+    often the window that misread the clue's tail ("lictie mor"), while the same reader's other windows and the other reader's
+    print it alike ("is little more"); the words two readers set alike from the clue's break to the line's end are the print's,
+    not the longest reader's slip. The tail most readers share stands (the longer on a tie) and a reader that has it lays it; a
+    clue no two readers print alike in any window is left as it was."""
+    if len(seen) < 2:
+        return seen
+    votes = {}
+    for own in held:
+        for s in own:
+            if s[4] is not None:
+                votes.setdefault((tuple(s[0][s[5]:]), s[6]), set()).add(s[7])
+    shared = [(len(who), len(tail), tail, at) for (tail, at), who in votes.items() if len(who) >= 2]
+    if not shared:
+        return seen
+    _, _, tail, at = max(shared)
+    out = []
+    for s, own in zip(seen, held):
+        same = [o for o in own if o[4] is not None and (tuple(o[0][o[5]:]), o[6]) == (tail, at)]
+        out.append(max(same, key=lambda o: len(o[0])) if same else s)
+    return out
 
 
 def _cut_shown(seen):
@@ -22671,6 +22699,25 @@ def cut_clues(readers, puzzle):
         words = _clue_letters(str((e.get("clue") or {}).get("text") or ""))
         if len(words) >= 2 and _cut_shown(_cut_seen(lines, e.get("number"), "".join(words))):
             out.append(f"{e['number']}-{e.get('direction')}")
+    return out
+
+
+def cut_mended_text(readers, puzzle):
+    """{"N-direction": the clue's words laid whole} of each clue of `puzzle` that cut_clues finds cut and cut_laid (CUT_MEND) lays whole
+    from the same `readers`' lines (the tail two readers print alike, CUT_AGREED). {} where none."""
+    lines = _cut_lines(readers)
+    out = {}
+    for e in puzzle.get("entries") or ():
+        text = str((e.get("clue") or {}).get("text") or "")
+        words = _clue_letters(text)
+        if len(words) < 2:
+            continue
+        seen = _cut_seen(lines, e.get("number"), "".join(words))
+        if not _cut_shown(seen):
+            continue
+        new = cut_laid(text, seen, [ln for by in lines for ln in by.get(e.get("number"), ())])
+        if new != text:
+            out[f"{e['number']}-{e.get('direction')}"] = new
     return out
 
 
@@ -31702,7 +31749,12 @@ def whole_now(puzzle, key):
         return False
     if count_faults(puzzle):
         puzzle, _ = linked_by_count(puzzle)
-    return complete(puzzle) and not cut_clues(readers_of(key), puzzle)
+    readers = readers_of(key)
+    if mended := cut_mended_text(readers, puzzle):
+        # CUT_MEND at the read: the words two readers print alike are laid in a cut clue, as edge_extended lays them
+        puzzle = {**puzzle, "entries": [{**e, "clue": {**e["clue"], "text": mended[f"{e['number']}-{e.get('direction')}"]}}
+                                        if f"{e.get('number')}-{e.get('direction')}" in mended else e for e in puzzle["entries"]]}
+    return complete(puzzle) and not cut_clues(readers, puzzle)
 
 
 def unfiled_whole(pid, rel, number):

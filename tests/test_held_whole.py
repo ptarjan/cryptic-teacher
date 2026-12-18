@@ -91,6 +91,28 @@ check("underscore between words goes", ocr_clues.unspecked("Offal_ which is pool
 check("underscore before a word goes", ocr_clues.unspecked("Cyclist going round the _bend?") == "Cyclist going round the bend?")
 check("a printed blank stays", ocr_clues.unspecked("Freedom and _____") == "Freedom and _____")
 
+# TIMES_SIGN: a lone x between two figures is the multiplication sign; between words or beside one figure it stays a stray letter
+check("x between figures is no stray letter", ocr_clues.suspect("Vision of 500 x 500 sheets") == [], ocr_clues.suspect("Vision of 500 x 500 sheets"))
+check("x between figures with a pound sign", ocr_clues.suspect("Pay 3 x \u00a35 for the lot") == [], ocr_clues.suspect("Pay 3 x \u00a35 for the lot"))
+check("x between words stays flagged", ocr_clues.suspect("Vision of five x pieces") != [], ocr_clues.suspect("Vision of five x pieces"))
+check("x after a figure only stays flagged", ocr_clues.suspect("Vision of 500 x pieces") != [], ocr_clues.suspect("Vision of 500 x pieces"))
+
+# CUT_AGREED: a reader's longest line misread the clue's tail; its other window and the other reader print it alike
+def seen_line(who, words, gone, k, at=17):
+    return (words.split(), [False] * len(words.split()), words.split(), False, gone, k, at, who, (0, 0, 9, 9))
+
+
+long0 = seen_line(0, "an abundance of food is lictie mor", "is", 4)
+long1 = seen_line(1, "an abundance of food is littie more", "is", 4)
+good0 = seen_line(0, "an abundance of food is little more", "is", 4)
+good1 = seen_line(1, "an abundance of food is little more", "is", 4)
+got = fa._cut_agreed([long0, long1], [[long0, good0], [long1, good1]])
+check("the tail two readers print alike stands over each longest line", [s[0][4:] for s in got] == [["is", "little", "more"]] * 2, got)
+got = fa._cut_agreed([long0, long1], [[long0], [long1]])
+check("no two readers alike: each reader keeps its longest line", got == [long0, long1], got)
+got = fa._cut_agreed([long0], [[long0, good0]])
+check("one reader alone is no agreement", got == [long0], got)
+
 # whole_now refuses a file not this tool's
 check("whole_now refuses another tool's file", fa.whole_now({"entries": [entry(1, "across", 4, "Something old", "4")], "source": {"acquiredBy": "x"}}, "a_1") is False)
 
