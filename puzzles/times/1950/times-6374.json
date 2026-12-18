@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
  ],
  "entries": [
   {
@@ -282,9 +283,52 @@
     "enumeration": "7"
    },
    "solution": "ARGIVES",
-   "annotationWithheld": {
-    "why": "Clue 'Surrenders an artist up to the Greeks' gives ARGIVES (RA reversed + GIVES = the Greeks), but the held key reads ARRIVES, probably an OCR misread; answerTypo is refused because the model's crossing 10-across ROLLONS has R there.",
-    "clue": "Surrenders an artist up to the Greeks"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Greeks",
+      "at": 27,
+      "note": "Argives is Homer's name for the Greeks"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 21,
+         "note": "in a down clue, up turns the piece upside down, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an artist",
+         "at": 11,
+         "gives": "RA",
+         "note": "RA is the abbreviation for Royal Academician, an artist"
+        }
+       ]
+      },
+      {
+       "words": "Surrenders",
+       "at": 0,
+       "gives": "GIVES",
+       "note": "to give up is to surrender, so GIVES"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An upended painter and someone yielding turn up as the Greeks of old.",
+     "walkthrough": "In a down clue, up reads RA backwards as AR, which then leads GIVES; 'to' only joins wordplay and definition.",
+     "definitionFit": "Argives is the name Homer uses for the Greeks, especially those who fought at Troy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
