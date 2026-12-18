@@ -45487,7 +45487,8 @@ def improves(puzzle, path, tool=TOOL):
     # no clue the file has: the reread that blanks it (it never lays one) may replace the file.
     if not all(have(old, f) <= have(puzzle, f) for f in ("clue", "solution")):
         return False
-    return filled(puzzle) != filled(old)
+    # TWICE_GIVEN: a reread that prints the wrong light of a held read_twice pair its own clue adds none, but replaces the file
+    return filled(puzzle) != filled(old) or bool(twice_given(old, puzzle) and not named_lights(old) & set(twice_given(old, puzzle)))
 
 
 def mend_lights(old, puzzle):
@@ -45523,6 +45524,7 @@ def keep_held_clues(puzzle, old):
         return []
     lost = {i for ids in duplicated_clues(old["entries"], times=(old.get("source") or {}).get("publisher") == "Times")
             for i in ids} | strayed(old, spaces=False) | set(faults(old))
+    lost |= set(twice_given(old, puzzle))  # TWICE_GIVEN: the wrong light of a held read_twice pair takes the reread's clue
     lost -= named_lights(old)  # a light a source_clue_wrong row names keeps its held words (named_lights)
     was = {entry_id(e): e for e in old["entries"]}
     kept = []
@@ -45683,6 +45685,40 @@ def read_twice(puzzle):
             plain = [[w for w in t if not w.isdigit()] for t in (mine, other)]
             if plain[0] != plain[1] and words_run(" ".join(mine), " ".join(other)):
                 out.append((a, b))
+    return out
+
+
+#: TWICE_GIVEN (keep_held_clues, improves, mend_held; any paper): a held file with one clue on two lights (read_twice) gives way on the
+#: light where the reread prints a different clue, the other light's held clue being the reread's too (so confirmed). Neither light is a
+#: fault (interleaved_lights leaves a run two clues share whole out: which one is wrong is unknown), so a plain reread kept both; this
+#: reread says which. A reread that agrees with both held clues, or changes both, or changes one into the other's words, replaces nothing.
+TWICE_GIVEN = True
+
+
+def twice_given(old, puzzle):
+    """{light: the reread's clue} of the held file `old`'s read_twice pairs where `puzzle` (a reread of the page) confirms one light
+    (its clue spells the held clue's words) and prints another clue for the other, which is the wrong one: the reread's clue is
+    there, not blank, no refused clue (faults), not another light's words (words_run), its count the held light's or the held light
+    has none. A held clue is never blanked here: a light the reread leaves blank, or both lights changed, gives nothing."""
+    if not TWICE_GIVEN or not old.get("entries") or not puzzle.get("entries"):
+        return {}
+    pairs = read_twice(old)
+    if not pairs:
+        return {}
+    held = {entry_id(e): e.get("clue") or {} for e in old["entries"]}
+    now = {entry_id(e): e["clue"] for e in puzzle["entries"] if isinstance(e.get("clue"), dict) and (e["clue"].get("text") or "").strip()}
+    refused = faults(puzzle)
+    out = {}
+    for pair in pairs:
+        for keep, other in (pair, pair[::-1]):
+            if keep not in now or other not in now or words_of(now[keep]["text"]) != words_of(held[keep].get("text")):
+                continue
+            was, new = held[other], now[other]
+            if words_of(new["text"]) == words_of(was.get("text")) or other in refused or words_run(new["text"], now[keep]["text"]) \
+                    or (was.get("enumeration") and new.get("enumeration") != was.get("enumeration")) or ocr_clues.bled(new["text"]) \
+                    or any(words_of(c["text"]) == words_of(new["text"]) for k, c in now.items() if k != other):
+                continue
+            out[other] = new
     return out
 
 
@@ -45850,6 +45886,7 @@ def mend_held(puzzle, path, tool=TOOL):
     fixed = {**collapsed, **fixed}
     if not lost:
         return (old, fixed) if fixed else None
+    lost = lost | (set(twice_given(old, puzzle)) - named)  # TWICE_GIVEN: a held pair's wrong light takes the reread's clue with the rest
     now = {entry_id(e): e["clue"] for e in puzzle["entries"] if (e["clue"] or {}).get("text")}
     was = {entry_id(e): e.get("clue") for e in old["entries"]}
     blank = enumeration.clue("", missing=True)
