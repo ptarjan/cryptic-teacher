@@ -125,6 +125,15 @@ check("another window with room after the word settles the line", fa._end_settle
 check("no window with room leaves it unsettled", not fa._end_settled([cut_line], [(cut_line[0], cut_line[1], cut_line[2], True, cut_line[8])]))
 check("another window with another last word leaves it unsettled", not fa._end_settled([cut_line], [(["a", "b", "d"], [False] * 3, ["a", "b", "d"], False, room[8])]))
 
+# CUT_LISTED: a mended clue holds only words the clue checks' word list has, or two engines print alike
+rap0 = (["fix", "ir", "all"], [False] * 3, ["fix", "ir", "all"], False, None, 3, 7, 0, (0, 0, 9, 9))
+rap1 = (["fix", "ir", "all"], [False] * 3, ["fix", "ir", "all"], False, None, 3, 7, 1, (0, 0, 9, 9))
+tess = (["fix", "ir", "all"], [False] * 3, ["fix", "ir", "all"], False, None, 3, 7, 2, (0, 0, 9, 9))
+check("a listed word and a capital pass", fa._words_listed("Make pert eyes to fix it, Bob", [rap0, rap1]))
+check("a word no list holds, printed by one engine, fails", not fa._words_listed("Make pert eyes to fix ir all", [rap0, rap1]))
+check("a word two engines print alike passes", fa._words_listed("Make pert eyes to fix ir all", [rap0, tess]))
+check("a hyphenated word's parts are each judged", fa._words_listed("A well-made thing", [rap0]) and not fa._words_listed("A well-mxde thing", [rap0]))
+
 # whole_now refuses a file not this tool's
 check("whole_now refuses another tool's file", fa.whole_now({"entries": [entry(1, "across", 4, "Something old", "4")], "source": {"acquiredBy": "x"}}, "a_1") is False)
 

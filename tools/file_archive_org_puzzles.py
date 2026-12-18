@@ -22933,15 +22933,44 @@ def cut_laid(text, seen, rivals):
             laid.remove(last)
     if not (laid or joined) or any(capital[i] or not _known(printed[i]) for i in laid):
         return text
-    if any(_two_off(r, line[i]) for r in norm[j + used:] for i in laid):
-        return text  # the clue goes on with a word it would then print twice (a misreading of it)
+    if any(_two_off(r, line[i]) or ocr_clues.within_one(r, line[i][:len(r)]) for r in norm[j + used:] for i in laid):
+        return text  # the clue goes on with a word it would then print twice (a misreading of it), or the start of a laid word cut off ("note", "nothing")
     if joined is None and tail and j and _doubled(norm[j - 1], line[last], norm[j + used]):
         return text  # the clue's word at the break may as well start its next line: "a stand for" and "a canopy", not "a stand for canopy"
-    out = [*words[:j], *(words[j + pair[i]] if i in pair and i not in swapped else printed[i]
+    uni = ocr_clues.clue_lm()[0]
+
+    def spelt(i):
+        """the clue's word at line place i, or the line's where the readers print another word that the corpus's clues print oftener
+        ("him" for the clue's "hin", "in" for "ir"): the clue's spelling stands over a reader's only where it is the commoner word."""
+        mine = words[j + pair[i]]
+        if norm[j + pair[i]] != line[i] and _known(printed[i]) and uni.get(line[i], 0) > uni.get(norm[j + pair[i]], 0):
+            return printed[i]
+        return mine
+    out = [*words[:j], *(spelt(i) if i in pair and i not in swapped else printed[i]
                          for i in range(len(line)) if joined is None or i != last)]
     new = " ".join([*out, *([joined, *tail[1:]] if joined is not None else tail)])
     letters = "".join(_clue_letters(new))
-    return new if all(_missing_word(letters, s[0], s[1]) == (True, None) for s in group) else text
+    if not all(_missing_word(letters, s[0], s[1]) == (True, None) for s in group) or not _words_listed(new, group):
+        return text
+    return new
+
+
+def _words_listed(new, group):
+    """Whether every lower-case word of the laid clue `new` (each part of a hyphenated one) is in the word list the clue checks use
+    (_known), or is printed alike by two of `group`'s readers of different engines (ocr_clues.FAMILIES): a shared misread of one engine
+    is no second vote. A clue the mend lays holds no word the print's own readers could have invented."""
+    names = list(READERS)
+    for token in new.split():
+        core = re.sub(r"^[^\w']+|[^\w']+$", "", token)
+        if not core or not core[0].islower():
+            continue
+        for part in (p for p in re.split(r"[-\u2010-\u2015]", core) if p.isalpha()):
+            if _known(part):
+                continue
+            engines = {ocr_clues.FAMILIES.get(names[g[7]]) for g in group if part.lower() in [re.sub(r"\W+", "", w).lower() for w in g[0]]}
+            if len(engines - {None}) < 2:
+                return False
+    return True
 
 
 def vlm_boxes_reach(img, wins, columns, d, hit, tight=False):
