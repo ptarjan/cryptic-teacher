@@ -67,7 +67,7 @@ laptop_hold.add([laptop_hold.key(unit)], 0.1, hold, now=1000)
 check("add never cuts a hold short", 1000 + 3600, laptop_hold.load(hold)[laptop_hold.key(unit)])
 laptop_hold.release([laptop_hold.key(unit)], hold, now=1000)
 check("release drops it", {}, laptop_hold.load(hold))
-src = (REPO / "tools" / "edition_queue.py").read_text()
+src = (REPO / "tools" / "rank_picker.py").read_text()  # the walk is _RankPicker's, moved out of edition_queue.py
 check("the queue's walk asks the hold before it starts a unit", True,
       "if laptop_hold.held(u):" in src and src.index("if laptop_hold.held(u):") > src.index("def walk(self):"))
 
