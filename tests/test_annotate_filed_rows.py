@@ -207,8 +207,10 @@ try:
           any(c["entry"] == "30-across" and c["was"] == "AENEAS" and c["now"] == "BEHEAD"
               for c in now["solutions"].get("corrected") or []))
 
-    # times-18749's grid is a model's solve: no answer in it is the paper's.
+    # A grid a model solved: no answer in it is the paper's. Said here, not read off the
+    # corpus: times-18749's own printed solution was found on 12-18.
     path = tmp / "times-18749.json"
+    path.write_text(json.dumps({**json.loads(path.read_text()), "solutions": {"origin": "model", "model": "opus"}}))
     pending = A.default_input(path)
 
     # blogDisagree: ours checked against the blog and kept, filed and taken off.

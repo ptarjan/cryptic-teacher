@@ -64,15 +64,22 @@ def test_edge_extended():
         fa.CROPS = Path(tmp)
         (fa.CROPS / "rapid").mkdir()
         d = types.SimpleNamespace(name="ed")
-        body = '{"box": [0, 0, 500, 100], "words": [[10, 10, 300, 30, "15 Float on one side, rather peculiar for a"]]}'
+        body = '{"box": [0, 0, 500, 100], "words": [[10, 10, 300, 30, "15 Float on one side, rather peculiar for a"]%s]}'
+        later = body % ', [30, 35, 120, 55, "boat! (9)"]'
         for which in fa.READERS:
-            (fa.CROPS / "rapid" / f"ed_15.{fa.reader_key(which)}.json").write_text(body if which != "times" else '{"box": [0, 0, 500, 100], "words": []}')
+            (fa.CROPS / "rapid" / f"ed_15.{fa.reader_key(which)}.json").write_text(later if which != "times" else '{"box": [0, 0, 500, 100], "words": []}')
         got, n = fa.edge_extended(d, {"number": 15}, puzzle)
         assert n == 1 and got["entries"][0]["clue"]["text"] == "Float on one side, rather peculiar for a boat!", got
         assert got["entries"][1] is puzzle["entries"][1], "another clue stays as it was"
         assert puzzle["entries"][0]["clue"]["text"] == clue["text"], "the read puzzle itself is not changed"
         assert fa.cut_clues(fa.cached_readers(d, {"number": 15}), got) == []
         assert fa.cut_clues(fa.cached_readers(d, {"number": 15}), puzzle) == ["15-down"]
+        # no window shows the clue's later line: it may be cut as well, so the clue stays held (CUT_LATER)
+        for which in fa.READERS:
+            (fa.CROPS / "rapid" / f"ed_16.{fa.reader_key(which)}.json").write_text((body % "").replace('"15 ', '"16 '))
+        alone = {"entries": [{"number": 16, "direction": "down", "clue": dict(clue)}]}
+        got, n = fa.edge_extended(d, {"number": 16}, alone)
+        assert not n and got["entries"][0]["clue"]["text"] == clue["text"], got
 
 
 def test_reason():
