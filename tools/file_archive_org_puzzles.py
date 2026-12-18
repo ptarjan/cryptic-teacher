@@ -22833,6 +22833,36 @@ def _cut_alignment(rest, line, cut=False):
     return out
 
 
+def _swapped(pair, used, size):
+    """(pair with each clue word it leaves unpaired matched to the line word standing in its place, {those line words' places}), or
+    (None, set()) where a gap between two paired words (or the break and the first) holds other than one clue word against one line
+    word. `pair` is _cut_alignment's {place in the line: place in the clue's words after its break}, `used` the clue words it spans,
+    `size` the line's words."""
+    by_clue = {i: t for t, i in pair.items()}
+    out, swapped = dict(pair), set()
+    for i in range(used):
+        if i in by_clue:
+            continue
+        before = max((j for j in by_clue if j < i), default=-1)
+        after = min((j for j in by_clue if j > i), default=used)
+        t0 = by_clue.get(before, -1)
+        t1 = by_clue.get(after, size)
+        if after - before != 2 or t1 - t0 != 2:
+            return None, set()
+        out[t0 + 1] = i
+        swapped.add(t0 + 1)
+    return out, swapped
+
+
+def _end_settled(group, rivals):
+    """Whether a line of `rivals` (_whole_end's) that no window's edge cut, at the same place as the line `group` holds, prints the
+    very words of it: the window that cut the last word is not the only one, another has room after it (CUT_EDGE_SETTLED)."""
+    ws, box = group[0][0], group[0][8]
+    whole = "".join(ws)
+    return any(not edge and abs(at[0] - box[0]) <= 6 and abs(at[1] - box[1]) <= 8 and "".join(other) == whole
+               for other, _, _, edge, at in rivals)
+
+
 def _whole_end(group, rivals):
     """Whether no other reading of the line `group` (_cut_seen's entries of readers that agree on it) reads its last word otherwise: each line
     of `rivals` (every reader's and window's lines of the clue's number) at the same place (left within 6 px, top within 8, as edge_lines)
@@ -22876,14 +22906,19 @@ def cut_laid(text, seen, rivals):
         return text
     pair = _cut_alignment(norm[j:], line, any(g[3] for g in group) or _hyphen_end(printed[-1]) or not _known(printed[-1]))
     used = max(pair.values(), default=-1) + 1
+    swapped = set()
     if len(pair) != used:
-        return text  # a word of the clue between its break and its next held word is none of the line's: no knowing which is right
+        # CUT_SWAP: one clue word between two held words that stands where the line has one other word is that word misread
+        # or spliced in (both readers print the line's), not a word the print has; two or more such words stay no knowing.
+        pair, swapped = _swapped(pair, used, len(line))
+        if pair is None or any(capital[i] or not _known(printed[i]) for i in swapped):
+            return text  # a word of the clue between its break and its next held word is none of the line's: no knowing which is right
     tail = words[j + used:]
     laid = [i for i in range(len(line)) if i not in pair]
     last = len(line) - 1
     joined = None
     if last in laid:
-        if any(g[3] for g in group) or not _whole_end(group, rivals):
+        if (any(g[3] for g in group) and not _end_settled(group, rivals)) or not _whole_end(group, rivals):
             return text  # a window's edge cut the line's last word, or a reading of the line prints it otherwise
         stem = re.sub(r"[-\u2010-\u2015]\W*$", "", printed[last])
         if _hyphen_end(printed[last]):
@@ -22892,14 +22927,18 @@ def cut_laid(text, seen, rivals):
             joined = stem + tail[0]
             laid.remove(last)
         elif tail and _known(stem + tail[0]):
-            return text  # a word the line broke without a hyphen the reader saw ("twink" and "ling"): which it is cannot be told
+            if _known(stem):
+                return text  # a word the line broke without a hyphen the reader saw ("twink" and "ling"): which it is cannot be told
+            joined = stem + tail[0]  # the line's last piece is no word of its own ("holi" and "day"): the print's break, joined
+            laid.remove(last)
     if not (laid or joined) or any(capital[i] or not _known(printed[i]) for i in laid):
         return text
     if any(_two_off(r, line[i]) for r in norm[j + used:] for i in laid):
         return text  # the clue goes on with a word it would then print twice (a misreading of it)
     if joined is None and tail and j and _doubled(norm[j - 1], line[last], norm[j + used]):
         return text  # the clue's word at the break may as well start its next line: "a stand for" and "a canopy", not "a stand for canopy"
-    out = [*words[:j], *(words[j + pair[i]] if i in pair else printed[i] for i in range(len(line)) if joined is None or i != last)]
+    out = [*words[:j], *(words[j + pair[i]] if i in pair and i not in swapped else printed[i]
+                         for i in range(len(line)) if joined is None or i != last)]
     new = " ".join([*out, *([joined, *tail[1:]] if joined is not None else tail)])
     letters = "".join(_clue_letters(new))
     return new if all(_missing_word(letters, s[0], s[1]) == (True, None) for s in group) else text

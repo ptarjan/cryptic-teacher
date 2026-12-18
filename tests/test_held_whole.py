@@ -113,6 +113,18 @@ check("no two readers alike: each reader keeps its longest line", got == [long0,
 got = fa._cut_agreed([long0], [[long0, good0]])
 check("one reader alone is no agreement", got == [long0], got)
 
+# CUT_SWAP: one clue word where the line has one other word is that word spliced in; a clue word with no line word is no swap
+check("one clue word for one line word pairs", fa._swapped({1: 1, 2: 2}, 3, 3) == ({0: 0, 1: 1, 2: 2}, {0}), fa._swapped({1: 1, 2: 2}, 3, 3))
+check("a clue word with no line word opposite is no swap", fa._swapped({0: 1, 1: 2}, 3, 2) == (None, set()), fa._swapped({0: 1, 1: 2}, 3, 2))
+check("two clue words for one line word is no swap", fa._swapped({2: 2}, 3, 3) == (None, set()), fa._swapped({2: 2}, 3, 3))
+
+# CUT_EDGE_SETTLED: a line a window's edge cut is settled by the same line another window holds with room after it
+cut_line = (["a", "b", "c"], [False] * 3, ["a", "b", "c"], True, None, 1, 2, 0, (10, 20, 90, 40))
+room = (["a", "b", "c"], [False] * 3, ["a", "b", "c"], False, None, 1, 2, 1, (12, 22, 90, 40))
+check("another window with room after the word settles the line", fa._end_settled([cut_line], [cut_line[:5] + (cut_line[8],)] and [(room[0], room[1], room[2], room[3], room[8])]))
+check("no window with room leaves it unsettled", not fa._end_settled([cut_line], [(cut_line[0], cut_line[1], cut_line[2], True, cut_line[8])]))
+check("another window with another last word leaves it unsettled", not fa._end_settled([cut_line], [(["a", "b", "d"], [False] * 3, ["a", "b", "d"], False, room[8])]))
+
 # whole_now refuses a file not this tool's
 check("whole_now refuses another tool's file", fa.whole_now({"entries": [entry(1, "across", 4, "Something old", "4")], "source": {"acquiredBy": "x"}}, "a_1") is False)
 
