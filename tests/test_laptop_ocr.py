@@ -536,6 +536,8 @@ finally:
 
 # collect --warm: caches only, no ledger row, no read_unit, and not a result made by other code
 calls = []
+ledgers = lambda: {str(p): p.read_bytes() for p in tmp.rglob("filed.jsonl")}  # the checks above wrote one of their own
+ledgers_before = ledgers()
 fa_.read_unit = fa_.scan_unit = lambda *a_, **k_: calls.append(a_)
 state = tmp / "wstate"
 (state / "pending").mkdir(parents=True)
@@ -554,7 +556,7 @@ crops_c, words_c = tmp / "crops_c", tmp / "words_c"
 lo.main(["collect", "--warm", "--state", str(state), "--results", str(res), "--share", str(tmp / "sh"), "--crops", str(crops_c), "--words-cache", str(words_c)])
 check("collect --warm installs the result made by the packed code", True, (crops_c / "rapid" / "1947-08-16_900.ch.json").exists() and (words_c / "ab" / f"{h}.json").exists())
 check("... marks it done, and refuses the one made by other code", (True, False), ((state / "done" / "warm_good_k1.json").exists(), (state / "done" / "warm_other_k1.json").exists()))
-check("... files nothing: no read_unit, no scan_unit, no ledger", ([], []), (calls, list(tmp.rglob("filed.jsonl"))))
+check("... files nothing: no read_unit, no scan_unit, no ledger", ([], ledgers_before), (calls, ledgers()))
 lo.main(["collect", "--warm", "--state", str(state), "--results", str(res), "--share", str(tmp / "sh"), "--crops", str(crops_c), "--words-cache", str(words_c)])
 check("a second pass leaves the done one alone", True, (state / "done" / "warm_good_k1.json").exists())
 lo.read_key = lambda: "k2"
