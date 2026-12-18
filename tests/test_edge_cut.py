@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import file_archive_org_puzzles as fa
+from PIL import Image
 
 fa.specific_fix_reason = lambda r: None
 spec = importlib.util.spec_from_file_location("edge_cut", Path(__file__).resolve().parent.parent / "tools/reasons/20261229_2359_edge_cut.py")
@@ -51,15 +52,14 @@ real_rapid = fa.rapid_lines
 fa.rapid_lines = lambda *a, **k: [[w] for w in words]
 
 
-class Img:
-    width, height = 3000, 3000
+BLANK = Image.new("L", (3000, 3000), 255)  # a page with no print at the window's edge: tele_left_edge leaves it
 
 
 class Paper:
     margin = 15
 
 
-ring = fa.ringed_columns(Img(), gbox, (300, 100, 900, 140), "x_1", Paper())
+ring = fa.ringed_columns(BLANK, gbox, (300, 100, 900, 140), "x_1", Paper())
 fa.rapid_lines = real_rapid
 assert ring is not None and tuple(ring.edges) == (285, 557, 817, 1077, 1340), ring and ring.edges
 

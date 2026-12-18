@@ -12,6 +12,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import file_archive_org_puzzles as fa
+from PIL import Image
 
 fails = 0
 
@@ -199,9 +200,7 @@ RING_WORDS = [
 ]
 
 
-class Page:
-    width = 4477
-    height = 6136
+BLANK = Image.new("L", (4477, 6136), 255)  # a page with no print at the window's edge: tele_left_edge leaves it
 
 
 class Paper:
@@ -213,7 +212,7 @@ check("the default window's words: ACROSS, no DOWN", True, fa.down_unread([[DEFA
 check("the ringed window's words hold the DOWN heading", False, fa.down_unread([[RING_WORDS]]))
 check("no words, no heading: not this layout", False, fa.down_unread([[]]))
 fa.rapid_lines = lambda *a, **k: [RING_WORDS]
-ring = fa.ringed_columns(Page(), GRID, TITLE, "k", Paper())
+ring = fa.ringed_columns(BLANK, GRID, TITLE, "k", Paper())
 check("four columns, five edges", 5, len(ring.edges) if ring else None)
 if ring:
     check("the gutters fall between the columns", True,
