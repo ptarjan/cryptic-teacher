@@ -2831,6 +2831,39 @@ def clues_left(grid, title, margin=40):
 TELE_CUT_INK, TELE_CUT_GAP, TELE_CUT_PAD, TELE_CUT_REACH = 0.02, 14, 6, 0.5
 
 
+#: TELE_RULE_GUTTER: a thin rule printed inside the gutter between two page columns (1942-11-24: 3 px of ink, 12 and 14 px blank either
+#: side, TELE_CUT_GAP being 20 there) split the gutter in two runs each too short for tele_left_edge's TELE_CUT_GAP, so the walk went on
+#: over the neighbour column, found no gutter and left the edge inside the clue column's numbers: its first column lost every clue number
+#: and no list parsed (about 50 Telegraph pages of 1942-43). A run of ink columns no wider than TELE_CUT_RULE px (at SCAN_WIDTH) with blank
+#: columns on both sides (each a third of the gap at least) is the gutter's own rule, no print.
+TELE_CUT_RULE = 3
+
+
+def bridge_rules(ink, rule, side):
+    """`ink` (the ink share of each pixel column) with every run of inked columns at most `rule` wide, blank (under TELE_CUT_INK) for at
+    least `side` columns on both sides, set blank: a rule standing in a gutter, not print."""
+    out = list(ink)
+    n, i = len(ink), 0
+    while i < n:
+        if ink[i] < TELE_CUT_INK:
+            i += 1
+            continue
+        j = i
+        while j < n and ink[j] >= TELE_CUT_INK:
+            j += 1
+        before = 0
+        while before < i and ink[i - before - 1] < TELE_CUT_INK:
+            before += 1
+        after = 0
+        while j + after < n and ink[j + after] < TELE_CUT_INK:
+            after += 1
+        if j - i <= rule and before >= side and after >= side:
+            for m in range(i, j):
+                out[m] = 0.0
+        i = j
+    return out
+
+
 def tele_left_edge(img, x0, top, grid):
     """`x0` (clues_left()) of the clue columns over a Gale Telegraph grid, moved left to the white gutter before the leftmost
     ink of the lines that cross it (TELE_LEFT_CUT), else `x0`: the rows from `top` to the grid's top, the pixel columns
@@ -2847,6 +2880,7 @@ def tele_left_edge(img, x0, top, grid):
     here = x0 - lo
     if ink[here] < TELE_CUT_INK and ink[here + 1] < TELE_CUT_INK:
         return x0  # no print crosses the edge: not cut
+    ink = bridge_rules(ink, max(1, int(TELE_CUT_RULE * k)), max(1, gap // 3))
     blank = 0
     for x in range(here, -1, -1):
         if ink[x] >= TELE_CUT_INK:
@@ -25077,7 +25111,27 @@ def ring_start_columns(words, x0, reach):
         else:
             groups[-1].append(x)
     lefts = [g[0] for g in groups if len(g) >= RING_MIN_STARTS]
+    # RING_EVEN_COLUMN: a justified page's columns stand evenly across it. Lines of one column that the reader joined to the column
+    # before's ("one 14 Not descriptive of the") leave it fewer clean starts than RING_MIN_STARTS (1942-11-24: the middle of three
+    # columns, two starts), and the page then read two columns, the third's clues with the middle's. A cluster of RING_EVEN_STARTS
+    # starts or more standing midway (within RING_EVEN of the gap) between two kept columns is the column between them.
+    lefts = ring_even_columns(lefts, [g for g in groups if RING_EVEN_STARTS <= len(g) < RING_MIN_STARTS])
     return [(max(x0, a), (b - RING_FOOT if b is not None else reach)) for a, b in zip(lefts, lefts[1:] + [None])]
+
+
+RING_EVEN_STARTS, RING_EVEN = 2, 0.15
+
+
+def ring_even_columns(lefts, small):
+    """`lefts` (the left edges of the columns with clue starts enough) with the left edge of each cluster of `small` (clue-start x
+    lists, fewer than a column's) that stands midway between two of them, the nearest to the middle of each gap, in order."""
+    out = list(lefts)
+    for a, b in zip(lefts, lefts[1:]):
+        mid = (a + b) / 2
+        near = [g[0] for g in small if a < g[0] < b and abs(g[0] - mid) <= RING_EVEN * (b - a)]
+        if near:
+            out.append(min(near, key=lambda x: abs(x - mid)))
+    return sorted(out)
 
 
 #: RING_REFUSED: a clues-above page whose default read was refused "no reading parses" is read once more as the block over and right of
@@ -25114,6 +25168,9 @@ def ringed_columns(img, gbox, title, key, paper):
     x0 = max(0, int(gx0 - paper.margin))
     reach = min(img.width, int(gx1 + RING_REACH * gw))
     top0 = max(0, int(title[1]) - 10)
+    # RING_LEFT_CUT: the block's left edge moved out to the white gutter where print crosses it (tele_left_edge), as the
+    # clues-above window's is: the grid's edge less the margin cut the first column's numbers off its lines.
+    x0 = int(tele_left_edge(img, x0, top0, gbox))
     lift = 0
     for _ in range(RING_LIFT_ROWS + 1):
         top = max(0, top0 - lift)
