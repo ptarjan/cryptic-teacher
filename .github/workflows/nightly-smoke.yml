@@ -235,9 +235,9 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           pip: numpy pillow pypdf opencv-python-headless
-      - run: |
-          python3 tools/build_abbreviations.py
-          python3 tools/fetch_puzzle.py --reindex
+      # The deploy's row store makes this ~2 minutes; from nothing it took 18 of the
+      # job's 30 and grew with the corpus.
+      - uses: ./.github/actions/corpus-index
       - run: CT_FULL=1 python3 tests/test_reconstruct_grid.py
       # The whole corpus through the integrity checker, nightly: the daily
       # `checks` unit's copy moved here, and tests.yml's fast path (puzzle-only
