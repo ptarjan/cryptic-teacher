@@ -4230,6 +4230,11 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
     stop."""
     gx0, gy0, gx1, gy1 = grid
     heads_on = HEAD_OVER.get()
+    if getattr(left, "panes", None) and getattr(left, "solution_cut", False):
+        # LEFT_WIDE: the pane runs under the grid, over the solution box it holds: a STOP line (its "SOLUTION TO CROSSWORD 213" heading,
+        # alone on its row before the DOWN heading) opening right of the grid's left edge under its foot is no clue column's line (a
+        # column's lines open at its own edge, left of the grid) and would end the column there.
+        lines = [ws for ws in lines if not any(w[0] >= gx0 and w[1] >= gy1 and stops(w[4]) for w in ws)]
     bottom = gy0 - 3 if above else right[2] if right else left[2] if left else gy1 + 1.8 * (gx1 - gx0)
     if not (above or right or left) and (GROWN_BOX.get() or (None,) * 4)[3] is not None:
         bottom = max(bottom, GROWN_BOX.get()[3])  # GROWN_BOX: the list the grown crop read on under the window's foot
@@ -5195,6 +5200,15 @@ COLUMN_DROP = 1.1
 PROBE_HEADING = re.compile(r"\W*(?:[A-Z]?(?:ACROSS|DOWN)|[Aa]cross|[Dd]own)\W*$")
 
 
+def left_heads(lines, grid, heading=HEADING_ALONE):
+    """The words of `lines` that head a clue column left of `grid` (left_column()): an ACROSS or DOWN (`heading`) alone on its
+    line, within a grid's width left of the grid, from LEFT_RISE over its top to its foot."""
+    gx0, gy0, gx1, gy1 = grid
+    return [ws[0] for ws in lines if len(ws) == 1 and heading.match(ws[0][4])
+            and gx0 - (gx1 - gx0) <= ws[0][0] and ws[0][2] < gx0
+            and gy0 - LEFT_RISE <= ws[0][1] < gy1]
+
+
 def left_column(lines, grid, margin=60, heading=HEADING_ALONE):
     """(x0, None, bottom) of the one clue column left of a grid whose title
     is over it (the 1987 Times Saturday prize: ACROSS level with the grid's
@@ -5206,12 +5220,99 @@ def left_column(lines, grid, margin=60, heading=HEADING_ALONE):
     under it)."""
     gx0, gy0, gx1, gy1 = grid
     gh = gy1 - gy0
-    heads = [ws[0] for ws in lines if len(ws) == 1 and heading.match(ws[0][4])
-             and gx0 - (gx1 - gx0) <= ws[0][0] and ws[0][2] < gx0
-             and gy0 - LEFT_RISE <= ws[0][1] < gy1]
+    heads = left_heads(lines, grid, heading)
     if not heads:
         return None
     return max(0, min(w[0] for w in heads) - margin), None, gy1 + COLUMN_DROP * gh
+
+
+def probe_lines(img, gbox, key, m):
+    """The RapidOCR reading (rapid_lines) of the strip as wide as the grid left of it, cached as the page's probe."""
+    return rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.probe.json", None, m, None,
+                       (gbox[0] - (gbox[2] - gbox[0]) - 60, left_bottom(gbox)), None, None, None)
+
+
+def probe_left_column(img, gbox, key, m):
+    """left_column() of the probe strip (a Gale page has no djvu text): the column whose ACROSS or DOWN heading stands alone left
+    of the grid, else None. The one place the strip is read: the 1987 Times prize page's column and LEFT_WIDE's window both take
+    their edge from it."""
+    return left_column(probe_lines(img, gbox, key, m), gbox, heading=PROBE_HEADING)
+
+
+#: LEFT_WIDE (any paper; read-time only: no scan, solution or key reads it; TLS 1991-97, ~85 pages "no reading parses"): the
+#: ACROSS list stands in a column left of the grid, level with it, and the DOWN list runs on under the grid's foot in the same
+#: column, its lines reaching right under the grid. The plain window under the grid (from `margin` left of it) cuts those lines
+#: at its left edge (the first words and every clue number lost) and holds no ACROSS list: "no ACROSS and DOWN lists under
+#: the grid". left_column() measures the page's own column edge (an ACROSS or DOWN heading alone left of the grid); the window
+#: then runs from that edge to the default window's right edge, from LEFT_RISE over the grid's top to the default window's
+#: foot, the grid blanked. Offered (leftwide) only to a page whose default window gave no parse (every reading refused) with
+#: print touching that window's left edge (window_touch), kept only where _read_best scores it better.
+LEFT_WIDE = "page refused no reading parses with print at its window's left edge, its clue column left of the grid read from that column since"
+
+
+class LeftWide(tuple):
+    """A left_column tuple (x0, None, bottom) whose window is one pane, x0 to `crop`'s right edge, from the column's first heading."""
+    panes = crop = None
+    solution_cut = True
+
+
+def left_wide(column, grid, size, lines=()):
+    """`column` (left_column()) as a LeftWide: the single window from its edge to the grid's right edge (the default window's,
+    RIGHT_REACH past it) and down to the default window's foot, 1.8 grids' widths under the grid. It starts a half line over the
+    first ACROSS or DOWN heading (left_heads of the probe `lines`) where one is found, else LEFT_RISE over the grid: print over
+    the list (a prize notice, 1997-05-30's "East Smithfield, London E1 9XY...") is no clue's, and an ACROSS list led by it did
+    not parse."""
+    x0, gy0, gx1, gy1 = grid[0], grid[1], grid[2], grid[3]
+    right = min(size[0], gx1 + RIGHT_REACH)
+    bottom = min(size[1], int(gy1 + 1.8 * (gx1 - x0)))
+    heads = left_heads(lines, grid, PROBE_HEADING)
+    top = max(0, min(int(w[1] - (w[3] - w[1]) // 2) for w in heads)) if heads else gy0 - LEFT_RISE
+    out = LeftWide((column[0], None, bottom))
+    out.crop = AboveCrop((column[0], bottom, right))
+    out.crop.top = top
+    out.panes = [(column[0], right, right, top)]
+    return out
+
+
+def left_edge_print(rapid, grid, margin):
+    """Whether any reader's lines of the default window under `grid` (rapid_lines' [[word]] per reader) hold print touching
+    its left edge, `margin` left of the grid (window_touch)."""
+    box = (max(0, grid[0] - margin), grid[3], grid[2] + RIGHT_REACH, grid[3] + 1.8 * (grid[2] - grid[0]))
+    return any("L" in window_touch(box, [w for ws in lines for w in ws]) for lines in rapid.values())
+
+
+#: LEFT_WIDE's reread of the papers other than the TLS is a sample, to see the yield before the rest: every LEFT_WIDE_SAMPLEth
+#: page (a stable hash of its edition) of the ~1,800 rows that qualify (~100 pages).
+LEFT_WIDE_SAMPLE = 18
+
+
+def left_print_cached(edition, number):
+    """Whether a window the readers' cached words hold for the page (CROPS/rapid, every reader, every window it kept) shows print
+    touching its left edge (window_touch): cached words only."""
+    day = str(edition).rsplit("/", 1)[-1]
+    for which in READERS:
+        try:
+            held = json.loads((CROPS / "rapid" / f"{day}_{number}.{reader_key(which)}.json").read_text())
+            wins = [(tuple(o["box"]), [tuple(w) for w in o.get("words") or ()]) for o in [held, *(held.get("more") or ())]]
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if any(len(box) == 4 and "L" in window_touch(box, words) for box, words in wins):
+            return True
+    return False
+
+
+def left_wide_due(row, tls):
+    """Whether ledger `row` is due LEFT_WIDE: a puzzle whose verdict is refused "no reading parses" with a cached window whose print
+    touches its left edge (left_print_cached), the verdict tested first. `tls`: the TLS's rows (all of them); False: every other
+    paper's rows, a sample (LEFT_WIDE_SAMPLE)."""
+    import zlib
+    edition = str((row or {}).get("edition") or "")
+    if not edition or "inputs" not in row or (paper_of(Path(edition)).key == GALE_TLS.key) != tls:
+        return False
+    if not tls and zlib.crc32(edition.encode()) % LEFT_WIDE_SAMPLE:
+        return False
+    return any(v.get("refused") == "no reading parses" and not v.get("imageUnread") and left_print_cached(edition, v.get("number"))
+               for v in row.get("verdicts") or ())
 
 
 #: INDY_HEAD_LEFT: a Gale Independent page whose ACROSS and DOWN headings each stand left of the grid, level with its top,
@@ -26149,9 +26250,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # reading parses": its heading is read from a RapidOCR strip left of the grid.
     if column is None and not lines and paper.key == "gale" and (kind == "leftcol" or "1980" <= d.name[:4] < "1990") \
             and side == "below" and top is None and not paper.four:
-        probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.probe.json", None, m, None,
-                            (gbox[0] - (gbox[2] - gbox[0]) - 60, left_bottom(gbox)), None, None, None)
-        column = left_column(probe, gbox, heading=PROBE_HEADING)
+        column = probe_left_column(img, gbox, key, m)
+    # LEFT_WIDE: the window from the column's measured edge to the default window's right edge, the grid blanked.
+    if kind == "leftwide" and column is None and side == "below" and top is None and not paper.four and gbox is not None:
+        held = left_column(probe := probe_lines(img, gbox, key, m), gbox, heading=PROBE_HEADING)
+        column = left_wide(held, gbox, img.size, probe) if held is not None else None
     # INDY_HEAD_LEFT: the Independent page's two columns under their headings left of the grid, the window after the layout's.
     if kind in ("headleft", "headwide") and column is None and alt_window_paper(paper) and top is None and not paper.four \
             and side in ("below", None) and gbox is not None:
@@ -26353,9 +26456,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     if alts is not None and kind is None and alt_window_paper(paper) and paper.key == "gale" and side == "below" and top is None \
             and column is None and not lead and not sides and not third and not paper.four and not four and gbox is not None \
             and ("leftcol", None) not in alts:
-        probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.probe.json", None, m, None,
-                            (gbox[0] - (gbox[2] - gbox[0]) - 60, left_bottom(gbox)), None, None, None)
-        if left_column(probe, gbox, heading=PROBE_HEADING) is not None:
+        if probe_left_column(img, gbox, key, m) is not None:
             alts.append(("leftcol", None))
     # CLUE_BLOCK: the clue block's own crop, no lead column: the crop is read at its own size (read_words' 2x).
     block_read = kind in ("block", "halves") and paper.key == "gale"
@@ -26876,6 +26977,21 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             if laid is not None:
                 break
     if not tried:
+        # LEFT_WIDE: no reading parses and print touches the default window's left edge (cut through its column): the strip left of the
+        # grid is read for the page's own column edge (an ACROSS or DOWN heading alone there), and a window from it is offered: with the
+        # layout's own read as an alt, and from the "plain" window (a page whose layout read columns right of the grid, refused, is
+        # read plain next) as that read's result, _read_best keeping whichever scores better.
+        if kind in (None, "plain") and side == "below" and top is None and gbox is not None and not (
+                column or lead or sides or third or right or over or wide or beside or paper.four or four) \
+                and ("leftwide", None) not in (alts or ()) and left_edge_print(rapid, gbox, m) \
+                and probe_left_column(img, gbox, key, m) is not None:
+            if alts is not None:
+                alts.append(("leftwide", None))
+            elif kind == "plain":
+                wv, wp = _read_window_routed(d, found, hit, solutions, vlm_for, ("leftwide", None), None, lent, defer)
+                if wp is not None:
+                    wv["leftWide"] = True
+                    return wv, wp
         return refuse(verdict, "no-reading-parses", "no reading parses"), None
     try:
         seen = lost_seen(tried)  # LOST_WHY: what each list held, before later steps edit it

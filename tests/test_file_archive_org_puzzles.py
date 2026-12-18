@@ -9927,6 +9927,43 @@ check("but places the column by PROBE_HEADING", (188, None, 3800 + f.COLUMN_DROP
       f.left_column(probe, pgrid, heading=f.PROBE_HEADING))
 check("PROBE_HEADING still takes a plain heading, not a clue's word", (True, True, False, False),
       tuple(bool(f.PROBE_HEADING.match(t)) for t in (". ACROSS", "Down", "Sundown", "ACROSS 5")))
+# LEFT_WIDE (TLS 1997-07-18 No 224, cached RapidOCR words): the ACROSS list in one column left of the grid, DOWN on under its foot; the plain
+# window from 40 px left of the grid (x 1751) cut the lines at its edge and held no ACROSS list ("no ACROSS and DOWN lists under the grid").
+tgrid = (1791, 1770, 2511, 2494)
+tprobe = [[(1422, 1786, 1505, 1807, "ACROSS")], [(1420, 1815, 1700, 1840, "1 Not the first fraud by Mary")], [(1425, 2526, 1493, 2546, "DOWN")]]
+tcol = f.left_column(tprobe, tgrid, heading=f.PROBE_HEADING)
+check("the TLS page's column edge is measured from its ACROSS heading", 1362, tcol[0])
+tw = f.left_wide(tcol, tgrid, (3296, 3309), tprobe)
+check("the wide window runs from that edge to the grid's right edge, from a half line over the ACROSS heading, 1.8 grids down",
+      [(1362, 2541, 2541, 1776)], tw.panes)
+check("its crop is rapid_lines' three-number left from the same top, the grid blanked", ((1362, 3309, 2541), 1776), (tuple(tw.crop), tw.crop.top))
+check("the pane is the layout's one window", [(1362, 2541, 2541, 1776)], f.windows_of(tgrid, left=tw))
+check("with no heading line to start at, it starts LEFT_RISE over the grid", [(1362, 2541, 2541, 1690)],
+      f.left_wide(tcol, tgrid, (3296, 3309)).panes)
+tlines = [[(1752, 2541, 1951, 2566, "d to transposition?(7)")], [(1751, 2569, 1803, 2594, "es (5)")], [(1751, 2591, 1942, 2617, "nentation of metal (9)")]]
+check("print at the default window's left edge (x 1751, the window's) is the cut the rule measures", True,
+      f.left_edge_print({"ch": tlines}, tgrid, 40))
+check("a window whose print starts a clue number inside its edge has none", False,
+      f.left_edge_print({"ch": [[(1790, 2541, 1951, 2566, "4 Poet only partly sure (yes) (5)")], [(1792, 2569, 1903, 2594, "5 Matches I used (8)")],
+                                [(1791, 2591, 1942, 2617, "6 Dry hill in the area (6)")]]}, tgrid, 40))
+twrap = [[(1422, 1786, 1505, 1807, "ACROSS")], [(1420, 1815, 1700, 1840, "1 Not the first fraud by Mary Wesley? (6,6)")],
+         [(1420, 1855, 1493, 1875, "DOWN")], [(1426, 1880, 2061, 1905, "1 Character in No Man's Land inclined to transposition? (7)")]]
+ttext = f.column_text(f.columns(twrap, tgrid, left=tw))
+check("read through the wide window, both lists open on their headings and DOWN keeps its whole line",
+      (True, True, True), (ttext.startswith("ACROSS\n1 Not"), "\nDOWN\n1 Character in No Man's Land inclined to transposition? (7)" in ttext, "(6,6)" in ttext))
+tnote = [[(1362, 1700, 2300, 1725, "East Smithfield, London E1 9XY. The winner of Crossword 213 is Arthur")], *twrap]
+check("a prize notice over the ACROSS heading is no part of the window (1997-05-30)", True,
+      f.column_text(f.columns(tnote, tgrid, left=tw)).startswith("ACROSS\n"))
+tsol = [twrap[0], twrap[1], [(1420, 1845, 1700, 1865, "6 Feminist writer seen in college dining (4)")],
+        [(2162, 1868, 2473, 1888, "SOLUTION TO CROSSWORD 220")], [(1420, 1895, 1493, 1915, "DOWN")],
+        [(1426, 1920, 2061, 1945, "1 Character in No Man's Land inclined to transposition? (7)")]]
+check("the solution box's heading alone on its row before DOWN does not end the column (1997-05-30)", True,
+      "\nDOWN\n1 Character" in f.column_text(f.columns(tsol, (1791, 1770, 2511, 1860), left=f.left_wide(tcol, (1791, 1770, 2511, 1860), (3296, 3309), tprobe))))
+check("a reading of the plain window's cut lines has no list", None, f.parse_text("d to transposition?(7)\nes (5)")[0])
+_w = {"edition": "GaleTLS1996UKEnglish/1996-09-13", "inputs": "x", "verdicts": [{"number": 182, "refused": "no reading parses"}]}
+check("a TLS row not refused no reading parses is not due", False, f.left_wide_due({**_w, "verdicts": [{"number": 182, "clues": 30}]}, True))
+check("another paper's row is no TLS row", False, f.left_wide_due({**_w, "edition": "GaleTimes1987UKEnglish/1987-02-21"}, True))
+check("and a TLS row is not another paper's sample", False, f.left_wide_due(_w, False))
 _80s = {"scan": {"item": "GaleTimes1987UKEnglish", "date": "1987-02-21"}, "readAt": "2026-10-21T19:29:37+00:00",
         "verdicts": [{"number": 17286, "refused": "no reading parses", "cause": "no-reading-parses"}]}
 check("a 1987 Gale page refused no reading parses before the probe's fix is due again, any day", True, f.parses_era_due(_80s))
