@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
  ],
  "entries": [
   {
@@ -214,10 +215,59 @@
     "text": "Nothing interrupts Lisa in wild affair",
     "enumeration": "7"
    },
-   "solution": "LIASONN",
-   "annotationWithheld": {
-    "why": "Clue 'Nothing interrupts Lisa in wild affair' (7) plainly gives LIAISON (O inside an anagram of LISA IN), but the held answer is LIASONN, three letters off, beyond what answerTypo accepts.",
-    "clue": "Nothing interrupts Lisa in wild affair"
+   "solution": "LIAISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "affair",
+      "at": 32,
+      "note": "a liaison is a love affair"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupts",
+       "at": 8,
+       "note": "to interrupt is to break into the middle of something, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 27,
+         "note": "wild signals the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lisa in",
+         "at": 19,
+         "note": "the letters LISA IN are the fodder"
+        }
+       ]
+      },
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O is zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl's name is scrambled and a zero breaks in on it, giving some romantic entanglement.",
+     "walkthrough": "O is dropped into the anagram of LISAIN just before its last letter; 'in' is part of the fodder, not a link.",
+     "definitionFit": "A liaison is a close, often secret, affair between two people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {
@@ -676,10 +726,41 @@
     "text": "Ignore card in sailing boat",
     "enumeration": "8"
    },
-   "solution": "OKIPJACK",
-   "annotationWithheld": {
-    "why": "Clue 'Ignore card in sailing boat' (8) plainly gives SKIPJACK (SKIP + JACK), but the held answer is OKIPJACK; its first letter crosses 5-down, held as the misspelt LIASONN (really LIAISON, which would supply the S), so the typo fix is refused.",
-    "clue": "Ignore card in sailing boat"
+   "solution": "SKIPJACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sailing boat",
+      "at": 15,
+      "note": "a skipjack is a sailing boat with a V-shaped hull"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ignore",
+       "at": 0,
+       "gives": "SKIP",
+       "note": "to skip is to pass over or ignore"
+      },
+      {
+       "words": "card",
+       "at": 7,
+       "gives": "JACK",
+       "note": "a jack is a court card"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Disregard a picture card inside a small yacht.",
+     "walkthrough": "The two pieces are set side by side, and 'in' links the wordplay to the definition.",
+     "definitionFit": "A skipjack is a type of sailing boat, common on the Chesapeake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "card"
+    }
    }
   },
   {
