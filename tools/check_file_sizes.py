@@ -16,7 +16,7 @@ source_answer_wrong.json passed the limit with a job's rows unstaged) is the
 costliest thing to keep in one piece. Such a ledger is split into shards
 (tools/sharded_table.py) instead. A file that is legitimately big and rarely
 rewritten is named in tools/data/large_file_allowlist.json, {path: "one-line
-reason"}, and an entry for a file now under the limit or gone is stale and fails
+reason"}, and an entry for a file now under 90% of the limit or gone is stale and fails
 too, so the list cannot rot.
 
 Reads the index (`git ls-files -s`) and the sizes of its blobs
@@ -30,6 +30,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LIMIT = 512 * 1024
 ALLOWLIST = "tools/data/large_file_allowlist.json"
+#: A file at this share of the limit is warned about before it is over: past the limit the jobs'
+#: commits unstage it and its new rows are lost (source_answer_wrong.json, 12-07).
+#: An allowlist entry is stale only below it, so a growing file can be listed before it is over.
+WARN_AT = 0.9
 #: Puzzle files are many and small; the guard is for everything else.
 EXEMPT_PREFIX = "puzzles/"
 
@@ -97,14 +101,9 @@ def problems(sizes, allow):
             out.append(f"{ALLOWLIST}: {path} has no reason")
         elif path not in sizes:
             out.append(f"{ALLOWLIST}: {path} is not a tracked file; remove the entry")
-        elif sizes[path] <= LIMIT:
-            out.append(f"{ALLOWLIST}: {path} is {sizes[path] // 1024} KB, under the limit; remove the entry")
+        elif sizes[path] < WARN_AT * LIMIT:
+            out.append(f"{ALLOWLIST}: {path} is {sizes[path] // 1024} KB, well under the limit; remove the entry")
     return out
-
-
-#: A file at this share of the limit is warned about before it is over: past the limit the jobs'
-#: commits unstage it and its new rows are lost (source_answer_wrong.json, 12-07).
-WARN_AT = 0.9
 
 
 def nearing(sizes, allow):
