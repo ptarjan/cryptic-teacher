@@ -31,11 +31,15 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-05",
-  "check": "36 entries, 88 crossings, 0 conflicts, 28-down left blank (its definition is mid-clue)",
-  "partial": [
-   "28-down"
-  ]
+  "date": "2026-12-18",
+  "check": "36 entries, 88 crossings, 0 conflicts",
+  "looked": {
+   "27-across": {
+    "answer": "STOUT",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -1712,9 +1716,69 @@
     "text": "Current over half-hidden rock will make this whale come up.",
     "enumeration": "4"
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "Current over half-hidden rock will make this whale come up."
+   "solution": "ORCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this whale",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "come up",
+       "at": 51,
+       "note": "come up means rise, so in a down light the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 8,
+         "note": "over means on top of, so in a down light one piece sits above the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Current",
+         "at": 0,
+         "gives": "AC",
+         "note": "AC is the abbreviation for alternating current, a kind of electric current"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "half-hidden",
+           "at": 13,
+           "note": "half-hidden means only half of something can be seen, so just its opening half is used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rock",
+           "at": 25
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Water rushing over a partly submerged reef brings a sea creature to the surface.",
+     "walkthrough": "'Current' reads as moving seawater, but it is the electrical kind. The definition stands inside the clue, because the rising whale is also the instruction to read everything upwards.",
+     "definitionFit": "The killer whale is a large black-and-white toothed sea mammal, known by this name from its Latin species name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Current"
+    }
    }
   },
   {
