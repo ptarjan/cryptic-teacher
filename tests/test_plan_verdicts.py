@@ -215,6 +215,7 @@ check("... all five editions' answers taken, no reason asked", (5, 0), (sess.see
 check("... a fresh plan asks them", True, fresh_calls["due"] > 0)
 check("... the note says so", True, any("5 of 5" in n for n in notes))
 check("... every edition keeps the date its answers were first worked out", rec["births"], plan_verdicts.load("p")["births"])
+check("... the record keeps the day each edition's answer was first worked out", rec["births"], plan_verdicts.load("p")["births"])
 
 # --- a ledger row appended: that edition alone is worked out again
 append(row_line("item/c", "a", n=1))
