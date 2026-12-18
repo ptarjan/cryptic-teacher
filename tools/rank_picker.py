@@ -17,7 +17,7 @@ if TYPE_CHECKING:  # the names the methods below look up in edition_queue's glob
         needs_vlm, never_read_unit, newest_first, newest_first_papers, non_times_unit, os, other_reason_waits,
         overrun_hold, overrun_key, read_waits, reads_class, rels_by_paper, share_local, slot_of,
         solution_unit, stale_rescan, time, transient_oserror, unit_code_key, vlm_feed_ahead, vlm_feed_reads,
-        vlm_feed_scans, vlm_feed_target, vlm_fill_asks, vlm_reader, vlm_up,
+        vlm_feed_scans, vlm_feed_target, vlm_fill_asks, vlm_reader, vlm_up, warm_first, warmed_forward,
     )
 
 
@@ -87,9 +87,11 @@ class _RankPicker:
         # (a read waiting for the VLM holds none back).
         lists = (self.first, self.fresh_scans, self.fresh_reads, self.scans, self.reads, self.fetches)
         sig = tuple((id(l), len(l)) for l in lists)
+        warm = warm_first.warmed()  # one stat a pass; the queue is laid out again when the set changes
+        sig += (warm_first.version(),)
         self.times_papers = newest_first_papers()
         if self.queue_memo[0] != sig:
-            scans_q, reads_q = fresh_turns(self.fresh_scans, self.scans), fresh_turns(self.fresh_reads, self.reads)
+            scans_q, reads_q = fresh_turns(self.fresh_scans, self.scans), warmed_forward(fresh_turns(self.fresh_reads, self.reads), warm)
             q = self.first + scans_q + reads_q + self.fetches
             self.qkeys, self.qslots, self.last_of = [key_of(u) for u in q], [slot_of(u) for u in q], {}
             for i, sl in enumerate(self.qslots):
@@ -257,6 +259,8 @@ class _RankPicker:
         fill = key_of(u) in self.fill_keys
         if not fill and u["kind"] != "read":
             return False
+        if u["kind"] == "read" and getattr(self, "fix_live", 0) < getattr(self, "fix_quota", 0) and warm_first.is_warmed(u):
+            return True  # a warmed page (its words are cached here) is not held by its reason's cap while the fix share has a slot
         reason = u.get("reason") or ""
         if (reason, fill) not in self.fill_pass:
             self.fill_pass[reason, fill] = CLASS_YIELD.passes_cap(reason, unmeasured=fill)
@@ -348,7 +352,7 @@ class _RankPicker:
         return (self.planned, self.plan_done, self.fresh_at, len(self.queue), len(self.first), len(self.tried), len(self.scanned), len(self.scan_failed),
                 sum(self.losses.values()), len(self.vlm_held), len(self.spool_wait), len(self.full_wait), self.spool_cap_hit, self.vlm_full, tuple(self.running), tuple(self.adopted), tuple(sorted(self.free.items())),
                 len(self.stopped), self.urgent, tuple(self.fill_keys), bool(self.starved), bool(self.yielding), self.desk_mem, len(self.opened), len(self.closed),
-                int(time.monotonic() // IDLE_WALK), self.idle_relax if relax is None else relax, gates)
+                int(time.monotonic() // IDLE_WALK), self.idle_relax if relax is None else relax, warm_first.version(), gates)
 
     def gates_again(self, gates):
         """The gates the last idle walk read, read again with the same
@@ -535,6 +539,8 @@ class _RankPicker:
             if trial:
                 self.trial_live[u["trial"]] += 1
                 self.trial_seen.pop(u["trial"], None)
+            if u["kind"] == "read":
+                warm_first.note_started(u)  # a warmed page leaves the warmed set once its read starts
             self.fix_live += reads_class(u) == "fix" and not trial
             if reads_class(u) == "fix" and not trial:
                 self.fix_live_by[u.get("reason") or ""] += 1

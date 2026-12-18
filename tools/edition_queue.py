@@ -697,6 +697,7 @@ import fetch_nation_scans
 import fetch_trove
 import fix_reasons
 import laptop_hold
+import warm_first
 import file_archive_org_puzzles as fa
 
 
@@ -3793,6 +3794,29 @@ def fix_rereads_forward(out):
     rest = [u for u in out if id(u) not in ids]
     at = next((i for i, u in enumerate(rest) if other(u) and u.get("rank", 9) <= 1), len(rest))
     return rest[:at] + fix + rest[at:]
+
+
+def warmed_forward(out, warmed):
+    """`out` (units in dispatch order) with the fix rereads of the pages the laptop has warmed (`warmed`: warm_first.warmed(), (paper, rel)
+    pairs whose recogniser words are cached here for the current readKey, not read since) moved, in their order, ahead of the other
+    papers' fix rereads: a warmed page is worth most until the reading code moves, and 12-18 65 of them stood at 17,766-23,394 of 45,301,
+    their reasons' classes not served, 0 read in 2-3 h. Only those units move, to the place of the first other paper's fix reread of the
+    last tier (urgency_tier 4: no solution unit, no correction of held answers, so the solution reads stay first); never-read pages, the
+    CT_NEWEST_FIRST papers' and the Listener's work keep their places (fix_rereads_forward's own rule), and every other unit its order.
+    The walk's gates (memory, fix share, solutions) still apply: this orders, it starts nothing."""
+    if not warmed:
+        return out
+    named = newest_first_papers()
+
+    def wanted(u):
+        return (u.get("kind") == "read" and u.get("paper") not in named and u.get("paper") != "listener"
+                and reads_class(u) == "fix" and urgency_tier(u) == 4)
+    first = [i for i, u in enumerate(out) if (u.get("paper"), u.get("rel")) in warmed and wanted(u)]
+    if not first:
+        return out
+    at = next((i for i, u in enumerate(out) if wanted(u)), first[0])
+    moved = {id(out[i]) for i in first}
+    return out[:at] + [out[i] for i in first] + [u for u in out[at:] if id(u) not in moved]
 
 
 def by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=frozenset()):

@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # the names the methods below look up in edition_queue's glob
         reason_cap_for, reason_trials, registered_texts, scan_band_key, scan_share, scan_widen_room,
         serving_scan, slot_of, solution_unit, startable_fills, time, times_scan_room, times_scans_pending,
         times_startable, trial_stamps, vlm_drainer, vlm_feed_target, vlm_reader, vlm_spool_max,
-        vlm_waiting_cap,
+        vlm_waiting_cap, warm_first,
     )
 
 
@@ -449,8 +449,12 @@ class _SlotBalancer:
             # take slots from the solution reads (12-10: none started while 16 such scans ran).
             return (never_read_floor_held(self.ceiling_left, self.never_live + self.waited_live, self.never_read_waits(), self.never_floor)
                     or (not supplies and self.value_held(v)) or self.corrections_capped(v))
-        return self.fix_yields(v) or self.value_held(v) or fix_capped(v, self.fix_split, self.fix_live_by.get(v.get("reason") or "", 0), self.fix_exploring,
-                                                self.new_reads_wait())
+        # A warmed page (warm_first: its recogniser words are cached here, good until the reading code moves) is not held by its
+        # reason's share while the fix class has a slot left (fix_live < fix_quota): the solution reads (fix_yields) and the value hold
+        # still come first, and the class's own quota stays.
+        return self.fix_yields(v) or self.value_held(v) or (
+            fix_capped(v, self.fix_split, self.fix_live_by.get(v.get("reason") or "", 0), self.fix_exploring, self.new_reads_wait())
+            and not (self.fix_live < self.fix_quota and warm_first.is_warmed(v)))
 
     def slot_owed(self, v):
         """Whether the slot `v` would take is owed to a fix reason (owed_rate): `v` is an "again" read (again_first) of a reason measured to
