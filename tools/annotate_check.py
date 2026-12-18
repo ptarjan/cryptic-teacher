@@ -2014,8 +2014,7 @@ def preview(path, pending):
                     continue
                 e.pop("annotation", None)
                 if entry_id(e) in withheld:
-                    e[apply_annotations.WITHHELD] = {"why": withheld[entry_id(e)],
-                                                     "clue": e["clue"].get("text", "")}
+                    e[apply_annotations.WITHHELD] = fetch_puzzle.withheld_note(withheld[entry_id(e)], e)
             else:
                 # A clue whose wordplay does not check is named by the refusal;
                 # the rest are still worth validating.

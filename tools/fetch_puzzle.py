@@ -3454,13 +3454,26 @@ def unannotated_clues(puzzle):
 WITHHELD = "annotationWithheld"
 
 
+def withheld_note(why, entry):
+    """The annotationWithheld record for `entry`: the reason, the clue text and, when the
+    entry has one, the answer it was withheld against (a note argued against an answer
+    since corrected must not keep the clue from its hint: withheld_stands)."""
+    note = {"why": why, "clue": entry["clue"].get("text", "")}
+    if entry.get("solution"):
+        note["answer"] = entry["solution"]
+    return note
+
+
 def withheld_stands(entry):
     """Whether `entry` is withheld and its clue still reads as it did when the
     run withheld it. A clue cut short in the OCR, mended since (a re-read, a
-    source_clue_wrong row), is due again; so is any clue whose text moved."""
+    source_clue_wrong row), is due again; so is any clue whose text moved, and
+    any whose answer is no longer the one the note was written against (a note
+    with no recorded answer stands on the clue text alone)."""
     held = entry.get(WITHHELD)
     return (isinstance(held, dict) and "annotation" not in entry
-            and held.get("clue") == entry["clue"].get("text", ""))
+            and held.get("clue") == entry["clue"].get("text", "")
+            and held.get("answer", entry.get("solution")) == entry.get("solution"))
 
 
 def withheld_clues(puzzle):

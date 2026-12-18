@@ -120,7 +120,8 @@ const listing = () => listed || (listed = pp.puzzleFiles().filter((f) => /^[a-z0
       const answerable = puz.entries.filter((e) => hasWords(clueText(e)) && !continuations.has(entryId(e)));
       // A clue withheld for the text it still has is done too (fetch_puzzle.withheld_stands).
       const withheldStands = (e) => !e.annotation && e.annotationWithheld
-        && e.annotationWithheld.clue === (e.clue.text || "");
+        && e.annotationWithheld.clue === (e.clue.text || "")
+        && (e.annotationWithheld.answer === undefined || e.annotationWithheld.answer === e.solution);
       // A clue entered off the grid is annotated too, and so is each further clue of a shared
       // head (alsoLeads): unannotated_clues counts both.
       assert(annotatedInIndex.get(puz.id) === (answerable.every((e) => e.annotation || withheldStands(e))

@@ -683,6 +683,7 @@ field keeps them apart.
 
 Other fields:
 
+- `annotationWithheld` is `{why, clue, answer?}`: the run's reason, the clue text and the answer it was withheld against. The note stands (fetch_puzzle.withheld_stands) only while both still match the entry; one with no `answer` stands on the clue text alone.
 - `solutions.partial` lists the lights left blank in the file: a blog write-up that omitted them, or a
   model solve (`tools/apply_solution.py`, `partial_plan`) whose only refusals were one or two mid-clue
   definitions. The other answers are filed; a model's blank light is also `annotationWithheld`, and the

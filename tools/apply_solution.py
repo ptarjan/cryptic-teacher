@@ -57,7 +57,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from fetch_puzzle import (WITHHELD, digits_stated, digits_waived, read_puzzle_file, reindex,
+from fetch_puzzle import (WITHHELD, withheld_note, digits_stated, digits_waived, read_puzzle_file, reindex,
                           resolve_puzzle, write_puzzle_file)
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
@@ -985,7 +985,7 @@ def main():
             # Its answer and hint stay out: the clue is withheld (so the hint queue passes it) and
             # listed in solutions.partial (so the solve queues do not ask for it again).
             entry.pop("annotation", None)
-            entry[WITHHELD] = {"why": PARTIAL_WHY, "clue": entry["clue"].get("text", "")}
+            entry[WITHHELD] = withheld_note(PARTIAL_WHY, entry)
             continue
         if (entry.get(WITHHELD) or {}).get("why") == PARTIAL_WHY:
             entry.pop(WITHHELD)     # the retry filled the blank light: it is hinted like any other

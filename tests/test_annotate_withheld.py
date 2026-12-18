@@ -163,4 +163,15 @@ try:
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
+# A note records the answer it was withheld against; a corrected answer lapses it.
+e1 = entry("1-across", sol="ABCD")
+e1[F.WITHHELD] = F.withheld_note("no parse", e1)
+check("a note records the answer", e1[F.WITHHELD].get("answer") == "ABCD" and F.withheld_stands(e1))
+e1["solution"] = "WXYZ"
+check("a corrected answer lapses the note", not F.withheld_stands(e1))
+e2 = entry("2-across", **{F.WITHHELD: {"why": "x", "clue": "Some words here (4)"}})
+check("a note without an answer stands", F.withheld_stands(e2))
+e2["solution"] = "WXYZ"
+check("and stands after a correction (as before)", F.withheld_stands(e2))
+
 sys.exit(1 if fails else 0)
