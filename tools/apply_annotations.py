@@ -346,6 +346,18 @@ def model_corrections(puzzle, annotations):
     return fixes, problems
 
 
+def with_corrections(puzzle, fixes):
+    """`puzzle` with model_corrections' `fixes` in its grid, each logged in solutions.corrected."""
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    today = time.strftime("%Y-%m-%d")
+    log = list(provenance.solution_detail(puzzle).get("corrected") or [])
+    for eid, new in fixes.items():
+        log.append({"entry": eid, "was": by_id[eid]["solution"], "now": new, "date": today})
+        by_id[eid]["solution"] = new
+    return provenance.with_solution_detail(
+        puzzle, {**provenance.solution_detail(puzzle), "corrected": log})
+
+
 ENTRY_PATH = re.compile(r"\$\.entries\[(\d+)\]")
 
 
@@ -872,14 +884,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
             "the paper printed. Correct the crossing light's answer too if its clue "
             "gives that letter, or put the model's answer back and leave the clue null.")
     if fixes:
-        today = time.strftime("%Y-%m-%d")
-        log = list(provenance.solution_detail(puzzle).get("corrected") or [])
-        for eid, new in fixes.items():
-            log.append({"entry": eid, "was": by_id_all[eid]["solution"], "now": new,
-                        "date": today})
-            by_id_all[eid]["solution"] = new
-        puzzle = provenance.with_solution_detail(
-            puzzle, {**provenance.solution_detail(puzzle), "corrected": log})
+        puzzle = with_corrections(puzzle, fixes)
     had_hints = provenance.has_hints(puzzle)
     def written():
         return [e.get("annotation") for e in puzzle["entries"]] + [

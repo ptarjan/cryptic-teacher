@@ -971,6 +971,11 @@ def file_rows(path, pending, data=DATA):
     printed = provenance.printed_answers(puzzle)
     committed = validate_annotations.committed_entries(path)
     fixes ={eid: letters(v[0]) for field, eid, v in wants if field == "answerTypo"}
+    # A misprint crossing a wrong model answer is judged beside that answer's own correction
+    # (`answer`, in the same file), which apply checks against the whole grid: judged against the
+    # old answer, each correction waited for the other and both clues shipped wrong
+    # (telegraph-14885, FRAMES crossing the model's AENEAS, really FRAMED and BEHEAD).
+    crossing_fixes = {**apply_annotations.model_corrections(puzzle, ann)[0], **fixes}
     served = {}
     wrong = []
     for field, eid, v in wants:
@@ -984,7 +989,7 @@ def file_rows(path, pending, data=DATA):
             key = f"{puzzle['id']}/{eid}"
             served[eid] = (answer_rows[key][0] if key in answer_rows
                            else letters(printed.get(eid)))
-            problems = answer_typo.judge(puzzle, eid, v, served[eid], fixes)
+            problems = answer_typo.judge(puzzle, eid, v, served[eid], crossing_fixes)
         elif field == "printedClue":
             key = f"{puzzle['id']}/{eid}"
             shown = clue_as_shown(clue_rows.get(key), by_id[eid], committed)
@@ -1038,6 +1043,14 @@ def file_rows(path, pending, data=DATA):
             validate_annotations.SETTER_ERROR[(puzzle["id"], eid)] = tuple(row)
         rows[key] = row
         del ann[eid][field]
+    if fixes:
+        # The model answers corrected beside a misprint go in with it: the grid is written once,
+        # and a write whose crossings disagree is refused.
+        beside, problems = apply_annotations.model_corrections(puzzle, ann)
+        if problems:
+            return [], ("an `answer` beside an answerTypo fails the grid: " + "; ".join(problems))
+        if beside:
+            puzzle = apply_annotations.with_corrections(puzzle, beside)
     for name, rows in tables.items():
         sharded_table.update(name, rows, data)
     if fixes:

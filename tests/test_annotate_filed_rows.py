@@ -179,6 +179,34 @@ try:
     check("a re-filed answerTypo keeps what the paper printed", err is None and
         AC.sharded_table.load("source_answer_wrong", data)["cryptic-22049/15-down"][0] == "MINISCULE")
 
+    # A misprint crossing a wrong model answer (telegraph-14885: the key's FRAMES over the model's
+    # AENEAS, really FRAMED and BEHEAD): each correction alone is refused, both together are filed.
+    rows = AC.sharded_table.load("source_answer_wrong", data)
+    rows.pop("telegraph-14885/22-down", None)
+    AC.sharded_table.save("source_answer_wrong", rows, data)
+    F.SOURCE_ANSWER_WRONG.pop(("telegraph-14885", "22-down"), None)
+    src = F.puzzle_paths.find("telegraph-14885")
+    path = tmp / src.name
+    puzzle = F.read_puzzle_file(src)
+    for e in puzzle["entries"]:
+        e["solution"] = {"22-down": "FRAMES", "30-across": "AENEAS"}.get(entry_id(e), e["solution"])
+    F.write_puzzle_file(path, puzzle)
+    pending = A.default_input(path)
+    framed = {"answerTypo": ["FRAMED", "both halves of the clue define FRAMED, and neither gives FRAMES"]}
+    pending.write_text(json.dumps({"22-down": framed}))
+    filed, err = AC.file_rows(path, pending, data)
+    check("a misprint over a wrong model answer is refused alone",
+          not filed and err and "crossing 30-across" in err)
+    pending.write_text(json.dumps({"22-down": framed, "30-across": {"answer": "BEHEAD"}}))
+    filed, err = AC.file_rows(path, pending, data)
+    now = F.read_puzzle_file(path)
+    grid = {entry_id(e): e["solution"] for e in now["entries"]}
+    check("and filed beside that answer's own correction", err is None and filed == ["answerTypo 22-down"]
+          and grid["22-down"] == "FRAMED" and grid["30-across"] == "BEHEAD")
+    check("which solutions.corrected logs",
+          any(c["entry"] == "30-across" and c["was"] == "AENEAS" and c["now"] == "BEHEAD"
+              for c in now["solutions"].get("corrected") or []))
+
     # times-18749's grid is a model's solve: no answer in it is the paper's.
     path = tmp / "times-18749.json"
     pending = A.default_input(path)

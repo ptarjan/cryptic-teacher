@@ -26,6 +26,9 @@ DOUBTS = re.compile(
     r"|\b(?:unconfirmed|unverified|a placeholder|placeholder) until\b"
     r"|\btreat (?:this|it|that)\b[^.]{0,40}\bas (?:unconfirmed|unverified)\b"
     r"|\bnot fully parsed\b|\bparse is (?:only )?partial\b"
+    # times-5 20A: FARE shipped for FANG under "This answer is a guess fitting the crossing
+    # letters, not a confirmed parse; it will be checked against the published key"
+    r"|\bthis answer is a guess\b|\bnot a confirmed parse\b|\bchecked against the published key\b"
     r"|\bno wordplay\b[^.]{0,40}\bwas found\b|\bnothing found explains\b"
     # book-30050 27A: TENDERS shipped for CONFERS under "does not yield a convincing wordplay"
     r"|\bwordplay (?:is|remains|seems) (?:unclear|obscure|garbled)\b"

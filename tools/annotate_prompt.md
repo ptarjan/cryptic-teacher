@@ -59,6 +59,8 @@ a clue not done yet, `{"withheld": "<why>"}` for one you cannot annotate honestl
 - When the wordplay plainly builds a real word a letter or two from a printed answer
   that is not one (MINUSCULE where the grid prints MINISCULE), annotate the real word
   and give `"answerTypo": ["<letters the wordplay builds>", "<evidence>"]` (refused if a crossing disagrees).
+  When two or more held answers are wrong together (each clue gives another word, and those words agree
+  where they cross), correct all of them in one write, by `answer` or `answerTypo` each: never withhold one because the other is still wrong.
 - The check compares your definition, clue type and pieces (from `wp`) with the puzzle
   blog's. A disagreement is a prompt to look, not an order: bloggers slip too. Fix yours
   if the blog is right; if yours stands, give
