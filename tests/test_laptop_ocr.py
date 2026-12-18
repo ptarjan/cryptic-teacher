@@ -363,6 +363,12 @@ check("a scan's title misses are normal, any other file a gap", [miss[3]], orr.r
 check("a request that lists nothing refuses every miss", sorted(miss), orr.real_gaps(miss, crops, None))
 check("a listed title not sent and one outside its prefixes are gaps, an unlisted one under them normal",
       sorted([miss[0], miss[2], miss[3]]), orr.real_gaps(miss, crops, listed))
+r_ = f"{crops / 'rapid'}{os.sep}"
+looked = [f"{r_}1947-08-16_224.ch.lift.json", f"{r_}1947-08-16_224.ch.json", f"{r_}1947-08-23_225.ch.json"]
+rapid = {"prefixes": ["1947-08-16_"], "have": ["1947-08-16_224.ch.json"]}
+check("a page reading the desktop has not cached either is normal, one it named and did not send or of another day a gap",
+      sorted(looked[1:]), orr.real_gaps(looked, crops, listed, rapid))
+check("a request silent on page readings refuses every such miss", sorted(looked), orr.real_gaps(looked, crops, listed))
 check("every gap is named, not five", 9, len(orr.real_gaps([str(tmp / f"f{i}") for i in range(9)], crops)))
 titles_dir = tmp / "tt"
 titles_dir.mkdir()

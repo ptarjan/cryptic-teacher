@@ -486,7 +486,7 @@ def read_edition_here(req, blob, ask_mac):
         finally:
             missing, _WATCH[:] = _WATCH[1], [None, []]
         gc.collect()  # closes the leaves' files, which Windows will not delete open
-        missing = real_gaps(missing, crops, req.get("titles"))
+        missing = real_gaps(missing, crops, req.get("titles"), req.get("rapid"))
         if missing:
             return {"error": "opened files it was not sent: " + ", ".join(missing)}, b""
         crashed = [v["refused"] for v, _ in results if str(v.get("refused", "")).startswith("crashed")]
@@ -507,21 +507,24 @@ def title_caches(titles, prefixes):
             for name in os.listdir(titles) if name.startswith(tuple(prefixes))} if titles.is_dir() else {}
 
 
-def real_gaps(missing, crops, listed="all"):
+def real_gaps(missing, crops, listed="all", rapid=None):
     """The sorted, distinct paths of `missing` (files a read opened that are not there) that are files it was
     not sent, every one. A miss under crops/titles is a reading the desktop has not cached either when
     the desktop sent every one it has: "all" (a scan's request, scan_request, does) or `listed`
     {"prefixes": [...], "have": [...]} (an edition request's "titles": it sent each cached reading of those
-    editions, and "have" names them: one named and not sent is a gap). A request that says nothing (`listed` None,
-    one packed before it did) cannot tell the two: every miss is a gap."""
-    titles = str(crops / "titles") + os.sep
+    editions, and "have" names them: one named and not sent is a gap). `rapid` says the same of the page readings
+    under crops/rapid (an edition request's "rapid"). A request that says nothing (None, one packed before it did)
+    cannot tell the two: every miss is a gap."""
+    said = [(str(crops / "titles") + os.sep, listed), (str(crops / "rapid") + os.sep, rapid)]
     out = set()
     for m in missing:
-        if m.startswith(titles) and listed is not None:
-            name = m[len(titles):]
-            if listed == "all" or (name not in listed["have"] and name.startswith(tuple(listed["prefixes"]))):
-                continue
-        out.add(m)
+        for folder, had in said:
+            if m.startswith(folder) and had is not None:
+                name = m[len(folder):]
+                if had == "all" or (name not in had["have"] and name.startswith(tuple(had["prefixes"]))):
+                    break
+        else:
+            out.add(m)
     return sorted(out)
 
 
@@ -1429,9 +1432,8 @@ def edition_request(d, found, solutions, wide=False):
     starts = tuple(sorted({f"{n}_" for n in [d.name, *(Path(s["dir"]).name for s in sols.values())]}
                           | {f"{n[:10]}_" for n in [d.name, *(Path(s["dir"]).name for s in sols.values())]
                              if re.match(r"\d{4}-\d{2}-\d{2}", n)}))
-    for name in os.listdir(rapid) if rapid.is_dir() else ():
-        if name.startswith(starts):
-            files[f"crops/rapid/{name}"] = rapid / name
+    kept = sorted(name for name in (os.listdir(rapid) if rapid.is_dir() else ()) if name.startswith(starts))
+    files.update({f"crops/rapid/{name}": rapid / name for name in kept})
     titles = None
     if wide:
         for m in held_neighbours(d, found, solutions, series):
@@ -1456,6 +1458,7 @@ def edition_request(d, found, solutions, wide=False):
     found = {**found, "editions": fa.item_editions(d, found)}
     head = {"edition": rel, "found": found, "solutions": sols, "held": {series: held}, "reprints": reprints,
             "vlm": vlm_reader.wanted(), "keepVlm": d.name in fa._KEEP_VLM["names"], "png": vlm_reader.encoder(), "filing": filing}
+    head["rapid"] = {"prefixes": list(starts), "have": kept}
     if titles is not None:
         head["titles"] = titles
     return head, buf.getvalue()
