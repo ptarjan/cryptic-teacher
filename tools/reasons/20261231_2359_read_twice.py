@@ -30,7 +30,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page whose filed puzzle holds one clue on two lights, read again so the reread's own clue replaces the wrong one, for every paper"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-18T11:44:00+00:00"  # placeholder land_batch.sh stamps with the push time
 PUZZLES = Path(__file__).resolve().parent.parent / "data" / "read_twice_puzzles.json"
 
 
