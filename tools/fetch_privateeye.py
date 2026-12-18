@@ -29,7 +29,8 @@ Issue 1683, September 2026) and is walkable by decrementing — 838 and 830 both
 verified live. --latest reads the current number off the index page's own
 download link (`download/(\\d+)\\.puz`) rather than the printed "Issue NNNN",
 because the crossword number is what names the file and the sequence the app
-already uses everywhere else.
+already uses everywhere else. A page without the link is read by its printed
+"No. 845 by Cyclops, Issue 1690" heading instead.
 
 THE .PUZ FORMAT. Nothing else in this repo speaks it, so the reader is small
 and inline rather than a dependency. Layout, confirmed against a real file
@@ -157,10 +158,12 @@ def parse_puz(data):
     for _ in range(n_clues):
         clue, pos = read_cstr(data, pos)
         clues.append(clue)
+    # The notepad: empty but for a puzzle with special instructions, which it prints.
+    notes = " ".join(puz_text(data[pos:].split(b"\x00")[0]).split())
 
     return {
         "width": width, "height": height, "solution": solution,
-        "title": title, "author": author, "clues": clues,
+        "title": title, "author": author, "clues": clues, "notes": notes,
         "scrambled": scrambled_tag != 0,
     }
 
@@ -246,6 +249,7 @@ def convert(num, puz):
         "date": day.isoformat() if day else None,
         "dimensions": {"cols": width, "rows": height},
         "source": {"url": INDEX_URL},
+        **({"preamble": puz["notes"]} if puz.get("notes") else {}),
         "entries": entries,
     }
 
@@ -988,9 +992,12 @@ def fill_answers(puzzle, num, old_puzzle):
             print(f"  kept the previously-verified fill from {old_detail.get('url')}")
 
 
-def fetch_number(num, out_dir, dry_run=False):
+def fetch_number(num, out_dir, dry_run=False, issue=None):
+    """`issue`: the one the index page prints, for a title naming none ("Eye Jumbo 26")."""
     data = http_bytes(PUZ_URL.format(num=num))
     puz = parse_puz(data)
+    if issue and issue_number(num, puz["title"]) is None:
+        puz["title"] = f"Eye {num}/{issue}"
     puzzle = convert(num, puz)
     path = out_path(out_dir, num)
     old_puzzle = read_puzzle_file(path) if path.exists() else None
@@ -1158,12 +1165,26 @@ def on_disk_numbers(out_dir):
     return daily_fetch.numbers_in(files, SERIES)
 
 
-def find_latest_number():
-    page = http_bytes(INDEX_URL).decode("utf-8", "replace")
+def latest_on_page(page):
+    """(number, issue or None) of the puzzle the index page shows, or None.
+
+    The heading "No. 845 by Cyclops, Issue 1690" is read as well as the .puz
+    link: the Christmas 2026 page printed no link though the file was there.
+    """
+    heading = re.search(r"No\.?\s*(\d+)\s+by\s+Cyclops(?:,?\s*Issue\s*(\d+))?", page)
+    head_num = int(heading.group(1)) if heading else None
     nums = [int(n) for n in re.findall(r"download/(\d+)\.puz", page)]
-    if not nums:
-        raise SystemExit("No Private Eye puzzle link found on the crossword index page")
-    return max(nums)
+    num = max(nums) if nums else head_num
+    if num is None:
+        return None
+    return num, int(heading.group(2)) if num == head_num and heading.group(2) else None
+
+
+def find_latest():
+    found = latest_on_page(http_bytes(INDEX_URL).decode("utf-8", "replace"))
+    if found is None:
+        raise SystemExit("No Private Eye puzzle number found on the crossword index page")
+    return found
 
 
 def walk(numbers, out_dir, dry_run=False):
@@ -1174,7 +1195,7 @@ def walk(numbers, out_dir, dry_run=False):
 
 def extend(count, out_dir, dry_run=False):
     have = on_disk_numbers(out_dir)
-    oldest = min(have) if have else find_latest_number() + 1
+    oldest = min(have) if have else find_latest()[0] + 1
     return walk(daily_fetch.older(oldest, count), out_dir, dry_run)
 
 
@@ -1201,11 +1222,11 @@ def main(argv):
         return 0
 
     if args.latest:
-        num = find_latest_number()
+        num, issue = find_latest()
         if not args.dry_run and out_path(args.out, num).exists():
             print(f"up-to-date {SERIES}-{num}")
             return 3
-        fetch_number(num, args.out, dry_run=args.dry_run)
+        fetch_number(num, args.out, dry_run=args.dry_run, issue=issue)
         return 0
 
     if args.extend is not None:

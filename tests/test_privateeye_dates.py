@@ -79,6 +79,18 @@ print("STRAY", sol and sol["3-across"])
 sol, why = pe.solve_from_fifteensquared(grid, post([("1", "CAT"), ("4", "TAP"), ("1d", "CUT"), ("2d", "TIN")]))
 print("STRAY_CROSSES", sol, why.split(":")[0])
 
+HEAD = '<font color="#003366">No. 845 by Cyclops, Issue 1690</font>'
+print("INDEX", pe.latest_on_page(HEAD), pe.latest_on_page(HEAD + ' <a href="x/download/845.puz">'),
+      pe.latest_on_page('<a href="x/download/838.puz">'), pe.latest_on_page("nothing"))
+
+# A one-row, one-clue .puz, its notepad holding instructions or empty.
+def puz(notes):
+    head = bytearray(0x34)
+    head[2:14], head[0x2C], head[0x2D], head[0x2E] = b"ACROSS&DOWN\0", 3, 1, 1
+    return pe.parse_puz(bytes(head) + b"DDD---" + b"Eye 9/8\0Cyclops\0\0Pet (3)\0" + notes + b"\0")
+for tag, notes in (("NOTES", b"Clues are\r\nwordplay only."), ("NO_NOTES", b"")):
+    print(tag, pe.convert(9, puz(notes)).get("preamble"))
+
 
 out_text = sys.stdout.getvalue()
 sys.stdout = _stdout
@@ -114,6 +126,18 @@ check('a misnumbered blog row fills the one open light of its length',
 check('and only if it crosses',
       'None crossing conflict at column 2, row 2',
       got('STRAY_CROSSES'))
+
+check('the index page names its puzzle by the printed heading when it drops the .puz link',
+      '(845, 1690) (845, 1690) (838, None) None',
+      got('INDEX'))
+
+check('instructions in the .puz notepad are filed as the preamble',
+      'Clues are wordplay only.',
+      got('NOTES'))
+
+check('an empty notepad files none',
+      'None',
+      got('NO_NOTES'))
 
 
 if fails:
