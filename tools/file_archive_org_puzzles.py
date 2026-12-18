@@ -3672,10 +3672,11 @@ def heading_room(kept, line, last, height=None):
 NOTICE_BOXES = contextvars.ContextVar("NOTICE_BOXES", default=())
 
 
-def joined_through(box, x, words):
+def joined_through(box, x, words, measured=False):
     """Whether `words` (boxes of a word-level reading) standing in `box`'s row run on across the gutter `x` with no more
     white between them than a word space: one of them stands across `x`, or the nearest word ends left of it and the
-    nearest next begins right of it within one word height. False with no word in the row (no evidence)."""
+    nearest next begins right of it within one word height (MEASURED_GUTTER: whatever the white, `x` being the page's own gutter).
+    False with no word in the row (no evidence)."""
     row = [w for w in words if box[0] <= (w[0] + w[2]) / 2 <= box[2]
            and min(w[3], box[3]) - max(w[1], box[1]) > 0.5 * (w[3] - w[1])]
     if not row:
@@ -3685,10 +3686,10 @@ def joined_through(box, x, words):
     before = [w[2] for w in row if w[2] <= x]
     after = [w[0] for w in row if w[0] >= x]
     height = sorted(w[3] - w[1] for w in row)[len(row) // 2]
-    return bool(before) and bool(after) and min(after) - max(before) <= height
+    return bool(before) and bool(after) and not measured and min(after) - max(before) <= height
 
 
-def across_notices(readings, gutters, word_level=()):
+def across_notices(readings, gutters, word_level=(), measured=False):
     """[(x0, y0, x1, y1)] of the boxes of `readings` ({reader: rows of (x0, y0, x1, y1, text)}) printed across one of
     `gutters` (the x's between adjacent clue windows) as a notice, not as two columns' rows read as one box
     (NOTICE_BOXES): the box starts at_line(ACROSS_GUTTER) left of the gutter and ends as far right of it after
@@ -3707,8 +3708,13 @@ def across_notices(readings, gutters, word_level=()):
             for w in split_across(ws, gutters, height):
                 if heading_of(w[4]):
                     continue
+                # NOT_TEXT_BOX: a box whose letters would each stand wider than a line is tall (the tesseract reading of a printed rule
+                # across the columns' heads: ".rnoce" over 485 px, 30 high, 1942-11-02) is no printed notice, and its "notice" took
+                # the ACROSS heading and the first lines under it out of the columns.
+                if (w[2] - w[0]) > (w[3] - w[1]) * len(str(w[4]).strip()):
+                    continue
                 for x in gutters:
-                    if w[0] < x - reach and w[2] > x + reach and joined_through(w, x, words):
+                    if w[0] < x - reach and w[2] > x + reach and joined_through(w, x, words, measured):
                         out.append(tuple(w[:4]))
                         break
     return out
@@ -3722,9 +3728,14 @@ def across_notices(readings, gutters, word_level=()):
 #: with the opening line of the column beside it). The word-level reading shows it: its words stop at the gutter and the
 #: next word starts further right than one word height (the measure joined_through's word space uses). Set by the page's read.
 JOINED_GAPS = contextvars.ContextVar("JOINED_GAPS", default=())
+#: MEASURED_GUTTER (ringed windows, whose edges are the page's own ink-free gutters, ring_gutter): a gutter 9-14 px wide (the
+#: 1941-44 Telegraph's, a thin rule standing in it) is narrower than the word space of a justified line (19-21 px), so "more than
+#: a word height of white" saw no white in any row there (1942-11-24: 'give' ends 4304, '24' starts 4317, gutter 4308) and
+#: no joined box was cut, every one taken for a line printed across the columns. Where the edge is the page's gutter, a row
+#: whose words stop before it and resume after it, none across it, has white there whatever its width.
 
 
-def gap_rows(words, gutters):
+def gap_rows(words, gutters, measured=False):
     """((y0, y1, x), ...) of the rows of `words` (boxes of a word-level reading) that have white at a gutter of `gutters`: a row
     (words whose boxes share over half a word's height) with no word across the gutter, a word ending at or left of it and one
     starting at or right of it, more than the median word height apart (joined_through's word space)."""
@@ -3746,7 +3757,7 @@ def gap_rows(words, gutters):
                 continue
             before = [w[2] for w in row if w[2] <= x]
             after = [w[0] for w in row if w[0] >= x]
-            if before and after and min(after) - max(before) > height:
+            if before and after and (measured or min(after) - max(before) > height):
                 out.append((min(w[1] for w in row), max(w[3] for w in row), x))
     return tuple(out)
 
@@ -23354,7 +23365,11 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     # it: _read_page_routed inserted them only on that evidence) are read ahead of every other window, whatever inserted
     # windows (ringed, overhang, numbered, hang, grow) were put in front of them since: those read print over and beside the grid, which
     # this layout does not have, and each costs a page of reads against the optional share (optional_spent).
-    alts[:] = [a for a in alts if a[0] in TITLE_QUARTERS_KINDS] + [a for a in alts if a[0] not in TITLE_QUARTERS_KINDS]
+    # RING_AHEAD: the ringed window comes next, for the same reason: it is offered only on its own evidence (ring_refused, down_unread), but the
+    # hang's and grow's windows were put in front of it, each the same wrong crop moved a little, and the second of them met the spent
+    # optional share, which ends the loop: the ringed window behind it was never read (Telegraph 1942-11-02, 1942-07-17: refused
+    # "no reading parses" with only "lead" tried; read ringed, 1942-11-02 lays 31 of 36).
+    alts[:] = sorted(alts, key=lambda a: 0 if a[0] in TITLE_QUARTERS_KINDS else 1 if a[0] == RING_ALT else 2)
     for i, alt in alts_reached(alts):
         if alt == first:
             continue
@@ -24909,6 +24924,7 @@ class BandLeft(tuple):
     three columns, `top` where they start, `crop` the rapid_lines window."""
     edges = top = crop = None
     band = True
+    ink_edges = False
 
 
 def sunday_times_band(img, gbox, title, key, paper):
@@ -25157,6 +25173,37 @@ def ring_unread(img, gbox, title, key, paper, readings):
     return clues_above_page(paper) and down_unread(readings) and ringed_columns(img, gbox, title, key, paper) is not None
 
 
+#: RING_GUTTER: a ringed window's edge between two clue columns is the white gutter on the page, not the middle of the gap between the
+#: columns' words. The next column's left edge is the leftmost number-led word's, and a box that reaches over it (1942-11-24: a line's
+#: box starting 20 px left of the column's real start, 4291 for 4311) pulled the edge inside the column before, whose last words then
+#: stood across it: the lines joined across the gutter were cut at the wrong place or taken for a notice across both columns.
+#: The gutter is the widest run of ink-free pixel columns (a thin rule standing in it bridged, bridge_rules) over the rows of the
+#: clue block, half a column's pitch either side of the next column's left edge: no row of print leaves a white run of that kind but
+#: the gutter, the word spaces of different rows not standing over each other.
+def ring_gutter(img, left_a, left_b, top, bottom, default):
+    """The middle of the widest ink-free run of pixel columns of the rows `top`..`bottom` within half the pitch (`left_b` less
+    `left_a`) of `left_b`, else `default`."""
+    from PIL import Image
+    lo, hi = max(0, int((left_a + left_b) / 2)), min(img.width, int(left_b + (left_b - left_a) / 2))
+    top, bottom = max(0, int(top)), int(bottom)
+    if hi - lo < 4 or bottom - top < 100:
+        return default
+    k = img.width / SCAN_WIDTH
+    band = img.crop((lo, top, hi, bottom)).convert("L").point(lambda v: 255 if v < 128 else 0)
+    ink = [v / 255 for v in band.resize((band.width, 1), Image.BOX).getdata()]
+    gap = max(2, int(TELE_CUT_GAP * k))
+    ink = bridge_rules(ink, max(1, int(TELE_CUT_RULE * k)), max(1, gap // 3))
+    best, start = None, None
+    for x, v in enumerate(ink + [1.0]):
+        if v < TELE_CUT_INK:
+            start = x if start is None else start
+        elif start is not None:
+            if best is None or x - start > best[1] - best[0]:
+                best = (start, x)
+            start = None
+    return lo + (best[0] + best[1]) // 2 if best else default
+
+
 def ringed_columns(img, gbox, title, key, paper):
     """The BandLeft of a clues-above page whose clue columns stand over the grid and run on right of it (RINGED_COLUMNS), or
     None: its edges are the columns' gutters (else the clusters of their left edges), its crop the block from the title down to
@@ -25231,7 +25278,7 @@ def ringed_columns(img, gbox, title, key, paper):
     starts = ring_start_columns([w for w in words if top <= w[1] < gy1], x0, reach)
     if len(starts) > len(spans) and beside(starts):
         widths = sorted(b - a for a, b in starts[:-1])
-        starts[-1] = (starts[-1][0], min(starts[-1][1], starts[-1][0] + widths[len(widths) // 2]))
+        starts[-1] = (starts[-1][0], min(img.width - RING_FOOT, starts[-1][0] + widths[len(widths) // 2]))
         spans = starts
     elif not beside(spans):
         spans = starts
@@ -25241,11 +25288,22 @@ def ringed_columns(img, gbox, title, key, paper):
             if not beside(starts, True):
                 return None
             widths = sorted(b - a for a, b in starts[:-1])
-            starts[-1] = (starts[-1][0], min(starts[-1][1], starts[-1][0] + widths[len(widths) // 2]))
+            starts[-1] = (starts[-1][0], min(img.width - RING_FOOT, starts[-1][0] + widths[len(widths) // 2]))
             spans = starts
-    edges = [x0, *[(a[1] + b[0]) // 2 for a, b in zip(spans, spans[1:])], spans[-1][1] + RING_FOOT]
+    # RING_LAST_REACH: whichever way the columns were found, the last one reads to its own print edge, one column's width (the median of the
+    # others', a justified page's share one) from its left edge, not to the probe's reach (1942-11-02: ink-run columns, the last cut at the
+    # probe's 4592 through "the punish", "ston", "stor" of a column printed to ~4622).
+    if len(spans) > 2:
+        widths = sorted(b - a for a, b in spans[:-1])
+        spans = [*spans[:-1], (spans[-1][0], max(spans[-1][1], min(img.width - RING_FOOT, spans[-1][0] + widths[len(widths) // 2])))]
+    edges = [x0, *[ring_gutter(img, a[0], b[0], top, gy0, (a[1] + b[0]) // 2) for a, b in zip(spans, spans[1:])], spans[-1][1] + RING_FOOT]
+    if edges[-1] > reach:
+        # RING_LAST_REACH: the last column reads to its own print edge (one column's width from its left edge), past the probe's reach.
+        crop = BandCrop((x0, int(gy1 + RING_FOOT), edges[-1]))
+        crop.top = top
     out = BandLeft((x0, None, crop[1]))
     out.edges, out.top, out.crop = tuple(edges), top, crop
+    out.ink_edges = True
     return out
 
 
@@ -27082,12 +27140,13 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         main_edges = [e for e in windows(gbox, third, m, above, left, split, lead, right, strip) if len(e) == 4]
         if paper.key == "galeindependent":
             verdict["route"] = route_note(kind, every, over, right, third, split, main_edges)
+        measured = bool(getattr(left, "ink_edges", False))
         notices = across_notices({"djvu": lines, **{w: rapid[w] for w in READERS}}, [e[1] for e in main_edges[:-1]],
-                                 [w for w in READERS if w in ocr_clues.TESS_MODELS])
+                                 [w for w in READERS if w in ocr_clues.TESS_MODELS], measured)
         NOTICE_BOXES.set(frozenset(notices))
         # JOINED_GAPS: the word-level reading's rows with white at a gutter, where a recogniser's box across it is two columns' lines.
         JOINED_GAPS.set(gap_rows([w for name in READERS if name in ocr_clues.TESS_MODELS for ws in rapid[name] for w in ws],
-                                 [e[1] for e in main_edges[:-1]]))
+                                 [e[1] for e in main_edges[:-1]], measured))
         set_sub_cuts([lines, *(rapid[w] for w in READERS)], gbox, third, m, above, left, split, lead, right, strip,
                      word_boxes(rapid))
         cols = {"djvu": columns(lines, gbox, third, m, above, left, split, lead, right, strip)}
