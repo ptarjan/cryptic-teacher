@@ -121,8 +121,8 @@ try:
     p = F.read_puzzle_file(path)
     e = by_id(p)[a]
     check("the withheld clue lands with no annotation", "annotation" not in e)
-    check("and its reason and the clue it read on the entry",
-          e.get(F.WITHHELD) == {"why": WHY, "clue": e["clue"]["text"]})
+    check("and its reason, the clue it read and the answer it held on the entry",
+          e.get(F.WITHHELD) == {"why": WHY, "clue": e["clue"]["text"], "answer": e["solution"]})
     check("the file still fits the schema", not puzzle_schema.validate(p))
     check("every other clue ships its hint",
           all(by_id(p)[k].get("annotation") == v for k, v in full.items() if k != a))
