@@ -22353,6 +22353,13 @@ def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=
                 and len(v.get("blank") or {}) < len(verdict.get("blank") or {}):
             v["gappedAlign"] = True
             verdict, puzzle = v, p
+    return _cut_judged(d, hit, verdict, puzzle)
+
+
+def _cut_judged(d, hit, verdict, puzzle, named=()):
+    """(verdict, puzzle) of a read once the cached readers have laid the cut lines (edge_extended, heads_restored, relaid_clues) and judged the
+    clues still cut (cutClues): _read_page_routed's last steps, cheap beside a read (cached lines only). `named`: clues held cut besides the
+    ones cuts_of finds (a ledger row's cutClues, when a held copy is judged again)."""
     puzzle, longer = edge_extended(d, hit, puzzle)
     if longer:
         verdict = {**verdict, "edgeExtended": longer}
@@ -22362,6 +22369,12 @@ def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=
     if isinstance(puzzle, dict):
         # CUT_CLUE: a clue still cut at a line's end where a cached window reads that line longer files nothing as complete.
         cut = cuts_of(f"{d.name}_{hit['number']}", puzzle) if d is not None and hit and hit.get("number") is not None else []
+        cut = cut + [c for c in named if c not in cut]
+        if cut and RELAY:
+            puzzle, again = relaid_clues(d, hit, puzzle, cut)
+            if again:
+                verdict = {**verdict, "relaid": sorted(again)}
+                cut = [c for c in cut if c not in again]
         if cut:
             verdict = {**verdict, "cutClues": cut}
             if d is not None and hit and hit.get("number") is not None:
@@ -22763,6 +22776,383 @@ def cut_mended_text(readers, puzzle):
         if new != text:
             out[f"{e['number']}-{e.get('direction')}"] = new
     return out
+
+
+#: RELAY (every paper, read-time, _cut_judged's last step): a clue held cut (cutClues) is laid again whole from the page's cached lines. For
+#: most cut clues BOTH readers (ch, en5) hold the whole clue in some window: the line that starts with the clue's number and first letters,
+#: then each line under it in the clue's column (the page's own pitch and indent, read off its numbered lines and the line under each) down to
+#: the line that ends on a count. A line is the clue's where no window's edge cut it. A line stands where a variant of it (any window) is
+#: letter for letter the other reader's (spaces, marks and case off), else word by word where each word is one both readers print or, where
+#: they differ, the one of the two that is a known word (RELAY_WORDS); a hyphen at a line's end is joined to the next line's word as CUT_MEND does
+#: (_known). The clue is taken only where one reader's count sums to the light's length (a linked group's), no suspect word stands, and every
+#: line is so settled: else it stays cut. The old text need hold none of the new words (a held copy is often damaged), but its head must.
+_COUNT_LETTER = re.compile(r"\s[(\uff08\[][A-Za-z][)\uff09\]]\W{0,2}$")
+RELAY = True
+RELAY_WORDS = True
+_COUNT_TAIL = re.compile(r"\s*[(\uff08\[{]?\s*(\d{1,2}(?:\s*[,.\-\u2013:;]\s*\d{1,2})*)\s*[)\uff09\]]?\s*$")
+
+
+def _squeeze(text):
+    return re.sub(r"[\W_]+", "", text.lower())
+
+
+def _clue_number(text):
+    """The number a printed line opens a clue with, or None: a count alone on its line ("(7)", "{7,3") opens none."""
+    number, words = _line_words(text)[:2]
+    return number if words and re.search(r"[A-Za-z]", " ".join(words)) and not re.match(r"\s*[(\uff08\[{]", text) else None
+
+
+def _pitch(lines_by_window):
+    """(pitch, indent, indent tolerance) of a reader's print: the median vertical step and left shift from a numbered line to the unnumbered line
+    under it that ends on a count (a two-line clue's second line), over every window; None where fewer than 5 such pairs."""
+    dys, dxs = [], []
+    for _, found in lines_by_window:
+        ordered = sorted(found, key=lambda ln: (ln[1], ln[0]))
+        for a in ordered:
+            if _clue_number(a[4]) is None or _COUNT_END.search(a[4]):
+                continue
+            under = [b for b in ordered if 10 < (b[1] + b[3] - a[1] - a[3]) / 2 < 45 and -10 < b[0] - a[0] < 60]
+            if under:
+                b = min(under, key=lambda ln: (ln[1] + ln[3]))
+                if _clue_number(b[4]) is None and re.search(r"[)\uff09]\s*$", b[4]):  # a clue's last line: it ends on the count
+                    dys.append((b[1] + b[3] - a[1] - a[3]) / 2)
+                    dxs.append(b[0] - a[0])
+    if len(dys) < 5:
+        return None
+    dys.sort()
+    dxs.sort()
+    pitch, indent = dys[len(dys) // 2], dxs[len(dxs) // 2]
+    spread = sorted(abs(x - indent) for x in dxs)[len(dxs) // 2]
+    return pitch, indent, max(0.6 * pitch, 3 * spread)
+
+
+def _joined_rows(windows):
+    """`windows` ([(right edge, lines)]) with each printed line whole: a reader boxes one line in pieces where its words stand apart, so the
+    pieces on one row of one column are joined, and a line running over the next column's left edge is left out, as is a line the window's
+    edge cut. A column's left edge is where numbered lines of three rows or more start, from the first of them down to the last: the
+    solution printed under the clues has columns of its own."""
+    heads = sorted((ln[0], (ln[1] + ln[3]) / 2) for _, found in windows for ln in found if _clue_number(ln[4]) is not None)
+    edges, run = [], []
+    for x, y in [*heads, (float("inf"), 0)]:
+        if run and x - run[-1][0] > 6:
+            near = []
+            for b in [*sorted(b for _, b in run), float("inf")]:
+                if near and b - near[-1] > 150:  # a clue runs to five lines or so: a longer gap is another column's
+                    if 1 + sum(q - p > 10 for p, q in zip(near, near[1:])) >= 3:
+                        edges.append((run[0][0], near[0] - 10, near[-1] + 10))
+                    near = []
+                near.append(b)
+            run = []
+        run.append((x, y))
+    out = []
+    for right, found in windows:
+        rows = []
+        for ln in sorted(found, key=lambda w: w[0]):
+            mid = (ln[1] + ln[3]) / 2
+            for row in rows:
+                last = row[-1]
+                if abs((last[1] + last[3]) / 2 - mid) < 8 and ln[0] > last[2] - 8 and _clue_number(ln[4]) is None \
+                        and not any(row[0][0] + 60 < x <= ln[0] + 12 and top < mid < low for x, top, low in edges):
+                    row.append(ln)
+                    break
+            else:
+                rows.append([ln])
+        for row in rows:
+            x0, x1 = row[0][0], row[-1][2]
+            mid = (row[0][1] + row[0][3]) / 2
+            if x1 >= right - crop_window.EDGE or any(x0 + 60 < x < x1 - 12 and top < mid < low for x, top, low in edges):
+                continue
+            out.append((x0, min(w[1] for w in row), x1, max(w[3] for w in row), " ".join(w[4] for w in row)))
+    return out
+
+
+def _relay_chain(windows, number, head):
+    """[[(text, x0, y0)] the variants of each line] of the clue `number` whose first line starts with `head` (its first letters), a reader's
+    `windows` ([(right edge, lines)]), or None: lines a window cut (as _cut_lines flags) are left out, the first line is the furthest right of
+    the variants, and the lines under it are found at the page's pitch and indent."""
+    geo = _pitch(windows)
+    if geo is None:
+        return None
+    pitch, indent, itol = geo
+    pool = _joined_rows(windows)
+    starts = [ln for ln in pool if _clue_number(ln[4]) == number and _line_words(ln[4])[1]]
+    # the clue's number heads one line of a column, or two (its across and its down): the one whose first letters are the clue's
+    spots = []
+    for ln in starts:
+        for sp in spots:
+            if abs(sp[0][1] - ln[1]) <= 8 and abs(sp[0][0] - ln[0]) <= 14:
+                sp.append(ln)
+                break
+        else:
+            spots.append([ln])
+    if len(spots) > 1:
+        def heads(ln):
+            a = _squeeze(" ".join(_line_words(ln[4])[1]))[:8]
+            k = min(len(a), len(head), 8)
+            return k >= 3 and (a[:k] == head[:k] or ocr_clues.within_one(a[:k], head[:k]))
+        spots = [sp for sp in spots if any(heads(ln) for ln in sp)]
+        if len(spots) != 1:
+            return None
+    if not spots:
+        return None
+    # the column's lines end at one right margin: a line past it runs into the print beside the column
+    # (taken from the boxed lines a window read as they are: the joined rows hold what ran past the column and would raise it)
+    ends = sorted(ln[2] for right, found in windows for ln in found
+                  if _clue_number(ln[4]) is not None and abs(ln[0] - spots[0][0][0]) <= 14 and ln[2] < right - crop_window.EDGE)
+    if len(ends) >= 5:
+        margin = ends[len(ends) * 4 // 5] + pitch
+        pool = [ln for ln in pool if ln[2] <= margin]
+        spots[0] = [ln for ln in spots[0] if ln[2] <= margin]
+    best = None
+    for ln in spots[0]:
+        if best is None or ln[2] > best[2] + 6:
+            best = ln
+
+    def near(ref):
+        row = [w for w in pool if abs((w[1] + w[3]) / 2 - (ref[1] + ref[3]) / 2) < 8 and abs(w[0] - ref[0]) < 14]
+        reach = max(w[2] for w in row)
+        return [w for w in row if w[2] > reach - 12]  # a variant that stops short of another lost the line's end
+    if best is None:
+        return None
+    out, cur = [near(best)], best
+    for _ in range(6):
+        if any(_COUNT_END.search(w[4]) or _COUNT_LETTER.search(w[4]) for w in out[-1]):
+            return out
+        c = (cur[1] + cur[3]) / 2
+        nxt = [w for w in pool if abs((w[1] + w[3]) / 2 - c - pitch) < 0.3 * pitch and abs(w[0] - best[0] - indent) < itol and _clue_number(w[4]) is None]
+        if not nxt:
+            return None
+        cur = max(near(min(nxt, key=lambda w: w[1] + w[3])), key=lambda w: w[2])
+        out.append(near(cur))
+    return None
+
+
+def _line_body(text, first, last):
+    """`text`'s words, the clue's number off a first line's front and the count off a last line's end."""
+    if first:
+        m = _CUT_OPEN.match(text)
+        text = m.group(2) if m else text
+    if last:
+        text = _COUNT_LETTER.sub("", _COUNT_TAIL.sub("", text))
+    return text.replace("_", " ").strip()
+
+
+def _known_as(text, seen):
+    """`text` where each of its words is a known word that the other reader's `seen` prints in its place with at most one letter otherwise
+    (spaces apart, which RapidOCR's first reader often drops); None where any is not."""
+    left, words = _squeeze(seen), text.split()
+    for w in words:
+        a = _squeeze(w)
+        if not a:
+            continue
+        if left.startswith(a):
+            left = left[len(a):]
+        elif len(a) > 2 and _known(w):
+            n = next((n for n in (len(a), len(a) - 1, len(a) + 1) if len(left) >= n and ocr_clues.within_one(a, left[:n])), None)
+            if n is None:
+                return None
+            left = left[n:]
+        else:
+            return None
+    return text if words and len(left) <= 1 else None
+
+
+def _settled_line(mine, other):
+    """The words of the line as the readers `mine` and `other` (two lists of variants' bodies) agree on it, or None: a variant of one that is
+    letter for letter one of the other's (the other's spelling), else RELAY_WORDS: the variants word for word, each word the readers print alike
+    or, where they differ, the known one of the two."""
+    seen = {}
+    for t in other:
+        seen.setdefault(_squeeze(t), []).append(t)
+    # a variant a window cut short is no line: one the other readings run past (by a tenth) is not the print's. Of the variants both readers
+    # print, the one with the fewest words no list knows, then the one most windows print
+    most = max([len(_squeeze(t)) for t in [*mine, *other]] or [0])
+    both = [t for t in mine if _squeeze(t) in seen and _squeeze(t) and len(_squeeze(t)) * 10 >= most * 9]
+    if both:
+        def rank(t):
+            unknown = sum(not _known(w) for w in t.split() if re.search(r"[A-Za-z]", w))
+            return unknown, -(sum(_squeeze(o) == _squeeze(t) for o in mine) + len(seen.get(_squeeze(t), ())))
+        best = min(both, key=rank)
+        fixed = rank(best)[0] and next((g for a, b in ((mine, other), (other, mine)) for t in a for u in b
+                                        for g in [_known_as(t, u)] if g and not rank(g)[0]), None)
+        return fixed or seen[_squeeze(best)][0]  # a misreading both make in one window ("Itaiy") gives way to a known word another prints
+    if not RELAY_WORDS:
+        return None
+    for u in other:
+        for t in mine:
+            got = _known_as(u, t) or _known_as(t, u)
+            if got:
+                return got
+    for t in mine:
+        for u in other:
+            if min(len(_squeeze(t)), len(_squeeze(u))) * 10 < most * 9:
+                continue
+            a, b = t.split(), u.split()
+            if len(a) != len(b) or not a:
+                continue
+            new = []
+            for x, y in zip(a, b):
+                if _squeeze(x) == _squeeze(y):
+                    new.append(y)
+                elif _known(x) != _known(y):
+                    new.append(x if _known(x) else y)
+                else:
+                    break
+            else:
+                return " ".join(new)
+    return None
+
+
+def relaid_text(readers, number, head, cells):
+    """The clue `number` (first letters `head`, `cells` letters of answer) laid whole from the cached `readers`, or None where a reader has not
+    the clue's lines, a line is not settled, the count is not the light's, or a hyphen cannot be joined (RELAY)."""
+    chains = [_relay_chain(w, number, head) for w in readers[:2]]  # RapidOCR's two readers (READERS); Tesseract has none of these lines
+    if len(chains) < 2 or any(c is None for c in chains) or len({len(c) for c in chains}) != 1:
+        return None
+    words, size = [], len(chains[0])
+    if any(abs(max(w[2] for w in a) - max(w[2] for w in b)) > 12 for a, b in zip(*chains)):
+        return None  # one reader's line stops short of the other's
+    for k in range(size):
+        first, last = k == 0, k == size - 1
+        bodies = [[_line_body(w[4], first, last) for w in c[k]] for c in chains[:2]]
+        if last and not first and not any(re.search(r"[A-Za-z]", t) for b in bodies for t in b):
+            continue  # the count alone on the clue's last line
+        line = _settled_line(*bodies)
+        if not line:
+            return None
+        words.append(line)
+    counts = [{sum(map(int, re.findall(r"\d+", m.group(1)))) for w in c[-1] for m in [_COUNT_TAIL.search(w[4])] if m} for c in chains]
+    if not any(cells in c for c in counts):
+        return None
+    if any(_COUNT_IN_BODY.search(line) for line in words):
+        return None  # a count inside the clue ends it there: the lines after it are another clue's ("in debt? (4) cultivators")
+    out = words[0].split()
+    for line in words[1:]:
+        lw = line.split()
+        if out and lw and _hyphen_end(out[-1]):
+            stem = re.sub(r"[-\u2010-\u2015]\W*$", "", out[-1])
+            if _known(stem + lw[0]):
+                joined = stem + lw[0]
+            elif _known(stem) and _known(lw[0]):
+                joined = f"{stem}-{lw[0]}"
+            else:
+                return None
+            out = [*out[:-1], joined, *lw[1:]]
+        else:
+            out += lw
+    return _tidy(" ".join(out))
+
+
+#: A count printed inside a clue's lines: "(4)", "(8, 7)", "(5.6" with a bracket.
+_COUNT_IN_BODY = re.compile(r"[(\uff08{\[]\s*\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*\s*(?:[)\uff09}\]]|$|\s)")
+
+
+def _tidy(text):
+    """A relaid clue without the marks a reader strays: a lone "&" for the print's "a", an opening brace, a quote that closes nothing at the end,
+    a stop standing alone."""
+    words = [("a " + w[1:] if len(w) > 2 and w[1:] != "a" else "a") if re.match(r"^[&#]\w*$", w) else w.replace("{", "") for w in text.split()]
+    text = " ".join(w for w in words if w and w != ".")
+    if text.endswith('"') and text.count('"') % 2:
+        text = text[:-1].rstrip()
+    return text
+
+
+def _holds_words(whole, part):
+    """Whether `whole` has the words of `part` in order: a cut clue laid whole keeps what was read of it. A letter's difference is allowed, as
+    is the tail of a word the print broke at a line's end ("key's" of "monkey's"), and one word of a letter or two that is a misreading
+    ("gain 8" of "gain a great success")."""
+    words, at, spare = [_squeeze(w) for w in whole.split()], 0, 1
+    for w in map(_squeeze, part.split()):
+        if not w:
+            continue
+        k = next((k for k in range(at, len(words)) if w == words[k] or len(w) > 1 and (
+            words[k].endswith(w) or len(words[k]) > 2 and ocr_clues.within_one(w, words[k]))), None)
+        if k is not None:
+            at = k + 1
+        elif len(w) <= 2 and spare and (not _known(w) or w not in ("a",) and len(w) == 1):
+            spare -= 1  # a held misreading of a longer word, not a short word the laid clue lacks ("to", "it")
+        else:
+            return False
+    return True
+
+
+def _relay_doubt(new, held):
+    """Whether the clue `new` laid by the relay holds what no line of a clue holds, that its held text `held` lacks: a figure standing alone
+    (a misread "a": "Something 8 mathematician"; "15 across" is a clue's name), a word one "rn" for "m" off a commoner one ("tumed" for
+    "turned": both readers print the same slip, and the word list holds it), or a place and a prize winner's name ("Northampton: Mrs. M.
+    Mellows," printed under the puzzle)."""
+    have = {_squeeze(w) for w in held.split()}
+    words = new.split()
+    for i, w in enumerate(words):
+        a = _squeeze(w)
+        if a in have:
+            continue
+        if re.fullmatch(r"\d{1,2}", w) and not re.match(r"(?i)(across|down|ac|dn|d|a)\b", " ".join(words[i + 1:i + 2])):
+            return True
+        uni = ocr_clues.clue_lm()[0]
+        for j, c in enumerate(a):
+            if c == "m" and len(a) > 3 and uni.get(a[:j] + "rn" + a[j + 1:], 0) > 3 * uni.get(a, 0):
+                return True
+    return bool(re.search(r"\b[A-Z][a-z]+: (?:Mr|Mrs|Miss|Dr)\b", new) and not re.search(r"\b[A-Z][a-z]+: (?:Mr|Mrs|Miss|Dr)\b", held))
+
+
+def _held_spelling(whole, part):
+    """`whole` (a clue laid whole, _holds_words of `part`, the clue as held) with each word of it that stands for a held word of `part` a letter
+    off spelt as held where the held word is a known word: both readers may share a slip ("quarreis", "preclous"), the
+    clue held read that word right."""
+    words, at, out = whole.split(), 0, []
+    held = [(w, _squeeze(w)) for w in part.split() if _squeeze(w)]
+    for w in words:
+        a = _squeeze(w)
+        mine = next((h for h in held[at:at + 2] if a and h[1] != a and ocr_clues.within_one(h[1], a)), None)
+        if mine is not None and _known(mine[0].lower()):
+            out.append(mine[0])
+        else:
+            out.append(w)
+        if any(h[1] == a or (mine is not None and h is mine) for h in held[at:at + 2]):
+            at = next(i for i in range(at, min(at + 2, len(held))) if held[i][1] == a or held[i] is mine) + 1
+    return " ".join(out)
+
+
+def relaid_clues(d, hit, puzzle, cut):
+    """(puzzle, [the clues of `cut` laid again], RELAY): each clue of `cut` ("N-direction") with the words relaid_text lays from the page's cached
+    lines, set as edge_extended sets a text (an annotation follows it; a clue whose annotation the new text breaks stays as it was)."""
+    if not isinstance(puzzle, dict) or d is None or not hit or hit.get("number") is None:
+        return puzzle, []
+    readers = cached_readers(d, hit)
+    if not any(readers):
+        return puzzle, []
+    import definitions
+    by = {entry_id(e): e for e in puzzle["entries"]}
+    done, entries = [], {}
+    for lid in cut:
+        e = by.get(lid)
+        if e is None or not isinstance(e.get("clue"), dict):
+            continue
+        text = str(e["clue"].get("text") or "")
+        cells = sum((by.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in by) or e.get("length")
+        new = relaid_text(readers, e["number"], _squeeze(text)[:8], cells) if text.strip() and cells else None
+        if new:
+            new = _held_spelling(new, text)
+        if not new or suspect(new, printed=()) or not _holds_words(new, text) or _relay_doubt(new, text):
+            continue
+        if new == text:
+            done.append(lid)  # the held words are the whole clue: nothing of it is cut
+            continue
+        kept, e2 = e, copy.deepcopy(e)
+        try:
+            definitions.set_clue_text(e2, new, lid)
+        except (ValueError, KeyError, TypeError):
+            continue
+        if e2["clue"].get("asPrinted"):
+            e2["clue"]["asPrinted"] = ocr_clues.printed_in(new, e2["clue"]["asPrinted"])
+            if not e2["clue"]["asPrinted"]:
+                del e2["clue"]["asPrinted"]
+        entries[lid] = e2
+        done.append(lid)
+    if not done:
+        return puzzle, []
+    return {**puzzle, "entries": [entries.get(entry_id(e), e) for e in puzzle["entries"]]}, done
 
 
 def heads_restored(d, hit, puzzle):

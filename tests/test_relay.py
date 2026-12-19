@@ -1,0 +1,93 @@
+"""RELAY: a clue held cut is laid again whole from the page's cached lines, where both readers print its lines alike. A pure test: the lines are
+built here (a column of filler clues sets the page's pitch and indent; the target clues' lines are as RapidOCR's two readers printed them on
+telegraph-9764 6 down and telegraph-9835 25 down, split over two lines), no OCR, no page."""
+import _path  # puts tools/ on sys.path
+import importlib.util
+from pathlib import Path
+
+import file_archive_org_puzzles as fa
+
+RIGHT = 1000
+
+
+def column(clues, glued=None):
+    """One reader's window: [(right edge, lines)] with `clues` [(number, first line variants [(text, x1)], last line variants)] a clue each 84 px
+    down, each first line at x 100 and its last line at x 130, under a block of eight filler clues that give the page its pitch."""
+    lines, y = [], 10
+    for n in range(20, 28):
+        lines += [(100, y, 400, y + 20, f"{n} Some filler words in a row"), (130, y + 21, 300, y + 41, "more filler words (5)")]
+        y += 84
+    for number, firsts, lasts in clues:
+        for text, x1 in firsts:
+            lines.append((100, y, x1, y + 20, f"{number} {text}"))
+        for text, x1 in lasts:
+            lines.append((130, y + 21, x1, y + 41, text))
+        y += 84
+    if glued:
+        lines.append((100, y, 700, y + 20, glued))
+    return [(RIGHT, lines)]
+
+
+def lay(readers, number, text, cells):
+    return fa.relaid_text(readers, number, fa._squeeze(text)[:8], cells)
+
+
+def test_laid():
+    # 9764 6 down: the first line cut short in one window, the count's bracket full-width in the other reader's
+    ch = column([(6, [("A miss the", 220), ("A miss the toreador may well", 420)], [("score abull with\uff088)", 330)])])
+    en = column([(6, [("A miss the toreador may well", 420)], [("score a bull with (8)", 330)])])
+    held = "A miss the toreador score a bull with"
+    assert lay([ch, en], 6, held, 8) == "A miss the toreador may well score a bull with"
+    assert fa._holds_words("A miss the toreador may well score a bull with", held)
+    # 9835 25 down: a hyphen-free two-line clue; the count is the light's (4), not (5)
+    ch = column([(25, [("Moral lacking the larger", 380)], [("number of speech (4)", 330)])])
+    en = column([(25, [("Moral lacking the larger", 380)], [("number of speech (4)", 331)])])
+    assert lay([ch, en], 25, "Moral lacking the of speech", 4) == "Moral lacking the larger number of speech"
+    assert lay([ch, en], 25, "Moral lacking the of speech", 5) is None, "the printed count is not the light's"
+    # the readers print the line's last word differently and neither is a known word: not settled
+    one = column([(25, [("Moral lacking the larger", 380)], [("number of spaech (4)", 330)])])
+    two = column([(25, [("Moral lacking the larger", 380)], [("number of spxech (4)", 330)])])
+    assert lay([one, two], 25, "Moral lacking the of speech", 4) is None
+
+
+def test_glued():
+    # a first line that runs past the column's right margin (the next print's words glued on) is no line of the clue
+    glued = "7 Tenders from the hundred Club. 2.00 p.m. Tony Brandon. missing from"
+    ch = column([(6, [("A miss the toreador may well", 420)], [("score a bull with (8)", 330)])], glued=glued)
+    assert lay([ch, ch], 7, "Tenders from the hundred Club missing from", 7) is None
+
+
+def test_checks():
+    # held words stand in order; a short known word the laid clue lacks is a loss, the tail of a word the held clue broke is not
+    assert fa._holds_words("The cup-bearer, a flying type maybe", "The cup-bearer, a flying be")
+    assert not fa._holds_words("Introduction work of Chopin", "Introduction to work of Chopin")
+    assert fa._held_spelling("Unnecessary pointers of top of Snowdon", "Unnecessary pointers on top Snowdon") == "Unnecessary pointers on top of Snowdon"
+    # a figure alone, "rn" read as "m", a place and a winner's name under the puzzle are refused; a clue's name ("15 across") is not
+    assert fa._relay_doubt("Something 8 mathematician rarely reckons on", "Something mathematician reckons on")
+    assert not fa._relay_doubt("Treated with 15 across, possibly", "Treated with")
+    assert fa._relay_doubt("Italian composer tumed up", "Italian composer up")
+    assert fa._relay_doubt("Jobs useful to men in retirement. Northampton: Mrs. M. Mellows,", "Jobs useful to men in retirement.")
+    assert fa._tidy('Like a black sheep in # pen? "') == "Like a black sheep in a pen?"
+
+
+def test_reason():
+    spec = importlib.util.spec_from_file_location("relay_reason", Path(__file__).resolve().parent.parent / "tools/reasons/20261231_2359_relay.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    fa.specific_fix_reason = lambda r: None
+    listed = sorted(mod.ids())
+    assert listed and "telegraph-9764" in listed, listed[:5]
+    verdict = {"id": "telegraph-9764", "wrote": True, "complete": False, "cutClues": ["6-down"]}
+    row = {"edition": "GaleTelegraph1957UKEnglish/1957-04-06", "inputs": "x", "readAt": "2026-12-15T17:00:00+00:00", "verdicts": [verdict]}
+    assert mod.due(row), "a listed page held for a cut clue, read before the stamp"
+    assert not mod.due({**row, "readAt": "2999-01-01T00:00:00+00:00"}), "read after the stamp"
+    assert not mod.due({**row, "verdicts": [{**verdict, "cutClues": []}]}), "no cut clue"
+    assert not mod.due({**row, "verdicts": [{**verdict, "id": "telegraph-1"}]}), "not a listed page"
+
+
+if __name__ == "__main__":
+    test_laid()
+    test_glued()
+    test_checks()
+    test_reason()
+    print("ok")
