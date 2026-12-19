@@ -12,7 +12,7 @@ cut. Cached words only: one reading and a few cached lines a row with such a ver
 from fix_reasons import Reason
 
 TEXT = "Page left unfiled with every clue read whose cut flags the cached readers do not show on its stored text (the verdict was judged on the VLM pass's words, the page filed the readers'), read again and filed"
-REREAD = "2026-12-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-19T14:42:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def confirmed(fa, key, reading, lid):
