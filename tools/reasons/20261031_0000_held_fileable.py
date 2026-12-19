@@ -24,8 +24,8 @@ REREAD = "2026-12-19T12:38:00+00:00"  # placeholder: the lander stamps the push 
 MORE_REREAD = "2026-12-19T23:08:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 ZERO_REREAD = "2026-12-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 #: The second column of tools/data/held_fileable_ids.tsv names the batch a row was added in; each batch is asked once after its own stamp
-#: ("union", "whole": MORE; "zero": held pages whose ledger lists no bad light, 12-19), the first 149 after REREAD.
-STAMPS = {"union": MORE_REREAD, "whole": MORE_REREAD, "zero": ZERO_REREAD}
+#: ("union", "whole": MORE; "zero": held pages whose ledger lists no bad light, "many": more than three, 12-19), the first 149 after REREAD.
+STAMPS = {"union": MORE_REREAD, "whole": MORE_REREAD, "zero": ZERO_REREAD, "many": ZERO_REREAD}
 _IDS = None
 
 
