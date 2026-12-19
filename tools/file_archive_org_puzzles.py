@@ -16785,6 +16785,13 @@ def words_of(text):
 OPEN_END = re.compile(r"(?<=\s)(?:like|see|of|and|the|a|an|with|than|versus|between)$")
 
 
+#: WEAK_SUSPECT (weak_lights, every paper, read-time): a clue whose settled text holds a word OCR made up (ocr_clues.suspect: "fgure",
+#: "skln") is a weak light, asked of the image reader. RapidOCR's two readers (ch, en5) share a detector and its misreads
+#: (ocr_clues.FAMILIES), so both printing a garbled word alike settled the clue with no look, and the page was held for the word
+#: for good. A clue the image reader prints the same way stays as it was.
+WEAK_SUSPECT = True
+
+
 def weak_lights(read, laid, blank, lengths, confirmed=()):
     """The lights whose clue the scan's own readers do not settle: blank, or
     printed as filed by fewer than OCR_CONFIRM readings of `read`. `confirmed`:
@@ -16794,6 +16801,9 @@ def weak_lights(read, laid, blank, lengths, confirmed=()):
         text = (laid.get(lid) or ("",))[0]
         if not text.strip() or lid in blank or OPEN_END.search(text.strip()):
             weak.add(lid)
+            continue
+        if WEAK_SUSPECT and ocr_clues.suspect(text):
+            weak.add(lid)  # a word of it no print has (ocr_clues.suspect): two readers' shared misread is no settling of it
             continue
         if lid in confirmed:
             continue
@@ -22528,6 +22538,31 @@ def _joined(ws):
     return "".join(re.sub(r"[\W_]+", "", w).lower() for w in ws)
 
 
+#: EDGE_GOES_ON (edge_laid, every paper, read-time): a clue "already goes on with the longer line's words" when each of them is the clue's
+#: next word up to a misread letter, as CUT_CLUE holds a word the line spells a letter off (_held_word): the readers print the line's
+#: words with their own misreads ("couid spoul") where the clue holds the print's ("could spoil"), and laying them again set the
+#: line's garbled words before the clue's right ones ("Weather conditions couid spoul could spoil this fabled bird's mating plans",
+#: telegraph-9261), a clue then held for words it never printed.
+EDGE_GOES_ON = True
+
+
+def _goes_on(held, tail):
+    """Whether `held` (the clue's next letters, joined) is the words `tail` (the longer line's) each a letter off at most: `_held_word`'s
+    test, a word of 3 letters or fewer alike letter for letter."""
+    if not EDGE_GOES_ON:
+        return False
+    at = 0
+    for w in tail:
+        word = _joined([w])
+        for size in (len(word), len(word) - 1, len(word) + 1):
+            if size > 0 and _held_word(held[at:at + size], word):
+                at += size
+                break
+        else:
+            return False
+    return bool(tail)
+
+
 def edge_laid(text, pairs):
     """`text` with the words a cut line's last words stand for (edge_pairs') replaced by the longer line's, or `text`: the
     pair's last words must stand once in the text. EDGE_VARIANTS: the same cut line is whole in several windows and readers
@@ -22543,7 +22578,7 @@ def edge_laid(text, pairs):
         if len(at) == 1 and len(last) >= 2:
             i = at[0]
             rivals = [t for l, t in pairs if l == last]
-            if any("".join(norm[i:]).startswith(_joined(t)) for t in rivals):
+            if any("".join(norm[i:]).startswith(_joined(t)) or _goes_on("".join(norm[i:]), t) for t in rivals):
                 continue  # the clue already goes on with the longer line's words (spaced as it may be): the line was whole, not cut
             tail = max(rivals, key=lambda t: sum(_joined(o) == _joined(t) for o in rivals))
             return " ".join(words[:i] + tail + words[i + 1:])
@@ -22556,7 +22591,8 @@ def edge_laid(text, pairs):
             continue
         i = at[0]
         rivals = [t for l, t in pairs if l == last]
-        if any("".join(norm[i + 1:]).startswith(_joined(t)) or "".join(norm[i:]).startswith(_joined(t)) for t in rivals):
+        if any("".join(norm[i + 1:]).startswith(_joined(t)) or "".join(norm[i:]).startswith(_joined(t))
+               or _goes_on("".join(norm[i + 1:]), t) or _goes_on("".join(norm[i:]), t) for t in rivals):
             continue
         tail = max(rivals, key=lambda t: sum(_joined(o) == _joined(t) for o in rivals))
         return " ".join(words[:i + 1] + tail + words[i + 1:])
