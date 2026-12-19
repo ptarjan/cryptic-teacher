@@ -29,7 +29,8 @@
   10. pieceTyped: a piece typed in place is proved, so its hint opens free
       (label, ledger, Reveal answer); a wrong typed piece costs nothing.
 
-  11. typeShown: once indicators (or Pieces) are up the Clue type is free.
+  11. typeShown: once indicators (or Pieces) are up the Clue type is free,
+      and after indicators its tab still asks: right, wrong and told all cost 0.
 
   12. wheelFodder: the Letters wheel opens empty; the right fodder entered is
       confirmed free and proves the pieces the anagram is made from (its
@@ -406,6 +407,52 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     check(openHooked({ [KEY]: JSON.stringify(sv) }).hints() === 0, "typeShown: and a reload agrees");
     check(before >= 1, "typeShown: sanity, Reveal had a price before");
   }
+}
+
+// The Clue type tab after the indicators: a question, not the answer, and free
+// whichever way it goes. Once Pieces has named the mechanism there is no question.
+{
+  const start = () => {
+    const t = openHooked();
+    const ent = Object.keys(t.L.byId).map((k) => t.L.byId[k])
+      .find((x) => { const k = t.L.ladderFor(x).map((s) => s.key); return k.includes("indicators") && k.includes("blocks") && t.L.guessAsk(x, "type", 0); });
+    t.select({ key: entryId(ent) });
+    t.L.showHint(ent, "indicators");
+    t.L.earnedRungs(ent).push("indicators");
+    t.L.refreshAll();
+    const tab = () => t.d.registry["hint-track"].children.find((b) => /Clue type/.test(b.textContent || ""));
+    const body = () => t.d.registry["hint-body"].innerHTML;
+    const ask = t.L.guessAsk(ent, "type", 0);
+    check(!/guess-choices/.test(body()), "typeAsked: the free Clue type is not put in front unasked");
+    tab().onclick();
+    check(/guess-choices/.test(body()) && !/\bopen\b/.test(tab().className), "typeAsked: its tab asks before it tells");
+    check(/id="guess-tell"[^>]*>Just tell me</.test(body()), "typeAsked: and Just tell me carries no price");
+    const pick = (right) => t.d.registry["gc-" + ask.choices.findIndex((c) => ask.answers.includes(c) === right)].onclick();
+    const opened = () => /\bopen\b/.test(tab().className);
+    const free = (what) => {
+      check(t.hints() === 0, `typeAsked: ${what} costs nothing: ` + t.score());
+      check(openHooked({ [KEY]: JSON.stringify(t.save()) }).hints() === 0, `typeAsked: ${what}, and a reload agrees`);
+    };
+    return { t, ent, tab, body, pick, opened, free };
+  };
+  let s = start();
+  s.pick(true);
+  check(s.opened() && /\bworked\b/.test(s.tab().className), "typeAsked: a right family opens it as worked out");
+  s.free("right");
+  s = start();
+  s.pick(false);
+  check(!s.opened() && /Not quite/.test(s.body()), "typeAsked: a wrong family keeps the question up");
+  check(s.t.hints() === 0, "typeAsked: a wrong family costs nothing: " + s.t.score());
+  s.pick(true);
+  check(s.opened() && !/\bworked\b/.test(s.tab().className), "typeAsked: right after a miss opens it, not as worked out");
+  s.free("wrong then right");
+  s = start();
+  s.t.d.registry["guess-tell"].onclick();
+  check(s.opened(), "typeAsked: Just tell me opens it");
+  s.free("told");
+  s = start();
+  s.t.L.showHint(s.ent, "blocks");
+  check(s.t.L.guessAsk(s.ent, "type", 0) === null, "typeAsked: no question once Pieces has named the mechanism");
 }
 
 // --- 12: wheelFodder ---

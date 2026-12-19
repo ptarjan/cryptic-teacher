@@ -1535,13 +1535,18 @@
   // the mechanism ("Mechanism: anagram") and its formula applies it, so once
   // Pieces is up the kind of clue is on the screen. Asking it then is a quiz on
   // a printed answer, putting it in front as the next step is a detour, and
-  // charging for it sells what was given. One predicate, read by guessAsk,
-  // rungCosts and helpTarget, so the three cannot disagree.
+  // charging for it sells what was given.
+  const typePrinted = (e) => ["blocks", "walkthrough"].some((k) => isShown(e, k));
   // Rule 4: nothing on screen is charged twice. The family is also named by
   // the indicators (an anagram indicator IS an anagram), by the walkthrough, and
   // by the spotting steps taken together (spentBy). One predicate for the label,
-  // the payment and Reveal answer's plan.
-  const typeOnScreen = (e) => ["blocks", "walkthrough"].some((k) => isShown(e, k))
+  // the payment, Reveal answer's plan and what is put in front unasked.
+  //
+  // Those spotting steps only imply the family, they never name it, so a solver
+  // who taps the Clue type tab is still asked (guessAsk reads typePrinted, not
+  // this): a free question, where a wrong try and "Just tell me" cost nothing.
+  // A report on metro-10137 (2026-12-18): the tab "just gave the answer".
+  const typeOnScreen = (e) => typePrinted(e)
     || shownRungs(e).some((k) => rungBase(k) === "indicators")
     || spentBy(e, ladderFor(e), "type");
 
@@ -1655,9 +1660,14 @@
   const unitMissed = (e, rung, at) => (rung === "blocks" ? pieceCharged(e, at) : missedRungs(e).indexOf(rung) >= 0);
   // A wrong answer: the unit is charged now, once. A piece that is not on sale
   // (the one held back for the Solution) is never sold, so missing it charges
-  // nothing.
+  // nothing; nor does a wrong family once the Clue type is free (typeOnScreen).
   function chargeMiss(e, rung, at) {
     if (groupSolved(e)) return;
+    if (rung === "type" && typeOnScreen(e)) {
+      giveStep(e, rung);
+      saveState();
+      return;
+    }
     if (rung === "blocks") {
       if (pieceSold(e, at)) payPiece(e, at);
     } else if (missedRungs(e).indexOf(rung) < 0) {

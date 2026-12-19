@@ -171,7 +171,10 @@ The rules, one per line:
 4. The price belongs to the unit, never the route or the surface. A step
    opened free because its content is already on screen (the Clue type once
    Pieces names the mechanism; Reveal answer once the Solution is up) costs
-   nothing.
+   nothing. The spotting steps make the Clue type free too, but only imply the
+   family, so its tab still asks when tapped (`typePrinted` decides the
+   question, `typeOnScreen` the price): right, wrong or told, it costs nothing,
+   and it is never put in front unasked.
 5. One hint never completes the answer: the last piece is the Solution's.
    Reveal answer costs the Solution plus every step the solver has not paid
    for or proved, capped at what the empty squares would cost one letter at a

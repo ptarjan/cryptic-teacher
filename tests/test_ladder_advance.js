@@ -17,7 +17,7 @@ function next(w) {
       piecesLeft = () => w.left || 0, piecesToSell = () => w.left || 0, nextPiece = () => w.piece || 0, leadPiece = () => w.piece || 0, ladderSteps = () => w.steps.map((key) => ({ key })), ladderFor = ladderSteps,
       rungBase = (k) => String(k).replace(/\d+$/, ""), clueText = () => "", GUESSABLE = { type: 1, definition: 1, indicators: 1, blocks: 1 },
       rungAvailable = (e, s, k) => !w.locked.includes(k), guessAsk = (e, r) => (w.asks.includes(r) ? {} : null),
-      entryKey = () => "k";
+      typeOnScreen = () => !!w.typeFree, entryKey = () => "k";
     ${code}
     return nextQuestion({});`);
   return f(w);
@@ -25,6 +25,7 @@ function next(w) {
 const base = { shown: [], steps: ["definition", "indicators", "type", "blocks", "walkthrough"], locked: [], asks: ["definition", "indicators", "type", "blocks"] };
 check(next({ ...base, shown: ["definition"] }).rung === "indicators", "after the definition, the indicators question is next");
 check(next({ ...base, shown: ["definition", "indicators", "type"], locked: [] }).rung === "blocks", "after the type, the blocks question");
+check(next({ ...base, shown: ["definition", "indicators"], typeFree: true }).rung === "blocks", "a Clue type the spotting steps made free is not put in front: its tab asks it");
 check(next({ ...base, shown: ["definition", "indicators", "type", "blocks"], left: 2, piece: 1 }).step === 1, "blocks with pieces left asks the next piece");
 check(next({ ...base, shown: ["definition", "indicators", "type", "blocks"], left: 0 }) === null, "walkthrough has no question, so nothing is bought for you");
 check(next({ ...base, shown: ["definition"], asks: ["definition"] }) === null, "nothing further askable: no question, nothing opened");

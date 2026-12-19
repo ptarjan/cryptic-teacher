@@ -1754,7 +1754,7 @@
     if (!ann) return null;
     const at = step || 0;
     if (at && rung !== "blocks") return null;
-    if (rung === "type") return typeOnScreen(e) ? null : familyAsk(ann);
+    if (rung === "type") return typePrinted(e) ? null : familyAsk(ann);
     const tokens = tokensOfClue(e);
     // The indicators are asked together: the question is every indicator not
     // yet shown, and the words pointed at prove whichever of them they name
@@ -2276,7 +2276,9 @@
   // the first rung not yet up that is available AND can be asked. A rung that
   // cannot be asked (no question, or locked) is stepped over, not stopped at, so
   // the chain behaves the same on every clue; stepping over it never marks it
-  // shown or earned, and it stays on the row to be bought as before.
+  // shown or earned, and it stays on the row to be bought as before. A Clue type
+  // the spotting steps have made free is stepped over too: it is asked when its
+  // tab is tapped, never put in the way.
   function nextQuestion(e) {
     if (!e || groupSolved(e) || guessing) return null;
     const ann = annOf(e);
@@ -2287,6 +2289,7 @@
     }
     const steps = ladderFor(e);
     const s = steps.find((x) => !isShown(e, x.key) && GUESSABLE[rungBase(x.key)]
+      && !(x.key === "type" && typeOnScreen(e))
       && rungAvailable(e, steps, x.key) && guessAsk(e, x.key, x.key === "blocks" ? Math.max(0, leadPiece(e)) : 0));
     return s ? { rung: s.key, step: s.key === "blocks" ? Math.max(0, leadPiece(e)) : 0 } : null;
   }
@@ -2352,8 +2355,11 @@
       return;
     }
     proved.forEach((u) => {
-      if (right && !unitMissed(e, u, guessing.step) && earnedRungs(e).indexOf(u) < 0 && !isShown(e, u)) earnedRungs(e).push(u);
+      if (right && !unitMissed(e, u, guessing.step) && givenRungs(e).indexOf(u) < 0
+        && earnedRungs(e).indexOf(u) < 0 && !isShown(e, u)) earnedRungs(e).push(u);
     });
+    // Told a step that is free (openStep's rule): the ledger records it as given.
+    if (!verdict && !rungCosts(e, rung, true, guessing.step)) giveStep(e, rung);
     if (!verdict && won >= 0) earnedRungs(e).splice(won, 1);
     // The piece just settled goes up, and only that one (blocksAt holds how many
     // are out). Told ("Just tell me"), it is one hint; right after a miss, the

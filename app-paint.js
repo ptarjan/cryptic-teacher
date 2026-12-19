@@ -845,8 +845,8 @@
       const trackNames = STEP_NAMES;
       const target = helpTarget(e);
       const hue = { indicators: "ind", definition: "def", type: "typ", blocks: "blk", walkthrough: "sol" };
-      // The step in front, as helpTarget picks it: a Clue type step Pieces has
-      // answered (typeOnScreen) is a free tab, never the lead.
+      // The step in front, as helpTarget picks it: a Clue type step the others
+      // have made free (typeOnScreen) is a free tab, never the lead.
       const leadStep = open.find(({ s }) => !(s.key === "type" && typeOnScreen(e)));
       const lead = leadStep ? leadStep.s.key : null;
       // The Letters tab sits after Clue type, ahead of Pieces and Solution
