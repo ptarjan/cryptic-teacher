@@ -231,4 +231,29 @@ check("stray_ampersand without a corpus is a no-op", "Lone wolf unimpeded by & a
 check("mend_text drops the & before a", "Lone wolf unimpeded by a weapon",
       clue_repair.mend_text("Lone wolf unimpeded by & a weapon", "9"))
 
+# An uncounted print (the Nation's 1943-49 pages, 1946-11-16 No 187: 1 across "... constitutes a record", then "4 Tea in the smallest ..."):
+# the other reading's text between a clue's last word and the next clue's words is the next clue's number, never a count. Before, every
+# such clue took the next number for its count ("1-across: the enumeration reads as ['4'], the grid holds 5 letters") and no list was laid.
+check("tail_enum keeps a bare figure of a counted print", "4", clue_repair.tail_enum(" 4", {4}))
+check("tail_enum drops the next clue's number where the print has no counts", None, clue_repair.tail_enum(" 4", {4}, plain=True))
+check("tail_enum still reads a real count there", "3,2", clue_repair.tail_enum(" (3,2) 4", {4}, plain=True))
+_plain = {"across": [{"tokens": [{1}], "text": "Though it has its ups and downs it constitutes a record", "enums": set(), "see": None},
+                     {"tokens": [{4}], "text": "Tea in the smallest Channel Island is a bit strong", "enums": set(), "see": None},
+                     {"tokens": [{7}], "text": "We walk on it, but it makes a snake lame", "enums": set(), "see": None}],
+          "down": []}
+_stream = ("1 Though it has its ups and downs it constitutes a record 4 Tea in the smallest Channel Island is a bit strong "
+           "7 We walk on it, but it makes a snake lame")
+check("repair of an uncounted list gives no clue the next number for a count", [set(), set(), set()],
+      [c["enums"] for c in clue_repair.repair(_plain, _stream)[0]["across"]])
+check("uncounted: no counts named", True, clue_repair.uncounted(_plain))
+check("uncounted: counts named", False, clue_repair.uncounted(
+    {"across": [{"tokens": [{1}], "text": "a", "enums": {"5"}, "see": None}, {"tokens": [{2}], "text": "b", "enums": {"4"}, "see": None}], "down": []}))
+
+import file_archive_org_puzzles as fa
+for _was, _now in (("by the police\uff083and 2)\n37 Peasant", "by the police(3,2)\n37 Peasant"),
+                   ("might be better \uff08three words,8,2\nand4)\n5 Most", "might be better (8,2,4)\n5 Most"),
+                   ("(two words, 5 and 3) 9 Russian", "(5,3) 9 Russian"), ("a bit (Jack and 2 others)", "a bit (Jack and 2 others)"),
+                   ("see (1 and 2 down)", "see (1 and 2 down)"), ("a count (4 & 3).", "a count (4,3).")):
+    check("and_counts on %r" % _was, _now, fa.and_counts(_was))
+
 sys.exit(1 if fails else 0)

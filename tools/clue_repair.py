@@ -92,12 +92,20 @@ def numbers(parsed):
 
 
 
-def tail_enum(seg, nxt):
+def uncounted(parsed):
+    """Whether the lists `parsed` are of a print with no counts: more of their clues (a "See" clue aside) name no count than name
+    one (the Nation's two columns: its clue ends at the next clue's number, never a count)."""
+    clues = [c for v in parsed.values() for c in v if c["see"] is None]
+    return bool(clues) and 2 * sum(1 for c in clues if not c["enums"]) > len(clues)
+
+
+def tail_enum(seg, nxt, plain=False):
     """The enumeration printed in `seg` (the text between a clue's last word
     and the next clue's first), less the next clue's number `nxt` (its
-    readings), or None."""
+    readings), or None. `plain`: the print has no counts (uncounted), so a figure that is the next clue's number
+    is that clue's, with or without another figure before it ("constitutes a record 4", the 4 of "4 Tea in ...")."""
     m = re.search(r"(\d{1,2})\s*[.,]?\s*$", seg)
-    if m and int(m.group(1)) in nxt and re.search(r"\d", seg[:m.start()]):
+    if m and int(m.group(1)) in nxt and (plain or re.search(r"\d", seg[:m.start()])):
         seg = seg[:m.start()]
     m = clue_text.ENUM_SEG.fullmatch(seg)
     if not m:
@@ -204,7 +212,7 @@ def c_number(c):
     return "/".join(map(str, sorted(c["tokens"][0]))) or "?"
 
 
-def fix_enum(direction, parsed, stream, s_letters, s_idx, notes):
+def fix_enum(direction, parsed, stream, s_letters, s_idx, notes, plain=False):
     """Step 2: an enumeration the list lost or left ambiguous."""
     import file_trove_puzzles as ftp
     out = parsed[direction]
@@ -230,7 +238,7 @@ def fix_enum(direction, parsed, stream, s_letters, s_idx, notes):
         end = min(s_idx[nxt_at] if nxt_at is not None else len(stream), start + TAIL)
         seg = stream[start:end]
         nxt = out[i + 1]["tokens"][0] if i + 1 < len(out) else {1}
-        enum = tail_enum(seg, nxt)
+        enum = tail_enum(seg, nxt, plain)
         if enum is None:
             continue
         if c["enums"] and enum not in c["enums"]:
@@ -272,10 +280,11 @@ def repair(parsed, stream):
     parsed = {d: [dict(c) for c in v] for d, v in parsed.items()}
     s_letters, s_idx = letters(stream)
     notes = []
+    plain = uncounted(parsed)  # measured before any count is laid by this repair
     for direction in parsed:
         fix_number(direction, parsed, stream, s_letters, s_idx, notes)
         split_lost(direction, parsed, stream, s_letters, s_idx, notes)
-        fix_enum(direction, parsed, stream, s_letters, s_idx, notes)
+        fix_enum(direction, parsed, stream, s_letters, s_idx, notes, plain)
     return parsed, notes
 
 
