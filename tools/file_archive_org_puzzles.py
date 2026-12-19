@@ -27160,7 +27160,12 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # window is read without the right strip, and the strip is tried as the last window ("farright") once the
     # layout's is poor, taken only if it scores better (_read_best): a page that files is untouched.
     may_right = clues_may_be_right(paper, d)
-    right_page = side == "below" and top is None \
+    # TITLE_QUARTERS_UNDER: the title-over-grid window of four clue columns under the grid (titlequarters: offered only where the ink under
+    # the grid holds the three gutters of four columns, quarter_gutters) has no strip right of the grid and no third column hanging
+    # over it: the print beside the grid (an advert column) read for clue columns by right_columns() made the window the two adverts
+    # and the two columns after them (1930-12-01: x 1360-2136 for a grid at x 597-1315), with no ask for them (boxes(): prose) and the
+    # four columns under the grid never cut.
+    right_page = side == "below" and top is None and not titlequarters \
         and not sides and not column and not paper.four and not third and kind not in ("plain", "lead", "thirdtop") and not two_columns_only(paper, d)
     # IOS_UNDER: the "iosunder" window reads the page as the Independent's: one clue column right of the grid, the lists' first two
     # under it (indy_under), the strip right of the grid its roomy span.
