@@ -12,7 +12,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "held page whose stored copy and last reading together already file whole, read again to file it"
-REREAD = "2026-12-19T12:45:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-19T12:38:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 _IDS = None
 
 
