@@ -13,7 +13,7 @@ measures the same shape is offered the window by the read itself when it is read
 from fix_reasons import Reason
 
 TEXT = "TLS page refused no reading parses, its grid left of the title (the larger lattice) read as the grid since"
-REREAD = "2026-12-19T19:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-19T18:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
