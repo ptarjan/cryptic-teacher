@@ -22029,7 +22029,30 @@ def merged_read(verdict, puzzle, v, p, asked):
         got["blank"] = blank
     got["agreed"] = sum(1 for e in out["entries"] if text(e))
     got["vlmMerged"] = sorted(took)
-    return got, out
+    return merged_cuts(got, verdict, out), out
+
+
+#: MERGED_CUTS (read-time, merged_read; any paper): the merged puzzle's cutClues are judged on the text it holds. `got` is the VLM pass's verdict,
+#: so it carried that pass's cutClues, judged on the VLM pass's clue text; the merged puzzle holds that text only for the lights it took, the
+#: readers' own for the rest. A light the VLM pass found cut but the readers' text holds whole stayed "cut" and held the page unfiled for good
+#: (telegraph-10462: 23-across and 30-across, "0 blank, unfiled"; a third of 80 cut verdicts of 12-18/19 named a light the stored text does
+#: not show cut). The readers' own cuts the VLM pass's verdict left out are named too. A light still cut on the text that files stays cut.
+MERGED_CUTS = True
+
+
+def merged_cuts(got, verdict, out):
+    """`got` (merged_read's verdict) with cutClues those cuts_of finds on the merged puzzle `out`, the page's cached readers' judgement of the
+    text it files: the lights cut in either pass that are still cut, the lights cut in neither pass that now are. A page whose cuts came from the
+    archive's own text (nationCheck flagged) is left as it was; so is one with no cutKey (neither pass held a cut clue)."""
+    key = got.get("cutKey") or verdict.get("cutKey")
+    flagged = any(str(v.get("nationCheck") or "").startswith("flagged") for v in (got, verdict))
+    if not MERGED_CUTS or not key or flagged:
+        return got
+    cut = cuts_of(key, out)
+    got = {k: v for k, v in got.items() if k not in ("cutClues", "cutKey")}
+    if cut:
+        got["cutClues"], got["cutKey"] = cut, key
+    return got
 
 
 def disagreeing(verdict):
@@ -45595,6 +45618,7 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
             keep_held_annotations(puzzle, held_file)
         else:
             kept = keep_held_clues(puzzle, held_file)
+            kept += whole_copy_kept(puzzle, held_file, verdict, kept)
             keep_held_annotations(puzzle, held_file)
         # A preamble the held file holds (printed, or filed by hand) is never lost or replaced by a reread.
         if held_file.get("preamble"):
@@ -46424,6 +46448,47 @@ def joined_unfiled(puzzle, old, verdict=None):
     if not take and not cut & {*back, *kept}:
         return None
     return joined, sorted({*back, *kept})
+
+
+#: WHOLE_COPY_KEPT (decide, the reading that replaces a stored copy; any paper): a clue of the copy the page's cached readers do not show cut stays
+#: where the reading's clue for that light is one they show cut. improves() has no word for a cut, and keep_held_clues lets a reading's clue
+#: through where the counts differ or it only drops words, so a whole clue of a copy could be replaced by a cut one (sundaytel-1877's 4-down read
+#: "get stuck track" for the readers' "get stuck in a"). The verdict's cutClues are judged again on what is filed (cut_rejudged).
+WHOLE_COPY_KEPT = True
+
+
+def whole_copy_kept(puzzle, old, verdict, kept=()):
+    """[lights] where `puzzle` (a reading about to replace the copy `old`) has a clue cut (verdict["cutClues"]) and `old` a clue with words the
+    cached readers do not show cut: `old`'s clue is laid back, in place, and the verdict's cutClues judged again. A held clue with a fault, a
+    repeat or a stray word (the lost lights of keep_held_clues) or a named light's is no clue to lay back."""
+    cut, key = verdict.get("cutClues") or [], verdict.get("cutKey")
+    if not WHOLE_COPY_KEPT or not cut or not key or (old.get("source") or {}).get("acquiredBy") != TOOL \
+            or trove_solution_ocr.puzzle_grid(old) != trove_solution_ocr.puzzle_grid(puzzle):
+        return []
+    from fetch_puzzle import duplicated_clues
+    lost = {i for ids in duplicated_clues(old["entries"], times=(old.get("source") or {}).get("publisher") == "Times")
+            for i in ids} | strayed(old, spaces=False) | set(faults(old))
+    still = set(cuts_of(key, old))
+    was = {entry_id(e): e for e in old["entries"]}
+    laid = []
+    for e in puzzle["entries"]:
+        lid, h = entry_id(e), was.get(entry_id(e))
+        text = ((h or {}).get("clue") or {}).get("text") or ""
+        if lid not in cut or lid in kept or h is None or lid in lost or lid in still or not text.strip() or ocr_clues.bled(text) \
+                or ((e.get("clue") or {}).get("enumeration") and (h["clue"].get("enumeration") or "") != e["clue"].get("enumeration")):
+            continue
+        e["clue"] = copy.deepcopy(h["clue"])
+        if h.get("annotation"):
+            e["annotation"] = h["annotation"]
+        laid.append(lid)
+    if laid:
+        left = cut_rejudged(verdict, puzzle, set(laid))
+        if left:
+            verdict["cutClues"] = left
+        else:
+            del verdict["cutClues"]
+        verdict["heldClues"] = sorted({*verdict.get("heldClues", ()), *laid})
+    return laid
 
 
 def cut_rejudged(verdict, puzzle, replaced):
