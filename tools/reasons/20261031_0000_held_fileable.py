@@ -17,7 +17,7 @@ from fix_reasons import Reason
 
 TEXT = "held page whose stored copy and last reading together already file whole, read again to file it"
 REREAD = "2026-12-19T12:38:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
-MORE_REREAD = "2026-12-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+MORE_REREAD = "2026-12-19T23:08:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 MORE_KINDS = ("union", "whole")  # the second column of tools/data/held_fileable_ids.tsv for the rows MORE added
 _IDS = None
 
