@@ -60,7 +60,7 @@ downloads.disk_missing = lambda: False  # nor whether the media disk is on: CI h
 f._held_folders = lambda series: {}
 eq.cpu_gate_reader = lambda: 0.0  # this host's load must not gate the tests' starts
 eq.idle_gate_reader = lambda: 1e6  # nor its idle cores
-# nor its free memory: mem_gate.room's real MemAvailable (3 GB floor + 600 MB a unit) held starts on a
+# nor its free memory: mem_gate.room's real MemAvailable (its floor + 600 MB a unit) held starts on a
 # loaded CI runner past the kill case's 300 s release (run 40388294193). Cases that test the gate set their own.
 eq.mem_gate_reader = lambda: 1 << 40
 os.environ["CT_UNIT_CEILING_FILE"] = "/nonexistent/unit_ceiling"  # nor a live ceiling override file
@@ -3048,7 +3048,7 @@ check("three processes' nine requests are paced 0.3s apart between them", (9, Tr
 import mem_gate as mg
 G = 1 << 30
 check("room: plenty available starts", True, mg.room(0, lambda: 16 * G))
-check("room: below floor plus a unit does not", False, mg.room(0, lambda: 3 * G))
+check("room: below floor plus a unit does not", False, mg.room(0, lambda: mg.FLOOR + mg.UNIT // 2))
 check("room: units begun this pass count against it", (True, True, False),
       tuple(mg.room(n * mg.UNIT, lambda: mg.FLOOR + int(2.5 * mg.UNIT)) for n in (0, 1, 2)))
 check("ceiling_step: low RAM or hot CPU steps down, roomy and cool up, else holds, clamped 8..24",
@@ -3672,8 +3672,8 @@ _headroom_was = mg.cached_headroom
 mg.cached_headroom = lambda: 2 * G
 check("2 GB of room headroom takes a 1 GB unit, not a 2 GB one", (True, False), (mg.room(unit=G), mg.room(unit=2 * G)))
 mg.cached_headroom = _headroom_was
-_mi.write_text(f"MemAvailable: {2 * G >> 10} kB\n")
-check("calm but under 3 GB available: no room", False, mg.room())
+_mi.write_text(f"MemAvailable: {mg.FLOOR >> 10} kB\n")
+check("calm but only the floor available: no room", False, mg.room())
 # the unit-children ceiling: 5 queued reads, ceiling 2, never more than 2 at once
 _mi.write_text(f"MemAvailable: {16 * G >> 10} kB\n")
 os.environ["CT_UNIT_CEILING"] = "2"
