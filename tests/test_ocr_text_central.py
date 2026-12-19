@@ -59,7 +59,6 @@ ALLOWED = {
     ("gale_listener.py", "lookalike"): "Greek-to-Latin comparison key between two readings; never written back",
     ("gale_listener.py", "<module>"): "the LOOKALIKE comparison table lookalike() uses",
     ("file_archive_org_puzzles.py", "<module>"): "HEADING_DIGITS: a heading's misread figures for its puzzle number (int), never clue text",
-    ("file_archive_org_puzzles.py", "nation_hyphen_numbers"): "NATION_FIGURES: a Nation heading's misread figures for its puzzle number (int), never clue text",
     ("file_archive_org_puzzles.py", "cited_figures_agree"): "comparison key: a heading's misread figures against the cited puzzle number; never written back",
     ("file_archive_org_puzzles.py", "alike_word"): "comparison key: whether a reread and an OCR reader differ in no more than lookalikes; the text kept is the reread's own, never the folded one",
     ("apply_solution.py", "_fold"): "folds an answer to a lookup key (definitions.LOOKALIKES); answers, not clue text",
