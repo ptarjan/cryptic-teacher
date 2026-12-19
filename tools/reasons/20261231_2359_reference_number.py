@@ -13,7 +13,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page left unfiled with one clue refused as holding a clue number, where the number is a reference two readers print inside the clue, read again with the number kept as printed"
-REREAD = "2026-12-19T22:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-19T20:43:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 _IDS = None
 
 

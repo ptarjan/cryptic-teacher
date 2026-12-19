@@ -14,7 +14,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page left unfiled with one blank clue the VLM's stored pick reads right, which held() overrode with a reader's stray letter or refused for its letter-spaced word"
-REREAD = "2026-12-19T21:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-19T20:43:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 _IDS = None
 
 
