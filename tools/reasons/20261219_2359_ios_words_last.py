@@ -10,7 +10,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Independent on Sunday page whose only blocker was a count of words in its enumeration (12, 2 words), read again to file it"
-REREAD = "2026-12-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-19T23:41:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 _IDS = None
 
 
