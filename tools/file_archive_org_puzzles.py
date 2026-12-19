@@ -8773,6 +8773,8 @@ def scan_anywhere(d):
     found = footer_titled(d, found)
     # No title read on a 1930-33 Gale Times page: its 1-3 digit title and solution heading, off the cached page reads.
     found = small_titled(d, found)
+    # No title read on a Nation page: a heading spelt "Cross-Word" (a hyphen), both page readers' cached reads agreeing (NATION_HYPHEN_READ).
+    found = nation_hyphen_titled(d, found)
     # No title read on a Gale Independent (daily) sports page: its heading off the cached strip reads (INDY_TITLED).
     found = indy_titled(d, found)
     # No title read on an archive.org Daily Telegraph page: its loosely read heading, numbered by its date.
@@ -12163,6 +12165,53 @@ def small_titled(d, found):
     return {**found, SMALL_READ: True, SMALL_FRAG: True, SMALL_FIGURES: True}
 
 
+#: NATION_HYPHEN_READ: the stamp of a scan (scan_anywhere's) of a Nation page no title was read on whose cached whole-page reads were looked
+#: over by nation_hyphen_titled, titled by them or not: its rescan is done.
+NATION_HYPHEN_READ = "nationHyphenRead"
+def nation_hyphen_titled(d, found):
+    """Scan `found` of Nation edition directory `d` with its puzzle titled from the whole-page reads its scans left in the crop cache
+    (never made here), where no title was read and no failure: the number of a line NATION_HYPHEN_TITLE matches that every page reader
+    (PAGE_READERS) reads on a leaf, within the paper's slack of its date's expected number (nation_expected_number); stamped
+    NATION_HYPHEN_READ either way. Two readers must agree, one reader's line titles nothing. Outside scan(), whose key a change there
+    would move; `d` None (a test) gives the page back."""
+    if d is None or found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
+            or paper_of(d).key != NATION.key:
+        return found
+    stamped = {**found, NATION_HYPHEN_READ: True}
+    try:
+        day = datetime.date.fromisoformat(str(found["date"]))
+        leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())})
+    except (OSError, ValueError, KeyError, TypeError):
+        return stamped
+    want = NATION.expected(day)
+    for leaf in leaves:
+        reads = nation_page_reads(f"{d.parent.name}_{d.name}_{leaf}")
+        if len(reads) < len(PAGE_READERS):
+            continue
+        seen = [nation_hyphen_numbers(printed_lines(words)) for words in reads.values()]
+        agreed = sorted(n for n in set.intersection(*(set(r) for r in seen)) if abs(n - want) <= NATION.slack)
+        if len(agreed) == 1:
+            n = agreed[0]
+            return {**stamped, "puzzles": [{"number": n, "leaf": leaf, "box": seen[0][n], "titleReadBy": sorted(reads)}],
+                    "solutions": [s for s in found.get("solutions") or () if s["number"] != n]}
+    return stamped
+
+
+def nation_page_reads(key):
+    """{reader: words} of the cached whole-page read (plain, else grid-first) of each PAGE_READERS reader of leaf `key`, mend_misreads
+    applied; a reader with none is left out."""
+    out = {}
+    for which in PAGE_READERS:
+        for tail in ("", ".gf"):
+            try:
+                words = json.loads((CROPS / "titles" / f"{key}_page.{reader_key(which)}{tail}.json").read_text())["words"]
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            out[reader_key(which)] = [(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5]
+            break
+    return out
+
+
 #: The key of a Gale Independent scan (scan_anywhere's) titled from the strip reads its scan left in the crop cache.
 INDY_TITLE_READ = "indyTitled"
 #: The key of a Gale Independent scan (scan_anywhere's) indy_titled looked its strip reads over, titled by them or not:
@@ -14790,6 +14839,28 @@ def tls_headings(lines, titles=()):
 #: list, "SOLUTION TO PUZZLE No. 186 / ACROSS:--1 ATMOSPHERE; 6 SMUT; ... DOWN:--1 ATTA; ...".
 NATION_TITLE = re.compile(r"^\W*cr[o0]ss\s?w[o0]rd\s+puzz\w{1,3}\W{0,3}(?:n[o0c]\W{0,3})?\s*" + SMALL_NUMBER + r"(.*)$",
                           re.IGNORECASE)
+#: A Nation heading as nation_headings reads it (NATION_TITLE), found anywhere in a line (a neighbouring column's words run on before it),
+#: with the word's halves joined by a hyphen, a space or nothing ("Cross-Word Puzzle No. 28" of the 1943-44 issues), "Puzzle" run on to the
+#: word or the number ("Cross-WordPuzzleNo.45by JACK BARRETT"), and the figures as a reader mistakes them (NATION_FIGURES: "1i50", "No.8o0").
+#: Kept apart from NATION_TITLE, which scan()'s key and solution_key hash.
+NATION_HYPHEN_TITLE = re.compile(r"(?:^|\W)cr[o0]ss[\s-]?w[o0]rd\s*puzz\w{1,3}\W{0,3}(?:n[o0c]\W{0,3})?\s*([\dIl|iTSOoz][\dIl|iTSOoz,.]{1,5})(?![\dIl|iTSOoz])",
+                                 re.IGNORECASE)
+#: The digits a reader mistakes in a figure: I, l, i, | and T for 1, O and o for 0, S for 5, z for 2.
+NATION_FIGURES = str.maketrans("Il|iTOoSsZz", "11111005522")
+
+
+def nation_hyphen_numbers(lines):
+    """{number: box} of each line of `lines` holding a NATION_HYPHEN_TITLE heading, its figures read through NATION_FIGURES (three or four
+    of them: a Nation number)."""
+    out = {}
+    for ws in lines:
+        m = NATION_HYPHEN_TITLE.search(" ".join(w[4] for w in ws))
+        digits = re.sub(r"\D", "", m.group(1).translate(NATION_FIGURES)) if m else ""
+        if 1 <= len(digits) <= 4:
+            out.setdefault(int(digits), box_of(ws))
+    return out
+
+
 NATION_SOLUTION = re.compile(r"^\W*s[o0][l1]ut[il1][o0]n\W{0,3}(?:(?:t[o0]|of)\s+)?(?:puzz\w{1,3}\W{0,3})?"
                              r"(?:n[o0c]\W{0,3})?\s*" + SMALL_NUMBER + r"\W{0,3}\w?\W*$", re.IGNORECASE)
 #: Dated printed numbers (tools/nation_anchors.py: read off the issues' own text 1943-11 to 1949-12, two a week for a month, and
