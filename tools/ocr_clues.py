@@ -3559,7 +3559,8 @@ def bled(text, printed=()):
     bracket or brace (a misread count or speck). No OCR filer writes such a
     clue (scan_queue.file_puzzle)."""
     text = text or ""
-    m = NUMBERED_IN.search(text)
+    # A number the clue's asPrinted keeps ("24" of "24 English trees": a reference to a light) is the clue's own words.
+    m = next((m for m in NUMBERED_IN.finditer(text) if re.match(r"\s*(\d+)", m.group()).group(1) not in printed), None)
     if m:
         return f"holds a clue number and text: {text[m.start():m.end() + 12].strip()!r}"
     m = PAGE_TEXT.search(text)

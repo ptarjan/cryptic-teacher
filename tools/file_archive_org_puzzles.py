@@ -28223,7 +28223,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             + torn_count_held(t, sum(lengths.get(i, 0) for i in g or [lid]))
             + agreed_tokens(t, {who: [r for r, _ in ocr_clues.readings_for({who: tx}, lid, parse)] for who, tx in read.items()})
             or (name_held(t, [r for r, _ in ocr_clues.readings_for(read, lid, parse)]) if lid in quoted else []))}
-        laid, blank = unfit_blanked(laid, blank, lengths, alike)
+        laid, blank = unfit_blanked(laid, blank, lengths, alike, read)
         alike = {lid: got for lid, got in alike.items() if lid not in blank}
         if paper.four:
             # The counts were the grid's, not the paper's: filed without.
@@ -32510,14 +32510,54 @@ def clue_number_mended(text, enum, cells, lid, printed=()):
     return out, shown
 
 
-def unfit_blanked(laid, blank, lengths, printed=None):
+def reference_numbers(text, lid, laid, lengths, readers):
+    """The numbers (str) of `text` that NUMBERED_IN takes for a clue's number but that are the clue's own words (REFERENCE_NUMBER), or None
+    when any such number is a clue run in. A number is a reference when (a) no count stands before it (a clue ends at its count: a number
+    after one opens the next clue), (b) the grid has no light of that number, or the light has a clue of its own laid on this page and the
+    words after the number are not that clue's opening ("2 Derry Street" is not 2's clue, "22 Affected by" is: 22's clue is "Affected by ..."),
+    (c) it is no heading ("ACROSS 1 Dog"), and (d) two of `readers` (their column texts) print it where the text has it: a leading number after
+    the light's own ("7 24 English trees"; a clue wearing another's number has no own number before it), a number inside the clue before
+    the same word."""
+    found = list(clue_text.NUMBERED_IN.finditer(text or ""))
+    if not found:
+        return None
+    numbers = {int(k.split("-")[0]) for k in lengths}
+    own = lid.split("-")[0]
+    way = lid.split("-")[1]
+    listed = sorted(int(k.split("-")[0]) for k in lengths if k.endswith("-" + way))
+    around = {n for n in (max((n for n in listed if n < int(own)), default=None), min((n for n in listed if n > int(own)), default=None))
+              if n is not None}  # the clues either side of this one in its list: a number among them is the neighbour's, run in
+    out = []
+    for m in found:
+        number = re.match(r"\s*(\d+)", m.group()).group(1)
+        before, after = text[:m.start()], text[m.start() + len(m.group()) - 2:]
+        if number in (own, "0", "1") or int(number) in around or re.search(clue_text.COUNT_IN, before) or re.search(r"(?i)\b(?:across|down)\W*$", before):
+            return None
+        theirs = [clue_text_of for k, (clue_text_of, _, _) in laid.items()
+                  if k != lid and k.split("-")[0] == number and (clue_text_of or "").strip()]
+        if int(number) in numbers and not theirs:
+            return None  # the light has no clue of its own here: the clue run into this one is its
+        head = lambda t: re.findall(r"[a-z]+", str(t).lower())[:2]
+        if any(head(after) == head(t) for t in theirs):
+            return None
+        first = re.match(r"[A-Za-z]{2,}", after.strip())
+        lead = not before.strip()
+        want = rf"(?<!\d){own}\.?\s+{number}\.?\s+{re.escape(first.group()[:4])}" if lead and first else \
+            rf"(?<!\d){number}\.?\s+{re.escape(first.group()[:4])}" if first else None
+        if not want or sum(bool(re.search(want, str(t), re.I)) for t in (readers or {}).values()) < 2:
+            return None
+        out.append(number)
+    return out
+
+
+def unfit_blanked(laid, blank, lengths, printed=None, readers=None):
     """(laid, blank) with each clue complete() would refuse filed blank and
     why in `blank`, so a puzzle with an empty `blank` is complete: a clue
     ocr_clues.fault refuses (its count kept when it fills the light), one
     with a word ocr_clues.suspect flags, and each light of `lengths` with
     no text that is no linked clue's tail ("See 1"). `printed` ({light:
     tokens}) holds what each clue's `asPrinted` will keep."""
-    printed = printed or {}
+    printed = {} if printed is None else printed
     laid, blank = dict(laid), dict(blank)
     tails = {t for _, _, group in laid.values() for t in (group or [])[1:]}
     for lid in lengths:
@@ -32540,6 +32580,11 @@ def unfit_blanked(laid, blank, lengths, printed=None):
         if why and why.startswith("holds a clue number") and (cut := clue_number_mended(text, enum, cells, lid, printed.get(lid, ()))):
             laid[lid] = (cut[0], cut[1], group)
             continue
+        if why and why.startswith("holds a clue number") and (refs := reference_numbers(text, lid, laid, lengths, readers)):
+            kept = [*printed.get(lid, ()), *refs]
+            if not unfit_held(text, enum, cells, kept):
+                printed[lid] = kept  # REFERENCE_NUMBER: asPrinted keeps the number, bled() takes it as the clue's words
+                continue
         if why:
             laid[lid] = ("", None if why.startswith("its count") else enum, group)
             blank[lid] = why
