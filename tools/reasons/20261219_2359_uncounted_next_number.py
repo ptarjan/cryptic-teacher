@@ -17,7 +17,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "page refused for a count that is the next clue's number (a print with no counts), or a count joined with 'and' read as its tail, read since with the next number kept as the clue's number"
-REREAD = "2026-12-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-19T18:51:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 #: "9-across: the enumeration reads as ['10'], the grid holds 5 letters": (clue number, the one figure read as its count)
 BORROWED = re.compile(r"(\d+)-(?:across|down): the enumeration reads as \['(\d+)'\]")
