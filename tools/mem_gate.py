@@ -48,8 +48,10 @@ from pathlib import Path
 
 #: Memory (bytes) that must stay available after a start, and one unit's share
 #: (CT_MEM_FLOOR overrides: tests run ticks on a host whose own memory must
-#: not gate them).
-FLOOR = int(os.environ.get("CT_MEM_FLOOR") or 3 << 30)
+#: not gate them). 12-19: 3 GB held the desktop at 10 units with 4.5-6 GB available, no swap and a
+#: third of its CPU idle: a step up already keeps the 95% fall (about 2 GB) on top of this, and the
+#: swap and fault step-downs catch the rest.
+FLOOR = int(os.environ.get("CT_MEM_FLOOR") or 2 << 30)
 UNIT = 600 << 20
 UNIT_MIN = 128 << 20
 #: Runnable processes per core past which no unit starts: 2 keeps a 4-core
