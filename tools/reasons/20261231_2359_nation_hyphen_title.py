@@ -13,7 +13,7 @@ specific reason (decided by the row's own scan: no year gate); a page the fix ca
 from fix_reasons import Reason
 
 TEXT = "Nation page read with no title found (wholeUntitled, no verdict), whose heading prints Cross-Word with a hyphen, titled again"
-REREAD = "2026-12-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-19T15:43:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def rescan(row):
