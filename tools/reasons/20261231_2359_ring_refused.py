@@ -25,7 +25,7 @@ def due(row):
     import edition_commit
     import file_archive_org_puzzles as fa
     row = edition_commit.full_row(row) if row else row
-    if not row or "inputs" not in row or not fa.clues_above_page(fa.paper_of(Path(row["edition"]))) \
+    if not row or "inputs" not in row or not row.get("edition") or not fa.clues_above_page(fa.paper_of(Path(row["edition"]))) \
             or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)) or fa.specific_fix_reason(row):
         return False
     return any(v.get("cause") == "no-reading-parses" and v.get("refused") and fa.RING_ALT not in (v.get("windowsRefused") or {})
