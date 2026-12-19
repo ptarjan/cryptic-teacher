@@ -7728,14 +7728,13 @@ def tidy(text, ones=True):
 #: is one bracket the clue parse ends the clue at, but a bracket opened fullwidth, broken over two lines or longer than twelve characters
 #: with a word count in front was read as its tail, "and 2)", the clue the figure 2 for a count, so the list stopped "cannot find a clue
 #: number at: ' and (2)'" or the clue was refused for a count that fits no light (the Nation's 1943-49 pages). Written as one round bracket
-#: of figures and its "and" ("(8,2 and 4)"), which enum_readings reads as no count, as it reads "(3 and 2)" printed plainly: the light
-#: takes its count from the grid. A bracket holding anything but figures, an optional word count and "and" between two figures is left as printed.
+#: of figures ("(8,2,4)"), a count the light must fit like any other. A bracket holding anything but figures, an optional word count and "and" between two figures is left as printed.
 AND_COUNT = re.compile(r"[(\uff08]\s*(?:(?:one|two|three|four|five|six|seven|eight|nine|\d{1,2})\s+words?\s*[,.:;-]?\s*)?"
                        r"(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*(?:and|&)\s*(\d{1,2})\s*[)\uff09]", re.IGNORECASE)
 
 
 def and_counts(text):
-    """`text` with each AND_COUNT bracket as one round bracket of its figures ("(8,2 and 4)")."""
+    """`text` with each AND_COUNT bracket as one round bracket of its figures ("(8,2,4)")."""
     def figures(m):
         return "(" + "".join(m.group(1).split()) + "," + m.group(2) + ")"
     return AND_COUNT.sub(figures, text)
