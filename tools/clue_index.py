@@ -38,6 +38,7 @@ MIN_CLUES = 6
 #: is a mis-filed copy of the other.
 REPRINTS = {
     frozenset(pair): why for pair, why in (
+        (("ftcryptic-2961", "ftcryptic-3935"), "the Financial Times of 1975-12-20, re-run on 1979-03-30 with six clues reworded"),
         (("ftcryptic-2817", "ftcryptic-3751"), "the Financial Times of 1975-07-01, re-run on 1978-08-22 with five clues rewritten"),
         (("times-25205", "times-25451"), "the Times of 2012-07-03, re-run on 2013-04-17 with five clues rewritten (7 across HOB became HUB)"),
         (("book-17061", "ftcryptic-1873"), "Financial Times of 1972-05-18, reprinted in the Penguin Book of Financial Times Crosswords vol 1 No 61"),
