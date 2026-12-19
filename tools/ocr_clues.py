@@ -5160,6 +5160,27 @@ def candidates(texts, lid, parse):
     return out
 
 
+def _fold_looks(word):
+    """`word` in lower case with the lookalikes folded (1, l, i, ! and | are i; 0 is o): how a reader prints a letter."""
+    return re.sub(r"[1li!|]", "i", re.sub(r"[^\w!|]", "", word.lower())).replace("0", "o")
+
+
+def respaced_pick(text, cands):
+    """The pick `text` with each letter-spaced word it prints ("A l l o w Henry", spaced_runs) closed up when an OCR
+    reading in `cands` (each one's text for the clue) prints a token that is that word but for lookalike letters
+    ("A110W"): the model and a reader are then the two readings of the word, its letters the reader's, only the spacing
+    differs. Text with no such word is returned as it was."""
+    raw = (text or "").split()
+    runs = spaced_runs(raw) if raw else []
+    theirs = {_fold_looks(t) for c in cands for t in strip_count(c).split()}
+    runs = [(i, j, w) for i, j, w in runs if _fold_looks(w) in theirs]
+    if not runs:
+        return text
+    for i, j, w in reversed(runs):
+        raw[i:j] = [w]
+    return " ".join(raw)
+
+
 def held(text, cands):
     """The VLM's pick `text` held to the readings `cands` (each one's text
     for the clue) word by word, or "" when it cannot be: a word suspect()
@@ -5168,6 +5189,7 @@ def held(text, cands):
     has, where every reading has one known word a letter from it, takes
     that word ("gain" where all read "gait"). A pick most of whose words
     no reading has within a letter is another clue's, and fails."""
+    text = respaced_pick(text, cands)
     words = list(re.finditer(r"[A-Za-z]+(?:'[A-Za-z]+)?", text or ""))
     if not words:
         return text or ""
@@ -5190,7 +5212,8 @@ def held(text, cands):
                 return ""
             new = max(got, key=lambda v: (got.count(v), similar(v, a)))
         elif theirs and a not in there[i] and len(there[i]) == len(theirs) \
-                and len(set(there[i])) == 1 and known(there[i][0]) and within_one(a, there[i][0]):
+                and len(set(there[i])) == 1 and known(there[i][0]) and within_one(a, there[i][0]) \
+                and not suspect(there[i][0]) and a.replace("'", "") != there[i][0]:
             new = there[i][0]
         if new != a:
             new = new.capitalize() if w[:1].isupper() else new
