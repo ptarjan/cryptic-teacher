@@ -121,6 +121,24 @@ check("group_of splits an unnumbered page", F.group_of("GaleTelegraph1926UKEngli
 check("group_of keeps a numbered page in its decade", F.group_of("GaleTelegraph1928UKEnglish/1928-03-02") == "GaleTelegraph 1920s")
 F._SHAPES.clear()
 
+# A page whose citation names no crossword to read (an article, a letter, the Saturday Children's puzzle) is a group of its own
+# too, ahead of "prints no number" (it has none), but a numbered citation under a wrong "grid": false is a puzzle's page.
+G = F.gale_citation
+check("names_no_puzzle: an article Gale gives no grid", G.names_no_puzzle([{"cited": "Slow-Work Crosswords", "grid": False}]))
+check("names_no_puzzle: the Children's Crossword Puzzle", G.names_no_puzzle([{"cited": "Children's Crossword Puzzle", "grid": True}]))
+check("names_no_puzzle: a crossword with a grid is a puzzle's page", not G.names_no_puzzle([{"cited": "'The Daily Telegraph' Crosswords", "grid": True}]))
+check("names_no_puzzle: a numbered citation with grid false is a puzzle's page",
+      not G.names_no_puzzle([{"cited": "Crossword Puzzle No. 2,109", "grid": False}]))
+check("names_no_puzzle: the Children's with another page's puzzle", not G.names_no_puzzle([{"cited": "Children's Crossword Puzzle"}, {"cited": "Crossword Puzzle No. 2,109"}]))
+check("names_no_puzzle: no citation at all", not G.names_no_puzzle([{"file": "x"}]) and not G.names_no_puzzle([]) and not G.names_no_puzzle(None))
+F._SHAPES["GaleTelegraph1933UKEnglish/1933-04-15"] = True
+F._PUZZLELESS["GaleTelegraph1933UKEnglish/1933-04-15"] = True
+check("group_of splits a page naming no crossword from the unnumbered ones", F.group_of("GaleTelegraph1933UKEnglish/1933-04-15") == "GaleTelegraph 1930s" + F.NO_PUZZLE)
+F._SHAPES["GaleTelegraph1933UKEnglish/1933-04-18"] = True
+check("group_of keeps an unnumbered page that names a crossword apart", F.group_of("GaleTelegraph1933UKEnglish/1933-04-18") == "GaleTelegraph 1930s" + F.NO_NUMBER)
+F._SHAPES.clear()
+F._PUZZLELESS.clear()
+
 # The Nation's editions (NationScans<year>/<day>) are a group of their own per decade and run behind every other
 # paper's never-read pages (edition_queue.behind_last puts them last first): their scouts still lead, the rest stay last.
 nation = [page("nationmag", "NationScans1946", f"1946-{1 + i // 28:02d}-{1 + i % 28:02d}") for i in range(30)]

@@ -55,6 +55,16 @@ def grid_rows(rows):
     return sum(1 for row in rows if isinstance(row, dict) and row.get("grid", True) and not OTHER.search(row.get("cited") or ""))
 
 
+def names_no_puzzle(rows):
+    """Whether the page `rows` (a sources-*.json) cite no crossword to read: some citation, none of them a crossword with a grid (grid_rows
+    0: Gale's "grid" false, or another puzzle's, the Children's) and none a numbered one ("Crossword Puzzle No. 2,109" under a wrong
+    "grid": false is a puzzle's). The page is a crossword article, a letter or a book advertisement, or the Saturday Children's puzzle.
+    12-19: 43 of the 72 empty-scan first reads of Gale Telegraph 1930s were such pages, 0 of 724 filed ones (0 of 529 Telegraph pages
+    sampled from all years; 1 of 1,500 pages of every Gale paper)."""
+    cited = [row for row in rows if isinstance(row, dict) and row.get("cited")] if isinstance(rows, list) else []
+    return bool(cited) and grid_rows(rows) == 0 and all(parse(row.get("cited")) is None for row in cited)
+
+
 #: The fixed day issues are counted from (any: only differences count).
 EPOCH = datetime.date(1920, 1, 5)
 

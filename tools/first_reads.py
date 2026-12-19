@@ -43,6 +43,8 @@ import threading
 import time
 from pathlib import Path
 
+import gale_citation
+
 #: A group is scouted until it has this many first reads with an outcome (and only when it has more unread pages).
 TARGET = 5
 #: Pages of one group scouted per plan pass.
@@ -70,6 +72,9 @@ def shapes_path():
 _SHAPES = {}
 _SHAPES_LOADED = []
 NO_NUMBER = " (citation prints no number)"
+#: {edition rel: whether Gale's index cites no crossword to read (gale_citation.names_no_puzzle)} of the pages seen so far (puzzleless_path keeps it).
+_PUZZLELESS = {}
+NO_PUZZLE = " (citation names no crossword)"
 
 
 def unnumbered(sources):
@@ -80,9 +85,18 @@ def unnumbered(sources):
     return bool(cited) and not any(re.search(r"\d", c) for c in cited)
 
 
+def puzzleless_path():
+    return shapes_path().with_name("first_reads_puzzleless.json")
+
+
 def _load_shapes():
     if not _SHAPES_LOADED:
         _SHAPES_LOADED.append(True)
+        try:
+            data = json.loads(puzzleless_path().read_text())
+            _PUZZLELESS.update({k: bool(v) for k, v in data.items()} if isinstance(data, dict) else {})
+        except (OSError, ValueError):
+            pass
         try:
             data = json.loads(shapes_path().read_text())
             _SHAPES.update({k: bool(v) for k, v in data.items()} if isinstance(data, dict) else {})
@@ -96,7 +110,7 @@ def warm_shapes(rels, root, budget_s=5.0, clock=time.monotonic):
     _load_shapes()
     end, new = clock() + budget_s, 0
     for rel in rels:
-        if rel in _SHAPES or not rel.startswith("Gale"):
+        if (rel in _SHAPES and rel in _PUZZLELESS) or not rel.startswith("Gale"):
             continue
         if clock() > end:
             break
@@ -108,14 +122,16 @@ def warm_shapes(rels, root, budget_s=5.0, clock=time.monotonic):
         except (OSError, ValueError):
             continue
         _SHAPES[rel] = unnumbered(sources)
+        _PUZZLELESS[rel] = gale_citation.names_no_puzzle(sources)
         new += 1
     if new:
         try:
             path = shapes_path()
             path.parent.mkdir(parents=True, exist_ok=True)
-            tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
-            tmp.write_text(json.dumps(_SHAPES))
-            os.replace(tmp, path)
+            for path, shapes in ((path, _SHAPES), (puzzleless_path(), _PUZZLELESS)):
+                tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+                tmp.write_text(json.dumps(shapes))
+                os.replace(tmp, path)
         except OSError:
             pass
     return new
@@ -123,11 +139,12 @@ def warm_shapes(rels, root, budget_s=5.0, clock=time.monotonic):
 
 def group_of(rel):
     """A page's group: its series' decade (backlog_value.group), a page whose Gale citation prints no number a group of
-    its own (warm_shapes): its yield is measured apart from the decade's numbered pages (no paper or year named)."""
+    its own (warm_shapes), and so is a page whose citation names no crossword to read (an article, a letter, the Children's puzzle:
+    NO_PUZZLE): its yield is measured apart from the decade's numbered pages (no paper or year named)."""
     _load_shapes()
     m = re.match(r"([A-Za-z]+?)(\d{4})[A-Z]", rel)
     if m:
-        return f"{m[1]} {m[2][:3]}0s" + (NO_NUMBER if _SHAPES.get(rel) else "")
+        return f"{m[1]} {m[2][:3]}0s" + (NO_PUZZLE if _PUZZLELESS.get(rel) else NO_NUMBER if _SHAPES.get(rel) else "")
     m = re.search(r"(1[89]|20)\d\d", rel.rsplit("/", 1)[-1]) if "/" in rel else None
     return rel.split("/")[0].split(":")[0][:14] + (f" {m[0][:3]}0s" if m else "")
 
