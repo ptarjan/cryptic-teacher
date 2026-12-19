@@ -273,6 +273,7 @@ def section_archive_org(arg):
     M.write("ia-items", [{"key": "NewsUK1980UKEnglish", "editions": {}, "at": 1}])
     M.write("archiveorg-done", [])
     import edition_queue as eq, file_archive_org_puzzles as fa, fetch_archive_org_editions as fetch
+    fa.issue_held = lambda *a, **k: False  # the checkout holds a Times puzzle for this made-up edition's real date
 
 
     def readers():

@@ -37,6 +37,7 @@ f.trove_solution_ocr.filed_words = lambda: frozenset()  # no repo answer vouches
 # repeated clues set their own.
 f.trove_solution_ocr.corpus_words = lambda: frozenset()
 f.trove_solution_ocr.filed_clues = lambda: {}
+f.issue_held = lambda *a, **k: False  # nor its filed Times puzzles for the made-up editions planned here on real dates (test_issue_held.py has the rule)
 import grid_ocr_cache as _goc
 _goc.FRAMED_CACHE = Path(os.environ["TMP"]) / "framed"  # crop framings kept by tests' crops stay in TMP
 import ocr_clues

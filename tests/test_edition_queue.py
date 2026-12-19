@@ -3046,6 +3046,10 @@ check("three processes' nine requests are paced 0.3s apart between them", (9, Tr
 
 # ---- the memory gate: no start without room, running units untouched
 import mem_gate as mg
+_oom = Path(tempfile.mkdtemp()) / "oom_score_adj"
+eq.first_killed(_oom)
+check("a unit asks to be killed before the queue", "500", _oom.read_text())
+eq.first_killed("/nonexistent/oom_score_adj")  # a machine without the file: no error
 G = 1 << 30
 check("room: plenty available starts", True, mg.room(0, lambda: 16 * G))
 check("room: below floor plus a unit does not", False, mg.room(0, lambda: mg.FLOOR + mg.UNIT // 2))

@@ -208,6 +208,16 @@ def vlm_deferral(e):
     return f"deferred, the VLM is down ({e})"
 
 
+def first_killed(path="/proc/self/oom_score_adj"):
+    """Have the kernel, out of memory, kill this unit before the queue that started it: a killed unit is read again, a killed
+    queue stops every read (12-19 12:44: the queue's own process, the largest in the room, was the one killed)."""
+    try:
+        with open(path, "w") as f:
+            f.write("500")
+    except OSError:
+        pass  # no such file here (macOS)
+
+
 def unit_status(unit, run):
     """In the unit's own process: name it after `unit`, run() it and return
     its exit status (EXITS; 1 for an error, logged; "deferred" when its
@@ -219,6 +229,7 @@ def unit_status(unit, run):
     if titled():
         import setproctitle
         setproctitle.setproctitle(unit_title(unit))
+    first_killed()
     # SIGUSR2 prints every thread's stack to the unit's log: a unit grown past its memory says where
     # it is (py-spy may not attach here).
     faulthandler.register(signal.SIGUSR2, file=2, all_threads=True)
