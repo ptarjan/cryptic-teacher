@@ -14841,9 +14841,10 @@ NATION_TITLE = re.compile(r"^\W*cr[o0]ss\s?w[o0]rd\s+puzz\w{1,3}\W{0,3}(?:n[o0c]
                           re.IGNORECASE)
 #: A Nation heading as nation_headings reads it (NATION_TITLE), found anywhere in a line (a neighbouring column's words run on before it),
 #: with the word's halves joined by a hyphen, a space or nothing ("Cross-Word Puzzle No. 28" of the 1943-44 issues), "Puzzle" run on to the
-#: word or the number ("Cross-WordPuzzleNo.45by JACK BARRETT"), and the figures as a reader mistakes them (clue_text.digits_read, figures_like: "1i50", "No.8o0").
+#: word or the number ("Cross-WordPuzzleNo.45by JACK BARRETT"), and the figures as a reader mistakes them (clue_text.digits_read, figures_like: "1i50", "No.8o0");
+#: a figure on its own must be a digit ("No 5"), or the s of "Crossword Puzzles" would read as 5.
 #: Kept apart from NATION_TITLE, which scan()'s key and solution_key hash.
-NATION_HYPHEN_TITLE = re.compile(r"(?:^|\W)cr[o0]ss[\s-]?w[o0]rd\s*puzz\w{1,3}\W{0,3}(?:n[o0c]\W{0,3})?\s*([\dIl|iTSOoz][\dIl|iTSOoz,.]{1,5})(?![\dIl|iTSOoz])",
+NATION_HYPHEN_TITLE = re.compile(r"(?:^|\W)cr[o0]ss[\s-]?w[o0]rd\s*puzz\w{1,3}\W{0,3}(?:n[o0c]\W{0,3})?\s*([\dIl|iTSOoz][\dIl|iTSOoz,.]{1,5}|\d)(?![\dIl|iTSOoz])",
                                  re.IGNORECASE)
 
 

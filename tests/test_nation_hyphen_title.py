@@ -27,6 +27,7 @@ check("hyphenated heading (1943-09-04)", [28], numbers("Cross-Word", "Puzzle", "
 check("glued number", [28], numbers("Cross-Word", "Puzzle", "No.28"))
 check("spaced heading", [187], numbers("Crossword", "Puzzle", "No.", "187"))
 check("two words", [5], numbers("CROSS", "WORD", "PUZZLE", "No", "5"))
+check("a plural is no figure", [], numbers("Crossword", "Puzzles"))
 check("solution heading is no title", [], numbers("SOLUTION", "TO", "PUZZLE", "No.", "1152"))
 check("running text is no title", [], numbers("The", "Crossword", "Puzzle", "will", "appear"))
 check("no number is no title", [], numbers("Cross-Word", "Puzzle", "RECENTLY"))
