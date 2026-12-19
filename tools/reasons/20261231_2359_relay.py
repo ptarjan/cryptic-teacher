@@ -18,7 +18,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page held for a clue cut in a printed line whose whole lines both readers print, read again with the clue laid whole from them"
-REREAD = "2026-12-18T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-19T04:46:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 _IDS = None
 
 
