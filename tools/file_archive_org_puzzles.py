@@ -11689,6 +11689,19 @@ def cited_headings(lines, number):
         out.append((found[0], "across", cited_figures_agree(found[1], number)))
     elif found is not None:
         out.append((found[0], "across", False))
+    # CITED_WINDOWS: the heading as the tail of a line the column before it ran into ("strip and the Gulf of Akaba. Mr. No. 9711 ACROSS"),
+    # which telegraph_loose_heading's short-line rule drops: its figures are the tail's, a DOWN line at its height beside it.
+    quick = [box_of(ws) for ws in lines if QUICK_CAPTION.search(" ".join(w[4] for w in ws)) and len(" ".join(w[4] for w in ws)) < 30]
+    downs = [box_of(ws) for ws in lines if TELEGRAPH_DOWN_LINE.match(" ".join(w[4] for w in ws))]
+    for ws in lines:
+        if len(" ".join(w[4] for w in ws)) < TELEGRAPH_HEAD_LEN:
+            continue
+        tail = clue_text.heading_tail([w[4] for w in ws], TELEGRAPH_HEAD_LEN)
+        if tail is None:
+            continue
+        box = box_of(ws[tail[0]:])
+        if not on_quick_row_or_under(box, quick) and any(abs(dn[1] - box[1]) <= TELEGRAPH_PAIR_Y and dn[0] > box[0] for dn in downs):
+            out.append((box, "across", cited_figures_agree(tail[1], number)))
     for ws in lines:
         text = " ".join(w[4] for w in ws)
         if not CITED_TITLE_WORDS.search(text) or CITED_NOT_TITLE.search(text) or len(text) > 80:
@@ -11712,6 +11725,30 @@ def box_within(box, band):
     return band[0] <= cx <= band[2] and band[1] <= cy <= band[3]
 
 
+#: The stamp of a scan cited_titled made once cited_box also took, on a page with no lattice block, a heading its cited number's figures agree with
+#: from the page's cached window reads (cited_window_heading); a scan without it that titled none is scanned again when its number is settled
+#: (cited_windows_stale).
+CITED_WINDOWS = "citedWindows"
+
+
+def cited_window_heading(d, leaf, number):
+    """The box of a heading ("No. N ACROSS" over a DOWN line, cited_headings) whose figures agree with cited `number` in a cached window read
+    (the titles directory's strip and window reads of leaf `leaf` of `d`, both readers' whole-page reads too; none made here), else None."""
+    key = f"{d.parent.name}_{d.name}_{leaf}"
+    for path in sorted((CROPS / "titles").glob(f"{key}_*.json")):
+        if path.name.endswith(".gf.json") or not any(f".{reader_key(which)}." in path.name for which in PAGE_READERS):
+            continue
+        try:
+            words = json.loads(path.read_text())["words"]
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        words = [(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5]
+        for box, kind, agrees in cited_headings(printed_lines(words), number):
+            if agrees and kind == "across":
+                return box
+    return None
+
+
 def cited_box(d, leaf, number, paper, early=False):
     """(box, how) the title box of the page `d` leaf `leaf` whose puzzle is cited `number`, or (None, None) with no lattice block on it. In
     turn: a heading whose figures read as the number (the cached whole-page reads', else the bands round each ruled lattice block,
@@ -11733,7 +11770,9 @@ def cited_box(d, leaf, number, paper, early=False):
     heads = other_headed(blocks, other_series_titles(reads), lambda g: title_bands(img, g, True, paper.title_heights))
     blocks = [g for g in blocks if tuple(g) not in heads]
     if not blocks:
-        return None, None
+        # CITED_WINDOWS: no lattice block to read bands round, but a window read already cached holds the heading, its figures the number's.
+        box = cited_window_heading(d, leaf, number)
+        return (box, "the across heading its cited number's figures agree with, in a cached window read") if box else (None, None)
     key = f"{d.parent.name}_{d.name}_{leaf}"
     loose = []
     if early:
@@ -11779,8 +11818,8 @@ def cited_titled(d, found, early=False):
         leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())
                          if (d / f"leaf_{p['leaf']:04d}.jpg").exists()})
     except (OSError, ValueError, KeyError, TypeError):
-        return {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True}  # looked over: no second rescan (cited_stale, bracket_stale, closed_blocks_stale)
-    stamped = {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True}
+        return {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True, CITED_WINDOWS: True}  # looked over: no second rescan (cited_stale, bracket_stale, closed_blocks_stale)
+    stamped = {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True, CITED_WINDOWS: True}
     number, how = cited_settled(d, day, paper)
     if number is None:
         return found if early else stamped
@@ -11965,6 +12004,25 @@ def closed_blocks_stale(row):
     scan = (row or {}).get("scan") or {}
     rel = (row or {}).get("edition") or ""
     if not scan or not scan.get(CITED_READ) or scan.get(CLOSED_BLOCKS) or scan.get("failed") or row.get("verdicts") \
+            or scan.get("puzzles") or not rel.startswith("Gale"):
+        return False
+    paper = paper_of(rel)
+    if not cited_paper(paper) or row.get("scanKey") not in current_keys(paper):
+        return False
+    d = CACHE / rel
+    try:
+        return cited_settled(d, datetime.date.fromisoformat(d.name), paper)[0] is not None
+    except (OSError, ValueError):
+        return False
+
+
+def cited_windows_stale(row):
+    """Whether Gale ledger `row` holds a scan under a current key that cited_titled looked over (CITED_READ) and titled none (not failed, no
+    verdict, no puzzle) before it took a heading from the cached window reads (no CITED_WINDOWS), whose number the neighbouring issues settle
+    (cited_settled): scanned again once."""
+    scan = (row or {}).get("scan") or {}
+    rel = (row or {}).get("edition") or ""
+    if not scan or not scan.get(CITED_READ) or scan.get(CITED_WINDOWS) or scan.get("failed") or row.get("verdicts") \
             or scan.get("puzzles") or not rel.startswith("Gale"):
         return False
     paper = paper_of(rel)

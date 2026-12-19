@@ -1670,3 +1670,27 @@ def bars_read_as_ones(text):
     text = re.sub(r"(?<=\d)[!|](?=\s)", "1", text)
     text = re.sub(r"(?<![\w|!])[|!](?=\s*[A-Za-z])", "1 ", text)
     return re.sub(r"^\W{0,2}I(?=\s+[A-Z])", "1", text)
+
+
+#: A printed number-heading's ACROSS word, however garbled ("ACROSS", "ACR0SS", "ACKOSN"), at a line's end.
+HEADING_ACROSS = re.compile(r"(?i)a\w?[cr]\w{0,2}s\W*$")
+#: The word a "No. N ACROSS" heading starts with: its "No" (any misreading of it) or the first figure when the "No" was lost.
+HEADING_START = re.compile(r"(?i)^(?:n\w{0,2}\W{0,3})?[\dTIl][\d,.\-]*\W*$|^n\w{0,2}\W{0,3}$")
+
+
+def heading_tail(words, limit=30):
+    """(index, figures) of the "No. N ACROSS" heading that ends the printed line `words` (strings), a line the column before it ran into
+    ("strip and the Gulf of Akaba. Mr. No. 9711 ACROSS"): the first word, from the left, that starts a tail shorter than `limit`
+    characters ending in an ACROSS word, a "No"-like word or a figure first; `figures` the number read as figures only, at least two;
+    None when no such tail or no figures. Only the tail: the words before it are the column's own."""
+    for k, word in enumerate(words):
+        text = " ".join(words[k:])
+        if len(text) >= limit or not HEADING_START.match(word):
+            continue
+        if not HEADING_ACROSS.search(text):
+            return None
+        head = HEADING_ACROSS.split(text)[0]
+        figures = re.sub(r"\D", "", number_figures(re.sub(r"(?i)^\W*n\w{0,2}\W{0,3}\s*", "", head)))
+        return (k, figures) if len(figures) >= 2 else None
+    return None
+
