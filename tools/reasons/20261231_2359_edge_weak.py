@@ -15,7 +15,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page held for a word no print has or a line laid twice, read again with that clue asked of the image reader and no line laid on words the clue holds"
-REREAD = "2026-12-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-19T10:49:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 _IDS = None
 
 
