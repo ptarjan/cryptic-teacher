@@ -6,11 +6,13 @@ here in a child that exits, so its heap goes with it. edition_queue.plan_forked
 is the caller; it ships back what the parent reads from the caches the plan
 fills (fa._PLANNED_DIRS, the time of the last cache save)."""
 import ctypes
+import faulthandler
 import fcntl
 import os
 import pickle
 import signal
 import stat
+import sys
 import tempfile
 import threading
 import time
@@ -60,20 +62,174 @@ def tree_ticks(pid, depth=3):
     return total
 
 
+def tree_pids(pid, depth=3):
+    """`pid` and every process below it, as tree_ticks counts them."""
+    out = [pid]
+    if depth <= 0:
+        return out
+    try:
+        tids = os.listdir(f"/proc/{pid}/task")
+    except OSError:
+        return out
+    for tid in tids:
+        try:
+            with open(f"/proc/{pid}/task/{tid}/children") as f:
+                kids = [int(x) for x in f.read().split()]
+        except (OSError, ValueError):
+            continue
+        for kid in kids:
+            out.extend(tree_pids(kid, depth - 1))
+    return out
+
+
+def catches_usr2(pid):
+    """Whether process `pid` has a handler for SIGUSR2 (a plan child, which registers faulthandler's): one that has
+    none would be ended by the signal."""
+    try:
+        with open(f"/proc/{pid}/status") as f:
+            for line in f:
+                if line.startswith("SigCgt:"):
+                    return bool(int(line.split()[1], 16) >> (signal.SIGUSR2 - 1) & 1)
+    except (OSError, ValueError, IndexError):
+        pass
+    return False
+
+
+def wchans(pid):
+    """What each thread of `pid` waits in the kernel for ("futex_wait_queue" for a lock, "hrtimer_nanosleep" for a sleep),
+    as "name xN"."""
+    names = {}
+    try:
+        for tid in os.listdir(f"/proc/{pid}/task"):
+            try:
+                with open(f"/proc/{pid}/task/{tid}/wchan") as f:
+                    w = f.read().strip() or "-"
+            except OSError:
+                continue
+            names[w] = names.get(w, 0) + 1
+    except OSError:
+        pass
+    return ", ".join(f"{w} x{n}" for w, n in sorted(names.items()))
+
+
+def say(line):
+    print(f"{time.strftime('%H:%M:%S')} {line}", file=sys.stderr, flush=True)
+
+
+def dump_stacks(pid, why):
+    """Before a hung child is killed: each process of its tree that has faulthandler's SIGUSR2 handler writes every
+    thread's stack to its stderr (the queue's log), and a line says what each is waiting for in the kernel, so the next
+    hang names the line it stopped at. A hang that left no trace (four, each ten minutes of no CPU) could only be guessed
+    at."""
+    try:
+        pids = [p for p in tree_pids(pid) if catches_usr2(p)]
+        say(f"plan child {pid} hung ({why}); stacks of its {len(pids)} process(es) follow; kernel waits: "
+            + "; ".join(f"{p}: {wchans(p)}" for p in tree_pids(pid)))
+        for p in pids:
+            os.kill(p, signal.SIGUSR2)
+        time.sleep(2.0 if pids else 0)  # they write at once; the kill that follows must not cut a write short
+    except OSError:
+        pass
+
+
 def enabled():
     return os.environ.get("CT_PLAN_FORK", "1") not in ("", "0")
 
 
-def fresh_locks(locks):
-    """In the child, replace each (module, name) lock, or each lock in a dict, with a new one: a thread of the
-    parent may have held it at the fork, and nothing would ever release it here."""
-    for mod, name in locks:
-        cur = getattr(mod, name)
-        if isinstance(cur, dict):
-            for k in list(cur):
-                cur[k] = threading.Lock()
+#: The lock types (threading.Lock and RLock make these two).
+_LOCK_TYPES = (type(threading.Lock()), type(threading.RLock()))
+#: Seconds run() waits, in all, for the locks other threads hold to be let go before it forks (CT_PLAN_FORK_LOCK_WAIT).
+LOCK_WAIT = float(os.environ.get("CT_PLAN_FORK_LOCK_WAIT", "20"))
+#: The most members of a list or dict, and objects in all, module_locks looks into.
+_SCAN_MEMBERS = 2000
+_SCAN_OBJECTS = 20000
+
+
+def module_locks(extra=()):
+    """Every lock this repo's own modules keep: at module level, in a module-level list, dict or tuple, or in an attribute
+    of an object or class of the repo's own that a module holds (to three links), then each (module, name) of `extra`
+    (a lock, or a dict of them). A lock held by another thread at the fork stays held in the child, which waits for a thread that is not there
+    (a thread folding a ledger holds dir_cache's _SHARED_LOCK for seconds); a list kept by hand finds them one hang
+    at a time."""
+    here = os.path.dirname(os.path.abspath(__file__)) + os.sep
+    mods = [m for m in list(sys.modules.values())
+            if (getattr(m, "__file__", None) or "").startswith(here)]
+    ours = {m.__name__ for m in mods}
+    found, seen = {}, set()
+
+    def look(obj, depth):
+        t = type(obj)
+        if isinstance(obj, _LOCK_TYPES):
+            found[id(obj)] = obj
+            return
+        if depth <= 0 or id(obj) in seen or len(seen) > _SCAN_OBJECTS:
+            return
+        if t is dict and len(obj) <= _SCAN_MEMBERS:
+            inside = list(obj.values())
+        elif t in (list, tuple) and len(obj) <= _SCAN_MEMBERS:
+            inside = list(obj)
+        elif getattr(t, "__module__", None) in ours or (isinstance(obj, type) and obj.__module__ in ours):
+            inside = list(getattr(obj, "__dict__", {}).values())[:_SCAN_MEMBERS]
         else:
-            setattr(mod, name, threading.Lock())
+            return
+        seen.add(id(obj))
+        for v in inside:
+            look(v, depth - 1)
+
+    for m in mods:
+        for v in list(vars(m).values()):
+            look(v, 3)
+    for mod, name in extra:
+        cur = getattr(mod, name)
+        for lk in (cur.values() if isinstance(cur, dict) else [cur]):
+            found[id(lk)] = lk
+    return list(found.values())
+
+
+def hold_locks(locks, wait=None):
+    """Take every one of `locks` in this thread at once, trying again while another thread holds one (for at most `wait`
+    seconds, LOCK_WAIT): a thread that holds one is let finish what it is changing, so the child forks from state nobody
+    is in the middle of. None is waited for while the others are held (a thread that holds A and wants B could never
+    be let by one that holds B and waits for A), and the locks free when `wait` runs out are the ones given back:
+    the rest are the child's to make free (child_locks), a hung thread must not keep the plan from forking. Gives back
+    the locks taken. A plain lock this thread holds itself is never free: it costs `wait` and is made free in the child."""
+    end = time.monotonic() + (LOCK_WAIT if wait is None else wait)
+    while True:
+        taken = []
+        for lk in locks:
+            try:
+                if lk.acquire(blocking=False):
+                    taken.append(lk)
+            except Exception:
+                continue
+        if len(taken) == len(locks) or time.monotonic() >= end:
+            return taken
+        let_go(taken)
+        time.sleep(0.05)
+
+
+def let_go(taken):
+    """In the parent, after the fork: give back the locks hold_locks took."""
+    for lk in taken:
+        try:
+            lk.release()
+        except Exception:
+            pass
+
+
+def child_locks(locks, taken):
+    """In the child: let go of the locks it was forked holding (hold_locks'), and make free those a thread of the parent
+    held and left behind (nothing would ever release them here: the state they guarded may be half changed, but it
+    is a copy only this child reads, and a wait for them would never end)."""
+    mine = {id(lk) for lk in taken}
+    for lk in locks:
+        try:
+            if id(lk) in mine:
+                lk.release()
+            else:
+                lk._at_fork_reinit()
+        except Exception:
+            pass
 
 
 def drop_pipes():
@@ -105,11 +261,20 @@ def run(fn, locks=()):
         os.close(fd)
     except OSError as e:
         return "failed", f"no answer file ({type(e).__name__}: {e})"
+    every = module_locks(locks)
+    waited = time.monotonic()
+    taken = hold_locks(every)
+    if len(taken) < len(every):
+        say(f"plan fork: {len(every) - len(taken)} of {len(every)} locks still held by other threads after "
+            f"{time.monotonic() - waited:.0f}s; made free in the child")
     try:
         pid = os.fork()
     except OSError as e:
+        let_go(taken)
         os.unlink(path)
         return "failed", f"fork ({type(e).__name__}: {e})"
+    if pid != 0:
+        let_go(taken)
     if pid == 0:
         code = 1
         try:
@@ -117,8 +282,12 @@ def run(fn, locks=()):
                 ctypes.CDLL("libc.so.6").prctl(1, signal.SIGKILL)
             except (OSError, AttributeError):
                 pass
-            fresh_locks(locks)
+            child_locks(every, taken)
             drop_pipes()
+            try:  # a hang is looked at by the parent before it kills this child: SIGUSR2 writes every thread's stack to the log
+                faulthandler.register(signal.SIGUSR2, file=2, all_threads=True)
+            except (OSError, RuntimeError, ValueError):
+                pass
             if os.environ.get("CT_DROP_READ_CACHE", "1") != "0":
                 try:  # its reads leave ~3 GB in the VM's page cache, which Windows only gets back by a drop
                     import mem_frugal
@@ -175,6 +344,7 @@ def run(fn, locks=()):
             elif now - begun > CEILING:
                 why = f"timed out after {CEILING:.0f}s"
             if why:
+                dump_stacks(pid, why)
                 os.kill(pid, signal.SIGKILL)
                 try:
                     os.waitpid(pid, 0)
