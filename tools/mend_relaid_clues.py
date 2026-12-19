@@ -12,6 +12,7 @@ the text goes in through definitions.set_clue_text, and each mended light gets i
 queued for a redo as the other mends are.
 """
 import argparse
+import copy
 import json
 import re
 import sys
@@ -57,6 +58,24 @@ def stray_tail(old, new):
     return old.rstrip().endswith(("?", "!")) and bool(re.search(r"[?!] \w+$", new.rstrip()))
 
 
+def unheld(raw, held):
+    """`held` (the laid clue after the filer's _held_spelling) with each word that spelling swapped for a filed word a letter off put back as the
+    readers print it where that word is a known one: _held_spelling keeps the filed spelling against a slip both readers share ("quarreis"), but
+    a readers' word that is a word stands for the print, and the filed one is the slip ("a couple on firms" for "of", "to song" for "sing",
+    "cause:" for "causes"). The words stand one for one; `held` stands where they do not."""
+    a, b = (raw or "").split(), held.split()
+    if len(a) != len(b):
+        return held
+    return " ".join(x if filer._squeeze(x) != filer._squeeze(y) and filer._known(x) else y for x, y in zip(a, b))
+
+
+def stops_mid_clue(mended, laid):
+    """Whether `mended` ends a word before its last with a stop (. ! ?) that the same word of `laid` lacks: a filed clue's last word, its stop
+    the line's own or a misread, stood in the mended text where the laid words go on past it ("blood. will have blood.", "a! flick!")."""
+    a, b = mended.split(), laid.split()
+    return len(a) == len(b) and any(re.search(r"[.!?]$", x) and not re.search(r"[.!?]$", y) for x, y in zip(a[:-1], b[:-1]))
+
+
 def relaid_additions(puzzle):
     """{light id: laid text} of the clues of `puzzle` that the RELAY lays as a pure addition to the filed text."""
     if not puzzle.get("date") or puzzle.get("number") is None:
@@ -65,6 +84,12 @@ def relaid_additions(puzzle):
     laid, done = filer.relaid_clues(Path(str(puzzle["date"])), {"number": puzzle["number"]}, puzzle, ids)
     old = {entry_id(e): str((e.get("clue") or {}).get("text") or "") for e in puzzle["entries"]}
     new = {entry_id(e): str((e.get("clue") or {}).get("text") or "") for e in laid["entries"]}
+    by = {entry_id(e): e for e in puzzle["entries"]}
+    readers = filer.cached_readers(Path(str(puzzle["date"])), {"number": puzzle["number"]})
+    for lid in done:
+        cells = sum((by.get(g) or {}).get("length") or 0 for g in (by[lid].get("group") or [lid]) if g in by) or by[lid].get("length")
+        if old[lid].strip() and cells:
+            new[lid] = unheld(filer.relaid_text(readers, by[lid]["number"], filer._squeeze(old[lid])[:8], cells), new[lid])
     held = sharded_table.load("source_clue_wrong")
     return {lid: new[lid] for lid in done if pure_addition(old[lid], new[lid]) and not lacks_blank(new[lid])
             and not stray_tail(old[lid], new[lid]) and not undoes_correction(new[lid], held.get(f"{puzzle.get('id')}/{lid}"))}
@@ -81,7 +106,10 @@ def mend_file(path, write=False):
         return {}, {}
     byid = {entry_id(e): e for e in puzzle["entries"]}
     listings = mg.settled_listings({lid: mg._closing(byid[lid], t) for lid, t in adds.items()})
-    done, left, rows = mg.mend_puzzle(puzzle, listings, only=set(adds))
+    trial, _, _ = mg.mend_puzzle(copy.deepcopy(puzzle), listings, only=set(adds))
+    bad = {lid for lid, (_, now, _) in trial.items() if stops_mid_clue(now, adds[lid])}
+    done, left, rows = mg.mend_puzzle(puzzle, listings, only=set(adds) - bad)
+    left.update({lid: "its filed last word's stop would stand mid-clue" for lid in bad})
     if done and write:
         json_merge.save_puzzle(path, puzzle)
         fetch_puzzle.write_shim(path, puzzle)
