@@ -30,6 +30,23 @@ def test_stray_tail():
     assert not m.stray_tail("Hold up that black stuff trimmed", "Hold up that black stuff trimmed with red")
 
 
+def test_unheld():
+    # a filed word a letter off, put back by the filer's held spelling over a word both readers print right, goes back to the readers' word
+    assert m.unheld("Warm coverings by a couple of firms on Sunday", "Warm coverings by a couple on firms on Sunday") == "Warm coverings by a couple of firms on Sunday"
+    assert m.unheld("Natural tendency in one's character to sing.", "Natural tendency in one's character to song.") == "Natural tendency in one's character to sing."
+    assert m.unheld("Hold up that black stuff trimmed", "Hold up that black stuff trimmed") == "Hold up that black stuff trimmed"
+    assert m.unheld("They sat in the quarreis", "They sat in the quarrels") == "They sat in the quarrels", "a slip both readers share is no word: the filed spelling stands"
+    assert m.unheld(None, "Hold up that black stuff") == "Hold up that black stuff"
+    assert m.unheld("a b c", "a b") == "a b", "the words do not stand one for one"
+
+
+def test_stops_mid_clue():
+    assert m.stops_mid_clue("In which (as Macbeth said) blood. will have blood.", "In which (as Macbeth said) blood will have blood.")
+    assert m.stops_mid_clue("The sort of story over in no more than a! flick!", "The sort of story over in no more than a flick!")
+    assert not m.stops_mid_clue("Hold up that black stuff trimmed with red.", "Hold up that black stuff trimmed with red.")
+    assert not m.stops_mid_clue("Fine. Then go on.", "Fine. Then go on."), "the laid text stops there too"
+
+
 for name, test in list(globals().items()):
     if name.startswith("test_"):
         test()
