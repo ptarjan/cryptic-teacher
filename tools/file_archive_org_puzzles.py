@@ -46699,20 +46699,132 @@ def twice_given(old, puzzle):
     return out
 
 
+#: UNION_READS (join_copy: decide() and reading_whole, any paper, no year or edition gate): a light a reading leaves bad (blank, a word OCR
+#: made up, a refused clue, one held cut) takes the clue of the stored unfiled copy of the page (the join's own conditions: this tool's, the
+#: same id, number and grid) where a cached reader of the page prints the same words, closed by the light's own printed count. The join took
+#: the copy's clue only where the reading filled a light the copy left blank, so a reading blank or garbled on lights the copy holds clean
+#: gained nothing, and a copy whole on the lights the fresh reading garbled stayed held for good (12-19: telegraph-7966, 9091, 9327, 9466,
+#: 9764, 9846). The two-reader rule: the copy and a reader print the same words, neither with a word OCR made up (suspect) or a fault, and
+#: no clean source prints other words (a dispute: the light stays as it was). Two cached readers of one engine (ch and en5, RapidOCR) are
+#: no second reading (ocr_clues.FAMILIES: they share its slips; 12-19 measured on 150 filed pages with a clue hidden at a time, they laid
+#: 2,320 clues and 127 differed from the filed text, 5.5%, most a word the reader dropped or a line it read out of order): the copy, read
+#: by another pass, is the one the reader must agree with.
+UNION_READS = True
+
+
+def union_sources(puzzle, old, key):
+    """({light: {source: clue text}}) the other readings of the page hold whole for a light of `puzzle`: the cached readers (ch, en5: RapidOCR;
+    times: Tesseract on the same line boxes, the same words in every window that holds the clue; a clue counts where its closing count is the
+    light's: mend_garbled_clues.held_clues) and the stored unfiled copy `old` as "copy" (a clue it holds clean, with its count and without a
+    bled one) where it is the same puzzle on the same grid as `puzzle`. Empty where nothing is cached."""
+    import mend_garbled_clues as mg
+    out = {}
+    try:
+        if key:
+            most = max(e["number"] for e in puzzle["entries"])
+            out = {k: dict(v) for k, v in mg.held_clues(puzzle, mg.readings(key, CROPS, most)).items()}
+            seen = {}
+            for item in mg.times_readings(key, CROPS, most):
+                for lid, d in mg.held_clues(puzzle, {mg.TIMES: item[mg.TIMES]}).items():
+                    seen.setdefault(lid, []).append(d[mg.TIMES])
+            for lid, found in seen.items():
+                if len({words_of(t) for t in found}) == 1:
+                    out.setdefault(lid, {})[mg.TIMES] = found[0]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+        out = {}
+    if isinstance(old, dict) and old.get("entries") and (old.get("source") or {}).get("acquiredBy") == TOOL \
+            and old.get("id") == puzzle.get("id") and old.get("number") == puzzle.get("number") and not provenance.hand_lights(old) \
+            and trove_solution_ocr.puzzle_grid(old) == trove_solution_ocr.puzzle_grid(puzzle):
+        mine = {entry_id(e): e for e in puzzle["entries"]}
+        doubt = doubted(old) - named_lights(old)
+        for e in old["entries"]:
+            lid, clue = entry_id(e), e.get("clue") or {}
+            want = (mine.get(lid, {}).get("clue") or {}).get("enumeration")
+            if lid in mine and lid not in doubt and (clue.get("text") or "").strip() and clue.get("enumeration") \
+                    and (not want or want == clue["enumeration"]) and not ocr_clues.bled(clue["text"]):
+                out.setdefault(lid, {})["copy"] = clue["text"]
+    return out
+
+
+def holds_words(new, held, printed=()):
+    """Whether the clue `new` holds every word of `held` in order but the words OCR made up in it (suspect): the clue it completes (one cut
+    short) or mends (a word misread or split), no other. A clue a union replaces that loses words is two readers' shared slip."""
+    odd = {tok.lower() for tok, _ in suspect(held, printed=printed)}
+    mine = iter(re.findall(r"[a-z0-9]+", words_spaced(new)))
+    return all(w in mine for w in re.findall(r"[a-z0-9]+", words_spaced(held)) if w not in odd)
+
+
+def union_reads(puzzle, old, verdict):
+    """(`puzzle` with each bad light laid the clue of the unfiled copy `old` that a cached reader of the page prints alike (UNION_READS),
+    [those lights]); `puzzle` itself where none. The lights the copy and the readers dispute, or where the copy has no reader beside it,
+    stay bad. A clue laid that faults() or suspect() then refuses leaves the light as it was."""
+    if not UNION_READS or not isinstance(puzzle, dict) or not puzzle.get("entries") or not isinstance(old, dict):
+        return puzzle, []
+    key = verdict.get("cutKey") or (f"{puzzle['date']}_{puzzle['number']}" if puzzle.get("date") and puzzle.get("number") is not None else None)
+    cut, refused = set(verdict.get("cutClues") or ()), set(faults(puzzle))
+
+    def text(e):
+        return ((e.get("clue") or {}).get("text") or "").strip()
+    bad = {entry_id(e) for e in puzzle["entries"] if "group" not in e
+           and (not text(e) or entry_id(e) in refused or entry_id(e) in cut
+                or suspect(text(e), printed=(e.get("clue") or {}).get("asPrinted") or ()))}
+    if not bad:
+        return puzzle, []
+    import mend_garbled_clues as mg
+    sources = union_sources(puzzle, old, key)
+    out, laid = copy.deepcopy(puzzle), []
+    by = {entry_id(e): e for e in out["entries"]}
+    held = {entry_id(x): x for x in old["entries"]}
+    for lid in sorted(bad):
+        # sources whose clue has no word OCR made up and no fault, grouped by their words
+        groups = {}
+        for name, t in (sources.get(lid) or {}).items():
+            if t.strip() and not suspect(t) and not ocr_clues.bled(t):
+                groups.setdefault(words_of(t), []).append(name)
+        if len(groups) != 1:
+            continue
+        names = next(iter(groups.values()))
+        if "copy" not in names or len(names) < 2:
+            continue
+        e, mine, was = by[lid], held[lid], copy.deepcopy(by[lid].get("clue"))
+        if text(e) and not holds_words(mine["clue"]["text"], text(e), (was or {}).get("asPrinted") or ()):
+            continue  # a light that has words keeps them: the union completes or mends them, it does not replace them
+        # every word the lexicon holds, a figure, or a word another light of the puzzle prints: a word both readings misspelled or ran together
+        # ("Dissemoie", "clerkwhen") is no clue to write (the test mend_garbled_clues applies to the words it puts back)
+        known = {k for x in out["entries"] if entry_id(x) != lid for k, _ in mg.units(text(x))}
+        if not mg._words(mg.units(mine["clue"]["text"]), [known]):
+            continue
+        e["clue"] = copy.deepcopy(mine["clue"])
+        if lid in faults(out) or suspect(text(e), printed=e["clue"].get("asPrinted") or ()):
+            e["clue"] = was
+            continue
+        if mine.get("annotation"):
+            e["annotation"] = copy.deepcopy(mine["annotation"])
+        laid.append(lid)
+    return (out, laid) if laid else (puzzle, [])
+
+
 def join_copy(puzzle, old, verdict):
     """`puzzle` joined with the unfiled copy `old` (joined_unfiled), the verdict's joinedUnfiled and cutClues set as that join leaves
     them (cut_rejudged: a cut light now the copy's is cut only where the cached readers show that clue cut); `puzzle` itself where
     nothing joins or `old` is None."""
     joined = joined_unfiled(puzzle, old, verdict) if old else None
-    if joined is None:
-        return puzzle
-    puzzle, took = joined
-    verdict["joinedUnfiled"] = took
-    if verdict.get("cutClues"):
-        if cut := cut_rejudged(verdict, puzzle, set(took)):
-            verdict["cutClues"] = cut
-        else:
-            del verdict["cutClues"]
+    if joined is not None:
+        puzzle, took = joined
+        verdict["joinedUnfiled"] = took
+        if verdict.get("cutClues"):
+            if cut := cut_rejudged(verdict, puzzle, set(took)):
+                verdict["cutClues"] = cut
+            else:
+                del verdict["cutClues"]
+    puzzle, laid = union_reads(puzzle, old, verdict)  # UNION_READS: the lights still bad, from the other readings
+    if laid:
+        verdict["unionReads"] = laid
+        if verdict.get("cutClues"):
+            if cut := cut_rejudged(verdict, puzzle, set(laid)):
+                verdict["cutClues"] = cut
+            else:
+                del verdict["cutClues"]
     return puzzle
 
 
@@ -46727,6 +46839,13 @@ def reading_whole(reading, copy, key):
     if cut := cuts_of(key, reading):
         verdict["cutClues"], verdict["cutKey"] = cut, key
     return filing_whole(join_copy(reading, copy, verdict), verdict)
+
+
+def doubted(p):
+    """{light} of `p` whose clue a file doubts: one clue on two lights (fetch_puzzle.duplicated_clues), a strayed clue, or a refused one (faults)."""
+    from fetch_puzzle import duplicated_clues
+    times = (p.get("source") or {}).get("publisher") == "Times"
+    return {i for ids in duplicated_clues(p["entries"], times=times) for i in ids} | strayed(p, spaces=False) | set(faults(p))
 
 
 def joined_unfiled(puzzle, old, verdict=None):
@@ -46748,11 +46867,6 @@ def joined_unfiled(puzzle, old, verdict=None):
     def text(e):
         return ((e.get("clue") or {}).get("text") or "").strip()
 
-    from fetch_puzzle import duplicated_clues
-
-    def doubted(p):
-        times = (p.get("source") or {}).get("publisher") == "Times"
-        return {i for ids in duplicated_clues(p["entries"], times=times) for i in ids} | strayed(p, spaces=False) | set(faults(p))
     doubt_new = doubted(puzzle) | set(verdict.get("cutClues") or ())
     doubt_old = doubted(old) - named_lights(old)
     take = {k for k, e in mine.items() if text(e) and not text(was[k]) and k not in doubt_new and not ocr_clues.bled(text(e))}
