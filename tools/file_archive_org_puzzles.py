@@ -44277,6 +44277,13 @@ def _plan_paper_fresh(paper, cache, ledger, reread, asked, dirs, st=None):
         return k < len(later) and (later[k] - day).days <= SOLUTION_DAYS
     answerless = {n + (6 if sat else 1) for n, sat in unanswered}
     answerless_own = {n for n, _ in unanswered}
+    plural_memo = []
+
+    def plural():
+        """scans_plural(scans), worked out the first time a page asks."""
+        if not plural_memo:
+            plural_memo.append(scans_plural(scans))
+        return plural_memo[0]
     reads = {}
     for d in dirs:
         rel, row = rels[d], known.get(rels[d]) or {}
@@ -44299,6 +44306,10 @@ def _plan_paper_fresh(paper, cache, ledger, reread, asked, dirs, st=None):
         rel = rels[d]
         label = None if d in stale_set and reads[d] != STALE_SCAN[1] else \
             unit_skip(paper, d, scans[rel], known.get(rel) or {}, reads[d], held)
+        # ISSUE_HELD: a first read of a page the scan has not (or not by today's code) named a puzzle of, whose issue date holds one.
+        if label is None and reads[d] in ISSUE_FIRST_READS and rel not in asked \
+                and issue_held(paper, d, held, plural(), solutions):
+            label = ISSUE_HELD
         # A "scan stale" read whose puzzle is filed with every clue and no answers, its solution heading
         # linked now, is likely()'s "scan stale, answers linked" (answers_only: CPU, no VLM ask), not a
         # VLM-only reread of a puzzle already held. Paul 10-23: 1,136 Gale Times editions (~1,080
@@ -44398,6 +44409,11 @@ def _plan_paper_fresh(paper, cache, ledger, reread, asked, dirs, st=None):
         row = known.get(u["rel"]) or {}
         label = None if u["rel"] in rank_of or u["reason"] != "scan stale" else \
             unit_skip(paper, next(d for d in stale if rels[d] == u["rel"]), scans[u["rel"]], row, "scan stale", held)
+        # ISSUE_HELD: a scan no read waits on (nor a solution host) of a page whose issue date holds its one puzzle whole.
+        if label is None and u["rel"] not in rank_of and u["reason"] in ("never scanned", "scan stale") and u["rel"] not in hosts \
+                and u["rel"] not in rescans and u["rel"] not in asked \
+                and issue_held(paper, next(d for d in stale if rels[d] == u["rel"]), held, plural(), solutions):
+            label = ISSUE_HELD
         if label:
             skipped[f"scan: {label}"] = skipped.get(f"scan: {label}", 0) + 1
         else:
@@ -44663,6 +44679,63 @@ def keeps_vlm(why, row, unit=None):
             or unit is not None and bool(unit.get("force")) or not why and unit is None)
 #: Reasons that are the VLM's alone (not new files, solutions or titles).
 VLM_READS = ("read without the VLM", "read by another VLM", STALE_SCAN[1])
+
+
+#: ISSUE_HELD (planner only: no scan, solution or read key reaches it): a never-scanned (or stale-scanned) page of a series that
+#: prints ONE puzzle an issue whose issue date already holds a puzzle filed whole from another source (the TLS's Gale PDFs filed
+#: 128 of the 150 puzzles its 2000s page reads then failed on) is neither scanned nor read: no number to judge it by exists
+#: before the scan, and unit_skip waits for one. The series prints one an issue where no filed date holds two puzzles and no
+#: scanned edition of the paper found two. Kept (read as before): a page whose puzzle is not filed whole or whose date's puzzle
+#: is out of order with its neighbours' numbers (a mistaken date on a filed file must not hide another issue's puzzle: a date
+#: held twice, or a number not between its dated neighbours', refuses), a page within the solution reach after a puzzle filed
+#: without every answer (its solution may print there), a page a read waits on (`needed`), one asked for, and any page read
+#: for a fix reason (those have a row and a number: unit_skip's).
+ISSUE_HELD = "already held whole for its issue date"
+ISSUE_FIRST_READS = ("never read", "never read (Gale fetch)")
+
+
+def scans_plural(scans):
+    """Whether any scan in `scans` ({rel: scan}) found two puzzles on one edition."""
+    return any(len({p["number"] for p in (s.get("puzzles") or ())}) > 1 for s in scans.values())
+
+
+def one_puzzle_an_issue(held, plural):
+    """Whether the series of `held` ({number: day}, a Held) prints one puzzle an issue: no filed date holds two puzzles and
+    the paper's scans found two on no edition (`plural`, scans_plural). Worked out once per Held."""
+    if plural:
+        return False
+    if getattr(held, "_one_an_issue", None) is None:
+        held._one_an_issue = all(len(v) == 1 for v in held.on_day.values())
+    return held._one_an_issue
+
+
+def issue_held(paper, d, held, plural, solutions=()):
+    """Whether edition `d` (a page not yet scanned, or scanned by code since moved) of a one-puzzle-an-issue series
+    (one_puzzle_an_issue, `plural` from scans_plural) can add no puzzle: its issue date holds one puzzle filed whole (filed_state, every clue and answer,
+    as unit_skip's "already held whole"), whose number lies between those of the puzzles filed on the dates either side of it,
+    and no puzzle filed without every answer and not linked in `solutions` is dated within the solution reach before it."""
+    day = edition_date(d)
+    numbers = held.on_day.get(day) if day else None
+    if not numbers or len(numbers) != 1 or not one_puzzle_an_issue(held, plural):
+        return False
+    series = filing_series(paper)
+    n = numbers[0]
+    if filed_state(series, n) != (True, True):
+        return False
+    at = bisect.bisect_left(held.pairs, (day, n))
+    before = held.pairs[at - 1][1] if at else None
+    after = held.pairs[at + 1][1] if at + 1 < len(held.pairs) else None
+    if (before is not None and before >= n) or (after is not None and after <= n):
+        return False
+    reach = max(SOLUTION_DAYS, TELEGRAPH_PRIZE_DAYS)
+    for k in range(at - 1, -1, -1):
+        earlier, m = held.pairs[k]
+        if (day - earlier).days > reach:
+            break
+        state = filed_state(series, m)
+        if m not in solutions and state and state[1] and not state[0]:
+            return False
+    return True
 
 
 def unit_skip(paper, d, scan, row, reason, held):
