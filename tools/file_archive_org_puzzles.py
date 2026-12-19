@@ -22826,8 +22826,9 @@ def _pitch(lines_by_window):
     return pitch, indent, max(0.6 * pitch, 3 * spread)
 
 
-def _joined_rows(windows):
-    """`windows` ([(right edge, lines)]) with each printed line whole: a reader boxes one line in pieces where its words stand apart, so the
+def _joined_rows(windows, limit=None):
+    """`windows` ([(right edge, lines)]) with each printed line whole (a piece starting at `limit` or beyond, the column's own right edge
+    (_column_edge), joins no line: it is the print beside the column): a reader boxes one line in pieces where its words stand apart, so the
     pieces on one row of one column are joined, and a line running over the next column's left edge is left out, as is a line the window's
     edge cut. A column's left edge is where numbered lines of three rows or more start, from the first of them down to the last: the
     solution printed under the clues has columns of its own."""
@@ -22852,6 +22853,7 @@ def _joined_rows(windows):
             for row in rows:
                 last = row[-1]
                 if abs((last[1] + last[3]) / 2 - mid) < 8 and ln[0] > last[2] - 8 and _clue_number(ln[4]) is None \
+                        and (limit is None or ln[0] < limit) \
                         and not any(row[0][0] + 60 < x <= ln[0] + 12 and top < mid < low for x, top, low in edges):
                     row.append(ln)
                     break
@@ -22864,6 +22866,22 @@ def _joined_rows(windows):
                 continue
             out.append((x0, min(w[1] for w in row), x1, max(w[3] for w in row), " ".join(w[4] for w in row)))
     return out
+
+
+def _column_edge(windows, x0, indent, itol):
+    """The right edge of the column whose clue lines start at x `x0` (and at `x0` + `indent` for the lines under them), measured from the
+    page's own boxed lines, or None: the furthest x that the ends of three distinct printed rows share (a justified column's full lines),
+    where no more than a tenth of the rows run past it (a ragged column has none; one line over is the print beside the column)."""
+    rows = {}
+    for right, found in windows:
+        for ln in found:
+            if (abs(ln[0] - x0) <= 14 or abs(ln[0] - x0 - indent) <= itol) and ln[2] < right - crop_window.EDGE:
+                rows.setdefault((round((ln[1] + ln[3]) / 16), round(ln[0] / 28)), []).append(ln[2])
+    ends = sorted(sorted(v)[len(v) // 2] for v in rows.values())
+    for e in reversed(ends):
+        if sum(abs(x - e) <= 8 for x in ends) >= 3:
+            return e if sum(x > e + 12 for x in ends) * 10 <= len(ends) else None
+    return None
 
 
 def _relay_chain(windows, number, head):
@@ -22899,8 +22917,15 @@ def _relay_chain(windows, number, head):
     # (taken from the boxed lines a window read as they are: the joined rows hold what ran past the column and would raise it)
     ends = sorted(ln[2] for right, found in windows for ln in found
                   if _clue_number(ln[4]) is not None and abs(ln[0] - spots[0][0][0]) <= 14 and ln[2] < right - crop_window.EDGE)
-    if len(ends) >= 5:
-        margin = ends[len(ends) * 4 // 5] + pitch
+    edge = _column_edge(windows, spots[0][0][0], indent, itol)
+    margin = ends[len(ends) * 4 // 5] + pitch if len(ends) >= 5 else None
+    if edge is not None:
+        margin = edge + 12 if margin is None else min(margin, edge + 12)
+    if margin is not None:
+        if edge is not None:  # the pieces beyond the edge are not the clue's: join the row again without them
+            x0, y0 = spots[0][0][0], spots[0][0][1]
+            pool = _joined_rows(windows, margin)
+            spots[0] = [ln for ln in pool if _clue_number(ln[4]) == number and _line_words(ln[4])[1] and abs(ln[1] - y0) <= 8 and abs(ln[0] - x0) <= 14]
         pool = [ln for ln in pool if ln[2] <= margin]
         spots[0] = [ln for ln in spots[0] if ln[2] <= margin]
     best = None
@@ -23048,9 +23073,9 @@ _COUNT_IN_BODY = re.compile(r"[(\uff08{\[]\s*\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*\s*(
 
 
 def _tidy(text):
-    """A relaid clue without the marks a reader strays: a lone "&" for the print's "a", an opening brace, a quote that closes nothing at the end,
+    """A relaid clue without the marks a reader strays: a lone "#" for the print's "a" (a printed "&" stays), an opening brace, a quote that closes nothing at the end,
     a stop standing alone."""
-    words = [("a " + w[1:] if len(w) > 2 and w[1:] != "a" else "a") if re.match(r"^[&#]\w*$", w) else w.replace("{", "") for w in text.split()]
+    words = [("a " + w[1:] if len(w) > 2 and w[1:] != "a" else "a") if re.match(r"^#\w*$", w) else w.replace("{", "") for w in text.split()]
     text = " ".join(w for w in words if w and w != ".")
     if text.endswith('"') and text.count('"') % 2:
         text = text[:-1].rstrip()
@@ -23096,6 +23121,33 @@ def _relay_doubt(new, held):
     return bool(re.search(r"\b[A-Z][a-z]+: (?:Mr|Mrs|Miss|Dr)\b", new) and not re.search(r"\b[A-Z][a-z]+: (?:Mr|Mrs|Miss|Dr)\b", held))
 
 
+def _repeats(new, held):
+    """Whether the clue `new` laid whole only repeats letters of its held text `held` where it adds a word: a word that stands again beside a
+    held word that is it, or that starts (before it) or ends (after it) with it, is a fused or split form of the held word laid twice ("A
+    Across" for "Across", "one one type", "a ascot", "Composer-a a Frenchman"), not a word the clue lost. A printed "&" the laid text has
+    lost is refused too."""
+    if held.count("&") > new.count("&"):
+        return True
+    have = [_squeeze(w) for w in held.split() if _squeeze(w)]
+    laid = [_squeeze(w) for w in new.split() if _squeeze(w)]
+    kept, k = [], 0
+    for w in laid:
+        if k < len(have) and w == have[k]:
+            kept.append(True)
+            k += 1
+        else:
+            kept.append(False)
+    for i, w in enumerate(laid):
+        if kept[i]:
+            continue
+        before, after = (laid[i - 1] if i and kept[i - 1] else None), (laid[i + 1] if i + 1 < len(laid) and kept[i + 1] else None)
+        if before and (w == before or len(before) > len(w) and before.endswith(w)):
+            return True
+        if after and (w == after or len(after) > len(w) and after.startswith(w)):
+            return True
+    return False
+
+
 def _held_spelling(whole, part):
     """`whole` (a clue laid whole, _holds_words of `part`, the clue as held) with each word of it that stands for a held word of `part` a letter
     off spelt as held where the held word is a known word: both readers may share a slip ("quarreis", "preclous"), the
@@ -23134,7 +23186,7 @@ def relaid_clues(d, hit, puzzle, cut):
         new = relaid_text(readers, e["number"], _squeeze(text)[:8], cells) if text.strip() and cells else None
         if new:
             new = _held_spelling(new, text)
-        if not new or suspect(new, printed=()) or not _holds_words(new, text) or _relay_doubt(new, text):
+        if not new or suspect(new, printed=()) or not _holds_words(new, text) or _relay_doubt(new, text) or _repeats(new, text):
             continue
         if new == text:
             done.append(lid)  # the held words are the whole clue: nothing of it is cut

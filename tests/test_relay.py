@@ -12,10 +12,10 @@ RIGHT = 1000
 
 def column(clues, glued=None):
     """One reader's window: [(right edge, lines)] with `clues` [(number, first line variants [(text, x1)], last line variants)] a clue each 84 px
-    down, each first line at x 100 and its last line at x 130, under a block of eight filler clues that give the page its pitch."""
+    down, each first line at x 100 and its last line at x 130, under a block of eight filler clues that give the page its pitch (and its column's right edge, x 440)."""
     lines, y = [], 10
     for n in range(20, 28):
-        lines += [(100, y, 400, y + 20, f"{n} Some filler words in a row"), (130, y + 21, 300, y + 41, "more filler words (5)")]
+        lines += [(100, y, 440, y + 20, f"{n} Some filler words in a row"), (130, y + 21, 300, y + 41, "more filler words (5)")]
         y += 84
     for number, firsts, lasts in clues:
         for text, x1 in firsts:
@@ -57,6 +57,40 @@ def test_glued():
     assert lay([ch, ch], 7, "Tenders from the hundred Club missing from", 7) is None
 
 
+def test_beside_the_column():
+    # the print beside the column on a clue's row (a prize heading, a radio listing, the next column's clue) is no part of the clue, whether
+    # the reader boxed it apart from the clue's line or glued to it; the column's edge is where the page's own full lines end
+    held = "Tenders from the club"
+    apart = [(100, 0, 420, 20, "9 Tenders from the hundred"), (600, 0, 700, 20, "2.00 p.m. Tony Brandon.")]
+    glued = [(100, 0, 700, 20, "9 Tenders from the hundred 2.00 p.m. Tony Brandon.")]
+    for first in (apart, glued):
+        cols = []
+        for _ in range(2):
+            (right, lines), = column([(6, [("A miss the toreador may well", 420)], [("score a bull with (8)", 330)])])
+            y = max(ln[1] for ln in lines) + 84
+            lines += [(a, y + b, c, y + d, t) for a, b, c, d, t in first] + [(130, y + 21, 250, y + 41, "club (7)")]
+            cols.append([(right, lines)])
+        want = "Tenders from the hundred club" if first is apart else None
+        assert lay(cols, 9, held, 7) == want, (first, lay(cols, 9, held, 7))
+    assert fa._column_edge(cols[0], 100, 30, 18) == 440
+    # a ragged column (no three lines end alike) has no edge
+    ragged = [(1000, [(100, 10 + 30 * i, 200 + 17 * i, 30 + 30 * i, f"{i + 1} words here") for i in range(10)])]
+    assert fa._column_edge(ragged, 100, 30, 18) is None
+
+
+def test_repeats():
+    # a printed "&" stays, and a word laid again beside the fused or split form of itself is no word the clue lost
+    assert fa._tidy("Many love tea & coffee") == "Many love tea & coffee"
+    assert fa._repeats("Many love tea a coffee", "Many love tea & coffee")
+    assert fa._repeats("A Across with a cross: it's charming", "Across with a cross: it's charming")
+    assert fa._repeats("Stands around one one type of rock", "Stands around one type of rock")
+    assert fa._repeats("Composer-a a Frenchman with skill", "Composer-a Frenchman with skill")
+    assert fa._repeats("A famous painter depicts a small bird and a a Scot", "A famous painter depicts small bird and a Scot")
+    assert not fa._repeats("Hold up that black stuff trimmed with red.", "Hold up that black stuff trimmed")
+    assert not fa._repeats("Ship's officer advises how to succeed on board", "Ship's officer advises how succeed on board")
+    assert not fa._repeats("Many love tea & coffee", "Many love tea & coffee")
+
+
 def test_checks():
     # held words stand in order; a short known word the laid clue lacks is a loss, the tail of a word the held clue broke is not
     assert fa._holds_words("The cup-bearer, a flying type maybe", "The cup-bearer, a flying be")
@@ -88,6 +122,8 @@ def test_reason():
 if __name__ == "__main__":
     test_laid()
     test_glued()
+    test_beside_the_column()
+    test_repeats()
     test_checks()
     test_reason()
     print("ok")
