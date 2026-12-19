@@ -44801,6 +44801,22 @@ def issue_held(paper, d, held, plural, solutions=()):
     return True
 
 
+#: REFUSED_HELD (planner only: no scan, solution or read key reaches it): a fix reread of a page whose last read wrote nothing
+#: (every verdict a refusal: no grid, no reading parses, ...) is skipped where each puzzle the scan names stands filed whole at
+#: its number and day (unit_skip's own test): the reread's one gain is a puzzle to file, and the whole one held leaves a refused
+#: page nothing to mend (held_settled spares the same page's VLM asks). 12-19: 90 of the 121 TLS 2000s pages queued for
+#: LEFT_WIDE (refused "no reading parses") had their puzzle filed whole from the Gale PDF; the pages left stay due. Rows with any
+#: written, mended or answered verdict, and every BUG_READS reason, are read as before.
+REFUSED_HELD = "refused page, its puzzle held whole"
+
+
+def refused_only(row):
+    """Whether ledger `row` has verdicts and every one is a refusal that wrote nothing (not pending, no unread image)."""
+    vs = (row or {}).get("verdicts") or ()
+    return bool(vs) and all(v.get("refused") and not (v.get("wrote") or v.get("pending") or v.get("imageUnread")
+                                                     or v.get("heldWhole") or v.get("mended") or v.get("answered")) for v in vs)
+
+
 def unit_skip(paper, d, scan, row, reason, held):
     """Why edition `d` need not be scanned or read for `reason` (None: it
     does), judged from its last `scan` and ledger `row`, with no image and no
@@ -44809,12 +44825,19 @@ def unit_skip(paper, d, scan, row, reason, held):
     (every clue and answer) at the number and day the title files as, or,
     when `reason` is the VLM's alone, held at all or last refused as no
     grid. An edition with bug evidence (BUG_READS, fix_reason) is kept."""
-    if reason.startswith(BUG_READS) or reason == "titles changed" or fix_reason(row):
+    if reason.startswith(BUG_READS) or reason == "titles changed":
         return None
+    # REFUSED_HELD: a fix reread of a page every verdict of which is a refusal that wrote nothing is skipped when its puzzle is
+    # held whole (below); any other fix reread is kept.
+    refused_fix = False
+    if fix_reason(row):
+        if reason in STALE_SCAN or not refused_only(row):
+            return None
+        refused_fix = True
     hits = scan.get("puzzles") or []
     if not hits or "failed" in scan or not scan.get("date"):
         return None
-    vlm_only = reason in VLM_READS or reason == "scan stale"
+    vlm_only = (reason in VLM_READS or reason == "scan stale") and not refused_fix
     verdicts = {v.get("read_as", v.get("number")): v for v in row.get("verdicts", ())}
     labels = set()
     for hit in hits:
@@ -44834,6 +44857,8 @@ def unit_skip(paper, d, scan, row, reason, held):
             labels.add("not a grid")
         else:
             return None
+    if refused_fix:
+        return REFUSED_HELD if labels == {"already held whole"} else None
     return "/".join(sorted(labels))
 
 
