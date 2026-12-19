@@ -5284,6 +5284,33 @@ def probe_left_column(img, gbox, key, m):
     return left_column(probe_lines(img, gbox, key, m), gbox, heading=PROBE_HEADING)
 
 
+#: LIVE_GRID (read-time only: no scan, solution or key reads it; TLS 2002-09 to 2009, ~131 pages "no reading parses"): the day's
+#: grid stands LEFT of its title, level with it, and the previous issue's solution grid (a third to half its width) stands right of
+#: the title or under it, in the column the title heads. locate_grid's `right` (the TLS's own: 1990s grid right of its clues) looks
+#: only right of the title, so the located grid was the solution: 2003-05-30 No 508's cached grid is 421 px against a live 720, and
+#: the window under it cut every clue's first letters. The same measure locate_grid already makes for a grid under a title
+#: (LIVE_OVER_SOLUTION: a grid left of it that dwarfs it is the day's), made over the page's lattice blocks (lattice_blocks) for the
+#: page that read nothing: the widest block left of the title's middle whose height holds the title's line and which is
+#: LIVE_OVER_SOLUTION times the located grid's width is the grid of the window "livegrid". Its clues stand right of it (the title
+#: heads two columns between it and the solution: right_columns finds them) or under it (the page runs on under the grid: they do
+#: not, and the plain window under the grid, widened to its clipped edge, reads them). Offered (livegrid) only to a page whose
+#: default window gave no parse, kept only where _read_best scores it better.
+LIVE_GRID = "TLS page refused no reading parses with a lattice left of its title that dwarfs the grid it read, read from that grid since"
+
+
+def live_lattice(blocks, title, located):
+    """The box of the live grid among lattice `blocks` ([box], lattice_blocks) of a page whose `title` box heads a located grid
+    `located` (the box read as the grid), else None: the widest block that is not `located`, stands left of the title's middle, has
+    the title's line within its height, and is LIVE_OVER_SOLUTION times as wide as `located`."""
+    if located is None or not title:
+        return None
+    mid = (title[0] + title[2]) / 2
+    wide = LIVE_OVER_SOLUTION * (located[2] - located[0])
+    held = [b for b in blocks if tuple(b) != tuple(located) and b[2] <= mid and b[1] <= title[3] and b[3] >= title[1]
+            and b[2] - b[0] >= wide]
+    return max(held, key=lambda b: b[2] - b[0]) if held else None
+
+
 #: LEFT_WIDE (any paper; read-time only: no scan, solution or key reads it; TLS 1991-97, ~85 pages "no reading parses"): the
 #: ACROSS list stands in a column left of the grid, level with it, and the DOWN list runs on under the grid's foot in the same
 #: column, its lines reaching right under the grid. The plain window under the grid (from `margin` left of it) cuts those lines
@@ -27112,6 +27139,14 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             gbox, side, backsolve = touched, "below", True
             verdict["gridBox"] = "touching its title"
         gw, gh = gbox[2] - gbox[0], gbox[3] - gbox[1]
+    # LIVE_GRID: the window "livegrid" reads the page's widest lattice left of its title (live_lattice) as its grid.
+    if kind == "livegrid" and gbox is not None and not paper.four:
+        live = live_lattice(lattice_blocks(img), hit["box"], gbox)
+        if live is not None:
+            gbox = tuple(live)
+            gw, gh = gbox[2] - gbox[0], gbox[3] - gbox[1]
+            side = "left" if right_columns(img, gbox, RIGHT_SPAN_LEFT, ft_rise(paper, gbox, hit["box"])) else "below"
+            verdict["gridBox"] = "the live grid left of its title, the larger lattice"
     # OTHER_SERIES_TITLE: a grid another series' title heads (the FT Saturday's Polymath, 17x17 general knowledge, stands left of the
     # cryptic and took its number) is that series' puzzle, not this one's: refused, so no reading of it is filed or held.
     other = other_series_grid(d, leaf, img, gbox)
@@ -27384,7 +27419,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # SUNTEL_SIDE_RIGHT: the Gale Sunday Telegraph 1995-2000's page the same (1998-09-20: grid x 210-956, title 1149-1578).
     sunday_top = side == "left" and paper.key == "galesundaytimes" and band_beside is None and column is None \
         and sunday_top_page(gbox, hit["box"])
-    if side == "left" and (paper.key in ("times", "gale", "galeft", "galesundaytelegraph") or sunday_top
+    if side == "left" and (paper.key in ("times", "gale", "galeft", "galesundaytelegraph") or sunday_top or kind == "livegrid"
                            or indy_side_right(paper, d, gbox, hit["box"], kind)) \
             and not paper.four and not third:
         right = right_columns(img, gbox, SUNDAY_TOP_SPAN if sunday_top else RIGHT_SPAN_LEFT,
@@ -27978,6 +28013,18 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 wv, wp = _read_window_routed(d, found, hit, solutions, vlm_for, ("leftwide", None), None, lent, defer)
                 if wp is not None:
                     wv["leftWide"] = True
+                    return wv, wp
+        # LIVE_GRID: no reading parses and a lattice left of the title dwarfs the grid read (live_lattice): its window is offered, with
+        # the layout's own read as an alt, or from the "plain" window as that read's result, _read_best keeping the better.
+        if kind in (None, "plain") and gbox is not None and not paper.four \
+                and ("livegrid", None) not in (alts or ()) \
+                and live_lattice(lattice_blocks(img), hit["box"], gbox) is not None:
+            if alts is not None:
+                alts.append(("livegrid", None))
+            elif kind == "plain":
+                wv, wp = _read_window_routed(d, found, hit, solutions, vlm_for, ("livegrid", None), None, lent, defer)
+                if wp is not None:
+                    wv["liveGrid"] = True
                     return wv, wp
         return refuse(verdict, "no-reading-parses", "no reading parses"), None
     try:
