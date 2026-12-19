@@ -19,6 +19,7 @@ from pathlib import Path
 
 import file_archive_org_puzzles as filer
 import mend_garbled_clues as mg
+import sharded_table
 from groups import entry_id
 
 
@@ -45,6 +46,17 @@ def lacks_blank(text):
     return bool(_QUOTED.search(text)) and not _BLANK.search(text)
 
 
+def undoes_correction(new, row):
+    """Whether the laid clue `new` is the text an earlier correction (`row`, a source_clue_wrong row or None) took a stray word out of:
+    both readers print the stray, so laying it again would put it back."""
+    return bool(row) and _words(new) == _words(row[0]) != _words(row[1])
+
+
+def stray_tail(old, new):
+    """Whether `new` only runs one unpunctuated word on past the ? or ! that ended `old`: the next column's or clue's first word."""
+    return old.rstrip().endswith(("?", "!")) and bool(re.search(r"[?!] \w+$", new.rstrip()))
+
+
 def relaid_additions(puzzle):
     """{light id: laid text} of the clues of `puzzle` that the RELAY lays as a pure addition to the filed text."""
     if not puzzle.get("date") or puzzle.get("number") is None:
@@ -53,7 +65,9 @@ def relaid_additions(puzzle):
     laid, done = filer.relaid_clues(Path(str(puzzle["date"])), {"number": puzzle["number"]}, puzzle, ids)
     old = {entry_id(e): str((e.get("clue") or {}).get("text") or "") for e in puzzle["entries"]}
     new = {entry_id(e): str((e.get("clue") or {}).get("text") or "") for e in laid["entries"]}
-    return {lid: new[lid] for lid in done if pure_addition(old[lid], new[lid]) and not lacks_blank(new[lid])}
+    held = sharded_table.load("source_clue_wrong")
+    return {lid: new[lid] for lid in done if pure_addition(old[lid], new[lid]) and not lacks_blank(new[lid])
+            and not stray_tail(old[lid], new[lid]) and not undoes_correction(new[lid], held.get(f"{puzzle.get('id')}/{lid}"))}
 
 
 def mend_file(path, write=False):
