@@ -14841,21 +14841,19 @@ NATION_TITLE = re.compile(r"^\W*cr[o0]ss\s?w[o0]rd\s+puzz\w{1,3}\W{0,3}(?:n[o0c]
                           re.IGNORECASE)
 #: A Nation heading as nation_headings reads it (NATION_TITLE), found anywhere in a line (a neighbouring column's words run on before it),
 #: with the word's halves joined by a hyphen, a space or nothing ("Cross-Word Puzzle No. 28" of the 1943-44 issues), "Puzzle" run on to the
-#: word or the number ("Cross-WordPuzzleNo.45by JACK BARRETT"), and the figures as a reader mistakes them (NATION_FIGURES: "1i50", "No.8o0").
+#: word or the number ("Cross-WordPuzzleNo.45by JACK BARRETT"), and the figures as a reader mistakes them (clue_text.digits_read, figures_like: "1i50", "No.8o0").
 #: Kept apart from NATION_TITLE, which scan()'s key and solution_key hash.
 NATION_HYPHEN_TITLE = re.compile(r"(?:^|\W)cr[o0]ss[\s-]?w[o0]rd\s*puzz\w{1,3}\W{0,3}(?:n[o0c]\W{0,3})?\s*([\dIl|iTSOoz][\dIl|iTSOoz,.]{1,5})(?![\dIl|iTSOoz])",
                                  re.IGNORECASE)
-#: The digits a reader mistakes in a figure: I, l, i, | and T for 1, O and o for 0, S for 5, z for 2.
-NATION_FIGURES = str.maketrans("Il|iTOoSsZz", "11111005522")
 
 
 def nation_hyphen_numbers(lines):
-    """{number: box} of each line of `lines` holding a NATION_HYPHEN_TITLE heading, its figures read through NATION_FIGURES (three or four
-    of them: a Nation number)."""
+    """{number: box} of each line of `lines` holding a NATION_HYPHEN_TITLE heading, its figures read through clue_text's misread-figure
+    tables (one to four of them: a Nation number)."""
     out = {}
     for ws in lines:
         m = NATION_HYPHEN_TITLE.search(" ".join(w[4] for w in ws))
-        digits = re.sub(r"\D", "", m.group(1).translate(NATION_FIGURES)) if m else ""
+        digits = re.sub(r"\D", "", clue_text.figures_like(clue_text.digits_read(m.group(1)))) if m else ""
         if 1 <= len(digits) <= 4:
             out.setdefault(int(digits), box_of(ws))
     return out
