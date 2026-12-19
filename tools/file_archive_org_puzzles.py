@@ -23148,22 +23148,40 @@ def _repeats(new, held):
     return False
 
 
-def _held_spelling(whole, part):
-    """`whole` (a clue laid whole, _holds_words of `part`, the clue as held) with each word of it that stands for a held word of `part` a letter
-    off spelt as held where the held word is a known word: both readers may share a slip ("quarreis", "preclous"), the
-    clue held read that word right."""
+def _held_swaps(whole, part):
+    """[(index in whole.split(), held word)] of the words of `whole` (a clue laid whole, _holds_words of `part`, the clue as held) that stand for
+    a held word of `part` a letter off, the held word a known one, and `whole`'s word not the held one. Both readers may share a slip
+    ("quarreis", "preclous") that the clue held read right: then the laid word is no word. Where the laid word IS a known word ("of" for the
+    held "on", "sing" for "song", "causes" for "cause:") the two spellings are one word each, the readers' pair against the held one, and
+    nothing cached tells which is the print: _held_spelling does not choose, relaid_clues leaves such a clue as held (_held_conflicts)."""
     words, at, out = whole.split(), 0, []
     held = [(w, _squeeze(w)) for w in part.split() if _squeeze(w)]
-    for w in words:
+    for k, w in enumerate(words):
         a = _squeeze(w)
         mine = next((h for h in held[at:at + 2] if a and h[1] != a and ocr_clues.within_one(h[1], a)), None)
         if mine is not None and _known(mine[0].lower()):
-            out.append(mine[0])
-        else:
-            out.append(w)
+            out.append((k, mine[0]))
         if any(h[1] == a or (mine is not None and h is mine) for h in held[at:at + 2]):
             at = next(i for i in range(at, min(at + 2, len(held))) if held[i][1] == a or held[i] is mine) + 1
-    return " ".join(out)
+    return out
+
+
+def _held_spelling(whole, part):
+    """`whole` with each word that stands for a held word of `part` a letter off spelt as held where the held word is a known word and the laid
+    word is not (_held_swaps): both readers may share a slip ("quarreis", "preclous"), the clue held read that word right. A laid word that is
+    a word itself stays (_held_conflicts)."""
+    words = whole.split()
+    for k, h in _held_swaps(whole, part):
+        if not _known(words[k].lower()):
+            words[k] = h
+    return " ".join(words)
+
+
+def _held_conflicts(whole, part):
+    """Whether `whole` has a known word where `part` holds another known word a letter off: the readers' word against the filed one, which of
+    them is the print is not told by the cached lines, so the clue is not laid (it stays as held, for a reread)."""
+    words = whole.split()
+    return any(_known(words[k].lower()) for k, _ in _held_swaps(whole, part))
 
 
 def relaid_clues(d, hit, puzzle, cut):
@@ -23184,9 +23202,11 @@ def relaid_clues(d, hit, puzzle, cut):
         text = str(e["clue"].get("text") or "")
         cells = sum((by.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in by) or e.get("length")
         new = relaid_text(readers, e["number"], _squeeze(text)[:8], cells) if text.strip() and cells else None
+        conflict = False
         if new:
+            conflict = _held_conflicts(new, text)
             new = _held_spelling(new, text)
-        if not new or suspect(new, printed=()) or not _holds_words(new, text) or _relay_doubt(new, text) or _repeats(new, text):
+        if conflict or not new or suspect(new, printed=()) or not _holds_words(new, text) or _relay_doubt(new, text) or _repeats(new, text):
             continue
         if new == text:
             done.append(lid)  # the held words are the whole clue: nothing of it is cut

@@ -95,7 +95,14 @@ def test_checks():
     # held words stand in order; a short known word the laid clue lacks is a loss, the tail of a word the held clue broke is not
     assert fa._holds_words("The cup-bearer, a flying type maybe", "The cup-bearer, a flying be")
     assert not fa._holds_words("Introduction work of Chopin", "Introduction to work of Chopin")
-    assert fa._held_spelling("Unnecessary pointers of top of Snowdon", "Unnecessary pointers on top Snowdon") == "Unnecessary pointers on top of Snowdon"
+    # a slip both readers share is no word: the held spelling goes back; a laid word that is a word is not replaced, and the clue is not laid
+    assert fa._held_spelling("Held a quarreis in Wales", "Held a quarrels") == "Held a quarrels in Wales"
+    assert not fa._held_conflicts("Held a quarreis in Wales", "Held a quarrels")
+    assert fa._held_spelling("Unnecessary pointers of top of Snowdon", "Unnecessary pointers on top Snowdon") == "Unnecessary pointers of top of Snowdon"
+    assert fa._held_conflicts("Unnecessary pointers of top of Snowdon", "Unnecessary pointers on top Snowdon")
+    assert fa._held_spelling("Natural tendency in one's character to sing.", "Natural tendency in one's sing.") == "Natural tendency in one's character to sing."
+    assert not fa._held_conflicts("Natural tendency in one's character to sing.", "Natural tendency in one's sing.")
+    assert fa._held_conflicts("Natural tendency in one's character to sing.", "Natural tendency in one's song.")
     # a figure alone, "rn" read as "m", a place and a winner's name under the puzzle are refused; a clue's name ("15 across") is not
     assert fa._relay_doubt("Something 8 mathematician rarely reckons on", "Something mathematician reckons on")
     assert not fa._relay_doubt("Treated with 15 across, possibly", "Treated with")
