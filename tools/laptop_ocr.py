@@ -458,7 +458,8 @@ def cmd_run(a):
 
 def vlm_asker(a):
     """ask_mac(head, data) for ocr_remote.read_edition_here: the model asked directly, one ask in flight on this laptop
-    and the next not before max(--ask-gap, the last ask's own time) later, so this desktop's own asks keep the model."""
+    and, while the server answers one at a time, the next not before max(--ask-gap, the last ask's own time) later, so
+    this desktop's own asks keep the model. A server of two slots or more has one for them: no wait between asks."""
     import fcntl
     import vlm_reader
     out = Path(a.out)
@@ -481,7 +482,8 @@ def vlm_asker(a):
                 got = {"text": vlm_reader.ask_png(data, prompt, head.get("max_tokens", 1500), spool=False)}
             except Exception as e:  # any raise: the model is not answering, the page is left unfinished
                 got = {"error": f"{type(e).__name__}: {e}"}
-            pace.write_text(str(time.time() + max(a.ask_gap, time.time() - began)))
+            rest = max(a.ask_gap, time.time() - began) if vlm_reader.slots() < 2 else 0.0
+            pace.write_text(str(time.time() + rest))
         return got
     return ask
 

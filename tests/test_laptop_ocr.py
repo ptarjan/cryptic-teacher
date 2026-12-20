@@ -585,4 +585,23 @@ check("... and no further than rate x (lead + horizon): 3 an hour, lead 2 h, hor
 check("the PC's pace is counted over the span the profile covers when that is shorter than the window",
       6.0, lo.warm_classes([row("big", 50, at=9000.0)] * 6 + [row("x", 50, at=9000.0 - 3600)], now=10000.0, hours=24.0, min_reads=1)[("ft", "big")]["rate"])
 
+# the wait between this laptop's asks: only while the server answers one at a time
+import time as time_
+import vlm_reader as vr_
+with tempfile.TemporaryDirectory() as td_:
+    old_ = vr_.ask_png, vr_._SLOTS[0], vr_.CACHE
+    try:
+        vr_.CACHE = Path(td_) / "cache"
+        vr_.ask_png = lambda *a, **k: "read"
+        waits_ = {}
+        for n_ in (1, 2):
+            out_ = Path(td_) / str(n_)
+            out_.mkdir()
+            vr_._SLOTS[0] = n_
+            got_ = lo.vlm_asker(types.SimpleNamespace(out=str(out_), ask_gap=60.0))({"ask": "p"}, b"png")
+            waits_[n_] = (got_, float((out_ / "vlm.pace").read_text()) - time_.time() > 1)
+        check("one slot: the next ask waits --ask-gap; two slots: it does not", {1: ({"text": "read"}, True), 2: ({"text": "read"}, False)}, waits_)
+    finally:
+        vr_.ask_png, vr_._SLOTS[0], vr_.CACHE = old_
+
 sys.exit(1 if fails else 0)
