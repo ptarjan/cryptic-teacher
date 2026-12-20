@@ -13,6 +13,15 @@ the edition, leaf and number that filed the id, and the RapidOCR cache under
 it found sits beside it as <id>.json, so a later run does not read the ledgers
 (~140 MB, once per annotation run) again. Delete the .json after a refile.
 
+With no reading (the 1930s Times and other Gale pages, whose clues were read another way) it cuts
+the Gale page PDF GALE_<docId>.pdf, the docId being the one in the puzzle's source.url, out of its
+series' Fetched folder: the window around the page's crossword grid (the clues lie under it), cached
+the same way. A window that misses the clues is zoomed into by hand:
+
+    python3 tools/scan_crop.py times-899 0.55 0.60 1.0 1.0   # x0 y0 x1 y1, fractions of page 0
+
+which cuts that region at the page's own resolution (long side at most ZOOM_MAX px) and prints its path.
+
 Prints why there is no crop (not filed off a scan, the edition or its reading
 no longer cached) on stdout and exits 0: "no scan to show" is an answer, and a
 non-zero exit made every annotation session that asked count a failed tool call.
@@ -236,11 +245,23 @@ def clue_box(d, number, crops, wanted=None):
 
 def crop(pid, cache=None, crops=None):
     """The path of `pid`'s clue crop, cut if missing or stale; NoCrop says why
-    not. `cache` and `crops` default to the filer's."""
+    not. `cache` and `crops` default to the filer's. With no RapidOCR reading to cut
+    by, the Gale page PDF the puzzle's docId names (gale_pdf) is cut instead (gale_crop)."""
     cache, crops = cache or filer.CACHE, crops or filer.CROPS
     puzzle = read_puzzle_file(resolve_puzzle(pid))
     if not edition_commit.off_a_scan(puzzle):
         raise NoCrop(f"{pid} was not filed off an archive.org scan")
+    try:
+        return _reading_crop(pid, puzzle, cache, crops)
+    except NoCrop as why:
+        try:
+            return gale_crop(pid, puzzle, crops)
+        except NoCrop as pdf_why:
+            raise NoCrop(f"{why}; {pdf_why}") from None
+
+
+def _reading_crop(pid, puzzle, cache, crops):
+    """crop()'s cut by the filer's RapidOCR reading."""
     wanted = _wanted(puzzle)
     out = crops / "clues" / f"{pid}.png"
     memo = out.with_suffix(".json")
@@ -304,20 +325,210 @@ def page_leaf(pid, cache=None):
     clues were read another way), so crop() has no box to cut. The page is the print itself: a clue can be read
     off it and a correction cites it, but it is no crop and the annotator is not shown it. NoCrop says why not
     (no verdict filed the id, the leaf is no longer cached)."""
-    if (read_puzzle_file(resolve_puzzle(pid)).get("source") or {}).get("acquiredBy") != filer.TOOL:
+    puzzle = read_puzzle_file(resolve_puzzle(pid))
+    if (puzzle.get("source") or {}).get("acquiredBy") != filer.TOOL:
         raise NoCrop(f"{pid} was not filed off an archive.org scan")
-    d, v = verdict(pid, cache or filer.CACHE)
-    leaf = d / f"leaf_{v['leaf']:04d}.jpg"
-    if not leaf.exists():
-        raise NoCrop(f"{leaf} is no longer cached")
-    return leaf
+    try:
+        d, v = verdict(pid, cache or filer.CACHE)
+        leaf = d / f"leaf_{v['leaf']:04d}.jpg"
+        if not leaf.exists():
+            raise NoCrop(f"{leaf} is no longer cached")
+        return leaf
+    except NoCrop as why:
+        try:
+            return gale_pdf(puzzle)  # the page the Gale docId names: the print itself
+        except NoCrop as pdf_why:
+            raise NoCrop(f"{why}; {pdf_why}") from None
+
+
+#: The folder under downloads.GALE_CROSSWORDS each series' pages are kept in (<folder>/Fetched/GALE_<docId>.pdf).
+GALE_FOLDERS = {"times": "Times", "sundaytimes": "Sunday Times", "telegraph": "Telegraph",
+                "sundaytel": "Sunday Telegraph", "independent": "Independent", "beelzebub": "Independent on Sunday",
+                "indysunday": "Independent on Sunday", "ftcryptic": "FT", "tls": "TLS", "timesjumbo": "TimesJumbo",
+                "listener": "Listener", "mephisto": "Mephisto"}
+#: The docId in a Gale url (docId=GALE%7CCS52504471).
+DOC_ID = re.compile(r"docId=GALE(?:%7C|\|)([A-Z0-9]+)", re.IGNORECASE)
+#: Longest side, in pixels, of a cut from a page PDF: past it the cut is shrunk (a model's image reader shrinks it anyway).
+ZOOM_MAX = 2400
+#: A page is looked at for its grid at this width, and a cell of GRID_CELL pixels holds grid when GRID_INK of it is
+#: on a long straight dark line (the frame and bars of a grid, not a column rule: a rule is a line or two wide).
+GRID_WIDTH, GRID_CELL, GRID_INK, LINE_RUN = 1600, 24, 0.12, 18
+#: The window cut round a grid, in grids' widths and heights: the clues of a 1930s Times page lie under the grid.
+WINDOW_SIDE, WINDOW_ABOVE, WINDOW_BELOW = 0.25, 0.05, 1.3
+
+
+def gale_pdf(puzzle):
+    """The Path of the Gale page PDF `puzzle`'s source.url docId names, in its series' Fetched folder
+    (the one path is statted, no folder listed); NoCrop says why not (no docId, the file or the share absent)."""
+    import downloads
+    m = DOC_ID.search((puzzle.get("source") or {}).get("url") or "")
+    if not m:
+        return _no("no Gale docId in the source url")
+    doc = m.group(1).upper()
+    series = str(puzzle.get("id") or "").rsplit("-", 1)[0]
+    folders = [GALE_FOLDERS[series]] if series in GALE_FOLDERS else list(dict.fromkeys(GALE_FOLDERS.values()))
+    names = [f"GALE_{doc}.pdf"]
+    if series == "listener" and puzzle.get("date"):
+        names.append(f"{puzzle['date']} GALE_{doc}.pdf")  # gale_listener saves a day's page under its date
+    for folder in folders:
+        for name in names:
+            path = downloads.GALE_CROSSWORDS / folder / "Fetched" / name
+            try:
+                if path.is_file():
+                    return path
+            except OSError:
+                pass  # the share is away: the same answer as no file
+    return _no(f"no page PDF GALE_{doc}.pdf under {downloads.GALE_CROSSWORDS}")
+
+
+def _no(why):
+    raise NoCrop(why)
+
+
+def _page(pdf):
+    """Page 0 of `pdf` (page 1 is Gale's cover and citation), or NoCrop."""
+    try:
+        import fitz
+    except ImportError:
+        raise NoCrop("PyMuPDF (fitz) is not installed") from None
+    try:
+        return fitz.open(pdf)[0]
+    except Exception as e:  # a PDF half-copied or not one: MuPDF raises its own types
+        raise NoCrop(f"{pdf} cannot be opened ({e.__class__.__name__})") from None
+
+
+def grid_window(page):
+    """The fitz.Rect round the crossword grid of `page`, or None when no grid is found. The grid is the
+    largest blob of cells dense in long straight dark lines, on the page drawn GRID_WIDTH wide; the window is
+    that blob widened by WINDOW_SIDE each side and run from WINDOW_ABOVE above it to WINDOW_BELOW below."""
+    import fitz
+    import numpy as np
+    scale = GRID_WIDTH / page.rect.width
+    pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csGRAY)
+    dark = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width) < 150
+
+    def long_runs(b):
+        # Pixels in a horizontal run of LINE_RUN or more: a run is a dark stretch bounded by lit pixels.
+        pad = np.zeros((b.shape[0], 1), dtype=np.int8)
+        d = np.diff(np.concatenate([pad, b.astype(np.int8), pad], axis=1), axis=1)
+        out = np.zeros_like(b)
+        for y, x0 in zip(*np.where(d == 1)):
+            x1 = x0 + np.argmax(d[y, x0 + 1:] == -1) + 1
+            if x1 - x0 >= LINE_RUN:
+                out[y, x0:x1] = True
+        return out
+    lines = long_runs(dark) | long_runs(dark.T.copy()).T
+    c = GRID_CELL
+    rows, cols = lines.shape[0] // c, lines.shape[1] // c
+    dense = lines[:rows * c, :cols * c].reshape(rows, c, cols, c).mean(axis=(1, 3)) > GRID_INK
+    best, seen = [], set()
+    for start in zip(*np.where(dense)):
+        if start in seen:
+            continue
+        blob, todo = [], [start]
+        seen.add(start)
+        while todo:  # cells within 2 of one another are one blob: a bar or a number's gap breaks the 4-connection
+            y, x = todo.pop()
+            blob.append((y, x))
+            for dy in range(-2, 3):
+                for dx in range(-2, 3):
+                    n = (y + dy, x + dx)
+                    if 0 <= n[0] < rows and 0 <= n[1] < cols and dense[n] and n not in seen:
+                        seen.add(n)
+                        todo.append(n)
+        if len(blob) > len(best):
+            best = blob
+    if len(best) < 20:
+        return None
+    ys, xs = [b[0] for b in best], [b[1] for b in best]
+    gx0, gx1, gy0, gy1 = min(xs) * c, (max(xs) + 1) * c, min(ys) * c, (max(ys) + 1) * c
+    w, h = gx1 - gx0, gy1 - gy0
+    box = fitz.Rect(gx0 - WINDOW_SIDE * w, gy0 - WINDOW_ABOVE * h, gx1 + WINDOW_SIDE * w, gy1 + WINDOW_BELOW * h)
+    box = fitz.Rect(box.x0 / scale, box.y0 / scale, box.x1 / scale, box.y1 / scale)
+    return box & page.rect
+
+
+def _cut(page, region, out):
+    """Draw `region` (a fitz.Rect, page points) of `page` into the PNG `out`: at the embedded scan's own
+    resolution (the pixels the print has), shrunk only to ZOOM_MAX on the long side."""
+    import fitz
+    images = page.get_images()
+    native = max((i[2] / page.rect.width for i in images), default=2.0)  # pixels per point of the page's scan
+    scale = min(native, ZOOM_MAX / max(region.width, region.height))
+    pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=region, colorspace=fitz.csGRAY)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.name + ".part")
+    pix.save(str(tmp), output="png")
+    tmp.replace(out)
+
+
+def gale_crop(pid, puzzle, crops):
+    """The path of the PNG of the window round the grid of `pid`'s Gale page PDF (gale_pdf), cut if missing
+    or older than the PDF; cached as <crops>/clues/<pid>.png with its marker (<pid>.box) naming the PDF.
+    NoCrop says why not (no PDF, no grid found on it)."""
+    pdf = gale_pdf(puzzle)
+    out = crops / "clues" / f"{pid}.png"
+    boxed = out.with_suffix(".box")
+    marker = {"gale": pdf.name}
+    try:
+        if (json.loads(boxed.read_text()) == marker and out.exists()
+                and out.stat().st_mtime >= pdf.stat().st_mtime):
+            return out
+    except (OSError, ValueError):
+        pass
+    try:
+        page = _page(pdf)
+        region = grid_window(page)
+        if region is None:
+            raise NoCrop(f"{pdf.name} shows no crossword grid to cut by: zoom with "
+                         f"`python3 tools/scan_crop.py {pid} x0 y0 x1 y1` (fractions of the page)")
+        _cut(page, region, out)
+    except OSError as e:
+        raise NoCrop(f"{pdf} cannot be read ({e.__class__.__name__})") from None
+    try:
+        boxed.write_text(json.dumps(marker))
+    except OSError:
+        pass
+    return out
+
+
+def from_pdf(pid, crops=None):
+    """Whether `pid`'s cached crop is a cut of a Gale page PDF (gale_crop), not of a reading's window."""
+    try:
+        return "gale" in json.loads(((crops or filer.CROPS) / "clues" / f"{pid}.box").read_text())
+    except (OSError, ValueError, TypeError):
+        return False
+
+
+def zoom(pid, fractions, crops=None):
+    """The path of the PNG of the region `fractions` (x0, y0, x1, y1, each 0-1 of the page) of `pid`'s Gale
+    page PDF, at the scan's resolution (_cut); NoCrop says why not."""
+    import fitz
+    crops = crops or filer.CROPS
+    puzzle = read_puzzle_file(resolve_puzzle(pid))
+    if not edition_commit.off_a_scan(puzzle):
+        raise NoCrop(f"{pid} was not filed off an archive.org scan")
+    x0, y0, x1, y1 = fractions
+    if not (0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1):
+        raise NoCrop("a zoom is x0 y0 x1 y1, fractions of the page with x0 < x1 and y0 < y1")
+    page = _page(gale_pdf(puzzle))
+    r = page.rect
+    out = crops / "clues" / f"{pid}.zoom.png"
+    _cut(page, fitz.Rect(x0 * r.width, y0 * r.height, x1 * r.width, y1 * r.height), out)
+    return out
 
 
 def main(argv):
-    if len(argv) != 1 or argv[0].startswith("-"):
+    if len(argv) not in (1, 5) or argv[0].startswith("-"):
         print(__doc__.strip())
         return 0
     try:
+        if len(argv) == 5:
+            try:
+                print(zoom(argv[0], [float(a) for a in argv[1:]]))
+            except ValueError:
+                print(__doc__.strip())
+            return 0
         print(crop(argv[0]))
     except NoCrop as why:
         print(f"scan_crop: no crop, nothing to read off a scan: {why}")

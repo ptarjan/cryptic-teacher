@@ -531,6 +531,10 @@ def write_view(path):
     scan, none = scan_state(puzzle)
     if scan:
         view["scan"] = f"{scan.relative_to(ROOT)}: the page these clues were OCR'd from"
+        import scan_crop
+        if scan_crop.from_pdf(puzzle["id"]):  # a best-effort window of a page PDF, not the filer's clue box
+            view["scan"] += (f"; cut round the grid of the Gale page, so the clues may be cut off: `python3 tools/scan_crop.py "
+                             f"{puzzle['id']} x0 y0 x1 y1` (fractions of the page) prints the path of a zoom to Read")
     elif none:  # not a path: the model would Read it, or ask tools/scan_crop.py and spend a turn on "no crop"
         view["scan"] = "none: no page image can be read for this puzzle, and tools/scan_crop.py finds no crop"
     view_path(path).write_text(json.dumps(view, indent=1, ensure_ascii=False) + "\n",

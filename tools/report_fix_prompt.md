@@ -18,6 +18,20 @@ its answer and annotation, then decide whether the site is wrong.
 
 For every report, state which of these you concluded and why.
 
+## A clue that reads wrong may be the scan's, and the scan can be read
+
+A clue that is cut short, garbled, mixed with a neighbour's words ("Motorists' club?
+policy. Green soldiers." is three clues of a newspaper column read across) or missing
+words is usually the OCR's, and the printed page still holds it whole. Before you
+conclude it cannot be recovered, look at the page: `python3 tools/scan_crop.py <puzzle-id>`
+prints the path of an image (for a Gale page, the window round the grid, clues under it);
+Read that path. If the clues are cut off, `python3 tools/scan_crop.py <puzzle-id> x0 y0 x1 y1`
+(fractions of the page) prints a zoom to Read. Only a "no crop" answer means no page image exists.
+A correction read off the scan goes in with
+`python3 tools/fix_clue_text.py <puzzle-id> <clue-id> "<clue as printed>" "Scan reads: <what the page shows>"`
+(the evidence must open "Scan reads: "). Check every clue of that puzzle against the image,
+not only the reported one: a column that ran into one clue ran into others.
+
 ## Fix the fault everywhere it occurs
 
 The reported clue is a sample. Other clues with the same fault go unreported,
