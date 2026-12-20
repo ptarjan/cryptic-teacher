@@ -350,9 +350,9 @@ GALE_FOLDERS = {"times": "Times", "sundaytimes": "Sunday Times", "telegraph": "T
 ZOOM_MAX = 2400
 #: A page is looked at for its grid at this width, and a cell of GRID_CELL pixels holds grid when GRID_INK of it is
 #: on a long straight dark line (the frame and bars of a grid, not a column rule: a rule is a line or two wide).
-GRID_WIDTH, GRID_CELL, GRID_INK, LINE_RUN = 1600, 24, 0.12, 18
-#: The window cut round a grid, in grids' widths and heights: the clues of a 1930s Times page lie under the grid.
-WINDOW_SIDE, WINDOW_ABOVE, WINDOW_BELOW = 0.25, 0.05, 1.3
+GRID_WIDTH, GRID_CELL, GRID_INK, LINE_RUN, GRID_FILL = 3200, 48, 0.12, 36, 0.45
+#: The window cut round a grid, in grids' widths and heights: the clues lie under the grid (a 1930s Times page) , beside it (the Independent's) or above it (the Telegraph's).
+WINDOW_LEFT, WINDOW_RIGHT, WINDOW_ABOVE, WINDOW_BELOW = 0.25, 1.0, 0.6, 1.3
 
 
 def gale_pdf(puzzle):
@@ -398,7 +398,7 @@ def _page(pdf):
 def grid_window(page):
     """The fitz.Rect round the crossword grid of `page`, or None when no grid is found. The grid is the
     largest blob of cells dense in long straight dark lines, on the page drawn GRID_WIDTH wide; the window is
-    that blob widened by WINDOW_SIDE each side and run from WINDOW_ABOVE above it to WINDOW_BELOW below."""
+    that blob widened by WINDOW_LEFT to its left and WINDOW_RIGHT to its right (the clues lie under it, or beside it) and run from WINDOW_ABOVE above it to WINDOW_BELOW below."""
     import fitz
     import numpy as np
     scale = GRID_WIDTH / page.rect.width
@@ -419,7 +419,7 @@ def grid_window(page):
     c = GRID_CELL
     rows, cols = lines.shape[0] // c, lines.shape[1] // c
     dense = lines[:rows * c, :cols * c].reshape(rows, c, cols, c).mean(axis=(1, 3)) > GRID_INK
-    best, seen = [], set()
+    best, best_score, seen = [], 0, set()
     for start in zip(*np.where(dense)):
         if start in seen:
             continue
@@ -434,14 +434,20 @@ def grid_window(page):
                     if 0 <= n[0] < rows and 0 <= n[1] < cols and dense[n] and n not in seen:
                         seen.add(n)
                         todo.append(n)
-        if len(blob) > len(best):
-            best = blob
-    if len(best) < 20:
+        # A grid is a square-ish, well filled block of such cells; a photograph's halftone or a page rule joined to
+        # text is a wide or ragged one, however many cells it holds.
+        by, bx = [b[0] for b in blob], [b[1] for b in blob]
+        height, width = max(by) - min(by) + 1, max(bx) - min(bx) + 1
+        fill = len(blob) / (height * width)
+        if len(blob) >= 20 and 0.5 <= height / width <= 2 and width <= 0.7 * cols and fill >= GRID_FILL:
+            if len(blob) * fill > best_score:
+                best, best_score = blob, len(blob) * fill
+    if not best:
         return None
     ys, xs = [b[0] for b in best], [b[1] for b in best]
     gx0, gx1, gy0, gy1 = min(xs) * c, (max(xs) + 1) * c, min(ys) * c, (max(ys) + 1) * c
     w, h = gx1 - gx0, gy1 - gy0
-    box = fitz.Rect(gx0 - WINDOW_SIDE * w, gy0 - WINDOW_ABOVE * h, gx1 + WINDOW_SIDE * w, gy1 + WINDOW_BELOW * h)
+    box = fitz.Rect(gx0 - WINDOW_LEFT * w, gy0 - WINDOW_ABOVE * h, gx1 + WINDOW_RIGHT * w, gy1 + WINDOW_BELOW * h)
     box = fitz.Rect(box.x0 / scale, box.y0 / scale, box.x1 / scale, box.y1 / scale)
     return box & page.rect
 
@@ -467,7 +473,7 @@ def gale_crop(pid, puzzle, crops):
     pdf = gale_pdf(puzzle)
     out = crops / "clues" / f"{pid}.png"
     boxed = out.with_suffix(".box")
-    marker = {"gale": pdf.name}
+    marker = {"gale": pdf.name, "window": [GRID_WIDTH, WINDOW_LEFT, WINDOW_RIGHT, WINDOW_ABOVE, WINDOW_BELOW]}
     try:
         if (json.loads(boxed.read_text()) == marker and out.exists()
                 and out.stat().st_mtime >= pdf.stat().st_mtime):
