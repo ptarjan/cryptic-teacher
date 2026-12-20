@@ -1404,7 +1404,65 @@
     "text": "It could get you in debt in city, mostly",
     "enumeration": "6"
    },
-   "solution": "CREDIT"
+   "solution": "CREDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could get you in debt in city, mostly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "pick": 2,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 34,
+         "note": "mostly means not entirely, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "city",
+         "at": 28,
+         "gives": "CITY",
+         "note": "the letters are those of the word itself, before any are lost"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      },
+      {
+       "words": "in debt",
+       "at": 17,
+       "gives": "RED",
+       "note": "red is the colour of an overdrawn account, from the ink once used for debts"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Living in town is what tends to land you owing money.",
+     "walkthrough": "The whole clue serves as the definition, while its later words also give the wordplay. Bank accounts that are overdrawn are 'in the red'.",
+     "definitionFit": "Borrowing on a card or an account makes it easy to end up owing money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "city"
+    }
+   }
   }
  ]
 }
