@@ -7,9 +7,9 @@ is unmoved files. Not its inode: the Media mount (Docker's virtiofs)
 numbers a dir afresh once the kernel forgets it, its files unmoved. A dir changed within SETTLED seconds is never kept: a
 change within one tick of the filesystem's clock leaves the mtime unmoved.
 
-A ledger is appended to or replaced whole (a new inode); appended() parses
+A ledger is appended to or replaced whole; appended() parses
 only the whole lines added since its last call, and reads a ledger cut or
-rewritten in place (its bytes before the mark moved) whole again. Its
+rewritten (its bytes before the mark moved) whole again. Its
 accumulator is per thread: a caller iterates it while appended() folds new
 lines into it in place, so no other thread may hold the same one.
 """
@@ -99,9 +99,11 @@ def mirrored(ledger):
     """A local copy of `ledger` brought up to date, or `ledger` itself (MIRRORS off or unwritable): a reader of the whole
     ledger (ledger_row) reads it off local disk, the share sending only the bytes appended since the last call.
     12-14: each unit read filed.jsonl and filed-gale.jsonl whole (~270 MB) over the PC's Wi-Fi, which held every unit
-    in SMB waits (a 15-name listing took 25 s) and halved the pages read. A ledger is appended to or replaced whole, as
-    appended() takes it: a new inode, a shorter file or a changed tail before the copy's end copies it whole again
-    (a temp file renamed in, so a reader holding the old copy reads it to its end). One process syncs at a time."""
+    in SMB waits (a 15-name listing took 25 s) and halved the pages read. A ledger is appended to or replaced whole: a
+    shorter file or other bytes before the copy's end copies it whole again (a temp file renamed in, so a reader holding
+    the old copy reads it to its end); rows dropped or added move every later byte, so the end tells. Not by its inode:
+    the share is mounted without server inode numbers, so the kernel numbers the same file afresh whenever it forgets it
+    (12-19: one laptop pack wrote 6 GB of copies in an hour). One process syncs at a time."""
     if not MIRRORS:
         return ledger
     import fcntl
@@ -116,11 +118,9 @@ def mirrored(ledger):
                 st = os.fstat(src.fileno())
                 try:
                     have = os.path.getsize(local)
-                    with open(local + ".ino") as f:
-                        ino = int(f.read() or 0)
-                except (FileNotFoundError, ValueError):
-                    have, ino = 0, None
-                whole = ino != st.st_ino or have > st.st_size
+                except FileNotFoundError:
+                    have = 0
+                whole = not have or have > st.st_size
                 if not whole and have:
                     n = min(have, MIRROR_CHECK)
                     with open(local, "rb") as mine:
@@ -138,8 +138,6 @@ def mirrored(ledger):
                             break
                         out.write(chunk)
                 if whole:
-                    with open(local + ".ino", "w") as f:
-                        f.write(str(st.st_ino))
                     os.replace(dest, local)
         return local
     except FileNotFoundError:
@@ -268,12 +266,12 @@ def _keep_path(keep, ledger):
 
 def _keep_load(path, fh):
     """(inode, bytes read, tail, acc) of the fold kept at `path`, only while `fh`'s ledger still holds the
-    bytes it was folded from (same inode, at least as long, the same last 64 bytes); else None."""
+    bytes it was folded from (at least as long, the same last 64 bytes); else None."""
     try:
         with open(path, "rb") as f:
             ino, done, tail, acc = pickle.load(f)
         st = os.fstat(fh.fileno())
-        if (ino == st.st_ino and done <= st.st_size and acc is not None
+        if (done <= st.st_size and acc is not None
                 and os.pread(fh.fileno(), len(tail), done - len(tail)) == tail):
             return ino, done, tail, acc
     except (OSError, EOFError, ValueError, TypeError, AttributeError, pickle.UnpicklingError):
@@ -398,7 +396,9 @@ def _appended(ledger, start, fold, keep, k, copy, squeeze=False):
         # What the rows of `acc` are compared with to find those this call folds in; {} when a kept fold's
         # rows each hold their own copy of every string, so all of them are compacted (and the fold written again).
         base, rewrite = acc, False
-        if (acc is None or ino != st.st_ino or st.st_size < done
+        # Not `ino`: the share's file is numbered afresh whenever the kernel forgets it (mirrored), which had the whole
+        # ledger read off the share and folded again, its rows unmoved.
+        if (acc is None or st.st_size < done
                 or os.pread(fh.fileno(), len(tail), done - len(tail)) != tail):
             done, tail, acc = 0, b"", start()
             kept = keep and _keep_load(_keep_path(keep, ledger), fh)
