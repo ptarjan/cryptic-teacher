@@ -9038,11 +9038,16 @@ TELEGRAPH_PAIR_Y = 40
 TELEGRAPH_HEAD_LEN = 30
 
 
+def quick_rows(lines):
+    """[box] of each short printed line of `lines` that is a QUICK_CAPTION (the Quick's own caption)."""
+    return [box_of(ws) for ws in lines if QUICK_CAPTION.search(" ".join(w[4] for w in ws)) and len(" ".join(w[4] for w in ws)) < 30]
+
+
 def telegraph_loose_heading(lines):
     """(box, digits) of the topmost Telegraph cryptic heading of `lines` read loosely: a short line ending in an
     ACROSS-like word with a DOWN line at about its height to its right, over any QUICK_CAPTION and not under one
     (the Quick's own pair); else the box clue_block_heading finds over the clue block (digits ""); else None."""
-    quick = [box_of(ws) for ws in lines if QUICK_CAPTION.search(" ".join(w[4] for w in ws)) and len(" ".join(w[4] for w in ws)) < 30]
+    quick = quick_rows(lines)
     downs = [box_of(ws) for ws in lines if TELEGRAPH_DOWN_LINE.match(" ".join(w[4] for w in ws))]
     found = []
     for ws in lines:
@@ -11734,7 +11739,7 @@ def cited_headings(lines, number):
         out.append((found[0], "across", False))
     # CITED_WINDOWS: the heading as the tail of a line the column before it ran into ("strip and the Gulf of Akaba. Mr. No. 9711 ACROSS"),
     # which telegraph_loose_heading's short-line rule drops: its figures are the tail's, a DOWN line at its height beside it.
-    quick = [box_of(ws) for ws in lines if QUICK_CAPTION.search(" ".join(w[4] for w in ws)) and len(" ".join(w[4] for w in ws)) < 30]
+    quick = quick_rows(lines)
     downs = [box_of(ws) for ws in lines if TELEGRAPH_DOWN_LINE.match(" ".join(w[4] for w in ws))]
     for ws in lines:
         if len(" ".join(w[4] for w in ws)) < TELEGRAPH_HEAD_LEN:
@@ -11766,6 +11771,54 @@ def box_within(box, band):
     """Whether the middle of `box` lies in `band` (both (x0, y0, x1, y1))."""
     cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
     return band[0] <= cx <= band[2] and band[1] <= cy <= band[3]
+
+
+#: citedBox of a scan whose title is a heading cited_box took loosely (its figures unread) beside a ruled lattice block.
+CITED_LOOSE_BOX = "the across heading beside a ruled lattice block"
+#: The stamp of a scan cited_titled made once cited_box read the band over a band that cut the clue block (cut_band_lines); a scan without it that
+#: took its heading loosely (CITED_LOOSE_BOX) and is not whole is scanned again once (cited_cut_stale).
+CITED_CUT = "citedCut"
+
+
+def block_cut(words, band):
+    """Whether the heading clue_block_heading puts over the printed `words` of `band` ((x0, y0, x1, y1)) stands on the band's top edge: the
+    first clue line it heads is no more than a line under the band's top, so the clue block runs on over the band (its first lines are in
+    the band over it) and the box is a clue line's, not the block's heading. False where no run of clue counts gives a box."""
+    words = [w for w in words if len(w) >= 5]
+    if len(words) < 2:
+        return False
+    lines = printed_lines(words)
+    box = clue_block_heading(lines, quick_rows(lines))
+    return box is not None and box[3] + 5 - band[1] < window_measure(words)[0]
+
+
+def cut_band_lines(read, band):
+    """The printed lines of `band` read by `read(box) -> words` joined with the bands directly over it (the band's own width and height)
+    for as long as the clue block runs to the top edge (block_cut): one more band a time, to the first gap over the block's first line or
+    the page top (a band reaching y 0 is the last). `read` is cited_box's band_words of one reader."""
+    words = list(read(band))
+    top = tuple(band)
+    while top[1] > 0 and block_cut(words, top):
+        up = (top[0], max(0, top[1] - (top[3] - top[1])), top[2], top[1])
+        more = list(read(up))
+        if not more:
+            break
+        words = more + words
+        top = (top[0], up[1], top[2], top[3])
+    return printed_lines(words)
+
+
+def cited_cut_stale(row):
+    """Whether Gale ledger `row` holds a scan under a current key that cited_titled looked over (CITED_READ) and titled by a loose heading
+    (CITED_LOOSE_BOX) before cut_band_lines (no CITED_CUT), and no verdict of it is complete: scanned again once. Never a whole page."""
+    scan = (row or {}).get("scan") or {}
+    rel = (row or {}).get("edition") or ""
+    if not scan or not scan.get(CITED_READ) or scan.get(CITED_CUT) or scan.get("failed") or not rel.startswith("Gale") \
+            or not any(p.get("citedBox") == CITED_LOOSE_BOX for p in scan.get("puzzles") or ()) \
+            or any(v.get("complete") for v in row.get("verdicts") or ()):
+        return False
+    paper = paper_of(rel)
+    return cited_paper(paper) and row.get("scanKey") in current_keys(paper)
 
 
 #: The stamp of a scan cited_titled made once cited_box also took, on a page with no lattice block, a heading its cited number's figures agree with
@@ -11829,8 +11882,10 @@ def cited_box(d, leaf, number, paper, early=False):
         for bi, band in enumerate(title_bands(img, g, False, paper.title_heights)
                                   + (title_bands(img, g, True, paper.title_heights)[3:] if not early else ())):
             for which in READERS:
-                path = CROPS / "titles" / f"{key}_{'_'.join(map(str, band))}.{reader_key(which)}.json"
-                for box, kind, agrees in cited_headings(printed_lines(band_words(img, band, which, path)), number):
+                def read(b, which=which):
+                    return band_words(img, b, which, CROPS / "titles" / f"{key}_{'_'.join(map(str, b))}.{reader_key(which)}.json")
+                # CITED_CUT: a band that cuts the clue block is read with the band over it, so the heading stands over the block's first line
+                for box, kind, agrees in cited_headings(printed_lines(read(band)) if early else cut_band_lines(read, band), number):
                     if kind == "title" and bi == 0:
                         box = (min(box[0], g[0]), box[1], max(box[2], g[2]), box[3])
                     if agrees:
@@ -11838,7 +11893,7 @@ def cited_box(d, leaf, number, paper, early=False):
                     loose.append((kind != "across", bi, box, kind))
     if loose:
         _, _, box, kind = min(loose, key=lambda c: c[:2])
-        return box, f"the {kind} heading beside a ruled lattice block"
+        return box, CITED_LOOSE_BOX
     if early:
         return None, None
     g = max(blocks, key=lambda b: ((b[2] - b[0]) * (b[3] - b[1]), -b[1]))
@@ -11861,8 +11916,8 @@ def cited_titled(d, found, early=False):
         leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())
                          if (d / f"leaf_{p['leaf']:04d}.jpg").exists()})
     except (OSError, ValueError, KeyError, TypeError):
-        return {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True, CITED_WINDOWS: True}  # looked over: no second rescan (cited_stale, bracket_stale, closed_blocks_stale)
-    stamped = {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True, CITED_WINDOWS: True}
+        return {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True, CITED_WINDOWS: True, CITED_CUT: True}  # looked over: no second rescan (cited_stale, bracket_stale, closed_blocks_stale)
+    stamped = {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True, CLOSED_BLOCKS: True, CITED_WINDOWS: True, CITED_CUT: True}
     number, how = cited_settled(d, day, paper)
     if number is None:
         return found if early else stamped
