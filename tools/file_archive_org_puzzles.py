@@ -24255,7 +24255,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     for i, alt in alts_reached(alts):
         if alt == first:
             continue
-        if optional_spent(alt[0] == "grow") and alt != (RING_ALT, None):
+        if optional_spent(alt[0] == "grow") and alt not in ((RING_ALT, None), (RING_RISEN, None)):
             break  # the share of the unit's limit optional windows may use is gone: the best so far stands
         # A page whose first VLM_WINDOWS windows were all poor is not shown more of them: each costs a
         # full page of column reads (2-3 asks) and the next window of such a page has not filed it (the
@@ -24264,7 +24264,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         # already read stand (cached): the best of them is the page's reading, as before.
         # RING_FIRST: the ringed window is the read the default window's missing DOWN list asks for, not one more poor window: it is
         # neither counted among the VLM_WINDOWS nor cut off by the optional share.
-        if vlm_for is not False and VLM_WINDOWS and judged >= VLM_WINDOWS and alt not in dead and alt != (RING_ALT, None):
+        if vlm_for is not False and VLM_WINDOWS and judged >= VLM_WINDOWS and alt not in dead and alt not in ((RING_ALT, None), (RING_RISEN, None)):
             break
         # A window the readers found no clue in at all (FT 1980-81: the cut right of the
         # grid, 0 of 32 lights) is not shown to the VLM: it would read the page's other print.
@@ -24282,7 +24282,10 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         more = not (vlm_for is not False and VLM_WINDOWS and judged + 1 >= VLM_WINDOWS) and alts_after(alts, i, first)
         cpu = time.process_time()
         GROWN_LAST.set(None)
+        RING_RISE["seen"] = False
         v, p = _read_page(d, found, hit, solutions, vlm_for, alt, None, **({"lent": lent} if lent else {}), defer=more)
+        if alt == (RING_ALT, None) and RING_RISE["seen"] and p is not None and v.get("blank") and (RING_RISEN, None) not in alts:
+            alts.insert(i + 1, (RING_RISEN, None))  # RING_TOP_RISE: the same window with its top raised, kept only if it scores better
         if alt[0] == "grow":
             _BUDGET.grown = getattr(_BUDGET, "grown", 0.0) + time.process_time() - cpu  # GROW_CHAIN: the next grown step is not charged for it
             grown_boxes[alt[1]] = GROWN_LAST.get()
@@ -24291,7 +24294,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
             turned[str(alt[0])] = v.get("cause")
         if vlm.unanswered() != waiting:
             break  # this window's asks are spooled: the read defers; the windows after it wait
-        if alt != (RING_ALT, None):
+        if alt not in ((RING_ALT, None), (RING_RISEN, None)):
             judged += 1
         if v.get("_deferred") and p is not None:
             owed.append((v, p))
@@ -25936,6 +25939,11 @@ def sunday_times_band(img, gbox, title, key, paper):
 RING_REACH, RING_DOWN_AT, RING_BESIDE, RING_FOOT, RING_MIN_COLUMNS = 0.5, 0.05, 0.25, 5, 3
 #: The alternative window's kind (_read_window_routed's alt).
 RING_ALT = "ringed"
+#: RING_TOP_RISE's window: "ringed" with its top raised over the first lines of its columns (ring_top_rise). It is read only after a "ringed" read
+#: that left a light blank while its top would rise (RING_RISE["seen"], set by ringed_columns), and kept only if _read_best scores it better,
+#: so a page whose top stands keeps the window it had, and a read at the raised top that loses lines (another crop, another reading) loses to it.
+RING_RISEN = "ringedtop"
+RING_RISE = {"seen": False}
 
 
 #: OVERHANG_ALT: the window of a clues-above page whose DOWN column runs on past the grid's right edge (the 1949 Telegraph: the grid 598 px
@@ -26119,7 +26127,57 @@ def row_top(img, x0, x1, y, reach):
     return next((lo + k for k in range(len(ink) - 1, -1, -1) if ink[k] < TELE_CUT_INK), y)
 
 
-def ringed_columns(img, gbox, title, key, paper):
+#: RING_TOP_RISE (ringed_columns, any paper, read-time only: no scan, solution or key reads it; Gale Telegraph 1941-49, 1946-05-09 No 6,400:
+#: the title's top less 10 px, 3,994, ran through the first line of the second and third columns, which start level with the heading row
+#: ("13 It may be built | on many of itself (4)", "24 Cut off its head ..."), so the lists read "(4)" under 12 across and the two lights
+#: stood "no reading laid a clue on it"; 71 of 112 such lights on 1-3-blank 1940s pages stand where a column breaks). The block's lines
+#: stand at one pitch with a white row or two between them; what lies over the block is parted from it by a taller white gap. When the
+#: row at the window's top holds print (or print stands just over it), the window's top is the row under the first white gap over it,
+#: within RING_LIFT_ROWS lines, that is taller than any white run inside the block's first RING_TOP_LINES lines. A block with no print
+#: between that gap and its top, or no such gap in reach, keeps its top, so its window (and its cached reads) is the one it was.
+RING_TOP_LINES = 6
+
+
+def ring_line_height(words):
+    """The median height of `words` ((x0, y0, x1, y1, text) rows), 0 with none."""
+    heights = sorted(w[3] - w[1] for w in words)
+    return heights[len(heights) // 2] if heights else 0
+
+
+def white_runs(share):
+    """[(start, end)] of the runs of rows of `share` (the ink share of each pixel row) under TELE_CUT_INK, end exclusive."""
+    runs, start = [], None
+    for k, v in enumerate(list(share) + [1.0]):
+        if v < TELE_CUT_INK and start is None:
+            start = k
+        elif v >= TELE_CUT_INK and start is not None:
+            runs.append((start, k))
+            start = None
+    return runs
+
+
+def ring_top_rise(img, edges, top, line):
+    """`top`, or the row under the first white gap over it (within RING_LIFT_ROWS lines of height `line`) taller than any white run inside
+    the block's first RING_TOP_LINES lines, when print stands between that gap and `top` (the first lines of columns the window's top ran
+    through). The profile is the ink share of each pixel row over the block's width (edges[0] to edges[-1])."""
+    import numpy as np
+    top = int(top)
+    reach = RING_LIFT_ROWS * int(line)
+    x0, x1 = max(0, int(edges[0])), min(img.width, int(edges[-1]))
+    lo = max(0, top - reach)
+    if line <= 0 or x1 <= x0 or lo >= top:
+        return top
+    band = np.asarray(img.crop((x0, lo, x1, min(img.height, top + RING_TOP_LINES * int(line)))).convert("L")) < 128
+    share = band.mean(axis=1)
+    here = top - lo
+    inside = max([b - a for a, b in white_runs(share[here:])] or [0])
+    for a, b in reversed(white_runs(share[:here])):
+        if b - a > inside:
+            return lo + b if (share[b:here] >= TELE_CUT_INK).any() else top
+    return top
+
+
+def ringed_columns(img, gbox, title, key, paper, rise=False):
     """The BandLeft of a clues-above page whose clue columns stand over the grid and run on right of it (RINGED_COLUMNS), or
     None: its edges are the columns' gutters (else the clusters of their left edges), its crop the block from the title down to
     the grid's foot, the grid blanked."""
@@ -26213,6 +26271,14 @@ def ringed_columns(img, gbox, title, key, paper):
         widths = sorted(b - a for a, b in spans[:-1])
         spans = [*spans[:-1], (spans[-1][0], max(spans[-1][1], min(img.width - RING_FOOT, spans[-1][0] + widths[len(widths) // 2])))]
     edges = [x0, *[ring_gutter(img, a[0], b[0], top, gy0, (a[1] + b[0]) // 2) for a, b in zip(spans, spans[1:])], spans[-1][1] + RING_FOOT]
+    # RING_TOP_RISE: the block's top moved up to the white row over any column the top runs through (ring_top_rise).
+    risen = ring_top_rise(img, edges, top, ring_line_height(words))
+    if risen < top:
+        if rise:
+            top = risen
+            crop.top = top
+        else:
+            RING_RISE["seen"] = True
     if edges[-1] > reach:
         # RING_LAST_REACH: the last column reads to its own print edge (one column's width from its left edge), past the probe's reach.
         crop = BandCrop((x0, int(gy1 + RING_FOOT), edges[-1]))
@@ -27475,8 +27541,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         elif row is not None:
             alts.append(("headrow", None))
     # RINGED_COLUMNS: the window "ringed" (the clue block over and right of the grid, a column to each gutter of the page's own words).
-    if kind == RING_ALT:
-        ring = ringed_columns(img, gbox, hit["box"], key, paper) if top is not None and headed is None else None
+    if kind in (RING_ALT, RING_RISEN):
+        ring = ringed_columns(img, gbox, hit["box"], key, paper, kind == RING_RISEN) if top is not None and headed is None else None
         if ring is None:
             return refuse(verdict, "no-reading-parses", "no clue columns over and right of the grid"), None
         sides, headed = None, (gbox, ring)
