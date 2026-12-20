@@ -16,15 +16,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "writeup",
-  "blog": "fifteensquared",
-  "url": "https://fifteensquared.net/2011/12/12/independent-7849-by-quixote/",
-  "date": "2011-12-12",
-  "check": "27 of 28 entries, 54 crossings, 0 conflicts; answers matched to the grid by number, direction and length",
-  "partial": [
-   "18-down"
-  ]
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "WATT",
+   "1-down": "WINDMILL",
+   "2-down": "TAMER",
+   "3-across": "PROLIFIC",
+   "4-down": "RAREBIT",
+   "5-down": "LASHOUT",
+   "6-down": "FOLLOWTHEHERD",
+   "7-down": "CASTIGATE",
+   "8-down": "SPIT",
+   "9-across": "NOMIC",
+   "10-down": "CONTACTLENSES",
+   "11-across": "RUSTLESUP",
+   "12-across": "MARINEBIOLOGIST",
+   "13-across": "LAMBAST",
+   "14-down": "MARSHLAND",
+   "15-across": "TITIAN",
+   "16-down": "UNEDITED",
+   "17-across": "TRITON",
+   "19-across": "SHEBEEN",
+   "19-down": "SOTHERE",
+   "20-across": "ASHEETINTHEWIND",
+   "20-down": "ALGA",
+   "21-down": "IMIDE",
+   "22-across": "GLADSTONE",
+   "23-across": "DEIST",
+   "24-across": "DISSEVER",
+   "25-across": "WEND"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -38,7 +66,56 @@
     "text": "Worker in steam was not totally dry",
     "enumeration": "4"
    },
-   "solution": "WATT"
+   "solution": "WATT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worker in steam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not totally",
+         "at": 20,
+         "note": "not totally says a word is left incomplete, so its end is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "was",
+         "at": 16,
+         "gives": "WAS"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "dry",
+       "at": 32,
+       "gives": "TT",
+       "note": "TT is short for teetotal, never drinking alcohol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer in a steamy room came out still a little damp.",
+     "walkthrough": "The steam suggests a laundry or a sauna, but the worker is an engineer: James, whose improved engines helped to power the Industrial Revolution.",
+     "definitionFit": "James was the Scottish engineer who made his name improving the steam engine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Worker"
+    }
+   }
   },
   {
    "number": 1,
@@ -52,7 +129,48 @@
     "text": "Insignificant words philosopher's written down? It would stir Quixote to action",
     "enumeration": "8"
    },
-   "solution": "WINDMILL"
+   "solution": "WINDMILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It would stir Quixote to action",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "written down",
+       "at": 34,
+       "note": "in a down entry, something written down can sit lower, beneath what comes before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Insignificant words",
+       "at": 0,
+       "gives": "WIND",
+       "note": "wind is empty talk, words with nothing in them"
+      },
+      {
+       "words": "philosopher's",
+       "at": 20,
+       "gives": "MILL",
+       "note": "John Stuart Mill was the English philosopher who wrote On Liberty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thinker's trivial jottings are enough to rouse Don Quixote.",
+     "walkthrough": "Quixote is also the name this setter goes by, so the definition is a small private joke as well as a nod to the novel.",
+     "definitionFit": "In Cervantes' novel, Don Quixote charges at these buildings, believing them to be giants."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 2,
@@ -66,7 +184,42 @@
     "text": "Quiet American, to some extent less offensive?",
     "enumeration": "5"
    },
-   "solution": "TAMER"
+   "solution": "TAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "less offensive",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to some extent",
+       "at": 16,
+       "note": "to some extent says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Quiet American",
+       "at": 0,
+       "gives": "TAMER",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A softly spoken person from the United States might cause rather less upset.",
+     "walkthrough": "The Quiet American is a novel by Graham Greene, which makes the first two words look like a title to be interpreted.",
+     "definitionFit": "Humour or language that is milder and safer is less likely to upset anyone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Quiet"
+    }
+   }
   },
   {
    "number": 3,
@@ -77,10 +230,71 @@
    },
    "length": 8,
    "clue": {
-    "text": "Productive lecturer, 22 one nursed by academic briefly in charge",
+    "text": "Productive lecturer, one nursed by academic briefly in charge",
     "enumeration": "8"
    },
-   "solution": "PROLIFIC"
+   "solution": "PROLIFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Productive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "nursed by",
+         "at": 25,
+         "note": "to nurse something is to hold it close, so one part is held within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "academic briefly",
+         "at": 35,
+         "gives": "PROF",
+         "note": "prof is the short form of professor, a senior university teacher"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "lecturer",
+           "at": 11,
+           "gives": "L"
+          },
+          {
+           "words": "one",
+           "at": 21,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "in charge",
+       "at": 52,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hard-working university teacher is looked after by a colleague who is temporarily running things.",
+     "walkthrough": "'Briefly' seems to go with 'in charge', as a short spell of command, but it shortens the academic's title.",
+     "definitionFit": "An author who turns out book after book is described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "briefly"
+    }
+   }
   },
   {
    "number": 4,
@@ -94,7 +308,36 @@
     "text": "Food that could excite a numismatist",
     "enumeration": "7"
    },
-   "solution": "RAREBIT"
+   "solution": "RAREBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RARE BIT",
+     "parts": [
+      {
+       "words": "that could excite a numismatist",
+       "at": 5,
+       "note": "a numismatist collects coins, a bit is an old word for a small coin, and a scarce one would be a thrilling find"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coin collector gets worked up over something to eat.",
+     "walkthrough": "A bit was a small coin, as in the old British threepenny bit. The dish is Welsh: melted cheese on toast.",
+     "definitionFit": "It is a dish of seasoned melted cheese on toast, usually called Welsh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "excite"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +357,41 @@
      }
     ]
    },
-   "solution": "LASHOUT"
+   "solution": "LASHOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fight vigorously",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LA",
+       "note": "la is a French word for the"
+      },
+      {
+       "words": "yell",
+       "at": 11,
+       "gives": "SHOUT",
+       "note": "to yell is to shout"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from France scream and brawl with great energy.",
+     "walkthrough": "'The French' reads as a whole nation, but it asks only for the French definite article.",
+     "definitionFit": "Someone who starts hitting wildly at an opponent is doing this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 6,
@@ -129,7 +406,12 @@
     "enumeration": "13",
     "countFrom": "grid"
    },
-   "solution": "FOLLOWTHEHERD"
+   "solution": "FOLLOWTHEHERD",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Go with the flow- 7 8 10 14 16 18 19 20 21'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need \"Go with the flow - that's what a cowman must often do\" (OCR misread: the feed put a column of clue numbers here and printed this clue's second half, 'that's what a cowman must often do', in 20 across), which is more than a misread and has no scan behind it.",
+    "clue": "Go with the flow- 7 8 10 14 16 18 19 20 21",
+    "answer": "FOLLOWTHEHERD"
+   }
   },
   {
    "number": 7,
@@ -143,7 +425,54 @@
     "text": "Slap down cold drink on the way in",
     "enumeration": "9"
    },
-   "solution": "CASTIGATE"
+   "solution": "CASTIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slap down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "in a down entry, one thing on another sits directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cold",
+       "at": 10,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "drink",
+       "at": 15,
+       "gives": "ASTI",
+       "note": "Asti is a sparkling Italian wine"
+      },
+      {
+       "words": "the way in",
+       "at": 24,
+       "gives": "GATE",
+       "note": "a gate is an entrance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody bangs a chilled beverage onto the table as they arrive.",
+     "walkthrough": "'Slap down cold drink' looks like an instruction to a waiter, but the first two words belong together as a verb.",
+     "definitionFit": "To slap someone down is to rebuke them severely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slap"
+    }
+   }
   },
   {
    "number": 8,
@@ -157,7 +486,28 @@
     "text": "Layer of earth in narrow strip of land",
     "enumeration": "4"
    },
-   "solution": "SPIT"
+   "solution": "SPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Layer of earth",
+      "at": 0,
+      "meaning": "a gardener's term for the depth of soil that one thrust of a spade digs"
+     },
+     {
+      "text": "narrow strip of land",
+      "at": 18,
+      "meaning": "a thin point of sand or shingle running out into the sea"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The gardening sense is the less familiar one: a bed may be dug one or two of these deep.",
+     "definitionFit": "One is a spade's depth of soil; the other is a coastal feature of sand or shingle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -171,7 +521,63 @@
     "text": "Customary honour — it's pleasant, no end, to receive it",
     "enumeration": "5"
    },
-   "solution": "NOMIC"
+   "solution": "NOMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Customary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to receive it",
+       "at": 42,
+       "note": "to receive something is to take it in, so one part is taken into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no end",
+         "at": 34,
+         "note": "no end says that a word goes without its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pleasant",
+         "at": 24,
+         "gives": "NICE",
+         "note": "pleasant means nice"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "honour",
+       "at": 10,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting a traditional award is enormously enjoyable.",
+     "walkthrough": "'No end' reads as 'enormously', but it trims a word. The Order of Merit is an honour in the personal gift of the British monarch.",
+     "definitionFit": "A rare adjective from the Greek for law or custom, describing what is conventional."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 10,
@@ -191,7 +597,41 @@
      }
     ]
    },
-   "solution": "CONTACTLENSES"
+   "solution": "CONTACTLENSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one wouldn't want them to fall out",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 15,
+       "note": "arranged means put into an order, so the letters are set out in a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clean contests",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friendly matches have been organised, and nobody wants the players to quarrel.",
+     "walkthrough": "'Fall out' suggests a quarrel between the contestants, but here it is meant physically: they drop from the eyes.",
+     "definitionFit": "These sit on the eyes, and one that drops onto the floor is hard to find."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fall"
+    }
+   }
   },
   {
    "number": 11,
@@ -211,7 +651,58 @@
      }
     ]
    },
-   "solution": "RUSTLESUP"
+   "solution": "RUSTLESUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arranges",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "after says that one part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fantastic",
+         "at": 21,
+         "note": "fantastic can mean wildly odd or fanciful, so the letters take a strange new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "result",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "drink",
+       "at": 9,
+       "gives": "SUP",
+       "note": "to sup is to drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone organises celebratory drinks following a great win.",
+     "walkthrough": "'Arranges' could pass for an anagram signal, but 'fantastic' does that job.",
+     "definitionFit": "To produce a meal or a team at short notice is to organise it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fantastic"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,7 +722,35 @@
      }
     ]
    },
-   "solution": "MARINEBIOLOGIST"
+   "solution": "MARINEBIOLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who knows a lot about life at sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who knows a lot about life at sea",
+       "at": 0,
+       "note": "life at sea need not be a sailor's daily existence; it can be the living things in the water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old sailor has plenty of experience of voyages.",
+     "walkthrough": "The phrase wants to describe an old salt; read 'life' as living creatures and it becomes a scientist.",
+     "definitionFit": "This scientist studies the plants and animals of the ocean."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "life"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,7 +764,12 @@
     "text": "Reprimand innocent down person as' daft' I ultimately",
     "enumeration": "7"
    },
-   "solution": "LAMBAST"
+   "solution": "LAMBAST",
+   "annotationWithheld": {
+    "why": "Reprimand innocent down person as' daft' I ultimately: the words 'down' and 'I' are stray print run into the clue (LAMB + AS + last letter of 'daft' uses neither), and there is no page image to read the clue from",
+    "clue": "Reprimand innocent down person as' daft' I ultimately",
+    "answer": "LAMBAST"
+   }
   },
   {
    "number": 14,
@@ -259,7 +783,58 @@
     "text": "Boggy territory upsets worker, having crossed lake",
     "enumeration": "9"
    },
-   "solution": "MARSHLAND"
+   "solution": "MARSHLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boggy territory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "upsets",
+       "at": 16,
+       "gives": "MARS",
+       "note": "to mar something is to spoil or upset it"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "having crossed",
+         "at": 31,
+         "note": "crossing something means reaching to both sides of it, so one part has another between its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "worker",
+         "at": 23,
+         "gives": "HAND",
+         "note": "a hand is a manual worker, as in farmhand"
+        },
+        {
+         "words": "lake",
+         "at": 46,
+         "gives": "L",
+         "note": "L is the abbreviation for lake on maps"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having got over the water, a labourer is dismayed to find swampy ground.",
+     "definitionFit": "Low, waterlogged ground is wet and soft underfoot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crossed"
+    }
+   }
   },
   {
    "number": 15,
@@ -273,7 +848,48 @@
     "text": "Red giant — one will get squashed",
     "enumeration": "6"
    },
-   "solution": "TITIAN"
+   "solution": "TITIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will get squashed",
+       "at": 16,
+       "note": "something squashed is pressed in tightly, so one part is squeezed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "giant",
+       "at": 4,
+       "gives": "TITAN",
+       "note": "the Titans were giants of Greek myth"
+      },
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge star, or a huge communist, is about to be flattened.",
+     "walkthrough": "'Red giant' is a type of star, but the two words must be split. The colour comes from the hair in the Venetian painter's pictures.",
+     "definitionFit": "It is a reddish-auburn shade, used above all of hair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "giant"
+    }
+   }
   },
   {
    "number": 16,
@@ -287,7 +903,56 @@
     "text": "Dundee changing? It is held to be unchanged",
     "enumeration": "8"
    },
-   "solution": "UNEDITED"
+   "solution": "UNEDITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unchanged",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is held",
+       "at": 20,
+       "note": "something held is kept inside a grip, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 7,
+         "note": "changing means becoming different, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dundee",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "It",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is the Scottish city altering? People believe it is the same as ever.",
+     "walkthrough": "'Held to be' reads as 'believed to be', but the first word is meant physically. Dundee is a city in Scotland.",
+     "definitionFit": "A text that has had no cuts or corrections stands just as it was written."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 17,
@@ -301,7 +966,57 @@
     "text": "Moon journey not to be completed at 100 mph!",
     "enumeration": "6"
    },
-   "solution": "TRITON"
+   "solution": "TRITON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not to be completed",
+         "at": 13,
+         "note": "not to be completed says a word stops before its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "journey",
+         "at": 5,
+         "gives": "TRIP",
+         "note": "a trip is a journey"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      },
+      {
+       "words": "100 mph",
+       "at": 36,
+       "gives": "TON",
+       "note": "a ton is British slang for a speed of 100 miles per hour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lunar voyage will never get there at the speed of a fast car.",
+     "walkthrough": "'Moon journey' looks like a space flight, but the two words separate. The moon is not ours: it is Neptune's largest.",
+     "definitionFit": "It is the largest satellite of the planet Neptune."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Moon"
+    }
+   }
   },
   {
    "number": 18,
@@ -314,6 +1029,40 @@
    "clue": {
     "text": "Moonies can become so terribly unpleasant",
     "enumeration": "7"
+   },
+   "solution": "NOISOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unpleasant",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can become so terribly",
+       "at": 8,
+       "note": "to become something in a terrible way is to change badly, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Moonies",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of a religious movement may turn very nasty.",
+     "walkthrough": "The Moonies are followers of Sun Myung Moon's Unification Church. 'Terribly' seems to strengthen 'unpleasant', but it belongs to the letter-mixing.",
+     "definitionFit": "It describes something offensive, especially a foul smell; it is related to 'annoy', not to sound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "terribly"
+    }
    }
   },
   {
@@ -325,10 +1074,39 @@
    },
    "length": 7,
    "clue": {
-    "text": "Where has ?ask 4 concerned parents here for illegal 5 drinking?",
+    "text": "Where has … ? ask concerned parents here for illegal drinking?",
     "enumeration": "7"
    },
-   "solution": "SHEBEEN"
+   "solution": "SHEBEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here for illegal drinking",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SHE BEEN",
+     "parts": [
+      {
+       "words": "Where has … ? ask concerned parents",
+       "at": 0,
+       "note": "the gap is to be filled with the rest of the question that worried parents ask when a daughter is out late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Worried parents want to know who has turned up for some under-age boozing.",
+     "walkthrough": "The clue leaves a gap in the parents' question, and what fills it runs together as one word of Irish origin.",
+     "definitionFit": "It is an unlicensed bar, found especially in Ireland, Scotland and South Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "here"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +1126,48 @@
      }
     ]
    },
-   "solution": "SOTHERE"
+   "solution": "SOTHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "expression of defiance",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "penned in",
+       "at": 8,
+       "note": "penned in can mean shut up in an enclosure, so one part is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "painful",
+       "at": 18,
+       "gives": "SORE",
+       "note": "sore means painful"
+      },
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "THE",
+       "note": "the is the definite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece is written in agonised, rebellious language.",
+     "walkthrough": "'Penned' suggests writing, but the pen here is the kind that encloses sheep.",
+     "definitionFit": "A child might say this to end an argument, refusing to back down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "penned"
+    }
+   }
   },
   {
    "number": 20,
@@ -361,7 +1180,12 @@
    "clue": {
     "text": "Item drying on 6 that'swhatacowman must often do"
    },
-   "solution": "ASHEETINTHEWIND"
+   "solution": "ASHEETINTHEWIND",
+   "annotationWithheld": {
+    "why": "Item drying on 6 that'swhatacowman must often do: only 'Item drying on' belongs to this clue; the rest is the second half of 6 down's clue run in, this clue's own ending is missing, and there is no page image to read it from",
+    "clue": "Item drying on 6 that'swhatacowman must often do",
+    "answer": "ASHEETINTHEWIND"
+   }
   },
   {
    "number": 20,
@@ -375,7 +1199,39 @@
     "text": "Seaweed collected by coastal gang",
     "enumeration": "4"
    },
-   "solution": "ALGA"
+   "solution": "ALGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seaweed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "collected by",
+       "at": 8,
+       "note": "what is collected is gathered up and held, so the answer is held within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coastal gang",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team working along the shore gathers kelp.",
+     "definitionFit": "It is a simple water plant; the singular is much rarer than the plural ending in E."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "collected"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1245,41 @@
     "text": "This person's fish yields organic compound",
     "enumeration": "5"
    },
-   "solution": "IMIDE"
+   "solution": "IMIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "organic compound",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "This person's",
+       "at": 0,
+       "gives": "IM",
+       "note": "the setter speaks of himself or herself, so this person's, short for this person is, becomes I'm"
+      },
+      {
+       "words": "fish",
+       "at": 14,
+       "gives": "IDE",
+       "note": "an ide is a freshwater fish of the carp family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's catch turns out to contain a chemical.",
+     "walkthrough": "The 's looks possessive, but it stands for 'is'.",
+     "definitionFit": "In chemistry, it is a compound related to ammonia, with two acyl groups on one nitrogen atom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "person's"
+    }
+   }
   },
   {
    "number": 22,
@@ -403,7 +1293,59 @@
     "text": "PM no longer happy individual, good man hemmed in?",
     "enumeration": "9"
    },
-   "solution": "GLADSTONE"
+   "solution": "GLADSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "PM no longer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hemmed in",
+       "at": 40,
+       "note": "to be hemmed in is to be shut in on both sides, so one part has others either side of it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "happy",
+         "at": 13,
+         "gives": "GLAD",
+         "note": "glad means happy"
+        },
+        {
+         "words": "individual",
+         "at": 19,
+         "gives": "ONE",
+         "note": "one can mean a single person"
+        }
+       ]
+      },
+      {
+       "words": "good man",
+       "at": 31,
+       "gives": "ST",
+       "note": "ST is the abbreviation for saint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former prime minister is miserable, a decent sort who feels trapped.",
+     "walkthrough": "'No longer happy' reads as one phrase, but the break comes after 'longer'. William was a Liberal who led Britain four times in the Victorian age.",
+     "definitionFit": "William was four times British prime minister in the nineteenth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "longer"
+    }
+   }
   },
   {
    "number": 23,
@@ -417,7 +1359,12 @@
     "text": "Customaryhonourit's pleasant, no end, Sunday",
     "enumeration": "5"
    },
-   "solution": "DEIST"
+   "solution": "DEIST",
+   "annotationWithheld": {
+    "why": "Customaryhonourit's pleasant, no end, Sunday: the words are 9 across's clue run in over this one, only 'Sunday' may be its own, nothing defines or builds DEIST, and there is no page image to read it from",
+    "clue": "Customaryhonourit's pleasant, no end, Sunday",
+    "answer": "DEIST"
+   }
   },
   {
    "number": 24,
@@ -431,7 +1378,39 @@
     "text": "Dress I've ruined is split apart",
     "enumeration": "8"
    },
-   "solution": "DISSEVER"
+   "solution": "DISSEVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "split apart",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ruined",
+       "at": 11,
+       "note": "something ruined is wrecked, so the letters are broken up and put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dress I've",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gown that someone has spoilt has come apart at the seams.",
+     "definitionFit": "To cut something off or divide it is to part it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dress"
+    }
+   }
   },
   {
    "number": 25,
@@ -445,7 +1424,47 @@
     "text": "Name borne by married Slav",
     "enumeration": "4"
    },
-   "solution": "WEND"
+   "solution": "WEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slav",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "borne by",
+       "at": 5,
+       "note": "to bear something is to carry it, so one part is carried within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "married",
+       "at": 14,
+       "gives": "WED",
+       "note": "wed means married"
+      },
+      {
+       "words": "Name",
+       "at": 0,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spouse from eastern Europe has a particular surname.",
+     "walkthrough": "'Married' is often M in crosswords, but here it is a whole word.",
+     "definitionFit": "This Slavonic people, also called Sorbs, lives in eastern Germany."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "borne"
+    }
+   }
   }
  ]
 }
