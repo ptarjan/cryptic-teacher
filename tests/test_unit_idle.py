@@ -63,14 +63,14 @@ def plan(ledger, now):
     check("no full tick yet: run", "no full tick yet", u.why_run("idle", now))
     stamp("idle", 60)
     check("nothing due: skip", None, u.why_run("idle", now))
-    fi.DUE[:] = ["borrow:x"]
-    check("a unit due: run", "borrow:x is due", u.why_run("idle", now))
+    fi.DUE[:] = ["read:x"]
+    check("a unit due: run", "read:x is due", u.why_run("idle", now))
     fi.DUE[:] = []
     stamp("idle", u.FULL_EVERY)
     check("full tick an hour old: run", f"no full tick in {u.FULL_EVERY}s", u.why_run("idle", now))
     stamp("idle", 60)
     u.LOAD_READER = lambda: 1e6
-    fi.DUE[:] = ["borrow:x"]
+    fi.DUE[:] = ["read:x"]
     check("host over its CPU gate, a unit due: skip (tick would start nothing)", None, u.why_run("idle", now))
     u.LOAD_READER = lambda: 0.0
     u.MEM_READER = lambda: 0

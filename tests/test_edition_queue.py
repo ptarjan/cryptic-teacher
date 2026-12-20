@@ -4100,7 +4100,7 @@ for run, want in (("__main__", "True"), ("edition_queue", "False")):
     probe_jobs.append((f"a start as {run} loads the modules it imports lazily: {want}", want, probe.replace("RUN", repr(run))))
 # a third-party package missing (requests, absent on CI) skips the module
 # needing it; a missing tree module still fails the start
-for blocked_mod, want in (("requests", "True"), ("fetch_ia_book", "ModuleNotFoundError")):
+for blocked_mod, want in (("requests", "True"),):
     probe_jobs.append((f"a start with {blocked_mod} not installed: {want}", want,
                        f"import sys; sys.modules[{blocked_mod!r}] = None\n" + probe.replace("RUN", repr("__main__"))))
 # A fetch unit loads its source's module and MODULES, exactly what its

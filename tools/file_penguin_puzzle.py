@@ -12,7 +12,7 @@ and the scan it was read out of. --book names that row BY THE ARCHIVE.ORG
 IDENTIFIER, which is also the item whose text was read, so the number, the
 title and source.url cannot come from three different books.
 
-These puzzles come from a scanned book, OCR'd (tools/fetch_ia_book.py), parsed into clue lists
+These puzzles come from a scanned book, OCR'd (tools/borrow_book_texts.py), parsed into clue lists
 (tools/parse_penguin_book.py), given a grid reconstructed from the clue list
 alone (tools/reconstruct_grid.py), and then solved from scratch by a model.
 Nothing about them arrives from a feed, so this is the one place that turns a

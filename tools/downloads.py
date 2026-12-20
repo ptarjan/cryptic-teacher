@@ -340,14 +340,12 @@ ARCHIVE_ORG_SOURCE = ROOT / "archiveorg-source"
 TROVE = ROOT / "trove"
 TROVE_CLUES = ROOT / "trove-clues"
 # Borrowed and public archive.org book text, <identifier>.txt
-# (tools/fetch_ia_book.py, tools/acquire_book.py).
+# (tools/borrow_book_texts.py, tools/acquire_book.py).
 IA_BOOKS = ROOT / "ia-books"
 # A book leaf that reprints a held puzzle: <held id>/<identifier>-<position>.txt.
 BOOK_REPRINTS = ROOT / "book-reprints"
 # tools/acquire_book.py's per-book report and public text layer.
 IA_ACQUIRE = ROOT / "ia-acquire"
-# The first leaves of candidate books, sampled by tools/rank_book_candidates.py.
-IA_SAMPLES = ROOT / "ia-samples"
 # The standing source-discovery job's ledger (probes.jsonl), found.json, leads.jsonl and saved
 # pages (tools/source_discovery.py, tools/source_probes.py).
 SOURCE_DISCOVERY = ROOT / "source-discovery"

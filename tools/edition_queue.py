@@ -597,7 +597,7 @@ def unit_main(spec):
 
 def load_reach(names, reach):
     """Import `names`, tools/ modules. One whose third-party package is not
-    installed here (fetch_ia_book's requests) is skipped: the path that
+    installed here (requests, say) is skipped: the path that
     needs it fails when taken, not every start. A missing module of
     `reach` (the tree's) raises."""
     for name in sorted(names):

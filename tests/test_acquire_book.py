@@ -32,8 +32,8 @@
 # which is the normal case in CI. Part 1 runs everywhere and is the part that
 # can fail the build.
 #
-# Set PENGUIN_TEXT to the OCR dump (or leave tools/fetch_ia_book.py's own
-# output where it lands) to get parts 2 and 3 as well.
+# Set PENGUIN_TEXT to the OCR dump (or leave what tools/borrow_book_texts.py
+# saves where it lands) to get parts 2 and 3 as well.
 import os
 import shutil
 import subprocess
@@ -163,7 +163,7 @@ if not grid_verdict.screen_spec(short, []):
 text = Path(os.environ["TEXT"])
 if not text.exists():
     print(f"part 2: SKIPPED — no OCR text at {text}")
-    print("  (set PENGUIN_TEXT, or run tools/fetch_ia_book.py, to gate the parser)")
+    print("  (set PENGUIN_TEXT, or borrow the book with tools/borrow_book_texts.py, to gate the parser)")
 else:
     from parse_penguin_book import parse_book
     print(f"part 2: the parser, against {text}")

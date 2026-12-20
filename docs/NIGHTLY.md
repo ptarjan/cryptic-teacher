@@ -143,7 +143,7 @@ The two annotating jobs are `cryptic-daily` (`*/10 * * * *`, the tick of
 `tools/prereset_backfill.sh`). While the burn runs, the daily units leave the
 backlog to it and annotate only new arrivals, so the two never buy the same
 puzzle. `cryptic-books` (`*/10 * * * *`, `tools/acquire_books.sh`) is the same
-shape: one loan or one book's read a unit (`tools/book_units.py`).
+shape: one book's read a unit (`tools/book_units.py`).
 
 The frequent ticks check for work before their worktree setup (a fetch, the
 main checkout's follow, a `reset --hard` of the whole tree: ~3 s of CPU each):

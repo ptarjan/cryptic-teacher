@@ -245,7 +245,7 @@ ACQUIRED_BY = {
                 "with no model in the loop"},
     "tools/file_penguin_puzzle.py": {
         "channel": "book",
-        "what": "a scanned and OCR'd Penguin book (tools/fetch_ia_book.py -> "
+        "what": "a scanned and OCR'd Penguin book (tools/borrow_book_texts.py -> "
                 "tools/parse_penguin_book.py -> tools/reconstruct_grid.py -> "
                 "a model solve)"},
     "tools/file_trove_puzzles.py": {

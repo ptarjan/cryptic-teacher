@@ -205,7 +205,9 @@ def _causes():
     for cause, (owner, what) in source_probes.HANDOFFS.items():
         out[("discovered", cause)] = Cause(
             owner, f"a source was found by tools/source_discovery.py ({what}): {owner} takes it", True, False)
-    for status in ("no-credentials", "borrow-refused", "lending-limit", "text-not-public"):
+    # "no-credentials", "borrow-refused" and "lending-limit" are what reports written before
+    # the borrow moved to tools/borrow_book_texts.py say.
+    for status in ("no-saved-text", "no-credentials", "borrow-refused", "lending-limit", "text-not-public"):
         out[("book", status)] = Cause(
             "tools/acquire_book.py", f"archive.org said {status}: the loan, not the reader (report.json status)", True, False)
     out[("book", "not-lendable")] = Cause(
@@ -215,8 +217,8 @@ def _causes():
         "tools/acquire_books.sh", "read by an older reader, its text on disk: the hourly job reads every due "
         "book with text on disk (book_queue.py --reread), its grid searches on the desktop", True, False)
     out[("book", "borrow-queued")] = Cause(
-        "tools/acquire_books.sh", "unread, or its text lost: only a loan reads it, up to 3 loans a run "
-        "(BORROWS_PER_RUN) in book_queue.py --next order, while archive.org lends", True, False)
+        "tools/acquire_books.sh", "unread, or its text lost: only a loan reads it, taken by the room "
+        "through tools/borrow_book_texts.py in book_queue.py --next order, while archive.org lends", True, False)
     out[("book", "not-split")] = Cause(
         "tools/parse_penguin_book.py", "past the last puzzle the reader split: the estimate runs high, "
         "or the splitter missed leaves", True, False)

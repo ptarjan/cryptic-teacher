@@ -1,13 +1,11 @@
-about    = "Tick of the archive.org books' unit queue: one loan or one book's read a unit (tools/book_units.py), each its own detached process"
+about    = "Tick of the archive.org books' unit queue: one book's read a unit (tools/book_units.py), each its own detached process"
 room     = "cryptic-crosswords"
 carry    = ["~/github/cryptic-teacher", "~/.cryptic-teacher/media-manifest", "~/.cache/corpus_queue", "~/.cache/archive_org_crops", "~/.cache/ocr_words", "~/.cache/ocr_remote", "~/.cache/vlm_reader", "~/.local/state/cryptic-teacher", "~/github/cryptic-teacher/.books.log"]
 # Every ten minutes, and usually a few seconds: a tick plans and starts what is
-# due. Loans wait on archive.org's lending limit, which counts loans TAKEN over
-# a period archive.org does not publish and is not cleared by returning
-# anything, so asking is the only way to find it; after a refusal
-# tools/book_units.py asks again an hour later (REFUSAL_WAIT), as the hourly
-# schedule Paul asked for on 2026-10-05 did. A book borrowed is read at the
-# next tick, beside any other read (.books.log has every loan and refusal).
+# due, one read a unit. It takes no loan: the room borrows the texts through a
+# vault-signed-in Chrome tab (tools/borrow_book_texts.py) and the tick wakes it
+# when books are queued; a book borrowed is read at the next tick, beside any
+# other read (.books.log has every read).
 schedule = "7-59/10 * * * *"
 where    = "container"
 run      = "~/github/cryptic-teacher/tools/acquire_books.sh"

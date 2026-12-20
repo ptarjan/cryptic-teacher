@@ -15,40 +15,18 @@ guessing, because a wrong puzzle costs far more to find later than a missing
 one costs now.
 
   1. TEXT. The item's OCR text layer, cheapest route first: an explicit
-     --text, then a file left by an earlier tools/fetch_ia_book.py run, then
-     archive.org's public <id>_djvu.txt, and finally — for a lending item,
-     which is what every book on the acquire list is — a borrow, read and
-     return through tools/fetch_ia_book.py. The borrow is not duplicated
-     here: fetch_ia_book.borrowed() is a context manager that takes the loan
-     and RETURNS IT on every path out of the block, including an exception
-     or a Ctrl-C, because these are one-hour single-copy loans and a missed
-     return locks the book for the next hour. One loan at a time, one book.
-     Pass --no-borrow for a run that must stay entirely public.
+     --text, then a file the borrower left (tools/borrow_book_texts.py, filed
+     by tools/book_queue.py --adopt), then archive.org's public
+     <id>_djvu.txt. No loan is taken and no login is read here: a lending
+     item's text layer is never publicly served, so for one with no saved text
+     the run stops and says to run tools/borrow_book_texts.py (a Chrome tab the
+     vault signed in; the owner's step) and then acquire this again.
 
-     Borrowing is what makes the whole pipeline CPU end to end. It is also
-     the one stage that can fail for a reason retrying will fix, so the
-     three stop conditions are reported apart rather than as one "no text":
-     "no-credentials" (no archive.org login is configured — the report says
-     which file to create), "borrow-refused" (archive.org would not lend it,
-     carrying its own reason verbatim, which after tools/fetch_ia_book.py's
-     availability check distinguishes "all copies checked out, retry later"
-     from "this item needs no loan"), and "text-not-public" (there is no
-     text layer to get at all, for anyone). Any of them exits non-zero, so an
-     unattended run cannot report success having acquired nothing.
-
-     "lending-limit" is reported apart from "borrow-refused" and exits
-     EXIT_LENDING_LIMIT (3) rather than 1, because it is the one refusal that
-     is not about this book: archive.org has throttled the ACCOUNT, so the
-     next identifier and every identifier after it gets the same answer. A
-     driver looping over a book list must stop on 3. It is not a concurrency
-     cap and returning loans need not clear it — see THE LENDING LIMIT in
-     tools/fetch_ia_book.py.
-
-     "not-lendable" exits EXIT_NOT_LENDABLE (4): archive.org lends no copy of
-     the book and will not let this account read it, so no retry changes
-     anything. It is written to tools/data/book_reads.json with its reason
-     (book_queue.record_not_lendable), which drops it from the queue; a driver
-     moves on to the next book.
+     The two stop conditions are reported apart rather than as one "no text":
+     "no-saved-text" (a lending item that nobody has borrowed yet) and
+     "text-not-public" (there is no text layer to get at, for anyone). Either
+     exits non-zero, so an unattended run cannot report success having
+     acquired nothing.
   2. SPLIT. tools/parse_penguin_book.py cuts the book into puzzles and reads
      each one's setter, number and clue list.
   3. GEOMETRY. tools/light_spec.py turns one clue list into a light spec,
@@ -91,7 +69,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import signal
 import sys
 import time
@@ -115,20 +92,12 @@ TOOLS = Path(__file__).resolve().parent
 
 
 PUBLIC_TEXT_URL = "https://archive.org/download/{id}/{id}_djvu.txt"
-# Where tools/fetch_ia_book.py leaves what a human borrowed earlier.
+# Where tools/book_queue.py --adopt files what tools/borrow_book_texts.py saved.
 FETCHED_TEXT_DIR = book_queue.TEXT_DIR
 # Durable, not /tmp: the nightly restart empties /tmp, and tools/coverage.py
 # reads each book's report.json here for why its unfiled puzzles are unfiled.
 DEFAULT_OUT = downloads.IA_ACQUIRE
 
-# Stage 1 refused because the ACCOUNT is throttled, not because this book is
-# unavailable. Its own exit code so a driver can tell "this book failed" from
-# "every remaining book will fail" without parsing a message.
-EXIT_LENDING_LIMIT = 3
-# Stage 1 refused because archive.org lends this book to no one
-# (fetch_ia_book.NotLendable). Recorded in book_queue's ledger, which drops it
-# from the queue, so a driver moves on to the next book instead of alerting.
-EXIT_NOT_LENDABLE = 4
 # Stage 2 found no puzzle region in the text (parse_penguin_book.NoPuzzleRegion).
 # Recorded as a `no_puzzles` row in book_reads.json, so it is read as of today
 # and not due again until a reader change; a driver moves on to the next book.
@@ -143,19 +112,16 @@ SOLUTION_LIMIT = 40
 
 # ------------------------------------------------------------------ stage 1
 
-def fetch_text(identifier, override=None, allow_borrow=True, max_pages=None):
+def fetch_text(identifier, override=None):
     """(path, how, status) for the item's OCR text. status is None when there
     is text, and otherwise names which stop this was, since they want
-    different things from whoever reads the run: "no-credentials" is fixed by
-    creating a file, "borrow-refused" often by waiting an hour, and
-    "text-not-public" by nothing at all.
+    different things from whoever reads the run: "no-saved-text" is fixed by
+    tools/borrow_book_texts.py, "text-not-public" by nothing at all.
 
-    CHEAPEST ROUTE FIRST, so archive.org is asked for a loan only when the
-    free routes are genuinely exhausted: --text, then an earlier run's cached
-    text, then the public <id>_djvu.txt, then a borrow. A lending item's text
-    layer is never publicly served -- <id>_djvu.txt stays HTTP 401 even for
-    someone holding a loan, which tools/fetch_ia_book.py documents in detail
-    -- so for those the borrow is not an optimisation, it is the only route.
+    CHEAPEST ROUTE FIRST: --text, then the text a borrow saved earlier, then
+    the public <id>_djvu.txt. A lending item's text layer is never publicly
+    served (<id>_djvu.txt stays HTTP 401 even for someone holding a loan), so
+    for those the saved text is the only route, and this takes no loan.
     """
     if override:
         p = Path(override)
@@ -188,10 +154,10 @@ def fetch_text(identifier, override=None, allow_borrow=True, max_pages=None):
 
     kind, _ = item_restriction(identifier)
     if kind == "lending":
-        if not allow_borrow:
-            return None, f"{why}; --no-borrow was given, so no loan was taken", \
-                "text-not-public"
-        return borrow_text(identifier, max_pages)
+        return None, (f"{why}; no text of {identifier} is saved here. Borrow it "
+                      f"with tools/borrow_book_texts.py (a Chrome tab the vault "
+                      f"signed in to archive.org), file it with tools/book_queue.py "
+                      f"--adopt, and acquire it again"), "no-saved-text"
     return None, why, "text-not-public"
 
 
@@ -211,7 +177,8 @@ def item_restriction(identifier):
         return "lending", ("; this is a lending item — archive.org serves no "
                            "public text layer for one, and a loan does not "
                            "unlock <id>_djvu.txt either, so the text has to "
-                           "come from the BookReader page OCR behind a loan")
+                           "come from the BookReader page OCR behind a loan "
+                           "(tools/borrow_book_texts.py)")
     return "public-no-ocr", ("; the item is public but has no _djvu.txt, so it "
                              "was never OCR'd")
 
@@ -222,79 +189,6 @@ def _not_public(identifier, url, what):
     item" says which route is left."""
     _, detail = item_restriction(identifier)
     return f"{url} returned {what}{detail}"
-
-
-def borrow_text(identifier, max_pages=None):
-    """(path, how, status) — stage 1 for a lending item: borrow it, read its
-    page OCR, return the loan, and leave the text where the cache above will
-    find it so a second run never borrows the same book twice.
-
-    THE LOAN IS RETURNED BY THE SHAPE OF THE CODE, not by remembering to.
-    fetch_ia_book.borrowed() is a context manager whose finally clause hands
-    the loan back on every exit — success, exception, or KeyboardInterrupt —
-    and this function adds no path that escapes it. One identifier, one loan,
-    held for exactly as long as the read takes.
-
-    fetch_ia_book is imported HERE rather than at module scope on purpose: it
-    needs the third-party `requests`, and tests/test_acquire_book.py imports
-    this module on a runner that has no third-party packages at all. A
-    missing dependency must cost the borrow route, not every caller of the
-    file.
-    """
-    try:
-        import fetch_ia_book as ia
-    except ModuleNotFoundError as err:
-        return None, (f"borrowing {identifier} needs the `requests` package, "
-                      f"which is not installed here ({err}). Install it, or "
-                      f"run tools/fetch_ia_book.py elsewhere and pass the "
-                      f"result to --text"), "no-borrow-dependency"
-
-    creds_path = Path(os.environ.get("IA_CREDS", ia.DEFAULT_CREDS)).expanduser()
-    try:
-        ia.load_credentials(creds_path)
-    except SystemExit as err:
-        # load_credentials already names the exact path and the exact file
-        # shape to create. Quoting it beats writing that sentence twice and
-        # letting the two drift.
-        return None, (f"{identifier} is a lending item, so acquiring it needs "
-                      f"an archive.org login, and there isn't one: {err}"), \
-            "no-credentials"
-
-    try:
-        with ia.borrowed(identifier) as session:
-            text = ia.fetch_full_text(session, identifier, max_pages)
-    except ia.LendingLimitReached as err:
-        # Caught ahead of SystemExit, which it subclasses. Folded into
-        # "borrow-refused", the same account-level refusal would be reported
-        # once per book while acquiring nothing.
-        return None, str(err), "lending-limit"
-    except ia.NotLendable as err:
-        # Also a SystemExit, and the one refusal about the book for good.
-        return None, str(err), "not-lendable"
-    except SystemExit as err:
-        # Carries archive.org's real condition verbatim — including "all
-        # copies checked out, retry later", which is a retry, not a defeat.
-        return None, str(err), "borrow-refused"
-
-    if not text.strip():
-        return None, (f"the loan for {identifier} succeeded but every page "
-                      f"came back empty — the item has no text layer even "
-                      f"behind a loan"), "text-not-public"
-
-    FETCHED_TEXT_DIR.mkdir(parents=True, exist_ok=True)
-    if max_pages is None:
-        out = book_queue.save_text(identifier, text, FETCHED_TEXT_DIR)
-        note = f", cached at {out}"
-    else:
-        # A sample must never land under the whole-book name: the cache check
-        # at the top of fetch_text would find it on the next run and acquire
-        # a fraction of a book without anything looking wrong.
-        out = FETCHED_TEXT_DIR / f"{identifier}.sample-{max_pages}p.txt"
-        note = (f", written to {out} as a SAMPLE of the first {max_pages} "
-                f"pages — not the book, and not cached as one")
-        out.write_text(text, encoding="utf-8")
-    return out, (f"borrowed from archive.org, {len(text)} chars of page OCR "
-                 f"read, loan returned{note}"), None
 
 
 # ------------------------------------------------------------------ stage 3
@@ -709,17 +603,10 @@ def build_parser():
     ap.add_argument("--file", action="store_true",
                     help="actually write puzzle files; without it stages 1-3 and "
                          "5 run and nothing is written but the report")
-    ap.add_argument("--no-borrow", action="store_true",
-                    help="never take a loan: public routes only, and a lending "
-                         "item stops the run instead of being borrowed")
-    ap.add_argument("--max-pages", type=int,
-                    help="when borrowing, read only the first N pages. A "
-                         "SAMPLE for checking the route end to end; it is not "
-                         "the whole book and is not cached as one")
     ap.add_argument("--jobs", type=int, default=4, help="parallel reconstructions here")
     ap.add_argument("--text-only", action="store_true",
-                    help="stop after stage 1: get the text onto disk (borrowing "
-                         "if need be, the loan returned) and read nothing")
+                    help="stop after stage 1: get the text onto disk (saved or "
+                         "public) and read nothing")
     ap.add_argument("--corrections-only", action="store_true",
                     help="only correct the held clues-only puzzles whose clue list "
                          "no grid can hold (correct_held), then stop: no search, no new filing")
@@ -736,14 +623,10 @@ def stop_without_text(args, report_path, how, status):
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=1), encoding="utf-8")
     # The reason IS the message. Whoever reads this run is reading this
-    # line, not a log somewhere, and the three stops want three different
-    # things done about them.
+    # line, not a log somewhere, and the two stops want different things done.
     print(f"{args.identifier}: {status} — {how}", file=sys.stderr)
     print(f"report -> {report_path}")
-    if status == "not-lendable":
-        book_queue.record_not_lendable(args.identifier, how)
-        return EXIT_NOT_LENDABLE
-    return EXIT_LENDING_LIMIT if status == "lending-limit" else 1
+    return 1
 
 
 def select_unfiled(args, puzzles, puzzle_dir):
@@ -992,7 +875,7 @@ def report_run(args, report_path, rows, puzzles, counts, held, split_count, save
         row.setdefault("filed", None)
 
     # ---- stage 5
-    if args.file and args.max_pages is None and not (args.only or args.limit):
+    if args.file and not (args.only or args.limit):
         book_queue.record_read(args.identifier, split_count, counts["filed"] + len(held))
     ordered = save()
 
@@ -1014,7 +897,7 @@ def file_keys(args, puzzle_dir, text_path, clues_dir=None):
     Every filed puzzle of the book (this run's and earlier ones) the key matches takes the answers as
     the book prints them, so no model solves a puzzle the book answers (tools/book_keys.py). A book that
     prints its solutions as grid pictures has no list and files nothing here."""
-    if not args.file or args.max_pages is not None or args.only or args.limit:
+    if not args.file or args.only or args.limit:
         return
     import book_keys
     got = book_keys.file_book(args.identifier, write=True, root=puzzle_dir,
@@ -1045,9 +928,7 @@ def main(argv=None):
     report_path = work / "report.json"
 
     # ---- stage 1
-    text_path, how, status = fetch_text(args.identifier, args.text,
-                                         allow_borrow=not args.no_borrow,
-                                         max_pages=args.max_pages)
+    text_path, how, status = fetch_text(args.identifier, args.text)
     if text_path is None:
         return stop_without_text(args, report_path, how, status)
     print(f"text: {how}")

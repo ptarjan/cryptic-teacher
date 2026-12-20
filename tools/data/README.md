@@ -24,10 +24,9 @@ What is committed here, and what is fetched.
 ## Book candidates
 
 `book_candidates.json` — which archive.org crossword books are worth acquiring
-in full, and why every refusal is a refusal. Written by
-`tools/rank_book_candidates.py`, which borrows each candidate through
-`tools/fetch_ia_book.borrowed()` (one loan at a time, always returned), reads
-**leaves 6-39 only**, and judges the sample with `tools/grid_verdict.py`'s own
+in full, and why every refusal is a refusal. Derived once
+(2026-09-19) by a since-removed sampler that read **leaves 6-39 only** of each
+candidate and judged the sample with `tools/grid_verdict.py`'s own
 thresholds rather than any of its own. One row per candidate, carrying the
 identifier, title, estimated puzzle count, median lights per puzzle,
 clue-number survival, the verdict, and for every refusal a reason that says
@@ -43,9 +42,8 @@ which KIND it is:
 Committed, so the measurement survives the machine that took it. It is a
 MEASUREMENT AND IT GOES STALE:
 items get taken down, loan pools shrink and a rescan changes the OCR under the
-numbers. Re-run the tool rather than trusting the figures past the `derived`
-date inside the file — `--reuse-samples` re-judges cached samples without
-spending another loan on every book.
+numbers. The figures go stale past the `derived`
+date inside the file.
 
 ## Fetched, never committed
 

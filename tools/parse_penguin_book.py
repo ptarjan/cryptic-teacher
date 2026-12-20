@@ -2,7 +2,7 @@
 """Parse the OCR text of "The New Penguin Book of The Guardian Crosswords 5"
 into structured puzzle records, plus an honest per-puzzle quality report.
 
-Input is the raw OCR dump produced by tools/fetch_ia_book.py for
+Input is the raw OCR dump saved by tools/borrow_book_texts.py for
 newpenguinbkguar0000perk (never committed — it's a fetched artifact). Pages
 are separated by form-feed (\\f). This is EXTRACTION ONLY: it does not touch
 puzzles/, the corpus, or the site index, and it writes nowhere but the paths
@@ -1238,7 +1238,7 @@ def build_quality_report(puzzles: list[dict]) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("text_path", type=Path, help="OCR .txt from fetch_ia_book.py")
+    ap.add_argument("text_path", type=Path, help="OCR .txt from borrow_book_texts.py")
     ap.add_argument("--out", type=Path, required=True, help="puzzles JSON out path")
     ap.add_argument("--report-out", type=Path, required=True,
                      help="quality report JSON out path")

@@ -149,7 +149,7 @@ with tempfile.TemporaryDirectory() as tmp:
     text_path = Path(tmp) / "book.txt"
     text_path.write_text(TEXT, encoding="utf-8")
     def ask(identifier, **kw):
-        return argparse.Namespace(**{"identifier": identifier, "file": True, "max_pages": None,
+        return argparse.Namespace(**{"identifier": identifier, "file": True,
                                      "only": None, "limit": None, **kw})
     AB.file_keys(ask("isbn_9780330451789"), Path(tmp) / "puzzles", text_path)
     AB.file_keys(ask("x", file=False), Path(tmp), text_path)

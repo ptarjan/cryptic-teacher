@@ -18,8 +18,8 @@ goes there only when the host is archive.org or a subdomain of it, https, and
 the path is the reader's own BookReaderGetTextWrapper.php; anything else stops
 the book. The same request the in-browser book reader makes.
 
-DIR/<id>.txt is the pages' text joined by form feed (what tools/fetch_ia_book.py
-saves), written whole and atomically, only after every page was read.
+DIR/<id>.txt is the pages' text joined by form feed (the form
+acquire_book.py reads), written whole and atomically, only after every page was read.
 tools/book_queue.py --adopt DIR files them as the books' text. Reading, filing
 and pushing run afterwards with no login at all (tools/acquire_books.sh --reads).
 

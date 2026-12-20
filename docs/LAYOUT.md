@@ -17,8 +17,8 @@ download path spelled anywhere else.
 | archive_org_editions/ | archive.org newspaper scans and the filer's ledger | `tools/fetch_archive_org_editions.py` |
 | archiveorg-source/ | the archive.org filer's reading of each puzzle | `tools/file_archive_org_puzzles.py` |
 | trove/, trove-clues/ | Trove articles and the clue-column crops of each scan | `tools/fetch_trove.py` |
-| ia-books/, book-reprints/ | borrowed and public archive.org book text; reprinted leaves | `tools/fetch_ia_book.py`, `tools/acquire_book.py` |
-| ia-acquire/, ia-samples/ | per-book acquisition reports; candidate books' first leaves | `tools/acquire_book.py`, `tools/rank_book_candidates.py` |
+| ia-books/, book-reprints/ | borrowed and public archive.org book text; reprinted leaves | `tools/borrow_book_texts.py`, `tools/acquire_book.py` |
+| ia-acquire/ | per-book acquisition reports | `tools/acquire_book.py` |
 | ft-pdf/, genius/, listener/, andlit-azed/ | publisher PDFs and archive pages | the series' own `*_puzzles.py` |
 | NAME-source/ | each cross-checked source's cache (Guardian, Telegraph, Independent, Globe) | `tools/cross_validate.py`; telegraph-source/ is written only by the `telegraph-bucket.yml` CI job (`tools/fetch_telegraph.py --holes all`), landed by `tools/cache_sync.py` |
 | times-feed/, times-listing/ | the Times puzzle feed and its Wayback listing | `tools/fetch_times_feed.py`, `tools/fetch_times_listing.py` |

@@ -13,9 +13,8 @@ missing. Anything registered but absent from the ranking goes last, since
 nothing measured it.
 
 PINNED BOOKS go before the ranking: tools/data/book_pins.json's "pinned" list,
-first entry first. The ranking file is regenerated wholesale by
-tools/rank_book_candidates.py, so a priority written into it is lost on the next
-run; a person's "take this one next" lives in its own file. A pin only reorders
+first entry first. A person's "take this one next" lives in its own file,
+apart from the ranking in book_candidates.json. A pin only reorders
 the queue: a pinned book that is read, or not registered, is skipped, so a
 stale pin cannot re-borrow a read book.
 
@@ -31,7 +30,7 @@ Re-reading is idempotent: tools/acquire_book.py skips every leaf the corpus
 already holds, so a solved puzzle is never overwritten by its unsolved self.
 
 NOT LENDABLE. A book archive.org lends to no one and will not let this account
-read (tools/fetch_ia_book.NotLendable) is recorded in book_reads.json with a
+read (an archive.org lending refusal) is recorded in book_reads.json with a
 "not_lendable" reason and never queued again, whatever REREAD_BEFORE says.
 """
 import hashlib
@@ -51,19 +50,9 @@ POSITIONS_PER_VOLUME = 1000
 # time it lands, in UTC: the commit's own `git log -1 --format=%cI` converted.
 # Reads are stamped the same way, so the two compare as strings.
 REREAD_BEFORE = "2026-10-17T05:10:00+00:00"
-# The archive.org login file a scheduled loan needs ($IA_CREDS). The login now
-# lives in the vault, which answers only a room's session, so the tick has none:
-# the room borrows through a vault-signed-in Chrome tab (tools/borrow_book_texts.py).
-IA_DEFAULT_CREDS = "~/.config/ia/creds"
-
-
-def login_available():
-    """Whether the tick can ask for a loan itself: the creds file exists."""
-    return pathlib.Path(os.environ.get("IA_CREDS", IA_DEFAULT_CREDS)).expanduser().exists()
-
-
-# The queued set the room was last woken for, so a tick that cannot borrow
-# wakes it once per new set and not every ten minutes.
+# The queued set the room was last woken for. The tick never borrows: the room
+# does, through a vault-signed-in Chrome tab (tools/borrow_book_texts.py), so
+# the tick wakes it once per new set and not every ten minutes.
 WOKEN_FILE = pathlib.Path(os.environ.get("XDG_STATE_HOME", "~/.local/state")
                           ).expanduser() / "cryptic-teacher" / "ia-drain-woken"
 
@@ -73,9 +62,9 @@ def queue_signature():
 
 
 def wake_due():
-    """True when the queue is not empty, no login is available, and the room
-    has not been woken for this exact set of books."""
-    if login_available() or not queue():
+    """True when the queue is not empty and the room has not been woken for
+    this exact set of books."""
+    if not queue():
         return False
     try:
         return WOKEN_FILE.read_text().strip() != queue_signature()
@@ -250,8 +239,6 @@ def main(argv):
                 path.unlink()
                 print(f"adopted {path.stem} ({len(text)} chars)")
         return 0
-    if "--login" in argv:  # exit 0 when a login is available
-        return 0 if login_available() else 1
     if "--wake-due" in argv:
         return 0 if wake_due() else 1
     if "--wake-done" in argv:
