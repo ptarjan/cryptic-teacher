@@ -1,14 +1,14 @@
 {
  "_why": "Our annotations against the blogs' marked facts (tools/blog_compare.py). Rates are disagreements per clue where both sides mark that fact; `due` is each puzzle's clues still disagreeing, unfiled in blog_disagree, which tools/prereset_backfill.sh re-checks. A disagreement is a prompt to check, not an overwrite.",
  "coverage": {
-  "blog_hinted_clues": 2486,
-  "blog_hinted_partial_puzzles": 322,
-  "blog_hinted_puzzles": 73,
-  "blog_marked_clues": 2442,
-  "clues": 3340574,
-  "puzzles": 110593,
-  "unhinted_clues": 332893,
-  "unhinted_puzzles": 8541
+  "blog_hinted_clues": 2248,
+  "blog_hinted_partial_puzzles": 319,
+  "blog_hinted_puzzles": 62,
+  "blog_marked_clues": 2208,
+  "clues": 3342839,
+  "puzzles": 110656,
+  "unhinted_clues": 315564,
+  "unhinted_puzzles": 7975
  },
  "summary": {
   "azed": {
@@ -61,13 +61,13 @@
    "type_rate": 0.0
   },
   "ftcryptic": {
-   "blocks_compared": 87295,
+   "blocks_compared": 87300,
    "blocks_disagree": 1,
    "blocks_kept": 114,
-   "clues": 122406,
+   "clues": 122417,
    "definition_compared": 113257,
    "definition_kept": 180,
-   "type_compared": 81422,
+   "type_compared": 81425,
    "type_kept": 709,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -86,12 +86,13 @@
    "type_rate": 0.0
   },
   "independent": {
-   "blocks_compared": 76171,
+   "blocks_compared": 76308,
    "blocks_kept": 90,
-   "clues": 122154,
-   "definition_compared": 97610,
+   "clues": 122334,
+   "definition_compared": 97715,
    "definition_kept": 191,
-   "type_compared": 67495,
+   "type_compared": 67611,
+   "type_disagree": 1,
    "type_kept": 474,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -179,17 +180,17 @@
    "type_rate": 0.0
   },
   "times": {
-   "blocks_compared": 57711,
+   "blocks_compared": 57729,
    "blocks_kept": 48,
-   "clues": 94523,
-   "definition_compared": 92468,
+   "clues": 94551,
+   "definition_compared": 92496,
    "definition_kept": 112,
-   "type_compared": 55028,
-   "type_disagree": 2,
+   "type_compared": 55046,
+   "type_disagree": 3,
    "type_kept": 257,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
-   "type_rate": 0.0
+   "type_rate": 0.01
   },
   "timesclub": {
    "blocks_compared": 2828,
@@ -204,12 +205,12 @@
    "type_rate": 0.0
   },
   "timesjumbo": {
-   "blocks_compared": 22568,
+   "blocks_compared": 22579,
    "blocks_kept": 2,
-   "clues": 32622,
+   "clues": 32645,
    "definition_compared": 32075,
    "definition_kept": 22,
-   "type_compared": 20661,
+   "type_compared": 20679,
    "type_kept": 76,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -253,14 +254,14 @@
    "type_rate": 0.0
   },
   "ALL": {
-   "blocks_compared": 541516,
+   "blocks_compared": 541687,
    "blocks_disagree": 3,
    "blocks_kept": 575,
-   "clues": 962699,
-   "definition_compared": 849375,
+   "clues": 962941,
+   "definition_compared": 849508,
    "definition_kept": 1151,
-   "type_compared": 493595,
-   "type_disagree": 3,
+   "type_compared": 493750,
+   "type_disagree": 5,
    "type_kept": 3540,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -292,6 +293,20 @@
    }
   ],
   "type": [
+   {
+    "puzzle": "independent-7806",
+    "entry": "16-across",
+    "clue": "Hair products used as potty cleaners, reportedly",
+    "answer": "POMADES",
+    "warning": "typed 'homophone', but Fifteensquared parses it as 'charade' (https://fifteensquared.net/2011/10/29/independent-7806-by-morph-saturday-prize-puzzle-22-october-2011/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "times-29724",
+    "entry": "20-down",
+    "clue": "Report of novel patent relating to method of power generation",
+    "answer": "NUCLEAR",
+    "warning": "typed 'homophone', but Times for the Times parses it as 'charade' (https://timesforthetimes.co.uk/times-cryptic-no-29724-12-december-2026-smooth-solving-deceptive-definitions-displayed). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
    {
     "puzzle": "times-29727",
     "entry": "22-across",
@@ -332,6 +347,18 @@
    [
     "6-down",
     "blocks"
+   ]
+  ],
+  "independent-7806": [
+   [
+    "16-across",
+    "type"
+   ]
+  ],
+  "times-29724": [
+   [
+    "20-down",
+    "type"
    ]
   ],
   "times-29727": [
