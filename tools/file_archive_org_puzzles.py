@@ -25913,6 +25913,22 @@ def ring_gutter(img, left_a, left_b, top, bottom, default):
     return lo + (best[0] + best[1]) // 2 if best else default
 
 
+def row_top(img, x0, x1, y, reach):
+    """`y`, or where print stands on that row of [x0, x1) the nearest white row above it, at most `reach` px up (`y` itself where
+    none is white): a window raised by a word's height alone climbs less than a line (the leading is not in it), so its last
+    raise can end inside the heading row, whose cut words no reader gives (Gale Telegraph 1943-06-14: "No. 5,501 ACROSS" at
+    y 4660-4685, the last top 4671)."""
+    from PIL import Image
+    y = max(0, int(y))
+    lo = max(0, y - int(reach))
+    x0, x1 = max(0, int(x0)), min(img.width, int(x1))
+    if x1 <= x0 or y >= img.height:
+        return y
+    band = img.crop((x0, lo, x1, y + 1)).convert("L").point(lambda v: 255 if v < 128 else 0)
+    ink = [v / 255 for v in band.resize((1, band.height), Image.BOX).getdata()]
+    return next((lo + k for k in range(len(ink) - 1, -1, -1) if ink[k] < TELE_CUT_INK), y)
+
+
 def ringed_columns(img, gbox, title, key, paper):
     """The BandLeft of a clues-above page whose clue columns stand over the grid and run on right of it (RINGED_COLUMNS), or
     None: its edges are the columns' gutters (else the clusters of their left edges), its crop the block from the title down to
@@ -25939,7 +25955,8 @@ def ringed_columns(img, gbox, title, key, paper):
         if across or not words:
             break
         heights = sorted(w[3] - w[1] for w in words)
-        lift += max(1, int(heights[len(heights) // 2]))
+        row = max(1, int(heights[len(heights) // 2]))
+        lift = top0 - row_top(img, x0, int(gx0 + 0.5 * gw), top - row, row)
     downs = [w for w in words if top <= w[1] <= gy1 and w[0] >= gx1 - RING_DOWN_AT * gw and re.match(r"\W*D[O0]WN\W*$", w[4], re.I)]
     # RING_LOOSE: one list's heading read (an ACROSS over the grid, or a DOWN anywhere in the block) is enough where the page's own
     # columns show the layout (below); the DOWN heading is not always in the column right of the grid, and a reader misses one.

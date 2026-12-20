@@ -215,6 +215,14 @@ check("the default window's words: ACROSS, no DOWN", True, fa.down_unread([[DEFA
 check("the ringed window's words hold the DOWN heading", False, fa.down_unread([[RING_WORDS]]))
 check("no words, no heading: not this layout", False, fa.down_unread([[]]))
 fa.rapid_lines = lambda *a, **k: [RING_WORDS]
+# ROW_TOP: a raised window's top is moved to the white row above the line it would cut, never further than its reach, and a top
+# already on white stays (Gale Telegraph 1943-06-14: the last raise ended 11 px inside the "No. 5,501 ACROSS" row).
+_page = Image.new("L", (400, 200), 255)
+_page.paste(0, (50, 60, 300, 85))
+check("a top inside a printed row goes to the white row above it", 59, fa.row_top(_page, 0, 400, 71, 25))
+check("a top on a white row stays", 100, fa.row_top(_page, 0, 400, 100, 25))
+check("no white row in reach: the top asked for", 84, fa.row_top(_page, 0, 400, 84, 10))
+check("the page's top edge", 0, fa.row_top(_page, 0, 400, -5, 25))
 ring = fa.ringed_columns(PRINTED, GRID, TITLE, "k", Paper())
 check("four columns, five edges", 5, len(ring.edges) if ring else None)
 if ring:
