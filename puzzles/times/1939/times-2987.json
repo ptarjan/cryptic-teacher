@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 18-across",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "SHOCKTACTICS",
    "2-down": "HOUSE",
@@ -47,8 +47,28 @@
    "28-across": "STOMA",
    "29-across": "RINGERS",
    "30-across": "SPENDTHRIFTS"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "CHANGED",
+    "sure": 93,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "PRICE",
+    "sure": 80,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "DEFAULT",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +88,34 @@
      }
     ]
    },
-   "solution": "SHOCKTACTICS"
+   "solution": "SHOCKTACTICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The methods of practical jokers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The methods of practical jokers",
+       "at": 0,
+       "note": "people who rig buzzers and trick chairs plan to give their victims a jolt, so their methods could borrow a military phrase"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase is military, for sudden massed attacks meant to overwhelm; here it is taken literally, as the tactics of someone who likes to startle.",
+     "definitionFit": "A prankster sets out to startle or jolt a victim, so tactics that shock are the methods used."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "methods"
+    }
+   }
   },
   {
    "number": 2,
@@ -82,7 +129,40 @@
     "text": "Chartered for school",
     "enumeration": "5"
    },
-   "solution": "HOUSE"
+   "solution": "HOUSE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Chartered for",
+       "at": 0,
+       "note": "the answer has to be given a charter before it can stand for the longer name, so take that word away from it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 14,
+       "gives": "CHARTERHOUSE",
+       "note": "Charterhouse is a well-known English private school"
+      },
+      {
+       "gives": "CHARTER"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bus or a ship has been hired to carry pupils.",
+     "walkthrough": "'Chartered' suggests a hired coach; it means 'with CHARTER added'. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Chartered"
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +176,42 @@
     "text": "Get a century and take it easy",
     "enumeration": "5"
    },
-   "solution": "CREST"
+   "solution": "CREST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 14,
+       "note": "this joins one piece on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get a century",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, which is a century"
+      },
+      {
+       "words": "take it easy",
+       "at": 18,
+       "gives": "REST",
+       "note": "to take it easy is to rest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman should reach a hundred runs and then relax.",
+     "walkthrough": "In cricket a century is a hundred runs by one batter. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "century"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +225,34 @@
     "text": "Ornamental hangers-on",
     "enumeration": "7"
    },
-   "solution": "TASSELS"
+   "solution": "TASSELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ornamental hangers-on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ornamental hangers-on",
+       "at": 0,
+       "note": "hangers-on are usually people who attach themselves to the rich, but these are things that literally hang, as decoration on curtains or cushions"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests decorative parasites at a party. The hangers-on are objects made of threads.",
+     "definitionFit": "These bunches of threads dangle from cushions, curtains and caps as decoration."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hangers-on"
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +266,35 @@
     "text": "Father is, literally, in the R.A.F.",
     "enumeration": "7"
    },
-   "solution": "CHANGED"
+   "solution": "CHANGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Father is, literally, in the R.A.F.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Father is, literally, in the R.A.F.",
+       "at": 0,
+       "note": "'literally' means in terms of letters: compare the letters of 'Father' with those of 'the R.A.F.' and say what has happened to them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad is serving with Britain's air force.",
+     "walkthrough": "The R.A.F. is Britain's Royal Air Force. FATHER uses exactly the same letters as 'the RAF', in a different order.",
+     "definitionFit": "The letters of 'Father' are altered in order when they appear as 'the RAF'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "literally"
+    }
+   }
   },
   {
    "number": 6,
@@ -137,6 +307,43 @@
    "clue": {
     "text": "The mischief-maker meets his doom by hanging apparently",
     "enumeration": "7"
+   },
+   "solution": "IMPENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by hanging apparently",
+      "at": 34,
+      "note": "the clue has a phrase where the answer is a verb: the sense wanted is 'hangs over, about to happen'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The mischief-maker",
+       "at": 0,
+       "gives": "IMP",
+       "note": "an imp is a mischievous little devil"
+      },
+      {
+       "words": "meets his doom",
+       "at": 19,
+       "gives": "ENDS",
+       "note": "someone who meets his doom ends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A troublemaker seems to have died on the gallows.",
+     "walkthrough": "The gallows picture hides the older sense of the verb, from the Latin for 'to hang over'. The definition is loose, as was usual in 1939.",
+     "definitionFit": "Something that threatens or looms is said to be hanging over people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hanging"
+    }
    }
   },
   {
@@ -148,10 +355,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Beach cui",
+    "text": "Beach cut",
     "enumeration": "7"
    },
-   "solution": "SHINGLE"
+   "solution": "SHINGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beach",
+      "at": 0,
+      "meaning": "a shore covered with small rounded stones"
+     },
+     {
+      "text": "cut",
+      "at": 6,
+      "meaning": "a woman's short tapered hairstyle, popular in the 1920s"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'cut' is one made by a hairdresser, a short style fashionable between the wars.",
+     "definitionFit": "Pebbles on the seashore share their name with a short, tapered haircut."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +393,33 @@
     "text": "No! I stop at red (anag.)",
     "enumeration": "12"
    },
-   "solution": "DEPORTATIONS"
+   "solution": "DEPORTATIONS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 19,
+       "note": "this is the standard abbreviation for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No! I stop at red",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles sometimes simply labelled an anagram, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 9,
@@ -179,7 +433,12 @@
     "text": "A supper for those who need it",
     "enumeration": "7"
    },
-   "solution": "PAUPERS"
+   "solution": "PAUPERS",
+   "annotationWithheld": {
+    "why": "A supper for those who need it: PAUPERS is an anagram of A SUPPER defined by 'those who need it', but no word of the clue signals an anagram",
+    "clue": "A supper for those who need it",
+    "answer": "PAUPERS"
+   }
   },
   {
    "number": 9,
@@ -203,7 +462,35 @@
      }
     ]
    },
-   "solution": "PITCHANDTOSS"
+   "solution": "PITCHANDTOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a popular game for a pleasure cruise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a popular game for a pleasure cruise",
+       "at": 0,
+       "note": "the name of an old coin-throwing gambling game also describes what a ship does in rough seas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers on a holiday ship dislike one of the deck games.",
+     "walkthrough": "In the game, players throw coins at a mark and the winner then throws them all in the air. The name also describes a ship in a storm.",
+     "definitionFit": "It is a gambling game with coins whose name describes a ship's motion in heavy seas, unwelcome to passengers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,8 +501,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Nancy, shows her worth in 12",
+    "text": "Nancy shows her worth in 12",
     "enumeration": "5"
+   },
+   "solution": "PRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nancy shows her worth in 12",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nancy shows her worth in 12",
+       "at": 0,
+       "note": "a British stage actress called Nancy, well known in the 1930s, had a surname that also means what something is worth; 12 points to the answer at 12 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Nancy proves her value somewhere numbered 12.",
+     "walkthrough": "Nancy Price was an English actress and theatre manager, prominent when this puzzle appeared in 1939. 'Nancy' is a person here, not the French city.",
+     "definitionFit": "The actress Nancy Price worked on the stage, and what a thing is worth is what it costs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worth"
+    }
    }
   },
   {
@@ -230,7 +546,39 @@
     "text": "A Manx vocalist",
     "enumeration": "5"
    },
-   "solution": "SINGE"
+   "solution": "SINGE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "A Manx",
+       "at": 0,
+       "note": "a Manx cat has no tail, so the word that follows is to lose its final letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vocalist",
+       "at": 7,
+       "gives": "SINGER",
+       "note": "a vocalist is a singer"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from the Isle of Man performs songs.",
+     "walkthrough": "The Isle of Man, between Britain and Ireland, is known for its tailless cats. No word of the clue defines the answer, which was common in early Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Manx"
+    }
+   }
   },
   {
    "number": 12,
@@ -244,7 +592,34 @@
     "text": "The rate is changed",
     "enumeration": "7"
    },
-   "solution": "THEATRE"
+   "solution": "THEATRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is changed",
+       "at": 9,
+       "note": "something changed takes a new form, so the letters beside this are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The rate",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bank or a council announces a different charge.",
+     "walkthrough": "No word of the clue defines the answer, which was common in early Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rate"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,7 +633,47 @@
     "text": "She writes two articles about it",
     "enumeration": "5"
    },
-   "solution": "ANITA"
+   "solution": "ANITA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She writes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two articles",
+       "at": 11,
+       "gives": "ANA",
+       "note": "the articles are 'an' and 'a', the words used before nouns"
+      },
+      {
+       "words": "it",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman journalist produces a couple of pieces on some subject.",
+     "walkthrough": "The 'articles' are parts of speech, not journalism. The writer could be Anita Loos, the American author of 'Gentlemen Prefer Blondes'.",
+     "definitionFit": "Anita Loos, author of 'Gentlemen Prefer Blondes', is a woman of this name who writes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 14,
@@ -272,7 +687,34 @@
     "text": "He is not necessarily on the black list",
     "enumeration": "5"
    },
-   "solution": "NEGRO"
+   "solution": "NEGRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is not necessarily on the black list",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is not necessarily on the black list",
+       "at": 0,
+       "note": "'black' is to be taken as a description of a person's race, not as part of the phrase for a register of people out of favour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man may or may not be on a register of banned people.",
+     "walkthrough": "The clue turns on 'black' as a word for race. The answer was in ordinary use in 1939 and is now considered offensive.",
+     "definitionFit": "It is a dated and now offensive term for a black person, whom the clue separates from any blacklist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "black"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +728,35 @@
     "text": "Punishments in Bury, perhaps ?",
     "enumeration": "7"
    },
-   "solution": "HIDINGS"
+   "solution": "HIDINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punishments in Bury, perhaps ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Punishments in Bury, perhaps ?",
+       "at": 0,
+       "note": "Bury looks like the town, but to bury a thing is to put it out of sight, and the matching word for doing so also means a beating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Offenders are being dealt with in a Lancashire town.",
+     "walkthrough": "Bury is a town in the north of England, but the capital letter is a disguise for the verb. A 'hiding' is both a thrashing and an act of concealment.",
+     "definitionFit": "A hiding is a thrashing given as a penalty, and burying something is one way of concealing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bury"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +770,31 @@
     "text": "Many people are proud of such a comedown",
     "enumeration": "7"
    },
-   "solution": "DESCENT"
+   "solution": "DESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many people are proud of such",
+      "at": 0,
+      "meaning": "people boast of their ancestry or noble lineage"
+     },
+     {
+      "text": "a comedown",
+      "at": 30,
+      "meaning": "a movement from a higher place to a lower one"
+     }
+    ],
+    "explanation": {
+     "surface": "Oddly, plenty of folk take pride in a humiliating loss of status.",
+     "walkthrough": "Read straight through, a comedown is a disappointment; split it, and the pride is in family lineage while the comedown is a literal movement.",
+     "definitionFit": "Ancestry is something people take pride in, and going down a hill is literally a comedown."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "comedown"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +808,35 @@
     "text": "It covers the ears",
     "enumeration": "5"
    },
-   "solution": "CHAFF"
+   "solution": "CHAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It covers the ears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It covers the ears",
+       "at": 0,
+       "note": "the ears are ears of corn, and the covering is the dry husk round the grain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some hat or muffler keeps the side of the head warm.",
+     "walkthrough": "'Ears' suggests a hat or a scarf, but these ears grow in a cornfield.",
+     "definitionFit": "Husks enclose the grain in ears of corn until threshing removes them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ears"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +850,46 @@
     "text": "Her make-up will entail a change",
     "enumeration": "7"
    },
-   "solution": "NATALIE"
+   "solution": "NATALIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make-up will",
+       "at": 4,
+       "note": "make-up here is composition, so this says what the letters are going to be made up from"
+      },
+      {
+       "text": "change",
+       "at": 26,
+       "note": "a change calls for the letters to be put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "entail a",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's cosmetics are going to require an alteration.",
+     "walkthrough": "The surface is about cosmetics, but 'make-up' means what something is composed of. 'Her' only tells you to look for a woman's name.",
+     "definitionFit": "The clue's pronoun points to a female, and this is a woman's first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,10 +900,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "They don't nete warily measure yard each",
+    "text": "They don't necessarily measure a yard each",
     "enumeration": "7"
    },
-   "solution": "TRIPODS"
+   "solution": "TRIPODS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They don't necessarily measure a yard each",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They don't necessarily measure a yard each",
+       "at": 0,
+       "note": "a yard is three feet, and these things have three feet of another kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some objects are not always exactly three feet long.",
+     "walkthrough": "A yard is three feet in length. These stands have three feet each, but of the kind they stand on.",
+     "definitionFit": "Each of these camera stands has three feet, though not the three that make up a yard."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "yard"
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +945,35 @@
     "text": "The effects of travelling",
     "enumeration": "7"
    },
-   "solution": "LUGGAGE"
+   "solution": "LUGGAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The effects of travelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The effects of travelling",
+       "at": 0,
+       "note": "effects can mean personal belongings, as in 'household effects', not just results"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long journey has consequences for the person who makes it.",
+     "walkthrough": "'Effects' looks like 'results', such as tiredness; here it means belongings.",
+     "definitionFit": "A traveller's effects, meaning belongings, are packed in cases and bags."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "effects"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +987,32 @@
     "text": "Lived",
     "enumeration": "7"
    },
-   "solution": "EXISTED"
+   "solution": "EXISTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lived",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lived",
+       "at": 0,
+       "note": "the past tense of a verb meaning to have life or being"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay, which early Times puzzles allowed.",
+     "definitionFit": "To live is to be, so someone who lived had being."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -383,6 +1025,35 @@
    "clue": {
     "text": "How the 14 refers to a mistake in service?",
     "enumeration": "7"
+   },
+   "solution": "DEFAULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How the 14 refers to a mistake in service?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How the 14 refers to a mistake in service?",
+       "at": 0,
+       "note": "a mistake in a tennis service has its own name; put 'the' before it and say it in the imitation dialect that writers of the time gave to the answer at 14 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is describing an error made by a waiter or a servant.",
+     "walkthrough": "A bad serve in tennis is a fault. The clue relies on a stereotyped dialect spelling, 'de' for 'the', which is dated and demeaning today.",
+     "definitionFit": "A tennis serve that goes wrong is a fault, and the dialect form of 'the' put before it completes the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -397,7 +1068,40 @@
     "text": "She makes a bad hero",
     "enumeration": "7"
    },
-   "solution": "DEBORAH"
+   "solution": "DEBORAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes a",
+       "at": 4,
+       "note": "making one thing out of another tells you to build something new from the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bad hero",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is not much good as a champion.",
+     "walkthrough": "'Bad' looks like the anagram signal, but its letters are needed too. The biblical Deborah was a prophetess and judge who led Israel to victory.",
+     "definitionFit": "The pronoun points to a female, and this is a woman's name, borne by a prophetess in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bad"
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1115,41 @@
     "text": "Far from little money",
     "enumeration": "5"
    },
-   "solution": "THING"
+   "solution": "THING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 4,
+       "note": "taking something from a longer word leaves the rest of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little money",
+       "at": 9,
+       "gives": "FARTHING",
+       "note": "a farthing was the smallest British coin, worth a quarter of an old penny"
+      },
+      {
+       "words": "Far",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a long way from being a small sum.",
+     "walkthrough": "'Far from' reads as one phrase meaning 'not at all'; split it, and 'Far' is a set of letters. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Far"
+    }
+   }
   },
   {
    "number": 24,
@@ -425,7 +1163,35 @@
     "text": "The last town in which to open a china shop",
     "enumeration": "7"
    },
-   "solution": "BUFFALO"
+   "solution": "BUFFALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last town in which to open a china shop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last town in which to open a china shop",
+       "at": 0,
+       "note": "the proverb says a bull in a china shop breaks everything, so avoid an American town that shares its name with a large animal of the ox family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper weighs up the worst place to sell crockery.",
+     "walkthrough": "The town is in New York State. 'The last' means the least suitable, not the final one.",
+     "definitionFit": "This American city shares its name with a kind of wild ox, and a bull among crockery is proverbially destructive."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 25,
@@ -439,7 +1205,33 @@
     "text": "Mushroom growths",
     "enumeration": "5"
    },
-   "solution": "FUNGI"
+   "solution": "FUNGI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mushroom growths",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mushroom growths",
+       "at": 0,
+       "note": "the phrase is used of things that spring up overnight, but here it can be taken botanically, as the group that mushrooms belong to"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Mushroom growth' was a stock phrase for anything that springs up suddenly, such as a new suburb. Here it is meant literally.",
+     "definitionFit": "Mushrooms, toadstools and moulds all belong to this group of organisms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mushroom"
+    }
+   }
   },
   {
    "number": 26,
@@ -453,7 +1245,40 @@
     "text": "Concerning the way to begin an entertainment",
     "enumeration": "5"
    },
-   "solution": "ANENT"
+   "solution": "ANENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "the way to begin",
+       "at": 11,
+       "note": "the way something begins is its opening, so only the letters at the start are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an entertainment",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice is offered on how to open a show.",
+     "walkthrough": "'Concerning' runs smoothly into the rest, but it stands alone as the definition. The answer is an old word, now mainly Scottish or legal.",
+     "definitionFit": "It is an old preposition meaning 'about' or 'with regard to'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Concerning"
+    }
+   }
   },
   {
    "number": 27,
@@ -467,7 +1292,43 @@
     "text": "Nothing more than a sudden blow",
     "enumeration": "5"
    },
-   "solution": "GUSTO"
+   "solution": "GUSTO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "more than",
+       "at": 8,
+       "note": "this says there is something extra, so one piece is added to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sudden blow",
+       "at": 18,
+       "gives": "GUST",
+       "note": "a gust is a sudden blast of wind"
+      },
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It was only an unexpected knock.",
+     "walkthrough": "The 'blow' is made by the wind, not by a fist. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 28,
@@ -481,7 +1342,40 @@
     "text": "Thomas in South Africa",
     "enumeration": "5"
    },
-   "solution": "STOMA"
+   "solution": "STOMA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in means inside, so one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South Africa",
+       "at": 10,
+       "gives": "SA"
+      },
+      {
+       "words": "Thomas",
+       "at": 0,
+       "gives": "TOM",
+       "note": "Tom is the short form of the name Thomas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Thomas is visiting or living in South Africa.",
+     "walkthrough": "No word of the clue defines the answer, which is a biological term for a small opening, such as a pore in a leaf."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -495,7 +1389,35 @@
     "text": "Their musical warnings are often of service",
     "enumeration": "7"
    },
-   "solution": "RINGERS"
+   "solution": "RINGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their musical warnings are often of service",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their musical warnings are often of service",
+       "at": 0,
+       "note": "the service is one held in church, and the musical warnings are the sound from the tower that tells people it is about to begin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people's tuneful alarms prove useful.",
+     "walkthrough": "'Of service' looks like 'useful', but the warnings are of a church service.",
+     "definitionFit": "People who pull the bell ropes in a church tower give musical notice of worship."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 30,
@@ -509,7 +1431,35 @@
     "text": "They apparently have no saving grace",
     "enumeration": "12"
    },
-   "solution": "SPENDTHRIFTS"
+   "solution": "SPENDTHRIFTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They apparently have no saving grace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They apparently have no saving grace",
+       "at": 0,
+       "note": "a saving grace is usually a redeeming quality, but here saving is what a careful person does with money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people seem to lack a single redeeming quality.",
+     "walkthrough": "'Saving' is about money here, so these people lack the virtue of putting any by.",
+     "definitionFit": "Wasteful people who squander their money lack the virtue of saving."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "saving"
+    }
+   }
   }
  ]
 }
