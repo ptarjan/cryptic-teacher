@@ -15,7 +15,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "Page refused with no clue lists whose narrow clue column left of the grid went unfound, its DOWN list under the grid read since"
-REREAD = "2026-12-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-20T06:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 #: The probe window's room left of the grid beyond one grid's width (px): sunday_times_column crops from gx0 - gw - this.
 PROBE_PAD = 60
 
