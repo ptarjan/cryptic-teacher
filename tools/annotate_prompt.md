@@ -176,6 +176,10 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
 - **Trimmed synonym** ("jumps without limits" = BOUNCES less its ends, OUNCE): a
   deletion, `del<without limits>([jumps]BOUNCES, B, S)`, never `middle`/`first`/`last`
   (those say the letters are printed in the clue). A halving stays `first<half of>`.
+- **Answer plus a piece** ("Right, after a moment, puss" = USER: MO + USER is MOUSER, puss): the clue
+  says what the answer becomes with a piece added ("after X", "if new to it", "this with X"). It is a
+  deletion, the longer word less the piece: `del<after>([puss]MOUSER, [a moment]MO)`. Try it before
+  withholding a clue as "no parse found"; it still needs its `def`.
 - **Defined by the preamble**: an answer the preamble defines (a theme list) has no
   `def`: set `"definedByPreamble": true`, only where the clue has no defining word and the
   puzzle's `preambleGrants` (what its preamble allows, and to which clues) says `noDefinition`. A puzzle
