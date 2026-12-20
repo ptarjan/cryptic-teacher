@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-10",
   "check": "32 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "16-down",
+    "was": "VISIT",
+    "now": "PIXIE",
+    "date": "2026-12-20"
+   }
+  ],
   "looked": {
    "2-down": {
     "answer": "OVERDUE",
@@ -103,6 +111,16 @@
    "27-down": {
     "answer": "ISLE",
     "sure": 95,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "KARACHI",
+    "sure": 96,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "THREEPENNYBIT",
+    "sure": 97,
     "flag": false
    }
   }
@@ -734,10 +752,52 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "VISIT",
-   "annotationWithheld": {
-    "why": "Held as 'Study about a food about': the words are fragments of 22-down and other clues, so neither the printed clue nor its answer can be known.",
-    "clue": "Study about a food about"
+   "solution": "PIXIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fairy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 10,
+       "note": "to take something can mean to take it in, so one piece is received by another"
+      },
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "food",
+       "at": 16,
+       "gives": "PIE",
+       "note": "a pie is a pastry dish"
+      },
+      {
+       "words": "9 or 11",
+       "at": 27,
+       "gives": "XI",
+       "note": "XI is eleven in Roman numerals; nine, written IX, would serve just as well here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fairy sits down to a meal in the late morning or evening.",
+     "walkthrough": "'About 9 or 11' looks like a mealtime, but the numbers are Roman numerals, and either one completes the same word when the food surrounds it.",
+     "definitionFit": "In folklore this is a small, mischievous supernatural being of the elfin kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1071,9 +1131,31 @@
     "countFrom": "grid"
    },
    "solution": "KARACHI",
-   "annotationWithheld": {
-    "why": "Held as 'Oriental port, who fear personal': 'who fear personal' has strayed in from 20-down, and no scan shows the printed line.",
-    "clue": "Oriental port, who fear personal"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oriental port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oriental port",
+       "at": 0,
+       "note": "port suggests the fortified wine, but here it is a harbour city, in Asia"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Port is usually a Portuguese wine, so an eastern one sounds odd; think of ships and of Pakistan's coast.",
+     "definitionFit": "It is Pakistan's largest city and its chief harbour, on the Arabian Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
    }
   },
   {
@@ -1445,9 +1527,32 @@
     ]
    },
    "solution": "THREEPENNYBIT",
-   "annotationWithheld": {
-    "why": "Held as 'This is little change cheese.': 'cheese' has strayed in from 18-across, and no scan shows the printed line.",
-    "clue": "This is little change cheese."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is little change",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is little change",
+       "at": 0,
+       "note": "change suggests an alteration, but here it is money, a coin of low value"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Little change' sounds like hardly any difference; it is small money, a coin used in Britain until decimal currency came in 1971.",
+     "definitionFit": "The old British coin was worth a mere quarter of a shilling, so it counted as small money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
    }
   }
  ]
