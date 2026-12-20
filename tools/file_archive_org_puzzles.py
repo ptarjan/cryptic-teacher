@@ -25330,17 +25330,27 @@ SUNDAY_LEFT_FIRST_YEARS = ("1960", "1967")
 #: numbers' left edges are binned in, the fewest numbered lines that make the column, and the room left of the
 #: modal edge the crop starts at.
 SUNDAY_LEFT_SPAN, SUNDAY_LEFT_BIN, SUNDAY_LEFT_LINES, SUNDAY_LEFT_PAD = (0.95, 0.55), 10, 8, 20
+#: The nearest a NARROW clue column's numbers stand left of the grid (left_numbers' `near`), in the print's own height (the
+#: median of the numbered lines'): a column holds clue lines of some words, not a cell's label or a figure beside the grid
+#: (1931-02-08: a 25 px print, the numbers 270 px left of a grid 732 wide, 0.37 of its width, where the 1960-67 pages' stand
+#: 0.55 and more, so SUNDAY_LEFT_SPAN never found it and its DOWN list under the grid went unread).
+SUNDAY_LEFT_PRINT = 8
 
 
-def left_numbers(boxes, gbox):
+def left_numbers(boxes, gbox, near=False):
     """The x (px) where the numbers of the one clue column left of the grid `gbox` stand, from the `boxes` (x0, y0, x1, y1,
     text) a reading of the window left of it holds (the modal left edge of those opening on a digit within
-    SUNDAY_LEFT_SPAN of the grid's width left of it), or None when fewer than SUNDAY_LEFT_LINES such lines stand at one edge."""
+    SUNDAY_LEFT_SPAN of the grid's width left of it), or None when fewer than SUNDAY_LEFT_LINES such lines stand at one edge.
+    With `near`, the narrow column too: from the far limit of SUNDAY_LEFT_SPAN to SUNDAY_LEFT_PRINT print heights left of
+    the grid, and only an edge SUNDAY_LEFT_SPAN did not find (a column it found stays where it was)."""
     gx0, gy0, gx1, _ = gbox
     gw = gx1 - gx0
+    numbered = [w for w in boxes if w[1] >= gy0 - LEFT_RISE and re.match(r"\W{0,2}\d", w[4])]
     lo, hi = gx0 - SUNDAY_LEFT_SPAN[0] * gw, gx0 - SUNDAY_LEFT_SPAN[1] * gw
-    edges = collections.Counter(int(w[0] // SUNDAY_LEFT_BIN) for w in boxes
-                                if lo <= w[0] < hi and w[1] >= gy0 - LEFT_RISE and re.match(r"\W{0,2}\d", w[4]))
+    if near and numbered:
+        heights = sorted(w[3] - w[1] for w in numbered)
+        hi = gx0 - SUNDAY_LEFT_PRINT * heights[len(heights) // 2]
+    edges = collections.Counter(int(w[0] // SUNDAY_LEFT_BIN) for w in numbered if lo <= w[0] < hi)
     if not edges:
         return None
     bin_, _ = max(edges.items(), key=lambda kv: (edges[kv[0] - 1] + kv[1] + edges[kv[0] + 1], kv[1]))
@@ -25357,11 +25367,18 @@ def sunday_times_column(img, gbox, key, paper):
     gw = gx1 - gx0
     probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.probe.json", None, paper.margin, None,
                         (max(0, gx0 - gw - 60), img.height), None, None, None)
-    c1 = left_numbers([w for ws in probe for w in ws], gbox)
+    boxes = [w for ws in probe for w in ws]
+    c1 = left_numbers(boxes, gbox)
+    narrow = c1 is None
+    if narrow:
+        # SUNDAY_LEFT_NARROW: a column nearer the grid counts only with its DOWN list's columns under the grid's foot.
+        c1 = left_numbers(boxes, gbox, near=True)
     if c1 is None:
         return None
     out = SolutionLeft((max(0, c1 - SUNDAY_LEFT_PAD), None, img.height))
     under = sunday_times_under(img, gbox, out[0], c1, key, paper)
+    if narrow and not under:
+        return None
     if under:
         # The DOWN list runs on in columns under the grid's foot (SUNDAY_UNDER): no solution box heading closes them.
         out.under, out.crop = under, (out[0], img.height, under[-1])
