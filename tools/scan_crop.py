@@ -351,11 +351,17 @@ GALE_FOLDERS = {"times": "Times", "sundaytimes": "Sunday Times", "telegraph": "T
                 "indysunday": "Independent on Sunday", "ftcryptic": "FT", "tls": "TLS", "timesjumbo": "TimesJumbo",
                 "listener": "Listener", "mephisto": "Mephisto"}
 #: Longest side, in pixels, of a cut from a page PDF: past it the cut is shrunk (a model's image reader shrinks it anyway).
-ZOOM_MAX = 2400
+ZOOM_MAX = 1600
 #: A page is looked at for its grid at this width, and a cell of GRID_CELL pixels holds grid when GRID_INK of it is
 #: on a long straight dark line (the frame and bars of a grid, not a column rule: a rule is a line or two wide); a
 #: grid is no less than GRID_LIGHT white, GRID_FILL filled with such cells.
-GRID_WIDTH, GRID_CELL, GRID_INK, LINE_RUN, GRID_FILL, GRID_LIGHT = 3200, 48, 0.12, 36, 0.45, 0.3
+GRID_WIDTH, GRID_CELL, GRID_INK, LINE_RUN, GRID_FILL, GRID_LIGHT = 3200, 48, 0.12, 36, 0.3, 0.3
+#: A grid's rows and columns of ink repeat at the cell's size with at least this correlation (period).
+GRID_PERIODIC = 0.3
+#: A bigger grid-shaped block set aside for its irregularity, over this times the pick's score, makes the pick doubtful.
+DOUBT = 1.0
+#: A period repeats this many times (at least, at most) over the box's length.
+GRID_CELLS = (4, 32)
 #: The window cut round a grid, in grids' widths and heights: the clues lie under the grid (a 1930s Times page) , beside it (the Independent's) or above it (the Telegraph's).
 WINDOW_LEFT, WINDOW_RIGHT, WINDOW_ABOVE, WINDOW_BELOW = 1.0, 1.0, 0.6, 1.3
 
@@ -421,11 +427,12 @@ def grid_window(page):
             if x1 - x0 >= LINE_RUN:
                 out[y, x0:x1] = True
         return out
-    lines = long_runs(dark) | long_runs(dark.T.copy()).T
+    hm, vm = long_runs(dark), long_runs(dark.T.copy()).T
+    lines = hm | vm
     c = GRID_CELL
     rows, cols = lines.shape[0] // c, lines.shape[1] // c
     dense = lines[:rows * c, :cols * c].reshape(rows, c, cols, c).mean(axis=(1, 3)) > GRID_INK
-    best, best_score, seen = [], 0, set()
+    best, best_score, doubtful, seen = [], 0, 0, set()
     for start in zip(*np.where(dense)):
         if start in seen:
             continue
@@ -442,23 +449,57 @@ def grid_window(page):
                         todo.append(n)
         by, bx = [b[0] for b in blob], [b[1] for b in blob]
         light = (gray[min(by) * c:(max(by) + 1) * c, min(bx) * c:(max(bx) + 1) * c] > 200).mean()  # a grid is mostly white squares; a photograph is not
-        score = grid_score(len(blob), max(by) - min(by) + 1, max(bx) - min(bx) + 1, cols, light)
+        y0, y1, x0, x1 = min(by) * c, (max(by) + 1) * c, min(bx) * c, (max(bx) + 1) * c
+        box = dark[y0:y1, x0:x1]
+        regular = regular_grid(box.sum(axis=1).tolist(), box.sum(axis=0).tolist())
+        shape = (len(blob), max(by) - min(by) + 1, max(bx) - min(bx) + 1, cols, light)
+        score = grid_score(*shape, regular)
+        doubtful = max(doubtful, grid_score(*shape, True) - score)  # a bigger grid-shaped block that was not regular
         if score > best_score:
             best, best_score = blob, score
-    if not best:
-        return None
+    if not best or doubtful > DOUBT * best_score:
+        return None  # nothing found, or a bigger block that may be the grid was set aside: the whole page, not a guess
     ys, xs = [b[0] for b in best], [b[1] for b in best]
     grid = (min(xs) * c / scale, min(ys) * c / scale, (max(xs) + 1) * c / scale, (max(ys) + 1) * c / scale)
     return window_round(grid, page.rect.width, page.rect.height)
 
 
-def grid_score(cells, height, width, cols, light):
+def period(profile, shortest=16, longest=120):
+    """(lag, r): the lag in [shortest, longest] at which `profile` (the dark pixels in each row, or each column, of a box)
+    best correlates with itself, and the correlation there (1 for a perfect period, near 0 for none). A crossword's
+    rules and squares repeat at the cell's size; text repeats at its line spacing in one direction only."""
+    n = len(profile)
+    mean = sum(profile) / n if n else 0.0
+    p = [v - mean for v in profile]
+    energy = sum(v * v for v in p)
+    if energy <= 0:
+        return 0, 0.0
+    best = (0, 0.0)
+    for lag in range(shortest, min(longest, n // 3) + 1):
+        r = sum(a * b for a, b in zip(p, p[lag:])) / energy
+        if r > best[1]:
+            best = (lag, r)
+    return best
+
+
+def regular_grid(rows, cols):
+    """Whether a box whose dark pixels per row are `rows` and per column `cols` has a crossword's regularity: both repeat
+    (GRID_PERIODIC or more) at about the same size, the squares being square."""
+    (lag_y, r_y), (lag_x, r_x) = period(rows), period(cols)
+    # The period must be a cell's, not the print's texture (the shortest lag looked at) nor the page's (a box's length).
+    cells = all(GRID_CELLS[0] <= len(p) / lag <= GRID_CELLS[1] for p, lag in ((rows, lag_y), (cols, lag_x)) if lag)
+    return (r_y >= GRID_PERIODIC and r_x >= GRID_PERIODIC and cells
+            and abs(lag_y - lag_x) <= 0.15 * max(lag_y, lag_x))
+
+
+def grid_score(cells, height, width, cols, light, regular):
     """How good a grid a blob of `cells` dense cells, `height` x `width` cells in its box, on a page `cols` cells wide,
-    whose box is `light` white, makes: 0 for one that is no grid, else its cells times how well they fill the box. A grid is
-    a square-ish, well filled, mostly white block of such cells; a photograph's halftone is dark, and a page rule joined
+    whose box is `light` white and whose rows and columns are `regular` (regular_grid), makes: 0 for one that is no grid, else its cells
+    times how well they fill the box. A grid is a square-ish, well filled, mostly white block of such cells, ruled at even
+    intervals both ways, in squares (an advertisement's box has its four sides and text); a photograph's halftone is dark, and a page rule joined
     to text is wide or ragged, however many cells they hold."""
     fill = cells / (height * width)
-    if cells >= 20 and 0.5 <= height / width <= 2 and width <= 0.7 * cols and fill >= GRID_FILL and light >= GRID_LIGHT:
+    if cells >= 20 and 0.5 <= height / width <= 2 and width <= 0.7 * cols and fill >= GRID_FILL and light >= GRID_LIGHT and regular:
         return cells * fill
     return 0
 
@@ -507,9 +548,11 @@ def _cut(page, region, out):
 
 
 #: A tile of the page cut for reading: pixels wide and high, and how far neighbours overlap (a clue on an edge is whole in one).
-TILE_W, TILE_H, TILE_OVERLAP = 2200, 1900, 150
+TILE_W, TILE_H, TILE_OVERLAP = 1500, 1500, 150
 #: Pixels per point at most: a scan finer than this is no more legible.
 MAX_SCALE = 4.0
+#: The share of the scan's own resolution a tile is drawn at: the Times page of 1934 reads at 0.8 as clearly as at 1, in a quarter fewer pixels.
+READ_SHARE = 0.8
 
 
 def _tiles(page, region, out):
@@ -518,7 +561,7 @@ def _tiles(page, region, out):
     Returns the paths, first to last."""
     import fitz
     images = page.get_images()
-    scale = min(max((i[2] / page.rect.width for i in images), default=2.0), MAX_SCALE)
+    scale = min(READ_SHARE * max((i[2] / page.rect.width for i in images), default=2.5), MAX_SCALE)
     out.parent.mkdir(parents=True, exist_ok=True)
     for old in out.parent.glob(f"{out.stem}.t[0-9]*.png"):
         old.unlink()
@@ -549,7 +592,7 @@ def gale_crop(pid, puzzle, crops):
     out = crops / "clues" / f"{pid}.png"
     boxed = out.with_suffix(".box")
     marker = {"gale": pdf.name, "window": [GRID_WIDTH, WINDOW_LEFT, WINDOW_RIGHT, WINDOW_ABOVE, WINDOW_BELOW,
-                                           TILE_W, TILE_H, TILE_OVERLAP, MAX_SCALE, GRID_INK, GRID_LIGHT]}
+                                           TILE_W, TILE_H, TILE_OVERLAP, MAX_SCALE, READ_SHARE, GRID_INK, GRID_LIGHT, GRID_PERIODIC, list(GRID_CELLS), ZOOM_MAX]}
     try:
         if (json.loads(boxed.read_text()) == marker and out.exists()
                 and out.stat().st_mtime >= pdf.stat().st_mtime):

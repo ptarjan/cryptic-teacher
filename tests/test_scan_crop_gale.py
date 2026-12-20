@@ -103,14 +103,32 @@ check("a window is kept on the page", edge[2] == 4000 and edge[3] == 6000 and ed
 check("a window runs under a grid at the page's top", scan_crop.window_round((10, 0, 110, 100), 600, 800)[1] == 0)
 
 # ---- 1. which blob is the grid
-good = (150, 15, 15, 66, 0.6)  # cells, height, width, page columns, white share
+good = (150, 15, 15, 66, 0.6, True)  # cells, height, width, page columns, white share, regular
 check("a square, well filled, white block of cells is a grid", scan_crop.grid_score(*good) > 0)
-check("a dark block (a photograph) is no grid", scan_crop.grid_score(150, 15, 15, 66, 0.1) == 0)
-check("a wide band (a rule joined to text) is no grid", scan_crop.grid_score(150, 5, 40, 66, 0.6) == 0)
-check("a sparse ragged block is no grid", scan_crop.grid_score(30, 15, 15, 66, 0.6) == 0)
-check("a handful of cells is no grid", scan_crop.grid_score(10, 4, 4, 66, 0.6) == 0)
-check("a block most of the page wide is no grid", scan_crop.grid_score(2000, 50, 50, 60, 0.6) == 0)
-check("a bigger grid beats a smaller one", scan_crop.grid_score(300, 20, 20, 66, 0.6) > scan_crop.grid_score(*good))
+check("a dark block (a photograph) is no grid", scan_crop.grid_score(150, 15, 15, 66, 0.1, True) == 0)
+check("a wide band (a rule joined to text) is no grid", scan_crop.grid_score(150, 5, 40, 66, 0.6, True) == 0)
+check("a sparse ragged block is no grid", scan_crop.grid_score(30, 15, 15, 66, 0.6, True) == 0)
+check("a handful of cells is no grid", scan_crop.grid_score(10, 4, 4, 66, 0.6, True) == 0)
+check("a block most of the page wide is no grid", scan_crop.grid_score(2000, 50, 50, 60, 0.6, True) == 0)
+check("a bigger grid beats a smaller one", scan_crop.grid_score(300, 20, 20, 66, 0.6, True) > scan_crop.grid_score(*good))
+
+check("an irregular block (an advertisement's box) is no grid", scan_crop.grid_score(150, 15, 15, 66, 0.6, False) == 0)
+
+# ---- 1. is a box ruled like a crossword
+def comb(n, every, width=3):
+    return [30 if i % every < width else 2 for i in range(n)]
+import random
+random.seed(5)
+lag, r = scan_crop.period(comb(600, 40))
+check("a profile repeating every 40 has period 40, correlating well", lag == 40 and r > 0.8)
+check("noise has no period worth the name", scan_crop.period([random.random() * 30 for _ in range(600)])[1] < 0.3)
+check("a flat profile has none", scan_crop.period([5] * 100) == (0, 0.0))
+check("rows and columns repeating at one size are a crossword's", scan_crop.regular_grid(comb(600, 40), comb(600, 40)))
+check("squares of slightly different size are still squares", scan_crop.regular_grid(comb(600, 40), comb(600, 42)))
+check("rows repeating at a size the columns do not are no crossword", not scan_crop.regular_grid(comb(600, 40), comb(600, 90)))
+check("text (rows repeat, columns do not) is no crossword", not scan_crop.regular_grid(comb(600, 40), [random.random() * 30 for _ in range(600)]))
+check("a repeat at the texture's size is no cell", not scan_crop.regular_grid(comb(600, scan_crop.period.__defaults__[0]), comb(600, scan_crop.period.__defaults__[0])))
+check("a repeat as long as the box is no cell", not scan_crop.regular_grid(comb(300, 150), comb(300, 150)))
 
 # ---- 1. tiles
 check("a region that fits is one tile", scan_crop.tile_starts(0, 100, 150, 100) == [0])
