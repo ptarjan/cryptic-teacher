@@ -871,6 +871,31 @@ def clue_to_mend(held, text):
     return held[1] if held and held[1].strip() else text
 
 
+def corrected_puzzle(path, ann, data=DATA):
+    """The puzzle at `path` with each clue's text as the apply will write it: the run's
+    `printedClue` in `ann` (the _ann file as parsed), else the clue's filed source_clue_wrong
+    row (clue_to_mend), else the file's own text. The mends that measure a hint against the
+    clue read this, not the file: a `printedClue` filed on an earlier check is off the _ann
+    file, and the file still shows the old text until the hints apply, so a mend that read it
+    widened a corrected clue's definition back over the feed's words and set a right
+    misdirectedWord to "none" on every check (times-396 26-across, 28-down; the apply then
+    refused, and the burn's re-check after restore_puzzle did too, discarding two solves)."""
+    puzzle = read_puzzle_file(path)
+    clue_rows = sharded_table.load("source_clue_wrong", data)
+    for e in puzzle["entries"]:
+        clue = e.get("clue")
+        if not isinstance(clue, dict):
+            continue
+        eid = entry_id(e)
+        a = ann.get(eid) if isinstance(ann, dict) else None
+        row = a.get("printedClue") if isinstance(a, dict) else None
+        if isinstance(row, list) and row and isinstance(row[0], str) and row[0].strip():
+            clue["text"] = row[0]
+        else:
+            clue["text"] = clue_to_mend(clue_rows.get(f"{puzzle.get('id')}/{eid}"), clue.get("text") or "")
+    return puzzle
+
+
 def mend_misprinted_clues(path, pending, data=DATA):
     """Give `printedClue` to each model-shaped entry of an OCR'd source whose quotes name a clue
     word the clue prints misspelt (mend_misprinted_clue: the quote a word, the clue's not); the
@@ -1466,7 +1491,7 @@ def mend_wp_syntax(path, pending):
     entry ids changed. Only a `wp` that fails to parse and parses once mended is touched."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = read_puzzle_file(path)["entries"]
+        entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
     clues = {entry_id(e): (e.get("clue") or {}).get("text") for e in entries}
@@ -1500,7 +1525,7 @@ def mend_model_shapes(path, pending):
     {mend name: [entry ids it changed]}. Each mend keeps only a rewrite that still gives the answer."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = read_puzzle_file(path)["entries"]
+        entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return {}
     by_id = {entry_id(e): e for e in entries}
@@ -1521,7 +1546,7 @@ def mend_cryptic_definitions(path, pending):
     the entry ids changed. check_cryptic_definition_blocks sends these back at a turn each."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = read_puzzle_file(path)["entries"]
+        entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
     solutions = {entry_id(e): e.get("solution") for e in entries}
@@ -1540,7 +1565,7 @@ def mend_cryptic_definition_notes(path, pending):
     A clue that hides its own answer is left: that one is retyped as a hidden word."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = read_puzzle_file(path)["entries"]
+        entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
     by_id = {entry_id(e): e for e in entries}
@@ -1577,7 +1602,7 @@ def mend_jokingly(path, pending):
     walkthrough whose clue prints the word, or that quotes it, is left to the detector."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = read_puzzle_file(path)["entries"]
+        entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError, TypeError):
         return []
     clues = {entry_id(e): str((e.get("clue") or {}).get("text") or "").lower() for e in entries}
@@ -1607,7 +1632,7 @@ def mend_misdirected_word(path, pending):
     (12-20 audit). The clue is the one its `printedClue` gives, when it has one."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = read_puzzle_file(path)["entries"]
+        entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError, TypeError):
         return [], []
     clues = {entry_id(e): str((e.get("clue") or {}).get("text") or "") for e in entries}
@@ -1623,8 +1648,7 @@ def mend_misdirected_word(path, pending):
         word = re.sub(r"#\d+$", "", word.strip())
         if len(word.split()) != 1 or word.rstrip(".").lower() == "none":
             continue
-        row = a.get("printedClue")
-        clue = row[0] if isinstance(row, list) and row and isinstance(row[0], str) else clues[eid]
+        clue = clues[eid]
         if not clue.strip() or validate_features.word_in_clue(word, clue):
             continue
         whole = validate_features.containing_clue_word(word, clue)
@@ -1698,7 +1722,7 @@ def mend_wordplay_only(path, pending):
     whose style profile allows the flag (Times 1930-1948) is mended: elsewhere the check refuses it."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        puzzle = read_puzzle_file(path)
+        puzzle = corrected_puzzle(path, ann)
         entries = puzzle["entries"]
     except (ValueError, OSError, KeyError):
         return []
@@ -1736,7 +1760,7 @@ def mend_and_lit(path, pending):
     A leaf that is itself the whole clue (a rebus, "HIJKLMNO") is no &lit and is left."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = read_puzzle_file(path)["entries"]
+        entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
     by_id = {entry_id(e): e for e in entries}
@@ -1768,7 +1792,7 @@ def mend_bare_cryptic_definition(path, pending):
     wordplay": 48 clues in 17 sessions of 12-12, each a cryptic definition whose run forgot the leaf."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = read_puzzle_file(path)["entries"]
+        entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
     by_id = {entry_id(e): e for e in entries}
@@ -1823,7 +1847,7 @@ def mend_refused_flag(path, pending):
     the run. A clue with no `def` (the run must find it) or a `definedByPreamble` is left alone."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        puzzle = read_puzzle_file(path)
+        puzzle = corrected_puzzle(path, ann)
     except (ValueError, OSError, KeyError):
         return []
     style = style_profile.of(puzzle)
@@ -1855,7 +1879,7 @@ def mend_fit_labels(path, pending):
     solver, and the prompt no longer asks for it (validate_definition.DEFINITION_FIT_HOW)."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = read_puzzle_file(path)["entries"]
+        entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
     by_id = {entry_id(e): e for e in entries}
@@ -1886,7 +1910,7 @@ def unname_block_notes(path, pending):
     one it sends back costs a turn."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = read_puzzle_file(path)["entries"]
+        entries = corrected_puzzle(path, ann)["entries"]
     except (ValueError, OSError, KeyError):
         return []
     clues = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in entries
@@ -2095,8 +2119,8 @@ def preview(path, pending):
     wrong; without this the rest arrives one turn later, after the refusal is
     fixed. Best effort: an annotation too broken to validate yields nothing."""
     try:
-        puzzle = read_puzzle_file(path)
         ann = json.loads(pending.read_text(encoding="utf-8"))
+        puzzle = corrected_puzzle(path, ann)
         continuations = groups.leader_of(puzzle["entries"])
         only = annotate_only(path)
         refused = set()
