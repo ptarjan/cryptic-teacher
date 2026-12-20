@@ -1405,6 +1405,27 @@ def there(fn):
     raise AssertionError("unreachable")
 
 
+def solution_caches(crops, name, number):
+    """{"crops/<folder>/<file>": path} of what a read of solution grid `number` of edition dir `name` opens beside its kept
+    reading (solution_reads), those that exist under the folder `crops`: the grid's crop (solutions/<name>_<n>.png, which
+    clash_stale, ranked_stale, held_one_blank, held_printed_fit and crop_strips open), and the files keyed by that crop's
+    bytes (grid_ocr_cache.framed_paths' sha): its recogniser outputs (grid_ocr), framing and cell probabilities (framed,
+    kept_probs; one pair a grid) and cut strips (near_strips). Read only here: no key of a read or scan is made from them."""
+    import grid_ocr_cache
+    png = crops / "solutions" / f"{name}_{number}.png"
+    if not png.exists():
+        return {}
+    paths = grid_ocr_cache.framed_paths(png, [])
+    sha = paths[0].name.split(".")[0] if paths else None
+    out = {f"crops/solutions/{png.name}": png}
+    for folder, ext in (("grid_ocr", ".json.z"), ("framed", "."), ("near_strips", ".")):
+        top = crops / folder
+        for f in sorted(os.listdir(top)) if sha and top.is_dir() else ():
+            if f.startswith(sha) and (ext == "." or f == sha + ext):
+                out[f"crops/{folder}/{f}"] = top / f
+    return out
+
+
 def edition_request(d, found, solutions, wide=False):
     """(header, tar) asking the desktop for read_edition(d, found): the
     edition's text and leaves, each title's solution leaf, the edition's
@@ -1441,6 +1462,8 @@ def edition_request(d, found, solutions, wide=False):
             files[f"ed/{sd.parent.name}/{sd.name}/leaf_{sol['leaf']:04d}.jpg"] = sd / f"leaf_{sol['leaf']:04d}.jpg"
             # Its kept read (fa.solved), so a re-read there runs no solution OCR.
             files[f"crops/solution_reads/{sd.name}_{sol['number']}.json"] = fa.CROPS / "solution_reads" / f"{sd.name}_{sol['number']}.json"
+            # And the crop and what is kept by its bytes, which a re-read of that reading opens (solution_caches).
+            files.update(solution_caches(fa.CROPS, sd.name, sol["number"]))
     # Cached page readings are named "<dir name>_<number>.<reader>.json" and "<date>_<number>..." (another copy of the day, an
     # FT dir without its issue, whose puzzle number this read looks up too), for this edition and for each solution's dir: a read
     # opens them all, so one not sent is a file it was not sent (the laptop's six FT reads). Every cached name of those days.

@@ -383,6 +383,26 @@ check("title_caches takes the files of the edition's two key forms",
       ["crops/titles/1935-06-21_3_page.ch.json", "crops/titles/It_1935-06-21_0_page.ch.json"],
       sorted(orr.title_caches(titles_dir, orr.title_prefixes(Path("c/It/1935-06-21")))))
 check("no titles folder: none", {}, orr.title_caches(tmp / "nowhere", ["a"]))
+# A solution's crop and the files kept by its bytes are packed with its kept reading, those that exist.
+import grid_ocr_cache
+sc = tmp / "sc"
+for f in ("solutions", "grid_ocr", "framed", "near_strips"):
+    (sc / f).mkdir(parents=True)
+check("no crop: nothing is packed", {}, orr.solution_caches(sc, "1936-04-08", 3273))
+(sc / "solutions" / "1936-04-08_3273.png").write_bytes(b"crop bytes")
+(sc / "solutions" / "1936-04-08_3274.png").write_bytes(b"other crop")
+sha = grid_ocr_cache.framed_paths(sc / "solutions" / "1936-04-08_3273.png", [])[0].name.split(".")[0]
+other = grid_ocr_cache.framed_paths(sc / "solutions" / "1936-04-08_3274.png", [])[0].name.split(".")[0]
+for rel in (f"grid_ocr/{sha}.json.z", f"grid_ocr/{other}.json.z", f"framed/{sha}.t1.framing.npz", f"framed/{sha}.t1.probs.npz",
+            f"framed/{other}.t1.probs.npz", f"near_strips/{sha}.t1.x.cut.json"):
+    (sc / rel).write_text("x")
+got = orr.solution_caches(sc, "1936-04-08", 3273)
+check("the crop alone when nothing is kept by its bytes", ["crops/solutions/1936-04-08_3274.png"],
+      list(orr.solution_caches(sc, "1936-04-08", 3274))[:1])
+check("the crop, its recogniser outputs, framing, probabilities and strips: no other crop's",
+      sorted(["crops/solutions/1936-04-08_3273.png", f"crops/grid_ocr/{sha}.json.z", f"crops/framed/{sha}.t1.framing.npz",
+              f"crops/framed/{sha}.t1.probs.npz", f"crops/near_strips/{sha}.t1.x.cut.json"]), sorted(got))
+check("each is the file under the folder", sc / "framed" / f"{sha}.t1.probs.npz", got[f"crops/framed/{sha}.t1.probs.npz"])
 rd = tmp / "rd2"
 (rd / "filing" / "held").mkdir(parents=True)
 (rd / "filing" / "held" / "3026.json").write_text('{"id": "t-3026"}')
