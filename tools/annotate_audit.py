@@ -593,7 +593,7 @@ def _advance(st, path, offset, kind):
                     if "validate_annotations.py" in cmd and "--explain" not in cmd and (
                             b.get("name") == "Read" or re.search(r"\b(grep|sed|cat|head|tail|awk)\b", cmd)):
                         st["validator_reads"] += 1
-                    if b.get("name") == "Bash" and ("annotate_check" in cmd or "annotate_bag.py check" in cmd):
+                    if b.get("name") == "Bash" and is_check(cmd):
                         st["check_ids"].add(b.get("id"))
     return pos
 
@@ -608,7 +608,8 @@ def _finish(st, templates, retired=()):
     ids = st["ids"]
     s = {"tool_errors": collections.Counter(st["tool_errors"]), "memory": st["memory"],
          "validator_reads": st["validator_reads"], "max_tokens": st["max_tokens"]}
-    check_outs, writes = st["check_outs"], st["writes"]
+    # is_check again: a state cached before it counted every mode of annotate_check.
+    check_outs, writes = [c for c in st["check_outs"] if is_check(c[0])], st["writes"]
     costs = [(token_prices.cost(model, u), after) for u, after in turns.values()]
     first_usage = next(iter(turns.values()))[0]
     s.update(
@@ -657,6 +658,21 @@ def read_session(path, templates, retired=(), kind="annotate"):
     st = _new_state()
     _advance(st, path, 0, kind)
     return _finish(st, templates, retired)
+
+
+#: annotate_check's modes that check nothing (its usage, a look at a clue, one wp tried, a
+#: withdrawal). --help prints the word STOPPED: 5 of the 201 sessions of 12-20 were ranked as
+#: first checks failing on `STOPPED: ?` for asking it.
+NOT_A_CHECK = re.compile(r"\s(?:-h|--(?:help|hook|refused|reread|nothing-due(?:-many)?|unhinted|show|try|view|withdraw))\b")
+#: The program run, not its source read (sed, grep, cat of tools/annotate_check.py).
+CHECK_RUN = re.compile(r"(?:^|[;&|(\n]|\bdo\b)\s*(?:\w+=\S*\s+)*(?:(?:timeout|nice)\s+(?:-\S+\s+)*\w*\s*)?"
+                       r"(?:\S*python3?\s+)?[^\s;&|]*annotate_check(?:\.py)?(\s[^;&|\n]*)")
+
+
+def is_check(cmd):
+    """Whether a command runs a check of a puzzle's annotations."""
+    return "annotate_bag.py check" in cmd or any(
+        m.group(1).strip() and not NOT_A_CHECK.search(m.group(1)) for m in CHECK_RUN.finditer(cmd))
 
 
 def single_check_id(cmd):

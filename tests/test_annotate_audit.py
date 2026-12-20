@@ -252,6 +252,17 @@ out = ("azed-1: clean, index refreshed — done\n--- times-2\nERROR: 3D: x\nanno
 check(sorted(pid for pid, _ in a.bag_reports(out)), ["azed-1", "ft-3", "times-2"],
       "a bag check output is split into one report per puzzle")
 check(dict(a.bag_reports(out))["azed-1"], "", "a clean puzzle has an empty report")
+for cmd, want in (("annotate_check.py times-1", True), ("python3 tools/annotate_check.py times-1 --patch f.json 2>&1 | tail -4", True),
+                  ("cd /t && python3 tools/annotate_check.py --by x azed-1", True),
+                  ("for i in a-1 b-2; do python3 tools/annotate_check.py $i; done", True),
+                  ("python3 tools/annotate_check.py --show times-1 2-down; python3 tools/annotate_check.py times-1", True),
+                  ("python3 tools/annotate_bag.py check tools/_ann_bag_x-1.json", True),
+                  ("python3 tools/annotate_check.py --help", False), ("python3 tools/annotate_check.py --help | head -80", False),
+                  ("python3 tools/annotate_check.py --show times-1 2-down", False), ("python3 tools/annotate_check.py --view times-1", False),
+                  ("python3 tools/annotate_check.py --try times-1 6-down 'rev([a]B)'", False),
+                  ("python3 tools/annotate_check.py times-1 --withdraw 'why'", False),
+                  ("sed -n 1,90p tools/annotate_check.py", False), ("grep -n STOPPED tools/annotate_check.py | head", False)):
+    check(a.is_check(cmd), want, f"a check run or not: {cmd}")
 check(a.single_check_id("python3 tools/annotate_check.py --by x azed-1"), "azed-1", "the puzzle a check command names")
 check(a.stopped_names("apply_annotations: x.json: refused to write — fix these in the _ann file:\n"
                       "  27-across: is on the shape re-annotation list (del_single: x) and this tree is still "
