@@ -112,11 +112,23 @@ check("the window runs under the grid", region.y1 - 480 > 100)
 
 blank = gale / "Times" / "Fetched" / "GALE_CS33333333.pdf"
 make_pdf(blank, grid=False)
-try:
-    scan_crop.gale_crop("times-3", puzzle("times-3", "CS33333333"), crops)
-    check("a page with no grid is NoCrop", False)
-except scan_crop.NoCrop as why:
-    check("a page with no grid is NoCrop naming the zoom", "scan_crop.py times-3 x0 y0 x1 y1" in str(why))
+scan_crop.TILE_W, scan_crop.TILE_H, scan_crop.TILE_OVERLAP = 500, 500, 50  # a page is cut in several tiles at this size
+whole = scan_crop.gale_crop("times-3", puzzle("times-3", "CS33333333"), crops)
+more = scan_crop.more_tiles("times-3", crops)
+check("a page with no grid is cut whole, in tiles, not refused", whole.exists() and len(more) >= 3)
+check("the tiles after the first are in order beside it", [p.name for p in more][:2] == ["times-3.t2.png", "times-3.t3.png"])
+with Image.open(whole) as img:
+    check("a tile is at most the tile size", img.width <= 500 and img.height <= 500)
+check("a page with no grid is not marked as a window of a grid", scan_crop.grid_window(scan_crop._page(blank)) is None)
+scan_crop.TILE_W, scan_crop.TILE_H = 2200, 1900
+scan_crop.gale_crop("times-3", puzzle("times-3", "CS33333333"), crops)
+check("the cutting changing cuts the page again and drops the old tiles", scan_crop.more_tiles("times-3", crops) == [])
+
+check("a puzzle of a reader other than the archive.org filer is told by its url", scan_crop.has_gale_doc(puzzle("tls-940", "CS55555555")))
+check("a url with no docId has none", not scan_crop.has_gale_doc(puzzle("tls-1", url="https://example.com/x")))
+make_pdf(gale / "TLS" / "Fetched" / "GALE_CS55555555.pdf")
+tls = scan_crop.gale_crop("tls-940", puzzle("tls-940", "CS55555555"), crops)
+check("a TLS page is cut from its own folder", tls.exists() and scan_crop.gale_pdf(puzzle("tls-940", "CS55555555")).parent.parent.name == "TLS")
 
 zoomed = crops / "clues" / "times-3.zoom.png"
 scan_crop._cut(scan_crop._page(blank), fitz.Rect(0, 0, 300, 400), zoomed)

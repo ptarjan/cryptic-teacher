@@ -364,7 +364,8 @@ def scan_state(puzzle):
     puzzle is outside provenance.OCR_CHANNELS but scan_crop would still cut a
     crop for it: only a puzzle scan_crop answers "no crop" for is certain."""
     import edition_commit
-    off_scan = edition_commit.off_a_scan(puzzle)  # else scan_crop.crop raises NoCrop before reading anything
+    import scan_crop
+    off_scan = edition_commit.off_a_scan(puzzle) or scan_crop.has_gale_doc(puzzle)  # else scan_crop.crop raises NoCrop before reading anything
     if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
         return None, not off_scan
     out = TOOLS / f"_scan_{puzzle['id']}.png"
@@ -533,8 +534,10 @@ def write_view(path):
         view["scan"] = f"{scan.relative_to(ROOT)}: the page these clues were OCR'd from"
         import scan_crop
         if scan_crop.from_pdf(puzzle["id"]):  # a best-effort window of a page PDF, not the filer's clue box
-            view["scan"] += (f"; cut round the grid of the Gale page, so the clues may be cut off: `python3 tools/scan_crop.py "
-                             f"{puzzle['id']} x0 y0 x1 y1` (fractions of the page) prints the path of a zoom to Read")
+            more = scan_crop.more_tiles(puzzle["id"])
+            view["scan"] += ("; the Gale page cut in tiles for reading" + (
+                f", this is the first, Read the others too: {', '.join(map(str, more))}" if more else "")
+                + f"; `python3 tools/scan_crop.py {puzzle['id']} x0 y0 x1 y1` (fractions of the page) prints the path of a zoom")
     elif none:  # not a path: the model would Read it, or ask tools/scan_crop.py and spend a turn on "no crop"
         view["scan"] = "none: no page image can be read for this puzzle, and tools/scan_crop.py finds no crop"
     view_path(path).write_text(json.dumps(view, indent=1, ensure_ascii=False) + "\n",

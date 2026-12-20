@@ -250,7 +250,11 @@ def crop(pid, cache=None, crops=None):
     cache, crops = cache or filer.CACHE, crops or filer.CROPS
     puzzle = read_puzzle_file(resolve_puzzle(pid))
     if not edition_commit.off_a_scan(puzzle):
-        raise NoCrop(f"{pid} was not filed off an archive.org scan")
+        # A page filed by another reader (TLS, Jumbo, Mephisto) still has its Gale page, when its url names one.
+        try:
+            return gale_crop(pid, puzzle, crops)
+        except NoCrop as why:
+            raise NoCrop(f"{pid} was not filed off an archive.org scan ({why})") from None
     try:
         return _reading_crop(pid, puzzle, cache, crops)
     except NoCrop as why:
@@ -349,10 +353,11 @@ GALE_FOLDERS = {"times": "Times", "sundaytimes": "Sunday Times", "telegraph": "T
 #: Longest side, in pixels, of a cut from a page PDF: past it the cut is shrunk (a model's image reader shrinks it anyway).
 ZOOM_MAX = 2400
 #: A page is looked at for its grid at this width, and a cell of GRID_CELL pixels holds grid when GRID_INK of it is
-#: on a long straight dark line (the frame and bars of a grid, not a column rule: a rule is a line or two wide).
-GRID_WIDTH, GRID_CELL, GRID_INK, LINE_RUN, GRID_FILL = 3200, 48, 0.12, 36, 0.45
+#: on a long straight dark line (the frame and bars of a grid, not a column rule: a rule is a line or two wide); a
+#: grid is no less than GRID_LIGHT white, GRID_FILL filled with such cells.
+GRID_WIDTH, GRID_CELL, GRID_INK, LINE_RUN, GRID_FILL, GRID_LIGHT = 3200, 48, 0.12, 36, 0.45, 0.3
 #: The window cut round a grid, in grids' widths and heights: the clues lie under the grid (a 1930s Times page) , beside it (the Independent's) or above it (the Telegraph's).
-WINDOW_LEFT, WINDOW_RIGHT, WINDOW_ABOVE, WINDOW_BELOW = 0.25, 1.0, 0.6, 1.3
+WINDOW_LEFT, WINDOW_RIGHT, WINDOW_ABOVE, WINDOW_BELOW = 1.0, 1.0, 0.6, 1.3
 
 
 def gale_pdf(puzzle):
@@ -403,7 +408,8 @@ def grid_window(page):
     import numpy as np
     scale = GRID_WIDTH / page.rect.width
     pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csGRAY)
-    dark = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width) < 150
+    gray = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
+    dark = gray < 150
 
     def long_runs(b):
         # Pixels in a horizontal run of LINE_RUN or more: a run is a dark stretch bounded by lit pixels.
@@ -439,7 +445,9 @@ def grid_window(page):
         by, bx = [b[0] for b in blob], [b[1] for b in blob]
         height, width = max(by) - min(by) + 1, max(bx) - min(bx) + 1
         fill = len(blob) / (height * width)
-        if len(blob) >= 20 and 0.5 <= height / width <= 2 and width <= 0.7 * cols and fill >= GRID_FILL:
+        light = (gray[min(by) * c:(max(by) + 1) * c, min(bx) * c:(max(bx) + 1) * c] > 200).mean()  # a grid is mostly white squares; a photograph is not
+        if (len(blob) >= 20 and 0.5 <= height / width <= 2 and width <= 0.7 * cols and fill >= GRID_FILL
+                and light >= GRID_LIGHT):
             if len(blob) * fill > best_score:
                 best, best_score = blob, len(blob) * fill
     if not best:
@@ -466,14 +474,64 @@ def _cut(page, region, out):
     tmp.replace(out)
 
 
+#: A tile of the page cut for reading: pixels wide and high, and how far neighbours overlap (a clue on an edge is whole in one).
+TILE_W, TILE_H, TILE_OVERLAP = 2200, 1900, 150
+#: Pixels per point at most: a scan finer than this is no more legible.
+MAX_SCALE = 4.0
+
+
+def _tiles(page, region, out):
+    """The region (a fitz.Rect of page points) drawn at the scan's own resolution (at most MAX_SCALE pixels per point) in
+    overlapping tiles of TILE_W x TILE_H pixels, row by row: the first is `out` itself, the rest `out`'s stem + ".t2.png"
+    and so on. Returns the paths, first to last."""
+    import fitz
+    images = page.get_images()
+    scale = min(max((i[2] / page.rect.width for i in images), default=2.0), MAX_SCALE)
+    w, h = TILE_W / scale, TILE_H / scale
+    step_x, step_y = w - TILE_OVERLAP / scale, h - TILE_OVERLAP / scale
+
+    def starts(lo, hi, size, step):
+        out_ = [lo]
+        while out_[-1] + size < hi - 1e-6:
+            out_.append(min(out_[-1] + step, hi - size) if hi - size > out_[-1] else out_[-1] + step)
+            if out_[-1] >= hi - size:
+                out_[-1] = max(lo, hi - size)
+                break
+        return out_
+    paths = []
+    out.parent.mkdir(parents=True, exist_ok=True)
+    for old in out.parent.glob(f"{out.stem}.t[0-9]*.png"):
+        old.unlink()
+    n = 0
+    for y in starts(region.y0, region.y1, h, step_y):
+        for x in starts(region.x0, region.x1, w, step_x):
+            n += 1
+            clip = fitz.Rect(x, y, min(x + w, region.x1), min(y + h, region.y1)) & page.rect
+            path = out if n == 1 else out.with_name(f"{out.stem}.t{n}.png")
+            tmp = path.with_name(path.name + ".part")
+            page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=clip, colorspace=fitz.csGRAY).save(str(tmp), output="png")
+            tmp.replace(path)
+            paths.append(path)
+    return paths
+
+
+def more_tiles(pid, crops=None):
+    """The paths of `pid`'s tiles after the first (<id>.t2.png ...) a Gale page was cut into, in order."""
+    d = (crops or filer.CROPS) / "clues"
+    return sorted(d.glob(f"{pid}.t[0-9]*.png"), key=lambda p: int(p.stem.rsplit(".t", 1)[1]))
+
+
 def gale_crop(pid, puzzle, crops):
-    """The path of the PNG of the window round the grid of `pid`'s Gale page PDF (gale_pdf), cut if missing
-    or older than the PDF; cached as <crops>/clues/<pid>.png with its marker (<pid>.box) naming the PDF.
-    NoCrop says why not (no PDF, no grid found on it)."""
+    """The path of the PNG of `pid`'s Gale page PDF (gale_pdf) cut for reading, cached as <crops>/clues/<pid>.png, cut
+    again when the PDF is newer or the cutting changed. The window round the crossword grid (grid_window) is cut in
+    tiles; a page with no plausible grid is cut whole in tiles, never into a window that may be wrong. Tiles after the
+    first sit beside it (more_tiles). The marker (<pid>.box) names the PDF and the cutting. NoCrop says why not (no PDF,
+    one that will not open)."""
     pdf = gale_pdf(puzzle)
     out = crops / "clues" / f"{pid}.png"
     boxed = out.with_suffix(".box")
-    marker = {"gale": pdf.name, "window": [GRID_WIDTH, WINDOW_LEFT, WINDOW_RIGHT, WINDOW_ABOVE, WINDOW_BELOW]}
+    marker = {"gale": pdf.name, "window": [GRID_WIDTH, WINDOW_LEFT, WINDOW_RIGHT, WINDOW_ABOVE, WINDOW_BELOW,
+                                           TILE_W, TILE_H, TILE_OVERLAP, MAX_SCALE, GRID_INK, GRID_LIGHT]}
     try:
         if (json.loads(boxed.read_text()) == marker and out.exists()
                 and out.stat().st_mtime >= pdf.stat().st_mtime):
@@ -482,11 +540,8 @@ def gale_crop(pid, puzzle, crops):
         pass
     try:
         page = _page(pdf)
-        region = grid_window(page)
-        if region is None:
-            raise NoCrop(f"{pdf.name} shows no crossword grid to cut by: zoom with "
-                         f"`python3 tools/scan_crop.py {pid} x0 y0 x1 y1` (fractions of the page)")
-        _cut(page, region, out)
+        region = grid_window(page) or page.rect  # no grid found: every part of the page, none guessed
+        _tiles(page, region, out)
     except OSError as e:
         raise NoCrop(f"{pdf} cannot be read ({e.__class__.__name__})") from None
     try:
@@ -494,6 +549,12 @@ def gale_crop(pid, puzzle, crops):
     except OSError:
         pass
     return out
+
+
+def has_gale_doc(puzzle):
+    """Whether `puzzle`'s source.url names a Gale docId (no file is looked at)."""
+    import downloads
+    return bool(downloads.GALE_DOC_ID.search((puzzle.get("source") or {}).get("url") or ""))
 
 
 def from_pdf(pid, crops=None):
@@ -510,8 +571,6 @@ def zoom(pid, fractions, crops=None):
     import fitz
     crops = crops or filer.CROPS
     puzzle = read_puzzle_file(resolve_puzzle(pid))
-    if not edition_commit.off_a_scan(puzzle):
-        raise NoCrop(f"{pid} was not filed off an archive.org scan")
     x0, y0, x1, y1 = fractions
     if not (0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1):
         raise NoCrop("a zoom is x0 y0 x1 y1, fractions of the page with x0 < x1 and y0 < y1")
