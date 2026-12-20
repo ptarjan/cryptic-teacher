@@ -9,7 +9,8 @@ the page top; the heading is taken from the joined lines. Cost: one band of the 
 (the heading stands 500-700 px over the cut), at most page-height/band-height steps, only for a page whose loose heading touches its band's top.
 Due: a Gale row of a CITED paper under a current scan key whose title was taken loosely (citedBox) with no verdict complete (cited_cut_stale), AND whose page
 id stands in tools/data/cited_cut_pages.json: the pages whose cached title-band words give block_cut true on the band that made the stored title box (no
-fresh OCR; tel50_NOTES.md). Scanned again once (the scan's citedCut stamp ends it), then read. Never a whole page. More pages are added by data alone."""
+fresh OCR; tel50_NOTES.md). Scanned again once (the scan's citedCut stamp ends it), then read. Never a whole page. The list starts as a first ~100 pages,
+the rest added by data alone once those are measured."""
 import json
 from pathlib import Path
 
