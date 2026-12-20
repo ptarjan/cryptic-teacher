@@ -353,7 +353,7 @@ class _SlotBalancer:
                                                if reads_class(v) == "fix" and not v.get("trial"))
         # The slots each due fix reason's own measured yield earns (fix_split), not the class's pooled rate: 12-13, the pooled
         # 4.66 against never-read 7.91 gave the whole class one slot while its best reasons wrote more than never-read.
-        self.fix_split = CLASS_YIELD.split(self.fix_due(), mem_gate.unit_ceiling(), reason_cap_for(mem_gate.unit_ceiling()))
+        self.fix_split = CLASS_YIELD.split(self.fix_due(), mem_gate.unit_ceiling(), reason_cap_for(mem_gate.unit_ceiling()), self.fix_exploring)
         self.fix_quota = fix_total(self.fix_split)
         self.reason_rates = CLASS_YIELD.reason_rates()
         self.owed = owed_reason(self.fix_split.slots, self.fix_live_by, self.fix_left)

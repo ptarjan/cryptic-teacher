@@ -3250,7 +3250,7 @@ def fix_seen(rows, now, past=None):
     return seen
 
 
-def fix_split(rows, due, ceiling, cap, now, past=None):
+def fix_split(rows, due, ceiling, cap, now, past=None, exploring=None):
     """The fix class's slots by reason (FixSplit), from `rows` (ClassYield's) and `due` ({reason: fix rereads queued}): the
     marginal slot goes where it writes most. A due reason earns slots only while its own rate (new puzzles per unit-hour, as
     yield_cap measures it) is at least class_rate's "new": it may then hold `cap` slots (yield_cap's full cap), the best
@@ -3271,7 +3271,9 @@ def fix_split(rows, due, ceiling, cap, now, past=None):
     12-14 (never-read 9.75 new puzzles a unit-hour, ~12-15 slots): ~109 old reasons were measured again and again, as each one's rows aged
     out of the 12 h window before the next pass (~140 rereads in 2.3 h over ~25 reasons, nearly all 0 new, held 4-5 slots).
     `past` keeps each reason's reads, writes and unit-hours from the rows that left (ClassYield), so a reason is measured once, and
-    one with no write in 0.31 unit-hours (3 expected at never-read's rate) is measured then, not at the full unit-hour."""
+    one with no write in 0.31 unit-hours (3 expected at never-read's rate) is measured then, not at the full unit-hour.
+    12-19 (14 slots): 4 exploring slots stood awarded while 0-2 such reads ran, so 4-6 rereads ran of the 9 the class had. `exploring`
+    (the first reads running now) keeps for them what runs and one more, up to `explore`; the earners hold the rest until they come."""
     window = now - CLASS_HOURS * 3600
     seen = fix_seen(rows, now, past)  # reason -> [reads, wrote, unit-hours]
     secs = [s for when, c, _r, _w, s in rows if c == "fix" and when >= window]
@@ -3289,12 +3291,14 @@ def fix_split(rows, due, ceiling, cap, now, past=None):
     if need:
         hours = sum(k * mean[r] for r, k in need.items()) / 3600.0
         explore = max(1, min(max(2, ceiling // 3), len(need), max(ceiling - 1, 1), math.ceil(hours / EXPLORE_HOURS)))
+        if exploring is not None:
+            explore = min(explore, exploring + 1)
     earners = [(rate, r, min(due[r], yield_cap(rows, r, cap, now) if cap else due[r])) for rate, r in rated if rate >= new]
     slots = {}
     if earners:
         mine = sum(a for _, _, a in earners)
         budget = fix_quota(sum(rate * a for rate, _, a in earners) / mine, new, ceiling) - explore
-        slots = spread_slots(budget, earners)
+        slots = spread_slots(budget, earners, new)
     elif rated and not need:
         slots[rated[0][1]] = 1  # the class keeps its one slot, for the best of what is due
     return FixSplit(explore, {r: k for r, k in slots.items() if k > 0}, need)
@@ -3400,11 +3404,16 @@ def poor_reasons(rows, now, past):
                      if measured(n, hrs, wrote, never) and reason_rate(wrote, hrs) < never)
 
 
-def spread_slots(budget, earners):
+def spread_slots(budget, earners, base=0.0):
     """{reason: slots} of `budget` slots shared among `earners` ((rate, reason, most it may hold), best rate first) in proportion to
     their rates, largest remainders first, none above its own most; what a reason's most leaves over goes down the list in rate
     order. 12-17: the best reason took the whole budget up to its cap (4 of 4 slots to one reason of 13 that write 5-9 a unit-hour,
-    with 328 reads of one waiting), so none of the others held a slot however well they paid."""
+    with 328 reads of one waiting), so none of the others held a slot however well they paid. The shares go by what each rate is above
+    `base`, the never-read class's: a slot moved from there gains only the difference. 12-19: a reason filing 12 an hour held 1 slot of 5,
+    as one filing 4 did, never-read filing 3.5, with 90 of its pages waiting. With none above `base` the plain rates share."""
+    over = [max(0.0, rate - base) for rate, _r, _a in earners]
+    if sum(over) > 0:
+        earners = [(o, r, a) for o, (_rate, r, a) in zip(over, earners)]
     if budget <= 0 or not earners:
         return {}
     total = sum(rate for rate, _r, _a in earners)
@@ -3640,14 +3649,14 @@ class ClassYield:
             self.load()
             return yield_cap(self.rows, reason, cap, self.clock())
 
-    def split(self, due, ceiling, cap):
+    def split(self, due, ceiling, cap, exploring=None):
         """The fix class's slots by reason (fix_split) for the reasons `due` ({reason: rereads queued})."""
         with self.lock:
             self.load()
             now = self.clock()
             if self.trim(now):
                 self.save()
-            return fix_split(self.rows, due, ceiling, cap, now, self.past)
+            return fix_split(self.rows, due, ceiling, cap, now, self.past, exploring)
 
     def first_reads_done(self, unit):
         with self.lock:

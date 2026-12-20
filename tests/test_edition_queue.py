@@ -4954,9 +4954,15 @@ check("spread_slots: a reason far ahead of the rest holds more, up to its most",
 check("spread_slots: what a most leaves over goes down the list", {"a": 1, "b": 3}, eq.spread_slots(4, [(9.0, "a", 1), (1.0, "b", 4)]))
 check("spread_slots: never more than the budget or the sum of the mosts", [4, 3], [sum(eq.spread_slots(4, [(3.0, str(i), 4) for i in range(7)]).values()),
       sum(eq.spread_slots(9, [(3.0, "a", 1), (2.0, "b", 2)]).values())])
+check("spread_slots: shares go by the rate above never-read's, so one far above it holds most", {"a": 3, "b": 1, "c": 1},
+      eq.spread_slots(5, [(12.0, "a", 4), (6.0, "b", 4), (5.5, "c", 4), (4.0, "d", 4), (3.6, "e", 4)], 3.5))
+check("spread_slots: none above never-read's rate: the plain rates share", {"a": 1, "b": 1}, eq.spread_slots(2, [(3.0, "a", 4), (3.0, "b", 4)], 3.0))
 _split_rows = [[900.0, "fix", f"r{i}", 6, 3600.0 * 0.5] for i in range(6) for _ in range(4)] + [[900.0, "new", "never read", 3, 3600.0]]
 _sp = eq.fix_split(_split_rows, {f"r{i}": 50 for i in range(6)}, 12, 4, 1000.0)
 check("fix_split: more than one reason that writes more than never-read holds slots", True, len([k for k in _sp.slots if _sp.slots[k]]) > 1)
+_many = {f"new{i}": 100 for i in range(30)}
+_long = _split_rows + [[900.0, "fix", "long", 0, 1800.0]] * 5
+check("fix_split: exploring slots no first read uses go to the earners, one kept", [4, 1, 3], [eq.fix_split(_long, _many, 12, 4, 1000.0, None, n).explore for n in (None, 0, 2)])
 check("fix_split: no reason holds above its cap", True, all(v <= 4 for v in _sp.slots.values()))
 
 _ar_rows = [[900.0, "again", "good", 8, 3600.0]] * 3 + [[900.0, "again", "few", 1, 600.0]] + [[900.0, "again", "dry", 0, 3600.0]] * 3
