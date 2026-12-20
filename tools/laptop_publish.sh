@@ -12,7 +12,9 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${1:?tree}" || exit 9
 marker=refs/laptop-published
 git rev-parse -q --verify "$marker" >/dev/null || { echo "laptop_publish: $marker is not set in $PWD" >&2; exit 9; }
-DURABLE_PATHS=(puzzles clues_only)
+# The per-puzzle tables too: a corrected clue's rows left behind block every later rebase (tools/ocr_full_pass.sh).
+DURABLE_PATHS=(puzzles clues_only tools/data/source_clue_wrong tools/data/source_answer_wrong
+  tools/data/blog_disagree tools/data/shape_reannotate)
 . "$here/durable.sh"
 _durable_pushed="$(git rev-parse "$marker")"
 durable_checkpoint "Laptop reads"
