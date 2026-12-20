@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-19",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 11-down",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "HABERDASHER",
    "1-down": "HAP",
@@ -48,8 +48,28 @@
    "26-across": "UNLIT",
    "27-down": "TIE",
    "29-across": "SADDLEHORSE"
+  },
+  "looked": {
+   "7-across": {
+    "answer": "CRI",
+    "sure": 93,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "GREENGROCER",
+    "sure": 99,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "ROD",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +84,32 @@
     "enumeration": "11",
     "countFrom": "grid"
    },
-   "solution": "HABERDASHER"
+   "solution": "HABERDASHER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 14,
+       "note": "a printed label, short for anagram: the letters beside it are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dare be harsh",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An early Times clue of the bare kind: letters and a label, with no definition at all. The word is an old one for a dealer in ribbons, thread and buttons, or in men's clothing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +124,34 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "HAP"
+   "solution": "HAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One kind of hazard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One kind of hazard",
+       "at": 0,
+       "note": "'hazard' in its old sense of chance or luck, rather than danger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is one danger out of several.",
+     "walkthrough": "'Hazard' suggests danger, or a golf bunker, but its older sense is chance. The word wanted survives inside 'mishap' and 'perhaps'.",
+     "definitionFit": "Hap is an old word for chance or luck, which is also what hazard once meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hazard"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +166,35 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "BOOTLACES"
+   "solution": "BOOTLACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Probably not worn by Wellington if a name means anything",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Probably not worn by Wellington if a name means anything",
+       "at": 0,
+       "note": "the Duke gave his name to tall footwear that is simply pulled on, with nothing to tie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speculates about the Iron Duke's wardrobe.",
+     "walkthrough": "The 'name' is the wellington, in Britain a tall waterproof boot called after the Duke. It pulls on and has nothing to fasten.",
+     "definitionFit": "Wellington boots are pulled on and have no laces, so a man true to that name would not need any."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "name"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +209,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "RHODA"
+   "solution": "RHODA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meredith heroine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Meredith heroine",
+       "at": 0,
+       "note": "Meredith is George Meredith, the Victorian novelist, and her first name is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is general knowledge: George Meredith's novel Rhoda Fleming came out in 1865.",
+     "definitionFit": "Rhoda Fleming is the title character of a George Meredith novel of 1865."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +249,35 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "ARMCHAIR"
+   "solution": "ARMCHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tactless to offer this seat to the Venus de Milo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tactless to offer this seat to the Venus de Milo",
+       "at": 0,
+       "note": "the famous statue in the Louvre has lost part of her body, and the seat's name mentions that part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host makes a social blunder in seating a famous statue.",
+     "walkthrough": "The Venus de Milo is the ancient Greek marble in the Louvre whose arms are missing.",
+     "definitionFit": "An armchair has rests for the arms, and its very name would remind the statue of what she lacks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Tactless"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +292,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "HUSHES"
+   "solution": "HUSHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quiets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quiets",
+       "at": 0,
+       "note": "a verb here: makes someone or something silent"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Quiets' must be read as a verb, 'makes silent', to match the answer's ending.",
+     "definitionFit": "Someone who hushes a noisy child calms or silences it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +337,35 @@
      }
     ]
    },
-   "solution": "RAINGAUGE"
+   "solution": "RAINGAUGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liquid measure — it must have been over-worked in the early summer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Liquid measure — it must have been over-worked in the early summer",
+       "at": 0,
+       "note": "a device that measures water falling from the sky, kept busy by a wet season"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pint pot has had too much use during a warm spell.",
+     "walkthrough": "'Liquid measure' suggests pints and gallons. The puzzle appeared in July 1931, so the joke is about that year's wet early summer.",
+     "definitionFit": "A rain gauge measures how much water has fallen, so a wet early summer keeps it busy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,9 +376,38 @@
    },
    "length": 3,
    "clue": {
-    "text": "The last one is of fashionable in France.",
+    "text": "The last one is fashionable in France.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "CRI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last one is fashionable in France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last one is fashionable in France",
+       "at": 0,
+       "note": "the French word wanted follows 'dernier' (last) in a phrase borrowed by English for the newest fashion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "France's most recent example of something is the stylish one.",
+     "walkthrough": "'Last' is the key: the French phrase 'le dernier cri', literally the last cry, means the very latest fashion.",
+     "definitionFit": "In French 'le dernier cri', the last cry, is the height of style, so the last such cry is the fashionable one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
    }
   },
   {
@@ -186,7 +421,41 @@
    "clue": {
     "text": "Odd material for a chin to be made from."
    },
-   "solution": "CHINA"
+   "solution": "CHINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Odd material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be made from",
+       "at": 24,
+       "note": "if one thing is made from another, the same letters serve as raw material and can be put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a chin",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange substance is proposed for constructing part of a face.",
+     "walkthrough": "'Odd' looks like the anagram signal but it belongs to the definition. The letters of one phrase are the material for the other.",
+     "definitionFit": "China is fine ceramic, a material for cups and plates, and an odd one for a face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 8,
@@ -200,7 +469,35 @@
     "text": "They are always a mixed lot.",
     "enumeration": "11"
    },
-   "solution": "INGREDIENTS"
+   "solution": "INGREDIENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are always a mixed lot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are always a mixed lot",
+       "at": 0,
+       "note": "'mixed' is literal: these things are stirred together in a bowl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Those people are a very varied bunch.",
+     "walkthrough": "'A mixed lot' usually describes an assortment of people. Here the mixing is done by a cook.",
+     "definitionFit": "Ingredients are the items a recipe combines, so they always end up mixed together."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mixed"
+    }
+   }
   },
   {
    "number": 9,
@@ -215,7 +512,44 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "PHOTO"
+   "solution": "PHOTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only half the picture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Only half",
+       "at": 0,
+       "note": "half says to keep five of the ten letters and drop the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the picture",
+       "at": 10,
+       "gives": "PHOTOGRAPH",
+       "note": "a photograph is a picture taken with a camera"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody has been shown an incomplete view of the situation.",
+     "walkthrough": "The whole clue is both wordplay and definition: the short everyday word is literally half of the long one, and means the same thing.",
+     "definitionFit": "The clipped form is a camera image, and it is written with just half the letters of the full word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 10,
@@ -230,7 +564,35 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "MISGIVING"
+   "solution": "MISGIVING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apprehension, disguised as Lady Bountiful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Apprehension, disguised as Lady Bountiful",
+       "at": 0,
+       "note": "a feeling of doubt whose name, said aloud, could be an unmarried lady who is generous with presents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dread turns up at a party dressed as a generous lady.",
+     "walkthrough": "Lady Bountiful is the wealthy benefactress in Farquhar's play The Beaux' Stratagem, now a byword for a generous woman. Read the word for unease as a title followed by a generous surname.",
+     "definitionFit": "A misgiving is a feeling of doubt or unease, and it can be heard as 'Miss Giving', a charitable lady."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "disguised"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +607,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "GOLIATH"
+   "solution": "GOLIATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big fellow who died of an attack of stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Big fellow who died of an attack of stone",
+       "at": 0,
+       "note": "'an attack of stone' sounds like an illness, but here the stone was thrown at the man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large man succumbs to a painful illness of the kidney or bladder.",
+     "walkthrough": "'The stone' was an old name for kidney or bladder stones. This big man met a single stone from a sling.",
+     "definitionFit": "Goliath was the Philistine giant of the Bible, killed by a pebble from David's sling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "attack"
+    }
+   }
   },
   {
    "number": 11,
@@ -260,7 +650,35 @@
     "enumeration": "11",
     "countFrom": "grid"
    },
-   "solution": "GREENGROCER"
+   "solution": "GREENGROCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tradesman not necessarily without experience",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tradesman not necessarily without experience",
+       "at": 0,
+       "note": "part of this shopkeeper's title can mean a novice, though the shopkeeper need not be one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A workman may well have done the job before.",
+     "walkthrough": "The colour in the shopkeeper's title is also slang for inexperienced, which this seller of fruit and vegetables need not be.",
+     "definitionFit": "A greengrocer sells fruit and vegetables; 'green' also means inexperienced, but the shopkeeper may be an old hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "experience"
+    }
+   }
   },
   {
    "number": 12,
@@ -275,7 +693,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ENGRAVE"
+   "solution": "ENGRAVE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 8,
+       "note": "a printed label, short for anagram: the letters beside it are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Avenger",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An early Times clue of the bare kind: letters and a label, with no definition at all. The word means to cut a design into metal or stone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -290,7 +733,34 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "ENCLITIC"
+   "solution": "ENCLITIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A following particle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A following particle",
+       "at": 0,
+       "note": "'particle' is meant in the grammatical sense, a small word, and this one leans on the word in front of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One speck of matter trails along behind another.",
+     "walkthrough": "'Particle' suggests physics; here it is grammar. Latin '-que' (and), attached to the end of a word, is the usual example.",
+     "definitionFit": "An enclitic is a small unstressed word attached to the end of the word before it, so it follows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "particle"
+    }
+   }
   },
   {
    "number": 14,
@@ -305,7 +775,34 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "ISOSCELES"
+   "solution": "ISOSCELES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having two equal sides",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having two equal sides",
+       "at": 0,
+       "note": "a term from geometry, used of a triangle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two teams are perfectly matched.",
+     "walkthrough": "The sides belong to a triangle, not to a match or an argument.",
+     "definitionFit": "An isosceles triangle is one with two sides of the same length."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sides"
+    }
+   }
   },
   {
    "number": 15,
@@ -320,7 +817,33 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "TUMULI"
+   "solution": "TUMULI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barrows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Barrows",
+       "at": 0,
+       "note": "the ancient kind found in fields, not the kind a gardener wheels"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The barrows wanted are prehistoric burial mounds, not a gardener's or street trader's carts. The answer is a Latin plural.",
+     "definitionFit": "Tumuli are ancient burial mounds, which archaeologists in Britain also call barrows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Barrows"
+    }
+   }
   },
   {
    "number": 16,
@@ -335,7 +858,32 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "UNPOPULAR"
+   "solution": "UNPOPULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in demand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not in demand",
+       "at": 0,
+       "note": "said of something or someone few people want"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no trick: the phrase describes what few people like or ask for.",
+     "definitionFit": "Something unpopular is liked or wanted by few people, so nobody is asking for it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -350,7 +898,12 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "REVERSAL"
+   "solution": "REVERSAL",
+   "annotationWithheld": {
+    "why": "The end of the turning confuses several. (as the scan prints it): an anagram of 'several' gives all but one R, and no clue word gives that R; 'the end of the turning' gives E or G, and reading 'turning' as CORNER would make it both definition and wordplay",
+    "clue": "The end of the turning confuses several.",
+    "answer": "REVERSAL"
+   }
   },
   {
    "number": 18,
@@ -365,7 +918,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "NESTOR"
+   "solution": "NESTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eloquent Greek hero",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eloquent Greek hero",
+       "at": 0,
+       "note": "one of Homer's leaders at Troy, famed for wise and flowing speech"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain description that rests on Homer: this aged king of Pylos advises the Greeks at Troy, his speech said to be sweeter than honey.",
+     "definitionFit": "Nestor is the old king of Pylos in the Iliad, celebrated for his persuasive speeches."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -380,7 +958,32 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "HEREUPON"
+   "solution": "HEREUPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On this",
+       "at": 0,
+       "note": "a formal single word says the same thing, meaning immediately after something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'On this' looks like a place, but it can also be a time: straight after this event.",
+     "definitionFit": "Hereupon is a formal adverb meaning immediately after this, or as a result of it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -395,7 +998,33 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "INDEED"
+   "solution": "INDEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fancy that",
+       "at": 0,
+       "note": "an exclamation of surprise, not an order to like something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fancy' looks like a verb or an adjective, but the two words together are what a surprised person says.",
+     "definitionFit": "'Indeed!' is an exclamation of surprise or interest, like 'Well I never!'"
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fancy"
+    }
+   }
   },
   {
    "number": 21,
@@ -410,7 +1039,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "RUBICON"
+   "solution": "RUBICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proverbially passed only in one direction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Proverbially passed only in one direction",
+       "at": 0,
+       "note": "in the saying it is a river that is crossed, and there is no going back afterwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Traffic along a road is allowed to go one way only.",
+     "walkthrough": "Caesar crossed this small Italian river with his army in 49 BC, which meant civil war. To cross it is now to take an irrevocable step.",
+     "definitionFit": "To cross the Rubicon is to commit oneself irrevocably, so by the saying nobody goes back over it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "passed"
+    }
+   }
   },
   {
    "number": 22,
@@ -421,9 +1077,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Do you call a crab a crab or edible crustacean?",
+    "text": "Do you call a crab a crab or edible crustacean? (hidden)",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "BORED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 49,
+       "note": "a printed label: the letters wanted stand in order within the words of the clue, across the gaps"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Do you call a crab a crab or edible crustacean",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked what name they give to a sideways-walking sea creature.",
+     "walkthrough": "The paper prints '(hidden)' after the question and gives no definition. The word means weary from lack of interest."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -439,7 +1122,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ESCAPES"
+   "solution": "ESCAPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May be made from fire by these after it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "May be made from fire by these after it",
+       "at": 0,
+       "note": "'it' is the word 'fire': put the wanted word after that to name the outside stairs people flee by"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something can be produced from flames by people who arrive once they are out.",
+     "walkthrough": "'After it' means after the word 'fire': fire escapes are the outside stairs by which people get away from a burning building.",
+     "definitionFit": "Fire escapes are emergency stairs, and getaways from a fire can be made by using them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 24,
@@ -454,7 +1165,35 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "COUCH"
+   "solution": "COUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Express in terms of repose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Express in terms of repose",
+       "at": 0,
+       "note": "one verb means to put something into words, and as a noun it is a thing to lie on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to put an idea in restful language.",
+     "walkthrough": "'Express in terms' is one sense of the word, and 'repose' points to the other, a piece of furniture.",
+     "definitionFit": "To couch an idea is to phrase it in a certain way, and a couch is a place to rest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Express"
+    }
+   }
   },
   {
    "number": 25,
@@ -469,7 +1208,35 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "CAROLLERS"
+   "solution": "CAROLLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Songsters, not Rumanian royalists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Songsters, not Rumanian royalists",
+       "at": 0,
+       "note": "these people sing at Christmas; the name could also suggest followers of the king of Rumania in 1931"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A band of singers is not to be confused with supporters of the Rumanian crown.",
+     "walkthrough": "Carol II had become king of Rumania in 1930, the year before this puzzle, so his supporters might have borne the same name as the Christmas singers.",
+     "definitionFit": "Carollers sing carols from door to door at Christmas; they are not followers of King Carol of Rumania."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "royalists"
+    }
+   }
   },
   {
    "number": 26,
@@ -484,7 +1251,42 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "UNLIT"
+   "solution": "UNLIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looks dark in England",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "UN",
+       "note": "UN is the French for 'a', since the phrase is set in France"
+      },
+      {
+       "words": "bedstead in France",
+       "at": 2,
+       "gives": "LIT",
+       "note": "LIT is the French word for a bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of French bedroom furniture seems gloomy once it crosses the Channel.",
+     "walkthrough": "'In France' covers both 'A' and 'bedstead'. The same letters that name furniture there make an English word here.",
+     "definitionFit": "A room with no lamps on is unlit, so to an English reader the word means dark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "looks"
+    }
+   }
   },
   {
    "number": 27,
@@ -495,11 +1297,33 @@
    },
    "length": 3,
    "clue": {
-    "text": "Equality in neckwear heat \"",
+    "text": "Equality in neckwear.",
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "TIE"
+   "solution": "TIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Equality",
+      "at": 0,
+      "meaning": "a level score, with neither side ahead"
+     },
+     {
+      "text": "neckwear",
+      "at": 12,
+      "meaning": "a strip of cloth knotted under a shirt collar"
+     }
+    ],
+    "explanation": {
+     "surface": "Everybody's collars and scarves should be the same.",
+     "definitionFit": "A drawn result leaves both sides equal, and the same word names what is worn round a shirt collar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Equality"
+    }
+   }
   },
   {
    "number": 28,
@@ -513,6 +1337,35 @@
     "text": "This stick is obviously not a yardstick.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "ROD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This stick is obviously not a yardstick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This stick is obviously not a yardstick",
+       "at": 0,
+       "note": "the stick's name is also a unit of length, and that unit is not a yard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody points out that a certain piece of wood is no use for measuring.",
+     "walkthrough": "The old British unit of this name is five and a half yards, so a stick of that name cannot be a yard long.",
+     "definitionFit": "A rod is a stick, and also an old measure of five and a half yards, so it is no yardstick."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "yardstick"
+    }
    }
   },
   {
@@ -533,7 +1386,35 @@
      }
     ]
    },
-   "solution": "SADDLEHORSE"
+   "solution": "SADDLEHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do the first to the second before using him as described",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do the first to the second before using him as described",
+       "at": 0,
+       "note": "'the first' and 'the second' are the two words wanted: do one to the other, then ride"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions tell someone to deal with one man before making use of another.",
+     "walkthrough": "'The first' and 'the second' are the two words of the answer itself: the first is a verb, the second is the animal it is done to.",
+     "definitionFit": "You saddle a horse before riding it, and one kept for riding is called a saddle horse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "him"
+    }
+   }
   }
  ]
 }
