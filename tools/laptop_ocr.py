@@ -30,6 +30,22 @@ The laptop has no corpus and cannot write the media share, so this is the deskto
 
 A page that needs the VLM (nearly every puzzle page: grid picks, clue counts) is read only while the model answers: if it
 stops mid-page (a game on the PC) the page is left unfinished, nothing saved, and tried again.
+
+  pool    the same, pulled instead of pushed (topup / run --follow). One standing folder, <share>/_requests/laptop_pool/
+          (in/ requests, out/ results, code/ bundles); no list file:
+  here    topup     one pass, run by a loop every few minutes: keeps --target (75, about 2 h at the laptop's 37 pages/h)
+                    requests standing, i.e. in in/ with no result in out/ and not collected, packing the next pages of the plan
+                    through the same code as `pack` when below; a request is written whole (.part, then rename), its page held
+                    only once packed, and a request made by other reading code than this tree's is withdrawn (file, hold)
+                    and its page packed again. Each request is named for the readKey (scanKey) it was made for, and carries
+                    the code bundle it must be read by: code/code_<id>.tar.gz, `git archive` of this tree's tools/ and vendor/.
+  laptop  run --follow
+                    never ends but by a stop file: takes the oldest request in in/ that has no result of its own in --out, 2 at
+                    once, unpacks the request's bundle (once) and runs that bundle's `one` on it; empty pool: waits and looks
+                    again. One follower per --out (a lock file there) is the only taker: the laptop writes no claim to the
+                    share. A page it cannot read is answered by a `failed` result (same <key>.result, same way back as a
+                    reading), which `collect` turns into a hold released at once.
+  here    collect   unchanged on the standing folder: --results <pool>/out --state <the topup's state> (+ --strict).
 """
 import argparse
 import contextlib
@@ -39,6 +55,7 @@ import json
 import os
 import queue
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -70,8 +87,12 @@ def share_root():
     return downloads.ROOT
 
 
-def batch_dir(root=None):
-    return Path(root or share_root()) / "_requests" / BATCH
+#: The standing folder of the pull model (topup, run --follow) under <share>/_requests/.
+POOL = "laptop_pool"
+
+
+def batch_dir(root=None, batch=None):
+    return Path(root or share_root()) / "_requests" / (batch or BATCH)
 
 
 def key_of(kind, rel):
@@ -215,14 +236,16 @@ def peak_ok(peaks, kind, paper, item, limit_mb):
     return vals[min(len(vals) - 1, int(len(vals) * 0.9))] <= limit_mb * (1 << 20)
 
 
-def pick_list(reads, have_source, running, peaks, n, rel_re, limit_mb):
+def pick_list(reads, have_source, running, peaks, n, rel_re, limit_mb, skip=None):
     """The first `n` of the plan's `reads` (its order is the queue's) that are never-read Telegraph pages matching `rel_re`,
-    with the source on the share (`have_source(rel)`), not running here, and ordinary in memory."""
+    with the source on the share (`have_source(rel)`), not running here, ordinary in memory, and not `skip(unit)`."""
     out = []
     for u in reads:
         if len(out) >= n:
             break
         if u["paper"] != "telegraph" or not re.match(rel_re, u["rel"]) or not str(u.get("reason", "")).startswith("never read"):
+            continue
+        if skip and skip(u):
             continue
         item = u["rel"].split("/")[0]
         if ("read", u["paper"], u["rel"]) in running or ("scan", u["paper"], u["rel"]) in running:
@@ -235,8 +258,19 @@ def pick_list(reads, have_source, running, peaks, n, rel_re, limit_mb):
     return out
 
 
+def plan_of(path):
+    """The saved plan's [scans, reads, ...]: the first line of the file (the queue's handoff plan has one JSON line, then
+    more), else the whole file."""
+    with open(path) as fh:
+        first = fh.readline()
+        try:
+            return json.loads(first)["plan"]
+        except (ValueError, KeyError):
+            return json.loads(first + fh.read())["plan"]
+
+
 def cmd_list(a):
-    plan = json.loads(Path(a.plan).read_text())["plan"]
+    plan = plan_of(a.plan)
     cache = share_root() / "archive_org_editions"
     peaks_path = Path(os.environ.get("HOME", "/tmp")) / ".cache" / "corpus_queue" / "mem_peaks.json"
     try:
@@ -260,48 +294,60 @@ def scan_ready(fa, paper, cache, rel, own):
     return bool(row.get("scan"))
 
 
-def cmd_pack(a):
-    if a.warm:
-        return cmd_pack_warm(a)
-    import edition_queue
+def pack_pages(a, pages, inp, state, cache, reread, puzzles, keyer=None, extra=None, before=None, failed=None, limit=None):
+    """Write the requests for `pages` (list's units): the scan of each stale page it needs, then its read when none is stale.
+    A request goes to `inp` as <key>.req and its pending record to `state`/pending/<key>.json. (names of the requests the pages
+    stand on, hold keys, pages waiting on scans, requests written now). `a` has grid_first and compare.
+      keyer(kind, rel, expect)  the key of a request (default key_of: a repack on other code overwrites; topup names the code in it)
+      extra {"bundle", "at"}    the code bundle each request is to be read by, and the time packed: kept in header and pending
+      before(kind, paper, rel)  called just before a request's files are written (topup holds the page there)
+      failed(key)               whether the laptop failed on that key: its page is left out
+      limit                     stop before a page once this many requests are written."""
     import file_archive_org_puzzles as fa
-    import laptop_hold
     import ocr_remote
     import scan_queue
-    edition_queue.load_caches()
-    root = batch_dir(a.share)
-    inp, state = root / "in", Path(a.state)
-    cache = Path(a.share or share_root()) / "archive_org_editions"
-    reread, out = queue_args()
-    reread = a.reread or reread
-    puzzles = a.puzzles or out
-    refuse_corpus(fa, puzzles)
-    pages = json.loads(Path(a.pages).read_text())["units"]
-    names, holds, waiting, scans_asked = [], [], 0, set()
+    keyer = keyer or (lambda kind, rel, expect: key_of(kind, rel))
+    names, holds, waiting, scans_asked, new = [], [], 0, set(), 0
+
+    def write_request(k, kind, paper, rel, header, tar, pending):
+        nonlocal new
+        if before:
+            before(kind, paper, rel)
+        if extra:
+            header = {**header, "bundle": extra["bundle"]}
+            pending = {**pending, "sha1": hashlib.sha1(tar).hexdigest(), "at": extra["at"], "bundle": extra["bundle"]["id"]}
+        write_atomic(state / "pending" / f"{k}.json", json.dumps(pending).encode())  # the request is seen only once its record stands
+        write_atomic(inp / f"{k}.req", dump(header, tar))
+        new += 1
+
     for u in pages:
+        if limit is not None and new >= limit:
+            break
         paper, rel = u["paper"], u["rel"]
         expect = expectations(paper)
         wanted = [rel, *(r for r in u.get("needs") or [] if r != rel)]
         stale = [r for r in wanted if not scan_ready(fa, paper, cache, r, r == rel)]
+        if failed and (failed(keyer("read", rel, expect)) or any(failed(keyer("scan", r, expect)) for r in stale)):
+            print(f"skipped {rel}: the laptop failed on it or on a scan it needs (until the reading code changes)")
+            continue
         holds += [f"read|{paper}|{rel}"] + [f"scan|{paper}|{r}" for r in stale]
         for r in stale:
             if (paper, r) in scans_asked:
                 continue
             scans_asked.add((paper, r))
-            k = key_of("scan", r)
+            k = keyer("scan", r, expect)
             if (inp / f"{k}.req").exists() or (state / "done" / f"{k}.json").exists():
                 names.append(f"{k}.req")
                 continue
             tar, images = strip_images(ocr_remote.scan_request(cache / r))
-            write_atomic(inp / f"{k}.req", dump({"v": 1, "key": k, "kind": "scan", "paper": paper, "rel": r, "images": images,
-                                                   "expect": expect, "gridFirst": bool(a.grid_first)}, tar))
-            write_atomic(state / "pending" / f"{k}.json", json.dumps({"key": k, "kind": "scan", "paper": paper, "rel": r,
-                                                                      "expect": expect, "compare": a.compare}).encode())
+            write_request(k, "scan", paper, r, {"v": 1, "key": k, "kind": "scan", "paper": paper, "rel": r, "images": images,
+                                                "expect": expect, "gridFirst": bool(a.grid_first)}, tar,
+                          {"key": k, "kind": "scan", "paper": paper, "rel": r, "expect": expect, "compare": a.compare})
             names.append(f"{k}.req")
         if stale:
             waiting += 1
             continue
-        k = key_of("read", rel)
+        k = keyer("read", rel, expect)
         if (inp / f"{k}.req").exists() or (state / "done" / f"{k}.json").exists():
             names.append(f"{k}.req")
             continue
@@ -315,12 +361,30 @@ def cmd_pack(a):
             print(f"skipped {rel}: a held title is read answers-only here")
             continue
         tar, images = strip_images(tar)
-        write_atomic(inp / f"{k}.req", dump({"v": 1, "key": k, "kind": "read", "paper": paper, "rel": rel,
-                                               "head": {**head, "vlm": True}, "images": images, "expect": expect}, tar))
-        write_atomic(state / "pending" / f"{k}.json", json.dumps({
-            "key": k, "kind": "read", "paper": paper, "rel": rel, "ctx": ctx, "expect": expect, "force": a.compare,
-            "reread": reread, "puzzles": puzzles and str(puzzles), "compare": a.compare}).encode())
+        write_request(k, "read", paper, rel, {"v": 1, "key": k, "kind": "read", "paper": paper, "rel": rel,
+                                              "head": {**head, "vlm": True}, "images": images, "expect": expect}, tar,
+                      {"key": k, "kind": "read", "paper": paper, "rel": rel, "ctx": ctx, "expect": expect, "force": a.compare,
+                       "reread": reread, "puzzles": puzzles and str(puzzles), "compare": a.compare})
         names.append(f"{k}.req")
+    return names, holds, waiting, new
+
+
+def cmd_pack(a):
+    if a.warm:
+        return cmd_pack_warm(a)
+    import edition_queue
+    import file_archive_org_puzzles as fa
+    import laptop_hold
+    edition_queue.load_caches()
+    root = batch_dir(a.share)
+    inp, state = root / "in", Path(a.state)
+    cache = Path(a.share or share_root()) / "archive_org_editions"
+    reread, out = queue_args()
+    reread = a.reread or reread
+    puzzles = a.puzzles or out
+    refuse_corpus(fa, puzzles)
+    pages = json.loads(Path(a.pages).read_text())["units"]
+    names, holds, waiting, _ = pack_pages(a, pages, inp, state, cache, reread, puzzles)
     if not a.compare:
         laptop_hold.add(holds, a.hold_hours)
     names = list(dict.fromkeys(names))
@@ -338,6 +402,310 @@ def cmd_hold(a):
         laptop_hold.add(a.keys, a.hours)
     print(json.dumps(laptop_hold.load(), indent=0))
     return 0
+
+
+# ----------------------------------------------------------------------------- here: topup (the standing pool)
+#
+# One pass of `topup` (a loop runs it every few minutes; each pass is a process of its own, so the code it reads by is the code
+# on disk now). What it keeps, in <pool>/ and the state folder (the one `collect` is given):
+#   <pool>/in/<key>.req          a request, written whole; its record state/pending/<key>.json is written first, so a request
+#                                the laptop can see always has one. The key names the code the request was made for.
+#   <pool>/out/<key>.result      the laptop's answer, a reading or a `failed`; `collect` files the one, settles the other.
+#   <pool>/code/code_<id>.tar.gz the bundle (git archive of tools/ and vendor/ at the commit) the requests with that id are read by
+#   <pool>/laptop_ocr.py         this tree's copy of this file, what the laptop's follower is started from
+#   state/withdrawn/<key>.json   a request taken back (code moved, laptop away): a result for it that comes later is not filed
+#   state/pool_holds.json        the hold keys this pool wrote, so a hold no request stands on any longer is released
+# A request STANDS while its file is in in/, it has no result in out/ and no done marker: the pool's size. The laptop writes no
+# claim, so one it is reading now still stands (at most 2) until its result comes.
+
+
+def pool_key(kind, rel, expect):
+    """A request's key in the pool: key_of and the first 6 of the key it was made for (readKey, a scan's scanKey), as warm_key
+    does: a repack on other code is another file, and a result or done marker of the old one never answers it."""
+    return f"{key_of(kind, rel)}_{expect['scanKey' if kind == 'scan' else 'readKey'][:6]}"
+
+
+def listing(folder, suffix):
+    """{stem: mtime} of the files in `folder` ending `suffix` (none when it is missing)."""
+    try:
+        return {e.name[:-len(suffix)]: e.stat().st_mtime for e in os.scandir(folder) if e.name.endswith(suffix)}
+    except FileNotFoundError:
+        return {}
+
+
+def read_json(path, default=None):
+    try:
+        return json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return default
+
+
+def pool_state(inp, out, state):
+    """Where each request in `inp` stands: {"standing": {key: its pending record}, "answered": [keys with a result in `out`, not
+    collected], "collected": [keys with a done marker], "orphans": [keys with no readable pending record], "resultAt": {key: mtime}}."""
+    results = listing(out, ".result")
+    done = {k for k in listing(Path(state) / "done", ".json")}
+    got = {"standing": {}, "answered": [], "collected": [], "orphans": [], "resultAt": results}
+    for k in sorted(listing(inp, ".req")):
+        if k in done:
+            got["collected"].append(k)
+        elif k in results:
+            got["answered"].append(k)
+        else:
+            pend = read_json(Path(state) / "pending" / f"{k}.json")
+            if isinstance(pend, dict) and pend.get("expect") and pend.get("kind"):
+                got["standing"][k] = pend
+            else:
+                got["orphans"].append(k)
+    return got
+
+
+def hold_key(pend):
+    return f"{pend['kind']}|{pend['paper']}|{pend['rel']}"
+
+
+def withdraw(inp, state, key, pend, why, now=None):
+    """Take a request back: its marker first (a result that comes later is then known to be of a withdrawn request), then the
+    request, then its record. The hold is released by topup's sync of holds (the page may be packed again first)."""
+    write_atomic(Path(state) / "withdrawn" / f"{key}.json", json.dumps({"why": why, "at": now or time.time(), "hold": hold_key(pend)}).encode())
+    Path(inp / f"{key}.req").unlink(missing_ok=True)
+    (Path(state) / "pending" / f"{key}.json").unlink(missing_ok=True)
+
+
+def stale_requests(standing, mine_of):
+    """[(key, why)] of the standing requests whose expectations are not the ones `mine_of(paper)` (expectations) makes now:
+    other packages, or other reading code (a read's readKey, a scan's scanKey: mismatch())."""
+    out = []
+    for k, pend in sorted(standing.items()):
+        why = mismatch(pend["expect"], mine_of(pend["paper"]), pend["kind"])
+        if why:
+            out.append((k, why))
+    return out
+
+
+def laptop_away(standing, result_at, now, hours):
+    """Whether the laptop looks to be away: the oldest standing request was packed over `hours` ago and no result has come
+    in that long. (Nothing says which request it took, so this is how topup learns it stopped.)"""
+    if not standing:
+        return False
+    oldest = min(p.get("at") or 0 for p in standing.values())
+    newest = max(result_at.values(), default=0)
+    return now - oldest > hours * 3600 and now - newest > hours * 3600
+
+
+def settle_failed(state, header, pending):
+    """The laptop's `failed` answer to a request: a done marker (collect and topup skip the page until the code changes) and
+    the page's hold released, so the PC reads it. The outcome text; "refused: ..." when it is not the request packed."""
+    if header.get("requestSha1") and pending.get("sha1") and header["requestSha1"] != pending["sha1"]:
+        return "refused: it answers another request than the one packed here"
+    import laptop_hold
+    outcome = f"failed on the laptop: {header.get('failed') or 'no reason given'}"[:600]
+    write_atomic(Path(state) / "done" / f"{header['key']}.json", json.dumps({"outcome": outcome, "at": time.time(), "sha1": header.get("requestSha1")}).encode())
+    laptop_hold.release([hold_key(pending)])
+    return outcome
+
+
+def settle_failed_results(state, out, max_bytes=8192):
+    """settle_failed for each small result in `out` that is a `failed` answer to a request packed here and not settled: [keys].
+    (Small files only: a reading is never under 8 KB, and this runs without reading them.)"""
+    settled, done = [], set(listing(Path(state) / "done", ".json"))
+    try:
+        entries = [e for e in os.scandir(out) if e.name.endswith(".result") and e.name[:-7] not in done and e.stat().st_size <= max_bytes]
+    except FileNotFoundError:
+        return settled
+    for e in entries:
+        key = e.name[:-7]
+        try:
+            header, _ = load(e.path)
+            pending = json.loads((Path(state) / "pending" / f"{key}.json").read_text())
+        except (OSError, ValueError):
+            continue
+        if header.get("kind") == "failed" and header.get("key") == key and not settle_failed(state, header, pending).startswith("refused"):
+            settled.append(key)
+    return settled
+
+
+def git_out(tree, *args):
+    return subprocess.run(["git", "-C", str(tree), *args], capture_output=True, text=True, check=True).stdout
+
+
+def code_id(tree=None):
+    """A 12-hex id of tools/ and vendor/ as committed in `tree` (default: this one), by their tree hashes. SystemExit when either
+    is edited or has new files: the bundle is made from the commit, and the keys of the files on disk must be the commit's."""
+    tree = Path(tree or TOOLS.parent)
+    dirty = git_out(tree, "status", "--porcelain", "--", "tools", "vendor").strip()
+    if dirty:
+        raise SystemExit(f"topup: tools/ or vendor/ of {tree} is not as committed, so no bundle can stand for it:\n{dirty[:500]}")
+    return hashlib.sha1("".join(git_out(tree, "rev-parse", "HEAD:tools", "HEAD:vendor").split()).encode()).hexdigest()[:12]
+
+
+def make_bundle(tree, pool, cid):
+    """{"id", "file" (under the pool), "sha1"} of the bundle for `cid` (code_id), made now when it is not there."""
+    code = Path(pool) / "code"
+    dest, side = code / f"code_{cid}.tar.gz", code / f"code_{cid}.sha1"
+    if not (dest.exists() and side.exists()):
+        code.mkdir(parents=True, exist_ok=True)
+        part = dest.with_name(dest.name + ".part")
+        subprocess.run(["git", "-C", str(tree), "archive", "--format=tar.gz", "-o", str(part), "HEAD", "tools", "vendor"], check=True)
+        sha = hashlib.sha1(part.read_bytes()).hexdigest()
+        os.replace(part, dest)
+        write_atomic(side, sha.encode())
+    return {"id": cid, "file": f"code/{dest.name}", "sha1": side.read_text().strip()}
+
+
+def prune_bundles(pool, keep, now, min_age=3600):
+    """Remove the bundles in <pool>/code/ that no standing request names (`keep`: ids) and that are over `min_age` seconds old."""
+    gone = []
+    for e in list(os.scandir(Path(pool) / "code")) if (Path(pool) / "code").is_dir() else []:
+        m = re.match(r"^code_([0-9a-f]{12})\.(tar\.gz|sha1)$", e.name)
+        if m and m.group(1) not in keep and now - e.stat().st_mtime > min_age:
+            Path(e.path).unlink(missing_ok=True)
+            gone.append(e.name)
+    return gone
+
+
+def other_batch_keys(dirs):
+    """The request keys (stems) standing in other batch folders (<dir>/in/*.req with no <dir>/out/<key>.result): pages some other
+    list has, which the pool leaves alone."""
+    keys = set()
+    for d in dirs:
+        keys |= set(listing(Path(d) / "in", ".req")) - set(listing(Path(d) / "out", ".result"))
+    return keys
+
+
+def cmd_topup(a):
+    import fcntl
+    import laptop_hold
+    pool = Path(a.pool) if a.pool else batch_dir(a.share, POOL)
+    inp, out, state = pool / "in", pool / "out", Path(a.state)
+    for d in (inp, out, state):
+        d.mkdir(parents=True, exist_ok=True)
+    if not (pool / "pool.json").exists():
+        if listing(inp, ".req"):  # topup removes requests it has no record of: never in a folder it did not make
+            raise SystemExit(f"topup: {pool} holds requests but no pool.json: not a pool made by topup (an older batch?); left alone")
+        write_atomic(pool / "pool.json", json.dumps({"made": time.time(), "by": "laptop_ocr.py topup"}).encode())
+    with open(state / "topup.lock", "a+") as lockf:
+        try:
+            fcntl.flock(lockf, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            print("topup: another pass is running")
+            return 0
+        return topup_pass(a, pool, inp, out, state, laptop_hold)
+
+
+def topup_pass(a, pool, inp, out, state, laptop_hold):
+    now, say = time.time(), print
+    tree = TOOLS.parent
+    notes = {"withdrawn": 0, "packed": 0, "released": 0}
+    for k in settle_failed_results(state, out):
+        say(f"{k}: the laptop failed on it; its hold is released")
+    st = pool_state(inp, out, state)
+    for k in st["collected"]:
+        (inp / f"{k}.req").unlink(missing_ok=True)  # done: the laptop has no use for it
+    for k in st["orphans"]:  # a request without its record is not one this pool packed (or its record was removed)
+        (inp / f"{k}.req").unlink(missing_ok=True)
+    standing = st["standing"]
+    cid = code_id(tree)
+    last = read_json(state / "topup_last.json", {})
+    target = a.target
+    if laptop_away(standing, st["resultAt"], now, a.away_hours):
+        target = min(target, a.probe)
+        keep = sorted(standing, key=lambda k: (standing[k].get("at") or 0, k))[:target]
+        for k in sorted(set(standing) - set(keep)):
+            withdraw(inp, state, k, standing[k], f"no result for {a.away_hours} h: the laptop is away", now)
+            del standing[k]
+            notes["withdrawn"] += 1
+        say(f"topup: no result for {a.away_hours} h, the laptop looks away: pool cut to {len(standing)} (probe)")
+    quiet = (last.get("cid") == cid and now - last.get("checkedAt", 0) < a.check_hours * 3600
+             and target - len(standing) < a.min_batch)
+    ours_file = state / "pool_holds.json"
+    ours = set(read_json(ours_file, []))
+    if not quiet:
+        mine = {}
+
+        def mine_of(paper):
+            if paper not in mine:
+                mine[paper] = expectations(paper)
+            return mine[paper]
+        for k, why in stale_requests(standing, mine_of):
+            withdraw(inp, state, k, standing[k], why, now)
+            del standing[k]
+            notes["withdrawn"] += 1
+            say(f"{k}: withdrawn: {why}")
+        deficit = target - len(standing)
+        if deficit > 0:
+            notes["packed"] = pack_more(a, pool, inp, state, tree, cid, standing, ours, ours_file, deficit, now, laptop_hold)
+        write_atomic(state / "topup_last.json", json.dumps({"cid": cid, "checkedAt": now}).encode())
+    st = pool_state(inp, out, state)
+    for k in st["standing"]:
+        (state / "withdrawn" / f"{k}.json").unlink(missing_ok=True)  # a key packed again (same code): its marker is void
+    # held: what stands, and what is answered and waits for collect (the page stays the laptop's until it is filed; a result
+    # collect has left for over 2 h, "later: ...", is not held on)
+    need = {hold_key(p) for p in st["standing"].values()}
+    for k in st["answered"]:
+        pend = read_json(state / "pending" / f"{k}.json")
+        if isinstance(pend, dict) and pend.get("kind") and now - st["resultAt"].get(k, 0) < 7200:
+            need.add(hold_key(pend))
+    if need:
+        laptop_hold.add(sorted(need), a.hold_hours)
+    stale = sorted(ours - need)
+    if stale:
+        laptop_hold.release(stale)
+        notes["released"] = len(stale)
+    write_atomic(ours_file, json.dumps(sorted(need)).encode())
+    bundles = {p.get("bundle") for p in st["standing"].values()}
+    pruned = prune_bundles(pool, bundles | {cid}, now)
+    launcher = pool / "laptop_ocr.py"
+    mine_text = Path(__file__).resolve().read_bytes()
+    if not launcher.exists() or launcher.read_bytes() != mine_text:
+        write_atomic(launcher, mine_text)
+    reads = sum(p["kind"] == "read" for p in st["standing"].values())
+    say(f"topup: {len(st['standing'])} standing ({reads} reads, {len(st['standing']) - reads} scans) of {target}; packed {notes['packed']}, "
+        f"withdrawn {notes['withdrawn']}, holds released {notes['released']}, answered not collected {len(st['answered'])}, "
+        f"bundles pruned {len(pruned)}{' (quiet pass: nothing to check)' if quiet else ''}")
+    return 0
+
+
+def pack_more(a, pool, inp, state, tree, cid, standing, ours, ours_file, deficit, now, laptop_hold):
+    """Pack the next pages of the plan until `deficit` more requests stand: pick_list's own choice, less the pages held by
+    another list or standing here already. Returns the number of requests written."""
+    import edition_queue
+    import file_archive_org_puzzles as fa
+    edition_queue.load_caches()
+    cache = Path(a.share or share_root()) / "archive_org_editions"
+    reread, outq = queue_args()
+    reread = a.reread or reread
+    puzzles = a.puzzles or outq
+    refuse_corpus(fa, puzzles)
+    plan = plan_of(a.plan)
+    peaks = read_json(Path(os.environ.get("HOME", "/tmp")) / ".cache" / "corpus_queue" / "mem_peaks.json", {})
+    held = {k: v for k, v in laptop_hold.load().items() if v > now and k not in ours}
+    others = other_batch_keys(a.skip_batch or ())
+    pool_reads = {p["rel"] for p in standing.values() if p["kind"] == "read"}
+
+    def skip(u):
+        rels = [u["rel"], *(r for r in u.get("needs") or [] if r != u["rel"])]
+        return (u["rel"] in pool_reads or f"read|{u['paper']}|{u['rel']}" in held or key_of("read", u["rel"]) in others
+                or any(f"scan|{u['paper']}|{r}" in held or key_of("scan", r) in others for r in rels))
+    pages = pick_list(plan[1], lambda rel: (cache / rel / "pages.json").exists(), running_units(), peaks, a.window, a.rel_re,
+                      a.max_peak_mb, skip)
+    if not pages:
+        return 0
+    bundle = make_bundle(tree, pool, cid)
+
+    def failed(k):
+        row = read_json(state / "done" / f"{k}.json", {})
+        return str(row.get("outcome", "")).startswith("failed")
+
+    def before(kind, paper, rel):
+        ours.add(f"{kind}|{paper}|{rel}")
+        write_atomic(ours_file, json.dumps(sorted(ours)).encode())  # recorded first: a crash leaves a hold topup will release
+        laptop_hold.add([f"{kind}|{paper}|{rel}"], a.hold_hours)
+    flags = argparse.Namespace(grid_first=a.grid_first, compare=False)
+    names, _, waiting, new = pack_pages(flags, pages, inp, state, cache, reread, puzzles, keyer=pool_key,
+                                        extra={"bundle": bundle, "at": now}, before=before, failed=failed, limit=deficit)
+    print(f"topup: {len(pages)} pages looked at, {new} requests written, {waiting} pages wait on scans")
+    return new
 
 
 # ----------------------------------------------------------------------------- the laptop: run and one
@@ -396,8 +764,37 @@ def _child_setup():
         pass
 
 
+def run_request(a, say, inp, out, n, script=None):
+    """One request through its attempts: a child `one` on it (this file's, or `script`: the bundle's), the model's pause waited
+    out and tried again. "done", "unfinished" (the model or memory kept it from starting, or stopped answering: nothing saved) or
+    "failed" (the child's own failure, in <out>/<key>.failed)."""
+    key = Path(n).stem
+    status = "unfinished"
+    for attempt in range(a.attempts):
+        if not gate(a, say, not key.startswith(f"{WARM}_")):
+            break
+        say(f"start {key} (attempt {attempt + 1})")
+        rc = subprocess.run([sys.executable, str(script or Path(__file__).resolve()), "one", "--req", str(inp / n), "--out", str(out),
+                             "--share", str(a.share_root), "--vlm-url", a.vlm_url, "--ask-gap", str(a.ask_gap),
+                             *(["--no-late"] if getattr(a, "no_late", False) else [])],
+                            env=child_env(a, key), preexec_fn=_child_setup, check=False).returncode
+        if rc == 0:
+            return "done"
+        if rc == EXIT_DEFER:
+            say(f"{key}: the model stopped answering; nothing saved, tried again after a wait")
+            time.sleep(a.retry_wait)
+            continue
+        say(f"{key}: failed (rc={rc}); see {out / (key + '.failed')}")
+        return "failed"
+    return status
+
+
 def cmd_run(a):
+    if getattr(a, "follow", False):
+        return cmd_follow(a)
     out, inp = Path(a.out), Path(a.indir)
+    if not a.list:
+        raise SystemExit("laptop_ocr run: --list (or --follow)")
     for d in ("tmp", "cache", "vlm"):
         (out / d).mkdir(parents=True, exist_ok=True)
     for p in out.glob("*.part"):
@@ -423,25 +820,7 @@ def cmd_run(a):
             except queue.Empty:
                 return
             key = Path(n).stem
-            status = "unfinished"
-            for attempt in range(a.attempts):
-                if not gate(a, say, not key.startswith(f"{WARM}_")):
-                    break
-                say(f"start {key} (attempt {attempt + 1})")
-                rc = subprocess.run([sys.executable, str(Path(__file__).resolve()), "one", "--req", str(inp / n), "--out", str(out),
-                                     "--share", str(a.share_root), "--vlm-url", a.vlm_url, "--ask-gap", str(a.ask_gap),
-                                     *(["--no-late"] if getattr(a, "no_late", False) else [])],
-                                    env=child_env(a, key), preexec_fn=_child_setup, check=False).returncode
-                if rc == 0:
-                    status = "done"
-                    break
-                if rc == EXIT_DEFER:
-                    say(f"{key}: the model stopped answering; nothing saved, tried again after a wait")
-                    time.sleep(a.retry_wait)
-                    continue
-                status = "failed"
-                say(f"{key}: failed (rc={rc}); see {out / (key + '.failed')}")
-                break
+            status = run_request(a, say, inp, out, n)
             results[status].append(key)
             say(f"{status} {key}")
     threads = [threading.Thread(target=worker) for _ in range(a.jobs)]
@@ -454,6 +833,173 @@ def cmd_run(a):
     print(f"{FINISHED}: {len(results['done'])} done, {skipped} already done, {len(results['unfinished'])} unfinished, "
           f"{len(results['failed'])} failed", flush=True)
     return 0 if not results["failed"] else 1
+
+
+# ----- run --follow: the standing pool, taken from the oldest
+
+_BUNDLES = threading.Lock()
+
+
+def next_request(inp, out, taken, deferred, now):
+    """The oldest request in `inp` (file time, then name) that is not `taken`, not deferred until later, and has no result of
+    its own in `out` (a `failed` one counts: a page failed here is not tried again), or None."""
+    best = None
+    try:
+        entries = list(os.scandir(inp))
+    except FileNotFoundError:
+        return None
+    for e in entries:
+        key = e.name[:-4]
+        if not e.name.endswith(".req") or key in taken or deferred.get(key, 0) > now or (Path(out) / f"{key}.result").exists():
+            continue
+        row = (e.stat().st_mtime, e.name)
+        if best is None or row < best:
+            best = row
+    return best[1] if best else None
+
+
+def peek_header(path):
+    """The header line of a request file (not its payload)."""
+    with open(path, "rb") as fh:
+        return json.loads(fh.readline())
+
+
+def failed_answer(key, header, why):
+    """The result file that says a request could not be read: the header kind "failed", no payload. `collect` turns it into
+    a done marker and releases the page's hold; it travels the way a reading does."""
+    return dump({"v": 1, "key": key, "kind": "failed", "of": header.get("kind"), "paper": header.get("paper"), "rel": header.get("rel"),
+                 "failed": why[:1000], "requestSha1": header.get("sha1"), "cropsBytes": 0, "vlmBytes": 0, "at": time.time()}, b"")
+
+
+def ensure_bundle(code_dir, pool, bundle):
+    """The folder of the code bundle `bundle` ({"id", "file", "sha1"} of a request) unpacked under `code_dir` (once; the
+    archive is read from <pool>/code/ and checked against its sha1, unpacked beside and renamed whole). ValueError for an id
+    or file name of another shape, a sha1 that differs; OSError when the archive is not there."""
+    cid = str(bundle.get("id"))
+    if not re.fullmatch(r"[0-9a-f]{12}", cid) or bundle.get("file") != f"code/code_{cid}.tar.gz":
+        raise ValueError(f"not a bundle name: {bundle!r}")
+    code_dir = Path(code_dir)
+    dest = code_dir / cid
+    with _BUNDLES:
+        if (dest / ".complete").exists():
+            os.utime(dest / ".complete")
+            return dest
+        data = (Path(pool) / bundle["file"]).read_bytes()
+        if hashlib.sha1(data).hexdigest() != bundle.get("sha1"):
+            raise ValueError(f"{bundle['file']}: its sha1 is not the request's")
+        tmp = code_dir / f".{cid}.{os.getpid()}.tmp"
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp.mkdir(parents=True)
+        with tarfile.open(fileobj=io.BytesIO(data)) as t:
+            t.extractall(tmp, filter="data")
+        (tmp / ".complete").write_text(bundle["sha1"])
+        shutil.rmtree(dest, ignore_errors=True)
+        os.replace(tmp, dest)
+        for old in sorted(code_dir.glob("[0-9a-f]" * 12), key=lambda d: (d / ".complete").stat().st_mtime if (d / ".complete").exists() else 0)[:-2]:
+            if old != dest and (not (old / ".complete").exists() or time.time() - (old / ".complete").stat().st_mtime > 6 * 3600):
+                shutil.rmtree(old, ignore_errors=True)  # the newest two stay; an older one only when unused for 6 h
+        return dest
+
+
+def follow_one(a, say, inp, out, code_dir, n):
+    """One request of the pool: its bundle unpacked, its child run, a failure answered. "done", "unfinished" or "failed"."""
+    key = Path(n).stem
+    try:
+        header = peek_header(Path(inp) / n)
+    except FileNotFoundError:
+        say(f"{key}: the request is gone (withdrawn or collected): passed over")
+        return "unfinished"
+    except (OSError, ValueError) as e:
+        why = f"the request file cannot be read: {type(e).__name__}: {e}"
+        say(f"{key}: {why}")
+        write_atomic(Path(out) / f"{key}.result", failed_answer(key, {}, why))
+        return "failed"
+    script = None
+    if header.get("bundle"):
+        try:
+            script = ensure_bundle(code_dir, Path(inp).parent, header["bundle"]) / "tools" / "laptop_ocr.py"
+        except (OSError, ValueError, KeyError, tarfile.TarError) as e:
+            say(f"{key}: its code bundle is not usable yet ({type(e).__name__}: {e}); tried again later")
+            return "unfinished"
+    status = run_request(a, say, inp, out, n, script)
+    if status == "failed" and not (Path(out) / f"{key}.result").exists():
+        try:
+            why = (Path(out) / f"{key}.failed").read_text().strip() or "no reason written"
+        except OSError:
+            why = "the child ended without a result and without saying why"
+        write_atomic(Path(out) / f"{key}.result", failed_answer(key, header, why))
+    return status
+
+
+def cmd_follow(a):
+    """run --follow: take the oldest request nobody here has, over and over, until the stop file stands. The only taker of the
+    pool on this laptop (a lock file in --out says so; the laptop claims nothing on the share)."""
+    import fcntl
+    out, inp = Path(a.out), Path(a.indir)
+    for d in ("tmp", "cache", "vlm"):
+        (out / d).mkdir(parents=True, exist_ok=True)
+    code_dir = Path(a.code_dir) if getattr(a, "code_dir", None) else out / "code"
+    code_dir.mkdir(parents=True, exist_ok=True)
+    lockf = open(out / "follow.lock", "a+")
+    try:
+        fcntl.flock(lockf, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        print(f"another run --follow holds {out / 'follow.lock'}: this one is not needed", flush=True)
+        return 3
+    for p in out.glob("*.part"):
+        p.unlink(missing_ok=True)
+    stop = Path(a.stop_file) if a.stop_file else out / "STOP"
+    lock = threading.Lock()
+    taken, deferred, tally, streak = set(), {}, {"done": 0, "unfinished": 0, "failed": 0}, [0]
+    b = argparse.Namespace(**{**vars(a), "max_wait": min(a.max_wait, 600.0)})  # back to look at the stop file every 10 min
+
+    def say(line):
+        with lock:
+            print(time.strftime("%H:%M:%S ") + line, flush=True)
+
+    def pause(seconds):
+        end = time.monotonic() + seconds
+        while time.monotonic() < end and not stop.exists():
+            time.sleep(min(5.0, max(0.0, end - time.monotonic())))
+
+    def worker():
+        told = 0.0
+        while not stop.exists():
+            with lock:
+                n = next_request(inp, out, taken, deferred, time.time())
+                if n:
+                    taken.add(Path(n).stem)
+            if n is None:
+                if time.monotonic() - told > 600:
+                    say("the pool has no request for this laptop: looking again")
+                    told = time.monotonic()
+                pause(a.poll)
+                continue
+            key = Path(n).stem
+            status = follow_one(b, say, inp, out, code_dir, n)
+            with lock:
+                tally[status] += 1
+                if status == "unfinished":
+                    taken.discard(key)
+                    deferred[key] = time.time() + a.defer_wait
+                streak[0] = streak[0] + 1 if status == "failed" else 0
+                pausing = streak[0] >= a.fail_streak
+                if pausing:
+                    streak[0] = 0
+            say(f"{status} {key}")
+            if pausing:
+                say(f"{a.fail_streak} pages failed in a row: nothing taken for {a.fail_pause:.0f} s (each is already answered, so the PC reads them)")
+                pause(a.fail_pause)
+    threads = [threading.Thread(target=worker) for _ in range(a.jobs)]
+    try:
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+    finally:
+        lockf.close()
+    print(f"{FINISHED}: {tally['done']} done, {tally['unfinished']} unfinished, {tally['failed']} failed (stop file {stop})", flush=True)
+    return 0
 
 
 def vlm_asker(a):
@@ -805,12 +1351,20 @@ def cmd_collect(a):
         done = state / "done" / f"{key}.json"
         if done.exists() or key.startswith(f"{WARM}_"):  # warm results: collect --warm
             continue
+        if (state / "withdrawn" / f"{key}.json").exists() and not (state / "pending" / f"{key}.json").exists():
+            counts["withdrawn"] = counts.get("withdrawn", 0) + 1  # a request topup took back: not filed, not said again
+            continue
         try:
             header, payload = load(f)
             pending = json.loads((state / "pending" / f"{key}.json").read_text())
         except (OSError, ValueError) as e:
             print(f"{key}: not whole yet or no request packed for it ({e}); left")
             counts["left"] = counts.get("left", 0) + 1
+            continue
+        if header.get("kind") == "failed":  # the laptop could not read the page: its hold goes back to the PC now
+            outcome = settle_failed(state, header, pending)
+            print(f"{key}: {outcome}")
+            counts[outcome.split(":")[0]] = counts.get(outcome.split(":")[0], 0) + 1
             continue
         why = check_result(header, payload, pending, f.name)
         if why:
@@ -1277,12 +1831,37 @@ def main(argv=None):
     s.add_argument("--min-reads", type=int, default=5)
     s.add_argument("--max-peak-mb", type=int, default=1800, help="the 90th-percentile peak of a read of the page's item here (mem_peaks.json), "
                    "which holds the corpus the laptop has none of: 1,800 MB here is about 1,000 MB there")
+    s = sub.add_parser("topup", help="here: one pass keeping the standing pool of requests topped up (run it in a loop)")
+    s.add_argument("--plan", required=True, help="the queue's saved plan (edition-queue-handoff.json.plan)")
+    s.add_argument("--state", required=True, help="where this pool keeps what it packed (pending/, done/, withdrawn/): collect's --state")
+    s.add_argument("--pool", help="the standing folder (default <share>/_requests/laptop_pool)")
+    s.add_argument("--share")
+    s.add_argument("--reread")
+    s.add_argument("--puzzles")
+    s.add_argument("--target", type=int, default=75, help="requests standing: about 2 h at the laptop's 37 pages/h")
+    s.add_argument("--min-batch", type=int, default=4, help="a pass that would add fewer than this does nothing but renew holds")
+    s.add_argument("--hold-hours", type=float, default=6.0, help="a hold lasts this long from its last renewal: a dead topup frees its pages")
+    s.add_argument("--away-hours", type=float, default=8.0, help="no result and the oldest request this old: the laptop is away")
+    s.add_argument("--probe", type=int, default=3, help="requests left standing while the laptop is away")
+    s.add_argument("--check-hours", type=float, default=1.0, help="how often the requests' keys are checked again when the code has not moved")
+    s.add_argument("--window", type=int, default=400, help="how many plan pages are looked at to find pages to pack")
+    s.add_argument("--rel-re", default=r"GaleTelegraph19[345]\d")
+    s.add_argument("--max-peak-mb", type=int, default=1200)
+    s.add_argument("--grid-first", action="store_true")
+    s.add_argument("--skip-batch", action="append", help="another batch folder (<dir>/in, <dir>/out) whose pages are left alone; repeatable")
     s = sub.add_parser("hold", help="here: add or release holds by hand")
     s.add_argument("keys", nargs="+")
     s.add_argument("--hours", type=float, default=HOLD_HOURS)
     s.add_argument("--release", action="store_true")
-    s = sub.add_parser("run", help="laptop: read a list of requests")
-    s.add_argument("--list", required=True)
+    s = sub.add_parser("run", help="laptop: read a list of requests, or --follow the standing pool")
+    s.add_argument("--list", help="the list file of a batch (not with --follow)")
+    s.add_argument("--follow", action="store_true", help="take the oldest request of --indir that has no result in --out, forever (until the stop file)")
+    s.add_argument("--stop-file", help="--follow ends, after the pages in hand, when this file exists (default <out>/STOP)")
+    s.add_argument("--poll", type=float, default=30.0, help="--follow: seconds between looks at an empty pool")
+    s.add_argument("--defer-wait", type=float, default=1800.0, help="--follow: seconds before a request left unfinished is taken again")
+    s.add_argument("--fail-streak", type=int, default=3, help="--follow: this many failures in a row pause taking")
+    s.add_argument("--fail-pause", type=float, default=900.0)
+    s.add_argument("--code-dir", help="--follow: where the code bundles are unpacked (default <out>/code)")
     s.add_argument("--indir", required=True)
     s.add_argument("--out", required=True)
     s.add_argument("--share-root", required=True, type=Path, help="where this laptop mounts the downloads share")
@@ -1313,7 +1892,7 @@ def main(argv=None):
     s.add_argument("--crops", help="the page cache folder the windows merge under (default fa.CROPS's)")
     s.add_argument("--words-cache", help="the recogniser words cache the words files are added to (default ocr_clues.WORDS_CACHE's)")
     a = p.parse_args(argv)
-    return {"list": cmd_list, "pack": cmd_pack, "warm-list": cmd_warm_list, "hold": cmd_hold, "run": cmd_run, "one": cmd_one, "collect": cmd_collect}[a.cmd](a)
+    return {"list": cmd_list, "pack": cmd_pack, "warm-list": cmd_warm_list, "hold": cmd_hold, "topup": cmd_topup, "run": cmd_run, "one": cmd_one, "collect": cmd_collect}[a.cmd](a)
 
 
 if __name__ == "__main__":

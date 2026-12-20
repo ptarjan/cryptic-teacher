@@ -3,10 +3,12 @@
 One small JSON file, {"kind|paper|rel": expiry (epoch seconds)}, read again by the queue each time it walks its
 plan for units to start (edition_queue.walk): a listed unit is not started here until its expiry passes, so a
 laptop that dies gives its pages back by itself. The queue never writes the file; `tools/laptop_ocr.py hold`,
-`pack` and `collect` do. A unit already running here is not stopped by it.
+`pack`, `topup` and `collect` do (add() and release() under a lock file beside it, as two of those may run at once).
+A unit already running here is not stopped by it.
 
     CT_LAPTOP_HOLD names another file; the default is ~/.cache/corpus_queue/laptop_hold.json.
 """
+import contextlib
 import json
 import os
 import time
@@ -64,18 +66,37 @@ def write(rows, p=None, now=None):
     os.replace(tmp, p)
 
 
+@contextlib.contextmanager
+def locked(p=None):
+    """An exclusive lock on <file>.lock for a read-change-write of the file (add, release): `collect` and `topup` run in
+    separate processes and each would otherwise write back without the other's change. No lock where fcntl is missing."""
+    p = Path(p) if p else path()
+    try:
+        import fcntl
+        p.parent.mkdir(parents=True, exist_ok=True)
+        fh = open(p.with_name(p.name + ".lock"), "a+")
+    except (ImportError, OSError):
+        yield
+        return
+    with fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        yield
+
+
 def add(keys, hours, p=None, now=None):
     """Hold `keys` until `hours` from now (an earlier hold of one is pushed out, never cut short)."""
     now = time.time() if now is None else now
-    rows = dict(load(p))
-    for k in keys:
-        rows[k] = max(rows.get(k, 0), now + hours * 3600)
-    write(rows, p, now)
+    with locked(p):
+        rows = dict(load(p))
+        for k in keys:
+            rows[k] = max(rows.get(k, 0), now + hours * 3600)
+        write(rows, p, now)
     return rows
 
 
 def release(keys, p=None, now=None):
     """Drop `keys` from the file."""
-    rows = {k: v for k, v in load(p).items() if k not in set(keys)}
-    write(rows, p, now)
+    with locked(p):
+        rows = {k: v for k, v in load(p).items() if k not in set(keys)}
+        write(rows, p, now)
     return rows

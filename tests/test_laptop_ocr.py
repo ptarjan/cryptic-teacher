@@ -604,4 +604,449 @@ with tempfile.TemporaryDirectory() as td_:
     finally:
         vr_.ask_png, vr_._SLOTS[0], vr_.CACHE = old_
 
+# ---- the standing pool: topup keeps requests standing, run --follow takes the oldest, a failure answers back, collect settles it
+import hashlib
+import importlib
+import re
+import subprocess as sp_
+import time as tm_
+
+importlib.reload(lo)
+
+
+def pool_tests():
+    d = tmp / "pool_t"
+    d.mkdir()
+    exp = {"versions": {"t": "5"}, "readKey": "aaaaaa111111", "scanKey": "bbbbbb222222"}
+    check("pool key: a read is named for the readKey it was made for", "read_Item_1950-01-01_aaaaaa", lo.pool_key("read", "Item/1950-01-01", exp))
+    check("pool key: a scan is named for its scanKey", "scan_Item_1950-01-01_bbbbbb", lo.pool_key("scan", "Item/1950-01-01", exp))
+    os.environ["CT_LAPTOP_HOLD"] = str(d / "hold.json")
+    pool, state = d / "pool", d / "state"
+    inp, out = pool / "in", pool / "out"
+    inp.mkdir(parents=True)
+    out.mkdir()
+
+    def req(kind, rel, expect=exp, at=1000.0, bundle="c" * 12, record=True):
+        k = lo.pool_key(kind, rel, expect)
+        (state / "pending").mkdir(parents=True, exist_ok=True)
+        if record:
+            (state / "pending" / f"{k}.json").write_text(json.dumps({"key": k, "kind": kind, "paper": "telegraph", "rel": rel, "expect": expect,
+                                                                    "at": at, "bundle": bundle, "sha1": "s" + k}))
+        (inp / f"{k}.req").write_bytes(lo.dump({"v": 1, "key": k, "kind": kind, "paper": "telegraph", "rel": rel, "expect": expect, "sha1": "s" + k}, b"tar"))
+        return k
+
+    # ---- where a request stands
+    k_stand, k_scan, k_ans, k_col, k_orph = (req("read", "I/1950-01-01"), req("scan", "I/1950-01-02"), req("read", "I/1950-01-03"),
+                                             req("read", "I/1950-01-04"), req("read", "I/1950-01-05", record=False))
+    (out / f"{k_ans}.result").write_bytes(b"x" * 10)
+    (state / "done").mkdir()
+    (state / "done" / f"{k_col}.json").write_text("{}")
+    (inp / "list.txt").write_text("not a request")
+    (inp / "read_half.req.part").write_text("half")
+    st = lo.pool_state(inp, out, state)
+    check("standing: no result, no done marker, a record", sorted([k_stand, k_scan]), sorted(st["standing"]))
+    check("answered: a result and no marker; collected: a marker; orphan: no record", ([k_ans], [k_col], [k_orph]), (st["answered"], st["collected"], st["orphans"]))
+
+    # ---- code moved: the requests made by other code are withdrawn, by the key that kind depends on
+    mine = {"versions": {"t": "5"}, "readKey": "NEWREADKEY", "scanKey": exp["scanKey"]}
+    got = lo.stale_requests(st["standing"], lambda paper: mine)
+    check("a read made by other reading code is stale, a scan on the same scanKey is not", [k_stand], [k for k, _ in got])
+    check("... and the reason names the key", True, "readKey" in got[0][1])
+    got = lo.stale_requests(st["standing"], lambda paper: {**mine, "scanKey": "other", "versions": {"t": "6"}})
+    check("other packages: every request is stale", sorted([k_stand, k_scan]), sorted(k for k, _ in got))
+    lo.withdraw(inp, state, k_stand, st["standing"][k_stand], "code moved", 5.0)
+    check("withdraw: the marker stands, the request and its record are gone",
+          (True, False, False), ((state / "withdrawn" / f"{k_stand}.json").exists(), (inp / f"{k_stand}.req").exists(), (state / "pending" / f"{k_stand}.json").exists()))
+    check("withdraw: the marker keeps the hold key to release", "read|telegraph|I/1950-01-01", json.loads((state / "withdrawn" / f"{k_stand}.json").read_text())["hold"])
+
+    # ---- the laptop away
+    two = {"a": {"at": 100.0}, "b": {"at": 500.0}}
+    check("away: oldest request packed 9 h ago, no result since", True, lo.laptop_away(two, {}, 100.0 + 9 * 3600, 8))
+    check("not away: a result came in 1 h ago", False, lo.laptop_away(two, {"x": 100.0 + 8 * 3600}, 100.0 + 9 * 3600, 8))
+    check("not away: the oldest request is 1 h old", False, lo.laptop_away(two, {}, 100.0 + 3600, 8))
+    check("not away: nothing standing", False, lo.laptop_away({}, {}, 10**9, 8))
+
+    # ---- a failed page: the answer file, collect and topup settle it, the hold goes back
+    import laptop_hold as lh
+    rel_f = "I/1950-02-01"
+    k_f = req("read", rel_f)
+    lh.add([f"read|telegraph|{rel_f}"], 1)
+    ans = lo.failed_answer(k_f, {"kind": "read", "paper": "telegraph", "rel": rel_f, "sha1": "s" + k_f}, "RuntimeError: boom")
+    (out / f"{k_f}.result").write_bytes(ans)
+    hdr, pay = lo.load(out / f"{k_f}.result")
+    check("a failed answer is a whole file of kind failed with no payload", ("failed", b"", "RuntimeError: boom"), (hdr["kind"], pay, hdr["failed"]))
+    k_wrong = req("read", "I/1950-02-02")
+    lh.add(["read|telegraph|I/1950-02-02"], 1)
+    (out / f"{k_wrong}.result").write_bytes(lo.failed_answer(k_wrong, {"kind": "read", "paper": "telegraph", "rel": "I/1950-02-02", "sha1": "other"}, "x"))
+    (out / "read_big.result").write_bytes(b"y" * 9000)
+    check("topup settles the failed answer of the request packed, not another's, and leaves big results alone", [k_f], lo.settle_failed_results(state, out))
+    row = json.loads((state / "done" / f"{k_f}.json").read_text())
+    check("settled: a done marker says it failed on the laptop", True, row["outcome"].startswith("failed on the laptop: RuntimeError: boom"))
+    check("settled: its hold is released at once, the other page's is not", ["read|telegraph|I/1950-02-02"], sorted(lh.load()))
+    check("settled once", [], lo.settle_failed_results(state, out))
+
+    # ---- collect on the standing folder: files a reading, settles a failure, says nothing of a withdrawn request
+    E = {"versions": {"t": "5"}, "readKey": "rk"}
+    results, state2 = d / "res2", d / "state2"
+    results.mkdir()
+    (state2 / "pending").mkdir(parents=True)
+    (state2 / "withdrawn").mkdir()
+    for key, rel in (("read_G", "I/1951-01-01"), ("read_F", "I/1951-01-02"), ("read_W", "I/1951-01-03")):
+        lh.add([f"read|telegraph|{rel}"], 1)
+        if key != "read_W":
+            (state2 / "pending" / f"{key}.json").write_text(json.dumps({"key": key, "kind": "read", "paper": "telegraph", "rel": rel, "expect": E, "sha1": "s"}))
+    (state2 / "withdrawn" / "read_W.json").write_text("{}")
+    (results / "read_G.result").write_bytes(lo.dump({"key": "read_G", "kind": "read", "expect": E, "made": E, "cropsBytes": 3, "vlmBytes": 2,
+                                                     "got": {"results": [], "vlm": True}}, b"abcde"))
+    (results / "read_F.result").write_bytes(lo.failed_answer("read_F", {"kind": "read", "paper": "telegraph", "rel": "I/1951-01-02", "sha1": "s"}, "no grid"))
+    (results / "read_W.result").write_bytes(lo.dump({"key": "read_W", "kind": "read"}, b"zz"))
+    filed = []
+    real = (lo.expectations, lo.collect_one, sys.modules.get("file_archive_org_puzzles"))
+    sys.modules["file_archive_org_puzzles"] = types.SimpleNamespace()
+    lo.expectations = lambda paper=None: {"readKey": "rk"}
+    lo.collect_one = lambda a, fa, h, p, pend_: filed.append(h["key"]) or "filed"
+    try:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            lo.cmd_collect(types.SimpleNamespace(state=str(state2), results=str(results), share=str(d), compare=False, strict=True, warm=False))
+    finally:
+        lo.expectations, lo.collect_one = real[0], real[1]
+        if real[2] is None:
+            del sys.modules["file_archive_org_puzzles"]
+        else:
+            sys.modules["file_archive_org_puzzles"] = real[2]
+    text = buf.getvalue()
+    check("collect: the reading is filed, the failed page and the withdrawn request are not", ["read_G"], filed)
+    check("collect: a failure is settled and said", True, "read_F: failed on the laptop: no grid" in text)
+    check("collect: a withdrawn request's result is not said to lack a request", False, "read_W" in text)
+    check("collect: the totals count the withdrawn", True, "1 withdrawn" in text and "1 failed on the laptop" in text and "1 filed" in text)
+    check("collect: the failed page's hold and the filed page's are released, the withdrawn one's is left to topup",
+          ["read|telegraph|I/1951-01-03"], [k for k in sorted(lh.load()) if "1951" in k])
+
+    # ---- run --follow: the oldest first, a failure answered, a deferral not retried at once, one taker, the stop file
+    fin, fout = d / "fin", d / "fout"
+    fin.mkdir()
+    fout.mkdir()
+    bundle_tar = io.BytesIO()
+    with tarfile.open(fileobj=bundle_tar, mode="w:gz") as t:
+        body = b"# the bundle's laptop_ocr\n"
+        ti = tarfile.TarInfo("tools/laptop_ocr.py")
+        ti.size = len(body)
+        t.addfile(ti, io.BytesIO(body))
+    bdata = bundle_tar.getvalue()
+    cid = "d" * 12
+    (d / "code").mkdir()
+    (d / "code" / f"code_{cid}.tar.gz").write_bytes(bdata)
+    bundle = {"id": cid, "file": f"code/code_{cid}.tar.gz", "sha1": hashlib.sha1(bdata).hexdigest()}
+    for i, (name, extra) in enumerate((("read_new", {}), ("read_old", {"bundle": bundle}), ("read_bad", {}), ("read_later", {}), ("read_have", {}))):
+        (fin / f"{name}.req").write_bytes(lo.dump({"v": 1, "key": name, "kind": "read", "paper": "telegraph", "rel": "I/" + name, **extra}, b"t"))
+        os.utime(fin / f"{name}.req", (1000 + (0 if name == "read_old" else 100 + i),) * 2)
+    (fout / "read_have.result").write_bytes(b"made before")
+    (fin / "notes.txt").write_text("x")
+    check("next request: the oldest file, one with a result of its own is passed over",
+          "read_old.req", lo.next_request(fin, fout, set(), {}, 1.0))
+    check("next request: taken and deferred ones are passed over", "read_bad.req",
+          lo.next_request(fin, fout, {"read_old", "read_new"}, {}, 1.0))
+    check("... a deferral ends", "read_new.req", lo.next_request(fin, fout, {"read_old"}, {"read_bad": 50.0}, 100.0))
+    check("... nothing left: None", None, lo.next_request(fin, fout, {"read_old", "read_new", "read_bad", "read_later"}, {}, 1.0))
+    check("... no folder: None", None, lo.next_request(d / "nowhere", fout, set(), {}, 1.0))
+    ran = []
+    stop = d / "STOP"
+
+    def fake_run(argv, **kw):
+        key = Path(argv[argv.index("--req") + 1]).stem
+        ran.append((key, argv[1]))
+        if key == "read_bad":
+            (fout / "read_bad.failed").write_text("RuntimeError: no grid\n")
+            return types.SimpleNamespace(returncode=1)
+        if key == "read_later":
+            stop.write_text("")
+            return types.SimpleNamespace(returncode=lo.EXIT_DEFER)
+        (fout / f"{key}.result").write_bytes(b"read")
+        return types.SimpleNamespace(returncode=0)
+    real_sp, real_gate = lo.subprocess, lo.gate
+    lo.subprocess = types.SimpleNamespace(run=fake_run)
+    lo.gate = lambda a, say, model=True: True
+    fa_ = types.SimpleNamespace(indir=str(fin), out=str(fout), share_root=d, vlm_url="http://x", tess="/t", jobs=1, threads=2, min_free_mb=0,
+                                ask_gap=1, attempts=2, retry_wait=0, max_wait=3600.0, follow=True, list=None, stop_file=str(stop), poll=0.0,
+                                defer_wait=1800.0, fail_streak=3, fail_pause=0.0, code_dir=str(d / "code_laptop"))
+    try:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = lo.cmd_run(fa_)
+    finally:
+        lo.subprocess, lo.gate = real_sp, real_gate
+    check("follow: the pool's pages in age order, the finished one and the answered one not read", ["read_old", "read_new", "read_bad", "read_later"], [k for k, _ in ran if k != "read_later"] + ["read_later"])
+    check("follow: a request with a bundle is read by the bundle's code, one without by this file",
+          (str(d / "code_laptop" / cid / "tools" / "laptop_ocr.py"), str(Path(lo.__file__).resolve())), (dict(ran)["read_old"], dict(ran)["read_new"]))
+    check("follow: a deferred page (the model stopped) is tried again within its attempts, not more", 2, sum(k == "read_later" for k, _ in ran))
+    h2, p2 = lo.load(fout / "read_bad.result")
+    check("follow: a failed page is answered, with the reason the child wrote", ("failed", "RuntimeError: no grid", "read"), (h2["kind"], h2["failed"], h2["of"]))
+    check("follow: a deferred page leaves no result", False, (fout / "read_later.result").exists())
+    check("follow: the stop file ends it, with the finished line, status 0", (0, True), (rc, f"{lo.FINISHED}: 2 done, 1 unfinished, 1 failed" in buf.getvalue()))
+    (fin / "read_vanished.req").write_bytes(b"")
+    os.utime(fin / "read_vanished.req", (900, 900))
+    os.unlink(fin / "read_vanished.req")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        gone = lo.follow_one(fa_, lambda line: None, fin, fout, d / "code_laptop", "read_vanished.req")
+    check("follow: a request withdrawn between listing and taking is passed over, no failed answer", ("unfinished", False), (gone, (fout / "read_vanished.result").exists()))
+    check("a second follower on the same --out is turned away", 3, _second_follower(fa_))
+    check("the bundle is unpacked whole once", True, (d / "code_laptop" / cid / ".complete").exists())
+    for bad in ({**bundle, "id": "../x"}, {**bundle, "file": "code/../../etc/passwd"}, {**bundle, "sha1": "0" * 40}):
+        try:
+            lo.ensure_bundle(d / "code_fresh", d, bad)
+            raised = False
+        except ValueError:
+            raised = True
+        check(f"a bundle with a bad name or sha1 is refused ({str(bad)[:60]})", True, raised)
+
+    # ---- bundle and code id from a git tree
+    repo = d / "repo"
+    (repo / "tools").mkdir(parents=True)
+    (repo / "vendor").mkdir()
+    (repo / "tools" / "x.py").write_text("X = 1\n")
+    (repo / "vendor" / "v.js").write_text("v\n")
+    (repo / "notes.md").write_text("not in the bundle\n")
+
+    def git(*args):
+        sp_.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", *args],
+                check=True, capture_output=True)
+    git("init", "-q")
+    git("add", ".")
+    git("commit", "-q", "-m", "one")
+    id1 = lo.code_id(repo)
+    check("code id: 12 hex digits, the same when asked again", (True, id1), (bool(re.fullmatch(r"[0-9a-f]{12}", id1)), lo.code_id(repo)))
+    (repo / "tools" / "x.py").write_text("X = 2\n")
+    try:
+        lo.code_id(repo)
+        stopped = False
+    except SystemExit:
+        stopped = True
+    check("code id: an edited tools/ is refused (the bundle is of the commit)", True, stopped)
+    git("commit", "-q", "-am", "two")
+    id2 = lo.code_id(repo)
+    check("code id: another commit of tools/ is another id", True, id1 != id2)
+    git("commit", "-q", "--allow-empty", "-m", "three")
+    check("code id: a commit that leaves tools/ and vendor/ alone keeps it", id2, lo.code_id(repo))
+    b = lo.make_bundle(repo, pool, id2)
+    with tarfile.open(pool / b["file"]) as t:
+        names_ = sorted(m.name for m in t.getmembers() if m.isfile())
+    check("bundle: tools/ and vendor/ of the commit, nothing else", ["tools/x.py", "vendor/v.js"], names_)
+    check("bundle: its sha1 is the file's", hashlib.sha1((pool / b["file"]).read_bytes()).hexdigest(), b["sha1"])
+    when = (pool / b["file"]).stat().st_mtime_ns
+    check("bundle: made again, not rewritten", (b, when), (lo.make_bundle(repo, pool, id2), (pool / b["file"]).stat().st_mtime_ns))
+    check("bundles: one a standing request names stays, an unnamed old one goes", ([], 2), (lo.prune_bundles(pool, {id2}, tm_.time() + 7200), len(lo.prune_bundles(pool, set(), tm_.time() + 7200))))
+
+    # ---- pack_pages: the shared writer; the pool's keys, bundle and order of files; the old call unchanged
+    import ocr_remote as orr_
+    saved = {n: sys.modules.get(n) for n in ("file_archive_org_puzzles", "ocr_remote", "scan_queue")}
+    wrote = []
+    sys.modules["file_archive_org_puzzles"] = types.SimpleNamespace(
+        FILERS={"telegraph": "T"}, brief=lambda filer, rel, cache, **kw: None if rel.endswith("none") else
+        ({"found": {"puzzles": []}, "ask": "a"}, b"tar-" + rel.encode(), {"ledger": "L", "ledgerSize": 1}))
+    sys.modules["ocr_remote"] = types.SimpleNamespace(scan_request=lambda p: b"scan-" + p.name.encode())
+    sys.modules["scan_queue"] = types.SimpleNamespace(when=lambda x: x)
+    real_pp = (lo.expectations, lo.scan_ready, lo.strip_images, lo.write_atomic)
+    lo.expectations = lambda paper=None: exp
+    lo.scan_ready = lambda fa, paper, cache, rel, own: not rel.endswith("stale")
+    lo.strip_images = lambda tar: (tar, [])
+
+    def logging_write(path, data):
+        wrote.append(Path(path).name)
+        real_pp[3](path, data)
+    lo.write_atomic = logging_write
+    pages = [{"paper": "telegraph", "rel": "I/p1", "needs": []}, {"paper": "telegraph", "rel": "I/p2", "needs": ["I/n-stale"]},
+             {"paper": "telegraph", "rel": "I/p3", "needs": []}, {"paper": "telegraph", "rel": "I/p4none", "needs": []}]
+    a_ = types.SimpleNamespace(grid_first=False, compare=False)
+    pin, pst = d / "pp_in", d / "pp_state"
+    held_before = []
+    try:
+        names_, holds_, waiting_, new_ = lo.pack_pages(a_, pages, pin, pst, d, None, None, keyer=lo.pool_key,
+                                                       extra={"bundle": bundle, "at": 7.0}, before=lambda kind, paper, rel: held_before.append((kind, rel, sorted(wrote))))
+        check("pack_pages (pool): a page with a stale scan asks for the scan and waits; the others are read (one is not due)", (3, 1), (new_, waiting_))
+        k1 = lo.pool_key("read", "I/p1", exp)
+        check("pack_pages (pool): the request is named for its key and says its bundle", (True, bundle), (
+            (pin / f"{k1}.req").exists(), lo.peek_header(pin / f"{k1}.req").get("bundle")))
+        pend_ = json.loads((pst / "pending" / f"{k1}.json").read_text())
+        check("pack_pages (pool): the record keeps the request's sha1, the time and the bundle id", (hashlib.sha1(b"tar-I/p1").hexdigest(), 7.0, cid),
+              (pend_["sha1"], pend_["at"], pend_["bundle"]))
+        check("pack_pages (pool): the record is written before the request, and the hold before both",
+              (f"{k1}.json", f"{k1}.req"), tuple(n for n in wrote if n.startswith(k1) and not n.endswith(".part"))[:2])
+        check("pack_pages (pool): the hold callback ran before that page's files stood", [], [w for w in held_before if w[1] == "I/p1"][0][2])
+        check("pack_pages: the hold keys are the pages and their stale scans", ["read|telegraph|I/p1", "read|telegraph|I/p2", "scan|telegraph|I/n-stale",
+                                                                                   "read|telegraph|I/p3", "read|telegraph|I/p4none"], holds_)
+        names2, _, _, new2 = lo.pack_pages(a_, pages, pin, pst, d, None, None, keyer=lo.pool_key, extra={"bundle": bundle, "at": 8.0})
+        check("pack_pages: asked again, requests that stand are not written again", 0, new2)
+        pin2 = d / "pp_in2"
+        _, _, _, new3 = lo.pack_pages(a_, pages, pin2, d / "pp_state2", d, None, None, failed=lambda k: k == "scan_I_n-stale", limit=2)
+        check("pack_pages: a page the laptop failed on is left out; limit stops it; no keyer: the old plain key, no bundle",
+              (["read_I_p1.req", "read_I_p3.req"], None), (sorted(e.name for e in os.scandir(pin2)), lo.peek_header(pin2 / "read_I_p1.req").get("bundle")))
+        check("... and wrote two requests", 2, new3)
+    finally:
+        lo.expectations, lo.scan_ready, lo.strip_images, lo.write_atomic = real_pp
+        for n, m in saved.items():
+            if m is None:
+                sys.modules.pop(n, None)
+            else:
+                sys.modules[n] = m
+
+    # ---- topup's choice of pages: not those held by another list, standing here, or in another batch
+    home = d / "home"
+    (home / ".cache" / "corpus_queue").mkdir(parents=True)
+    peaks = {f"{k} telegraph GaleTelegraph1950UKEnglish": [1] * 5 for k in ("read", "scan")}
+    (home / ".cache" / "corpus_queue" / "mem_peaks.json").write_text(json.dumps(peaks))
+    share = d / "share"
+    reads = []
+    for i in range(1, 8):
+        rel = f"GaleTelegraph1950UKEnglish/1950-01-0{i}"
+        (share / "archive_org_editions" / rel).mkdir(parents=True)
+        (share / "archive_org_editions" / rel / "pages.json").write_text("{}")
+        reads.append({"paper": "telegraph", "rel": rel, "needs": [], "reason": "never read"})
+    R = [u["rel"] for u in reads]
+    other = d / "other_batch"
+    (other / "in").mkdir(parents=True)
+    (other / "out").mkdir()
+    (other / "in" / f"{lo.key_of('read', R[2])}.req").write_text("")  # page 3: in another list
+    (other / "in" / f"{lo.key_of('read', R[3])}.req").write_text("")
+    (other / "out" / f"{lo.key_of('read', R[3])}.result").write_text("")  # page 4: that list has its result
+    lh.write({f"read|telegraph|{R[1]}": 9e12, f"read|telegraph|{R[4]}": 9e12, f"scan|telegraph|{R[5]}": 9e12})  # page 2 and 5: held by another; 6's scan: not our page's
+    ours_ = {f"read|telegraph|{R[4]}"}  # ... but page 5's hold is this pool's own
+    seen = {}
+    real_pm = (lo.pack_pages, lo.plan_of, lo.queue_args, lo.running_units, lo.make_bundle, lo.refuse_corpus, lo.read_json)
+    ed_ = sys.modules.get("edition_queue")
+    sys.modules["edition_queue"] = types.SimpleNamespace(load_caches=lambda: None)
+    sys.modules["file_archive_org_puzzles"] = types.SimpleNamespace()
+    lo.pack_pages = lambda *a, **k: seen.update(pages=[u["rel"] for u in a[1]], limit=k["limit"], keyer=k["keyer"], bundle=k["extra"]["bundle"]) or ([], [], 0, 5)
+    lo.plan_of = lambda path: [[], reads]
+    lo.queue_args = lambda: (None, None)
+    lo.running_units = lambda: set()
+    lo.make_bundle = lambda tree, pool_, cid_: {"id": cid_, "file": "f", "sha1": "s"}
+    lo.refuse_corpus = lambda fa, puzzles: None
+    old_home = os.environ.get("HOME")
+    os.environ["HOME"] = str(home)
+    ours_file = d / "ours.json"
+    pa = types.SimpleNamespace(share=str(share), reread=None, puzzles=None, plan="p", rel_re=r"GaleTelegraph19[345]\d", max_peak_mb=1200, window=400,
+                               grid_first=False, skip_batch=[str(other)], hold_hours=6.0)
+    try:
+        standing_ = {"k": {"kind": "read", "rel": R[0]}, "s": {"kind": "scan", "rel": R[6]}}
+        n = lo.pack_more(pa, pool, inp, state, repo, cid, standing_, ours_, ours_file, 9, 1.0, lh)
+        check("pack_more: the plan's order, less a page standing here (a scan standing is no reason), held by another, or in another list",
+              [R[3], R[4], R[6]], seen["pages"])
+        check("pack_more: asks for the deficit, with the pool's keys and the bundle of this tree", (9, lo.pool_key, cid, 5), (seen["limit"], seen["keyer"], seen["bundle"]["id"], n))
+    finally:
+        (lo.pack_pages, lo.plan_of, lo.queue_args, lo.running_units, lo.make_bundle, lo.refuse_corpus, lo.read_json) = real_pm
+        if ed_ is None:
+            sys.modules.pop("edition_queue", None)
+        else:
+            sys.modules["edition_queue"] = ed_
+        if saved["file_archive_org_puzzles"] is None:
+            sys.modules.pop("file_archive_org_puzzles", None)
+        else:
+            sys.modules["file_archive_org_puzzles"] = saved["file_archive_org_puzzles"]
+        if old_home is None:
+            del os.environ["HOME"]
+        else:
+            os.environ["HOME"] = old_home
+
+    # ---- topup works only in a folder it made
+    old_batch = d / "old_batch"
+    (old_batch / "in").mkdir(parents=True)
+    (old_batch / "in" / "read_X.req").write_text("")
+    try:
+        lo.cmd_topup(types.SimpleNamespace(pool=str(old_batch), state=str(d / "ob_state"), share=None))
+        refused = False
+    except SystemExit as e:
+        refused = "not a pool made by topup" in str(e)
+    check("topup refuses a folder that holds requests and no pool.json (an older batch), and leaves them", (True, True), (refused, (old_batch / "in" / "read_X.req").exists()))
+
+    # ---- one pass of topup
+    tp, tin, tout, tstate = d / "tp", d / "tp" / "in", d / "tp" / "out", d / "tp_state"
+    for x in (tin, tout):
+        x.mkdir(parents=True)
+    (tstate / "pending").mkdir(parents=True)
+    (tstate / "done").mkdir()
+
+    def treq(kind, rel, expect, at, bundle_id="e" * 12):
+        k = lo.pool_key(kind, rel, expect)
+        (tstate / "pending" / f"{k}.json").write_text(json.dumps({"key": k, "kind": kind, "paper": "telegraph", "rel": rel, "expect": expect, "at": at, "bundle": bundle_id}))
+        (tin / f"{k}.req").write_bytes(b"r")
+        return k
+    old = {**exp, "readKey": "oldoldold000"}
+    r_old1, r_old2, s_cur, r_cur, r_ans, r_done = (treq("read", "I/a1", old, 100.0), treq("read", "I/a2", old, 101.0), treq("scan", "I/a3", exp, 102.0),
+                                                   treq("read", "I/a4", exp, 103.0), treq("read", "I/a5", exp, 104.0), treq("read", "I/a6", exp, 105.0))
+    (tout / f"{r_ans}.result").write_bytes(b"x" * 20)
+    (tstate / "done" / f"{r_done}.json").write_text("{}")
+    lh.write({})
+    lh.add([f"read|telegraph|I/a{i}" for i in (1, 2, 4, 5)] + ["scan|telegraph|I/a3", "read|telegraph|I/zz"], 1)
+    (tstate / "pool_holds.json").write_text(json.dumps([f"read|telegraph|I/a{i}" for i in (1, 2, 4, 5)] + ["scan|telegraph|I/a3", "read|telegraph|I/gone"]))
+    lh.add(["read|telegraph|I/gone"], 1)
+    asked = []
+    real_t = (lo.code_id, lo.expectations, lo.pack_more)
+    lo.code_id = lambda tree=None: "f" * 12
+    lo.expectations = lambda paper=None: exp
+    lo.pack_more = lambda *a, **k: asked.append(a[9]) or 0
+    ta = types.SimpleNamespace(target=5, away_hours=8.0, probe=2, check_hours=1.0, min_batch=2, hold_hours=6.0)
+    try:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            lo.topup_pass(ta, tp, tin, tout, tstate, lh)
+        check("topup: requests made by other reading code are withdrawn (marker, no file), current ones stay", (True, True, False, False),
+              ((tstate / "withdrawn" / f"{r_old1}.json").exists(), (tstate / "withdrawn" / f"{r_old2}.json").exists(), (tin / f"{r_old1}.req").exists(), (tin / f"{r_old2}.req").exists()))
+        check("topup: a collected request's file is removed; a standing and an answered one stay", (False, True, True, True),
+              ((tin / f"{r_done}.req").exists(), (tin / f"{r_cur}.req").exists(), (tin / f"{s_cur}.req").exists(), (tin / f"{r_ans}.req").exists()))
+        check("topup: packs the deficit (target 5 less 2 standing)", [3], asked)
+        check("topup: holds the standing and the answered-not-collected pages, releases the withdrawn and the gone, leaves a hold not its own",
+              sorted(["read|telegraph|I/a4", "read|telegraph|I/a5", "scan|telegraph|I/a3", "read|telegraph|I/zz"]), sorted(lh.load()))
+        check("topup: remembers the holds it keeps", sorted(["read|telegraph|I/a4", "read|telegraph|I/a5", "scan|telegraph|I/a3"]), sorted(json.loads((tstate / "pool_holds.json").read_text())))
+        check("topup: the laptop's launcher copy stands beside the pool", True, (tp / "laptop_ocr.py").read_bytes() == Path(lo.__file__).read_bytes())
+        asked.clear()
+        lo.expectations = lambda paper=None: 1 / 0  # a quiet pass checks no key
+        ta.target = 3
+        with contextlib.redirect_stdout(buf):
+            lo.topup_pass(ta, tp, tin, tout, tstate, lh)
+        check("topup: a pass with the code unmoved and less than --min-batch to add checks nothing and packs nothing", [], asked)
+        lo.code_id = lambda tree=None: "9" * 12
+        lo.expectations = lambda paper=None: exp
+        with contextlib.redirect_stdout(buf):
+            lo.topup_pass(ta, tp, tin, tout, tstate, lh)
+        check("topup: the code moved: checked again, packs the deficit", [1], asked)
+        # the laptop away: the pool is cut to the probe, the oldest kept
+        asked.clear()
+        for k, p in ((r_cur, 1.0), (s_cur, 2.0)):
+            row = json.loads((tstate / "pending" / f"{k}.json").read_text())
+            (tstate / "pending" / f"{k}.json").write_text(json.dumps({**row, "at": p}))
+        extra_ = treq("read", "I/a7", exp, 3.0)
+        for e in os.scandir(tout):
+            os.unlink(e.path)
+        ta.probe = 2
+        with contextlib.redirect_stdout(buf):
+            lo.topup_pass(ta, tp, tin, tout, tstate, lh)
+        left = sorted(lo.listing(tin, ".req"))
+        check("topup: no result for 8 h: only the --probe oldest stay, the rest withdrawn and their holds released", sorted([r_cur, s_cur]), left)
+        check("... a withdrawn page's hold is released", False, "read|telegraph|I/a5" in lh.load())
+    finally:
+        lo.code_id, lo.expectations, lo.pack_more = real_t
+
+
+def _second_follower(args):
+    import fcntl
+    holder = open(Path(args.out) / "follow.lock", "a+")
+    fcntl.flock(holder, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    try:
+        return lo.cmd_follow(args)
+    finally:
+        holder.close()
+
+
+# plan files: the handoff plan has more lines after the first
+(tmp / "plan1").write_text(json.dumps({"plan": [[1], [2]]}) + "\nmore\n")
+(tmp / "plan2").write_text(json.dumps({"plan": [[1], [2]]}, indent=1))
+check("the plan is the first line of the file, or else the whole file", ([[1], [2]], [[1], [2]]), (lo.plan_of(tmp / "plan1"), lo.plan_of(tmp / "plan2")))
+check("pick_list leaves out what `skip` says", ["GaleTelegraph1950UKEnglish/a"], [u["rel"] for u in lo.pick_list(
+    [{"paper": "telegraph", "rel": "GaleTelegraph1950UKEnglish/a", "reason": "never read"}, {"paper": "telegraph", "rel": "GaleTelegraph1950UKEnglish/b", "reason": "never read"}],
+    lambda rel: True, set(), {"read telegraph GaleTelegraph1950UKEnglish": [1], "scan telegraph GaleTelegraph1950UKEnglish": [1]}, 5, r"GaleTelegraph19[345]\d", 1200,
+    skip=lambda u: u["rel"].endswith("b"))])
+pool_tests()
+
 sys.exit(1 if fails else 0)
