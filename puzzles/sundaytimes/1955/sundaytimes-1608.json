@@ -15,8 +15,50 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "ARTIFICE",
+   "1-down": "ALLFOURS",
+   "2-down": "TENET",
+   "3-down": "FATEFUL",
+   "5-across": "SPORTS",
+   "6-down": "PUCCINI",
+   "7-down": "ROUNDHEAD",
+   "8-down": "SEESAW",
+   "9-down": "COCKOFTHENORTH",
+   "10-across": "LONGTON",
+   "11-across": "OCCLUDE",
+   "12-across": "OUTOFLUCK",
+   "13-across": "INDIA",
+   "14-across": "REGULAROFFICER",
+   "15-down": "GAUNTLETS",
+   "16-down": "EYESHADE",
+   "17-across": "BUSMANSHOLIDAY",
+   "18-down": "MILKCAN",
+   "19-down": "LOBSTER",
+   "20-down": "SUNSET",
+   "21-across": "UNTIL",
+   "22-across": "HUNTBALLS",
+   "23-down": "LORNA",
+   "24-across": "SPENCER",
+   "25-across": "ROTORUA",
+   "26-across": "TISANE",
+   "27-across": "SHORTAGE"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "CONQUERINGHERO",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +72,36 @@
     "text": "Skill, needed perhaps in the decoration of a wedding cake.",
     "enumeration": "8"
    },
-   "solution": "ARTIFICE"
+   "solution": "ARTIFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ART IF ICE",
+     "parts": [
+      {
+       "words": "needed perhaps in the decoration of a wedding cake",
+       "at": 7,
+       "note": "decorating the cake calls for artistic talent when the covering is made of icing, and that thought can be put in three short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baker may need real talent to finish the cake for a wedding.",
+     "walkthrough": "The comma matters: 'Skill' alone is the definition, and everything after it describes the word once it is cut into three.",
+     "definitionFit": "Clever workmanship or ingenuity is an older sense of the word, the root of 'artificer', a craftsman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "needed"
+    }
+   }
   },
   {
    "number": 1,
@@ -41,7 +112,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "One may \\ crawl on them, but they save running.",
+    "text": "One may crawl on them, but they save running.",
     "enumeration": "3,5",
     "separators": [
      {
@@ -50,7 +121,31 @@
      }
     ]
    },
-   "solution": "ALLFOURS"
+   "solution": "ALLFOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may crawl on them",
+      "at": 0,
+      "meaning": "babies get about like this, with hands and knees on the floor"
+     },
+     {
+      "text": "they save running",
+      "at": 27,
+      "meaning": "in cricket, hits that reach the boundary score without the batsmen having to run between the wickets"
+     }
+    ],
+    "explanation": {
+     "surface": "Crawling is slow, but at least it spares you having to run.",
+     "walkthrough": "The second half is about cricket: a ball hit to the edge of the field scores automatically, so the batsmen need not run.",
+     "definitionFit": "Hands and knees are what a baby crawls on; in cricket, boundary hits score with no running."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "running"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +159,49 @@
     "text": "Men in such a belief make a home.",
     "enumeration": "5"
    },
-   "solution": "TENET"
+   "solution": "TENET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Men in such a belief make a home.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in such a belief",
+       "at": 4,
+       "note": "the clue says what results once a piece is put in, so that piece must be taken out again to get back to the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a home",
+       "at": 26,
+       "gives": "TENEMENT",
+       "note": "a tenement is a building divided into flats, where people live"
+      },
+      {
+       "words": "Men",
+       "at": 0,
+       "gives": "MEN",
+       "note": "the word is used just as it is printed"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "People who share a faith settle down together.",
+     "walkthrough": "The clue works backwards: it tells you what the entry becomes with 'Men' added. The belief itself is the entry.",
+     "definitionFit": "The thing wanted is 'such a belief', a principle or doctrine that people hold to be true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +215,12 @@
     "text": "Put fat on, not the fire PRIZEWINNERS Chariton Cottage, but what might be made to feed it.",
     "enumeration": "7"
    },
-   "solution": "FATEFUL"
+   "solution": "FATEFUL",
+   "annotationWithheld": {
+    "why": "The scan reads 'Put fat on, not the fire but what might be made to feed it.' (the stray words 'PRIZEWINNERS Chariton Cottage' are from another column): FAT + an anagram of FUEL, but no word in the clue defines FATEFUL",
+    "clue": "Put fat on, not the fire PRIZEWINNERS Chariton Cottage, but what might be made to feed it.",
+    "answer": "FATEFUL"
+   }
   },
   {
    "number": 4,
@@ -97,6 +239,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CONQUERINGHERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is certainly a coming man in music.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is certainly a coming man in music",
+       "at": 0,
+       "note": "a coming man is usually one with a bright future, but here he is literally on his way, in the words of a famous Handel chorus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young composer or performer has a promising career ahead.",
+     "walkthrough": "'A coming man' normally means someone likely to succeed. In Handel's 'Judas Maccabaeus' the chorus sings 'See' him as he 'comes'.",
+     "definitionFit": "Handel's chorus in 'Judas Maccabaeus' bids the crowd see this victor as he comes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coming"
+    }
    }
   },
   {
@@ -111,7 +282,12 @@
     "text": "So the steamship obviously doesn't go rightabout.",
     "enumeration": "6"
    },
-   "solution": "SPORTS"
+   "solution": "SPORTS",
+   "annotationWithheld": {
+    "why": "'So the steamship obviously doesn't go rightabout.' gives SS (steamship) round PORT (the side that is not right), but no word in the clue defines SPORTS",
+    "clue": "So the steamship obviously doesn't go rightabout.",
+    "answer": "SPORTS"
+   }
   },
   {
    "number": 6,
@@ -125,7 +301,35 @@
     "text": "His girl was of the golden west.",
     "enumeration": "7"
    },
-   "solution": "PUCCINI"
+   "solution": "PUCCINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His girl was of the golden west.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His girl was of the golden west",
+       "at": 0,
+       "note": "the words are the title of an opera set in the California gold rush, and 'his' points to its composer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's sweetheart came from sunny California.",
+     "walkthrough": "'The Girl of the Golden West' ('La fanciulla del West') is an opera of 1910, so 'his girl' is a character he put on stage, not a sweetheart.",
+     "definitionFit": "He composed the opera 'La fanciulla del West', known in English as 'The Girl of the Golden West'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "girl"
+    }
+   }
   },
   {
    "number": 7,
@@ -136,10 +340,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "His career must have in-eluded many short cuts.",
+    "text": "His career must have included many short cuts.",
     "enumeration": "9"
    },
-   "solution": "ROUNDHEAD"
+   "solution": "ROUNDHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His career must have included many short cuts.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His career must have included many short cuts",
+       "at": 0,
+       "note": "short cuts can be close-cropped haircuts as well as quicker routes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ambitious man got to the top by dodging the slow way.",
+     "walkthrough": "The 'short cuts' are haircuts. In the English Civil War, supporters of Parliament were nicknamed for their cropped hair, in contrast to the long-haired Cavaliers.",
+     "definitionFit": "Parliament's supporters in the English Civil War got this nickname from their closely cropped hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cuts"
+    }
+   }
   },
   {
    "number": 8,
@@ -153,7 +385,35 @@
     "text": "Told by the proverbial bishop?",
     "enumeration": "6"
    },
-   "solution": "SEESAW"
+   "solution": "SEESAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Told by the proverbial bishop?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Told by the proverbial bishop?",
+       "at": 0,
+       "note": "a bishop has charge of a diocese and a proverb is an old saying: a short word for each, side by side, fits the clue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A story or joke is credited to the bishop everyone quotes.",
+     "walkthrough": "'Proverbial' suggests the bishop of 'as the actress said to the bishop'. It really points to a proverb, and the bishop to his diocese; the playground plank is not described.",
+     "definitionFit": "Split in two, the plank's name suggests a diocese and a proverb, so a saying from a bishop."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "proverbial"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,7 +441,35 @@
      }
     ]
    },
-   "solution": "COCKOFTHENORTH"
+   "solution": "COCKOFTHENORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yet the Highland 4 might take to flight.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yet the Highland 4 might take to flight",
+       "at": 0,
+       "note": "the 4 refers to the entry at 4 down, a victor, and taking to flight can mean flying as a bird does as well as running away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even a brave Scottish warrior could run away from battle.",
+     "walkthrough": "The 4 sends you to 4 down. This Scottish champion bears the traditional title of the chief of the Gordons, and its first word is a bird, so 'flight' has two senses.",
+     "definitionFit": "It is a title of the chief of the Gordons, a Highland clan, and names a bird that could fly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 10,
@@ -192,10 +480,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "2,240 1b. in Staffs.",
+    "text": "2,240 lb. in Staffs.",
     "enumeration": "7"
    },
-   "solution": "LONGTON"
+   "solution": "LONGTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Staffs.",
+      "at": 10,
+      "note": "the clue gives only where the place is: Staffs. is short for Staffordshire, an English county"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LONG TON",
+     "parts": [
+      {
+       "words": "2,240 lb.",
+       "at": 0,
+       "note": "this is the weight of the British imperial measure, heavier than the American one of 2,000 pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a heavy load of goods sitting in an English county.",
+     "walkthrough": "The weight is the larger British one, not the American 'short' measure. The place is one of the six pottery towns that make up Stoke-on-Trent.",
+     "definitionFit": "It is a town in Staffordshire, one of the six that formed the city of Stoke-on-Trent."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +525,12 @@
     "text": "One might get this clue c.o.d.",
     "enumeration": "7"
    },
-   "solution": "OCCLUDE"
+   "solution": "OCCLUDE",
+   "annotationWithheld": {
+    "why": "'One might get this clue c.o.d.' is an anagram of 'clue c.o.d.', but no word in the clue defines OCCLUDE",
+    "clue": "One might get this clue c.o.d.",
+    "answer": "OCCLUDE"
+   }
   },
   {
    "number": 12,
@@ -233,7 +554,35 @@
      }
     ]
    },
-   "solution": "OUTOFLUCK"
+   "solution": "OUTOFLUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fortune hunter obviously is till he succeeds.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fortune hunter obviously is till he succeeds",
+       "at": 0,
+       "note": "fortune can mean chance as well as wealth: someone still hunting for it has none of it yet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man seeking a rich wife is not content until he has married one.",
+     "walkthrough": "A 'fortune hunter' normally wants to marry money. Here 'fortune' is good chance, and whoever is still looking for it must be without it.",
+     "definitionFit": "Anyone still searching for good fortune has, by definition, none at present."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fortune"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +596,33 @@
     "text": "This country is now the bigger part of this country.",
     "enumeration": "5"
    },
-   "solution": "INDIA"
+   "solution": "INDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This country is now the bigger part of this country.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This country is now the bigger part of this country",
+       "at": 0,
+       "note": "the same name is meant both times, once for the modern state and once for the larger territory before it was divided"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A riddle in which a country seems to be only a part of itself.",
+     "walkthrough": "The puzzle dates from 1955, eight years after the 1947 Partition, when British-ruled territory was split and Pakistan became a separate state.",
+     "definitionFit": "After Partition in 1947 the republic kept the old name but only the larger share of the old territory."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +642,12 @@
      }
     ]
    },
-   "solution": "REGULAROFFICER"
+   "solution": "REGULAROFFICER",
+   "annotationWithheld": {
+    "why": "'free curl, Figaro, for him.' has the letters of 'free curl, Figaro' for REGULAR OFFICER, but no word signals an anagram: 'free', the only candidate, is needed as fodder; the left edge of the scan is cut off",
+    "clue": "'free curl, Figaro, for him.",
+    "answer": "REGULAROFFICER"
+   }
   },
   {
    "number": 15,
@@ -281,7 +661,12 @@
     "text": "Permits from the old Duke of Lancaster.",
     "enumeration": "9"
    },
-   "solution": "GAUNTLETS"
+   "solution": "GAUNTLETS",
+   "annotationWithheld": {
+    "why": "'Permits from the old Duke of Lancaster.' gives (John of) GAUNT + LETS (permits), but no word in the clue defines GAUNTLETS",
+    "clue": "Permits from the old Duke of Lancaster.",
+    "answer": "GAUNTLETS"
+   }
   },
   {
    "number": 16,
@@ -295,7 +680,36 @@
     "text": "Protection one does with desire in a heat wave.",
     "enumeration": "8"
    },
-   "solution": "EYESHADE"
+   "solution": "EYESHADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "EYE SHADE",
+     "parts": [
+      {
+       "words": "one does with desire in a heat wave",
+       "at": 11,
+       "note": "in hot sun a person looks longingly at any cool place out of the glare, which two short words can say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone longs for a safeguard in sweltering weather.",
+     "walkthrough": "The definition is only the first word. In the rest, the first part of the entry becomes a verb, to look at longingly.",
+     "definitionFit": "It is a visor worn on the forehead to keep strong light out of one's sight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "desire"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,7 +729,36 @@
      }
     ]
    },
-   "solution": "BUSMANSHOLIDAY"
+   "solution": "BUSMANSHOLIDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Merely travel for pleasure.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Merely travel for pleasure",
+       "at": 0,
+       "note": "for most people travelling is a treat, but for someone who drives passengers all day it is the same as working"
+      }
+     ]
+    },
+    "spelling": "BUSMAN'S HOLIDAY",
+    "explanation": {
+     "surface": "Someone is making a journey with no purpose but enjoyment.",
+     "walkthrough": "The British phrase means spare time spent doing what you do at work, from the idea of a bus driver who takes a bus ride on a day off.",
+     "definitionFit": "Leisure spent on one's usual job: for a bus driver, a pleasure trip by road is exactly that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "travel"
+    }
+   }
   },
   {
    "number": 18,
@@ -335,7 +778,35 @@
      }
     ]
    },
-   "solution": "MILKCAN"
+   "solution": "MILKCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provide cream or butter, of course.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Provide cream or butter, of course",
+       "at": 0,
+       "note": "ask which liquid is able to supply these dairy foods, and the reply takes just two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host is told to put dairy produce on the table.",
+     "walkthrough": "The entry is a dairy container, but its second word is also a verb meaning 'is able to'. The clue then completes the sentence.",
+     "definitionFit": "Read as a noun and a verb, the container's name says which liquid is able to provide cream or butter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Provide"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,9 +817,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "'Tis the voice of the in \"Alice.\""
+    "text": "\"'Tis the voice of the —\" in \"Alice.\""
    },
-   "solution": "LOBSTER"
+   "solution": "LOBSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"'Tis the voice of the —\" in \"Alice.\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"'Tis the voice of the —\" in \"Alice.\"",
+       "at": 0,
+       "note": "this is a line of verse with its last word left out, and the dash marks the gap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in Wonderland recognises who is speaking.",
+     "walkthrough": "The line opens a poem that Alice recites in 'Alice's Adventures in Wonderland', Lewis Carroll's parody of Isaac Watts's 'The Sluggard'.",
+     "definitionFit": "In Lewis Carroll's poem this shellfish is heard declaring 'You have baked me too brown'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -359,9 +856,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Ulysses, said Tennyson."
+    "text": "Ulysses, said Tennyson, purposed to sail beyond it."
    },
-   "solution": "SUNSET"
+   "solution": "SUNSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ulysses, said Tennyson, purposed to sail beyond it.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ulysses, said Tennyson, purposed to sail beyond it",
+       "at": 0,
+       "note": "the clue recalls a line near the end of Tennyson's poem 'Ulysses', where the old king plans a last voyage west"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet reports that the Greek hero planned to voyage past some landmark.",
+     "walkthrough": "In Tennyson's poem 'Ulysses' the hero says 'my purpose holds' to sail beyond this 'and the baths of all the western stars'.",
+     "definitionFit": "In the poem, Ulysses means to sail west, past the place where day ends."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -372,10 +895,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"Calls her 'Miss -she fades away (Chesterton),",
+    "text": "\"Calls her 'Miss' — she fades away\" (Chesterton),",
     "enumeration": "5"
    },
-   "solution": "UNTIL"
+   "solution": "UNTIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Calls her 'Miss' — she fades away\" (Chesterton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Calls her 'Miss' — she fades away\" (Chesterton)",
+       "at": 0,
+       "note": "this is a quotation with one word left out, and the dash marks the place of the missing word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady vanishes after somebody addresses her as 'Miss'.",
+     "walkthrough": "Old puzzles often ask for the word missing from a quotation. The dash is the gap, and a joining word of time makes sense of the two halves.",
+     "definitionFit": "The dash needs a conjunction meaning 'up to the time when', linking the calling to the fading."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -395,7 +944,35 @@
      }
     ]
    },
-   "solution": "HUNTBALLS"
+   "solution": "HUNTBALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To do this is rough work for the golfer.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To do this is rough work for the golfer",
+       "at": 0,
+       "note": "the rough is the long grass beside a golf fairway, where a player searches after a stray shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some task on the course is hard labour for a player.",
+     "walkthrough": "The entry names formal dances held by fox-hunting societies. Read as a verb and its object, it is what a golfer does in the long grass, the 'rough'.",
+     "definitionFit": "A golfer whose shot strays must search the long grass, which the phrase says when its first word is a verb."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rough"
+    }
+   }
   },
   {
    "number": 23,
@@ -409,7 +986,33 @@
     "text": "Mrs. Ridd, eventually.",
     "enumeration": "5"
    },
-   "solution": "LORNA"
+   "solution": "LORNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs. Ridd, eventually.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mrs. Ridd, eventually",
+       "at": 0,
+       "note": "John Ridd is the hero of a famous Victorian novel set on Exmoor, and this is the woman he marries near the end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A married woman named Ridd turns up at last.",
+     "walkthrough": "John Ridd narrates R. D. Blackmore's novel of 1869, set on Exmoor in the west of England. He marries its heroine, one of the outlaw Doone family.",
+     "definitionFit": "She is the heroine of Blackmore's novel, a Doone by name until John Ridd marries her."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -420,10 +1023,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Coppers are seen in this lordly Rarment.",
+    "text": "Coppers are seen in this lordly garment.",
     "enumeration": "7"
    },
-   "solution": "SPENCER"
+   "solution": "SPENCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coppers are seen in this lordly garment.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coppers are seen in this lordly garment",
+       "at": 0,
+       "note": "coppers are old small coins, and the word for several of them can be seen in the middle of the garment's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Policemen are spotted wearing an aristocratic piece of clothing.",
+     "walkthrough": "'Coppers' suggests policemen, but they are coins, and only the middle five letters are clued by them. The garment, a short jacket, is named after an earl.",
+     "definitionFit": "This short, close-fitting jacket takes its name from the second Earl who wore it, hence 'lordly'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Coppers"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,7 +1068,41 @@
     "text": "A tour or change in New Zealand.",
     "enumeration": "7"
    },
-   "solution": "ROTORUA"
+   "solution": "ROTORUA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in New Zealand",
+      "at": 17,
+      "note": "the clue gives only where the place is, leaving the solver to supply the town"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 10,
+       "note": "to change is to alter, so the letters it applies to take up a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A tour or",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller in the Antipodes chooses between sightseeing and doing something different.",
+     "walkthrough": "'Or' looks like a choice between a tour and a change, but it is part of the material. The town is famous for geysers and hot springs.",
+     "definitionFit": "It is a town on the North Island, known for its geysers and Maori culture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 26,
@@ -448,10 +1113,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "A\"'nourishing drink to make a girl sit back.",
+    "text": "A nourishing drink to make a girl sit back.",
     "enumeration": "6"
    },
-   "solution": "TISANE"
+   "solution": "TISANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A nourishing drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 38,
+       "note": "going back means travelling the opposite way, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a girl",
+         "at": 27,
+         "gives": "ENA",
+         "note": "Ena is a girl's name, common in Britain when this puzzle appeared"
+        },
+        {
+         "words": "sit",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A healthy beverage is meant to help a young woman relax in her chair.",
+     "walkthrough": "'Sit back' looks like relaxing, but 'back' acts on the girl and 'sit' together.",
+     "definitionFit": "It is a herbal infusion, originally barley water, taken for its health-giving effect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 27,
@@ -465,7 +1174,35 @@
     "text": "But in some things it seemed to last a long time.",
     "enumeration": "8"
    },
-   "solution": "SHORTAGE"
+   "solution": "SHORTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But in some things it seemed to last a long time.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But in some things it seemed to last a long time",
+       "at": 0,
+       "note": "the entry can be split to suggest a brief period, and 'But' objects that this one dragged on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something or other felt as though it would never end.",
+     "walkthrough": "Split in two, the entry sounds like a brief era, which 'But' contradicts. British readers in 1955 had only just come out of years of wartime and post-war rationing.",
+     "definitionFit": "Lack of food and goods went on for years in Britain, during the war and long after it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "things"
+    }
+   }
   }
  ]
 }
