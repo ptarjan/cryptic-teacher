@@ -16,16 +16,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "writeup",
-  "blog": "fifteensquared",
-  "url": "https://fifteensquared.net/2014/06/28/independent-saturday-prize-puzzle-8638-tyrus/",
-  "date": "2014-06-28",
-  "check": "28 of 30 entries, 54 crossings, 0 conflicts; answers matched to the grid by number, direction and length",
-  "partial": [
-   "4-across",
-   "25-across"
-  ]
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "30 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "VISIT",
+   "1-down": "VALET",
+   "2-down": "STOCKBROKERBELT",
+   "3-down": "TAINT",
+   "4-down": "THEOMEN",
+   "5-down": "AMBROSE",
+   "6-down": "WRESTLING",
+   "7-down": "UNDERTHEWEATHER",
+   "8-down": "DONCASTER",
+   "9-across": "LEONINE",
+   "10-across": "BLENDIN",
+   "11-across": "TAKETIMEOUT",
+   "12-across": "RIA",
+   "13-across": "AFRICAN",
+   "13-down": "ATALOWEBB",
+   "14-down": "COLDSTEEL",
+   "15-across": "EPITHET",
+   "16-across": "ALKALIS",
+   "17-down": "STRETTI",
+   "18-across": "WAGEWAR",
+   "18-down": "WINDBAG",
+   "19-across": "OAR",
+   "20-across": "STRANGEWAYS",
+   "21-down": "EXACT",
+   "22-down": "SIREN",
+   "23-across": "ELEMENT",
+   "24-across": "BLATHER",
+   "26-across": "TURIN"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -39,7 +67,70 @@
     "text": "Sex twice with a spot of supper thrown in? Come round!",
     "enumeration": "5"
    },
-   "solution": "VISIT"
+   "solution": "VISIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come round!",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "thrown in",
+       "at": 32,
+       "note": "something thrown in is added to the middle of what is already there"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Sex twice",
+         "at": 0,
+         "gives": "VI",
+         "note": "sex is the Latin for six, which Roman numerals write as VI"
+        },
+        {
+         "words": "Sex twice",
+         "at": 0,
+         "gives": "IT",
+         "note": "it is a coy informal word for sex"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a spot of",
+         "at": 15,
+         "note": "a spot of something is a tiny amount, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "supper",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invitation to an evening promising two bouts of lovemaking and a bite to eat.",
+     "walkthrough": "'Twice' asks for the same word in two different senses: first the Latin number, then the slang for lovemaking.",
+     "definitionFit": "To come round to someone's home is to call on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sex"
+    }
+   }
   },
   {
    "number": 1,
@@ -53,7 +144,45 @@
     "text": "Parking attendant ignoring rule — old rascal",
     "enumeration": "5"
    },
-   "solution": "VALET"
+   "solution": "VALET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parking attendant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "ignoring",
+       "at": 18,
+       "note": "ignoring something means paying it no heed, so it is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old rascal",
+       "at": 34,
+       "gives": "VARLET",
+       "note": "varlet is an archaic word for a rogue"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car park worker who flouts the regulations is a bit of a rogue.",
+     "walkthrough": "'Old' says the word for a rascal is archaic, not that the rascal is elderly.",
+     "definitionFit": "At a hotel or restaurant this is the person who takes your car and parks it for you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 2,
@@ -73,7 +202,65 @@
      }
     ]
    },
-   "solution": "STOCKBROKERBELT"
+   "solution": "STOCKBROKERBELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Posh residential area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 22,
+       "note": "between places one piece in the gap separating two others"
+      },
+      {
+       "text": "by",
+       "at": 54,
+       "note": "by means next to, so the last piece sits alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "common",
+       "at": 30,
+       "gives": "STOCK",
+       "note": "stock can mean commonplace, as in a stock response"
+      },
+      {
+       "words": "ruined",
+       "at": 47,
+       "gives": "BROKE",
+       "note": "someone financially ruined is broke"
+      },
+      {
+       "words": "river",
+       "at": 41,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "words": "smack",
+       "at": 57,
+       "gives": "BELT",
+       "note": "to smack someone hard is to belt them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smart district beside open land and a river has been wrecked by heroin.",
+     "walkthrough": "'Common' looks like open grassland and 'smack' like heroin; here they are an adjective and a blow. The answer is a British term for the wealthy commuter suburbs around London.",
+     "definitionFit": "It is the prosperous commuter country outside London where well-paid City workers live."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smack"
+    }
+   }
   },
   {
    "number": 3,
@@ -87,7 +274,30 @@
     "text": "Blemish-it isn't common",
     "enumeration": "5"
    },
-   "solution": "TAINT"
+   "solution": "TAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blemish",
+      "at": 0,
+      "meaning": "a stain or flaw that spoils something"
+     },
+     {
+      "text": "it isn't common",
+      "at": 8,
+      "meaning": "a contracted, uneducated way of saying 'it isn't', with its apostrophes ignored"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Common' does not mean frequent here: it says the way of speaking is vulgar, so 'it isn't' has to be put in uneducated speech.",
+     "definitionFit": "One sense is a spoiling mark; the other is dialect speech for 'it is not', run together as one word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "common"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,10 +321,56 @@
      }
     ]
    },
+   "solution": "THATWOULD",
    "group": [
     "4-across",
     "25-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'll say no more",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "aroused",
+         "at": 22,
+         "note": "aroused means stirred up, so the letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A little old but when",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "gee",
+       "at": 32,
+       "gives": "G",
+       "note": "gee is the spelt-out name of the letter G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rather elderly turns out to be impressive once excited, and the speaker discreetly stops there.",
+     "walkthrough": "'When' looks as if it introduces the signal 'aroused', but it is part of the material to be rearranged.",
+     "definitionFit": "Both are coy refusals to reveal a secret, said when a listener asks for more detail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gee"
+    }
+   }
   },
   {
    "number": 4,
@@ -134,7 +390,48 @@
      }
     ]
    },
-   "solution": "THEOMEN"
+   "solution": "THEOMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horror on screen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "hasn't",
+       "at": 37,
+       "note": "hasn't means does not possess, so something is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ladies' collective",
+       "at": 18,
+       "gives": "THEWOMEN",
+       "note": "ladies taken all together are the women"
+      },
+      {
+       "words": "won",
+       "at": 44,
+       "gives": "W",
+       "note": "W is the abbreviation for won in sports tables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A women's group has lost, and the result is dreadful to watch on television.",
+     "walkthrough": "The horror is a particular film: the 1976 picture about a child called Damien who is the Antichrist.",
+     "definitionFit": "It is the title of a famous 1976 horror film starring Gregory Peck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Horror"
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +445,12 @@
     "text": "Boy appeared to grab STUCK ON A doctor",
     "enumeration": "7"
    },
-   "solution": "AMBROSE"
+   "solution": "AMBROSE",
+   "annotationWithheld": {
+    "why": "The clue as held, 'Boy appeared to grab STUCK ON A doctor', has the stray words 'STUCK ON A' run in from elsewhere on the page; AROSE round MB needs only 'appeared to grab doctor', and no scan exists to confirm the printed text.",
+    "clue": "Boy appeared to grab STUCK ON A doctor",
+    "answer": "AMBROSE"
+   }
   },
   {
    "number": 6,
@@ -162,7 +464,12 @@
     "text": "Struggling with being your mobile phone to to out of work, lecturer's find possible inside",
     "enumeration": "9"
    },
-   "solution": "WRESTLING"
+   "solution": "WRESTLING",
+   "annotationWithheld": {
+    "why": "The clue as held has stray words from a neighbouring advertisement run in ('your mobile phone to to', 'find possible'); W + RESTING round L needs only 'with being out of work, lecturer's inside', and no scan exists to confirm the printed text.",
+    "clue": "Struggling with being your mobile phone to to out of work, lecturer's find possible inside",
+    "answer": "WRESTLING"
+   }
   },
   {
    "number": 7,
@@ -186,7 +493,40 @@
      }
     ]
    },
-   "solution": "UNDERTHEWEATHER"
+   "solution": "UNDERTHEWEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Could be",
+       "at": 0,
+       "note": "could be says the letters might turn into something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "true — he wanted her",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man may really have desired a woman, and very much so.",
+     "walkthrough": "'Bad' reads as an adverb, as in 'wanted her badly', but it stands alone as the definition.",
+     "definitionFit": "To feel bad is to feel ill, which is what this idiom says."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bad"
+    }
+   }
   },
   {
    "number": 8,
@@ -200,7 +540,65 @@
     "text": "Start of Royal Ascot — end up in different venue",
     "enumeration": "9"
    },
-   "solution": "DONCASTER"
+   "solution": "DONCASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "different venue",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 27,
+         "note": "up can mean in a disturbed state, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ascot",
+         "at": 15
+        },
+        {
+         "words": "end",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start of",
+         "at": 0,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Royal",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Racegoers set off for the famous June meeting and finish at another racecourse.",
+     "walkthrough": "Royal Ascot is a fashionable English race meeting, and the 'different venue' is another English racecourse, in South Yorkshire, home of the St Leger.",
+     "definitionFit": "It is another English racecourse, so a venue other than Ascot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 9,
@@ -214,7 +612,49 @@
     "text": "Characteristic of pride — 11 causing row",
     "enumeration": "7"
    },
-   "solution": "LEONINE"
+   "solution": "LEONINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Characteristic of pride",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "causing",
+       "at": 29,
+       "note": "causing gives the result of a removal, so working back from the result the missing piece is put in again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "row",
+       "at": 37,
+       "gives": "LINE",
+       "note": "a row of things is a line of them"
+      },
+      {
+       "words": "11",
+       "at": 26,
+       "gives": "EON",
+       "note": "the answer at 11 across tells you to remove a word for time, and an eon is a very long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arrogance typically leads to an eleven-way quarrel.",
+     "walkthrough": "The clue works backwards: obey the instruction at 11 across on this answer, removing the long period, and a 'row' is what remains. The pride is a family of lions.",
+     "definitionFit": "A pride is a group of lions, and this adjective means typical of them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pride"
+    }
+   }
   },
   {
    "number": 10,
@@ -234,7 +674,63 @@
      }
     ]
    },
-   "solution": "BLENDIN"
+   "solution": "BLENDIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To be inconspicuous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wearing",
+       "at": 25,
+       "note": "someone wearing clothes is inside them, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a lot of",
+         "at": 33,
+         "note": "a lot of something is most of it but not all, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "flashy jewellery",
+         "at": 42,
+         "gives": "BLING",
+         "note": "bling is slang for showy jewellery"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      },
+      {
+       "words": "stop",
+       "at": 20,
+       "gives": "END",
+       "note": "to stop is to end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice for anyone who wants to go unnoticed: take off the gaudy gold.",
+     "walkthrough": "'Stop wearing' reads as one instruction to undress; cut it in two, and 'stop' is what does the wearing.",
+     "definitionFit": "Someone who merges with the surroundings attracts no notice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
+   }
   },
   {
    "number": 11,
@@ -258,7 +754,12 @@
      }
     ]
    },
-   "solution": "TAKETIMEOUT"
+   "solution": "TAKETIMEOUT",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Cryptic's there not filled in — Mike at rest'. T(her)E + MIKE AT is an anagram of TAKE TIME, but only 'Cryptic's' accounts for OUT, so it would be both the anagram indicator and the source of OUT (a reverse anagram: TAKE TIME 'out' gives those letters), which the grammar cannot hold.",
+    "clue": "Cryptic's there not filled in — Mike at rest",
+    "answer": "TAKETIMEOUT"
+   }
   },
   {
    "number": 12,
@@ -272,7 +773,42 @@
     "text": "Look over valley",
     "enumeration": "3"
    },
-   "solution": "RIA"
+   "solution": "RIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "valley",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 5,
+       "note": "over can mean turned over, so the word runs backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "AIR",
+       "note": "a person's look or manner is their air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gazes across a landscape.",
+     "walkthrough": "'Look over' reads as one action; it is a noun for someone's manner, followed by a signal.",
+     "definitionFit": "The geographical term is for a river valley drowned by the sea, a long narrow inlet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Look"
+    }
+   }
   },
   {
    "number": 13,
@@ -286,7 +822,54 @@
     "text": "One day may come together like Mandela and de Klerk",
     "enumeration": "7"
    },
-   "solution": "AFRICAN"
+   "solution": "AFRICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like Mandela and de Klerk",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "come together",
+       "at": 12,
+       "note": "coming together means the pieces join up in a row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "A",
+       "note": "a can stand for one, as in a pound"
+      },
+      {
+       "words": "day",
+       "at": 4,
+       "gives": "FRI",
+       "note": "Fri is the short form of Friday"
+      },
+      {
+       "words": "may",
+       "at": 8,
+       "gives": "CAN",
+       "note": "may and can both express permission"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People might be reconciled in future, as South Africa's two leaders were.",
+     "walkthrough": "The two men, who ended apartheid and shared the Nobel Peace Prize, suggest reconciliation; the definition only wants what they had in common by birth.",
+     "definitionFit": "Both statesmen came from South Africa, so the adjective for their continent fits each."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "may"
+    }
+   }
   },
   {
    "number": 13,
@@ -314,7 +897,76 @@
      }
     ]
    },
-   "solution": "ATALOWEBB"
+   "solution": "ATALOWEBB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Depressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 19,
+         "note": "in a down clue up means the letters climb, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cheers",
+         "at": 12,
+         "gives": "TA",
+         "note": "cheers and ta are both informal British ways to say thanks"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 29,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 47,
+         "note": "over can mean covering, so one piece wraps round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fling (loosely)",
+         "at": 31,
+         "gives": "LOB",
+         "note": "a lob is a kind of throw, so fling is only a loose match, as the brackets admit"
+        },
+        {
+         "words": "the internet",
+         "at": 52,
+         "gives": "WEB",
+         "note": "the web is the everyday name for the internet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy person feels better after a casual online romance.",
+     "walkthrough": "'Cheers up' looks like one verb; it is a British thank-you and a separate signal. The fling is a throw, not a romance.",
+     "definitionFit": "The idiom, from the tide at its furthest out, describes someone in very poor spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fling"
+    }
+   }
   },
   {
    "number": 14,
@@ -334,7 +986,12 @@
      }
     ]
    },
-   "solution": "COLDSTEEL"
+   "solution": "COLDSTEEL",
+   "annotationWithheld": {
+    "why": "The clue as held has stray advertisement words run in ('your standard', 'network charge. If no'); an anagram of SELECT round OLD needs only 'Boxing outdated-select fighting weapons like knives etc', and no scan exists to confirm the printed text.",
+    "clue": "Boxing outdated-select your standard fighting weapons like network charge. If no knives etc",
+    "answer": "COLDSTEEL"
+   }
   },
   {
    "number": 15,
@@ -348,7 +1005,68 @@
     "text": "This describes match 'the English crash out'",
     "enumeration": "7"
    },
-   "solution": "EPITHET"
+   "solution": "EPITHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This describes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 40,
+       "note": "out means on the outside, so these letters surround another piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 26,
+         "gives": "E"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "crash",
+           "at": 34,
+           "note": "a crash breaks things up, so the letters are jumbled"
+          }
+         ],
+         "parts": [
+          {
+           "words": "the",
+           "at": 22
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "match",
+       "at": 15,
+       "gives": "PIT",
+       "note": "to match one rival against another is to pit them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A headline-style summary of a game in which England are knocked out.",
+     "walkthrough": "'Match' looks like a football game, but it is a verb: to set one side against another.",
+     "definitionFit": "It is a descriptive word or phrase attached to a person or thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 16,
@@ -362,7 +1080,71 @@
     "text": "Bases discourse on a table (11 x 2)",
     "enumeration": "7"
    },
-   "solution": "ALKALIS"
+   "solution": "ALKALIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bases",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "11 x 2",
+       "at": 28,
+       "note": "do what the answer at 11 across says, twice over: T, the abbreviation for time, is removed two times"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "on",
+         "at": 16,
+         "note": "on joins the pieces, one next to another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "discourse",
+         "at": 6,
+         "gives": "TALK",
+         "note": "a discourse is a talk"
+        },
+        {
+         "words": "a",
+         "at": 19,
+         "gives": "A"
+        },
+        {
+         "words": "table",
+         "at": 21,
+         "gives": "LIST",
+         "note": "a table of items is a list"
+        }
+       ]
+      },
+      {
+       "gives": "T"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speech is founded on a multiplication table.",
+     "walkthrough": "'11 x 2' looks like a sum giving 22, but the 11 points to another answer in the grid, to be carried out twice.",
+     "definitionFit": "In chemistry these are soluble bases, which neutralise acids."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bases"
+    }
+   }
   },
   {
    "number": 17,
@@ -376,7 +1158,12 @@
     "text": "Cook tries to keep off are found, the drink in passages you won't be charged. For of play",
     "enumeration": "7"
    },
-   "solution": "STRETTI"
+   "solution": "STRETTI",
+   "annotationWithheld": {
+    "why": "The clue as held has stray advertisement words run in ('are found,' and 'you won't be charged. For'); an anagram of TRIES round TT needs only 'Cook tries to keep off the drink in passages of play', and no scan exists to confirm the printed text.",
+    "clue": "Cook tries to keep off are found, the drink in passages you won't be charged. For of play",
+    "answer": "STRETTI"
+   }
   },
   {
    "number": 18,
@@ -396,7 +1183,59 @@
      }
     ]
    },
-   "solution": "WAGEWAR"
+   "solution": "WAGEWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to fight",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Women",
+       "at": 0,
+       "gives": "W",
+       "note": "W is the abbreviation for women, as on clothing labels"
+      },
+      {
+       "words": "mature",
+       "at": 7,
+       "gives": "AGE",
+       "note": "to mature is to age"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 34,
+         "note": "about can mean turned round, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "inexperienced",
+         "at": 18,
+         "gives": "RAW",
+         "note": "a raw recruit is an inexperienced one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Female combatants, older ones and novices, are on the verge of a brawl.",
+     "walkthrough": "'About to' looks like 'on the point of'; split it, and 'about' is a signal while 'to' belongs to the verb.",
+     "definitionFit": "Conducting a military campaign is a form of fighting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 18,
@@ -410,7 +1249,56 @@
     "text": "Get remarkably bad government exponent of 24",
     "enumeration": "7"
    },
-   "solution": "WINDBAG"
+   "solution": "WINDBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exponent of 24",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Get",
+       "at": 0,
+       "gives": "WIN",
+       "note": "to win a prize is to get it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "remarkably",
+         "at": 4,
+         "note": "remarkably means in an unusual way, so the letters take an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bad",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "government",
+       "at": 19,
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plea to acquire a dreadful regime's spokesman.",
+     "walkthrough": "The 24 is the answer at 24 across, a word for nonsense, and an exponent of it is someone who practises it.",
+     "definitionFit": "Someone who talks nonsense at length is called this in informal speech."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "exponent"
+    }
+   }
   },
   {
    "number": 19,
@@ -424,7 +1312,57 @@
     "text": "Row over heading off to pub",
     "enumeration": "3"
    },
-   "solution": "OAR"
+   "solution": "OAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Row",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "over",
+       "at": 4,
+       "gives": "O",
+       "note": "O is the cricket abbreviation for an over, six balls bowled in a set"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heading off",
+         "at": 9,
+         "note": "with its heading off, a word loses the letter at the front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pub",
+         "at": 24,
+         "gives": "BAR",
+         "note": "a bar is a pub"
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An argument about leaving for a drink.",
+     "walkthrough": "'Row' looks like a quarrel, rhyming with 'cow'; it is the boating word. An over is a set of six deliveries in cricket.",
+     "definitionFit": "Used as a verb, the word means to propel a boat with blades."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Row"
+    }
+   }
   },
   {
    "number": 20,
@@ -438,7 +1376,45 @@
     "text": "Wasn't careless with greasy old jug",
     "enumeration": "11"
    },
-   "solution": "STRANGEWAYS"
+   "solution": "STRANGEWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old jug",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "careless",
+       "at": 7,
+       "note": "careless means done without order, so the letters are left untidily arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wasn't",
+       "at": 0
+      },
+      {
+       "words": "greasy",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone took good care while handling a slippery antique pitcher.",
+     "walkthrough": "'Jug' is slang for prison. This one is a Victorian jail in Manchester, 'old' because it was renamed after a 1990 riot.",
+     "definitionFit": "It is the former name of a Manchester prison, and jug is slang for a jail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jug"
+    }
+   }
   },
   {
    "number": 21,
@@ -452,7 +1428,12 @@
     "text": "Old part of play's trouble using spot-on",
     "enumeration": "5"
    },
-   "solution": "EXACT"
+   "solution": "EXACT",
+   "annotationWithheld": {
+    "why": "The clue as held, 'Old part of play's trouble using spot-on', has the stray advertisement words 'trouble using' run in; EX + ACT needs only 'Old part of play's spot-on', and no scan exists to confirm the printed text.",
+    "clue": "Old part of play's trouble using spot-on",
+    "answer": "EXACT"
+   }
   },
   {
    "number": 22,
@@ -465,7 +1446,54 @@
    "clue": {
     "text": "Femme fatale (stunner) — isn't showing up"
    },
-   "solution": "SIREN"
+   "solution": "SIREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Femme fatale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 39,
+       "note": "in a down clue up means the letters climb, so they are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "showing",
+         "at": 31,
+         "note": "showing means putting on view, so part of the text is displaying a run of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stunner) — isn't",
+         "at": 14,
+         "gives": "NERIS",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dangerously beautiful woman has failed to appear.",
+     "walkthrough": "'Isn't showing up' reads as failing to arrive, but the phrase must be split, and in a down clue 'up' describes the direction of reading.",
+     "definitionFit": "Both are alluring women who lure men to ruin, as the singers of Greek myth did sailors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "showing"
+    }
+   }
   },
   {
    "number": 23,
@@ -479,7 +1507,60 @@
     "text": "Small amount of people set to turn out",
     "enumeration": "7"
    },
-   "solution": "ELEMENT"
+   "solution": "ELEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small amount",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 35,
+       "note": "out means on the outside, so this piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to turn",
+         "at": 27,
+         "note": "to turn is to go the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 23,
+         "gives": "TELE",
+         "note": "a television set is a tele, an informal spelling of telly"
+        }
+       ]
+      },
+      {
+       "words": "people",
+       "at": 16,
+       "gives": "MEN",
+       "note": "men can mean people in general"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only a few folk are due to attend.",
+     "walkthrough": "'Set to turn out' reads as 'due to attend'; each word has its own job, and the set is a television.",
+     "definitionFit": "An element of truth or doubt is a slight trace of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 24,
@@ -493,7 +1574,58 @@
     "text": "Book hotel after coming over? Nonsense!",
     "enumeration": "7"
    },
-   "solution": "BLATHER"
+   "solution": "BLATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nonsense!",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Book",
+       "at": 0,
+       "gives": "B"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "coming over",
+         "at": 17,
+         "note": "coming over means covering, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "after",
+         "at": 11,
+         "gives": "LATER",
+         "note": "after and later both mean at a subsequent time"
+        },
+        {
+         "words": "hotel",
+         "at": 5,
+         "gives": "H",
+         "note": "Hotel stands for H in the NATO phonetic alphabet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The idea of arranging accommodation once you have arrived is dismissed as silly.",
+     "walkthrough": "'After' looks like a signal for order, but it supplies letters itself.",
+     "definitionFit": "Both are words for foolish talk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 25,
@@ -511,7 +1643,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "BETELLING"
   },
   {
    "number": 26,
@@ -525,7 +1658,48 @@
     "text": "Go round Italy's regional capital",
     "enumeration": "5"
    },
-   "solution": "TURIN"
+   "solution": "TURIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "regional capital",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 3,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Go",
+       "at": 0,
+       "gives": "TURN",
+       "note": "a go in a game is a turn"
+      },
+      {
+       "words": "Italy",
+       "at": 9,
+       "gives": "I",
+       "note": "I is the international vehicle code for Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suggestion to tour an Italian city.",
+     "walkthrough": "'Go round' reads as one verb meaning to tour; 'go' is a noun, a player's chance in a game. The whole clue also hints at the country.",
+     "definitionFit": "It is the chief city of Piedmont, a region of north-west Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
+   }
   }
  ]
 }
