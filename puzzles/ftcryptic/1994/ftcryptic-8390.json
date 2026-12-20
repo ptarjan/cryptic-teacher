@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "RETRENCH",
    "1-down": "REBUFF",
@@ -52,6 +52,9 @@
    "28-across": "SCREED"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,35 @@
     "text": "Have another dig at economising?",
     "enumeration": "8"
    },
-   "solution": "RETRENCH"
+   "solution": "RETRENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have another dig at economising?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Have another dig at economising",
+       "at": 0,
+       "note": "'another dig' can be taken literally, as cutting a second ditch, while the whole phrase describes making fresh cuts in spending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is having a second go at saving money, or at sneering at thrift.",
+     "walkthrough": "Digging a ditch is trenching, so doing it again supplies the pun, while 'economising' gives the ordinary meaning of the word.",
+     "definitionFit": "Someone cutting back on spending is economising, and the word looks as if it meant digging a ditch once more."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dig"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +110,40 @@
     "text": "Engineer, an enthusiast, gets a snub",
     "enumeration": "6"
    },
-   "solution": "REBUFF"
+   "solution": "REBUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a snub",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Engineer",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "an enthusiast",
+       "at": 10,
+       "gives": "BUFF",
+       "note": "a buff is a keen follower of a subject, as in film buff"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen engineer is given the cold shoulder.",
+     "definitionFit": "It is a blunt rejection of someone's approach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Engineer"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +157,40 @@
     "text": "Bronzed, it may be, by old Turkish port",
     "enumeration": "9"
    },
-   "solution": "TREBIZOND"
+   "solution": "TREBIZOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old Turkish port",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 12,
+       "note": "may be suggests one possible arrangement of the letters among many"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bronzed, it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A historic harbour in Turkey may have given something a tan.",
+     "walkthrough": "'It may be' looks like an aside, but 'it' is needed for its letters. The port, on the Black Sea, is now called Trabzon.",
+     "definitionFit": "It is the historical name of Trabzon, a harbour city on the Black Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bronzed"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +204,41 @@
     "text": "Deer from oriental country",
     "enumeration": "5"
    },
-   "solution": "ELAND"
+   "solution": "ELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "oriental",
+       "at": 10,
+       "gives": "E",
+       "note": "oriental means eastern, and E is the abbreviation for east or eastern"
+      },
+      {
+       "words": "country",
+       "at": 19,
+       "gives": "LAND",
+       "note": "a land is a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deer has come from somewhere in the Far East.",
+     "walkthrough": "The animal is strictly an African antelope, so 'Deer' is a loose description, and nothing about it is Asian.",
+     "definitionFit": "It is a large antelope with spiral horns, loosely classed here with similar hoofed animals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "oriental"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +252,31 @@
     "text": "Vulgarly amused before press?",
     "enumeration": "7"
    },
-   "solution": "CREASED"
+   "solution": "CREASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vulgarly amused",
+      "at": 0,
+      "meaning": "a slangy way to say made helpless with laughter"
+     },
+     {
+      "text": "before press?",
+      "at": 16,
+      "meaning": "the state clothes are in before an iron has been used on them"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone laughs coarsely in front of journalists.",
+     "walkthrough": "'Press' suggests newspapers, but it is what an iron does. 'Vulgarly' marks the first sense as slang.",
+     "definitionFit": "In British slang it means doubled up with laughter, and clothes that need ironing are in this wrinkled state."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "press"
+    }
+   }
   },
   {
    "number": 5,
@@ -160,7 +315,70 @@
      }
     ]
    },
-   "solution": "CREAMCAKE"
+   "solution": "CREAMCAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to eat at tea",
+      "at": 42,
+      "note": "the words describe something to be eaten, so the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a piece",
+         "at": 7,
+         "note": "a piece is only part of something, so just the opening stretch of the word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Create",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 24,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "create",
+         "at": 17,
+         "gives": "MAKE",
+         "note": "to make is to create"
+        },
+        {
+         "words": "a hundred",
+         "at": 30,
+         "gives": "C",
+         "note": "C is the Roman numeral for 100"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to make around a hundred snacks for the tea table.",
+     "walkthrough": "'Create' appears twice and works differently each time, once for its own letters and once for its meaning. Tea here is the British afternoon meal.",
+     "definitionFit": "It is a rich, sweet treat served with an afternoon cuppa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +392,47 @@
     "text": "Window, one in city south of Moscow",
     "enumeration": "5"
    },
-   "solution": "ORIEL"
+   "solution": "ORIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Window",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "city south of Moscow",
+       "at": 15,
+       "gives": "OREL",
+       "note": "Orel is a Russian city some 200 miles from the capital"
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A window is to be seen in a Russian city.",
+     "definitionFit": "It is a projecting bay, supported on brackets, on the upper floor of a building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 8,
@@ -188,7 +446,40 @@
     "text": "Product of Sky — add it to grasshoppers",
     "enumeration": "8"
    },
-   "solution": "KATYDIDS"
+   "solution": "KATYDIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grasshoppers",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Product of",
+       "at": 0,
+       "note": "a product is something made out of raw material, so the letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sky — add it",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A satellite television offering is to be added to some insects.",
+     "walkthrough": "Sky is a British satellite broadcaster, which makes 'Product of Sky' sound like a programme.",
+     "definitionFit": "These are North American bush crickets, named after the sound they make."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sky"
+    }
+   }
   },
   {
    "number": 9,
@@ -208,7 +499,58 @@
      }
     ]
    },
-   "solution": "BEEEATER"
+   "solution": "BEEEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insectivorous bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lose",
+       "at": 41,
+       "note": "to lose something is to be without it, so a part is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "warden of Tower",
+       "at": 25,
+       "gives": "BEEFEATER",
+       "note": "a Beefeater is a Yeoman Warder at the Tower of London"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "some",
+         "at": 46,
+         "note": "some means only a part is wanted, here just the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "face",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird that feeds on insects embarrasses a guard at the Tower of London.",
+     "walkthrough": "'Lose face' means to be humiliated, but here only a part of 'face' goes missing. The Tower is the Tower of London, whose ceremonial guards have a well-known nickname.",
+     "definitionFit": "This colourful bird catches and feeds on stinging insects in flight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "face"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +564,40 @@
     "text": "Make portraits of Zeno and Epictetus",
     "enumeration": "6"
    },
-   "solution": "DEPICT"
+   "solution": "DEPICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make portraits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 15,
+       "note": "of can mean out of, so the letters are taken from inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Zeno and Epictetus",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist is asked to paint two ancient Greek philosophers.",
+     "walkthrough": "Both names are Stoic philosophers, but neither matters as a person: only the spelling counts.",
+     "definitionFit": "To make a portrait is to represent someone in a picture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 11,
@@ -246,7 +621,59 @@
    "group": [
     "11-down",
     "20-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rude snub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fear",
+       "at": 18,
+       "gives": "DREAD",
+       "note": "dread is great fear"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "opus",
+         "at": 29,
+         "gives": "OP",
+         "note": "op. is the abbreviation for opus, a numbered musical work"
+        },
+        {
+         "words": "500",
+         "at": 34,
+         "gives": "D",
+         "note": "D is the Roman numeral for 500"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An impolite rebuff shows someone's anxiety over a composer's five-hundredth work.",
+     "walkthrough": "'Opus 500' looks like one numbered musical work, and 'about' like 'concerning'; each has a separate job.",
+     "definitionFit": "It is an offensive way to tell someone to get lost."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 12,
@@ -260,7 +687,44 @@
     "text": "Anonymous friend gets egg like this",
     "enumeration": "5"
    },
-   "solution": "FRIED"
+   "solution": "FRIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "egg like this",
+      "at": 22,
+      "note": "the words point to a way of cooking an egg, so the answer is a describing word"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Anonymous",
+       "at": 0,
+       "note": "anonymous means having no name, and N is the abbreviation for name, so that letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friend",
+       "at": 10
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unnamed pal is handed an egg cooked in a particular way.",
+     "walkthrough": "'Like this' leaves the solver to name the style of cooking; several neighbouring clues use the same phrase for other styles.",
+     "definitionFit": "It is a common way to cook an egg, in hot fat in a pan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Anonymous"
+    }
+   }
   },
   {
    "number": 13,
@@ -274,7 +738,30 @@
     "text": "Competed irregularly for eggs like this",
     "enumeration": "9"
    },
-   "solution": "SCRAMBLED"
+   "solution": "SCRAMBLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Competed irregularly",
+      "at": 0,
+      "meaning": "struggled with rivals in a disorderly rush, as people do for seats"
+     },
+     {
+      "text": "eggs like this",
+      "at": 25,
+      "meaning": "the words point to a style of cooking in which eggs are beaten and stirred in the pan"
+     }
+    ],
+    "explanation": {
+     "surface": "Contestants broke the rules to win eggs cooked in a certain way.",
+     "walkthrough": "'Irregularly' looks like an anagram signal, but no fodder here has the right letters; it describes a disorderly contest.",
+     "definitionFit": "People who jostled chaotically for something did this, and eggs beaten and stirred over heat are served this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "irregularly"
+    }
+   }
   },
   {
    "number": 14,
@@ -288,7 +775,49 @@
     "text": "Fuel in place of flowers for eggs like this",
     "enumeration": "6"
    },
-   "solution": "BOILED"
+   "solution": "BOILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eggs like this",
+      "at": 29,
+      "note": "the words point to a way of cooking eggs, so the answer is a describing word"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place of flowers",
+       "at": 8,
+       "gives": "BED",
+       "note": "a bed is a plot in a garden where flowers grow"
+      },
+      {
+       "words": "Fuel",
+       "at": 0,
+       "gives": "OIL",
+       "note": "oil is burned as a fuel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fuel is used instead of flowers to get eggs cooked a certain way.",
+     "walkthrough": "'In place of' reads as 'instead of'; split it, and 'place of flowers' is a spot in the garden.",
+     "definitionFit": "Eggs cooked in their shells in bubbling water are described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 15,
@@ -308,7 +837,46 @@
      }
     ]
    },
-   "solution": "LILYWHITE"
+   "solution": "LILYWHITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without reproach",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 14,
+       "note": "to change is to alter, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "they will",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is going to be reformed until nobody can find fault with them.",
+     "walkthrough": "'One' joins the letters to be mixed only after it has become a numeral.",
+     "definitionFit": "Someone whose character is spotless and pure is beyond criticism."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 16,
@@ -322,7 +890,30 @@
     "text": "Stole eggs like this",
     "enumeration": "7"
    },
-   "solution": "POACHED"
+   "solution": "POACHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stole",
+      "at": 0,
+      "meaning": "took game or fish illegally from someone else's land"
+     },
+     {
+      "text": "eggs like this",
+      "at": 6,
+      "meaning": "the words point to a style of cooking in which eggs are cooked without their shells in simmering water"
+     }
+    ],
+    "explanation": {
+     "surface": "A thief made off with eggs of a particular kind.",
+     "walkthrough": "The clue reads as one theft of eggs; cut it after the first word and each part means the same word.",
+     "definitionFit": "Someone who took game illegally did this, and eggs cooked shell-less in simmering water are served this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stole"
+    }
+   }
   },
   {
    "number": 17,
@@ -346,7 +937,45 @@
      }
     ]
    },
-   "solution": "HUEANDCRY"
+   "solution": "HUEANDCRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uproar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one colour",
+       "at": 13,
+       "gives": "HUE",
+       "note": "a hue is a colour"
+      },
+      {
+       "words": "and",
+       "at": 24
+      },
+      {
+       "words": "shed tears",
+       "at": 28,
+       "gives": "CRY",
+       "note": "to cry is to shed tears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commotion turns somebody pale and makes them weep.",
+     "walkthrough": "The phrase was once a legal term for the shouting raised in pursuit of a criminal.",
+     "definitionFit": "It is a loud public outcry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
+   }
   },
   {
    "number": 18,
@@ -360,7 +989,35 @@
     "text": "A divisive pair?",
     "enumeration": "8"
    },
-   "solution": "SCISSORS"
+   "solution": "SCISSORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A divisive pair?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A divisive pair",
+       "at": 0,
+       "note": "divisive can be taken literally, as good at cutting things apart, and a pair can be one tool with two blades"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people cause trouble and set others against each other.",
+     "walkthrough": "'Divisive' suggests stirring up discord, but the dividing is physical, and the pair is one object, as with trousers.",
+     "definitionFit": "This tool is spoken of as a pair, and its two blades divide paper or cloth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "divisive"
+    }
+   }
   },
   {
    "number": 19,
@@ -374,7 +1031,31 @@
     "text": "Eggs like this are spoiled",
     "enumeration": "7"
    },
-   "solution": "CODDLED"
+   "solution": "CODDLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eggs like this",
+      "at": 0,
+      "meaning": "the words point to a style of cooking in which eggs are heated gently in water just below boiling"
+     },
+     {
+      "text": "spoiled",
+      "at": 19,
+      "meaning": "pampered or overindulged, as a child may be"
+     }
+    ],
+    "explanation": {
+     "surface": "Eggs of this sort have gone bad.",
+     "walkthrough": "'Spoiled' suggests rotten eggs, but it is the sense used of a pampered child.",
+     "definitionFit": "Eggs cooked gently in water below boiling are described this way, and so is a pampered child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spoiled"
+    }
+   }
   },
   {
    "number": 20,
@@ -401,7 +1082,42 @@
     "text": "Americans have eggs like this in 'ouse that's rented",
     "enumeration": "6"
    },
-   "solution": "OMELET"
+   "solution": "OMELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Americans have eggs like this",
+      "at": 0,
+      "note": "the words point to an egg dish in its American spelling, so the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "'ouse",
+       "at": 33,
+       "gives": "OME",
+       "note": "a house is a home, and the dropped H in the clue tells you to drop it from home too"
+      },
+      {
+       "words": "that's rented",
+       "at": 39,
+       "gives": "LET",
+       "note": "a property that is rented is let"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Americans in a rented Cockney house eat eggs in a particular way.",
+     "walkthrough": "The dropped H is a feature of Cockney, the London working-class accent. 'Americans' matters because British spelling adds TE at the end.",
+     "definitionFit": "It is the usual US spelling of a dish of beaten eggs cooked flat in a pan and often folded."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Americans"
+    }
+   }
   },
   {
    "number": 21,
@@ -421,7 +1137,43 @@
      }
     ]
    },
-   "solution": "OILWELL"
+   "solution": "OILWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lubricate copiously?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lubricate",
+       "at": 0,
+       "gives": "OIL",
+       "note": "to oil is to lubricate"
+      },
+      {
+       "words": "copiously",
+       "at": 10,
+       "gives": "WELL",
+       "note": "well can mean thoroughly or generously, as in stir well"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A mechanic is told to be generous with the grease.",
+     "walkthrough": "The question mark warns of the pun: the answer is a thing, a drilled shaft, although the clue is worded as an instruction.",
+     "definitionFit": "Taken as a verb and an adverb it is advice to grease thoroughly; as a noun it is a shaft yielding petroleum."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lubricate"
+    }
+   }
   },
   {
    "number": 22,
@@ -445,7 +1197,35 @@
    "group": [
     "22-down",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time for raised hands?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Time for raised hands",
+       "at": 0,
+       "note": "the hands can belong to a clock face, where both point straight up at a certain hour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is the moment for people to put their hands up, to vote or surrender.",
+     "walkthrough": "The hands belong to a clock, not to voters or pupils.",
+     "definitionFit": "At noon or midnight both the hour hand and the minute hand point straight up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hands"
+    }
+   }
   },
   {
    "number": 23,
@@ -459,7 +1239,30 @@
     "text": "Eccentric American to apply reverse spin?",
     "enumeration": "9"
    },
-   "solution": "SCREWBALL"
+   "solution": "SCREWBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eccentric American",
+      "at": 0,
+      "meaning": "a US slang word for an oddball"
+     },
+     {
+      "text": "to apply reverse spin?",
+      "at": 19,
+      "meaning": "the words point to a baseball pitch thrown with spin opposite to that of a curveball"
+     }
+    ],
+    "explanation": {
+     "surface": "An oddball from the United States is about to put backspin on something.",
+     "walkthrough": "'American' marks the first sense as US slang; the second comes from baseball, where the name is that of a pitch.",
+     "definitionFit": "In American slang it is an oddball, and in baseball it is a pitch that spins the opposite way to a curveball."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spin"
+    }
+   }
   },
   {
    "number": 24,
@@ -473,7 +1276,40 @@
     "text": "Repeat dealing with dog",
     "enumeration": "5"
    },
-   "solution": "RECUR"
+   "solution": "RECUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dealing with",
+       "at": 7,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "dog",
+       "at": 20,
+       "gives": "CUR",
+       "note": "a cur is a mongrel or bad-tempered dog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has to handle a dog all over again.",
+     "definitionFit": "To happen again is to repeat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dealing"
+    }
+   }
   },
   {
    "number": 25,
@@ -487,7 +1323,60 @@
     "text": "We returned after having something wrong with tendon",
     "enumeration": "5"
    },
-   "solution": "SINEW"
+   "solution": "SINEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tendon",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after having",
+       "at": 12,
+       "note": "after tells you that this piece follows the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something wrong",
+       "at": 25,
+       "gives": "SIN",
+       "note": "a sin is a wrongful act"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 3,
+         "note": "returned means came back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "We",
+         "at": 0,
+         "gives": "WE",
+         "note": "the clue's own word, used as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group came back because one of them had an injured tendon.",
+     "walkthrough": "'Something wrong with tendon' reads as an injury; end the phrase at 'wrong', and it is a moral failing.",
+     "definitionFit": "It is the tough tissue joining muscle to bone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 25,
@@ -501,7 +1390,36 @@
     "text": "Material for chair?",
     "enumeration": "5"
    },
-   "solution": "SATIN"
+   "solution": "SATIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SAT IN",
+     "parts": [
+      {
+       "words": "for chair",
+       "at": 9,
+       "note": "the words suggest what a chair is there for, and how it is used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An upholsterer wonders which fabric to use on a seat.",
+     "walkthrough": "It looks like a question about upholstery; stop after the first word, and the rest describes using the furniture.",
+     "definitionFit": "It is a glossy fabric, often of silk, used for dresses and linings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Material"
+    }
+   }
   },
   {
    "number": 26,
@@ -515,7 +1433,47 @@
     "text": "Flower of gold with a number concealed",
     "enumeration": "6"
    },
-   "solution": "ORCHID"
+   "solution": "ORCHID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gold",
+       "at": 10,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      },
+      {
+       "words": "a number",
+       "at": 20,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      },
+      {
+       "words": "concealed",
+       "at": 29,
+       "gives": "HID",
+       "note": "hid means concealed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golden bloom has a number tucked away inside it.",
+     "walkthrough": "'Concealed' looks like a sign of a word tucked inside the clue, but it simply supplies a synonym.",
+     "definitionFit": "It is a plant prized for its showy, exotic blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "concealed"
+    }
+   }
   },
   {
    "number": 27,
@@ -529,7 +1487,40 @@
     "text": "Let vicar reform, becoming upright",
     "enumeration": "8"
    },
-   "solution": "VERTICAL"
+   "solution": "VERTICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "upright",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reform",
+       "at": 10,
+       "note": "to reform is to form again, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let vicar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman should be allowed to mend his ways and turn honest.",
+     "walkthrough": "'Upright' suggests moral honesty in the story, but it is meant physically.",
+     "definitionFit": "Something standing straight up, at right angles to the ground, is upright."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upright"
+    }
+   }
   },
   {
    "number": 28,
@@ -543,7 +1534,30 @@
     "text": "Long letter giving smooth finish",
     "enumeration": "6"
    },
-   "solution": "SCREED"
+   "solution": "SCREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long letter",
+      "at": 0,
+      "meaning": "a lengthy and often tedious piece of writing"
+     },
+     {
+      "text": "smooth finish",
+      "at": 19,
+      "meaning": "a levelled layer of mortar spread over a floor"
+     }
+    ],
+    "explanation": {
+     "surface": "A lengthy piece of correspondence ends elegantly.",
+     "walkthrough": "The second sense comes from the building trade: a layer of cement or mortar that levels a floor before tiles or carpet go down.",
+     "definitionFit": "It can be a tediously long piece of writing, or the levelling layer spread over a concrete floor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finish"
+    }
+   }
   },
   {
    "number": 29,
@@ -556,6 +1570,59 @@
    "clue": {
     "text": "Left insect in cow house in Malawi",
     "enumeration": "8"
+   },
+   "solution": "BLANTYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Malawi",
+      "at": 25,
+      "note": "the words say where the place is, so the answer is a city found there"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cow house",
+       "at": 15,
+       "gives": "BYRE",
+       "note": "a byre is a shed for cattle"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Left",
+         "at": 0,
+         "gives": "L"
+        },
+        {
+         "words": "insect",
+         "at": 5,
+         "gives": "ANT",
+         "note": "an ant is an insect"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone abandoned a bug in a cattle shed in Africa.",
+     "walkthrough": "'Left' reads as 'abandoned', but it is the direction. The definition gives only the country in which the place lies.",
+     "definitionFit": "It is a major commercial city in the south of the African country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
    }
   }
  ]
