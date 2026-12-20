@@ -976,5 +976,79 @@ def main(argv):
     return status
 
 
+#: AGREE_SPELLED (agreed_whole; read-time and whole_now, any paper whose page has its columns' cached lines). A light the page holds blank, one
+#: a suspect word or a cut holds, or one that reads as a clue is lacking its opening, is laid the clue both RapidOCR readers print whole
+#: (`pooled`: in some window, closed by the light's count) when the two spell it alike letter for letter, spacing, case and marks aside. The
+#: readers differ only where one ran words together ("needsa", "ofmaterial": the `ch` reader) and the other spaced them; `better_spelled`
+#: picks the spaced text, which stands only when no word of it is one the lexicon lacks (the lexicon and the letters agreed are the two
+#: witnesses). Mend_text refuses a spacing-only edit and wants two readers to carry the SAME edit, so a clue one reader spaced right and the
+#: other glued was held for ever. No count, year or paper is named. Left alone: a light two different whole clues spell (a window that took a
+#: neighbour's line), a text that opens small (the clue's start is lost), a figure that is no cross-reference, a clue another light holds,
+#: a held clue whose first word the agreed text does not open with (another clue's line), and a text under two words.
+AGREE_SPELLED = True
+_XREF = re.compile(r"^(?:across|down|ac\.?|dn\.?)$", re.IGNORECASE)
+
+
+def _figures_ok(text):
+    """Whether every figure of `text` is a cross-reference ("8 down") or part of a word-and-figure token the clue prints ("1945")."""
+    toks = text.split()
+    for i, t in enumerate(toks):
+        if re.fullmatch(r"\d+", t.strip(".,;:!?\"'")) and not (i + 1 < len(toks) and _XREF.match(toks[i + 1].strip(".,;:!?\"'()"))):
+            return False
+    return True
+
+
+def agreed_whole(puzzle, flagged, pool=None, crops=None):
+    """{light id: (new clue text, held text)} of the lights of `flagged` (ids of lights blank, suspect or cut) that AGREE_SPELLED lays: one
+    clue both readers of `pool` (pooled's, taken from the page's cached lines when None) print whole, spelled alike, whose spaced
+    version `better_spelled` picks and no word of which the lexicon lacks."""
+    import ocr_clues
+    if not AGREE_SPELLED:
+        return {}
+    pool = pooled(puzzle, crops) if pool is None else pool
+    byid = {entry_id(e): e for e in puzzle.get("entries") or ()}
+    texts = {lid: ((e.get("clue") or {}).get("text") or "") for lid, e in byid.items()}
+    out = {}
+    for lid in flagged:
+        by = pool.get(lid) or {}
+        if lid not in byid or any(w not in by for w in READERS):
+            continue
+        pairs = [(a, b) for a in by[READERS[0]] for b in by[READERS[1]] if _spelled(a) and _spelled(a) == _spelled(b)]
+        if not pairs:
+            continue
+        whole = {_spelled(a) for a, _ in pairs}
+        top = max(whole, key=len)
+        if any(not top.startswith(k) for k in whole):
+            continue  # two different whole clues: a window that took a neighbour's line
+        seen = {_spelled(t) for ts in by.values() for t in ts}
+        if any(len(k) > len(top) and k.startswith(top) for k in seen) or (texts[lid] and _spelled(texts[lid]).startswith(top)
+                                                                        and len(_spelled(texts[lid])) > len(top)):
+            continue  # a window's edge cut it: a reader's longer line, or the held clue, runs past what the two agree on
+        held = texts[lid]
+        if not held or not top.startswith(_spelled(held)):
+            continue  # the held words are the third witness: the readers add spaces or a tail to them, never other words (a blank light, a
+            # spliced or reordered clue is no mend: both readers share their pixels and a window's stitching)
+        best = better_spelled([t for a, b in pairs if _spelled(a) == top for t in (a, b)])
+        held = texts[lid]
+        mine = units(best)
+        if len(mine) < 2 or best[:1].islower() or ocr_clues.suspect(best) or not _figures_ok(best) or best == held:
+            continue
+        if held and (not units(held) or units(held)[0][0] != mine[0][0]):
+            continue
+        if any(_spelled(t) == top for k, t in texts.items() if k != lid):
+            continue
+        if any(re.search(r"[\"()]", t.strip("\"'(),.;:!?")) or re.search(r"[A-Za-z]\.[a-z]{2,}", t) for t in best.split()):
+            continue  # a quote, a bracket or a stop inside one token: words run together, not words spaced
+        hyphened = {_key(t) for t in best.split() if re.search(r"\w-\w", t)}
+        if any(not hyphened <= {_key(w) for w in x.split() if re.search(r"\w-\w", w)}
+               for x in (y for a, b in pairs if _spelled(a) == top for y in (a, b))):
+            continue  # a hyphen only one reader prints is a speck, not the print's mark
+        clue = byid[lid].get("clue") or {}
+        if ocr_clues.unfit(best, clue.get("enumeration"), byid[lid].get("length")):
+            continue  # the filer's own gate for a laid clue (a stop glued to a word, a stray mark, a count that does not fit)
+        out[lid] = (best, held)
+    return out
+
+
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

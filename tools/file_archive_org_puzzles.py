@@ -32859,6 +32859,7 @@ def whole_now(puzzle, key, reading=None):
     if count_faults(puzzle):
         puzzle, _ = linked_by_count(puzzle)
     puzzle = cut_mended_puzzle(puzzle, key)
+    puzzle, _ = agreed_mended_puzzle(puzzle)
     return filing_whole(puzzle, {"cutClues": cuts_of(key, puzzle)})
 
 
@@ -32870,6 +32871,30 @@ def cut_mended_puzzle(puzzle, key):
         return puzzle
     return {**puzzle, "entries": [{**e, "clue": {**e["clue"], "text": mended[f"{e['number']}-{e.get('direction')}"]}}
                                   if f"{e.get('number')}-{e.get('direction')}" in mended else e for e in puzzle["entries"]]}
+
+
+#: AGREE_SPELLED_MEND (read-time: decide(), whole_now, reading_whole; no scan, solution or key reads it): see mend_garbled_clues.AGREE_SPELLED.
+AGREE_SPELLED_MEND = True
+
+
+def agreed_mended_puzzle(puzzle):
+    """(`puzzle` with each blank, suspect or cut clue of it that mend_garbled_clues.agreed_whole lays laid, {light: its new text}): the clue
+    both cached RapidOCR readers print whole and spell alike, where the held words are the head of it and only their spacing or tail was
+    lost ("needsa change" for "needs a change", "this win" for "this winter"). `puzzle` itself where none."""
+    import mend_garbled_clues as mg
+    if not AGREE_SPELLED_MEND or not puzzle.get("entries") or not puzzle.get("date") or puzzle.get("number") is None:
+        return puzzle, {}
+    key = f"{puzzle['date']}_{puzzle['number']}"
+    flagged = [entry_id(e) for e in puzzle["entries"]
+               if not (e.get("clue") or {}).get("text")
+               or ocr_clues.suspect(e["clue"]["text"], printed=e["clue"].get("asPrinted") or ())]
+    flagged += [c for c in cuts_of(key, puzzle) if c not in flagged]
+    got = mg.agreed_whole(puzzle, flagged) if flagged else {}
+    if not got:
+        return puzzle, {}
+    return {**puzzle, "entries": [
+        {**e, "clue": {k: v for k, v in {**e["clue"], "text": got[entry_id(e)][0]}.items() if k not in ("asPrinted", "missing")}}
+        if entry_id(e) in got else e for e in puzzle["entries"]]}, {k: v[0] for k, v in got.items()}
 
 
 def last_reading(pid):
@@ -45938,6 +45963,14 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
         puzzle, linked = linked_by_count(puzzle)
         if linked:
             verdict["linkedByCount"] = linked
+    # AGREE_SPELLED_MEND: a blank, suspect or cut clue whose head the held words keep, both cached readers print whole and spell alike.
+    if not verdict.get("answersOnly"):
+        try:
+            puzzle, agreed = agreed_mended_puzzle(puzzle)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+            agreed = {}  # the reading stands as it was
+        if agreed:
+            verdict["agreedSpelled"] = agreed
     # JOIN_UNFILED: a reading short of clues that fills a light the stored unfiled copy leaves blank is taken with the copy's own clues.
     if puzzles and not verdict.get("answersOnly") and (not complete(puzzle) or verdict.get("cutClues")):
         try:
@@ -46890,6 +46923,7 @@ def reading_whole(reading, copy, key):
     if count_faults(reading):
         reading, _ = linked_by_count(reading)
     reading = cut_mended_puzzle(reading, key)  # the read's edge_extended laid these before it judged the cut clues
+    reading, _ = agreed_mended_puzzle(reading)
     verdict = {}
     if cut := cuts_of(key, reading):
         verdict["cutClues"], verdict["cutKey"] = cut, key
