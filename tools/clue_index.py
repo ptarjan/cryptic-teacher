@@ -126,6 +126,9 @@ REPRINTS = {
         (("telegraph-26049", "telegraph-26216"), "rerun, one clue reworded"),
         (("times-27331", "times-29539"), "Times rerun, five clues reworded"),
         (("book-42056", "sundaytimes-2244"), "Penguin Book of Sunday Times Crosswords vol 1 No 56, reprinting the Sunday Times of 1968-02-18 (the book rewords three clues)"),
+        (("book-23031", "telegraph-19743"), "Telegraph of 1989-07-12, reprinted as Big Book of Brain Sharpener vol 1 No 31 (the book's OCR cuts clues, e.g. 6 down)"),
+        (("book-23112", "telegraph-19899"), "Telegraph of 1990-01-12, reprinted as Big Book of Brain Sharpener vol 1 No 112 (the book's OCR cuts six clues short)"),
+        (("book-42053", "sundaytimes-2262"), "Penguin Book of Sunday Times Crosswords vol 1 No 53, reprinting the Sunday Times of 1968-06-23 (the book revises a few clues, e.g. 1 and 10 across)"),
     )
 }
 # Series that bought another paper's puzzles and printed them weeks later:
