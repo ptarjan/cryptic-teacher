@@ -202,6 +202,9 @@ PLAN_SHARE = 0.8
 # burn rushes the meter (and wakes the room to reset) only with two or more free, and with one
 # or none it paces the meter to the natural reset, the held one left for him to use by hand.
 MANUAL_RESERVE = 1
+# Owner 12-20: "I do want to use all my resets". The count starts afresh on 22 Dec at
+# 14:00 ABT, so one held past then is lost: none is held in this span (epochs).
+SPEND_ALL = (1797768000, 1797969600)
 # Owner 11-18: "Careful with spend you're overshooting". Rushing within a day of the
 # natural reset just spends a manual reset for a few hours of quota, so pace instead.
 RUSH_MIN_H = 24
@@ -543,8 +546,13 @@ def capped_slots(slots, anchor):
     return slots if anchor is None else list(slots[:anchor])
 
 
+def reserve_at(now):
+    """The manual resets held back at `now`: MANUAL_RESERVE, none during SPEND_ALL."""
+    return 0 if SPEND_ALL[0] <= now < SPEND_ALL[1] else MANUAL_RESERVE
+
+
 def spendable(slots, reserve=None):
-    """The slots the burn may plan on: all but the last MANUAL_RESERVE, which stay
+    """The slots the burn may plan on: all but the last `reserve` (reserve_at), which stay
     the owner's (11-08: "always aim to have one reset available")."""
     keep = MANUAL_RESERVE if reserve is None else reserve
     return list(slots[:max(0, len(slots) - keep)])
@@ -608,9 +616,10 @@ def rush_choice(left, until, now, away=None):
                        f"no manual resets planned")
     if until - now < RUSH_MIN_H * 3600:
         return False, f"pacing to {abt(until)} reset; {tally}; natural reset near"
-    if left > MANUAL_RESERVE:
+    reserve = reserve_at(now)
+    if left > reserve:
         return True, f"rushing; {tally}"
-    held = f"; {min(left, MANUAL_RESERVE)} kept in reserve" if left and MANUAL_RESERVE else ""
+    held = f"; {min(left, reserve)} kept in reserve" if left and reserve else ""
     return False, f"pacing to {abt(until)} reset; {tally}{held}"
 
 
@@ -1479,7 +1488,8 @@ def show_resets():
     away = owner_away(now)
     natural = no_manual_resets(home, now)
     anchor = known_left(_read(anchor_path()), used, now)
-    slots = [] if natural else spendable(capped_slots(reset_slots(used, now, until), anchor))
+    slots = [] if natural else spendable(capped_slots(reset_slots(used, now, until), anchor),
+                                        reserve_at(now))
     bridge, rate, fit = bridge_spend(home, (_read(home / ".prereset.debug.log") or "").splitlines(),
                                      now, hours_left)
     cap = capacity_rate(mem_cap(room_meminfo(_read("/proc/meminfo")), burn_rss_kb(),
@@ -1646,7 +1656,8 @@ def width(arg=None, floor=1):
             used = manual_resets(_read(weekly_usage.SAMPLE_CSV_PATH), now - RESET_SPAN_S)
             natural = no_manual_resets(home, now)
             anchor = known_left(_read(anchor_path()), used, now)
-            slots = [] if natural else spendable(capped_slots(reset_slots(used, now, until), anchor))
+            slots = [] if natural else spendable(capped_slots(reset_slots(used, now, until), anchor),
+                                              reserve_at(now))
             plan = reset_plan(pct, now, until, slots, capacity_rate(mem, rate, bridge), sleep)
             if plan[0]:
                 aim_h = max(AIM_MIN_H, (plan[1] - now) / 3600)
@@ -2054,6 +2065,11 @@ def width_self_test():
         if got != want:
             print(f"FAIL rush_choice({left}) = {got!r}, want {want!r}", file=sys.stderr)
             bad += 1
+    # 12-20: the last one goes too, until the count starts afresh.
+    got = [rush_choice(1, SPEND_ALL[1] + 2 * 86400, t)[0] for t in (SPEND_ALL[0] - 1, *SPEND_ALL)]
+    if got != [False, True, False]:
+        print(f"FAIL the last reset is spendable only during SPEND_ALL: {got!r}", file=sys.stderr)
+        bad += 1
     # 11-18: within RUSH_MIN_H of the natural reset, never rush, whatever is left.
     want = (False, f"pacing to {abt(when)} reset; 5 of {MANUAL_RESETS} manual resets left; natural reset near")
     got = rush_choice(5, when, when - 4 * 3600)
