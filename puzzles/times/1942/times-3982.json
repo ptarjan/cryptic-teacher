@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-17",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "ARCHENEMIES",
    "1-down": "ASSESSING",
@@ -43,12 +43,22 @@
    "20-down": "RHENISH",
    "22-across": "WYANDOTTES",
    "23-down": "ALLOA",
-   "24-across": "SIRI",
+   "24-across": "SIBI",
    "26-across": "ELLEN",
-   "27-across": "CHINASHOD",
+   "27-across": "CHINASHOP",
    "28-across": "ANAESTHETIC"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "SUVLA",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +72,35 @@
     "text": "One's bridge opponents are not necessarily",
     "enumeration": "11"
    },
-   "solution": "ARCHENEMIES"
+   "solution": "ARCHENEMIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's bridge opponents are not necessarily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One's bridge opponents are not necessarily",
+       "at": 0,
+       "note": "a bridge can be a card game or a curved structure; the players against you at the table need not be bitter foes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people sitting against you at the card table may still be friends.",
+     "walkthrough": "The clue is an unfinished sentence, and the answer completes it. A bridge is also a curved span, which gives the first part of the answer a second meaning.",
+     "definitionFit": "Card-table rivals are only playing against you; chief foes hate you in earnest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bridge"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +114,36 @@
     "text": "Donkeys try to emulate 13",
     "enumeration": "9"
    },
-   "solution": "ASSESSING"
+   "solution": "ASSESSING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Donkeys",
+       "at": 0,
+       "gives": "ASSES",
+       "note": "asses are donkeys"
+      },
+      {
+       "words": "try to emulate 13",
+       "at": 8,
+       "gives": "SING",
+       "note": "13 down is an opera star, so copying her means performing a song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some animals have ambitions to match the performance at 13 down.",
+     "walkthrough": "No word here defines the whole answer; the clue only builds it. '13' points to another light, whose answer tells you what kind of performance is meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "emulate"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +157,35 @@
     "text": "Monkshood but not aconite",
     "enumeration": "4"
    },
-   "solution": "COWL"
+   "solution": "COWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monkshood but not aconite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Monkshood but not aconite",
+       "at": 0,
+       "note": "monkshood is another name for the poisonous plant aconite; rule the plant out and the word splits into its two everyday parts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener distinguishes one poisonous plant from another.",
+     "walkthrough": "'Monkshood' looks like the plant, but 'not aconite' rules that out. Read it as something worn by a monk.",
+     "definitionFit": "It is the head covering attached to a friar's habit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Monkshood"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +199,31 @@
     "text": "Ablutionary humbug",
     "enumeration": "7"
    },
-   "solution": "EYEWASH"
+   "solution": "EYEWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ablutionary",
+      "at": 0,
+      "meaning": "to do with washing, here a lotion for bathing part of the face"
+     },
+     {
+      "text": "humbug",
+      "at": 12,
+      "meaning": "nonsense or insincere talk, in old-fashioned slang"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone talks hypocritical nonsense about washing.",
+     "walkthrough": "'Ablutionary' is an adjective, standing loosely for something used in washing. In Britain 'humbug' is also a mint sweet, but here it is nonsense.",
+     "definitionFit": "The word names a cleansing lotion for sore lids, and is also dated slang for nonsense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "humbug"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,10 +234,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "One God, one law, one \"(Tennyson)",
+    "text": "\"One God, one law, one —\" (Tennyson)",
     "enumeration": "7"
    },
-   "solution": "ELEMENT"
+   "solution": "ELEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One God, one law, one —\" (Tennyson)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One God, one law, one —\" (Tennyson)",
+       "at": 1,
+       "note": "a quotation with its last word missing, from the closing lines of the poem In Memoriam"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Victorian verse breaks off before its final word.",
+     "walkthrough": "This is a pure quotation clue. The poem continues 'And one far-off divine event, To which the whole creation moves'.",
+     "definitionFit": "Tennyson's line ends with this word, meaning a basic substance."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +287,35 @@
      }
     ]
    },
-   "solution": "ISLEOFDOGS"
+   "solution": "ISLEOFDOGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skye? Newfoundland?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Skye? Newfoundland?",
+       "at": 0,
+       "note": "each name is a place surrounded by sea, and each is also a breed: the Skye terrier and the big Newfoundland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders which of two sea-girt places is meant.",
+     "walkthrough": "The answer is a real district of east London, in a loop of the Thames. The clue takes its name literally, as land belonging to certain pets.",
+     "definitionFit": "Both places are surrounded by sea and give their names to canine breeds, so the London district's name suits either."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Skye"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +329,33 @@
     "text": "Bay of battle",
     "enumeration": "5"
    },
-   "solution": "SUVLA"
+   "solution": "SUVLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bay of battle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bay of battle",
+       "at": 0,
+       "note": "a stretch of coast where troops landed under fire, in the Gallipoli campaign of 1915"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fighting takes place on a curve of the coast.",
+     "walkthrough": "This is general knowledge with no wordplay: the place is on the Aegean coast of Turkey, where British troops landed in August 1915.",
+     "definitionFit": "It is an inlet on the Gallipoli peninsula, scene of First World War landings."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +369,35 @@
     "text": "Here one may well get the sack",
     "enumeration": "5"
    },
-   "solution": "JEREZ"
+   "solution": "JEREZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here one may well get the sack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here one may well get the sack",
+       "at": 0,
+       "note": "sack is an old name for a strong white wine from Spain, so the place is where that wine is made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In this workplace, employees are quite likely to be dismissed.",
+     "walkthrough": "'Get the sack' is British slang for losing your job. Sack is also the wine Falstaff drinks in Shakespeare, so look for a wine town.",
+     "definitionFit": "The Spanish town gave sherry its name, and sherry was once called sack."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sack"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +411,32 @@
     "text": "Hungry",
     "enumeration": "7"
    },
-   "solution": "PECKISH"
+   "solution": "PECKISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hungry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hungry",
+       "at": 0,
+       "note": "wanting something to eat, though not starving; the word needed is an informal British one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain one-word definition with no wordplay.",
+     "definitionFit": "It is colloquial British English for feeling ready for a snack."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +450,42 @@
     "text": "This is where 11 comes first",
     "enumeration": "9"
    },
-   "solution": "ELSEWHERE"
+   "solution": "ELSEWHERE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comes first",
+       "at": 17,
+       "note": "the piece it belongs to stands at the front, ahead of the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "11",
+       "at": 14,
+       "gives": "ELSE",
+       "note": "the answer to 11 across supplies these letters"
+      },
+      {
+       "words": "This is where",
+       "at": 0,
+       "gives": "WHERE",
+       "note": "the word 'where' is taken just as it is written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place is described in which number eleven wins the race.",
+     "walkthrough": "No word here defines the whole answer. 'Comes first' suggests winning, but it is about position in the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +499,30 @@
     "text": "Social dam",
     "enumeration": "5"
    },
-   "solution": "LEVEE"
+   "solution": "LEVEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Social",
+      "at": 0,
+      "meaning": "a noun here, a gathering or reception, once held by a monarch on rising from bed"
+     },
+     {
+      "text": "dam",
+      "at": 7,
+      "meaning": "a bank that holds back water, as along the Mississippi"
+     }
+    ],
+    "explanation": {
+     "surface": "A barrier across a river is used for community gatherings.",
+     "walkthrough": "'Social' looks like an adjective describing the dam, but it is a noun: a social is a party.",
+     "definitionFit": "It can be a formal reception of guests or an embankment against river floods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Social"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,10 +533,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "What see st thou In the dark backward and abysm of time? (Tempest)",
+    "text": "\"What seest thou — In the dark backward and abysm of time?\" (Tempest)",
     "enumeration": "4"
    },
-   "solution": "ELSE"
+   "solution": "ELSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What seest thou — In the dark backward and abysm of time?\" (Tempest",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What seest thou — In the dark backward and abysm of time?\" (Tempest",
+       "at": 1,
+       "note": "a quotation with one word missing after 'thou'; Prospero is asking Miranda what more she remembers of her childhood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prospero asks Miranda how far back her memory goes.",
+     "walkthrough": "This is a pure quotation clue. The speech is in Act 1, Scene 2 of Shakespeare's play.",
+     "definitionFit": "Prospero's question needs a word meaning 'besides' or 'in addition'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +586,35 @@
      }
     ]
    },
-   "solution": "TAKETOTASK"
+   "solution": "TAKETOTASK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Practical way to reprove an idler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Practical way to reprove an idler",
+       "at": 0,
+       "note": "the usual phrase for scolding someone, read literally, would lead a lazy person towards a job of work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A manager looks for a useful method of telling off a lazy worker.",
+     "walkthrough": "'Practical' is the hint to read the scolding phrase literally: the idler is actually brought to some work.",
+     "definitionFit": "The idiom means to rebuke someone, and its literal words would bring a lazy person to a job."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Practical"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +634,33 @@
      }
     ]
    },
-   "solution": "PRIMADONNA"
+   "solution": "PRIMADONNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A leading lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A leading lady",
+       "at": 0,
+       "note": "the chief female singer in an opera company, whose title is Italian"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has the principal part in a play.",
+     "walkthrough": "The clue is close to a straight translation: the Italian phrase means 'first lady'.",
+     "definitionFit": "It is the title of the chief soprano in opera."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +674,33 @@
     "text": "Not a respectful mode of address",
     "enumeration": "6"
    },
-   "solution": "SIRRAH"
+   "solution": "SIRRAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a respectful mode of address",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a respectful mode of address",
+       "at": 0,
+       "note": "an old word for speaking to an inferior, though it grew out of a polite one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being spoken to rudely.",
+     "walkthrough": "The word is familiar from Shakespeare, where masters use it to servants. It looks like the polite 'sir' with an ending, but shows contempt.",
+     "definitionFit": "It was a contemptuous way of calling a servant or a social inferior."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +714,33 @@
     "text": "For this one may look to the announcers",
     "enumeration": "7"
    },
-   "solution": "TIDINGS"
+   "solution": "TIDINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For this one may look to the announcers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For this one may look to the announcers",
+       "at": 0,
+       "note": "announcers here are broadcasters, and the clue asks what listeners wait to hear from them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Listeners rely on the people at the microphone.",
+     "walkthrough": "In 1942 the announcers would be the voices of BBC radio, on whom the nation relied for reports of the war.",
+     "definitionFit": "It is an old word for news, which radio broadcasters read out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +754,32 @@
     "text": "Into Chile (anag.)",
     "enumeration": "9"
    },
-   "solution": "NEOLITHIC"
+   "solution": "NEOLITHIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual abbreviation for anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Into Chile",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old Times puzzles sometimes gave just an anagram and its label, with nothing to define the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +793,35 @@
     "text": "Nothing like a dog-cart, however",
     "enumeration": "7"
    },
-   "solution": "GROWLER"
+   "solution": "GROWLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing like a dog-cart, however",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nothing like a dog-cart, however",
+       "at": 0,
+       "note": "a dog-cart is a light open horse-drawn carriage; the vehicle wanted is heavier and closed, but its name suggests a noise dogs make"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One kind of carriage is contrasted with a light two-wheeled one.",
+     "walkthrough": "'However' makes the point: the name sounds as if it belongs to a dog, yet the vehicle was a four-wheeled London cab, unlike the light dog-cart.",
+     "definitionFit": "It was the nickname of the old four-wheeled horse cab, and could equally name a bad-tempered hound."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dog-cart"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +835,40 @@
     "text": "Military unit not quite up to strength",
     "enumeration": "7"
    },
-   "solution": "REGIMEN"
+   "solution": "REGIMEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not quite up to strength",
+       "at": 14,
+       "note": "a body below full strength lacks some of its members, so a little is missing from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Military unit",
+       "at": 0,
+       "gives": "REGIMENT",
+       "note": "a regiment is a body of soldiers, usually under a colonel"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A body of soldiers is a few men short.",
+     "walkthrough": "No word here defines the answer, which is a course of diet or treatment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "strength"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +882,35 @@
     "text": "They are apt to be stuck-up",
     "enumeration": "7"
    },
-   "solution": "NOTICES"
+   "solution": "NOTICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are apt to be stuck-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are apt to be stuck-up",
+       "at": 0,
+       "note": "stuck-up usually means snobbish; here it is literal, fixed to a wall or board with paste or pins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people have a tendency to be snobbish.",
+     "walkthrough": "'They' suggests haughty people, but 'stuck-up' is literal and 'they' are things pinned to a board.",
+     "definitionFit": "These are announcements posted on walls and boards for people to read."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stuck-up"
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +924,33 @@
     "text": "Tract",
     "enumeration": "6"
    },
-   "solution": "REGION"
+   "solution": "REGION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tract",
+       "at": 0,
+       "note": "an expanse of land, rather than a religious pamphlet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain one-word definition with no wordplay. The other 'tract', a pamphlet, is the false trail.",
+     "definitionFit": "Both words can mean a broad area of land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tract"
+    }
+   }
   },
   {
    "number": 20,
@@ -382,7 +964,35 @@
     "text": "A hock, perhaps, but not a fetlock",
     "enumeration": "7"
    },
-   "solution": "RHENISH"
+   "solution": "RHENISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hock, perhaps, but not a fetlock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hock, perhaps, but not a fetlock",
+       "at": 0,
+       "note": "a hock is a joint in a horse's hind leg, but it is also a white wine from Germany"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sorting out the joints of a horse's leg.",
+     "walkthrough": "'Fetlock' keeps you thinking of horses, but 'not a fetlock' rules them out. In Britain hock is German white wine, named after Hochheim.",
+     "definitionFit": "It describes wine from the great German river valley, of which hock is an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hock"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,6 +1005,50 @@
    "clue": {
     "text": "She gives father the willies",
     "enumeration": "5"
+   },
+   "solution": "PIPPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0,
+      "note": "the answer is a girl's name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gives",
+       "at": 4,
+       "note": "one thing is handed over to another, so the two are put together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the willies",
+       "at": 17,
+       "gives": "PIP",
+       "note": "to give someone the pip is old British slang for annoying or upsetting them, close to giving them the willies"
+      },
+      {
+       "words": "father",
+       "at": 10,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A daughter makes her dad thoroughly nervous.",
+     "walkthrough": "The clue wants a second slang phrase of the same pattern: people can be given the willies, or given the pip.",
+     "definitionFit": "It is a woman's name, best known from Browning's poem about a girl who passes by."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "willies"
+    }
    }
   },
   {
@@ -409,7 +1063,12 @@
     "text": "Not wet days on the poultry farm",
     "enumeration": "10"
    },
-   "solution": "WYANDOTTES"
+   "solution": "WYANDOTTES",
+   "annotationWithheld": {
+    "why": "'Not wet days on the poultry farm': the answer is an anagram of 'Not wet days' defined by 'on the poultry farm' (a breed of hen), but the scan confirms the clue prints no anagram indicator",
+    "clue": "Not wet days on the poultry farm",
+    "answer": "WYANDOTTES"
+   }
   },
   {
    "number": 23,
@@ -423,7 +1082,48 @@
     "text": "Scots town spelt entirely with two vowels",
     "enumeration": "5"
    },
-   "solution": "ALLOA"
+   "solution": "ALLOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scots town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "spelt",
+       "at": 11,
+       "note": "a word is spelt by setting its parts down one after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "entirely",
+       "at": 17,
+       "gives": "ALL",
+       "note": "all can mean entirely, as in 'all alone'"
+      },
+      {
+       "words": "two vowels",
+       "at": 31,
+       "gives": "OA",
+       "note": "O and A are two of the five vowels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place in Scotland seems to have a name without consonants.",
+     "walkthrough": "The clue seems to promise a name made only of vowels, which kills most guesses. 'Entirely' has to be read as a piece of its own.",
+     "definitionFit": "It is a burgh on the north bank of the Forth, in Clackmannanshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entirely"
+    }
+   }
   },
   {
    "number": 24,
@@ -437,11 +1137,37 @@
     "text": "Geese and serpents are",
     "enumeration": "8"
    },
-   "solution": "SIRI",
+   "solution": "SIBI",
    "group": [
     "24-across",
     "25-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Geese and serpents are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Geese and serpents are",
+       "at": 0,
+       "note": "an unfinished sentence, asking for what these two creatures have in common: the noise they make"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Birds and snakes are said to have something in common.",
+     "walkthrough": "The answer is split between two lights, and completes the sentence. Think of the noise an angry goose shares with a snake.",
+     "definitionFit": "Both creatures hiss, and the adjective describes a hissing sound."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -455,7 +1181,8 @@
     "text": "See 24.",
     "enumeration": "4",
     "countFrom": "grid"
-   }
+   },
+   "solution": "LANT"
   },
   {
    "number": 26,
@@ -469,7 +1196,34 @@
     "text": "The Lady of the Lake",
     "enumeration": "5"
    },
-   "solution": "ELLEN"
+   "solution": "ELLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Lady of the Lake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Lady of the Lake",
+       "at": 0,
+       "note": "the title of a narrative poem by Sir Walter Scott, whose heroine is wanted by her first name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is the enchantress who gave King Arthur his sword.",
+     "walkthrough": "The Arthurian enchantress is Vivien or Nimue, and neither fits. The heroine of Scott's poem, set at Loch Katrine, is a Douglas.",
+     "definitionFit": "Miss Douglas is the heroine of Scott's 1810 poem of that title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lady"
+    }
+   }
   },
   {
    "number": 27,
@@ -489,7 +1243,35 @@
      }
     ]
    },
-   "solution": "CHINASHOD"
+   "solution": "CHINASHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do crockery dealers talk it between themselves ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do crockery dealers talk it between themselves ?",
+       "at": 0,
+       "note": "people in the same trade discuss work when they are together, and these ones sell cups and plates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Do people who sell plates discuss something among themselves?",
+     "walkthrough": "To 'talk shop' is to discuss your work with colleagues. Add what these dealers sell, and you have the place where they work.",
+     "definitionFit": "Crockery is sold there, and its staff might be said to talk shop."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "talk"
+    }
+   }
   },
   {
    "number": 28,
@@ -503,7 +1285,34 @@
     "text": "She can't eat I find in this",
     "enumeration": "11"
    },
-   "solution": "ANAESTHETIC"
+   "solution": "ANAESTHETIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "find in this",
+       "at": 16,
+       "note": "the solver is told to look for something else within the same letters, which means rearranging them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She can't eat I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker discovers that a woman has lost her appetite.",
+     "walkthrough": "'I' looks like the subject of 'find', but it belongs with the words before it. No word defines the answer, a drug that causes loss of feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
+   }
   }
  ]
 }
