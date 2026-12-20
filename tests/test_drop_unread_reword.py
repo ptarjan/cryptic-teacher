@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # An OCR'd clue's printedClue that rewords the feed's text by more than a misread, with no
-# "Scan reads: " evidence, on a puzzle with no scan to read: the row is taken out and the entry
-# left null, so the rest of the puzzle's check goes on (12-20: 10 of 67 burn sessions lost 2-6
+# "Scan reads: " evidence, on a puzzle with no scan to read: the row is taken out and the clue
+# withheld, so the rest of the puzzle's check goes on (12-20: 10 of 67 burn sessions lost 2-6
 # checks of their bag to the stop, none had a crop).
 #
 #     python3 tests/test_drop_unread_reword.py
@@ -50,14 +50,16 @@ try:
     try:
         AC.scan_state = lambda p: (None, False)       # a crop may exist: nothing is decided here
         write()
-        check("with a crop to look at, nothing is taken out", AC.drop_unread_rewords(path, pending, data) == [])
+        check("with a crop to look at, nothing is taken out", AC.drop_unread_rewords(path, pending, data) == {})
         AC.scan_state = lambda p: (None, True)        # certain: no page image
         write()
-        check("the reword is taken out", AC.drop_unread_rewords(path, pending, data) == [a, c])
+        check("the reword is withheld, a withheld clue loses its row",
+              AC.drop_unread_rewords(path, pending, data) == {a: "withheld", c: "row"})
     finally:
         AC.scan_state = real
     left = json.loads(pending.read_text())
-    check("its entry is a bare null", left[a] is None)
+    check("its entry is withheld with the clue and the reading quoted, not a bare null",
+          list(left[a] or {}) == ["withheld"] and repr(shown) in left[a]["withheld"] and repr(reword) in left[a]["withheld"])
     check("a withheld clue keeps its word, loses only the row", left[c] == {"withheld": "faulty"})
     check("a one-letter mend stays", "printedClue" in left[b] and left[b]["def"] == "d")
     check("a row citing the scan stays", "printedClue" in left[d])
