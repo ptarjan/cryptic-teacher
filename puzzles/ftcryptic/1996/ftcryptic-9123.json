@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 21-down",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "FORGOTTEN",
    "1-down": "FORUM",
@@ -50,8 +50,23 @@
    "25-across": "AMBULANCE",
    "27-across": "THERM",
    "28-across": "PASSENGER"
+  },
+  "looked": {
+   "21-down": {
+    "answer": "NOBLE",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "NOISE",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,10 +77,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "An injury is much sooner than an insult, as Chesterfield wrote",
+    "text": "An injury is much sooner —— than an insult, as Chesterfield wrote",
     "enumeration": "9"
    },
-   "solution": "FORGOTTEN"
+   "solution": "FORGOTTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An injury is much sooner —— than an insult, as Chesterfield wrote",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An injury is much sooner —— than an insult, as Chesterfield wrote",
+       "at": 0,
+       "note": "a quotation with one word missing: supply what happens to a wrong sooner than to a slight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer compares how long physical and verbal wounds last.",
+     "walkthrough": "The clue is a quotation to complete: Lord Chesterfield wrote it in his 18th-century letters to his son.",
+     "definitionFit": "Chesterfield's saying is that people stop remembering a harm done to them before they stop remembering a slight."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +120,48 @@
     "text": "Assembly discussing the Foreign Office over a drink",
     "enumeration": "5"
    },
-   "solution": "FORUM"
+   "solution": "FORUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assembly discussing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 39,
+       "note": "in a down entry, over means one piece stands above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Foreign Office",
+       "at": 20,
+       "gives": "FO",
+       "note": "FO is the abbreviation for the Foreign Office, the British ministry for overseas affairs"
+      },
+      {
+       "words": "a drink",
+       "at": 44,
+       "gives": "RUM",
+       "note": "rum is a spirit made from sugar cane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People at a gathering chat about British diplomats while having a tipple.",
+     "walkthrough": "'Over a drink' looks like 'while drinking'; in a down clue 'over' means 'above'.",
+     "definitionFit": "It is a public meeting place or gathering where matters are debated, as in ancient Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +175,59 @@
     "text": "Determined views of a judge cut short in time",
     "enumeration": "9"
    },
-   "solution": "REFERENDA"
+   "solution": "REFERENDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Determined views",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a judge",
+       "at": 20,
+       "gives": "REF",
+       "note": "ref is short for referee, someone who judges play"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 38,
+         "note": "in places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 41,
+         "gives": "ERA",
+         "note": "an era is a period of time"
+        },
+        {
+         "words": "cut short",
+         "at": 28,
+         "gives": "END",
+         "note": "to end something is to cut it short"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strong-minded judge is interrupted before finishing.",
+     "walkthrough": "'Cut short' looks like an instruction to trim the judge, but it is a synonym in its own right. 'Determined' means 'found out', not 'resolute'.",
+     "definitionFit": "These are public votes, by which the opinions of an electorate are ascertained."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Determined"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +241,41 @@
     "text": "Yet again spectacles are responsible for mistakes",
     "enumeration": "10"
    },
-   "solution": "OVERSIGHTS"
+   "solution": "OVERSIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mistakes",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Yet again",
+       "at": 0,
+       "gives": "OVER",
+       "note": "over can mean once more, as in starting over"
+      },
+      {
+       "words": "spectacles",
+       "at": 10,
+       "gives": "SIGHTS",
+       "note": "sights are things worth looking at"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's glasses are to blame for errors once more.",
+     "walkthrough": "'Spectacles' looks like a pair of glasses, but here they are impressive things to see.",
+     "definitionFit": "These are errors made by failing to notice something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spectacles"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +289,48 @@
     "text": "A coach for the retinue accompanying royalty",
     "enumeration": "7"
    },
-   "solution": "TRAINER"
+   "solution": "TRAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A coach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "accompanying",
+       "at": 24,
+       "note": "accompanying means going along with, so the pieces are set together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the retinue",
+       "at": 12,
+       "gives": "TRAIN",
+       "note": "a train is a body of attendants following someone important"
+      },
+      {
+       "words": "royalty",
+       "at": 37,
+       "gives": "ER",
+       "note": "ER is the cipher of Queen Elizabeth, from Elizabeth Regina"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Servants travelling with the monarch are given their own vehicle.",
+     "walkthrough": "'Coach' looks like a carriage for the attendants, but it is a person who instructs.",
+     "definitionFit": "A coach prepares athletes or a team by teaching and exercising them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coach"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +344,41 @@
     "text": "19 across when coin is a problem",
     "enumeration": "7"
    },
-   "solution": "NICOSIA"
+   "solution": "NICOSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "19 across",
+      "at": 0,
+      "note": "the answer there is a type of city, and this is an example of one"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "problem",
+       "at": 25,
+       "note": "a problem is something in disorder that needs sorting out, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coin is a",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another answer comes into play when money is troublesome.",
+     "walkthrough": "The answer to 19 across has more than one sense; this clue uses the one about cities, not money.",
+     "definitionFit": "This city is the seat of government of Cyprus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coin"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,10 +389,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Cold girl, hut kind",
+    "text": "Cold girl, but kind",
     "enumeration": "5"
    },
-   "solution": "CLASS"
+   "solution": "CLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kind",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cold",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "girl",
+       "at": 5,
+       "gives": "LASS",
+       "note": "a lass is a girl, especially in Scotland and northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl who seems chilly turns out to be warm-hearted.",
+     "walkthrough": "'Kind' looks like 'good-natured', set against 'cold'; here it is the noun meaning a sort.",
+     "definitionFit": "A kind of thing is a category or sort of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kind"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +440,47 @@
     "text": "The stupid guy should be left in bed",
     "enumeration": "4"
    },
-   "solution": "CLOT"
+   "solution": "CLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The stupid guy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 33,
+       "gives": "COT",
+       "note": "a cot is a small bed"
+      },
+      {
+       "words": "left",
+       "at": 25,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish man ought not to be woken up.",
+     "walkthrough": "'Left' looks like 'allowed to remain', but it is the direction.",
+     "definitionFit": "In informal British use this is a name for a foolish person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +494,43 @@
     "text": "A quarter are sensible",
     "enumeration": "5"
    },
-   "solution": "AWARE"
+   "solution": "AWARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sensible",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "quarter",
+       "at": 2,
+       "gives": "W",
+       "note": "W is the abbreviation for west, one of the four quarters of the compass"
+      },
+      {
+       "words": "are",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Twenty-five per cent of people show good judgement.",
+     "walkthrough": "'Quarter' is a compass direction, not a fraction. 'Sensible' has its older sense, as in 'sensible of the honour'.",
+     "definitionFit": "To be sensible of something is to be conscious of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +544,41 @@
     "text": "Rush — stream plant",
     "enumeration": "9"
    },
-   "solution": "SPEEDWELL"
+   "solution": "SPEEDWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rush",
+       "at": 0,
+       "gives": "SPEED",
+       "note": "to speed is to rush along"
+      },
+      {
+       "words": "stream",
+       "at": 7,
+       "gives": "WELL",
+       "note": "to well is to flow or stream, as tears do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reeds of some sort grow beside running water.",
+     "walkthrough": "'Rush' looks like the waterside plant itself, but it means 'hurry'; 'stream' is a verb.",
+     "definitionFit": "It is a small wild flower with bright blue petals, also called veronica."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rush"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +592,48 @@
     "text": "Sack the fellow in anger",
     "enumeration": "5"
    },
-   "solution": "RIFLE"
+   "solution": "RIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anger",
+       "at": 19,
+       "gives": "RILE",
+       "note": "to rile someone is to make them angry"
+      },
+      {
+       "words": "the fellow",
+       "at": 5,
+       "gives": "F",
+       "note": "F is the abbreviation for fellow, as in the letters after a member's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A furious boss dismisses a man from his job.",
+     "walkthrough": "'Sack' suggests dismissal, but it is the plundering sense; 'anger' is a verb here.",
+     "definitionFit": "To sack a place is to ransack and rob it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sack"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +647,42 @@
     "text": "Stay, having lots of time, in Alaska",
     "enumeration": "9"
    },
-   "solution": "ANCHORAGE"
+   "solution": "ANCHORAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Alaska",
+      "at": 27,
+      "note": "names a place by where it is found, so look for a town there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stay",
+       "at": 0,
+       "gives": "ANCHOR",
+       "note": "to anchor is to stay fixed in one place"
+      },
+      {
+       "words": "having lots of time",
+       "at": 6,
+       "gives": "AGE",
+       "note": "an age is a very long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unhurried traveller is urged to linger in the far north.",
+     "walkthrough": "The definition gives only a location: the answer is a place in that American state.",
+     "definitionFit": "This is the largest city in the northernmost American state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stay"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +696,47 @@
     "text": "The doctor increased 12's gloom",
     "enumeration": "10"
    },
-   "solution": "MOROSENESS"
+   "solution": "MOROSENESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gloom",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO is the abbreviation for medical officer, an army doctor"
+      },
+      {
+       "words": "increased",
+       "at": 11,
+       "gives": "ROSE",
+       "note": "rose means went up"
+      },
+      {
+       "words": "12's",
+       "at": 21,
+       "gives": "NESS",
+       "note": "the answer to 12 across can also mean a cape, and a ness is a cape or promontory"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician makes the patient at number 12 more depressed.",
+     "walkthrough": "'Ness' appears in British place names such as Orford Ness, on the Suffolk coast.",
+     "definitionFit": "Someone sunk in gloom is sullen and low-spirited."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "increased"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +750,52 @@
     "text": "The top man wants a large number",
     "enumeration": "4"
    },
-   "solution": "HEAD"
+   "solution": "HEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "wants",
+       "at": 12,
+       "note": "wants means needs to have, so what comes next is attached"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 8,
+       "gives": "HE",
+       "note": "he is a pronoun standing for a man"
+      },
+      {
+       "words": "a",
+       "at": 18
+      },
+      {
+       "words": "large number",
+       "at": 20,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss is after a big quantity of something.",
+     "walkthrough": "'The top man' wants to be read as one phrase, the boss; split it after 'top'.",
+     "definitionFit": "The top of the body, a page or a queue goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +809,30 @@
     "text": "The ability to make sufficient to live on",
     "enumeration": "10"
    },
-   "solution": "COMPETENCE"
+   "solution": "COMPETENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ability",
+      "at": 0,
+      "meaning": "being able to do something properly"
+     },
+     {
+      "text": "sufficient to live on",
+      "at": 20,
+      "meaning": "an old-fashioned sense: an income large enough for comfort"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is capable of earning a living wage.",
+     "walkthrough": "The second sense is dated: a modest private income was once called this.",
+     "definitionFit": "It is the skill to do a job well, and in older use an adequate income."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +846,56 @@
     "text": "-There's great excitement about an American songbird",
     "enumeration": "7"
    },
-   "solution": "TANAGER"
+   "solution": "TANAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American songbird",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "excitement",
+         "at": 15,
+         "note": "excitement is agitation, so the letters are stirred up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "great",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "an",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Birdwatchers are thrilled by a singer from across the Atlantic.",
+     "walkthrough": "'About' looks like 'concerning'. The phrase 'an American songbird' also has to be split after 'an'.",
+     "definitionFit": "It is a brightly coloured bird of the Americas, such as the scarlet species."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 14,
@@ -289,7 +909,41 @@
     "text": "Ditch a worker, getting acrimonious",
     "enumeration": "9"
    },
-   "solution": "TRENCHANT"
+   "solution": "TRENCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "acrimonious",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ditch",
+       "at": 0,
+       "gives": "TRENCH",
+       "note": "a trench is a long narrow ditch"
+      },
+      {
+       "words": "a worker",
+       "at": 6,
+       "gives": "ANT",
+       "note": "an ant is an insect known for its industry, and many are called workers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sacking an employee turns nasty.",
+     "walkthrough": "'Ditch' looks like a verb, to get rid of, but it is the hole in the ground.",
+     "definitionFit": "Acrimonious criticism is cutting and caustic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ditch"
+    }
+   }
   },
   {
    "number": 15,
@@ -303,7 +957,52 @@
     "text": "One of a dozen given a job by the French",
     "enumeration": "7"
    },
-   "solution": "APOSTLE"
+   "solution": "APOSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of a dozen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 27,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 21
+      },
+      {
+       "words": "job",
+       "at": 23,
+       "gives": "POST",
+       "note": "a post is a position of employment"
+      },
+      {
+       "words": "the French",
+       "at": 30,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One person out of twelve is hired by a French employer.",
+     "walkthrough": "'The French' is not the nation but the French word for 'the'. The dozen are biblical.",
+     "definitionFit": "Jesus chose twelve of these followers, Peter among them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "dozen"
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +1016,49 @@
     "text": "Coming to fish after all",
     "enumeration": "9"
    },
-   "solution": "TOTALLING"
+   "solution": "TOTALLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coming to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "after tells you which piece comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all",
+       "at": 21,
+       "gives": "TOTAL",
+       "note": "total can mean entire, or all of something"
+      },
+      {
+       "words": "fish",
+       "at": 10,
+       "gives": "LING",
+       "note": "a ling is a long slender sea fish of the cod family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has decided to join the angling trip in the end.",
+     "walkthrough": "'After all' looks like 'in the end', but its two words do separate jobs.",
+     "definitionFit": "A bill coming to ten pounds adds up to that amount."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Coming"
+    }
+   }
   },
   {
    "number": 17,
@@ -331,7 +1072,40 @@
     "text": "From Castile originally, so tolerant",
     "enumeration": "7"
    },
-   "solution": "ELASTIC"
+   "solution": "ELASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tolerant",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "originally",
+       "at": 13,
+       "note": "originally can mean in a novel or inventive way, so the letters are given a fresh arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Castile",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's Spanish origins account for their broad-minded nature.",
+     "walkthrough": "'Originally' looks like a request for a first letter, but it tells you to treat the letters inventively. Castile is a region of Spain.",
+     "definitionFit": "Something tolerant gives and stretches to accommodate, as flexible rules do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "originally"
+    }
+   }
   },
   {
    "number": 18,
@@ -351,7 +1125,29 @@
      }
     ]
    },
-   "solution": "CLEANUP"
+   "solution": "CLEANUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get rid of pollution",
+      "at": 0,
+      "meaning": "to remove dirt from a place"
+     },
+     {
+      "text": "get rich",
+      "at": 25,
+      "meaning": "to make a very large profit, in slang"
+     }
+    ],
+    "explanation": {
+     "surface": "Tackling environmental damage turns out to be a route to a fortune.",
+     "walkthrough": "The second sense is informal: someone who makes a killing at the races does this.",
+     "definitionFit": "It is to remove dirt or waste, and in slang to win or earn a fortune."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -365,7 +1161,62 @@
     "text": "Making a hole in state funds",
     "enumeration": "7"
    },
-   "solution": "CAPITAL"
+   "solution": "CAPITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "funds",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Making",
+       "at": 0,
+       "note": "making something in a thing creates it inside that thing"
+      },
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "state",
+       "at": 17,
+       "gives": "CAL",
+       "note": "Cal is short for California"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 7
+        },
+        {
+         "words": "hole",
+         "at": 9,
+         "gives": "PIT",
+         "note": "a pit is a hole in the ground"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is depleting the public purse.",
+     "walkthrough": "'State funds' reads as public money; split it, and the state is an American one.",
+     "definitionFit": "Money available to start or run a business is its funds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 19,
@@ -379,7 +1230,40 @@
     "text": "The new car sent for moves at a fair speed",
     "enumeration": "7"
    },
-   "solution": "CANTERS"
+   "solution": "CANTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moves at a fair speed",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 4,
+       "note": "new suggests a fresh version, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "car sent",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vehicle just delivered goes along quite quickly.",
+     "walkthrough": "The speed is that of a horse, not a car.",
+     "definitionFit": "A horse doing this goes at an easy pace, faster than a trot but slower than a gallop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 20,
@@ -393,7 +1277,48 @@
     "text": "Article found in church — a walking-stick,",
     "enumeration": "4"
    },
-   "solution": "CANE"
+   "solution": "CANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a walking-stick",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 8,
+       "note": "found in means located inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 17,
+       "gives": "CE",
+       "note": "CE is the abbreviation for the Church of England"
+      },
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worshipper has left a walking aid behind in the pews.",
+     "walkthrough": "'Article' looks like an object left behind, but it is the grammatical kind.",
+     "definitionFit": "A stick carried as a support when walking, often with a curved handle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 21,
@@ -407,7 +1332,30 @@
     "text": "Count may be as currency no longer",
     "enumeration": "5"
    },
-   "solution": "NOBLE"
+   "solution": "NOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Count may be",
+      "at": 0,
+      "meaning": "a count is an example of a titled person"
+     },
+     {
+      "text": "as currency no longer",
+      "at": 13,
+      "meaning": "an old English gold coin, no longer in use"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's tally may no longer be valid.",
+     "walkthrough": "'Count' looks like a verb about reckoning money, but it is the European title. The coin was a medieval English one worth six shillings and eightpence.",
+     "definitionFit": "A count belongs to the aristocracy, and the obsolete coin was a gold piece first struck under Edward III."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Count"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,6 +1368,41 @@
    "clue": {
     "text": "Puts back control and comes to a standstill",
     "enumeration": "10"
+   },
+   "solution": "REINSTALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "control",
+       "at": 10,
+       "gives": "REIN",
+       "note": "a rein is a means of control, as in keeping a tight rein"
+      },
+      {
+       "words": "comes to a standstill",
+       "at": 22,
+       "gives": "STALLS",
+       "note": "stalls means stops, as an engine does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hands over command and everything grinds to a halt.",
+     "walkthrough": "'Puts back control' reads as one action; the definition stops after 'back'.",
+     "definitionFit": "To put equipment or software back is to set it up again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "control"
+    }
    }
   },
   {
@@ -434,7 +1417,40 @@
     "text": "Some people are disheartened when cut",
     "enumeration": "5"
    },
-   "solution": "SHEAR"
+   "solution": "SHEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part of what follows is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "people are disheartened",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain folk lose their spirits when funding is reduced.",
+     "walkthrough": "'Disheartened' looks like an instruction to remove a middle letter, but here it only holds the letters.",
+     "definitionFit": "To cut the wool from a sheep is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disheartened"
+    }
+   }
   },
   {
    "number": 24,
@@ -448,7 +1464,28 @@
     "text": "The very best fruit",
     "enumeration": "4"
    },
-   "solution": "PLUM"
+   "solution": "PLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The very best",
+      "at": 0,
+      "meaning": "the choicest thing of its kind, as in a much-wanted job"
+     },
+     {
+      "text": "fruit",
+      "at": 14,
+      "meaning": "a fleshy one with a stone, eaten fresh or dried as a prune"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone praises the finest produce on the stall.",
+     "definitionFit": "A choice job or role is called this, and so is a stone fruit like a damson."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -462,7 +1499,35 @@
     "text": "The patient 28 is taken by this",
     "enumeration": "9"
    },
-   "solution": "AMBULANCE"
+   "solution": "AMBULANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The patient 28 is taken by this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The patient 28 is taken by this",
+       "at": 0,
+       "note": "'patient' is a noun here: someone ill who is being carried by road, with 28 across describing them as a traveller"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone uncomplaining is transported by something.",
+     "walkthrough": "'Patient' looks like an adjective, meaning uncomplaining, before the answer to 28 across; it is the medical noun.",
+     "definitionFit": "This vehicle carries sick or injured people to hospital."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patient"
+    }
+   }
   },
   {
    "number": 26,
@@ -475,6 +1540,30 @@
    "clue": {
     "text": "Report causing an uproar",
     "enumeration": "5"
+   },
+   "solution": "NOISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Report",
+      "at": 0,
+      "meaning": "the bang of a gun or an explosion"
+     },
+     {
+      "text": "an uproar",
+      "at": 15,
+      "meaning": "a loud din or clamour"
+     }
+    ],
+    "explanation": {
+     "surface": "A published document provokes public outrage.",
+     "walkthrough": "'Report' looks like a written document; it is the sound of a gun going off.",
+     "definitionFit": "A gun's report is a loud sound, and an uproar is a din."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Report"
+    }
    }
   },
   {
@@ -489,7 +1578,40 @@
     "text": "In spring dry weather may bring some warmth",
     "enumeration": "5"
    },
-   "solution": "THERM"
+   "solution": "THERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some warmth",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means the letters lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spring dry weather may",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forecaster hopes a rainless April will be mild.",
+     "walkthrough": "The definition is an amount of warmth: the unit once used on British gas bills.",
+     "definitionFit": "It is a unit of heat, equal to 100,000 British thermal units."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 28,
@@ -503,7 +1625,59 @@
     "text": "A person driven to proceed with \"green\" conversion",
     "enumeration": "9"
    },
-   "solution": "PASSENGER"
+   "solution": "PASSENGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A person driven",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 27,
+       "note": "with means accompanied by, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "proceed",
+       "at": 19,
+       "gives": "PASS",
+       "note": "to pass is to move on or go by"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "conversion",
+         "at": 40,
+         "note": "conversion is a change of form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "green",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A highly motivated environmentalist goes ahead with an eco-friendly refit.",
+     "walkthrough": "'Driven' looks like 'highly motivated', but it is literal: someone else is at the wheel.",
+     "definitionFit": "Someone riding in a car or taxi is driven by another person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "driven"
+    }
+   }
   }
  ]
 }
