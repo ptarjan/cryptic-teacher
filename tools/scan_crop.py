@@ -346,8 +346,6 @@ GALE_FOLDERS = {"times": "Times", "sundaytimes": "Sunday Times", "telegraph": "T
                 "sundaytel": "Sunday Telegraph", "independent": "Independent", "beelzebub": "Independent on Sunday",
                 "indysunday": "Independent on Sunday", "ftcryptic": "FT", "tls": "TLS", "timesjumbo": "TimesJumbo",
                 "listener": "Listener", "mephisto": "Mephisto"}
-#: The docId in a Gale url (docId=GALE%7CCS52504471).
-DOC_ID = re.compile(r"docId=GALE(?:%7C|\|)([A-Z0-9]+)", re.IGNORECASE)
 #: Longest side, in pixels, of a cut from a page PDF: past it the cut is shrunk (a model's image reader shrinks it anyway).
 ZOOM_MAX = 2400
 #: A page is looked at for its grid at this width, and a cell of GRID_CELL pixels holds grid when GRID_INK of it is
@@ -361,7 +359,7 @@ def gale_pdf(puzzle):
     """The Path of the Gale page PDF `puzzle`'s source.url docId names, in its series' Fetched folder
     (the one path is statted, no folder listed); NoCrop says why not (no docId, the file or the share absent)."""
     import downloads
-    m = DOC_ID.search((puzzle.get("source") or {}).get("url") or "")
+    m = downloads.GALE_DOC_ID.search((puzzle.get("source") or {}).get("url") or "")
     if not m:
         return _no("no Gale docId in the source url")
     doc = m.group(1).upper()

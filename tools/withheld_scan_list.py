@@ -28,7 +28,6 @@ FAULT = re.compile(
     r"missing (?:word|text|part|letter)|words? (?:missing|lost|dropped)|lost (?:word|text)|"
     r"mis-?read|mis-?OCR|OCR|not the (?:whole|full) clue|clue text is|clue is (?:cut|garbled|incomplete|wrong)",
     re.IGNORECASE)
-DOC_ID = re.compile(r"docId=GALE(?:%7C|\|)([A-Z0-9]+)", re.IGNORECASE)
 
 
 def withheld(puzzle):
@@ -41,6 +40,7 @@ def withheld(puzzle):
 
 
 def main(argv):
+    import downloads
     import puzzle_paths
     out = argv[argv.index("--out") + 1] if "--out" in argv else None
     rows, by_series, other_reasons, other_n = [], Counter(), [], 0
@@ -51,7 +51,7 @@ def main(argv):
             continue
         pid = puzzle.get("id") or path.stem
         series = pid.rsplit("-", 1)[0]
-        m = DOC_ID.search((puzzle.get("source") or {}).get("url") or "")
+        m = downloads.GALE_DOC_ID.search((puzzle.get("source") or {}).get("url") or "")
         for cid, e in withheld(puzzle):
             why = str(e["annotationWithheld"].get("why") or "")
             if FAULT.search(why):

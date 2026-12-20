@@ -78,6 +78,10 @@ try:
     check("a PDF in another series' folder is not the Times'", False)
 except scan_crop.NoCrop:
     check("a PDF in another series' folder is not the Times'", True)
+make_pdf(gale / "Independent" / "Fetched" / "GALE_FQ4202731560.pdf")
+check("a link.gale.com permalink names the docId too",
+      scan_crop.gale_pdf(puzzle("independent-4939", url="https://link.gale.com/apps/doc/FQ4202731560/INDA?u=x")).name
+      == "GALE_FQ4202731560.pdf")
 try:
     scan_crop.gale_pdf(puzzle("times-1", url="https://example.com/x"))
     check("a url with no docId is NoCrop", False)
