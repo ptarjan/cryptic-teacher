@@ -232,21 +232,22 @@ def peak_ok(peaks, kind, paper, item, limit_mb):
     return vals[min(len(vals) - 1, int(len(vals) * 0.9))] <= limit_mb * (1 << 20)
 
 
-def pick_list(reads, have_source, running, peaks, n, rel_re, limit_mb, skip=None):
+def pick_list(reads, have_source, running, peaks, n, rel_re, limit_mb, skip=None, reason="never read", kinds=("read", "scan")):
     """The first `n` of the plan's `reads` (its order is the queue's) that are never-read Telegraph pages matching `rel_re`,
-    with the source on the share (`have_source(rel)`), not running here, ordinary in memory, and not `skip(unit)`."""
+    with the source on the share (`have_source(rel)`), not running here, ordinary in memory, and not `skip(unit)`.
+    topup's scan-only requests pick from the plan's scans: any `reason`, and the memory of a scan (`kinds`) only."""
     out = []
     for u in reads:
         if len(out) >= n:
             break
-        if u["paper"] != "telegraph" or not re.match(rel_re, u["rel"]) or not str(u.get("reason", "")).startswith("never read"):
+        if u["paper"] != "telegraph" or not re.match(rel_re, u["rel"]) or not str(u.get("reason", "")).startswith(reason):
             continue
         if skip and skip(u):
             continue
         item = u["rel"].split("/")[0]
         if ("read", u["paper"], u["rel"]) in running or ("scan", u["paper"], u["rel"]) in running:
             continue
-        if not peak_ok(peaks, "read", u["paper"], item, limit_mb) or not peak_ok(peaks, "scan", u["paper"], item, limit_mb):
+        if not all(peak_ok(peaks, k, u["paper"], item, limit_mb) for k in kinds):
             continue
         if not have_source(u["rel"]):
             continue
@@ -290,7 +291,7 @@ def scan_ready(fa, paper, cache, rel, own):
     return bool(row.get("scan"))
 
 
-def pack_pages(a, pages, inp, state, cache, reread, puzzles, keyer=None, extra=None, before=None, failed=None, limit=None):
+def pack_pages(a, pages, inp, state, cache, reread, puzzles, keyer=None, extra=None, before=None, failed=None, limit=None, scans_only=False):
     """Write the requests for `pages` (list's units): the scan of each stale page it needs, then its read when none is stale.
     A request goes to `inp` as <key>.req and its pending record to `state`/pending/<key>.json. (names of the requests the pages
     stand on, hold keys, pages waiting on scans, requests written now). `a` has grid_first and compare.
@@ -299,7 +300,8 @@ def pack_pages(a, pages, inp, state, cache, reread, puzzles, keyer=None, extra=N
                                 standing order (the laptop takes the lowest first): all kept in header and pending
       before(kind, paper, rel, key)  called just before a request's files are written (topup holds the page there)
       failed(key)               whether the laptop failed on that key: its page is left out
-      limit                     stop before a page once this many requests are written."""
+      limit                     stop before a page once this many requests are written.
+      scans_only                only the scan of each stale page (no read, no hold on the read); its record says "extra"."""
     import file_archive_org_puzzles as fa
     import ocr_remote
     import scan_queue
@@ -325,10 +327,10 @@ def pack_pages(a, pages, inp, state, cache, reread, puzzles, keyer=None, extra=N
         expect = expectations(paper)
         wanted = [rel, *(r for r in u.get("needs") or [] if r != rel)]
         stale = [r for r in wanted if not scan_ready(fa, paper, cache, r, r == rel)]
-        if failed and (failed(keyer("read", rel, expect)) or any(failed(keyer("scan", r, expect)) for r in stale)):
+        if failed and ((not scans_only and failed(keyer("read", rel, expect))) or any(failed(keyer("scan", r, expect)) for r in stale)):
             print(f"skipped {rel}: the laptop failed on it or on a scan it needs (until the reading code changes)")
             continue
-        holds += [f"read|{paper}|{rel}"] + [f"scan|{paper}|{r}" for r in stale]
+        holds += ([] if scans_only else [f"read|{paper}|{rel}"]) + [f"scan|{paper}|{r}" for r in stale]
         for r in stale:
             if (paper, r) in scans_asked:
                 continue
@@ -340,8 +342,10 @@ def pack_pages(a, pages, inp, state, cache, reread, puzzles, keyer=None, extra=N
             tar, images = strip_images(ocr_remote.scan_request(cache / r))
             write_request(k, "scan", paper, r, {"v": 1, "key": k, "kind": "scan", "paper": paper, "rel": r, "images": images,
                                                 "expect": expect, "gridFirst": bool(a.grid_first)}, tar,
-                          {"key": k, "kind": "scan", "paper": paper, "rel": r, "expect": expect, "compare": a.compare})
+                          {"key": k, "kind": "scan", "paper": paper, "rel": r, "expect": expect, "compare": a.compare, **({"extra": True} if scans_only else {})})
             names.append(f"{k}.req")
+        if scans_only:
+            continue
         if stale:
             waiting += 1
             continue
@@ -635,6 +639,23 @@ def cmd_topup(a):
         return topup_pass(a, pool, inp, out, state, laptop_hold)
 
 
+def model_answering():
+    """Whether the vision model answers this desktop now (a game on the PC unloads it)."""
+    import vlm_reader
+    return bool(vlm_reader.reachable())
+
+
+def extras_of(standing):
+    """The keys of the standing scan-only requests (topup's `extra` ones: a scan with no read behind it)."""
+    return {k for k, p in standing.items() if p.get("extra")}
+
+
+def extras_wanted(have, wanted, min_batch, model_up):
+    """How many more scan-only requests to pack: `wanted` less `have` while the model does not answer and it is
+    at least `min_batch`, else 0 (the model back: no new ones, those standing finish)."""
+    return wanted - have if not model_up and wanted - have >= min_batch else 0
+
+
 def topup_pass(a, pool, inp, out, state, laptop_hold):
     now, say = time.time(), print
     tree = TOOLS.parent
@@ -665,8 +686,10 @@ def topup_pass(a, pool, inp, out, state, laptop_hold):
             del standing[k]
             notes["withdrawn"] += 1
         say(f"topup: no result for {a.away_hours} h in two passes, the laptop looks away: pool cut to {len(standing)} (probe)")
-    quiet = (last.get("cid") == cid and now - last.get("checkedAt", 0) < a.check_hours * 3600
-             and target - len(standing) < a.min_batch and (state / "pinned.json").exists())
+    want_scans = getattr(a, "scan_extra", 0)
+    more_scans = extras_wanted(len(extras_of(standing)), want_scans, a.min_batch, model_answering()) if want_scans else 0
+    quiet = (last.get("cid") == cid and now - last.get("checkedAt", 0) < a.check_hours * 3600 and not more_scans
+             and target - (len(standing) - len(extras_of(standing))) < a.min_batch and (state / "pinned.json").exists())
     commit = read_json(state / "pinned.json", {}).get("commit", "")
     ours_file = state / "pool_holds.json"
     ours = read_json(ours_file, {})
@@ -689,9 +712,13 @@ def topup_pass(a, pool, inp, out, state, laptop_hold):
             del standing[k]
             notes["withdrawn"] += 1
             say(f"{k}: withdrawn: {why}")
-        deficit = target - len(standing)
+        deficit = target - (len(standing) - len(extras_of(standing)))  # scan-only requests are on top of the target
         if deficit > 0:
             notes["packed"] = pack_more(a, pool, inp, state, tree, commit, standing, ours, ours_file, deficit, now, laptop_hold)
+        more_scans = extras_wanted(len(extras_of(standing)), want_scans, a.min_batch, model_answering()) if want_scans else 0
+        if more_scans:
+            notes["packed"] += pack_more(a, pool, inp, state, tree, commit, standing, ours, ours_file, more_scans, now, laptop_hold,
+                                         scan_only=True)
         checked = now
     st = pool_state(inp, out, state, set(last.get("keys", ())) | set(standing))
     for k in st["standing"]:
@@ -728,10 +755,12 @@ def topup_pass(a, pool, inp, out, state, laptop_hold):
     return 0
 
 
-def pack_more(a, pool, inp, state, tree, commit, standing, ours, ours_file, deficit, now, laptop_hold):
+def pack_more(a, pool, inp, state, tree, commit, standing, ours, ours_file, deficit, now, laptop_hold, scan_only=False):
     """Pack the next pages of the plan until `deficit` more requests stand: pick_list's own choice, less the pages held by
     another list or standing here already (a short listing of in/ may hide a request: pack_pages finds it by stat and writes
-    nothing, so a page is never packed twice). Each request names `commit`. Returns the number of requests written."""
+    nothing, so a page is never packed twice). Each request names `commit`. Returns the number of requests written.
+    scan_only: the pages are the plan's scans (never scanned or stale, not standing here as a scan, no read held), and only their
+    scans are packed (record "extra"), for while the model does not answer."""
     import edition_queue
     import file_archive_org_puzzles as fa
     edition_queue.load_caches()
@@ -745,13 +774,17 @@ def pack_more(a, pool, inp, state, tree, commit, standing, ours, ours_file, defi
     held = {k: v for k, v in laptop_hold.load().items() if v > now and k not in ours}
     others = other_batch_keys(a.skip_batch or ())
     pool_reads = {p["rel"] for p in standing.values() if p["kind"] == "read"}
+    pool_scans = {p["rel"] for p in standing.values() if p["kind"] == "scan"}
 
     def skip(u):
+        if scan_only:
+            return (u["rel"] in pool_scans or u["rel"] in pool_reads or f"scan|{u['paper']}|{u['rel']}" in held
+                    or f"read|{u['paper']}|{u['rel']}" in held or key_of("scan", u["rel"]) in others or key_of("read", u["rel"]) in others)
         rels = [u["rel"], *(r for r in u.get("needs") or [] if r != u["rel"])]
         return (u["rel"] in pool_reads or f"read|{u['paper']}|{u['rel']}" in held or key_of("read", u["rel"]) in others
                 or any(f"scan|{u['paper']}|{r}" in held or key_of("scan", r) in others for r in rels))
-    pages = pick_list(plan[1], lambda rel: (cache / rel / "pages.json").exists(), running_units(), peaks, a.window, a.rel_re,
-                      a.max_peak_mb, skip)
+    pages = pick_list(plan[0] if scan_only else plan[1], lambda rel: (cache / rel / "pages.json").exists(), running_units(), peaks,
+                      a.window, a.rel_re, a.max_peak_mb, skip, *(("", ("scan",)) if scan_only else ()))
 
     def failed(k):
         row = read_json(state / "done" / f"{k}.json", {})
@@ -770,7 +803,8 @@ def pack_more(a, pool, inp, state, tree, commit, standing, ours, ours_file, defi
         return seq[0]
     flags = argparse.Namespace(grid_first=a.grid_first, compare=False)
     names, _, waiting, new = pack_pages(flags, pages, inp, state, cache, reread, puzzles, keyer=pool_key,
-                                        extra={"commit": commit, "at": now, "seq": next_seq}, before=before, failed=failed, limit=deficit)
+                                        extra={"commit": commit, "at": now, "seq": next_seq}, before=before, failed=failed, limit=deficit,
+                                        scans_only=scan_only)
     print(f"topup: {len(pages)} pages looked at, {new} requests written, {waiting} pages wait on scans")
     return new
 
@@ -1827,6 +1861,8 @@ def main(argv=None):
     s.add_argument("--reread")
     s.add_argument("--puzzles")
     s.add_argument("--target", type=int, default=75, help="requests standing: about 2 h at the laptop's 37 pages/h")
+    s.add_argument("--scan-extra", type=int, default=200, help="while the model does not answer (a game on the PC): scan-only requests kept standing on top "
+                   "of the reads, about 2 h at 100 scans/h; the model back, no new ones (0: none ever)")
     s.add_argument("--min-batch", type=int, default=4, help="a pass that would add fewer than this does nothing but renew holds")
     s.add_argument("--hold-hours", type=float, default=6.0, help="a hold lasts this long from its last renewal: a dead topup frees its pages")
     s.add_argument("--away-hours", type=float, default=8.0, help="no result and the oldest request this old: the laptop is away")

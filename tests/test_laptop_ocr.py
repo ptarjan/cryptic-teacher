@@ -961,6 +961,14 @@ def pool_tests():
         check("pack_pages: a page the laptop failed on is left out; limit stops it; no keyer: the old plain key, no commit",
               (["read_I_p1.req", "read_I_p3.req"], None), (sorted(e.name for e in os.scandir(pin2)), lo.peek_header(pin2 / "read_I_p1.req").get("commit")))
         check("... and wrote two requests", 2, new3)
+        pin3, pst3 = d / "pp_in3", d / "pp_state3"
+        _, holds3, wait3, new4 = lo.pack_pages(a_, pages, pin3, pst3, d, None, None, keyer=lo.pool_key, scans_only=True,
+                                               extra={"commit": "c" * 40, "at": 9.0, "seq": lambda: next(seqs)})
+        sk_ = lo.pool_key("scan", "I/n-stale", exp)
+        check("pack_pages (scans only): the stale scans only, no read; the hold is the scan's; the record says extra", (1, ["scan|telegraph|I/n-stale"], True),
+              (new4, holds3, json.loads((pst3 / "pending" / f"{sk_}.json").read_text()).get("extra")))
+        check("... and the scan request is the ordinary kind, to be collected as any scan", ("scan", [f"{sk_}.req"]),
+              (lo.peek_header(pin3 / f"{sk_}.req")["kind"], sorted(e.name for e in os.scandir(pin3))))
     finally:
         lo.expectations, lo.scan_ready, lo.strip_images, lo.write_atomic = real_pp
         for n, m in saved.items():
@@ -995,7 +1003,7 @@ def pool_tests():
     ed_ = sys.modules.get("edition_queue")
     sys.modules["edition_queue"] = types.SimpleNamespace(load_caches=lambda: None)
     sys.modules["file_archive_org_puzzles"] = types.SimpleNamespace()
-    lo.pack_pages = lambda *a, **k: seen.update(pages=[u["rel"] for u in a[1]], limit=k["limit"], keyer=k["keyer"], extra=k["extra"]) or ([], [], 0, 5)
+    lo.pack_pages = lambda *a, **k: seen.update(pages=[u["rel"] for u in a[1]], limit=k["limit"], keyer=k["keyer"], extra=k["extra"], scans_only=k.get("scans_only", False)) or ([], [], 0, 5)
     lo.plan_of = lambda path: [[], reads]
     lo.queue_args = lambda: (None, None)
     lo.running_units = lambda: set()
@@ -1013,6 +1021,15 @@ def pool_tests():
         ex_ = seen["extra"]
         check("pack_more: asks for the deficit, with the pool's keys and the commit given", (9, lo.pool_key, "9" * 40, 5), (seen["limit"], seen["keyer"], ex_["commit"], n))
         check("pack_more: the order numbers go up from the state's last, kept in the state folder", (1, 2, 2), (ex_["seq"](), ex_["seq"](), json.loads((state / "pool_seq.json").read_text())))
+        scans_plan = [{"paper": "telegraph", "rel": r, "reason": "never scanned"} for r in R]
+        lo.plan_of = lambda path: [scans_plan, []]
+        seen.clear()
+        lh.write({f"scan|telegraph|{R[1]}": 9e12, f"read|telegraph|{R[4]}": 9e12})
+        n = lo.pack_more(pa, pool, inp, state, repo, "9" * 40, {"s": {"kind": "scan", "rel": R[6]}, "k": {"kind": "read", "rel": R[0]}}, {}, ours_file, 3, 1.0, lh,
+                         scan_only=True)
+        check("pack_more (scan only): the plan's scans in order, less a page standing here (scan or read), a scan or read held, one in another list",
+              [R[3], R[5]], seen["pages"])
+        check("... packed through the same writer, scans only", (3, True), (seen["limit"], seen["scans_only"]))
     finally:
         (lo.pack_pages, lo.plan_of, lo.queue_args, lo.running_units, lo.refuse_corpus, lo.read_json) = real_pm
         if ed_ is None:
@@ -1167,6 +1184,12 @@ check("pick_list leaves out what `skip` says", ["GaleTelegraph1950UKEnglish/a"],
     [{"paper": "telegraph", "rel": "GaleTelegraph1950UKEnglish/a", "reason": "never read"}, {"paper": "telegraph", "rel": "GaleTelegraph1950UKEnglish/b", "reason": "never read"}],
     lambda rel: True, set(), {"read telegraph GaleTelegraph1950UKEnglish": [1], "scan telegraph GaleTelegraph1950UKEnglish": [1]}, 5, r"GaleTelegraph19[345]\d", 1200,
     skip=lambda u: u["rel"].endswith("b"))])
+check("pick_list for scans: any reason, the scan's memory only", ["GaleTelegraph1950UKEnglish/a"], [u["rel"] for u in lo.pick_list(
+    [{"paper": "telegraph", "rel": "GaleTelegraph1950UKEnglish/a", "reason": "scan stale"}], lambda rel: True, set(),
+    {"scan telegraph GaleTelegraph1950UKEnglish": [1]}, 5, r"GaleTelegraph19[345]\d", 1200, reason="", kinds=("scan",))])
+check("extras: the standing scan-only requests are the ones flagged", {"b"}, lo.extras_of({"a": {"kind": "scan"}, "b": {"kind": "scan", "extra": True}}))
+check("extras wanted: model off, 200 wanted, 150 standing: 50; model on: none; a gap under min-batch: none", (50, 0, 0),
+      (lo.extras_wanted(150, 200, 4, False), lo.extras_wanted(150, 200, 4, True), lo.extras_wanted(198, 200, 4, False)))
 pool_tests()
 
 sys.exit(1 if fails else 0)
