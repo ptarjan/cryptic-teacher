@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-17",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "TANTRUMS",
    "1-down": "TOPHAT",
@@ -46,8 +46,23 @@
    "25-across": "STREPHON",
    "26-across": "SICKLE",
    "27-across": "CHESTNUT"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "ADULLAM",
+    "sure": 95,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "PEEPODAYBOYS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +76,40 @@
     "text": "Trust man to have such wild fits of anger",
     "enumeration": "8"
    },
-   "solution": "TANTRUMS"
+   "solution": "TANTRUMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fits of anger",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to have such wild",
+       "at": 10,
+       "note": "wild means out of control, so the letters nearby are to be had in a disordered state"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trust man",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is advised to rely on a man who flies into violent rages.",
+     "walkthrough": "'Wild' looks like a description of the fits; it belongs with the opening words instead.",
+     "definitionFit": "Outbursts of bad temper, the sort thrown by a toddler who cannot get their way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +129,30 @@
      }
     ]
    },
-   "solution": "TOPHAT"
+   "solution": "TOPHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film",
+      "at": 0,
+      "meaning": "a 1935 Hollywood musical starring Fred Astaire and Ginger Rogers"
+     },
+     {
+      "text": "wear",
+      "at": 5,
+      "meaning": "an item of formal dress, for the head"
+     }
+    ],
+    "explanation": {
+     "surface": "Old cinema reels are showing signs of damage from use.",
+     "walkthrough": "The two words look like damage to celluloid; 'wear' is clothing.",
+     "definitionFit": "The Astaire and Rogers musical of 1935 is named after the tall silk headgear worn with formal dress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wear"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +166,35 @@
     "text": "When, after eighteen, people started to be naughty",
     "enumeration": "6"
    },
-   "solution": "NINETY"
+   "solution": "NINETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When, after eighteen, people started to be naughty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When, after eighteen, people started to be naughty",
+       "at": 0,
+       "note": "eighteen is not an age but the first half of a year, the one that opened a decade known for being naughty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People begin to misbehave once they come of age.",
+     "walkthrough": "Eighteen looks like the age of adulthood. Say a year aloud in two halves and it comes first.",
+     "definitionFit": "Put after eighteen it gives 1890, the start of the decade nicknamed the Naughty Nineties."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eighteen"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +208,33 @@
     "text": "Go over again",
     "enumeration": "7"
    },
-   "solution": "RETRACE"
+   "solution": "RETRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go over again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Go over again",
+       "at": 0,
+       "note": "go over can mean to travel a route or to follow the lines of a drawing, here for a second time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to cross to the other side once more.",
+     "walkthrough": "There is no separate wordplay: the phrase covers both going back along a path and copying a line a second time.",
+     "definitionFit": "To go back over your steps is to follow the same route once more."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +254,35 @@
      }
     ]
    },
-   "solution": "MONEYSPINNER"
+   "solution": "MONEYSPINNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who tosses a coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who tosses a coin",
+       "at": 0,
+       "note": "to toss a coin is to set cash turning in the air; the word wanted usually means something highly profitable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A referee or a gambler decides something by heads or tails.",
+     "walkthrough": "The answer usually means a very profitable venture; the clue takes it literally, as a person who makes a coin turn.",
+     "definitionFit": "Tossing a coin sets it spinning, so the person doing it literally spins money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tosses"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,10 +293,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Upholder in China, perhaps",
+    "text": "Cupholder in China, perhaps",
     "enumeration": "6"
    },
-   "solution": "SAUCER"
+   "solution": "SAUCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cupholder in China, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cupholder in China, perhaps",
+       "at": 0,
+       "note": "a cup is held by a sporting champion, but here it is for tea, and china is crockery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sporting champion holds a trophy somewhere in the Far East.",
+     "walkthrough": "The capital letter of 'China' suggests the country; small-c china is the material. 'Perhaps' allows for other materials.",
+     "definitionFit": "It is the small dish, often porcelain, on which a teacup stands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "China"
+    }
+   }
   },
   {
    "number": 6,
@@ -157,7 +338,41 @@
     "text": "It can be adapted for our Army, of course",
     "enumeration": "7"
    },
-   "solution": "ARMOURY"
+   "solution": "ARMOURY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can be adapted for our Army, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be adapted for",
+       "at": 3,
+       "note": "adapted means altered to suit a new use, so the letters are to be altered in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "our Army",
+       "at": 22
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A building could naturally be converted for use by the nation's soldiers.",
+     "walkthrough": "The whole clue serves as the definition too: a place for storing weapons is naturally of use to soldiers.",
+     "definitionFit": "It is a store for weapons, just what soldiers would need."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "adapted"
+    }
+   }
   },
   {
    "number": 7,
@@ -168,10 +383,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "Is it under the control of young the ringmaster?",
+    "text": "Is it under the control of the ringmaster?",
     "enumeration": "8"
    },
-   "solution": "CARILLON"
+   "solution": "CARILLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is it under the control of the ringmaster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is it under the control of the ringmaster",
+       "at": 0,
+       "note": "the ring is a sound made by bells, not a circus arena, and the master is the musician in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A circus boss may be in charge of something.",
+     "walkthrough": "The circus is the false trail: 'ring' is what bells do.",
+     "definitionFit": "It is a set of tower bells played from a keyboard, so whoever plays it is a master of ringing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ringmaster"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +428,36 @@
     "text": "Suggesting that the largest families are the most backward",
     "enumeration": "8"
    },
-   "solution": "REARMOST"
+   "solution": "REARMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the most backward",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "REAR MOST",
+     "parts": [
+      {
+       "words": "Suggesting that the largest families",
+       "at": 0,
+       "note": "parents of the largest families bring up more children than anyone else, and to bring up is to rear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes the rude claim that households with many children are the slowest to learn.",
+     "walkthrough": "'Backward' looks like an insult about learning; it is purely a matter of position.",
+     "definitionFit": "Furthest to the back, as with the last carriage of a train."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 9,
@@ -199,7 +471,54 @@
     "text": "Sorry the camp accommodation sounds cheap",
     "enumeration": "8"
    },
-   "solution": "PENITENT"
+   "solution": "PENITENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sorry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "PENI",
+       "indicators": [
+        {
+         "text": "sounds",
+         "at": 29,
+         "note": "sounds tells you to go by the ear, not by the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cheap",
+         "at": 36,
+         "gives": "PENNY",
+         "note": "penny can describe something costing next to nothing, as in a penny whistle"
+        }
+       ]
+      },
+      {
+       "words": "the camp accommodation",
+       "at": 6,
+       "gives": "TENT",
+       "note": "campers sleep under canvas, in a tent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone apologises because the campsite lodging seems to be low-priced.",
+     "walkthrough": "'Sorry' looks like an apology for the lodging, but it is an adjective standing apart from the rest.",
+     "definitionFit": "Someone sorry for their sins feels remorse and repents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sorry"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +532,41 @@
     "text": "Source of barium in Italy",
     "enumeration": "6"
    },
-   "solution": "UMBRIA"
+   "solution": "UMBRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Italy",
+      "at": 17,
+      "note": "the clue gives only the country in which the place is found"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Source of",
+       "at": 0,
+       "note": "a source is what something is made from, so these letters are the raw material for a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "barium",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist looks for an Italian supply of a metallic element.",
+     "walkthrough": "The clue seems to need chemistry, but the metal is only a set of letters.",
+     "definitionFit": "It is a landlocked region of central Italy, with Perugia as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Source"
+    }
+   }
   },
   {
    "number": 11,
@@ -230,7 +583,33 @@
      "frumious"
     ]
    },
-   "solution": "BANDERSNATCH"
+   "solution": "BANDERSNATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shun the frumious one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shun the frumious one",
+       "at": 0,
+       "note": "a near-quotation from Lewis Carroll's nonsense poem Jabberwocky, where a father warns his son about a fierce creature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is warned to keep away from a fuming, furious person.",
+     "walkthrough": "'Frumious' is Carroll's own coinage, explained in a preface as a blend of 'fuming' and 'furious'.",
+     "definitionFit": "In Jabberwocky the father warns his son to shun this frumious creature."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -244,7 +623,31 @@
     "text": "Old registrar as insurance company's figurehead?",
     "enumeration": "7"
    },
-   "solution": "ACTUARY"
+   "solution": "ACTUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old registrar",
+      "at": 0,
+      "meaning": "in former times this was the title of a clerk who recorded the acts of a court"
+     },
+     {
+      "text": "insurance company's figurehead",
+      "at": 17,
+      "meaning": "a head for figures: the person who calculates an insurer's risks and premiums"
+     }
+    ],
+    "explanation": {
+     "surface": "A retired record-keeper lends their name to an insurance firm as its nominal chief.",
+     "walkthrough": "A figurehead is normally a leader in name only; split it into 'figure' and 'head' and it becomes a person with a head for numbers.",
+     "definitionFit": "The word once meant a court clerk, and now means the statistician who works out insurance risks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figurehead"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,10 +658,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Resort of caveman in dis tress",
+    "text": "Resort of caveman in distress",
     "enumeration": "7"
    },
-   "solution": "ADULLAM"
+   "solution": "ADULLAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resort of caveman in distress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Resort of caveman in distress",
+       "at": 0,
+       "note": "a resort is a place someone goes for refuge; the man is David, who hid in a biblical cave when fleeing King Saul"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A troubled prehistoric man heads for a holiday spot.",
+     "walkthrough": "The caveman is no Stone Age figure. In 1 Samuel 22, David escapes to a cave and 'every one that was in distress' gathers to him there.",
+     "definitionFit": "The biblical cave where David took refuge from Saul, joined by everyone who was in distress."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "caveman"
+    }
+   }
   },
   {
    "number": 14,
@@ -285,6 +716,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PEEPODAYBOYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irishmen in the First Light Brigade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Irishmen in the First Light Brigade",
+       "at": 0,
+       "note": "'First Light' is to be read as dawn, and the brigade as a band of men who were active then"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Irish soldiers ride in the famous cavalry unit that charged at Balaclava.",
+     "walkthrough": "'Light Brigade' suggests the Crimean War charge; pair 'First' with 'Light' instead.",
+     "definitionFit": "They were an Irish Protestant secret society of the 1780s and 1790s, named for their early-morning raids on Catholic homes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Light"
+    }
    }
   },
   {
@@ -299,7 +759,58 @@
     "text": "Rate of moving in stormy sea is causing stress",
     "enumeration": "8"
    },
-   "solution": "EMPHASIS"
+   "solution": "EMPHASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stress",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stormy",
+         "at": 18,
+         "note": "stormy means violently disturbed, so letters are tossed about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea is",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "Rate of moving",
+       "at": 0,
+       "gives": "MPH",
+       "note": "speed is measured in miles per hour, abbreviated to mph"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speed of a boat through rough water is making people anxious.",
+     "walkthrough": "'Stress' looks like anxiety on a rough crossing; it is the weight given to a word in speech.",
+     "definitionFit": "To stress a point is to give it special weight or prominence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stress"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +824,40 @@
     "text": "Coteries in secret assembly",
     "enumeration": "8"
    },
-   "solution": "ESOTERIC"
+   "solution": "ESOTERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "secret",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "assembly",
+       "at": 19,
+       "note": "assembly is the act of putting parts together, so these letters are to be put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Coteries",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Exclusive little groups gather for a clandestine meeting.",
+     "walkthrough": "'Secret assembly' reads as one phrase, but its two words have separate jobs.",
+     "definitionFit": "Knowledge kept to a few initiates is hidden from everyone else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "assembly"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +871,35 @@
     "text": "They are not expected to do homework",
     "enumeration": "12"
    },
-   "solution": "MISSIONARIES"
+   "solution": "MISSIONARIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are not expected to do homework",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are not expected to do homework",
+       "at": 0,
+       "note": "homework is to be read as work done in one's own country, not as school exercises"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some lucky pupils are let off their evening school exercises.",
+     "walkthrough": "The pupils are a false trail: ask who traditionally does their work overseas.",
+     "definitionFit": "They are sent abroad to spread their faith, so their work is traditionally not done at home."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "homework"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +913,35 @@
     "text": "Such a letter might give anyone a start",
     "enumeration": "7"
    },
-   "solution": "INITIAL"
+   "solution": "INITIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a letter might give anyone a start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a letter might give anyone a start",
+       "at": 0,
+       "note": "the letter is one of the alphabet, and the start is the beginning of a person's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alarming post arrives and makes the reader jump.",
+     "walkthrough": "The letter seems to be a shocking one from the postman, and the start a jump of surprise.",
+     "definitionFit": "It is the first letter of a word or a name, so anyone's name starts with one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 19,
@@ -355,7 +955,30 @@
     "text": "Say what you think, and be quick about it",
     "enumeration": "7"
    },
-   "solution": "EXPRESS"
+   "solution": "EXPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Say what you think",
+      "at": 0,
+      "meaning": "to put your thoughts or opinions into words"
+     },
+     {
+      "text": "be quick about it",
+      "at": 24,
+      "meaning": "the high-speed sense, as of a fast train or a rapid postal service"
+     }
+    ],
+    "explanation": {
+     "surface": "An impatient listener tells someone to give an opinion without delay.",
+     "walkthrough": "It reads as one order from an impatient listener, but each half points separately to the same word.",
+     "definitionFit": "To voice an opinion is to put it into words; the word also signals speed, as in a fast train or rapid delivery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quick"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,7 +992,41 @@
     "text": "A flower from the kitchen garden !",
     "enumeration": "6"
    },
-   "solution": "ITCHEN"
+   "solution": "ITCHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 9,
+       "note": "from says that what you want is to be taken out of the words it points at"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the kitchen garden",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has picked a bloom from the vegetable plot.",
+     "walkthrough": "'Flower' wants to be a plant from the garden; it is something that flows, a river in Hampshire, southern England.",
+     "definitionFit": "It is a Hampshire river, known for trout fishing, and a river is a thing that flows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 21,
@@ -380,10 +1037,57 @@
    },
    "length": 6,
    "clue": {
-    "text": "A titled man has nothing to Copthall lose in Greater London",
+    "text": "A titled man has nothing to lose in Greater London",
     "enumeration": "6"
    },
-   "solution": "BARNET"
+   "solution": "BARNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Greater London",
+      "at": 33,
+      "note": "the clue gives only the area in which the place is found"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 13,
+       "note": "has goes with the later verb: possessing something that must be given up"
+      },
+      {
+       "text": "to lose",
+       "at": 25,
+       "note": "to lose means to part with something, so a letter is dropped here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A titled man",
+       "at": 0,
+       "gives": "BARONET",
+       "note": "a baronet holds a hereditary British title and is addressed as Sir"
+      },
+      {
+       "words": "nothing",
+       "at": 17,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aristocrat in the capital can take any risk he likes.",
+     "walkthrough": "'Has nothing to lose' is a stock phrase for someone free to take risks; here the nothing really is lost.",
+     "definitionFit": "It is a borough, and a town, on the northern edge of the British capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 22,
@@ -394,10 +1098,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Success has gone to. Uriah's head",
+    "text": "Success has gone to Uriah's head",
     "enumeration": "7"
    },
-   "solution": "HITTITE"
+   "solution": "HITTITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Success has gone to Uriah's head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Success has gone to Uriah's head",
+       "at": 0,
+       "note": "the head is the front of the word that always follows Uriah's name in the Bible, and that front part is a success, as in the pop charts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Uriah has become conceited after doing well.",
+     "walkthrough": "Uriah Heep, the Dickens villain, wants to come to mind. This is the biblical Uriah, the soldier husband of Bathsheba, whom David sent to his death.",
+     "definitionFit": "Uriah, Bathsheba's first husband, belonged to this ancient people of Anatolia, whose name opens with a word for a success."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1143,35 @@
     "text": "It used to give fair illumination",
     "enumeration": "7"
    },
-   "solution": "NAPHTHA"
+   "solution": "NAPHTHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It used to give fair illumination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It used to give fair illumination",
+       "at": 0,
+       "note": "fair is to be read as a noun, the travelling show with stalls and rides that needed lighting after dark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something once provided reasonably good light.",
+     "walkthrough": "'Fair' looks like an adjective meaning moderate; it is the funfair, whose stalls were once lit by flares.",
+     "definitionFit": "This inflammable oil fuelled the flares that once lit fairground stalls at night."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fair"
+    }
+   }
   },
   {
    "number": 24,
@@ -425,7 +1185,31 @@
     "text": "One way to remove grounds for complaint",
     "enumeration": "6"
    },
-   "solution": "STRAIN"
+   "solution": "STRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One way to remove grounds",
+      "at": 0,
+      "meaning": "the grounds are those left in coffee, which can be taken out by pouring it through a sieve"
+     },
+     {
+      "text": "complaint",
+      "at": 30,
+      "meaning": "a physical ailment, such as an overstretched muscle"
+     }
+    ],
+    "explanation": {
+     "surface": "Here is a method of making sure that nobody has any reason to protest.",
+     "walkthrough": "'Grounds for complaint' is a stock phrase meaning reasons to protest; break it after 'grounds' and think of coffee.",
+     "definitionFit": "Coffee is passed through a sieve to remove its grounds, and an overstretched muscle is a physical complaint."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grounds"
+    }
+   }
   },
   {
    "number": 25,
@@ -439,7 +1223,33 @@
     "text": "Gilbertian M.P.",
     "enumeration": "8"
    },
-   "solution": "STREPHON"
+   "solution": "STREPHON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gilbertian M.P.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gilbertian M.P.",
+       "at": 0,
+       "note": "a character who enters Parliament in one of the comic operas W. S. Gilbert wrote with Arthur Sullivan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Member of Parliament behaves as absurdly as someone in a comic opera.",
+     "walkthrough": "The opera is Iolanthe, in which a half-fairy shepherd is sent into Parliament by the Queen of the Fairies.",
+     "definitionFit": "He is the shepherd in Gilbert and Sullivan's Iolanthe who becomes a Member of Parliament."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -453,7 +1263,35 @@
     "text": "Old corn-cutter",
     "enumeration": "6"
    },
-   "solution": "SICKLE"
+   "solution": "SICKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old corn-cutter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old corn-cutter",
+       "at": 0,
+       "note": "the corn is the crop in the field, not the hard skin on a toe, and the cutter is a tool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly chiropodist treats sore feet.",
+     "walkthrough": "The corn could be one on a toe and the cutter a chiropodist; it is the cereal crop.",
+     "definitionFit": "This curved hand blade was used to reap cereal crops before machines took over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "corn-cutter"
+    }
+   }
   },
   {
    "number": 27,
@@ -467,7 +1305,35 @@
     "text": "One of the fruits of repetition",
     "enumeration": "8"
    },
-   "solution": "CHESTNUT"
+   "solution": "CHESTNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the fruits of repetition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the fruits of repetition",
+       "at": 0,
+       "note": "fruits can be results or things that grow on trees; the word wanted is also used of a story told too often"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doing something over and over brings its rewards.",
+     "walkthrough": "'Fruits' suggests rewards. An 'old' one of these is a stale story or joke that has been repeated too often.",
+     "definitionFit": "It is the fruit of a tree, and also a joke or story made stale by being told again and again."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fruits"
+    }
+   }
   }
  ]
 }
