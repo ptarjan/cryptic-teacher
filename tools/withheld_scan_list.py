@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""List the withheld clues whose reason says the clue text is the OCR's fault, in CI.
+
+    python3 tools/withheld_scan_list.py [--out FILE]
+
+An entry's `annotationWithheld` is {why, clue, answer?}: the run's reason for giving no hint. When the
+reason says the text is cut short, garbled, mixed with other clues' words, missing words or misread, the
+printed page may still hold the clue whole (tools/scan_crop.py cuts the Gale page PDF named by the
+puzzle's docId). This reads every puzzle file once and writes, per such clue, its id ("<puzzle>#<clue id>"),
+clue, series, docId (from source.url) and why; the counts by series; the number of withheld clues the
+wording test does not match, with 20 of their reasons (to see what the test misses). Read-only, and it
+reads the whole corpus, so it runs in .github/workflows/withheld-scan-list.yml, never on the home server.
+The local half (does the page PDF exist for each docId) is the caller's: it stats the exact path
+scan_crop.gale_pdf names.
+"""
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+#: A reason that blames the text of the clue: cut short, garbled, mixed in, missing words, misread.
+FAULT = re.compile(
+    r"cut[- ]?(?:short|off)|truncat|garbl|corrupt|mangled|scrambl|incomplete|unfinished|fragment|"
+    r"mixed|merged|run (?:in)?to|ran into|bled|stray|neighbour|adjacent|other clue|another clue|column|"
+    r"missing (?:word|text|part|letter)|words? (?:missing|lost|dropped)|lost (?:word|text)|"
+    r"mis-?read|mis-?OCR|OCR|not the (?:whole|full) clue|clue text is|clue is (?:cut|garbled|incomplete|wrong)",
+    re.IGNORECASE)
+DOC_ID = re.compile(r"docId=GALE(?:%7C|\|)([A-Z0-9]+)", re.IGNORECASE)
+
+
+def withheld(puzzle):
+    """[(clue id, entry)] of the entries of `puzzle` that carry an annotationWithheld."""
+    out = []
+    for e in puzzle.get("entries") or ():
+        if isinstance(e.get("annotationWithheld"), dict):
+            out.append((f"{e.get('number')}{'a' if e.get('direction') == 'across' else 'd'}", e))
+    return out
+
+
+def main(argv):
+    import puzzle_paths
+    out = argv[argv.index("--out") + 1] if "--out" in argv else None
+    rows, by_series, other_reasons, other_n = [], Counter(), [], 0
+    for path in puzzle_paths.puzzle_files():
+        try:
+            puzzle = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        pid = puzzle.get("id") or path.stem
+        series = pid.rsplit("-", 1)[0]
+        m = DOC_ID.search((puzzle.get("source") or {}).get("url") or "")
+        for cid, e in withheld(puzzle):
+            why = str(e["annotationWithheld"].get("why") or "")
+            if FAULT.search(why):
+                by_series[series] += 1
+                rows.append({"id": f"{pid}#{cid}", "clue": (e.get("clue") or {}).get("text"), "series": series,
+                             "docId": m.group(1).upper() if m else None, "why": why})
+            else:
+                other_n += 1
+                if len(other_reasons) < 20:
+                    other_reasons.append({"id": f"{pid}#{cid}", "why": why})
+    report = {"listed": len(rows), "bySeries": dict(by_series.most_common()), "notMatched": other_n,
+              "notMatchedReasons": other_reasons, "rows": rows}
+    text = json.dumps(report, indent=1, ensure_ascii=False) + "\n"
+    if out:
+        Path(out).write_text(text, encoding="utf-8")
+    print(f"listed {len(rows)} withheld clues with a text-fault reason; {other_n} withheld clues not matched")
+    for s, n in by_series.most_common():
+        print(f"  {s}: {n}")
+    print("unmatched reasons (20):")
+    for r in other_reasons:
+        print(f"  {r['id']}: {r['why'][:160]}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

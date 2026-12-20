@@ -1,0 +1,29 @@
+# List the withheld clues whose reason blames the OCR'd text (tools/withheld_scan_list.py): read-only, prints
+# the counts and uploads the list. Runs when the tool changes.
+name: Withheld scan list
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - tools/withheld_scan_list.py
+      - .github/workflows/withheld-scan-list.yml
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: List
+        run: python3 tools/withheld_scan_list.py --out withheld_scan_list.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: withheld-scan-list
+          path: withheld_scan_list.json
