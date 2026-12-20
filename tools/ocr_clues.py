@@ -298,8 +298,14 @@ def read_words(img, which):
     path = planes_cache_path(planes, which)
     words = words_cached(path)
     if words is None:
-        # The whole image only for who takes one: the desktop (its PNG) and Tesseract (its file).
-        crop = planes_image(planes) if which in TESS_MODELS or ocr_remote.hosts() else None
+        # The whole image only for who takes one: the desktop (its PNG) and Tesseract (its file). A grey page goes to Tesseract
+        # as its one plane: the same words off a quarter of the pixels, in this process and in Tesseract's (12-19: one 92M-pixel
+        # Telegraph page of 1947 held 1.5 GB here and 1.1 GB there, four other pages' room).
+        crop = None
+        if ocr_remote.hosts():
+            crop = planes_image(planes)
+        elif which in TESS_MODELS:
+            crop = planes[0] if len(planes) == 1 else planes_image(planes)
         words = None if crop is None else ocr_remote.words(crop, which)
         if words is None:
             if which not in TESS_MODELS:

@@ -103,6 +103,21 @@ def test_reduction_and_reading_are_rapidocrs():
     return f"{read} words the same"
 
 
+def test_tesseract_is_handed_a_grey_page_as_one_plane():
+    """A grey page reaches Tesseract as its one plane, a coloured one whole."""
+    from unittest import mock
+
+    import ocr_remote
+    which = next(iter(ocr_clues.TESS_MODELS))
+    handed = []
+    with mock.patch.object(ocr_clues, "planes_cache_path", lambda _planes, _which: None), \
+            mock.patch.object(ocr_remote, "hosts", lambda: []), mock.patch.object(ocr_remote, "words", lambda _crop, _which: None), \
+            mock.patch.object(ocr_clues, "raw_words", lambda crop, _which: handed.append(crop.mode) or [(2, 4, 6, 8, "word")]):
+        for mode in ("L", "grey", "colour"):
+            assert ocr_clues.read_words(_text_page(mode), which) == [(1, 2, 3, 4, "word")], mode
+    assert handed == ["L", "L", "RGB"], handed
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):
