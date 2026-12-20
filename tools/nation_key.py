@@ -781,10 +781,12 @@ def bounded_text(ident):
     import http_fetch
     global CACHE
     CACHE = CACHE or downloads.NATION_SCANS / "key-text"
-    CACHE.mkdir(parents=True, exist_ok=True)
     path, failed = CACHE / f"{ident}.txt", CACHE / f"{ident}.failed"
+    # A text already held is read before the cache directory is made: a mkdir refused there ended the check as "check failed:
+    # PermissionError" on Nation first reads whose volume text was on the disk.
     if path.exists():
         return path.read_text(errors="replace")
+    CACHE.mkdir(parents=True, exist_ok=True)
     if failed.exists() and time.time() - failed.stat().st_mtime < FAIL_WAIT:
         return None
     url = f"https://archive.org/download/{ident}/{ident}_djvu.txt"
