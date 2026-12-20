@@ -22,12 +22,17 @@ REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
 os.chdir(REPO)
 
+# The media root is the scratch folder's (CT_DOWNLOADS, read when downloads is imported): a test that wrote under the
+# real root's "Gale crosswords" would stop on the media disk not being mounted (the CI runner has none).
+tmp = Path(tempfile.mkdtemp())
+atexit.register(shutil.rmtree, tmp, True)
+os.environ["CT_DOWNLOADS"] = str(tmp / "cryptic-setter-data")
+
 import downloads
 import scan_crop
 
-tmp = Path(tempfile.mkdtemp())
-atexit.register(shutil.rmtree, tmp, True)
 gale, crops = tmp / "Gale crosswords", tmp / "crops"
+check_root = downloads.GALE_CROSSWORDS == gale
 downloads.GALE_CROSSWORDS = gale
 
 fails = 0
@@ -35,6 +40,9 @@ def check(what, ok):
     global fails
     print(("ok   " if ok else "FAIL ") + what)
     fails += not ok
+
+
+check("the scratch folder is the Gale root", check_root)
 
 
 def puzzle(pid, doc="CS11111111", url=None):
