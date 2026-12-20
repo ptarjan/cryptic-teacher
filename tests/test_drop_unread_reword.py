@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+# An OCR'd clue's printedClue that rewords the feed's text by more than a misread, with no
+# "Scan reads: " evidence, on a puzzle with no scan to read: the row is taken out and the entry
+# left null, so the rest of the puzzle's check goes on (12-20: 10 of 67 burn sessions lost 2-6
+# checks of their bag to the stop, none had a crop).
+#
+#     python3 tests/test_drop_unread_reword.py
+import json
+import shutil
+import tempfile
+from pathlib import Path
+import _path  # puts tools/ on sys.path
+import annotate_check as AC
+import fetch_puzzle as F
+from groups import entry_id
+
+fails = 0
+def check(name, ok):
+    global fails
+    print(("  ok: " if ok else "  FAIL: ") + name)
+    fails += not ok
+
+tmp = Path(tempfile.mkdtemp())
+try:
+    data = tmp / "data"
+    data.mkdir()
+    for name in ("source_clue_wrong",):
+        if AC.sharded_table.sharded(name):
+            shutil.copytree(AC.DATA / name, data / name)
+        else:
+            shutil.copy(AC.DATA / f"{name}.json", data / f"{name}.json")
+    src = F.puzzle_paths.find("times-18749")
+    path = tmp / src.name
+    shutil.copy(src, path)
+    puzzle = F.read_puzzle_file(path)
+    a, b, c, d = (entry_id(e) for e in puzzle["entries"][:4])
+    shown = puzzle["entries"][0]["clue"]["text"]
+    reword = "Quite another set of words, nothing like it"
+    pending = AC.default_input(path)
+
+    def write():
+        pending.write_text(json.dumps({
+            a: {"def": "d", "printedClue": [reword, "OCR misread: the OCR read test words"]},
+            b: {"def": "d", "printedClue": ["Q" + puzzle["entries"][1]["clue"]["text"], "OCR misread: one letter"]},
+            c: {"withheld": "faulty", "printedClue": [reword, "OCR misread: the OCR read test words"]},
+            d: {"def": "d", "printedClue": [reword, "Scan reads: the crop shows these words"]},
+        }))
+
+    real = AC.scan_state
+    try:
+        AC.scan_state = lambda p: (None, False)       # a crop may exist: nothing is decided here
+        write()
+        check("with a crop to look at, nothing is taken out", AC.drop_unread_rewords(path, pending, data) == [])
+        AC.scan_state = lambda p: (None, True)        # certain: no page image
+        write()
+        check("the reword is taken out", AC.drop_unread_rewords(path, pending, data) == [a, c])
+    finally:
+        AC.scan_state = real
+    left = json.loads(pending.read_text())
+    check("its entry is a bare null", left[a] is None)
+    check("a withheld clue keeps its word, loses only the row", left[c] == {"withheld": "faulty"})
+    check("a one-letter mend stays", "printedClue" in left[b] and left[b]["def"] == "d")
+    check("a row citing the scan stays", "printedClue" in left[d])
+    check("the clue's text is untouched", F.read_puzzle_file(path)["entries"][0]["clue"]["text"] == shown)
+    filed, err = AC.file_rows(path, pending, data)
+    check("what is left files without a stop", err is None or "not a reword" not in err)
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+raise SystemExit(1 if fails else 0)

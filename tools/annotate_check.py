@@ -935,6 +935,48 @@ def mend_short_misread_evidence(path, pending, data=DATA):
     return changed
 
 
+def drop_unread_rewords(path, pending, data=DATA):
+    """Take each OCR'd clue's `printedClue` that changes more than OCR_MISREAD_EDITS letters of the
+    feed's text without evidence opening "Scan reads: " out of the check when the puzzle has no scan
+    to read it off (scan_state: certain none); the ids changed. The only outcome of file_rows' refusal
+    there is a null entry, and it stopped the whole check: 10 of 67 burn sessions on 12-20 lost
+    2-6 more checks of their bag (ftcryptic-11569 20-down, sundaytimes-2131 6-down, independent-5452
+    11-across ...), none had a crop to look at. The entry becomes a bare null (apply keeps a committed
+    hint on a null, keep_on_null), or for a clue the run withheld only the row goes (the patch merge
+    left its stale printedClue beside `withheld`). The clue's text is not touched. With a crop the
+    refusal stays: the run may still read it off (tools/scan_crop.py)."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+        puzzle = read_puzzle_file(path)
+    except (ValueError, OSError, KeyError):
+        return []
+    V = validate_annotations
+    if (not isinstance(ann, dict) or (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS
+            or not any(isinstance(a, dict) and "printedClue" in a for a in ann.values())):
+        return []
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    clue_rows = sharded_table.load("source_clue_wrong", data)
+    committed = V.committed_entries(path)
+    out = []
+    for eid, a in ann.items():
+        v = a.get("printedClue") if isinstance(a, dict) else None
+        if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, str) for x in v) and eid in by_id):
+            continue
+        shown = clue_as_shown(clue_rows.get(f"{puzzle['id']}/{eid}"), by_id[eid], committed)
+        if (not V.is_blank_clue(shown) and not v[1].startswith(V.SCAN_READ)
+                and V.ocr_misread_edits(shown, v[0]) > V.OCR_MISREAD_EDITS):
+            out.append(eid)
+    if not out or not scan_state(puzzle)[1]:
+        return []
+    for eid in out:
+        if "withheld" in ann[eid]:
+            del ann[eid]["printedClue"]
+        else:
+            ann[eid] = None
+    write_pending(pending, ann)
+    return out
+
+
 def file_rows(path, pending, data=DATA):
     """Move each entry's `printedClue`, `setterError` and `answerTypo` in `pending` into
     their tables (FILED); returns (["<field> <entry id>" filed], what is wrong
@@ -1015,7 +1057,7 @@ def file_rows(path, pending, data=DATA):
                 problems.append(
                     f"changes more than {V.OCR_MISREAD_EDITS} letters of the OCR's {shown!r}: "
                     f"a misread is a letter or two (judge for fudge), not a reword; leave "
-                    f"the entry null unless the scan (tools/scan_crop.py) shows the clue "
+                    f"the entry null unless the scan (`python3 tools/scan_crop.py {puzzle['id']}`) shows the clue "
                     f"and the evidence opens {V.SCAN_READ!r}")
         else:
             continue
@@ -2284,6 +2326,12 @@ def main(argv):
         if noop:
             print(f"printedClue that corrects nothing (it is the clue as shown), dropped "
                   f"from {pending.name}: {', '.join(noop)}\n")
+        unread = drop_unread_rewords(path, pending)
+        if unread:
+            print(f"printedClue that rewords the OCR's clue by more than {validate_annotations.OCR_MISREAD_EDITS} "
+                  f"letters with no \"{validate_annotations.SCAN_READ}\" evidence, and this puzzle has no scan to read "
+                  f"it off: taken out of {pending.name} (those clues left null, their text unchanged, the rest of "
+                  f"the puzzle checked): {', '.join(unread)}. Do not file them again.\n")
         filed, err = file_rows(path, pending)
         if err:
             print(f"annotate_check {stem}: STOPPED — {err}")
