@@ -16,7 +16,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Independent page whose clue lost its first printed line (a number run on to the line above it, or a column window cut short of its lines), read again with the line laid"
-REREAD = "2026-12-20T18:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-20T20:40:00+00:00"
 _IDS = None
 
 

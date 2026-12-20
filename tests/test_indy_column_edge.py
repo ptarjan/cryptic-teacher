@@ -8,7 +8,7 @@ import file_archive_org_puzzles as fa
 
 def test_reason():
     spec = importlib.util.spec_from_file_location("indy_column_edge_reason", Path(__file__).resolve().parent.parent
-                                                  / "tools/reasons/20261231_2359_zzzzzzzzz_indy_column_edge.py")
+                                                  / "tools/reasons/20261231_2359_zzzzzzzzzzz_indy_column_edge.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     fa.specific_fix_reason = lambda r: None
