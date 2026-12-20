@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,73 @@
     "text": "Cartilage of twisted leg joint must be injected, but not initially",
     "enumeration": "7"
    },
-   "solution": "GRISTLE"
+   "solution": "GRISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cartilage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "must be injected",
+       "at": 31,
+       "note": "to be injected is to be put into something, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "twisted",
+         "at": 13,
+         "note": "something twisted is bent out of shape, so these letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but not initially",
+         "at": 49,
+         "note": "not initially tells you to leave off the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "joint",
+         "at": 25,
+         "gives": "WRIST",
+         "note": "a wrist is the joint between hand and arm"
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor's note on an injured knee, warning that the injection should wait.",
+     "walkthrough": "The surface sounds like one medical instruction, but 'but not initially' belongs to the joint and not to the injecting.",
+     "definitionFit": "The tough, chewy tissue found in meat is an everyday name for this body material."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "injected"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +114,60 @@
     "text": "Dirt from bacterium turning up on waste baskets",
     "enumeration": "7"
    },
-   "solution": "GUBBINS"
+   "solution": "GUBBINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dirt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 31,
+       "note": "in a down answer, a piece that is on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 20,
+         "note": "in a down answer, turning up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bacterium",
+         "at": 10,
+         "gives": "BUG",
+         "note": "a bug is an informal word for a germ"
+        }
+       ]
+      },
+      {
+       "words": "waste baskets",
+       "at": 34,
+       "gives": "BINS",
+       "note": "bins are containers for rubbish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Germs are appearing on the office rubbish containers and leaving filth.",
+     "walkthrough": "'Turning up' looks like 'appearing', but in a down clue it can also describe the direction of reading.",
+     "definitionFit": "An informal British word for rubbish or messy bits and pieces, which can include filth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +181,69 @@
     "text": "Dice tampered with in pub for the establishment of frequency",
     "enumeration": "9"
    },
-   "solution": "INCIDENCE"
+   "solution": "INCIDENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "frequency",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 19,
+         "note": "in says that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pub",
+         "at": 22,
+         "gives": "INN",
+         "note": "an inn is a public house"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "tampered with",
+           "at": 5,
+           "note": "things tampered with have been interfered with, so the letters are rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Dice",
+           "at": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "the establishment",
+       "at": 30,
+       "gives": "CE",
+       "note": "CE is the Church of England, the established church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a bar has doctored the dice to control how often a number comes up.",
+     "walkthrough": "The establishment here is England's official state church, abbreviated to two letters.",
+     "definitionFit": "How often something occurs, as with the rate of a disease in a population."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "establishment"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +257,12 @@
     "text": "Nearly 200,perhaps, shot in the direction arm",
     "enumeration": "5"
    },
-   "solution": "TONIC"
+   "solution": "TONIC",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Nearly 200,perhaps, shot in the direction arm'. The stray word 'direction' has run in from a neighbouring clue (8-down has 'in the direction of') and splits the definition 'shot in the arm'; no scan or reprint found to confirm the printed words.",
+    "clue": "Nearly 200,perhaps, shot in the direction arm",
+    "answer": "TONIC"
+   }
   },
   {
    "number": 4,
@@ -87,7 +276,59 @@
     "text": "Mexican grub fashioning niche on top of car",
     "enumeration": "9"
    },
-   "solution": "ENCHILADA"
+   "solution": "ENCHILADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mexican grub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on top of",
+       "at": 30,
+       "note": "in a down answer, a piece on top of another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fashioning",
+         "at": 13,
+         "note": "fashioning is shaping something, so the letters are worked into a new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "niche",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "car",
+       "at": 40,
+       "gives": "LADA",
+       "note": "Lada is a Russian make of car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Mexican insect is carving out a little hollow on a car roof.",
+     "walkthrough": "'Grub' suggests an insect larva at work on the car, but here it is the informal word for food.",
+     "definitionFit": "A filled, rolled tortilla covered in chilli sauce is a dish from Mexico."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grub"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +342,59 @@
     "text": "West Street bishop's eaten the most bananas",
     "enumeration": "7"
    },
-   "solution": "MADDEST"
+   "solution": "MADDEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the most bananas",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "'s eaten",
+         "at": 18,
+         "note": "what is eaten ends up within the eater, so one piece goes inside the others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "West",
+         "at": 0,
+         "gives": "MAE",
+         "note": "Mae West was an American film star"
+        },
+        {
+         "words": "bishop",
+         "at": 12,
+         "gives": "DD",
+         "note": "DD is Doctor of Divinity, a degree used in crosswords for a senior cleric"
+        }
+       ]
+      },
+      {
+       "words": "Street",
+       "at": 5,
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman from West Street has won a fruit-eating contest.",
+     "walkthrough": "The fruit is slang: 'bananas' is an adjective here, so 'the most' makes it a superlative. 'West' is a person, not a direction.",
+     "definitionFit": "Bananas is slang for crazy, so the phrase describes whoever is craziest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bananas"
+    }
+   }
   },
   {
    "number": 5,
@@ -115,7 +408,43 @@
     "text": "Numskull has a busier schedule, we hear",
     "enumeration": "5"
    },
-   "solution": "MORON"
+   "solution": "MORON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Numskull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MORON",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 32,
+       "note": "we hear means a phrase is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "has a busier schedule",
+       "at": 9,
+       "gives": "MOREON",
+       "note": "someone busier than another has more on, in the sense of more things to do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a fool's diary is filling up.",
+     "walkthrough": "To 'have a lot on' is to be busy, so a busier person has a greater amount on.",
+     "definitionFit": "Both are insulting words for a stupid person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -129,7 +458,66 @@
     "text": "Denial possibly said, I possibly said",
     "enumeration": "9"
    },
-   "solution": "DISAVOWAL"
+   "solution": "DISAVOWAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Denial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 7,
+         "pick": 1,
+         "note": "possibly suggests the letters could be in some other order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "said",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "op": "homophone",
+       "spelt": "VOWAL",
+       "indicators": [
+        {
+         "text": "said",
+         "at": 33,
+         "pick": 2,
+         "note": "said means a word is taken as it is spoken, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I possibly",
+         "at": 22,
+         "gives": "VOWEL",
+         "note": "the letter I is an example of a vowel"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hesitantly wonders whether they themselves issued a denial.",
+     "walkthrough": "The repeated words do different jobs each time, and 'I' is the letter of the alphabet, not the speaker.",
+     "definitionFit": "To refuse to accept any responsibility for or link with something is to deny it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 7,
@@ -143,7 +531,45 @@
     "text": "I'm not sure -it's right or it's wrong",
     "enumeration": "5"
    },
-   "solution": "ERROR"
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's wrong",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm not sure",
+       "at": 0,
+       "gives": "ER",
+       "note": "er is the noise a hesitating speaker makes"
+      },
+      {
+       "words": "right",
+       "at": 19,
+       "gives": "R"
+      },
+      {
+       "words": "or",
+       "at": 25,
+       "gives": "OR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ditherer cannot decide whether something is correct or not.",
+     "walkthrough": "'Right or wrong' looks like a single pair of choices, but the 'or' is needed as letters and the clue divides after it.",
+     "definitionFit": "A mistake is something that is not correct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 8,
@@ -157,7 +583,71 @@
     "text": "One pulls in the direction of bow, perhaps, a tanker's bow",
     "enumeration": "7"
    },
-   "solution": "TOWBOAT"
+   "solution": "TOWBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One pulls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in the direction of",
+       "at": 10,
+       "gives": "TO",
+       "note": "to can mean towards, as in 'the road to London'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 35,
+         "note": "perhaps suggests the letters might be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bow",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 44
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "bow",
+         "at": 55,
+         "note": "the bow is the front of a ship, so it points to the front letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tanker's",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel is hauling towards the front end of a big oil ship.",
+     "walkthrough": "'Bow' appears twice with different jobs: once as plain letters, once as the front end of something.",
+     "definitionFit": "A tug is a vessel whose work is hauling other ships along."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bow"
+    }
+   }
   },
   {
    "number": 9,
@@ -171,7 +661,30 @@
     "text": "Danish artist?",
     "enumeration": "5"
    },
-   "solution": "BACON"
+   "solution": "BACON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Danish",
+      "at": 0,
+      "meaning": "a cured pork product, for which Denmark is a famous exporter to Britain"
+     },
+     {
+      "text": "artist",
+      "at": 7,
+      "meaning": "Francis, the twentieth-century painter of screaming popes"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words look like one description, of a painter from Denmark, but the painter was born in Dublin. Britons know 'Danish' as a breakfast meat.",
+     "definitionFit": "Denmark's best-known pork export to Britain shares its name with the painter Francis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Danish"
+    }
+   }
   },
   {
    "number": 10,
@@ -185,7 +698,42 @@
     "text": "Sailors of SW-Ireland needed to open the port, perhaps?",
     "enumeration": "9"
    },
-   "solution": "CORKSCREW"
+   "solution": "CORKSCREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "needed to open the port, perhaps?",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of SW-Ireland",
+       "at": 8,
+       "gives": "CORKS",
+       "note": "Cork is a city and county in the south-west of Ireland, and 'of' gives the possessive 's"
+      },
+      {
+       "words": "Sailors",
+       "at": 0,
+       "gives": "CREW",
+       "note": "a crew is the group of people who work a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Irish seafarers are required before a harbour can start business.",
+     "walkthrough": "'Port' looks like a harbour because of the sailors, but it is the fortified wine, whose bottle needs opening.",
+     "definitionFit": "Port is a wine, and this gadget pulls the stopper from the bottle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 11,
@@ -199,7 +747,47 @@
     "text": "\"At the first stroke, it will be 1-500\" (countin' imprecisely)",
     "enumeration": "9"
    },
-   "solution": "INDUCTION"
+   "solution": "INDUCTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At the first stroke, it will be",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "imprecisely",
+       "at": 50,
+       "note": "imprecisely means not in exact order, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "1-500",
+       "at": 33,
+       "gives": "ID",
+       "note": "in Roman numerals 1 is I and 500 is D"
+      },
+      {
+       "words": "countin'",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sloppy speaking clock announces the time as one minute to five.",
+     "walkthrough": "It parodies Britain's telephone speaking clock: 'At the third stroke, it will be...'. The stroke here is a piston's, in a four-stroke engine.",
+     "definitionFit": "In a four-stroke engine, the piston's opening movement draws in fuel and air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stroke"
+    }
+   }
   },
   {
    "number": 12,
@@ -213,7 +801,34 @@
     "text": "Constellation as yet unexplored?",
     "enumeration": "5"
    },
-   "solution": "VIRGO"
+   "solution": "VIRGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Constellation as yet unexplored?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Constellation as yet unexplored",
+       "at": 0,
+       "note": "unexplored land is called virgin territory, and one group of stars is pictured as a maiden"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like space exploration, but 'unexplored' hints at 'virgin', which is what this zodiac sign's Latin name means.",
+     "definitionFit": "The star sign is the Virgin, and virgin territory is ground nobody has yet entered."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unexplored"
+    }
+   }
   },
   {
    "number": 13,
@@ -227,7 +842,42 @@
     "text": "Char partially using electricity",
     "enumeration": "5"
    },
-   "solution": "SINGE"
+   "solution": "SINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Char",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "partially",
+       "at": 5,
+       "note": "partially says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "using electricity",
+       "at": 15,
+       "gives": "SINGE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cleaner does some of the work with powered appliances.",
+     "walkthrough": "'Char' can be a British cleaning woman, or tea, but here it is a verb.",
+     "definitionFit": "Both verbs mean to burn the surface of something lightly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Char"
+    }
+   }
   },
   {
    "number": 14,
@@ -241,7 +891,46 @@
     "text": "Beast without bones demanding the marrow's transplanted",
     "enumeration": "9"
    },
-   "solution": "EARTHWORM"
+   "solution": "EARTHWORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beast without bones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "demanding",
+       "at": 20,
+       "note": "demanding says the letters require the treatment described at the end of the clue"
+      },
+      {
+       "text": "'s transplanted",
+       "at": 40,
+       "note": "something transplanted is moved to a new place, so the letters change position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the marrow",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boneless creature insists on a bone-marrow transplant.",
+     "walkthrough": "Marrow is found inside bones, so the surface gives a boneless animal a very odd request.",
+     "definitionFit": "This soil-dwelling creature is an invertebrate, so it has no skeleton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "transplanted"
+    }
+   }
   },
   {
    "number": 15,
@@ -255,7 +944,41 @@
     "text": "Plant giving pointer to grub",
     "enumeration": "9"
    },
-   "solution": "ARROWROOT"
+   "solution": "ARROWROOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pointer",
+       "at": 13,
+       "gives": "ARROW",
+       "note": "an arrow is a sign that shows direction"
+      },
+      {
+       "words": "grub",
+       "at": 24,
+       "gives": "ROOT",
+       "note": "to root is to dig about in the ground, as a pig does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant shows an insect larva which way to go.",
+     "walkthrough": "'Grub' may suggest food or a larva, but it is a verb here, meaning to dig around.",
+     "definitionFit": "A tropical American species whose tubers yield a starch used to thicken sauces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grub"
+    }
+   }
   },
   {
    "number": 16,
@@ -269,7 +992,67 @@
     "text": "Pound per year a model investment for householder",
     "enumeration": "9"
    },
-   "solution": "RATEPAYER"
+   "solution": "RATEPAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "householder",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "investment",
+       "at": 23,
+       "note": "an investment is something put in, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Pound",
+         "at": 0,
+         "note": "to pound is to beat to pieces, so the letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "per year",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 15
+        },
+        {
+         "words": "model",
+         "at": 17,
+         "gives": "T",
+         "note": "the Model T was a famous early Ford car"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A homeowner is offered a perfect scheme costing just one pound annually.",
+     "walkthrough": "'Pound' looks like money but is a verb, to pummel. In Britain, rates were the local property tax.",
+     "definitionFit": "Someone who occupies a home in Britain traditionally owed the council a local property tax."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pound"
+    }
+   }
   },
   {
    "number": 17,
@@ -283,7 +1066,54 @@
     "text": "Open fire on money once having claim to rebate?",
     "enumeration": "9"
    },
-   "solution": "OVERTAXED"
+   "solution": "OVERTAXED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having claim to rebate?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "on shows one piece placed next to another, above it in a down answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Open",
+       "at": 0,
+       "gives": "OVERT",
+       "note": "overt means done openly, not concealed"
+      },
+      {
+       "words": "fire",
+       "at": 5,
+       "gives": "AXE",
+       "note": "to axe someone is to dismiss them from a job"
+      },
+      {
+       "words": "money once",
+       "at": 13,
+       "gives": "D",
+       "note": "D stood for a penny in Britain's old pre-decimal currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone attacks a financial issue after becoming entitled to a refund.",
+     "walkthrough": "'Open fire' reads as shooting, but the words separate: 'open' is an adjective and 'fire' means to sack.",
+     "definitionFit": "Someone who has given the Revenue too much is entitled to get some back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "fire"
+    }
+   }
   },
   {
    "number": 18,
@@ -297,7 +1127,58 @@
     "text": "Be gung-ho, or create mayhem securing victory",
     "enumeration": "9"
    },
-   "solution": "OVERREACT"
+   "solution": "OVERREACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be gung-ho",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "securing",
+       "at": 29,
+       "note": "securing means holding fast, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mayhem",
+         "at": 22,
+         "note": "mayhem is chaos, so the letters fall into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or create",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "victory",
+       "at": 38,
+       "gives": "V",
+       "note": "V is the abbreviation for victory, as in VE Day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two ways to win a battle: show wild enthusiasm or cause chaos.",
+     "walkthrough": "'Or' looks as though it introduces a second definition, but its letters are needed.",
+     "definitionFit": "Someone gung-ho responds with more zeal or aggression than a situation calls for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 18,
@@ -311,7 +1192,41 @@
     "text": "Determined to cut rocks on the surface",
     "enumeration": "7"
    },
-   "solution": "OUTCROP"
+   "solution": "OUTCROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rocks on the surface",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Determined",
+       "at": 0,
+       "gives": "OUT",
+       "note": "someone out to do something is set on doing it"
+      },
+      {
+       "words": "cut",
+       "at": 14,
+       "gives": "CROP",
+       "note": "to crop is to trim short, as with hair or a photograph"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is resolved to slice through stones lying on the ground.",
+     "walkthrough": "'Cut rocks' tempts you to read them together, but the definition starts at 'rocks'.",
+     "definitionFit": "The part of a rock layer that shows above ground is a geological feature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rocks"
+    }
+   }
   },
   {
    "number": 19,
@@ -325,7 +1240,42 @@
     "text": "Sucker has to suck out, it's said",
     "enumeration": "5"
    },
-   "solution": "LEECH"
+   "solution": "LEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sucker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LEECH",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 24,
+       "note": "it's said means a word is taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to suck out",
+       "at": 11,
+       "gives": "LEACH",
+       "note": "to leach is to draw a substance out of something, as water does from soil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People claim that a gullible person must draw something out.",
+     "definitionFit": "This worm lives by attaching itself to animals and drawing their blood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sucker"
+    }
+   }
   },
   {
    "number": 20,
@@ -339,7 +1289,58 @@
     "text": "War criminal ran off, captured with tackle",
     "enumeration": "7"
    },
-   "solution": "HARNESS"
+   "solution": "HARNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tackle",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "captured",
+       "at": 22,
+       "note": "something captured is held by its captor, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "War criminal",
+       "at": 0,
+       "gives": "HESS",
+       "note": "Rudolf Hess was Hitler's deputy, sentenced to life at Nuremberg"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 17,
+         "note": "off can mean gone bad or wrong, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ran",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fugitive wanted for atrocities is caught by a rugby-style challenge.",
+     "walkthrough": "'Ran off' looks like a single verb for escaping, but 'off' tells you what to do with 'ran'. The 'tackle' is equipment.",
+     "definitionFit": "Tackle can mean equipment, including the straps and fittings worn by a horse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tackle"
+    }
+   }
   },
   {
    "number": 21,
@@ -350,10 +1351,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "Beat easily, not hard as set end position's rubbish",
+    "text": "Beat easily, not hard as second position's rubbish",
     "enumeration": "5"
    },
-   "solution": "TRASH"
+   "solution": "TRASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rubbish",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 13,
+       "note": "not says that something is to be left out"
+      },
+      {
+       "text": "as second position",
+       "at": 22,
+       "note": "second position tells you which place in the word loses its letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beat easily",
+       "at": 0,
+       "gives": "THRASH",
+       "note": "to thrash an opponent is to win by a wide margin"
+      },
+      {
+       "words": "hard",
+       "at": 17,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An easy win is not difficult, since the runner-up is so poor.",
+     "walkthrough": "The word for a crushing win contains the same letter twice, so 'second position' settles which one goes.",
+     "definitionFit": "Both are words for worthless material or refuse, this one chiefly American."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
+   }
   },
   {
    "number": 22,
@@ -367,7 +1414,48 @@
     "text": "I'm off to find something cast in gold",
     "enumeration": "5"
    },
-   "solution": "ADIEU"
+   "solution": "ADIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gold",
+       "at": 34,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      },
+      {
+       "words": "something cast",
+       "at": 16,
+       "gives": "DIE",
+       "note": "a die is thrown, or cast, as in 'the die is cast'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treasure hunter sets out in search of a moulded golden object.",
+     "walkthrough": "'Cast in gold' suggests metalwork, but the casting here is what a gambler does.",
+     "definitionFit": "This French farewell is what a person might say when leaving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cast"
+    }
+   }
   },
   {
    "number": 23,
@@ -381,7 +1469,41 @@
     "text": "Drink and drink, as champion",
     "enumeration": "9"
    },
-   "solution": "SUPPORTER"
+   "solution": "SUPPORTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "champion",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "SUP",
+       "note": "to sup is to take liquid in sips or mouthfuls"
+      },
+      {
+       "words": "drink",
+       "at": 10,
+       "gives": "PORTER",
+       "note": "porter is a dark brown beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A winner celebrates by downing one glass after another.",
+     "walkthrough": "The two drinks are different parts of speech: the first is a verb and the second a beer. 'Champion' is not a winner here.",
+     "definitionFit": "A champion of a cause is someone who speaks up for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "champion"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,7 +1517,47 @@
     "text": "Possible whisky measure? That's about right",
     "enumeration": "5"
    },
-   "solution": "SHORT"
+   "solution": "SHORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possible whisky",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 32,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "measure",
+       "at": 16,
+       "gives": "SHOT",
+       "note": "a shot is a small measure of spirits"
+      },
+      {
+       "words": "right",
+       "at": 38,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone checks a glass of Scotch and judges the amount roughly correct.",
+     "walkthrough": "'About right' looks like 'more or less correct', but the two words do separate jobs. In Britain, spirits are served in small quantities.",
+     "definitionFit": "In British pubs, a small drink of spirits has this name, and Scotch is one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 24,
@@ -409,7 +1571,30 @@
     "text": "Bath, perhaps, should be taken by waiter",
     "enumeration": "5"
    },
-   "solution": "ORDER"
+   "solution": "ORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bath, perhaps,",
+      "at": 0,
+      "meaning": "the Bath is a British honour, a company of knights founded in 1725"
+     },
+     {
+      "text": "should be taken by waiter",
+      "at": 15,
+      "meaning": "what a diner asks for, noted down by the restaurant staff"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Bath' seems to be something a waiter ought to have, but the capital belongs to the chivalric honour, not to washing.",
+     "definitionFit": "The Bath is a British company of knights, and a waiter notes down a diner's request."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bath"
+    }
+   }
   },
   {
    "number": 25,
@@ -423,7 +1608,54 @@
     "text": "Investigation of a runner taking money before record year",
     "enumeration": "9"
    },
-   "solution": "RHINOLOGY"
+   "solution": "RHINOLOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Investigation of a runner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 39,
+       "note": "before says that one piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 33,
+       "gives": "RHINO",
+       "note": "rhino is old slang for cash"
+      },
+      {
+       "words": "record",
+       "at": 46,
+       "gives": "LOG",
+       "note": "a log is a written record, as kept on a ship"
+      },
+      {
+       "words": "year",
+       "at": 53,
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete is suspected of accepting bribes ahead of a record-breaking season.",
+     "walkthrough": "The 'runner' is not an athlete but a nose, which runs when you have a cold.",
+     "definitionFit": "It is the medical study of the nose, which runs when you have a cold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "runner"
+    }
+   }
   },
   {
    "number": 26,
@@ -437,7 +1669,42 @@
     "text": "Half a score in an unfamiliar tongue? That is country music!",
     "enumeration": "5"
    },
-   "solution": "DIXIE"
+   "solution": "DIXIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country music",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Half a score in an unfamiliar tongue",
+       "at": 0,
+       "gives": "DIX",
+       "note": "a score is twenty, and dix is French for ten"
+      },
+      {
+       "words": "That is",
+       "at": 38,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hearing part of a composition with foreign words, someone identifies it as country.",
+     "walkthrough": "'Score' looks like written music, but it is the number twenty.",
+     "definitionFit": "It is a song about the American South, a region that also bears the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 27,
@@ -451,7 +1718,41 @@
     "text": "Drop with the highest force",
     "enumeration": "7"
    },
-   "solution": "PLUMMET"
+   "solution": "PLUMMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the highest",
+       "at": 10,
+       "gives": "PLUM",
+       "note": "plum can describe the best or most desirable, as in a plum job"
+      },
+      {
+       "words": "force",
+       "at": 22,
+       "gives": "MET",
+       "note": "the Met is London's Metropolitan Police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something falls with the greatest possible power.",
+     "walkthrough": "'Highest force' reads like physics, but the force is London's police.",
+     "definitionFit": "Both verbs mean to fall, this one steeply and fast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    }
+   }
   },
   {
    "number": 28,
@@ -465,7 +1766,54 @@
     "text": "About to perform again on the small screen",
     "enumeration": "7"
    },
-   "solution": "REREDOS"
+   "solution": "REREDOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "screen",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "on shows one piece placed next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning, as in the heading of a letter"
+      },
+      {
+       "words": "to perform again",
+       "at": 6,
+       "gives": "REDO",
+       "note": "to redo something is to do it over again"
+      },
+      {
+       "words": "small",
+       "at": 30,
+       "gives": "S",
+       "note": "S is the abbreviation for small, as on clothes labels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor is on the point of returning to television.",
+     "walkthrough": "'Small screen' suggests television, but the screen is an ornamental one in a church, behind the altar.",
+     "definitionFit": "It is an ornamental partition standing behind a church altar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "screen"
+    }
+   }
   }
  ]
 }
