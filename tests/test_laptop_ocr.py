@@ -743,120 +743,176 @@ def pool_tests():
     check("collect: the failed page's hold and the filed page's are released, the withdrawn one's is left to topup",
           ["read|telegraph|I/1951-01-03"], [k for k in sorted(lh.load()) if "1951" in k])
 
-    # ---- run --follow: the oldest first, a failure answered, a deferral not retried at once, one taker, the stop file
-    fin, fout = d / "fin", d / "fout"
-    fin.mkdir()
-    fout.mkdir()
-    bundle_tar = io.BytesIO()
-    with tarfile.open(fileobj=bundle_tar, mode="w:gz") as t:
-        body = b"# the bundle's laptop_ocr\n"
-        ti = tarfile.TarInfo("tools/laptop_ocr.py")
-        ti.size = len(body)
-        t.addfile(ti, io.BytesIO(body))
-    bdata = bundle_tar.getvalue()
-    cid = "d" * 12
-    (d / "code").mkdir()
-    (d / "code" / f"code_{cid}.tar.gz").write_bytes(bdata)
-    bundle = {"id": cid, "file": f"code/code_{cid}.tar.gz", "sha1": hashlib.sha1(bdata).hexdigest()}
-    for i, (name, extra) in enumerate((("read_new", {}), ("read_old", {"bundle": bundle}), ("read_bad", {}), ("read_later", {}), ("read_have", {}))):
-        (fin / f"{name}.req").write_bytes(lo.dump({"v": 1, "key": name, "kind": "read", "paper": "telegraph", "rel": "I/" + name, **extra}, b"t"))
-        os.utime(fin / f"{name}.req", (1000 + (0 if name == "read_old" else 100 + i),) * 2)
-    (fout / "read_have.result").write_bytes(b"made before")
-    (fin / "notes.txt").write_text("x")
-    check("next request: the oldest file, one with a result of its own is passed over",
-          "read_old.req", lo.next_request(fin, fout, set(), {}, 1.0))
-    check("next request: taken and deferred ones are passed over", "read_bad.req",
-          lo.next_request(fin, fout, {"read_old", "read_new"}, {}, 1.0))
-    check("... a deferral ends", "read_new.req", lo.next_request(fin, fout, {"read_old"}, {"read_bad": 50.0}, 100.0))
-    check("... nothing left: None", None, lo.next_request(fin, fout, {"read_old", "read_new", "read_bad", "read_later"}, {}, 1.0))
-    check("... no folder: None", None, lo.next_request(d / "nowhere", fout, set(), {}, 1.0))
-    ran = []
-    stop = d / "STOP"
+    # ---- the laptop service's two subcommands: peek (key, kind, commit, order, no payload) and fail
+    def mkreq(name, **extra):
+        path = d / "svc" / f"{name}.req"
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(lo.dump({"v": 1, "key": name, "kind": "read", "paper": "telegraph", "rel": "I/" + name, "commit": "c" * 40, "seq": 4,
+                                  "at": 9.0, **extra}, b"payload-bytes"))
+        return path
+    whole = mkreq("read_a")
 
-    def fake_run(argv, **kw):
-        key = Path(argv[argv.index("--req") + 1]).stem
-        ran.append((key, argv[1]))
-        if key == "read_bad":
-            (fout / "read_bad.failed").write_text("RuntimeError: no grid\n")
-            return types.SimpleNamespace(returncode=1)
-        if key == "read_later":
-            stop.write_text("")
-            return types.SimpleNamespace(returncode=lo.EXIT_DEFER)
-        (fout / f"{key}.result").write_bytes(b"read")
-        return types.SimpleNamespace(returncode=0)
-    real_sp, real_gate = lo.subprocess, lo.gate
-    lo.subprocess = types.SimpleNamespace(run=fake_run)
-    lo.gate = lambda a, say, model=True: True
-    fa_ = types.SimpleNamespace(indir=str(fin), out=str(fout), share_root=d, vlm_url="http://x", tess="/t", jobs=1, threads=2, min_free_mb=0,
-                                ask_gap=1, attempts=2, retry_wait=0, max_wait=3600.0, follow=True, list=None, stop_file=str(stop), poll=0.0,
-                                defer_wait=1800.0, fail_streak=3, fail_pause=0.0, code_dir=str(d / "code_laptop"))
-    try:
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            rc = lo.cmd_run(fa_)
-    finally:
-        lo.subprocess, lo.gate = real_sp, real_gate
-    check("follow: the pool's pages in age order, the finished one and the answered one not read", ["read_old", "read_new", "read_bad", "read_later"], [k for k, _ in ran if k != "read_later"] + ["read_later"])
-    check("follow: a request with a bundle is read by the bundle's code, one without by this file",
-          (str(d / "code_laptop" / cid / "tools" / "laptop_ocr.py"), str(Path(lo.__file__).resolve())), (dict(ran)["read_old"], dict(ran)["read_new"]))
-    check("follow: a deferred page (the model stopped) is tried again within its attempts, not more", 2, sum(k == "read_later" for k, _ in ran))
-    h2, p2 = lo.load(fout / "read_bad.result")
-    check("follow: a failed page is answered, with the reason the child wrote", ("failed", "RuntimeError: no grid", "read"), (h2["kind"], h2["failed"], h2["of"]))
-    check("follow: a deferred page leaves no result", False, (fout / "read_later.result").exists())
-    check("follow: the stop file ends it, with the finished line, status 0", (0, True), (rc, f"{lo.FINISHED}: 2 done, 1 unfinished, 1 failed" in buf.getvalue()))
-    (fin / "read_vanished.req").write_bytes(b"")
-    os.utime(fin / "read_vanished.req", (900, 900))
-    os.unlink(fin / "read_vanished.req")
+    def peek(path):
+        buf, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(err):
+            rc = lo.main(["peek", str(path)])
+        return rc, buf.getvalue().strip()
+    check("peek: key, kind, commit, seq, at and rel as one JSON line, exit 0", (0, {"key": "read_a", "kind": "read", "commit": "c" * 40, "seq": 4, "at": 9.0, "rel": "I/read_a"}),
+          (lambda r: (r[0], json.loads(r[1])))(peek(whole)))
+    check("peek: a request that is not there: 3", 3, peek(d / "svc" / "read_nowhere.req")[0])
+    data = whole.read_bytes()
+    cutp = d / "svc" / "read_cut.req"
+    cutp.write_bytes(data[:-3])
+    check("peek: a request shorter than its header says (a copy in progress): 4", 4, peek(cutp)[0])
+    cutp.write_bytes(data[:20])
+    check("peek: no whole header line yet: 4", 4, peek(cutp)[0])
+    cutp.write_bytes(b"not json at all\n" + b"xx")
+    check("peek: a whole line that is not a request's header: 5", 5, peek(cutp)[0])
+    cutp.write_bytes(data + b"extra")
+    check("peek: longer than its header says: 5", 5, peek(cutp)[0])
+    res = d / "svc_out"
+    res.mkdir()
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        gone = lo.follow_one(fa_, lambda line: None, fin, fout, d / "code_laptop", "read_vanished.req")
-    check("follow: a request withdrawn between listing and taking is passed over, no failed answer", ("unfinished", False), (gone, (fout / "read_vanished.result").exists()))
-    check("a second follower on the same --out is turned away", 3, _second_follower(fa_))
-    check("the bundle is unpacked whole once", True, (d / "code_laptop" / cid / ".complete").exists())
-    for bad in ({**bundle, "id": "../x"}, {**bundle, "file": "code/../../etc/passwd"}, {**bundle, "sha1": "0" * 40}):
-        try:
-            lo.ensure_bundle(d / "code_fresh", d, bad)
-            raised = False
-        except ValueError:
-            raised = True
-        check(f"a bundle with a bad name or sha1 is refused ({str(bad)[:60]})", True, raised)
+        rc = lo.main(["fail", str(whole), "--out", str(res), "--why", "RuntimeError: no grid"])
+    h3, p3 = lo.load(res / "read_a.result")
+    check("fail: writes <out>/<key>.result, a whole `failed` answer with the reason and the request's sha1", (0, "failed", "RuntimeError: no grid", b"", lo.peek_header(whole)["sha1"]),
+          (rc, h3["kind"], h3["failed"], p3, h3["requestSha1"]))
+    with contextlib.redirect_stderr(io.StringIO()):
+        rc2 = lo.main(["fail", str(whole), "--out", str(res), "--why", "again"])
+    check("fail: a result that is there is never replaced: 2", (2, "RuntimeError: no grid"), (rc2, lo.load(res / "read_a.result")[0]["failed"]))
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc3 = lo.main(["fail", str(d / "svc" / "read_gone.req"), "--out", str(res), "--why", "x"])
+    check("fail: a request that cannot be read is still answered, by its file name", (0, True), (rc3, (res / "read_gone.result").exists()))
+    # a `one` killed midway: its result is written last, by rename, so there is none and the page can be run again
+    import inspect
+    check("one writes a result only through write_atomic", True, all("write_atomic" in l for l in inspect.getsource(lo.cmd_one).splitlines() if '.result"' in l))
+    killdir = d / "killed"
+    killdir.mkdir()
+    prog = ("import os, signal, sys\nsys.path.insert(0, sys.argv[1])\nimport laptop_ocr as lo\n"
+            "if sys.argv[3] == 'kill':\n    os.replace = lambda *a: os.kill(os.getpid(), signal.SIGKILL)\n"
+            "lo.write_atomic(sys.argv[2] + '/read_k.result', b'whole result')\n")
+    r1 = sp_.run([sys.executable, "-I", "-c", prog, str(REPO / "tools"), str(killdir), "kill"], capture_output=True)
+    left = sorted(e.name for e in os.scandir(killdir))
+    check("killed while writing its result: no .result, only the .part", (-9, ["read_k.result.part"]), (r1.returncode, left))
+    r2 = sp_.run([sys.executable, "-I", "-c", prog, str(REPO / "tools"), str(killdir), "go"], capture_output=True)
+    check("... and it can be run again: the result is whole, the .part gone", (0, ["read_k.result"], b"whole result"),
+          (r2.returncode, sorted(e.name for e in os.scandir(killdir)), (killdir / "read_k.result").read_bytes()))
+    # the ask log: one line a model ask, the PC's vlm_asks.log format, q = the wait for the slot, s = the model's time
+    import vlm_reader as vr_
+    old_ = vr_.ask_png, vr_._SLOTS[0], vr_.CACHE
+    try:
+        vr_.CACHE = d / "vcache"
+        vr_._SLOTS[0] = 2
+        vr_.ask_png = lambda *a_, **k_: "read"
+        askout = d / "askout"
+        askout.mkdir()
+        lo.vlm_asker(types.SimpleNamespace(out=str(askout), ask_gap=60.0), "read_unit1")({"ask": "p"}, b"png")
+        line = (askout / "vlm_asks.log").read_text().strip()
+        check("one logs each answered ask: time, `vlm ask`, unit, kind, key, q= (slot wait) and s= (model)",
+              True, bool(re.fullmatch(r"\d\d:\d\d:\d\d vlm ask read_unit1 \S+ [0-9a-f]{12} q=\d+\.\d s=\d+\.\d", line)))
+    finally:
+        vr_.ask_png, vr_._SLOTS[0], vr_.CACHE = old_
 
-    # ---- bundle and code id from a git tree
+    # ---- code id and the master commit of a git tree
     repo = d / "repo"
     (repo / "tools").mkdir(parents=True)
     (repo / "vendor").mkdir()
     (repo / "tools" / "x.py").write_text("X = 1\n")
     (repo / "vendor" / "v.js").write_text("v\n")
-    (repo / "notes.md").write_text("not in the bundle\n")
+    (repo / "notes.md").write_text("a puzzle-only change goes here\n")
 
     def git(*args):
-        sp_.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", *args],
-                check=True, capture_output=True)
+        return sp_.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", *args],
+                       check=True, capture_output=True, text=True).stdout.strip()
     git("init", "-q")
     git("add", ".")
     git("commit", "-q", "-m", "one")
+    c1 = git("rev-parse", "HEAD")
     id1 = lo.code_id(repo)
     check("code id: 12 hex digits, the same when asked again", (True, id1), (bool(re.fullmatch(r"[0-9a-f]{12}", id1)), lo.code_id(repo)))
+    try:
+        lo.master_commit(repo)
+        stopped = False
+    except SystemExit as e:
+        stopped = "git fetch origin first" in str(e)
+    check("master commit: no origin/master known: a clear stop", True, stopped)
+    git("update-ref", "refs/remotes/origin/master", c1)
+    check("master commit: the tip of origin/master when its tools/ and vendor/ are this tree's", c1, lo.master_commit(repo))
     (repo / "tools" / "x.py").write_text("X = 2\n")
     try:
         lo.code_id(repo)
         stopped = False
     except SystemExit:
         stopped = True
-    check("code id: an edited tools/ is refused (the bundle is of the commit)", True, stopped)
+    check("code id: an edited tools/ is refused", True, stopped)
     git("commit", "-q", "-am", "two")
-    id2 = lo.code_id(repo)
-    check("code id: another commit of tools/ is another id", True, id1 != id2)
-    git("commit", "-q", "--allow-empty", "-m", "three")
-    check("code id: a commit that leaves tools/ and vendor/ alone keeps it", id2, lo.code_id(repo))
-    b = lo.make_bundle(repo, pool, id2)
-    with tarfile.open(pool / b["file"]) as t:
-        names_ = sorted(m.name for m in t.getmembers() if m.isfile())
-    check("bundle: tools/ and vendor/ of the commit, nothing else", ["tools/x.py", "vendor/v.js"], names_)
-    check("bundle: its sha1 is the file's", hashlib.sha1((pool / b["file"]).read_bytes()).hexdigest(), b["sha1"])
-    when = (pool / b["file"]).stat().st_mtime_ns
-    check("bundle: made again, not rewritten", (b, when), (lo.make_bundle(repo, pool, id2), (pool / b["file"]).stat().st_mtime_ns))
-    check("bundles: one a standing request names stays, an unnamed old one goes", ([], 2), (lo.prune_bundles(pool, {id2}, tm_.time() + 7200), len(lo.prune_bundles(pool, set(), tm_.time() + 7200))))
+    c2 = git("rev-parse", "HEAD")
+    check("code id: another commit of tools/ is another id", True, id1 != lo.code_id(repo))
+    try:
+        lo.master_commit(repo)
+        stopped = False
+    except SystemExit as e:
+        stopped = "on no commit of origin/master" in str(e)
+    check("master commit: tools/ on no commit of origin/master: one clear line, nothing packed", True, stopped)
+    git("update-ref", "refs/remotes/origin/master", c2)
+    (repo / "notes.md").write_text("changed\n")
+    git("commit", "-q", "-am", "puzzle-only, local")
+    check("master commit: a local commit that leaves tools/ and vendor/ alone does not matter", c2, lo.master_commit(repo))
+    git("checkout", "-q", "--detach", c2)
+    (repo / "notes.md").write_text("elsewhere\n")
+    git("commit", "-q", "-am", "later on master, tools unchanged")
+    c3 = git("rev-parse", "HEAD")
+    git("update-ref", "refs/remotes/origin/master", c3)
+    git("checkout", "-q", "--detach", c2)
+    check("master commit: master moved on without touching tools/: its tip has this tree's tools/", c3, lo.master_commit(repo))
+    (repo / "tools" / "x.py").write_text("X = 3\n")
+    git("commit", "-q", "-am", "master moves tools/ on")
+    c4 = git("rev-parse", "HEAD")
+    git("update-ref", "refs/remotes/origin/master", c4)
+    git("checkout", "-q", "--detach", c2)
+    check("master commit: master's tools/ moved on: the newest commit of master with this tree's tools/", c2, lo.master_commit(repo))
+
+    # ---- the pinned commit: kept while the keys, packages and request shape stand, moved when one changes
+    pst_ = d / "pin_state"
+    real_pin = (lo.expectations, lo.pack_key, lo.master_commit, lo.git_out)
+    calls_ = []
+    cur_ = {"exp": exp, "pk": "pk1", "master": "1" * 40, "onmaster": True}
+
+    def fake_git(tree, *args, **kw):
+        if args[:1] == ("merge-base",) and not cur_["onmaster"]:
+            raise sp_.CalledProcessError(1, "git")
+        return ""
+    lo.expectations = lambda paper=None: cur_["exp"]
+    lo.pack_key = lambda: cur_["pk"]
+    lo.master_commit = lambda tree=None, **k: calls_.append(cur_["master"]) or cur_["master"]
+    lo.git_out = fake_git
+    try:
+        got1 = lo.pinned_commit(repo, pst_, "telegraph", 1.0)
+        check("pinned commit: first time, master's commit is pinned and recorded", (("1" * 40, "no commit pinned yet"), ["1" * 40]), (got1, calls_))
+        cur_["master"] = "2" * 40
+        got2 = lo.pinned_commit(repo, pst_, "telegraph", 2.0)
+        check("pinned commit: keys, packages and pack key the same: the pin stands, master is not even asked", (("1" * 40, None), 1), (got2, len(calls_)))
+        for what, change, word in (("readKey", {"readKey": "newreadkey000"}, "readKey"), ("scanKey", {"scanKey": "newscankey000"}, "scanKey"),
+                                   ("packages", {"versions": {"t": "6"}}, "t:")):
+            cur_["exp"] = {**exp, **change}
+            cur_["master"] = {"readKey": "3" * 40, "scanKey": "4" * 40, "packages": "5" * 40}[what]
+            got = lo.pinned_commit(repo, pst_, "telegraph", 3.0)
+            check(f"pinned commit: another {what}: the pin moves to master's commit", (cur_["master"], True), (got[0], word in got[1]))
+            cur_["exp"] = exp
+            cur_["master"] = "6" * 40
+            lo.pinned_commit(repo, pst_, "telegraph", 3.5)  # back to the first keys: the pin moves again (it was made with the changed ones)
+        cur_["pk"] = "pk2"
+        cur_["master"] = "7" * 40
+        got = lo.pinned_commit(repo, pst_, "telegraph", 4.0)
+        check("pinned commit: the code that makes a request moved (pack_key): the pin moves", ("7" * 40, True), (got[0], "packKey" in got[1]))
+        cur_["onmaster"] = False
+        cur_["master"] = "8" * 40
+        got = lo.pinned_commit(repo, pst_, "telegraph", 5.0)
+        check("pinned commit: a pin no longer on origin/master moves", ("8" * 40, True), (got[0], "no longer on origin/master" in got[1]))
+        check("pinned commit: the record is in the state folder", "8" * 40, json.loads((pst_ / "pinned.json").read_text())["commit"])
+    finally:
+        lo.expectations, lo.pack_key, lo.master_commit, lo.git_out = real_pin
 
     # ---- pack_pages: the shared writer; the pool's keys, bundle and order of files; the old call unchanged
     import ocr_remote as orr_
@@ -881,27 +937,29 @@ def pool_tests():
     a_ = types.SimpleNamespace(grid_first=False, compare=False)
     pin, pst = d / "pp_in", d / "pp_state"
     held_before = []
+    seqs = iter(range(10, 99))
     try:
         names_, holds_, waiting_, new_ = lo.pack_pages(a_, pages, pin, pst, d, None, None, keyer=lo.pool_key,
-                                                       extra={"bundle": bundle, "at": 7.0}, before=lambda kind, paper, rel: held_before.append((kind, rel, sorted(wrote))))
+                                                       extra={"commit": "c" * 40, "at": 7.0, "seq": lambda: next(seqs)}, before=lambda kind, paper, rel, key: held_before.append((kind, rel, sorted(wrote))))
         check("pack_pages (pool): a page with a stale scan asks for the scan and waits; the others are read (one is not due)", (3, 1), (new_, waiting_))
         k1 = lo.pool_key("read", "I/p1", exp)
-        check("pack_pages (pool): the request is named for its key and says its bundle", (True, bundle), (
-            (pin / f"{k1}.req").exists(), lo.peek_header(pin / f"{k1}.req").get("bundle")))
+        hd_ = lo.peek_header(pin / f"{k1}.req")
+        check("pack_pages (pool): the request is named for its key, and says its commit, time and place in the order", (True, "c" * 40, 7.0, 10),
+              ((pin / f"{k1}.req").exists(), hd_.get("commit"), hd_.get("at"), hd_.get("seq")))
         pend_ = json.loads((pst / "pending" / f"{k1}.json").read_text())
-        check("pack_pages (pool): the record keeps the request's sha1, the time and the bundle id", (hashlib.sha1(b"tar-I/p1").hexdigest(), 7.0, cid),
-              (pend_["sha1"], pend_["at"], pend_["bundle"]))
+        check("pack_pages (pool): the record keeps the request's sha1, the time, the commit and seq", (hashlib.sha1(b"tar-I/p1").hexdigest(), 7.0, "c" * 40, 10),
+              (pend_["sha1"], pend_["at"], pend_["commit"], pend_["seq"]))
         check("pack_pages (pool): the record is written before the request, and the hold before both",
               (f"{k1}.json", f"{k1}.req"), tuple(n for n in wrote if n.startswith(k1) and not n.endswith(".part"))[:2])
         check("pack_pages (pool): the hold callback ran before that page's files stood", [], [w for w in held_before if w[1] == "I/p1"][0][2])
         check("pack_pages: the hold keys are the pages and their stale scans", ["read|telegraph|I/p1", "read|telegraph|I/p2", "scan|telegraph|I/n-stale",
                                                                                    "read|telegraph|I/p3", "read|telegraph|I/p4none"], holds_)
-        names2, _, _, new2 = lo.pack_pages(a_, pages, pin, pst, d, None, None, keyer=lo.pool_key, extra={"bundle": bundle, "at": 8.0})
+        names2, _, _, new2 = lo.pack_pages(a_, pages, pin, pst, d, None, None, keyer=lo.pool_key, extra={"commit": "c" * 40, "at": 8.0, "seq": lambda: next(seqs)})
         check("pack_pages: asked again, requests that stand are not written again", 0, new2)
         pin2 = d / "pp_in2"
         _, _, _, new3 = lo.pack_pages(a_, pages, pin2, d / "pp_state2", d, None, None, failed=lambda k: k == "scan_I_n-stale", limit=2)
-        check("pack_pages: a page the laptop failed on is left out; limit stops it; no keyer: the old plain key, no bundle",
-              (["read_I_p1.req", "read_I_p3.req"], None), (sorted(e.name for e in os.scandir(pin2)), lo.peek_header(pin2 / "read_I_p1.req").get("bundle")))
+        check("pack_pages: a page the laptop failed on is left out; limit stops it; no keyer: the old plain key, no commit",
+              (["read_I_p1.req", "read_I_p3.req"], None), (sorted(e.name for e in os.scandir(pin2)), lo.peek_header(pin2 / "read_I_p1.req").get("commit")))
         check("... and wrote two requests", 2, new3)
     finally:
         lo.expectations, lo.scan_ready, lo.strip_images, lo.write_atomic = real_pp
@@ -931,17 +989,16 @@ def pool_tests():
     (other / "in" / f"{lo.key_of('read', R[3])}.req").write_text("")
     (other / "out" / f"{lo.key_of('read', R[3])}.result").write_text("")  # page 4: that list has its result
     lh.write({f"read|telegraph|{R[1]}": 9e12, f"read|telegraph|{R[4]}": 9e12, f"scan|telegraph|{R[5]}": 9e12})  # page 2 and 5: held by another; 6's scan: not our page's
-    ours_ = {f"read|telegraph|{R[4]}"}  # ... but page 5's hold is this pool's own
+    ours_ = {f"read|telegraph|{R[4]}": {"req": "r", "at": 0}}  # ... but page 5's hold is this pool's own
     seen = {}
-    real_pm = (lo.pack_pages, lo.plan_of, lo.queue_args, lo.running_units, lo.make_bundle, lo.refuse_corpus, lo.read_json)
+    real_pm = (lo.pack_pages, lo.plan_of, lo.queue_args, lo.running_units, lo.refuse_corpus, lo.read_json)
     ed_ = sys.modules.get("edition_queue")
     sys.modules["edition_queue"] = types.SimpleNamespace(load_caches=lambda: None)
     sys.modules["file_archive_org_puzzles"] = types.SimpleNamespace()
-    lo.pack_pages = lambda *a, **k: seen.update(pages=[u["rel"] for u in a[1]], limit=k["limit"], keyer=k["keyer"], bundle=k["extra"]["bundle"]) or ([], [], 0, 5)
+    lo.pack_pages = lambda *a, **k: seen.update(pages=[u["rel"] for u in a[1]], limit=k["limit"], keyer=k["keyer"], extra=k["extra"]) or ([], [], 0, 5)
     lo.plan_of = lambda path: [[], reads]
     lo.queue_args = lambda: (None, None)
     lo.running_units = lambda: set()
-    lo.make_bundle = lambda tree, pool_, cid_: {"id": cid_, "file": "f", "sha1": "s"}
     lo.refuse_corpus = lambda fa, puzzles: None
     old_home = os.environ.get("HOME")
     os.environ["HOME"] = str(home)
@@ -950,12 +1007,14 @@ def pool_tests():
                                grid_first=False, skip_batch=[str(other)], hold_hours=6.0)
     try:
         standing_ = {"k": {"kind": "read", "rel": R[0]}, "s": {"kind": "scan", "rel": R[6]}}
-        n = lo.pack_more(pa, pool, inp, state, repo, cid, standing_, ours_, ours_file, 9, 1.0, lh)
+        n = lo.pack_more(pa, pool, inp, state, repo, "9" * 40, standing_, ours_, ours_file, 9, 1.0, lh)
         check("pack_more: the plan's order, less a page standing here (a scan standing is no reason), held by another, or in another list",
               [R[3], R[4], R[6]], seen["pages"])
-        check("pack_more: asks for the deficit, with the pool's keys and the bundle of this tree", (9, lo.pool_key, cid, 5), (seen["limit"], seen["keyer"], seen["bundle"]["id"], n))
+        ex_ = seen["extra"]
+        check("pack_more: asks for the deficit, with the pool's keys and the commit given", (9, lo.pool_key, "9" * 40, 5), (seen["limit"], seen["keyer"], ex_["commit"], n))
+        check("pack_more: the order numbers go up from the state's last, kept in the state folder", (1, 2, 2), (ex_["seq"](), ex_["seq"](), json.loads((state / "pool_seq.json").read_text())))
     finally:
-        (lo.pack_pages, lo.plan_of, lo.queue_args, lo.running_units, lo.make_bundle, lo.refuse_corpus, lo.read_json) = real_pm
+        (lo.pack_pages, lo.plan_of, lo.queue_args, lo.running_units, lo.refuse_corpus, lo.read_json) = real_pm
         if ed_ is None:
             sys.modules.pop("edition_queue", None)
         else:
@@ -980,6 +1039,17 @@ def pool_tests():
         refused = "not a pool made by topup" in str(e)
     check("topup refuses a folder that holds requests and no pool.json (an older batch), and leaves them", (True, True), (refused, (old_batch / "in" / "read_X.req").exists()))
 
+    # ---- topup makes in/ and out/ (and the state folder) when they are missing
+    newpool, ran_ = d / "newpool", []
+    real_tp = lo.topup_pass
+    lo.topup_pass = lambda *a, **k: ran_.append(1) or 0
+    try:
+        lo.cmd_topup(types.SimpleNamespace(pool=str(newpool), state=str(d / "newstate"), share=None))
+    finally:
+        lo.topup_pass = real_tp
+    check("topup: in/ and out/ are made when missing, the pool is marked, the pass runs", (True, True, True, [1]),
+          ((newpool / "in").is_dir(), (newpool / "out").is_dir(), (newpool / "pool.json").exists(), ran_))
+
     # ---- one pass of topup
     tp, tin, tout, tstate = d / "tp", d / "tp" / "in", d / "tp" / "out", d / "tp_state"
     for x in (tin, tout):
@@ -987,9 +1057,9 @@ def pool_tests():
     (tstate / "pending").mkdir(parents=True)
     (tstate / "done").mkdir()
 
-    def treq(kind, rel, expect, at, bundle_id="e" * 12):
+    def treq(kind, rel, expect, at):
         k = lo.pool_key(kind, rel, expect)
-        (tstate / "pending" / f"{k}.json").write_text(json.dumps({"key": k, "kind": kind, "paper": "telegraph", "rel": rel, "expect": expect, "at": at, "bundle": bundle_id}))
+        (tstate / "pending" / f"{k}.json").write_text(json.dumps({"key": k, "kind": kind, "paper": "telegraph", "rel": rel, "expect": expect, "at": at, "commit": "e" * 40}))
         (tin / f"{k}.req").write_bytes(b"r")
         return k
     old = {**exp, "readKey": "oldoldold000"}
@@ -999,12 +1069,18 @@ def pool_tests():
     (tstate / "done" / f"{r_done}.json").write_text("{}")
     lh.write({})
     lh.add([f"read|telegraph|I/a{i}" for i in (1, 2, 4, 5)] + ["scan|telegraph|I/a3", "read|telegraph|I/zz"], 1)
-    (tstate / "pool_holds.json").write_text(json.dumps([f"read|telegraph|I/a{i}" for i in (1, 2, 4, 5)] + ["scan|telegraph|I/a3", "read|telegraph|I/gone"]))
+    (tstate / "pool_holds.json").write_text(json.dumps({**{f"read|telegraph|I/a{i}": {"req": r, "at": 1.0} for i, r in ((1, r_old1), (2, r_old2), (4, r_cur), (5, r_ans))},
+                                                         "scan|telegraph|I/a3": {"req": s_cur, "at": 1.0}, "read|telegraph|I/gone": {"req": "read_gone_x", "at": 1.0}}))
     lh.add(["read|telegraph|I/gone"], 1)
     asked = []
-    real_t = (lo.code_id, lo.expectations, lo.pack_more)
+    real_t = (lo.code_id, lo.expectations, lo.pack_more, lo.pinned_commit, lo.listing)
+
+    def fake_pinned(tree, state_, paper, now):
+        lo.write_atomic(Path(state_) / "pinned.json", json.dumps({"commit": "p" * 40}).encode())
+        return "p" * 40, None
     lo.code_id = lambda tree=None: "f" * 12
     lo.expectations = lambda paper=None: exp
+    lo.pinned_commit = fake_pinned
     lo.pack_more = lambda *a, **k: asked.append(a[9]) or 0
     ta = types.SimpleNamespace(target=5, away_hours=8.0, probe=2, check_hours=1.0, min_batch=2, hold_hours=6.0)
     try:
@@ -1018,14 +1094,45 @@ def pool_tests():
         check("topup: packs the deficit (target 5 less 2 standing)", [3], asked)
         check("topup: holds the standing and the answered-not-collected pages, releases the withdrawn and the gone, leaves a hold not its own",
               sorted(["read|telegraph|I/a4", "read|telegraph|I/a5", "scan|telegraph|I/a3", "read|telegraph|I/zz"]), sorted(lh.load()))
-        check("topup: remembers the holds it keeps", sorted(["read|telegraph|I/a4", "read|telegraph|I/a5", "scan|telegraph|I/a3"]), sorted(json.loads((tstate / "pool_holds.json").read_text())))
-        check("topup: the laptop's launcher copy stands beside the pool", True, (tp / "laptop_ocr.py").read_bytes() == Path(lo.__file__).read_bytes())
+        check("topup: remembers the holds it keeps, with the request each is for", {"read|telegraph|I/a4": r_cur, "read|telegraph|I/a5": r_ans, "scan|telegraph|I/a3": s_cur},
+              {k: v["req"] for k, v in json.loads((tstate / "pool_holds.json").read_text()).items()})
+        asked.clear()
+        # one cut-short listing of in/: the requests the last pass knew are found by stat; nothing withdrawn, no hold released
+        before_holds = sorted(lh.load())
+        real_listing = lo.listing
+        lo.listing = lambda f, suf: {} if Path(f) == tin else real_listing(f, suf)
+        lo.expectations = lambda paper=None: 1 / 0
+        ta.target = 3
+        with contextlib.redirect_stdout(buf):
+            lo.topup_pass(ta, tp, tin, tout, tstate, lh)
+        lo.listing = real_listing
+        check("topup: a listing of in/ cut to nothing: no request removed, no hold released, nothing packed", (before_holds, [], 3),
+              (sorted(lh.load()), asked, len(real_listing(tin, ".req"))))
+        ta.target = 5
+        asked.clear()
+        lo.listing = lambda f, suf: {} if Path(f) == tin else real_listing(f, suf)
+        lo.expectations = lambda paper=None: exp
+        lo.code_id = lambda tree=None: "e" * 12
+        with contextlib.redirect_stdout(buf):
+            lo.topup_pass(ta, tp, tin, tout, tstate, lh)
+        lo.listing = real_listing
+        check("topup: a full pass on a cut listing asks for the deficit of what it knows (2 standing, the rest found by stat), not the whole target", [3], asked)
+        check("... and every hold is still there", before_holds, sorted(lh.load()))
         asked.clear()
         lo.expectations = lambda paper=None: 1 / 0  # a quiet pass checks no key
         ta.target = 3
         with contextlib.redirect_stdout(buf):
             lo.topup_pass(ta, tp, tin, tout, tstate, lh)
         check("topup: a pass with the code unmoved and less than --min-batch to add checks nothing and packs nothing", [], asked)
+        # cut-short listings of out/ in two passes: no result seen, but a stat finds the answer, so the laptop is not away
+        lo.listing = lambda f, suf: {} if Path(f) == tout else real_listing(f, suf)
+        ta.probe = 1
+        for _ in range(2):
+            with contextlib.redirect_stdout(buf):
+                lo.topup_pass(ta, tp, tin, tout, tstate, lh)
+        lo.listing = real_listing
+        ta.probe = 2
+        check("topup: two cut listings of out/ in a row withdraw nothing", True, all((tin / f"{k}.req").exists() for k in (r_cur, s_cur, r_ans)))
         lo.code_id = lambda tree=None: "9" * 12
         lo.expectations = lambda paper=None: exp
         with contextlib.redirect_stdout(buf):
@@ -1042,21 +1149,14 @@ def pool_tests():
         ta.probe = 2
         with contextlib.redirect_stdout(buf):
             lo.topup_pass(ta, tp, tin, tout, tstate, lh)
+        check("topup: no result for 8 h seen once: to be confirmed by the next pass, nothing withdrawn", 4, len(lo.listing(tin, ".req")))
+        with contextlib.redirect_stdout(buf):
+            lo.topup_pass(ta, tp, tin, tout, tstate, lh)
         left = sorted(lo.listing(tin, ".req"))
-        check("topup: no result for 8 h: only the --probe oldest stay, the rest withdrawn and their holds released", sorted([r_cur, s_cur]), left)
+        check("topup: no result for 8 h in two passes: only the --probe oldest stay, the rest withdrawn and their holds released", sorted([r_cur, s_cur]), left)
         check("... a withdrawn page's hold is released", False, "read|telegraph|I/a5" in lh.load())
     finally:
-        lo.code_id, lo.expectations, lo.pack_more = real_t
-
-
-def _second_follower(args):
-    import fcntl
-    holder = open(Path(args.out) / "follow.lock", "a+")
-    fcntl.flock(holder, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    try:
-        return lo.cmd_follow(args)
-    finally:
-        holder.close()
+        lo.code_id, lo.expectations, lo.pack_more, lo.pinned_commit, lo.listing = real_t
 
 
 # plan files: the handoff plan has more lines after the first
