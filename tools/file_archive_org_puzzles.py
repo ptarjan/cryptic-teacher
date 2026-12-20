@@ -30993,18 +30993,18 @@ def rekey_scans(ledger):
                 and not indy_host(r) and not ft_host(r) and not ft_small_host(r) and not ft_title_host(r) and not ft_noisy_host(r) and not ios_title_rescan(r) and not tele_sol_stale(r) and not tele_head_stale(r) and not sunday_stale(r):
             return new
         return None
-    # Most starts re-key nothing: found a row at a time (scan_queue.each_row holds none), not by parsing
-    # the whole ledger into rows first. jsonl_rows of the two filer ledgers (115 MB + 92 MB of text) put
-    # ~750 MB of rows on the queue parent's heap at every start, beside its long-lived ledger folds:
-    # resident 445 MB -> 1199 MB in a replay, and the live parent then sat at ~970 MB until its
-    # re-exec (12-03). Only a ledger with a row to move is read whole, as before. CT_REKEY_STREAM=0:
-    # always whole.
-    # That look takes no lock (it writes nothing): under the lock it kept every unit of the paper waiting
-    # "held (a run holds the ledger)" for the whole stream, 3 minutes a unit (12-05 01:18, 02:38, 03:34, 03:37
-    # UTC-6: five units, each a slot for 180 s doing nothing, in the minutes after each restart). A row appended
-    # meanwhile is no loss: rows are read again under the lock, and one scanned later is by the new key.
-    if os.environ.get("CT_REKEY_STREAM", "1") not in ("", "0") \
-            and not any(due(r) is not None for r in scan_queue.each_row(ledger)):
+    def named(r):
+        """A row's name: its whole content, 16 bytes a row."""
+        return hashlib.blake2b(json.dumps(r).encode(), digest_size=16).digest()
+    # What moves is decided a row at a time (scan_queue.each_row holds none) and with no lock: most starts
+    # re-key nothing, and jsonl_rows of the two filer ledgers put ~750 MB of rows on the queue parent's heap
+    # (12-03), so only a ledger with a row to move is read whole. Under the lock every unit of the paper waits,
+    # a slot each: the look alone held it 3 minutes a start (12-05), and deciding again under it, after a fix
+    # pinned every paper's key, held filed.jsonl's 185 MB over 6 minutes (12-19 20:22 UTC-6: 8 finished reads
+    # waiting to file, 6 more given up "held"). So the lock covers only the rewrite. A row appended
+    # meanwhile has no name here and stays as it is: scanned later, it is by the new key.
+    moves = {named(r): new for r in scan_queue.each_row(ledger) if (new := due(r)) is not None}
+    if not moves:
         return 0
     with open(scan_queue.lock_path(ledger), "w") as f:
         try:
@@ -31013,11 +31013,7 @@ def rekey_scans(ledger):
             return 0
         rows = scan_queue.jsonl_rows(ledger)
         scan_queue.forget_parsed(ledger)  # a one-off pass: the cache would hold every row for good
-        moved = {}
-        for k, r in enumerate(rows):
-            new = due(r)
-            if new is not None:
-                moved[k] = new
+        moved = {k: moves[name] for k, r in enumerate(rows) if (name := named(r)) in moves}
         if moved:
             tmp = ledger.with_suffix(".tmp")
             tmp.write_text("".join(json.dumps({**r, "scanKey": moved[k]} if k in moved else r) + "\n"
