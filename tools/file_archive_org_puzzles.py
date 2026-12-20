@@ -8122,15 +8122,82 @@ def merge_rows(col):
     return out
 
 
+#: PRINTED_HEADING (quarter_reading_order, quarter_headless_order): a line is the print's ACROSS or DOWN heading only when it is not lower
+#: case and not single letters spaced apart. The last word of a clue's wrapped line ("... ment about 28 / down", "... 26 / across": 1933-07-14, 171 such
+#: lines in 506 Telegraph pages, every one lower case, none set off by white space) and a few spaced grid letters ("A R E S S",
+#: the fuzzy reading of ACROSS) were taken for headings, so a page whose DOWN heading the window cut away (the headless window)
+#: was never put back in print order: its second column's ACROSS clues stood in the DOWN list, "6" after "36" ran on into 36.
+PRINTED_HEADING = True
+
+
+def printed_heading(text):
+    """"ACROSS" or "DOWN" for a column line that is the list's heading as the print sets it (clue_text.heading_of, not lower
+    case ("down" ending a clue's line) and not single letters spaced apart ("A R E S S")); else None."""
+    word = text.strip()
+    if PRINTED_HEADING and (not word or word.islower() or (len(word.split()) > 1 and all(len(w) == 1 for w in word.split()))):
+        return None
+    return clue_text.heading_of(word)
+
+
+def quarter_lead(line):
+    """The clue number a column line (columns()'s) opens with, else None."""
+    m = re.match(r"[\s\[|]*(\d{1,2})(?=$|[^\d)\],.])", line[4])
+    return int(m.group(1)) if m else None
+
+
+def quarter_bands_rise(over0, under0, over1, under1):
+    """Whether the clue numbers of a first-two-columns band layout (the ACROSS lists' ends over a cut, the DOWN list's start under it:
+    `over0`/`under0` the first column's, `over1`/`under1` the second's) rise as the two lists do: each part rising, the first column's
+    ACROSS carried on at the top of the second, the DOWN list starting again under the cut and carried on below it."""
+    return bool(over0 and under0 and over1 and under1) and under0[0] < over0[-1] and under1[0] > under0[-1] \
+        and over1[0] > over0[-1] and not any(b < a for a, b in zip(over0, over0[1:])) \
+        and not any(b < a for a, b in zip(under0, under0[1:]))
+
+
+def quarter_descents(cols):
+    """How many times the clue numbers of `cols` read in order fall by 4 or more (a list restarting): a page printed ACROSS then DOWN
+    falls once; a page whose lists are mixed, more."""
+    seq = [n for c in cols for n in map(quarter_lead, c) if n is not None]
+    return sum(1 for a, b in zip(seq, seq[1:]) if a - b >= 4)
+
+
+#: QUARTER_FIRST_DOWN (quarter_reading_order): the DOWN heading stands in the FIRST column, over lines that begin the DOWN list, and the
+#: second column is cut at the heading's height as the first is (1933-07-14: ACROSS 5-22 over DOWN 1-5 in the first column, ACROSS 23-36
+#: over DOWN 6-13 in the second): the second column's lines over the heading are the ACROSS list's, so read column by column the
+#: DOWN list took them and "6" after "36" ran on into clue 36. Reordered only when the numbers rise as the band layout reads
+#: (quarter_bands_rise) and fall fewer times (quarter_descents) in the new order than in the print's column order.
+QUARTER_FIRST_DOWN = True
+
+
+def quarter_first_down(cols, first_at):
+    """`cols` in print order for a DOWN heading mid first column with the second column cut at its height, else `cols`."""
+    if len(first_at) != 1 or first_at[0] == 0 or not QUARTER_FIRST_DOWN:
+        return cols
+    k = first_at[0]
+    head = cols[0][k]
+    mid = head[0] + head[1]
+    over1 = [line for line in cols[1] if line[0] + line[1] < mid]
+    under1 = [line for line in cols[1] if line[0] + line[1] > mid]
+    over0, under0 = cols[0][:k], cols[0][k + 1:]
+    nums = [[n for n in map(quarter_lead, part) if n is not None] for part in (over0, under0, over1, under1)]
+    if not (over1 and under1 and quarter_bands_rise(*nums)):
+        return cols
+    got = [over0, over1, [head, *under0, *under1], cols[2], cols[3]]
+    return got if quarter_descents(got) < quarter_descents(cols) else cols
+
+
 def quarter_reading_order(cols):
     """`cols` (four clue columns, columns()'s) in reading order when the print sets the DOWN heading across the first two
     (QUARTER_DOWN): the first column's lines under the heading follow the second's lines over it. Else `cols`."""
     if len(cols) != 4 or not cols[1]:
         return cols
-    if not any(clue_text.heading_of(line[4]) for c in cols for line in c):
+    if not any(printed_heading(line[4]) for c in cols for line in c):
         return quarter_headless_order(cols)
-    at = [i for i, line in enumerate(cols[1]) if clue_text.heading_of(line[4]) == "DOWN"]
-    if len(at) != 1 or at[0] == 0 or any(clue_text.heading_of(line[4]) == "DOWN" for c in (cols[0], *cols[2:]) for line in c):
+    first_at = [i for i, line in enumerate(cols[0]) if printed_heading(line[4]) == "DOWN"]
+    if first_at and not any(printed_heading(line[4]) == "DOWN" for c in cols[1:] for line in c):
+        return quarter_first_down(cols, first_at)
+    at = [i for i, line in enumerate(cols[1]) if printed_heading(line[4]) == "DOWN"]
+    if len(at) != 1 or at[0] == 0 or any(printed_heading(line[4]) == "DOWN" for c in (cols[0], *cols[2:]) for line in c):
         return cols
     head = cols[1][at[0]]
     mid = head[0] + head[1]
@@ -8139,7 +8206,7 @@ def quarter_reading_order(cols):
     if not under or not over:
         return cols
     first = cols[1][:at[0]]
-    if clue_text.heading_of(first[0][4]) == "ACROSS":
+    if printed_heading(first[0][4]) == "ACROSS":
         over, first = [first[0], *over], first[1:]
     return [over, first, [head, *under, *cols[1][at[0] + 1:]], cols[2], cols[3]]
 
@@ -8148,6 +8215,9 @@ def quarter_reading_order(cols):
 #: in two, and how far apart (px) the two first columns' cuts may lie.
 QUARTER_CUT = 0.6
 QUARTER_CUT_APART = 40
+#: QUARTER_HEADING_GAP (quarter_headless_order): the cut is the widest white space with lines over and under it enough to be a
+#: heading's row, not the widest of all (a notice at the column's foot).
+QUARTER_HEADING_GAP = True
 
 
 def quarter_headless_order(cols):
@@ -8161,27 +8231,24 @@ def quarter_headless_order(cols):
     cut = QUARTER_CUT * heights[len(heights) // 2]
 
     def split(col):
-        gaps = [(col[i][0] - col[i - 1][1], i) for i in range(1, len(col))]
+        # The widest white space the heading's row can be: three lines over it, two under (a notice's gap at the column's foot, the
+        # "Daily Telegraph" book advertisement of 1933-03-31, is wider and made the page "no cut" in both columns).
+        gaps = [(col[i][0] - col[i - 1][1], i) for i in (range(3, len(col) - 1) if QUARTER_HEADING_GAP else range(1, len(col)))]
         gap, i = max(gaps, default=(0, 0))
         return (i, gap) if gap >= cut and i >= 3 and len(col) - i >= 2 else None
 
-    def lead(line):
-        m = re.match(r"[\s\[|]*(\d{1,2})(?=$|[^\d)\],.])", line[4])
-        return int(m.group(1)) if m else None
     cuts = [split(c) for c in cols[:2]]
     if not all(cuts):
         return cols
     (i0, _), (i1, _) = cuts
     if abs(cols[0][i0][0] - cols[1][i1][0]) > QUARTER_CUT_APART:
         return cols
-    over0 = [lead(line) for line in cols[0][:i0] if lead(line) is not None]
-    under0 = [lead(line) for line in cols[0][i0:] if lead(line) is not None]
-    over1 = [lead(line) for line in cols[1][:i1] if lead(line) is not None]
-    under1 = [lead(line) for line in cols[1][i1:] if lead(line) is not None]
+    over0 = [quarter_lead(line) for line in cols[0][:i0] if quarter_lead(line) is not None]
+    under0 = [quarter_lead(line) for line in cols[0][i0:] if quarter_lead(line) is not None]
+    over1 = [quarter_lead(line) for line in cols[1][:i1] if quarter_lead(line) is not None]
+    under1 = [quarter_lead(line) for line in cols[1][i1:] if quarter_lead(line) is not None]
     # Each list's numbers rise through its columns, the DOWN list starting again under the cut.
-    if not (over0 and under0 and over1 and under1) or under0[0] >= over0[-1] or under1[0] <= under0[-1] \
-            or over1[0] <= over0[-1] or any(b < a for a, b in zip(over0, over0[1:])) \
-            or any(b < a for a, b in zip(under0, under0[1:])):
+    if not quarter_bands_rise(over0, under0, over1, under1):
         return cols
     head = cols[0][0]
     top = (head[0], head[0], head[2], head[2], "ACROSS")
