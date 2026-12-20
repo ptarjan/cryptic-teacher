@@ -404,7 +404,8 @@ Working here:
   reason is kept so the clue can be fixed later. Search first: clue databases and blogs
   often give the parse, and a misread of the clue (a word like "in" as a link, not an
   insertion) is not garble; if it proves sound, annotate it. Never withhold a clue to get
-  past a rule you could meet.
+  past a rule you could meet: where the file has `"flagsAllowed": ["wordplayOnly"]`, "no word
+  defines the answer" is no reason to withhold, but the flag's own case (refused).
 - Withdraw only a puzzle that cannot be annotated as a whole: more than half its clues
   withheld, or a device (misplaced clues, letters added to every clue) the puzzle file
   does not describe. Run the check with `--withdraw "<why>"` and stop: the puzzle file is

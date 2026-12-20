@@ -581,6 +581,35 @@ def wordplay_only_errors(tag, ann, clue):
     return errs
 
 
+#: A withheld reason that says only that no clue word defines the answer. One that also names another
+#: fault (no indicator, a word doing two jobs, a cut or garbled clue, no parse) is another case.
+NO_DEFINITION_WHY = re.compile(
+    r"\b(?:no|nothing|not)\b[^.;:]{0,30}\bdefin(?:es?|ing|ition)\b|wordplay[- ](?:only|alone)", re.IGNORECASE)
+OTHER_WITHHELD_WHY = re.compile(
+    r"\b(?:signals?|indicators?|two jobs|no job|no parse|garbled|cut short|misread|OCR|supplies)\b", re.IGNORECASE)
+
+
+def withheld_undefined(withheld):
+    """The ids in `withheld` ({entry id: why}) withheld for nothing but a missing definition. Where the
+    puzzle's profile allows `wordplayOnly` that is the flag's own case, not a reason to withhold: 12-20,
+    six readers sent in the parse of times-6817's withheld clues (A + RN + OLD). They were withheld on
+    12-02, two days before the band reached 1959, and a withheld clue is never asked for again."""
+    return [cid for cid, why in withheld.items()
+            if NO_DEFINITION_WHY.search(why or "") and not OTHER_WITHHELD_WHY.search(why or "")]
+
+
+def check_withheld_undefined(style, withheld, errors, warnings, corpus=False):
+    """An error in the run that writes the note; a warning over the committed corpus, whose old notes wait."""
+    if not style.allows_flag("wordplayOnly"):
+        return
+    for cid in withheld_undefined(withheld):
+        num, direction = cid.split("/")[0].split("-")[:2]
+        (warnings if corpus else errors).append(
+            f"{num}{'A' if direction == 'across' else 'D'}: withheld only because no word defines the answer, "
+            f"which this source and era allow: write the `wp` with no `def` and `\"wordplayOnly\": true`. If "
+            f"something else stops it (a clue word with no job, no indicator), give that as the reason instead")
+
+
 def _uncovered_hint(key, ann, clue):
     """For a clue with no `def`: the clue words its wordplay leaves uncovered, which is where the
     `def` is (one `def`, or two for a double definition); "" when none are left (set `wordplayOnly`,
@@ -976,6 +1005,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
     # A puzzle whose clues are all withheld has no hint, and is still the run's
     # to answer for: the check says it is too much to ship round.
     withheld = withheld_clues(puzzle)
+    check_withheld_undefined(style, withheld, errors, warnings, corpus=corpus)
     if annotated or withheld:
         check_every_clue_is_annotated(puzzle["entries"], errors, warnings,
                                       blind_misses(puzzle["id"]), corpus=corpus,

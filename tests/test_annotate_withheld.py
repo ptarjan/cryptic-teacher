@@ -174,4 +174,23 @@ check("a note without an answer stands", F.withheld_stands(e2))
 e2["solution"] = "WXYZ"
 check("and stands after a correction (as before)", F.withheld_stands(e2))
 
+# "No word defines it" is no reason to withhold where the source's era allows wordplayOnly (12-20, times-6817).
+UNDEFINED = ["'A fleet getting old' builds A + RN + OLD but no clue word defines ARNOLD",
+             "an anagram of NAIAD, but nothing defines the girl's name; the clue has no definition",
+             "PLA + I'D gives PLAID, but no clue word is left to define the answer"]
+OTHER = [WHY, "an anagram of ITS A STOUT ONE with no anagram indicator and no definition of OSTENTATIOUS",
+         "'defines' the answer, but no word signals the anagram",
+         "no other word defines the answer, so 'Slightly' would do two jobs",
+         "SOLE round IT + AIR gives SOLITAIRE, but 'Give' has no job in the wordplay"]
+for why in UNDEFINED:
+    check(f"undefined only: {why[:40]}", V.withheld_undefined({"1-across": why}) == ["1-across"])
+for why in OTHER:
+    check(f"another reason: {why[:40]}", V.withheld_undefined({"1-across": why}) == [])
+for date, corpus, want in (("1952-01-26", False, (1, 0)), ("1952-01-26", True, (0, 1)), ("1975-01-26", False, (0, 0))):
+    errs, warns = [], []
+    V.check_withheld_undefined(V.style_profile.of({"id": "times-1", "series": "times", "date": date}),
+                               {"12-across": UNDEFINED[0]}, errs, warns, corpus=corpus)
+    check(f"{date} corpus={corpus}: {want}", (len(errs), len(warns)) == want
+          and all(m.startswith("12A: ") for m in errs + warns))
+
 sys.exit(1 if fails else 0)
