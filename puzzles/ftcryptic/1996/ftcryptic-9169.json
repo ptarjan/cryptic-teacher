@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "OGRESS",
    "1-down": "OFFICER",
@@ -52,6 +52,9 @@
    "30-across": "RESENT"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,10 +65,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "A monstrous woman, but she'll ensure a lot of prog-. ress",
+    "text": "A monstrous woman, but she'll ensure a lot of progress",
     "enumeration": "6"
    },
-   "solution": "OGRESS"
+   "solution": "OGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A monstrous woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "she'll ensure a lot of",
+       "at": 23,
+       "note": "a lot of something is a large part of it but not all, so only a run of letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "progress",
+       "at": 46
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fearsome woman at least gets a great deal done.",
+     "walkthrough": "The 'she' in the middle keeps pointing back to the woman, and 'a lot of' sounds like praise for how much she achieves.",
+     "definitionFit": "In fairy tales she is the female man-eating giant, so by extension any frightening woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lot"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +115,53 @@
     "text": "A man of some authority put in charge in advance",
     "enumeration": "7"
    },
-   "solution": "OFFICER"
+   "solution": "OFFICER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man of some authority",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 24,
+       "note": "put says that one piece is to be placed somewhere"
+      },
+      {
+       "text": "in",
+       "at": 38,
+       "pick": 2,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "advance",
+       "at": 41,
+       "gives": "OFFER",
+       "note": "to advance an idea or a sum is to put it forward for acceptance"
+      },
+      {
+       "words": "in charge",
+       "at": 28,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is given a senior post ahead of time.",
+     "walkthrough": "'In advance' looks like one phrase meaning beforehand; split it, and 'advance' is a verb meaning put forward.",
+     "definitionFit": "Someone who holds a commission in the forces, or a post in the police, has command over others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "advance"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +175,31 @@
     "text": "Unmounted? No comment!",
     "enumeration": "9"
    },
-   "solution": "RIDERLESS"
+   "solution": "RIDERLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unmounted",
+      "at": 0,
+      "meaning": "with nobody in the saddle, said of a horse"
+     },
+     {
+      "text": "No comment",
+      "at": 11,
+      "meaning": "lacking any added remark, since a rider is a clause or comment added to a statement"
+     }
+    ],
+    "explanation": {
+     "surface": "A question about falling off a horse gets a refusal to answer.",
+     "walkthrough": "'No comment' is the stock reply to a reporter, but here it means literally that nothing has been added to a statement.",
+     "definitionFit": "A horse with nobody in the saddle is unmounted, and a verdict with no added remark lacks a rider."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "comment"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +213,39 @@
     "text": "Poor artist, hard-pressed",
     "enumeration": "6"
    },
-   "solution": "STRAIT"
+   "solution": "STRAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hard-pressed",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Poor",
+       "at": 0,
+       "note": "poor means badly done, so the letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "artist",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is short of money.",
+     "definitionFit": "An old adjective for narrow or tight, it also described people in difficulty, as in 'straitened circumstances'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poor"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +259,42 @@
     "text": "Coppers' may be formally dressed -It's most likely",
     "enumeration": "8"
    },
-   "solution": "PROBABLE"
+   "solution": "PROBABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most likely",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Coppers",
+       "at": 0,
+       "gives": "P",
+       "note": "coppers are low-value coins, and P is the abbreviation for pence"
+      },
+      {
+       "words": "may be formally dressed",
+       "at": 9,
+       "gives": "ROBABLE",
+       "note": "a coined word: someone who can be put into robes is 'able to be robed'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police officers are presumably in their smart uniforms.",
+     "walkthrough": "'Coppers' suggests the police, but they are small change. The second piece is an invented adjective, made as 'washable' is from 'wash'.",
+     "definitionFit": "Something most likely is what the odds favour, so it can be expected to happen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Coppers"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +308,53 @@
     "text": "Stray animal with nothing inside it",
     "enumeration": "4"
    },
-   "solution": "ROAM"
+   "solution": "ROAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 13,
+       "note": "with means having, so one piece possesses another"
+      },
+      {
+       "text": "inside it",
+       "at": 26,
+       "note": "inside it says that one piece is contained by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "animal",
+       "at": 6,
+       "gives": "RAM",
+       "note": "a ram is a male sheep"
+      },
+      {
+       "words": "nothing",
+       "at": 18,
+       "gives": "O",
+       "note": "O looks like a zero, which is nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost dog or cat has an empty stomach.",
+     "walkthrough": "'Stray animal' looks like one creature, but 'stray' is a verb and the animal is a separate piece.",
+     "definitionFit": "Both mean to wander about without a fixed course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stray"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +368,36 @@
     "text": "Such jocularity may be distressing for the elderly",
     "enumeration": "8"
    },
-   "solution": "BADINAGE"
+   "solution": "BADINAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such jocularity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BAD IN AGE",
+     "parts": [
+      {
+       "words": "may be distressing for the elderly",
+       "at": 16,
+       "note": "says what is unpleasant when one is old: divide the letters into three short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old people can find joking of this kind upsetting.",
+     "walkthrough": "The wordplay is a three-word phrase describing something unwelcome late in life.",
+     "definitionFit": "It is playful teasing talk, so a kind of joking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "elderly"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +411,49 @@
     "text": "A woman graduate enveloping a letter",
     "enumeration": "5"
    },
-   "solution": "BELLA"
+   "solution": "BELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enveloping",
+       "at": 17,
+       "note": "enveloping means wrapping round, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "graduate",
+       "at": 8,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts, someone with a degree"
+      },
+      {
+       "words": "a letter",
+       "at": 28,
+       "gives": "ELL",
+       "note": "ell is the name of the twelfth letter written out as a word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady with a degree is putting her correspondence into the post.",
+     "walkthrough": "'Enveloping a letter' looks like preparing post, but the letter is one of the alphabet, with its name spelt out.",
+     "definitionFit": "It is a female first name, so it stands for a woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +467,30 @@
     "text": "Certainly not slow to speak",
     "enumeration": "7"
    },
-   "solution": "EXPRESS"
+   "solution": "EXPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly not slow",
+      "at": 0,
+      "meaning": "very fast, as of a train that makes few stops"
+     },
+     {
+      "text": "to speak",
+      "at": 19,
+      "meaning": "to put a thought into words"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is very quick to talk.",
+     "walkthrough": "It reads as one description of a talkative person; the break comes before 'to speak'.",
+     "definitionFit": "A train or delivery of this kind is a fast one, and to put a thought into words is to speak it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slow"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +504,41 @@
     "text": "Capital investment of a Red organisation",
     "enumeration": "6"
    },
-   "solution": "FEDORA"
+   "solution": "FEDORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital investment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "organisation",
+       "at": 28,
+       "note": "organisation means arranging things, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of a Red",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A communist body has put its money into something.",
+     "walkthrough": "'Capital' means to do with the head, and 'investment' has its old sense of clothing: no money is involved.",
+     "definitionFit": "This is a soft felt hat, so it is something in which the head is clothed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "investment"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +552,47 @@
     "text": "Pass cold drink to gain applause",
     "enumeration": "8"
    },
-   "solution": "HANDCLAP"
+   "solution": "HANDCLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "applause",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pass",
+       "at": 0,
+       "gives": "HAND",
+       "note": "to pass something to someone is to hand it over"
+      },
+      {
+       "words": "cold",
+       "at": 5,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "drink",
+       "at": 10,
+       "gives": "LAP",
+       "note": "to lap is to drink with the tongue, as a cat does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is cheered for serving a chilled beverage.",
+     "walkthrough": "'Cold drink' looks like a single item, but it splits into an abbreviation and a verb.",
+     "definitionFit": "Applause is made by striking the palms together, and this is a single burst of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,6 +605,48 @@
    "clue": {
     "text": "Away to get into underwear that's most stupendous",
     "enumeration": "7"
+   },
+   "solution": "VASTEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most stupendous",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get into",
+       "at": 5,
+       "note": "to get into something is to go inside it, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "underwear",
+       "at": 17,
+       "gives": "VEST",
+       "note": "in Britain a vest is an undergarment worn beneath a shirt"
+      },
+      {
+       "words": "Away",
+       "at": 0,
+       "gives": "AST",
+       "note": "split it as 'a way': A with ST, the abbreviation for street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a wonderful method of putting on one's undies.",
+     "walkthrough": "'Away' has to be divided into two words, 'a way', before it gives anything.",
+     "definitionFit": "Stupendous can mean astonishingly large, so the superlative describes the most immense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Away"
+    }
    }
   },
   {
@@ -232,7 +661,29 @@
     "text": "Welsh knitwear",
     "enumeration": "8"
    },
-   "solution": "CARDIGAN"
+   "solution": "CARDIGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welsh",
+      "at": 0,
+      "meaning": "describes a town and a large bay on the west coast of Wales"
+     },
+     {
+      "text": "knitwear",
+      "at": 6,
+      "meaning": "a knitted woollen jacket that buttons up the front"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read as one item, a woolly from Wales; each half points separately to the same name.",
+     "definitionFit": "It names a town on the west coast of Wales, and also a knitted jacket that buttons down the front."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Welsh"
+    }
+   }
   },
   {
    "number": 13,
@@ -246,7 +697,47 @@
     "text": "Dined at the back of the hotel, as Is natural",
     "enumeration": "6"
    },
-   "solution": "INNATE"
+   "solution": "INNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "natural",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the back of",
+       "at": 6,
+       "note": "being at the back of something means coming after it, so one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the hotel",
+       "at": 21,
+       "gives": "INN",
+       "note": "an inn is a hotel, or a pub with rooms"
+      },
+      {
+       "words": "Dined",
+       "at": 0,
+       "gives": "ATE",
+       "note": "to have dined is to have eaten a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ate in a rear room, as one would expect.",
+     "definitionFit": "A natural talent is one a person is born with rather than taught."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "natural"
+    }
+   }
   },
   {
    "number": 14,
@@ -260,7 +751,52 @@
     "text": "Grandeur might well elicit a wisecrack in spring",
     "enumeration": "7"
    },
-   "solution": "MAJESTY"
+   "solution": "MAJESTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grandeur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "might well elicit",
+       "at": 9,
+       "note": "to elicit something is to bring it forth, so one piece is made to appear within another"
+      },
+      {
+       "text": "in",
+       "at": 39,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spring",
+       "at": 42,
+       "gives": "MAY",
+       "note": "May is a month of spring in the northern hemisphere"
+      },
+      {
+       "words": "a wisecrack",
+       "at": 27,
+       "gives": "JEST",
+       "note": "a jest is a joke or witty remark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pomp prompts a joke when the weather turns mild.",
+     "definitionFit": "Both describe impressive dignity or splendour, as of a monarch or a mountain range."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 15,
@@ -274,7 +810,42 @@
     "text": "Vegetation browsing animals will turn over",
     "enumeration": "4"
    },
-   "solution": "REED"
+   "solution": "REED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "will turn over",
+       "at": 28,
+       "note": "to turn something over is to put it the other way round, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "browsing animals",
+       "at": 11,
+       "gives": "DEER",
+       "note": "deer browse, feeding on leaves and shoots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grazing creatures root about in the plants.",
+     "walkthrough": "'Vegetation' looks like the thing being turned over by the animals, but it stands alone as the definition.",
+     "definitionFit": "It is a tall grass-like plant that grows in marshes and shallow water, so one kind of vegetation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,7 +859,48 @@
     "text": "Foreigners carrying cash — could be criminals",
     "enumeration": "10"
    },
-   "solution": "STRANGLERS"
+   "solution": "STRANGLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could be criminals",
+      "at": 27,
+      "note": "'could be' marks the answer as one example of the class"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 11,
+       "note": "carrying something means holding it, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Foreigners",
+       "at": 0,
+       "gives": "STRANGERS",
+       "note": "strangers is an old word for people from another land"
+      },
+      {
+       "words": "cash",
+       "at": 20,
+       "gives": "L",
+       "note": "L stands for pounds sterling, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors from abroad with a lot of money on them are under suspicion.",
+     "definitionFit": "People who kill by throttling their victims are one sort of offender."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carrying"
+    }
+   }
   },
   {
    "number": 17,
@@ -302,7 +914,44 @@
     "text": "Get out, given aid, and create work",
     "enumeration": "9"
    },
-   "solution": "ERADICATE"
+   "solution": "ERADICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "work",
+       "at": 31,
+       "note": "to work a material is to shape it, so the letters are moulded into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "aid",
+       "at": 15
+      },
+      {
+       "words": "create",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to leave, with help, and provide jobs.",
+     "walkthrough": "'Create work' looks like providing jobs, but 'create' is raw material and only 'work' is an instruction.",
+     "definitionFit": "To get out a stain or a weed is to remove it completely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 18,
@@ -316,7 +965,31 @@
     "text": "Breaking up can be really great!",
     "enumeration": "8"
    },
-   "solution": "SMASHING"
+   "solution": "SMASHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breaking up",
+      "at": 0,
+      "meaning": "shattering into pieces, as with crockery"
+     },
+     {
+      "text": "really great",
+      "at": 19,
+      "meaning": "an informal British word of praise, like 'super'"
+     }
+    ],
+    "explanation": {
+     "surface": "The end of a relationship may be wonderful.",
+     "walkthrough": "'Breaking up' suggests the end of a romance, but here it is plain damage.",
+     "definitionFit": "To shatter a plate is to break it up, and in informal British use the same word means wonderful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Breaking"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +1003,40 @@
     "text": "The person responsible for the mail tore stamps off",
     "enumeration": "10"
    },
-   "solution": "POSTMASTER"
+   "solution": "POSTMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The person responsible for the mail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 48,
+       "note": "something off has gone wrong or out of place, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tore stamps",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whoever handles the letters has been ripping the postage from the envelopes.",
+     "walkthrough": "'Tore' and 'stamps off' belong together in the story, but 'off' only tells you what to do with the two words before it.",
+     "definitionFit": "This is the official in charge of a branch where letters and parcels are handled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +1050,39 @@
     "text": "The senior magistrate preparing a report",
     "enumeration": "7"
    },
-   "solution": "PRAETOR"
+   "solution": "PRAETOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The senior magistrate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "preparing",
+       "at": 22,
+       "note": "preparing means getting something ready, so the letters are worked on and set in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a report",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge is writing up his findings.",
+     "definitionFit": "In ancient Rome this was an elected judge ranking just below the consuls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "report"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1096,49 @@
     "text": "Very early bird — with point",
     "enumeration": "4"
    },
-   "solution": "DAWN"
+   "solution": "DAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very early",
+      "at": 0,
+      "note": "used as in 'a very early start', to describe the time of day"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 18,
+       "note": "with means accompanied by, so one piece is set beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird",
+       "at": 11,
+       "gives": "DAW",
+       "note": "a daw is a jackdaw, a small member of the crow family"
+      },
+      {
+       "words": "point",
+       "at": 23,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The one that catches the worm has a sharp beak.",
+     "walkthrough": "'Early bird' is the familiar phrase, but the definition stops before 'bird'.",
+     "definitionFit": "It is first light, so a raid or chorus at that hour is a very early one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1152,30 @@
     "text": "Pay no attention to scamp",
     "enumeration": "7"
    },
-   "solution": "NEGLECT"
+   "solution": "NEGLECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pay no attention to",
+      "at": 0,
+      "meaning": "to disregard or fail to look after"
+     },
+     {
+      "text": "scamp",
+      "at": 20,
+      "meaning": "as a verb, to do a job carelessly or skimp on it"
+     }
+    ],
+    "explanation": {
+     "surface": "One is advised to ignore a rascal.",
+     "walkthrough": "'Scamp' looks like a noun, a mischievous child, but it is a verb meaning to do work carelessly.",
+     "definitionFit": "To ignore something is to give it no care, and to scamp a task is to skimp the care it needs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scamp"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1189,41 @@
     "text": "Quivering like a fish",
     "enumeration": "6"
    },
-   "solution": "ASHAKE"
+   "solution": "ASHAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quivering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 10,
+       "gives": "AS",
+       "note": "as can mean like, as in a comparison"
+      },
+      {
+       "words": "a fish",
+       "at": 15,
+       "gives": "HAKE",
+       "note": "hake is an edible sea fish related to the cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something trembles as a landed trout does.",
+     "walkthrough": "The whole clue looks like a simple comparison, but 'like' and 'a fish' each supply letters.",
+     "definitionFit": "It is a rare adjective for trembling, formed in the manner of 'aquiver' and 'atremble'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1237,40 @@
     "text": "Just about making st Malo",
     "enumeration": "6"
    },
-   "solution": "ALMOST"
+   "solution": "ALMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "making",
+       "at": 11,
+       "note": "making means constructing something, so the letters are used as material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "st Malo",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship barely reaches a port in Brittany.",
+     "walkthrough": "St Malo is a port in north-west France, and 'making' a port means reaching it; here the name is only a supply of letters.",
+     "definitionFit": "Both mean very nearly: 'just about finished' is within a whisker of done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1284,30 @@
     "text": "Short dash",
     "enumeration": "5"
    },
-   "solution": "MINUS"
+   "solution": "MINUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short",
+      "at": 0,
+      "meaning": "lacking, as in 'he came back short two teeth'"
+     },
+     {
+      "text": "dash",
+      "at": 6,
+      "meaning": "the horizontal stroke that indicates subtraction"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words suggest a sprint, but the dash is a mark on paper.",
+     "definitionFit": "Informally it means lacking or without, which is short of; it is also the little line used for subtraction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dash"
+    }
+   }
   },
   {
    "number": 25,
@@ -428,7 +1321,48 @@
     "text": "Remains in pain, so hiding away",
     "enumeration": "8"
    },
-   "solution": "STASHING"
+   "solution": "STASHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hiding away",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pain",
+       "at": 11,
+       "gives": "STING",
+       "note": "a sting is a sharp, smarting pain"
+      },
+      {
+       "words": "Remains",
+       "at": 0,
+       "gives": "ASH",
+       "note": "ash is what remains after a fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone still suffering keeps out of sight.",
+     "walkthrough": "'Remains' looks like a verb meaning 'stays', but it is a noun: what is left over.",
+     "definitionFit": "To squirrel something away is to put it in a secret place for later."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Remains"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1376,29 @@
     "text": "Squander money when in low spirits",
     "enumeration": "4"
    },
-   "solution": "BLUE"
+   "solution": "BLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Squander money",
+      "at": 0,
+      "meaning": "an informal verb for spending wastefully"
+     },
+     {
+      "text": "in low spirits",
+      "at": 20,
+      "meaning": "sad or depressed"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone goes on a spending spree when feeling sad.",
+     "definitionFit": "To throw cash away recklessly is to do this with it, and as an adjective the word means feeling down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 27,
@@ -455,6 +1411,40 @@
    "clue": {
     "text": "Bleating for real reform",
     "enumeration": "8"
+   },
+   "solution": "TANGIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "real",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reform",
+       "at": 18,
+       "note": "to reform is to form again, so the letters are made into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bleating",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is whining for genuine political change.",
+     "walkthrough": "'Real reform' reads as one phrase, but the two words do separate jobs: one defines and the other gives an instruction.",
+     "definitionFit": "Something real in this sense can be touched, as with solid evidence or assets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "real"
+    }
    }
   },
   {
@@ -466,10 +1456,60 @@
    },
    "length": 6,
    "clue": {
-    "text": "Destroy a few in a temper",
+    "text": "Destroy a five in a temper",
     "enumeration": "6"
    },
-   "solution": "RAVAGE"
+   "solution": "RAVAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Destroy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a temper",
+       "at": 18,
+       "gives": "RAGE",
+       "note": "to be in a temper is to be in a rage"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 8,
+         "gives": "A"
+        },
+        {
+         "words": "five",
+         "at": 10,
+         "gives": "V",
+         "note": "V is the Roman numeral for five"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone smashes up several things in a fit of anger.",
+     "definitionFit": "To lay waste to a place, as an army or a storm does, is to wreck it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "temper"
+    }
+   }
   },
   {
    "number": 29,
@@ -483,7 +1523,30 @@
     "text": "Handed over without protest",
     "enumeration": "8"
    },
-   "solution": "RESIGNED"
+   "solution": "RESIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handed over",
+      "at": 0,
+      "meaning": "gave up a post or a right to someone else"
+     },
+     {
+      "text": "without protest",
+      "at": 12,
+      "meaning": "accepting something unwelcome quietly, as inevitable"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gave a thing up quietly.",
+     "walkthrough": "It reads as one surrender, but each half gives a separate sense of the same word.",
+     "definitionFit": "Someone who gave up a job relinquished it, and someone who accepts an unwelcome fate does so uncomplainingly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Handed"
+    }
+   }
   },
   {
    "number": 30,
@@ -497,7 +1560,31 @@
     "text": "Take offence at being asked to leave again",
     "enumeration": "6"
    },
-   "solution": "RESENT"
+   "solution": "RESENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take offence at",
+      "at": 0,
+      "meaning": "to feel bitter or indignant about something"
+     },
+     {
+      "text": "being asked to leave again",
+      "at": 16,
+      "meaning": "dispatched a second time: the prefix re- means again, as if written with a hyphen"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is annoyed at a second dismissal.",
+     "walkthrough": "The second half depends on a hyphen that is not printed: re- plus a past participle, pronounced differently from the first sense.",
+     "definitionFit": "One sense is to feel bitter about something; the other, with a hyphen, is dispatched once more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "leave"
+    }
+   }
   }
  ]
 }
