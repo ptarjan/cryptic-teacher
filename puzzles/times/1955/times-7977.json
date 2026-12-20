@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "GREENGAGE",
+   "1-down": "GAINSAY",
+   "2-down": "ERICA",
+   "3-down": "NUGGETS",
+   "4-down": "AMBLESIDE",
+   "6-across": "BOHEA",
+   "6-down": "BELLMAN",
+   "7-down": "HAMBURGER",
+   "8-down": "ASSAYER",
+   "9-across": "ICING",
+   "10-across": "BLOWLAMPS",
+   "11-across": "SHAMELESS",
+   "12-across": "MOUSY",
+   "13-across": "YORKSHIRE",
+   "14-down": "ROSINANTE",
+   "15-down": "ENVISAGED",
+   "16-across": "NIGER",
+   "17-across": "POSSE",
+   "17-down": "PERIWIG",
+   "18-down": "EMPLOYS",
+   "19-across": "EAVESDROP",
+   "20-down": "STEPHEN",
+   "21-down": "PUFFOUT",
+   "22-across": "RUNUP",
+   "23-across": "BASRELIEF",
+   "23-down": "BRIER",
+   "24-down": "INDIA",
+   "25-across": "WINNOWING",
+   "26-across": "HYDRO",
+   "27-across": "GUESS",
+   "28-across": "REDUNDANT"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "EXORS",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,10 +73,53 @@
    },
    "length": 9,
    "clue": {
-    "text": "Unlike Red gauntlet, has a heart of stone",
+    "text": "Unlike Redgauntlet, has a heart of stone",
     "enumeration": "9"
    },
-   "solution": "GREENGAGE"
+   "solution": "GREENGAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has a heart of stone",
+      "at": 20,
+      "note": "a description of a fruit with a hard stone at its centre, where the answer names the fruit"
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "Unlike",
+       "at": 0,
+       "note": "unlike says that something differs, so one part is swapped for its contrary"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Redgauntlet",
+       "at": 7,
+       "gives": "REDGAGE",
+       "note": "split into two parts: the colour stays, and a gauntlet thrown down as a challenge is also called a gage"
+      },
+      {
+       "gives": "RED"
+      },
+      {
+       "gives": "GREEN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cold-hearted person is contrasted with the hero of Scott's novel.",
+     "walkthrough": "Redgauntlet is a novel by Walter Scott, but the title has to be cut in two. The colour changes to its opposite on a traffic light.",
+     "definitionFit": "This plum, like others of its family, carries a hard stone in the middle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +133,41 @@
     "text": "Profit, for example, is contradictory.",
     "enumeration": "7"
    },
-   "solution": "GAINSAY"
+   "solution": "GAINSAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is contradictory",
+      "at": 21,
+      "note": "the whole phrase stands for a verb: to be contradictory is to speak against something"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Profit",
+       "at": 0,
+       "gives": "GAIN",
+       "note": "a gain is a profit"
+      },
+      {
+       "words": "for example",
+       "at": 8,
+       "gives": "SAY",
+       "note": "say can introduce an example, as in 'choose a colour, say blue'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Making money is given as an instance of something that conflicts with itself.",
+     "definitionFit": "To be contradictory in this sense is to deny or speak against what someone has said."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "example"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +181,12 @@
     "text": "I care for 'somebody",
     "enumeration": "5"
    },
-   "solution": "ERICA"
+   "solution": "ERICA",
+   "annotationWithheld": {
+    "why": "I care for somebody (5): the answer is an anagram of 'I care' and the definition is 'somebody', but no word in the clue signals the anagram; 'for' is only a link.",
+    "clue": "I care for 'somebody",
+    "answer": "ERICA"
+   }
   },
   {
    "number": 3,
@@ -69,10 +197,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "Gold' gets a' gun mounted",
+    "text": "Gold gets a gun mounted",
     "enumeration": "7"
    },
-   "solution": "NUGGETS"
+   "solution": "NUGGETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "mounted",
+         "at": 16,
+         "note": "mounted means having climbed, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a gun",
+         "at": 10,
+         "gives": "GUN",
+         "note": "the ordinary word for a firearm"
+        }
+       ]
+      },
+      {
+       "words": "gets",
+       "at": 5,
+       "gives": "GETS",
+       "note": "the clue's own word, used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money pays for a weapon to be set up in position.",
+     "walkthrough": "'Mounted' suggests a gun fixed on its carriage. It works only because this is a down entry, where letters can climb.",
+     "definitionFit": "Lumps of the precious metal found in the ground are gold in its natural form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mounted"
+    }
+   }
   },
   {
    "number": 4,
@@ -83,10 +257,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Certainly no place for a team. which employs rush tactics'",
+    "text": "Certainly no place for a team which employs rush tactics",
     "enumeration": "9"
    },
-   "solution": "AMBLESIDE"
+   "solution": "AMBLESIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly no place for a team which employs rush tactics",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Certainly no place for a team which employs rush tactics",
+       "at": 0,
+       "note": "place is meant as a town, whose name suggests a team that goes at a stroll"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports ground is judged unsuitable for a side that attacks at speed.",
+     "walkthrough": "The place is a town in the Lake District, in north-west England. Cut its name in two and it describes a team that never hurries.",
+     "definitionFit": "The town's name seems to describe a leisurely team, the opposite of one that rushes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,8 +299,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "with a will briefly",
+    "text": "They go to work with a will briefly",
     "enumeration": "5"
+   },
+   "solution": "EXORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They go to work with a will briefly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They go to work with a will briefly",
+       "at": 0,
+       "note": "the will is a legal document left by someone who has died, and briefly means the job title is shortened"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people start their jobs keenly, but the enthusiasm does not last.",
+     "walkthrough": "'With a will' normally means with energy. Here it is a dead person's will, and 'briefly' asks for the lawyers' abbreviation of those who carry it out.",
+     "definitionFit": "It is the legal short form of executors, the people who carry out the terms of a will."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "will"
+    }
    }
   },
   {
@@ -113,7 +344,49 @@
     "text": "He is gripped by a snake at tea",
     "enumeration": "5"
    },
-   "solution": "BOHEA"
+   "solution": "BOHEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tea",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is gripped by",
+       "at": 3,
+       "note": "to be gripped is to be held on both sides, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a snake",
+       "at": 17,
+       "gives": "BOA",
+       "note": "a boa is a large constricting snake"
+      },
+      {
+       "words": "He",
+       "at": 0,
+       "gives": "HE",
+       "note": "the clue's own word, used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is seized by a serpent during his afternoon refreshment.",
+     "walkthrough": "The definition is a variety of black China tea, familiar in the eighteenth century and now mostly met in crosswords.",
+     "definitionFit": "It is a black tea from China, named after the hills where it was grown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "gripped"
+    }
+   }
   },
   {
    "number": 6,
@@ -124,10 +397,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Ranter and Ring and True\"",
+    "text": "\" Ranter and Ringwood, —— and True \"",
     "enumeration": "7"
    },
-   "solution": "BELLMAN"
+   "solution": "BELLMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ranter and Ringwood, —— and True",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ranter and Ringwood, —— and True",
+       "at": 2,
+       "note": "a line from the hunting song 'D'ye ken John Peel', listing hounds, with one name left blank"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The quotation is from 'D'ye ken John Peel', a famous English hunting song about a Cumberland huntsman. The missing word is the name of one of his hounds.",
+     "definitionFit": "This hound completes the line in the song, alongside Ranter, Ringwood and True."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -138,10 +436,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "Foreign citizen as, food",
+    "text": "Foreign citizen as food",
     "enumeration": "9"
    },
-   "solution": "HAMBURGER"
+   "solution": "HAMBURGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign citizen",
+      "at": 0,
+      "meaning": "someone from a large port in northern Germany"
+     },
+     {
+      "text": "food",
+      "at": 19,
+      "meaning": "a flat cake of minced beef, usually served in a bun"
+     }
+    ],
+    "explanation": {
+     "surface": "A person from abroad is being served up for dinner.",
+     "walkthrough": "The food takes its name from the German city, so both halves come from the same place.",
+     "definitionFit": "It is an inhabitant of a big German port, and also a beef patty in a bun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "citizen"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,7 +477,42 @@
     "text": "He seems to be trying as a speaker",
     "enumeration": "7"
    },
-   "solution": "ASSAYER"
+   "solution": "ASSAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He seems to be trying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 22,
+       "gives": "AS",
+       "note": "the clue's own word, used as it stands"
+      },
+      {
+       "words": "a speaker",
+       "at": 25,
+       "gives": "SAYER",
+       "note": "a sayer is one who says things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An orator is testing the patience of his audience.",
+     "walkthrough": "'Trying' looks like 'annoying', but it means putting to the test, as is done with metals.",
+     "definitionFit": "He tests metals such as gold and silver for purity, so trying is his job."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trying"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,7 +526,35 @@
     "text": "No trouble to a confectioner unless he goes flying",
     "enumeration": "5"
    },
-   "solution": "ICING"
+   "solution": "ICING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No trouble to a confectioner unless he goes flying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No trouble to a confectioner unless he goes flying",
+       "at": 0,
+       "note": "one word covers a sugary job done on cakes and a frozen hazard that forms on aircraft wings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sweet-maker has an easy life until he takes to the air.",
+     "walkthrough": "The same word names a skill in the kitchen and a danger in the sky, which is why flying changes everything for the confectioner.",
+     "definitionFit": "A confectioner spreads sugar coating on cakes with ease, but ice building up on an aircraft is a serious danger."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trouble"
+    }
+   }
   },
   {
    "number": 10,
@@ -183,7 +568,35 @@
     "text": "They do not douse their own glim",
     "enumeration": "9"
    },
-   "solution": "BLOWLAMPS"
+   "solution": "BLOWLAMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They do not douse their own glim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They do not douse their own glim",
+       "at": 0,
+       "note": "glim is old slang for a light, and to douse it is to put it out; these tools seem named for doing so with a puff"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people refuse to put out their own light.",
+     "walkthrough": "'Douse the glim' is old sailors' slang for putting out the light. The name of these tools sounds like an instruction to do that, yet their flame stays lit.",
+     "definitionFit": "These burners used for stripping paint send out a fierce jet of flame, and do not extinguish themselves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "douse"
+    }
+   }
   },
   {
    "number": 11,
@@ -197,7 +610,33 @@
     "text": "Brazen",
     "enumeration": "9"
    },
-   "solution": "SHAMELESS"
+   "solution": "SHAMELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brazen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brazen",
+       "at": 0,
+       "note": "the everyday sense is meant: bold and without embarrassment, rather than made of brass"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no separate wordplay. 'Brazen' can also mean made of brass, but that sense is not needed.",
+     "definitionFit": "Someone brazen behaves boldly and feels no embarrassment about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brazen"
+    }
+   }
   },
   {
    "number": 12,
@@ -208,10 +647,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Of a brownish, hole'- and — corner nature",
+    "text": "Of a brownish, hole — and — corner nature",
     "enumeration": "5"
    },
-   "solution": "MOUSY"
+   "solution": "MOUSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of a brownish, hole — and — corner nature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of a brownish, hole — and — corner nature",
+       "at": 0,
+       "note": "hole-and-corner usually means furtive, but here it also suggests the haunts of a small brown rodent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something drab is carried on in a secretive, underhand way.",
+     "walkthrough": "'Hole-and-corner' is an idiom for secret or underhand. Taken literally, it describes where a small household rodent lives.",
+     "definitionFit": "It describes a dull brown colour, and also a timid creature that keeps to holes and corners."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "corner"
+    }
+   }
   },
   {
    "number": 13,
@@ -225,7 +692,41 @@
     "text": "Riding maybe is a rosy hiker",
     "enumeration": "9"
    },
-   "solution": "YORKSHIRE"
+   "solution": "YORKSHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Riding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 7,
+       "note": "maybe suggests another possibility, so the letters could be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rosy hiker",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone on horseback may in fact be a pink-cheeked walker.",
+     "walkthrough": "The capital hides the trick: a Riding was one of the three historic divisions (North, East and West) of a large county in northern England.",
+     "definitionFit": "The county was traditionally divided into three Ridings, so the word points to this part of northern England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Riding"
+    }
+   }
   },
   {
    "number": 14,
@@ -236,10 +737,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Quixotically, mounted",
+    "text": "Quixotically mounted",
     "enumeration": "9"
    },
-   "solution": "ROSINANTE"
+   "solution": "ROSINANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quixotically mounted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quixotically mounted",
+       "at": 0,
+       "note": "take the adverb back to the Spanish knight in Cervantes' novel, and ask what he was mounted on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been put on horseback in an impractically romantic way.",
+     "walkthrough": "'Quixotically' normally means idealistically, but here it means 'in the manner of Don Quixote', the hero of Cervantes' novel.",
+     "definitionFit": "This was the name of the bony old horse that Don Quixote rode."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Quixotically"
+    }
+   }
   },
   {
    "number": 15,
@@ -253,7 +782,35 @@
     "text": "Gained face ?",
     "enumeration": "9"
    },
-   "solution": "ENVISAGED"
+   "solution": "ENVISAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gained face",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gained face",
+       "at": 0,
+       "note": "a twist on 'lost face': an old word for the face, with a prefix, suggests being given one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has won back respect after an embarrassment.",
+     "walkthrough": "The phrase turns 'lost face' round. Within the answer is 'visage', a literary word for the face, and the prefix suggests being provided with it.",
+     "definitionFit": "It means pictured in the mind, but its form suggests being provided with a visage, or face."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "face"
+    }
+   }
   },
   {
    "number": 16,
@@ -267,7 +824,53 @@
     "text": "Concerning spirituous liquor, it's turned to water",
     "enumeration": "5"
    },
-   "solution": "NIGER"
+   "solution": "NIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "water",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 35,
+       "note": "turned means made to face the other way, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Concerning",
+         "at": 0,
+         "gives": "RE",
+         "note": "re means about or on the subject of"
+        },
+        {
+         "words": "spirituous liquor",
+         "at": 11,
+         "gives": "GIN",
+         "note": "gin is a strong spirit flavoured with juniper"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strong drink has been miraculously changed into something much weaker.",
+     "walkthrough": "'Water' is crossword shorthand for a river or other body of water, here one in West Africa. The surface reverses the miracle at Cana.",
+     "definitionFit": "It is a great river of West Africa, and a river is a stretch of water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "water"
+    }
+   }
   },
   {
    "number": 17,
@@ -281,7 +884,29 @@
     "text": "Able force",
     "enumeration": "5"
    },
-   "solution": "POSSE"
+   "solution": "POSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Able",
+      "at": 0,
+      "meaning": "the Latin verb meaning to be able, from which the English noun comes"
+     },
+     {
+      "text": "force",
+      "at": 5,
+      "meaning": "a body of men called out by a sheriff to keep the law"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half relies on Latin: the infinitive meaning 'to be able' became an English noun through the legal phrase for the power of the county.",
+     "definitionFit": "In Latin it means to be able, and in English it is a band of men summoned by a sheriff."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    }
+   }
   },
   {
    "number": 17,
@@ -292,10 +917,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "What the fairy wore in the transformation scene.?",
+    "text": "What the fairy wore in the transformation scene ?",
     "enumeration": "7"
    },
-   "solution": "PERIWIG"
+   "solution": "PERIWIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the fairy wore in the transformation scene",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the fairy wore in the transformation scene",
+       "at": 0,
+       "note": "transformation is an old word for a hairpiece, and a fairy of Persian legend supplies the start"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pantomime sprite's costume is recalled from the show's great spectacle.",
+     "walkthrough": "The transformation scene is a spectacular set change in British pantomime. A 'transformation' was also a woman's hairpiece, and the fairy is a Persian one.",
+     "definitionFit": "It is an old-fashioned hairpiece, and the first four letters name a Persian fairy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "transformation"
+    }
+   }
   },
   {
    "number": 18,
@@ -306,10 +959,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "To, spy me' (anag.)",
+    "text": "Lo, spy me (anag.)",
     "enumeration": "7"
    },
-   "solution": "EMPLOYS"
+   "solution": "EMPLOYS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual abbreviation for anagram, telling you plainly to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lo, spy me",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old Times puzzles sometimes gave only the letters and the label, with no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -320,10 +998,39 @@
    },
    "length": 9,
    "clue": {
-    "text": "How' to bring the house down-listen",
+    "text": "How to bring the house down — listen",
     "enumeration": "9"
    },
-   "solution": "EAVESDROP"
+   "solution": "EAVESDROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "listen",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "EAVES DROP",
+     "parts": [
+      {
+       "words": "How to bring the house down",
+       "at": 0,
+       "note": "taken literally, part of a roof falls, so the building starts to collapse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on winning wild applause in a theatre, followed by a call for attention.",
+     "walkthrough": "To 'bring the house down' is to win thunderous applause, but here a building's roof edge really comes down.",
+     "definitionFit": "It means to listen secretly to other people's conversation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 20,
@@ -334,10 +1041,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "He goes the, pace, with feathered dame",
+    "text": "He goes the pace with a feathered dame",
     "enumeration": "7"
    },
-   "solution": "STEPHEN"
+   "solution": "STEPHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0,
+      "note": "the pronoun only tells you that a man's name is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "goes the pace",
+       "at": 3,
+       "gives": "STEP",
+       "note": "a step is a pace, and to step is to go by paces"
+      },
+      {
+       "words": "a feathered dame",
+       "at": 22,
+       "gives": "HEN",
+       "note": "a hen is a female bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man lives a fast life with a woman in a plumed costume.",
+     "walkthrough": "'Goes the pace' is an old phrase for living fast. The definition is only a pronoun, standing for a man's name.",
+     "definitionFit": "It is a man's name, so 'he' stands for someone who bears it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "dame"
+    }
+   }
   },
   {
    "number": 21,
@@ -348,7 +1091,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Swell evidence that':make-up IS intended",
+    "text": "Swell evidence that make-up is intended",
     "enumeration": "4,3",
     "separators": [
      {
@@ -357,7 +1100,31 @@
      }
     ]
    },
-   "solution": "PUFFOUT"
+   "solution": "PUFFOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swell",
+      "at": 0,
+      "meaning": "a verb: to expand or become inflated, as cheeks do"
+     },
+     {
+      "text": "evidence that make-up is intended",
+      "at": 6,
+      "meaning": "the soft pad for applying face powder has been taken from its place, ready for use"
+     }
+    ],
+    "explanation": {
+     "surface": "There is excellent proof that a quarrel is about to be patched up.",
+     "walkthrough": "'Swell' looks like an adjective meaning splendid, and 'make-up' like a reconciliation. One is a verb and the other is cosmetics.",
+     "definitionFit": "To swell is to expand with air, and when the powder pad has been brought from its case, someone means to apply make-up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
+   }
   },
   {
    "number": 22,
@@ -368,7 +1135,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "Jerry, build or bid'",
+    "text": "Jerry build or bid",
     "enumeration": "3,2",
     "separators": [
      {
@@ -377,7 +1144,30 @@
      }
     ]
    },
-   "solution": "RUNUP"
+   "solution": "RUNUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jerry build",
+      "at": 0,
+      "meaning": "to put something together quickly and cheaply"
+     },
+     {
+      "text": "bid",
+      "at": 15,
+      "meaning": "to raise the price at an auction by offering more"
+     }
+    ],
+    "explanation": {
+     "surface": "A German is told either to construct something or to make an offer.",
+     "walkthrough": "'Jerry' looks like the old British slang for a German, but to jerry-build is to construct hastily and with poor materials.",
+     "definitionFit": "It can mean to construct something hastily, and to push up the price at an auction by making offers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jerry"
+    }
+   }
   },
   {
    "number": 23,
@@ -397,7 +1187,40 @@
      }
     ]
    },
-   "solution": "BASRELIEF"
+   "solution": "BASRELIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carving",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "University man's",
+       "at": 0,
+       "gives": "BAS",
+       "note": "a BA is a Bachelor of Arts, and the possessive adds an S"
+      },
+      {
+       "words": "alleviation of anxiety",
+       "at": 17,
+       "gives": "RELIEF",
+       "note": "relief is the easing of worry or distress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A graduate finds that whittling wood calms the nerves.",
+     "definitionFit": "It is a type of sculpture in which the figures stand out only slightly from their background."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carving"
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1234,33 @@
     "text": "Floral pipe",
     "enumeration": "5"
    },
-   "solution": "BRIER"
+   "solution": "BRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Floral pipe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Floral pipe",
+       "at": 0,
+       "note": "one word names both a wild rose and a tobacco pipe, the second made from the root of a kind of heath"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The same word serves for the wild rose and for the pipe, though smokers' pipes are really made from the root of a Mediterranean heath.",
+     "definitionFit": "It is a wild rose, and also a smoker's pipe made from a woody root."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pipe"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,10 +1271,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Book a",
+    "text": "Book a passage to it",
     "enumeration": "5"
    },
-   "solution": "INDIA"
+   "solution": "INDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book a passage to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Book a passage to it",
+       "at": 0,
+       "note": "book is a noun as well as a verb: E. M. Forster's 1924 novel has 'A Passage to' in its title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is told to reserve a berth on a ship.",
+     "walkthrough": "'Book' looks like an instruction to reserve a ticket, but it also points to a novel by E. M. Forster whose title begins 'A Passage to'.",
+     "definitionFit": "This country completes the title of E. M. Forster's novel, and one could once reserve a sea voyage there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,10 +1313,52 @@
    },
    "length": 9,
    "clue": {
-    "text": "Why threshers gain no, flying emblem",
+    "text": "Why threshers gain no flying emblem",
     "enumeration": "9"
    },
-   "solution": "WINNOWING"
+   "solution": "WINNOWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Why threshers",
+      "at": 0,
+      "note": "a loose definition by reason: it points to the job that threshers have to go on to, rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gain",
+       "at": 14,
+       "gives": "WIN",
+       "note": "to win is to gain or earn something"
+      },
+      {
+       "words": "no",
+       "at": 19,
+       "gives": "NO",
+       "note": "the clue's own word, used as it stands"
+      },
+      {
+       "words": "flying emblem",
+       "at": 22,
+       "gives": "WING",
+       "note": "a wing is the badge worn by qualified airmen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farm workers wonder why they are never awarded a pilot's badge.",
+     "walkthrough": "The definition is loose: it points to the work that occupies threshers, and gives that as the reason they earn no badge.",
+     "definitionFit": "After threshing, the farm workers must separate the grain from the chaff, usually by letting the wind blow through it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "flying"
+    }
+   }
   },
   {
    "number": 26,
@@ -453,7 +1372,35 @@
     "text": "Do not let it damp your enthusiasm for a spa",
     "enumeration": "5"
    },
-   "solution": "HYDRO"
+   "solution": "HYDRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do not let it damp your enthusiasm for a spa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do not let it damp your enthusiasm for a spa",
+       "at": 0,
+       "note": "damp hints at the Greek-derived prefix for water, while the whole thing is a hotel offering water cures"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor is urged to stay keen on a health resort despite some discouragement.",
+     "walkthrough": "In Britain this is an old name for a hotel or clinic where guests took water treatments. 'Damp' is a nudge towards the water.",
+     "definitionFit": "A hotel offering water treatments is often found at a spa, and its name comes from the Greek for water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "damp"
+    }
+   }
   },
   {
    "number": 27,
@@ -467,7 +1414,35 @@
     "text": "Americans often do, they say",
     "enumeration": "5"
    },
-   "solution": "GUESS"
+   "solution": "GUESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Americans often do, they say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Americans often do, they say",
+       "at": 0,
+       "note": "they are the Americans themselves, who by British reckoning often say this verb after 'I' to mean suppose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip has it that people in the United States have a certain habit.",
+     "walkthrough": "'They say' looks like a report of rumour, but it is meant literally: it is what Americans say of themselves, where a Briton would say 'I suppose'.",
+     "definitionFit": "British people think of 'I ...' in the sense of 'I suppose' as a typically American expression."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,10 +1453,57 @@
    },
    "length": 9,
    "clue": {
-    "text": "Like a white elephant that may be red, dun or can",
+    "text": "Like a white elephant that may be red, dun or tan",
     "enumeration": "9"
    },
-   "solution": "REDUNDANT"
+   "solution": "REDUNDANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a white elephant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "red",
+       "at": 34
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "that may be",
+         "at": 22,
+         "note": "what may be is only a possibility, so the letters can take another arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dun",
+         "at": 39
+        },
+        {
+         "words": "tan",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pale elephant might turn out to be one of several other colours.",
+     "walkthrough": "The first colour stands as it is and only the other two are rearranged. A 'white elephant' is an idiom for a possession that is useless and costly to keep.",
+     "definitionFit": "A white elephant is something no longer needed, so it is surplus to requirements."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "elephant"
+    }
+   }
   }
  ]
 }
