@@ -401,7 +401,7 @@ def _page(pdf):
 
 
 def grid_window(page):
-    """The fitz.Rect round the crossword grid of `page`, or None when no grid is found. The grid is the
+    """The (x0, y0, x1, y1) page points round the crossword grid of `page`, or None when no grid is found. The grid is the
     largest blob of cells dense in long straight dark lines, on the page drawn GRID_WIDTH wide; the window is
     that blob widened by WINDOW_LEFT to its left and WINDOW_RIGHT to its right (the clues lie under it, or beside it) and run from WINDOW_ABOVE above it to WINDOW_BELOW below."""
     import fitz
@@ -440,34 +440,66 @@ def grid_window(page):
                     if 0 <= n[0] < rows and 0 <= n[1] < cols and dense[n] and n not in seen:
                         seen.add(n)
                         todo.append(n)
-        # A grid is a square-ish, well filled block of such cells; a photograph's halftone or a page rule joined to
-        # text is a wide or ragged one, however many cells it holds.
         by, bx = [b[0] for b in blob], [b[1] for b in blob]
-        height, width = max(by) - min(by) + 1, max(bx) - min(bx) + 1
-        fill = len(blob) / (height * width)
         light = (gray[min(by) * c:(max(by) + 1) * c, min(bx) * c:(max(bx) + 1) * c] > 200).mean()  # a grid is mostly white squares; a photograph is not
-        if (len(blob) >= 20 and 0.5 <= height / width <= 2 and width <= 0.7 * cols and fill >= GRID_FILL
-                and light >= GRID_LIGHT):
-            if len(blob) * fill > best_score:
-                best, best_score = blob, len(blob) * fill
+        score = grid_score(len(blob), max(by) - min(by) + 1, max(bx) - min(bx) + 1, cols, light)
+        if score > best_score:
+            best, best_score = blob, score
     if not best:
         return None
     ys, xs = [b[0] for b in best], [b[1] for b in best]
-    gx0, gx1, gy0, gy1 = min(xs) * c, (max(xs) + 1) * c, min(ys) * c, (max(ys) + 1) * c
-    w, h = gx1 - gx0, gy1 - gy0
-    box = fitz.Rect(gx0 - WINDOW_LEFT * w, gy0 - WINDOW_ABOVE * h, gx1 + WINDOW_RIGHT * w, gy1 + WINDOW_BELOW * h)
-    box = fitz.Rect(box.x0 / scale, box.y0 / scale, box.x1 / scale, box.y1 / scale)
-    return box & page.rect
+    grid = (min(xs) * c / scale, min(ys) * c / scale, (max(xs) + 1) * c / scale, (max(ys) + 1) * c / scale)
+    return window_round(grid, page.rect.width, page.rect.height)
+
+
+def grid_score(cells, height, width, cols, light):
+    """How good a grid a blob of `cells` dense cells, `height` x `width` cells in its box, on a page `cols` cells wide,
+    whose box is `light` white, makes: 0 for one that is no grid, else its cells times how well they fill the box. A grid is
+    a square-ish, well filled, mostly white block of such cells; a photograph's halftone is dark, and a page rule joined
+    to text is wide or ragged, however many cells they hold."""
+    fill = cells / (height * width)
+    if cells >= 20 and 0.5 <= height / width <= 2 and width <= 0.7 * cols and fill >= GRID_FILL and light >= GRID_LIGHT:
+        return cells * fill
+    return 0
+
+
+def window_round(grid, page_w, page_h):
+    """The window (x0, y0, x1, y1) cut round `grid` (its box, page points): widened by WINDOW_LEFT / WINDOW_RIGHT of
+    its width to either side, run from WINDOW_ABOVE of its height above to WINDOW_BELOW below, kept on the page."""
+    x0, y0, x1, y1 = grid
+    w, h = x1 - x0, y1 - y0
+    return (max(0.0, x0 - WINDOW_LEFT * w), max(0.0, y0 - WINDOW_ABOVE * h),
+            min(float(page_w), x1 + WINDOW_RIGHT * w), min(float(page_h), y1 + WINDOW_BELOW * h))
+
+
+def tile_starts(lo, hi, size, step):
+    """Where tiles of `size` along [lo, hi] start, `step` apart, the last flush with `hi` (one tile when it fits)."""
+    if hi - lo <= size:
+        return [lo]
+    out = [lo]
+    while out[-1] + step < hi - size:
+        out.append(out[-1] + step)
+    return out + [hi - size]
+
+
+def tile_boxes(region, scale, tile_w=None, tile_h=None, overlap=None):
+    """The (x0, y0, x1, y1) page-point boxes `region` is cut into, row by row, for drawing at `scale` pixels per point:
+    tiles of TILE_W x TILE_H pixels overlapping by TILE_OVERLAP, so a clue on one edge is whole in the next."""
+    tile_w, tile_h, overlap = tile_w or TILE_W, tile_h or TILE_H, TILE_OVERLAP if overlap is None else overlap
+    x0, y0, x1, y1 = region
+    w, h = tile_w / scale, tile_h / scale
+    return [(x, y, min(x + w, x1), min(y + h, y1))
+            for y in tile_starts(y0, y1, h, h - overlap / scale) for x in tile_starts(x0, x1, w, w - overlap / scale)]
 
 
 def _cut(page, region, out):
-    """Draw `region` (a fitz.Rect, page points) of `page` into the PNG `out`: at the embedded scan's own
+    """Draw `region` ((x0, y0, x1, y1) page points) of `page` into the PNG `out`: at the embedded scan's own
     resolution (the pixels the print has), shrunk only to ZOOM_MAX on the long side."""
     import fitz
     images = page.get_images()
     native = max((i[2] / page.rect.width for i in images), default=2.0)  # pixels per point of the page's scan
-    scale = min(native, ZOOM_MAX / max(region.width, region.height))
-    pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=region, colorspace=fitz.csGRAY)
+    scale = min(native, ZOOM_MAX / max(region[2] - region[0], region[3] - region[1]))
+    pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=fitz.Rect(*region), colorspace=fitz.csGRAY)
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_name(out.name + ".part")
     pix.save(str(tmp), output="png")
@@ -481,37 +513,23 @@ MAX_SCALE = 4.0
 
 
 def _tiles(page, region, out):
-    """The region (a fitz.Rect of page points) drawn at the scan's own resolution (at most MAX_SCALE pixels per point) in
-    overlapping tiles of TILE_W x TILE_H pixels, row by row: the first is `out` itself, the rest `out`'s stem + ".t2.png"
-    and so on. Returns the paths, first to last."""
+    """The region ((x0, y0, x1, y1) page points) drawn at the scan's own resolution (at most MAX_SCALE pixels per point) in
+    overlapping tiles (tile_boxes), row by row: the first is `out` itself, the rest `out`'s stem + ".t2.png" and so on.
+    Returns the paths, first to last."""
     import fitz
     images = page.get_images()
     scale = min(max((i[2] / page.rect.width for i in images), default=2.0), MAX_SCALE)
-    w, h = TILE_W / scale, TILE_H / scale
-    step_x, step_y = w - TILE_OVERLAP / scale, h - TILE_OVERLAP / scale
-
-    def starts(lo, hi, size, step):
-        out_ = [lo]
-        while out_[-1] + size < hi - 1e-6:
-            out_.append(min(out_[-1] + step, hi - size) if hi - size > out_[-1] else out_[-1] + step)
-            if out_[-1] >= hi - size:
-                out_[-1] = max(lo, hi - size)
-                break
-        return out_
-    paths = []
     out.parent.mkdir(parents=True, exist_ok=True)
     for old in out.parent.glob(f"{out.stem}.t[0-9]*.png"):
         old.unlink()
-    n = 0
-    for y in starts(region.y0, region.y1, h, step_y):
-        for x in starts(region.x0, region.x1, w, step_x):
-            n += 1
-            clip = fitz.Rect(x, y, min(x + w, region.x1), min(y + h, region.y1)) & page.rect
-            path = out if n == 1 else out.with_name(f"{out.stem}.t{n}.png")
-            tmp = path.with_name(path.name + ".part")
-            page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=clip, colorspace=fitz.csGRAY).save(str(tmp), output="png")
-            tmp.replace(path)
-            paths.append(path)
+    paths = []
+    for n, box in enumerate(tile_boxes(region, scale), 1):
+        path = out if n == 1 else out.with_name(f"{out.stem}.t{n}.png")
+        tmp = path.with_name(path.name + ".part")
+        page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=fitz.Rect(*box) & page.rect,
+                        colorspace=fitz.csGRAY).save(str(tmp), output="png")
+        tmp.replace(path)
+        paths.append(path)
     return paths
 
 
@@ -540,7 +558,7 @@ def gale_crop(pid, puzzle, crops):
         pass
     try:
         page = _page(pdf)
-        region = grid_window(page) or page.rect  # no grid found: every part of the page, none guessed
+        region = grid_window(page) or tuple(page.rect)  # no grid found: every part of the page, none guessed
         _tiles(page, region, out)
     except OSError as e:
         raise NoCrop(f"{pdf} cannot be read ({e.__class__.__name__})") from None
@@ -568,7 +586,6 @@ def from_pdf(pid, crops=None):
 def zoom(pid, fractions, crops=None):
     """The path of the PNG of the region `fractions` (x0, y0, x1, y1, each 0-1 of the page) of `pid`'s Gale
     page PDF, at the scan's resolution (_cut); NoCrop says why not."""
-    import fitz
     crops = crops or filer.CROPS
     puzzle = read_puzzle_file(resolve_puzzle(pid))
     x0, y0, x1, y1 = fractions
@@ -577,7 +594,7 @@ def zoom(pid, fractions, crops=None):
     page = _page(gale_pdf(puzzle))
     r = page.rect
     out = crops / "clues" / f"{pid}.zoom.png"
-    _cut(page, fitz.Rect(x0 * r.width, y0 * r.height, x1 * r.width, y1 * r.height), out)
+    _cut(page, (x0 * r.width, y0 * r.height, x1 * r.width, y1 * r.height), out)
     return out
 
 
