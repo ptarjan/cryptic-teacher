@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "29 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "DRUMHEAD",
    "2-down": "REPRISE",
@@ -49,6 +49,9 @@
    "27-across": "EDENTATA"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,41 @@
    "clue": {
     "text": "Old party boss court-martialled here?"
    },
-   "solution": "DRUMHEAD"
+   "solution": "DRUMHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "court-martialled here?",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old party",
+       "at": 0,
+       "gives": "DRUM",
+       "note": "a drum was an eighteenth-century word for a fashionable evening party at a private house"
+      },
+      {
+       "words": "boss",
+       "at": 10,
+       "gives": "HEAD",
+       "note": "the boss is the head of an organisation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former political leader faces military justice.",
+     "walkthrough": "'Old party boss' suggests a retired politician, but the party is a social one of the eighteenth century.",
+     "definitionFit": "A summary court-martial in the field was traditionally held round an upturned drum used as a table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +112,41 @@
     "text": "Type of theatre to get up a musical repeat",
     "enumeration": "7"
    },
-   "solution": "REPRISE"
+   "solution": "REPRISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a musical repeat",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Type of theatre",
+       "at": 0,
+       "gives": "REP",
+       "note": "rep is short for repertory, a theatre whose company puts on a rotating series of plays"
+      },
+      {
+       "words": "to get up",
+       "at": 16,
+       "gives": "RISE",
+       "note": "to get up from bed or a chair is to rise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain kind of theatre is putting on a musical for a second time.",
+     "walkthrough": "'Get up a musical' reads like staging a show; 'musical' is really an adjective describing the repeat.",
+     "definitionFit": "In music it is a passage or song that is played again later in the piece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "musical"
+    }
+   }
   },
   {
    "number": 3,
@@ -89,7 +160,60 @@
     "text": "Silent about Miss Grey — one with an element of flashiness",
     "enumeration": "9"
    },
-   "solution": "MAGNESIUM"
+   "solution": "MAGNESIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an element of flashiness",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Silent",
+       "at": 0,
+       "gives": "MUM",
+       "note": "to keep mum is to stay silent"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Miss Grey",
+         "at": 13,
+         "gives": "AGNES",
+         "note": "Agnes Grey is the governess heroine of Anne Brontë's novel of that name"
+        },
+        {
+         "words": "one",
+         "at": 25,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone won't discuss Miss Grey, who is a bit of a show-off.",
+     "walkthrough": "'Element' is meant in the chemist's sense, and the flashiness is real light.",
+     "definitionFit": "This metal is a chemical element that burns with a dazzling white light, once used in photographers' flashbulbs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "element"
+    }
+   }
   },
   {
    "number": 4,
@@ -103,7 +227,53 @@
     "text": "Female counsellor for instance has Yorkshire dale upbringing",
     "enumeration": "6"
    },
-   "solution": "EGERIA"
+   "solution": "EGERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female counsellor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for instance",
+       "at": 18,
+       "gives": "EG",
+       "note": "e.g. is the abbreviation of the Latin for 'for example'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upbringing",
+         "at": 50,
+         "note": "in a down clue, bringing something up means writing it from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yorkshire dale",
+         "at": 35,
+         "gives": "AIRE",
+         "note": "Airedale is the valley of the River Aire in Yorkshire, in northern England"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman who gives advice was raised in the valleys of northern England.",
+     "walkthrough": "'Upbringing' looks like childhood; it has to be taken literally as 'bringing up', which works because this is a down clue.",
+     "definitionFit": "In Roman legend she was the nymph who advised King Numa, so her name came to mean any woman adviser."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upbringing"
+    }
+   }
   },
   {
    "number": 5,
@@ -127,7 +297,34 @@
      }
     ]
    },
-   "solution": "DUTCHELMDISEASE"
+   "solution": "DUTCHELMDISEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chopping the middle causes death of a tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chopping the middle causes death of a tree",
+       "at": 0,
+       "note": "the middle one of the three words is itself a tree, and the whole names what kills that tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woodman kills a tree by cutting through the middle of its trunk.",
+     "walkthrough": "The surface suggests an axe, but the killer is a fungus spread by bark beetles, which wiped out millions of British trees in the 1970s.",
+     "definitionFit": "This fungal infection has been fatal to vast numbers of elms, so it causes the death of a tree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chopping"
+    }
+   }
   },
   {
    "number": 6,
@@ -141,7 +338,42 @@
     "text": "Doctor not in shirt-sleeve order for battle",
     "enumeration": "6"
    },
-   "solution": "COMBAT"
+   "solution": "COMBAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "battle",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "not in shirt-sleeve order",
+       "at": 7,
+       "gives": "COAT",
+       "note": "shirt-sleeve order is being dressed without a jacket, so someone who is not in it is inside a coat"
+      },
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical man is dressed too formally to go and fight.",
+     "walkthrough": "Take 'not in shirt-sleeve order' as one description: a man who is not in his shirt-sleeves still has his jacket on.",
+     "definitionFit": "A battle is armed fighting between opposing forces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +387,59 @@
     "text": "Many hang around without point in Monks' Walk",
     "enumeration": "8"
    },
-   "solution": "CLOISTER"
+   "solution": "CLOISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monks' Walk",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, used for a large number"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 17,
+         "note": "without has an old sense of outside, so one piece stands outside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hang around",
+         "at": 5,
+         "gives": "LOITER",
+         "note": "to hang around is to loiter"
+        },
+        {
+         "words": "point",
+         "at": 25,
+         "gives": "S",
+         "note": "S is the abbreviation for south, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of people idle aimlessly in a lane called Monks' Walk.",
+     "walkthrough": "'Without' looks like 'lacking', but here it is the opposite of 'within'.",
+     "definitionFit": "The covered passage round a monastery courtyard is where the monks would stroll."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +453,48 @@
     "text": "Worker drinks wine, the wee brute",
     "enumeration": "7"
    },
-   "solution": "BEASTIE"
+   "solution": "BEASTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the wee brute",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "drinks",
+       "at": 7,
+       "note": "drinking something takes it inside, so one piece swallows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Worker",
+       "at": 0,
+       "gives": "BEE",
+       "note": "a worker is one of the non-breeding females in a hive"
+      },
+      {
+       "words": "wine",
+       "at": 14,
+       "gives": "ASTI",
+       "note": "Asti is a sparkling white wine from north-west Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee is on the wine, and is called a little brute for it.",
+     "walkthrough": "'Wee' is the Scots word for small, and points to a Scots diminutive, as in Robert Burns's poem to a mouse.",
+     "definitionFit": "Scots adds -ie to make a word small or affectionate, so this is a little animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Worker"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +514,35 @@
      }
     ]
    },
-   "solution": "TEDDYBEAR"
+   "solution": "TEDDYBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hoop turns into a different plaything",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hoop turns into a different plaything",
+       "at": 0,
+       "note": "turn the first word back to front and it becomes A. A. Milne's Winnie-the-Pooh, a different kind of toy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child's hoop changes by magic into another toy.",
+     "walkthrough": "The turning is of the word 'Hoop', not of the rolling toy; what it becomes is only an example of what you need.",
+     "definitionFit": "Winnie-the-Pooh, whose name is 'Hoop' turned round, is a stuffed toy of this kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +555,46 @@
    "clue": {
     "text": "A river-horse? That's out of this world!"
    },
-   "solution": "APOGEE"
+   "solution": "APOGEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "out of this world",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "river",
+       "at": 2,
+       "gives": "PO",
+       "note": "the Po is the longest river in Italy"
+      },
+      {
+       "words": "horse",
+       "at": 8,
+       "gives": "GEE",
+       "note": "gee, or gee-gee, is a child's word for a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is amazed and delighted at the sight of a hippopotamus.",
+     "walkthrough": "'River-horse' is the literal meaning of 'hippopotamus', but here the hyphen joins two separate pieces.",
+     "definitionFit": "It is the point in the orbit of the moon or a satellite farthest from the earth, so literally off our planet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "world"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +607,41 @@
    "clue": {
     "text": "You once, George, made many"
    },
-   "solution": "THOUSAND"
+   "solution": "THOUSAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "many",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "You once",
+       "at": 0,
+       "gives": "THOU",
+       "note": "thou is the old singular form of you"
+      },
+      {
+       "words": "George",
+       "at": 10,
+       "gives": "SAND",
+       "note": "George Sand was the pen name of a nineteenth-century French woman novelist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells George that he used to produce a great deal.",
+     "walkthrough": "George looks like the person being spoken to; the name wants a surname, that of Chopin's novelist lover.",
+     "definitionFit": "This large round number is used loosely for a great quantity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "George"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +655,51 @@
     "text": "One living with his riotous style will be ill-humoured",
     "enumeration": "8"
    },
-   "solution": "LIVERISH"
+   "solution": "LIVERISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ill-humoured",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One living",
+       "at": 0,
+       "gives": "LIVER",
+       "note": "a person who lives can be called a liver, as in 'a clean liver'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "riotous style",
+         "at": 20,
+         "note": "something in riotous style is disorderly, so these letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone sharing a home with a wild party-goer will become bad-tempered.",
+     "walkthrough": "'Riotous' recalls the prodigal son's 'riotous living', which tempts you to keep those words together.",
+     "definitionFit": "Someone feeling bilious after too much food and drink is irritable and out of sorts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "living"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +713,47 @@
     "text": "Macavity, say, in place of a pig? Crazy!",
     "enumeration": "6"
    },
-   "solution": "SCATTY"
+   "solution": "SCATTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crazy",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place of a pig",
+       "at": 18,
+       "gives": "STY",
+       "note": "a sty is where a pig is kept"
+      },
+      {
+       "words": "Macavity, say",
+       "at": 0,
+       "gives": "CAT",
+       "note": "Macavity is the 'mystery cat' in T. S. Eliot's Old Possum's Book of Practical Cats, and 'say' marks an example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eliot's master criminal takes over a pig's quarters, which is mad.",
+     "definitionFit": "This is an informal British word for absent-minded or slightly mad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,6 +766,42 @@
    "clue": {
     "text": "Send the man with the stop-watch back",
     "enumeration": "5"
+   },
+   "solution": "REMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Send",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 33,
+       "note": "back means going the other way, so what it points at is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the man with the stop-watch",
+       "at": 5,
+       "gives": "TIMER",
+       "note": "a person who measures a race with a stop-watch is a timer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The official who clocks the races is to be returned.",
+     "walkthrough": "'Send ... back' reads as one instruction, but 'Send' stands apart from 'back'.",
+     "definitionFit": "To send money in payment is what a bill asks you to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -270,7 +816,44 @@
     "text": "Gunner apt to break up offensive",
     "enumeration": "9"
    },
-   "solution": "REPUGNANT"
+   "solution": "REPUGNANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "offensive",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to break up",
+       "at": 11,
+       "note": "breaking something up leaves it in bits, so these letters are put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gunner",
+       "at": 0
+      },
+      {
+       "words": "apt",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artilleryman is likely to disrupt an enemy attack.",
+     "walkthrough": "'Offensive' looks like a military attack, a noun; it is an adjective here.",
+     "definitionFit": "Something offensive in this strong sense is disgusting or highly distasteful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "offensive"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +867,50 @@
     "text": "Customers need gin to develop intelligence",
     "enumeration": "9"
    },
-   "solution": "CLIENTELE"
+   "solution": "CLIENTELE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Customers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "need",
+       "at": 10,
+       "note": "needing something means the wanted word is not complete until extra letters are added to it"
+      },
+      {
+       "text": "to develop",
+       "at": 19,
+       "note": "developing something changes its form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "intelligence",
+       "at": 30
+      },
+      {
+       "words": "gin",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinkers in a bar claim that alcohol makes them brighter.",
+     "walkthrough": "This is a composite anagram: the answer and 'gin' together use exactly the letters of 'intelligence'.",
+     "definitionFit": "It is a collective word for the people who use a shop or a professional's services."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "develop"
+    }
+   }
   },
   {
    "number": 15,
@@ -304,7 +930,35 @@
      }
     ]
    },
-   "solution": "TOPSECRET"
+   "solution": "TOPSECRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's kept under your hat?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's kept under your hat?",
+       "at": 0,
+       "note": "to keep something under your hat is to tell nobody about it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what you have on your head beneath your hat.",
+     "walkthrough": "The literal answer would be hair or a head; the idiom is the one that counts.",
+     "definitionFit": "Information of the highest confidentiality must be kept to yourself, or 'under your hat'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hat"
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +972,30 @@
     "text": "So captivate audience on stage appearance",
     "enumeration": "8"
    },
-   "solution": "ENTRANCE"
+   "solution": "ENTRANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So captivate audience",
+      "at": 0,
+      "meaning": "a verb: to hold listeners or watchers spellbound"
+     },
+     {
+      "text": "stage appearance",
+      "at": 25,
+      "meaning": "a noun: an actor's coming on to the stage"
+     }
+    ],
+    "explanation": {
+     "surface": "A performer is told how to charm the crowd when on stage.",
+     "walkthrough": "The two halves are spelt alike but stressed differently: the verb on its second syllable, the noun on its first.",
+     "definitionFit": "The verb means to put under a spell, and the noun is the moment an actor comes on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appearance"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +1009,35 @@
     "text": "Wood walk",
     "enumeration": "9"
    },
-   "solution": "PROMENADE"
+   "solution": "PROMENADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wood walk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wood walk",
+       "at": 0,
+       "note": "Sir Henry Wood was the conductor whose name is tied to London's summer season of concerts, the Proms; the full form of that word is also a walk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stroll among the trees.",
+     "walkthrough": "'Wood' looks like a place with trees; it is a surname. The Proms are the BBC's yearly concert season in London, which Wood conducted for decades.",
+     "definitionFit": "It is a leisurely stroll, or a place for one, and it gave its name to Henry Wood's concerts, where the audience could move about."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wood"
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +1051,41 @@
     "text": "Exeunt omnes, meaning you, Ishmael",
     "enumeration": "7"
    },
-   "solution": "OUTCAST"
+   "solution": "OUTCAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you, Ishmael",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Exeunt",
+       "at": 0,
+       "gives": "OUT",
+       "note": "exeunt is the stage direction for characters to leave, so they go out"
+      },
+      {
+       "words": "omnes",
+       "at": 7,
+       "gives": "CAST",
+       "note": "omnes, Latin for all, in a stage direction means everybody in the play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains to Ishmael that a stage direction for all to leave includes him.",
+     "walkthrough": "'Exeunt omnes' is the stage direction 'all go off'. Ishmael is the biblical son of Abraham and Hagar, not only the narrator of Moby-Dick.",
+     "definitionFit": "In Genesis, Ishmael was driven into the desert with his mother, so his name stands for anyone rejected by society."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meaning"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +1099,33 @@
     "text": "Whence Masefield's cargo of ivory, apes, peacocks, etc",
     "enumeration": "5"
    },
-   "solution": "OPHIR"
+   "solution": "OPHIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whence Masefield's cargo of ivory, apes, peacocks, etc",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whence Masefield's cargo of ivory, apes, peacocks, etc",
+       "at": 0,
+       "note": "John Masefield's poem 'Cargoes' opens with a quinquireme of Nineveh rowing home from a distant port with this load"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about where a poet's exotic shipment was loaded.",
+     "walkthrough": "This is a literary quotation to be recalled, with no wordplay. The poem was once learnt by heart in many British schools.",
+     "definitionFit": "Masefield's ship sails from this distant place, which the Bible names as the source of Solomon's gold."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +1139,30 @@
     "text": "Second variety of coffee",
     "enumeration": "7"
    },
-   "solution": "INSTANT"
+   "solution": "INSTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Second",
+      "at": 0,
+      "meaning": "a very short moment of time"
+     },
+     {
+      "text": "variety of coffee",
+      "at": 7,
+      "meaning": "the soluble kind, made by adding hot water to powder or granules"
+     }
+    ],
+    "explanation": {
+     "surface": "Another type of coffee is on offer.",
+     "walkthrough": "'Second' looks like an ordinal, 'another', but it is a noun of time.",
+     "definitionFit": "One sense is a brief moment, and the other is coffee that dissolves straight away in the cup."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +1176,51 @@
     "text": "Nothing clear, oddly in divine revelation",
     "enumeration": "6"
    },
-   "solution": "ORACLE"
+   "solution": "ORACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "divine revelation",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O looks like a zero"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "oddly",
+         "at": 15,
+         "note": "oddly means in a strange way, so these letters come in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clear",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strangely, a message from God leaves everything obscure.",
+     "walkthrough": "'Oddly' often asks for alternate letters, but that would leave too few here.",
+     "definitionFit": "At Delphi, for example, the god Apollo's message was given through a priestess."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
+   }
   },
   {
    "number": 22,
@@ -402,7 +1234,30 @@
     "text": "Collect in the fold",
     "enumeration": "6"
    },
-   "solution": "GATHER"
+   "solution": "GATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collect",
+      "at": 0,
+      "meaning": "to bring together, as with flowers or taxes"
+     },
+     {
+      "text": "fold",
+      "at": 15,
+      "meaning": "a small pleat made in cloth by drawing it up on a thread"
+     }
+    ],
+    "explanation": {
+     "surface": "The shepherd goes to pick up sheep from their pen.",
+     "walkthrough": "'Fold' suggests a sheep pen, but it is a dressmaker's word here.",
+     "definitionFit": "To collect is to bring together, and in sewing a fold drawn up in cloth has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fold"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1271,63 @@
     "text": "Ending of tricky case in certain, circumstances",
     "enumeration": "8"
    },
-   "solution": "SURCEASE"
+   "solution": "SURCEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ending",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means one piece sits inside another"
+      },
+      {
+       "text": "circumstances",
+       "at": 34,
+       "note": "circumstances are literally the things standing around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "certain",
+       "at": 25,
+       "gives": "SURE",
+       "note": "certain means sure, having no doubt"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tricky",
+         "at": 10,
+         "note": "something tricky is awkward or deceptive, so these letters do not come in their plain order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "case",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In some situations a difficult legal case comes to a close.",
+     "walkthrough": "'In certain circumstances' is a stock phrase to be split up: 'certain' means 'having no doubt', not 'some'.",
+     "definitionFit": "This is an old or literary word for a stopping or cessation, used by Shakespeare in Macbeth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1341,60 @@
     "text": "Snake soon swallows Bill — yes, in Moscow",
     "enumeration": "8"
    },
-   "solution": "ANACONDA"
+   "solution": "ANACONDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "swallows",
+         "at": 11,
+         "note": "swallowing something takes it in, so one piece holds others inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soon",
+         "at": 6,
+         "gives": "ANON",
+         "note": "anon is an old word for soon"
+        },
+        {
+         "words": "Bill",
+         "at": 20,
+         "gives": "AC",
+         "note": "AC is an abbreviation for account, a bill"
+        }
+       ]
+      },
+      {
+       "words": "yes, in Moscow",
+       "at": 27,
+       "gives": "DA",
+       "note": "da is the Russian for yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snake is about to eat a man called Bill in the Russian capital.",
+     "walkthrough": "'Bill' looks like the victim's name, but it is something to be paid.",
+     "definitionFit": "This is a huge South American constrictor that kills its prey by squeezing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 25,
@@ -441,10 +1405,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Item of regalia in on — a Biblical gift",
+    "text": "Item of regalia in tin — a Biblical gift",
     "enumeration": "6"
    },
-   "solution": "CORBAN"
+   "solution": "CORBAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Biblical gift",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tin",
+       "at": 19,
+       "gives": "CAN",
+       "note": "a tin of food is a can"
+      },
+      {
+       "words": "Item of regalia",
+       "at": 0,
+       "gives": "ORB",
+       "note": "the orb is the jewelled globe that a monarch holds at a coronation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of the crown jewels, made of cheap metal, is an offering from scripture.",
+     "walkthrough": "'Tin' looks like the metal the regalia is made of, but it is the container that food comes in.",
+     "definitionFit": "This Hebrew word, found in Mark's Gospel, means an offering dedicated to God."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -455,10 +1459,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "Story about die Race of Man is mere gossip",
+    "text": "Story about the Race of Man is mere gossip",
     "enumeration": "6"
    },
-   "solution": "TATTLE"
+   "solution": "TATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mere gossip",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Story",
+       "at": 0,
+       "gives": "TALE",
+       "note": "a tale is a story"
+      },
+      {
+       "words": "the Race of Man",
+       "at": 12,
+       "gives": "TT",
+       "note": "the TT, or Tourist Trophy, is the motorcycle race held every year on the Isle of Man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An account of the human race is nothing but idle talk.",
+     "walkthrough": "'Race of Man' looks like humanity; Man is an island in the Irish Sea, famous for its motorcycle racing.",
+     "definitionFit": "This is idle chatter about other people's affairs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Race"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1518,49 @@
     "text": "Anteaters and such bid the garden farewell",
     "enumeration": "8"
    },
-   "solution": "EDENTATA"
+   "solution": "EDENTATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anteaters and such",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "bid",
+       "at": 19,
+       "note": "to bid something to another is to say it to them, so the words spoken follow on from the one addressed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the garden",
+       "at": 23,
+       "gives": "EDEN",
+       "note": "Eden is the garden where Adam and Eve lived in Genesis"
+      },
+      {
+       "words": "farewell",
+       "at": 34,
+       "gives": "TATA",
+       "note": "ta-ta is an informal British way of saying goodbye"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anteaters and other animals take their leave of the garden.",
+     "walkthrough": "The answer is a Latin plural, the old zoological name for this order.",
+     "definitionFit": "This order of mammals with few or no teeth includes the anteaters, sloths and armadillos."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "farewell"
+    }
+   }
   }
  ]
 }
