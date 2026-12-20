@@ -14,7 +14,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Page held one clue short for a word the cached readers print spaced and whole (needsa, asa, a cut tail) read since"
-REREAD = "2026-12-20T18:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-20T13:37:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 PAGES = frozenset(json.loads((Path(__file__).resolve().parent.parent / "data" / "agreed_spelled_pages.json").read_text()))
 
 
