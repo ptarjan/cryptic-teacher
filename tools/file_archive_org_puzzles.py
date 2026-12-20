@@ -6069,6 +6069,16 @@ def indy_under_pitch(under, head, acr, one=False):
     return pitch
 
 
+def indy_span_end(words, head, top, bottom, x1):
+    """The right end of the print column `words` (x0, y0, x1, y1, text) hold from the clue numbers' x `head`, rows `top` to `bottom`: the
+    first measured_columns span of the words from `head` on (the bare clue numbers left out: a white strip stands between a number and its
+    line), when a white strip closes it before `x1` (the window's crop edge); None when the span runs to `x1` or past it (no strip between
+    the column and the print beside it: nothing measured)."""
+    spans = measured_columns([w for w in words if w[0] >= head - INDY_COLUMN_SNAP and top <= w[1] <= bottom
+                              and not LEVEL_NUMBER.fullmatch(str(w[4]))])
+    return spans[0][1] if spans and spans[0][1] < x1 else None
+
+
 def indy_under(img, grid, right, rapid, key, margin):
     """(third, rapid) for a Gale Independent page whose `right` (right_gutter's, indy_columns() left it) holds one print
     column of clues with the first two under the grid, or None: `third` is windows_of's third column right of the
@@ -6109,6 +6119,12 @@ def indy_under(img, grid, right, rapid, key, margin):
     if pitch is None:
         return None
     edge = min(x1, head + pitch - 20)
+    # INDY_UNDER_SPAN (read-time only: no scan, solution or key reads it; independent-4030 1999-09-17, 3 down "Type that is seen wearing" / "glasses (7)"):
+    # the column's edge is its number's x and one pitch less 20, but its lines run to the white strip the page leaves before the print beside it
+    # (x 918-1278, the edge 1262): every first line longer than the edge was cut off its window (`part` keeps a box ending by `right`), the clue
+    # opened mid-clue or filed as its tail. The edge is at least the end of the column's own measured span (measured_columns: the words of
+    # the window from the column's number on, joined while their extents overlap), where a white strip closes that span inside the window.
+    edge = max(edge, indy_span_end(own, head, top, bottom, x1) or 0)
     third = (int(edge - gx1 - 15), top)
     if indy_near(grid, columns[0]):
         third = ThirdFrom(third)
