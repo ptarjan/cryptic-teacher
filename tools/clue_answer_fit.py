@@ -251,7 +251,9 @@ def home_of(puzzle, neighbours):
     best = None
     for off in range(-NEIGHBOUR_SPAN, NEIGHBOUR_SPAN + 1):
         other = neighbours(off) if off else None
-        if not other:
+        # An annotated neighbour was read against its own clues, so these are not its clues: its
+        # hits are chance (12-20: independent-3850, a good puzzle, showed 4 of annotated 3852's).
+        if not other or any(e.get("annotation") for e in other.get("entries") or []):
             continue
         shown, counted = hit_count(clues, clue_texts(other))
         if shown >= MIN_MATCH and shown >= own + MIN_MARGIN and (best is None or shown > best[1]):

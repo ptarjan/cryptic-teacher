@@ -58,6 +58,9 @@ at_two = lambda off: home if off == 2 else None
 got = F.misfiled(mixed, at_two)
 check(got is not None and "t-3" in got, True, "clues that show a neighbour's answers and not their own are refused, naming it")
 check(F.misfiled(mixed, lambda off: home if off == F.NEIGHBOUR_SPAN + 1 else None), None, "a neighbour too far away is not looked at")
+read_home = puzzle([GOOD[i % len(GOOD)] for i in range(n)], "t-3", annotated=True)
+check(F.misfiled(mixed, lambda off: read_home if off == 2 else None), None,
+      "an annotated neighbour has its own clues, so its hits are chance (independent-3850)")
 check(F.misfiled(mixed, nobody), None, "no neighbour held, no evidence")
 other_clues = puzzle([(OTHER[i % len(OTHER)], answers[i % len(answers)]) for i in range(n)])
 check(F.misfiled(other_clues, nobody), None, "low own hits alone refuse nothing: an old puzzle shows few letters")
