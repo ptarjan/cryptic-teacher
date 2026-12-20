@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 3-down",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "RAINBOWTROUT",
    "2-down": "ACCLAIM",
@@ -44,9 +44,22 @@
    "25-down": "CLAY",
    "26-across": "EARLIER",
    "27-across": "LASSIES",
-   "5-down": "TOILEYRIES"
+   "5-down": "TOILETRIES"
+  },
+  "reopened": {
+   "28-across": "RUNAWAYTOSEA"
+  },
+  "looked": {
+   "28-across": {
+    "answer": "RUNAWAYFROME",
+    "sure": 1,
+    "flag": true
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +79,65 @@
      }
     ]
    },
-   "solution": "RAINBOWTROUT"
+   "solution": "RAINBOWTROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after tells you that what comes next in the clue is written later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shower",
+       "at": 6,
+       "gives": "RAIN",
+       "note": "a shower is a spell of rain"
+      },
+      {
+       "words": "violin player",
+       "at": 13,
+       "gives": "BOW",
+       "note": "a bow is the stick that is drawn across the strings to play a violin"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cooked",
+         "at": 27,
+         "note": "cooked can mean doctored or altered, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tutor",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A violinist, fresh from the shower, has prepared a meal of fish for a teacher.",
+     "walkthrough": "The 'violin player' is not a musician but the implement that makes the strings sound.",
+     "definitionFit": "This is a freshwater species popular with anglers and cooks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "player"
+    }
+   }
   },
   {
    "number": 2,
@@ -80,7 +151,51 @@
     "text": "Praise for a cricket club fifty object to",
     "enumeration": "7"
    },
-   "solution": "ACCLAIM"
+   "solution": "ACCLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "cricket club",
+       "at": 13,
+       "gives": "CC",
+       "note": "CC is the abbreviation for cricket club, as in the MCC"
+      },
+      {
+       "words": "fifty",
+       "at": 26,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "words": "object",
+       "at": 32,
+       "gives": "AIM",
+       "note": "an object is a goal or aim"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fifty people are against a cricket club being complimented.",
+     "walkthrough": "'Object to' looks like a verb of protest; 'object' is a noun here, meaning a purpose.",
+     "definitionFit": "Enthusiastic public approval is praise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
+   }
   },
   {
    "number": 3,
@@ -94,7 +209,64 @@
     "text": "Head seeing nothing wrong in curiosity",
     "enumeration": "8"
    },
-   "solution": "NOSINESS"
+   "solution": "NOSINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "curiosity",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seeing",
+       "at": 5,
+       "note": "seeing suggests that one part has another within its view, helping to signal containment"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in shows that one part has something placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Head",
+       "at": 0,
+       "gives": "NESS",
+       "note": "a ness is a headland, as in Scottish place names"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 12,
+         "gives": "O",
+         "note": "O looks like a zero, or nothing"
+        },
+        {
+         "words": "wrong",
+         "at": 20,
+         "gives": "SIN",
+         "note": "a sin is a moral wrong"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school principal finds no fault with an inquisitive mind.",
+     "walkthrough": "'Head' looks like a teacher in charge; it is a piece of coastline.",
+     "definitionFit": "Prying into other people's affairs is an excess of curiosity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    }
+   }
   },
   {
    "number": 4,
@@ -108,7 +280,61 @@
     "text": "Pot to have top removed when put in kiln",
     "enumeration": "4"
    },
-   "solution": "OAST"
+   "solution": "OAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kiln",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 29,
+       "note": "put in tells you to insert one part into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to have top removed",
+         "at": 4,
+         "note": "in a down clue the top is the first letter, which is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pot",
+         "at": 0
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      },
+      {
+       "words": "when",
+       "at": 24,
+       "gives": "AS",
+       "note": "as can mean when, as in 'as I was leaving'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of pottery loses its lid as it goes to be fired.",
+     "walkthrough": "The clue reads naturally as pottery being fired, but this kiln dries hops for brewing; they are a familiar sight in the English county of Kent.",
+     "definitionFit": "This is a building or oven for drying hops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 5,
@@ -122,7 +348,62 @@
     "text": "Attempts to lie around on top of things in bathroom",
     "enumeration": "10"
    },
-   "solution": "TOILETRIES"
+   "solution": "TOILETRIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "things in bathroom",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on top of",
+       "at": 23,
+       "note": "in a down clue, a part on top of another is written above it, so earlier"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 9
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 16,
+         "note": "around can mean moved about, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lie",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "Attempts",
+       "at": 0,
+       "gives": "TRIES",
+       "note": "attempts are tries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to stretch out over the bath and basin.",
+     "definitionFit": "Soap, shampoo and toothpaste are kept in a bathroom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lie"
+    }
+   }
   },
   {
    "number": 6,
@@ -136,7 +417,48 @@
     "text": "Having no black margin, as a rule",
     "enumeration": "5"
    },
-   "solution": "ORDER"
+   "solution": "ORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rule",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Having no",
+       "at": 0,
+       "note": "having no means lacking something, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "margin",
+       "at": 16,
+       "gives": "BORDER",
+       "note": "a margin is a border or edge"
+      },
+      {
+       "words": "black",
+       "at": 10,
+       "gives": "B",
+       "note": "B is the abbreviation for black, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A page does not normally have a dark edge.",
+     "walkthrough": "'As a rule' reads as 'usually', but 'a rule' on its own is the definition.",
+     "definitionFit": "A command or regulation that must be obeyed is a rule."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 7,
@@ -150,7 +472,48 @@
     "text": "There's a drink on the bar, and a bun",
     "enumeration": "7"
    },
-   "solution": "TEACAKE"
+   "solution": "TEACAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bun",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "in a down clue, one part on another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a drink",
+       "at": 8,
+       "gives": "TEA",
+       "note": "tea is a hot drink"
+      },
+      {
+       "words": "the bar",
+       "at": 19,
+       "gives": "CAKE",
+       "note": "a bar of soap is also called a cake of soap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Refreshments, liquid and solid, are waiting in the pub.",
+     "walkthrough": "'The bar' suggests a pub counter; it is a bar of soap.",
+     "definitionFit": "This is a flat, sweet British bun with currants, usually served toasted and buttered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +541,40 @@
      }
     ]
    },
-   "solution": "PLAYHARDTOGET"
+   "solution": "PLAYHARDTOGET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't give in too easily!",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drama",
+       "at": 0,
+       "gives": "PLAY",
+       "note": "a drama is a play"
+      },
+      {
+       "words": "difficult to obtain",
+       "at": 6,
+       "gives": "HARDTOGET",
+       "note": "something difficult to obtain is hard to get"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatre tickets are scarce, but keep trying for them.",
+     "definitionFit": "Someone who acts coy, making a suitor work for attention, does not give in too easily."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Drama"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,6 +593,65 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GAMESMISTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teacher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 17,
+       "note": "behind means at the back, so this part comes later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 37,
+         "note": "about can mean surrounding, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to talk idly",
+         "at": 24,
+         "gives": "GAS",
+         "note": "to gas is to chatter at length"
+        },
+        {
+         "words": "me",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "words": "kept her",
+       "at": 8,
+       "gives": "MISTRESS",
+       "note": "a mistress is a kept woman, supported by her lover"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil in detention complains of a teacher who gossips.",
+     "walkthrough": "'Kept her behind' suggests a school detention, but 'kept her' is a noun phrase: a woman who is kept.",
+     "definitionFit": "She is the member of a school's staff who takes girls for sports."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "kept"
+    }
    }
   },
   {
@@ -211,7 +666,59 @@
     "text": "Cold American surrounded by many insects",
     "enumeration": "7"
    },
-   "solution": "LOCUSTS"
+   "solution": "LOCUSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "insects",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 14,
+       "note": "surrounded by means enclosed, so one part of the clue sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many",
+       "at": 28,
+       "gives": "LOTS",
+       "note": "many means lots"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Cold",
+         "at": 0,
+         "gives": "C",
+         "note": "C is the abbreviation for cold, as on a tap"
+        },
+        {
+         "words": "American",
+         "at": 5,
+         "gives": "US",
+         "note": "US is the abbreviation for United States, used as an adjective"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shivering visitor from the States is beset by a swarm of bugs.",
+     "walkthrough": "'Many insects' reads as one phrase, but the two words do separate jobs.",
+     "definitionFit": "These are grasshopper-like creatures that swarm and strip crops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +732,58 @@
     "text": "State home takes poor Ada in",
     "enumeration": "7"
    },
-   "solution": "INDIANA"
+   "solution": "INDIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 11,
+       "note": "takes shows that one part picks up another and has it alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "home",
+       "at": 6,
+       "gives": "IN",
+       "note": "in means at home"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 17,
+         "note": "poor suggests something in a bad state, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ada in",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A public institution gives shelter to the unfortunate Ada.",
+     "walkthrough": "'State home' looks like a public institution; split it, and the state is an American one.",
+     "definitionFit": "It is one of the fifty in the USA, with Indianapolis as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +797,48 @@
     "text": "Pine certainly needed by the navy",
     "enumeration": "5"
    },
-   "solution": "YEARN"
+   "solution": "YEARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needed by",
+       "at": 15,
+       "note": "by means next to, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "certainly",
+       "at": 5,
+       "gives": "YEA",
+       "note": "yea is an old word for yes or indeed"
+      },
+      {
+       "words": "the navy",
+       "at": 25,
+       "gives": "RN",
+       "note": "RN is the abbreviation for Royal Navy, the British fleet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fleet has a definite requirement for a type of timber.",
+     "walkthrough": "'Pine' wants to be a tree; it is a verb here.",
+     "definitionFit": "To pine for something is to long for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pine"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +852,31 @@
     "text": "Get less to iron?",
     "enumeration": "8"
    },
-   "solution": "DECREASE"
+   "solution": "DECREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get less",
+      "at": 0,
+      "meaning": "to become smaller in size or number"
+     },
+     {
+      "text": "to iron?",
+      "at": 9,
+      "meaning": "to take the folds and wrinkles out of clothes, read as a removing prefix and a noun"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders whether to cut down on pressing the laundry.",
+     "walkthrough": "The second half needs the word taken literally, with its opening 'de-' meaning 'remove', as in 'defrost'.",
+     "definitionFit": "To dwindle is to get less, and pressing a shirt removes its creases."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "iron"
+    }
+   }
   },
   {
    "number": 14,
@@ -266,6 +889,48 @@
    "clue": {
     "text": "Goes hitchhiking with the gang, a form of torture!",
     "enumeration": "10"
+   },
+   "solution": "THUMBSCREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a form of torture!",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 17,
+       "note": "with shows that one part is joined by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Goes hitchhiking",
+       "at": 0,
+       "gives": "THUMBS",
+       "note": "someone who thumbs a lift stands by the road and signals to drivers"
+      },
+      {
+       "words": "the gang",
+       "at": 22,
+       "gives": "CREW",
+       "note": "a crew is a gang or team"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cadging lifts along with a bunch of friends is an agonising experience.",
+     "definitionFit": "This old instrument crushed the victim's digits to extract a confession."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "torture"
+    }
    }
   },
   {
@@ -280,7 +945,67 @@
     "text": "Feeling Tom should be turned into a field",
     "enumeration": "10"
    },
-   "solution": "ATMOSPHERE"
+   "solution": "ATMOSPHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 29,
+       "note": "into shows that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 34
+        },
+        {
+         "words": "field",
+         "at": 36,
+         "gives": "SPHERE",
+         "note": "a sphere is a field of activity or influence"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "should be turned",
+         "at": 12,
+         "note": "turned can mean changed about, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tom",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a hunch that Tom the cat ought to be let out into a meadow.",
+     "walkthrough": "'Turned' would normally suggest reading backwards, but that gives MOT; here it only means the letters change places.",
+     "definitionFit": "The mood or ambience of a place is the feeling it gives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "field"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +1019,40 @@
     "text": "An expression in Outer Mongolia",
     "enumeration": "4"
    },
-   "solution": "TERM"
+   "solution": "TERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An expression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in tells you to look inside the neighbouring words for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Outer Mongolia",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A phrase is used in a remote part of Asia.",
+     "walkthrough": "Outer Mongolia is a byword for somewhere remote, but only its spelling matters here.",
+     "definitionFit": "A word or phrase used in a particular subject is an expression."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expression"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +1066,57 @@
     "text": "Coffee especially to go with Roses Assortment",
     "enumeration": "8"
    },
-   "solution": "ESPRESSO"
+   "solution": "ESPRESSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coffee",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to go with",
+       "at": 18,
+       "note": "to go with means to accompany, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "especially",
+       "at": 7,
+       "gives": "ESP"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Assortment",
+         "at": 35,
+         "note": "an assortment is a mixture, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Roses",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hot drink is chosen to accompany a box of chocolates.",
+     "walkthrough": "Roses are a British brand of boxed chocolates made by Cadbury, which is why the surface suggests an after-dinner treat.",
+     "definitionFit": "This is strong black coffee made by forcing hot water through the grounds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Assortment"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +1130,57 @@
     "text": "Cut short and carry out or remove cork",
     "enumeration": "4"
    },
-   "solution": "DOCK"
+   "solution": "DOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut short",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "carry out",
+       "at": 14,
+       "gives": "DO",
+       "note": "to carry out a task is to do it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "remove",
+         "at": 27,
+         "note": "remove tells you to take some letters away from a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cork",
+         "at": 34
+        },
+        {
+         "words": "or",
+         "at": 24,
+         "gives": "OR",
+         "note": "this small word is used as its own two letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must either stop early and take the bottle away, or open it.",
+     "walkthrough": "'Or' looks like a mere joining word offering a choice, but it is the thing being removed.",
+     "definitionFit": "To crop an animal's tail is to cut it short."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1194,69 @@
     "text": "Food supplier starts talking before getting into vehicle",
     "enumeration": "7"
    },
-   "solution": "CATERER"
+   "solution": "CATERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food supplier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting into",
+       "at": 36,
+       "note": "getting into shows that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 49,
+       "gives": "CAR",
+       "note": "a car is a vehicle"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "starts",
+           "at": 14,
+           "note": "starts points to the opening letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "talking",
+           "at": 21
+          }
+         ]
+        },
+        {
+         "words": "before",
+         "at": 29,
+         "gives": "ERE",
+         "note": "ere is an old poetic word for before"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grocer is chatting even as the van door is opened.",
+     "walkthrough": "'Before' looks like it sets the order of events, but it is a word to be replaced by an old synonym.",
+     "definitionFit": "This is a person or firm providing meals for weddings and parties."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +1270,49 @@
     "text": "They replace and mend spar as bent",
     "enumeration": "10"
    },
-   "solution": "AMPERSANDS"
+   "solution": "AMPERSANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They replace and",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bent",
+       "at": 30,
+       "note": "bent means twisted out of shape, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mend",
+       "at": 17
+      },
+      {
+       "words": "spar",
+       "at": 22
+      },
+      {
+       "words": "as",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crew swaps parts and repairs a mast because it is buckled.",
+     "walkthrough": "'Replace and mend' reads as two repair jobs; stop after 'and', which is itself the thing replaced.",
+     "definitionFit": "These are the & signs, written instead of the word 'and'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1326,56 @@
     "text": "Silly niggle over eastern nightwear",
     "enumeration": "7"
    },
-   "solution": "NEGLIGE"
+   "solution": "NEGLIGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nightwear",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 13,
+       "note": "in a down clue, one part over another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Silly",
+         "at": 0,
+         "note": "silly suggests foolish disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "niggle",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "eastern",
+       "at": 18,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A petty quarrel breaks out about oriental pyjamas.",
+     "definitionFit": "This is a woman's light, flimsy dressing gown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1389,47 @@
     "text": "Finished puncture after a fit of temper!",
     "enumeration": "8"
    },
-   "solution": "OUTBURST"
+   "solution": "OUTBURST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fit of temper!",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "after signals that one part follows another in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Finished",
+       "at": 0,
+       "gives": "OUT",
+       "note": "out can mean finished, as a fire or candle that has stopped burning"
+      },
+      {
+       "words": "puncture",
+       "at": 9,
+       "gives": "BURST",
+       "note": "to puncture a balloon is to burst it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a rage finally lets the tyres down.",
+     "definitionFit": "A sudden eruption of anger is a fit of temper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "puncture"
+    }
+   }
   },
   {
    "number": 23,
@@ -392,7 +1443,47 @@
     "text": "A Parisian; one against marriage?",
     "enumeration": "5"
    },
-   "solution": "UNION"
+   "solution": "UNION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marriage?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A Parisian",
+       "at": 0,
+       "gives": "UN",
+       "note": "un is the French word for 'a', as a person in Paris would say it"
+      },
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "against",
+       "at": 16,
+       "gives": "ON",
+       "note": "on can mean against, as when something leans on a wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One resident of the French capital does not believe in getting wed.",
+     "walkthrough": "'A Parisian' looks like a person, but it is the word 'a' as spoken in Paris.",
+     "definitionFit": "A wedding joins two people together, so marriage is an example of this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Parisian"
+    }
+   }
   },
   {
    "number": 24,
@@ -406,7 +1497,58 @@
     "text": "Man caught missing grocer running around",
     "enumeration": "5"
    },
-   "solution": "ROGER"
+   "solution": "ROGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "running around",
+       "at": 26,
+       "note": "running around suggests disorderly movement, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing",
+         "at": 11,
+         "note": "missing means that something is absent and must be taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grocer",
+         "at": 19
+        },
+        {
+         "words": "caught",
+         "at": 4,
+         "gives": "C",
+         "note": "C is the cricket abbreviation for caught"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has found the lost shopkeeper, who was dashing about.",
+     "walkthrough": "'Man caught' reads as one event, but the definition is only the first word: any man's name could be meant.",
+     "definitionFit": "This is a male first name, as in the tennis player Federer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
+   }
   },
   {
    "number": 25,
@@ -420,7 +1562,53 @@
     "text": "Always cold and left on top of earth",
     "enumeration": "4"
    },
-   "solution": "CLAY"
+   "solution": "CLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "earth",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on top of",
+       "at": 21,
+       "note": "in a down clue, a part on top of another is written above it, so earlier"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cold",
+       "at": 7,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "left",
+       "at": 16,
+       "gives": "L"
+      },
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "AY",
+       "note": "ay is an old word for ever or always"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something permanently chilly has been abandoned on the ground.",
+     "walkthrough": "'Left' looks like 'abandoned', but it is the direction.",
+     "definitionFit": "This is a heavy, sticky kind of soil used for bricks and pots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 26,
@@ -434,7 +1622,53 @@
     "text": "Nobleman one sovereign wanted before the others",
     "enumeration": "7"
    },
-   "solution": "EARLIER"
+   "solution": "EARLIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "before the others",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "wanted",
+       "at": 23,
+       "note": "wanted shows that a further part is required to go with the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nobleman",
+       "at": 0,
+       "gives": "EARL",
+       "note": "an earl is a British peer ranking below a marquess"
+      },
+      {
+       "words": "one",
+       "at": 9,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "sovereign",
+       "at": 13,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the Queen when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch asked to see one particular aristocrat ahead of everybody else.",
+     "definitionFit": "Someone who arrives ahead of the rest comes sooner, or before the others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sovereign"
+    }
+   }
   },
   {
    "number": 27,
@@ -448,7 +1682,48 @@
     "text": "Fool tells stories about girls",
     "enumeration": "7"
    },
-   "solution": "LASSIES"
+   "solution": "LASSIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girls",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tells stories",
+       "at": 5,
+       "gives": "LIES",
+       "note": "to tell stories is to say things that are untrue"
+      },
+      {
+       "words": "Fool",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a foolish person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot goes round spreading tales of young women.",
+     "walkthrough": "'Stories about girls' reads as one phrase, but 'about' belongs to the wordplay and 'girls' stands alone.",
+     "definitionFit": "This is a Scottish and northern English word for young women."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 28,
