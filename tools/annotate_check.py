@@ -1569,29 +1569,41 @@ def mend_jokingly(path, pending):
 
 
 def mend_misdirected_word(path, pending):
-    """Widen features.misdirectedWord, on each clue written in the model's shape, to the whole clue
-    word that holds it when the named word is no clue word but sits inside exactly one ("wreck" for
-    the clue word "shipwreck": validate_features.containing_clue_word); the entry ids changed. A
-    word inside no clue word or several stays for the check to refuse."""
+    """Make features.misdirectedWord (nested, or flat on the clue as the model writes it) a word of
+    the clue, on each clue in the model's shape; (the entry ids widened, those set to "none").
+    A word that is no clue word but sits inside exactly one is widened to it ("wreck" for
+    "shipwreck": validate_features.containing_clue_word). Any other word the clue does not hold is
+    "none", the flag's own no: it was a misread the run read past ("layers" for "lavers",
+    "hatch" for "haten"), and refused, 4 runs of 5 bought a turn to name an arbitrary other word
+    (12-20 audit). The clue is the one its `printedClue` gives, when it has one."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
         entries = read_puzzle_file(path)["entries"]
     except (ValueError, OSError, KeyError, TypeError):
-        return []
+        return [], []
     clues = {entry_id(e): str((e.get("clue") or {}).get("text") or "") for e in entries}
-    changed = []
+    widened, dropped = [], []
     for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        feats = a.get("features") if isinstance(a, dict) and annotation.is_model(a) else None
-        word = feats.get("misdirectedWord") if isinstance(feats, dict) else None
-        if not (isinstance(word, str) and eid in clues):
+        if eid not in clues or not (isinstance(a, dict) and annotation.is_model(a)):
             continue
-        whole = validate_features.containing_clue_word(word, clues[eid])
-        if whole:
-            feats["misdirectedWord"] = whole
-            changed.append(eid)
-    if changed:
+        # A flat key wins over the nested one (annotation.nest).
+        holder = a if "misdirectedWord" in a else a.get("features")
+        word = holder.get("misdirectedWord") if isinstance(holder, dict) else None
+        if not isinstance(word, str):
+            continue
+        word = re.sub(r"#\d+$", "", word.strip())
+        if len(word.split()) != 1 or word.rstrip(".").lower() == "none":
+            continue
+        row = a.get("printedClue")
+        clue = row[0] if isinstance(row, list) and row and isinstance(row[0], str) else clues[eid]
+        if not clue.strip() or validate_features.word_in_clue(word, clue):
+            continue
+        whole = validate_features.containing_clue_word(word, clue)
+        holder["misdirectedWord"] = whole or "none"
+        (widened if whole else dropped).append(eid)
+    if widened or dropped:
         write_pending(pending, ann)
-    return changed
+    return widened, dropped
 
 
 def mend_assembly_walkthroughs(path, pending):
@@ -2399,7 +2411,10 @@ def main(argv):
         if jk:
             print(f"walkthroughs using the hedge 'jokingly', the word dropped in {pending.name}: "
                   f"{', '.join(jk)}\n")
-        mdw = mend_misdirected_word(path, pending)
+        mdw, no_mdw = mend_misdirected_word(path, pending)
+        if no_mdw:
+            print(f"misdirectedWord that is no word of the printed clue, set to \"none\" in "
+                  f"{pending.name} (nothing to do): {', '.join(no_mdw)}\n")
         if mdw:
             print(f"misdirectedWord that sat inside one clue word, widened to the whole word in "
                   f"{pending.name}: {', '.join(mdw)}\n")
