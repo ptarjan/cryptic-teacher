@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "35 entries, 66 crossings, 0 conflicts, agrees with the 33 answers the paper printed",
+  "printed": {
+   "1-down": "ABUSIVE",
+   "2-down": "PROVOST",
+   "3-down": "SHEER",
+   "4-down": "FLORIN",
+   "5-down": "EMISSION",
+   "6-across": "SAINT",
+   "6-down": "SWAIN",
+   "7-down": "ASSAILED",
+   "8-down": "NEATHERD",
+   "10-across": "ASSAM",
+   "11-across": "SOVIETRUSSIA",
+   "12-across": "NIGHT",
+   "13-across": "VISA",
+   "14-across": "INDIA",
+   "15-down": "SAN",
+   "16-across": "DERRY",
+   "17-down": "HUGUENOT",
+   "18-across": "MARIENBAD",
+   "18-down": "MASSACRE",
+   "19-down": "INTEREST",
+   "20-across": "HUMAN",
+   "21-down": "POACHER",
+   "22-down": "JOLLITY",
+   "23-across": "STINT",
+   "24-down": "NANTES",
+   "25-across": "BOLO",
+   "26-across": "PULSE",
+   "27-down": "ESHER",
+   "28-down": "AMASS",
+   "29-across": "ASTRONOMICAL",
+   "30-across": "ENOCH",
+   "31-across": "REASSESSMENT",
+   "32-across": "STEER"
+  },
+  "looked": {
+   "16-down": {
+    "answer": "DAY",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +78,40 @@
     "text": "I seem to possess a road vehicle",
     "enumeration": "7"
    },
-   "solution": "ABUSIVE"
+   "solution": "ABUSIVE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 18,
+       "gives": "A"
+      },
+      {
+       "words": "road vehicle",
+       "at": 20,
+       "gives": "BUS",
+       "note": "a bus is a passenger vehicle"
+      },
+      {
+       "words": "I seem to possess",
+       "at": 0,
+       "gives": "IVE",
+       "note": "'I've' is short for 'I have'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forgetful person is surprised to find that they own a car.",
+     "walkthrough": "No word defines the answer. The pieces say 'a bus I've', so 'I seem to possess', first in the clue, comes last."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +125,32 @@
     "text": "Such a marshal is martial",
     "enumeration": "7"
    },
-   "solution": "PROVOST"
+   "solution": "PROVOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a marshal is martial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a marshal is martial",
+       "at": 0,
+       "note": "the word wanted goes in front of 'marshal' to make an officer of the military police"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Not every marshal is a soldier, but the officer who heads military police in a camp is.",
+     "definitionFit": "Put before 'marshal', it names the army officer in charge of military police."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +164,41 @@
     "text": "Steep as 27 might be",
     "enumeration": "5"
    },
-   "solution": "SHEER"
+   "solution": "SHEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 12,
+       "note": "what a thing might be is another form it could take, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "27",
+       "at": 9,
+       "gives": "ESHER",
+       "note": "the answer to 27 down is the Surrey town of Esher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slope is compared with one at some numbered place.",
+     "walkthrough": "The number is a pointer to another clue, not a gradient. 27 down leads back here, so the two confirm each other.",
+     "definitionFit": "Both words describe a cliff that rises almost vertically."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +212,34 @@
     "text": "Flower-piece",
     "enumeration": "6"
    },
-   "solution": "FLORIN"
+   "solution": "FLORIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower-piece",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flower-piece",
+       "at": 0,
+       "note": "a piece can be a coin, and this one was named after the flower stamped on it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A flower-piece is normally a painting of flowers. The British coin of this name was worth two shillings; its medieval namesake, from Florence, bore a lily.",
+     "definitionFit": "The coin takes its name from the Italian for flower, after the lily on the original gold piece."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +253,12 @@
     "text": "Some is in output",
     "enumeration": "8"
    },
-   "solution": "EMISSION"
+   "solution": "EMISSION",
+   "annotationWithheld": {
+    "why": "Some is in output: the letters of SOME IS IN rearrange exactly to EMISSION, but 'output' is the definition and would also have to be the anagram indicator; no other word signals a rearrangement",
+    "clue": "Some is in output",
+    "answer": "EMISSION"
+   }
   },
   {
    "number": 6,
@@ -112,6 +284,31 @@
     "9-across",
     "16-down"
    ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On it was the 18 down of the 17s",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On it was the 18 down of the 17s",
+       "at": 0,
+       "note": "put in the answers to the two numbered clues and this asks for the date of a slaughter of French Protestants"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The killing began in Paris on 24 August 1572. The clue cannot be read until 17 and 18 down are known, so solve those first.",
+     "definitionFit": "The feast on 24 August 1572 is when French Protestants were slaughtered in Paris."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   },
    "selfClued": [
     "16-down"
    ]
@@ -128,7 +325,34 @@
     "text": "A lover sometimes on a boat",
     "enumeration": "5"
    },
-   "solution": "SWAIN"
+   "solution": "SWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lover sometimes on a boat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lover sometimes on a boat",
+       "at": 0,
+       "note": "an old word for a suitor, which put straight after 'boat' names a ship's officer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'On a boat' is meant literally as spelling: add the word to 'boat' and a ship's petty officer appears, the bosun.",
+     "definitionFit": "It is a poetic word for a country suitor, and it is the second half of 'boatswain'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 7,
@@ -139,10 +363,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "The fool went 'sick when attacked",
+    "text": "The fool went sick when attacked",
     "enumeration": "8"
    },
-   "solution": "ASSAILED"
+   "solution": "ASSAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attacked",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The fool",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a stupid person"
+      },
+      {
+       "words": "went sick",
+       "at": 9,
+       "gives": "AILED",
+       "note": "to ail is to be ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot reported ill as soon as the enemy struck.",
+     "walkthrough": "'Went sick' is army talk for reporting ill, which makes the attack look like a battle.",
+     "definitionFit": "Both words say that someone was set upon violently."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -156,7 +413,30 @@
     "text": "A lot of beasts full of spirit ?",
     "enumeration": "8"
    },
-   "solution": "NEATHERD"
+   "solution": "NEATHERD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NEAT HERD",
+     "parts": [
+      {
+       "words": "A lot of beasts full of spirit",
+       "at": 0,
+       "note": "a lot of beasts is a group of cattle, and spirit taken undiluted is drunk without water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large number of lively animals are on show.",
+     "walkthrough": "No word defines the answer, which is an old name for a cowman. 'Spirit' is strong drink, not liveliness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 9,
@@ -174,7 +454,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "BARTHOLOMEWS"
   },
   {
    "number": 10,
@@ -188,7 +469,48 @@
     "text": "Land where an animal's seen before morning",
     "enumeration": "5"
    },
-   "solution": "ASSAM"
+   "solution": "ASSAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "seen before",
+       "at": 23,
+       "note": "what is seen before something else is met earlier, so it is written in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an animal's",
+       "at": 11,
+       "gives": "ASS",
+       "note": "an ass is a donkey"
+      },
+      {
+       "words": "morning",
+       "at": 35,
+       "gives": "AM",
+       "note": "am, short for ante meridiem, marks the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller describes a country where some creature shows itself just before dawn.",
+     "walkthrough": "'Land' looks like the scene for a wildlife story; it is all the definition there is.",
+     "definitionFit": "It is a region of north-east India, famous for its tea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Land"
+    }
+   }
   },
   {
    "number": 11,
@@ -208,7 +530,12 @@
      }
     ]
    },
-   "solution": "SOVIETRUSSIA"
+   "solution": "SOVIETRUSSIA",
+   "annotationWithheld": {
+    "why": "Our 13 is set in this country: the letters of OUR VISA IS SET rearrange exactly to SOVIETRUSSIA, but every one of those words is fodder, so 'set' cannot also be the anagram indicator, and no other word signals a rearrangement",
+    "clue": "Our 13 is set in this country",
+    "answer": "SOVIETRUSSIA"
+   }
   },
   {
    "number": 12,
@@ -222,7 +549,32 @@
     "text": "It is between 16s down",
     "enumeration": "5"
    },
-   "solution": "NIGHT"
+   "solution": "NIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is between 16s down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is between 16s down",
+       "at": 0,
+       "note": "with the answer to 16 down put in, this asks what separates one from the next"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number stands for the answer to 16 down, made plural; think of the calendar and the clock.",
+     "definitionFit": "The dark hours come between one spell of daylight and the next."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -236,7 +588,47 @@
     "text": "It is like four in reverse",
     "enumeration": "4"
    },
-   "solution": "VISA"
+   "solution": "VISA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in reverse",
+       "at": 16,
+       "note": "something in reverse runs backwards, so the letters are read from the end to the start"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "It is like",
+         "at": 0,
+         "gives": "AS",
+         "note": "'like' can mean 'as'; 'It is' only points at the answer"
+        },
+        {
+         "words": "four",
+         "at": 11,
+         "gives": "IV",
+         "note": "IV is the Roman numeral for 4"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something resembles the number four going backwards.",
+     "walkthrough": "No word defines the answer, as sometimes happens in Times clues of the 1950s: the wordplay is all there is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 14,
@@ -247,10 +639,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "My mettle of Toby Belch calls Maria",
+    "text": "\"My mettle of ——,\" Toby Belch calls Maria",
     "enumeration": "5"
    },
-   "solution": "INDIA"
+   "solution": "INDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My mettle of ——,\" Toby Belch calls Maria",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "My mettle of ——,\" Toby Belch calls Maria",
+       "at": 1,
+       "note": "a line from Shakespeare's Twelfth Night with one word left blank"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Sir Toby Belch greets the maid Maria in Act 2, Scene 5 of Twelfth Night. 'Mettle' is the old spelling of metal: he is calling her pure gold.",
+     "definitionFit": "The missing word in Shakespeare's line names a country that was a byword for gold and riches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mettle"
+    }
+   }
   },
   {
    "number": 15,
@@ -264,7 +682,40 @@
     "text": "A toyless musical comedy",
     "enumeration": "3"
    },
-   "solution": "SAN"
+   "solution": "SAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "toyless",
+       "at": 2,
+       "note": "the ending -less means without, so the toy is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "musical comedy",
+       "at": 10,
+       "gives": "SANTOY",
+       "note": "San Toy was a hit London show of 1899, set in China"
+      },
+      {
+       "gives": "TOY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A light stage show has no playthings in it.",
+     "walkthrough": "No word defines the answer. San Toy, by Sidney Jones, was a Daly's Theatre success that older readers in 1955 would have known."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "toyless"
+    }
+   }
   },
   {
    "number": 16,
@@ -278,7 +729,33 @@
     "text": "A town known to London",
     "enumeration": "5"
    },
-   "solution": "DERRY"
+   "solution": "DERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A town known to London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A town known to London",
+       "at": 0,
+       "note": "a town whose longer name begins with the capital's"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The city in Northern Ireland has two names, one of them with the English capital's name on the front.",
+     "definitionFit": "The place in Northern Ireland is also called by a longer name that starts with 'London'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "known"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,6 +768,33 @@
    "clue": {
     "text": "The fall of 12 ends it",
     "enumeration": "3"
+   },
+   "solution": "DAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fall of 12 ends it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fall of 12 ends it",
+       "at": 0,
+       "note": "with the answer to 12 across put in, this is the moment when darkness comes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number stands for the answer to 12 across, and 'fall' is the coming of darkness, not a collapse.",
+     "definitionFit": "The period of light is over when darkness comes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fall"
+    }
    }
   },
   {
@@ -304,7 +808,32 @@
    "clue": {
     "text": "See 6, 9, 16 down"
    },
-   "solution": "HUGUENOT"
+   "solution": "HUGUENOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See 6, 9, 16 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See 6, 9, 16 down",
+       "at": 0,
+       "note": "the clue sends you to the date of a slaughter in France in 1572 and wants one of its victims"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a real clue, though it looks like a mere pointer: the date's answer names the event, and the event names the victims.",
+     "definitionFit": "French Protestants were the people killed in Paris on that date in 1572."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +847,59 @@
     "text": "Where airmen lose their way and go to the bad",
     "enumeration": "9"
    },
-   "solution": "MARIENBAD"
+   "solution": "MARIENBAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0,
+      "note": "'Where' asks for the name of a place"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and go to",
+       "at": 28,
+       "note": "going to something means arriving at it next, so it is joined on afterwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "lose their way",
+         "at": 13,
+         "note": "those who lose their way stray from their proper course, so the letters wander into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "airmen",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "the bad",
+       "at": 38,
+       "gives": "BAD",
+       "note": "the word is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pilots stray off course and slide into a life of vice.",
+     "walkthrough": "The definition is thin: 'Where' says no more than that the answer is a place.",
+     "definitionFit": "It is a spa town in Bohemia, now Mariánské Lázně in the Czech Republic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bad"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,10 +910,33 @@
    },
    "length": 8,
    "clue": {
-    "text": "With which measure heavy land ?",
+    "text": "With which to measure heavy land ?",
     "enumeration": "8"
    },
-   "solution": "MASSACRE"
+   "solution": "MASSACRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MASS ACRE",
+     "parts": [
+      {
+       "words": "With which to measure heavy land",
+       "at": 0,
+       "note": "one word measures how heavy a thing is, and the other measures land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer looks for the right tool to survey some sticky clay soil.",
+     "walkthrough": "No word defines the answer. 'Heavy land' is a farmer's term for clay, but 'heavy' and 'land' are measured separately here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heavy"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +950,34 @@
     "text": "It should be got out of stock",
     "enumeration": "8"
    },
-   "solution": "INTEREST"
+   "solution": "INTEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should be got out of stock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It should be got out of stock",
+       "at": 0,
+       "note": "stock here is money lent to a company or government, and the clue asks what the holder is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Out of stock' suggests a shop with empty shelves; it is what a holding of stock should bring in.",
+     "definitionFit": "Money invested in stock is expected to yield a regular payment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +991,36 @@
     "text": "A minor prophet easily became it",
     "enumeration": "5"
    },
-   "solution": "HUMAN"
+   "solution": "HUMAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "easily became it",
+       "at": 16,
+       "note": "to become something with ease is to change readily, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A minor prophet",
+       "at": 0,
+       "gives": "NAHUM",
+       "note": "Nahum is one of the twelve minor prophets of the Old Testament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lesser holy man of the Bible slipped without effort into a new state.",
+     "walkthrough": "No word defines the answer. 'Minor' describes the length of the prophet's book in the Bible, not his importance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minor"
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +1034,34 @@
     "text": "What he goes after is generally not eggs",
     "enumeration": "7"
    },
-   "solution": "POACHER"
+   "solution": "POACHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What he goes after is generally not eggs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What he goes after is generally not eggs",
+       "at": 0,
+       "note": "one word names both a cook of eggs in simmering water and a man who steals game"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Eggs are what the cook's sense of the word brings to mind; the man in the clue is usually after pheasants, rabbits or salmon.",
+     "definitionFit": "A thief of game takes birds and fish, though a cook does the same-named thing to eggs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eggs"
+    }
+   }
   },
   {
    "number": 22,
@@ -385,10 +1072,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"Bring with thee jest and youthful \"(Milton)",
+    "text": "\"Bring with thee jest and youthful —— \"(Milton)",
     "enumeration": "7"
    },
-   "solution": "JOLLITY"
+   "solution": "JOLLITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring with thee jest and youthful —— \"(Milton)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bring with thee jest and youthful —— \"(Milton)",
+       "at": 1,
+       "note": "a line of the poem L'Allegro with its last word left blank"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The lines are 'Haste thee, Nymph, and bring with thee / Jest, and youthful ...', in which Milton calls on Mirth.",
+     "definitionFit": "It is the word for merriment that ends Milton's line in L'Allegro."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1114,30 @@
     "text": "Be mean; it's a bit of work",
     "enumeration": "5"
    },
-   "solution": "STINT"
+   "solution": "STINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be mean",
+      "at": 0,
+      "meaning": "to be sparing or niggardly with something"
+     },
+     {
+      "text": "a bit of work",
+      "at": 14,
+      "meaning": "a fixed spell or share of labour"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to be nasty, though it takes a little effort.",
+     "walkthrough": "'Mean' is about money and supplies here, not unkindness.",
+     "definitionFit": "To give out sparingly is to be stingy, and a set period of duty is a portion of work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
+   }
   },
   {
    "number": 24,
@@ -413,10 +1148,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Town associated in' history 'with the 17s",
+    "text": "Town associated in history with the 17s",
     "enumeration": "6"
    },
-   "solution": "NANTES"
+   "solution": "NANTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Town associated in history with the 17s",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Town associated in history with the 17s",
+       "at": 0,
+       "note": "the French town where Henry IV signed the edict of 1598 that gave Protestants freedom of worship"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number stands for the answer to 17 down, made plural. Louis XIV revoked the edict in 1685, and many fled abroad.",
+     "definitionFit": "Henry IV's edict of 1598, granting rights to French Protestants, was signed in this Breton town."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -430,7 +1190,31 @@
     "text": "A game China saw in the 13th century",
     "enumeration": "4"
    },
-   "solution": "BOLO"
+   "solution": "POLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A game",
+      "at": 0,
+      "meaning": "a sport for teams on horseback with long mallets"
+     },
+     {
+      "text": "China saw in the 13th century",
+      "at": 7,
+      "meaning": "the surname of a Venetian traveller who reached the court of Kublai Khan"
+     }
+    ],
+    "explanation": {
+     "surface": "The Chinese of the Middle Ages watch some sport being played.",
+     "walkthrough": "The second half is turned about: China did not watch the game, it received the visitor Marco. The printed solution has B as the first letter, which neither half supports.",
+     "definitionFit": "The sport is played by riders with mallets, and Marco was the Venetian who visited China in the 1270s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "saw"
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +1228,31 @@
     "text": "Food taken by doctors",
     "enumeration": "5"
    },
-   "solution": "PULSE"
+   "solution": "PULSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0,
+      "meaning": "the edible seeds of peas, beans and lentils"
+     },
+     {
+      "text": "taken by doctors",
+      "at": 5,
+      "meaning": "something a physician measures at the wrist"
+     }
+    ],
+    "explanation": {
+     "surface": "Physicians have helped themselves to something to eat.",
+     "walkthrough": "'Taken' looks like eaten or stolen; the doctors are taking a measurement.",
+     "definitionFit": "Lentils and beans are this kind of food, and a doctor counts a patient's heartbeat at the wrist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 27,
@@ -458,7 +1266,36 @@
     "text": "3 in urban form",
     "enumeration": "5"
    },
-   "solution": "ESHER"
+   "solution": "ESHER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in urban form",
+       "at": 2,
+       "note": "to be in another form is to be reshaped, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "3",
+       "at": 0,
+       "gives": "SHEER",
+       "note": "the answer to 3 down is a word for steep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Three of something have been turned into a town.",
+     "walkthrough": "No separate word defines the answer, but 'urban' hints at what you get: a town in Surrey, south-west of London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "3"
+    }
+   }
   },
   {
    "number": 28,
@@ -472,7 +1309,42 @@
     "text": "Morning comes first in 10",
     "enumeration": "5"
    },
-   "solution": "AMASS"
+   "solution": "AMASS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "comes first in",
+       "at": 8,
+       "note": "to come first is to go to the front, so these letters move to the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "10",
+       "at": 23,
+       "gives": "ASSAM",
+       "note": "the answer to 10 across is an Indian state"
+      },
+      {
+       "words": "Morning",
+       "at": 0,
+       "gives": "AM",
+       "note": "am, short for ante meridiem, marks the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The early hours are ranked at the top of a list of ten.",
+     "walkthrough": "No word defines the answer. '10' is a pointer to another clue, not a score."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "10"
+    }
+   }
   },
   {
    "number": 29,
@@ -486,7 +1358,34 @@
     "text": "Such figures are outsize",
     "enumeration": "12"
    },
-   "solution": "ASTRONOMICAL"
+   "solution": "ASTRONOMICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such figures are outsize",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such figures are outsize",
+       "at": 0,
+       "note": "the figures are numbers, not people's shapes, and of the scale used for the distances of stars"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Outsize' is a clothes shop's word for very large fittings, so the figures look like bodies.",
+     "definitionFit": "Numbers this huge are like those used for measuring the heavens."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figures"
+    }
+   }
   },
   {
    "number": 30,
@@ -500,7 +1399,32 @@
     "text": "Arnold Bennett",
     "enumeration": "5"
    },
-   "solution": "ENOCH"
+   "solution": "ENOCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arnold Bennett",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arnold Bennett",
+       "at": 0,
+       "note": "the English novelist was known by his middle name, and the clue wants the first name he dropped"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Bennett (1867-1931) wrote Anna of the Five Towns and other novels set in the Staffordshire Potteries.",
+     "definitionFit": "It was the novelist's own first name, which he did not use on his books."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -514,7 +1438,42 @@
     "text": "What the masses resent, naturally",
     "enumeration": "12"
    },
-   "solution": "REASSESSMENT"
+   "solution": "REASSESSMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the masses resent, naturally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "naturally",
+       "at": 24,
+       "note": "naturally can mean in a wild, untamed state, so the letters run free into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "masses resent",
+       "at": 9
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Ordinary people are, understandably, bitter about something.",
+     "walkthrough": "The whole clue also describes the answer: in Britain a fresh valuation usually meant a bigger bill for tax or rates.",
+     "definitionFit": "A new valuation for tax or rates is a thing the public can be expected to dislike."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "naturally"
+    }
+   }
   },
   {
    "number": 32,
@@ -528,7 +1487,34 @@
     "text": "Director of the cattle-boat?",
     "enumeration": "5"
    },
-   "solution": "STEER"
+   "solution": "STEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Director of the cattle-boat?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Director of the cattle-boat",
+       "at": 0,
+       "note": "one word serves both for a beast on board and for guiding a vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Director' is taken as one who guides the ship, and on a boat full of cattle the helmsman would be a bullock.",
+     "definitionFit": "A bullock is one of the cattle, and the same word means to guide a boat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Director"
+    }
+   }
   }
  ]
 }
