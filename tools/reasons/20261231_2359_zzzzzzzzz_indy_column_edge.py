@@ -4,7 +4,10 @@ on cached words: A, a recogniser's box runs the next column's clue number on to 
 filed "ing appointment"), which the second read now cuts (lost_cut); B, the DOWN column beside the grid had its window's right edge at its number's x plus one pitch less
 20, inside the column's own print, so every first line longer than that was dropped (independent-4030 3 down filed "glasses", "Type that is seen wearing" lost), which now
 reaches the end of the column's measured span.
-Replay on cached words (cutstart_NOTES.md): independent-3850, 4488 whole (A); 4030, 4783 whole, 2834, 5055 blanks 4 -> 2 and 4 -> 1, 20 clues restored on 6 pages (B), none lost.
+Trigger (CUT_SHOWN, _read_best): the first read is as ever; a second read follows when a light is blank or the page itself shows a cut (lost_cut would change the window's
+lines, or a column's lines run past the edge indy_under gave it), the cuts and the wider edge belonging to the second read alone. It stands only if it scores better; else the
+first read stands and each clue the second read lays fuller (fuller_merge) is laid in it. Listed pages are those where the cached words show the trigger (pre-filter).
+Replay on cached words (cutstart_NOTES.md): the numbers are in the commit message.
 Due: a row whose verdict is a listed page (tools/data/indy_cut_first_ids.tsv: id, cause, what the cached words show; the pages whose cached readers both print the line
 the filed clue lacks, selected by the pre-filter cutstart/prefilter.py), written, not refused, read before the stamp, no older specific reason due. A held clue the reread
 lays fuller is taken by keep_held_clues' FULLER_READING."""

@@ -6124,7 +6124,13 @@ def indy_under(img, grid, right, rapid, key, margin):
     # (x 918-1278, the edge 1262): every first line longer than the edge was cut off its window (`part` keeps a box ending by `right`), the clue
     # opened mid-clue or filed as its tail. The edge is at least the end of the column's own measured span (measured_columns: the words of
     # the window from the column's number on, joined while their extents overlap), where a white strip closes that span inside the window.
-    edge = max(edge, indy_span_end(own, head, top, bottom, x1) or 0)
+    wide = indy_span_end(own, head, top, bottom, x1) or 0
+    if wide > edge:
+        if _UNGLUE["on"]:
+            edge = wide  # the second read's window; the first read keeps the edge it had
+            _UNGLUE["n"] += 1
+        else:
+            _CUT_SHOWN["n"] += 1
     third = (int(edge - gx1 - 15), top)
     if indy_near(grid, columns[0]):
         third = ThirdFrom(third)
@@ -8082,7 +8088,10 @@ def number_levelled(col):
     for piece in col:
         if LEVEL_NUMBER.fullmatch(str(piece[4])):
             mid, high = (piece[0] + piece[1]) / 2, piece[1] - piece[0]
-            beside = [q for q in col if q is not piece and 0 <= q[2] - piece[3] + high <= 2 * high and q[0] < piece[1] and q[1] > piece[0]
+            # LEVEL_OVERLAP (the second read's alone: the first read levels as ever): a line level with the number: it covers at least half the number's own height (a line only touching its edge
+            # is the next row's: 3974's "2" over "Fossil expert has time to" took the line under, 1 px of it, when that one was cut).
+            beside = [q for q in col if q is not piece and 0 <= q[2] - piece[3] + high <= 2 * high
+                      and (min(q[1], piece[1]) - max(q[0], piece[0]) >= high / 2 or q[0] < piece[1] and q[1] > piece[0] and not _UNGLUE["on"])
                       and not LEVEL_NUMBER.fullmatch(str(q[4]))]
             if beside:
                 q = min(beside, key=lambda q: abs((q[0] + q[1]) / 2 - mid))
@@ -24004,26 +24013,69 @@ def indy_blank_clue(verdict, d):
     return any(str(why).startswith("no reading laid a clue on it") for why in (verdict.get("blank") or {}).values())
 
 
+#: CUT_SHOWN (read-time only: no scan, solution or key reads it): how many times the page's own words showed a cut line while the FIRST read laid its
+#: windows: lost_cut would cut a box that holds a light's number (a number run on to a line's end), or a column's lines run past the edge indy_under gave
+#: it (indy_span_end). _read_best reads the page a second time when this is set or a light is blank, the second read doing the cuts (UNGLUE_CUT,
+#: INDY_UNDER_SPAN), and keeps it if it scores better or, on a page that shows no blank, (or when the cut read scores no better) keeps the first read and lays in each clue the second reads fuller (fuller_merge). 160 of
+#: the 166 filed pages whose cached words show a number run on to the line above a clue starting in lower case had no blank light: the vote
+#: waives "starts mid-clue" where another reading prints the same opening after the number (ocr_clues.opening_printed), and both readers print the cut tail.
+_CUT_SHOWN = {"n": 0}
+
+
+def fuller_clue(a, b, others):
+    """Whether clue text `b` is `a` made whole: fuller_reading (the held words kept in order, words no other clue has added), or the same
+    words with a bare number out of them (the next column's number that was glued in)."""
+    if not (a and b and a != b):
+        return False
+    if len(b) < len(a):
+        return b == " ".join(re.sub(r"(?<=[\s,;.])\d+(?=\s)", " ", a).split())
+    return len(b) > len(a) and bool(fuller_reading(a, b, others, ()))
+
+
+def fuller_merge(puzzle, more):
+    """`puzzle` with each clue `more` reads fuller (fuller_clue) laid in its place, and how many: the other clues, the blanks and the
+    verdict are the first read's, so nothing it had is lost."""
+    now = {entry_id(e): ((e.get("clue") or {}).get("text") or "") for e in more["entries"]}
+    merged, n = copy.deepcopy(puzzle), 0
+    for e in merged["entries"]:
+        lid = entry_id(e)
+        text = (e.get("clue") or {}).get("text") or ""
+        if fuller_clue(text, now.get(lid, ""), {k: t for k, t in now.items() if k != lid}):
+            e["clue"]["text"] = now[lid]
+            n += 1
+    return merged, n
+
+
 def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     """_read_best_windows' best reading, read again with each reader's glued words parted at another reader's word breaks
     (GLUED_ALIKE: split_glued) when it left a light blank, and kept only if that reads better (crop_window.score: more
     lights filled, fewer blank). A reading no line of which was split is the first read, untouched; a page that filed
     cannot read worse. The re-read runs only where the first left the VLM no ask outstanding."""
     _NOTICE_TAIL["seen"] = 0
+    _CUT_SHOWN["n"] = 0
     verdict, puzzle = _read_best_windows(d, found, hit, solutions, vlm_for, first, dead)
     verdict, puzzle = notice_tail_read(d, found, hit, solutions, vlm_for, first, dead, verdict, puzzle)
-    if _UNGLUE["on"] or puzzle is None or verdict.get("refused") or not verdict.get("blank") or verdict.get("_deferred") \
+    shown = _CUT_SHOWN["n"]
+    if _UNGLUE["on"] or puzzle is None or verdict.get("refused") or not (verdict.get("blank") or shown) or verdict.get("_deferred") \
             or optional_spent():
         return verdict, puzzle
     waiting = vlm.unanswered()
     with ungluing() as state:
         more, more_puzzle = _read_best_windows(d, found, hit, solutions, vlm_for, first, dead)
         split = state["n"]
-    if not split or vlm.unanswered() != waiting or more_puzzle is None or more.get("refused") \
-            or crop_window.score(more, more_puzzle) <= crop_window.score(verdict, puzzle):
+    if not split or vlm.unanswered() != waiting or more_puzzle is None or more.get("refused"):
         return verdict, puzzle
-    more["ungluedLines"] = split
-    return more, more_puzzle
+    if crop_window.score(more, more_puzzle) > crop_window.score(verdict, puzzle) and len(more.get("blank") or ()) <= len(verdict.get("blank") or ()):
+        more["ungluedLines"] = split
+        return more, more_puzzle
+    # CUT_SHOWN: a page that shows a cut gains no score by it (no blank, or the cut read blanked another light): the first read stands,
+    # each clue the second read lays fuller is laid in it.
+    if shown:
+        merged, n = fuller_merge(puzzle, more_puzzle)
+        if n:
+            verdict["fullerClues"] = n
+            return verdict, merged
+    return verdict, puzzle
 
 
 def vlm_carried(v):
@@ -28016,6 +28068,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             _UNGLUE["n"] += sum(len(new) - len(old) for r, c in zip((lines, *(rapid[w] for w in READERS)), cut) if c is not r
                                 for old, new in zip(r, c))
             lines, rapid = cut[0], dict(zip(READERS, cut[1:]))
+        elif not _UNGLUE["on"] and g and not tidied and alt_window_paper(paper):
+            # CUT_SHOWN: the first read only measures: a box holds a light's number run on to a line's end.
+            lights = collections.Counter(n for n, _ in rg.light_cells(g))
+            if any(lost_cut(r, lights) is not r for r in (lines, *(rapid[w] for w in READERS))):
+                _CUT_SHOWN["n"] += 1
         # WIDEN_WINDOW: the window's right edge runs through a clue column (slivers on it, evenly pitched columns left of them).
         if alts is not None and kind is None and alt_window_paper(paper) and gbox is not None and side == "below" \
                 and not (right or left or above or lead or third or over or wide or sides):
