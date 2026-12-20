@@ -15,15 +15,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "writeup",
-  "blog": "fifteensquared",
-  "url": "https://fifteensquared.net/2010/01/01/independent-7237-saturday-prize-puzzle-26-december-by-radian/",
-  "date": "2010-01-01",
-  "check": "31 of 32 entries, 54 crossings, 0 conflicts; answers matched to the grid by number, direction and length",
-  "partial": [
-   "2-down"
-  ]
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "JONQUIL",
+   "1-down": "JONESES",
+   "3-down": "URI",
+   "4-down": "LARVA",
+   "5-across": "AMOUSE",
+   "5-down": "ATPRESENT",
+   "6-down": "OZONE",
+   "7-down": "STIRRINGNOTEVEN",
+   "8-down": "MOTTOS",
+   "9-across": "NATTIER",
+   "10-across": "PROVISO",
+   "11-across": "SAC",
+   "12-across": "TRADESECRET",
+   "12-down": "TUTOR",
+   "13-across": "SLEPT",
+   "14-across": "GREETINGS",
+   "14-down": "GIFTHORSE",
+   "15-down": "TASKS",
+   "16-across": "NETPROFIT",
+   "16-down": "NOTING",
+   "17-across": "SANTA",
+   "18-down": "ALADDIN",
+   "19-across": "THREECHEERS",
+   "20-down": "EXEAT",
+   "21-down": "EMAIL",
+   "22-across": "TEA",
+   "23-across": "NEWYEAR",
+   "24-across": "ARRIVED",
+   "25-down": "RIB",
+   "26-across": "TSETSE",
+   "27-across": "LEBANON"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -37,7 +69,78 @@
     "text": "Flower on some unfinished bedding after Jan 1st",
     "enumeration": "7"
    },
-   "solution": "JONQUIL"
+   "solution": "JONQUIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 34,
+       "note": "after tells you that what comes earlier in the clue is placed later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "1st",
+         "at": 44,
+         "note": "1st points to the opening position, so only an initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Jan",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 7,
+       "gives": "ON"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "some unfinished",
+         "at": 10,
+         "note": "something unfinished is not complete, so only part of the word is used and its end is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bedding",
+         "at": 26,
+         "gives": "QUILT",
+         "note": "a quilt is a warm bed covering"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom has been left on half-made bedding just after New Year's Day.",
+     "walkthrough": "'Jan 1st' looks like New Year's Day, but '1st' asks for the initial of 'Jan'.",
+     "definitionFit": "This is a narcissus with fragrant yellow blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "1st"
+    }
+   }
   },
   {
    "number": 1,
@@ -51,7 +154,64 @@
     "text": "Seasonal birthday-boy left us embracing one's rivals?",
     "enumeration": "7"
    },
-   "solution": "JONESES"
+   "solution": "JONESES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rivals",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 30,
+       "note": "embracing means holding in the arms, so one part has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "left",
+         "at": 22,
+         "note": "something that has left is gone, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Seasonal birthday-boy",
+         "at": 0,
+         "gives": "JESUS",
+         "note": "Christmas celebrates the birth of Jesus"
+        },
+        {
+         "words": "us",
+         "at": 27,
+         "gives": "US"
+        }
+       ]
+      },
+      {
+       "words": "one's",
+       "at": 40,
+       "gives": "ONES"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a December birthday abandoned us and hugged a competitor.",
+     "walkthrough": "The definition comes from 'keeping up with' a certain family: trying to match your neighbours' possessions.",
+     "definitionFit": "These are the proverbial neighbours people compete with in wealth and status."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 2,
@@ -83,11 +243,66 @@
      }
     ]
    },
+   "solution": "NOTACREATUREWAS",
    "group": [
     "2-down",
     "7-down",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seasonal line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involves",
+       "at": 14,
+       "note": "to involve can mean to entangle, so the letters are tangled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caution",
+       "at": 23,
+       "gives": "CAUTION"
+      },
+      {
+       "words": "morrow's",
+       "at": 32,
+       "gives": "MORROWS"
+      },
+      {
+       "words": "unease",
+       "at": 41,
+       "gives": "UNEASE"
+      },
+      {
+       "words": "enervating",
+       "at": 53,
+       "gives": "ENERVATING"
+      },
+      {
+       "words": "treats",
+       "at": 64,
+       "gives": "TREATS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The festive message is one of wariness, worry about tomorrow and exhausting indulgence.",
+     "walkthrough": "The answer runs through three entries. It is from the poem that opens ''Twas the night before Christmas'.",
+     "definitionFit": "It is a line of verse from 'A Visit from St Nicholas', the well-known Christmas poem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +316,53 @@
     "text": "Irish unionist's thrown up in bender",
     "enumeration": "3"
    },
-   "solution": "URI"
+   "solution": "URI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bender",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "thrown up",
+       "at": 17,
+       "note": "in a down entry, thrown up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Irish",
+         "at": 0,
+         "gives": "IR"
+        },
+        {
+         "words": "unionist's",
+         "at": 6,
+         "gives": "U",
+         "note": "U is an abbreviation for Unionist"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician from Ireland has been sick during a drinking spree.",
+     "walkthrough": "A 'bender' looks like a drinking spree, but this one bends cutlery: Mr Geller, famous for his spoons.",
+     "definitionFit": "It is the first name of Mr Geller, the entertainer known for bending spoons."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bender"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +376,55 @@
     "text": "Young creature wounded when cavalry's shelled",
     "enumeration": "5"
    },
-   "solution": "LARVA"
+   "solution": "LARVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wounded",
+       "at": 15,
+       "note": "wounded means injured, so the letters are damaged and out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "shelled",
+         "at": 38,
+         "note": "shelled means with the outer case taken off, as with a nut, so the outside letters go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cavalry's",
+         "at": 28,
+         "gives": "CAVALRY",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foal is hurt as mounted troops come under artillery fire.",
+     "walkthrough": "'Shelled' suggests bombardment, but it is the sense used of peas and nuts.",
+     "definitionFit": "A caterpillar or grub is an insect at this early stage of life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shelled"
+    }
+   }
   },
   {
    "number": 5,
@@ -154,7 +463,48 @@
      }
     ]
    },
-   "solution": "ATPRESENT"
+   "solution": "ATPRESENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "today maybe",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 40,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What 17 may bring if brought yesterday",
+       "at": 0,
+       "gives": "APRESENT",
+       "note": "17 across is Father Christmas, who brings a gift"
+      },
+      {
+       "words": "time",
+       "at": 46,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father Christmas's delivery might have come yesterday, and not before time, or perhaps today.",
+     "walkthrough": "'About time!' looks like an impatient remark, but the two words are separate instructions.",
+     "definitionFit": "Each can mean now, or these days."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 6,
@@ -168,7 +518,61 @@
     "text": "Leaderless Irish group waste year creating irritating air",
     "enumeration": "5"
    },
-   "solution": "OZONE"
+   "solution": "OZONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irritating air",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "waste",
+       "at": 23,
+       "note": "to waste something is to throw it away, so a letter is discarded"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Leaderless",
+         "at": 0,
+         "note": "leaderless means without the one at the front, so a first letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Irish group",
+         "at": 11,
+         "gives": "BOYZONE",
+         "note": "Boyzone were an Irish boy band of the 1990s"
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irish band without a frontman spends twelve months making an annoying tune.",
+     "walkthrough": "'Air' looks like a tune from the group, but it is something you breathe.",
+     "definitionFit": "This form of oxygen is a gas that irritates the lungs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 7,
@@ -209,7 +613,48 @@
     "text": "Chain secures perfume and cracker contents",
     "enumeration": "6"
    },
-   "solution": "MOTTOS"
+   "solution": "MOTTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cracker contents",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "secures",
+       "at": 6,
+       "note": "to secure something is to hold it fast, so one part has another within its grip"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chain",
+       "at": 0,
+       "gives": "MS",
+       "note": "M and S is the British chain store Marks and Spencer"
+      },
+      {
+       "words": "perfume",
+       "at": 14,
+       "gives": "OTTO",
+       "note": "otto is a fragrant oil made from rose petals, also called attar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop chain gets hold of scent and other small gifts to put in crackers.",
+     "walkthrough": "'Chain' looks like something that locks, but it is a group of shops. A Christmas cracker is a paper tube pulled apart at a British dinner table.",
+     "definitionFit": "Slips of paper with a joke or saying are found inside Christmas crackers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chain"
+    }
+   }
   },
   {
    "number": 9,
@@ -223,7 +668,59 @@
     "text": "National Trust row about acres producing more spruce",
     "enumeration": "7"
    },
-   "solution": "NATTIER"
+   "solution": "NATTIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more spruce",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 19,
+         "note": "about can mean surrounding, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "National Trust",
+         "at": 0,
+         "gives": "NT"
+        },
+        {
+         "words": "acres",
+         "at": 25,
+         "gives": "A",
+         "note": "A is the abbreviation for acres"
+        }
+       ]
+      },
+      {
+       "words": "row",
+       "at": 15,
+       "gives": "TIER",
+       "note": "a tier is a row, as of seats in a theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conservation charity argues over land where extra conifers are being grown.",
+     "walkthrough": "'Spruce' looks like a tree beside 'acres', but here it is an adjective meaning smart. The National Trust is a British charity that looks after historic houses and countryside.",
+     "definitionFit": "Both are comparatives describing someone smarter and tidier in dress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spruce"
+    }
+   }
   },
   {
    "number": 10,
@@ -237,7 +734,70 @@
     "text": "5 is in terribly poor condition",
     "enumeration": "7"
    },
-   "solution": "PROVISO"
+   "solution": "PROVISO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "condition",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in tells you that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terribly",
+         "at": 8,
+         "note": "terribly means badly, so the letters are put in a bad order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poor",
+         "at": 17,
+         "gives": "POOR"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "5",
+         "at": 0,
+         "gives": "V",
+         "note": "V is the Roman numeral for five"
+        },
+        {
+         "words": "is",
+         "at": 2,
+         "gives": "IS",
+         "note": "taken exactly as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something numbered five is in a dreadful state.",
+     "walkthrough": "Other clues here use numbers to refer to entries, so '5' looks like another cross-reference; it is only a Roman numeral.",
+     "definitionFit": "A stipulation attached to an agreement is what both words mean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "condition"
+    }
+   }
   },
   {
    "number": 11,
@@ -251,7 +811,44 @@
     "text": "17's load picked up in body bag",
     "enumeration": "3"
    },
-   "solution": "SAC"
+   "solution": "SAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "body bag",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SAC",
+     "indicators": [
+      {
+       "text": "picked up",
+       "at": 10,
+       "note": "to pick something up can be to hear it, as a radio does, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "17's load",
+       "at": 0,
+       "gives": "SACK",
+       "note": "17 across is Father Christmas, who carries his gifts in a sack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father Christmas's cargo has been collected in a bag meant for a corpse.",
+     "walkthrough": "A 'body bag' normally holds a corpse; here it is a bag found within a living body.",
+     "definitionFit": "In anatomy this is a pouch in an animal or plant, often holding fluid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "body"
+    }
+   }
   },
   {
    "number": 12,
@@ -271,7 +868,47 @@
      }
     ]
    },
-   "solution": "TRADESECRET"
+   "solution": "TRADESECRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "E.g. how 17 managed to call everywhere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 62,
+       "note": "sort can mean to arrange, so the letters are put into a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "street",
+       "at": 42,
+       "gives": "STREET"
+      },
+      {
+       "words": "cared",
+       "at": 55,
+       "gives": "CARED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How did Father Christmas get to every house in the street, and show he cared?",
+     "walkthrough": "17 across is Father Christmas, and how he visits every home in one night is something his profession never reveals.",
+     "definitionFit": "'E.g.' marks an example: his method is professional know-how that outsiders are never told."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 12,
@@ -285,7 +922,59 @@
     "text": "Turkey's taken out cooked to coach",
     "enumeration": "5"
    },
-   "solution": "TUTOR"
+   "solution": "TUTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coach",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken",
+       "at": 9,
+       "note": "to have taken something is to have it inside, as with food or medicine"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Turkey's",
+       "at": 0,
+       "gives": "TR",
+       "note": "TR is the international vehicle registration code for Turkey"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cooked",
+         "at": 19,
+         "note": "cooked means altered, as with cooked books, so the letters are changed round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "out",
+         "at": 15,
+         "gives": "OUT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A roast bird has been carried out to a waiting bus.",
+     "walkthrough": "The roast bird is a country, and the 'coach' is not a bus but a verb.",
+     "definitionFit": "Both verbs mean to give someone private lessons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coach"
+    }
+   }
   },
   {
    "number": 13,
@@ -299,7 +988,47 @@
     "text": "Left in Irish group, what we did when 17 24",
     "enumeration": "5"
    },
-   "solution": "SLEPT"
+   "solution": "SLEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what we did when 17 24",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in tells you that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Irish group",
+       "at": 8,
+       "gives": "SEPT",
+       "note": "a sept is a clan, or a branch of one, in Ireland"
+      },
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People left in an Irish party recall what they did when a visitor came.",
+     "walkthrough": "Replace 17 and 24 with their solutions: the definition is about what households were doing when Father Christmas came.",
+     "definitionFit": "Everyone was in bed with their eyes shut when Father Christmas came."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 14,
@@ -313,7 +1042,72 @@
     "text": "Endless environmental objects husband wanted? They're on the cards",
     "enumeration": "9"
    },
-   "solution": "GREETINGS"
+   "solution": "GREETINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're on the cards",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Endless",
+         "at": 0,
+         "note": "endless means without an end, so a last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "environmental",
+         "at": 8,
+         "gives": "GREEN",
+         "note": "green means concerned with the environment"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "wanted",
+         "at": 38,
+         "note": "wanted can mean lacking, so something is absent from the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "objects",
+         "at": 22,
+         "gives": "THINGS",
+         "note": "things are objects"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Does a husband want countless eco-friendly items? It's likely.",
+     "walkthrough": "'On the cards' usually means likely to happen; here the cards are real ones, sent at Christmas.",
+     "definitionFit": "Messages such as 'Merry Christmas' are printed on the cards people send."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cards"
+    }
+   }
   },
   {
    "number": 14,
@@ -333,7 +1127,80 @@
      }
     ]
    },
-   "solution": "GIFTHORSE"
+   "solution": "GIFTHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What 17 brought yesterday may bring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 56,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "nervous",
+         "at": 48,
+         "note": "someone nervous is agitated, so the letters are shaken into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "if",
+         "at": 36,
+         "gives": "IF"
+        },
+        {
+         "words": "he's",
+         "at": 39,
+         "gives": "HES"
+        },
+        {
+         "words": "got",
+         "at": 44,
+         "gives": "GOT"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top",
+         "at": 66,
+         "note": "the top of the word roof is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "roof",
+         "at": 62
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father Christmas's deliveries may be at risk if he is scared of heights.",
+     "walkthrough": "17 across is Father Christmas. The proverb says you should never look one of these in the mouth.",
+     "definitionFit": "What Father Christmas brings is a present, and in the proverb this animal is a present too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "nervous"
+    }
+   }
   },
   {
    "number": 15,
@@ -347,7 +1214,58 @@
     "text": "News agency defended Khrushchev's top jobs",
     "enumeration": "5"
    },
-   "solution": "TASKS"
+   "solution": "TASKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jobs",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "defended",
+       "at": 12,
+       "note": "to defend something is to protect it on all sides, so one part has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "News agency",
+       "at": 0,
+       "gives": "TASS",
+       "note": "Tass was the news agency of the Soviet Union"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top",
+         "at": 34,
+         "note": "in a down entry the top of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Khrushchev's",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soviet journalists stood up for the leader's senior appointments.",
+     "walkthrough": "'Top jobs' looks like one phrase about senior posts; split it, and 'top' belongs with the Soviet leader's name.",
+     "definitionFit": "Both are pieces of work that have to be done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 16,
@@ -367,7 +1285,75 @@
      }
     ]
    },
-   "solution": "NETPROFIT"
+   "solution": "NETPROFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Bottom Line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "flip",
+         "at": 17,
+         "note": "to flip something is to turn it over, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "10",
+         "at": 22,
+         "gives": "TEN",
+         "note": "the number written as a word"
+        }
+       ]
+      },
+      {
+       "words": "p",
+       "at": 24,
+       "gives": "P",
+       "note": "taken exactly as it is written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 30,
+         "note": "backing means going backwards, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for",
+         "at": 26,
+         "gives": "FOR"
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 38,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The key fact is that you toss a coin to decide whether to support it.",
+     "walkthrough": "10p is a British ten-pence coin, but the figure and the letter are used separately here.",
+     "definitionFit": "In a company's accounts the last line shows what is left after all costs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flip"
+    }
+   }
   },
   {
    "number": 16,
@@ -381,7 +1367,36 @@
     "text": "Composer's work in F perhaps?",
     "enumeration": "6"
    },
-   "solution": "NOTING"
+   "solution": "NOTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer's work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NOT IN G",
+     "parts": [
+      {
+       "words": "in F perhaps",
+       "at": 16,
+       "note": "music written in the key of F is therefore in some other key than G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is about a piece of music that may be in the key of F.",
+     "walkthrough": "A 'composer's work' looks like a symphony, but it is the activity of writing music down.",
+     "definitionFit": "Setting down music on paper, one symbol at a time, is what a composer does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 17,
@@ -395,7 +1410,32 @@
     "text": "When he 24, 2/7/5A",
     "enumeration": "5"
    },
-   "solution": "SANTA"
+   "solution": "SANTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When he 24, 2/7/5A",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When he 24, 2/7/5A",
+       "at": 0,
+       "note": "the numbers stand for other solutions; put them in and the sentence recalls a silent house on Christmas Eve when a visitor came, and asks who 'he' is"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The numbers are cross-references, so solve those entries first. The long one comes from the poem 'A Visit from St Nicholas'.",
+     "definitionFit": "He is the Christmas Eve visitor who came down the chimney while the whole house was asleep."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 18,
@@ -409,7 +1449,63 @@
     "text": "A boy entertains 500 in seasonal show",
     "enumeration": "7"
    },
-   "solution": "ALADDIN"
+   "solution": "ALADDIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seasonal show",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entertains",
+         "at": 6,
+         "note": "to entertain guests is to have them in, so one part takes another inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boy",
+         "at": 2,
+         "gives": "LAD",
+         "note": "a lad is a boy"
+        },
+        {
+         "words": "500",
+         "at": 17,
+         "gives": "D",
+         "note": "D is the Roman numeral for five hundred"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 21,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young performer amuses a large audience in a Christmas production.",
+     "walkthrough": "The 'show' is a pantomime, a comic musical play that British theatres put on at Christmas.",
+     "definitionFit": "It is one of the traditional British pantomimes staged around Christmas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entertains"
+    }
+   }
   },
   {
    "number": 19,
@@ -429,7 +1525,70 @@
      }
     ]
    },
-   "solution": "THREECHEERS"
+   "solution": "THREECHEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shouted approval",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in tells you that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ground",
+         "at": 43,
+         "note": "ground is what a mill does to grain, so the letters are broken up and mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Chester",
+         "at": 35,
+         "gives": "CHESTER"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "raucously",
+         "at": 22,
+         "note": "raucously means in a rowdy, disorderly way, so the letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "here",
+         "at": 17,
+         "gives": "HERE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Football fans yell their support at the stadium in Chester.",
+     "walkthrough": "'Chester ground' looks like the football stadium of an English city, but 'ground' is the past tense of 'grind'.",
+     "definitionFit": "'Hip, hip, hooray!' called out again and again is a loud show of support."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
+   }
   },
   {
    "number": 20,
@@ -443,7 +1602,71 @@
     "text": "Break one in SW city before Queen arrives",
     "enumeration": "5"
    },
-   "solution": "EXEAT"
+   "solution": "EXEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in tells you that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "before",
+         "at": 21,
+         "note": "before means earlier than, so the word stops short of its last part"
+        },
+        {
+         "text": "arrives",
+         "at": 34,
+         "note": "arrives completes the condition: the last part has not come yet, so it is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "SW city",
+         "at": 13,
+         "gives": "EXETER",
+         "note": "Exeter is a cathedral city in Devon, in the south-west of England"
+        },
+        {
+         "words": "Queen",
+         "at": 28,
+         "gives": "ER",
+         "note": "ER stands for Elizabeth Regina, the Queen when this puzzle was printed"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "A",
+       "note": "a means one, as in a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone smashes a thing in a Devon city just ahead of a royal visit.",
+     "walkthrough": "'Break' looks like a verb meaning smash, but it is a noun: time off.",
+     "definitionFit": "At a British boarding school this is permission to be away for a short time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Break"
+    }
+   }
   },
   {
    "number": 21,
@@ -457,7 +1680,54 @@
     "text": "One may be sent to recall Members of Parliament?",
     "enumeration": "5"
    },
-   "solution": "EMAIL"
+   "solution": "EMAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may be sent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to recall",
+       "at": 16,
+       "note": "to recall is to call back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Members of",
+         "at": 26,
+         "note": "members of a group are some of those in it, so some of the letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Parliament",
+         "at": 37,
+         "gives": "LIAME"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A messenger might be sent to bring politicians back to Westminster.",
+     "walkthrough": "'Members of Parliament' looks like politicians, but the members are letters.",
+     "definitionFit": "It is a message that goes from one computer to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Members"
+    }
+   }
   },
   {
    "number": 22,
@@ -471,7 +1741,50 @@
     "text": "What the English always have first",
     "enumeration": "3"
    },
-   "solution": "TEA"
+   "solution": "TEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the English always have first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "have first",
+       "at": 24,
+       "note": "have first asks for what each word has at its front, so only initials are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 5
+      },
+      {
+       "words": "English",
+       "at": 9
+      },
+      {
+       "words": "always",
+       "at": 17
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "It is about the English habit of putting one thing before all else.",
+     "walkthrough": "The whole clue is both the definition and the wordplay. It plays on the British habit of starting the day, or meeting any crisis, with a hot drink.",
+     "definitionFit": "By national stereotype, a cup of this hot drink comes before anything else."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 23,
@@ -491,7 +1804,48 @@
      }
     ]
    },
-   "solution": "NEWYEAR"
+   "solution": "NEWYEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It starts soon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "across",
+       "at": 23,
+       "note": "across means spanning, so one part stretches over both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not far",
+       "at": 15,
+       "gives": "NEAR",
+       "note": "near means not far away"
+      },
+      {
+       "words": "river in west",
+       "at": 30,
+       "gives": "WYE",
+       "note": "the Wye is a river in the west of Britain, on the border of Wales and England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is about to begin close by, over a river in the west.",
+     "walkthrough": "The definition depends on the date: this was a Christmas puzzle, so what 'starts soon' is only days off.",
+     "definitionFit": "At Christmas, January the first is only a week away."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "across"
+    }
+   }
   },
   {
    "number": 24,
@@ -505,7 +1859,45 @@
     "text": "Pavarotti's farewell mostly made it",
     "enumeration": "7"
    },
-   "solution": "ARRIVED"
+   "solution": "ARRIVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made it",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "mostly",
+       "at": 21,
+       "note": "mostly means not entirely, so the end of the word is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pavarotti's farewell",
+       "at": 0,
+       "gives": "ARRIVEDERCI",
+       "note": "arrivederci is Italian for goodbye, and Pavarotti was an Italian tenor"
+      },
+      {
+       "gives": "ERCI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The great tenor's last concert was largely a success.",
+     "walkthrough": "'Farewell' suggests a last concert, but it is the word an Italian would say on leaving.",
+     "definitionFit": "To make it to a place is to reach it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "farewell"
+    }
+   }
   },
   {
    "number": 25,
@@ -519,7 +1911,30 @@
     "text": "It's said to have created first female member",
     "enumeration": "3"
    },
-   "solution": "RIB"
+   "solution": "RIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's said to have created first female",
+      "at": 0,
+      "meaning": "in the Bible, Eve was made from a bone taken from Adam's side"
+     },
+     {
+      "text": "member",
+      "at": 39,
+      "meaning": "a structural member is a supporting part, such as a curved timber in a ship's hull"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'First female member' looks like a woman joining a club or parliament; the break falls before 'member'.",
+     "definitionFit": "Genesis says God made Eve from this bone, and in building it is a supporting part of a frame."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 26,
@@ -533,7 +1948,77 @@
     "text": "Fly east to west twice, bypassing Austria each time",
     "enumeration": "6"
    },
-   "solution": "TSETSE"
+   "solution": "TSETSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "twice",
+       "at": 17,
+       "note": "twice means two times, so the result is written out two times"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to west",
+         "at": 9,
+         "note": "to west means heading left on a map, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "bypassing",
+           "at": 24,
+           "note": "to bypass something is to avoid it, so a letter is left out"
+          },
+          {
+           "text": "each time",
+           "at": 42,
+           "note": "each time says that the same omission applies on every occasion"
+          }
+         ],
+         "parts": [
+          {
+           "words": "east",
+           "at": 4,
+           "gives": "EAST"
+          },
+          {
+           "words": "Austria",
+           "at": 34,
+           "gives": "A",
+           "note": "A is the international vehicle registration code for Austria"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes two westbound plane journeys, avoiding Austrian airspace.",
+     "walkthrough": "'Fly' looks like an instruction to a pilot, but it is a noun: an insect.",
+     "definitionFit": "This African insect spreads sleeping sickness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fly"
+    }
+   }
   },
   {
    "number": 27,
@@ -547,7 +2032,60 @@
     "text": "Country bar during Christmas in recession",
     "enumeration": "7"
    },
-   "solution": "LEBANON"
+   "solution": "LEBANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 12,
+       "note": "during means in the course of, so one part comes in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in recession",
+         "at": 29,
+         "note": "recession is the act of going back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Christmas",
+         "at": 19,
+         "gives": "NOEL",
+         "note": "Noel is another word for Christmas"
+        }
+       ]
+      },
+      {
+       "words": "bar",
+       "at": 8,
+       "gives": "BAN",
+       "note": "to bar something is to ban it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rural pub faces the festive season in an economic slump.",
+     "walkthrough": "'Country bar' looks like a rural pub; split it, and 'bar' means to prohibit.",
+     "definitionFit": "It is a Middle Eastern state, with Beirut as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   }
  ]
 }
