@@ -30786,7 +30786,8 @@ def prize_rescan(paper, key, rel):
                         _TELEGRAPH_SATURDAY_FIX["gale"][2], _TELEPRIZE_FIX["gale"][2], _GUARDIAN_DATED_FIX["gale"][2],
                         _WINNERS_NUMBER_FIX["gale"][2], _WINNERS_1996_FIX["gale"][2],
                         _SUNDAY_WEEKLY_FIX["gale"][2], _FT_SMALL_FIX["gale"][2], _SUNTEL_BARE_FIX["gale"][2],
-                        _PLANES_FIX["gale"][2], _GRIDS_CLOSE_FIX["gale"][2], _TESS_WIDE_FIX["gale"][2])
+                        _PLANES_FIX["gale"][2], _GRIDS_CLOSE_FIX["gale"][2], _TESS_WIDE_FIX["gale"][2],
+                        _GREY_PLANE_FIX["gale"][2])
             and BAND_RESCAN[0] <= day <= BAND_RESCAN[1])
 
 
@@ -30920,6 +30921,30 @@ _QUICK_ROW_FIX = {
     "galetelegraph": ("f71cfbec92ae240b", "d657767b45a608fc", "b7f93713bf8da5bb"),
 }
 for _paper, _pins in _QUICK_ROW_FIX.items():
+    for _keys in CORPUS_KEYS.values():
+        if _keys.get(_paper) == _pins[0]:
+            _keys[_paper] = _pins[2]
+    CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
+
+#: {paper key: (scan_key, sized_scan_key, scan_key after)} before read_words handed Tesseract a grey page as its one plane, not as RGB:
+#: code every paper's scan reaches, the same characters read off a page read both ways, so the scans under the old keys stand.
+_GREY_PLANE_FIX = {
+    "ft": ("ee9528d991c0be23", "734fd963421e3764", "c945bc73cae93ee8"),
+    "gale": ("c75e9cfb42bcbf2c", "515ca07ecd82520c", "37b3d04efdf3c607"),
+    "galeft": ("1e81b088909876e5", "05a270b829233980", "c718878be5995647"),
+    "galeindependent": ("e8d5d852b679b1d3", "973fa3a015934d8d", "d684a902a55b09b6"),
+    "galeindysunday": ("83f8c098b4caf2ed", "af7e0a2575e1c444", "91d28ebf49e4fb61"),
+    "galesundaytelegraph": ("58c316d81eef5198", "6df5836973e8856a", "a08ea3618577ee02"),
+    "galesundaytimes": ("b36d48c9ed2bb1df", "a39bcb406588276a", "5ea2a4767e834bdf"),
+    "galetelegraph": ("b7f93713bf8da5bb", "485f07c44e5219a4", "956300664ddf22e6"),
+    "galetls": ("b6095489051a3306", "dfa741e92e9e5d54", "1d83ab549b79c7cd"),
+    "guardian": ("c00a0c7ce97883d4", "ab6cc2dc5e4b8b7c", "0e2adeb3fdf6a848"),
+    "nationmag": ("2851b545fb764c3b", "13bd02483210b7da", "eb96175501d753e0"),
+    "telegraph": ("43809c42e33f2eb2", "268d6ed93be2c01b", "617088e09db5289a"),
+    "times": ("376c12c925b08025", "3b1e28bacc669d72", "b7364ba4efc3bc69"),
+    "times1930": ("594b48dd7eb72556", "5da4d0da225d59be", "66e0de96e3b06af5"),
+}
+for _paper, _pins in _GREY_PLANE_FIX.items():
     for _keys in CORPUS_KEYS.values():
         if _keys.get(_paper) == _pins[0]:
             _keys[_paper] = _pins[2]
