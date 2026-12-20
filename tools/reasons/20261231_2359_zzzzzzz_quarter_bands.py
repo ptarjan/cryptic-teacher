@@ -15,7 +15,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Four-column page printed in bands (its DOWN heading mid first column, its lists mixed) read in print order since"
-REREAD = "2026-12-20T18:45:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-20T15:50:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 PAGES = frozenset(json.loads((Path(__file__).resolve().parent.parent / "data" / "quarter_bands_pages.json").read_text()))
 
 
