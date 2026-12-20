@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 27-across",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "2-down": "PANEGYRIC",
    "3-down": "CORAL",
@@ -46,8 +46,18 @@
    "26-down": "CHANT",
    "28-across": "AMBLE",
    "29-across": "CAPITALLETTERS"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "SAMPLER",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,6 +76,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SPACEPROGRAMME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nasa schedule",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Room",
+       "at": 0,
+       "gives": "SPACE",
+       "note": "room can mean available space, as in 'is there room for me?'"
+      },
+      {
+       "words": "for",
+       "at": 5,
+       "gives": "PRO",
+       "note": "pro means in favour of"
+      },
+      {
+       "words": "lightweight",
+       "at": 9,
+       "gives": "GRAMME",
+       "note": "a gramme is a very small unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere has been set aside for a slimmed-down timetable at the American agency.",
+     "walkthrough": "'Lightweight' looks like an adjective, but read it as a noun: a weight that is light. The '-mme' spelling is the older British one.",
+     "definitionFit": "Nasa's plan of rocket launches and missions beyond the Earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lightweight"
+    }
    }
   },
   {
@@ -80,7 +131,59 @@
     "text": "In great alarm, say your song of praise",
     "enumeration": "9"
    },
-   "solution": "PANEGYRIC"
+   "solution": "PANEGYRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "song of praise",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in tells you that some letters are placed within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "great alarm",
+       "at": 3,
+       "gives": "PANIC",
+       "note": "panic is sudden, overwhelming fear"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "say",
+         "at": 16,
+         "gives": "EG",
+         "note": "say can introduce an example, like the abbreviation e.g."
+        },
+        {
+         "words": "your",
+         "at": 20,
+         "gives": "YR",
+         "note": "yr is a written abbreviation for your"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A terrified person is urged to sing a hymn.",
+     "walkthrough": "'Say' looks like an order to recite the song; here it means 'for example'.",
+     "definitionFit": "A speech or composition that extols someone in lavish terms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 3,
@@ -94,7 +197,48 @@
     "text": "Reddish gold found in forty niner's state",
     "enumeration": "5"
    },
-   "solution": "CORAL"
+   "solution": "CORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reddish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 13,
+       "note": "found in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forty niner's state",
+       "at": 22,
+       "gives": "CAL",
+       "note": "the forty-niners joined the 1849 gold rush in California, abbreviated to Cal"
+      },
+      {
+       "words": "gold",
+       "at": 8,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prospector's red-tinged nugget turns up in California.",
+     "walkthrough": "'Reddish gold' reads as one colour, but only the first word is the definition.",
+     "definitionFit": "A colour name for an orangey pink, taken from the sea creature's skeleton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gold"
+    }
+   }
   },
   {
    "number": 4,
@@ -108,7 +252,42 @@
     "text": "Urge head of committee to provide early transport",
     "enumeration": "9"
    },
-   "solution": "PUSHCHAIR"
+   "solution": "PUSHCHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "early transport",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Urge",
+       "at": 0,
+       "gives": "PUSH",
+       "note": "to push someone is to press them to act"
+      },
+      {
+       "words": "head of committee",
+       "at": 5,
+       "gives": "CHAIR",
+       "note": "the chair is the person who runs a committee"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lobby the person running a meeting to lay on buses at dawn.",
+     "walkthrough": "'Early' means early in life, not early in the day. This is the British word for a baby's stroller.",
+     "definitionFit": "A wheeled seat in which a small child is taken about, so transport for one's first years."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "early"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,6 +300,40 @@
    "clue": {
     "text": "Perfumery is rooted in the poor risk category",
     "enumeration": "5"
+   },
+   "solution": "ORRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perfumery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "is rooted in",
+       "at": 10,
+       "note": "rooted in means embedded within, so look inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the poor risk category",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scent-making is regarded as a bad bet by insurers.",
+     "walkthrough": "'Rooted' is a sly touch, since the perfume ingredient really is a root: that of an iris.",
+     "definitionFit": "The fragrant dried iris root is used in making scents, so it belongs to the perfumer's materials."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rooted"
+    }
    }
   },
   {
@@ -135,7 +348,35 @@
     "text": "Finding it painful to muscle in?",
     "enumeration": "9"
    },
-   "solution": "RHEUMATIC"
+   "solution": "RHEUMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finding it painful to muscle in?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Finding it painful to muscle in?",
+       "at": 0,
+       "note": "take 'muscle' literally, as part of the body that aches when used, instead of forcing one's way in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is uncomfortable about barging into other people's business.",
+     "walkthrough": "To 'muscle in' is to interfere by force; the clue wants actual muscles, and someone for whom using them hurts.",
+     "definitionFit": "Describes a person suffering from aching joints and muscles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "muscle"
+    }
+   }
   },
   {
    "number": 7,
@@ -149,7 +390,35 @@
     "text": "Carmen's in, we hear",
     "enumeration": "5"
    },
-   "solution": "MOTEL"
+   "solution": "MOTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carmen's in, we hear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Carmen's in, we hear",
+       "at": 0,
+       "note": "split 'Carmen' into car men, meaning drivers, and hear 'in' as inn, a place to stay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News arrives that Bizet's heroine is at home.",
+     "walkthrough": "'Carmen' suggests the opera, but it splits into 'car men', and 'in' sounds like 'inn'.",
+     "definitionFit": "A roadside hotel for people travelling by car is an inn for drivers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Carmen's"
+    }
+   }
   },
   {
    "number": 8,
@@ -163,7 +432,51 @@
     "text": "Sure to fail on final remains",
     "enumeration": "7"
    },
-   "solution": "ENDURES"
+   "solution": "ENDURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remains",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "final",
+       "at": 16,
+       "gives": "END",
+       "note": "the final is the end, the last part"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to fail",
+         "at": 5,
+         "note": "to fail is to break down, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sure",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What is left is certain to flunk the last exam.",
+     "walkthrough": "'Final remains' looks like a phrase for a corpse, but 'remains' is a verb standing alone.",
+     "definitionFit": "Lasts or continues to exist, as something that remains does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remains"
+    }
+   }
   },
   {
    "number": 9,
@@ -177,7 +490,63 @@
     "text": "Votes for putting the amended law first every time",
     "enumeration": "6"
    },
-   "solution": "ALWAYS"
+   "solution": "ALWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "every time",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "putting the",
+       "at": 10,
+       "note": "putting begins the instruction about where a piece should be placed"
+      },
+      {
+       "text": "first",
+       "at": 34,
+       "note": "first says that one piece comes ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "amended",
+         "at": 22,
+         "note": "amended means altered, so the letters are changed round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "law",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "Votes",
+       "at": 0,
+       "gives": "AYS",
+       "note": "ays are votes in favour, a variant spelling of ayes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parliament consistently backs giving priority to the revised legislation.",
+     "walkthrough": "'Votes for' looks like a verb phrase, but it is a noun: votes that are for a motion.",
+     "definitionFit": "On all occasions, without exception."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Votes"
+    }
+   }
   },
   {
    "number": 10,
@@ -191,7 +560,30 @@
     "text": "Brush the vessel",
     "enumeration": "5"
    },
-   "solution": "LINER"
+   "solution": "LINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brush",
+      "at": 0,
+      "meaning": "a fine paintbrush used for drawing thin lines"
+     },
+     {
+      "text": "vessel",
+      "at": 10,
+      "meaning": "a large passenger ship"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to sweep out a ship or a pot.",
+     "walkthrough": "'Brush' looks like an instruction, but it is a noun: an artist's tool. The two halves are separate definitions.",
+     "definitionFit": "One sense is a slim brush for painting lines; the other is a big passenger ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brush"
+    }
+   }
   },
   {
    "number": 11,
@@ -205,7 +597,40 @@
     "text": "Refused it anyway, having taken more than enough",
     "enumeration": "9"
    },
-   "solution": "SURFEITED"
+   "solution": "SURFEITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having taken more than enough",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anyway",
+       "at": 11,
+       "note": "anyway is read as 'in any way', so the letters may go in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Refused it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who was already full turned down another helping.",
+     "walkthrough": "'Anyway' reads as 'nonetheless', but it works as 'any way you like'.",
+     "definitionFit": "Stuffed or sated through overindulgence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "anyway"
+    }
+   }
   },
   {
    "number": 12,
@@ -219,7 +644,53 @@
     "text": "Break-A-Leg (Inc) can be heaven-sent",
     "enumeration": "7"
    },
-   "solution": "ANGELIC"
+   "solution": "ANGELIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heaven-sent",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 6
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Break",
+         "at": 0,
+         "note": "to break something is to smash it up, so the letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Leg",
+         "at": 8
+        },
+        {
+         "words": "Inc",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatrical company with a good-luck name may be a godsend.",
+     "walkthrough": "'Break a leg' is what actors say to wish each other luck; here only its first word is an instruction.",
+     "definitionFit": "Celestial beings are sent from heaven as messengers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Break"
+    }
+   }
   },
   {
    "number": 13,
@@ -232,6 +703,31 @@
    "clue": {
     "text": "One with little taste for embroidery",
     "enumeration": "7"
+   },
+   "solution": "SAMPLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One with little taste",
+      "at": 0,
+      "meaning": "someone who tries a small amount of food or drink"
+     },
+     {
+      "text": "embroidery",
+      "at": 26,
+      "meaning": "a piece of needlework made to show off various stitches"
+     }
+    ],
+    "explanation": {
+     "surface": "A person of poor judgement goes in for fancy needlework.",
+     "walkthrough": "'Little taste' suggests bad style, but it means a small mouthful.",
+     "definitionFit": "One sense is a person who tries a small portion; the other is a stitched display of needlework skill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taste"
+    }
    }
   },
   {
@@ -246,7 +742,58 @@
     "text": "Show indifference and rush off before midnight",
     "enumeration": "5"
    },
-   "solution": "SHRUG"
+   "solution": "SHRUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show indifference",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 31,
+       "note": "before says that one piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 27,
+         "note": "off can mean gone bad or wrong, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rush",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "midnight",
+       "at": 38,
+       "gives": "G",
+       "note": "read as 'mid-night', it points to the middle letter of night"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks bored and hurries away before twelve.",
+     "walkthrough": "'Midnight' has to be split into 'mid' and 'night', a device many solvers call a lift-and-separate.",
+     "definitionFit": "To raise the shoulders is a gesture of not caring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "midnight"
+    }
+   }
   },
   {
    "number": 15,
@@ -260,7 +807,58 @@
     "text": "Power retained during unfortunate shortage of pellets",
     "enumeration": "9"
    },
-   "solution": "GRAPESHOT"
+   "solution": "GRAPESHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pellets",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "retained during",
+       "at": 6,
+       "note": "retained means kept inside, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unfortunate",
+         "at": 22,
+         "note": "unfortunate suggests things have gone wrong, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shortage",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "words": "Power",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the physics symbol for power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government clings to office although ammunition is running out.",
+     "walkthrough": "'Shortage of pellets' reads as one phrase, but the definition is only its last word.",
+     "definitionFit": "Small iron balls once fired in clusters from cannon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Power"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +872,80 @@
     "text": "Bird will make a pound a ton or be put back on the ship",
     "enumeration": "9"
    },
-   "solution": "ALBATROSS"
+   "solution": "ALBATROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 44,
+       "note": "on says that one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 15,
+       "gives": "A"
+      },
+      {
+       "words": "pound",
+       "at": 17,
+       "gives": "LB",
+       "note": "lb is the abbreviation for a pound in weight"
+      },
+      {
+       "words": "a",
+       "at": 23,
+       "gives": "A"
+      },
+      {
+       "words": "ton",
+       "at": 25,
+       "gives": "T"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "be put back",
+         "at": 32,
+         "note": "put back suggests going the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 29,
+         "gives": "OR"
+        }
+       ]
+      },
+      {
+       "words": "the ship",
+       "at": 47,
+       "gives": "SS",
+       "note": "SS, for steamship, stands before a ship's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A captured seabird will either fetch a fortune or be returned to the vessel.",
+     "walkthrough": "'A pound a ton' looks like a price, but both are weights. The sea setting suits the bird, famous from Coleridge's 'The Rime of the Ancient Mariner'.",
+     "definitionFit": "A very large, long-winged seabird of the southern oceans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
+   }
   },
   {
    "number": 17,
@@ -294,7 +965,58 @@
      }
     ]
    },
-   "solution": "BOXOFFICE"
+   "solution": "BOXOFFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just the ticket here!",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "First",
+         "at": 0,
+         "note": "first asks for only the opening letter of the word it goes with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "brandy",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "neat",
+       "at": 14,
+       "gives": "OX",
+       "note": "neat is an old word for a bovine animal"
+      },
+      {
+       "words": "not on the rocks",
+       "at": 20,
+       "gives": "OFFICE",
+       "note": "a drink that is not on the rocks is off ice, said as two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker orders an opening brandy with no ice, exactly what is wanted.",
+     "walkthrough": "All the drinking talk is a disguise: 'neat' is cattle, not an undiluted drink. 'Just the ticket' is a British idiom for 'exactly what is needed', taken literally here.",
+     "definitionFit": "The counter in a theatre or cinema where admission is sold: tickets are its business."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "neat"
+    }
+   }
   },
   {
    "number": 18,
@@ -308,7 +1030,48 @@
     "text": "Exceed thirty, possibly, but dismissed at the start",
     "enumeration": "9"
    },
-   "solution": "OUTNUMBER"
+   "solution": "OUTNUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exceed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the start",
+       "at": 39,
+       "note": "at the start says that this piece goes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dismissed",
+       "at": 29,
+       "gives": "OUT",
+       "note": "in cricket, a batsman who is dismissed is out"
+      },
+      {
+       "words": "thirty, possibly",
+       "at": 7,
+       "gives": "NUMBER",
+       "note": "thirty is one example of a number, and possibly signals the example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman might pass thirty runs, yet falls right away.",
+     "walkthrough": "The surface is cricket, where a batsman may score thirty or be dismissed early. 'Thirty' is only an example, as 'possibly' warns.",
+     "definitionFit": "To be more than another group in quantity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thirty"
+    }
+   }
   },
   {
    "number": 19,
@@ -322,7 +1085,54 @@
     "text": "She has the authority to use statements and stratagems, it's said",
     "enumeration": "9"
    },
-   "solution": "DICTATRIX"
+   "solution": "DICTATRIX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She has the authority to use",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "statements",
+       "at": 29,
+       "gives": "DICTA",
+       "note": "dicta is the plural of dictum, a formal pronouncement"
+      },
+      {
+       "op": "homophone",
+       "spelt": "TRIX",
+       "indicators": [
+        {
+         "text": "it's said",
+         "at": 56,
+         "note": "it's said means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stratagems",
+         "at": 44,
+         "gives": "TRICKS",
+         "note": "stratagems are tricks, cunning schemes"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A powerful woman is reportedly entitled to use announcements and cunning plans.",
+     "walkthrough": "The definition is all about 'She': the ending is the Latin feminine form, as in 'aviatrix'.",
+     "definitionFit": "A female absolute ruler, a woman who wields total power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1146,48 @@
     "text": "Police officer on fundamental principle is capable of dual reaction",
     "enumeration": "7"
    },
-   "solution": "DIBASIC"
+   "solution": "DIBASIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capable of dual reaction",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "on says that one piece sits above the next in a down light"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Police officer",
+       "at": 0,
+       "gives": "DI",
+       "note": "DI is the abbreviation for Detective Inspector, a British police rank"
+      },
+      {
+       "words": "fundamental principle",
+       "at": 18,
+       "gives": "BASIC",
+       "note": "a basic is a fundamental, an essential principle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman discussing his core belief might respond in either of two ways.",
+     "walkthrough": "The definition is from chemistry, though the surface keeps it to human reactions.",
+     "definitionFit": "In chemistry, describes an acid with two replaceable hydrogen atoms, so it can react with a base twice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reaction"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +1201,45 @@
     "text": "Get cold at church",
     "enumeration": "5"
    },
-   "solution": "CATCH"
+   "solution": "CATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cold",
+       "at": 4,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "at",
+       "at": 9,
+       "gives": "AT"
+      },
+      {
+       "words": "church",
+       "at": 12,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone falls ill in a draughty place of worship.",
+     "walkthrough": "'Get cold' reads as one phrase, but the definition is only its first word.",
+     "definitionFit": "To get an illness, or to get what someone said."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Get"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1253,47 @@
     "text": "One who detests holding long rope",
     "enumeration": "6"
    },
-   "solution": "HALTER"
+   "solution": "HALTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rope",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 16,
+       "note": "holding means having something inside one's grasp, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One who detests",
+       "at": 0,
+       "gives": "HATER",
+       "note": "a person who detests something is a hater of it"
+      },
+      {
+       "words": "long",
+       "at": 24,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody loathes having to grip a lengthy cord.",
+     "walkthrough": "'Long rope' reads as one phrase, but its two words have separate jobs.",
+     "definitionFit": "A cord or strap for leading a horse, or a noose for hanging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1307,46 @@
     "text": "Wager on small number in the middle",
     "enumeration": "7"
    },
-   "solution": "BETWEEN"
+   "solution": "BETWEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the middle",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wager",
+       "at": 0,
+       "gives": "BET",
+       "note": "to wager on something is to bet on it"
+      },
+      {
+       "words": "small",
+       "at": 9,
+       "gives": "WEE",
+       "note": "wee is a chiefly Scottish word for small"
+      },
+      {
+       "words": "number",
+       "at": 15,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler puts money on a low figure at the centre of the roulette table.",
+     "walkthrough": "'Small number' looks like a figure such as two or three, but its words are separate pieces.",
+     "definitionFit": "Having something on each side, as a piggy does in the children's game."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 23,
@@ -392,7 +1360,53 @@
     "text": "Walkover for premier's skill",
     "enumeration": "5"
    },
-   "solution": "TRAMP"
+   "solution": "TRAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 4,
+       "note": "over can mean turned over, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "premier's",
+         "at": 13,
+         "gives": "PM",
+         "note": "a premier is a Prime Minister, abbreviated to PM"
+        },
+        {
+         "words": "skill",
+         "at": 23,
+         "gives": "ART",
+         "note": "an art is a skill"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prime minister's talent wins an effortless victory.",
+     "walkthrough": "'Walkover' must be split into 'walk' and 'over'. Printed whole, it means an easy win.",
+     "definitionFit": "To trudge or hike a long way on foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Walkover"
+    }
+   }
   },
   {
    "number": 24,
@@ -405,6 +1419,39 @@
    "clue": {
     "text": "Some are given a talent at birth",
     "enumeration": "5"
+   },
+   "solution": "NATAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at birth",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some are",
+       "at": 0,
+       "note": "some are tells you that only a part of the words that follow is needed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "given a talent",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lucky few are born with a gift.",
+     "definitionFit": "An adjective for things connected with being born, as in 'antenatal' clinics before it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
    }
   },
   {
@@ -419,7 +1466,68 @@
     "text": "Down to earth fellow will do over at Los Angeles University",
     "enumeration": "7"
    },
-   "solution": "FACTUAL"
+   "solution": "FACTUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Down to earth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fellow",
+       "at": 14,
+       "gives": "F",
+       "note": "F is the abbreviation for fellow, as in the letters after a scholar's name"
+      },
+      {
+       "words": "will do",
+       "at": 21,
+       "gives": "ACT",
+       "note": "to act is to do something"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over at",
+         "at": 29,
+         "note": "over can mean turned over, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Los Angeles",
+           "at": 37,
+           "gives": "LA"
+          },
+          {
+           "words": "University",
+           "at": 49,
+           "gives": "U"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensible chap will fit in well at a Californian college.",
+     "walkthrough": "'Down to earth fellow' reads as one description, but the definition stops before the man.",
+     "definitionFit": "Concerned with what is real and true, not with fancies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 26,
@@ -433,7 +1541,48 @@
     "text": "Unable to stomach hot singing",
     "enumeration": "5"
    },
-   "solution": "CHANT"
+   "solution": "CHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "singing",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to stomach",
+       "at": 7,
+       "note": "to stomach something is to take it inside, so one piece swallows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Unable",
+       "at": 0,
+       "gives": "CANT",
+       "note": "someone who is unable to do something can't do it; the apostrophe is dropped"
+      },
+      {
+       "words": "hot",
+       "at": 18,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A listener cannot bear a sultry vocal performance.",
+     "walkthrough": "'To stomach' reads as 'to tolerate', but take it literally.",
+     "definitionFit": "Rhythmic vocal music, such as monks' plainsong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stomach"
+    }
+   }
   },
   {
    "number": 27,
@@ -447,7 +1596,40 @@
     "text": "Past eight? Cook some supper",
     "enumeration": "9"
    },
-   "solution": "SPAGHETTI"
+   "solution": "SPAGHETTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some supper",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Cook",
+       "at": 12,
+       "note": "to cook ingredients is to change them, so the letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Past eight",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is getting late, so somebody should make an evening meal.",
+     "walkthrough": "'Cook some supper' reads as one instruction, but the first word is separate from the other two.",
+     "definitionFit": "Long strings of pasta, one possible evening meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cook"
+    }
+   }
   },
   {
    "number": 28,
@@ -461,7 +1643,46 @@
     "text": "Amenable to dropping the girl for walk",
     "enumeration": "5"
    },
-   "solution": "AMBLE"
+   "solution": "AMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "walk",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "dropping",
+       "at": 12,
+       "note": "dropping means letting something go, so some letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Amenable",
+       "at": 0
+      },
+      {
+       "words": "the girl",
+       "at": 21,
+       "gives": "ENA",
+       "note": "Ena is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is willing to leave a young woman off so that she can stroll.",
+     "walkthrough": "The girl's name is a crossword regular, known in Britain from Ena Sharples of the soap opera 'Coronation Street'.",
+     "definitionFit": "To stroll at a slow, relaxed pace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dropping"
+    }
+   }
   },
   {
    "number": 29,
@@ -481,7 +1702,35 @@
      }
     ]
    },
-   "solution": "CAPITALLETTERS"
+   "solution": "CAPITALLETTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How London landlords start their sentences",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How London landlords start their sentences",
+       "at": 0,
+       "note": "think of London as a seat of government, landlords as people who rent out property, and sentences as written ones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Property owners in London begin their speeches, or their jail terms, in a particular way.",
+     "walkthrough": "London is a 'capital' and landlords are 'letters', people who let property. 'Sentences' are grammatical, not prison terms.",
+     "definitionFit": "Written sentences begin with upper-case characters, and the same words describe people in London who let property."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "landlords"
+    }
+   }
   }
  ]
 }
