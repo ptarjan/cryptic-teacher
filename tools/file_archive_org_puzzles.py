@@ -27989,6 +27989,17 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             lights = collections.Counter(n for n, _ in rg.light_cells(g))
             lines = lost_cut(lines, lights)
             rapid = {w: lost_cut(ls, lights) for w, ls in rapid.items()}
+        # UNGLUE_CUT (read-time only: no scan, solution or key reads it; independent-3850 1 across, 1999-02-19): the page's second read
+        # (ungluing: a light is blank) cuts a box that holds a light's number after other text where no box opens a line on it (lost_cut) in
+        # the window it reads, as the "tidied" alternate does. A line the next column's number runs on to ("Call immediately preced- 25")
+        # left its own clue "starts mid-clue" in both readers, and the alternate windows (a page of one blank light is no poor read) were
+        # never tried. Kept, as ungluing is, only if the read scores better than the first; a cut counts as a split line.
+        if _UNGLUE["on"] and g and not tidied and alt_window_paper(paper):
+            lights = collections.Counter(n for n, _ in rg.light_cells(g))
+            cut = [lost_cut(r, lights) for r in (lines, *(rapid[w] for w in READERS))]
+            _UNGLUE["n"] += sum(len(new) - len(old) for r, c in zip((lines, *(rapid[w] for w in READERS)), cut) if c is not r
+                                for old, new in zip(r, c))
+            lines, rapid = cut[0], dict(zip(READERS, cut[1:]))
         # WIDEN_WINDOW: the window's right edge runs through a clue column (slivers on it, evenly pitched columns left of them).
         if alts is not None and kind is None and alt_window_paper(paper) and gbox is not None and side == "below" \
                 and not (right or left or above or lead or third or over or wide or sides):
