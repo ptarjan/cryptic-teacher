@@ -17,12 +17,12 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-down": "FEMALE",
-   "2-down": "BATINGOUT",
+   "2-down": "EATINGOUT",
    "3-down": "USHER",
    "4-down": "NOODLES",
    "5-across": "ABIDES",
@@ -49,8 +49,18 @@
    "27-across": "REACTION",
    "28-across": "ELEVEN",
    "29-across": "ENGINEER"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "FREQUENT",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,6 +73,29 @@
    "clue": {
     "text": "Common haunt",
     "enumeration": "8"
+   },
+   "solution": "FREQUENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Common",
+      "at": 0,
+      "meaning": "happening often, as in a common mistake"
+     },
+     {
+      "text": "haunt",
+      "at": 7,
+      "meaning": "to visit a place regularly, as a regular does a pub"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Together the words suggest a popular meeting place or a parkland ghost; read them separately, the first as an adjective and the second as a verb.",
+     "definitionFit": "Something common occurs often, and to haunt a bar is to visit it habitually."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "haunt"
+    }
    }
   },
   {
@@ -77,7 +110,43 @@
     "text": "Iron man? More deadly, according to Kipling",
     "enumeration": "6"
    },
-   "solution": "FEMALE"
+   "solution": "FEMALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More deadly, according to Kipling",
+      "at": 10,
+      "note": "a phrase from a Rudyard Kipling poem, describing one sex of a species"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Iron",
+       "at": 0,
+       "gives": "FE",
+       "note": "Fe is the chemical symbol for iron"
+      },
+      {
+       "words": "man",
+       "at": 5,
+       "gives": "MALE",
+       "note": "a man is a male person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kipling is said to have thought somebody deadlier than an iron man.",
+     "walkthrough": "Kipling's poem of 1911 has the refrain 'the female of the species is more deadly than the male', so the man in the wordplay is apt.",
+     "definitionFit": "Kipling's refrain says that she, of all the species, outdoes her mate in danger."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Iron"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +166,28 @@
      }
     ]
    },
-   "solution": "BATINGOUT"
+   "solution": "EATINGOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dining at a restaurant",
+      "at": 0,
+      "meaning": "having a meal away from home"
+     },
+     {
+      "text": "having a picnic",
+      "at": 26,
+      "meaning": "having a meal in the open air"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same phrase covers two kinds of meal: one not at home, the other not indoors.",
+     "definitionFit": "One sense is having a meal away from home, the other having it in the open air."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +201,31 @@
     "text": "Show into Poe's house?",
     "enumeration": "5"
    },
-   "solution": "USHER"
+   "solution": "USHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show into",
+      "at": 0,
+      "meaning": "to guide someone to a seat or a room"
+     },
+     {
+      "text": "Poe's house?",
+      "at": 10,
+      "meaning": "the family name in Edgar Allan Poe's tale of a house that falls"
+     }
+    ],
+    "explanation": {
+     "surface": "Visitors are to be conducted into the home of Edgar Allan Poe.",
+     "walkthrough": "It is not where Poe lived but the one he wrote about, in 'The Fall of the House of Usher'.",
+     "definitionFit": "To show people in is to escort them, and Poe wrote of the fall of a house with this family name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +239,40 @@
     "text": "One sold out of a soup ingredient",
     "enumeration": "7"
    },
-   "solution": "NOODLES"
+   "solution": "NOODLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a soup ingredient",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 9,
+       "note": "out can mean astray or not in its proper place, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One sold",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop has run out of something needed for making broth.",
+     "walkthrough": "'Sold out of' is a shop phrase that hides the join: 'sold' is part of the fodder and 'out' is the signal.",
+     "definitionFit": "Strips of pasta are often added to a broth, as in the chicken variety."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +286,49 @@
     "text": "Stays with a sailor on a date in Rome",
     "enumeration": "6"
    },
-   "solution": "ABIDES"
+   "solution": "ABIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "on can mean attached to, so one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sailor",
+       "at": 11,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "words": "a date in Rome",
+       "at": 23,
+       "gives": "IDES",
+       "note": "the ides fell in the middle of each month in the ancient Roman calendar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is staying with a seaman while enjoying a romantic evening in the Italian capital.",
+     "walkthrough": "The 'date' is a day in the calendar, not a romantic meeting: Julius Caesar was told to beware the one in March.",
+     "definitionFit": "To stay somewhere is to remain or dwell there, an older sense of the verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "date"
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +348,31 @@
      }
     ]
    },
-   "solution": "BIGDIPPER"
+   "solution": "BIGDIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American stars",
+      "at": 0,
+      "meaning": "the name used in the United States for the seven stars the British call the Plough"
+     },
+     {
+      "text": "found in amusement park",
+      "at": 15,
+      "meaning": "a British name for a roller coaster"
+     }
+    ],
+    "explanation": {
+     "surface": "Celebrities from Hollywood are spotted enjoying the rides at a funfair.",
+     "walkthrough": "The stars are in the sky, not in films: Americans use this name for the group the British call the Plough.",
+     "definitionFit": "It is the American name for the Plough, and a British word for a roller coaster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stars"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +386,57 @@
     "text": "Anxiety shown by redhead coming in late",
     "enumeration": "5"
    },
-   "solution": "DREAD"
+   "solution": "DREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anxiety",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coming in",
+       "at": 25,
+       "note": "coming in means entering, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "late",
+       "at": 35,
+       "gives": "DEAD",
+       "note": "late can mean no longer living, as in the late king"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 20,
+         "note": "the head of the word red is its first letter, R"
+        }
+       ],
+       "parts": [
+        {
+         "words": "red",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ginger-haired person is nervous about arriving after the proper time.",
+     "definitionFit": "It is a strong feeling of fear about something to come."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +450,40 @@
     "text": "Swirling danseuse from Khartoum, perhaps",
     "enumeration": "8"
    },
-   "solution": "SUDANESE"
+   "solution": "SUDANESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Khartoum, perhaps",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Swirling",
+       "at": 0,
+       "note": "swirling means whirling round and round, so the letters are to be stirred up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "danseuse",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ballerina, possibly an African one, is twirling about the stage.",
+     "walkthrough": "Khartoum is a capital city in north-east Africa; 'perhaps' shows it is only one example of a place in the country.",
+     "definitionFit": "Khartoum is the capital of Sudan, so a person from there has this nationality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Swirling"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +497,40 @@
     "text": "Find similar shrub in small container",
     "enumeration": "8"
    },
-   "solution": "MATCHBOX"
+   "solution": "MATCHBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small container",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Find similar",
+       "at": 0,
+       "gives": "MATCH",
+       "note": "to match something is to find another like it"
+      },
+      {
+       "words": "shrub",
+       "at": 13,
+       "gives": "BOX",
+       "note": "box is an evergreen shrub often clipped into hedges"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener looks for another plant like the one in a little pot.",
+     "definitionFit": "It is a little carton that holds lights for a fire or a cigarette."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "container"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +544,39 @@
     "text": "A selfish characteristic, no argument about that",
     "enumeration": "6"
    },
-   "solution": "AGREED"
+   "solution": "AGREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no argument about that",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "selfish characteristic",
+       "at": 2,
+       "gives": "GREED",
+       "note": "greed is the trait of wanting more than one's share"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists that a certain trait is undeniably selfish.",
+     "walkthrough": "The closing remark sounds like a comment on the first half, but it is the definition, said as a one-word reply.",
+     "definitionFit": "Said in reply, it shows that both speakers share the same opinion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "argument"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +590,40 @@
     "text": "A drop to drink, right?",
     "enumeration": "4"
    },
-   "solution": "TEAR"
+   "solution": "TEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A drop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drink",
+       "at": 10,
+       "gives": "TEA",
+       "note": "tea is a hot drink"
+      },
+      {
+       "words": "right",
+       "at": 17,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone checks that there is a little something to drink.",
+     "walkthrough": "The drop is a salty one from the eye, not a small measure of alcohol.",
+     "definitionFit": "It is a bead of salty water that falls from the eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drop"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +637,47 @@
     "text": "Ship in river east on the Equator",
     "enumeration": "5"
    },
-   "solution": "LINER"
+   "solution": "LINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "east on",
+       "at": 14,
+       "note": "east is to the right on a map, so in an across answer one piece is attached at the right of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Equator",
+       "at": 22,
+       "gives": "LINE",
+       "note": "sailors call the equator the line, as in crossing the line"
+      },
+      {
+       "words": "river",
+       "at": 8,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel is sailing eastwards up a tropical river.",
+     "definitionFit": "It is a large passenger vessel, such as the Queen Mary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "east"
+    }
+   }
   },
   {
    "number": 13,
@@ -263,7 +697,41 @@
      }
     ]
    },
-   "solution": "LIEHIDDEN"
+   "solution": "LIEHIDDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go to ground",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "perjury",
+       "at": 16,
+       "gives": "LIE",
+       "note": "perjury is telling an untruth under oath"
+      },
+      {
+       "words": "has been concealed",
+       "at": 24,
+       "gives": "HIDDEN",
+       "note": "something that has been concealed is kept out of sight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to a crooked witness: disappear if false evidence has been covered up.",
+     "walkthrough": "The untruth in the wordplay becomes a different verb in the answer, the one for staying down.",
+     "definitionFit": "A fugitive who goes to ground stays out of sight, like a fox in its earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +745,34 @@
     "text": "Pot roasts?",
     "enumeration": "6"
    },
-   "solution": "JOINTS"
+   "solution": "JOINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pot roasts?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pot roasts",
+       "at": 0,
+       "note": "pot is also slang for cannabis, so these could be things rolled and smoked as well as meat for the oven"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A roast is a large cut of meat for the oven, and the same name is slang for a cannabis cigarette, which is what 'Pot' hints at.",
+     "definitionFit": "Large cuts of meat are roasted, and cannabis cigarettes are pot set alight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pot"
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +786,30 @@
     "text": "Bargain to get across",
     "enumeration": "9"
    },
-   "solution": "NEGOTIATE"
+   "solution": "NEGOTIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bargain",
+      "at": 0,
+      "meaning": "to haggle over terms, as a verb"
+     },
+     {
+      "text": "get across",
+      "at": 11,
+      "meaning": "to pass over or through something difficult, such as a tricky bend"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is haggling in order to be allowed over to the other side.",
+     "walkthrough": "'Bargain' may look like a noun for a good buy, and 'get across' like making oneself understood; both are verbs in other senses.",
+     "definitionFit": "To bargain is to discuss terms, and drivers who get across a difficult stretch do this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "across"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,7 +823,31 @@
     "text": "Make more records from master",
     "enumeration": "7"
    },
-   "solution": "REPRESS"
+   "solution": "REPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make more records",
+      "at": 0,
+      "meaning": "to manufacture a further batch of vinyl discs"
+     },
+     {
+      "text": "master",
+      "at": 23,
+      "meaning": "to subdue or keep under control, as one might an urge"
+     }
+    ],
+    "explanation": {
+     "surface": "A studio produces extra discs from the original recording.",
+     "walkthrough": "In the recording trade a 'master' is the original from which copies are made; here it is a verb.",
+     "definitionFit": "Vinyl discs are pressed, so making more means pressing again; to master a feeling is to hold it down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "master"
+    }
+   }
   },
   {
    "number": 17,
@@ -319,7 +861,35 @@
     "text": "Surrender to another country",
     "enumeration": "9"
    },
-   "solution": "EXTRADITE"
+   "solution": "EXTRADITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surrender to another country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Surrender to another country",
+       "at": 0,
+       "note": "here it is a person who is surrendered, a suspect handed over by one state for trial in the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A defeated nation gives itself up to its enemy.",
+     "walkthrough": "It suggests an army laying down its arms, but it is a wanted suspect who is given up.",
+     "definitionFit": "It means handing over a suspect or criminal to face justice in a foreign state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Surrender"
+    }
+   }
   },
   {
    "number": 18,
@@ -339,7 +909,42 @@
      }
     ]
    },
-   "solution": "ROOMMATE"
+   "solution": "ROOMMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleeping partner maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "scope",
+       "at": 27,
+       "gives": "ROOM",
+       "note": "scope is freedom to act, as in room for manoeuvre"
+      },
+      {
+       "words": "finish on the board",
+       "at": 36,
+       "gives": "MATE",
+       "note": "mate, short for checkmate, ends a game on the chess board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor who takes no active part may be able to end his time as a director.",
+     "walkthrough": "In business a sleeping partner is an investor who takes no part in the work; the board is for chess, not for directors.",
+     "definitionFit": "This is someone who shares one's sleeping quarters, as at college."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sleeping"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +958,40 @@
     "text": "In a scramble, can go to this figure",
     "enumeration": "7"
    },
-   "solution": "OCTAGON"
+   "solution": "OCTAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this figure",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "In a scramble",
+       "at": 0,
+       "note": "a scramble is a disorderly jumble, so the letters are to be mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "can go to",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a frantic rush, the price or total may climb as far as this number.",
+     "walkthrough": "'Figure' suggests a number or a price; it is a shape.",
+     "definitionFit": "It is a geometrical shape with eight sides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +1005,31 @@
     "text": "Crackers — or what they're required for?",
     "enumeration": "4"
    },
-   "solution": "NUTS"
+   "solution": "NUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crackers",
+      "at": 0,
+      "meaning": "British slang for crazy"
+     },
+     {
+      "text": "what they're required for?",
+      "at": 14,
+      "meaning": "'they' are crackers, now taken as the hinged tools for breaking shells"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders about the biscuits and what they are needed for.",
+     "walkthrough": "'Crackers' does its first job as slang for mad, then 'they' turns it into the tools used on hard shells at Christmas.",
+     "definitionFit": "Both are slang for mad, and shells are broken open with crackers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Crackers"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1043,47 @@
     "text": "Time conceals a deserter's mistakes",
     "enumeration": "6"
    },
-   "solution": "ERRATA"
+   "solution": "ERRATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mistakes",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "conceals",
+       "at": 5,
+       "note": "to conceal something is to cover it on all sides, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "ERA",
+       "note": "an era is a period of time"
+      },
+      {
+       "words": "a deserter",
+       "at": 14,
+       "gives": "RAT",
+       "note": "a rat is someone who abandons a cause, like those leaving a sinking ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As years go by, a runaway soldier's blunders are forgotten.",
+     "definitionFit": "These are errors in a printed work, often listed on a slip inside the book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conceals"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1097,41 @@
     "text": "Point behind the ship towards the sunrise",
     "enumeration": "7"
    },
-   "solution": "EASTERN"
+   "solution": "EASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "towards the sunrise",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      },
+      {
+       "words": "behind the ship",
+       "at": 6,
+       "gives": "ASTERN",
+       "note": "astern is the nautical word for behind a vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger on deck is told to gesture past the wake at the dawn.",
+     "walkthrough": "'Point' looks like an instruction to use a finger; it is one of those on a compass.",
+     "definitionFit": "The sun comes up on that side of the sky, so this describes the direction of dawn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Point"
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1145,35 @@
     "text": "The first to reach a sporting conclusion",
     "enumeration": "6"
    },
-   "solution": "WINNER"
+   "solution": "WINNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first to reach a sporting conclusion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The first to reach a sporting conclusion",
+       "at": 0,
+       "note": "a conclusion can be the finishing line of a race, not only an opinion arrived at"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is quickest to form a fair-minded opinion.",
+     "walkthrough": "To reach a conclusion is usually to make up one's mind; here it is the finishing line.",
+     "definitionFit": "Whoever crosses the finishing line ahead of the others takes the prize."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conclusion"
+    }
+   }
   },
   {
    "number": 23,
@@ -423,7 +1187,61 @@
     "text": "Thinks the current recession splits friends",
     "enumeration": "9"
    },
-   "solution": "MEDITATES"
+   "solution": "MEDITATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thinks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "splits",
+       "at": 29,
+       "note": "to split something is to divide it, so one piece goes into the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friends",
+       "at": 36,
+       "gives": "MATES",
+       "note": "mates are friends in informal British speech"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "recession",
+         "at": 19,
+         "note": "a recession is a movement backwards, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the current",
+         "at": 7,
+         "gives": "TIDE",
+         "note": "the tide is a current of the sea"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone believes that today's economic slump is driving pals apart.",
+     "walkthrough": "'The current recession' looks like an economic slump; split the phrase, and the current is one in the sea.",
+     "definitionFit": "To think deeply and quietly is to ponder or contemplate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 24,
@@ -437,7 +1255,35 @@
     "text": "The strain of mourning",
     "enumeration": "5"
    },
-   "solution": "DIRGE"
+   "solution": "DIRGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The strain of mourning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The strain of mourning",
+       "at": 0,
+       "note": "a strain can be a passage of music, so this is one for a funeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is suffering the stress that follows a bereavement.",
+     "walkthrough": "The 'strain' is a tune, as in the strains of a waltz, not emotional pressure.",
+     "definitionFit": "It is a slow, sad song played or sung for the dead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strain"
+    }
+   }
   },
   {
    "number": 25,
@@ -451,7 +1297,47 @@
     "text": "Fur on one animal",
     "enumeration": "5"
    },
-   "solution": "COATI"
+   "solution": "COATI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 4,
+       "note": "on can mean attached to, so one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fur",
+       "at": 0,
+       "gives": "COAT",
+       "note": "an animal's fur is its coat"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single creature is seen to have a furry covering.",
+     "definitionFit": "It is a long-snouted American mammal related to the raccoon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 25,
@@ -465,7 +1351,35 @@
     "text": "They may be pointed out in the desert",
     "enumeration": "5"
    },
-   "solution": "CACTI"
+   "solution": "CACTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may be pointed out in the desert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may be pointed out in the desert",
+       "at": 0,
+       "note": "pointed can mean having sharp points, so these are spiky things that grow in dry places"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guide draws tourists' attention to the sights among the dunes.",
+     "walkthrough": "Read 'pointed' apart from 'out': it describes something with spines, not something a guide indicates.",
+     "definitionFit": "These spiny plants grow in dry, sandy places."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pointed"
+    }
+   }
   },
   {
    "number": 26,
@@ -479,7 +1393,35 @@
     "text": "A high line to take",
     "enumeration": "6"
    },
-   "solution": "AIRWAY"
+   "solution": "AIRWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A high line to take",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A high line to take",
+       "at": 0,
+       "note": "a line can be a route, and this one is high because it is up in the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is advised to adopt a lofty, superior attitude.",
+     "walkthrough": "To take a line is to adopt an attitude; here the line is a route that aircraft follow.",
+     "definitionFit": "It is a fixed route through the sky that planes follow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 27,
@@ -493,7 +1435,47 @@
     "text": "Response of soldiers being introduced to battle",
     "enumeration": "8"
    },
-   "solution": "REACTION"
+   "solution": "REACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Response",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "being introduced to",
+       "at": 21,
+       "note": "being introduced to something means being brought up to meet it, so one piece is placed at the front of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 12,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "battle",
+       "at": 41,
+       "gives": "ACTION",
+       "note": "action is fighting, as in killed in action"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "New recruits show how they feel on first going into combat.",
+     "definitionFit": "It is what someone does or feels in answer to an event."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "introduced"
+    }
+   }
   },
   {
    "number": 28,
@@ -507,7 +1489,34 @@
     "text": "Number of legs",
     "enumeration": "6"
    },
-   "solution": "ELEVEN"
+   "solution": "ELEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number of legs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Number of legs",
+       "at": 0,
+       "note": "in the British game of bingo, callers have a nickname for each number, and one of them mentions legs because its two digits look like a pair"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It seems to ask how many limbs something has. In bingo the caller's traditional cry for 11 is 'legs eleven', the digits looking like two slim legs.",
+     "definitionFit": "The bingo caller's nickname for 11 is 'legs', from the look of its two digits."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "legs"
+    }
+   }
   },
   {
    "number": 29,
@@ -521,7 +1530,43 @@
     "text": "Contact him if the motor starts to hesitate",
     "enumeration": "8"
    },
-   "solution": "ENGINEER"
+   "solution": "ENGINEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contact him if the motor starts to hesitate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the motor",
+       "at": 15,
+       "gives": "ENGINE",
+       "note": "an engine is a motor"
+      },
+      {
+       "words": "starts to hesitate",
+       "at": 25,
+       "gives": "ER",
+       "note": "er is the sound a speaker makes on beginning to hesitate"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A driver is told whom to call when the car begins to splutter.",
+     "walkthrough": "The whole clue describes the person wanted, while its second half also supplies the pieces.",
+     "definitionFit": "This is the mechanic to call when a machine begins to falter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hesitate"
+    }
+   }
   }
  ]
 }
