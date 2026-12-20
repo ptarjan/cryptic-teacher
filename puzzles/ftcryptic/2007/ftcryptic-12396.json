@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "AGITATED",
    "1-down": "ABSORB",
@@ -45,8 +45,18 @@
    "24-across": "IRANIAN",
    "26-across": "ERSATZ",
    "27-across": "AESTHETE"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "EMPIREBUILDING",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +70,60 @@
     "text": "Made a fuss and put on years having it at the centre",
     "enumeration": "8"
    },
-   "solution": "AGITATED"
+   "solution": "AGITATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made a fuss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 29,
+       "note": "having can mean possessing or holding, so one piece holds other letters"
+      },
+      {
+       "text": "the centre",
+       "at": 42,
+       "note": "the centre is the middle, which is where the held letters sit"
+      }
+     ],
+     "parts": [
+      {
+       "words": "put on years",
+       "at": 16,
+       "gives": "AGED",
+       "note": "aged means grew older"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "it",
+         "at": 36
+        },
+        {
+         "words": "at",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone kicked up a fuss and grew older, with some mysterious 'it' in the middle.",
+     "walkthrough": "The words 'it at' are taken literally as four letters, although they read as part of an ordinary phrase about position.",
+     "definitionFit": "To agitate is to stir up trouble or campaign noisily, as someone making a fuss does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +137,63 @@
     "text": "A book on siblings growing up to hold one's attention",
     "enumeration": "6"
    },
-   "solution": "ABSORB"
+   "solution": "ABSORB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hold one's attention",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "in a down clue, a piece on another stands above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "book",
+       "at": 2,
+       "gives": "B"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "growing up",
+         "at": 19,
+         "note": "growing up means heading upwards, so in a down entry the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "siblings",
+         "at": 10,
+         "gives": "BROS",
+         "note": "bros is short for brothers"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A volume about brothers and sisters getting older is a gripping read.",
+     "walkthrough": "In a down entry 'up' is a direction on the page, not a matter of age.",
+     "definitionFit": "A book that engrosses you takes up all your interest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "growing"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +207,48 @@
     "text": "Run into type of verse that is satirical",
     "enumeration": "6"
    },
-   "solution": "IRONIC"
+   "solution": "IRONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "satirical",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 4,
+       "note": "into says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "type of verse",
+       "at": 9,
+       "gives": "IONIC",
+       "note": "ionic verse is built on a metrical foot of two long and two short syllables"
+      },
+      {
+       "words": "Run",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone happens upon a mocking kind of poetry.",
+     "walkthrough": "'Run into' looks like 'encounter', but the two words do separate jobs. The verse is named after a classical Greek metre.",
+     "definitionFit": "Both describe mocking humour that says one thing and means another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +262,58 @@
     "text": "Country provides information in a train crash",
     "enumeration": "9"
    },
-   "solution": "ARGENTINA"
+   "solution": "ARGENTINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crash",
+         "at": 40,
+         "note": "a crash wrecks things, so the letters are smashed into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a train",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "information",
+       "at": 17,
+       "gives": "GEN",
+       "note": "gen is British slang for information"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation releases details about a railway accident.",
+     "walkthrough": "'Gen' began as Royal Air Force slang for reliable information.",
+     "definitionFit": "This is a South American nation whose capital is Buenos Aires."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crash"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,6 +332,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EMPIREBUILDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expanding one 's authority",
+      "at": 0,
+      "meaning": "gathering more staff, territory or influence under one's own control"
+     },
+     {
+      "text": "constructing a variety theatre, say",
+      "at": 30,
+      "meaning": "many British music halls shared one grand name, so putting one up can be described this way"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gains more power by putting up a music hall.",
+     "walkthrough": "Many British variety theatres were called the Empire, such as the one in Hackney, London; 'say' marks the theatre as an example of the name.",
+     "definitionFit": "The phrase describes a manager or ruler enlarging their domain, and also, taken literally, erecting a music hall called the Empire."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "constructing"
+    }
    }
   },
   {
@@ -135,7 +371,29 @@
     "text": "Has for sale scented flowers",
     "enumeration": "6"
    },
-   "solution": "STOCKS"
+   "solution": "STOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has for sale",
+      "at": 0,
+      "meaning": "keeps goods in a shop ready for customers"
+     },
+     {
+      "text": "scented flowers",
+      "at": 13,
+      "meaning": "fragrant garden plants of the genus Matthiola"
+     }
+    ],
+    "explanation": {
+     "surface": "A florist's shop offers fragrant blooms.",
+     "walkthrough": "The surface runs as one sentence about a florist; the break falls after 'sale'.",
+     "definitionFit": "A shop that carries an item keeps it for customers; the same word names fragrant garden plants, popular in bouquets."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +407,51 @@
     "text": "Entice casual worker to start",
     "enumeration": "5"
    },
-   "solution": "TEMPT"
+   "solution": "TEMPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "casual worker",
+       "at": 7,
+       "gives": "TEMP",
+       "note": "a temp is someone employed for a short time"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 24,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employer lures a short-term employee into beginning a job.",
+     "walkthrough": "'To start' reads as beginning work, but 'start' points at the word 'to' itself.",
+     "definitionFit": "Both mean to lure someone with something attractive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +465,29 @@
     "text": "Carefree soldier",
     "enumeration": "8"
    },
-   "solution": "CAVALIER"
+   "solution": "CAVALIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carefree",
+      "at": 0,
+      "meaning": "offhand, not troubled about consequences"
+     },
+     {
+      "text": "soldier",
+      "at": 9,
+      "meaning": "a Royalist horseman who fought for Charles I in the English Civil War"
+     }
+    ],
+    "explanation": {
+     "surface": "A trooper has no worries at all.",
+     "walkthrough": "The soldier is a supporter of King Charles I, on the opposite side from the Roundheads in the English Civil War of the 1640s.",
+     "definitionFit": "As an adjective it describes an offhand, breezy attitude; as a noun it is a Royalist horseman of the English Civil War."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +501,55 @@
     "text": "It's one year old, unfortunately, but shows firmness",
     "enumeration": "8"
    },
-   "solution": "SOLIDITY"
+   "solution": "SOLIDITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "firmness",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unfortunately",
+       "at": 19,
+       "note": "unfortunately suggests that things have gone wrong, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's",
+       "at": 0
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "year",
+       "at": 9,
+       "gives": "Y"
+      },
+      {
+       "words": "old",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thing is sadly already a year old, yet it is still nice and firm.",
+     "walkthrough": "The phrase 'one year old' looks like a single age, but 'one' and 'year' are shortened while 'old' is used in full.",
+     "definitionFit": "Something that is not soft or hollow has this quality of being hard and stable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unfortunately"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +569,40 @@
      }
     ]
    },
-   "solution": "CROSSREFERENCE"
+   "solution": "CROSSREFERENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "way to use filing system",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Angry",
+       "at": 0,
+       "gives": "CROSS",
+       "note": "cross means annoyed"
+      },
+      {
+       "words": "allusion",
+       "at": 6,
+       "gives": "REFERENCE",
+       "note": "a reference is a mention of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a bad-tempered remark about how the office files should be used.",
+     "definitionFit": "A note in one file that points the user to a related entry elsewhere helps them find their way through the records."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Angry"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +616,57 @@
     "text": "Prevent a doctor coming round as emergency helper",
     "enumeration": "7"
    },
-   "solution": "STOPGAP"
+   "solution": "STOPGAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "emergency helper",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prevent",
+       "at": 0,
+       "gives": "STOP",
+       "note": "to stop something is to prevent it"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "coming round",
+         "at": 17,
+         "note": "coming round means surrounding, so one piece goes about another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doctor",
+         "at": 10,
+         "gives": "GP",
+         "note": "a GP is a general practitioner, a British family doctor"
+        },
+        {
+         "words": "a",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps a medic from regaining consciousness or visiting to help in a crisis.",
+     "walkthrough": "'Coming round' suggests a home visit or waking from a faint, but it describes where the letters go.",
+     "definitionFit": "A person or thing used as a temporary substitute helps out in a crisis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +683,58 @@
      "valorem"
     ]
    },
-   "solution": "REMOVAL"
+   "solution": "REMOVAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "letters",
+       "at": 39,
+       "note": "letters tells you to treat what is left as loose letters to be arranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "from",
+         "at": 23,
+         "note": "from marks the source that something is taken out of"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ad valorem",
+         "at": 28
+        },
+        {
+         "words": "commercial",
+         "at": 12,
+         "gives": "AD",
+         "note": "an ad is a commercial, an advertisement"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advertising is being taken out of correspondence about a tax based on value.",
+     "walkthrough": "'Ad valorem' is Latin for 'according to value', used of taxes. 'Taking away' looks like the instruction to subtract, but it is the definition, and 'from' does the subtracting.",
+     "definitionFit": "Both name the act of clearing something out or carrying it off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +748,45 @@
     "text": "Give up one's position? Without son to rule?",
     "enumeration": "5"
    },
-   "solution": "REIGN"
+   "solution": "REIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rule",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Without",
+       "at": 24,
+       "note": "without means lacking, so something is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Give up one's position",
+       "at": 0,
+       "gives": "RESIGN",
+       "note": "to resign is to leave one's job"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Should a monarch with no male heir abdicate?",
+     "walkthrough": "The question marks help the picture of an heirless monarch; both can be ignored when solving.",
+     "definitionFit": "A king or queen who governs a country does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Without"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +800,30 @@
     "text": "Paid the price again for having sent fresh colonists",
     "enumeration": "9"
    },
-   "solution": "RESETTLED"
+   "solution": "RESETTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paid the price again",
+      "at": 0,
+      "meaning": "to settle a bill is to pay it, and the prefix re- makes it a second time"
+     },
+     {
+      "text": "having sent fresh colonists",
+      "at": 25,
+      "meaning": "populated once more with new inhabitants"
+     }
+    ],
+    "explanation": {
+     "surface": "A country was punished a second time because it sent out more pioneers.",
+     "walkthrough": "Settling can be done to a bill or to a territory; each half of the clue has it happening for a second time.",
+     "definitionFit": "A bill can be settled and so can a territory; each half describes one of these being done once more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "price"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +837,44 @@
     "text": "Nursed? I'm best treated to a payout",
     "enumeration": "12"
    },
-   "solution": "DISBURSEMENT"
+   "solution": "DISBURSEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "payout",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "treated",
+       "at": 17,
+       "note": "treated means processed or worked on, so the letters are altered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nursed",
+       "at": 0
+      },
+      {
+       "words": "I'm best",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient wonders about being cared for, and thinks a cash award would be the best treatment.",
+     "walkthrough": "'Treated to' reads as being given something nice, but only 'treated' matters to the wordplay.",
+     "definitionFit": "Both are nouns for money paid from a fund."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "treated"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +888,63 @@
     "text": "Throwing out English judge at English court giving people time",
     "enumeration": "9"
    },
-   "solution": "EJECTMENT"
+   "solution": "EJECTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throwing out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 13,
+       "gives": "E",
+       "note": "E is the abbreviation for English, used a second time"
+      },
+      {
+       "words": "judge",
+       "at": 21,
+       "gives": "J",
+       "note": "J is the legal abbreviation for judge"
+      },
+      {
+       "words": "English",
+       "at": 30,
+       "gives": "E",
+       "note": "E is the abbreviation for English, used a second time"
+      },
+      {
+       "words": "court",
+       "at": 38,
+       "gives": "CT"
+      },
+      {
+       "words": "people",
+       "at": 51,
+       "gives": "MEN",
+       "note": "men can mean people in general, as in 'all men are equal'"
+      },
+      {
+       "words": "time",
+       "at": 58,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge is thrown out of court for handing down prison sentences.",
+     "walkthrough": "'Giving people time' suggests prison sentences, but the words are separate pieces. The answer is also a legal term for an action to recover land, which suits the courtroom scene.",
+     "definitionFit": "Both describe forcing someone to leave a place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +958,35 @@
     "text": "Is prepared to to raise the issue for someone else",
     "enumeration": "8"
    },
-   "solution": "ADOPTIVE"
+   "solution": "ADOPTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is prepared to to raise the issue for someone else",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is prepared to to raise the issue for someone else",
+       "at": 0,
+       "note": "issue can mean children, and raising them is bringing them up, here when they were born to another person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is willing to bring up a topic on another person's behalf.",
+     "walkthrough": "In formal and legal English 'issue' means offspring. The repeated 'to' in the printed clue plays no part.",
+     "definitionFit": "The word describes parents who take on and bring up a child born to other people."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "issue"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +1000,57 @@
     "text": "Collection of weapons on a liner for example is a nonsense",
     "enumeration": "8"
    },
-   "solution": "ASSEGAIS"
+   "solution": "ASSEGAIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collection of weapons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a liner",
+       "at": 25,
+       "gives": "ASS",
+       "note": "a ship is often written SS, for steamship, and the article stays in front"
+      },
+      {
+       "words": "for example",
+       "at": 33,
+       "gives": "EG",
+       "note": "e.g. is the abbreviation for the Latin 'exempli gratia', for example"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "nonsense",
+         "at": 50,
+         "note": "nonsense is something muddled, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is a",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is absurd to keep an armoury aboard a passenger ship.",
+     "walkthrough": "The weapons are slender iron-tipped spears associated with the Zulu of southern Africa.",
+     "definitionFit": "These are light throwing spears, used in southern Africa, so several of them form a set of arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nonsense"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,6 +1063,42 @@
    "clue": {
     "text": "The underworld met the demands of the whingers",
     "enumeration": "12"
+   },
+   "solution": "DISSATISFIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the whingers",
+      "at": 34,
+      "note": "a noun phrase for a group of people, as in 'the poor' or 'the unhappy'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The underworld",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Dis is a Roman name for the god of the underworld and for the place itself"
+      },
+      {
+       "words": "met the demands of",
+       "at": 15,
+       "gives": "SATISFIED",
+       "note": "satisfied means gave what was wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gangland gave in to a group of constant complainers.",
+     "walkthrough": "'Underworld' suggests organised crime, but it is the classical realm of the dead. To whinge is British for to complain peevishly.",
+     "definitionFit": "Those who are unhappy with what they get are the people who complain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "underworld"
+    }
    }
   },
   {
@@ -339,7 +1113,48 @@
     "text": "Pass on the story of a dog",
     "enumeration": "6"
    },
-   "solution": "COLLIE"
+   "solution": "COLLIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dog",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "in a down clue, a piece on another stands above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pass",
+       "at": 0,
+       "gives": "COL",
+       "note": "a col is a pass between mountain peaks"
+      },
+      {
+       "words": "the story",
+       "at": 8,
+       "gives": "LIE",
+       "note": "a story can be an untruth, as a child 'telling stories' is telling a lie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone repeats a tale about a pet.",
+     "walkthrough": "'Pass on' looks like one verb meaning 'relay'; split it, and the pass is a gap in the mountains.",
+     "definitionFit": "This is a breed of sheepdog, first kept in Scotland; Lassie is a famous example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pass"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +1168,43 @@
     "text": "Interfere with the sound of a gong",
     "enumeration": "6"
    },
-   "solution": "MEDDLE"
+   "solution": "MEDDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interfere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MEDDLE",
+     "indicators": [
+      {
+       "text": "the sound of",
+       "at": 15,
+       "note": "the sound of something is how it is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a gong",
+       "at": 28,
+       "gives": "MEDAL",
+       "note": "gong is British slang for a medal or other award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stops a gong from being heard properly.",
+     "walkthrough": "The gong is not the percussion instrument: in British slang it is a decoration pinned to the chest.",
+     "definitionFit": "Both mean to poke your nose into matters that are not your concern."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gong"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +1218,47 @@
     "text": "One who claims to be quiet about the offer",
     "enumeration": "9"
    },
-   "solution": "PRETENDER"
+   "solution": "PRETENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who claims to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 21,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quiet"
+      },
+      {
+       "words": "about",
+       "at": 27,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "the offer",
+       "at": 33,
+       "gives": "TENDER",
+       "note": "a tender is a formal offer to do work or supply goods at a stated price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says they are keeping silent about a proposal.",
+     "walkthrough": "'To be quiet' reads as one phrase, but the definition stops just before 'quiet'. A claimant to a throne, such as Bonnie Prince Charlie, is the best-known kind.",
+     "definitionFit": "Such a person asserts a right to a title or throne, or puts on a false identity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quiet"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1272,30 @@
     "text": "Law and order",
     "enumeration": "5"
    },
-   "solution": "EDICT"
+   "solution": "EDICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Law",
+      "at": 0,
+      "meaning": "a decree with legal force"
+     },
+     {
+      "text": "order",
+      "at": 8,
+      "meaning": "a command issued by someone in authority"
+     }
+    ],
+    "explanation": {
+     "surface": "The public wants peace and proper policing.",
+     "walkthrough": "A familiar phrase is split in two, and 'order' becomes a command instead of a state of calm.",
+     "definitionFit": "An official proclamation by a ruler has legal force and is also a command."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,7 +1309,56 @@
     "text": "So backward among the people over there",
     "enumeration": "5"
    },
-   "solution": "THOSE"
+   "solution": "THOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "people over there",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 12,
+       "note": "among means in the midst of, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 18
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backward",
+         "at": 3,
+         "note": "backward means in the opposite direction, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "So",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor finds the inhabitants of a distant place very unsophisticated.",
+     "walkthrough": "'So backward' sounds like an insult to a community, but both words are instructions about letters.",
+     "definitionFit": "It is a pronoun used to point out persons at a distance from the speaker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 24,
@@ -409,7 +1372,55 @@
     "text": "I managed in a roundabout way for the foreigner",
     "enumeration": "7"
    },
-   "solution": "IRANIAN"
+   "solution": "IRANIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreigner",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "managed",
+       "at": 2,
+       "gives": "RAN",
+       "note": "ran means was in charge of, as in 'ran a business'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "roundabout way",
+         "at": 15,
+         "note": "a roundabout way is an indirect route, so the letters do not come in their direct order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in a",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone coped, rather indirectly, on behalf of a person from abroad.",
+     "walkthrough": "'In a' looks like the start of the phrase 'in a roundabout way', but those two words supply letters.",
+     "definitionFit": "A person from Tehran comes from abroad, from a British point of view; the clue uses a broad category for one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "managed"
+    }
+   }
   },
   {
    "number": 25,
@@ -422,6 +1433,46 @@
    "clue": {
     "text": "Want the French daughter to be annoyed",
     "enumeration": "7"
+   },
+   "solution": "NEEDLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "annoyed",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Want",
+       "at": 0,
+       "gives": "NEED",
+       "note": "to need something is to want or require it"
+      },
+      {
+       "words": "the French",
+       "at": 5,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "words": "daughter",
+       "at": 16,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hopes a girl from France will get cross.",
+     "walkthrough": "'The French daughter' looks like one person, but it splits into 'the French' and 'daughter'.",
+     "definitionFit": "Someone who has been teased or provoked feels irritated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -436,7 +1487,58 @@
     "text": "Stare wildly at unknown quantity of substitute goods",
     "enumeration": "6"
    },
-   "solution": "ERSATZ"
+   "solution": "ERSATZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "substitute goods",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 13,
+       "note": "at places one piece up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wildly",
+         "at": 6,
+         "note": "wildly means without control, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stare",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "unknown quantity",
+       "at": 16,
+       "gives": "Z",
+       "note": "Z, like X and Y, stands for an unknown quantity in algebra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper gapes at a heap of replacement products.",
+     "walkthrough": "The answer is a German word for 'replacement', best known in English from wartime products such as coffee made from acorns.",
+     "definitionFit": "The word is used of inferior replacements, such as wartime coffee made from acorns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stare"
+    }
+   }
   },
   {
    "number": 27,
@@ -450,7 +1552,58 @@
     "text": "Tease about including article on art lover",
     "enumeration": "8"
    },
-   "solution": "AESTHETE"
+   "solution": "AESTHETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "art lover",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 12,
+       "note": "including means containing, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 6,
+         "note": "about can mean here and there, so the letters are scattered into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tease",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "article",
+       "at": 22,
+       "gives": "THE",
+       "note": "'the' is the definite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is mocked for putting in a piece about a person who adores paintings.",
+     "walkthrough": "'Article on' suggests a newspaper piece, but the article is a grammatical one.",
+     "definitionFit": "Someone with a refined appreciation of beauty is devoted to paintings, music and the like."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   }
  ]
 }
