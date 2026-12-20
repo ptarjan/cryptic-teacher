@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-17",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 4-down",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "DIPLOMAT",
    "1-down": "DIMITY",
@@ -46,8 +46,18 @@
    "25-across": "CURATIVE",
    "26-across": "SPEARS",
    "27-across": "MELODIES"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "SAYEST",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,49 @@
     "text": "Surprising such a tactful person should get a girl mixed up in an intrigue",
     "enumeration": "8"
    },
-   "solution": "DIPLOMAT"
+   "solution": "DIPLOMAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surprising such a tactful person",
+      "at": 0,
+      "note": "the word defined is the person with tact; 'Surprising such a' only introduces that person"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed up in",
+       "at": 51,
+       "note": "things mixed up are jumbled together, so the letters are to be stirred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 46,
+       "gives": "MAID",
+       "note": "a maid is an old word for a young woman"
+      },
+      {
+       "words": "intrigue",
+       "at": 66,
+       "gives": "PLOT",
+       "note": "a plot is a secret scheme"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even someone known for discretion has become entangled with a young woman in a scandal.",
+     "walkthrough": "'mixed up in an intrigue' reads as scandal; in the wordplay the girl and the intrigue are both words to be jumbled together.",
+     "definitionFit": "Someone skilled in handling people without giving offence, as an ambassador must be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +127,35 @@
     "text": "Black-out material ?",
     "enumeration": "6"
    },
-   "solution": "DIMITY"
+   "solution": "DIMITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black-out material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Black-out material",
+       "at": 0,
+       "note": "a cotton cloth whose name opens with what an air-raid warden might tell you to do to a lamp"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thick cloth covers the windows during wartime air raids.",
+     "walkthrough": "In wartime Britain windows were covered at night so that no light showed to bombers. The fabric's name starts by sounding like an order about the light.",
+     "definitionFit": "A stout cotton fabric, used for bed hangings and curtains, that seems to say 'dim it'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Black-out"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +169,34 @@
     "text": "Garnet's cousin",
     "enumeration": "6"
    },
-   "solution": "PYROPE"
+   "solution": "PYROPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garnet's cousin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Garnet's cousin",
+       "at": 0,
+       "note": "the relation is between precious stones, not people: a deep red gem of the same family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Garnet has a relative.",
+     "walkthrough": "'Garnet' could be a person's name, as with the Victorian general Garnet Wolseley; here it is the gemstone.",
+     "definitionFit": "A fiery red gemstone belonging to the same mineral group as other garnets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cousin"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +210,35 @@
     "text": "Oliver's stories might bring tears to the eyes",
     "enumeration": "6"
    },
-   "solution": "ONIONS"
+   "solution": "ONIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oliver's stories might bring tears to the eyes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oliver's stories might bring tears to the eyes",
+       "at": 0,
+       "note": "Oliver is a novelist known for ghost stories, and his surname is also something that makes a cook weep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Oliver tells very sad tales.",
+     "walkthrough": "'Oliver' suggests Dickens's Oliver Twist; the man meant is the English author of 'Widdershins', whose surname is a vegetable.",
+     "definitionFit": "The surname of the writer Oliver, and the bulbs that sting the eyes when they are sliced."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Oliver's"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +252,41 @@
     "text": "So harp poet and incidentally produce this",
     "enumeration": "10"
    },
-   "solution": "APOSTROPHE"
+   "solution": "APOSTROPHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this",
+      "at": 38,
+      "note": "the word points to the answer itself, something a poet makes when speaking to an absent person or a thing"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "incidentally produce",
+       "at": 17,
+       "note": "to produce something incidentally is to turn it out by chance, so the letters fall into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So harp poet",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bard is told to keep on strumming and see what comes out.",
+     "walkthrough": "'this' is a thin definition by itself; the rest of the clue helps, since poets are the people who break off to address someone in this way.",
+     "definitionFit": "A rhetorical address to an absent person or a thing, as in 'O wild West Wind', which a poet might produce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "harp"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,6 +299,35 @@
    "clue": {
     "text": "Sez you! (old style)",
     "enumeration": "6"
+   },
+   "solution": "SAYEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sez you! (old style)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sez you! (old style)",
+       "at": 0,
+       "note": "a slangy retort of disbelief, to be put into the verb form that once went with 'thou'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky retort of disbelief is described as old-fashioned.",
+     "walkthrough": "'Sez you!' was 1930s slang for 'I don't believe it'; the 'old style' asks for the verb as the Bible has it, with 'thou'.",
+     "definitionFit": "The archaic second person singular of the verb 'to say', used with 'thou'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "style"
+    }
    }
   },
   {
@@ -144,7 +342,48 @@
     "text": "On the way to a very soft fish",
     "enumeration": "8"
    },
-   "solution": "APPROACH"
+   "solution": "APPROACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the way to",
+      "at": 0,
+      "note": "read loosely as the noun: the road by which a place is reached"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 14,
+       "gives": "A"
+      },
+      {
+       "words": "very soft",
+       "at": 16,
+       "gives": "PP",
+       "note": "pp is the musical abbreviation for pianissimo, very soft"
+      },
+      {
+       "words": "fish",
+       "at": 26,
+       "gives": "ROACH",
+       "note": "a roach is a freshwater fish of the carp family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is heading towards an extremely squashy fish.",
+     "walkthrough": "'very soft' seems to describe the fish, but it is a musical direction. The definition is loose, since the answer is the way itself.",
+     "definitionFit": "The path or access leading up to a place, or the act of coming nearer to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "soft"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +397,12 @@
     "text": "Poe calls for a dish",
     "enumeration": "8"
    },
-   "solution": "ESCALLOP"
+   "solution": "ESCALLOP",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Poe calls for a dish'. The scan prints the same. 'Poe calls' is the anagram fodder and 'a dish' the definition, but the clue has no word that signals an anagram.",
+    "clue": "Poe calls for a dish",
+    "answer": "ESCALLOP"
+   }
   },
   {
    "number": 8,
@@ -172,7 +416,33 @@
     "text": "Speculator",
     "enumeration": "8"
    },
-   "solution": "THEORIST"
+   "solution": "THEORIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speculator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Speculator",
+       "at": 0,
+       "note": "someone who speculates, taken as conjecturing about how things are and not as gambling on shares"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Speculator' suggests the Stock Exchange first; here it is a person who speculates in ideas.",
+     "definitionFit": "Someone who forms hypotheses, and so speculates about causes and explanations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Speculator"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +456,34 @@
     "text": "Achilles gave him a lead",
     "enumeration": "8"
    },
-   "solution": "MYRMIDON"
+   "solution": "MYRMIDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Achilles gave him a lead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Achilles gave him a lead",
+       "at": 0,
+       "note": "to give a lead is to command, so this is one of the warriors whom Achilles took to Troy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Greek hero gives someone a head start or a helpful hint.",
+     "walkthrough": "'gave him a lead' suggests a clue or a start in a race; Achilles was the commander of this people from Thessaly in the Trojan War.",
+     "definitionFit": "One of the Thessalian warriors who followed Achilles to the siege of Troy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 10,
@@ -200,7 +497,30 @@
     "text": "Brave Parisian",
     "enumeration": "6"
    },
-   "solution": "APACHE"
+   "solution": "APACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brave",
+      "at": 0,
+      "meaning": "a brave is a Native American warrior, here one of a south-western people"
+     },
+     {
+      "text": "Parisian",
+      "at": 6,
+      "meaning": "a name given to the street ruffians of Paris around 1900"
+     }
+    ],
+    "explanation": {
+     "surface": "A courageous inhabitant of the French capital.",
+     "walkthrough": "'Brave' looks like an adjective describing the Parisian; it is a noun, and each word defines the answer separately.",
+     "definitionFit": "Geronimo's people supplied such a warrior, and the name was borrowed for a violent hooligan of the Paris underworld."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brave"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +534,35 @@
     "text": "Displayed by the winner of the Blue Riband of the Atlantic?",
     "enumeration": "8"
    },
-   "solution": "TOPKNOTS"
+   "solution": "TOPKNOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Displayed by the winner of the Blue Riband of the Atlantic?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Displayed by the winner of the Blue Riband of the Atlantic?",
+       "at": 0,
+       "note": "the fastest liner shows the greatest speed in nautical miles an hour, and a riband may also be a bow worn in the hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A liner shows off the trophy for the fastest Atlantic crossing.",
+     "walkthrough": "The Blue Riband was the honour held by the fastest passenger liner across the Atlantic. Ships' speed has its own unit, and 'Riband' also hints at ribbons in the hair.",
+     "definitionFit": "Bows or tufts of hair worn on the crown of the head, read afresh as a ship's maximum speed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Riband"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,7 +576,35 @@
     "text": "In the case of largesse, this seems the suitable coin",
     "enumeration": "6"
    },
-   "solution": "DOLLAR"
+   "solution": "DOLLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the case of largesse, this seems the suitable coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the case of largesse, this seems the suitable coin",
+       "at": 0,
+       "note": "say 'largesse' as two words and it gives a big letter, the one that is struck through to make a currency sign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone handing out generous gifts wonders which coin would be fitting.",
+     "walkthrough": "'largesse' sounds like 'large S', and a capital S with a stroke through it is the sign for an American currency unit.",
+     "definitionFit": "The American unit of money, whose symbol is a big S with a line through it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "largesse"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,7 +618,41 @@
     "text": "It's as crude as it can be",
     "enumeration": "10"
    },
-   "solution": "CRASSITUDE"
+   "solution": "CRASSITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's as crude as it can be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as it can be",
+       "at": 14,
+       "note": "this says what the letters are capable of becoming, so they are to be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's as crude",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is dismissed as utterly coarse.",
+     "walkthrough": "The whole clue serves as the definition, while its opening words also supply the letters.",
+     "definitionFit": "Gross coarseness or stupidity, the extreme of being crude."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,7 +666,35 @@
     "text": "Descriptive of the eyes of jealousy in Wales",
     "enumeration": "10"
    },
-   "solution": "PORRACEOUS"
+   "solution": "PORRACEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Descriptive of the eyes of jealousy in Wales",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Descriptive of the eyes of jealousy in Wales",
+       "at": 0,
+       "note": "jealousy is Shakespeare's green-eyed monster, and the Welsh emblem supplies the particular shade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Envious glances are being described somewhere in Wales.",
+     "walkthrough": "In 'Othello' jealousy is 'the green-eyed monster'. The leek is the national emblem of Wales, so the colour wanted is that of a leek.",
+     "definitionFit": "It means leek-green, from the Latin 'porrum', a leek."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wales"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +708,36 @@
     "text": "False and received perhaps from the loriner's debtor",
     "enumeration": "8"
    },
-   "solution": "SPURIOUS"
+   "solution": "SPURIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "False",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SPUR IOUS",
+     "parts": [
+      {
+       "words": "received perhaps from the loriner's debtor",
+       "at": 10,
+       "note": "a loriner makes metal parts for riders, and a customer who cannot pay for one gives written promises instead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dishonest customer deals with a maker of harness fittings.",
+     "walkthrough": "A loriner makes bits, stirrups and other metal fittings for horsemen. The debtor's notes are promises to pay for one of these goods.",
+     "definitionFit": "Not genuine, as a sham claim or a forged document is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "received"
+    }
+   }
   },
   {
    "number": 16,
@@ -284,7 +751,35 @@
     "text": "Not Twelfth Night, though suggesting What You Will",
     "enumeration": "8"
    },
-   "solution": "OPTATIVE"
+   "solution": "OPTATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not Twelfth Night, though suggesting What You Will",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not Twelfth Night, though suggesting What You Will",
+       "at": 0,
+       "note": "'What You Will' is the play's other title, but here it is taken literally as whatever you wish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Shakespeare play is hinted at by its second title, yet it is not that play.",
+     "walkthrough": "'Twelfth Night' has the alternative title 'What You Will'. The first is ruled out, leaving 'will' in its sense of 'wish', and a term from grammar.",
+     "definitionFit": "In grammar, the mood of a verb that expresses a wish, as in Greek."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Will"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,7 +793,33 @@
     "text": "Sidewalk in Paris",
     "enumeration": "8"
    },
-   "solution": "TROTTOIR"
+   "solution": "TROTTOIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sidewalk in Paris",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sidewalk in Paris",
+       "at": 0,
+       "note": "the setting asks for the local word, so translate the American term into French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone strolls along a street in the French capital.",
+     "walkthrough": "'Sidewalk' is the American word for what the British call a pavement; 'in Paris' says that French is wanted.",
+     "definitionFit": "The French word for a pavement, the raised path beside a street."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -312,7 +833,31 @@
     "text": "Cross-country salvage drive",
     "enumeration": "10"
    },
-   "solution": "PAPERCHASE"
+   "solution": "PAPERCHASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cross-country",
+      "at": 0,
+      "meaning": "short for a run over fields, here the kind that follows a trail of scattered scraps"
+     },
+     {
+      "text": "salvage drive",
+      "at": 14,
+      "meaning": "a wartime campaign to collect waste, read here as a hunt for one particular material"
+     }
+    ],
+    "explanation": {
+     "surface": "A nationwide campaign to collect scrap for the war effort.",
+     "walkthrough": "The puzzle appeared in December 1941, when British households were urged to save waste for reuse. 'Cross-country' looks like 'nationwide' but is a run.",
+     "definitionFit": "In the running game, hounds follow a trail of torn scraps laid by hares; a wartime collector of waste pursued the same stuff."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cross-country"
+    }
+   }
   },
   {
    "number": 19,
@@ -326,7 +871,46 @@
     "text": "Musical suggestion of foot massage",
     "enumeration": "6"
    },
-   "solution": "RUBATO"
+   "solution": "RUBATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "suggestion of",
+       "at": 8,
+       "note": "a suggestion is only a hint of something, so the phrase it governs is not given in full"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foot massage",
+       "at": 22,
+       "gives": "RUBATOE",
+       "note": "the words 'rub a toe' describe working on part of the foot"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune gives someone the idea of having their feet rubbed.",
+     "walkthrough": "'Musical' looks like a description of the suggestion; it is the definition, for a term found in scores.",
+     "definitionFit": "A term in music for playing with flexible tempo, slowing some notes and hurrying others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suggestion"
+    }
+   }
   },
   {
    "number": 20,
@@ -340,7 +924,29 @@
     "text": "Kipling wrote it and Leigh Hunt wrote a story of it",
     "enumeration": "6"
    },
-   "solution": "RIMINI"
+   "solution": "RIMINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kipling wrote it",
+      "at": 0,
+      "meaning": "a marching song in 'Puck of Pook's Hill', sung by Roman soldiers"
+     },
+     {
+      "text": "Leigh Hunt wrote a story of it",
+      "at": 21,
+      "meaning": "his long poem of 1816 about Paolo and Francesca has 'The Story of' and this town as its title"
+     }
+    ],
+    "explanation": {
+     "surface": "Two authors each produced something about the same subject.",
+     "walkthrough": "The town is on the Adriatic coast of Italy. It is the home of Francesca, whose love for Paolo is told by Dante.",
+     "definitionFit": "An Italian town that gives its name to a Kipling poem and appears in the title of a verse tale by Leigh Hunt."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -354,7 +960,35 @@
     "text": "These men generally go out",
     "enumeration": "6"
    },
-   "solution": "PETERS"
+   "solution": "PETERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These men generally go out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These men generally go out",
+       "at": 0,
+       "note": "men who share a first name that is also a verb, and with 'out' that verb means to dwindle away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain fellows are usually away from home in the evening.",
+     "walkthrough": "'go out' suggests a social life; it hints at a phrase in which the men's name is followed by 'out'.",
+     "definitionFit": "Men with this first name, which as a verb is followed by 'out' to mean fade and come to an end."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 22,
@@ -368,7 +1002,33 @@
     "text": "Soprano, basso, even the contra-alto, Wish'd him five fathom under the (Byron)",
     "enumeration": "6"
    },
-   "solution": "RIALTO"
+   "solution": "RIALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soprano, basso, even the contra-alto, Wish'd him five fathom under the",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Soprano, basso, even the contra-alto, Wish'd him five fathom under the",
+       "at": 0,
+       "note": "a line of verse with its last word missing: a Venetian landmark with deep water below it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The singers in an opera company all want a colleague drowned.",
+     "walkthrough": "The missing word completes a rhyme in Byron's 'Beppo', his comic poem set in Venice.",
+     "definitionFit": "The famous bridge over the Grand Canal in Venice, which ends this line of 'Beppo'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -382,7 +1042,35 @@
     "text": "Not a high figure, but not necessarily cheap",
     "enumeration": "8"
    },
-   "solution": "FIGURINE"
+   "solution": "FIGURINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a high figure, but not necessarily cheap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a high figure, but not necessarily cheap",
+       "at": 0,
+       "note": "the figure is a modelled person rather than a price, and it is not high because it stands only a few inches tall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A price is fairly modest, though perhaps still not a bargain.",
+     "walkthrough": "'high figure' and 'cheap' suggest a sum of money; the figure here is one that stands on a mantelpiece.",
+     "definitionFit": "A small statuette, such as a piece of Dresden china, is short in height but can cost a great deal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 24,
@@ -396,7 +1084,12 @@
     "text": "O no, Sir, it's a prayer",
     "enumeration": "6"
    },
-   "solution": "ORISON"
+   "solution": "ORISON",
+   "annotationWithheld": {
+    "why": "Clue as held: 'O no, Sir, it's a prayer'. The scan prints the same. 'O no, Sir' is the anagram fodder and 'a prayer' the definition, but the clue has no word that signals an anagram.",
+    "clue": "O no, Sir, it's a prayer",
+    "answer": "ORISON"
+   }
   },
   {
    "number": 25,
@@ -407,10 +1100,54 @@
    },
    "length": 8,
    "clue": {
-    "text": "251'I've telescoped the curate",
+    "text": "I've telescoped the curate",
     "enumeration": "8"
    },
-   "solution": "CURATIVE"
+   "solution": "CURATIVE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "telescoped",
+         "at": 5,
+         "note": "telescoped things are pushed into each other and so become shorter, here losing a letter where they meet"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the curate",
+         "at": 16,
+         "gives": "CURATE",
+         "note": "the clergyman is used as the word itself"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "I've",
+       "at": 0,
+       "gives": "IVE",
+       "note": "the word itself, without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses to having squashed a junior clergyman like a folding spyglass.",
+     "walkthrough": "Nothing in the clue defines the answer, which means 'healing'. The two words share one E when they are run together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "telescoped"
+    }
+   }
   },
   {
    "number": 26,
@@ -424,7 +1161,35 @@
     "text": "A warlike cargo of fruit",
     "enumeration": "6"
    },
-   "solution": "SPEARS"
+   "solution": "SPEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A warlike cargo of fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A warlike cargo of fruit",
+       "at": 0,
+       "note": "a steamship is written with a pair of the same letter, and a single orchard fruit is stowed between them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship carries a consignment of fruit that seems ready for battle.",
+     "walkthrough": "SS is the abbreviation for steamship. Only 'cargo' hints at the ship, and 'warlike' says what kind of thing the loaded vessel becomes.",
+     "definitionFit": "Weapons thrown or thrust in battle, so warlike objects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cargo"
+    }
+   }
   },
   {
    "number": 27,
@@ -435,10 +1200,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "Heard are sweet, but those unheard are sweeter (Keats)",
+    "text": "\"Heard —— are sweet, but those unheard are sweeter\" (Keats)",
     "enumeration": "8"
    },
-   "solution": "MELODIES"
+   "solution": "MELODIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heard —— are sweet, but those unheard are sweeter",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heard —— are sweet, but those unheard are sweeter",
+       "at": 1,
+       "note": "a famous line of verse with one word left out: the plural of something that is sung or played"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things listened to are pleasant, but silent ones are better still.",
+     "walkthrough": "The gap is in the second stanza of Keats's 'Ode on a Grecian Urn', where pipers are painted on the vase.",
+     "definitionFit": "Tunes are what the ear hears, and this is the word in Keats's line about the silent pipers on the urn."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
