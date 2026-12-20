@@ -16,8 +16,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "PENKNIFE",
+   "1-down": "POPPET",
+   "2-down": "NICOTIANA",
+   "3-down": "NONEBUTTHEBRAVE",
+   "4-down": "FORTUNE",
+   "5-across": "AFRAID",
+   "6-down": "FAVOURSTHEBRAVE",
+   "7-down": "ASSET",
+   "8-down": "DESERVES",
+   "9-down": "LINEAR",
+   "10-across": "PECAN",
+   "11-across": "REINVESTS",
+   "12-across": "ETTUBRUTE",
+   "13-across": "UTTER",
+   "14-across": "RATTLE",
+   "15-across": "RESOLVE",
+   "17-down": "ATYPICAL",
+   "18-across": "TRACHEA",
+   "19-down": "AUBADE",
+   "20-down": "THEFAIR",
+   "21-down": "SYDNEY",
+   "22-across": "PLUMB",
+   "23-down": "UPSET",
+   "24-across": "BEERBELLY",
+   "25-across": "CASSANDRA",
+   "26-across": "ALBAN",
+   "27-across": "LITTER",
+   "28-across": "URGENTLY"
+  },
+  "looked": {
+   "16-down": {
+    "answer": "LITTLEBIT",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +74,31 @@
     "text": "Pocket instrument, part I much the mightier?",
     "enumeration": "8"
    },
-   "solution": "PENKNIFE"
+   "solution": "PENKNIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pocket instrument",
+      "at": 0,
+      "meaning": "a small folding tool carried about in a trouser or jacket"
+     },
+     {
+      "text": "part I much the mightier?",
+      "at": 19,
+      "meaning": "take the word in two parts: a proverb says the first is mightier than the sword, so it surely beats the smaller blade in the second"
+     }
+    ],
+    "explanation": {
+     "surface": "A small musical instrument has a first part far stronger than the rest.",
+     "walkthrough": "Read 'part I' as 'part one', not as the pronoun. The proverb behind it is 'The pen is mightier than the sword'.",
+     "definitionFit": "A folding blade is a tool for the pocket, and its first three letters name the writer's tool that proverbially beats a blade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "instrument"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +112,43 @@
     "text": "Loved one saying what to do with balloon?",
     "enumeration": "6"
    },
-   "solution": "POPPET"
+   "solution": "POPPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loved one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "POPPET",
+     "indicators": [
+      {
+       "text": "saying",
+       "at": 10,
+       "note": "saying means speaking, so a phrase is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what to do with balloon",
+       "at": 17,
+       "gives": "POPIT",
+       "note": "a balloon is there to be burst with a pin: pop it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sweetheart gives instructions about a party decoration.",
+     "definitionFit": "It is an affectionate British name for a darling, especially a child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "saying"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +162,76 @@
     "text": "Plant producing aconitine cut short at first",
     "enumeration": "9"
    },
-   "solution": "NICOTIANA"
+   "solution": "NICOTIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "producing",
+         "at": 6,
+         "note": "producing means making something new, so the letters are reworked into another order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "cut short",
+           "at": 26,
+           "note": "something cut short stops before its end, so the last letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "aconitine",
+           "at": 16
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 39,
+         "note": "first asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "at",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant that makes a poison is chopped down early on.",
+     "walkthrough": "Aconitine is the poison in monkshood, so that is the plant the surface suggests; split 'at first' to finish the wordplay.",
+     "definitionFit": "It is the genus of tobacco, also grown in gardens for its scented flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "producing"
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +268,55 @@
     "3-down",
     "8-down",
     "20-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only the Indian warrior is good enough to get the blonde",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Only",
+       "at": 0,
+       "gives": "NONEBUT",
+       "note": "only means no one except, or none but"
+      },
+      {
+       "words": "the Indian warrior",
+       "at": 5,
+       "gives": "THEBRAVE",
+       "note": "a brave is a Native American warrior"
+      },
+      {
+       "words": "is good enough to get",
+       "at": 24,
+       "gives": "DESERVES",
+       "note": "someone good enough to get a thing merits it, or deserves it"
+      },
+      {
+       "words": "the blonde",
+       "at": 46,
+       "gives": "THEFAIR",
+       "note": "a blonde has fair hair, so she is one of the fair"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A Native American fighter alone is worthy of a light-haired woman.",
+     "walkthrough": "The whole clue is a mock paraphrase of a line in John Dryden's poem 'Alexander's Feast', where the fighter is any courageous man and the prize any beautiful woman.",
+     "definitionFit": "Dryden's line says that courage alone merits beauty, and the clue restates it with a Native American fighter and a light-haired woman."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Indian"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +340,35 @@
    "group": [
     "4-down",
     "6-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and luck would have it so",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "and luck would have it so",
+       "at": 2,
+       "note": "it follows on from the clue to 3 down: luck, too, is on the side of the courageous warrior, as a proverb says"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "By chance, things turned out that way.",
+     "walkthrough": "The dots join this to 3 down. 'As luck would have it' normally means 'by chance', but here luck is a person taking the warrior's side.",
+     "definitionFit": "The proverb says that luck takes the side of courageous people, which is how the warrior of the preceding clue wins."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "luck"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +382,50 @@
     "text": "Scared assistance is far off?",
     "enumeration": "6"
    },
-   "solution": "AFRAID"
+   "solution": "AFRAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scared",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 25,
+         "note": "off can mean wrong or gone bad, so the letters it goes with are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "far",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "assistance",
+       "at": 7,
+       "gives": "AID",
+       "note": "aid is another word for assistance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frightened person learns that help is a long way away.",
+     "definitionFit": "Someone frightened is scared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 6,
@@ -171,7 +462,41 @@
     "text": "Useful property the way it's arranged",
     "enumeration": "5"
    },
-   "solution": "ASSET"
+   "solution": "ASSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Useful property",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the way",
+       "at": 16,
+       "gives": "AS",
+       "note": "as can mean in the way that, as in 'do it the way I do'"
+      },
+      {
+       "words": "it's arranged",
+       "at": 24,
+       "gives": "SET",
+       "note": "something arranged is set, like a table or a date"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handy building owes its value to its layout.",
+     "walkthrough": "'Property' suggests a house, but it can be anything of value that is owned.",
+     "definitionFit": "Anything valuable that a person or company owns, or a helpful quality, is a useful thing to have."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "property"
+    }
+   }
   },
   {
    "number": 8,
@@ -204,7 +529,42 @@
     "text": "Length in China not far from being related to it",
     "enumeration": "6"
    },
-   "solution": "LINEAR"
+   "solution": "LINEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being related to it",
+      "at": 29,
+      "note": "'it' is the word 'length' at the start of the clue, so this describes something to do with length"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Length in China",
+       "at": 0,
+       "gives": "LI",
+       "note": "a li is a Chinese unit of distance, about half a kilometre"
+      },
+      {
+       "words": "not far",
+       "at": 16,
+       "gives": "NEAR",
+       "note": "something not far away is near"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Chinese measurement is close to having a family connection with something.",
+     "walkthrough": "The definition leans on the first word of the clue: 'it' is 'length'.",
+     "definitionFit": "Measurement along a single dimension, as in feet or metres, is related to length."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "related"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +578,41 @@
     "text": "Nut doing gym has power",
     "enumeration": "5"
    },
-   "solution": "PECAN"
+   "solution": "PECAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "doing gym",
+       "at": 4,
+       "gives": "PE",
+       "note": "PE is physical education, the school lesson spent in the gym"
+      },
+      {
+       "words": "has power",
+       "at": 14,
+       "gives": "CAN",
+       "note": "to have the power to do something is to be able to, or can"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fitness fanatic gains strength from working out.",
+     "walkthrough": "'Nut' looks like a fitness fanatic, but it is the kind you eat.",
+     "definitionFit": "It is an edible kernel from an American hickory tree, often baked in pies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nut"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +626,41 @@
     "text": "Puts money back in for check garments",
     "enumeration": "9"
    },
-   "solution": "REINVESTS"
+   "solution": "REINVESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts money back in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "check",
+       "at": 23,
+       "gives": "REIN",
+       "note": "to check something is to hold it back, or rein it"
+      },
+      {
+       "words": "garments",
+       "at": 29,
+       "gives": "VESTS",
+       "note": "vests are items of clothing: undergarments in Britain, waistcoats in America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone returns cash to a business in exchange for patterned clothes.",
+     "walkthrough": "'Check garments' looks like clothes with a pattern of squares; split the phrase, and 'check' means restrain.",
+     "definitionFit": "Ploughing profits into a business again is returning money to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "check"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,7 +684,44 @@
      }
     ]
    },
-   "solution": "ETTUBRUTE"
+   "solution": "ETTUBRUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous last words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "chaos",
+       "at": 34,
+       "note": "chaos is total disorder, so the letters it goes with are thrown into confusion"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tube",
+       "at": 21
+      },
+      {
+       "words": "utter",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's celebrated dying remark is made in the bedlam of the London Underground.",
+     "walkthrough": "The words are Latin for 'You too, Brutus?', spoken by Shakespeare's Julius Caesar as he is stabbed.",
+     "definitionFit": "Caesar's dying reproach to his friend among the assassins is one of the best-known final lines in drama."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tube"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +735,30 @@
     "text": "Say what I've just written?",
     "enumeration": "5"
    },
-   "solution": "UTTER"
+   "solution": "UTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Say",
+      "at": 0,
+      "meaning": "to voice something, or speak it"
+     },
+     {
+      "text": "what I've just written?",
+      "at": 4,
+      "meaning": "the setter points back at the clue before this one, where the word stands in 'tube — ... chaos'"
+     }
+    ],
+    "explanation": {
+     "surface": "The setter wants the last thing they wrote to be read out.",
+     "walkthrough": "The setter has indeed just written the word: look at the end of the clue to 12 across.",
+     "definitionFit": "To voice something is to say it, and the setter used this very word in the preceding clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Say"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +772,30 @@
     "text": "Conductor of a serpent, perhaps",
     "enumeration": "6"
    },
-   "solution": "RATTLE"
+   "solution": "RATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conductor",
+      "at": 0,
+      "meaning": "Sir Simon, the British maestro who led the Berlin Philharmonic"
+     },
+     {
+      "text": "of a serpent, perhaps",
+      "at": 10,
+      "meaning": "something belonging to a snake of one American kind, which shakes it as a warning"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone leads the player of an old bass wind instrument.",
+     "walkthrough": "A serpent is also an old bass wind instrument, which keeps the musical picture going; here it is the snake.",
+     "definitionFit": "Sir Simon is a celebrated orchestral maestro, and the same word names the noisy tail of a venomous American snake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "serpent"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +809,30 @@
     "text": "Determine to do the puzzle again",
     "enumeration": "7"
    },
-   "solution": "RESOLVE"
+   "solution": "RESOLVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Determine",
+      "at": 0,
+      "meaning": "to make a firm decision"
+     },
+     {
+      "text": "to do the puzzle again",
+      "at": 10,
+      "meaning": "put a hyphen after the first two letters, and it means working out the answers a second time"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone makes up their mind to tackle the crossword once more.",
+     "definitionFit": "To make up one's mind is to determine, and with a hyphen the word means cracking a crossword a second time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Determine"
+    }
+   }
   },
   {
    "number": 16,
@@ -317,6 +851,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LITTLEBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snaffle rather than curb?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snaffle rather than curb",
+       "at": 0,
+       "note": "both are mouthpieces for a horse's bridle, and the snaffle is the lighter and simpler of the two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would sooner pinch a thing than hold back.",
+     "walkthrough": "'Snaffle' looks like the slang for steal and 'curb' like restrain, but both belong to a horse's bridle. The everyday phrase means a small amount.",
+     "definitionFit": "Of the two kinds of horse's mouthpiece, the snaffle is the slighter and milder one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Snaffle"
+    }
    }
   },
   {
@@ -331,7 +894,50 @@
     "text": "Not characteristic of one-act play?",
     "enumeration": "8"
    },
-   "solution": "ATYPICAL"
+   "solution": "ATYPICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not characteristic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 19,
+       "note": "of can mean made out of, so the result is built from the letters that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "act",
+       "at": 26
+      },
+      {
+       "words": "play",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is unusual for a short piece of theatre.",
+     "walkthrough": "The only word to signal the rearrangement is 'of', in the sense 'made out of'; 'play' would be the usual signal, but its letters are needed.",
+     "definitionFit": "Something unrepresentative of its kind is not characteristic of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 18,
@@ -345,7 +951,65 @@
     "text": "Pipe puts the pain into painting the other way",
     "enumeration": "7"
    },
-   "solution": "TRACHEA"
+   "solution": "TRACHEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pipe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 5,
+       "note": "to put one thing in another is to insert it, so this begins the instruction to place a piece inside"
+      },
+      {
+       "text": "into",
+       "at": 19,
+       "note": "into shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the other way",
+         "at": 33,
+         "note": "going the other way means travelling in the opposite direction, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "painting",
+         "at": 24,
+         "gives": "ART",
+         "note": "painting is a form of art"
+        }
+       ]
+      },
+      {
+       "words": "the pain",
+       "at": 10,
+       "gives": "ACHE",
+       "note": "an ache is a dull, lasting pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Smoking gear brings suffering to an artwork in an unexpected manner.",
+     "walkthrough": "'Pipe' suggests smoking or plumbing, but this one is part of the body.",
+     "definitionFit": "The windpipe carries air from the throat to the lungs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pipe"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +1023,43 @@
     "text": "Address to poet heard in song at dawn",
     "enumeration": "6"
    },
-   "solution": "AUBADE"
+   "solution": "AUBADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "song at dawn",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "AUBADE",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 16,
+       "note": "heard means picked up by the ear, so the sound matters and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Address to poet",
+       "at": 0,
+       "gives": "OBARD",
+       "note": "a poet is a bard, and someone speaking to one in old verse might begin 'O bard'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Early in the morning, someone sings words directed at a writer of verse.",
+     "walkthrough": "The match works in an English accent that does not sound the R in 'bard'.",
+     "definitionFit": "It is a poem or piece of music that greets the morning, the counterpart of an evening serenade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Address"
+    }
+   }
   },
   {
    "number": 20,
@@ -372,6 +1072,46 @@
    "clue": {
     "text": "Island volunteers strike island",
     "enumeration": "6"
+   },
+   "solution": "TAHITI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "volunteers",
+       "at": 7,
+       "gives": "TA",
+       "note": "TA is the Territorial Army, Britain's former name for its part-time volunteer soldiers"
+      },
+      {
+       "words": "strike",
+       "at": 18,
+       "gives": "HIT",
+       "note": "to strike something is to hit it"
+      },
+      {
+       "words": "island",
+       "at": 25,
+       "gives": "I",
+       "note": "I is the abbreviation for island, used on maps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unpaid helpers on an island walk out, or attack another island.",
+     "definitionFit": "It is the largest island of French Polynesia, in the South Pacific."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
    }
   },
   {
@@ -405,7 +1145,71 @@
     "text": "Second two years about to finish back in Oz",
     "enumeration": "6"
    },
-   "solution": "SYDNEY"
+   "solution": "SYDNEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Oz",
+      "at": 38,
+      "note": "Oz is slang for Australia, so this points to a place there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Second",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 17,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "two years",
+         "at": 7,
+         "gives": "YY",
+         "note": "Y is the abbreviation for year, and two of them make YY"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 33,
+           "note": "back means going in the opposite direction, so letters are read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "to finish",
+           "at": 23,
+           "gives": "END",
+           "note": "to finish is to end"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A second spell of two years is nearly over, once more in Australia.",
+     "walkthrough": "'About to finish' reads as one phrase meaning 'nearly over'; split it after 'about'.",
+     "definitionFit": "It is Australia's largest city, the one with the Opera House and Harbour Bridge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 22,
@@ -419,7 +1223,29 @@
     "text": "Fathom absolutely",
     "enumeration": "5"
    },
-   "solution": "PLUMB"
+   "solution": "PLUMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fathom",
+      "at": 0,
+      "meaning": "as a verb, to get to the bottom of something, or measure how deep it is"
+     },
+     {
+      "text": "absolutely",
+      "at": 7,
+      "meaning": "an informal adverb meaning completely, as in '... crazy'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone tries to understand a thing completely.",
+     "definitionFit": "To measure depth with a weighted line is to fathom, and informally the word is an adverb meaning utterly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fathom"
+    }
+   }
   },
   {
    "number": 23,
@@ -433,7 +1259,40 @@
     "text": "Disturbance by the leading group",
     "enumeration": "5"
    },
-   "solution": "UPSET"
+   "solution": "UPSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disturbance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the leading",
+       "at": 15,
+       "gives": "UP",
+       "note": "in a race or match, to be leading is to be up, as in 'two goals up'"
+      },
+      {
+       "words": "group",
+       "at": 27,
+       "gives": "SET",
+       "note": "a set is a group of things or people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people in charge cause trouble.",
+     "definitionFit": "To disturb the order of things, or someone's stomach, is to cause this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leading"
+    }
+   }
   },
   {
    "number": 24,
@@ -453,7 +1312,59 @@
      }
     ]
    },
-   "solution": "BEERBELLY"
+   "solution": "BEERBELLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drinker's feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "stinger",
+       "at": 24,
+       "gives": "BEE",
+       "note": "a bee is an insect that stings"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 43,
+         "note": "in shows that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "line",
+         "at": 46,
+         "gives": "RY",
+         "note": "RY is the abbreviation for railway, a line"
+        },
+        {
+         "words": "ringer",
+         "at": 36,
+         "gives": "BELL",
+         "note": "a bell is something that rings"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something about a drinker's face keeps two rough characters under control.",
+     "walkthrough": "'Keep in line' reads as one phrase about discipline; break it up, and 'line' is a railway.",
+     "definitionFit": "A large paunch is the physical feature associated with heavy drinking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 25,
@@ -467,7 +1378,51 @@
     "text": "Prophetess caught by fool and painter",
     "enumeration": "9"
    },
-   "solution": "CASSANDRA"
+   "solution": "CASSANDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prophetess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "caught",
+       "at": 11,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "words": "fool",
+       "at": 21,
+       "gives": "ASS",
+       "note": "an ass is a foolish person"
+      },
+      {
+       "words": "and",
+       "at": 26,
+       "gives": "AND"
+      },
+      {
+       "words": "painter",
+       "at": 30,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female seer is captured by an idiot and an artist.",
+     "definitionFit": "She was the Trojan princess given the gift of foresight and cursed never to be believed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
+   }
   },
   {
    "number": 26,
@@ -481,7 +1436,42 @@
     "text": "Capone the Prohibition saint?",
     "enumeration": "5"
    },
-   "solution": "ALBAN"
+   "solution": "ALBAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saint",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Capone",
+       "at": 0,
+       "gives": "AL",
+       "note": "Al was the first name of Capone, the Chicago gangster"
+      },
+      {
+       "words": "the Prohibition",
+       "at": 7,
+       "gives": "BAN",
+       "note": "a prohibition is a ban, and the American one was on alcohol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notorious gangster is proposed as the holy patron of America's dry years.",
+     "walkthrough": "The gangster made his fortune selling illegal drink during Prohibition, so the sainthood is ironic.",
+     "definitionFit": "He is venerated as the first British Christian martyr, and an English city is named after him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Prohibition"
+    }
+   }
   },
   {
    "number": 27,
@@ -495,7 +1485,30 @@
     "text": "Offspring left lying about?",
     "enumeration": "6"
    },
-   "solution": "LITTER"
+   "solution": "LITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offspring",
+      "at": 0,
+      "meaning": "the young born to an animal at one time, such as a set of puppies"
+     },
+     {
+      "text": "left lying about?",
+      "at": 10,
+      "meaning": "said of rubbish that people drop in the street instead of putting in a bin"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's children have been abandoned and are sprawled around the place.",
+     "definitionFit": "A group of puppies born together are offspring, and rubbish dropped in public has been left lying about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lying"
+    }
+   }
   },
   {
    "number": 28,
@@ -509,7 +1522,42 @@
     "text": "Wanted asap, old city, with tlc",
     "enumeration": "8"
    },
-   "solution": "URGENTLY"
+   "solution": "URGENTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wanted asap",
+      "at": 0,
+      "note": "read it as saying how something is wanted, as in 'wanted ... : a new goalkeeper'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old city",
+       "at": 13,
+       "gives": "UR",
+       "note": "Ur was an ancient city in Mesopotamia, in modern Iraq"
+      },
+      {
+       "words": "with tlc",
+       "at": 23,
+       "gives": "GENTLY",
+       "note": "TLC is tender loving care, so something done with it is done tenderly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seeks an ancient town to be cared for, and quickly.",
+     "walkthrough": "The definition is loose: 'asap' alone matches the adverb, with 'wanted' showing where it would be used.",
+     "definitionFit": "Something needed as soon as possible is needed with great haste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wanted"
+    }
+   }
   }
  ]
 }
