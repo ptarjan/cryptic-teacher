@@ -295,6 +295,9 @@ these. `docs/STYLE.md` holds the product feedback behind them and wins any disag
   county, soap, cricket position, old coin, rhyming slang, banger, jumper), say what it is
   in one clause, never dropped for brevity: `THE OVAL is a London cricket ground`. Not for
   crossword conventions, which the app teaches.
+- "Last month", "this month" and "next month" are often counted from the day the puzzle appeared. Say so in
+  that piece's note: `the puzzle appeared in December, so last month is November`. Only DEC for "last month"
+  needs no date: it is the last month of the year.
 
 ## The two flags
 

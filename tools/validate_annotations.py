@@ -130,7 +130,7 @@ from validate_walkthrough import (
     check_two_pieces, check_walkthrough_opener, check_walkthrough_closer, check_walkthrough_budget,
     FILLER_WORDS, HEDGES, MISSING_FIELD_FIX, _QUOTED, walkthrough_hedges, BACKTRACKS, backtracks, WALKTHROUGH_HARD_MAX,
     SURFACE_MAX, SURFACE_MIN_WORDS, SURFACE_OPTIONAL_TYPES, WORD_RE, check_surface, SURFACE_MECHANISM,
-    check_authored_surface, check_authored_puns,
+    check_authored_surface, check_authored_puns, check_month_names_its_date,
 )
 from validate_link import (
     CORE_LINKS, JOINTS_FILE, joints, link_vocabulary, check_link_words_are_equivalences, POSITIONAL_JOINERS,
@@ -928,6 +928,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         emit(style, "indicator.documented", errors, warnings, check_indicators, tag, wann, wc, errors, warnings)
         emit(style, "indicator.required", errors, warnings, check_unmarked_hidden_word, tag, wann, wc, errors)
         emit(style, "explanation.walkthrough", errors, warnings, check_no_answer_in_early_rungs, tag, wann, wc, errors, warnings)
+        emit(style, "explanation.blockNotes", errors, warnings, check_month_names_its_date, tag, ann, puzzle.get("date"), errors)
         emit(style, "explanation.blockNotes", errors, warnings, check_block_notes_dont_name_the_answer, tag, ann, errors, warnings, light_solutions(e, by_id))
         emit(style, "indicator.documented", errors, warnings, check_indicator_notes_name_no_block, tag, ann, errors)
         emit(style, "house.noTwoEndLetters", errors, warnings, check_no_two_end_letters, tag, ann, errors)

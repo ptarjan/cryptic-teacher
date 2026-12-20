@@ -339,3 +339,37 @@ def check_authored_puns(entries, errors):
             tag = f"{e['number']}{'A' if e['direction'] == 'across' else 'D'}"
             errors.append(f"{tag}: features.joke is pun but no misdirectedWord — name the "
                           f"word whose second sense carries the pun")
+
+
+# "Last month" in a clue is often the month before the paper came out: NOV in a puzzle of 23 December
+# 1932 (times-899 9A). A note that does not say so leaves today's reader with a month from nowhere, and the
+# one on that clue explained it wrongly ("near the year's end").
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December")
+MONTH_STEP = {"last": -1, "previous": -1, "past": -1, "this": 0, "current": 0, "next": 1}
+RELATIVE_MONTH = re.compile(rf"\b({'|'.join(MONTH_STEP)})\s+month\b", re.IGNORECASE)
+PUBLISHED = re.compile(r"\b(?:puzzle|print(?:ed)?|publi(?:shed|cation)|appear(?:s|ed)|newspaper|issue)\b",
+                       re.IGNORECASE)
+
+
+def check_month_names_its_date(tag, ann, date, errors):
+    """A block whose "last/this/next month" is the month counted from the puzzle's publication date says so, in
+    its note or the walkthrough: by the publication, or (last, next) by the month it is counted from. "Last month"
+    for DEC is left alone, being the last month of any year; so is a month the date does not explain."""
+    if not re.match(r"\d{4}-\d\d", date or ""):
+        return
+    published = int(date[5:7]) - 1
+    for b in ann.get("blocks") or []:
+        said, gives = RELATIVE_MONTH.search(b.get("clueFragment") or ""), b.get("gives") or ""
+        if not said:
+            continue
+        word = said.group(1).lower()
+        month = MONTHS[(published + MONTH_STEP[word]) % 12]
+        if gives not in (month.upper(), month[:3].upper(), month[:4].upper()) or (word, month) == ("last", "December"):
+            continue
+        text = f"{b.get('note') or ''} {explanation(ann).get('walkthrough') or ''}"
+        if PUBLISHED.search(text) or (MONTH_STEP[word] and re.search(rf"\b{MONTHS[published]}\b", text)):
+            continue
+        errors.append(f"{tag}: {said.group(0)!r} gives {gives} because the puzzle was published on {date}, and no "
+                      f"note says so. Say it in that piece's note: \"the puzzle appeared in {MONTHS[published]}, "
+                      f"so {word} month is {month}\"")
