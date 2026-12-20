@@ -119,7 +119,7 @@ const listing = () => listed || (listed = pp.puzzleFiles().filter((f) => /^[a-z0
         (h.group || []).filter((id) => id !== entryId(e) && !(h.selfClued || []).includes(id)))));
       const answerable = puz.entries.filter((e) => hasWords(clueText(e)) && !continuations.has(entryId(e)));
       // A clue withheld for the text it still has is done too (fetch_puzzle.withheld_stands).
-      const withheldStands = (e) => !e.annotation && e.annotationWithheld
+      const withheldStands = (e) => !e.annotation && e.annotationWithheld && !e.annotationWithheld.recheck
         && e.annotationWithheld.clue === (e.clue.text || "")
         && (e.annotationWithheld.answer === undefined || e.annotationWithheld.answer === e.solution);
       // A clue entered off the grid is annotated too, and so is each further clue of a shared

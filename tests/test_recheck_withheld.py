@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+# A withheld clue can be marked `recheck`: due again with new evidence (the page scan is now
+# shown to the annotator), bought once.
+#
+#     python3 tests/test_recheck_withheld.py
+#
+# The mark lives in the clue's annotationWithheld record. withheld_stands is False while it is
+# there, so the burn lists the clue; the annotator's view says to open the scan first; a run that
+# withholds the clue again writes a fresh record without the mark (the same record as before), so
+# the clue is not bought twice; a printedClue read off the page ("Scan reads: ") lands and hints it.
+import _path  # puts tools/ on sys.path
+import os
+import sys
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import copy
+import json
+import shutil
+import tempfile
+from pathlib import Path
+import apply_annotations as A
+import annotate_check as AC
+import fetch_puzzle as F
+import groups
+import json_merge as J
+import prereset_plan
+import puzzle_schema
+import recheck_withheld as R
+import shape_queue
+import validate_annotations as V
+
+fails = 0
+
+
+def check(name, ok):
+    global fails
+    print(("  ok: " if ok else "  FAIL: ") + name)
+    fails += not ok
+
+
+def light(n, d="across", clue="Some words here (4)", sol="ABCD", **kw):
+    return {"number": n, "direction": d, "clue": {"text": clue}, "solution": sol, **kw}
+
+
+def by_id(p):
+    return {groups.entry_id(e): e for e in p["entries"]}
+
+
+WHY = "the clue is cut short: no source gives the rest"
+REASON = "the page scan is now shown"
+
+# --- the predicates
+e = light(1)
+e[F.WITHHELD] = F.withheld_note(WHY, e)
+check("a note stands", F.withheld_stands(e) and F.withheld_recorded(e))
+e[F.WITHHELD][F.RECHECK] = REASON
+check("a marked note no longer stands", not F.withheld_stands(e))
+check("but is still on record", F.withheld_recorded(e))
+e["clue"]["text"] += " more"
+check("a mended clue is not recorded either", not F.withheld_recorded(e) and not F.withheld_stands(e))
+
+puzzle = {"id": "x-1", "entries": [light(1), light(2, "down", sol="WXYZ")]}
+by_id(puzzle)["1-across"][F.WITHHELD] = F.withheld_note(WHY, by_id(puzzle)["1-across"])
+by_id(puzzle)["2-down"][F.WITHHELD] = F.withheld_note(WHY, by_id(puzzle)["2-down"])
+check("both withheld: nothing is due", {c for c, _ in F.unannotated(puzzle)} == set())
+by_id(puzzle)["1-across"][F.WITHHELD][F.RECHECK] = REASON
+check("a marked clue is due", {c for c, _ in F.unannotated(puzzle)} == {"1-across"}
+      and not F.puzzle_is_annotated(puzzle))
+check("and the burn's list has it", AC.unhinted(puzzle) == {"1-across"})
+check("the validator's list still holds both reasons", F.withheld_clues(puzzle) == {"1-across": WHY, "2-down": WHY})
+
+# --- the annotator's view says what to do
+view = AC.recheck_view(puzzle, ["1-across"])
+text = view.get("1-across", "")
+check("the view names the clue only", set(view) == {"1-across"} and set(AC.recheck_view(puzzle, ["2-down"])) == set())
+check("it gives the earlier reason and why again", WHY in text and REASON in text)
+check("open the scan first", "Open the scan first" in text and "scan_crop.py x-1" in text)
+check("a differing print goes in printedClue with Scan reads",
+      "`printedClue`" in text and "'Scan reads: '" in text)
+check("a matching print and no honest hint is withheld again", "withhold it again" in text)
+
+# --- a blank light's recheck is no cause to solve it
+blank = {"solutions": {"origin": "model", "model": "opus", "partial": ["22-down"]},
+         "entries": [light(1), {"number": 22, "direction": "down", "clue": {"text": "To purchase chickory new prices"}}]}
+blank["entries"][1][F.WITHHELD] = {"why": "mid-clue", "clue": "To purchase chickory new prices"}
+check("a blank light withheld is not solved again", prereset_plan.blank_lights_asked_again(blank) is False)
+check("the tool refuses a blank light", "no answer" in (R.refusal(blank["entries"][1]) or ""))
+blank["entries"][1][F.WITHHELD][F.RECHECK] = REASON
+check("a marked blank light is not solved again either", prereset_plan.blank_lights_asked_again(blank) is False)
+
+# --- the tool
+check("ids: both spellings, comments and a tab column", R.parse_ids(["x-1#5a\twhy", "# note", "", "x-2#6-down"])
+      == [("x-1", "5-across"), ("x-2", "6-down")])
+plain = {"id": "x-3", "entries": [light(1), light(2, "down"), light(3, annotation={"definitions": []}), light(4, "down"),
+                                  light(5)]}
+for n in (1, 3, 4):
+    d = "across" if n in (1, 3) else "down"
+    en = by_id(plain)[f"{n}-{d}"]
+    en[F.WITHHELD] = F.withheld_note(WHY, en)
+by_id(plain)["4-down"][F.WITHHELD][F.RECHECK] = "earlier"
+by_id(plain)["5-across"][F.WITHHELD] = {"why": WHY, "clue": "Another text"}
+res = R.mark(plain, ["1-across", "2-down", "3-across", "4-down", "5-across", "9-down", "x"], REASON)
+check("a standing note is marked", res["1-across"] is None
+      and by_id(plain)["1-across"][F.WITHHELD] == {"why": WHY, "clue": "Some words here (4)", "answer": "ABCD", F.RECHECK: REASON})
+check("no note is refused", res["2-down"] == "no withheld note")
+check("a hinted clue is refused", res["3-across"] == "it has a hint")
+check("an already marked clue is refused and keeps its reason", "already marked" in res["4-down"]
+      and by_id(plain)["4-down"][F.WITHHELD][F.RECHECK] == "earlier")
+check("a lapsed note is refused", "no longer stands" in res["5-across"])
+check("a missing light and a bad id are refused", res["9-down"] == "no such light" and "not a light" in res["x"])
+
+# --- merging: the mark and a fresh record are each one value
+def pz(**kw):
+    en = {"number": 1, "direction": "down", "solution": "AB", "clue": {"text": "Clue"}}
+    en.update(kw)
+    return {"id": "x-9", "entries": [en, {"number": 2, "direction": "down", "solution": "CD", "clue": {"text": "Two"}}]}
+
+plain_rec = {"why": "w", "clue": "Clue", "answer": "AB"}
+marked_rec = {**plain_rec, F.RECHECK: REASON}
+W = lambda rec: {F.WITHHELD: rec}
+held = lambda p: p["entries"][0].get(F.WITHHELD)
+o = pz(**W(marked_rec))
+check("a run's fresh record replaces the mark over an unchanged origin", held(J.merge_puzzle(o, pz(**W(marked_rec)), pz(**W(plain_rec)))) == plain_rec)
+r, _ = J.reapply(o, pz(**W(marked_rec)), pz(**W(plain_rec)))
+check("and when replayed", held(r) == plain_rec)
+check("the replay reads it as a new withheld record", list(J.new_withheld(o, pz(**W(plain_rec)))) != [])
+r, _ = J.reapply(o, pz(**W(marked_rec)), pz(annotation={"by": "r"}))
+check("a hint written for it drops the record", F.WITHHELD not in r["entries"][0] and "annotation" in r["entries"][0])
+check("the merge keeps a mark whose clue is unchanged", J.annotated_for_clue(pz(**W(marked_rec))["entries"][0], None, None).get(F.WITHHELD) == marked_rec)
+
+# --- end to end on a copy of a real fully annotated puzzle
+tmp = Path(tempfile.mkdtemp())
+A.TOOLS = tmp
+shape_queue.PATH = tmp / "none.json"
+saved_disk, saved_rows = AC.downloads.disk_missing, dict(F.SOURCE_CLUE_WRONG)
+try:
+    for src in F.puzzle_files():
+        puzzle = F.read_puzzle_file(src)
+        cont = groups.leader_of(puzzle["entries"])
+        clues = [x for x in puzzle["entries"] if groups.entry_id(x) not in cont]
+        if (len(clues) >= 6 and F.puzzle_is_annotated(puzzle) and all(x.get("annotation") for x in clues)
+                and not groups.also_clues(puzzle["entries"]) and not groups.off_grid(puzzle)
+                and len(clues[0]["clue"].get("text", "")) >= 30):
+            break
+    import annotation
+    annotation.drop_retired_flags(puzzle)
+    puzzle["source"] = {**(puzzle.get("source") or {}), "retrievedFrom": "newspaper"}   # an OCR'd puzzle: a reword needs the scan
+    check("newspaper is an OCR channel", "newspaper" in AC.provenance.OCR_CHANNELS)
+    full = {groups.entry_id(x): x["annotation"] for x in clues}
+    a = groups.entry_id(clues[0])
+    printed = clues[0]["clue"]["text"]
+    cut = printed[: len(printed) // 2].rsplit(" ", 1)[0]
+    path = tmp / src.name
+    path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # the clue withheld as cut short, the record written against the cut text
+    p = F.read_puzzle_file(path)
+    ea = by_id(p)[a]
+    ea.pop("annotation")
+    ea["clue"]["text"] = cut
+    ea[F.WITHHELD] = F.withheld_note(WHY, ea)
+    base_record = copy.deepcopy(ea[F.WITHHELD])
+    J.save_puzzle(path, p)
+    check("withheld: nothing is due", F.puzzle_is_annotated(F.read_puzzle_file(path)))
+
+    # the tool marks it, the file fits the schema, the clue is due, the scan is named in the view
+    p = F.read_puzzle_file(path)
+    check("the tool marks it", R.mark(p, [a], REASON)[a] is None)
+    J.save_puzzle(path, p)
+    p = F.read_puzzle_file(path)
+    check("the record holds the mark", by_id(p)[a][F.WITHHELD] == {**base_record, F.RECHECK: REASON})
+    check("the file fits the schema", not puzzle_schema.validate(p))
+    check("the clue is due and the puzzle is not annotated", [c for c, _ in F.unannotated(p)] == [a]
+          and not F.puzzle_is_annotated(p) and AC.to_write(p, None) == [a])
+    _, errs, warns = V.validate_puzzle(copy.deepcopy(p))
+    tag = f"{by_id(p)[a]['number']}{'A' if by_id(p)[a]['direction'] == 'across' else 'D'}"
+    check("the validator still takes the withheld clue", not any(x.startswith(f"{tag}: no annotation") for x in errs))
+
+    # a bare null keeps the record, mark and all (not done yet)
+    A.apply(path, {**copy.deepcopy(full), a: None}, by="human")
+    p = F.read_puzzle_file(path)
+    check("a bare null keeps the marked record", by_id(p)[a].get(F.WITHHELD) == {**base_record, F.RECHECK: REASON})
+
+    # withheld again with the same reason: the record is the earlier one, without the mark, and settles
+    A.apply(path, {**copy.deepcopy(full), a: {"withheld": WHY}}, by="human")
+    p = F.read_puzzle_file(path)
+    check("withheld again, the mark is gone and the record is the old one", by_id(p)[a][F.WITHHELD] == base_record)
+    check("it stands, so the puzzle is annotated and nothing is due", F.withheld_stands(by_id(p)[a])
+          and F.puzzle_is_annotated(p) and AC.unhinted(p) == set() and AC.nothing_due(p))
+    check("the file fits the schema", not puzzle_schema.validate(p))
+
+    # marked again, then the page differs from our text: printedClue "Scan reads: " files and hints it
+    p = F.read_puzzle_file(path)
+    R.mark(p, [a], REASON)
+    J.save_puzzle(path, p)
+    data = tmp / "data"
+    data.mkdir()
+    for name in ("source_clue_wrong",):
+        if AC.sharded_table.sharded(name):
+            shutil.copytree(AC.DATA / name, data / name)
+        else:
+            shutil.copy(AC.DATA / f"{name}.json", data / f"{name}.json")
+    pid = F.read_puzzle_file(path)["id"]
+    import scan_crop
+    real_crop = scan_crop.crop
+    scan_crop.crop = lambda pid_, *args, **kw: tmp / "page.png"       # a Gale page PDF cut, as the annotator sees it
+    AC.downloads.disk_missing = lambda: False
+    pending = AC.default_input(path)
+    try:
+        # the print differs from the cut text by more than a misread: refused without "Scan reads: "
+        pending.write_text(json.dumps({**copy.deepcopy(full), a: {**copy.deepcopy(full[a]),
+            "printedClue": [printed, "OCR misread: the OCR text stops half way through the clue"]}}))
+        _, wrong = AC.file_rows(path, pending, data)
+        check("a reword with OCR evidence is refused and names the scan", wrong and "Scan reads" in wrong)
+        pending.write_text(json.dumps({**copy.deepcopy(full), a: {**copy.deepcopy(full[a]),
+            "printedClue": [printed, "Scan reads: the page prints the whole clue, ours stops half way"]}}))
+        filed, wrong = AC.file_rows(path, pending, data)
+        check("a reword with Scan reads is filed", wrong is None and filed == [f"printedClue {a}"])
+        A.apply(path, json.loads(pending.read_text(encoding="utf-8")), by="human")
+    finally:
+        scan_crop.crop = real_crop
+        AC.downloads.disk_missing = saved_disk
+    p = F.read_puzzle_file(path)
+    ea = by_id(p)[a]
+    check("the corrected clue and its hint land, the record goes", ea["clue"]["text"] == printed
+          and ea.get("annotation") == full[a] and F.WITHHELD not in ea)
+    check("the puzzle is annotated", F.puzzle_is_annotated(p) and not puzzle_schema.validate(p))
+    check("the row is the one the validator reads as read off the scan",
+          V.page_read(F.SOURCE_CLUE_WRONG[(pid, a)][2]))
+finally:
+    F.SOURCE_CLUE_WRONG.clear()
+    F.SOURCE_CLUE_WRONG.update(saved_rows)
+    shutil.rmtree(tmp, ignore_errors=True)
+
+sys.exit(1 if fails else 0)

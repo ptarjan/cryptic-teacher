@@ -3452,6 +3452,8 @@ def unannotated_clues(puzzle):
 #: An entry's record of a clue its annotation run could not annotate honestly:
 #: {"why": the run's reason, "clue": the clue text it read}.
 WITHHELD = "annotationWithheld"
+#: Optional key of that record: why the clue is due again though its text is unchanged.
+RECHECK = "recheck"
 
 
 def withheld_note(why, entry):
@@ -3464,20 +3466,31 @@ def withheld_note(why, entry):
     return note
 
 
-def withheld_stands(entry):
-    """Whether `entry` is withheld and its clue still reads as it did when the
-    run withheld it. A clue cut short in the OCR, mended since (a re-read, a
-    source_clue_wrong row), is due again; so is any clue whose text moved, and
-    any whose answer is no longer the one the note was written against (a note
-    with no recorded answer stands on the clue text alone)."""
+def withheld_recorded(entry):
+    """Whether `entry` carries a withheld record written against the clue text and answer it
+    holds now, a `recheck` mark or not. What a reader that only asks "is there a reason on file"
+    wants (the validator, the loss check, a bare null that must not drop the record)."""
     held = entry.get(WITHHELD)
     return (isinstance(held, dict) and "annotation" not in entry
             and held.get("clue") == entry["clue"].get("text", "")
             and held.get("answer", entry.get("solution")) == entry.get("solution"))
 
 
+def withheld_stands(entry):
+    """Whether `entry` is withheld and its clue still reads as it did when the
+    run withheld it. A clue cut short in the OCR, mended since (a re-read, a
+    source_clue_wrong row), is due again; so is any clue whose text moved, and
+    any whose answer is no longer the one the note was written against (a note
+    with no recorded answer stands on the clue text alone). So is a clue whose
+    note carries `recheck` (tools/recheck_withheld.py: new evidence, such as the page
+    scan, is worth one more look): the run that withholds it again writes a fresh note
+    without the key, so each clue is bought once."""
+    return withheld_recorded(entry) and not entry[WITHHELD].get(RECHECK)
+
+
 def withheld_clues(puzzle):
-    """{entry id: why} for every withheld clue that still stands.
+    """{entry id: why} for every withheld clue whose record still matches (withheld_recorded:
+    one marked `recheck` is due again but still has its reason on file).
 
     One per clue rather than one per puzzle, because the alternative was the
     puzzle: until 11-04 a run that met one clue it could not annotate honestly
@@ -3486,7 +3499,7 @@ def withheld_clues(puzzle):
     day lost the hints for every other clue over one or two. The reason is kept
     on the entry so the clue can be fixed or retried later; the app does not
     read it."""
-    return {cid: e[WITHHELD].get("why", "") for cid, e in clues_by_id(puzzle) if withheld_stands(e)}
+    return {cid: e[WITHHELD].get("why", "") for cid, e in clues_by_id(puzzle) if withheld_recorded(e)}
 
 
 def clue_coverage(puzzle):

@@ -725,6 +725,11 @@
       "answer": {
        "description": "The answer the entry held when the run withheld it: the record lapses when the answer is corrected (fetch_puzzle.withheld_stands). Absent on older records, which stand on the clue text alone.",
        "type": "string"
+      },
+      "recheck": {
+       "description": "Optional: why the clue is due for another look though its text is unchanged (new evidence, such as the page scan now shown to the annotator). Set by tools/recheck_withheld.py; withheld_stands is False while it is present, so the burn annotates the clue. A run that withholds it again writes a fresh record without the key.",
+       "type": "string",
+       "minLength": 1
       }
      }
     },

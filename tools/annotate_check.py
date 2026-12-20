@@ -402,6 +402,25 @@ def in_notation(ann, entry, puzzle):
         return ann
 
 
+def recheck_view(puzzle, only):
+    """{clue id: what to do} for each clue to write whose withheld note carries `recheck`
+    (tools/recheck_withheld.py): an earlier run withheld it for its text, and the page scan is
+    shown now, so it is looked at once more. The note says what the earlier run gave; each clue
+    is bought once, as a run that withholds it again writes a note without the mark."""
+    out = {}
+    for cid, e in fetch_puzzle.clues_by_id(puzzle):
+        held = e.get(fetch_puzzle.WITHHELD)
+        if (isinstance(held, dict) and held.get(fetch_puzzle.RECHECK) and "annotation" not in e
+                and (only is None or cid in only)):
+            out[cid] = (
+                f"withheld before ({held.get('why', '')}); looked at again because {held[fetch_puzzle.RECHECK]}. "
+                f"Open the scan first (`python3 tools/scan_crop.py {puzzle['id']}`). If the print differs from our text, "
+                f"give the corrected clue as `printedClue` with evidence opening {validate_annotations.SCAN_READ!r}, then hint it. "
+                f"If the print matches our text and it still cannot be hinted honestly, withhold it again with "
+                f"{{\"withheld\": \"<why>\"}}.")
+    return out
+
+
 def hidden_drafts(puzzle, only):
     """{entry id: `def`/`wp`/`notes`} for each clue the run writes that
     tools/prefill_hidden.py reads as a hidden word and whose draft validates:
@@ -490,6 +509,9 @@ def write_view(path):
         keep = keep_words(puzzle, only)
         if keep:
             view["keepWords"] = keep
+    again = recheck_view(puzzle, only)
+    if again:
+        view["recheck"] = again
     drafts = hidden_drafts(puzzle, only)
     if drafts:
         view["draftAnnotations"] = drafts

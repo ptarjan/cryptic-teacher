@@ -78,7 +78,7 @@ import wordplay
 from validate_annotations import committed_entries
 from validate_committed import committed_clue_row
 from fetch_puzzle import (WITHHELD, withheld_note, corrected_clue, read_puzzle_file, reconstructed_clue, resolve_puzzle,
-                          source_clue, withheld_stands, write_puzzle_file)
+                          source_clue, withheld_recorded, write_puzzle_file)
 
 yield_cpu.yield_autogroup()  # idempotent; the import already did it
 TOOLS = Path(__file__).resolve().parent
@@ -929,8 +929,8 @@ def apply(path, annotations, by=None, only=None, partial=False):
             entry.pop("annotation", None)
             if entry_id(entry) in withheld:
                 entry[WITHHELD] = withheld_note(withheld[entry_id(entry)], entry)
-            elif not withheld_stands(entry):
-                # A bare null is "not done yet": it keeps a record that still stands (same clue text),
+            elif not withheld_recorded(entry):
+                # A bare null is "not done yet": it keeps a record that still matches (same clue text, a `recheck` mark too),
                 # as it keeps a committed hint. times-8473: a bag run for one clue filled the other
                 # 31 keys with null and dropped the 14 withheld records among them.
                 entry.pop(WITHHELD, None)
