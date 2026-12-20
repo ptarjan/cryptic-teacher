@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-19",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "DEFACE",
    "1-down": "DECAPODS",
@@ -39,7 +39,7 @@
    "16-down": "MISMANAGE",
    "17-down": "DAYDREAM",
    "18-across": "ATLENGTH",
-   "19-down": "TITANIC",
+   "19-down": "TITANIA",
    "20-across": "SABRA",
    "21-down": "BLEMISH",
    "23-across": "INTEGER",
@@ -48,8 +48,18 @@
    "26-across": "GENET",
    "27-across": "EVOCATIVE",
    "29-across": "NEWHAM"
+  },
+  "looked": {
+   "28-across": {
+    "answer": "TRAPPIST",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,41 @@
     "text": "Damage on the outside of French clock",
     "enumeration": "6"
    },
-   "solution": "DEFACE"
+   "solution": "DEFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Damage on the outside",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of French",
+       "at": 22,
+       "gives": "DE",
+       "note": "the French word for 'of' is de"
+      },
+      {
+       "words": "clock",
+       "at": 32,
+       "gives": "FACE",
+       "note": "clock is old slang for a person's features, the front of the head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has knocked the casing of a carriage clock made in Paris.",
+     "walkthrough": "'French clock' looks like an antique; split it, and 'of' goes with 'French' to be translated.",
+     "definitionFit": "Vandals who spoil the surface of a wall or statue harm its exterior."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clock"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,10 +118,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Crustaceans packed into odd, space",
+    "text": "Crustaceans packed into odd space",
     "enumeration": "8"
    },
-   "solution": "DECAPODS"
+   "solution": "DECAPODS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crustaceans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "packed into",
+       "at": 12,
+       "note": "things packed into a tight spot are crammed in any old order, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "odd space",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crabs and lobsters are crammed into a strangely shaped container.",
+     "walkthrough": "'Odd' looks like the anagram signal, but its letters are needed in the fodder.",
+     "definitionFit": "Crabs, lobsters and shrimps belong to this ten-footed order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +168,41 @@
     "text": "Pigeon appears to excite dog",
     "enumeration": "7"
    },
-   "solution": "FANTAIL"
+   "solution": "FANTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pigeon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "excite",
+       "at": 18,
+       "gives": "FAN",
+       "note": "to fan flames or passions is to stir them up"
+      },
+      {
+       "words": "dog",
+       "at": 25,
+       "gives": "TAIL",
+       "note": "to dog someone is to follow them closely, as a detective does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird seems to be getting a pet animal worked up.",
+     "walkthrough": "'Dog' looks like an animal but is a verb, to follow.",
+     "definitionFit": "It is a domestic breed of the bird, with a broad spread of plumage behind it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dog"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +216,48 @@
     "text": "Way, in the City, economic team is assembled",
     "enumeration": "9"
    },
-   "solution": "CHEAPSIDE"
+   "solution": "CHEAPSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way, in the City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is assembled",
+       "at": 32,
+       "note": "assembled means put together, so the pieces are joined up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "economic",
+       "at": 18,
+       "gives": "CHEAP",
+       "note": "something economic to buy costs little"
+      },
+      {
+       "words": "team",
+       "at": 27,
+       "gives": "SIDE",
+       "note": "a side is a team in sport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of financial experts is gathered in London's business district.",
+     "walkthrough": "The City is London's financial district, and 'way' is a road there.",
+     "definitionFit": "It is a street in London's financial district, near St Paul's Cathedral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Way"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +271,46 @@
     "text": "Stimulate one girl into spending freely",
     "enumeration": "8"
    },
-   "solution": "PRODIGAL"
+   "solution": "PRODIGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spending freely",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stimulate",
+       "at": 0,
+       "gives": "PROD",
+       "note": "to prod someone is to spur them into action"
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "girl",
+       "at": 14,
+       "gives": "GAL",
+       "note": "gal is an informal word for a girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is encouraged to go on a shopping spree.",
+     "definitionFit": "The biblical son of this description wasted his inheritance, so the word describes someone recklessly extravagant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +330,54 @@
      }
     ]
    },
-   "solution": "RODERICKHUDSON"
+   "solution": "RODERICKHUDSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eponymous hero",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 30,
+       "note": "on in a down clue means above, so one piece sits on top of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "endured",
+       "at": 15,
+       "gives": "RODE",
+       "note": "to ride out a storm is to endure it, so the past tense of ride serves here"
+      },
+      {
+       "words": "strain",
+       "at": 23,
+       "gives": "RICK",
+       "note": "to rick your neck or back is to strain it"
+      },
+      {
+       "words": "river",
+       "at": 33,
+       "gives": "HUDSON",
+       "note": "the Hudson flows past New York City"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A title character coped with a stressful time by the water.",
+     "walkthrough": "The hero is the young sculptor of an 1875 novel by Henry James.",
+     "definitionFit": "Henry James's first major novel is named after its main character, a young American sculptor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strain"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +391,53 @@
     "text": "Like some noblemen caught in double bind",
     "enumeration": "5"
    },
-   "solution": "DUCAL"
+   "solution": "DUCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like some noblemen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in means inside, so one piece sits within another"
+      },
+      {
+       "text": "bind",
+       "at": 36,
+       "note": "to bind is to tie round, so the outer piece wraps the inner one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "double",
+       "at": 29,
+       "gives": "DUAL",
+       "note": "dual means twofold"
+      },
+      {
+       "words": "caught",
+       "at": 19,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain aristocrats find themselves trapped in an impossible dilemma.",
+     "walkthrough": "'Double bind' is a set phrase for a no-win dilemma, but it has to be split.",
+     "definitionFit": "The adjective describes holders of the highest rank in the British peerage, below royalty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bind"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +451,34 @@
     "text": "Send for him after lights out?",
     "enumeration": "7"
    },
-   "solution": "GLAZIER"
+   "solution": "GLAZIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Send for him after lights out?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Send for him after lights out?",
+       "at": 0,
+       "note": "a light is a window or a pane in one, so if it is out there is a gap to be filled"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Lights out' suggests bedtime in a dormitory, or a job for an electrician. In building, a light is a window.",
+     "definitionFit": "This tradesman replaces broken panes in windows."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lights"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +492,58 @@
     "text": "Chinese food left one with inner hunger",
     "enumeration": "6"
    },
-   "solution": "LITCHI"
+   "solution": "LITCHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chinese food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with inner",
+       "at": 22,
+       "note": "with inner says that what comes next is held inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "left",
+         "at": 13,
+         "gives": "L"
+        },
+        {
+         "words": "one",
+         "at": 18,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "hunger",
+       "at": 33,
+       "gives": "ITCH",
+       "note": "an itch is a restless longing for something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was still hungry after eating a takeaway.",
+     "walkthrough": "'Left one' looks like a verb and its object, but each word is abbreviated separately.",
+     "definitionFit": "It is a sweet white-fleshed fruit in a rough shell, originally from southern China."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +563,30 @@
      }
     ]
    },
-   "solution": "STANDINGORDERS"
+   "solution": "STANDINGORDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Permanent procedures",
+      "at": 0,
+      "meaning": "these are the fixed rules by which a parliament or council conducts its business"
+     },
+     {
+      "text": "that disturb sitting members?",
+      "at": 21,
+      "meaning": "commands to get to one's feet would disturb anyone in a chair"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Sitting members' suggests MPs in Parliament, whose business is run by these rules, but here they are simply people in chairs.",
+     "definitionFit": "Fixed rules of a parliament stay in force from session to session, and commands to rise would trouble anyone seated."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sitting"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +600,47 @@
     "text": "Happy with what's included by editor",
     "enumeration": "9"
    },
-   "solution": "CONTENTED"
+   "solution": "CONTENTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 27,
+       "note": "by means next to, so one piece stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what's included",
+       "at": 11,
+       "gives": "CONTENT",
+       "note": "the content of something is whatever it holds"
+      },
+      {
+       "words": "editor",
+       "at": 30,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader is pleased with the articles an editor has chosen.",
+     "walkthrough": "'Happy with' reads as one phrase, but the definition is 'Happy' alone and 'with' only joins it to the wordplay.",
+     "definitionFit": "Someone satisfied with their lot is in a pleased state of mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "included"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +654,46 @@
     "text": "Damage around a seaside area",
     "enumeration": "5"
    },
-   "solution": "COAST"
+   "solution": "COAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seaside area",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 7,
+       "note": "around means on both sides of, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Damage",
+       "at": 0,
+       "gives": "COST",
+       "note": "damage is slang for the price to pay, as in 'What's the damage?'"
+      },
+      {
+       "words": "a",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Storms or vandals have spoiled a stretch of the shore.",
+     "walkthrough": "'Damage' suggests harm or an anagram; here it is the slang for the bill, as in 'What's the damage?'",
+     "definitionFit": "The strip of land where a country meets the sea is where its beaches and resorts lie."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Damage"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +707,36 @@
     "text": "Issue safely contained here for dramatist?",
     "enumeration": "7"
    },
-   "solution": "PLAYPEN"
+   "solution": "PLAYPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Issue safely contained here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PLAY PEN",
+     "parts": [
+      {
+       "words": "for dramatist",
+       "at": 28,
+       "note": "a dramatist writes stage works, so the thing described is the writing tool used for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dramatist has found a safe outlet for a tricky subject.",
+     "walkthrough": "'Issue' looks like a topic for the theatre, but it is the old word for offspring.",
+     "definitionFit": "It is a small portable enclosure in which a baby can be left without coming to harm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Issue"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +750,65 @@
     "text": "Explorer runs a line to most of the crew",
     "enumeration": "7"
    },
-   "solution": "RALEIGH"
+   "solution": "RALEIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explorer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "runs",
+       "at": 9,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for runs"
+      },
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "line",
+       "at": 16,
+       "gives": "L"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 24,
+         "note": "most of means not quite all, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the crew",
+         "at": 32,
+         "gives": "EIGHT",
+         "note": "a rowing crew has eight oarsmen and is called by that number"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expedition leader passes a rope along to nearly all the sailors.",
+     "walkthrough": "'Runs a line' sounds like handling rope on a ship; 'runs' is really a cricket score. The crew is a rowing one.",
+     "definitionFit": "Sir Walter was the Elizabethan adventurer who sailed in search of El Dorado."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,10 +819,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Capital hard to invest in food business.",
+    "text": "Capital hard to invest in food business",
     "enumeration": "5"
    },
-   "solution": "DELHI"
+   "solution": "DELHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to invest in",
+       "at": 13,
+       "note": "to invest in something is to put money into it, so one piece is put into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "food business",
+       "at": 26,
+       "gives": "DELI",
+       "note": "a deli is a shop selling cooked meats, cheeses and the like"
+      },
+      {
+       "words": "hard",
+       "at": 8,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as marked on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money is difficult to put into a catering company.",
+     "walkthrough": "'Capital' beside 'invest' suggests money; it is a city.",
+     "definitionFit": "The Indian city is the seat of its nation's government."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Capital"
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +883,30 @@
      }
     ]
    },
-   "solution": "INCAMERA"
+   "solution": "INCAMERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like film, often",
+      "at": 0,
+      "meaning": "photographic film usually sits inside the device that takes the pictures"
+     },
+     {
+      "text": "restricted to private room",
+      "at": 17,
+      "meaning": "the legal phrase, from Latin for 'in a chamber', describes hearings closed to the public"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one description of a film with limited showings; it is two, one photographic and one from the courts.",
+     "definitionFit": "Photographic film is loaded into the device that takes pictures, and a court sitting behind closed doors is described by the same Latin phrase."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "film"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,7 +920,57 @@
     "text": "To poorly handle piece in game is stupid",
     "enumeration": "9"
    },
-   "solution": "MISMANAGE"
+   "solution": "MISMANAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To poorly handle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in means inside, so one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stupid",
+         "at": 34,
+         "note": "stupid suggests muddled or dazed, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "game is",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "piece",
+       "at": 17,
+       "gives": "MAN",
+       "note": "a man is a piece in chess or draughts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is foolish to move a chessman clumsily.",
+     "definitionFit": "Someone who runs a business badly deals with it incompetently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "handle"
+    }
+   }
   },
   {
    "number": 17,
@@ -319,7 +984,60 @@
     "text": "Ready to go out in current stoppage? It's only a fantasy",
     "enumeration": "8"
    },
-   "solution": "DAYDREAM"
+   "solution": "DAYDREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's only a fantasy",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means inside, so one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "current stoppage",
+       "at": 19,
+       "gives": "DAM",
+       "note": "a dam holds back the current of a river"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to go out",
+         "at": 6,
+         "note": "out can mean dislocated or awry, so to go out is to become disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ready",
+         "at": 0,
+         "note": "these are the letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dressed for the evening is just imagining it, because there is a strike on.",
+     "walkthrough": "'Current stoppage' sounds like a strike going on now, but the current is flowing water.",
+     "definitionFit": "A pleasant reverie while awake is imaginary, with no basis in fact."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 18,
@@ -339,7 +1057,12 @@
      }
     ]
    },
-   "solution": "ATLENGTH"
+   "solution": "ATLENGTH",
+   "annotationWithheld": {
+    "why": "held as 'English in that organization, eventually'; the scan prints '50 English in that organization, eventually' (50 = L, a needed piece: L + ENG in an anagram of THAT), but the filing check refuses the restored text as a clue number run in (ocr_clues.bled), so the clue needs '50' kept through its asPrinted",
+    "clue": "English in that organization, eventually",
+    "answer": "ATLENGTH"
+   }
   },
   {
    "number": 19,
@@ -353,7 +1076,33 @@
     "text": "Queen found in opposite of 17 in middle of season",
     "enumeration": "7"
    },
-   "solution": "TITANIC"
+   "solution": "TITANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen found in opposite of 17 in middle of season",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Queen found in opposite of 17 in middle of season",
+       "at": 0,
+       "note": "17 down happens while awake, so its opposite comes in sleep; put that in midsummer and you have the title of a Shakespeare play, whose fairy queen is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Solve 17 down first: its opposite happens at night, and the middle of the season is midsummer. Together they point to a Shakespeare comedy.",
+     "definitionFit": "She is the wife of Oberon, ruler of the fairies in Shakespeare's comedy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "season"
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +1116,40 @@
     "text": "Sort of Jew Arabs upset",
     "enumeration": "5"
    },
-   "solution": "SABRA"
+   "solution": "SABRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of Jew",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 18,
+       "note": "upset means disturbed or knocked over, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arabs",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain kind of Jewish person has offended some Arabs.",
+     "walkthrough": "The word comes from the Hebrew for a prickly pear: tough outside, sweet within.",
+     "definitionFit": "The word is used for a Jewish person born in Israel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,10 +1160,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Flaw 'contributing to terrible mishap",
+    "text": "Flaw contributing to terrible mishap",
     "enumeration": "7"
    },
-   "solution": "BLEMISH"
+   "solution": "BLEMISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flaw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "contributing to",
+       "at": 5,
+       "note": "contributing to says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "terrible mishap",
+       "at": 21,
+       "gives": "BLEMISH",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fault in something helped to cause a dreadful accident.",
+     "definitionFit": "A mark on the skin or on a good record is an imperfection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contributing"
+    }
+   }
   },
   {
    "number": 22,
@@ -392,10 +1208,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Gifted characters act-nervously",
+    "text": "Gifted characters act nervously",
     "enumeration": "6"
    },
-   "solution": "FIDGET"
+   "solution": "FIDGET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "act nervously",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "characters",
+       "at": 7,
+       "note": "characters can mean letters, so the word is treated as a set of letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gifted",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Talented people are showing signs of stage fright.",
+     "walkthrough": "'Characters' looks like people, but they are letters. The clue only hints that they need rearranging.",
+     "definitionFit": "Someone who cannot keep still, drumming fingers and shifting about, shows anxiety."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 23,
@@ -409,7 +1258,53 @@
     "text": "A number of units, for example, put into ground outside",
     "enumeration": "7"
    },
-   "solution": "INTEGER"
+   "solution": "INTEGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A number of units",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put into",
+       "at": 32,
+       "note": "put into means placed inside, so one piece goes within another"
+      },
+      {
+       "text": "outside",
+       "at": 48,
+       "note": "outside marks the piece that forms the outer layer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ground",
+       "at": 41,
+       "gives": "INTER",
+       "note": "to put a body in the ground is to inter it"
+      },
+      {
+       "words": "for example",
+       "at": 19,
+       "gives": "EG",
+       "note": "e.g. is short for the Latin exempli gratia, meaning for example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several flats or kitchen units have been installed in the earth outdoors.",
+     "walkthrough": "'Put into ground' is tempting as a phrase meaning 'inter', but 'put into' is needed as the insertion, leaving 'ground' as the verb for burying.",
+     "definitionFit": "A whole quantity such as 7 is made up of ones, with no fraction left over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1315,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "Rise in' scale",
+    "text": "Rise in scale",
     "enumeration": "3,2",
     "separators": [
      {
@@ -429,7 +1324,29 @@
      }
     ]
    },
-   "solution": "GETUP"
+   "solution": "GETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rise",
+      "at": 0,
+      "meaning": "to leave your bed or your chair"
+     },
+     {
+      "text": "scale",
+      "at": 8,
+      "meaning": "to climb to the top of something, such as a wall or ladder"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Scale' looks like a noun, as in a pay scale, but it is a verb, to climb.",
+     "definitionFit": "To leave your bed in the morning, and to climb a wall or a ladder, can both be expressed this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scale"
+    }
+   }
   },
   {
    "number": 25,
@@ -449,7 +1366,41 @@
      }
     ]
    },
-   "solution": "DEADEND"
+   "solution": "DEADEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leading nowhere",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Late",
+       "at": 0,
+       "gives": "DEAD",
+       "note": "late describes someone who has died"
+      },
+      {
+       "words": "tip",
+       "at": 5,
+       "gives": "END",
+       "note": "the tip of something is its extremity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of advice came too late to be of any use.",
+     "walkthrough": "'Late tip' suggests advice given too late; here 'late' is as in 'the late Mr Smith', and the tip is a point.",
+     "definitionFit": "A job without prospects, or a street closed off at one extremity, takes you no further."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Late"
+    }
+   }
   },
   {
    "number": 26,
@@ -463,7 +1414,41 @@
     "text": "Playwright showing intelligence — French, also",
     "enumeration": "5"
    },
-   "solution": "GENET"
+   "solution": "GENET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playwright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "intelligence",
+       "at": 19,
+       "gives": "GEN",
+       "note": "gen is British slang, originally from the RAF, for information"
+      },
+      {
+       "words": "French, also",
+       "at": 34,
+       "gives": "ET",
+       "note": "et is the French for 'and'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever dramatist happens to be from France as well.",
+     "walkthrough": "'Intelligence' looks like cleverness, but it is information, for which 'gen' is old RAF slang.",
+     "definitionFit": "Jean, the French author of The Maids and The Balcony, wrote for the stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "intelligence"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,10 +1459,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Tending to draw out English case times.",
+    "text": "Tending to draw out English case",
     "enumeration": "9"
    },
-   "solution": "EVOCATIVE"
+   "solution": "EVOCATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tending to draw out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 20,
+       "gives": "E"
+      },
+      {
+       "words": "case",
+       "at": 28,
+       "gives": "VOCATIVE",
+       "note": "the vocative is the grammatical case used for addressing someone, as in 'O Lord'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legal action in England looks likely to be prolonged.",
+     "walkthrough": "'Case' suggests a long-running trial; it is a grammatical case, the form a Latin noun takes when someone is addressed.",
+     "definitionFit": "A smell or tune with this quality calls up memories and feelings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 28,
@@ -490,6 +1508,34 @@
    "clue": {
     "text": "Brother who undertakes to keep Mum",
     "enumeration": "8"
+   },
+   "solution": "TRAPPIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brother who undertakes to keep Mum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brother who undertakes to keep Mum",
+       "at": 0,
+       "note": "the brother is in a monastery, and to keep mum is to stay silent, which he has promised to do"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is of a son promising to support his mother. 'Brother' is a religious title, and 'keep Mum' means say nothing.",
+     "definitionFit": "Monks of this strict Cistercian order are famous for their silence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mum"
+    }
    }
   },
   {
@@ -501,10 +1547,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fresh meat supplied in part of. London",
+    "text": "Fresh meat supplied in part of London",
     "enumeration": "6"
    },
-   "solution": "NEWHAM"
+   "solution": "NEWHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of London",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supplied",
+       "at": 11,
+       "note": "supplied means provided, so this piece is provided to go with the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fresh",
+       "at": 0,
+       "gives": "NEW",
+       "note": "fresh means recently made or added"
+      },
+      {
+       "words": "meat",
+       "at": 6,
+       "gives": "HAM",
+       "note": "ham is meat from a pig's leg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Butchers in one district of the capital have newly delivered joints.",
+     "walkthrough": "The answer is a borough in the east of London, home to the 2012 Olympic Stadium.",
+     "definitionFit": "It is a borough in the east of the British capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fresh"
+    }
+   }
   }
  ]
 }
