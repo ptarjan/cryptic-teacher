@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,48 @@
     "text": "He can't afford to buy food in the pub",
     "enumeration": "6"
    },
-   "solution": "BEGGAR"
+   "solution": "BEGGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He can't afford to buy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "one piece sits within another, so it is set between the letters of its container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pub",
+       "at": 31,
+       "gives": "BAR",
+       "note": "a pub is a bar"
+      },
+      {
+       "words": "food",
+       "at": 23,
+       "gives": "EGG",
+       "note": "an egg is something to eat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A penniless man in a pub cannot pay for a meal.",
+     "walkthrough": "'Buy food' reads as one action, but the definition stops at 'buy' and the food belongs to the wordplay.",
+     "definitionFit": "Someone reduced to asking strangers for money has none to spend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "food"
+    }
+   }
   },
   {
    "number": 1,
@@ -42,10 +86,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Lived in, though it's ' shut up",
+    "text": "Lived in, though it's shut up",
     "enumeration": "7"
    },
-   "solution": "BOARDED"
+   "solution": "BOARDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lived in",
+      "at": 0,
+      "meaning": "had a room and meals in someone's house or school"
+     },
+     {
+      "text": "shut up",
+      "at": 22,
+      "meaning": "covered over with planks, as an empty shop's windows are"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves seem to contradict each other: a house lived in ought not to be closed. A pupil living at a school is the first sense, a sealed window the second.",
+     "definitionFit": "A lodger or resident pupil gets bed and meals; an empty house has planks nailed over its windows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +125,42 @@
     "text": "Excellent paint for the wardrobe",
     "enumeration": "9"
    },
-   "solution": "GREATCOAT"
+   "solution": "GREATCOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for the wardrobe",
+      "at": 16,
+      "note": "a loose definition: it describes a garment by where it is kept"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Excellent",
+       "at": 0,
+       "gives": "GREAT",
+       "note": "great can mean excellent"
+      },
+      {
+       "words": "paint",
+       "at": 10,
+       "gives": "COAT",
+       "note": "to coat a surface is to paint it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody recommends a good product for redecorating a cupboard.",
+     "walkthrough": "The wardrobe is not being decorated; it is where the garment hangs.",
+     "definitionFit": "A heavy overcoat is a garment, so it is something to hang in a wardrobe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "paint"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +174,41 @@
     "text": "The farmyard animal, be indisposed to attack",
     "enumeration": "6"
    },
-   "solution": "ASSAIL"
+   "solution": "ASSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to attack",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The farmyard animal",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a donkey, kept on some farms"
+      },
+      {
+       "words": "be indisposed",
+       "at": 21,
+       "gives": "AIL",
+       "note": "to ail is to be unwell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm animal is feeling too poorly to go on the offensive.",
+     "walkthrough": "'Indisposed to attack' reads as 'unwilling to attack'; split it, and 'indisposed' means ill.",
+     "definitionFit": "Both verbs mean to set upon someone violently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indisposed"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +222,58 @@
     "text": "Notice a trap set inside and scatter",
     "enumeration": "8"
    },
-   "solution": "SEPARATE"
+   "solution": "SEPARATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scatter",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 18,
+       "note": "being inside means one piece is enclosed by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Notice",
+       "at": 0,
+       "gives": "SEE",
+       "note": "to notice something is to see it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "set",
+         "at": 14,
+         "note": "to set things is to arrange them, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a trap",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spots a snare that has been laid indoors and everyone runs off.",
+     "walkthrough": "'Trap set' looks like a snare made ready, but 'set' is an instruction to arrange letters.",
+     "definitionFit": "When a crowd scatters, its members part and go different ways."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +287,52 @@
     "text": "From Australia, they won't fly me back to America",
     "enumeration": "4"
    },
-   "solution": "EMUS"
+   "solution": "EMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From Australia, they won't fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 34,
+         "note": "going back means the letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "America",
+       "at": 42,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Airlines in Australia refuse to take a stranded traveller home to America.",
+     "walkthrough": "'Fly me back' reads as one request to an airline; the definition ends at 'fly', which is about wings and not planes.",
+     "definitionFit": "These large Australian birds are flightless."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fly"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +346,68 @@
     "text": "Shakes and the sands run out, pouring into it",
     "enumeration": "8"
    },
-   "solution": "ASTOUNDS"
+   "solution": "ASTOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into it",
+       "at": 38,
+       "note": "going into something means one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "run",
+         "at": 21,
+         "note": "sand that runs is moving about, so the letters shift into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sands",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "pouring",
+         "at": 30,
+         "note": "pouring is a loose, tumbling flow, so the letters fall into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "out",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An hourglass trembles as its last grains trickle through.",
+     "walkthrough": "'Run out' belongs together only in the hourglass picture; split it, and each word has a separate job.",
+     "definitionFit": "To shake someone, as bad news does, is to shock or amaze them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shakes"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +421,55 @@
     "text": "Declares to be an unfinished work of the poet's",
     "enumeration": "5"
    },
-   "solution": "AVERS"
+   "solution": "AVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declares to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an",
+       "at": 15,
+       "gives": "A",
+       "note": "a and an are the same article"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 18,
+         "note": "something unfinished lacks its end, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "work of the poet's",
+         "at": 29,
+         "gives": "VERSE",
+         "note": "verse is what a poet writes"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone announces that a manuscript is a poem its author never completed.",
+     "definitionFit": "To state firmly that something is true is to declare it to be so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unfinished"
+    }
+   }
   },
   {
    "number": 8,
@@ -149,7 +489,57 @@
      }
     ]
    },
-   "solution": "EASTEND"
+   "solution": "EASTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has to carry",
+       "at": 30,
+       "note": "a carrier holds something, so one piece is wrapped around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a man",
+       "at": 24,
+       "gives": "ED",
+       "note": "Ed is a man's name, short for Edward"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 43
+        },
+        {
+         "words": "gun",
+         "at": 45,
+         "gives": "STEN",
+         "note": "a Sten is a British submachine gun of the Second World War"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One district of the capital is so dangerous that men go about armed.",
+     "walkthrough": "The district is the traditionally working-class area of London beyond the old City, once known for its docks and its crime.",
+     "definitionFit": "This is the name of a district of the British capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carry"
+    }
+   }
   },
   {
    "number": 9,
@@ -163,7 +553,54 @@
     "text": "Say she doesn't have the heart to be opposed to",
     "enumeration": "6"
    },
-   "solution": "AVERSE"
+   "solution": "AVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opposed to",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Say",
+       "at": 0,
+       "gives": "AVER",
+       "note": "to aver is to state something firmly"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "doesn't have the heart",
+         "at": 8,
+         "note": "the heart of a word is its middle, so the central letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "she",
+         "at": 4
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is too soft-hearted to stand against something.",
+     "walkthrough": "'Doesn't have the heart' sounds like reluctance, but it is a literal instruction about the middle of a word.",
+     "definitionFit": "Someone who dislikes an idea and is against it is described by either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 10,
@@ -177,7 +614,35 @@
     "text": "They don't believe in buying stock",
     "enumeration": "8"
    },
-   "solution": "RUSTLERS"
+   "solution": "RUSTLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They don't believe in buying stock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They don't believe in buying stock",
+       "at": 0,
+       "note": "stock suggests shares or shop goods, but here it is livestock, and these people get it without paying"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cautious investors stay away from the stock market.",
+     "walkthrough": "In a financial paper 'stock' suggests shares. Here it is cattle, and those who don't buy it steal it.",
+     "definitionFit": "Cattle thieves take livestock and never pay for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 11,
@@ -191,7 +656,47 @@
     "text": "Yells and a cry of pain muffled by the peals",
     "enumeration": "7"
    },
-   "solution": "BELLOWS"
+   "solution": "BELLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yells",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "muffled by",
+       "at": 24,
+       "note": "to muffle something is to wrap it up, so one piece is wrapped in the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the peals",
+       "at": 35,
+       "gives": "BELLS",
+       "note": "peals are sets of bells, or their ringing"
+      },
+      {
+       "words": "a cry of pain",
+       "at": 10,
+       "gives": "OW",
+       "note": "ow is what a person says when hurt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Church bells drown the shouts of somebody who has been hurt.",
+     "definitionFit": "Both are loud shouts, the kind an angry person or a bull gives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "peals"
+    }
+   }
   },
   {
    "number": 12,
@@ -205,7 +710,56 @@
     "text": "Held up as an anti-revolutionary, indeed",
     "enumeration": "8"
    },
-   "solution": "DETAINED"
+   "solution": "DETAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Held up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "being in something means one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deed",
+       "at": 36
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "revolutionary",
+         "at": 19,
+         "note": "a revolution overturns the existing order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "anti",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been arrested for opposing the revolution.",
+     "walkthrough": "'Indeed' must be split into 'in deed', and the hyphenated 'anti-revolutionary' also comes apart, though each reads as a single word.",
+     "definitionFit": "A person who is delayed or kept from leaving has been held up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 13,
@@ -219,7 +773,68 @@
     "text": "After the upheaval, trouble's sure to follow",
     "enumeration": "6"
    },
-   "solution": "PURSUE"
+   "solution": "PURSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to follow",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "one piece comes after another, which fixes the order they are written in"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "heaval",
+         "at": 12,
+         "note": "heaving a thing over turns it about, so its letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble's",
+         "at": 20,
+         "note": "trouble is disturbance, so the letters are disturbed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sure",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once there has been turmoil, more problems are bound to come.",
+     "walkthrough": "'Upheaval' has to be split into 'up' and 'heaval' (a heaving), so that it says what to do to its own first part.",
+     "definitionFit": "To chase someone is to go after them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upheaval"
+    }
+   }
   },
   {
    "number": 14,
@@ -233,7 +848,48 @@
     "text": "In a brilliant finish, disappear right through it",
     "enumeration": "7"
    },
-   "solution": "VARNISH"
+   "solution": "VARNISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a brilliant finish",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "through it",
+       "at": 39,
+       "note": "passing through something means one piece cuts into the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disappear",
+       "at": 23,
+       "gives": "VANISH",
+       "note": "to vanish is to disappear"
+      },
+      {
+       "words": "right",
+       "at": 33,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer ends the act spectacularly by vanishing.",
+     "walkthrough": "'Brilliant finish' suggests a splendid ending; here it is a shiny surface.",
+     "definitionFit": "This glossy coating gives wood a shining surface."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "finish"
+    }
+   }
   },
   {
    "number": 15,
@@ -247,7 +903,29 @@
     "text": "Decline to exclude from one's circle of friends",
     "enumeration": "4"
    },
-   "solution": "DROP"
+   "solution": "DROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decline",
+      "at": 0,
+      "meaning": "a fall, as in prices or temperature"
+     },
+     {
+      "text": "to exclude from one's circle of friends",
+      "at": 8,
+      "meaning": "to stop seeing someone socially"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Decline to exclude' reads as refusing to shut someone out; cut it after 'Decline', which here means a fall.",
+     "definitionFit": "A fall in prices is one sense; ending a friendship with somebody is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Decline"
+    }
+   }
   },
   {
    "number": 16,
@@ -271,7 +949,30 @@
      }
     ]
    },
-   "solution": "OLDANDMILD"
+   "solution": "OLDANDMILD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the kindly granddad",
+      "at": 0,
+      "meaning": "aged and gentle, as such a grandfather would be"
+     },
+     {
+      "text": "a drink",
+      "at": 32,
+      "meaning": "a British pub mixture of two kinds of ale"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In British pubs 'old' is a strong dark ale and 'mild' a weaker, lightly hopped one; drinkers ask for the two mixed in a glass.",
+     "definitionFit": "A gentle grandfather is elderly and soft in manner; the same words order a mixture of two beers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drink"
+    }
+   }
   },
   {
    "number": 17,
@@ -295,7 +996,30 @@
      }
     ]
    },
-   "solution": "INNODOUBT"
+   "solution": "INNODOUBT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Convinced",
+      "at": 0,
+      "meaning": "completely sure"
+     },
+     {
+      "text": "where you'll find the stay-at-home",
+      "at": 15,
+      "meaning": "such a person is surely indoors, so the first word means at home and the rest means certainly"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half needs a pause after the first word: the person who never goes out is at home, surely.",
+     "definitionFit": "Someone convinced is certain; and a person who never goes out is presumably at home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Convinced"
+    }
+   }
   },
   {
    "number": 18,
@@ -309,7 +1033,48 @@
     "text": "Chased inside, conclude it's serious",
     "enumeration": "8"
    },
-   "solution": "ENGRAVED"
+   "solution": "ENGRAVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chased",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 7,
+       "note": "being inside means one piece is enclosed by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conclude",
+       "at": 15,
+       "gives": "END",
+       "note": "to conclude is to end"
+      },
+      {
+       "words": "serious",
+       "at": 29,
+       "gives": "GRAVE",
+       "note": "grave can mean serious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pursued into a building decides the danger is real.",
+     "walkthrough": "'Chased' suggests pursuit, but to chase metal is also to decorate it with a tool.",
+     "definitionFit": "Chased silver has a pattern worked into its surface with a tool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chased"
+    }
+   }
   },
   {
    "number": 19,
@@ -329,7 +1094,35 @@
      }
     ]
    },
-   "solution": "BITINGWIND"
+   "solution": "BITINGWIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An air of ferocity?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An air of ferocity?",
+       "at": 0,
+       "note": "an air is usually a manner, but here it is moving air, and its ferocity is the sharp cold it makes you feel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person has a fierce look about them.",
+     "walkthrough": "'An air of' normally means a manner or look; take 'air' literally, as weather.",
+     "definitionFit": "Bitterly cold moving air seems to attack the skin with its teeth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,7 +1136,35 @@
     "text": "What the so-and-so wind did?",
     "enumeration": "7"
    },
-   "solution": "BLASTED"
+   "solution": "BLASTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the so-and-so wind did?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the so-and-so wind did?",
+       "at": 0,
+       "note": "so-and-so stands in for a mild swear word, and that same word also says how a gale behaved"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grumbles about what a gale has done.",
+     "walkthrough": "One word does for both halves: the mild oath politely covered by 'so-and-so', and the verb for a strong wind blowing.",
+     "definitionFit": "It is a mild curse for an annoying thing, and it is what a violent gust did."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "so-and-so"
+    }
+   }
   },
   {
    "number": 20,
@@ -357,7 +1178,46 @@
     "text": "I write in the last name",
     "enumeration": "4"
    },
-   "solution": "ENID"
+   "solution": "ENID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "name",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "write in",
+       "at": 2,
+       "note": "to write something in is to insert it, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the last",
+       "at": 11,
+       "gives": "END",
+       "note": "the end is the last part"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fills in a surname on a form.",
+     "walkthrough": "'Last name' looks like a surname, but the two words part company: only 'name' is the definition.",
+     "definitionFit": "This is a woman's first name, borne by the children's author Blyton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +1231,30 @@
     "text": "Drop something you were holding in your hand",
     "enumeration": "7"
    },
-   "solution": "DISCARD"
+   "solution": "DISCARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drop",
+      "at": 0,
+      "meaning": "to throw away or get rid of"
+     },
+     {
+      "text": "something you were holding in your hand",
+      "at": 5,
+      "meaning": "a playing card that was in your hand until you threw it out"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one clumsy moment; cut it after 'Drop', and the 'hand' is a hand of cards.",
+     "definitionFit": "As a verb it means to get rid of; as a noun it is a playing card thrown out of a player's hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 22,
@@ -385,7 +1268,58 @@
     "text": "The master goes in twice to get something to eat",
     "enumeration": "6"
    },
-   "solution": "TOMATO"
+   "solution": "TOMATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something to eat",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes in",
+       "at": 11,
+       "note": "going in means one piece enters the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twice",
+         "at": 19,
+         "note": "twice means two times, so what it governs is written out two times"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "The master",
+       "at": 0,
+       "gives": "MA",
+       "note": "MA is the abbreviation for Master of Arts, a university degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of a household keeps returning to the kitchen for a snack.",
+     "walkthrough": "'Twice' seems to count the master's visits, but it applies to the little word after it.",
+     "definitionFit": "This red fruit, used in salads, is an example of food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "master"
+    }
+   }
   },
   {
    "number": 23,
@@ -399,7 +1333,57 @@
     "text": "Behind time, setting the snare outside",
     "enumeration": "6"
    },
-   "solution": "ASTERN"
+   "solution": "ASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Behind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 31,
+       "note": "being outside means one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "setting",
+         "at": 13,
+         "note": "to set things is to arrange them, so the letters go into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "snare",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "time",
+       "at": 7,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poacher is running late as they lay a trap outdoors.",
+     "walkthrough": "'Behind time' reads as 'late', but the two words are separate: the first alone is the definition.",
+     "definitionFit": "On a ship, this means at or towards the back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Behind"
+    }
+   }
   },
   {
    "number": 24,
@@ -413,7 +1397,41 @@
     "text": "Yours has the fine point",
     "enumeration": "5"
    },
-   "solution": "THINE"
+   "solution": "THINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fine",
+       "at": 14,
+       "gives": "THIN",
+       "note": "a fine thread is a thin one"
+      },
+      {
+       "words": "point",
+       "at": 19,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody admires how sharp another person's pencil is.",
+     "walkthrough": "'Fine point' suggests a sharp tip, but the point is one on the compass.",
+     "definitionFit": "This is the old word for belonging to you, when speaking to one person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 25,
@@ -427,7 +1445,29 @@
     "text": "Up to the standard of — or very nearly",
     "enumeration": "8"
    },
-   "solution": "ASGOODAS"
+   "solution": "ASGOODAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up to the standard of",
+      "at": 0,
+      "meaning": "equal in quality to something else"
+     },
+     {
+      "text": "very nearly",
+      "at": 27,
+      "meaning": "practically, as in a job that is all but finished"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The dash makes the second half sound like an afterthought weakening the first, but each half is a full definition.",
+     "definitionFit": "One sense compares quality and finds it equal; the other means practically, as in a job practically done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nearly"
+    }
+   }
   },
   {
    "number": 26,
@@ -441,7 +1481,30 @@
     "text": "Describe the tie",
     "enumeration": "4"
    },
-   "solution": "DRAW"
+   "solution": "DRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describe",
+      "at": 0,
+      "meaning": "in geometry, to describe a circle is to trace its outline"
+     },
+     {
+      "text": "the tie",
+      "at": 9,
+      "meaning": "a match that ends level"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It sounds like a request for details of someone's neckwear; the tie is a result in sport.",
+     "definitionFit": "To describe a circle is to trace it with a pencil; a tie is a game with level scores."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tie"
+    }
+   }
   },
   {
    "number": 27,
@@ -455,7 +1518,46 @@
     "text": "The very one to gain access to, for the robbery",
     "enumeration": "8"
    },
-   "solution": "THIEVERY"
+   "solution": "THIEVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the robbery",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to gain access to",
+       "at": 13,
+       "note": "gaining access means getting in, so one piece enters the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The very",
+       "at": 0
+      },
+      {
+       "words": "one",
+       "at": 9,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is the perfect building to break into for a heist.",
+     "walkthrough": "'The very one' reads as a single phrase, but 'one' has a separate job from the two words before it.",
+     "definitionFit": "Both are the crime of stealing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 28,
@@ -469,7 +1571,52 @@
     "text": "Having a sweetheart back in Sicily",
     "enumeration": "6"
    },
-   "solution": "RAGUSA"
+   "solution": "RAGUSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Sicily",
+      "at": 25,
+      "note": "a loose definition: it says only where the place is"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 20,
+       "note": "going back means the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 7
+        },
+        {
+         "words": "sweetheart",
+         "at": 9,
+         "gives": "SUGAR",
+         "note": "sugar is a term of affection, like sweetheart"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller has left a loved one behind on an Italian island.",
+     "walkthrough": "'Back in Sicily' reads as one phrase, but 'back' belongs with the words before it.",
+     "definitionFit": "This is a city in the south-east of the Italian island."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 29,
@@ -489,7 +1636,40 @@
      }
     ]
    },
-   "solution": "DIESDOWN"
+   "solution": "DIESDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abates",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "damage",
+       "at": 14,
+       "note": "damage spoils the original arrangement, so the letters end up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wind does",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gale wrecks things before it finally eases.",
+     "walkthrough": "'Does damage' reads as one phrase, but 'does' supplies letters and 'damage' is the signal.",
+     "definitionFit": "A storm that abates grows weaker until it is calm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "does"
+    }
+   }
   },
   {
    "number": 30,
@@ -503,7 +1683,29 @@
     "text": "Secured and wolfed the food",
     "enumeration": "6"
    },
-   "solution": "BOLTED"
+   "solution": "BOLTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secured",
+      "at": 0,
+      "meaning": "fastened, as a door is with a sliding bar"
+     },
+     {
+      "text": "wolfed the food",
+      "at": 12,
+      "meaning": "ate very quickly"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Secured' looks like 'got hold of', with the food as its object; it means locked.",
+     "definitionFit": "A door is fastened with a sliding metal bar; a hungry person gulps a meal down fast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Secured"
+    }
+   }
   }
  ]
 }
