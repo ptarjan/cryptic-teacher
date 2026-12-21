@@ -82,7 +82,7 @@ window_left() {
 # Rows an old-layout commit merged into a ledger file since cut finer go to their own files first.
 make_commit() {
   local sign=() tree="$1"
-  if ! git diff-tree --quiet "$3^" "$3" -- tools/data/{source_clue_wrong,source_answer_wrong,blog_disagree}/; then
+  if ! git diff-tree -r --quiet "$3^" "$3" -- tools/data/{source_clue_wrong,source_answer_wrong,blog_disagree}/; then
     tree=$(python3 "$here/legacy_table.py" --rehome "$3" "$1") || {
       echo "push_puzzle_commit: legacy_table.py --rehome failed for $(git log -1 --format=%s "$3")" >&2; return 1; }
   fi
