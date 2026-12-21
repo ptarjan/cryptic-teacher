@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -758,14 +759,55 @@
    },
    "length": 10,
    "clue": {
-    "text": "Sentimental M muddle's done for N TIS N G one in battle",
+    "text": "Sentimental muddle's done for one in battle",
     "enumeration": "10"
    },
    "solution": "TWEEDLEDUM",
-   "annotationWithheld": {
-    "why": "Held as 'Sentimental M muddle's done for N TIS N G one in battle': TWEE plus ana of MUDDLE gives the answer, but 'M' and 'N TIS N G' are OCR garble and no scan or blog gives the printed words",
-    "clue": "Sentimental M muddle's done for N TIS N G one in battle",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one in battle",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sentimental",
+       "at": 0,
+       "gives": "TWEE",
+       "note": "twee means excessively sweet or quaint"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "done for",
+         "at": 21,
+         "note": "done for means ruined, so the letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "muddle's",
+         "at": 12,
+         "gives": "MUDDLE",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soppy mix-up has finished off a soldier in combat.",
+     "walkthrough": "The battle is a nursery-rhyme one, over a rattle; Lewis Carroll retells it in Through the Looking-Glass.",
+     "definitionFit": "In the nursery rhyme he and his near-identical brother agree to have a battle over a broken rattle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "battle"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -262,7 +263,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Feeling of resentment about the party's position in the air field",
+    "text": "Feeling of resentment about the party's position in the field",
     "enumeration": "3-3",
     "separators": [
      {
@@ -272,10 +273,46 @@
     ]
    },
    "solution": "MIDOFF",
-   "annotationWithheld": {
-    "why": "Feeling of resentment about the party's position in the air field (3-3): the OCR feed has the stray word 'air' run into 'in the field' (MIFF round DO, a cricket position); no scan crop to read it off",
-    "clue": "Feeling of resentment about the party's position in the air field",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "position in the field",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Feeling of resentment",
+       "at": 0,
+       "gives": "MIFF",
+       "note": "a miff is a fit of petulance or a huffy mood"
+      },
+      {
+       "words": "the party",
+       "at": 28,
+       "gives": "DO",
+       "note": "do is an informal word for a party or social event"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone resents where a political party stands on an issue.",
+     "walkthrough": "'Party' suggests politics, but it is a social one, and the field is a cricket field.",
+     "definitionFit": "In cricket this is the fielding place on the off side, fairly straight and near the bowler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party's"
+    }
    }
   },
   {
@@ -976,13 +1013,64 @@
    },
    "length": 6,
    "clue": {
-    "text": "Particle of rubbish in the air water feature mostly"
+    "text": "Particle of rubbish in the water feature mostly"
    },
    "solution": "PROTON",
-   "annotationWithheld": {
-    "why": "Particle of rubbish in the air water feature mostly: the OCR feed has the stray words 'in the air' run into the clue (ROT in POND less its last letter); no scan crop to read it off",
-    "clue": "Particle of rubbish in the air water feature mostly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Particle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in puts one piece inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 41,
+         "note": "mostly means not quite all, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the water feature",
+         "at": 23,
+         "gives": "POND",
+         "note": "a pond is an ornamental piece of water in a garden"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "rubbish",
+       "at": 12,
+       "gives": "ROT",
+       "note": "rot is an informal word for nonsense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scrap of litter is floating about in a garden pool.",
+     "walkthrough": "'Particle of rubbish' reads as a speck of litter; the particle belongs to physics.",
+     "definitionFit": "It is the positively charged constituent of an atomic nucleus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Particle"
+    }
    }
   },
   {

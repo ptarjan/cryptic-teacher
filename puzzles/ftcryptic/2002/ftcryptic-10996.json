@@ -30,11 +30,17 @@
     "answer": "DOUBLEBED",
     "sure": 98,
     "flag": false
+   },
+   "7-down": {
+    "answer": "EXTRA",
+    "sure": 93,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -212,14 +218,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Actor's position at kick-off? fume",
+    "text": "Actor's position at kick-off?",
     "enumeration": "5"
    },
    "solution": "ONSET",
-   "annotationWithheld": {
-    "why": "Held as \"Actor's position at kick-off? fume\": the stray 'fume' belongs to the neighbouring 'perfume' clue, so the true end of the clue is not known.",
-    "clue": "Actor's position at kick-off? fume",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kick-off?",
+      "at": 20,
+      "note": "a kick-off can be the beginning of anything, not only of a football match"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ON SET",
+     "parts": [
+      {
+       "words": "Actor's position",
+       "at": 0,
+       "note": "where a film performer stands while the cameras are rolling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Where does a performer stand when the football match begins?",
+     "walkthrough": "The football is a feint: 'kick-off' is used in its general sense.",
+     "definitionFit": "Both name the moment when something begins, such as an attack or an illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kick-off"
+    }
    }
   },
   {
@@ -390,14 +420,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Minor actor needing a Iron lady",
+    "text": "Minor actor needing a raise?",
     "enumeration": "5"
    },
    "solution": "EXTRA",
-   "annotationWithheld": {
-    "why": "Held as \"Minor actor needing a Iron lady\": the end of the clue is overwritten by words from 16 across, so the wordplay or second definition is missing.",
-    "clue": "Minor actor needing a Iron lady",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minor actor",
+      "at": 0,
+      "meaning": "someone hired to be part of the crowd in a film"
+     },
+     {
+      "text": "needing a raise?",
+      "at": 12,
+      "meaning": "wanting more on top of the present pay, as in asking for a bit more"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one poorly paid performer; cut it after 'actor' and the second part points at money on top of the usual.",
+     "definitionFit": "A crowd performer in films has this name, and what a pay rise supplies is something additional."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "raise"
+    }
    }
   },
   {
@@ -573,14 +621,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Small child with sound NATURAL strength",
+    "text": "Small child with sound strength",
     "enumeration": "4"
    },
    "solution": "MITE",
-   "annotationWithheld": {
-    "why": "Held as \"Small child with sound NATURAL strength\": the stray capitals NATURAL come from an advertisement on the page, and the clue as printed is not known.",
-    "clue": "Small child with sound NATURAL strength",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small child",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MITE",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 17,
+       "note": "sound tells you to go by what the ear hears, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strength",
+       "at": 23,
+       "gives": "MIGHT",
+       "note": "might is power or force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little one is in robust health.",
+     "walkthrough": "'Sound' looks like an adjective meaning healthy; it is the instruction to listen.",
+     "definitionFit": "It is an affectionate or pitying word for a little boy or girl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -1399,14 +1478,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "Roused, fine, 2 Mark having been put to get up",
+    "text": "Roused, fine, fresh, about to get up",
     "enumeration": "5"
    },
    "solution": "WOKEN",
-   "annotationWithheld": {
-    "why": "Held as \"Roused, fine, 2 Mark having been put to get up\": words of 2 down have overwritten the middle of the clue, so the wordplay is missing.",
-    "clue": "Roused, fine, 2 Mark having been put to get up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roused",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to get up",
+         "at": 27,
+         "note": "getting up means rising, so in a Down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fresh",
+         "at": 14,
+         "gives": "NEW",
+         "note": "new and fresh both describe something just made"
+        }
+       ]
+      },
+      {
+       "words": "fine",
+       "at": 8,
+       "gives": "OK",
+       "note": "OK means all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been stirred, feels well and refreshed, and is on the point of rising.",
+     "walkthrough": "'About to get up' reads as one phrase, but it splits into two separate instructions.",
+     "definitionFit": "Someone roused has been brought out of sleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

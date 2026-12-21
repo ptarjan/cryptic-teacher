@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -269,14 +270,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "Native warriors, more Wednesday's so than half ungodly",
+    "text": "Native warriors, more than half ungodly",
     "enumeration": "4"
    },
    "solution": "IMPI",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Native warriors, more Wednesday's so than half ungodly': half of IMPIOUS gives IMPI, but 'more Wednesday's so than' has no job in any parse found and may be garbled OCR.",
-    "clue": "Native warriors, more Wednesday's so than half ungodly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Native warriors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "more than half",
+       "at": 17,
+       "note": "more than half keeps the opening letters, just over half the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ungodly",
+       "at": 32,
+       "gives": "IMPIOUS",
+       "note": "impious means lacking reverence for God"
+      },
+      {
+       "gives": "OUS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most of the local fighters have no religion.",
+     "walkthrough": "The word comes from Zulu, and four letters out of seven is the 'more than half'.",
+     "definitionFit": "It is a body of Zulu fighting men, an armed band."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ungodly"
+    }
    }
   },
   {
