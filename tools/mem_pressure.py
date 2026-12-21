@@ -16,9 +16,9 @@ So the swap rate here is the smaller of the two directions.
 `cap(state_path, alive, now)` returns (width cap or None, words). Hot: full
 avg10 AND avg60 above HOT_PSI (every task stalled at once and
 sustained: thrash, not one 10 s burst), or swap cycled (both in and out) above
-HOT_SWAPIN_MB_MIN since the last call, and only while some task really stalls
-(some avg10 or avg60 at or above QUIET_PSI): swap traffic with PSI near zero
-is not pressure, and does not refuse quiet either. While
+HOT_SWAPIN_MB_MIN since the last call, and only while the machine really stalls
+(full avg10 or avg60 at or above QUIET_FULL_PSI): swap traffic with PSI at its
+ambient level is not pressure, and does not refuse quiet either. While
 hot the cap is 3/4 of itself (of the runs alive when not yet held; never
 under 1), lowered at most once per STEP_S. Calm (not hot) for BAND_S: the cap
 rises by 1 per BAND_S. Quiet (full avg60 under QUIET_FULL_PSI, swap cycled
@@ -35,7 +35,6 @@ from pathlib import Path
 #: ambient "some" stall of 4-6% and "full" of ~3% with no swap-in (11-17, other
 #: rooms' jobs) held the cap at 1 for hours; a width-1 burn cannot lower it.
 HOT_PSI = 10.0
-QUIET_PSI = 0.5
 #: Swap-in of 1-4 MB/min (pages of a 2 GB swap touched now and then) held the
 #: burn at width 1-3 on 11-17 with memory room for 5-9 runs and half the week
 #: unspent; real thrash is hundreds of MB/min.
@@ -45,12 +44,13 @@ QUIET_S = 300
 #: Quiet needs only a low swap-in rate and full avg60 under this, not some avg10:
 #: ambient some of 0.5-2 from other rooms (11-17: some 0.58/1.63, full 0.26/0.64,
 #: swap-in 0.10 MB/min) kept the cap out of quiet at 1-2 for hours.
+#: It is also the least stall that makes swap traffic count.
 QUIET_FULL_PSI = 2.0
 #: Calm but not quiet (PSI between quiet and hot), the pressure is usually other
 #: rooms' doing and a burn held at the floor cannot lower it; raise anyway, one
 #: run per this long, so the cap never sticks at 1 for hours (11-14). One timer
 #: since the last hot reading: 11-15 the quiet and band timers reset each other
-#: as avg10 wobbled across QUIET_PSI, neither ever ran out, and the cap sat at 1
+#: as avg10 wobbled around 0.5, neither ever ran out, and the cap sat at 1
 #: for ~24h with memory room for 8-18 runs.
 BAND_S = 300
 STEP_S = 120
@@ -103,9 +103,10 @@ def step(state, psi, pswpin, alive, now, psi60=None, full=None, full60=None, psw
     st["rate"] = swap
     # a short window's burst (new runs paging in after a reload) is not thrash
     long_win = rate is not None and now - state["t"] >= 60
-    # swap traffic with no task stalling is not pressure (12-09: 86 MB/min cycled,
-    # some avg60 0.04, 5 GB available, held a burn to width 2 of 23)
-    stalled = max(psi, psi60) >= QUIET_PSI
+    # swap traffic with no real stall is not pressure (12-09: 86 MB/min cycled,
+    # some avg60 0.04, 5 GB available, held a burn to width 2 of 23; 12-21: 108
+    # MB/min, some and full about 0.5, 4.6 GB available, held one to 1 of 4)
+    stalled = max(full, full60) >= QUIET_FULL_PSI
     swap_hot = stalled and swap > HOT_SWAPIN_MB_MIN and (long_win or swap >= 3 * HOT_SWAPIN_MB_MIN or rate is None)
     hot = (full > HOT_PSI and full60 > HOT_PSI) or swap_hot
     quiet = (swap < QUIET_SWAPIN_MB_MIN or not stalled) and full60 < QUIET_FULL_PSI
@@ -201,7 +202,7 @@ def self_test():
     # 11-15: hot under a held cap cuts the cap, not the 1 run alive (was 6 -> 1)
     s, c, _ = step({"t": 0, "pswpin": 0, "cap": 6, "moved": 0}, 15.0, 0, 1, 1000, psi60=12.0)
     check("hot cuts the cap, not alive", c, 4)
-    # 11-15: avg10 wobbling across QUIET_PSI still accrues calm time and climbs
+    # 11-15: avg10 wobbling around 0.5 still accrues calm time and climbs
     s = {"t": 0, "pswpin": 0, "cap": 1, "moved": 0}
     for i in range(12):
         s, c, _ = step(s, 0.3 if i % 2 else 0.7, 0, 1, 60 * (i + 1))
@@ -214,8 +215,11 @@ def self_test():
     check("full", read_psi("some avg10=1 avg60=2\nfull avg10=3.5 avg60=1", kind="full"), 3.5)
     # swap cycling: 8192 pages = 32 MB in and out over a minute is hot with a stall
     z = {"t": 0, "pswpin": 0, "pswpout": 0}
-    s, c, _ = step(dict(z, cap=None), 0.0, 8192, 8, 60, 0.6, pswpout=8192)
+    s, c, _ = step(dict(z, cap=None), 0.0, 8192, 8, 60, 2.6, pswpout=8192)
     check("swap cycling hot", c, 6)
+    # 12-21: 108 MB/min cycled, some 0.47/0.52, full 0.47/0.51, no run alive: held to 1 of 4
+    s, c, _ = step(dict(z, cap=None), 0.47, 27648, 0, 60, 0.52, 0.47, 0.51, pswpout=27648)
+    check("swap cycling under an ambient stall is not hot", c, None)
     # 12-09: 86 MB/min cycled, some 0.00/0.04, full 0.00/0.03: no stall, not hot, and quiet
     s, c, _ = step(dict(z, cap=4, moved=0), 0.0, 22000, 8, 60, 0.04, 0.0, 0.03, pswpout=22000)
     check("swap cycling without a stall is not hot", c, 4)
@@ -247,7 +251,7 @@ def self_test():
     # a 10 MB burst over a 30 s window is 20 MB/min: not hot; 100 MB/min is
     s, c, _ = step(dict(z, cap=4, moved=0), 0.0, 3000, 8, 30, pswpout=3000)
     check("short burst holds", c, 4)
-    s, c, _ = step(dict(z, cap=4, moved=-1000), 0.6, 12000, 8, 30, pswpout=12000)
+    s, c, _ = step(dict(z, cap=4, moved=-1000), 2.6, 12000, 8, 30, pswpout=12000)
     check("huge short burst cuts", c, 3)
     return bad
 
