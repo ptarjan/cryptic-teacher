@@ -212,6 +212,8 @@ def read_done(row):
         return False  # refused as the Concise's before a masked reading was kept whole or not, and the lists beside the grid told apart (COLUMN_FIX)
     if origin_due(row):
         return False  # a corrected write read before each clue's line was asked its list (ORIGIN_FIX)
+    if page_lists_due(row):
+        return False  # read with lights whose list was not found, before the page's own columns told the Concise's lists (PAGE_LISTS)
     if pick_due(row):
         return False  # read before the Concise's lists were told from the cryptic's by the page's own facts (PICK_FIX)
     if position_due(row):
@@ -2188,6 +2190,14 @@ def origin_due(row):
 #: page_counted): a light is left blank, so the page is not filed, before it takes the Concise's.
 PAGE_LISTS = 1
 CONCISE_CLUE = 4.7
+
+
+def page_lists_due(row):
+    """Whether a ledger row asked its lights' lists and found none for some (`unproven`), read before PAGE_LISTS."""
+    return bool(row and row.get("unproven") and row.get("pageLists", 0) < PAGE_LISTS
+                and not row.get("refused") and not row.get("failed"))
+
+
 #: A clue and a printed line are one at this likeness of their letters (measured on 964 971 989 991 999 1011).
 PAGE_ALIKE = 0.75
 #: A column or a list holds this many clue numbers at least; a shorter one is never taken for the Concise's.
