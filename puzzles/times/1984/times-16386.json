@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -735,14 +736,94 @@
    },
    "length": 9,
    "clue": {
-    "text": "State gets new CIA guarantee, bumping off the leader with case. I hear",
+    "text": "State gets new CIA guarantee, bumping off the leader with ease, I hear",
     "enumeration": "9"
    },
    "solution": "NICARAGUA",
-   "annotationWithheld": {
-    "why": "Clue as held, 'State gets new CIA guarantee, bumping off the leader with case. I hear', looks garbled by OCR: an anagram of CIA plus GUARAN(TEE) gives the letters, but 'the leader with case. I hear' fits no parse and no source gives the printed text.",
-    "clue": "State gets new CIA guarantee, bumping off the leader with case. I hear",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 11,
+       "note": "new can mean made afresh, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "CIA",
+       "at": 15
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "bumping off",
+         "at": 30,
+         "note": "bumping off is slang for getting rid of, so some letters are removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "guarantee",
+         "at": 19
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 46,
+           "note": "a leader is the one at the front, so only an opening letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "the",
+           "at": 42
+          }
+         ]
+        },
+        {
+         "op": "homophone",
+         "spelt": "EE",
+         "indicators": [
+          {
+           "text": "I hear",
+           "at": 64,
+           "note": "I hear means the word is taken as it sounds, not as it is spelt"
+          }
+         ],
+         "parts": [
+          {
+           "words": "ease",
+           "at": 58,
+           "gives": "EASE",
+           "note": "said aloud this is the same as E's, more than one letter E"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country has a fresh promise from American spies, who will happily assassinate its ruler.",
+     "walkthrough": "'Bumping off the leader' reads as assassination, but it removes letters from 'guarantee': three go in all.",
+     "definitionFit": "It is a sovereign country in Central America, between Honduras and Costa Rica."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "State"
+    }
    }
   },
   {

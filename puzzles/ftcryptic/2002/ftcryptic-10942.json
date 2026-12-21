@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -83,14 +84,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Deliveries ready, but past ship-by-as",
+    "text": "Deliveries ready, but past sell-by-date?",
     "enumeration": "8"
    },
    "solution": "OVERRIPE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Deliveries ready, but past ship-by-as (8)': OVER + RIPE is clear, but the definition 'past ship-by-as' is OCR garble (probably 'past sell-by date') and no scan or search recovers it.",
-    "clue": "Deliveries ready, but past ship-by-as",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "past sell-by-date",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Deliveries",
+       "at": 0,
+       "gives": "OVER",
+       "note": "in cricket, six deliveries (balls bowled) in a row make up an over"
+      },
+      {
+       "words": "ready",
+       "at": 11,
+       "gives": "RIPE",
+       "note": "fruit that is ready to eat is ripe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Goods have arrived at the shop but are already too old to sell.",
+     "walkthrough": "'Deliveries' are balls bowled in cricket, not goods from a van: a set of six has its own name.",
+     "definitionFit": "Fruit that is too mature to be sold has gone beyond its best."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Deliveries"
+    }
    }
   },
   {
@@ -335,14 +365,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "A farmer gets cut, although SPEE active",
+    "text": "A farmer gets cut, although active",
     "enumeration": "5"
    },
    "solution": "AGILE",
-   "annotationWithheld": {
-    "why": "Clue held as 'A farmer gets cut, although SPEE active (5)': A + GILE(S) is the likely parse with 'active' the definition, but 'SPEE' is OCR garbage and the printed wording cannot be recovered.",
-    "clue": "A farmer gets cut, although SPEE active",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "active",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "gets cut",
+         "at": 9,
+         "note": "gets cut means something is shortened, so it loses a letter at its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "farmer",
+         "at": 2,
+         "gives": "GILES",
+         "note": "Farmer Giles is the traditional British nickname for a typical farmer"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man on the land is injured but keeps on working.",
+     "walkthrough": "'Farmer Giles' is a stock British name for a countryman, so 'farmer' can stand for the name alone.",
+     "definitionFit": "Someone nimble moves quickly and easily, so is lively and on the go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -678,14 +750,44 @@
    },
    "length": 10,
    "clue": {
-    "text": "Fellow one in form in train DEPTHS DRIBLE S N E S E S to end game",
+    "text": "Fellow one in form in train to end game",
     "enumeration": "10"
    },
    "solution": "SCHOOLMATE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Fellow one in form in train DEPTHS DRIBLE S N E S E S to end game (10)': SCHOOL + MATE is clear, but a run of OCR junk sits inside the clue and its printed wording cannot be recovered.",
-    "clue": "Fellow one in form in train DEPTHS DRIBLE S N E S E S to end game",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fellow one in form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "train",
+       "at": 22,
+       "gives": "SCHOOL",
+       "note": "to train someone is to school them"
+      },
+      {
+       "words": "to end game",
+       "at": 28,
+       "gives": "MATE",
+       "note": "to end a game of chess is to mate, short for checkmate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colleague in good shape is on a railway journey to finish a match.",
+     "walkthrough": "'Form' is a class of pupils in a British school, not a run of good performances, and the game is chess.",
+     "definitionFit": "In Britain a form is a class of pupils, so this is a fellow pupil."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "form"
+    }
    }
   },
   {

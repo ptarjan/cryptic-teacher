@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -705,10 +706,47 @@
     "enumeration": "4"
    },
    "solution": "ANNA",
-   "annotationWithheld": {
-    "why": "'She's spotted following a band' (4): no parse found for ANNA from 'spotted following a band'; the clue may be misread in OCR",
-    "clue": "She's spotted following a band",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 14,
+       "note": "following means coming after: the longer word is what you get when the wanted letters come after the others, so those others are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spotted",
+       "at": 6,
+       "gives": "BANDANNA",
+       "note": "this describes a bandanna, a neckerchief traditionally printed with white spots"
+      },
+      {
+       "words": "a band",
+       "at": 24,
+       "gives": "BAND",
+       "note": "a band is a strip or a group of musicians, spelt here as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is noticed walking along behind some musicians.",
+     "walkthrough": "The clue says what she becomes, not what she is: put her behind a band and the result is a spotted neckerchief.",
+     "definitionFit": "It is a woman's name, so 'she' is all the clue tells us of her."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spotted"
+    }
    }
   },
   {
