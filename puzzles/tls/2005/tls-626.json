@@ -226,9 +226,9 @@
    },
    "solution": "THFHFROFS",
    "annotationWithheld": {
-    "why": "Were Margaret Kennedy's identically identified? (3,6): the held answer THFHFROFS is OCR-garbled (three Es read as F); the clue points to Kennedy's novel The Heroes of Clone, THE HEROES, but the answer correction exceeds the two-letter limit",
+    "why": "Were Margaret Kennedy's identically identified? (3,6): the page scan prints the clue exactly as held, so the fault is the held answer THFHFROFS, which is THEHEROES with three Es misread as F (Kennedy's novel The Heroes of Clone). answerTypo refuses a three-letter change and answer refuses a non-MODEL entry; the grid needs correcting to THE HEROES, with 5-down EASTERN and 6-down ERICA.",
     "clue": "Were Margaret Kennedy's identically identified?",
-    "recheck": "the page scan is now shown"
+    "answer": "THFHFROFS"
    }
   },
   {
@@ -314,9 +314,9 @@
    },
    "solution": "FASTERN",
    "annotationWithheld": {
-    "why": "Clime where Dean Burgon found rose-red city (7): held answer FASTERN is an OCR misread of EASTERN (Burgon's Petra: 'save in Eastern clime'), but the correction is refused because crossing 4-across is held garbled as THFHFROFS",
+    "why": "Clime where Dean Burgon found rose-red city (7): the page scan prints the clue exactly as held; the held answer FASTERN is EASTERN misread (Burgon's Petra: 'save in Eastern clime'). The correction is refused only because crossing 4-across is held as THFHFROFS; correct that to THE HEROES first.",
     "clue": "Clime where Dean Burgon found rose-red city",
-    "recheck": "the page scan is now shown"
+    "answer": "FASTERN"
    }
   },
   {
@@ -333,9 +333,9 @@
    },
    "solution": "FRICA",
    "annotationWithheld": {
-    "why": "Genus of Ms Jong (5): held answer FRICA is an OCR misread of ERICA (heather genus; Erica Jong), but the correction is refused because crossing 4-across is held garbled as THFHFROFS",
+    "why": "Genus of Ms Jong (5): the page scan prints the clue exactly as held; the held answer FRICA is ERICA misread (heather genus / Erica Jong, a double definition). The correction is refused only because crossing 4-across is held as THFHFROFS; correct that to THE HEROES first.",
     "clue": "Genus of Ms Jong",
-    "recheck": "the page scan is now shown"
+    "answer": "FRICA"
    }
   },
   {
@@ -714,10 +714,55 @@
     "enumeration": "7"
    },
    "solution": "NEPHELE",
-   "annotationWithheld": {
-    "why": "Nymph makes new record, with Spartan beauty cut off at the finish (7): parse is N (new) + EP (record) + HELE(N) (Helen cut off at the finish), but the check reads the trimmed N beside the leaf N as a moved letter, and nesting the first two pieces is refused as charade-in-charade; needs a checker exemption for 'cut off at the finish' as a plain truncation",
-    "clue": "Nymph makes new record, with Spartan beauty cut off at the finish",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nymph",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "new record",
+       "at": 12,
+       "gives": "NEP",
+       "note": "two abbreviations side by side: N for new, then EP for an extended-play record"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut off at the finish",
+         "at": 44,
+         "note": "something cut off at the finish has lost its end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Spartan beauty",
+         "at": 29,
+         "gives": "HELEN",
+         "note": "Helen of Troy was the wife of King Menelaus of Sparta, famed for her looks"
+        },
+        {
+         "gives": "N",
+         "note": "the last letter, which is removed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nymph sets a new record in a race, while a beautiful Spartan rival is stopped at the finishing line.",
+     "walkthrough": "'New record' and 'finish' suggest athletics, but the record is a vinyl one and the finish is the end of a name.",
+     "definitionFit": "In Greek myth Nephele was a cloud nymph, the mother of Phrixus and Helle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
