@@ -400,7 +400,7 @@
    },
    "length": 9,
    "clue": {
-    "text": ". Inexpensive furniture? Shilling off cost, adjusted for this reason",
+    "text": "Inexpensive furniture? Shilling off cost, adjusted for this reason",
     "enumeration": "4,5",
     "separators": [
      {
@@ -410,10 +410,68 @@
     ]
    },
    "solution": "IPSOFACTO",
-   "annotationWithheld": {
-    "why": "'. Inexpensive furniture? Shilling off cost, adjusted for this reason' as held: an OCR mark opens the clue and no parse of the furniture piece gives IPSO FACTO's letters; the scan is blank and a search found no other text",
-    "clue": ". Inexpensive furniture? Shilling off cost, adjusted for this reason",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for this reason",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Inexpensive furniture",
+       "at": 0,
+       "gives": "IPSOFA",
+       "note": "a couch priced at one penny, written 1p, would be very cheap; the figure 1 is entered as the letter I"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "adjusted",
+         "at": 42,
+         "note": "something adjusted has been altered or rearranged, so these letters go into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "off",
+           "at": 32,
+           "note": "a sum off is a sum taken away, as in a discount, so something is removed here"
+          }
+         ],
+         "parts": [
+          {
+           "words": "cost",
+           "at": 36
+          },
+          {
+           "words": "Shilling",
+           "at": 23,
+           "gives": "S",
+           "note": "S is the abbreviation for shilling, an old British coin worth twelve pence"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop knocks a shilling off its cheap furniture and changes the price to match.",
+     "walkthrough": "The question mark flags a whimsical price: a seat costing one penny, '1p'. The surface suggests a sale discount, but the shilling comes off the word 'cost' itself.",
+     "definitionFit": "The Latin phrase means 'by that very fact', so it presents what follows as a consequence of what was just stated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "adjusted"
+    }
    }
   },
   {
