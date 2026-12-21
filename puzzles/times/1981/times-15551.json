@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1331,14 +1332,65 @@
    },
    "length": 8,
    "clue": {
-    "text": "Wire twisted missing in among",
+    "text": "Wire twisted missing in among 8",
     "enumeration": "8"
    },
    "solution": "TELEGRAM",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Wire twisted missing in among', gives no fodder that can make the answer: OCR has garbled the wordplay words",
-    "clue": "Wire twisted missing in among",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "twisted",
+       "at": 5,
+       "note": "something twisted is bent out of shape, so the letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing",
+         "at": 13,
+         "note": "missing means absent, so some letters are left out"
+        },
+        {
+         "text": "among",
+         "at": 24,
+         "note": "among shows that the absent letters lie scattered through the longer word, not side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "8",
+         "at": 30,
+         "gives": "REGIMENTAL",
+         "note": "8 stands for the answer to 8 across in the same puzzle, whose clue is about the colonel's unit"
+        },
+        {
+         "words": "in",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bent piece of cable has been lost amid a group of eight.",
+     "walkthrough": "'8' is a cross-reference to 8 across, so that answer is needed first. 'In' is not a joining word here: it supplies the letters that go.",
+     "definitionFit": "A wire is an old informal name for a message sent by telegraph."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wire"
+    }
    }
   }
  ]

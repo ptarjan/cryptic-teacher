@@ -35,11 +35,17 @@
     "answer": "HOTBED",
     "sure": 97,
     "flag": false
+   },
+   "8-down": {
+    "answer": "RUBY",
+    "sure": 98,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -420,14 +426,45 @@
    },
    "length": 3,
    "clue": {
-    "text": "Early in the morning, water expected, they Tuesday's solution say",
+    "text": "Early in the morning, water expected, they say",
     "enumeration": "3"
    },
    "solution": "DEW",
-   "annotationWithheld": {
-    "why": "Held as 'Early in the morning, water expected, they Tuesday's solution say': the stray words 'Tuesday's solution' ran in from the page; the rest is a homophone of DUE.",
-    "clue": "Early in the morning, water expected, they Tuesday's solution say",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early in the morning, water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DEW",
+     "indicators": [
+      {
+       "text": "they say",
+       "at": 38,
+       "note": "what people say is heard and not read, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "expected",
+       "at": 28,
+       "gives": "DUE",
+       "note": "due means expected at a certain time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People reckon the water supply will be on at daybreak.",
+     "walkthrough": "The first five words belong together: they describe water by the time of day when it is found.",
+     "definitionFit": "These are the drops of moisture that lie on the grass at dawn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expected"
+    }
    }
   },
   {
@@ -486,14 +523,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "Wax a precious KNOW MI CI stone",
+    "text": "Wax a precious stone",
     "enumeration": "4"
    },
    "solution": "RUBY",
-   "annotationWithheld": {
-    "why": "Held as 'Wax a precious KNOW MI CI stone': the stray words 'KNOW MI CI' ran in from the page; the rest is the comedian Ruby Wax and the gem.",
-    "clue": "Wax a precious KNOW MI CI stone",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wax",
+      "at": 0,
+      "meaning": "the surname of an American-born comedian and writer well known on British television"
+     },
+     {
+      "text": "a precious stone",
+      "at": 4,
+      "meaning": "a deep red gem, a variety of corundum"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is told to polish a jewel.",
+     "walkthrough": "'Wax' looks like an instruction to polish, but its capital letter belongs to a person: a comedian famous in Britain for her television interviews.",
+     "definitionFit": "It is the first name of the comedian Ms Wax, and also a red gem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wax"
+    }
    }
   },
   {
@@ -939,14 +995,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Posh car conveying father in African A province",
+    "text": "Posh car conveying father in African province",
     "enumeration": "7"
    },
    "solution": "LIMPOPO",
-   "annotationWithheld": {
-    "why": "The OCR clue reads 'Posh car conveying G E A father in African A CAN N S K province': the stray letters 'G E A' and 'A CAN N S K' ran in from the page; the rest is POP in LIMO.",
-    "clue": "Posh car conveying father in African A province",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African province",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "conveying",
+       "at": 9,
+       "note": "a vehicle conveying someone has them inside, so one piece carries the other within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Posh car",
+       "at": 0,
+       "gives": "LIMO",
+       "note": "limo is short for limousine, a large luxurious car"
+      },
+      {
+       "words": "father",
+       "at": 19,
+       "gives": "POP",
+       "note": "pop is an informal word for father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad is being driven in style through part of Africa.",
+     "walkthrough": "The container really is a vehicle with a passenger in it, so surface and mechanism match.",
+     "definitionFit": "It is the northernmost province of South Africa, named after the river on its border."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conveying"
+    }
    }
   },
   {

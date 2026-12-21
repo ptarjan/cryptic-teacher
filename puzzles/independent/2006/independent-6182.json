@@ -33,7 +33,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -818,7 +819,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "on holiday",
+    "text": "Announce she went off on holiday",
     "enumeration": "5,3,4",
     "separators": [
      {
@@ -832,10 +833,56 @@
     ]
    },
    "solution": "BREAKTHENEWS",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'on holiday': its opening words are missing, so neither the definition nor the wordplay can be read.",
-    "clue": "on holiday",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Announce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "on places one piece next to another, here added after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "holiday",
+       "at": 25,
+       "gives": "BREAK",
+       "note": "a break is a short holiday"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 18,
+         "note": "off can mean gone bad or awry, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "she went",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tell everyone that a woman has left for her vacation.",
+     "walkthrough": "'Went off on holiday' reads as one phrase; cut it so that 'off' acts on the words before it.",
+     "definitionFit": "To announce something is to be the first to tell people about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
