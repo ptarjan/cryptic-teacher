@@ -21,7 +21,10 @@ check() {  # check <what> <expected> <got>
 }
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+. "$REPO/tests/_slices.sh"
+parts 3  # each section below shares nothing with the others, and runs in one slice
 
+if part 0; then
 # The grid off the scan, cell for cell as the picture prints it.
 got=$(cd "$REPO/tools" && python3 -c "
 import trove_grid
@@ -178,7 +181,9 @@ b = json.load(open('$tmp/out2/canberra-720601.json'))
 cells = lambda p: sorted((e['number'], e['direction'], e['position']['x'], e['position']['y'], e['length']) for e in p['entries'])
 print(b['source']['gridOrigin'], cells(a) == cells(b))")
 check "no grid image: filed from the clues, rebuilt" "reconstructed True" "$got"
+fi  # part
 
+if part 1; then
 # A lost clue repaired from the readings of the clue columns: in the
 # 14 July 1967 cryptic Trove read 5-down's "(6, 4)" as "(6,\n4> , ," and
 # glued 6-down onto it. The readings (tools/fixtures/trove-repair/cache-clues,
@@ -406,7 +411,9 @@ bad = [k for k, w in acc.items() if len(w) != len(lts[k]) or (k in hand and hand
 print('ok' if not bad and st['sureClashes'] <= st['sureCrossings'] else bad)")
 [ "$got" = skip ] && echo "skip solution OCR: rapidocr-onnxruntime not installed" || \
   check "solution OCR accepts only fitting, hand-checked answers" "ok" "$got"
+fi  # part
 
+if part 2; then
 # OCR's made-up words never file. ocr_clues.suspect() names each word no
 # setter wrote -- the 30 June 1972 cryptic's "Start trom Hint" and "What
 # don't they know7", a capital inside a word, a stray mark -- and passes
@@ -677,5 +684,6 @@ got = F.vlm_reading(D(), Path('$tmp/zones'))
 print(got, calls)")
 check "vlm_reading: every zone asked in one read_all pass" \
   "{'vlm': 'zone of 5\nzone of 6\nzone of 7'} [[5, 6, 7]]" "$got"
+fi  # part
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

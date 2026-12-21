@@ -3322,22 +3322,34 @@ def reuse_page(i, apply=True):
 
 
 def reuse_verdict(i):
-    """reuse_page(i) as a worker sends it back: the stored entry's key when
-    page i can be reused, else None. A key is 64 characters; the result it
-    stands for carries the page's clue blocks and candidates."""
+    """reuse_page(i) as a worker sends it back: (the stored entry's key, its
+    indicators if the lexicon moved, else None) when page i can be reused, else
+    None. A key is 64 characters; the result it stands for carries the page's
+    clue blocks and candidates."""
     reused, key, _ = reuse_page(i, apply=False)
-    return key if reused else None
+    if not reused:
+        return None
+    return key, None if _PAGES[5][key][4] == indicator_lexicon_hash() else reused[3]
 
 
-def reused_from_store(i, key):
+def rematched(key):
+    """The stored entry's candidates matched against a lexicon that moved since
+    the entry was made, None when it did not."""
+    entry = _PAGES[5][key]
+    return None if entry[4] == indicator_lexicon_hash() else indicator_found(entry[3])
+
+
+def reused_from_store(i, key, again):
     """reuse_page(i)'s result for page i, rebuilt in the parent from the
     stored entry under `key`, which reuse_page has already passed: the same
-    tuple reuse_page returns, made from the same entry."""
+    tuple reuse_page returns, made from the same entry. `again` is
+    rematched(key), made by a worker: in the parent, one page at a time,
+    100,000 of them took 24 s of a 96 s build (run 50918759428)."""
     solved, _, meta, _, _, stored = _PAGES
     pid = solved[i][1]["id"]
     asked, digest, blocks, cands, lex, found, file_facts, abbrs = hit = stored[key]
-    if lex != indicator_lexicon_hash():  # the lexicon moved, not the page
-        found = indicator_found(cands)
+    if again is not None:  # the lexicon moved, not the page
+        found = again
         hit = (asked, digest, blocks, cands, indicator_lexicon_hash(), found, file_facts, abbrs)
     return (puzzle_paths.PUZZLE_DIR / pid / "index.html", False, blocks, found,
             showcase.with_meta(file_facts, meta.get(pid)), (key, hit, True, None))
@@ -3354,17 +3366,18 @@ def reuse_first(n):
     instead, the ~61k pages took 52s of a 92s step (run 43325878825): a key
     hashes the puzzle file and the check hashes the page on disk. So the
     checks run across the cores and each worker sends back only the key it
-    passed (reuse_verdict); the parent rebuilds those results from the store
+    passed, and the few indicators it had to match again (reuse_verdict);
+    the parent rebuilds those results from the store
     it already holds, and only the pages that fail go on to render. The same
     checks decide, so the same files come out."""
     if n:
         reuse_verdict(0)  # the lazy tables (assets, abbreviations), once, before the fork
     got, missed = {}, []
-    for i, key in enumerate(parallel.pmap(reuse_verdict, range(n), chunksize=256)):
-        if key is None:
+    for i, verdict in enumerate(parallel.pmap(reuse_verdict, range(n), chunksize=256)):
+        if verdict is None:
             missed.append(i)
         else:
-            got[i] = reused_from_store(i, key)
+            got[i] = reused_from_store(i, *verdict)
     return got, missed
 
 
@@ -3414,7 +3427,9 @@ def carry_stale(missed, limit, first):
     CARRIED_FILE.write_text("".join(f"{ids[i]}\n" for i in carry), encoding="utf-8")
     print(f"page cache: carrying {len(carry)} of {len(missed)} page(s) the code moved "
           f"(limit {limit}); the nightly renders them", file=sys.stderr)
-    return {i: reused_from_store(i, adoptable[i]) for i in carry}, render
+    indicator_found([])  # the lexicon, read once, before the fork
+    again = parallel.pmap(rematched, [adoptable[i] for i in carry], chunksize=256)
+    return {i: reused_from_store(i, adoptable[i], found) for i, found in zip(carry, again)}, render
 
 
 #: Where each render worker leaves its running totals (set by render_timed() before the fork; None

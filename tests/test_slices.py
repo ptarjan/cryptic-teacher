@@ -3,8 +3,8 @@
 #
 #     python3 tests/test_slices.py
 #
-# tests/_slices.py (Python, `# ci-part` fences) and tests/_slices.js (sections under `if (part())`) cut
-# the long scripts; tests/test_ci_coverage.js holds the shards to running every slice. Here each script
+# tests/_slices.py (Python, `# ci-part` fences), tests/_slices.js (sections under `if (part())`) and
+# tests/_slices.sh (sections under `if part K`) cut the long scripts; tests/test_ci_coverage.js holds the shards to running every slice. Here each script
 # that is cut is cut as CI does it, and what the slices keep is held against the whole script.
 import collections
 import json
@@ -83,6 +83,46 @@ for p in sorted(TESTS.glob("test_*.js")):
     check(f"{p.name}: it has a section for each slice", True, sections >= n)
     loose = [i for i, line in enumerate(source.splitlines(), 1) if re.match(r"(check|assert)\(|\{$", line)]
     check(f"{p.name}: no check stands outside a section", [], loose)
+
+# The shell half: which parts the real helper runs, and that every check of a script it cuts is in one.
+
+
+def shell(code, spec=None):
+    env = {k: v for k, v in os.environ.items() if k != "CI_SLICE"} | ({"CI_SLICE": spec} if spec else {})
+    return subprocess.run(["bash", "-uc", ". ./_slices.sh; " + code], cwd=TESTS, env=env, text=True, capture_output=True)
+
+
+def outside(source):
+    """The lines that hold a check outside every `if part K; then` ... `fi  # part`, and the parts' numbers."""
+    loose, numbers, within = [], [], False
+    for i, line in enumerate(source.splitlines(), 1):
+        opens = re.match(r"if part (\d+); then$", line)
+        if opens:
+            loose += [i] if within else []
+            within = True
+            numbers.append(int(opens.group(1)))
+        elif line == "fi  # part":
+            within = False
+        elif re.search(r"(^|\s)check [^<\s]", line) and not within and not line.startswith("#"):
+            loose.append(i)
+    return loose + (["the last part never ends"] if within else []), numbers
+
+
+check("a shell check outside a part is caught", ([1], [0]), outside('check "a" 1 1\nif part 0; then\ncheck "b" 1 1\nfi  # part\n'))
+check("a part with no number ends the script", 2, shell("parts 3; if part; then :; fi; echo on").returncode)
+check("a slice of another count ends the script", 2, shell("parts 3; echo on", "0/4").returncode)
+cut_shell = [(p, re.search(r"^parts (\d+)\b", p.read_text(encoding="utf-8"), re.M)) for p in sorted(TESTS.glob("test_*.sh"))]
+cut_shell = [(p, int(m.group(1))) for p, m in cut_shell if m]
+check("the Trove test is one of the shell scripts cut", True, "test_file_trove_puzzles.sh" in [p.name for p, _ in cut_shell])
+for p, n in cut_shell:
+    loose, numbers = outside(p.read_text(encoding="utf-8"))
+    code = f"parts {n}; for k in {' '.join(map(str, numbers))}; do if part $k; then echo $k; fi; done"
+    ran = lambda spec=None: [int(k) for k in shell(code, spec).stdout.split()]
+    check(f"{p.name}: every check is in a part", [], loose)
+    check(f"{p.name}: every part runs when it is not cut", numbers, ran())
+    slices = [ran(f"{i}/{n}") for i in range(n)]
+    check(f"{p.name} in {n}: every part runs in exactly one slice", sorted(numbers), sorted(k for s in slices for k in s))
+    check(f"{p.name}: every slice has a part", True, all(slices))
 
 if fails:
     sys.exit(f"{fails} failed")

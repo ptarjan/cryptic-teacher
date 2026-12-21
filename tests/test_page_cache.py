@@ -229,6 +229,20 @@ for lex in ({"anagram": {"WILDLY": 3}}, {"anagram": {"WILD": 1}, "container": {"
         sys.exit(f"test_page_cache: re-matched candidates under {lex} are not a fresh render's")
 if not B.indicator_found(cands, lexicon={"anagram": {"WILDLY": 3}}):
     sys.exit("test_page_cache: the candidates matched nothing")
+# A worker matches a moved entry's candidates again (rematched) and the parent
+# puts them in its result and its entry; an unmoved entry's stand as stored.
+B.indicator_lexicon = lambda: {"anagram": {"WILDLY": 3}}
+try:
+    now = B.indicator_lexicon_hash()
+    entry = lambda lex: ((), "digest", {}, cands, lex, {"stored": 1}, {"tags": []}, ())
+    B._PAGES = [(pf, {"id": "cryptic-30000"})], [(None, None)], {}, True, "fp", {"moved": entry("old"), "same": entry(now)}
+    want = B.indicator_found(cands)
+    for k, found in (("moved", want), ("same", {"stored": 1})):
+        got = B.reused_from_store(0, k, B.rematched(k))
+        if got[3] != found or got[5][1][5] != found or got[5][1][4] != now:
+            sys.exit(f"test_page_cache: the {k} entry's indicators are {got[3]}, not {found}")
+finally:
+    B.indicator_lexicon, B._PAGES = real, None
 # /indicators/ lists only words with an example clue to click.
 real_roles = B.role_lexicon
 B.indicator_lexicon = lambda: {"anagram": {"WILDLY": 3, "NOVEL": 2}}

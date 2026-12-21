@@ -182,7 +182,7 @@ if (shardIds.length >= 2) {
     `the shards hold ${placed.length} scripts and slices and the globs matched ${want.length}`);
   Object.entries(SLICED).forEach(([f, n]) => {
     const own = fs.readFileSync(path.join(ROOT, f), "utf8")
-      .match(f.endsWith(".js") ? /require\("\.\/_slices\.js"\)\.parts\((\d+)\)/ : /_slices\.start\(__file__, globals\(\)(?:, slices=(\d+))?\)/);
+      .match(f.endsWith(".js") ? /require\("\.\/_slices\.js"\)\.parts\((\d+)\)/ : f.endsWith(".sh") ? /^parts (\d+)\b/m : /_slices\.start\(__file__, globals\(\)(?:, slices=(\d+))?\)/);
     assert(files.includes(f) && own && Number(own[1] || 3) === n,
       `tools/ci_shards.js deals ${f} in ${n} slices, and the script cuts itself in ${own && (own[1] || 3)}`);
   });
