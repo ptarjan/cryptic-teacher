@@ -69,6 +69,31 @@ check("an answerTypo whose answer is not the correction is refused",
 typos, problems = run(puzzle(), fill(across="MALE", typo=("MALE", WHY)))
 check("a rewrite of more than a slip is refused", not typos and any("at most 2" in x for x in problems))
 
+
+
+def misread(printed, answer, crossings):
+    """The fill `answer` over the scan's `printed`, crossed by the down lights `crossings` ({cell: word})."""
+    def entry(n, direction, x, word, solution):
+        return {"number": n, "direction": direction, "length": len(word), "solution": solution,
+                "position": {"x": x, "y": 0}, "clue": {"text": "x"}}
+    p = {"id": "times-99999", "source": {"retrievedFrom": "newspaper"},
+         "solutions": {"model": "test", "printed": {"1-across": printed}},
+         "entries": [entry(1, "across", 0, printed, printed)]
+         + [entry(i + 1, "down", i, w, "") for i, w in crossings.items()]}
+    why = f"the wordplay builds {answer}; the scan's {printed} is a misread of the blurred word"
+    return run(p, {"1-across": {"answer": answer, "definition": "x", "answerTypo": [answer, why]},
+                   **{f"{i + 1}-down": {"answer": w, "definition": "x"} for i, w in crossings.items()}})
+
+
+typos, problems = misread("HANOI", "MAHDI", {0: "MET", 2: "HEN", 4: "INK"})
+check("a three-letter misread two crossings contradict is accepted", problems == [] and list(typos) == ["1-across"])
+typos, problems = misread("ARAKING", "DRIVING", {1: "RED", 3: "VAT", 5: "NIL"})
+check("so is one a single crossing contradicts with most letters kept", problems == [] and list(typos) == ["1-across"])
+typos, problems = misread("HANOI", "MAHDI", {4: "INK"})
+check("a three-letter change no crossing asks for is refused", not typos and any("at most 2" in x for x in problems))
+typos, problems = misread("HANOI", "MAHDI", {0: "MET", 2: "NET", 4: "INK"})
+check("nor may a crossing hold another letter", not typos and problems != [])
+
 typos, problems = run(puzzle(), fill(down="CAT"))
 check("a correction the fill's blank crossing contradicts is refused",
       not typos and any("crossing 1-down has C there" in x for x in problems))

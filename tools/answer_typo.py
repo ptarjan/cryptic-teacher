@@ -18,9 +18,20 @@ TYPO_LETTERS = 2
 EVIDENCE_FLOOR = 40
 
 
-def answer_typo_problems(puzzle, eid, corrected, served, fixes):
+def misread_fits(served, corrected, refuted):
+    """Whether a scan's `served` may be a misread of `corrected` past TYPO_LETTERS: `refuted` is
+    how many of its changed letters a crossing light contradicts. Two contradictions show the
+    held word cannot stand (HANOI for MAHDI); one is enough when most letters still agree
+    (ARAKING for DRIVING). None, or one with most letters changed, is another answer."""
+    kept = sum(a == b for a, b in zip(served, corrected, strict=True))
+    return refuted >= 2 or (refuted == 1 and 2 * kept > len(served))
+
+
+def answer_typo_problems(puzzle, eid, corrected, served, fixes, misread=False):
     """What stops `served` at `eid` being filed as the paper's misprint of
-    `corrected`, with `fixes` ({entry id: letters}) the batch's corrections."""
+    `corrected`, with `fixes` ({entry id: letters}) the batch's corrections.
+    `misread`: `served` was read off a scan, where a blurred word can lose more
+    letters than a misprint does, so misread_fits judges a longer change."""
     entry = {entry_id(e): e for e in puzzle["entries"]}[eid]
     if not served:
         return ["names an answer the paper never printed: a model's fill is "
@@ -32,9 +43,6 @@ def answer_typo_problems(puzzle, eid, corrected, served, fixes):
     changed = [i for i, (a, b) in enumerate(zip(served, corrected, strict=True)) if a != b]
     if not changed:
         return [f"{corrected} is what the grid already holds"]
-    if len(changed) > TYPO_LETTERS:
-        return [(f"{corrected} changes {len(changed)} letters of the printed {served}; a "
-                 f"misprint is at most {TYPO_LETTERS}, so re-read the wordplay")]
     grid = {}
     for e in puzzle["entries"]:
         word = fixes.get(entry_id(e)) or letters(e.get("solution"))
@@ -42,15 +50,21 @@ def answer_typo_problems(puzzle, eid, corrected, served, fixes):
             for cell, ch in zip(corroborate.cells(e), word, strict=True):
                 grid.setdefault(cell, []).append((entry_id(e), ch))
     mine = corroborate.cells(entry)
+    refuted = sum(bool(grid.get(mine[i])) and all(ch != served[i] for _, ch in grid[mine[i]]) for i in changed)
+    if len(changed) > TYPO_LETTERS and not (misread and misread_fits(served, corrected, refuted)):
+        return [(f"{corrected} changes {len(changed)} letters of the printed {served}; a "
+                 f"misprint is at most {TYPO_LETTERS}, so re-read the wordplay"
+                 + (". A scan's misread may change more only where crossings contradict the held word: at two "
+                    "letters, or at one with most letters kept" if misread else ""))]
     return [f"its letter {i + 1} becomes {corrected[i]}, but crossing {other} has {ch} there"
             for i in changed for other, ch in grid.get(mine[i], ()) if ch != corrected[i]]
 
 
-def judge(puzzle, eid, value, served, fixes):
+def judge(puzzle, eid, value, served, fixes, misread=False):
     """The problems with one `answerTypo` value [corrected, evidence]: the
     shape of answer_typo_problems, plus the evidence floor, held at filing so a
     short note goes back to the run instead of turning CI red."""
-    problems = answer_typo_problems(puzzle, eid, fixes[eid], served, fixes)
+    problems = answer_typo_problems(puzzle, eid, fixes[eid], served, fixes, misread)
     if len(value[1].strip()) < EVIDENCE_FLOOR:
         problems.append(f"the evidence {value[1]!r} is under {EVIDENCE_FLOOR} characters: say what "
                         f"the grid prints and why the wordplay builds {fixes[eid]}")

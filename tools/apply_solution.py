@@ -346,7 +346,7 @@ def answer_typos(puzzle, raw, fill, sources=None):
             served = blog_served(filled, eid, fixed, sources)
             if not served:
                 continue
-        found = answer_typo.judge(filled, eid, claims[eid], served, fixes)
+        found = answer_typo.judge(filled, eid, claims[eid], served, fixes, misread=bool(printed.get(eid)))
         problems += [f"{eid}: answerTypo {p}" for p in found]
         if not found:
             accepted[eid] = (served, fixed, claims[eid][1])
