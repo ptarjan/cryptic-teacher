@@ -103,6 +103,8 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
     await ev("document.querySelector('.tabbar a[data-tab=puzzles]').click()");
     const note = await until("/offline/.test(document.getElementById('picker-note').textContent) && document.getElementById('picker-note').textContent", 20000);
     assert(note && note.includes(`${second} puzzles saved on this device`), "offline, the Library says it lists the saved puzzles: " + note);
+    // The older saved puzzles' rows are read off the device after the first draw.
+    await until(`document.querySelectorAll('#picker-list li').length + Number((document.getElementById('picker-more').textContent.match(/(\\d+) more match/) || [0, 0])[1]) >= ${ready}`, 20000);
     const list = await ev(`(() => {
       const li = [...document.querySelectorAll('#picker-list li')];
       const below = Number((document.getElementById('picker-more').textContent.match(/(\\d+) more match/) || [0, 0])[1]);

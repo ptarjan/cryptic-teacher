@@ -801,6 +801,9 @@
     // A chosen feature says what it means: choosing it is the asking.
     const tagInfo = (INDEX.tags || {})[($("picker-tag") || {}).value || ""];
     const offlineNow = !!offlineList();
+    // Offline the plain list is every saved puzzle, and the older ones' rows are not among the
+    // newest that the boot starts with: they come off the device (sw.js holds them), and this draws again.
+    if (offlineNow && !listFull()) loadAllNow();
     setHTML($("picker-note"), offlineNow
       ? `You’re offline: these are the ${offlineFiles.size} puzzle${offlineFiles.size === 1 ? "" : "s"} saved on this device.`
       : tagInfo ? esc(tagInfo.blurb) : "");
