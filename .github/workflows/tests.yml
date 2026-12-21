@@ -60,11 +60,56 @@ jobs:
       run:
         shell: bash .github/offline.sh {0}
     steps:
+      # The whole tree as the last deploy left it, one compressed file (.github/workflows/snapshot.yml):
+      # mounted, not unpacked, under an overlay that takes this job's writes, and brought to this
+      # commit by writing only what was pushed since. Without one, the git store and the shims are restored instead.
+      - &restore-snapshot
+        name: Restore the snapshot
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/ct-snapshot/tree.sqfs
+          key: tree-snapshot-${{ github.sha }}
+          restore-keys: tree-snapshot-
+      - &open-snapshot
+        name: Open the snapshot
+        id: snapshot
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          image=$HOME/ct-snapshot/tree.sqfs
+          [ -s "$image" ] || { echo "no snapshot: the git store and the shims are restored instead"; exit 0; }
+          sudo mkdir -p /ct/tree /ct/over/up /ct/over/work
+          sudo chown -R "$(id -u):$(id -g)" /ct/over
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          # read-tree, not checkout: a checkout asks the server for each unchanged neighbour of a changed
+          # puzzle, whose blobs the image leaves out (tools/ci_snapshot.sh). It writes the same files.
+          up_to_date() {
+            cd "$GITHUB_WORKSPACE"
+            git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" &&
+            timeout 60 git -c protocol.version=2 -c "http.extraheader=AUTHORIZATION: basic $auth" \
+              fetch -q --no-tags --no-recurse-submodules --depth=1 origin "+$GITHUB_SHA:refs/remotes/origin/master" &&
+            timeout 60 git read-tree --reset -u refs/remotes/origin/master &&
+            git update-ref refs/heads/master refs/remotes/origin/master &&
+            [ -z "$(GIT_NO_LAZY_FETCH=1 timeout 60 git status --porcelain)" ]
+          }
+          if sudo mount -t squashfs -o loop,ro "$image" /ct/tree && sudo mount -t overlay overlay \
+              -o lowerdir=/ct/tree,upperdir=/ct/over/up,workdir=/ct/over/work "$GITHUB_WORKSPACE"; then
+            packed=$(cat "$GITHUB_WORKSPACE/.git/refs/ct/base")
+            if ( up_to_date ); then
+              echo "open=true" >> "$GITHUB_OUTPUT"
+              echo "the tree of $packed, brought to $GITHUB_SHA"
+              exit 0
+            fi
+            sudo umount -l "$GITHUB_WORKSPACE"
+          fi
+          echo "::warning::the snapshot could not be used: the git store and the shims are restored instead"
       # pages.yml saves its object store; a restore fetches only what was pushed since
       # (the same script as its own; tests/test_ci_checkout.sh tests that one). The
       # network is needed here, so `shell: bash`.
       - &restore-git
         name: Restore the git store
+        if: steps.snapshot.outputs.open != 'true'
         uses: actions/cache/restore@v5
         with:
           path: |
@@ -75,6 +120,7 @@ jobs:
           restore-keys: git-store-
       - &checkout
         name: Check out
+        if: steps.snapshot.outputs.open != 'true'
         shell: bash
         env:
           TOKEN: ${{ github.token }}
@@ -166,6 +212,8 @@ jobs:
       run:
         shell: bash .github/offline.sh {0}
     steps:
+      - *restore-snapshot
+      - *open-snapshot
       - *restore-git
       - *checkout
       - uses: ./.github/actions/setup
@@ -223,6 +271,8 @@ jobs:
       run:
         shell: bash .github/offline.sh {0}
     steps:
+      - *restore-snapshot
+      - *open-snapshot
       - *restore-git
       - *checkout
       # The deploy's four big stores, restored beside the steps below as pages.yml does it
@@ -233,15 +283,16 @@ jobs:
         shell: bash
         env:
           SHA: ${{ github.sha }}
+          OPEN: ${{ steps.snapshot.outputs.open }}   # the snapshot holds the shims
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
-          restore shims puzzle-shims .shim-cache.tar 1
+          [ "$OPEN" = true ] || CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
           # The index waits for those two; the pages and the cards, started with them, took
           # half the disk and made the shims' unpacking 52 s, not 22.
           # A page's key says whether its social card is on disk: without the deploy's
           # cards restored beside the pages, every page misses. Cards are never drawn here.
-          { bash tools/bg_job.sh wait -q restore-shims || true
+          { [ "$OPEN" = true ] || bash tools/bg_job.sh wait -q restore-shims || true
             restore pages seo-pages .page-cache.tar 1
             restore cards og-all og; } < /dev/null > /dev/null 2>&1 &
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
@@ -266,8 +317,9 @@ jobs:
       - name: Build the corpus index
         env:
           STORE_STATS: "1"
+          SHIMS: ${{ steps.snapshot.outputs.open != 'true' && 'shims' || '' }}
         run: |
-          bash tools/cache_bg.sh wait restore rows shims
+          bash tools/cache_bg.sh wait restore rows $SHIMS
           bash tools/ci_corpus_index.sh
       # The passes of earlier pushes and of the nightly: read together, and only this
       # job's own kind is written, so neither overwrites the other's.
@@ -318,12 +370,14 @@ jobs:
     strategy:
       fail-fast: false   # a red shard must not hide a second one
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]   # with this suite's other jobs, the fast tier's and a deploy's: the 20 GitHub runs at once
     timeout-minutes: 45
     defaults:
       run:
         shell: bash .github/offline.sh {0}
     steps:
+      - *restore-snapshot
+      - *open-snapshot
       - *restore-git
       - *checkout
       - uses: ./.github/actions/setup
@@ -335,6 +389,7 @@ jobs:
       - uses: ./.github/actions/corpus-index
         with:
           build: "0"
+          shims: ${{ steps.snapshot.outputs.open != 'true' && '1' || '0' }}
       # The deploy's clue index (tools/clue_index.py, by git blob): without it each script that asks
       # which puzzles share a clue read all ~111k files first (test_scan_reread: 134 s).
       - uses: actions/cache/restore@v5

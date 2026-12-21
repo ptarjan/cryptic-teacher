@@ -49,7 +49,8 @@ case "${1:-}" in
     if [ ! -f "$2" ]; then
       echo "cache_tar: no $2 (a cold cache)"; exit 0
     fi
-    n=$(tar -xvf "$2" | wc -l)
+    # CT_SHIMS_JS_ONLY: without the shims' gzipped copies, which only the deploy ships (half the files).
+    n=$(tar -xvf "$2" ${CT_SHIMS_JS_ONLY:+--exclude='*.js.gz'} | wc -l)
     rm -f "$2"   # not shipped, and ~200MB of disk
     echo "cache_tar: $n file(s) from $2"
     ;;

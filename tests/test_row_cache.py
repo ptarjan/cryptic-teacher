@@ -319,6 +319,23 @@ for module, fn, kw in [("fetch_puzzle", fetch_puzzle.index_row, {"roots": {"inde
     for when in ("cold", "warm"):
         check(f"{module}.{fn.__name__} rows through the cache, {when}", row_cache.cached_map(module, fn, few, **kw), want)
 
+# A whole-corpus pass checks its stored rows with index_deps_now(), which reads the sidecars' folders, the queue
+# and the answer table once: it has to answer what index_row_deps() answers, for every kind of puzzle there is.
+import blog_store
+import shape_queue as _sq_now
+_odd = {pid for pid, _ in list(fetch_puzzle.SOURCE_ANSWER_WRONG)[:20]} | set(list(blog_store.files())[:20]) | set(list(_sq_now._listed_by_puzzle())[:20])
+_mixed = few + [p for p in real_all if p.stem in _odd]
+with puzzle_paths.holding(), _sq_now.steady():
+    puzzle_paths.relatives(real_all, puzzle_paths.PUZZLE_DIR.parent)
+    _now = fetch_puzzle.index_deps_now()
+    check("index_deps_now() answers as index_row_deps() does", [_now(p, {"id": p.stem}) for p in _mixed],
+          [fetch_puzzle.index_row_deps(p, {"id": p.stem}) for p in _mixed])
+check("(on puzzles with a sidecar, a queue row and a corrected answer among them)",
+      [any(fetch_puzzle.index_row_deps(p, {"id": p.stem})[i] for p in _mixed) for i in (0, 3, 4)], [True, True, True])
+check("a pass's keys are the keys asked one at a time",
+      row_cache._keys("some code", {p: "b10b" for p in few}), {p: row_cache._key("some code", p, "b10b") for p in few})
+check("the listings held for a pass are let go after it", puzzle_paths._SNAPSHOT, None)
+
 # The shape detectors (about 400 definitions: shape_queue.verdict and what it runs) are not in an index
 # row's code key: only a puzzle the repair queue lists can have a verdict, and its row carries their
 # key in its deps. So a rule edit moves the verdict's key and the listed rows' deps, never the row key.

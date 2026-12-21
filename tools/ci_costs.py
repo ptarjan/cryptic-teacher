@@ -14,7 +14,7 @@ import re
 import sys
 from pathlib import Path
 
-GROUP = re.compile(r"##\[group\](tests/\S+) \((\d+)s, exit")
+GROUP = re.compile(r"##\[group\](tests/\S+(?: \d+/\d+)?) \((\d+)s, exit")
 ROW = re.compile(r'^  "(tests/[^"]+)": (\d+),$', re.M)
 MIN_SECONDS = 20  # quicker ones are DEFAULT_COST's business
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +33,7 @@ def main():
         text = path.read_text(encoding="utf-8")
         start = text.index("const COST = {\n") + len("const COST = {\n")
         end = text.index("};", start)
-        held = {n: int(s) for n, s in ROW.findall(text[start:end]) if (ROOT / n).exists()}
+        held = {n: int(s) for n, s in ROW.findall(text[start:end]) if (ROOT / n.split(" ")[0]).exists()}
         secs = {**held, **secs}
     rows = [f'  "{n}": {s},\n' for n, s in sorted(secs.items(), key=lambda kv: (-kv[1], kv[0])) if s >= MIN_SECONDS]
     if args.write:

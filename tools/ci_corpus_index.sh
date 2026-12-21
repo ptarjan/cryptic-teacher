@@ -7,6 +7,7 @@
 set -euo pipefail
 export CT_ROW_TIMES=1
 export CT_VIEW_SPOOL=1
+export CT_SHIMS_JS_ONLY=1   # no test reads the deploy's .js.gz copies
 : "${RUNNER_TEMP:=${TMPDIR:-/tmp}}"
 STORE_STATS=${STORE_STATS:-}
 

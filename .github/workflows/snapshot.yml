@@ -1,0 +1,82 @@
+# The tree as one file system image for tests.yml's jobs to mount (tools/ci_snapshot.sh says why),
+# made from what the last deploy saved: its git store and its puzzle shims. After a deploy, never
+# part of one, so the site does not wait for it. An older image is no wrong one: a job's checkout
+# brings the tree to its own commit, and the index build makes again the shims that moved.
+name: Pack the tree for the tests
+
+on:
+  workflow_run:
+    workflows: ["Build and deploy the site"]
+    types: [completed]
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write  # tools/prune_caches.py deletes the image this one replaces
+
+concurrency:
+  group: tree-snapshot
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    name: pack
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # A deploy ends every ~15 minutes; an image that old costs a job a second or two of fetching.
+      - name: Ask how old the image is
+        id: age
+        run: |
+          made=$(gh cache list -R "$GITHUB_REPOSITORY" --key tree-snapshot- --sort created_at --order desc --limit 1 --json createdAt --jq '.[0].createdAt // empty')
+          echo "the newest image: ${made:-none}"
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ] && [ -n "$made" ] && [ $(( $(date +%s) - $(date -d "$made" +%s) )) -lt 2700 ]; then
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Restore the git store
+        if: steps.age.outputs.fresh != 'true'
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            .git/objects
+            .git/shallow
+            .git/refs/ct
+          key: git-store-${{ github.sha }}
+          restore-keys: git-store-
+      - name: Check out
+        if: steps.age.outputs.fresh != 'true'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          timeout 360 git -c protocol.version=2 -c "http.extraheader=AUTHORIZATION: basic $auth" \
+            fetch --no-tags --no-recurse-submodules --depth=1 origin "+$GITHUB_SHA:refs/remotes/origin/master"
+          git -c checkout.workers=0 checkout -q --force -B master refs/remotes/origin/master
+      - name: Restore the puzzle shims
+        if: steps.age.outputs.fresh != 'true'
+        uses: actions/cache/restore@v5
+        with:
+          path: .shim-cache.tar
+          key: puzzle-shims-${{ github.sha }}
+          restore-keys: puzzle-shims-
+      - name: Pack
+        if: steps.age.outputs.fresh != 'true'
+        run: |
+          CT_SHIMS_JS_ONLY=1 bash tools/cache_tar.sh unpack .shim-cache.tar
+          bash tools/ci_snapshot.sh pack "$HOME/ct-snapshot/tree.sqfs"
+      - name: Save the image
+        if: steps.age.outputs.fresh != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ~/ct-snapshot/tree.sqfs
+          key: tree-snapshot-${{ github.sha }}
+      - name: Drop the image it replaces
+        if: steps.age.outputs.fresh != 'true'
+        run: python3 tools/prune_caches.py superseded "tree-snapshot-$GITHUB_SHA"

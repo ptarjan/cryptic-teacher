@@ -50,7 +50,14 @@ const COST = {
 };
 const DEFAULT_COST = 3;
 
-const cost = (f) => COST[f] || DEFAULT_COST;
+// The scripts whose slices (tests/_slices.py) are dealt out one by one, as "<script> <i>/<n>": side by
+// side on one runner the queue's five were 160 s of a shard, each waiting for the others' cores.
+// Any other sliced script starts its own slices.
+const SLICED = { "tests/test_edition_queue.py": 5 };
+const deal = (files) => files.flatMap((f) => (SLICED[f]
+  ? Array.from({ length: SLICED[f] }, (_, i) => `${f} ${i}/${SLICED[f]}`) : [f]));
+
+const cost = (f) => COST[f] || (COST[f.split(" ")[0]] || 0) / 2 || DEFAULT_COST;
 
 // `load`: what each shard already carries.
 function shards(files, count, load = []) {
@@ -73,12 +80,12 @@ function lateSet() {
 // index and end last; the early ones then level the shards.
 function parts(files, count) {
   const set = lateSet();
-  const late = shards(files.filter((f) => set.has(f)), count);
+  const late = shards(deal(files.filter((f) => set.has(f))), count);
   const load = late.map((s) => s.reduce((sum, f) => sum + cost(f), 0));
-  return { late, early: shards(files.filter((f) => !set.has(f)), count, load) };
+  return { late, early: shards(deal(files.filter((f) => !set.has(f))), count, load) };
 }
 
-module.exports = { shards, parts, lateSet };
+module.exports = { shards, parts, lateSet, SLICED };
 
 if (require.main === module) {
   const [index, count] = process.argv.slice(2).map(Number);
@@ -96,6 +103,6 @@ if (require.main === module) {
   // `early` or `late` as a third argument: only the scripts off, or on, tests/needs_index.txt.
   const part = process.argv[4];
   if (part && part !== "early" && part !== "late") { console.error("ci_shards: the part is early or late"); process.exit(2); }
-  const mine = (part ? parts(files, count)[part] : shards(files, count))[index];
+  const mine = (part ? parts(files, count)[part] : shards(deal(files), count))[index];
   if (mine.length) console.log(mine.join("\n"));
 }

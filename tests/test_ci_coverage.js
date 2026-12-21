@@ -29,7 +29,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { parts, lateSet } = require("../tools/ci_shards.js");
+const { parts, lateSet, SLICED } = require("../tools/ci_shards.js");
 const ROOT = path.join(__dirname, "..");
 const WORKFLOWS = path.join(ROOT, ".github/workflows");
 
@@ -159,10 +159,18 @@ if (shardIds.length >= 2) {
     assert(!seen.has(f), `${f} is in two shards, so the suite pays for it twice`);
     seen.add(f);
   });
-  files.forEach((f) => assert(seen.has(f),
+  // A script dealt out by its slices has to have every one of them placed, and the script has to
+  // be cut in that many: tests/_slices.py runs a fenced part only in the slice its number names.
+  const want = files.flatMap((f) => (SLICED[f] ? Array.from({ length: SLICED[f] }, (_, i) => `${f} ${i}/${SLICED[f]}`) : [f]));
+  want.forEach((f) => assert(seen.has(f),
     `${f} is matched by the globs but lands in no shard, so it runs nowhere`));
-  assert(placed.length === files.length,
-    `the shards hold ${placed.length} scripts and the globs matched ${files.length}`);
+  assert(placed.length === want.length,
+    `the shards hold ${placed.length} scripts and slices and the globs matched ${want.length}`);
+  Object.entries(SLICED).forEach(([f, n]) => {
+    const own = fs.readFileSync(path.join(ROOT, f), "utf8").match(/_slices\.start\(__file__, globals\(\)(?:, slices=(\d+))?\)/);
+    assert(files.includes(f) && own && Number(own[1] || 3) === n,
+      `tools/ci_shards.js deals ${f} in ${n} slices, and the script cuts itself in ${own && (own[1] || 3)}`);
+  });
 }
 
 /* --- one check name carries the verdict --- */
