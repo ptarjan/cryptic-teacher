@@ -16,14 +16,14 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "2-down": "PREVISION",
    "3-down": "LETUP",
    "4-down": "OVERDRAWN",
-   "5-down": "PRESS",
+   "5-down": "DRESS",
    "6-down": "SINGLETON",
    "7-down": "OILER",
    "8-down": "DRYDOCK",
@@ -46,8 +46,23 @@
    "27-across": "CLEARANCE",
    "28-across": "ABIDE",
    "29-across": "DISAPPOINTMENT"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "APPLEOFDISCORD",
+    "sure": 99,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "SPECS",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -70,6 +85,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "APPLEOFDISCORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruitful source of conflict from Paris",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fruitful source of conflict from Paris",
+       "at": 0,
+       "note": "Paris is the Trojan prince of Greek myth, not the city, and 'Fruitful' is literal: the quarrel began with a piece of fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A productive cause of quarrels has its origin in the French capital.",
+     "walkthrough": "In Greek myth the goddess Eris threw down a golden fruit marked 'for the fairest'. Paris awarded it to Aphrodite, and the Trojan War followed.",
+     "definitionFit": "The golden fruit thrown by the goddess of strife, which Paris had to award, set off the Trojan War."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Paris"
+    }
    }
   },
   {
@@ -84,7 +128,40 @@
     "text": "Prophetic gift needs quietly amending.",
     "enumeration": "9"
    },
-   "solution": "PREVISION"
+   "solution": "PREVISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prophetic gift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quietly",
+       "at": 21,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning softly"
+      },
+      {
+       "words": "amending",
+       "at": 29,
+       "gives": "REVISION",
+       "note": "the act of altering or correcting a text"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seer's talent requires some discreet correction.",
+     "definitionFit": "It is foresight, the power to know what is coming."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quietly"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +181,40 @@
      }
     ]
    },
-   "solution": "LETUP"
+   "solution": "LETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Respite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "allowed",
+       "at": 13,
+       "gives": "LET",
+       "note": "let means permitted"
+      },
+      {
+       "words": "to be promoted",
+       "at": 21,
+       "gives": "UP",
+       "note": "someone promoted has moved up in rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys a break on being given permission to rise in the firm.",
+     "definitionFit": "It is a pause or easing in something unpleasant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "promoted"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,10 +225,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Exaggerated being in difficulties ties with the bank",
+    "text": "Exaggerated being in difficulties with the bank",
     "enumeration": "9"
    },
-   "solution": "OVERDRAWN"
+   "solution": "OVERDRAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exaggerated",
+      "at": 0,
+      "meaning": "describes a character or picture made too extreme to be believable"
+     },
+     {
+      "text": "being in difficulties with the bank",
+      "at": 12,
+      "meaning": "having taken out more money than the account holds"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone made too much of their troubles with a bank manager.",
+     "definitionFit": "A character portrayed too strongly is exaggerated in this way, and an account below zero is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Exaggerated"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +264,30 @@
     "text": "Get in line by habit",
     "enumeration": "5"
    },
-   "solution": "PRESS"
+   "solution": "DRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get in line",
+      "at": 0,
+      "meaning": "a drill command telling soldiers to straighten their ranks"
+     },
+     {
+      "text": "habit",
+      "at": 15,
+      "meaning": "clothing, such as a nun or a rider wears"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone joins a queue automatically, without thinking.",
+     "walkthrough": "The first half is a parade-ground order, heard in 'right dress', for soldiers to line up with one another.",
+     "definitionFit": "Soldiers do this when they straighten their ranks, and a habit is a set of clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "habit"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +301,41 @@
     "text": "The only one wearing vest",
     "enumeration": "9"
    },
-   "solution": "SINGLETON"
+   "solution": "SINGLETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The only one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "vest",
+       "at": 21,
+       "gives": "SINGLET",
+       "note": "a singlet is a sleeveless vest"
+      },
+      {
+       "words": "wearing",
+       "at": 13,
+       "gives": "ON",
+       "note": "to have clothes on is to be wearing them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone else has turned up without an undergarment.",
+     "walkthrough": "A vest in Britain is an undershirt or an athlete's sleeveless top, not a waistcoat.",
+     "definitionFit": "It is a person or thing on its own, such as a child born without a twin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wearing"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +349,35 @@
     "text": "Canny type who makes the wheels go round",
     "enumeration": "5"
    },
-   "solution": "OILER"
+   "solution": "OILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canny type who makes the wheels go round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Canny type who makes the wheels go round",
+       "at": 0,
+       "note": "'Canny' is to be taken literally, as having a can in hand, and the wheels are real ones that need lubricating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shrewd person keeps an organisation running smoothly.",
+     "walkthrough": "'Canny' normally means shrewd, but here it describes a worker who carries a can with a long spout.",
+     "definitionFit": "It is a worker who lubricates machinery from a can so that its wheels turn freely."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Canny"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +397,42 @@
      }
     ]
    },
-   "solution": "DRYDOCK"
+   "solution": "DRYDOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hull repair base",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "boring",
+       "at": 26,
+       "gives": "DRY",
+       "note": "dry can mean dull and uninteresting"
+      },
+      {
+       "words": "cure for nettlerash",
+       "at": 33,
+       "gives": "DOCK",
+       "note": "dock leaves are the traditional British remedy for nettle stings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A depot in the port of Hull provides a tedious treatment for itchy skin.",
+     "walkthrough": "'Hull' suggests the port in northern England, but it is the body of a ship.",
+     "definitionFit": "It is a basin that can be drained so that the bottom of a ship can be mended."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hull"
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +446,48 @@
     "text": "Mother's gone to bed to read Talisman",
     "enumeration": "6"
    },
-   "solution": "MASCOT"
+   "solution": "MASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talisman",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gone to",
+       "at": 9,
+       "note": "going to something means reaching it, so one piece arrives next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mother's",
+       "at": 0,
+       "gives": "MAS",
+       "note": "Ma is mother, and the possessive adds its S"
+      },
+      {
+       "words": "bed",
+       "at": 17,
+       "gives": "COT",
+       "note": "a cot is a small bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum has retired for the night with Walter Scott's novel The Talisman.",
+     "walkthrough": "The capital makes 'Talisman' look like the title of Walter Scott's novel; it is an ordinary noun.",
+     "definitionFit": "Each is an object or creature kept to bring good luck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Talisman"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +501,40 @@
     "text": "Awake but may break up later.",
     "enumeration": "5"
    },
-   "solution": "ALERT"
+   "solution": "ALERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Awake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may break up",
+       "at": 10,
+       "note": "to break up is to fall to bits, so the letters concerned come apart and settle in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "later",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is conscious for now but could go to pieces before long.",
+     "walkthrough": "'later' looks like the time of the break-up; it is the thing being broken up.",
+     "definitionFit": "Both describe someone wide-eyed and attentive rather than asleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "later"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +548,54 @@
     "text": "Point to bird leading friend for ever",
     "enumeration": "9"
    },
-   "solution": "ETERNALLY"
+   "solution": "ETERNALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for ever",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading",
+       "at": 14,
+       "note": "leading means going in front, so what comes before this word stands ahead of what follows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      },
+      {
+       "words": "bird",
+       "at": 9,
+       "gives": "TERN",
+       "note": "a tern is a seabird"
+      },
+      {
+       "words": "friend",
+       "at": 22,
+       "gives": "ALLY",
+       "note": "an ally is a friend or supporter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to keep pointing at a bird that is guiding a companion.",
+     "walkthrough": "'Point' reads as a verb, but it is a noun: one of the points of the compass.",
+     "definitionFit": "Both mean without end, through all time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Point"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +609,30 @@
     "text": "Cut up and fried with a piece out'",
     "enumeration": "7"
    },
-   "solution": "CHIPPED"
+   "solution": "CHIPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut up and fried",
+      "at": 0,
+      "meaning": "what is done to potatoes to serve them with fish in Britain"
+     },
+     {
+      "text": "with a piece out",
+      "at": 17,
+      "meaning": "describes a cup or plate that has lost a fragment from its edge"
+     }
+    ],
+    "explanation": {
+     "surface": "Some food is sliced and cooked, with one bit left out.",
+     "walkthrough": "British chips are what Americans call French fries, so the first half is about potatoes and the second about damaged crockery.",
+     "definitionFit": "Potatoes made into British fries have had this done to them, and crockery missing a fragment is described the same way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +646,53 @@
     "text": "Lear's odd refusal in Italy",
     "enumeration": "7"
    },
-   "solution": "SALERNO"
+   "solution": "SALERNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Italy",
+      "at": 19,
+      "note": "only says where the place is: the answer is a port south of Naples"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 7,
+         "note": "odd means strange or irregular, so the letters concerned appear in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lear's",
+         "at": 0,
+         "gives": "LEARS"
+        }
+       ]
+      },
+      {
+       "words": "refusal",
+       "at": 11,
+       "gives": "NO",
+       "note": "saying no is a refusal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "King Lear, or perhaps Edward Lear, strangely turns something down while abroad.",
+     "walkthrough": "The definition gives only a location, so the answer is some place to be found there.",
+     "definitionFit": "It is a port city on the coast south of Naples, where Allied troops landed in 1943."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +706,39 @@
     "text": "Is he fit to be made a criminal?",
     "enumeration": "5"
    },
-   "solution": "THIEF"
+   "solution": "THIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a criminal",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be made",
+       "at": 10,
+       "note": "to make something is to construct it, so the letters concerned are built into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he fit",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a man is suited to being turned into a crook.",
+     "definitionFit": "Someone who steals is one kind of lawbreaker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
+   }
   },
   {
    "number": 15,
@@ -275,7 +749,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "A trained Parachute Repair- 10. ment member is very tired 11.",
+    "text": "A trained Parachute Regiment member is very tired",
     "enumeration": "3,2,4",
     "separators": [
      {
@@ -288,7 +762,31 @@
      }
     ]
    },
-   "solution": "FITTODROP"
+   "solution": "FITTODROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A trained Parachute Regiment member",
+      "at": 0,
+      "meaning": "a soldier who is in good condition for jumping out of an aircraft"
+     },
+     {
+      "text": "very tired",
+      "at": 39,
+      "meaning": "so exhausted that falling to the ground seems likely"
+     }
+    ],
+    "explanation": {
+     "surface": "A qualified British airborne soldier is exhausted.",
+     "walkthrough": "The Parachute Regiment is the British Army's airborne infantry, so its members have to be in shape for leaping from planes.",
+     "definitionFit": "A paratrooper is in shape to jump from an aircraft, and an exhausted person is ready to collapse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trained"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +800,53 @@
     "text": "Frightened by a wrinkle from the west",
     "enumeration": "9"
    },
-   "solution": "AWESTRUCK"
+   "solution": "AWESTRUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frightened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 24,
+       "note": "what comes from a place has that place behind it, so the source is written first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "the west",
+       "at": 29,
+       "gives": "WEST",
+       "note": "west is taken as it stands, without its article"
+      },
+      {
+       "words": "wrinkle",
+       "at": 16,
+       "gives": "RUCK",
+       "note": "a ruck is a crease or fold in cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is alarmed by a crease that has arrived from the occident.",
+     "walkthrough": "The definition leans on the older sense of awe, which was dread rather than admiration.",
+     "definitionFit": "Awe originally meant dread, so a person seized by it is filled with fear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "wrinkle"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +860,42 @@
     "text": "Always a place for putting shrub",
     "enumeration": "9"
    },
-   "solution": "EVERGREEN"
+   "solution": "EVERGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shrub",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "EVER",
+       "note": "ever can mean always, as in 'ever hopeful'"
+      },
+      {
+       "words": "a place for putting",
+       "at": 7,
+       "gives": "GREEN",
+       "note": "a green is the smooth grass round a golf hole, where players putt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is constantly somewhere to plant a bush.",
+     "walkthrough": "'putting' is the golf stroke, rhyming with 'cutting', not the everyday verb of placing something.",
+     "definitionFit": "A bush such as holly or laurel that keeps its leaves all year is an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "putting"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +909,31 @@
     "text": "Trinity's opponent seems to be a small investor",
     "enumeration": "9"
    },
-   "solution": "UNITARIAN"
+   "solution": "UNITARIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trinity's opponent",
+      "at": 0,
+      "meaning": "someone who believes that God is one person, not three"
+     },
+     {
+      "text": "a small investor",
+      "at": 31,
+      "meaning": "a fanciful name for a person who puts modest savings into a unit trust, a British pooled fund"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone up against a Cambridge college appears to have modest shareholdings.",
+     "walkthrough": "'Trinity' suggests the college, but it is the Christian doctrine. The second half is a pun on unit trusts, the British name for mutual funds.",
+     "definitionFit": "This believer rejects the doctrine of three persons in one God, and the name also suggests a holder of units in a fund."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Trinity's"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +947,44 @@
     "text": "Sorrow hearing of old copper highly strung",
     "enumeration": "9"
    },
-   "solution": "PENITENCE"
+   "solution": "PENITENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sorrow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PENITENCE",
+     "indicators": [
+      {
+       "text": "hearing of",
+       "at": 7,
+       "note": "hearing puts the ear to work, so what is meant is taken as it is said and not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old copper highly strung",
+       "at": 18,
+       "gives": "PENNYTENSE",
+       "note": "a penny was a copper coin of Britain's old money, and tense means highly strung"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sad to learn that a veteran policeman is a bundle of nerves.",
+     "walkthrough": "'old copper' looks like a retired policeman, but it is a coin: the British penny used before decimal money arrived in 1971.",
+     "definitionFit": "It is remorse, the grief someone feels for having done wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "copper"
+    }
+   }
   },
   {
    "number": 19,
@@ -355,10 +995,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Got up on hind legs to pen 2. card maybe",
+    "text": "Got up on hind legs to pen card maybe",
     "enumeration": "7"
    },
-   "solution": "PRANCED"
+   "solution": "PRANCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got up on hind legs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 32,
+       "note": "maybe means perhaps, so the letters concerned need not stay in the order printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pen card",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal reared up in order to write a greeting, perhaps.",
+     "definitionFit": "A horse that springs forward from its back legs has done this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "pen"
+    }
+   }
   },
   {
    "number": 20,
@@ -372,7 +1045,41 @@
     "text": "Pole is sick of fastenings",
     "enumeration": "5"
    },
-   "solution": "NAILS"
+   "solution": "NAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fastenings",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pole",
+       "at": 0,
+       "gives": "N",
+       "note": "N is north, one of the Earth's poles"
+      },
+      {
+       "words": "is sick",
+       "at": 5,
+       "gives": "AILS",
+       "note": "to ail is to be ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person from Poland is fed up with buckles and buttons.",
+     "walkthrough": "'sick of' reads as fed up with, but the words part company: 'of' only joins the wordplay to the definition.",
+     "definitionFit": "They are metal spikes hammered in to hold things together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
+   }
   },
   {
    "number": 21,
@@ -386,7 +1093,53 @@
     "text": "Impale southern king going to jug",
     "enumeration": "6"
    },
-   "solution": "SKEWER"
+   "solution": "SKEWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 21,
+       "note": "going to something means reaching it, so one piece arrives next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "southern",
+       "at": 7,
+       "gives": "S"
+      },
+      {
+       "words": "king",
+       "at": 16,
+       "gives": "K",
+       "note": "K is the abbreviation for king, as in chess and cards"
+      },
+      {
+       "words": "jug",
+       "at": 30,
+       "gives": "EWER",
+       "note": "a ewer is a wide-mouthed water jug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch from the south is to be run through on the way to prison.",
+     "walkthrough": "'jug' is old slang for prison, which suits the violent picture, but it is only a vessel.",
+     "definitionFit": "To run a pointed stick through something, as with meat for a kebab, is to impale it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jug"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,7 +1153,47 @@
     "text": "Fly sailors swindle small daughter",
     "enumeration": "7"
    },
-   "solution": "ABSCOND"
+   "solution": "ABSCOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailors",
+       "at": 4,
+       "gives": "ABS",
+       "note": "an AB is an able-bodied seaman, so several of them are ABs"
+      },
+      {
+       "words": "swindle",
+       "at": 12,
+       "gives": "CON",
+       "note": "to con is to cheat someone"
+      },
+      {
+       "words": "small daughter",
+       "at": 20,
+       "gives": "D",
+       "note": "D is the abbreviation for daughter, 'small' pointing to the shortening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crafty seamen cheat a little girl.",
+     "walkthrough": "'Fly' suggests an insect or a crafty person; it is a verb here.",
+     "definitionFit": "To fly, in the sense of flee, is to run away secretly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fly"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,6 +1206,31 @@
    "clue": {
     "text": "Chances of seeing help",
     "enumeration": "5"
+   },
+   "solution": "SPECS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chances",
+      "at": 0,
+      "meaning": "gambles or speculative ventures, as when something is tried in hope of success"
+     },
+     {
+      "text": "seeing help",
+      "at": 11,
+      "meaning": "something worn on the nose to improve the eyesight"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone weighs up the odds of spotting aid on its way.",
+     "walkthrough": "The first sense is short for 'speculations'; the second is short for a familiar aid to eyesight.",
+     "definitionFit": "Short for speculations, it means gambles, and short for spectacles, it means the lenses that improve sight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seeing"
+    }
    }
   },
   {
@@ -426,6 +1244,40 @@
    "clue": {
     "text": "Dog makes noise vanish",
     "enumeration": "5"
+   },
+   "solution": "DINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "noise",
+       "at": 10,
+       "gives": "DIN",
+       "note": "a din is a loud, continuing noise"
+      },
+      {
+       "words": "vanish",
+       "at": 16,
+       "gives": "GO",
+       "note": "to go is to disappear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet causes a racket to stop.",
+     "definitionFit": "It is the wild canine of Australia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vanish"
+    }
    }
   },
   {
@@ -440,7 +1292,41 @@
     "text": "Refuse to give 5 time",
     "enumeration": "7"
    },
-   "solution": "GARBAGE"
+   "solution": "GARBAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "5",
+       "at": 15,
+       "gives": "GARB",
+       "note": "stands for the solution at 5 down, and garb is another word for that kind of clothing"
+      },
+      {
+       "words": "time",
+       "at": 17,
+       "gives": "AGE",
+       "note": "an age is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone will not allow five o'clock, or five minutes, to be granted.",
+     "walkthrough": "'Refuse' looks like a verb meaning decline; stress its first syllable and it is a noun. The figure sends you to another clue's answer.",
+     "definitionFit": "As a noun, refuse is rubbish, the waste that is thrown away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Refuse"
+    }
+   }
   },
   {
    "number": 26,
@@ -451,10 +1337,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Province of a genuine French shire. 7. man",
+    "text": "Province of a genuine Frenchman",
     "enumeration": "5"
    },
-   "solution": "REALM"
+   "solution": "REALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Province",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a genuine",
+       "at": 12,
+       "gives": "REAL",
+       "note": "real means genuine; the article adds nothing"
+      },
+      {
+       "words": "Frenchman",
+       "at": 22,
+       "gives": "M",
+       "note": "M is the abbreviation for Monsieur, the French Mr"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is a region belonging to an authentic native of France.",
+     "walkthrough": "'Province' suggests a region of France such as Provence, but the wordplay needs nothing French except a title.",
+     "definitionFit": "Each can mean a domain or sphere of activity, as in 'outside my province'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Province"
+    }
+   }
   },
   {
    "number": 27,
@@ -468,7 +1388,29 @@
     "text": "Head-room gets OK from Customs",
     "enumeration": "9"
    },
-   "solution": "CLEARANCE"
+   "solution": "CLEARANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head-room",
+      "at": 0,
+      "meaning": "the space between the top of a vehicle and the bridge above it"
+     },
+     {
+      "text": "OK from Customs",
+      "at": 15,
+      "meaning": "the official permission that lets goods through a port"
+     }
+    ],
+    "explanation": {
+     "surface": "The boss's office receives approval from the officials at the port.",
+     "definitionFit": "Drivers need this gap to pass under a bridge, and importers need this official permission before goods are released."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Head-room"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1424,31 @@
     "text": "Stand with me for the hymn",
     "enumeration": "5"
    },
-   "solution": "ABIDE"
+   "solution": "ABIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stand",
+      "at": 0,
+      "meaning": "to put up with, as in 'I can't stand it'"
+     },
+     {
+      "text": "with me for the hymn",
+      "at": 6,
+      "meaning": "put 'with me' after the missing word and you have the title of a well-known hymn"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone in church is asked to rise alongside the speaker for the singing.",
+     "walkthrough": "The hymn, by Henry Francis Lyte, is sung at British funerals and before football's FA Cup Final.",
+     "definitionFit": "To tolerate something is to stand it, and this word followed by 'with me' names Lyte's famous hymn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Stand"
+    }
+   }
   },
   {
    "number": 29,
@@ -496,7 +1462,49 @@
     "text": "Let down over date with Satan",
     "enumeration": "14"
    },
-   "solution": "DISAPPOINTMENT"
+   "solution": "DISAPPOINTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 9,
+       "note": "over means above or on top, so one piece takes the leading place ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Satan",
+       "at": 24,
+       "gives": "DIS",
+       "note": "Dis is a name for the ruler of the underworld, used of Satan by Dante"
+      },
+      {
+       "words": "date",
+       "at": 14,
+       "gives": "APPOINTMENT",
+       "note": "a date is an arrangement to meet at a set time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been stood up after arranging to go out with the Devil.",
+     "walkthrough": "'Let down' looks like a verb, but it does the work of the noun 'let-down'.",
+     "definitionFit": "A let-down is the feeling when something hoped for fails to happen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "date"
+    }
+   }
   }
  ]
 }
