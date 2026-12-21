@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -786,10 +787,34 @@
     "enumeration": "4"
    },
    "solution": "PORN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Obscene material? Vague limit on publication, perhaps (4)': 'Vague limit on publication' gives no parse for PORN, likely OCR damage, and no reprint or blog was found",
-    "clue": "Obscene material? Vague limit on publication, perhaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obscene material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "P OR N",
+     "parts": [
+      {
+       "words": "Vague limit on publication, perhaps",
+       "at": 18,
+       "note": "the limits of the word publication are its first and last letters, and being vague leaves it open which of the two is meant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dirty books might be subject to some ill-defined form of censorship.",
+     "walkthrough": "The 'limit' sounds like censorship, but it is an end of the word 'publication', and the vagueness is over which end.",
+     "definitionFit": "It is the short informal word for sexually explicit pictures, films or writing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "limit"
+    }
    }
   },
   {
@@ -1365,10 +1390,39 @@
     "enumeration": "4"
    },
    "solution": "POSH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Elegant, expressionless and quiet (4)': SH is quiet but no clue word fairly gives PO, so 'expressionless' looks garbled, and no reprint or blog was found",
-    "clue": "Elegant, expressionless and quiet",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elegant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "expressionless",
+       "at": 9,
+       "gives": "PO",
+       "note": "po is a short form of po-faced, wearing a solemn, blank look"
+      },
+      {
+       "words": "quiet",
+       "at": 28,
+       "gives": "SH",
+       "note": "sh is what you say to ask for silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stylish shows no emotion and says nothing.",
+     "walkthrough": "The first piece is British slang: a po-faced person looks solemn and gives nothing away.",
+     "definitionFit": "Both can describe something stylish and high-class, such as a smart hotel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expressionless"
+    }
    }
   },
   {

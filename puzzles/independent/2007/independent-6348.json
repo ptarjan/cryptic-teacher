@@ -38,7 +38,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1151,14 +1152,74 @@
    },
    "length": 9,
    "clue": {
-    "text": "City in which a foreign S K Lawrence novel H (unfinished) gets Y C rewritten",
+    "text": "City in which a foreign Lawrence novel (unfinished) gets rewritten",
     "enumeration": "9"
    },
    "solution": "EINDHOVEN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'City in which a foreign S K Lawrence novel H (unfinished) gets Y C rewritten'. The stray letters S K, H and Y C look like scan garble; EIN + DH + anagram of NOVE(l) fits but the true wording is unknown.",
-    "clue": "City in which a foreign S K Lawrence novel H (unfinished) gets Y C rewritten",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a foreign",
+       "at": 14,
+       "gives": "EIN",
+       "note": "ein is the German word for a"
+      },
+      {
+       "words": "Lawrence",
+       "at": 24,
+       "gives": "DH",
+       "note": "D H Lawrence wrote Lady Chatterley's Lover"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets rewritten",
+         "at": 52,
+         "note": "to rewrite is to set down again differently, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "unfinished",
+           "at": 40,
+           "note": "something unfinished stops short, so the last letter is missing"
+          }
+         ],
+         "parts": [
+          {
+           "words": "novel",
+           "at": 33
+          },
+          {
+           "gives": "L"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An incomplete book by D H Lawrence is reworked in some town abroad.",
+     "walkthrough": "'Foreign' describes the word 'a', not Lawrence, so a German article is needed. The novelist gives only his initials.",
+     "definitionFit": "It is a city in the south of the Netherlands, home of Philips and of PSV football club."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "foreign"
+    }
    }
   },
   {

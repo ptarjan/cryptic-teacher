@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -681,14 +682,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "'c provides clothing put in baskets",
+    "text": "'e provides clothing put in baskets",
     "enumeration": "5"
    },
    "solution": "OSIER",
-   "annotationWithheld": {
-    "why": "Clue held as \"'c provides clothing put in baskets\": the opening word is garbled by OCR (perhaps a HOSIER-minus-H device), and no search finds the printed text.",
-    "clue": "'c provides clothing put in baskets",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put in baskets",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "'e",
+       "at": 0,
+       "note": "'e is a Cockney's he, so an aitch is dropped at the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "provides clothing",
+       "at": 3,
+       "gives": "HOSIER",
+       "note": "a hosier sells stockings, socks and underwear"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney outfitter supplies garments packed in hampers.",
+     "walkthrough": "The missing aitch in the first word is the signal: a tradesman who sells socks and stockings loses his in the same London accent.",
+     "definitionFit": "It is a willow whose pliant twigs are woven by basket makers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "baskets"
+    }
    }
   },
   {
@@ -766,9 +801,9 @@
    },
    "solution": "IRON",
    "annotationWithheld": {
-    "why": "Clue held as \"Smooth pair starting\": 'Smooth' defines IRON but 'pair starting' gives no parse for the remaining letters; the clue looks cut short and no search finds the full text.",
+    "why": "Clue held as 'Smooth pair starting (4)': 'Smooth' defines IRON, but 'pair starting' yields no letters of it, and the scan is cut below the across clues so the print cannot be checked.",
     "clue": "Smooth pair starting",
-    "recheck": "the page scan is now shown"
+    "answer": "IRON"
    }
   },
   {
