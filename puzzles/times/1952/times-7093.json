@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-20",
+  "check": "30 entries, 58 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "FIREGUARD",
+   "2-down": "RESTING",
+   "3-down": "GUN",
+   "4-down": "ANSERINE",
+   "5-down": "DUMDUM",
+   "6-across": "MUSK",
+   "6-down": "MISCHIEVOUS",
+   "7-down": "STIPEND",
+   "8-down": "HOUSEWARMING",
+   "9-across": "ROSINGS",
+   "9-down": "ROUGHDIAMOND",
+   "10-across": "MESTIZO",
+   "11-across": "UNITE",
+   "12-down": "ETHEREALISE",
+   "13-across": "ROUGHNESS",
+   "14-across": "HIGHHAND",
+   "15-across": "MEADOW",
+   "16-down": "MESSAGER",
+   "17-across": "IMPURE",
+   "18-down": "PENATES",
+   "19-across": "DEBONAIR",
+   "20-down": "AILMENT",
+   "21-down": "SIRRAH",
+   "22-across": "MANDARINS",
+   "23-across": "SALMI",
+   "24-across": "NATTIER",
+   "27-across": "ASKE",
+   "28-across": "HARVESTER"
+  },
+  "looked": {
+   "26-down": {
+    "answer": "EVE",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +73,41 @@
     "text": "Dismiss the sentry for protection",
     "enumeration": "9"
    },
-   "solution": "FIREGUARD"
+   "solution": "FIREGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "protection",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dismiss",
+       "at": 0,
+       "gives": "FIRE",
+       "note": "to dismiss someone from a job is to fire them"
+      },
+      {
+       "words": "the sentry",
+       "at": 8,
+       "gives": "GUARD",
+       "note": "a sentry is a soldier posted on guard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer sends away the soldier on watch, for safety's sake.",
+     "walkthrough": "The surface is military, but the protection wanted is domestic: a screen that stops sparks and children meeting at the hearth.",
+     "definitionFit": "The screen stood before a hearth keeps sparks in and children out, so it is a form of safety device."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sentry"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +121,34 @@
     "text": "Theatrically unemployed",
     "enumeration": "7"
    },
-   "solution": "RESTING"
+   "solution": "RESTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theatrically unemployed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theatrically unemployed",
+       "at": 0,
+       "note": "read this as out of work in the language of the theatre, where actors use a polite word for having no part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is out of work and making a great drama of it.",
+     "walkthrough": "'Theatrically' suggests overacting; it means in the speech of stage people, who have a gentle euphemism for being without a job.",
+     "definitionFit": "Actors who are between jobs politely say they are doing this, as though taking a break by choice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Theatrically"
+    }
+   }
   },
   {
    "number": 3,
@@ -55,10 +159,36 @@
    },
    "length": 3,
    "clue": {
-    "text": "He that gained a hundred fights. Nor ever lost an. English",
+    "text": "\"He that gained a hundred fights Nor ever lost an English ——\" (Tennyson)",
     "enumeration": "3"
    },
-   "solution": "GUN"
+   "solution": "GUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"He that gained a hundred fights Nor ever lost an English ——\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"He that gained a hundred fights Nor ever lost an English ——\" (Tennyson)",
+       "at": 0,
+       "note": "a quotation to complete: the missing word is a piece of artillery that a beaten army would leave behind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tennyson praises a commander who won every battle.",
+     "walkthrough": "The line is from Tennyson's Ode on the Death of the Duke of Wellington. The blank is the missing word; losing artillery to the enemy was a mark of defeat.",
+     "definitionFit": "Tennyson's ode on Wellington ends this line with a cannon, since capturing artillery was a proof of victory."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +202,32 @@
     "text": "Siren Ena (anag.)",
     "enumeration": "8"
    },
-   "solution": "ANSERINE"
+   "solution": "ANSERINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 10,
+       "note": "this is the standard abbreviation for anagram, telling you directly to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Siren Ena",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles sometimes gave only the letters and a label, with no definition. The word means like a goose."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +241,35 @@
     "text": "That unspeakable bullet!",
     "enumeration": "6"
    },
-   "solution": "DUMDUM"
+   "solution": "DUMDUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That unspeakable bullet!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That unspeakable bullet!",
+       "at": 0,
+       "note": "unspeakable means appallingly cruel, but it also hints at being unable to speak, a word for which is heard twice over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is outraged by a horrible kind of ammunition.",
+     "walkthrough": "The bullet expands on impact and was banned in war by the Hague Convention of 1899. 'Unspeakable' also plays on a word for being without speech.",
+     "definitionFit": "This soft-nosed bullet, named after an arsenal near Calcutta, spreads on impact and was outlawed as inhumane."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unspeakable"
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +283,35 @@
     "text": "The lost scent",
     "enumeration": "4"
    },
-   "solution": "MUSK"
+   "solution": "MUSK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lost scent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The lost scent",
+       "at": 0,
+       "note": "read this as a perfume that disappeared: a garden plant famous for its smell was reported to have become odourless everywhere around 1913"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hounds have lost the trail of the animal they are chasing.",
+     "walkthrough": "It sounds like a hunt gone cold. The scent is a plant's: gardeners reported that this once fragrant flower lost its smell worldwide just before the First World War.",
+     "definitionFit": "The garden plant Mimulus moschatus was once grown for its perfume, which mysteriously vanished from cultivated stock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lost"
+    }
+   }
   },
   {
    "number": 6,
@@ -111,10 +322,55 @@
    },
    "length": 11,
    "clue": {
-    "text": "It might, be his mice and you. French.",
+    "text": "It might be his mice and you French",
     "enumeration": "11"
    },
-   "solution": "MISCHIEVOUS"
+   "solution": "MISCHIEVOUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 21,
+       "note": "and joins a further piece on to the end of what has been made"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "It might be",
+         "at": 0,
+         "note": "might be tells you the letters that follow could form something else, so they are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his mice",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "you French",
+       "at": 25,
+       "gives": "VOUS",
+       "note": "vous is the French for you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guess at a culprit takes in a man's pet mice and a French person.",
+     "walkthrough": "No word defines the answer, though naughty mice are a fair hint. 'French' belongs with 'you': it names the language to translate into."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +384,42 @@
     "text": "Dispatch about a gratuity",
     "enumeration": "7"
    },
-   "solution": "STIPEND"
+   "solution": "STIPEND",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dispatch",
+       "at": 0,
+       "gives": "SEND",
+       "note": "to dispatch something is to send it"
+      },
+      {
+       "words": "a gratuity",
+       "at": 15,
+       "gives": "TIP",
+       "note": "a tip is a small gift of money for service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A message has been sent concerning a present of money.",
+     "walkthrough": "'Dispatch' reads as a noun, a report, but is a verb here. A gratuity is only loosely like the answer, a regular salary such as a clergyman's, so nothing defines it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 8,
@@ -139,7 +430,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "This festivity might be overdone without the use of!",
+    "text": "This festivity might be overdone without the use of 1",
     "enumeration": "5,7",
     "separators": [
      {
@@ -148,7 +439,35 @@
      }
     ]
    },
-   "solution": "HOUSEWARMING"
+   "solution": "HOUSEWARMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This festivity might be overdone without the use of 1",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This festivity might be overdone without the use of 1",
+       "at": 0,
+       "note": "1 means the answer at 1 across; without that safety device by the hearth, the home itself might be heated far too much"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party could get out of hand unless one item is used.",
+     "walkthrough": "'1' sends you to 1 across. Take the name of the party literally, as heating a home, and going without that protection could overdo it by burning the place down.",
+     "definitionFit": "It is a party given on moving into a new home, and its name taken literally suggests heating the building."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overdone"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +481,33 @@
     "text": "Where to find Lady Catherine de Bourgh",
     "enumeration": "7"
    },
-   "solution": "ROSINGS"
+   "solution": "ROSINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to find Lady Catherine de Bourgh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to find Lady Catherine de Bourgh",
+       "at": 0,
+       "note": "a literary question: name the grand house in Kent where this Jane Austen character lives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants directions to the home of a titled lady.",
+     "walkthrough": "This is a test of reading, not wordplay: Lady Catherine is Mr Darcy's overbearing aunt in Jane Austen's Pride and Prejudice.",
+     "definitionFit": "It is the Kent estate of Mr Darcy's haughty aunt in Pride and Prejudice, near Mr Collins's parsonage."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -182,7 +527,35 @@
      }
     ]
    },
-   "solution": "ROUGHDIAMOND"
+   "solution": "ROUGHDIAMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decent sort of chap though, would you cut him ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Decent sort of chap though, would you cut him ?",
+       "at": 0,
+       "note": "to cut someone is to snub them, but the word also has a jeweller's sense, which fits the literal reading of the phrase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Would you snub a man in the street if he was a good fellow?",
+     "walkthrough": "'Cut' looks like the social snub, ignoring someone you know. A jeweller cuts too, and the phrase for this good-hearted man names an unpolished gem.",
+     "definitionFit": "The phrase describes a good-hearted person lacking polished manners; literally it is a gem that has not been cut."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,7 +569,34 @@
     "text": "What's Zoë's Tim ?",
     "enumeration": "7"
    },
-   "solution": "MESTIZO"
+   "solution": "MESTIZO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What's",
+       "at": 0,
+       "note": "the question asks what can be made of the words that come next, so their letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Zoë's Tim",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what relation or occupation Tim has in Zoë's life.",
+     "walkthrough": "No word defines the answer, which old Times clues allowed. It is a Spanish word for a person of mixed European and Indigenous American descent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "What's"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,7 +610,35 @@
     "text": "Its obvious anagram does, the opposite",
     "enumeration": "5"
    },
-   "solution": "UNITE"
+   "solution": "UNITE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Its obvious anagram",
+       "at": 0,
+       "note": "an anagram is a rearrangement of letters, and the clue says outright that one is involved"
+      }
+     ],
+     "parts": [
+      {
+       "words": "does, the opposite",
+       "at": 20,
+       "gives": "UNTIE",
+       "note": "the opposite of joining things together is to undo them, or untie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A word is said to have a rearrangement that contradicts it.",
+     "walkthrough": "The clue describes the answer from the outside: swap two neighbouring letters and the meaning flips from joining to loosening. There is no separate definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -224,7 +652,56 @@
     "text": "Being a bit short Ethel has to sell something",
     "enumeration": "11"
    },
-   "solution": "ETHEREALISE"
+   "solution": "ETHEREALISE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 24,
+       "note": "has shows that one piece possesses the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Being a bit short",
+         "at": 0,
+         "note": "being short means lacking a little at the end, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ethel",
+         "at": 18
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "to sell something",
+       "at": 28,
+       "gives": "REALISE",
+       "note": "to realise an asset is to sell it and turn it into money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ethel is low on cash and must part with one of her possessions.",
+     "walkthrough": "'A bit short' suggests lack of money, but it is the name that is short. No word defines the answer, which means to make airy or spiritual."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 13,
@@ -238,7 +715,34 @@
     "text": "Simple cause of friction",
     "enumeration": "9"
    },
-   "solution": "ROUGHNESS"
+   "solution": "ROUGHNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simple cause of friction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Simple cause of friction",
+       "at": 0,
+       "note": "friction is meant in its physical sense, the resistance when one surface rubs on another, not a quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People keep falling out, and the reason is a plain one.",
+     "walkthrough": "'Friction' suggests bad feeling between people; take it as physics instead and ask what quality of a surface makes things rub.",
+     "definitionFit": "An uneven, unsmooth surface resists whatever slides over it, which is what produces rubbing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "friction"
+    }
+   }
   },
   {
    "number": 14,
@@ -258,7 +762,35 @@
      }
     ]
    },
-   "solution": "HIGHHAND"
+   "solution": "HIGHHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The one held up at school ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The one held up at school ?",
+       "at": 0,
+       "note": "held up means raised in the air, as a pupil does to attract the teacher's attention, not delayed or robbed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil has been delayed, or even robbed, on the school premises.",
+     "walkthrough": "'The one held up' looks like a person, but it is part of a person: what a child puts in the air to answer a question. The phrase also means an overbearing manner.",
+     "definitionFit": "A pupil who wants to answer raises an arm, so what is lifted in class is literally up in the air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +804,42 @@
     "text": "A plant if sweet.",
     "enumeration": "6"
    },
-   "solution": "MEADOW"
+   "solution": "MEADOW",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "if",
+       "at": 8,
+       "note": "this sets a condition: the full name appears only when another word is added, so that word must be taken off here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A plant",
+       "at": 0,
+       "gives": "MEADOWSWEET",
+       "note": "meadowsweet is a fragrant wild flower of damp ground"
+      },
+      {
+       "words": "sweet",
+       "at": 11,
+       "gives": "SWEET",
+       "note": "this word is itself the ending of the plant's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something would count as a plant provided it tasted sugary.",
+     "walkthrough": "The clue tells you what the answer becomes with 'sweet' added to its end, a tall creamy-flowered herb. Nothing defines the answer by itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "if"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,7 +853,53 @@
     "text": "The composer having fluffed it conceals his rage",
     "enumeration": "8"
    },
-   "solution": "MESSAGER"
+   "solution": "MESSAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "having fluffed it",
+       "at": 13,
+       "gives": "MESS",
+       "note": "someone who has fluffed a task has made a mess of it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "conceals",
+         "at": 31,
+         "note": "concealing something can mean disguising it, so its letters appear in a changed order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his rage",
+         "at": 40,
+         "gives": "RAGE",
+         "note": "the word rage itself supplies the letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician has made a mistake and hides his anger about it.",
+     "walkthrough": "The composer is André, a Frenchman known for the ballet Les Deux Pigeons and the operetta Véronique. 'Conceals' suggests hiding, but here it means putting in disguise.",
+     "definitionFit": "André was a French composer and conductor who wrote Les Deux Pigeons and led the premiere of Debussy's Pelléas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conceals"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,7 +913,36 @@
     "text": "The umpire doesn't look so good",
     "enumeration": "6"
    },
-   "solution": "IMPURE"
+   "solution": "IMPURE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "doesn't look so good",
+       "at": 11,
+       "note": "something not looking its best is out of its proper order, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The umpire",
+       "at": 0,
+       "gives": "UMPIRE",
+       "note": "the word umpire itself supplies the letters, without its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The match official appears to be unwell.",
+     "walkthrough": "'Doesn't look so good' signals the rearrangement and also hints at the meaning, something less than wholly good, but no separate word is left to define it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +956,43 @@
     "text": "Violent goddess swallowed by swans",
     "enumeration": "7"
    },
-   "solution": "PENATES"
+   "solution": "PENATES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed by",
+       "at": 16,
+       "note": "something swallowed ends up inside whatever ate it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swans",
+       "at": 29,
+       "gives": "PENS",
+       "note": "pens are female swans"
+      },
+      {
+       "words": "Violent goddess",
+       "at": 0,
+       "gives": "ATE",
+       "note": "Ate is the Greek goddess of mischief, ruin and reckless folly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Large white birds gulp down a fierce female deity.",
+     "walkthrough": "No word defines the answer: these were the Roman gods of the household store-cupboard, so 'goddess' is only a nudge in the right direction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "swallowed"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +1006,48 @@
     "text": "Gaiety of a good tune",
     "enumeration": "8"
    },
-   "solution": "DEBONAIR"
+   "solution": "DEBONAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gaiety",
+      "at": 0,
+      "note": "the clue gives a noun, while the usual modern word is an adjective meaning cheerful; an old noun use for a pleasant manner covers it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of",
+       "at": 7,
+       "gives": "DE",
+       "note": "de is the French for of"
+      },
+      {
+       "words": "a good",
+       "at": 10,
+       "gives": "BON",
+       "note": "bon is the French for good"
+      },
+      {
+       "words": "tune",
+       "at": 17,
+       "gives": "AIR",
+       "note": "an air is a tune or melody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful melody lifts everyone's spirits.",
+     "walkthrough": "The clue does not say that 'of' and 'good' are to be put into French. The word really did come from an Old French phrase meaning of good disposition.",
+     "definitionFit": "Someone with this quality is cheerful, light-hearted and suave, and the word was once also a noun for such a manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tune"
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +1061,34 @@
     "text": "Mental I make it",
     "enumeration": "7"
    },
-   "solution": "AILMENT"
+   "solution": "AILMENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make it",
+       "at": 9,
+       "note": "to make something is to construct it, so the letters given are the material for building a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mental I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims that a thing is all in the mind.",
+     "walkthrough": "Nothing here is a true definition: 'it' stands only for the answer, an illness, and 'Mental' merely suggests one kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mental"
+    }
+   }
   },
   {
    "number": 21,
@@ -356,7 +1102,34 @@
     "text": "Harris turns up",
     "enumeration": "6"
    },
-   "solution": "SIRRAH"
+   "solution": "SIRRAH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns up",
+       "at": 7,
+       "note": "in a down entry, turning up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Harris",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Harris arrives, perhaps unexpectedly.",
+     "walkthrough": "'Turns up' sounds like arriving; in a down light it means running upwards. The answer, an old form of address to an inferior, is not defined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 22,
@@ -370,7 +1143,30 @@
     "text": "Chinese ducks",
     "enumeration": "9"
    },
-   "solution": "MANDARINS"
+   "solution": "MANDARINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chinese",
+      "at": 0,
+      "meaning": "senior officials of the old Chinese empire, taken here as a plural noun"
+     },
+     {
+      "text": "ducks",
+      "at": 8,
+      "meaning": "small, brightly coloured waterfowl native to East Asia"
+     }
+    ],
+    "explanation": {
+     "surface": "A dish from a Chinese restaurant, or birds from the Far East.",
+     "walkthrough": "It reads as one phrase, adjective and noun; cut it in two and each word stands alone as a plural.",
+     "definitionFit": "Imperial Chinese officials had this title, and a colourful species of East Asian waterfowl shares it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chinese"
+    }
+   }
   },
   {
    "number": 23,
@@ -384,7 +1180,35 @@
     "text": "One might get one's rag out in making it",
     "enumeration": "5"
    },
-   "solution": "SALMI"
+   "solution": "SALMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might get one's rag out in making it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might get one's rag out in making it",
+       "at": 0,
+       "note": "to get one's rag out is to lose one's temper, but close the gap between 'rag' and 'out' and a kind of stew appears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A task is so annoying that anyone attempting it may lose their temper.",
+     "walkthrough": "'Get one's rag out' is British slang for losing one's temper. Run 'rag out' together and it is a ragout, a rich stew, so the thing being made is a dish.",
+     "definitionFit": "This is a rich stew of game birds, partly roasted and then finished in wine sauce: a type of ragout."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rag"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,7 +1222,30 @@
     "text": "A more deft painter",
     "enumeration": "7"
    },
-   "solution": "NATTIER"
+   "solution": "NATTIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more deft",
+      "at": 2,
+      "meaning": "the comparative of a word that can mean neat or skilful"
+     },
+     {
+      "text": "painter",
+      "at": 12,
+      "meaning": "Jean-Marc, a French portraitist at the court of Louis XV"
+     }
+    ],
+    "explanation": {
+     "surface": "An artist has a surer hand with the brush than a rival.",
+     "walkthrough": "The surface makes one skilful artist; in fact 'more deft' and 'painter' define separately. The artist is Jean-Marc, who painted the ladies of Louis XV's court.",
+     "definitionFit": "Natty can mean neat or dexterous, giving the comparative; the surname belongs to an eighteenth-century French court portraitist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deft"
+    }
+   }
   },
   {
    "number": 25,
@@ -411,6 +1258,65 @@
    "clue": {
     "text": "A palindromic vale on the way to Elgin",
     "enumeration": "7"
+   },
+   "solution": "GLENELG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A palindromic vale on the way to Elgin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "palindromic",
+       "at": 2,
+       "note": "a palindrome reads the same in both directions, which is a check on the finished word"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "vale",
+         "at": 14,
+         "gives": "GLEN",
+         "note": "a glen is a Scottish valley"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "on the way to",
+           "at": 19,
+           "note": "being on the way means only part of the journey is done, so only the opening part of the word is used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Elgin",
+           "at": 33
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A traveller in northern Scotland passes through a valley before reaching Elgin.",
+     "walkthrough": "Elgin is a town in north-east Scotland. The road is a spelling joke: travel only part of the way through its name. The whole clue also describes the Highland place.",
+     "definitionFit": "It is a village and valley in the Scottish Highlands whose name reads the same in both directions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -424,6 +1330,35 @@
    "clue": {
     "text": "A dusky girl",
     "enumeration": "3"
+   },
+   "solution": "EVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dusky girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A dusky girl",
+       "at": 0,
+       "note": "dusky is to be taken as belonging to dusk, the end of the day, a word for which is also a woman's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman has dark colouring.",
+     "walkthrough": "'Dusky' seems to describe her looks; it points to dusk, the time of day. A poetic word for that time is also the name of the first woman in the Bible.",
+     "definitionFit": "A woman's name that is also a poetic word for the end of the day, when dusk falls."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dusky"
+    }
    }
   },
   {
@@ -438,7 +1373,34 @@
     "text": "Robert the pilgrim",
     "enumeration": "4"
    },
-   "solution": "ASKE"
+   "solution": "ASKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robert the pilgrim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Robert the pilgrim",
+       "at": 0,
+       "note": "a history question: which Robert led the Pilgrimage of Grace, the northern rising of 1536 against Henry VIII?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A devout man called Robert is travelling to a holy place.",
+     "walkthrough": "The pilgrimage was a rebellion: the Pilgrimage of Grace, a Yorkshire-led protest against Henry VIII's closing of the monasteries. Its leader was a lawyer named Robert.",
+     "definitionFit": "Robert was the Yorkshire lawyer who led the Pilgrimage of Grace in 1536 and was executed for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pilgrim"
+    }
+   }
   },
   {
    "number": 28,
@@ -452,7 +1414,41 @@
     "text": "Yet he might be made to starve her",
     "enumeration": "9"
    },
-   "solution": "HARVESTER"
+   "solution": "HARVESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yet he might be made to starve her",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be made to",
+       "at": 7,
+       "note": "one thing being made into another suggests the letters can be built into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "starve her",
+       "at": 24
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man could be forced to let a woman go hungry.",
+     "walkthrough": "'Yet' points to the irony: the man meant is one who gathers in food, the last person who ought to leave anyone hungry.",
+     "definitionFit": "The man in question is a farm worker who gathers in the crops, so his starving anyone would be ironic."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "made"
+    }
+   }
   }
  ]
 }
