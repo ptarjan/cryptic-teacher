@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "THIRST",
    "1-down": "THESCORE",
@@ -50,8 +50,23 @@
    "25-across": "OFADAY",
    "31-across": "ANNEXE",
    "26-across": "PENCHANT"
+  },
+  "looked": {
+   "20-across": {
+    "answer": "CORUNNA",
+    "sure": 99,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "MORTLAKE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,43 @@
     "text": "Dryness of the first letter missing",
     "enumeration": "6"
    },
-   "solution": "THIRST"
+   "solution": "THIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dryness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "letter missing",
+       "at": 21,
+       "note": "something missing has gone, so part of the text it is attached to must be taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the first",
+       "at": 11
+      },
+      {
+       "gives": "EF"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inscription has become too dry to read its opening character.",
+     "walkthrough": "'Letter missing' applies to each word of 'the first': 'the' loses its last letter and 'first' its opening one, so a neighbouring pair drops out.",
+     "definitionFit": "A dry throat or parched feeling is what makes a person want to drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +127,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "No other books but -and the tally\" (Henry VI)",
+    "text": "\"No other books but — and the tally\" (Henry VI)",
     "enumeration": "3,5",
     "separators": [
      {
@@ -85,7 +136,33 @@
      }
     ]
    },
-   "solution": "THESCORE"
+   "solution": "THESCORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"No other books but — and the tally\" (Henry VI)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"No other books but — and the tally\" (Henry VI)",
+       "at": 0,
+       "note": "a line of Shakespeare with a gap to fill: rebel Jack Cade says how his forefathers kept accounts before printing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Shakespeare is quoted with some words left out.",
+     "walkthrough": "The dash stands for the missing words. In Henry VI Part 2 Jack Cade complains that Lord Saye has caused printing to be used.",
+     "definitionFit": "These words fill the gap in Jack Cade's speech, where notches cut on a stick served as accounts."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +176,34 @@
     "text": "Signs acrostically",
     "enumeration": "8"
    },
-   "solution": "INITIALS"
+   "solution": "INITIALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Signs acrostically",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Signs acrostically",
+       "at": 0,
+       "note": "an acrostic uses only the opening letter of each line or word, so this is someone putting a name to a document in that shortened way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puts their name to a document in the form of a puzzle poem.",
+     "walkthrough": "'Signs' could be a plural noun, but it is a verb here: what a person does to approve a page without writing the full name.",
+     "definitionFit": "To sign in this way is to write just the opening letters of your names."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Signs"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +217,29 @@
     "text": "Dapper wood",
     "enumeration": "6"
    },
-   "solution": "SPRUCE"
+   "solution": "SPRUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dapper",
+      "at": 0,
+      "meaning": "neat and smart in appearance"
+     },
+     {
+      "text": "wood",
+      "at": 7,
+      "meaning": "timber from a kind of evergreen conifer"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read as one phrase, but each is a separate definition.",
+     "definitionFit": "One sense is neat and smartly dressed; the other is the timber of a conifer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dapper"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +253,48 @@
     "text": "Nazi leader goes around South American country in a schooner",
     "enumeration": "8"
    },
-   "solution": "HESPERUS"
+   "solution": "HESPERUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a schooner",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes around",
+       "at": 12,
+       "note": "to go around something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nazi leader",
+       "at": 0,
+       "gives": "HESS",
+       "note": "Rudolf Hess was Hitler's deputy"
+      },
+      {
+       "words": "South American country",
+       "at": 24,
+       "gives": "PERU",
+       "note": "Peru is a country on the Pacific side of the continent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fugitive Nazi sails round Chile or Brazil in a small ship.",
+     "walkthrough": "The ship comes from Longfellow's poem about a wreck, in which the skipper takes his little daughter to sea.",
+     "definitionFit": "This is the ship wrecked in Longfellow's famous narrative poem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +308,35 @@
     "text": "The girl friend of Narcissus always had the last word",
     "enumeration": "4"
    },
-   "solution": "ECHO"
+   "solution": "ECHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl friend of Narcissus always had the last word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The girl friend of Narcissus always had the last word",
+       "at": 0,
+       "note": "in Greek myth this nymph could only repeat the end of what others said, so having the last word is literally true of her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The partner of a vain youth wins every argument.",
+     "walkthrough": "'Had the last word' suggests winning arguments, but in the myth it was a curse: Hera left the nymph able only to repeat what others finished saying.",
+     "definitionFit": "She is the nymph who loved Narcissus and could only repeat the final words she heard."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +350,46 @@
     "text": "The garden of Eden is in the show",
     "enumeration": "8"
    },
-   "solution": "PARADISE"
+   "solution": "PARADISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The garden of Eden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the show",
+       "at": 25,
+       "gives": "PARADE",
+       "note": "a parade is a public show or display"
+      },
+      {
+       "words": "is",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Adam and Eve's home features in a theatrical production.",
+     "walkthrough": "'Is in the show' reads as a plain statement about scenery, but its little word 'is' supplies letters.",
+     "definitionFit": "Eden is the biblical place of perfect happiness where Adam and Eve lived."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "show"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,10 +400,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Comparatively over-hast and possibly streaky",
+    "text": "Comparatively over-hasty and possibly streaky",
     "enumeration": "6"
    },
-   "solution": "RASHER"
+   "solution": "RASHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comparatively over-hasty",
+      "at": 0,
+      "meaning": "more reckless, the comparative form of an adjective"
+     },
+     {
+      "text": "possibly streaky",
+      "at": 29,
+      "meaning": "a slice of bacon, which may be of the streaky kind"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone acts too quickly and performs unevenly.",
+     "walkthrough": "'Comparatively' asks for a comparative adjective, one ending in -er. In Britain 'streaky' is bacon with alternate strips of fat and lean.",
+     "definitionFit": "One sense is more reckless than another person; the other is a slice of bacon, which can be streaky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "streaky"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,10 +438,57 @@
    },
    "length": 6,
    "clue": {
-    "text": "The bird finds ease, we hear on the river",
+    "text": "The bird finds ease, we hear, on the river",
     "enumeration": "6"
    },
-   "solution": "SWANEE"
+   "solution": "SWANEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the river",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The bird",
+       "at": 0,
+       "gives": "SWAN",
+       "note": "a swan is a large white water bird"
+      },
+      {
+       "op": "homophone",
+       "spelt": "EE",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 21,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ease",
+         "at": 15,
+         "gives": "EASE",
+         "note": "said aloud, ease is the same as the plural of the letter E, so it gives a pair of them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature relaxes on the water, by all accounts.",
+     "walkthrough": "What is heard is the name of a letter in the plural, so the solver writes the letter twice.",
+     "definitionFit": "It is the American river of Stephen Foster's song 'Old Folks at Home'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ease"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +502,48 @@
     "text": "Aircraft gets in before the exiled royalist",
     "enumeration": "6"
    },
-   "solution": "EMIGRE"
+   "solution": "EMIGRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the exiled royalist",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets in",
+       "at": 9,
+       "note": "to get in is to enter, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 17,
+       "gives": "ERE",
+       "note": "ere is an old poetic word for before"
+      },
+      {
+       "words": "Aircraft",
+       "at": 0,
+       "gives": "MIG",
+       "note": "a MiG is a Soviet-designed fighter plane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plane lands ahead of a banished supporter of the king.",
+     "walkthrough": "'Gets in before' reads as 'arrives earlier than'; split it, and 'before' is a piece of its own.",
+     "definitionFit": "The word was used for royalists who fled France during the Revolution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +557,45 @@
     "text": "Mrs. Mopp is to master personal influence",
     "enumeration": "8"
    },
-   "solution": "CHARISMA"
+   "solution": "CHARISMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "personal influence",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mrs. Mopp",
+       "at": 0,
+       "gives": "CHAR",
+       "note": "Mrs Mopp was the cleaning lady in the wartime BBC radio comedy ITMA, and a cleaner is a char"
+      },
+      {
+       "words": "is",
+       "at": 10
+      },
+      {
+       "words": "master",
+       "at": 16,
+       "gives": "MA",
+       "note": "MA is the abbreviation for Master of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cleaning lady must learn to control her power over other people.",
+     "walkthrough": "'Master' looks like a verb, but it is the holder of a university degree.",
+     "definitionFit": "It is the magnetic personal charm that lets someone sway or inspire others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "master"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +609,42 @@
     "text": "Has ability to work in a Constellation",
     "enumeration": "7"
    },
-   "solution": "CANOPUS"
+   "solution": "CANOPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a Constellation",
+      "at": 20,
+      "note": "the answer is a noun, a star that is found in a constellation"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Has ability",
+       "at": 0,
+       "gives": "CAN",
+       "note": "to have the ability to do something is to be able, so can"
+      },
+      {
+       "words": "work",
+       "at": 15,
+       "gives": "OPUS",
+       "note": "an opus is a work, especially a musical one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot is qualified to fly on a certain type of airliner.",
+     "walkthrough": "The capital letter points to the Lockheed Constellation, a propeller airliner, but the word has its ordinary astronomical sense.",
+     "definitionFit": "It is a very bright southern star, part of the group called Carina."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Constellation"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,10 +655,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Idle talk-that's the difficulty we find in Felix",
+    "text": "Idle talk — that's the difficulty we find in Felix",
     "enumeration": "8"
    },
-   "solution": "CHITCHAT"
+   "solution": "CHITCHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Idle talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "we find in",
+       "at": 34,
+       "note": "what we find in something lies within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Felix",
+       "at": 45,
+       "gives": "CAT",
+       "note": "Felix the Cat is a cartoon character of silent films"
+      },
+      {
+       "words": "the difficulty",
+       "at": 19,
+       "gives": "HITCH",
+       "note": "a hitch is a snag or problem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Felix's great fault is that he gossips.",
+     "walkthrough": "Felix looks like a man with a failing, but he is the cartoon animal.",
+     "definitionFit": "Both are names for casual gossip or small talk about nothing important."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Felix"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +713,41 @@
     "text": "Stick a notice in this place",
     "enumeration": "6"
    },
-   "solution": "ADHERE"
+   "solution": "ADHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a notice",
+       "at": 6,
+       "gives": "AD",
+       "note": "ad is short for advertisement, a public notice"
+      },
+      {
+       "words": "in this place",
+       "at": 15,
+       "gives": "HERE",
+       "note": "here means at this spot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to put up a poster on this spot.",
+     "walkthrough": "The surface is one instruction to a bill-poster, but only its first word defines the answer.",
+     "definitionFit": "To stick to a surface is to cling or hold fast to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stick"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +761,41 @@
     "text": "A short trip with the marshal in the copse",
     "enumeration": "7"
    },
-   "solution": "SPINNEY"
+   "solution": "SPINNEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the copse",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A short trip",
+       "at": 0,
+       "gives": "SPIN",
+       "note": "a spin is a brief drive for pleasure"
+      },
+      {
+       "words": "the marshal",
+       "at": 18,
+       "gives": "NEY",
+       "note": "Michel Ney was one of Napoleon's marshals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes for a quick outing among the trees with an officer.",
+     "walkthrough": "The marshal is Napoleon's, a regular visitor to crosswords, not an American lawman.",
+     "definitionFit": "Both are words for a small wood or thicket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trip"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +809,40 @@
     "text": "A stream of right and wrong combined",
     "enumeration": "4"
    },
-   "solution": "RILL"
+   "solution": "RILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stream",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "right",
+       "at": 12,
+       "gives": "R"
+      },
+      {
+       "words": "wrong",
+       "at": 22,
+       "gives": "ILL",
+       "note": "ill can mean wrong or badly, as in ill-treated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good and bad deeds flow together in one current.",
+     "walkthrough": "'Right and wrong' looks like a pair of moral opposites; 'right' is only an abbreviation, and 'combined' just says the two are joined.",
+     "definitionFit": "It is a small brook or trickle of running water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +856,12 @@
     "text": "Petty Officer's income to settle",
     "enumeration": "7"
    },
-   "solution": "COMPOSE"
+   "solution": "COMPOSE",
+   "annotationWithheld": {
+    "why": "Petty Officer's income to settle: the parse is POS (Petty Officer's) in COME, but the single printed word 'income' must be both the container indicator 'in' and the letters COME, so one word does two jobs",
+    "clue": "Petty Officer's income to settle",
+    "answer": "COMPOSE"
+   }
   },
   {
    "number": 17,
@@ -309,7 +875,56 @@
     "text": "Small boats for company transport upset Les",
     "enumeration": "8"
    },
-   "solution": "CORACLES"
+   "solution": "CORACLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small boats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "company",
+       "at": 16,
+       "gives": "CO"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 34,
+         "note": "upset means overturned, so in a down clue the piece is written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "transport",
+         "at": 24,
+         "gives": "CAR",
+         "note": "a car is a means of transport"
+        }
+       ]
+      },
+      {
+       "words": "Les",
+       "at": 40
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Les is unhappy about the little craft his firm uses to move people.",
+     "walkthrough": "'Upset' seems to describe how Les feels, but it acts on the word before it.",
+     "definitionFit": "They are little round craft of wickerwork covered with hide, traditional in Wales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +938,46 @@
     "text": "A sense of taste gets round in this hill",
     "enumeration": "8"
    },
-   "solution": "PALATINE"
+   "solution": "PALATINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this hill",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets round",
+       "at": 17,
+       "note": "to get round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A sense of taste",
+       "at": 0,
+       "gives": "PALATE",
+       "note": "a person's palate is the ability to judge flavours"
+      },
+      {
+       "words": "in",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good taste spreads through a hillside district.",
+     "walkthrough": "The little word 'in' looks like a mere joiner, but it supplies letters.",
+     "definitionFit": "It is one of the seven hills of Rome, where the emperors had their residences."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 19,
@@ -334,10 +988,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "When pronounced it ma mean a stretch",
+    "text": "When pronounced it may mean a stretch",
     "enumeration": "8"
    },
-   "solution": "SENTENCE"
+   "solution": "SENTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When pronounced it may mean a stretch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When pronounced it may mean a stretch",
+       "at": 0,
+       "note": "pronounced here is what a judge does in court, and a stretch is slang for time in prison"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A word, spoken aloud, seems to signify an expanse.",
+     "walkthrough": "'Pronounced' looks like a signal for a word that sounds like another, but it is the formal act of a judge in court.",
+     "definitionFit": "A judge pronounces it on a convicted person, who may then serve a stretch in prison."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stretch"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,6 +1032,33 @@
    "clue": {
     "text": "Where Sir John Moore fell in battle",
     "enumeration": "7"
+   },
+   "solution": "CORUNNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Sir John Moore fell in battle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Sir John Moore fell in battle",
+       "at": 0,
+       "note": "asks for the Spanish port where the British general was killed in January 1809 during the Peninsular War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A British general meets his death on the battlefield.",
+     "walkthrough": "This is a history question with no letter play: Charles Wolfe's poem on the general's burial made the place famous to British readers.",
+     "definitionFit": "The British general was killed there in 1809, defending the Spanish port against the French."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -364,7 +1073,48 @@
     "text": "Infrequent association of two regiments",
     "enumeration": "4"
    },
-   "solution": "RARE"
+   "solution": "RARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Infrequent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "association of",
+       "at": 11,
+       "note": "an association brings members together, so the pieces are joined side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two regiments",
+       "at": 26,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, the first of the pair of army units"
+      },
+      {
+       "words": "two regiments",
+       "at": 26,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, the second of the pair of army units"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two army units seldom meet each other.",
+     "walkthrough": "Both units belong to the British Army, and crosswords use their initials constantly.",
+     "definitionFit": "Something infrequent is seldom seen or uncommon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "association"
+    }
+   }
   },
   {
    "number": 22,
@@ -375,10 +1125,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "Class gets at general lay-on of proposed publication",
+    "text": "Class gets at general lay-out of proposed publication",
     "enumeration": "6"
    },
-   "solution": "FORMAT"
+   "solution": "FORMAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "general lay-out of proposed publication",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 6,
+       "note": "to get something is to acquire it, so one piece has the next added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Class",
+       "at": 0,
+       "gives": "FORM",
+       "note": "a form is a class in a British school"
+      },
+      {
+       "words": "at",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils tackle the design of a planned magazine.",
+     "walkthrough": "'Gets at' looks like one phrase, meaning to criticise, but 'at' supplies its own letters.",
+     "definitionFit": "It is the size, shape and arrangement of a book or magazine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Class"
+    }
+   }
   },
   {
    "number": 23,
@@ -392,7 +1181,40 @@
     "text": "Broken portal causes tour of inspection",
     "enumeration": "6"
    },
-   "solution": "PATROL"
+   "solution": "PATROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tour of inspection",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Broken",
+       "at": 0,
+       "note": "something broken is in pieces, so the letters are put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "portal",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smashed door makes someone go round checking the building.",
+     "walkthrough": "'Broken portal' looks like a damaged doorway, but the first word signals an anagram.",
+     "definitionFit": "It is the round a guard or policeman makes to check that all is well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broken"
+    }
+   }
   },
   {
    "number": 24,
@@ -406,7 +1228,48 @@
     "text": "Lawsuit for one in a London suburb",
     "enumeration": "6"
    },
-   "solution": "ACTION"
+   "solution": "ACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lawsuit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a London suburb",
+       "at": 19,
+       "gives": "ACTON",
+       "note": "Acton is a district of west London"
+      },
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody living on the edge of London is being taken to court.",
+     "walkthrough": "'One' looks like a resident of the suburb, but it is only the numeral.",
+     "definitionFit": "Both are names for legal proceedings brought in a court."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 25,
@@ -433,7 +1296,33 @@
      "ephemeridae"
     ]
    },
-   "solution": "OFADAY"
+   "solution": "OFADAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such creatures are ephemeridae",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such creatures are ephemeridae",
+       "at": 0,
+       "note": "ephemeridae are mayflies, whose name comes from the Greek for a very short life; the phrase wanted tells how long they last"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naturalist gives the scientific name of a family of insects.",
+     "walkthrough": "The scientific name holds the hint: 'ephemeral' has the same Greek root, and these insects barely outlive their first flight as adults.",
+     "definitionFit": "Mayflies proverbially live for only twenty-four hours, and the phrase describes such short-lived things."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -447,7 +1336,41 @@
     "text": "Liking for a swan song",
     "enumeration": "8"
    },
-   "solution": "PENCHANT"
+   "solution": "PENCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a swan",
+       "at": 11,
+       "gives": "PEN",
+       "note": "a pen is a female swan"
+      },
+      {
+       "words": "song",
+       "at": 18,
+       "gives": "CHANT",
+       "note": "a chant is a simple repeated song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys a last farewell performance.",
+     "walkthrough": "'Swan song' reads as one phrase, a final performance; split it, and the bird and the music are separate.",
+     "definitionFit": "Both mean a taste or fondness for something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swan"
+    }
+   }
   },
   {
    "number": 27,
@@ -461,7 +1384,41 @@
     "text": "The gull gets other birds on the way up",
     "enumeration": "4"
    },
-   "solution": "SKUA"
+   "solution": "SKUA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The gull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on the way up",
+       "at": 26,
+       "note": "on the way up means rising, so in a down clue the piece is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "other birds",
+       "at": 14,
+       "gives": "AUKS",
+       "note": "auks are diving seabirds of northern waters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seabird snatches smaller birds as it climbs.",
+     "definitionFit": "It is a large predatory seabird, related to the gulls, that robs others of their food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gets"
+    }
+   }
   },
   {
    "number": 28,
@@ -474,6 +1431,35 @@
    "clue": {
     "text": "The end of a university row",
     "enumeration": "8"
+   },
+   "solution": "MORTLAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The end of a university row",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The end of a university row",
+       "at": 0,
+       "note": "row here is what oarsmen do, so this is the finish of the annual Boat Race between Oxford and Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrel on campus is finally settled.",
+     "walkthrough": "The 'row' looks like a quarrel but is done with oars: the Oxford and Cambridge crews race along the Thames from Putney in west London.",
+     "definitionFit": "The Oxford and Cambridge Boat Race finishes at this place on the Thames in west London."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "row"
+    }
    }
   },
   {
@@ -488,7 +1474,45 @@
     "text": "Fasten one on the wheel.",
     "enumeration": "6"
    },
-   "solution": "PINION"
+   "solution": "PINION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the wheel",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fasten",
+       "at": 0,
+       "gives": "PIN",
+       "note": "to pin something is to fix it in place"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "on",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mechanic is told to attach a part to a car's wheel.",
+     "walkthrough": "'Fasten' also happens to define the answer as a verb, to bind the arms, but it is needed for the first piece; the definition is at the other end.",
+     "definitionFit": "It is a small cogwheel that engages with a larger gear or a rack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fasten"
+    }
+   }
   },
   {
    "number": 30,
@@ -502,7 +1526,48 @@
     "text": "Charm for one over fifty in a Southern sea",
     "enumeration": "8"
    },
-   "solution": "TALISMAN"
+   "solution": "TALISMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Southern sea",
+       "at": 28,
+       "gives": "TASMAN",
+       "note": "the Tasman Sea lies between Australia and New Zealand"
+      },
+      {
+       "words": "one over fifty",
+       "at": 10,
+       "gives": "LI",
+       "note": "one more than fifty is fifty-one, LI in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody of fifty-one enjoys the appeal of cruising in warm waters.",
+     "walkthrough": "'One over fifty' looks like a person's age; it is a number to be written in Roman numerals.",
+     "definitionFit": "Both can be a small object carried to bring luck or ward off evil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Charm"
+    }
+   }
   },
   {
    "number": 31,
@@ -516,7 +1581,47 @@
     "text": "Additional building for the girl before the river",
     "enumeration": "6"
    },
-   "solution": "ANNEXE"
+   "solution": "ANNEXE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Additional building",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 33,
+       "note": "before means ahead of, so one piece is written first and the other follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the girl",
+       "at": 24,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      },
+      {
+       "words": "the river",
+       "at": 40,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman has an extension put up beside the water.",
+     "definitionFit": "It is an extension or a separate block added to a main building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
+   }
   }
  ]
 }
