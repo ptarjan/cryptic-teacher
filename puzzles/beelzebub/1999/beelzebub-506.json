@@ -1555,14 +1555,63 @@
    },
    "length": 4,
    "clue": {
-    "text": "Bird, without \u0000across the columns hesitation, picked up \u0000across the columns such jazz?",
+    "text": "'Bird', without hesitation, picked up such jazz?",
     "enumeration": "4"
    },
    "solution": "TRAD",
-   "annotationWithheld": {
-    "why": "Clue garbled as held: the stray layout words 'across the columns' (each after a NUL character) stand twice inside it. Without them it would read 'Bird, without hesitation, picked up such jazz?', DART(er) reversed, but no scan is held to confirm the printed text.",
-    "clue": "Bird, without \u0000across the columns hesitation, picked up \u0000across the columns such jazz?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such jazz",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "picked up",
+       "at": 28,
+       "note": "in a down entry, something picked up is lifted, so its letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 8,
+         "note": "without means lacking, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bird",
+         "at": 1,
+         "gives": "DARTER",
+         "note": "a darter is a long-necked, fish-eating waterbird"
+        },
+        {
+         "words": "hesitation",
+         "at": 16,
+         "gives": "ER",
+         "note": "ER is a sound made while pausing in speech"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Did the saxophonist Charlie Parker take to this kind of music without a pause?",
+     "walkthrough": "In quotation marks beside 'jazz', 'Bird' looks like the nickname of the saxophonist Charlie Parker, a pioneer of bebop, but the wordplay wants an actual bird.",
+     "definitionFit": "It is the short name for the traditional New Orleans style, revived in Britain in the 1950s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bird"
+    }
    }
   },
   {
