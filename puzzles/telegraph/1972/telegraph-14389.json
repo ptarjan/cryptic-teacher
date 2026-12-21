@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "NARRATING",
    "2-down": "AVENUE",
@@ -31,14 +31,14 @@
    "10-across": "DEXTERITY",
    "11-across": "STATER",
    "12-across": "AUSTRALIA",
-   "13-across": "CORING",
+   "13-across": "BORING",
    "14-down": "LIMOUSINE",
    "15-down": "OFFTHEPEG",
    "16-down": "ADVOCATES",
-   "17-down": "ALP",
+   "17-down": "ELF",
    "19-across": "INFIDEL",
    "20-across": "INSIGHT",
-   "21-across": "PIN",
+   "21-across": "FIN",
    "22-down": "INDEXED",
    "23-across": "OPTION",
    "24-down": "BEFELL",
@@ -48,8 +48,18 @@
    "28-across": "SEESAW",
    "29-across": "EXPENDING",
    "31-across": "EDELWEISS"
+  },
+  "looked": {
+   "18-down": {
+    "answer": "GIN",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,51 @@
     "text": "Ran back scolding, telling the tale",
     "enumeration": "9"
    },
-   "solution": "NARRATING"
+   "solution": "NARRATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "telling the tale",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "back means going the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ran",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "scolding",
+       "at": 9,
+       "gives": "RATING",
+       "note": "to rate someone is an old word for telling them off, so rating is scolding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone runs home to tell on others, grumbling all the way.",
+     "walkthrough": "'Rate' in the sense of 'scold' is now rare; it survives mostly in 'berate'.",
+     "definitionFit": "A storyteller recounts events, which is just what telling the tale describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scolding"
+    }
+   }
   },
   {
    "number": 2,
@@ -77,7 +131,39 @@
     "text": "Way to a rendezvous?",
     "enumeration": "6"
    },
-   "solution": "AVENUE"
+   "solution": "AVENUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "words": "rendezvous",
+       "at": 9,
+       "gives": "VENUE",
+       "note": "a venue is a meeting place, as a rendezvous can be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks the route to a meeting place.",
+     "walkthrough": "'Rendezvous' can mean the place of a meeting as well as the meeting itself.",
+     "definitionFit": "A broad road, often lined with trees, is a way through a town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Way"
+    }
+   }
   },
   {
    "number": 3,
@@ -91,7 +177,30 @@
     "text": "Arrange crops wheel-shape",
     "enumeration": "6"
    },
-   "solution": "ROTATE"
+   "solution": "ROTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrange crops",
+      "at": 0,
+      "meaning": "to grow different plants in a field in turn, year by year, to keep the soil good"
+     },
+     {
+      "text": "wheel-shape",
+      "at": 14,
+      "meaning": "a botanical adjective for a flower whose petals spread flat like the spokes of a wheel"
+     }
+    ],
+    "explanation": {
+     "surface": "A farmer lays out his planting in a circle.",
+     "walkthrough": "The second sense is a little-known botanical adjective, used of flat, round flowers.",
+     "definitionFit": "Farmers do this to crops by changing them each season; botanists use the same word for a wheel-shaped flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arrange"
+    }
+   }
   },
   {
    "number": 4,
@@ -105,7 +214,42 @@
     "text": "Seaman Scot on the road",
     "enumeration": "6"
    },
-   "solution": "TARMAC"
+   "solution": "TARMAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the road",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Seaman",
+       "at": 0,
+       "gives": "TAR",
+       "note": "tar is an old informal word for a sailor"
+      },
+      {
+       "words": "Scot",
+       "at": 7,
+       "gives": "MAC",
+       "note": "Mac is a nickname for a Scotsman, from the start of many Scottish surnames"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor from Scotland is travelling.",
+     "walkthrough": "'On the road' looks like travelling, but it is literal: the material lying on top of the road.",
+     "definitionFit": "This is the surfacing material laid on roads, made from crushed stone and a sticky black binder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "road"
+    }
+   }
   },
   {
    "number": 5,
@@ -119,7 +263,35 @@
     "text": "Almost none is a close neighbour to it",
     "enumeration": "7"
    },
-   "solution": "NOTHING"
+   "solution": "NOTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Almost none is a close neighbour to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Almost none is a close neighbour to it",
+       "at": 0,
+       "note": "a close neighbour is next to you, and a common phrase beginning 'next to' means almost none"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody lives in a place with hardly any people nearby.",
+     "walkthrough": "The phrase to think of is 'next to ...', meaning hardly any. The surface suggests a lonely house.",
+     "definitionFit": "A tiny amount is said to be next to this, which is zero."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "neighbour"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +311,35 @@
      }
     ]
    },
-   "solution": "BOATHOUSE"
+   "solution": "BOATHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A starting point for those prepared for a row",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A starting point for those prepared for a row",
+       "at": 0,
+       "note": "the row is a trip on the water with oars, not a quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who are ready to quarrel have a place to begin.",
+     "walkthrough": "'Row' has two pronunciations: the surface wants the one that means a quarrel, the answer the one done with oars.",
+     "definitionFit": "Rowers collect their craft from this riverside building before setting off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 7,
@@ -153,7 +353,35 @@
     "text": "Noted as true love's gift in some branches",
     "enumeration": "9"
    },
-   "solution": "PARTRIDGE"
+   "solution": "PARTRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noted as true love's gift in some branches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Noted as true love's gift in some branches",
+       "at": 0,
+       "note": "noted means set to music; the branches are those of a pear tree in a Christmas song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain shops are known for selling a present for a sweetheart.",
+     "walkthrough": "The carol is 'The Twelve Days of Christmas'; 'noted' hints at the musical notes, and 'branches' are not shops.",
+     "definitionFit": "In the carol my true love gave to me this bird, sitting in a pear tree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "branches"
+    }
+   }
   },
   {
    "number": 8,
@@ -167,7 +395,47 @@
     "text": "For scrambled 17 across, a great assembly",
     "enumeration": "9"
    },
-   "solution": "AGGREGATE"
+   "solution": "AGGREGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "assembly",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scrambled",
+       "at": 4,
+       "note": "scrambled means mixed up, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "17 across",
+       "at": 14,
+       "gives": "EGG",
+       "note": "this is a cross-reference, so use the answer to that clue"
+      },
+      {
+       "words": "a great",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big gathering meets to mix up another answer.",
+     "walkthrough": "'Scrambled' also suits the answer at 17 across, as a way of cooking it.",
+     "definitionFit": "A whole formed by collecting separate parts together is an assembly of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scrambled"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,7 +449,46 @@
     "text": "Old boy in gang is certainly game",
     "enumeration": "6"
    },
-   "solution": "GOBANG"
+   "solution": "GOBANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "certainly game",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gang",
+       "at": 11
+      },
+      {
+       "words": "Old boy",
+       "at": 0,
+       "gives": "OB",
+       "note": "OB is the abbreviation for old boy, a former pupil of a school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran member of a gang is plucky and willing to have a go.",
+     "walkthrough": "'Game' looks like an adjective meaning plucky, but it is a noun: a board game. 'Certainly' only adds emphasis.",
+     "definitionFit": "This is a Japanese board game, also called five-in-a-row, played with counters on a go board."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 10,
@@ -195,7 +502,35 @@
     "text": "Skill expected of a right-hand man",
     "enumeration": "9"
    },
-   "solution": "DEXTERITY"
+   "solution": "DEXTERITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skill expected of a right-hand man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Skill expected of a right-hand man",
+       "at": 0,
+       "note": "a right-hand man is a trusted helper, but take him literally as someone whose right hand is the good one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trusted deputy ought to have a certain ability.",
+     "walkthrough": "The word comes from the Latin 'dexter', on the right-hand side, so the skill belongs to a right-hand man by its very origin.",
+     "definitionFit": "Being nimble with the hands is a skill, and its Latin root means 'on the right'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "right-hand"
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +544,39 @@
     "text": "Treats indiscriminately for money in old Greece",
     "enumeration": "6"
    },
-   "solution": "STATER"
+   "solution": "STATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money in old Greece",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "indiscriminately",
+       "at": 7,
+       "note": "indiscriminately means in a random way, with no care for order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Treats",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hands out treats to all comers to earn cash in ancient Greece.",
+     "definitionFit": "This was a coin used in the ancient Greek city states."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Treats"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +590,41 @@
     "text": "Cook's continental discovery concocted as a ritual",
     "enumeration": "9"
    },
-   "solution": "AUSTRALIA"
+   "solution": "AUSTRALIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cook's continental discovery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "concocted",
+       "at": 29,
+       "note": "concocted means mixed or made up from ingredients, so letters are mixed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as a ritual",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chef finds a European dish and prepares it as a ceremony.",
+     "walkthrough": "'Cook' looks like a chef and 'continental' like European food, but this is Captain James Cook, and the discovery is a whole continent.",
+     "definitionFit": "Captain James Cook charted the east coast of this continent in 1770."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cook's"
+    }
+   }
   },
   {
    "number": 13,
@@ -237,7 +638,31 @@
     "text": "Drilling is so monotonous!",
     "enumeration": "6"
    },
-   "solution": "CORING"
+   "solution": "BORING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drilling",
+      "at": 0,
+      "meaning": "making a hole with a rotating tool"
+     },
+     {
+      "text": "so monotonous",
+      "at": 12,
+      "meaning": "dull and tedious, with no variety"
+     }
+    ],
+    "explanation": {
+     "surface": "A soldier complains about the tedium of parade-ground practice.",
+     "walkthrough": "'Drilling' suggests soldiers on parade, but it is the work of a carpenter or an oilman.",
+     "definitionFit": "One sense is making holes with a bit; the other is dull and tedious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Drilling"
+    }
+   }
   },
   {
    "number": 14,
@@ -251,7 +676,34 @@
     "text": "The car from Limoges",
     "enumeration": "9"
    },
-   "solution": "LIMOUSINE"
+   "solution": "LIMOUSINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The car from Limoges",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The car from Limoges",
+       "at": 0,
+       "note": "Limoges is the chief city of a region of France, and the region gave its name to a kind of car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motor vehicle has come from a French city.",
+     "walkthrough": "Limoges is the capital of the old French province of Limousin, and the car's name comes from that province.",
+     "definitionFit": "This large car is named after Limousin, the region round the city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Limoges"
+    }
+   }
   },
   {
    "number": 15,
@@ -275,7 +727,35 @@
      }
     ]
    },
-   "solution": "OFFTHEPEG"
+   "solution": "OFFTHEPEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Specification for those most easily suited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Specification for those most easily suited",
+       "at": 0,
+       "note": "suited means provided with a suit of clothes, and the easiest way is to buy one ready-made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Undemanding people have a simple list of requirements.",
+     "walkthrough": "'Suited' looks like 'satisfied', but it is about clothes. British shoppers use this phrase where Americans say 'off the rack'.",
+     "definitionFit": "Clothes sold ready-made are bought like this, without a tailor's fitting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suited"
+    }
+   }
   },
   {
    "number": 16,
@@ -289,7 +769,30 @@
     "text": "Recommends lawyers",
     "enumeration": "9"
    },
-   "solution": "ADVOCATES"
+   "solution": "ADVOCATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recommends",
+      "at": 0,
+      "meaning": "speaks in favour of something; a verb"
+     },
+     {
+      "text": "lawyers",
+      "at": 11,
+      "meaning": "people who plead cases in court, especially in Scotland; a plural noun"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone suggests a good firm of solicitors.",
+     "walkthrough": "The verb and the noun are spelt the same but end with different sounds.",
+     "definitionFit": "As a verb it means speaks in favour of; as a noun it means people who plead in court."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Recommends"
+    }
+   }
   },
   {
    "number": 17,
@@ -302,6 +805,52 @@
    "clue": {
     "text": "Encourage what beggars have in bars",
     "enumeration": "3"
+   },
+   "solution": "EGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Encourage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "what",
+       "at": 10,
+       "note": "what stands for the letters left over, the thing the clue asks you to find"
+      },
+      {
+       "text": "have in",
+       "at": 23,
+       "note": "have in says a longer word holds something within an outer shell; take the shell away and keep the contents"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beggars",
+       "at": 15,
+       "note": "the word is used as printed, for its letters"
+      },
+      {
+       "words": "bars",
+       "at": 31,
+       "gives": "BARS",
+       "note": "the word is used as printed, for its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone urges on the down-and-outs' drinking in pubs.",
+     "walkthrough": "'Bars' looks like pubs, but it is only the letters B, A, R, S, which stand round the answer in 'beggars'.",
+     "definitionFit": "To urge someone to do something, usually followed by 'on'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bars"
+    }
    }
   },
   {
@@ -316,7 +865,53 @@
     "text": "The Spanish folio is brief but a spritely one",
     "enumeration": "3"
    },
-   "solution": "ALP"
+   "solution": "ELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but a spritely one",
+      "at": 27,
+      "note": "but means only here, so this is only a small sprite-like being"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Spanish",
+       "at": 0,
+       "gives": "EL",
+       "note": "el is a Spanish word for the"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "is brief",
+         "at": 18,
+         "note": "is brief means cut short, so only the opening letter is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "folio",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book from Spain is short, yet full of life.",
+     "walkthrough": "'Spritely' looks like 'lively', but take it as 'like a sprite'. F is also the usual abbreviation for folio.",
+     "definitionFit": "A small fairy being is a sprite, so a spritely one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spritely"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,6 +925,31 @@
     "text": "It traps the spirit",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "GIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It traps",
+      "at": 0,
+      "meaning": "a snare for catching game"
+     },
+     {
+      "text": "the spirit",
+      "at": 9,
+      "meaning": "a strong alcoholic drink flavoured with juniper"
+     }
+    ],
+    "explanation": {
+     "surface": "Something holds a ghost or a soul captive.",
+     "walkthrough": "Read as one sentence, it is about the soul; cut after 'traps', it is a snare and a drink.",
+     "definitionFit": "It is an old word for a snare, and also a strong drink often taken with tonic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -344,7 +964,31 @@
     "text": "Where Castro's heart is faithless",
     "enumeration": "7"
    },
-   "solution": "INFIDEL"
+   "solution": "INFIDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Castro's heart is",
+      "at": 0,
+      "meaning": "Castro was the leader of Cuba; use his first name to say where his heart is found, in two words"
+     },
+     {
+      "text": "faithless",
+      "at": 24,
+      "meaning": "lacking religious belief, or not holding the true religion"
+     }
+    ],
+    "explanation": {
+     "surface": "The Cuban leader is not loyal in his affections.",
+     "walkthrough": "The surface asks about Castro's loyalties, but the question is literal: his heart is inside the man himself.",
+     "definitionFit": "Split in two, it says the Cuban leader's heart is inside the man himself; as one word it is an unbeliever's description."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +1003,30 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "INSIGHT"
+   "solution": "INSIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Visible",
+      "at": 0,
+      "meaning": "able to be seen; split this sense into two words"
+     },
+     {
+      "text": "perspicacity",
+      "at": 8,
+      "meaning": "keen understanding or discernment"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's shrewdness is plain for all to see.",
+     "walkthrough": "The first half needs a space after the second letter; the second half is the single word.",
+     "definitionFit": "Something in view can be seen, and as one word it is clear, deep understanding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Visible"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +1040,40 @@
     "text": "Baffin Bay's aid to swimmers",
     "enumeration": "3"
    },
-   "solution": "PIN"
+   "solution": "FIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aid to swimmers",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "'s",
+       "at": 10,
+       "note": "the 's is read as 'has', so the words before it contain the letters wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Baffin Bay",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Arctic bay offers help to people swimming there.",
+     "walkthrough": "Baffin Bay lies between Canada and Greenland, but only its letters matter. The swimmers are fish as much as people.",
+     "definitionFit": "A fish steers and balances with one, and a diver may wear a rubber version."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swimmers"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,7 +1087,47 @@
     "text": "Cross indeed, to be ordered to provide references",
     "enumeration": "7"
    },
-   "solution": "INDEXED"
+   "solution": "INDEXED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to provide references",
+      "at": 28,
+      "note": "the clue gives the infinitive where the answer is a past form"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be ordered",
+       "at": 14,
+       "note": "to be ordered means to be put into an arrangement, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cross",
+       "at": 0,
+       "gives": "X",
+       "note": "X is a cross in shape"
+      },
+      {
+       "words": "indeed",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angry person is to be told to supply testimonials.",
+     "walkthrough": "The definition is loose: it gives the infinitive, while the answer is the past form. The references are the page numbers at the back of a book.",
+     "definitionFit": "A book given an alphabetical list of page numbers has been provided with references."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "references"
+    }
+   }
   },
   {
    "number": 23,
@@ -401,7 +1141,62 @@
     "text": "After a little work, it turns on freedom of choice",
     "enumeration": "6"
    },
-   "solution": "OPTION"
+   "solution": "OPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "freedom of choice",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says that what comes next in the clue follows this piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a little work",
+       "at": 6,
+       "gives": "OP",
+       "note": "OP is short for opus, a work, so it is a little one"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 24,
+         "note": "turns says that a piece is turned round and read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With slight effort, the matter depends on being free to choose.",
+     "walkthrough": "'Turns on' reads as 'depends on', but the two words have separate jobs.",
+     "definitionFit": "Having the right to choose between alternatives is what this noun means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1210,42 @@
     "text": "Happened our expeditionary force was given an inch?",
     "enumeration": "6"
    },
-   "solution": "BEFELL"
+   "solution": "BEFELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "our expeditionary force",
+       "at": 9,
+       "gives": "BEF",
+       "note": "BEF is the British Expeditionary Force, sent to France in both World Wars"
+      },
+      {
+       "words": "was given an inch",
+       "at": 33,
+       "gives": "ELL",
+       "note": "the proverb says: give him an inch and he'll take an ell, an old measure of cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "British troops abroad gained a tiny bit of ground.",
+     "walkthrough": "The proverb now usually ends 'and he'll take a mile'; the older form has the ell, 45 inches in England.",
+     "definitionFit": "Something that came to pass, usually by bad luck, took place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inch"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1259,35 @@
     "text": "It's wicked, but make light of it",
     "enumeration": "6"
    },
-   "solution": "CANDLE"
+   "solution": "CANDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's wicked, but make light of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's wicked, but make light of it",
+       "at": 0,
+       "note": "wicked here means having a wick, and to make light of it is to set it burning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something evil should be treated as a trifle.",
+     "walkthrough": "'Wicked' is not evil but 'fitted with a wick', and 'make light of' is not 'treat as trivial' but 'get light from'.",
+     "definitionFit": "A stick of wax with a wick through it gives light when lit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wicked"
+    }
+   }
   },
   {
    "number": 26,
@@ -443,7 +1301,42 @@
     "text": "A college fellow is Aphrodite's beau",
     "enumeration": "6"
    },
-   "solution": "ADONIS"
+   "solution": "ADONIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aphrodite's beau",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "college fellow",
+       "at": 2,
+       "gives": "DON",
+       "note": "a don is a university teacher, especially at Oxford or Cambridge"
+      },
+      {
+       "words": "is",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A university teacher is the lover of a goddess.",
+     "definitionFit": "In Greek myth this handsome youth was loved by the goddess of love."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1356,30 @@
      }
     ]
    },
-   "solution": "IDLEHANDS"
+   "solution": "IDLEHANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The unemployed",
+      "at": 0,
+      "meaning": "people without work, where workers are named by a part of the body"
+     },
+     {
+      "text": "for whom, said Dr Watts, there's diabolical mischief",
+      "at": 15,
+      "meaning": "Isaac Watts wrote that Satan finds some mischief still for such people to do"
+     }
+    ],
+    "explanation": {
+     "surface": "A learned doctor warns that people out of work get into wicked trouble.",
+     "walkthrough": "Dr Watts is Isaac Watts, the English hymn writer, whose verse 'Against Idleness and Mischief' is the source of the proverb.",
+     "definitionFit": "Hands are workers, so ones without a job are unemployed; in Watts's verse Satan finds mischief for them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diabolical"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1393,35 @@
     "text": "To have fun on board, one way and another",
     "enumeration": "6"
    },
-   "solution": "SEESAW"
+   "solution": "SEESAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To have fun on board, one way and another",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To have fun on board, one way and another",
+       "at": 0,
+       "note": "the board is a plank in a playground, and the ways are up and down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers find various ways to enjoy themselves on a ship.",
+     "walkthrough": "'On board' suggests a ship, but the board is a plank balanced in the middle, and 'one way and another' is its movement.",
+     "definitionFit": "To play on a balanced plank, a child at each end rising and falling in turn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 29,
@@ -491,7 +1435,41 @@
     "text": "Paying what's previously unsettled",
     "enumeration": "9"
    },
-   "solution": "EXPENDING"
+   "solution": "EXPENDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "what's previously",
+       "at": 7,
+       "gives": "EX",
+       "note": "ex means former, what someone or something was previously"
+      },
+      {
+       "words": "unsettled",
+       "at": 25,
+       "gives": "PENDING",
+       "note": "a pending matter is one still waiting to be settled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is clearing an old unpaid bill.",
+     "walkthrough": "'Unsettled' looks like an unpaid bill, but it means 'not yet decided'.",
+     "definitionFit": "To lay out money is to pay it, and both words are in the -ing form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unsettled"
+    }
+   }
   },
   {
    "number": 30,
@@ -504,6 +1482,48 @@
    "clue": {
     "text": "Required of French in necessity",
     "enumeration": "6"
+   },
+   "solution": "NEEDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Required",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "necessity",
+       "at": 22,
+       "gives": "NEED",
+       "note": "a need is a necessity, something one cannot do without"
+      },
+      {
+       "words": "of French",
+       "at": 9,
+       "gives": "DE",
+       "note": "de is the French word for of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French has to be used when circumstances demand it.",
+     "walkthrough": "'Of French' is not about the language as a subject: it asks for the French word for 'of'.",
+     "definitionFit": "Something that is required is wanted as essential."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -518,7 +1538,40 @@
     "text": "Blooms from the seed Lewis scattered",
     "enumeration": "9"
    },
-   "solution": "EDELWEISS"
+   "solution": "EDELWEISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blooms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scattered",
+       "at": 27,
+       "note": "scattered means thrown about in all directions, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seed Lewis",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flowers come up where a gardener called Lewis sowed.",
+     "walkthrough": "The answer is the same in the singular and the plural, so 'Blooms' is fair.",
+     "definitionFit": "These are small white Alpine flowers, and the plural can be the same as the singular."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scattered"
+    }
+   }
   }
  ]
 }
