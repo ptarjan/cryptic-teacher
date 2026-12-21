@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -88,14 +89,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Petit's cash flowed into flames",
+    "text": "Petit's cash flowed into football club",
     "enumeration": "5"
    },
    "solution": "FRANC",
-   "annotationWithheld": {
-    "why": "Held as \"Petit's cash flowed into flames\": the answer FRANC is RAN (flowed) inside FC, which wants a football club, but 'flames' does not give FC; it seems to be OCR carried over from 23-down, and no other print was found.",
-    "clue": "Petit's cash flowed into flames",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petit's cash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 20,
+       "note": "into shows one piece going inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "football club",
+       "at": 25,
+       "gives": "FC",
+       "note": "FC is the abbreviation for football club, as in many team names"
+      },
+      {
+       "words": "flowed",
+       "at": 13,
+       "gives": "RAN",
+       "note": "a river that flowed moved along its bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French midfielder's wealth helps to fund a team.",
+     "walkthrough": "Emmanuel Petit was a French footballer who played for Arsenal and Chelsea, so his cash is what France used before the euro.",
+     "definitionFit": "France used this currency until the euro replaced it in 2002, so a Frenchman once had his money in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Petit's"
+    }
    }
   },
   {
@@ -107,14 +144,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "Great accommodation for agrement talking bird, thus put up",
+    "text": "Great accommodation for talking bird, thus put up",
     "enumeration": "9"
    },
    "solution": "NOMINATED",
-   "annotationWithheld": {
-    "why": "Held as \"Great accommodation for agrement talking bird, thus put up\": the stray OCR word \"agrement\" has no job. Parse without it: MINA in NOTED, definition \"put up\". No scan or reprint to confirm the printed clue.",
-    "clue": "Great accommodation for agrement talking bird, thus put up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put up",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accommodation for",
+       "at": 6,
+       "note": "accommodation gives something a place to stay, so one piece houses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Great",
+       "at": 0,
+       "gives": "NOTED",
+       "note": "a great person is a celebrated or eminent one"
+      },
+      {
+       "words": "talking bird",
+       "at": 24,
+       "gives": "MINA",
+       "note": "a mina, also spelt myna, is an Asian starling that can mimic speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parrot or the like is lodged in splendid quarters.",
+     "walkthrough": "'Put up' looks like giving the bird a bed for the night; it is about proposing a candidate.",
+     "definitionFit": "To propose someone as a candidate for a post or prize is to put their name forward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -365,7 +439,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Drama for the masses, then DNEGO an old man ages!",
+    "text": "Drama for the masses, then an old man ages!",
     "enumeration": "4-5",
     "separators": [
      {
@@ -375,10 +449,51 @@
     ]
    },
    "solution": "SOAPOPERA",
-   "annotationWithheld": {
-    "why": "Held as \"Drama for the masses, then DNEGO an old man ages!\": \"DNEGO\" is stray OCR. Parse without it: SO + A + POP + ERA. No scan or reprint to confirm the printed clue.",
-    "clue": "Drama for the masses, then DNEGO an old man ages!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drama for the masses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "then",
+       "at": 22,
+       "gives": "SO",
+       "note": "so and then can both introduce what follows, as in 'so, what now?'"
+      },
+      {
+       "words": "an",
+       "at": 27,
+       "gives": "A",
+       "note": "the indefinite article in its other form"
+      },
+      {
+       "words": "old man",
+       "at": 30,
+       "gives": "POP",
+       "note": "a father, informally"
+      },
+      {
+       "words": "ages",
+       "at": 38,
+       "gives": "ERA",
+       "note": "a long period of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A popular play leaves an elderly fellow looking even older.",
+     "walkthrough": "'Ages' reads as a verb, what happens to the old man; it is a noun for a stretch of time.",
+     "definitionFit": "A long-running television serial about ordinary lives, once sponsored by detergent makers, draws huge audiences."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ages"
+    }
    }
   },
   {

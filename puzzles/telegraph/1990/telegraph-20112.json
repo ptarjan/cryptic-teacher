@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1274,10 +1275,68 @@
     ]
    },
    "solution": "ORRISROOT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Thrice blended alternatively it's used in perfumery' (OCR, no scan): 'Thrice' gives no letters towards RISROOT after OR (alternatively); the fodder words are garbled and no reprint was found.",
-    "clue": "Thrice blended alternatively it's used in perfumery",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used in perfumery",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "alternatively",
+       "at": 15,
+       "gives": "OR",
+       "note": "alternatively introduces another choice, as the word 'or' does"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "blended",
+         "at": 7,
+         "note": "blending is mixing things thoroughly together, so the letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "repeat",
+         "indicators": [
+          {
+           "text": "Thrice",
+           "at": 0,
+           "note": "thrice means three times, so the piece is used three times in all: once, then two more"
+          }
+         ],
+         "parts": [
+          {
+           "words": "alternatively",
+           "at": 15,
+           "gives": "OR",
+           "note": "the same short word again, needed for the second and third copies"
+          }
+         ]
+        },
+        {
+         "words": "it's",
+         "at": 29,
+         "gives": "ITS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scent-maker mixes an ingredient three times over, by some other method.",
+     "walkthrough": "The mix holds three copies of the same little word along with 'it's'. The steps show one copy and then a doubled one, making three.",
+     "definitionFit": "This fragrant iris rhizome is dried and ground to give scents a violet smell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alternatively"
+    }
    }
   },
   {

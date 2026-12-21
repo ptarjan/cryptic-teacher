@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-06",
   "check": "30 entries, 65 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "7-down",
+    "was": "BARMAID",
+    "now": "GASMAIN",
+    "date": "2026-12-21"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "SCRAPPING",
@@ -54,11 +62,17 @@
     "answer": "TIPPLER",
     "sure": 95,
     "flag": false
+   },
+   "7-down": {
+    "answer": "GASMAIN",
+    "sure": 90,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -372,11 +386,34 @@
      }
     ]
    },
-   "solution": "BARMAID",
-   "annotationWithheld": {
-    "why": "Held clue 'Deep discourse?' (3-4) neither defines nor builds BAR-MAID, the only fit found for the crossings; the print is probably a misread of something like 'Beer dispenser?', too far off to repair without the page.",
-    "clue": "Deep discourse?",
-    "recheck": "the page scan is now shown"
+   "solution": "GASMAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deep discourse?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deep discourse?",
+       "at": 0,
+       "note": "'deep' is a noun here, a poetic name for the sea, and 'discourse' is idle chatter, so put chatter next to the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two thinkers hold a profound conversation.",
+     "walkthrough": "The question mark warns of wordplay: nothing here is profound. The reading gives a pipe that carries fuel under the street.",
+     "definitionFit": "Taken as two short words, the name of this large supply pipe suggests chatter about the sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Deep"
+    }
    }
   },
   {

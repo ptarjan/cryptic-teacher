@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -30,7 +31,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Maria following European monarch",
+    "text": "After the Reformation, Maria following European monarch",
     "enumeration": "7,2,6",
     "separators": [
      {
@@ -44,10 +45,49 @@
     ]
    },
    "solution": "WILLIAMOFORANGE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Maria following European monarch' is cut short: the Fifteensquared blog parses an anagram of MARIA FOLLOWING + E with the indicator 'after the Reformation', which is missing from the held text",
-    "clue": "Maria following European monarch",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "monarch",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "After the Reformation",
+         "at": 0,
+         "note": "a re-formation is a forming again, so afterwards the letters stand in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Maria following",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "European",
+       "at": 39,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once the Church had split, a woman named Maria was next in line to a continental ruler.",
+     "walkthrough": "The Reformation was the 16th-century split in the Church; read as 're-formation' it is an anagram signal.",
+     "definitionFit": "This Dutch prince took the English throne in 1689, ruling jointly with Mary II."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Reformation"
+    }
    }
   },
   {
@@ -1348,10 +1388,61 @@
     "enumeration": "7"
    },
    "solution": "LAMINAR",
-   "annotationWithheld": {
-    "why": "Clue held as 'Reject the last of your meat on a plate': only parse is R plus ANIMAL reversed, but 'meat' does not give ANIMAL and 'Reject' is no reversal signal; the Fifteensquared blogger could not resolve it either, so a word is likely misread",
-    "clue": "Reject the last of your meat on a plate",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on a plate",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Reject",
+       "at": 0,
+       "note": "to reject something is to throw it back, so the run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "the last of",
+           "at": 7,
+           "note": "the last of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "your",
+           "at": 19
+          }
+         ]
+        },
+        {
+         "words": "meat",
+         "at": 24,
+         "gives": "ANIMAL",
+         "note": "meat is flesh from a beast, a loose match rather than an exact synonym"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner pushes away the final piece of beef from dinner.",
+     "walkthrough": "'On a plate' looks like dinner, but the plate is a thin flat layer. 'Meat' is a loose clue to the beast it comes from.",
+     "definitionFit": "The adjective describes something arranged in thin flat layers or sheets, as plates are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plate"
+    }
    }
   },
   {

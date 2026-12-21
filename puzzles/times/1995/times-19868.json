@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -935,14 +936,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Viewpoint of sailor knowledgeable able about being included in plan",
+    "text": "Viewpoint of sailor knowledgeable about being included in plan",
     "enumeration": "7"
    },
    "solution": "MAINTOP",
-   "annotationWithheld": {
-    "why": "The clue as held reads 'Viewpoint of sailor knowledgeable able about being included in plan': the second 'able' is a doubled OCR fragment with no job. The parse is INTO (knowledgeable about) inside MAP (plan); the scan is needed to confirm the printed wording, and its disk was not mounted.",
-    "clue": "Viewpoint of sailor knowledgeable able about being included in plan",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Viewpoint of sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being included in",
+       "at": 40,
+       "note": "being included in something means sitting inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plan",
+       "at": 58,
+       "gives": "MAP",
+       "note": "a map is a drawing of a place seen from above"
+      },
+      {
+       "words": "knowledgeable about",
+       "at": 20,
+       "gives": "INTO",
+       "note": "someone keen on and well up in a subject is 'into' it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The thinking of a well-informed seaman is taken into account in a scheme.",
+     "walkthrough": "'Viewpoint' suggests an opinion; take it as a place to look out from, on a sailing ship.",
+     "definitionFit": "A platform high on a sailing ship's principal mast gives a seaman a place to look out from."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Viewpoint"
+    }
    }
   },
   {
