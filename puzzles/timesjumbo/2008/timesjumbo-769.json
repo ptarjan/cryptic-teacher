@@ -2683,14 +2683,78 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fatal plaza Democrat was shot in",
+    "text": "Fatal plaza Democrat was shot in —— Lee finally escaped",
     "enumeration": "6"
    },
    "solution": "DEADLY",
-   "annotationWithheld": {
-    "why": "'Fatal plaza Democrat was shot in': the parse is D (Democrat) in the Dallas plaza, but that is spelt DEALEY and the answer needs DEALY; no word of the clue removes the second E, so the setter appears to have misspelt it.",
-    "clue": "Fatal plaza Democrat was shot in",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fatal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "was shot in",
+       "at": 21,
+       "note": "something shot in has been fired into the middle of something else, so one piece lands inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "escaped",
+         "at": 48,
+         "note": "to have escaped is to have got away, so a letter is lost from what held it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "plaza",
+         "at": 6,
+         "gives": "DEALEY",
+         "note": "Dealey Plaza is the square in Dallas where President Kennedy was assassinated in 1963"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "finally",
+           "at": 40,
+           "note": "finally points to the closing position, so only the end letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Lee",
+           "at": 36
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Democrat",
+       "at": 12,
+       "gives": "D",
+       "note": "D is the abbreviation for Democrat, the American party label"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "President Kennedy, a Democrat, is assassinated in Dallas and Lee Harvey Oswald gets away.",
+     "walkthrough": "The clue retells the Kennedy assassination of 1963, with Lee Harvey Oswald as the gunman. 'Fatal' looks as if it describes the square, but it stands alone as the definition.",
+     "definitionFit": "Something fatal causes loss of life, as a lethal blow or poison does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
    }
   },
   {
