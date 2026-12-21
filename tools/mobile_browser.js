@@ -127,15 +127,21 @@ async function withPhone(body) {
     // A plane: the server stops answering and the page reads navigator.onLine
     // false. (DevTools' offline switch alone leaves the service worker's own
     // fetches live, hence the server.)
+    // CI's tests have loopback and nothing else (.github/offline.sh), and Chromium then reads
+    // navigator.onLine false whatever DevTools asks for: the app lists only saved puzzles. So the
+    // page is told what this network is, here and in every page it goes on to.
+    let told = null;
     const network = async (on) => {
       up = on;
+      const say = `Object.defineProperty(Navigator.prototype, "onLine", { configurable: true, get: () => ${on} })`;
+      if (told) await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: told });
+      told = (await send("Page.addScriptToEvaluateOnNewDocument", { source: say })).result.identifier;
+      await ev(say);
       await send("Network.enable");
       await send("Network.emulateNetworkConditions", { offline: !on, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
     };
-    // CI's tests have loopback and nothing else (.github/offline.sh), which Chromium reports as
-    // navigator.onLine false: the app then lists only saved puzzles. The phone starts on wifi.
-    await network(true);
-    if (!await ev("navigator.onLine")) throw new Error("Chromium still says it is offline with the server up");
+    await network(true);   // the phone starts on wifi
+    if (!await ev("navigator.onLine")) throw new Error("the page says it is offline with the server up");
     await body({ goto, ev, until, swipe, lift, sleep, send, site, network });
     ws.close();
     return true;

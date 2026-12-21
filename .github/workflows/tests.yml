@@ -335,6 +335,13 @@ jobs:
       - uses: ./.github/actions/corpus-index
         with:
           build: "0"
+      # The deploy's clue index (tools/clue_index.py, by git blob): without it each script that asks
+      # which puzzles share a clue read all ~111k files first (test_scan_reread: 134 s).
+      - uses: actions/cache/restore@v5
+        with:
+          path: ~/.cache/cryptic-teacher/clue-keys-*.sqlite*
+          key: clue-index-${{ github.sha }}
+          restore-keys: clue-index-
       - name: Run this shard of the test scripts
         env:
           SHARD: ${{ matrix.shard }}
