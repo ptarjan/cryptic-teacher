@@ -8,7 +8,11 @@ close-up equals that reader letter for letter (the two-reader rule, as for a fil
 A clue RELAY lays whole from both readers' lines at the read is not asked.
 Cached-words replay (the close-up taken as equal to the reader's clue; not replayable): of 120 pages whose every cut clue is relay-laid or close-up covered, 59
 file whole (0 before) with 67 asks in all (1 ask 37 pages, 2 asks 10, 3 asks 2, 4 asks 1, no ask 9).
-Due: the page's edition is in tools/data/cut_unfiled_pages.json (the 59 pages) and the row was read before REREAD."""
+CUT_COPY_WHOLE (fa.whole_copy_laid, joined_unfiled): of those pages 26 kept a cut clue after the join although the mended copy held it whole: keep_held_clues'
+TRIMMED_HELD took out of the copy's whole clue each run of words the cut reading laid in another clue ("this star might run", "might give Dutch") and left a clue
+the readers still show cut. A clue the readers show cut now takes the copy's whole clue where the reading's words are a run of it, the readers do not show the copy's
+clue cut, and the two readers' line ends agree with the copy's words (line_ends_agree). Replay: 75 of the 120 file whole (59 before), 14 more listed here.
+Due: the page's edition is in tools/data/cut_unfiled_pages.json (the 73 pages) and the row was read before REREAD."""
 import json
 from pathlib import Path
 

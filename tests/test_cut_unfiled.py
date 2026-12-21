@@ -46,6 +46,58 @@ finally:
     fa._HELD_PATH.clear()
     fa._HELD_PATH.update(old[1])
 
+# CUT_COPY_WHOLE: a reading's cut clue takes the copy's whole clue, as the copy stands (keep_held_clues' TRIMMED_HELD had cut "this" out of it)
+def grid_puzzle(pid, clues):
+    ents = [{"number": n, "direction": "across", "length": 4, "position": {"x": 0, "y": n - 1}, "solution": "ABCD",
+             "clue": {"text": t, "enumeration": "4"}} for n, t in clues]
+    return {"id": pid, "number": 1, "dimensions": {"cols": 4, "rows": len(clues)}, "entries": ents,
+            "source": {"acquiredBy": fa.TOOL}}
+
+
+def clue_of(puzzle, n):
+    return next(e["clue"]["text"] for e in puzzle["entries"] if e["number"] == n)
+
+
+saved = fa.cuts_of, fa.cut_clues, fa.readers_of, fa.CUT_COPY_WHOLE, fa.line_ends_agree
+try:
+    whole = "If you turn it up this star might run through a Shakespearean scene"
+    cutp = "If you turn it up run through a scene"
+    other = "Sinning this to make an opportunity to play"
+    copy_ = grid_puzzle("t-1", [(1, whole), (2, other)])
+    fa.cuts_of = lambda key, p: []  # the readers show the copy's clue whole
+    fa.cut_clues = lambda readers, p: []
+    fa.readers_of = lambda key: []
+    fa.line_ends_agree = lambda lines, number, text: True  # (the readers' line ends: below)
+    verdict = {"cutClues": ["1-across"], "cutKey": "x_1"}
+    read = grid_puzzle("t-1", [(1, cutp), (2, other)])
+    same("a cut clue takes the copy's whole clue", ["1-across"], fa.whole_copy_laid(read, copy_, dict(verdict)))
+    same("the clue is the copy's", whole, clue_of(read, 1))
+    same("the clue not cut is left", other, clue_of(read, 2))
+    read = grid_puzzle("t-1", [(1, "Quite another clue entirely"), (2, other)])
+    same("a reading that is no run of the copy's clue keeps its words", [], fa.whole_copy_laid(read, copy_, dict(verdict)))
+    read = grid_puzzle("t-1", [(1, cutp), (2, other)])
+    same("no cut clue, nothing laid", [], fa.whole_copy_laid(read, copy_, {"cutKey": "x_1"}))
+    fa.cuts_of = lambda key, p: ["1-across"]  # the readers show the copy's own clue cut as well
+    same("a copy clue the readers show cut is not laid", [], fa.whole_copy_laid(read, copy_, dict(verdict)))
+    fa.cuts_of = lambda key, p: []
+    fa.CUT_COPY_WHOLE = False
+    same("switched off, nothing is laid", [], fa.whole_copy_laid(read, copy_, dict(verdict)))
+finally:
+    fa.cuts_of, fa.cut_clues, fa.readers_of, fa.CUT_COPY_WHOLE, fa.line_ends_agree = saved
+
+# the readers' lines must agree with the copy where they end (the last word of a line may be cut by the window, not another word)
+def reader_line(words):
+    return {7: [(words, [False] * len(words), words, False, None)]}
+
+
+copy_text = "mathematical symbol in from a benefits result in belief"
+same("two readers whose line ends like the copy's words agree", True,
+     fa.line_ends_agree([reader_line(["mathematical", "symbol", "in", "fro"])] * 2, 7, copy_text))
+same("readers printing another word where the copy has 'from' do not", False,
+     fa.line_ends_agree([reader_line(["mathematical", "symbol", "in", "vegetabl"])] * 2, 7, copy_text))
+same("one reader alone is no agreement", False,
+     fa.line_ends_agree([reader_line(["mathematical", "symbol", "in", "fro"])], 7, copy_text))
+
 # the reread reason
 spec = importlib.util.spec_from_file_location("cut_unfiled", os.path.join(here, "..", "tools", "reasons", "20261231_2359_zzzzzzzzzzzz_cut_unfiled.py"))
 reason = importlib.util.module_from_spec(spec)

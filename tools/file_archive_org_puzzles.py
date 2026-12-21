@@ -47537,6 +47537,7 @@ def joined_unfiled(puzzle, old, verdict=None):
     if any(was[k].get("solution") and not by[k].get("solution") for k in by):
         return None
     kept = keep_held_clues(joined, old)  # both hold a clue: today's rule decides, light by light
+    kept = sorted({*kept, *whole_copy_laid(joined, old, verdict)})
     keep_held_annotations(joined, old)
     if old.get("preamble"):
         joined["preamble"] = old["preamble"]
@@ -47552,7 +47553,42 @@ def joined_unfiled(puzzle, old, verdict=None):
 WHOLE_COPY_KEPT = True
 
 
-def whole_copy_kept(puzzle, old, verdict, kept=()):
+#: CUT_COPY_WHOLE (joined_unfiled, any paper): a light of the reading that the page's cached readers show cut keeps the unfiled copy's whole
+#: clue, as the copy stands, wherever the reading's words are a run of it (words_run) and the readers do not show the copy's clue cut. keep_held_clues
+#: judges a cut clue as it judges any reread: its TRIMMED_HELD took out of the held whole clue each run of words the cut reading laid in another clue
+#: ("this" of "this star might run through a Shakespearean scene": 26 pages of 61 held cut after the join, 12-21), leaving a clue the readers
+#: still show cut ("A gift of it might Dutch courage to a beggar"), and its ordinary gates left the cut reading's words in other lights.
+CUT_COPY_WHOLE = True
+
+
+def whole_copy_laid(joined, old, verdict):
+    """[lights] of `joined` (the reading joined with the unfiled copy `old`) whose clue is a cut one (verdict["cutClues"]) now laid back as
+    the copy's whole clue (CUT_COPY_WHOLE): whole_copy_kept's gates, and the reading's words a run of the copy's."""
+    if not CUT_COPY_WHOLE:
+        return []
+    cut = list(verdict.get("cutClues") or ())
+    return whole_copy_kept(joined, old, {"cutClues": cut, "cutKey": verdict.get("cutKey")}, run=True) if cut else []
+
+
+def line_ends_agree(lines, number, text):
+    """Whether each cached reader of `lines` (_cut_lines') that holds the line of clue `number` agrees with the clue `text` where its line
+    ends: _missing_at holds the line's words but the last against the clue (the window's edge may cut it), so a copy whose words part from
+    the print there ("Mathematical symbol in from a benefits ..." for the readers' "Mathematical symbol in vegetabl") is no clue they show
+    cut. The line's last word must be like the letters the clue holds at that place (AGREE_SIMILAR, as a cut word's letters are)."""
+    mine = "".join(_clue_letters(text))
+    seen = _cut_seen(lines, number, mine)
+    if len(seen) < 2:
+        return False
+    for ws, _, _, _, gone, _, at, _, _ in seen:
+        last = re.sub(r"[\W_]+", "", ws[-1].lower()) if ws else ""
+        if gone is not None or not last:
+            return False
+        if SequenceMatcher(None, last, mine[at:at + len(last)]).ratio() < AGREE_SIMILAR:
+            return False
+    return True
+
+
+def whole_copy_kept(puzzle, old, verdict, kept=(), run=False):
     """[lights] where `puzzle` (a reading about to replace the copy `old`) has a clue cut (verdict["cutClues"]) and `old` a clue with words the
     cached readers do not show cut: `old`'s clue is laid back, in place, and the verdict's cutClues judged again. A held clue with a fault, a
     repeat or a stray word (the lost lights of keep_held_clues) or a named light's is no clue to lay back."""
@@ -47565,12 +47601,15 @@ def whole_copy_kept(puzzle, old, verdict, kept=()):
             for i in ids} | strayed(old, spaces=False) | set(faults(old))
     still = set(cuts_of(key, old))
     was = {entry_id(e): e for e in old["entries"]}
+    lines = _cut_lines(readers_of(key)) if run else None
     laid = []
     for e in puzzle["entries"]:
         lid, h = entry_id(e), was.get(entry_id(e))
         text = ((h or {}).get("clue") or {}).get("text") or ""
         if lid not in cut or lid in kept or h is None or lid in lost or lid in still or not text.strip() or ocr_clues.bled(text) \
-                or ((e.get("clue") or {}).get("enumeration") and (h["clue"].get("enumeration") or "") != e["clue"].get("enumeration")):
+                or ((e.get("clue") or {}).get("enumeration") and (h["clue"].get("enumeration") or "") != e["clue"].get("enumeration")) \
+                or (run and not (words_run(((e.get("clue") or {}).get("text") or ""), text)
+                                 and line_ends_agree(lines, e.get("number"), text))):
             continue
         e["clue"] = copy.deepcopy(h["clue"])
         if h.get("annotation"):
