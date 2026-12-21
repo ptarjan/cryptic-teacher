@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-down": "SHANTY",
    "2-down": "ASTRAY",
@@ -48,8 +48,18 @@
    "28-across": "SAPPHIRE",
    "29-across": "SARTRE",
    "30-across": "ENDYMION"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "BIKINI",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,6 +72,41 @@
    "clue": {
     "text": "One Nebuchadnezzar fired settled for hard cash",
     "enumeration": "8"
+   },
+   "solution": "SHADRACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One Nebuchadnezzar fired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "settled",
+       "at": 25,
+       "note": "to settle things is to put them in place, so the letters are given a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hard cash",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A businessman called Nebuchadnezzar dismissed an employee, who agreed to go in return for ready money.",
+     "walkthrough": "'Fired' suggests the sack; here it is literal. In the Book of Daniel, King Nebuchadnezzar throws three men into a furnace.",
+     "definitionFit": "He was one of the three men cast into the burning fiery furnace by the king of Babylon, along with Meshach and Abednego."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fired"
+    }
    }
   },
   {
@@ -76,7 +121,35 @@
     "text": "Sea air",
     "enumeration": "6"
    },
-   "solution": "SHANTY"
+   "solution": "SHANTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sea air",
+       "at": 0,
+       "note": "an air can be a tune as well as what you breathe, so think of what sailors might sing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A breath of the fresh breeze found at the coast.",
+     "walkthrough": "The surface is all ozone and seaside holidays, but 'air' is meant musically.",
+     "definitionFit": "It is a song with a strong rhythm that sailors sang while hauling ropes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +163,34 @@
     "text": "Lost, as a dog may be",
     "enumeration": "6"
    },
-   "solution": "ASTRAY"
+   "solution": "ASTRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A STRAY",
+     "parts": [
+      {
+       "words": "as a dog may be",
+       "at": 6,
+       "note": "a dog without a home or owner is described in two words, which are then run together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has gone missing, just as a pet dog might.",
+     "walkthrough": "The whole clue reads as one description; only its first word is the definition, and the dog supplies a two-word phrase.",
+     "definitionFit": "Something that has gone missing or wandered off the right path is described this way."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +204,40 @@
     "text": "Wild anger seen in a row",
     "enumeration": "5"
    },
-   "solution": "RANGE"
+   "solution": "RANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "row",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wild",
+       "at": 0,
+       "note": "wild means uncontrolled or disorderly, so the letters lose their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anger",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's furious temper is on show during a quarrel.",
+     "walkthrough": "After 'anger', 'row' looks like a quarrel; it is the other word, rhyming with 'go'.",
+     "definitionFit": "A line of mountains is the usual example of things standing side by side in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +261,35 @@
    "group": [
     "4-down",
     "21-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dream houses for dons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dream houses for dons",
+       "at": 0,
+       "note": "the dons are gentlemen of Madrid or Seville rather than Oxford tutors, and the houses exist only in the imagination"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ideal homes that university lecturers would love to own.",
+     "walkthrough": "'Dons' suggests Oxford and Cambridge tutors, but Don is also a Spanish title. The answer is a set phrase for daydreams.",
+     "definitionFit": "The idiom means visionary projects or daydreams, grand homes imagined in the land where men are styled Don."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dons"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +303,60 @@
     "text": "Bird to catch on horseback",
     "enumeration": "6"
    },
-   "solution": "GANNET"
+   "solution": "GANNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "on can mean following or attached to, so one piece is joined to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 22,
+         "note": "back means going the other way, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "horse",
+         "at": 17,
+         "gives": "NAG",
+         "note": "a nag is a horse, especially an old or worn-out one"
+        }
+       ]
+      },
+      {
+       "words": "catch",
+       "at": 8,
+       "gives": "NET",
+       "note": "to net something is to catch it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone out riding hopes to capture a bird.",
+     "walkthrough": "'Horseback' has to be split into 'horse' and 'back', each with its own job.",
+     "definitionFit": "It is a large white seabird that plunges into the water for fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "horseback"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +370,50 @@
     "text": "Vegetable makes Rita squirm and splutter",
     "enumeration": "9"
    },
-   "solution": "ARTICHOKE"
+   "solution": "ARTICHOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "squirm",
+         "at": 21,
+         "note": "to squirm is to wriggle and twist about, so the letters move around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rita",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "splutter",
+       "at": 32,
+       "gives": "CHOKE",
+       "note": "to splutter is to cough and gasp, as when something goes down the wrong way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Rita cannot stomach her greens, and reacts badly at the table.",
+     "definitionFit": "It is a thistle-like plant whose flower head is cooked and eaten leaf by leaf."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +433,53 @@
      }
     ]
    },
-   "solution": "NOTABENE"
+   "solution": "NOTABENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark closely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 17,
+         "note": "upset can mean turned upside down, so in a down entry the piece is read from the bottom up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "club",
+         "at": 27,
+         "gives": "BATON",
+         "note": "a baton is a short club, such as a police officer carries"
+        }
+       ]
+      },
+      {
+       "words": "three-quarters",
+       "at": 32,
+       "gives": "ENE",
+       "note": "the quarters are points of the compass, and three of them are east, north and east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A defender shadows an opponent tightly and annoys the rugby club's backs.",
+     "walkthrough": "The surface is rugby, where three-quarters are players in the back line. 'Mark' is an instruction to notice, and the 'quarters' are compass directions.",
+     "definitionFit": "The Latin phrase tells the reader to take careful notice, literally 'note well'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "three-quarters"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +493,58 @@
     "text": "Attempts to get round tea-blending agreements",
     "enumeration": "8"
    },
-   "solution": "TREATIES"
+   "solution": "TREATIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agreements",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get round",
+       "at": 9,
+       "note": "to get round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Attempts",
+       "at": 0,
+       "gives": "TRIES",
+       "note": "tries are attempts"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "blending",
+         "at": 26,
+         "note": "blending means mixing together, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to dodge the contracts that govern how teas are mixed.",
+     "walkthrough": "'Get round' looks like evading a rule, but it is meant as physically surrounding.",
+     "definitionFit": "They are formal pacts, usually signed between countries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +558,40 @@
     "text": "Surprise shots in a melee",
     "enumeration": "8"
    },
-   "solution": "ASTONISH"
+   "solution": "ASTONISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surprise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "melee",
+       "at": 20,
+       "note": "a melee is a confused fight or scramble, so the letters are thrown into confusion"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shots in a",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unexpected gunfire breaks out during a chaotic fight.",
+     "walkthrough": "'Surprise' looks like an adjective describing the shots, but it is a verb. The small words 'in a' are part of the letters to be mixed.",
+     "definitionFit": "Both are verbs meaning to amaze someone or take them aback."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Surprise"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +605,39 @@
     "text": "Unusually astute piece of work by an artist",
     "enumeration": "6"
    },
-   "solution": "STATUE"
+   "solution": "STATUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "piece of work by an artist",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unusually",
+       "at": 0,
+       "note": "unusually means not in the normal way, so the letters appear in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "astute",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist has produced something remarkably shrewd.",
+     "definitionFit": "It is a carved or cast figure, made by a sculptor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unusually"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +651,35 @@
     "text": "Side-walk pedestrian",
     "enumeration": "4"
    },
-   "solution": "CRAB"
+   "solution": "CRAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Side-walk pedestrian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Side-walk pedestrian",
+       "at": 0,
+       "note": "the hyphen matters: take it as a creature that goes on foot in a sideways direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone on foot is using an American pavement.",
+     "walkthrough": "'Sidewalk' is the American word for a pavement, but the hyphen splits it to describe a way of moving.",
+     "definitionFit": "This shellfish is known for scuttling sideways on its legs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Side-walk"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +693,35 @@
     "text": "He is not still in business",
     "enumeration": "9"
    },
-   "solution": "TRAVELLER"
+   "solution": "TRAVELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is not still in business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is not still in business",
+       "at": 0,
+       "note": "still can mean motionless rather than even now, so this person's job keeps him on the move"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has retired or gone bust and no longer trades.",
+     "walkthrough": "'Still' reads as 'even now', suggesting he has stopped trading; take it as 'motionless' instead.",
+     "definitionFit": "A commercial salesman goes from place to place for his work, so he is never stationary."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "still"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +735,39 @@
     "text": "A young animal has it in some measure",
     "enumeration": "5"
    },
-   "solution": "CUBIT"
+   "solution": "CUBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some measure",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A young animal",
+       "at": 0,
+       "gives": "CUB",
+       "note": "a cub is the young of a fox, bear or lion"
+      },
+      {
+       "words": "it",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To a certain extent, a baby creature possesses that special quality.",
+     "walkthrough": "'In some measure' reads as 'to some extent', but the measure is an actual unit.",
+     "definitionFit": "It is an ancient unit of length, based on the forearm from elbow to fingertip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +781,35 @@
     "text": "Dark blue flower",
     "enumeration": "4"
    },
-   "solution": "ISIS"
+   "solution": "ISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dark blue flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dark blue flower",
+       "at": 0,
+       "note": "a flower can be something that flows, and dark blue is the sporting colour of Oxford University"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom of a deep navy shade.",
+     "walkthrough": "'Flower' wants to be a plant; it is a river. Oxford's sports teams wear dark blue, while Cambridge's wear light blue.",
+     "definitionFit": "This is the name given to the Thames as it runs through Oxford."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +824,40 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "STATIONER"
+   "solution": "STATIONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shopkeeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bursts",
+       "at": 11,
+       "note": "to burst is to fly apart, so the letters scatter and land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "into tears",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The owner of a shop suddenly starts crying.",
+     "walkthrough": "'Bursts into tears' is a stock phrase, but only 'bursts' gives the instruction, and 'into' belongs to the letters used.",
+     "definitionFit": "This trader sells paper, pens and envelopes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +871,42 @@
     "text": "Colour that is one day to be a guide?",
     "enumeration": "7"
    },
-   "solution": "BROWNIE"
+   "solution": "BROWNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one day to be a guide",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Colour",
+       "at": 0,
+       "gives": "BROWN",
+       "note": "brown is a colour"
+      },
+      {
+       "words": "that is",
+       "at": 7,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, meaning that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A paint shade will some day serve as the standard for others to follow.",
+     "walkthrough": "'Guide' means a Girl Guide, the British equivalent of a Girl Scout.",
+     "definitionFit": "She is a junior member of the Girl Guides, aged about seven to ten, who may later move up to the senior group."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "guide"
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +920,35 @@
     "text": "Their choice will get cross",
     "enumeration": "8"
    },
-   "solution": "ELECTORS"
+   "solution": "ELECTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their choice will get cross",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their choice will get cross",
+       "at": 0,
+       "note": "the cross is a mark made in pencil on a piece of paper, not a bad mood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person they have picked is going to be angry.",
+     "walkthrough": "'Cross' looks like 'annoyed', but it is a noun: British ballot papers are marked with an X.",
+     "definitionFit": "These people vote, putting an X beside the name of the candidate they prefer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,7 +962,39 @@
     "text": "Threaten to put a stop to bad temper",
     "enumeration": "8"
    },
-   "solution": "ENDANGER"
+   "solution": "ENDANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Threaten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "put a stop to",
+       "at": 12,
+       "gives": "END",
+       "note": "to end something is to put a stop to it"
+      },
+      {
+       "words": "bad temper",
+       "at": 26,
+       "gives": "ANGER",
+       "note": "anger is bad temper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone uses menaces to cure another person's grumpiness.",
+     "definitionFit": "Both mean to put something at risk, as when pollution threatens wildlife."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +1008,39 @@
     "text": "Badly leaking connection",
     "enumeration": "7"
    },
-   "solution": "LINKAGE"
+   "solution": "LINKAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "connection",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Badly",
+       "at": 0,
+       "note": "badly means not done properly, so the letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leaking",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pipe joint is letting out a lot of water.",
+     "definitionFit": "It is a joining of two things, such as a system of rods or a tie between two ideas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Badly"
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +1054,39 @@
     "text": "Aristocrat in a real mess",
     "enumeration": "4"
    },
-   "solution": "EARL"
+   "solution": "EARL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aristocrat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mess",
+       "at": 21,
+       "note": "a mess is an untidy jumble, so the letters are jumbled up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "real",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman has got himself into serious trouble.",
+     "definitionFit": "He is a British nobleman ranking above a viscount and below a marquess."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "real"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,6 +1099,47 @@
    "clue": {
     "text": "One to be crossed with a goat",
     "enumeration": "4"
+   },
+   "solution": "IBEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a goat",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "to be",
+       "at": 4,
+       "gives": "BE",
+       "note": "to be is the infinitive of the verb be"
+      },
+      {
+       "words": "crossed",
+       "at": 10,
+       "gives": "X",
+       "note": "X is the letter shaped like a cross"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal is due to be interbred with a billy or nanny.",
+     "walkthrough": "'Crossed with' suggests breeding a hybrid, but the cross is only a letter shape.",
+     "definitionFit": "It is a wild mountain species with long, curved, ridged horns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crossed"
+    }
    }
   },
   {
@@ -405,7 +1173,31 @@
     "text": "Pacific island in which a girl may be found sunbathing",
     "enumeration": "6"
    },
-   "solution": "BIKINI"
+   "solution": "BIKINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pacific island",
+      "at": 0,
+      "meaning": "an atoll in the Marshall Islands where the United States tested nuclear bombs"
+     },
+     {
+      "text": "in which a girl may be found sunbathing",
+      "at": 15,
+      "meaning": "a skimpy two-piece worn on the beach"
+     }
+    ],
+    "explanation": {
+     "surface": "A young woman lies on the beach of a tropical island.",
+     "walkthrough": "The clue reads as one holiday scene, with 'in which' pointing at the island; it also points at what the girl is wearing.",
+     "definitionFit": "One is an atoll in the Marshall Islands, and the other is the two-piece swimsuit that was named after it in 1946."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 23,
@@ -419,7 +1211,60 @@
     "text": "Joined right up inside when scattered",
     "enumeration": "6"
    },
-   "solution": "STREWN"
+   "solution": "STREWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scattered",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 16,
+       "note": "inside means within, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Joined",
+       "at": 0,
+       "gives": "SEWN",
+       "note": "pieces of cloth that are sewn have been joined with thread"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 13,
+         "note": "in a down entry up means climbing the grid, so the piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "right",
+         "at": 7,
+         "gives": "RT",
+         "note": "Rt is an abbreviation for right, as in the title Rt Hon"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things that had been spread about were connected again, deep within.",
+     "walkthrough": "'Right up inside' reads as one phrase, but 'right', 'up' and 'inside' each do a separate job.",
+     "definitionFit": "Both describe things thrown about untidily, like clothes over a bedroom floor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 24,
@@ -433,7 +1278,39 @@
     "text": "Fur on one animal",
     "enumeration": "5"
    },
-   "solution": "COATI"
+   "solution": "COATI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fur",
+       "at": 0,
+       "gives": "COAT",
+       "note": "an animal's coat is its fur"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single creature has a furry covering.",
+     "definitionFit": "It is a long-nosed relative of the raccoon, found in Central and South America."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -447,7 +1324,49 @@
     "text": "Holding back all those left outside school",
     "enumeration": "9"
    },
-   "solution": "RESTRAINT"
+   "solution": "RESTRAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holding back",
+      "at": 0,
+      "note": "read as a noun, the act of keeping something in check"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 28,
+       "note": "outside means surrounding, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all those left",
+       "at": 13,
+       "gives": "REST",
+       "note": "the rest are all the ones that remain"
+      },
+      {
+       "words": "school",
+       "at": 36,
+       "gives": "TRAIN",
+       "note": "to school someone is to train them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher keeps in check the crowd of children remaining at the gates.",
+     "walkthrough": "'School' looks like a building, but it is a verb here, and 'left' means remaining.",
+     "definitionFit": "Keeping yourself or someone else in check is an act of self-control or limitation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "school"
+    }
+   }
   },
   {
    "number": 26,
@@ -461,7 +1380,34 @@
     "text": "Speak when you're spoken to",
     "enumeration": "5"
    },
-   "solution": "REPLY"
+   "solution": "REPLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speak when you're spoken to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Speak when you're spoken to",
+       "at": 0,
+       "note": "take the old nursery rule literally: what are you doing if you talk after someone has addressed you?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strict parent tells a child not to talk out of turn.",
+     "walkthrough": "This is a traditional instruction to children to keep quiet, but it also literally describes a common action.",
+     "definitionFit": "To answer someone is to say something back after they have addressed you."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -475,7 +1421,35 @@
     "text": "Musical journals?",
     "enumeration": "6"
    },
-   "solution": "ORGANS"
+   "solution": "ORGANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical journals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Musical journals",
+       "at": 0,
+       "note": "one word covers both newspapers that speak for a group and large instruments with pipes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Magazines for people who love concerts and songs.",
+     "walkthrough": "A party's newspaper can be called its organ, so the question mark signals a play on the instrument in church.",
+     "definitionFit": "They are periodicals that voice a body's views, and also keyboard instruments."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Musical"
+    }
+   }
   },
   {
    "number": 28,
@@ -489,7 +1463,40 @@
     "text": "Perhaps I am disposed to produce an object of worth",
     "enumeration": "8"
    },
-   "solution": "SAPPHIRE"
+   "solution": "SAPPHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an object of worth",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "am disposed",
+       "at": 10,
+       "note": "to be disposed can mean to be arranged or set out, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Perhaps I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker may be in the mood to make something valuable.",
+     "walkthrough": "'Perhaps' often signals an example or an anagram, but here it is part of the letters to be rearranged.",
+     "definitionFit": "It is a precious blue gemstone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
+   }
   },
   {
    "number": 29,
@@ -503,7 +1510,39 @@
     "text": "Possibly arrest a famous French writer",
     "enumeration": "6"
    },
-   "solution": "SARTRE"
+   "solution": "SARTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a famous French writer",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 0,
+       "note": "possibly suggests one of several ways things might be, so the letters may take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arrest",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The police might be about to detain a celebrated Parisian author.",
+     "definitionFit": "Jean-Paul, the existentialist philosopher, wrote Nausea and No Exit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrest"
+    }
+   }
   },
   {
    "number": 30,
@@ -517,7 +1556,40 @@
     "text": "Poem done in my break",
     "enumeration": "8"
    },
-   "solution": "ENDYMION"
+   "solution": "ENDYMION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "break",
+       "at": 16,
+       "note": "to break something is to put it in pieces, so the letters come apart and are put together anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "done in my",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The writer composed some verse during a rest from work.",
+     "walkthrough": "'Break' looks like a pause from work, but it tells you what to do to the three words before it.",
+     "definitionFit": "This long work by John Keats begins 'A thing of beauty is a joy for ever'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
+   }
   }
  ]
 }
