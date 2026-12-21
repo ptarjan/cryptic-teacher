@@ -73,11 +73,12 @@ async function withPhone(body) {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   try {
     let tgt;
-    for (let i = 0; i < 60 && !tgt; i++) {
+    // Up to a minute: on a CI runner sharing its cores with three other tests, 12 s was not enough.
+    for (const end = Date.now() + 60000; !tgt && Date.now() < end;) {
       try { tgt = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); } catch (e) { /* not up */ }
       if (!tgt) await sleep(200);
     }
-    if (!tgt) throw new Error("Chromium never opened a page");
+    if (!tgt) throw new Error("Chromium never opened a page" + (ch.exitCode === null ? "" : `: it exited ${ch.exitCode}`));
     const ws = new WebSocket(tgt.webSocketDebuggerUrl);
     await new Promise((r) => { ws.onopen = r; });
     let id = 0; const pend = new Map();
@@ -85,6 +86,7 @@ async function withPhone(body) {
     const send = (method, params = {}) => new Promise((r) => { pend.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
     const ev = async (e) => {
       const r = await send("Runtime.evaluate", { expression: e, awaitPromise: true, returnByValue: true });
+      if (r.error) throw new Error("the page could not be asked: " + r.error.message);   // e.g. mid-navigation
       if (r.result.exceptionDetails) throw new Error("page threw: " + JSON.stringify(r.result.exceptionDetails).slice(0, 300));
       return r.result.result.value;
     };
@@ -136,12 +138,12 @@ async function withPhone(body) {
       const say = `Object.defineProperty(Navigator.prototype, "onLine", { configurable: true, get: () => ${on} })`;
       if (told) await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: told });
       told = (await send("Page.addScriptToEvaluateOnNewDocument", { source: say })).result.identifier;
-      await ev(say);
+      // Asked until it is so: just after Chromium starts its first page is still being replaced.
+      if (!await until(`(${say}, navigator.onLine === ${on})`)) throw new Error(`the page would not be told it is ${on ? "on" : "off"}line`);
       await send("Network.enable");
       await send("Network.emulateNetworkConditions", { offline: !on, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
     };
     await network(true);   // the phone starts on wifi
-    if (!await ev("navigator.onLine")) throw new Error("the page says it is offline with the server up");
     await body({ goto, ev, until, swipe, lift, sleep, send, site, network });
     ws.close();
     return true;
