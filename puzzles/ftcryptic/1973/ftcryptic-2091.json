@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1156,52 +1157,44 @@
      "op": "charade",
      "indicators": [
       {
-       "text": "putting",
-       "at": 17,
-       "note": "a piece is to be placed in position"
-      },
-      {
        "text": "on",
        "at": 29,
-       "note": "one piece sits on top of another in a down clue"
+       "note": "in a down answer, what is on something else is written above it"
       }
      ],
      "parts": [
       {
-       "words": "fat",
-       "at": 25,
-       "note": "taken as written"
+       "words": "putting fat",
+       "at": 17,
+       "gives": "FAT",
+       "note": "the word 'fat' itself is what gets put in place"
       },
       {
-       "op": "deletion",
+       "op": "first",
        "indicators": [
         {
          "text": "most of",
          "at": 32,
-         "note": "nearly the whole, so a final letter is dropped"
+         "note": "most of a word is all but a little of it, so the end is dropped"
         }
        ],
        "parts": [
         {
          "words": "all",
-         "at": 40,
-         "note": "taken as written before it is cut"
-        },
-        {
-         "gives": "L"
+         "at": 40
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Gaining weight nearly everywhere proves lethal.",
-     "walkthrough": "'most of' leaves AL from ALL, and 'putting' and 'on' set FAT above it in this down answer.",
-     "definitionFit": "A deadly wound or accident is one that kills."
+     "surface": "Someone kills people by making nearly everybody overweight.",
+     "walkthrough": "'Most of all' looks like a set phrase meaning especially; here 'most of' acts on the word after it.",
+     "definitionFit": "A deadly accident or illness is described with this word."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "on"
+     "misdirectedWord": "most"
     }
    }
   },

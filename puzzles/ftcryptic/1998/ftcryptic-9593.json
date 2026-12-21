@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1292,42 +1293,55 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "switch",
-       "at": 16,
-       "note": "switch means swap round, so these two pieces change places from their order in the clue"
-      }
-     ],
      "parts": [
       {
-       "words": "the French",
-       "at": 5,
-       "gives": "LA",
-       "note": "la is French for the"
-      },
-      {
-       "words": "Here",
-       "at": 0,
-       "gives": "ICI",
-       "note": "ici is French for here"
+       "op": "move",
+       "indicators": [
+        {
+         "text": "switch",
+         "at": 16,
+         "note": "to switch is to swap over, so two neighbouring pieces trade places"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Here",
+           "at": 0,
+           "gives": "ICI",
+           "note": "ici is the word for here in France"
+          },
+          {
+           "words": "the French",
+           "at": 5,
+           "gives": "LA",
+           "note": "la is a French word for the"
+          }
+         ]
+        },
+        {
+         "gives": "LA"
+        }
+       ]
       },
       {
        "words": "points",
        "at": 23,
        "gives": "SE",
-       "note": "SE is south-east, two compass points"
+       "note": "SE is south-east, made of two compass points"
       }
      ]
     },
     "explanation": {
-     "surface": "Telling the French to change direction to sever links with the church.",
-     "walkthrough": "'the French' governs 'Here' too, so both words are French; 'switch' swaps their clue order.",
-     "definitionFit": "To make secular is to free something from church control, cutting its religious ties."
+     "surface": "Rail staff in France throw a lever and cut a link with the church.",
+     "walkthrough": "'French' has to serve for 'Here' as well as 'the'. In the surface, 'switch points' belongs to a railway.",
+     "definitionFit": "To secularise an institution is to end its ties with the church."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "switch"
+     "misdirectedWord": "points"
     }
    }
   },

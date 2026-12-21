@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -593,9 +594,9 @@
    },
    "solution": "IBSEN",
    "annotationWithheld": {
-    "why": "I It's Nesbit's turn for play off the tee: a stray 'I' opens the clue as held, and no word cleanly defines the playwright",
+    "why": "Held as 'I It's Nesbit's turn for play off the tee': Nesbit turned without T gives IBSEN, but no scan or page image exists, a stray 'I' opens the clue, and 'It's ... for play' does not cleanly define the playwright",
     "clue": "I It's Nesbit's turn for play off the tee",
-    "recheck": "the page scan is now shown"
+    "answer": "IBSEN"
    }
   },
   {
@@ -877,10 +878,41 @@
     "enumeration": "4"
    },
    "solution": "ROAR",
-   "annotationWithheld": {
-    "why": "\" Starboard blade!!!\"\": R plus OAR, but the clue as held is garbled punctuation and no word defines a roar",
-    "clue": "\" Starboard blade!!!\"\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Starboard blade",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Starboard",
+       "at": 2,
+       "gives": "R",
+       "note": "starboard is the right side of a boat, and R is the abbreviation for right"
+      },
+      {
+       "words": "blade",
+       "at": 12,
+       "gives": "OAR",
+       "note": "a blade is a rower's name for an oar"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A cox bellows an instruction at the rowers.",
+     "walkthrough": "There is no separate defining word: the quotation marks and the three exclamation marks show the whole clue being bellowed.",
+     "definitionFit": "An order shouted this loudly across the water is a bellow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blade"
+    }
    }
   },
   {
@@ -896,10 +928,40 @@
     "enumeration": "8"
    },
    "solution": "DISLOYAL",
-   "annotationWithheld": {
-    "why": "Diana's +a true friend — this one isn't: DI'S plus LOYAL, but the OCR '+' leaves the clue garbled and no word cleanly defines disloyal",
-    "clue": "Diana's +a true friend — this one isn't",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this one isn't",
+      "at": 25,
+      "note": "this other person is not a true friend, so the phrase describes a faithless one"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Diana's",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Di is short for Diana, and the 's is kept"
+      },
+      {
+       "words": "a true friend",
+       "at": 9,
+       "gives": "LOYAL",
+       "note": "a true friend is loyal, one who stands by you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One friend can be trusted, unlike another person nearby.",
+     "walkthrough": "The definition leans on the words before it: 'isn't' means 'isn't a true friend'.",
+     "definitionFit": "Someone who fails to be a true friend is faithless and may betray you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "true"
+    }
    }
   },
   {
@@ -1267,10 +1329,56 @@
     "enumeration": "5"
    },
    "solution": "LITRE",
-   "annotationWithheld": {
-    "why": "The French hold it right-a pint! pot cannot: LE round IT and R, but the OCR punctuation leaves the definition unclear",
-    "clue": "The French hold it right-a pint! pot cannot",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pint! pot cannot",
+      "at": 25,
+      "note": "a pint pot cannot hold this much, the verb being carried over from earlier in the clue"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hold",
+       "at": 11,
+       "note": "to hold something is to have it within, so one piece surrounds others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "it",
+         "at": 16
+        },
+        {
+         "words": "right",
+         "at": 19,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French can carry their drink, unlike a small British beer mug.",
+     "walkthrough": "The verb 'hold' has to be understood again after 'cannot'. A British pint is about 0.57 of the metric measure.",
+     "definitionFit": "This metric quantity is about one and three-quarter pints, too much for a pint pot to contain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
    }
   },
   {
