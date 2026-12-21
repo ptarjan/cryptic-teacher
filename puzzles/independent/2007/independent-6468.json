@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -388,17 +389,85 @@
    },
    "length": 10,
    "clue": {
-    "text": "In a vote, I repeatedly act carelessly, being Monday's soluti this?",
-    "enumeration": "10",
-    "asPrinted": [
-     "soluti"
-    ]
+    "text": "In a vote, I repeatedly act carelessly, being this?",
+    "enumeration": "10"
    },
    "solution": "APOLITICAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'In a vote, I repeatedly act carelessly, being Monday's soluti this?': OCR garble in the definition; wordplay is A POLL around an anagram of I I ACT, but the defining words are lost",
-    "clue": "In a vote, I repeatedly act carelessly, being Monday's soluti this?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being this?",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one part of the wordplay is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 3
+        },
+        {
+         "words": "vote",
+         "at": 5,
+         "gives": "POLL",
+         "note": "a poll is a vote or election"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "carelessly",
+         "at": 28,
+         "note": "done without care, so the letters fall in any order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "repeat",
+         "indicators": [
+          {
+           "text": "repeatedly",
+           "at": 13,
+           "note": "something done repeatedly happens more than once, so the letter is written twice"
+          }
+         ],
+         "parts": [
+          {
+           "words": "I",
+           "at": 11
+          }
+         ]
+        },
+        {
+         "words": "act",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A voter admits to behaving irresponsibly at the ballot box time after time.",
+     "walkthrough": "'This' stands for the answer, so the whole clue also describes it: someone with no interest in parties might well vote carelessly.",
+     "definitionFit": "A person with no interest in parties or government is the sort who might vote without care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -1025,14 +1094,44 @@
    },
    "length": 12,
    "clue": {
-    "text": "Two kinds of seamen easy to until of",
+    "text": "Two kinds of seamen easy to dispose of",
     "enumeration": "12"
    },
    "solution": "MERCHANTABLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Two kinds of seamen easy to until of': wordplay is MERCHANT + ABLE (two kinds of seamen) but the definition is OCR garble",
-    "clue": "Two kinds of seamen easy to until of",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "easy to dispose of",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two kinds of seamen",
+       "at": 0,
+       "gives": "MERCHANT",
+       "note": "a merchant seaman works on trading ships"
+      },
+      {
+       "words": "Two kinds of seamen",
+       "at": 0,
+       "gives": "ABLE",
+       "note": "an able seaman is a trained sailor ranking above an ordinary one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two sorts of sailor could be got rid of without any trouble.",
+     "walkthrough": "Each kind is the word that goes in front of 'seaman'.",
+     "definitionFit": "Goods that will readily find a buyer are easy for a trader to sell off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dispose"
+    }
    }
   },
   {

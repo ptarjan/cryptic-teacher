@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -364,14 +365,58 @@
    },
    "length": 8,
    "clue": {
-    "text": "Former Indonesian president reduced time Wednesday's so in power",
+    "text": "Former Indonesian president reduced time in power",
     "enumeration": "8"
    },
    "solution": "MEGAWATT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Former Indonesian president reduced time Wednesday's so in power'. The stray words 'Wednesday's so' look run in from a 'Wednesday's solution' heading; without them it parses as MEGAWAT(i) + T, but that repair is over 3 letters and no scan confirms it.",
-    "clue": "Former Indonesian president reduced time Wednesday's so in power",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "power",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "reduced",
+         "at": 28,
+         "note": "made smaller, so the word loses a letter from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Former Indonesian president",
+         "at": 0,
+         "gives": "MEGAWATI",
+         "note": "Megawati Sukarnoputri was president of Indonesia from 2001 to 2004"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      },
+      {
+       "words": "time",
+       "at": 36,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ex-leader of Indonesia spent less time in office.",
+     "walkthrough": "The president is Megawati Sukarnoputri, who led Indonesia from 2001 to 2004.",
+     "definitionFit": "This is a unit of a million watts, an amount of electrical power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "power"
+    }
    }
   },
   {

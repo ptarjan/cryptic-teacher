@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -191,14 +192,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Oliver or Winston in 19847",
+    "text": "Oliver or Winston in 1984?",
     "enumeration": "9"
    },
    "solution": "GOLDSMITH",
-   "annotationWithheld": {
-    "why": "Clue as held 'Oliver or Winston in 19847' is OCR-garbled ('19847'); Oliver Goldsmith fits, but nothing in the held text accounts for GOLD in a Winston (Smith, of 1984) reading, and the scan does not show the clues.",
-    "clue": "Oliver or Winston in 19847",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oliver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 7,
+       "gives": "GOLD",
+       "note": "or is the word for gold in heraldry"
+      },
+      {
+       "words": "Winston in 1984",
+       "at": 10,
+       "gives": "SMITH",
+       "note": "Winston Smith is the hero of George Orwell's novel Nineteen Eighty-Four"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choice between Cromwell and Churchill, with an odd date attached to the second.",
+     "walkthrough": "'Or' looks like a plain conjunction, but it is the heraldic colour. Winston is Orwell's hero, not Churchill.",
+     "definitionFit": "Oliver is the first name of the Irish author of The Vicar of Wakefield and She Stoops to Conquer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -1395,14 +1425,60 @@
    },
    "length": 5,
    "clue": {
-    "text": "Even round its centre, stater has corroded",
+    "text": "Even round its centre, water has corroded",
     "enumeration": "5"
    },
    "solution": "EATEN",
-   "annotationWithheld": {
-    "why": "Clue as held 'Even round its centre, stater has corroded': EATEN is E(ATE)N, but no reading of 'stater' gives ATE as a centre; likely an OCR misread the scan (which does not show the clues) cannot confirm.",
-    "clue": "Even round its centre, stater has corroded",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "corroded",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 5,
+       "note": "one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Even",
+       "at": 0,
+       "gives": "EN",
+       "note": "e'en is the poetic short form of even"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "its centre",
+         "at": 11,
+         "note": "only the middle of the word is wanted, without its outer letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "water",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has rusted right through, even around the middle, because of water.",
+     "walkthrough": "'Its' looks ahead to 'water', the word whose centre is needed.",
+     "definitionFit": "Metal corroded by rust or acid has been consumed bit by bit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Even"
+    }
    }
   },
   {

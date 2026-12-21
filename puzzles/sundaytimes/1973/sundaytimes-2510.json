@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -339,14 +340,81 @@
    },
    "length": 7,
    "clue": {
-    "text": "Writings about love ripped up before the case started.",
+    "text": "Writings about love I ripped up before the case started",
     "enumeration": "7"
    },
    "solution": "EROTICA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Writings about love ripped up before the case started': 'ripped up' is TORE reversed, EROT, but nothing in 'the case started' soundly gives ICA; a word may be misread in the OCR.",
-    "clue": "Writings about love ripped up before the case started.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writings about love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 32,
+       "note": "what comes earlier in the clue stands ahead of what follows it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 29,
+         "note": "in a down clue, going up the grid means the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "I",
+           "at": 20
+          },
+          {
+           "words": "ripped",
+           "at": 22,
+           "gives": "TORE",
+           "note": "tore is the past tense of tear, to rip"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "started",
+         "at": 48,
+         "note": "only the opening part of a word is wanted, as when something has just begun"
+        }
+       ],
+       "parts": [
+        {
+         "words": "case",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone destroys love letters or love stories just before a court case opens.",
+     "walkthrough": "The 'case' is no court hearing: only the word's first half is used.",
+     "definitionFit": "Books and pictures dealing with sexual desire are writings on physical love."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {

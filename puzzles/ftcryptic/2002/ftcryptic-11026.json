@@ -34,7 +34,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1390,14 +1391,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "Alice translated",
+    "text": "Language, bit of German, Alice translated",
     "enumeration": "6"
    },
    "solution": "GAELIC",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'Alice translated' (6). Crossings give GAELIC, an anagram of ALICE plus G, but there is no word for the G and no definition: the print evidently lost words.",
-    "clue": "Alice translated",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "bit of",
+         "at": 10,
+         "note": "only a small piece of the word is wanted, its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "German",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "translated",
+         "at": 31,
+         "note": "changed into another form, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alice",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lewis Carroll's Alice has been put into another tongue, with a little German.",
+     "definitionFit": "This is the Celtic tongue spoken in parts of Scotland and Ireland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Alice"
+    }
    }
   },
   {

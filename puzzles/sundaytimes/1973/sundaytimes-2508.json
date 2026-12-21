@@ -77,7 +77,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -736,14 +737,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "Entertainer who' must have a sitter in!",
+    "text": "Entertainer who must have a sitter in!",
     "enumeration": "7"
    },
    "solution": "ARTISTE",
-   "annotationWithheld": {
-    "why": "Clue as held: \"Entertainer who' must have a sitter in!\" The answer is an anagram of A SITTER, but no anagram indicator is printed; the OCR looks cut or misread at 'in!'.",
-    "clue": "Entertainer who' must have a sitter in!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertainer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "must have",
+       "at": 16,
+       "note": "the answer is required to possess these letters, though nothing says they keep their order"
+      },
+      {
+       "text": "in",
+       "at": 35,
+       "note": "the letters are all to be found inside the answer, wherever they fall"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sitter",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer with children cannot go on stage until a babysitter has arrived.",
+     "walkthrough": "The instruction is loose by modern standards: the clue only says the letters must be in the answer, not that they are rearranged.",
+     "definitionFit": "A singer, dancer or other professional performer on stage is an entertainer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sitter"
+    }
    }
   },
   {

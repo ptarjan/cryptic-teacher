@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -986,14 +987,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Train crash on minor rallye 09 way in three parts.",
+    "text": "Train crash on minor railway in three parts",
     "enumeration": "7"
    },
    "solution": "TRINARY",
-   "annotationWithheld": {
-    "why": "Held as 'Train crash on minor rallye 09 way in three parts': the OCR garbles what is probably 'railway' (TRAIN anagram + RY), but there is no scan to confirm the printed words.",
-    "clue": "Train crash on minor rallye 09 way in three parts.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in three parts",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "one piece is joined on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crash",
+         "at": 6,
+         "note": "a smash leaves things in pieces, so the letters end up out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Train",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "minor railway",
+       "at": 15,
+       "gives": "RY",
+       "note": "RY is a small, shortened form of railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An accident on a branch line leaves a train broken into three.",
+     "walkthrough": "'Minor' signals the abbreviation of 'railway'.",
+     "definitionFit": "This adjective means made up of three elements, like 'threefold'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minor"
+    }
    }
   },
   {
