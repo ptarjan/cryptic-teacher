@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -392,15 +393,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Thug in part of golf Tuesday's solution course",
+    "text": "Thug in part of golf course",
     "enumeration": "5"
    },
    "solution": "ROUGH",
-   "annotationWithheld": {
-    "why": "Clue held as 'Thug in part of golf Tuesday's solution course': the stray words 'Tuesday's solution' are a neighbouring heading the newspaper column ran into the clue (probably 'Thug in part of golf course'), and there is no page scan to read the printed clue from",
-    "clue": "Thug in part of golf Tuesday's solution course",
-    "answer": "ROUGH",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thug",
+      "at": 0,
+      "meaning": "a violent or rowdy person, in a slightly old-fashioned noun"
+     },
+     {
+      "text": "part of golf course",
+      "at": 8,
+      "meaning": "the long grass beside the fairway, where a stray ball is hard to play"
+     }
+    ],
+    "explanation": {
+     "surface": "A hooligan is lurking somewhere on the links.",
+     "walkthrough": "It reads as one scene with a hooligan on the links; cut it at 'in' and each half means the same word.",
+     "definitionFit": "As a noun it is a hooligan, and on the links it is the unmown ground beside the fairway."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -843,14 +860,65 @@
    },
    "length": 9,
    "clue": {
-    "text": "Easy to find place to DU W eat at rear of pub A N mostly",
+    "text": "Easy to find place to eat at rear of pub mostly",
     "enumeration": "9"
    },
    "solution": "LOCATABLE",
-   "annotationWithheld": {
-    "why": "Held as \"Easy to find place to DU W eat at rear of pub A N mostly\": OCR ran stray grid letters into the clue, and no scan is available to show the printed wording.",
-    "clue": "Easy to find place to DU W eat at rear of pub A N mostly",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Easy to find",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at rear of",
+       "at": 26,
+       "note": "at the rear of means behind, so one part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 41,
+         "note": "mostly means not quite all, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pub",
+         "at": 37,
+         "gives": "LOCAL",
+         "note": "in Britain your local is the pub nearest your home"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "place to eat",
+       "at": 13,
+       "gives": "TABLE",
+       "note": "a table is where people sit down for a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The dining area behind a bar can usually be spotted without trouble.",
+     "walkthrough": "'Easy to find place to eat' runs together as one phrase; stop after 'find'. In Britain 'the local' is the neighbourhood pub.",
+     "definitionFit": "If something can be pinpointed without trouble, you are able to track it down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mostly"
+    }
    }
   },
   {

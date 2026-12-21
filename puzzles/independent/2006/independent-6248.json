@@ -38,7 +38,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -194,14 +195,39 @@
    },
    "length": 8,
    "clue": {
-    "text": "It's not just what card-fellow carrying actors are",
+    "text": "It's not just what card-carrying actors are",
     "enumeration": "8"
    },
    "solution": "INEQUITY",
-   "annotationWithheld": {
-    "why": "'It's not just what card-fellow carrying actors are': IN EQUITY is what card-carrying actors are, but a stray 'fellow' from another clue has got into the middle and has no job.",
-    "clue": "It's not just what card-fellow carrying actors are",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's not just",
+      "at": 0,
+      "note": "just means fair here, so this describes something unfair"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN EQUITY",
+     "parts": [
+      {
+       "words": "what card-carrying actors are",
+       "at": 14,
+       "note": "Equity is the British actors' trade union, so those who carry its card are members of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being an actor with a union card is only part of the story.",
+     "walkthrough": "'Not just' looks like 'not only'. Equity is the British actors' union, and its members carry a card.",
+     "definitionFit": "Something that is not just is unfair, and this noun means unfairness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "just"
+    }
    }
   },
   {
@@ -309,14 +335,77 @@
    },
    "length": 10,
    "clue": {
-    "text": "Fun-loving male initial teacher, one attracting lots endless criticism",
+    "text": "Fun-loving male teacher, one attracting endless criticism",
     "enumeration": "10"
    },
    "solution": "HEDONISTIC",
-   "annotationWithheld": {
-    "why": "'Fun-loving male initial teacher, one attracting lots endless criticism': HE + DON + I + STIC(k), but 'initial' and 'lots' have strayed in from 22-down's clue and have no job.",
-    "clue": "Fun-loving male initial teacher, one attracting lots endless criticism",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fun-loving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "attracting",
+       "at": 29,
+       "note": "attracting means drawing something towards itself, so the next part is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "male",
+       "at": 11,
+       "gives": "HE",
+       "note": "he is a male person or animal"
+      },
+      {
+       "words": "teacher",
+       "at": 16,
+       "gives": "DON",
+       "note": "a don is a university teacher, especially at Oxford or Cambridge"
+      },
+      {
+       "words": "one",
+       "at": 25,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 40,
+         "note": "endless means without an end, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "criticism",
+         "at": 48,
+         "gives": "STICK",
+         "note": "stick is informal British English for criticism, as in giving someone stick"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party-going schoolmaster is constantly being told off.",
+     "walkthrough": "'Endless criticism' sounds like nagging that never stops; 'endless' is an instruction about a word.",
+     "definitionFit": "Such a person lives for pleasure above everything else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {
