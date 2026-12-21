@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-10",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 13-across",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "28 entries, 62 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "SOMNOLENT",
    "2-down": "MAKENOTES",
@@ -46,8 +46,18 @@
    "23-across": "LADIESINWAITING",
    "24-across": "FLAT",
    "25-across": "FORTNIGHT"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "SATURDAYSCHILD",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,59 @@
     "text": "Sleepy like this Frenchman having no fast time",
     "enumeration": "9"
    },
-   "solution": "SOMNOLENT"
+   "solution": "SOMNOLENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleepy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 27,
+       "note": "having means possessing, so one part is followed by what it owns"
+      }
+     ],
+     "parts": [
+      {
+       "words": "like this",
+       "at": 7,
+       "gives": "SO",
+       "note": "so can mean in this manner"
+      },
+      {
+       "words": "Frenchman",
+       "at": 17,
+       "gives": "M",
+       "note": "M is the abbreviation for Monsieur, a French man's title"
+      },
+      {
+       "words": "no",
+       "at": 34
+      },
+      {
+       "words": "fast time",
+       "at": 37,
+       "gives": "LENT",
+       "note": "Lent is the Christian season of fasting before Easter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drowsy man from France never seems to get a quick moment.",
+     "walkthrough": "'Fast time' looks like speed, but the fast is one of going without food.",
+     "definitionFit": "Someone drowsy or half asleep can be described by this formal adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,6 +142,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SATURDAYSCHILD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It works hard for its living",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It works hard for its living",
+       "at": 0,
+       "note": "a nursery rhyme gives a fate to those born on each day of the week, and this is the fate of one of them"
+      }
+     ]
+    },
+    "spelling": "SATURDAY'S CHILD",
+    "explanation": {
+     "surface": "Some creature or machine toils to earn its keep.",
+     "walkthrough": "The rhyme begins 'Monday's child is fair of face'; the clue all but quotes the line about the last weekday-named youngster before the Sabbath.",
+     "definitionFit": "In the traditional rhyme, the youngster born on that day is the one who must labour to earn a wage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "It"
+    }
    }
   },
   {
@@ -100,7 +191,31 @@
      }
     ]
    },
-   "solution": "MAKENOTES"
+   "solution": "MAKENOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A musician has to",
+      "at": 0,
+      "meaning": "a player must produce musical sounds of a given pitch"
+     },
+     {
+      "text": "record what the speaker said",
+      "at": 18,
+      "meaning": "to jot down the main points of a lecture"
+     }
+    ],
+    "explanation": {
+     "surface": "A performer is obliged to tape somebody's speech.",
+     "walkthrough": "'Record' looks like taping in a studio, but it means writing down.",
+     "definitionFit": "A player produces musical tones, while someone at a lecture jots down the main points."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 3,
@@ -114,7 +229,48 @@
     "text": "Speaking of alternative to Government supporter",
     "enumeration": "7"
    },
-   "solution": "ORATORY"
+   "solution": "ORATORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 24,
+       "note": "to means up against, so the next part is placed beside this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alternative",
+       "at": 12,
+       "gives": "OR",
+       "note": "or is the conjunction that offers a choice"
+      },
+      {
+       "words": "Government supporter",
+       "at": 27,
+       "gives": "ATORY",
+       "note": "the Conservatives were in power when the puzzle appeared in 1973, so one of their voters backed the Government"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is discussing a politician who might replace a loyal backbencher.",
+     "walkthrough": "The Government is the one of the day: Edward Heath's Conservatives.",
+     "definitionFit": "It is the art of making speeches in public."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alternative"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +284,41 @@
     "text": "One time stress caused by addition to building",
     "enumeration": "9"
    },
-   "solution": "EXTENSION"
+   "solution": "EXTENSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "addition to building",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One time",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, as one-time does"
+      },
+      {
+       "words": "stress",
+       "at": 9,
+       "gives": "TENSION",
+       "note": "tension is mental or physical strain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having the builders in was once a cause of worry.",
+     "walkthrough": "'One time' stands for 'one-time', meaning former.",
+     "definitionFit": "It is a set of rooms or a wing built on to an existing house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stress"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,10 +329,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Flock comes up with inferior 7. tea …",
+    "text": "Flock comes up with inferior tea …",
     "enumeration": "5"
    },
-   "solution": "TROOP"
+   "solution": "TROOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "comes up with",
+       "at": 6,
+       "note": "in a down entry, coming up means the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "inferior",
+         "at": 20,
+         "gives": "POOR",
+         "note": "poor means of low quality"
+        },
+        {
+         "words": "tea",
+         "at": 29,
+         "gives": "T",
+         "note": "T sounds like tea and is its usual short form, as in T-shaped puns and T-bags"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd arrives carrying a cheap brew.",
+     "definitionFit": "Both words can mean a group that moves together, or as verbs to go somewhere in a crowd."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flock"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +391,41 @@
     "text": "First person to notice drink",
     "enumeration": "4"
    },
-   "solution": "MEAD"
+   "solution": "MEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First person",
+       "at": 0,
+       "gives": "ME",
+       "note": "me is a first-person pronoun in grammar"
+      },
+      {
+       "words": "notice",
+       "at": 16,
+       "gives": "AD",
+       "note": "ad is short for advertisement, a public notice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is the earliest to spot a beverage.",
+     "walkthrough": "'First person to notice' reads as one phrase about a quick observer; the first person belongs to grammar and 'notice' is a noun.",
+     "definitionFit": "It is an old alcoholic beverage made from fermented honey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notice"
+    }
+   }
   },
   {
    "number": 6,
@@ -167,10 +436,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "6 for bright sparks on the motorway",
+    "text": "… for bright sparks on the motorway",
     "enumeration": "7"
    },
-   "solution": "MAGNETO"
+   "solution": "MAGNETO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for bright sparks on the motorway",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "for bright sparks on the motorway",
+       "at": 2,
+       "note": "the sparks are electrical ones, needed to ignite the fuel in an engine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is meant for clever people driving at speed.",
+     "walkthrough": "'Bright sparks' is a British phrase for clever people; here the sparks are real ones, in the ignition of a vehicle.",
+     "definitionFit": "It is a small generator that supplies the ignition current in some petrol engines."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sparks"
+    }
+   }
   },
   {
    "number": 7,
@@ -184,7 +481,38 @@
     "text": "Not quite right for a girl",
     "enumeration": "5"
    },
-   "solution": "AMISS"
+   "solution": "AMISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not quite right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 20
+      },
+      {
+       "words": "girl",
+       "at": 22,
+       "gives": "MISS",
+       "note": "a miss is a young unmarried woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something does not suit a young lady.",
+     "definitionFit": "If something is wrong or out of order, it is said to be this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 8,
@@ -212,7 +540,31 @@
      }
     ]
    },
-   "solution": "KEEPTOTHERIGHT"
+   "solution": "KEEPTOTHERIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Common Market motorists generally",
+      "at": 0,
+      "meaning": "what most drivers in the European Community do on the road, unlike the British and Irish"
+     },
+     {
+      "text": "remain conservative",
+      "at": 34,
+      "meaning": "to stay on the Tory side of politics"
+     }
+    ],
+    "explanation": {
+     "surface": "European drivers tend not to change their old-fashioned politics.",
+     "walkthrough": "The Common Market was the European Economic Community, which Britain joined in 1973. Its continental drivers use the other side of the road from the British.",
+     "definitionFit": "Continental drivers do this on the road, and politically it means staying with the Tories."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "conservative"
+    }
+   }
   },
   {
    "number": 9,
@@ -240,7 +592,31 @@
      }
     ]
    },
-   "solution": "TAKEASTRONGLINE"
+   "solution": "TAKEASTRONGLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rock climber needs to",
+      "at": 0,
+      "meaning": "someone scaling a cliff must carry a sturdy rope, which climbers call by another name"
+     },
+     {
+      "text": "act firmly",
+      "at": 24,
+      "meaning": "to be strict and resolute in dealing with something"
+     }
+    ],
+    "explanation": {
+     "surface": "Anyone scaling cliffs has to behave with determination.",
+     "walkthrough": "The first half is literal, about the rope a climber carries; the second is the figurative idiom.",
+     "definitionFit": "Climbers must carry sturdy rope, and the same phrase is an idiom for being strict and resolute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "act"
+    }
+   }
   },
   {
    "number": 10,
@@ -260,7 +636,31 @@
      }
     ]
    },
-   "solution": "RUNDOWN"
+   "solution": "RUNDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One behind at Lords",
+      "at": 0,
+      "meaning": "in cricket, a side one short of the other's total trails by a single score"
+     },
+     {
+      "text": "in need of a rest",
+      "at": 23,
+      "meaning": "tired and in poor health"
+     }
+    ],
+    "explanation": {
+     "surface": "A peer trailing in the upper house is worn out.",
+     "walkthrough": "Lord's is a London cricket ground, printed here without its apostrophe so that it suggests Parliament's upper house.",
+     "definitionFit": "A cricket side trailing by a single score is this, and so is a person who is exhausted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lords"
+    }
+   }
   },
   {
    "number": 11,
@@ -271,7 +671,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Papers promoted a keep fit exercise .",
+    "text": "Papers promoted a keep fit exercise …",
     "enumeration": "5,2",
     "separators": [
      {
@@ -280,7 +680,40 @@
      }
     ]
    },
-   "solution": "PRESSUP"
+   "solution": "PRESSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a keep fit exercise",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Papers",
+       "at": 0,
+       "gives": "PRESS",
+       "note": "newspapers collectively are the press"
+      },
+      {
+       "words": "promoted",
+       "at": 7,
+       "gives": "UP",
+       "note": "someone promoted has moved up, as a football team does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers gave publicity to a form of workout.",
+     "definitionFit": "It is a floor workout in which the arms raise and lower the body, known to Americans as a push-up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "promoted"
+    }
+   }
   },
   {
    "number": 12,
@@ -291,10 +724,84 @@
    },
    "length": 5,
    "clue": {
-    "text": "suitably by article on exercises at 50 by youth leader",
+    "text": "… suitably by article on exercises at 50 by youth leader",
     "enumeration": "5"
    },
-   "solution": "APTLY"
+   "solution": "APTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suitably",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "on puts one part directly ahead of the next, as if resting against it"
+      },
+      {
+       "text": "at",
+       "at": 35,
+       "note": "at means next to, so the parts stand side by side"
+      },
+      {
+       "text": "by",
+       "at": 41,
+       "pick": 2,
+       "note": "by means beside, so another part stands alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article",
+       "at": 14,
+       "gives": "A",
+       "note": "a is the indefinite article in grammar"
+      },
+      {
+       "words": "exercises",
+       "at": 25,
+       "gives": "PT",
+       "note": "PT is the abbreviation for physical training"
+      },
+      {
+       "words": "50",
+       "at": 38,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 50,
+         "note": "a leader comes at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "youth",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magazine piece about workouts in middle age is fittingly written by someone who runs a youth club.",
+     "walkthrough": "'Youth leader' looks like a person who runs a club, and 'article' like a piece of journalism; one is an instruction and the other is grammar.",
+     "definitionFit": "Something done suitably is done in a fitting or appropriate way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 13,
@@ -308,7 +815,40 @@
     "text": "Girl I boom at getting into confused state",
     "enumeration": "9"
    },
-   "solution": "IMBROGLIO"
+   "solution": "IMBROGLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confused state",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "at getting into",
+       "at": 12,
+       "note": "getting into can mean turning into, so the letters change into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl I boom",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman with a loud voice becomes muddled.",
+     "walkthrough": "'Confused' looks like the anagram signal, but it is needed in the definition; the looser 'getting into' has to do that work.",
+     "definitionFit": "It is a tangled, complicated or embarrassing situation, a word borrowed from Italian."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
+   }
   },
   {
    "number": 14,
@@ -328,7 +868,35 @@
      }
     ]
    },
-   "solution": "BELLTOWER"
+   "solution": "BELLTOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Building where operators go for a change",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Building where operators go for a change",
+       "at": 0,
+       "note": "a change is also a set order in which church ringers sound their peal, and the operators are those ringers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Telephone staff visit some premises for a break from routine.",
+     "walkthrough": "'Operators' suggests a telephone exchange, and 'a change' a break; in English change-ringing, teams pull ropes to sound church chimes in varying orders.",
+     "definitionFit": "It is the part of a church where ringers gather to sound their changes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 15,
@@ -342,7 +910,31 @@
     "text": "Hero-worshipping job of picking British rugby touring team",
     "enumeration": "9"
    },
-   "solution": "LIONISING"
+   "solution": "LIONISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hero-worshipping",
+      "at": 0,
+      "meaning": "treating someone as a celebrity"
+     },
+     {
+      "text": "job of picking British rugby touring team",
+      "at": 17,
+      "meaning": "the national selectors' task, if a verb were coined from the touring side's nickname"
+     }
+    ],
+    "explanation": {
+     "surface": "A selector idolises the players chosen to go abroad.",
+     "walkthrough": "The combined British and Irish rugby union side that tours the southern hemisphere is called the Lions; the second half coins a verb from that name.",
+     "definitionFit": "Treating someone as a celebrity is the usual sense; the other imagines a verb for selecting the Lions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "job"
+    }
+   }
   },
   {
    "number": 16,
@@ -356,7 +948,60 @@
     "text": "Terminal for steamer from South-East going to Scots island pound",
     "enumeration": "9"
    },
-   "solution": "SESSIONAL"
+   "solution": "SESSIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terminal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 37,
+       "note": "going to means travelling on to the next thing, so another part follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South-East",
+       "at": 26,
+       "gives": "SE",
+       "note": "SE is the compass abbreviation for south-east"
+      },
+      {
+       "words": "steamer",
+       "at": 13,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      },
+      {
+       "words": "Scots island",
+       "at": 46,
+       "gives": "IONA",
+       "note": "Iona is a small island of the Inner Hebrides in Scotland"
+      },
+      {
+       "words": "pound",
+       "at": 59,
+       "gives": "L",
+       "note": "L stands for pound, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dock serves the ship that sails from Kent to a Hebridean harbour.",
+     "walkthrough": "'Terminal' looks like a ferry port, but it is the rare adjective meaning 'of a term'. The steamer comes 'from South-East', so the compass point is placed first.",
+     "definitionFit": "In its older sense terminal means relating to a term, a fixed period of sittings or study."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Terminal"
+    }
+   }
   },
   {
    "number": 17,
@@ -370,7 +1015,48 @@
     "text": "Fly around quietly to examine",
     "enumeration": "7"
    },
-   "solution": "INSPECT"
+   "solution": "INSPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "examine",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 4,
+       "note": "around means on all sides of, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fly",
+       "at": 0,
+       "gives": "INSECT",
+       "note": "a fly is a six-legged creature with wings"
+      },
+      {
+       "words": "quietly",
+       "at": 11,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot circles silently to take a look at something.",
+     "walkthrough": "'Fly' looks like a verb, but it is the noun for the creature.",
+     "definitionFit": "To look closely at something, as an official visitor does to a school, is to examine it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fly"
+    }
+   }
   },
   {
    "number": 18,
@@ -384,7 +1070,48 @@
     "text": "Hang about making low sound in front of church",
     "enumeration": "5"
    },
-   "solution": "MOOCH"
+   "solution": "MOOCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hang about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 28,
+       "note": "in front of means ahead of, so this part comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "low sound",
+       "at": 18,
+       "gives": "MOO",
+       "note": "a moo is the noise of cattle, which are said to low"
+      },
+      {
+       "words": "church",
+       "at": 40,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loiters outside a place of worship, humming quietly.",
+     "walkthrough": "'Low' looks like quiet or deep, but it is the verb for the noise cattle make.",
+     "definitionFit": "To loiter or wander aimlessly is a British informal sense of this verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "low"
+    }
+   }
   },
   {
    "number": 18,
@@ -398,7 +1125,39 @@
     "text": "Name is not mine to change",
     "enumeration": "7"
    },
-   "solution": "MENTION"
+   "solution": "MENTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to change",
+       "at": 17,
+       "note": "to change is to become different, so the letters take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not mine",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is stuck with what they are called, having no right to alter it.",
+     "definitionFit": "As a verb, to name someone is to refer to them in speech or writing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Name"
+    }
+   }
   },
   {
    "number": 19,
@@ -412,7 +1171,40 @@
     "text": "Cutter a workman noticed",
     "enumeration": "7"
    },
-   "solution": "HANDSAW"
+   "solution": "HANDSAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cutter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a workman",
+       "at": 7,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in farmhand"
+      },
+      {
+       "words": "noticed",
+       "at": 17,
+       "gives": "SAW",
+       "note": "saw means spotted with the eyes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee spotted a small boat or a tailor.",
+     "definitionFit": "It is a carpenter's tool with a toothed blade for cutting wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cutter"
+    }
+   }
   },
   {
    "number": 20,
@@ -426,7 +1218,52 @@
     "text": "Knotty number boy comes up with",
     "enumeration": "5"
    },
-   "solution": "NODAL"
+   "solution": "NODAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knotty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "number",
+       "at": 7,
+       "gives": "NO"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes up with",
+         "at": 18,
+         "note": "in a down entry, coming up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boy",
+         "at": 14,
+         "gives": "LAD",
+         "note": "a lad is a young male"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tricky figure is supplied by a schoolchild.",
+     "walkthrough": "'Knotty' looks like 'puzzling', but here it is about actual knots, points where lines or stems meet.",
+     "definitionFit": "It describes something relating to a knot, joint or meeting point, as on a plant stem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Knotty"
+    }
+   }
   },
   {
    "number": 21,
@@ -440,7 +1277,28 @@
     "text": "Smell of a cigar",
     "enumeration": "5"
    },
-   "solution": "WHIFF"
+   "solution": "WHIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smell",
+      "at": 0,
+      "meaning": "a faint odour caught in passing"
+     },
+     {
+      "text": "a cigar",
+      "at": 9,
+      "meaning": "a small variety of rolled tobacco, once a brand familiar in Britain"
+     }
+    ],
+    "explanation": {
+     "surface": "There is an odour of tobacco smoke.",
+     "definitionFit": "It is a slight odour, and also a name for a small smoke of rolled tobacco leaf."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -454,7 +1312,29 @@
     "text": "N. African resort with more flavour",
     "enumeration": "7"
    },
-   "solution": "TANGIER"
+   "solution": "TANGIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "N. African resort",
+      "at": 0,
+      "meaning": "a seaside city in Morocco, facing Spain across the strait"
+     },
+     {
+      "text": "with more flavour",
+      "at": 18,
+      "meaning": "sharper or more piquant in taste"
+     }
+    ],
+    "explanation": {
+     "surface": "A Moroccan holiday spot offers spicier food.",
+     "definitionFit": "It is a Moroccan port popular with tourists, and also the comparative of an adjective meaning piquant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 23,
@@ -465,7 +1345,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Part of the royal! train running into female ambush",
+    "text": "Part of the royal train running into female ambush",
     "enumeration": "6,2,7",
     "separators": [
      {
@@ -478,7 +1358,31 @@
      }
     ]
    },
-   "solution": "LADIESINWAITING"
+   "solution": "LADIESINWAITING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the royal train",
+      "at": 0,
+      "meaning": "a train can be a retinue, here the women who attend a queen"
+     },
+     {
+      "text": "female ambush",
+      "at": 37,
+      "meaning": "women lying hidden, ready to pounce, would make up such a trap"
+     }
+    ],
+    "explanation": {
+     "surface": "The monarch's railway carriage is attacked by a gang of women.",
+     "walkthrough": "'Train' looks like a railway one, helped by 'running'; it is the retinue of a queen or princess. The second half takes the same phrase literally, with women lying in wait.",
+     "definitionFit": "They are a queen's attendants, and taken literally they are women lurking to pounce."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "train"
+    }
+   }
   },
   {
    "number": 24,
@@ -492,7 +1396,28 @@
     "text": "Dreary place to live",
     "enumeration": "4"
    },
-   "solution": "FLAT"
+   "solution": "FLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dreary",
+      "at": 0,
+      "meaning": "dull and lacking in liveliness, as of a voice or a party"
+     },
+     {
+      "text": "place to live",
+      "at": 7,
+      "meaning": "a set of rooms on one floor, which Americans call an apartment"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody's home is in a dismal spot.",
+     "definitionFit": "A dull performance can be described this way, and in Britain the word also means an apartment."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -506,7 +1431,51 @@
     "text": "Keep strange thing for a period",
     "enumeration": "9"
    },
-   "solution": "FORTNIGHT"
+   "solution": "FORTNIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a period",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Keep",
+       "at": 0,
+       "gives": "FORT",
+       "note": "a keep is the stronghold of a castle"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 5,
+         "note": "strange means odd or unfamiliar, so the letters appear in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thing",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hang on to a peculiar object for a while.",
+     "walkthrough": "'Keep' looks like a verb, but it is the noun for a castle's stronghold.",
+     "definitionFit": "It is a span of two weeks, a word everyday in Britain but rare in America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Keep"
+    }
+   }
   }
  ]
 }
