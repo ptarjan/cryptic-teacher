@@ -69,11 +69,17 @@
     "answer": "PEEL",
     "sure": 98,
     "flag": false
+   },
+   "19-across": {
+    "answer": "BENEFIT",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -614,14 +620,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "Rest seems needed for ole 4 these university courses. 1.",
+    "text": "Rest seems needed for these university courses.",
     "enumeration": "9"
    },
    "solution": "SEMESTERS",
-   "annotationWithheld": {
-    "why": "Held as 'Rest seems needed for ole 4 these university courses. 1.': OCR debris 'ole 4' and '1.' is more than printedClue may remove without a scan; likely an anagram of 'Rest seems'.",
-    "clue": "Rest seems needed for ole 4 these university courses. 1.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these university courses",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needed",
+       "at": 11,
+       "note": "a loose signal: the letters are required to be made into something else, with a hint of 'kneaded', worked like dough"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rest seems",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students on demanding degree courses look as if they could do with a break.",
+     "walkthrough": "'Needed' is an unusual anagram signal; it sounds like 'kneaded', which would suit the job.",
+     "definitionFit": "University teaching is divided into these half-year terms, each a course of study."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rest"
+    }
    }
   },
   {
@@ -977,14 +1011,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Gain advantage from kind- LI-ea, ness.",
+    "text": "Gain advantage from kindness.",
     "enumeration": "7"
    },
    "solution": "BENEFIT",
-   "annotationWithheld": {
-    "why": "Held as 'Gain advantage from kind- LI-ea, ness.': OCR debris 'LI-ea,' splits 'kindness' and is more than printedClue may remove without a scan; likely a double definition.",
-    "clue": "Gain advantage from kind- LI-ea, ness.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gain advantage",
+      "at": 0,
+      "meaning": "a verb: to profit from something"
+     },
+     {
+      "text": "kindness",
+      "at": 20,
+      "meaning": "a noun: a good deed or favour done to someone"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone profits from another person's generosity.",
+     "walkthrough": "It reads as one statement about profiting from generosity, but the two halves separately mean the same word.",
+     "definitionFit": "To profit is one sense, as a verb; a favour or good deed is the older noun sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kindness"
+    }
    }
   },
   {

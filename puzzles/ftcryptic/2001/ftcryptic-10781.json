@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1183,10 +1184,73 @@
     "enumeration": "6"
    },
    "solution": "MICRON",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Mudd's upset by the witch endlessly, given very little space', has 'Mudd's' where the wordplay needs a word giving MI (likely 'I'm'); CRON(E) is the witch endlessly, but the first piece is garbled beyond an OCR repair and no source found.",
-    "clue": "Mudd's upset by the witch endlessly, given very little space",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very little space",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 13,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 7,
+         "note": "upset means turned over, so in a down entry the word runs upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mudd's",
+         "at": 0,
+         "gives": "IM",
+         "note": "Mudd set this puzzle, so 'Mudd is' becomes 'I am' in the setter's own voice, shortened to I'm"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 26,
+         "note": "endlessly means without the end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the witch",
+         "at": 16,
+         "gives": "CRONE",
+         "note": "a crone is a withered, witch-like old woman"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mudd is distressed because a sorceress keeps cramping him.",
+     "walkthrough": "Mudd is the setter of this puzzle, so the name stands for 'I' or 'me' in the clue.",
+     "definitionFit": "It is a tiny length, a millionth of a metre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mudd's"
+    }
    }
   },
   {

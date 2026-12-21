@@ -66,7 +66,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -718,14 +719,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "H, alternative, say, tea AILIGIEISI NEARS negative",
+    "text": "H, alternative, say, to a negative",
     "enumeration": "7"
    },
    "solution": "OREGANO",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'H, alternative, say, tea AILIGIEISI NEARS negative': OCR junk replaces the words before 'negative' (OR + EG + A + NO needs a word for A), and there is no scan to restore them.",
-    "clue": "H, alternative, say, tea AILIGIEISI NEARS negative",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "H",
+      "at": 0,
+      "note": "the puzzle says H means the same thing throughout: here it stands for 'herb'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "alternative",
+       "at": 3,
+       "gives": "OR",
+       "note": "the word 'or' introduces an alternative"
+      },
+      {
+       "words": "say",
+       "at": 16,
+       "gives": "EG",
+       "note": "'say' can mean 'for example', shortened to e.g."
+      },
+      {
+       "words": "a",
+       "at": 24
+      },
+      {
+       "words": "negative",
+       "at": 26,
+       "gives": "NO",
+       "note": "a negative reply is a refusal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called H is told to give a different answer to a refusal.",
+     "walkthrough": "H stands for the same word in every clue of this puzzle: 'herb'. 'Say' is not speech here but 'for example'.",
+     "definitionFit": "This plant, used on pizzas, is a kitchen herb, which is what H stands for in this puzzle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -865,7 +906,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bronze Age? They say it's REDRESSES like Jim",
+    "text": "Bronze Age? They say it's like Jim",
     "enumeration": "5-4",
     "separators": [
      {
@@ -875,10 +916,40 @@
     ]
    },
    "solution": "THIRDTIME",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Bronze Age? They say it's REDRESSES like Jim': OCR junk replaces the word that should complete the definition (probably 'lucky'), and there is no scan to restore it.",
-    "clue": "Bronze Age? They say it's REDRESSES like Jim",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They say it's like Jim",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bronze",
+       "at": 0,
+       "gives": "THIRD",
+       "note": "a bronze medal goes to the competitor in place number three"
+      },
+      {
+       "words": "Age",
+       "at": 7,
+       "gives": "TIME",
+       "note": "an age is a long period or era"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People compare a prehistoric era with a man called Jim.",
+     "walkthrough": "The Jim meant is the hero of Kingsley Amis's novel, whose nickname is 'Lucky'. The saying gives the same quality to a final attempt after two failures.",
+     "definitionFit": "The proverb promises luck at this attempt, and luck is what Amis's Jim is known for."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bronze"
+    }
    }
   },
   {
@@ -1257,14 +1328,68 @@
    },
    "length": 5,
    "clue": {
-    "text": "Name of boy that largely sibly: peck led P. Piper upset teacher",
+    "text": "Name of boy that largely upset teacher",
     "enumeration": "5"
    },
    "solution": "BORIS",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Name of boy that largely sibly: peck led P. Piper upset teacher': OCR has run a piece of 1 down's clue into the middle of this one, and there is no scan to restore it.",
-    "clue": "Name of boy that largely sibly: peck led P. Piper upset teacher",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "largely",
+         "at": 17,
+         "note": "largely means for the most part, so the end of a word is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boy",
+         "at": 8
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 25,
+         "note": "upset means turned over, so in a down entry the word runs upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "teacher",
+         "at": 31,
+         "gives": "SIR",
+         "note": "Sir is what pupils call a male teacher"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Identify the lad who caused his teacher most of the distress.",
+     "walkthrough": "'Name of boy' looks like the whole definition, but 'boy' is needed for its letters, leaving 'Name' to define a man's name.",
+     "definitionFit": "It is a man's first name, familiar from Pasternak and Yeltsin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {

@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -846,7 +847,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Festival includes a cense consequence for the Cockney.",
+    "text": "Festival includes a consequence for the Cockney.",
     "enumeration": "4-5",
     "separators": [
      {
@@ -856,10 +857,46 @@
     ]
    },
    "solution": "EASTENDER",
-   "annotationWithheld": {
-    "why": "Held as 'Festival includes a cense consequence for the Cockney': 'cense' is garbled OCR (perhaps the line-end fragment 'conse-' read twice), and no scan shows what was printed. EAST(END)ER is otherwise clear.",
-    "clue": "Festival includes a cense consequence for the Cockney.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Cockney",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 9,
+       "note": "includes means contains, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Festival",
+       "at": 0,
+       "gives": "EASTER",
+       "note": "the Christian spring feast"
+      },
+      {
+       "words": "a consequence",
+       "at": 18,
+       "gives": "END",
+       "note": "an end can be a result or outcome"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebration has an unfortunate result for a Londoner.",
+     "walkthrough": "A Cockney is a working-class Londoner, traditionally born within the sound of Bow bells.",
+     "definitionFit": "Cockneys come from the eastern part of inner London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Festival"
+    }
    }
   },
   {

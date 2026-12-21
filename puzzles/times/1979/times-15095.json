@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -325,10 +326,38 @@
     "enumeration": "5"
    },
    "solution": "BEBOP",
-   "annotationWithheld": {
-    "why": "Music from babe Bo-peep adopted: no parse found that builds the answer from these words; the clue may be garbled in OCR",
-    "clue": "Music from babe Bo-peep adopted",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "adopted",
+       "at": 24,
+       "note": "adopted means taken in, so the phrase has taken the letters in among its own"
+      }
+     ],
+     "parts": [
+      {
+       "words": "babe Bo-peep",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baby takes up a tune that belonged to the nursery-rhyme shepherdess.",
+     "walkthrough": "Little Bo-Peep is the English nursery-rhyme girl who lost her sheep; she is only there for her letters.",
+     "definitionFit": "It is the fast, complex jazz style of the 1940s, played by Charlie Parker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "adopted"
+    }
    }
   },
   {
@@ -881,7 +910,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Awakening the dead, this could be tricky 14, 51",
+    "text": "Awakening the dead, this could be tricky",
     "enumeration": "4,5",
     "separators": [
      {
@@ -891,10 +920,29 @@
     ]
    },
    "solution": "LASTTRUMP",
-   "annotationWithheld": {
-    "why": "Awakening the dead, this could be tricky 14, 51: the words '14, 51' are stray text run into the clue, and no crop is available to read the clue as printed",
-    "clue": "Awakening the dead, this could be tricky 14, 51",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Awakening the dead",
+      "at": 0,
+      "meaning": "in the Bible, a final blast on this instrument raises the dead on Judgment Day"
+     },
+     {
+      "text": "this could be tricky",
+      "at": 20,
+      "meaning": "'tricky' here means able to win a trick at cards"
+     }
+    ],
+    "explanation": {
+     "surface": "Raising people from the grave might prove a difficult job.",
+     "walkthrough": "'Tricky' plays on the tricks of bridge or whist: the final card of the master suit may well win one.",
+     "definitionFit": "The call sounded on Judgment Day wakes the dead; at cards, the final one left in the master suit can take a trick."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tricky"
+    }
    }
   },
   {
@@ -1286,14 +1334,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "Describes compound instrument-, anent with single key",
+    "text": "Describes compound instrument with single key",
     "enumeration": "7"
    },
    "solution": "ORGANIC",
-   "annotationWithheld": {
-    "why": "Describes compound instrument-, anent with single key: ORGAN + I + C builds the answer, but the word 'anent' is not part of that parse and may be an OCR garble",
-    "clue": "Describes compound instrument-, anent with single key",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describes compound",
+      "at": 0,
+      "note": "the clue means a word that describes a compound, so the answer is an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 30,
+       "note": "with means accompanied by, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "instrument",
+       "at": 19,
+       "gives": "ORGAN",
+       "note": "the pipe instrument played in churches"
+      },
+      {
+       "words": "single",
+       "at": 35,
+       "gives": "I",
+       "note": "single means one, written as the Roman numeral"
+      },
+      {
+       "words": "key",
+       "at": 42,
+       "gives": "C",
+       "note": "C is a musical key, as in C major"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An account of a complicated musical instrument that has only one key.",
+     "walkthrough": "'Compound' looks like a description of the instrument, but it is the chemist's noun.",
+     "definitionFit": "Chemists use this adjective for a compound that contains carbon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compound"
+    }
    }
   },
   {
