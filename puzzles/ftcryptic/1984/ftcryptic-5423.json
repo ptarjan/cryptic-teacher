@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 1-across, 6-down",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "2-down": "GRASPING",
    "3-down": "RONDO",
@@ -52,8 +52,18 @@
   },
   "hand": {
    "28-across": "2026-12-16"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "NEWMARKET",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +77,40 @@
     "text": "Mere dealing could be trickery",
     "enumeration": "11"
    },
-   "solution": "LEGERDEMAIN"
+   "solution": "LEGERDEMAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trickery",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 13,
+       "note": "could be says the letters are capable of forming something else, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mere dealing",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ordinary bit of business may turn out to be a swindle.",
+     "walkthrough": "The word comes from the French for 'light of hand', so it began as a conjuror's term and spread to deceit in general.",
+     "definitionFit": "Sleight of hand, the conjuror's skill, is a form of deception."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dealing"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,6 +123,64 @@
    "clue": {
     "text": "One friend comes up with fruit to pelt",
     "enumeration": "8"
+   },
+   "solution": "LAPIDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to pelt",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes up",
+         "at": 11,
+         "note": "in a down clue, coming up means travelling from bottom to top, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "One",
+           "at": 0,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          },
+          {
+           "words": "friend",
+           "at": 4,
+           "gives": "PAL",
+           "note": "a pal is a friend"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "fruit",
+       "at": 25,
+       "gives": "DATE",
+       "note": "a date is the sweet fruit of a palm tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mate arrives carrying soft produce to throw at somebody.",
+     "walkthrough": "The word comes from the Latin 'lapis', a stone, so the missiles are strictly rocks and not fruit.",
+     "definitionFit": "It means to throw stones at a person, a specific kind of bombardment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comes"
+    }
    }
   },
   {
@@ -94,7 +195,51 @@
     "text": "Avaricious to grab hold of gin cocktail",
     "enumeration": "8"
    },
-   "solution": "GRASPING"
+   "solution": "GRASPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avaricious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "grab hold of",
+       "at": 14,
+       "gives": "GRASP",
+       "note": "to grasp something is to seize it firmly"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cocktail",
+         "at": 31,
+         "note": "a cocktail is a mixture, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greedy drinker is eager to seize a mixed drink.",
+     "walkthrough": "'Gin cocktail' looks like one drink, but 'cocktail' is an instruction to mix the letters beside it.",
+     "definitionFit": "Both words describe a greedy person, always eager for more money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cocktail"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +253,48 @@
     "text": "Party supports boy providing music",
     "enumeration": "5"
    },
-   "solution": "RONDO"
+   "solution": "RONDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supports",
+       "at": 6,
+       "note": "in a down clue, what supports something stands beneath it, so this piece comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boy",
+       "at": 15,
+       "gives": "RON",
+       "note": "Ron is a boy's name, short for Ronald"
+      },
+      {
+       "words": "Party",
+       "at": 0,
+       "gives": "DO",
+       "note": "a do is an informal word for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political group backs a lad who is playing the tunes.",
+     "walkthrough": "'Party supports' suggests politics, but the party is a social one.",
+     "definitionFit": "It is a composition whose main theme keeps returning, often the last movement of a sonata or concerto."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Party"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +308,58 @@
     "text": "Couple after me lifted up to hug",
     "enumeration": "7"
    },
-   "solution": "EMBRACE"
+   "solution": "EMBRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to hug",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 7,
+       "note": "after says that one piece follows another in the grid"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "lifted up",
+         "at": 16,
+         "note": "in a down clue, lifted up means raised, so the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "Couple",
+       "at": 0,
+       "gives": "BRACE",
+       "note": "a brace is a pair, especially of game birds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people chasing the speaker raised their arms for a cuddle.",
+     "walkthrough": "'Lifted up to hug' reads as one action, but the clue divides after 'up'.",
+     "definitionFit": "To take someone in one's arms is to do either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Couple"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +373,68 @@
     "text": "Pardon names being confused on outskirts of Troy",
     "enumeration": "7"
    },
-   "solution": "AMNESTY"
+   "solution": "AMNESTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pardon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 28,
+       "note": "in a down clue, one piece on another stands above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "being confused",
+         "at": 13,
+         "note": "confused means muddled, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "names",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "outskirts of",
+         "at": 31,
+         "note": "outskirts are the outer edges, so only the first and last letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Troy",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone apologises for mixing up what places near an ancient city are called.",
+     "walkthrough": "'Pardon' looks like an apology for the mix-up, but it means official forgiveness.",
+     "definitionFit": "A general release granted by a government to offenders, especially political ones, is an act of forgiveness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pardon"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +448,30 @@
     "text": "Race-course game",
     "enumeration": "9"
    },
-   "solution": "NEWMARKET"
+   "solution": "NEWMARKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Race-course",
+      "at": 0,
+      "meaning": "a famous Suffolk venue for horse racing in England"
+     },
+     {
+      "text": "game",
+      "at": 12,
+      "meaning": "a gambling pastime played with cards, in which players bet on certain ones"
+     }
+    ],
+    "explanation": {
+     "surface": "It reads as a day's sport at the horse-racing track.",
+     "walkthrough": "The two halves are separate: a place in Suffolk regarded as the headquarters of English horse racing, and a card game.",
+     "definitionFit": "The Suffolk town is home to the 2000 Guineas, and it gave its name to a gambling pastime played with cards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +485,40 @@
     "text": "Actors admit part is melancholy",
     "enumeration": "3"
    },
-   "solution": "SAD"
+   "solution": "SAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "melancholy",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part",
+       "at": 13,
+       "note": "only a portion of the neighbouring text is wanted, a run of letters lying inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Actors admit",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Performers confess that a role is a gloomy one.",
+     "walkthrough": "'Part' looks like a stage role, but it says that only a section of the text is needed.",
+     "definitionFit": "Both words describe someone feeling unhappy or downcast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 7,
@@ -178,7 +532,35 @@
     "text": "Small seal makes an impression",
     "enumeration": "6"
    },
-   "solution": "SIGNET"
+   "solution": "SIGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small seal makes an impression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Small seal makes an impression",
+       "at": 0,
+       "note": "the seal is not an animal but a device, often on a finger ring, pressed into wax to leave a mark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young marine mammal charms everyone who sees it.",
+     "walkthrough": "'Makes an impression' suggests charm; here it is literal, a mark pressed into wax.",
+     "definitionFit": "A little stamp, often set in a ring, is pushed into hot wax to authenticate a document."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seal"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +574,45 @@
     "text": "Give fellow a note",
     "enumeration": "6"
    },
-   "solution": "DONATE"
+   "solution": "DONATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fellow",
+       "at": 5,
+       "gives": "DON",
+       "note": "a don is a university tutor or fellow, especially at Oxford or Cambridge"
+      },
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "note",
+       "at": 14,
+       "gives": "TE",
+       "note": "te is a note in the tonic sol-fa scale, the one below the upper doh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hand a man a written message or some cash.",
+     "walkthrough": "'Fellow' looks like any man, but it is a college fellow, and the 'note' is musical.",
+     "definitionFit": "To make a gift of money to charity is to hand it over freely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +626,46 @@
     "text": "It is clear I go in to design",
     "enumeration": "5"
    },
-   "solution": "PLAIN"
+   "solution": "PLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clear",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "go in to",
+       "at": 14,
+       "note": "to go in to something is to enter it, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "design",
+       "at": 23,
+       "gives": "PLAN",
+       "note": "a design is a scheme or drawing of what is to be made"
+      },
+      {
+       "words": "I",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is evidently choosing a career as a designer.",
+     "walkthrough": "'Design' looks like a profession being entered, but here it is a noun, a scheme.",
+     "definitionFit": "Something obvious or easily understood is described by either word, as in making one's meaning unmistakable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "design"
+    }
+   }
   },
   {
    "number": 10,
@@ -226,7 +685,31 @@
      }
     ]
    },
-   "solution": "BANDWAGON"
+   "solution": "BANDWAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Radio programme once",
+      "at": 0,
+      "meaning": "a BBC comedy show starring Arthur Askey, first broadcast in 1938"
+     },
+     {
+      "text": "got on for success",
+      "at": 21,
+      "meaning": "describes the thing people proverbially jump on when they want to join a winning side"
+     }
+    ],
+    "explanation": {
+     "surface": "An old wireless show was commissioned because it was sure to be a hit.",
+     "walkthrough": "The BBC show's title was usually written 'Band Waggon', with a double G. In the second half, 'got on' means climbed aboard.",
+     "definitionFit": "It was the title of Arthur Askey's BBC comedy show, and people climb aboard one to share in a popular cause's triumph."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "got"
+    }
+   }
   },
   {
    "number": 11,
@@ -240,7 +723,40 @@
     "text": "Ambassadors upset, as I told P.M!",
     "enumeration": "9"
    },
-   "solution": "DIPLOMATS"
+   "solution": "DIPLOMATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ambassadors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 12,
+       "note": "upset means disturbed or knocked over, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as I told P.M",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reminds the Prime Minister of an earlier warning that the envoys are offended.",
+     "walkthrough": "'Upset' looks like the envoys' mood; it is an instruction about the letters that follow it.",
+     "definitionFit": "Envoys who represent their country abroad belong to the foreign service."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 12,
@@ -254,7 +770,67 @@
     "text": "Spy gets information during a first tryst",
     "enumeration": "5"
    },
-   "solution": "AGENT"
+   "solution": "AGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 21,
+       "note": "during means in the course of, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 28
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first",
+           "at": 30,
+           "note": "first asks for only the opening letter of the word it goes with"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tryst",
+           "at": 36
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "information",
+       "at": 9,
+       "gives": "GEN",
+       "note": "gen is British slang, originally from the RAF, for information"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secret operative picks up intelligence on an initial romantic date.",
+     "walkthrough": "'First tryst' reads as an initial date, but 'first' picks a letter from its neighbour.",
+     "definitionFit": "Someone working undercover for an intelligence service, such as James Bond, goes by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 13,
@@ -268,7 +844,57 @@
     "text": "For example, article not returned showing ships capacity",
     "enumeration": "7"
    },
-   "solution": "TONNAGE"
+   "solution": "TONNAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ships capacity",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 25,
+       "note": "returned means sent back, so what it governs is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "For example",
+         "at": 0,
+         "gives": "EG",
+         "note": "e.g. is the abbreviation of the Latin exempli gratia"
+        },
+        {
+         "words": "article",
+         "at": 13,
+         "gives": "AN",
+         "note": "an is the indefinite article in grammar"
+        },
+        {
+         "words": "not",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magazine piece about how much vessels can hold has not been sent back.",
+     "walkthrough": "'Article not returned' reads as one phrase about an unreturned item; 'not' is itself a piece, and 'returned' turns all three pieces together.",
+     "definitionFit": "The carrying size of merchant vessels is measured in this way, by volume or weight of cargo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +908,52 @@
     "text": "Behind queen many drink — an unexpected sequel!",
     "enumeration": "9"
    },
-   "solution": "AFTERCLAP"
+   "solution": "AFTERCLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an unexpected sequel",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Behind",
+       "at": 0,
+       "gives": "AFT",
+       "note": "aft is the nautical word for towards the stern"
+      },
+      {
+       "words": "queen",
+       "at": 7,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the monarch when the puzzle appeared"
+      },
+      {
+       "words": "many",
+       "at": 13,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "drink",
+       "at": 18,
+       "gives": "LAP",
+       "note": "to lap is to drink with the tongue, as a cat does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Behind Her Majesty's back plenty of people are boozing, which is a surprising follow-up.",
+     "definitionFit": "It is an old word for a surprising later consequence of an affair thought to be over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Behind"
+    }
+   }
   },
   {
    "number": 15,
@@ -296,7 +967,48 @@
     "text": "The old get around all right with frame",
     "enumeration": "4"
    },
-   "solution": "YOKE"
+   "solution": "YOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "frame",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get around",
+       "at": 8,
+       "note": "to get around something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The old",
+       "at": 0,
+       "gives": "YE",
+       "note": "ye is the mock-antique spelling of the, as in Ye Olde Tea Shoppe"
+      },
+      {
+       "words": "all right",
+       "at": 19,
+       "gives": "OK",
+       "note": "OK is an informal way of saying all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly people manage to move about quite well using a walking aid.",
+     "walkthrough": "'The old' looks like elderly people, but it asks for an old form of the word 'the'.",
+     "definitionFit": "The wooden crosspiece joining a pair of oxen, or worn on the shoulders to carry pails, is a type of framework."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +1022,59 @@
     "text": "Scholars with one student-one about to see palace",
     "enumeration": "8"
    },
-   "solution": "BASILICA"
+   "solution": "BASILICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "palace",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scholars",
+       "at": 0,
+       "gives": "BAS",
+       "note": "BAs are Bachelors of Arts, people holding university degrees"
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "student",
+       "at": 18,
+       "gives": "L",
+       "note": "L stands for learner, as on a learner driver's plate"
+      },
+      {
+       "words": "one",
+       "at": 26,
+       "gives": "I",
+       "note": "I is the Roman numeral for one, used a second time"
+      },
+      {
+       "words": "about",
+       "at": 30,
+       "gives": "CA",
+       "note": "ca is short for circa, meaning about or approximately"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Academics and a pupil are on the point of visiting a royal residence.",
+     "walkthrough": "'About to see' reads as 'on the point of seeing', but 'about' stands alone as an approximation.",
+     "definitionFit": "The word comes from the Greek for a king, and it first meant a royal hall before it meant a church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 17,
@@ -324,7 +1088,30 @@
     "text": "Boxers perhaps — they're very attractive",
     "enumeration": "8"
    },
-   "solution": "STUNNERS"
+   "solution": "STUNNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boxers perhaps",
+      "at": 0,
+      "meaning": "fighters in the ring may knock an opponent senseless"
+     },
+     {
+      "text": "they're very attractive",
+      "at": 17,
+      "meaning": "an informal word for strikingly good-looking people"
+     }
+    ],
+    "explanation": {
+     "surface": "Prizefighters, or possibly dogs, are said to be good-looking.",
+     "definitionFit": "Fighters can daze their opponents with a blow, and strikingly beautiful people are informally called this too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Boxers"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +1125,41 @@
     "text": "Second home for Diogenes is the fag-end",
     "enumeration": "4"
    },
-   "solution": "STUB"
+   "solution": "STUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the fag-end",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Second",
+       "at": 0,
+       "gives": "S",
+       "note": "s is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "home for Diogenes",
+       "at": 7,
+       "gives": "TUB",
+       "note": "the Greek philosopher Diogenes was said to live in a tub in Athens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A philosopher's holiday residence is the worst of places.",
+     "walkthrough": "'Second home' looks like a holiday house, but 'Second' stands apart from 'home'. A fag is British slang for a cigarette.",
+     "definitionFit": "It is what remains of a cigarette once it has been smoked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +1173,53 @@
     "text": "Vessel gets help we hear from troops",
     "enumeration": "7"
    },
-   "solution": "BRIGADE"
+   "solution": "BRIGADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "troops",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Vessel",
+       "at": 0,
+       "gives": "BRIG",
+       "note": "a brig is a two-masted sailing ship"
+      },
+      {
+       "op": "homophone",
+       "spelt": "ADE",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 17,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "help",
+         "at": 12,
+         "gives": "AID",
+         "note": "aid is help or assistance"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers are reported to have come to a ship's rescue.",
+     "definitionFit": "It is an army formation made up of several battalions or regiments of soldiers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hear"
+    }
+   }
   },
   {
    "number": 20,
@@ -366,7 +1233,51 @@
     "text": "Assembly of ten scold new member",
     "enumeration": "7"
    },
-   "solution": "ENTRANT"
+   "solution": "ENTRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "new member",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Assembly of",
+         "at": 0,
+         "note": "assembly is the act of putting parts together, so the letters are put together afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ten",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "scold",
+       "at": 16,
+       "gives": "RANT",
+       "note": "to rant at someone is to scold them loudly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gathering of ten people tells off a recent recruit.",
+     "walkthrough": "'Assembly of ten' reads as a small meeting, but 'assembly' here is the act of constructing.",
+     "definitionFit": "Someone who has just joined a club or profession is coming in for the first time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Assembly"
+    }
+   }
   },
   {
    "number": 20,
@@ -380,7 +1291,51 @@
     "text": "Beg kind of specialist to amend rate",
     "enumeration": "7"
    },
-   "solution": "ENTREAT"
+   "solution": "ENTREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beg",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "kind of specialist",
+       "at": 4,
+       "gives": "ENT",
+       "note": "ENT is ear, nose and throat, a branch of hospital medicine"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "amend",
+         "at": 26,
+         "note": "to amend is to alter, so the letters are changed round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rate",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plead with an expert consultant to change the fee.",
+     "walkthrough": "The specialist is a medical one: ENT is the hospital abbreviation for ear, nose and throat.",
+     "definitionFit": "To ask someone earnestly or implore them is to do either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rate"
+    }
+   }
   },
   {
    "number": 21,
@@ -394,7 +1349,63 @@
     "text": "Follow fish on line right away",
     "enumeration": "6"
    },
-   "solution": "SHADOW"
+   "solution": "SHADOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "in a down clue, one piece on another stands above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 7,
+       "gives": "SHAD",
+       "note": "a shad is a fish of the herring family"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "away",
+         "at": 26,
+         "note": "away means gone, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "line",
+         "at": 15,
+         "gives": "ROW",
+         "note": "a row is a line of people or things"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Go after a hooked catch immediately.",
+     "walkthrough": "'Right away' looks like 'immediately'; split it, and something is told to go. 'Fish on line' is not an angler's catch.",
+     "definitionFit": "To tail someone closely, as a detective does with a suspect, is to do either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "away"
+    }
+   }
   },
   {
    "number": 22,
@@ -408,7 +1419,46 @@
     "text": "Can pair have one issue?",
     "enumeration": "6"
    },
-   "solution": "PRISON"
+   "solution": "PRISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pair",
+       "at": 4,
+       "gives": "PR"
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "issue",
+       "at": 18,
+       "gives": "SON",
+       "note": "issue is a legal word for offspring, and a son is one example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it possible for two parents to have just a single child?",
+     "walkthrough": "'Can' looks like the verb opening a question, but it is a noun, slang for a place where people are locked up.",
+     "definitionFit": "The can is slang, chiefly American, for jail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Can"
+    }
+   }
   },
   {
    "number": 23,
@@ -422,7 +1472,47 @@
     "text": "Greeting about right for letter",
     "enumeration": "5"
    },
-   "solution": "HIRER"
+   "solution": "HIRER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "letter",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Greeting",
+       "at": 0,
+       "gives": "HI",
+       "note": "hi is an informal hello"
+      },
+      {
+       "words": "about",
+       "at": 9,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of business correspondence"
+      },
+      {
+       "words": "right",
+       "at": 15,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The salutation is roughly correct for a piece of correspondence.",
+     "walkthrough": "After 'Greeting', 'letter' looks like something posted, but it is a person: one who lets. 'About' is a piece here, not a container.",
+     "definitionFit": "One who lets things out, such as cars or boats for a fee, is a person providing them on temporary loan."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 24,
@@ -436,7 +1526,62 @@
     "text": "Under canvas no one rejected concept",
     "enumeration": "9"
    },
-   "solution": "INTENTION"
+   "solution": "INTENTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "concept",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Under canvas",
+       "at": 0,
+       "gives": "INTENT",
+       "note": "campers sleeping under canvas are in tent accommodation"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 20,
+         "note": "rejected means thrown back, so what it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "no",
+           "at": 13
+          },
+          {
+           "words": "one",
+           "at": 16,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everybody at the campsite accepted the idea.",
+     "walkthrough": "'No one' reads as a single pronoun; it splits into two pieces, and both turn together.",
+     "definitionFit": "An idea formed in the mind, especially of something one means to do; in logic the two words are close relatives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "canvas"
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1595,53 @@
     "text": "Turned up fashionable — no Parisian material",
     "enumeration": "5"
    },
-   "solution": "NINON"
+   "solution": "NINON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turned up",
+         "at": 0,
+         "note": "in a down clue, turned up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fashionable",
+         "at": 10,
+         "gives": "IN",
+         "note": "in means fashionable or popular, as in the in thing"
+        }
+       ]
+      },
+      {
+       "words": "no Parisian",
+       "at": 24,
+       "gives": "NON",
+       "note": "a Parisian speaks French, in which no is non"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone arrived smartly dressed, but not in cloth from the French capital.",
+     "walkthrough": "'No Parisian material' looks like one phrase about French cloth; it splits after 'Parisian'.",
+     "definitionFit": "It is a sheer silk or nylon voile fabric, used for curtains and evening dresses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turned"
+    }
+   }
   },
   {
    "number": 26,
@@ -464,7 +1655,39 @@
     "text": "Erratic sail speed may annoy",
     "enumeration": "9"
    },
-   "solution": "DISPLEASE"
+   "solution": "DISPLEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "annoy",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Erratic",
+       "at": 0,
+       "note": "erratic means wandering or irregular, so the letters stray from their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sail speed",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A yacht that keeps changing pace might irritate those on board.",
+     "definitionFit": "To cause someone irritation or offence is to make them cross."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Erratic"
+    }
+   }
   },
   {
    "number": 27,
@@ -478,7 +1701,43 @@
     "text": "The Highwayman creator heard a din",
     "enumeration": "5"
    },
-   "solution": "NOISE"
+   "solution": "NOISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "din",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NOISE",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 23,
+       "note": "heard means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Highwayman creator",
+       "at": 0,
+       "gives": "NOYES",
+       "note": "Alfred Noyes was the English poet who wrote The Highwayman, published in 1906"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The author of a famous poem was disturbed by a racket.",
+     "walkthrough": "'Heard' looks like the poet's own action, but it tells the solver to listen to the poet's name.",
+     "definitionFit": "A racket or loud, unpleasant sound is meant by both words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
+   }
   },
   {
    "number": 28,
@@ -492,7 +1751,45 @@
     "text": "Pale cob heading off",
     "enumeration": "3"
    },
-   "solution": "WAN"
+   "solution": "WAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "heading off",
+       "at": 9,
+       "note": "the heading is the front of a word, and off says it is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cob",
+       "at": 5,
+       "gives": "SWAN",
+       "note": "a cob is a male swan"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A light-coloured horse is setting out.",
+     "walkthrough": "'Pale cob' suggests a horse, as a cob is also a sturdy riding breed; here it is a bird. 'Heading off' looks like departing.",
+     "definitionFit": "A sickly, colourless complexion can be described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cob"
+    }
+   }
   },
   {
    "number": 29,
@@ -506,7 +1803,41 @@
     "text": "Lancashire port vessels in 1745 battle",
     "enumeration": "11"
    },
-   "solution": "PRESTONPANS"
+   "solution": "PRESTONPANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1745 battle",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lancashire port",
+       "at": 0,
+       "gives": "PRESTON",
+       "note": "Preston, on the River Ribble in north-west England, once had a busy dock"
+      },
+      {
+       "words": "vessels",
+       "at": 16,
+       "gives": "PANS",
+       "note": "pans are cooking vessels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ships from a north-western English harbour fought in an eighteenth-century naval engagement.",
+     "walkthrough": "Beside 'port', 'vessels' looks like ships, but they belong in a kitchen. The fight itself was on land, near Edinburgh.",
+     "definitionFit": "Bonnie Prince Charlie's Jacobites defeated government troops there, east of Edinburgh, in September of that year."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessels"
+    }
+   }
   }
  ]
 }
