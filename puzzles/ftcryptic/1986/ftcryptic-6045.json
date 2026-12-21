@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "REPRESSED",
    "1-down": "RINSE",
@@ -46,8 +46,18 @@
    "25-across": "TURNSTILE",
    "26-across": "LLAMA",
    "28-across": "ENDOWMENT"
+  },
+  "looked": {
+   "21-down": {
+    "answer": "SCREW",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,60 @@
     "text": "Subdued and retiring creature cut by the crowd",
     "enumeration": "9"
    },
-   "solution": "REPRESSED"
+   "solution": "REPRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subdued",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cut by",
+       "at": 30,
+       "note": "something that is cut is split open, so another piece goes into the gap"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retiring",
+         "at": 12,
+         "note": "retiring means withdrawing or going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "creature",
+         "at": 21,
+         "gives": "DEER",
+         "note": "a deer is an animal of the forest"
+        }
+       ]
+      },
+      {
+       "words": "the crowd",
+       "at": 37,
+       "gives": "PRESS",
+       "note": "a press of people is a dense throng"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shy, quiet animal is snubbed by everyone around it.",
+     "walkthrough": "'Retiring' looks like shyness, a natural partner for 'subdued', and 'cut' like a social snub; both are instructions.",
+     "definitionFit": "Feelings that are held down or kept in check are subdued."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retiring"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +138,39 @@
     "text": "Wash in warm water in sensible fashion",
     "enumeration": "5"
    },
-   "solution": "RINSE"
+   "solution": "RINSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that what you want lies inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "warm water in sensible fashion",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sound laundry advice: use warm water and do not be silly about it.",
+     "walkthrough": "The clue reads as one smooth laundry instruction, but only its first word defines the answer.",
+     "definitionFit": "To clean something lightly with water is to wash it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +184,46 @@
     "text": "Through high building many appeared too warm",
     "enumeration": "9"
    },
-   "solution": "PERSPIRED"
+   "solution": "PERSPIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appeared too warm",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Through",
+       "at": 0,
+       "gives": "PER",
+       "note": "per is Latin for through, and is used in English for by means of"
+      },
+      {
+       "words": "high building",
+       "at": 8,
+       "gives": "SPIRE",
+       "note": "a spire is the tall pointed top of a church"
+      },
+      {
+       "words": "many",
+       "at": 22,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crowds of people walking through a tower block looked overheated.",
+     "definitionFit": "Someone who sweated visibly looked too hot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Through"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +237,40 @@
     "text": "Some improvement could be made in tone",
     "enumeration": "10"
    },
-   "solution": "EMENDATION"
+   "solution": "EMENDATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some improvement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 17,
+       "note": "could be suggests another possible form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "made in tone",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's tone of voice, or a sound, is not quite right yet.",
+     "walkthrough": "'Could be made' runs together as a verb; break it after 'be', because 'made' is part of the material.",
+     "definitionFit": "It is a correction made to a text, meant to make it better."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +284,48 @@
     "text": "A tough character's dispute over colour",
     "enumeration": "7"
    },
-   "solution": "SPARTAN"
+   "solution": "SPARTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tough character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 28,
+       "note": "in a down clue one piece written over another comes before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dispute",
+       "at": 20,
+       "gives": "SPAR",
+       "note": "to spar is to argue or bandy words"
+      },
+      {
+       "words": "colour",
+       "at": 33,
+       "gives": "TAN",
+       "note": "tan is a yellowish-brown shade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hard man gets into an argument about paint, or about race.",
+     "walkthrough": "'Over' seems to mean 'about', the subject of the dispute; in a down clue it describes position.",
+     "definitionFit": "The warriors of this ancient Greek city were famed for hardiness and discipline."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +339,41 @@
     "text": "Diana's left to entertain",
     "enumeration": "7"
    },
-   "solution": "DISPORT"
+   "solution": "DISPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to entertain",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Diana's",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Di is short for Diana, and the 's is kept"
+      },
+      {
+       "words": "left",
+       "at": 8,
+       "gives": "PORT",
+       "note": "port is the left-hand side of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diana has gone off to host a party, or been abandoned to look after guests.",
+     "walkthrough": "'Left' looks like a verb, departed; it is the side of a ship.",
+     "definitionFit": "It is an old-fashioned verb meaning to amuse or divert, usually oneself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +387,30 @@
     "text": "A teacher's means of transport",
     "enumeration": "5"
    },
-   "solution": "COACH"
+   "solution": "COACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A teacher",
+      "at": 0,
+      "meaning": "a private tutor or sports trainer"
+     },
+     {
+      "text": "means of transport",
+      "at": 12,
+      "meaning": "a bus for long journeys, or an old horse-drawn carriage"
+     }
+    ],
+    "explanation": {
+     "surface": "It asks how a schoolteacher gets to work.",
+     "walkthrough": "The possessive makes one phrase of it, a teacher's vehicle; cut it after 'teacher' and each half means the same word.",
+     "definitionFit": "Someone who trains or tutors pupils, and a bus or horse-drawn carriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transport"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,6 +423,41 @@
    "clue": {
     "text": "Accountants with aspiration to make money",
     "enumeration": "4"
+   },
+   "solution": "CASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Accountants",
+       "at": 0,
+       "gives": "CAS",
+       "note": "CA is the abbreviation for chartered accountant, here in the plural"
+      },
+      {
+       "words": "aspiration",
+       "at": 17,
+       "gives": "H",
+       "note": "aspiration is the breathing sound of the letter H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ambitious bookkeepers hope to get rich.",
+     "walkthrough": "'Aspiration' looks like ambition; in phonetics it is a puff of breath.",
+     "definitionFit": "Notes and coins are money in its most direct form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aspiration"
+    }
    }
   },
   {
@@ -172,7 +472,40 @@
     "text": "A bit detached",
     "enumeration": "5"
    },
-   "solution": "APART"
+   "solution": "APART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "detached",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "bit",
+       "at": 2,
+       "gives": "PART",
+       "note": "a part is a piece of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is slightly aloof.",
+     "walkthrough": "'A bit' reads as 'slightly'; take the two words separately.",
+     "definitionFit": "Things standing separately, at a distance from each other, are detached."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +519,51 @@
     "text": "Not the badly-behaved child of an African",
     "enumeration": "9"
    },
-   "solution": "HOTTENTOT"
+   "solution": "HOTTENTOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an African",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly-behaved",
+         "at": 8,
+         "note": "badly-behaved means unruly, so letters do not keep to their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Not the",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "child",
+       "at": 22,
+       "gives": "TOT",
+       "note": "a tot is a small child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An African parent has a well-mannered youngster.",
+     "walkthrough": "'Badly-behaved' seems to describe the child, but it acts on the words before it.",
+     "definitionFit": "It is a dated colonial name for the Khoikhoi people of southern Africa, now considered offensive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "badly-behaved"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +577,35 @@
     "text": "Only the patient will attract her attention",
     "enumeration": "5"
    },
-   "solution": "NURSE"
+   "solution": "NURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only the patient will attract her attention",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Only the patient will attract her attention",
+       "at": 0,
+       "note": "'the patient' reads as people willing to wait, but it can also be a person who is ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman so aloof that only suitors who wait long enough get noticed.",
+     "walkthrough": "'Patient' looks like an adjective, those with patience; read it as a noun, someone in a hospital bed.",
+     "definitionFit": "She looks after the sick on a hospital ward, so it is the patient who has her attention."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patient"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +619,46 @@
     "text": "The fool is French so finds a supporter",
     "enumeration": "9"
    },
-   "solution": "ASSISTANT"
+   "solution": "ASSISTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a supporter",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The fool",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a silly person"
+      },
+      {
+       "words": "is",
+       "at": 9,
+       "gives": "IS"
+      },
+      {
+       "words": "French so",
+       "at": 12,
+       "gives": "TANT",
+       "note": "tant is a French word for so, or so much"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silly Frenchman manages to win himself a follower.",
+     "walkthrough": "'French' seems to describe the fool; it belongs with 'so', which has to be translated.",
+     "definitionFit": "Someone who helps and backs up another person in their work is a supporter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +672,30 @@
     "text": "Enterprise calling for speed",
     "enumeration": "10"
    },
-   "solution": "EXPEDITION"
+   "solution": "EXPEDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enterprise",
+      "at": 0,
+      "meaning": "an organised venture, such as a journey of exploration"
+     },
+     {
+      "text": "speed",
+      "at": 23,
+      "meaning": "promptness in getting something done"
+     }
+    ],
+    "explanation": {
+     "surface": "A business venture needs to be carried out quickly.",
+     "walkthrough": "The second sense is the formal one, as in doing a thing 'with all' haste; the first is the explorer's.",
+     "definitionFit": "A venture such as a polar journey, and, in formal use, promptness or haste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Enterprise"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +709,40 @@
     "text": "Swelling in pride-the report's the best yet",
     "enumeration": "4"
    },
-   "solution": "STYE"
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says that what you want lies inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pride-the report's the best yet",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puffs up on reading the finest report so far.",
+     "walkthrough": "'Swelling in pride' wants to be read as one phrase; the swelling is a medical one, on the eyelid.",
+     "definitionFit": "It is an inflamed lump on the edge of the eyelid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Swelling"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +756,66 @@
     "text": "Settle about fifty on a peer, a sporting associate",
     "enumeration": "10"
    },
-   "solution": "PLAYFELLOW"
+   "solution": "PLAYFELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sporting associate",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 19,
+       "note": "on here means attached to, so one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 7,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Settle",
+         "at": 0,
+         "gives": "PAY",
+         "note": "to settle a bill is to pay it"
+        },
+        {
+         "words": "fifty",
+         "at": 13,
+         "gives": "L",
+         "note": "L is the Roman numeral for 50"
+        }
+       ]
+      },
+      {
+       "words": "a peer",
+       "at": 22,
+       "gives": "FELLOW",
+       "note": "a peer is an equal, or a fellow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bestows roughly fifty pounds on a lord who shares a love of sport.",
+     "walkthrough": "'About' looks like 'roughly' and the 'peer' like a lord; the peer is simply an equal.",
+     "definitionFit": "It is a companion in games, so someone associated with you in sport."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +829,68 @@
     "text": "Austere man turning up on wrong train",
     "enumeration": "7"
    },
-   "solution": "PURITAN"
+   "solution": "PURITAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Austere man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "on here means attached to, so one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 12,
+         "note": "turning means going round to face the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 26,
+         "note": "wrong means not in the right order, so letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "train",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stern gentleman arrives aboard a train he never meant to catch.",
+     "walkthrough": "'Turning up' reads as arriving; split it, and 'turning' acts on 'up'.",
+     "definitionFit": "The strict Protestants of the 16th and 17th centuries gave their name to anyone severe in morals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +904,40 @@
     "text": "Type Latin translation with great composure",
     "enumeration": "9"
    },
-   "solution": "PATIENTLY"
+   "solution": "PATIENTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with great composure",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "translation",
+       "at": 11,
+       "note": "translation changes something into another form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Type Latin",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secretary calmly keys in an English version of Virgil.",
+     "walkthrough": "'Latin translation' pulls together as a phrase; no Latin is needed.",
+     "definitionFit": "To wait calmly, without fuss or complaint, is to do so with composure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "translation"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +951,48 @@
     "text": "Only a couple of pupils entering an examination is most incredible",
     "enumeration": "7"
    },
-   "solution": "TALLEST"
+   "solution": "TALLEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most incredible",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 24,
+       "note": "entering means going into, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an examination",
+       "at": 33,
+       "gives": "TEST",
+       "note": "a test is an exam"
+      },
+      {
+       "words": "Only a couple of pupils",
+       "at": 0,
+       "gives": "ALL",
+       "note": "just A and two Ls, where L is the abbreviation for learner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school puts hardly anyone in for an exam, to general disbelief.",
+     "walkthrough": "The definition relies on the 'tall story', one that is hard to believe.",
+     "definitionFit": "A tall story is one that is hard to believe, so the superlative describes the least believable of all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "incredible"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +1006,58 @@
     "text": "Put out, but finding some way back in scoffed",
     "enumeration": "9"
    },
-   "solution": "ELIMINATE"
+   "solution": "ELIMINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 30,
+         "note": "back means in the reverse direction, so what it points at is read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "some way",
+         "at": 21,
+         "gives": "MILE",
+         "note": "a mile is a distance, so some way along a road"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 35,
+       "gives": "IN"
+      },
+      {
+       "words": "scoffed",
+       "at": 38,
+       "gives": "ATE",
+       "note": "to scoff is British slang for to eat greedily"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thrown out sneers and manages to get in again.",
+     "walkthrough": "'Scoffed' suggests mocking, but it is British slang for eating greedily.",
+     "definitionFit": "To knock a team out of a contest is to put it out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scoffed"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +1071,40 @@
     "text": "Dull fashion dies out",
     "enumeration": "7"
    },
-   "solution": "TEDIOUS"
+   "solution": "TEDIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fashion",
+       "at": 5,
+       "note": "to fashion is to shape or mould, so letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dies out",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreary style of clothing goes out of vogue.",
+     "walkthrough": "'Fashion' looks like a noun, a style of dress; here it is a verb, an order to shape something.",
+     "definitionFit": "Something wearisome and boring is dull."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +1118,30 @@
     "text": "A writer's work",
     "enumeration": "7"
    },
-   "solution": "SERVICE"
+   "solution": "SERVICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A writer",
+      "at": 0,
+      "meaning": "Robert, the poet of the Yukon who wrote 'The Shooting of Dan McGrew'"
+     },
+     {
+      "text": "work",
+      "at": 11,
+      "meaning": "labour done for an employer or for other people"
+     }
+    ],
+    "explanation": {
+     "surface": "It seems to ask for a word for something an author produces.",
+     "walkthrough": "The possessive suggests a book or poem; instead the first half is a surname, that of Robert, the 'Bard of the Yukon'.",
+     "definitionFit": "Robert, the British-Canadian poet of the Yukon, had this surname; as a noun it is labour done for others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +1155,49 @@
     "text": "Hairdresser given beastly accommodation by heel",
     "enumeration": "7"
    },
-   "solution": "STYLIST"
+   "solution": "STYLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hairdresser",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 40,
+       "note": "by means beside, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beastly accommodation",
+       "at": 18,
+       "gives": "STY",
+       "note": "a sty is housing for pigs, so for beasts"
+      },
+      {
+       "words": "heel",
+       "at": 43,
+       "gives": "LIST",
+       "note": "to heel is to lean over, as a ship does, which is also to list"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cad provides a hairdresser with dreadful lodgings.",
+     "walkthrough": "'Beastly' means nasty on the surface and 'heel' suggests a cad; take the first literally and the second as a sailor's verb.",
+     "definitionFit": "In a salon, the person who cuts and arranges hair often goes by this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heel"
+    }
+   }
   },
   {
    "number": 19,
@@ -368,7 +1211,30 @@
     "text": "Follow in order to gain one's end",
     "enumeration": "7"
    },
-   "solution": "SUCCEED"
+   "solution": "SUCCEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follow in order",
+      "at": 0,
+      "meaning": "to come next in a sequence, as one monarch does after another"
+     },
+     {
+      "text": "to gain one's end",
+      "at": 16,
+      "meaning": "to achieve what one set out to do"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is tailed so that the pursuer can get what they want.",
+     "walkthrough": "'In order to' sticks together at first reading; split it after 'order' and there are two meanings.",
+     "definitionFit": "An heir comes next in line after a monarch; and a person who achieves an aim does well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,6 +1247,41 @@
    "clue": {
     "text": "With little hesitation quarter the tongue",
     "enumeration": "4"
+   },
+   "solution": "ERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the tongue",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little hesitation",
+       "at": 5,
+       "gives": "ER",
+       "note": "er is a short sound made while hesitating"
+      },
+      {
+       "words": "quarter",
+       "at": 23,
+       "gives": "SE",
+       "note": "a quarter is a compass direction, here the south-east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cuts a tongue into four without much of a pause.",
+     "walkthrough": "'Quarter' looks like a verb, to cut in four; it is a noun, a point of the compass. The tongue is one that people speak.",
+     "definitionFit": "It is a name for the Gaelic language, and a tongue is a language."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {
@@ -394,6 +1295,31 @@
    "clue": {
     "text": "Pay the little twister!",
     "enumeration": "5"
+   },
+   "solution": "SCREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pay",
+      "at": 0,
+      "meaning": "wages, in British slang"
+     },
+     {
+      "text": "the little twister!",
+      "at": 4,
+      "meaning": "a small metal fixing that is turned to drive it in"
+     }
+    ],
+    "explanation": {
+     "surface": "Hand the money over to that small-time swindler!",
+     "walkthrough": "'Twister' suggests a crook; think of something that is literally twisted. The other half is British slang for wages.",
+     "definitionFit": "It is British slang for wages, and a small threaded fastener that is turned into wood."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "twister"
+    }
    }
   },
   {
@@ -408,7 +1334,29 @@
     "text": "On-going course of action",
     "enumeration": "10"
    },
-   "solution": "PROCEEDING"
+   "solution": "PROCEEDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On-going",
+      "at": 0,
+      "meaning": "still continuing, or moving forward"
+     },
+     {
+      "text": "course of action",
+      "at": 9,
+      "meaning": "a step taken or a way of acting, as in 'a risky' one"
+     }
+    ],
+    "explanation": {
+     "surface": "A policy is still being carried out.",
+     "walkthrough": "It reads as one phrase, a continuing policy; the first part is an adjective and the rest is a noun.",
+     "definitionFit": "As a participle it means moving forward or continuing; as a noun it is a step or way of acting."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -422,7 +1370,41 @@
     "text": "Fighting American insect-really big",
     "enumeration": "5"
    },
-   "solution": "GIANT"
+   "solution": "GIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "really big",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fighting American",
+       "at": 0,
+       "gives": "GI",
+       "note": "a GI is a US soldier"
+      },
+      {
+       "words": "insect",
+       "at": 18,
+       "gives": "ANT",
+       "note": "an ant is a small insect that lives in a colony"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is battling an enormous bug from the United States.",
+     "walkthrough": "'Fighting' looks like a verb with the insect as its target; it describes the American.",
+     "definitionFit": "Used as an adjective it means enormous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fighting"
+    }
+   }
   },
   {
    "number": 24,
@@ -435,6 +1417,41 @@
    "clue": {
     "text": "Though a much-respected figure is repeatedly put down",
     "enumeration": "4"
+   },
+   "solution": "ISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though a much-respected figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "repeatedly put down",
+       "at": 34,
+       "note": "repeatedly put down asks for something to be written down more than once"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 31,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A widely admired person keeps being snubbed.",
+     "walkthrough": "'Put down' suggests humiliation; it only means written down, and this is a down entry. 'Though' is there for the surface.",
+     "definitionFit": "She was a great goddess of ancient Egypt, revered across the Greek and Roman world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -449,7 +1466,35 @@
     "text": "Revolver found in the entrance!",
     "enumeration": "9"
    },
-   "solution": "TURNSTILE"
+   "solution": "TURNSTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolver found in the entrance!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Revolver found in the entrance!",
+       "at": 0,
+       "note": "'revolver' reads as a gun, but it can be anything that goes round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handgun is discovered in the doorway, as in a detective story.",
+     "walkthrough": "The gun is the false trail: ask what goes round as people pass through an entrance.",
+     "definitionFit": "It is the rotating gate at the way in to a sports ground or station, which revolves to let in one person at a time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Revolver"
+    }
+   }
   },
   {
    "number": 26,
@@ -463,7 +1508,53 @@
     "text": "Shortly before midday everybody backed an animal",
     "enumeration": "5"
    },
-   "solution": "LLAMA"
+   "solution": "LLAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an animal",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backed",
+       "at": 32,
+       "note": "backed means made to go backwards, so the letters are read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Shortly before midday",
+         "at": 0,
+         "gives": "AM",
+         "note": "am is short for ante meridiem, Latin for before noon"
+        },
+        {
+         "words": "everybody",
+         "at": 22,
+         "gives": "ALL",
+         "note": "all means every person"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Just before noon the whole crowd puts its money on one creature.",
+     "walkthrough": "'Shortly' does not mean 'a little while' here: it says that the Latin phrase for 'before midday' is shortened. 'Backed' suggests betting.",
+     "definitionFit": "It is a woolly South American beast of burden, related to the camel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backed"
+    }
+   }
   },
   {
    "number": 27,
@@ -476,6 +1567,58 @@
    "clue": {
     "text": "Seems uninterested in making complaint about new head",
     "enumeration": "5"
+   },
+   "solution": "YAWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seems uninterested",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 39,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "complaint",
+       "at": 29,
+       "gives": "YAWS",
+       "note": "yaws is a tropical skin disease, and a complaint can be an illness"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 49,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "new",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone protests about the new boss, but without much passion.",
+     "walkthrough": "The 'complaint' is an illness, not a grumble, and the 'new head' is no headteacher.",
+     "definitionFit": "Opening the mouth wide in this way is a sign of being bored."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "complaint"
+    }
    }
   },
   {
@@ -490,7 +1633,40 @@
     "text": "Source of income for working men (not wed)",
     "enumeration": "9"
    },
-   "solution": "ENDOWMENT"
+   "solution": "ENDOWMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source of income",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "working",
+       "at": 21,
+       "note": "working can mean moving about or being worked, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "men (not wed)",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bachelors with jobs have a means of support.",
+     "walkthrough": "'Working men' looks like one phrase; split it, and 'working' is an instruction covering the bracketed words too.",
+     "definitionFit": "Money or property given to a college or person provides them with a regular income."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "working"
+    }
+   }
   }
  ]
 }
