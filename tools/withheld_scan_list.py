@@ -22,11 +22,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 #: A reason that blames the text of the clue: cut short, garbled, mixed in, missing words, misread.
+#: "No scan": the run was told no page image existed, which scan_crop's Gale page cut (2026-12-20 22:03) may have made untrue since
+#: (timesjumbo-1011 28d "a word is missing after 'A' ... no scan exists", 991 34d "is not a clue to", 964 28d "belongs to another
+#: puzzle" were left out of the 12-21 recheck by the narrower wording).
 FAULT = re.compile(
     r"cut[- ]?(?:short|off)|truncat|garbl|corrupt|mangled|scrambl|incomplete|unfinished|fragment|"
     r"mixed|merged|run (?:in)?to|ran into|bled|stray|neighbour|adjacent|other clue|another clue|column|"
     r"missing (?:word|text|part|letter)|words? (?:missing|lost|dropped)|lost (?:word|text)|"
-    r"mis-?read|mis-?OCR|OCR|not the (?:whole|full) clue|clue text is|clue is (?:cut|garbled|incomplete|wrong)",
+    r"mis-?read|mis-?OCR|OCR|not the (?:whole|full) clue|clue text is|clue is (?:cut|garbled|incomplete|wrong)|"
+    r"no scan|misprint|wrong clue|is not a clue|belongs? to another|\b(?:is|are|been|was) (?:missing|lost)\b",
     re.IGNORECASE)
 
 

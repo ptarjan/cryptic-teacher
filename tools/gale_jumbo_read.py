@@ -26,6 +26,7 @@ light that fits the grid and its crossings is filled, a blank one only.
 The standing pass plans each unread page as a unit (tools/edition_queue.py,
 paper "listener", rel "jumbo:NAME"), ahead of the Listener's own pages.
 """
+import bisect
 import datetime
 import json
 import os
@@ -1759,7 +1760,7 @@ def reaching_cuts(cuts, gl, grid=None):
 #: page is refused (CONCISE_REFUSAL) instead of filed.
 MASK_FIX = 1
 CONCISE_RUN, CONCISE_RUN_WORDS = 10, 4.0
-CONCISE_TITLE = re.compile(r"^\W*(?:[tl1]2|times\s?2|concise|quick)\W*$", re.IGNORECASE)
+CONCISE_TITLE = re.compile(r"^\W*(?:[tl1]2|times\s?[2?]|concise|quick)\W*$", re.IGNORECASE)
 #: A list is told apart by this many clue numbers at least.
 MASK_LINES = 10
 #: A column whose clues average under this share of the page's median column is the Concise's too (the 1997 Concise, 4.7 words, beside cryptic columns of 7.8 and up).
@@ -2175,6 +2176,221 @@ def origin_due(row):
     return bool(row and row.get("corrected") and row.get("originFix", 0) < ORIGIN_FIX and not row.get("failed"))
 
 
+#: PAGE_LISTS 1: ORIGIN_FIX asks the lists of the page's block as the word reader's columns find them (list_membership). On a page
+#: whose clue numbers print no stop, or whose block was cut by its layout (layout_retry stitches every list of the page, the
+#: Concise's too), those columns are often not found: every light comes out "unproven" and was filed all the same (17 of the first
+#: 46 whole pages read at ORIGIN_FIX had no proven light at all). So a light whose cryptic clue read badly took the Concise's clue
+#: under its number, or its count: 964's 28 32 34 down, 989's 30 down and 23 down's count, 991's 34 down (the Concise's 34 ACROSS), 999's
+#: 27 down's count. page_lists reads both puzzles' lists off the whole page's own words by geometry alone (clue numbers standing in a
+#: column, each column cut where its numbers restart), with no heading, stop or block; a list averaging under CONCISE_CLUE words a clue
+#: beside one of over 1 / CONCISE_RATIO times that is the Concise's. Every laid clue and count is held against it (page_foreign,
+#: page_counted): a light is left blank, so the page is not filed, before it takes the Concise's.
+PAGE_LISTS = 1
+CONCISE_CLUE = 4.7
+#: A clue and a printed line are one at this likeness of their letters (measured on 964 971 989 991 999 1011).
+PAGE_ALIKE = 0.75
+#: A column or a list holds this many clue numbers at least; a shorter one is never taken for the Concise's.
+COLUMN_LEAST = 5
+FOREIGN_WHY = "the page prints its clue in the Concise's list, not the cryptic's"
+_NUMBER = re.compile(r"^[^\w£$€(]{0,2}(\d{1,2})[.,]?$")
+_GLUED = re.compile(r"^[^\w£$€(]{0,2}(\d{1,2})[.,]?([A-Z\"'(\u2018\u201c][A-Za-z\"'\u2019\u2018\u201c].*)$")
+_WORDS = re.compile(r"[A-Za-z]{2}|^[AIO]$|^[\"'(\u2018\u201c]|\u2014|^\d")
+#: The entry form's labels, which stand nearer a column than other matter beside it (1034's 43 down "snakes did, being   Address").
+_FORM = re.compile(r"^(?:Name|Address|Postcode|Phone)\W*$")
+_HEADING = re.compile(r"^\W*(?:across|down|acr|dow)", re.IGNORECASE)
+_COUNT_END = re.compile(r"\(\s*(\d{1,2}(?:\s*[,.\-\u2013\u2014]\s*\d{1,2})*)\s*\)?\W{0,2}$")
+
+
+def _mid(w):
+    return (w[1] + w[3]) / 2
+
+
+def _number_words(words, lh):
+    """(words with a number glued to its clue's first word parted, [(x0, x1, y0, y1, number)] of the numbers that open a line's text)."""
+    split = []
+    for w in words:
+        m = None if _NUMBER.match(w[4]) else _GLUED.match(w[4])
+        if m:
+            cut = int(w[0] + (w[2] - w[0]) * len(m.group(1)) / len(w[4]))
+            split += [(w[0], w[1], cut, w[3], m.group(1)), (cut + 1, w[1], w[2], w[3], m.group(2))]
+        else:
+            split.append(tuple(w[:5]))
+    split.sort(key=_mid)
+    mids = [_mid(w) for w in split]
+    out = []
+    for w in split:
+        m = _NUMBER.match(w[4])
+        if not m:
+            continue
+        near = split[bisect.bisect_left(mids, _mid(w) - lh / 2):bisect.bisect_right(mids, _mid(w) + lh / 2)]
+        right = [o for o in near if o is not w and -lh * 0.2 <= o[0] - w[2] < 2 * lh]
+        if right and _WORDS.search(min(right)[4]) and not any(o is not w and -lh * 0.2 <= w[0] - o[2] < lh for o in near):
+            out.append((w[0], w[2], w[1], w[3], int(m.group(1))))
+    return split, out
+
+
+def _clue_of(number, text):
+    """(number, words, printed count or None) of a list's clue."""
+    m = _COUNT_END.search(text)
+    if not m:
+        return number, text.strip(), None
+    return number, text[:m.start()].strip(), re.sub(r"[\u2013\u2014]", "-", fa.ocr_clues.shape(m.group(1)))
+
+
+def page_lists(words, lh):
+    """(cryptic, concise) of a page's words: each a list of lists of (number, words, count or None), one per text column and run of
+    rising clue numbers (PAGE_LISTS). `concise` is empty where no list reads as the Concise's."""
+    words, starts = _number_words(words, lh)
+    columns = []
+    for s in sorted(starts, key=lambda s: s[1]):  # the numbers are set to one right edge
+        if columns and s[1] - columns[-1][-1][1] < 0.6 * lh:
+            columns[-1].append(s)
+        else:
+            columns.append([s])
+    columns = [c for c in columns if len(c) >= COLUMN_LEAST]
+    spans = [(min(s[0] for s in c), min(s[2] for s in c), max(s[3] for s in c) + 4 * lh) for c in columns]
+    found = []
+    for c, (x0, top, bottom) in zip(columns, spans):
+        x1 = min((o[0] for o in spans if o[0] > x0 + 4 * lh and o[1] < bottom and o[2] > top), default=x0 + 24 * lh)
+        lines = []
+        for w in words:  # in the order of their heights
+            if x0 - 0.6 * lh <= w[0] and (w[0] + w[2]) / 2 < x1 and top - lh / 2 <= _mid(w) <= bottom:
+                if lines and _mid(w) - lines[-1][0] < lh / 2:
+                    lines[-1][1].append(w)
+                else:
+                    lines.append((_mid(w), [w]))
+        run, clue, at = [], None, 0
+        for mid, line in lines:
+            line.sort()
+            if line[0][0] - x0 > 6 * lh:
+                continue  # matter beside the column, standing between two of its lines
+            kept = [line[0]]
+            for w in line[1:]:
+                if w[0] - kept[-1][2] > (lh if _FORM.match(w[4]) else 2.5 * lh):
+                    break  # matter printed beside the column
+                kept.append(w)
+            start = next((s for s in c if abs((s[2] + s[3]) / 2 - mid) < lh / 2 and abs(s[0] - kept[0][0]) < 0.6 * lh), None)
+            heading = _HEADING.match(kept[0][4]) and len(kept) <= 2
+            if clue and (start or heading or mid - at >= 1.9 * lh or _COUNT_END.search(clue[1])):
+                run.append(_clue_of(*clue))
+                clue = None
+            if start and not heading:
+                # a fall from two numbers is a new list wherever it opens: 974's across 53-56 stand over the Concise's, its 1 unread
+                if run and ((start[4] <= RESTART_TO + 2 and run[-1][0] >= start[4] + RESTART_FALL)
+                            or min(n for n, _, _ in run[-2:]) >= start[4] + 2 * RESTART_FALL):
+                    found.append(run)
+                    run = []
+                clue, at = [start[4], " ".join(w[4] for w in kept[1:])], mid
+            elif clue:
+                clue[1] += " " + " ".join(w[4] for w in kept)
+                at = mid
+        if clue:
+            run.append(_clue_of(*clue))
+        if run:
+            found.append(run)
+
+    def length(run):
+        return sum(len(text.split()) for _, text, _ in run) / len(run)
+    longest = max((length(r) for r in found if len(r) >= COLUMN_LEAST), default=0)
+    short = [r for r in found if len(r) >= COLUMN_LEAST and length(r) < min(CONCISE_CLUE, CONCISE_RATIO * longest)]
+    return [r for r in found if not any(r is s for s in short)], short
+
+
+def _letters(text):
+    return re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+
+def page_match(number, text, lists):
+    """(likeness, words, count) of the clue under `number` in `lists` (page_lists' cryptic or concise) most like `text`."""
+    import difflib
+    mine = _letters(text)
+    out = (0.0, None, None)
+    for run in lists:
+        for n, words, count in run:
+            theirs = _letters(words)
+            if n == number and mine and theirs:
+                near = difflib.SequenceMatcher(None, mine, theirs, autojunk=False).ratio()
+                if near > out[0]:
+                    out = (near, words, count)
+    return out
+
+
+def concise_line(number, text, lists):
+    """Whether the clue `text` under `number` is the Concise's: alike a clue of the page's Concise lists (either direction: 991's 34 down
+    held its 34 across) and less alike any of the cryptic's under that number."""
+    cryptic, concise = lists
+    theirs = page_match(number, text, concise)[0]
+    return theirs >= PAGE_ALIKE and theirs > page_match(number, text, cryptic)[0]
+
+
+def page_foreign(laid, lists):
+    """{light: why} of the lights of `laid` ({light: (text, count, group)}) laid with a clue of the page's Concise lists."""
+    return {lid: FOREIGN_WHY for lid, (text, _, _) in laid.items()
+            if (text or "").strip() and concise_line(int(lid.split("-")[0]), text, lists)}
+
+
+#: A dash the readers give twice where a printed line ends on it or it stands wide ("revolt —— it's", "leaf ——' that's"): the Jumbo prints one.
+TWICE_DASHED = re.compile(r"\s*—\s*—['’-]?(?=\s|$)")
+
+
+def page_worded(laid, lengths, lists):
+    """(laid, {light: text was}): a clue whose dash is given twice has it once; one the page's cryptic list prints whole under the
+    light's number (its letters the clue's, its count filling the light) takes the dash it lacks ("Dress part of it is in church"), or
+    the words lost off its end ("Present's turned" for "Present's turned down (3,2)"), none of them suspect."""
+    import clue_text
+    laid, changed = dict(laid), {}
+    for lid, (text, enum, group) in laid.items():
+        if not (text or "").strip():
+            continue
+        now = TWICE_DASHED.sub(" —", text).strip()
+        near, printed, count = page_match(int(lid.split("-")[0]), now, lists[0])
+        mine, theirs = _letters(now), _letters(printed)
+        bare = lambda t: re.sub(r"[\s—]", "", t)
+        if near >= 0.5 and mine != theirs and theirs.startswith(mine) and len(group or ()) < 2 and not re.search(r"[?!]\W*$", now) \
+                and count and clue_text.count_total(count) == lengths.get(lid):
+            words = printed.split()
+            head = next((k for k in range(len(words)) if _letters(" ".join(words[:k])) == mine), None)
+            tail = " ".join(words[head:]) if head else ""
+            whole = f"{now} {tail}"
+            if re.search(r"[A-Za-z]{2}", tail) and not re.search(r"[\d(]", tail) and not fa.ocr_clues.suspect(whole):
+                now = whole
+        elif mine == theirs and bare(now) == bare(printed) and printed.count("—") > now.count("—"):
+            now = re.sub(r"\s*—\s*", " — ", printed).strip()
+        if now != text:
+            laid[lid] = (now, enum, group)
+            changed[lid] = text
+    return laid, changed
+
+
+def page_counted(laid, lengths, lists):
+    """(laid, {light: (count was, count now)}, [light]): a clue the page's cryptic list prints under the light's number takes that line's count
+    where its own is lost or only the grid's, is the Concise's clue's of the same number, or parts the light otherwise. The
+    lights listed hold a parted count the Concise's clue prints too, their own line's unread: left as laid (both lists print "5,6" for
+    one light now and then: 1111's 12 down, 1067's 56 across) and named in the ledger row. A linked light is left."""
+    import clue_text
+    cryptic, concise = lists
+    laid, changed, shared = dict(laid), {}, []
+    for lid, (text, enum, group) in laid.items():
+        number, cells = int(lid.split("-")[0]), lengths.get(lid)
+        if not cells or not (text or "").strip() or len(group or ()) > 1:
+            continue
+        near, _, printed = page_match(number, text, cryptic)
+        if near < PAGE_ALIKE or not printed or clue_text.count_total(printed) != cells:
+            printed = None
+        theirs = bool(enum) and not str(enum).isdigit() and str(enum) in {c for run in concise for n, _, c in run if n == number}
+        lost = not enum or isinstance(enum, fa.ocr_clues.GridCount)
+        # two parted counts of other pieces ("9,6" laid, "7-8" printed), or a bare one of a parted: the line's own is the clue's; a
+        # line that lost its breaks, or reads another mark between the same pieces, says nothing against the laid one
+        pieces = re.findall(r"\d+", printed or "")
+        other = len(pieces) > 1 and pieces != re.findall(r"\d+", str(enum or ""))
+        if printed and (lost or theirs or other) and str(enum or "") != printed:
+            laid[lid] = (text, printed, group)
+            changed[lid] = (str(enum) if enum else None, printed)
+        elif theirs and not printed:
+            shared.append(lid)
+    return laid, changed, shared
+
+
 #: A Jumbo's clue set averaging fewer words than this is the Concise's beside it ("Water-living (7)"): the
 #: filed cryptic Jumbos average 6.3 to 9+, the four Concise sets read 3.0 to 3.5.
 CONCISE_WORDS = 4.5
@@ -2254,14 +2470,15 @@ def vlm_strips(blocks, numbers, gl, lefts_of=None):
     return out
 
 
-def vlm_mended(blocks, laid, blank, lengths, gl, reader=None, voted=None, printed=None, lefts_of=None, cap=None, strip_ocr=False):
+def vlm_mended(blocks, laid, blank, lengths, gl, reader=None, voted=None, printed=None, lefts_of=None, cap=None, strip_ocr=False,
+               lists=None):
     """(laid, blank) with each blank light the VLM's reading of the clue columns holding it lays
     (fa.vlm_laid: the one clue under its number whose count fills the light, its words spelt in
     the page's own readings). The VLM is asked the columns holding a blank light only, and only
     when VLM_BLANKS lights or fewer are blank. `reader` (img, box) -> text stands in for the VLM. `strip_ocr`: the
     OCR reads each strip the VLM was shown, enlarged as it saw it, and its words join the page's own readings the
     VLM's clue must be spelt in (a second OCR reader of the column: the page-sized reading drops whole runs of lines
-    that the enlarged column gives back; the VLM is still never laid without an OCR reading of its words)."""
+    that the enlarged column gives back; the VLM is still never laid without an OCR reading of its words). `lists`: vlm_laid's."""
     # A laid clue ocr_clues refuses (a stray letter, a digit in a word) is asked after too: the VLM may spell it.
     weak = {lid for lid, (text, enum, group) in laid.items() if text and lid in lengths and (
         fa.ocr_clues.suspect(text) or fa.ocr_clues.fault(text, enum, sum(lengths.get(i, 0) for i in group or [lid])))}
@@ -2289,7 +2506,7 @@ def vlm_mended(blocks, laid, blank, lengths, gl, reader=None, voted=None, printe
         for k, (im, box) in enumerate(strips):
             seen = fa.vlm.crop(im, box)
             texts[f"strip{k}"] = " ".join(w[4] for w in gl.figures(gl.page_words(seen, gl.image_key(seen))))
-    got, left = vlm_laid(texts, laid, blank, lengths, voted or {})
+    got, left = vlm_laid(texts, laid, blank, lengths, voted or {}, lists)
     got = vlm_spelt(texts, got, weak - set(blank), lengths)
     if printed is not None:
         printed.update(vlm_printed(texts, got, lengths))
@@ -2459,14 +2676,16 @@ def strip_due(row):
     return vlm_pick_due({**row, "vlmPickFix": 0})
 
 
-def vlm_laid(texts, laid, blank, lengths, voted):
+def vlm_laid(texts, laid, blank, lengths, voted, lists=None):
     """(laid, blank) with each blank light the VLM's reply lays a clue on: fa.vlm_laid's rule (the one clue under
     the light's number whose count fills it, two words or more, fit to file, its words of four letters or more
     mostly spelt in the page's own readings) with two more ways in. A number the grid gives two lights of one
     length is told apart by the reply's lists (vlm_direction). A light whose own reading (`voted`) printed a count
     short of the light (a count's tail lost to the line end: "(9" for "(9,4)", or one digit off) takes the VLM's
     words when they are those of its own reading (ALIKE) and the only such clue under the number: two readings
-    agree on the clue, the light's length gives the count (a grid count, marked so)."""
+    agree on the clue, the light's length gives the count (a grid count, marked so). A clue of the Concise's is never laid, though it
+    be the only one under the number: neither one of the reply's own Concise run (vlm_concise) nor one of the page's Concise lists
+    (`lists`, page_lists; concise_line). 964's 28 32 34 down took the Concise's clue where the reply lost the cryptic's."""
     text = texts.get("vlm") or ""
     clues = fa.vlm_clues(text)
     bag = {w for k, t in texts.items() if k != "vlm" for w in re.findall(r"[a-z]{4,}", t.lower())}
@@ -2494,8 +2713,8 @@ def vlm_laid(texts, laid, blank, lengths, voted):
         if rival:
             whole = [x for x in whole if vlm_direction(clues, x[0], number, lengths) == way]
         whole = vlm_distinct(whole)
-        if len(whole) > 1:
-            whole = [x for x in whole if x[0] not in concise]  # VLM_PICK_FIX: the Concise's clue of the light is not the cryptic's
+        # VLM_PICK_FIX, PAGE_LISTS: the Concise's clue of the light is not the cryptic's, even where it is the only one read
+        whole = [x for x in whole if x[0] not in concise and not (lists and concise_line(int(number), x[1], lists))]
         if len(whole) == 1:
             enum = fa.ocr_clues.shape(whole[0][2])
             if words := fit(whole[0][1], enum, cells, lid):
@@ -2686,6 +2905,7 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     verdict["headsFix"] = CRYPTIC_HEADS_FIX  # the headings are supplied on every read now (cut_blocks)
     verdict["titleFix"] = TITLE_FIX
     verdict["columnFix"] = COLUMN_FIX
+    page_ws = gl.figures(words)  # the whole page's words, the Concise's lists with them (page_lists)
     if masked:
         masks = concise_masks(words, box, gl, img.height)
         if masks:
@@ -2776,6 +2996,13 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     verdict["printFix"] = PRINT_FIX
     if printed_by_eye:
         verdict["printClues"] = sorted(printed_by_eye)
+    # PAGE_LISTS: a clue of the page's Concise lists comes off its light before the stages that read a blank light again
+    verdict["pageLists"] = PAGE_LISTS
+    lists = page_lists(page_ws, gl.line_height(page_ws))
+    concise_laid = {lid for lid in page_foreign(laid, lists) if lid not in printed_by_eye}
+    for lid in concise_laid:
+        laid[lid] = ("", None, laid[lid][2])
+        blank[lid] = UNLAID
     laid, blank, lost = lost_filled(blocks, laid, blank, lengths, gl, lost_most(verdict.get("agreed", 0), len(lengths)))
     verdict["lostFix"] = LOST_FIX
     verdict["lostMany"] = LOST_MANY
@@ -2785,7 +3012,7 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
         verdict["lostLine"] = sorted(lost)
     before_vlm = dict(laid)
     laid, blank, asked = vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words,
-                                    cap=vlm_cap(verdict.get("agreed", 0), len(lengths)), strip_ocr=True)
+                                    cap=vlm_cap(verdict.get("agreed", 0), len(lengths)), strip_ocr=True, lists=lists)
     verdict["vlmAllFix"] = VLM_ALL_FIX
     verdict["vlmPickFix"] = VLM_PICK_FIX
     verdict["stripFix"] = STRIP_FIX
@@ -2795,22 +3022,39 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     # ORIGIN_FIX: whatever stage laid a clue, its line must stand in a list of the cryptic's set under the light's direction
     kept_lists, other_lists = list_membership(blocks, gl)
     foreign, origin, unproven = foreign_lights(laid, kept_lists, other_lists)
+    foreign = {**foreign, **page_foreign(laid, lists)}
     # A clue read off the print by eye is no list line the OCR kept, so no list can vouch for it or call it foreign.
     foreign = {lid: why for lid, why in foreign.items() if lid not in printed_by_eye}
     unproven = [lid for lid in unproven if lid not in printed_by_eye]
     for lid, why in foreign.items():
         laid[lid] = ("", None, laid[lid][2])
         blank[lid] = why
+    blank.update({lid: FOREIGN_WHY for lid in concise_laid if blank.get(lid) == UNLAID})
+    concise_laid.update(lid for lid, why in foreign.items() if why == FOREIGN_WHY)
+    if concise_laid:
+        verdict["conciseLaid"] = sorted(concise_laid)
     stage = lambda lid: "lost" if lid in lost else "vlm" if before_vlm.get(lid) != laid.get(lid) else "vote"
     verdict["originFix"] = ORIGIN_FIX
     # The lines of the lists the cryptic's set left out, cut to OTHER_LINE_CUT letters (text_alike_line compares a clue's head to
     # the norm's length): held_replaced replaces a held clue that is one of them whatever the file's other clues are.
+    for run in lists[1]:
+        for number, words_of, _ in run:
+            other_lists.setdefault(number, []).append(_letters(words_of))
     if other_lists:
         verdict["otherLines"] = {str(n): sorted({norm[:OTHER_LINE_CUT] for norm in norms if len(norm) >= LINE_LEAST})
                                  for n, norms in sorted(other_lists.items())}
     verdict["origin"] = {lid: f"{stage(lid)} {o}" for lid, o in sorted(origin.items())}
     if unproven:
         verdict["unproven"] = {lid: stage(lid) for lid in sorted(unproven)}
+    worded, reworded = page_worded({lid: v for lid, v in laid.items() if lid not in printed_by_eye}, lengths, lists)
+    if reworded:
+        verdict["pageWords"] = reworded
+    counted, changed, shared = page_counted(worded, lengths, lists)
+    laid.update(counted)
+    if changed:
+        verdict["pageCounts"] = changed
+    if shared:
+        verdict["conciseCounts"] = shared  # a parted count the Concise's clue of the number prints too, the cryptic's own unread
     verdict["lights"] = len(laid)
     verdict["blank"] = sorted(blank)
     verdict["why"] = {k: str(v)[:80] for k, v in sorted(blank.items())}
@@ -2824,6 +3068,12 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
         # page is read again with the Concise's blanked, that reading kept where it leaves fewer such clues
         again, got = read_page(path, store, asker, supplied, masked=True)
         if got is not None and not again.get("refused") and again.get("whole") and count_left(got) < left:
+            return again, got
+    if concise_laid and blank and not masked and concise_masks(words, box, gl, img.height):
+        # PAGE_LISTS: the Concise's clue was read for a light and the cryptic's was not: the page is read again with the Concise's
+        # lists blanked, that reading kept where it is whole
+        again, got = read_page(path, store, asker, supplied, masked=True)
+        if got is not None and not again.get("refused") and again.get("whole"):
             return again, got
     if concise_set(puzzle) or concise_run(puzzle):
         if not masked and concise_masks(words, box, gl, img.height):
