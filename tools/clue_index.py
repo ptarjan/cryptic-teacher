@@ -36,6 +36,8 @@ MIN_CLUES = 6
 #: setter re-running an old puzzle with a few clues reworded, or a book or paper
 #: reprinting one; both files come from their own dated publication, so neither
 #: is a mis-filed copy of the other.
+#: A book and a newspaper puzzle answering alike throughout need no row: the
+#: write path and the audit judge them on their answers (reprints.same_print).
 REPRINTS = {
     frozenset(pair): why for pair, why in (
         (("ftcryptic-2961", "ftcryptic-3935"), "the Financial Times of 1975-12-20, re-run on 1979-03-30 with six clues reworded"),
@@ -129,6 +131,7 @@ REPRINTS = {
         (("book-23031", "telegraph-19743"), "Telegraph of 1989-07-12, reprinted as Big Book of Brain Sharpener vol 1 No 31 (the book's OCR cuts clues, e.g. 6 down)"),
         (("book-23112", "telegraph-19899"), "Telegraph of 1990-01-12, reprinted as Big Book of Brain Sharpener vol 1 No 112 (the book's OCR cuts six clues short)"),
         (("book-42053", "sundaytimes-2262"), "Penguin Book of Sunday Times Crosswords vol 1 No 53, reprinting the Sunday Times of 1968-06-23 (the book revises a few clues, e.g. 1 and 10 across)"),
+        (("book-11076", "times-23114"), "Times Cryptic Crossword Book 13 No 76, reprinting the Times of 2005-10-22 (the newspaper scan cuts three clues short)"),
     )
 }
 # Series that bought another paper's puzzles and printed them weeks later:

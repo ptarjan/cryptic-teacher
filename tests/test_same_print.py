@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+# Is a book puzzle and a newspaper puzzle answering alike throughout accepted by the
+# duplicate check (reprints.same_print, fetch_puzzle.check_not_copy, the audit's
+# NEARDUP) without a clue_index.REPRINTS row, while two papers, two books, differing
+# answers and too few answers are still refused? Are the hand rows honoured?
+#
+#     python3 tests/test_same_print.py
+import json
+import os
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+os.chdir(Path(__file__).resolve().parent.parent / "tools")
+import _path  # puts tools/ on sys.path
+import clue_index
+import fetch_puzzle
+import puzzle_integrity
+import puzzle_paths
+import reprints
+
+fails = 0
+
+
+def check(what, have, want):
+    global fails
+    ok = have == want
+    fails += not ok
+    print(("ok   " if ok else "FAIL ") + what + ("" if ok else f": expected {want!r}, got {have!r}"))
+
+
+WORDS = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet"]
+
+
+def puzzle(pid, answers=None, n=10):
+    """A puzzle of `n` lights whose clue words are the same in every puzzle; `answers` ({light: word}) fills some."""
+    entries = []
+    for i in range(1, n + 1):
+        e = {"number": i, "direction": "across", "position": {"x": 0, "y": i}, "length": 5,
+             "clue": {"text": f"clue about {WORDS[i - 1]} number {i}", "enumeration": "5"}}
+        if answers and i in answers:
+            e["solution"] = answers[i]
+        entries.append(e)
+    return {"id": pid, "number": int(pid.rsplit("-", 1)[1]), "dimensions": {"cols": 5, "rows": n}, "entries": entries}
+
+
+full = {i: f"WORD{i}" for i in range(1, 11)}
+book, paper = puzzle("book-1", full), puzzle("times-1", full)
+same = reprints.same_print
+check("book and paper, every answer alike: one print", same(book, paper), True)
+check("either order", same(paper, book), True)
+check("answers compared as letters", same(puzzle("book-1", {i: f"word {i}" for i in range(1, 11)}), paper), True)
+check("one light in ten unanswered still agrees", same(book, puzzle("times-1", {i: full[i] for i in range(1, 10)})), True)
+check("two papers are refused", same(puzzle("times-1", full), puzzle("telegraph-1", full)), False)
+check("two books are refused", same(puzzle("book-1", full), puzzle("book-2", full)), False)
+check("one answer differing is refused", same(book, puzzle("times-1", {**full, 4: "OTHER"})), False)
+check("too few answered is refused", same(book, puzzle("times-1", {i: full[i] for i in range(1, 6)})), False)
+check("an unanswered paper is refused", same(book, puzzle("times-1")), False)
+check("an unanswered book is refused", same(puzzle("book-1"), paper), False)
+check("few lights, all answered, are too few to judge",
+      same(puzzle("book-1", {i: full[i] for i in range(1, 4)}, n=3), puzzle("times-1", {i: full[i] for i in range(1, 4)}, n=3)), False)
+
+# The write path (check_not_copy) and the audit, over a scratch corpus.
+scratch = Path(tempfile.mkdtemp())
+real_dir = puzzle_paths.PUZZLE_DIR
+puzzle_paths.PUZZLE_DIR = scratch / "puzzles"
+fetch_puzzle._CLUE_INDEX = None
+
+
+def hold(p):
+    path = puzzle_paths.PUZZLE_DIR / puzzle_paths.series_folder(p["id"]) / "2005" / f"{p['id']}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(p))
+
+
+def refused(new, held):
+    """Whether filing `new` over a corpus holding `held` is refused as a copy."""
+    shutil.rmtree(puzzle_paths.PUZZLE_DIR, ignore_errors=True)
+    fetch_puzzle._CLUE_INDEX = None
+    for p in held:
+        hold(p)
+    try:
+        fetch_puzzle.check_not_copy(new, record=False)
+    except puzzle_integrity.RefusedWrite:
+        return True
+    return False
+
+
+try:
+    check("write: paper over a book answering alike", refused(puzzle("times-2", full), [puzzle("book-2", full)]), False)
+    check("write: book over a paper answering alike", refused(puzzle("book-3", full), [puzzle("times-3", full)]), False)
+    check("write: paper over a book, one answer differing",
+          refused(puzzle("times-2", {**full, 4: "OTHER"}), [puzzle("book-2", full)]), True)
+    check("write: paper over a book with too few answers",
+          refused(puzzle("times-2", {i: full[i] for i in range(1, 6)}), [puzzle("book-2", full)]), True)
+    check("write: paper over a paper", refused(puzzle("times-2", full), [puzzle("telegraph-2", full)]), True)
+    check("write: book over a book", refused(puzzle("book-3", full), [puzzle("book-2", full)]), True)
+    check("write: paper with no answers over an answered book", refused(puzzle("times-2"), [puzzle("book-2", full)]), True)
+    # The audit's pair filter reads the held files.
+    for p in (puzzle("book-4", full), puzzle("times-4", full), puzzle("times-5", full), puzzle("telegraph-5", full)):
+        hold(p)
+    check("audit: book and paper alike", puzzle_integrity.reprints_agree("book-4", "times-4"), True)
+    check("audit: two papers", puzzle_integrity.reprints_agree("times-5", "telegraph-5"), False)
+    check("audit: a pair not held", puzzle_integrity.reprints_agree("book-4", "times-99"), False)
+finally:
+    puzzle_paths.PUZZLE_DIR = real_dir
+    fetch_puzzle._CLUE_INDEX = None
+    shutil.rmtree(scratch, ignore_errors=True)
+
+# The hand rows are honoured on the path an annotation takes: the index's matches() leaves a
+# known copy out, which is what check_not_copy and check_not_become_copy read.
+keys = clue_index.clue_keys(puzzle("x-1", full))
+for pair in (("book-11076", "times-23114"), ("book-23031", "telegraph-19743"),
+             ("book-23112", "telegraph-19899"), ("book-42053", "sundaytimes-2262")):
+    index = clue_index.ClueIndex()
+    index.add(pair[0], puzzle(pair[0], full))
+    check(f"{pair[0]} is a known copy of {pair[1]}", clue_index.known_copy(*pair), True)
+    check(f"{pair[1]} filed over {pair[0]}: index finds no copy", index.matches(pair[1], keys), [])
+    check(f"an unlisted id over {pair[0]} is a copy", [m[0] for m in index.matches("times-777", keys)], [pair[0]])
+
+sys.exit(1 if fails else 0)

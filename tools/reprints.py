@@ -131,6 +131,48 @@ def mismatch(original, reprint, answer_slack=0):
     return None
 
 
+#: A book and a newspaper puzzle are one print of one puzzle (same_print) when both answer at least
+#: this share of the larger one's lights, at least ANSWERED_MIN of them, and no answer differs.
+ANSWERED_SHARE = 0.8
+ANSWERED_MIN = 6
+
+
+def _answers(puzzle):
+    """{(number, direction): the answer's letters and digits, upper case} of the lights holding one."""
+    return {light(e): "".join(c for c in e["solution"] if c.isalnum()).upper()
+            for e in puzzle.get("entries") or () if (e.get("solution") or "").strip()}
+
+
+def same_print(a, b):
+    """Whether book puzzle and newspaper puzzle `a` and `b` (either order) are one puzzle printed twice,
+    judged on their answers: exactly one is a book, no light both answer is answered differently, and the
+    lights both answer reach ANSWERED_SHARE of the larger puzzle's lights (and ANSWERED_MIN). The clues of
+    a book's OCR and a scan's are read apart, so two sets of clues sharing 80% prove only that one is a
+    copy; agreeing answers prove the book is the paper's own reprint, not a page filed under a wrong id.
+    Two newspaper files, two book files, differing answers or too few answered lights are never one."""
+    books = [series_meta.parse_id(p["id"])[0] == series_meta.BOOK_SERIES for p in (a, b)]
+    if books.count(True) != 1:
+        return False
+    x, y = _answers(a), _answers(b)
+    both = x.keys() & y.keys()
+    size = max(len(a.get("entries") or ()), len(b.get("entries") or ()))
+    return (len(both) >= ANSWERED_MIN and len(both) >= ANSWERED_SHARE * size
+            and all(x[k] == y[k] for k in both))
+
+
+def held_same_print(puzzle, other_id):
+    """same_print of `puzzle` and the held file of `other_id` (False where it is not held or unreadable)."""
+    import puzzle_paths
+    path = puzzle_paths.find(other_id)
+    if path is None:
+        return False
+    try:
+        other = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return same_print(puzzle, other)
+
+
 def merged(original, reprint):
     """`original` with what its print `reprint` holds and it lacks, the
     reprint's print recorded. Light by light: an annotation travels with the

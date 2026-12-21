@@ -77,6 +77,7 @@ import solver_pick  # the "Solvers' pick" mark: clues two or more commenters nam
 import deleted_paths  # the commit that last deleted a path; see tools/deleted_paths.py
 from clue_index import ClueIndex, StoredClueIndex, clue_keys  # which puzzles share clues
 import groups  # linked answers; see tools/groups.py
+import reprints  # a book and a paper printing one puzzle; see tools/reprints.py
 from groups import entry_id
 import definitions  # where each definition sits in its clue; see tools/definitions.py
 import enumeration  # a clue's printed letter counts; see tools/enumeration.py
@@ -4779,6 +4780,10 @@ def check_not_copy(puzzle, record=True):
     hits = clue_index().matches(puzzle["id"], clue_keys(puzzle))
     yields = []
     for other, shared, m, _ in hits:
+        # A book and a newspaper puzzle answering alike throughout are one puzzle
+        # printed twice (reprints.same_print), as a REPRINTS row would say.
+        if reprints.held_same_print(puzzle, other):
+            continue
         if (path := unsolved_book_yields(puzzle, other)) is not None:
             yields.append((other, path))
             continue

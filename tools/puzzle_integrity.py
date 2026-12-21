@@ -2727,6 +2727,21 @@ def _neardups(conn, cached, files, paths, mine_rows):
     return sorted(found)
 
 
+def reprints_agree(a, b):
+    """reprints.same_print of the held files of ids `a` and `b`: a book and a newspaper puzzle
+    (only those are read) whose answers agree throughout."""
+    kinds = {series_meta.parse_id(i)[0] == series_meta.BOOK_SERIES for i in (a, b)}
+    if kinds != {True, False}:
+        return False
+    paths = [puzzle_paths.find(i) for i in (a, b)]
+    if None in paths:
+        return False
+    try:
+        return reprints.same_print(*(json.loads(Path(p).read_text(encoding="utf-8")) for p in paths))
+    except (OSError, ValueError):
+        return False
+
+
 def check_table_ids(held, flags):
     """A FILED finding for each puzzle PUBLISHED_WRONG or UNLINKED_IN_SOURCE
     forgives a finding of that is not among the filed ids `held`: a row written
@@ -2822,6 +2837,9 @@ def audit(files, paths, today, only=None, cache_only=False):
         _lap("near-duplicate pairs")
     else:
         pairs = _neardups(conn, cached, files, paths, [(rows[p][0], rows[p][2]) for p in judged])
+    # A book and a newspaper puzzle answering alike throughout are one puzzle printed
+    # twice (reprints.same_print), as a clue_index.REPRINTS row would say.
+    pairs = [p for p in pairs if not reprints_agree(p[0], p[1])]
     for a, b, k, na, nb in pairs:
         cross.append(("NEARDUP", a, f"{k} of {na} clues are the same as {b}'s ({nb}) "
                                     "— one is another's copy filed under a wrong id"))
