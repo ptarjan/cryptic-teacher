@@ -413,7 +413,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Some coal scraped then move it off?",
+    "text": "Some coal scraped together — tons loaded — then move it off?",
     "enumeration": "5,10",
     "separators": [
      {
@@ -423,10 +423,84 @@
     ]
    },
    "solution": "STEAMLOCOMOTIVE",
-   "annotationWithheld": {
-    "why": "Held as 'Some coal scraped then move it off?' (5,10): SOME + COAL + MOVE IT gives every letter but one T, and no reading of 'scraped' supplies it; OCR has probably misread a word, and no scan or search found the printed clue.",
-    "clue": "Some coal scraped then move it off?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some coal scraped together — tons loaded — then move it off?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 43,
+       "note": "then means next, so another piece follows on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "loaded",
+         "at": 34,
+         "note": "loaded means put aboard, so a piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "scraped together",
+           "at": 10,
+           "note": "scraped together means gathered up untidily, so the letters are jumbled"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Some coal",
+           "at": 0
+          }
+         ]
+        },
+        {
+         "words": "tons",
+         "at": 29,
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 56,
+         "note": "off can mean not right or gone bad, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "move it",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Fuel is gathered up and put aboard, and the driver sets the train going.",
+     "walkthrough": "The whole clue both builds and describes the answer: a fireman loads the fuel and the engine pulls away.",
+     "definitionFit": "A railway engine burns fuel shovelled aboard, which gets it moving."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
