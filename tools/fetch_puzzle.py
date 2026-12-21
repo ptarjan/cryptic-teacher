@@ -22,6 +22,8 @@ Usage:
                                                  # only puzzles changed since; else --reindex-changed.
                                                  # Shims missing or of a changed puzzle only (puzzles/shims.lazy
                                                  # says some were not checked); --with-shims checks them all
+  python3 tools/fetch_puzzle.py --retire-yielded-books [--dry-run]  # retire held unsolved book files whose
+                                                 # newspaper copy is held with every answer (unsolved_book_yields)
   python3 tools/fetch_puzzle.py --write-shims ID...  # the shims of just these puzzles, where not current
   python3 tools/fetch_puzzle.py --refresh-unsolved  # re-fetch puzzles still missing
                                                  # solutions (Saturday prize puzzles
@@ -4736,6 +4738,79 @@ def unsolved_book(pid):
     return Path(path)
 
 
+def same_grid(a, b):
+    """Whether puzzles `a` and `b` have one grid and one set of counts: the same
+    dimensions where both give them, and the same (number, direction, length) of
+    every entry. A held book file that gave way only on shared clue text could be
+    another puzzle with a repeated clue set; this is the proof it is the same one."""
+    if a.get("dimensions") and b.get("dimensions") and a["dimensions"] != b["dimensions"]:
+        return False
+
+    def shape(p):
+        return sorted((e.get("number"), e.get("direction"), e.get("length")) for e in p.get("entries") or ())
+    return bool(a.get("entries")) and shape(a) == shape(b)
+
+
+def held_book_yields(a_id, b_id):
+    """(book id, newspaper id, book path) when held ids `a_id` and `b_id` are an
+    unsolved book file and a newspaper file of every answer on one grid
+    (unsolved_book_yields and same_grid), else None. The one test both the
+    integrity audit (a NEARDUP of such a pair is not a wrong id) and
+    retire_held_yielded_books read."""
+    for book, paper in ((a_id, b_id), (b_id, a_id)):
+        if not is_book(book) or is_book(paper):
+            continue
+        path = puzzle_paths.find(paper)
+        held = unsolved_book(book)
+        if path is None or held is None:
+            continue
+        try:
+            puzzle = json.loads(Path(path).read_text(encoding="utf-8"))
+            book_puzzle = json.loads(held.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if unsolved_book_yields(puzzle, book) is not None and same_grid(puzzle, book_puzzle):
+            return book, paper, held
+    return None
+
+
+def retire_held_yielded_books(write=True):
+    """Retire every held unsolved book file whose newspaper copy is also held with
+    every answer on the same grid and shares 80% of its clues (check_not_copy's
+    rule, which runs only when a newspaper puzzle is filed: a pair already held
+    when later clue corrections raised their overlap past the line was never
+    looked at, and the audit's NEARDUP went red on it). Returns
+    [(book id, newspaper id)] of those retired (only listed when `write` is
+    false), and prints how many book files read by the clue index sit below 80%
+    of a newspaper puzzle that is the same grid (OCR differences; reported, not
+    retired). Only a book with exactly one such newspaper copy is retired."""
+    index = clue_index()
+    out, near = [], []
+    for path in puzzle_files("book"):
+        book = path.stem
+        if unsolved_book(book) is None:
+            continue
+        keys = clue_keys(read_puzzle_file(path))
+        mates = {m[0] for m in index.matches(book, keys) if not is_book(m[0])}
+        yielding = [(h[1], h[2]) for other in sorted(mates) if (h := held_book_yields(book, other))]
+        if len(yielding) == 1:
+            out.append((book, yielding[0][0], yielding[0][1]))
+        elif len(yielding) > 1:
+            print(f"retire_held_yielded_books: {book} yields to {len(yielding)} newspaper copies; left")
+        else:
+            for other, _, _, _ in index.garbled_matches(book, keys):
+                if not is_book(other) and held_book_yields(book, other):
+                    near.append((book, other))
+    if write:
+        for book, paper, path in out:
+            retire_yielded_book(book, path, paper)
+    print(f"retire_held_yielded_books: {len(out)} book file(s) {'retired' if write else 'would be retired'}"
+          + "".join(f"\n  {b} -> {p}" for b, p, _ in out)
+          + f"; {len(near)} more match a newspaper copy only through OCR differences (left)"
+          + "".join(f"\n  {b} ~ {p}" for b, p in near))
+    return [(b, p) for b, p, _ in out]
+
+
 def retire_yielded_book(book, path, new_id):
     """Take the held file `path` of unsolved book `book` (unsolved_book_yields)
     out of the corpus for `new_id`, the newspaper copy just filed: its file and
@@ -5095,6 +5170,9 @@ def main(argv):
         return 0
     if argv[0] == "--refresh-unsolved":
         refresh_unsolved()
+        return 0
+    if argv[0] == "--retire-yielded-books":
+        retire_held_yielded_books(write="--dry-run" not in argv[1:])
         return 0
     if argv[0] == "--backfill":
         count = int(argv[1]) if len(argv) > 1 else 30

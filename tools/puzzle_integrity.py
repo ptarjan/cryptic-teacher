@@ -250,6 +250,7 @@ from fetch_puzzle import (
     is_continuation,
     is_grid_answer,
     digits_waived,
+    held_book_yields,
     prints_own_count,
     read_puzzle_file,  # the tests read raw fixtures through this module
     read_puzzle_view,
@@ -2742,6 +2743,14 @@ def reprints_agree(a, b):
         return False
 
 
+def one_puzzle(a, b):
+    """Whether held ids `a` and `b` are one puzzle printed twice, not a copy filed under a wrong id:
+    reprints_agree, or a book file with no answer and no annotation beside the newspaper's own copy of
+    every answer on one grid, which gives way (fetch_puzzle.unsolved_book_yields) and is retired by
+    fetch_puzzle.py --retire-yielded-books."""
+    return reprints_agree(a, b) or held_book_yields(a, b) is not None
+
+
 def check_table_ids(held, flags):
     """A FILED finding for each puzzle PUBLISHED_WRONG or UNLINKED_IN_SOURCE
     forgives a finding of that is not among the filed ids `held`: a row written
@@ -2839,7 +2848,8 @@ def audit(files, paths, today, only=None, cache_only=False):
         pairs = _neardups(conn, cached, files, paths, [(rows[p][0], rows[p][2]) for p in judged])
     # A book and a newspaper puzzle answering alike throughout are one puzzle printed
     # twice (reprints.same_print), as a clue_index.REPRINTS row would say.
-    pairs = [p for p in pairs if not reprints_agree(p[0], p[1])]
+    # An unsolved book beside its newspaper copy of every answer gives way too (one_puzzle).
+    pairs = [p for p in pairs if not one_puzzle(p[0], p[1])]
     for a, b, k, na, nb in pairs:
         cross.append(("NEARDUP", a, f"{k} of {na} clues are the same as {b}'s ({nb}) "
                                     "— one is another's copy filed under a wrong id"))

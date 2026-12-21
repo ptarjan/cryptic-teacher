@@ -12,6 +12,11 @@
 #                  --model) stays local: it reads every cached copy on the media disk.
 #   snitch         daily: tools/fetch_snitch.py into tools/data/snitch.json (was the
 #                  ratings unit's second step; progress_record and the blog comments stay).
+#   retire-books   daily: fetch_puzzle.py --retire-yielded-books, the held book files with no answer or
+#                  annotation whose newspaper copy is held with every answer on one grid (fetch_puzzle.
+#                  unsolved_book_yields): retired as at filing, the deletion, renamed_ids.json and the moved
+#                  table rows in one commit. Clue corrections raise a held pair past the NEARDUP line after
+#                  the filing that would have retired it, and puzzle_integrity.py ignores such a pair.
 #   series-health  daily: series_health.py --stale-only, red when a series stopped
 #                  arriving (was the checks unit's alert; hintless_overdue and turn_cost
 #                  read local state and stay).
@@ -35,7 +40,7 @@ on:
     inputs:
       units:
         description: Units to run (space-separated)
-        default: solutions snitch series-health xval-globe genius azed
+        default: solutions snitch series-health retire-books xval-globe genius azed
 
 permissions:
   contents: write
@@ -67,7 +72,7 @@ jobs:
           units="${{ inputs.units }}"
           if [ -z "$units" ]; then
             units=solutions
-            [ "$(date -u +%H)" = 12 ] && units="$units snitch series-health xval-globe genius azed"
+            [ "$(date -u +%H)" = 12 ] && units="$units snitch series-health retire-books xval-globe genius azed"
           fi
           echo "units: $units"
           echo "units= $units " >> "$GITHUB_OUTPUT"
@@ -244,6 +249,25 @@ jobs:
             fi
             [ -e /tmp/azed-more ] && [ "$rc" = 0 ] && [ $((SECONDS - start)) -lt 2700 ] || break
           done
+      - uses: actions/cache/restore@v5
+        if: contains(steps.due.outputs.units, ' retire-books ')
+        with:
+          path: ~/.cache/cryptic-teacher/clue-keys-*.sqlite*
+          key: clue-index-daily-units-${{ github.run_id }}
+          restore-keys: clue-index-
+      - name: retire-books
+        if: contains(steps.due.outputs.units, ' retire-books ')
+        shell: bash
+        run: |
+          rc=0
+          PYTHONUNBUFFERED=1 python3 tools/fetch_puzzle.py --retire-yielded-books 2>&1 | tee /tmp/retire-books.out || rc=${PIPESTATUS[0]}
+          bash tools/ci_unit_rc.sh "fetch_puzzle.py --retire-yielded-books" "$rc" || echo "failed=$failed retire-books" >> "$GITHUB_ENV"
+          git add -A
+          python3 tools/renamed_ids.py --stage
+          tools/commit_puzzles.sh "daily retire-books"
+          if ! git diff --cached --quiet; then
+            git commit -q -m "$(printf 'Daily retire-books\n\n%s' "$(python3 tools/provenance.py trailer)")"
+          fi
       - name: Push, rebasing when master moved
         if: always()
         shell: bash
