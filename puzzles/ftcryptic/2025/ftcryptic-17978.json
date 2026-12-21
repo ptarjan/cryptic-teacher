@@ -23,7 +23,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -67,7 +68,6 @@
      "definitionFit": "To backcomb is to comb hair towards the scalp to give it volume, which is what teasing hair means."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Teases"
     }
@@ -124,7 +124,6 @@
      "definitionFit": "To bathe can mean to take a swim in the sea or a river, an older British usage."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "close"
     }
@@ -154,27 +153,31 @@
      "op": "charade",
      "indicators": [
       {
-       "text": "putting",
-       "note": "putting one thing on another places them side by side, the first in front of the second"
+       "text": "on",
+       "at": 18,
+       "note": "in a down answer, what is on something else sits above it, so it comes first"
       }
      ],
      "parts": [
       {
-       "words": "hat",
+       "words": "putting hat",
+       "at": 6,
        "gives": "CAP",
-       "note": "a cap is a kind of hat"
+       "note": "a cap is a hat; 'putting' only says that this piece is to be placed"
       },
       {
        "op": "deletion",
        "indicators": [
         {
          "text": "right away",
-         "note": "sending right away means removing the abbreviation for right from the word"
+         "at": 33,
+         "note": "R is the abbreviation for right, and away means gone, so that letter is taken out"
         }
        ],
        "parts": [
         {
          "words": "scoundrels",
+         "at": 21,
          "gives": "URCHINS",
          "note": "urchins are mischievous young rascals"
         },
@@ -186,14 +189,13 @@
      ]
     },
     "explanation": {
-     "surface": "Friars place hats on some rogues and then promptly leave.",
-     "walkthrough": "The R of the rascals is removed before the hat goes in front.",
-     "definitionFit": "Capuchins are friars of a Franciscan order named after their pointed hood."
+     "surface": "Members of a religious order hurriedly cover the heads of some rogues.",
+     "walkthrough": "'Right away' looks like 'at once', but read it as 'right' being away: an abbreviation goes missing.",
+     "definitionFit": "They are friars of a branch of the Franciscan order, named after their pointed hoods."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "right"
+     "misdirectedWord": "away"
     }
    }
   },
@@ -269,7 +271,6 @@
      "definitionFit": "Caravaggio was an Italian Baroque painter famous for dramatic light and shadow."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "anonymous"
     }
@@ -323,7 +324,6 @@
      "definitionFit": "A mess tin is a soldier's metal eating container, the vessel a Tommy's hash would be served in."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Hash"
@@ -382,7 +382,6 @@
      "definitionFit": "To show someone out is to accompany them to the exit, the phrasal verb for escorting a guest away."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "shriek"
     }
@@ -434,7 +433,6 @@
      "definitionFit": "A skirl is the shrill wailing noise made by bagpipes, so it is a particular kind of sound."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "runner"
     }
@@ -482,7 +480,6 @@
      "definitionFit": "A building site is where builders work, so house-builders' workplace describes a site."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "isn't"
@@ -540,7 +537,6 @@
      "definitionFit": "To incur a debt or penalty is to become liable for it, so the verbs match."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "patch"
     }
@@ -587,7 +583,6 @@
      "definitionFit": "A lorgnette is a pair of spectacles held up to the eyes on a handle, an old kind of eyeglass."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "Oddly"
@@ -636,7 +631,6 @@
      "definitionFit": "A toper is a habitual heavy drinker, a man described simply by the fact that he drinks."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "personally"
     }
@@ -688,7 +682,6 @@
      "definitionFit": "A Porsche is a high-performance motor car, a well-known example of the breed."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "left"
     }
@@ -735,7 +728,6 @@
      "definitionFit": "An excavation is an archaeological dig, so digs is the plural noun meaning the same thing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "digs"
@@ -788,7 +780,6 @@
      "definitionFit": "A grin is a broad smile, a close synonym for the noun."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "off"
     }
@@ -835,7 +826,6 @@
      "definitionFit": "Guidelines are rules or advice on how to act, so they are instructions."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "patrol"
     }
@@ -879,7 +869,6 @@
      "definitionFit": "A lying-in is an old name for childbirth and its rest period; lying in also describes staying in bed late."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Confinement"
@@ -934,7 +923,6 @@
      "definitionFit": "A local call is a telephone call within the same area, charged at the lowest rate."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Drop"
     }
@@ -980,7 +968,6 @@
      "definitionFit": "A trumpet is the loud cry an elephant makes through its trunk, an animal sound named after the instrument."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "Donald"
@@ -1028,7 +1015,6 @@
      "definitionFit": "Prostrate means lying stretched out face down, which is lying flat out."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "flat"
@@ -1092,7 +1078,6 @@
      "definitionFit": "Castile was a medieval kingdom in central Spain that later united with Aragon."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Keep"
     }
@@ -1148,7 +1133,6 @@
      "definitionFit": "Emerged means appeared or came into view, the past tense matching came out."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "mingled"
     }
@@ -1200,7 +1184,6 @@
      "definitionFit": "Old rose is a muted, greyish shade of pink, so it names one particular pink."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Dolores"
     }
@@ -1264,7 +1247,6 @@
      "definitionFit": "Oscular means relating to the mouth or to kissing, from the Latin osculum, a kiss."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "learner"
     }
@@ -1310,7 +1292,6 @@
      "definitionFit": "A lair is a den or hiding place, and a dugout is a shelter dug into the ground."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "dugout"
     }
@@ -1372,7 +1353,6 @@
      "definitionFit": "Incog is short for incognito, describing someone travelling under a hidden identity."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ground"
     }
@@ -1419,7 +1399,6 @@
      "definitionFit": "To percolate is to pass a liquid through a filter, which is what straining it does."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Strains"
@@ -1477,7 +1456,6 @@
      "definitionFit": "Steam is the gas water becomes when boiled, also called water vapour."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "eleven"
     }
@@ -1529,7 +1507,6 @@
      "definitionFit": "A pair is a set of two things, so the noun means the number two."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "out"
     }
@@ -1581,7 +1558,6 @@
      "definitionFit": "An archangel is a chief angel, and angels in scripture are God's messengers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "messenger"
     }
@@ -1630,7 +1606,6 @@
      "definitionFit": "John Mason Neale was a prolific nineteenth-century English hymn writer and translator."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "stoop"
     }
@@ -1677,7 +1652,6 @@
      "definitionFit": "Lager is a light beer, a common kind of alcoholic drink."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "backing"
     }
@@ -1730,7 +1704,6 @@
      "definitionFit": "A darts team is a group of players who take turns throwing from behind the oche."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "affected"
     }
