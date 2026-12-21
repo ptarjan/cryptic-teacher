@@ -935,7 +935,9 @@
       const urls = [];
       document.querySelectorAll("script[src],link[rel~=stylesheet],link[rel~=icon],link[rel~=apple-touch-icon],link[rel=manifest]")
         .forEach((el) => urls.push(el.src || el.href));
-      urls.push(at("inflate.js"), at("icon-192.png"));
+      // The puzzle list's head is fetched, not a tag above, and before the worker had the page: left
+      // out, a first visit held no list, and offline the app would not start.
+      urls.push(at("inflate.js"), at("icon-192.png"), at("puzzles/idx/head-live.json"));
       if (reg.active) reg.active.postMessage({ type: "precache", urls });
     }).catch(() => {});
     offlineRefresh();

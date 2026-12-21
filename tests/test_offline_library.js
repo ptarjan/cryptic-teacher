@@ -35,7 +35,7 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
     const first = await ev(held);
     assert(first > 0 && auto && Number.parseInt(auto, 10) === first, `the count says what the cache holds: "${auto}" vs ${first}`);
 
-    // ---- 2. completed puzzles are not kept (Paul 10-30: "Completed puzzles
+    // ---- 2. completed puzzles are not counted (Paul 10-30: "Completed puzzles
     // don't need to be saved offline"). Finish the open puzzle by writing its
     // solution into saved progress; Save now must then leave it out of the count,
     // and keep its file: the stats read every puzzle with a save (11-27).
