@@ -3,7 +3,7 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { ROOT, appSrc, assert, fs, path, readBuilt } = T;
+const { ROOT, appSrc, assert, fs, onPages, path, readBuilt } = T;
 // --- the vendored decoder is the build vendor/README.md pins ---
 // A dependency nobody can diff is one nobody reads. The hash is written down in
 // prose next to the licence, and this is what stops the prose and the file
@@ -184,9 +184,16 @@ const { ROOT, appSrc, assert, fs, path, readBuilt } = T;
   assert(JSON.stringify(table) === JSON.stringify(fresh),
     "abbreviations.js is build_abbreviations.table() (run tools/build_abbreviations.py)");
 
+  // The hint's link has to land on the glossary's page, which has its own URL,
+  // separate from the lesson at /learn/.
+  const appSrcGloss = require("../app_src").read(ROOT);
+  assert(appSrcGloss.includes('"abbreviations/#abbr-"'),
+    "a hint's glossary link points at the /abbreviations/ page");
+
   // And the glossary the solver can READ is the same table again, so a new
   // convention reaches the page the solver is sent to as well as the one the
   // hint quotes from.
+  onPages("glossary", () => {
   const senses = new Set();
   Object.values(table).forEach((words) => words.forEach((w) => senses.add(w)));
 
@@ -212,12 +219,6 @@ const { ROOT, appSrc, assert, fs, path, readBuilt } = T;
         + `tools/build_abbreviations.py then tools/build_seo_pages.py) — missing `
         + `${missing.length}, e.g. ` + missing.slice(0, 3).join(", "));
   }
-
-  // The hint's link has to land on that page: the glossary has its own URL,
-  // separate from the lesson at /learn/.
-  const appSrcGloss = require("../app_src").read(ROOT);
-  assert(appSrcGloss.includes('"abbreviations/#abbr-"'),
-    "a hint's glossary link points at the /abbreviations/ page");
 
   // A glossary word links to one real clue whose wordplay uses it. The page's
   // description says how many words do, so the count and the table are checked
@@ -255,6 +256,7 @@ const { ROOT, appSrc, assert, fs, path, readBuilt } = T;
     "/learn/ points at /abbreviations/ rather than duplicating the table");
   assert(/href="[^"]*abbreviations\/"/.test(learn),
     "/learn/ links to the standalone glossary");
+  });
 }
 
 // --- the grid measures its container, never the window ---

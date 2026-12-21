@@ -3,7 +3,8 @@
 "use strict";
 const T = require("./harness");
 const watchdog = require("./watchdog");
-const { ROOT, appSrc, assert, fs, numberOf, path, readBuilt, registry, rowHasNumber, storage } = T;
+const { ROOT, appSrc, assert, fs, numberOf, onPages, path, readBuilt, registry, rowHasNumber,
+  storage } = T;
 // --- picker: taught puzzles by default, everything by search ---
 // The rule is two-sided: only show puzzles that have full annotations, and
 // stay navigable as more puzzles get added. Default list = what can actually
@@ -197,7 +198,7 @@ assert(registry["picker-search"].value === "", "the filter box starts empty on o
        because the picker lists annotated puzzles and the archive lists all;
      * the date is written long on the archive and short in the picker, which
        is a 430px panel: "Saturday 3 October 2026" there, "Sat 3 Oct 2026" here. */
-{
+onPages("archive", () => {
   // Enjoyment only once the index rates some puzzle: solvers' words, so it can be none.
   const rated = allPuzzles.some((p) => p.hasSolutions && p.joy);
   const AXES = ["series", "difficulty", ...(rated ? ["enjoyment"] : []), "coverage", "source", "feature", "progress"];
@@ -333,7 +334,7 @@ assert(registry["picker-search"].value === "", "the filter box starts empty on o
   assert(appCoverageWords[0] === "answers only",
     'both surfaces agree, but on the wrong words: "answers only" is the decided '
       + "copy, they say " + JSON.stringify(appCoverageWords[0]));
-}
+});
 
 /* --- and the wide archive row is one line, because it says which line ---
 

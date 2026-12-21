@@ -3861,6 +3861,9 @@ def option(argv, name):
 
 
 def main():
+    if "--home" in sys.argv:  # index.html alone, as a full build leaves it (tests.yml's smoke job)
+        write_output(*patch_homepage(index_json()), False)
+        return 0
     check = "--check" in sys.argv
     # Each file is compared, written and dropped as it is made; only the paths
     # are kept, for orphans().

@@ -2,7 +2,8 @@
 # fast-tests.yml runs the ones that do not (tests/fast_tier.txt).
 #
 #   generated   the corpus-wide checks: schema, integrity, code lint, prompt text
-#   smoke       tools/smoke_test.js and tests/test_og_tags.js, which read the built site
+#   smoke       tools/smoke_test.js, but for its checks of the built pages
+#   pages       builds the site's pages, then those checks and tests/test_og_tags.js
 #   test        every other script, four at a time on each runner
 #   tests-passed  the one verdict: branch protection and the CI watcher key on it
 #
@@ -216,18 +217,103 @@ jobs:
           key: judged-rows-g-${{ hashFiles('tools/puzzle_integrity.py') }}-${{ steps.hour.outputs.hour }}
 
   smoke:
-    name: smoke test and pages
+    name: smoke test
     runs-on: ubuntu-latest
-    timeout-minutes: 20   # a cold index (6 min) + bounded pages (2) + the smoke deadline (7) + setup
+    timeout-minutes: 20   # a cold index (6 min) + the smoke deadline (7) + setup
     defaults:
       run:
         shell: bash .github/offline.sh {0}
     steps:
       - *restore-git
       - *checkout
-      # The deploy's four big stores, restored beside the steps below as pages.yml does it
-      # (tools/cache_bg.sh; one after another they and their unpacking held the job ~100 s).
-      # The credentials that takes are blanked again before any later step runs repo code.
+      # The index's two stores, restored beside the steps below as pages.yml does it
+      # (tools/cache_bg.sh). The credentials that takes are blanked again before any
+      # later step runs repo code.
+      - uses: ./.github/actions/cache-env
+      - name: Start the cache restores
+        shell: bash
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
+          restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
+          CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
+          echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
+      # The smoke test takes these before the backlog. Against the push's parent, or the
+      # commit's own (a dispatch, a forced push). `shell: bash`: it needs the network.
+      - &changed-puzzles
+        name: List the puzzles this push changed
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=$BEFORE
+          if [ "${BEFORE//0/}" = "" ] || ! git fetch -q --no-tags --depth=1 origin "$BEFORE"; then
+            git fetch -q --no-tags --depth=2 origin "$GITHUB_SHA"; base=$GITHUB_SHA^
+          fi
+          git diff --name-only --diff-filter=d "$base" "$GITHUB_SHA" -- puzzles \
+            | sed -E 's#.*/##; s#\.[a-z]+$##' | sort -u > "$RUNNER_TEMP/changed-puzzles"
+          echo "$(wc -l < "$RUNNER_TEMP/changed-puzzles") puzzle(s) changed since $base"
+      - &smoke-setup
+        uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+          pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml
+      - &smoke-index
+        name: Build the corpus index
+        run: |
+          bash tools/cache_bg.sh wait restore rows shims
+          bash tools/ci_corpus_index.sh
+      # The passes of earlier pushes and of the nightly: read together, and only this
+      # job's own kind is written, so neither overwrites the other's.
+      - &push-passes
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/smoke-push.json
+          key: smoke-push-${{ github.sha }}
+          restore-keys: smoke-push-
+      - &night-passes
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/smoke-night.json
+          key: smoke-night-${{ github.sha }}
+          restore-keys: smoke-night-
+      # The checks that read the built pages are the `pages` job's (CT_SMOKE_PART,
+      # tools/smoke/harness.js); --home leaves index.html as its page build does.
+      # --deadline: the report and the cache save after it always run, so what the
+      # slices that finished passed is kept even when one is cut off.
+      - name: Run the smoke test
+        env:
+          CT_SMOKE_PART: app
+        run: |
+          fails=()
+          python3 tools/build_seo_pages.py --home
+          before=$(git status --porcelain)   # the index build restamped index.html
+          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 --first "$RUNNER_TEMP/changed-puzzles" --deadline 420
+          node tools/smoke_run.js report "$RUNNER_TEMP/smoke" --slices 4 \
+            --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --save "$HOME/smoke-push.json" || fails+=("tools/smoke_test.js")
+          if [ "$(git status --porcelain)" != "$before" ]; then git status --short | head -20; fails+=("a test left the working tree dirty"); fi
+          if [ "${#fails[@]}" -gt 0 ]; then
+            echo "FAILED: ${#fails[@]}"; printf '  - %s\n' "${fails[@]}"; exit 1
+          fi
+      - name: Save the smoke test's passes
+        if: ${{ always() && github.ref == 'refs/heads/master' }}
+        uses: actions/cache/save@v5
+        with:
+          path: ~/smoke-push.json
+          key: smoke-push-${{ github.sha }}-${{ github.run_attempt }}
+
+  pages:
+    name: built pages and social cards
+    runs-on: ubuntu-latest
+    timeout-minutes: 20   # a cold index (6 min) + bounded pages (2) + setup
+    defaults:
+      run:
+        shell: bash .github/offline.sh {0}
+    steps:
+      - *restore-git
+      - *checkout
+      # The deploy's four big stores, as the smoke job restores its two.
       - uses: ./.github/actions/cache-env
       - name: Start the cache restores
         shell: bash
@@ -245,42 +331,11 @@ jobs:
             restore pages seo-pages .page-cache.tar 1
             restore cards og-all og; } < /dev/null > /dev/null 2>&1 &
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
-      # The smoke test takes these before the backlog. Against the push's parent, or the
-      # commit's own (a dispatch, a forced push). `shell: bash`: it needs the network.
-      - name: List the puzzles this push changed
-        shell: bash
-        env:
-          BEFORE: ${{ github.event.before }}
-        run: |
-          base=$BEFORE
-          if [ "${BEFORE//0/}" = "" ] || ! git fetch -q --no-tags --depth=1 origin "$BEFORE"; then
-            git fetch -q --no-tags --depth=2 origin "$GITHUB_SHA"; base=$GITHUB_SHA^
-          fi
-          git diff --name-only --diff-filter=d "$base" "$GITHUB_SHA" -- puzzles \
-            | sed -E 's#.*/##; s#\.[a-z]+$##' | sort -u > "$RUNNER_TEMP/changed-puzzles"
-          echo "$(wc -l < "$RUNNER_TEMP/changed-puzzles") puzzle(s) changed since $base"
-      - uses: ./.github/actions/setup
-        with:
-          node-version: "24"
-          pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml
-      - name: Build the corpus index
-        env:
-          STORE_STATS: "1"
-        run: |
-          bash tools/cache_bg.sh wait restore rows shims
-          bash tools/ci_corpus_index.sh
-      # The passes of earlier pushes and of the nightly: read together, and only this
-      # job's own kind is written, so neither overwrites the other's.
-      - uses: actions/cache/restore@v5
-        with:
-          path: ~/smoke-push.json
-          key: smoke-push-${{ github.sha }}
-          restore-keys: smoke-push-
-      - uses: actions/cache/restore@v5
-        with:
-          path: ~/smoke-night.json
-          key: smoke-night-${{ github.sha }}
-          restore-keys: smoke-night-
+      - *changed-puzzles
+      - *smoke-setup
+      - *smoke-index
+      - *push-passes
+      - *night-passes
       # Bounded: a code change re-renders the puzzles the smoke test is about to
       # sweep, new ones and the newest 4000; every other page stays as the deploy
       # wrote it and the nightly renders it (the og test skips those).
@@ -289,28 +344,19 @@ jobs:
           bash tools/cache_bg.sh wait restore pages cards
           node tools/smoke_run.js plan --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 --first "$RUNNER_TEMP/changed-puzzles" > "$RUNNER_TEMP/first-ids"
           python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$RUNNER_TEMP/first-ids"
-      # --deadline: the report and the cache save after it always run, so what the
-      # slices that finished passed is kept even when one is cut off.
-      - name: Run the smoke test and the social-card test
+      # What of the smoke test reads the pages; the `smoke` job runs all the rest of it.
+      - name: Run the built-page checks and the social-card test
         run: |
           fails=()
           before=$(git status --porcelain)   # the index build restamped index.html
           node tests/test_og_tags.js > "$RUNNER_TEMP/og.log" 2>&1 & og=$!
-          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 --first "$RUNNER_TEMP/changed-puzzles" --deadline 420
+          CT_SMOKE_PART=pages node tools/smoke_test.js || fails+=("tools/smoke_test.js, the built pages")
           wait "$og" || fails+=("tests/test_og_tags.js")
           cat "$RUNNER_TEMP/og.log"
-          node tools/smoke_run.js report "$RUNNER_TEMP/smoke" --slices 4 \
-            --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --save "$HOME/smoke-push.json" || fails+=("tools/smoke_test.js")
           if [ "$(git status --porcelain)" != "$before" ]; then git status --short | head -20; fails+=("a test left the working tree dirty"); fi
           if [ "${#fails[@]}" -gt 0 ]; then
             echo "FAILED: ${#fails[@]}"; printf '  - %s\n' "${fails[@]}"; exit 1
           fi
-      - name: Save the smoke test's passes
-        if: ${{ always() && github.ref == 'refs/heads/master' }}
-        uses: actions/cache/save@v5
-        with:
-          path: ~/smoke-push.json
-          key: smoke-push-${{ github.sha }}-${{ github.run_attempt }}
 
   test:
     name: ${{ format('tests {0}', matrix.shard) }}
@@ -349,7 +395,7 @@ jobs:
           SHARDS: ${{ strategy.job-total }}
         run: |
           # What tests/fast_tier.txt lists runs in fast-tests.yml, and the two readers of
-          # the built pages in the smoke job.
+          # the built pages in the smoke and pages jobs.
           fast=$(grep -v '^#' tests/fast_tier.txt | grep . || true)
           all=()
           for t in tests/test_*.sh tests/test_*.js tests/test_*.py tools/*_test.sh tools/*_test.js; do
@@ -370,7 +416,7 @@ jobs:
   tests-passed:
     name: tests-passed
     runs-on: ubuntu-latest
-    needs: [generated, integrity, smoke, test]
+    needs: [generated, integrity, smoke, pages, test]
     if: always()
     timeout-minutes: 5
     steps:

@@ -99,15 +99,29 @@ entryPoints.forEach((f) => assert(matches(f),
 assert(entryPoints.includes("tools/smoke_test.js"),
   "tools/smoke_test.js is still the load-bearing test and still covered here");
 
-/* --- what the loop leaves out runs in the smoke job ---
+/* --- what the loop leaves out runs in the smoke and pages jobs ---
    The readers of the built pages. The loop's own `continue` names them, so a
    script cannot be left out of both. */
 const left = ((body.match(/case\s+"\$t"\s+in\s+(\S+)\)\s*continue/) || [])[1] || "").split("|").filter(Boolean);
-const smokeJob = body.slice(body.search(/^ {2}smoke:$/m), body.search(/^ {2}test:$/m));
+const smokeJob = body.slice(body.search(/^ {2}smoke:$/m), body.search(/^ {2}pages:$/m));
+const pagesJob = body.slice(body.search(/^ {2}pages:$/m), body.search(/^ {2}test:$/m));
 assert(left.length > 0 && left.every((f) => entryPoints.includes(f)),
   "the loop leaves out only test entry points: " + left.join(", "));
-left.forEach((f) => assert(smokeJob.includes(f === "tools/smoke_test.js" ? "node tools/smoke_run.js run" : `node ${f}`),
-  `${f} is left out of the shards, so the smoke job has to run it`));
+left.forEach((f) => assert(f === "tools/smoke_test.js" ? smokeJob.includes("node tools/smoke_run.js run") : pagesJob.includes(`node ${f}`),
+  `${f} is left out of the shards, so the smoke job or the pages job has to run it`));
+// The smoke job builds no pages and leaves out the checks that read them (onPages,
+// tools/smoke/harness.js); the pages job runs those. One without the other drops checks in silence.
+assert(/CT_SMOKE_PART: app\n/.test(smokeJob) && !/CT_SMOKE_PART=/.test(smokeJob),
+  "the smoke job runs the smoke test but for its checks of the built pages");
+assert(/^\s*CT_SMOKE_PART=pages node tools\/smoke_test\.js \|\| fails\+=/m.test(pagesJob) && pagesJob.includes("tools/build_seo_pages.py --reuse-first"),
+  "the pages job builds the pages and runs the smoke test's checks of them");
+const sections = fs.readdirSync(path.join(ROOT, "tools/smoke")).filter((f) => f.endsWith(".js"))
+  .map((f) => fs.readFileSync(path.join(ROOT, "tools/smoke", f), "utf8")).join("\n");
+const paged = [...sections.matchAll(/\bonPages\("(\w+)"/g)].map((m) => m[1]).sort();
+const listed = [...((/PAGE_CHECKS = \[([^\]]*)\]/.exec(fs.readFileSync(path.join(ROOT, "tools/smoke_test.js"), "utf8")) || [])[1] || "")
+  .matchAll(/"(\w+)"/g)].map((m) => m[1]).sort();
+assert(paged.length > 0 && paged.join() === listed.join(),
+  `the smoke test holds itself to every check of the built pages: it lists ${listed}, the sections have ${paged}`);
 
 /* --- the fast tier is a list that names real, fixture-only scripts --- */
 // tests/fast_tier.txt is the one place a script is declared fast. The `fast`

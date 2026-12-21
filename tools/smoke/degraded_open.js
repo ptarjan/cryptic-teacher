@@ -2,8 +2,8 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { allPuzzles, assert, btnNames, canonicalLink, htmlEsc, pickerRowFor, readBuilt, registry,
-  shape } = T;
+const { allPuzzles, assert, btnNames, canonicalLink, htmlEsc, onPages, pickerRowFor, readBuilt,
+  registry, shape } = T;
 // --- open an un-annotated puzzle (answers-only degradation) ---
 // Reachable only by searching for it — which is exactly the escape hatch
 // that makes hiding them by default acceptable.
@@ -93,6 +93,7 @@ if (blogPuzzle && assert(blogRow, `picker finds ${blogPuzzle.id} when searched f
   const key = `ct:app:${autoPuzzle.id}`;
   assert(global.sessionStorage.getItem(key) === "1",
     `opening ${autoPuzzle.id} should flag the tab in sessionStorage as ${key}`);
+  onPages("reload", () => {
   const page = readBuilt(`puzzles/${autoPuzzle.id}/index.html`);
   const head = page.slice(0, page.indexOf("</head>"));
   const inline = [...head.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map((m) => m[1])
@@ -114,4 +115,5 @@ if (blogPuzzle && assert(blogRow, `picker finds ${blogPuzzle.id} when searched f
     assert(land(true, "navigate") === null,
       "following an answers link must show the write-up even when the tab solved that puzzle");
   }
+  });
 }

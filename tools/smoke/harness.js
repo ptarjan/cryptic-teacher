@@ -57,6 +57,19 @@ const readBuilt = (rel) => {
   return fs.readFileSync(file, "utf8");
 };
 
+// The checks that read the built pages go through onPages(name, check), so that tests.yml can run
+// them where the pages are built and everything else where they are not: CT_SMOKE_PART=app leaves
+// them out, CT_SMOKE_PART=pages runs only the sections up to the last of them and then says they
+// all ran (the entry point does both). Unset (the nightly, by hand), nothing is left out.
+const PART = T.PART = process.env.CT_SMOKE_PART || "all";
+if (!["all", "app", "pages"].includes(PART)) throw new Error(`CT_SMOKE_PART is app or pages, not ${PART}`);
+T.pageChecks = [];
+T.onPages = (name, check) => {
+  if (PART === "app") return;
+  check();
+  T.pageChecks.push(name);
+};
+
 // The DOM stub and the app boot live in tools/fake_dom.js, because
 // tools/make_hint_packets.js boots the same app to walk the same hint ladder.
 // One stub, so a grader can never mark a rung the app does not actually show.

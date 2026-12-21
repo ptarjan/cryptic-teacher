@@ -120,7 +120,7 @@ class Wiring(unittest.TestCase):
 
     def test_full_suite_has_no_scope_job_and_one_static_matrix(self):
         self.assertNotIn("needs.scope", self.text)
-        for name in ("generated", "smoke", "test", "tests-passed"):
+        for name in ("generated", "smoke", "pages", "test", "tests-passed"):
             self.job(name)
         # The matrix literal is the one place the shard count lives (each job
         # reads it back as strategy.job-total): a static list 0..n-1, every
@@ -135,7 +135,7 @@ class Wiring(unittest.TestCase):
     def test_verdict_job_needs_everything_and_is_red_unless_all_succeeded(self):
         body = self.job("tests-passed")
         needs = re.search(r"needs:\s*\[([^\]]*)\]", body).group(1)
-        for j in ("generated", "smoke", "test"):
+        for j in ("generated", "smoke", "pages", "test"):
             self.assertIn(j, needs)
         self.assertIn('.result == "success"', body)
 

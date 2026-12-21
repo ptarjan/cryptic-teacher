@@ -42,6 +42,16 @@ section("newcomer", () => require("./smoke/newcomer"));
 section("ladder_typing", () => require("./smoke/ladder_typing"));
 section("picker", () => require("./smoke/picker"));
 section("degraded_open", () => require("./smoke/degraded_open"));
+// CT_SMOKE_PART=pages ends here: no section after this one reads the built pages. Every check that
+// does has to have run to its end, since the other part leaves them out.
+const PAGE_CHECKS = ["glossary", "archive", "reload"];
+if (T.PART !== "app" && T.pageChecks.join() !== PAGE_CHECKS.join()) {
+  T.fail("built pages", `the checks of the built pages that ran are [${T.pageChecks}], not [${PAGE_CHECKS}]`);
+}
+if (T.PART === "pages") {
+  console.log(T.failures ? `\n${T.failures} FAILURE(S)` : `\nBUILT PAGES PASSED (${PAGE_CHECKS.join(", ")})`);
+  process.exit(T.failures || process.exitCode ? 1 : 0);
+}
 inOneSlice("blog_hints", () => require("./smoke/blog_hints"));
 section("links", () => require("./smoke/links"));
 section("reset_scroll", () => require("./smoke/reset_scroll"));

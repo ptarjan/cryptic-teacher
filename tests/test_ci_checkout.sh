@@ -25,7 +25,7 @@ open(f"{sys.argv[2]}/paths", "w").write(steps["Restore the git store"]["with"]["
 # The same two steps run in the annotate shards and in tests.yml's jobs (one script, by YAML anchor
 # in each file, so what runs there is what the runs below test); restored only, saved by the build.
 tests = yaml.safe_load(open(sys.argv[1].replace("pages.yml", "tests.yml")))
-for where, jobs in ((wf, ("annotate",)), (tests, ("generated", "smoke", "test"))):
+for where, jobs in ((wf, ("annotate",)), (tests, ("generated", "smoke", "pages", "test"))):
     for job in jobs:
         got = {s.get("name"): s for s in where["jobs"][job]["steps"]}
         for name in ("Restore the git store", "Check out"):
