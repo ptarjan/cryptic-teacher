@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-11",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 26-across",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "HANSARD",
    "1-down": "HARDHAT",
@@ -51,8 +51,18 @@
    "25-across": "NEGLIGENT",
    "27-across": "EARNEST",
    "28-across": "HOODLUM"
+  },
+  "looked": {
+   "16-down": {
+    "answer": "LASTDITCH",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +76,35 @@
     "text": "Speech recorder",
     "enumeration": "7"
    },
-   "solution": "HANSARD"
+   "solution": "HANSARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speech recorder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Speech recorder",
+       "at": 0,
+       "note": "not a tape machine: the printed, near-verbatim report of what is said in Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A machine such as a dictaphone is capturing somebody's voice.",
+     "walkthrough": "The British Parliament's official report of its debates is named after the family of printers who once produced it.",
+     "definitionFit": "The official published report of parliamentary debates sets down the speeches made there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "recorder"
+    }
+   }
   },
   {
    "number": 1,
@@ -86,7 +124,34 @@
      }
     ]
    },
-   "solution": "HARDHAT"
+   "solution": "HARDHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worn on site (23 won't suffice)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Worn on site (23 won't suffice)",
+       "at": 0,
+       "note": "the site is a building site, and the soft felt headgear at 23 would give no protection there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clothing regulations at a workplace rule out one item as inadequate.",
+     "walkthrough": "Solve 23 first: its answer is also the name of a soft, wide-brimmed felt covering for the head, useless against falling bricks.",
+     "definitionFit": "Builders must have protective headgear on a construction site, where a soft felt one would be no use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "site"
+    }
+   }
   },
   {
    "number": 2,
@@ -100,7 +165,66 @@
     "text": "For a probationary period one's in gallery at beginning of month",
     "enumeration": "9"
    },
-   "solution": "NOVITIATE"
+   "solution": "NOVITIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a probationary period",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 43,
+       "note": "at fixes a position, so what is described before it is attached to what follows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beginning of month",
+       "at": 46,
+       "gives": "NOVI",
+       "note": "November 1 is the first day of a month: NOV with the Roman numeral I"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 32,
+         "note": "in means placed within, so one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gallery",
+         "at": 35,
+         "gives": "TATE",
+         "note": "the Tate is a famous British art gallery"
+        },
+        {
+         "words": "one's",
+         "at": 26,
+         "gives": "I",
+         "note": "one is I as a Roman numeral"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trainee is on trial in an art gallery from the first of the month.",
+     "walkthrough": "The 'month' is not named: it is a date, the first of November, written with a Roman numeral.",
+     "definitionFit": "It is the time a would-be monk or nun spends as a trainee before taking vows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gallery"
+    }
+   }
   },
   {
    "number": 3,
@@ -114,7 +238,48 @@
     "text": "Period when engineers come in to fit",
     "enumeration": "5"
    },
-   "solution": "AGREE"
+   "solution": "AGREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fit",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "come in",
+       "at": 22,
+       "note": "to come in is to enter, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Period",
+       "at": 0,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      },
+      {
+       "words": "engineers",
+       "at": 12,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a British Army corps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Technicians arrive at an appointed time to install something.",
+     "walkthrough": "'Fit' looks like the work of installing equipment; here it has the sense of matching.",
+     "definitionFit": "Things that fit are consistent or correspond, as two matching accounts do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +293,41 @@
     "text": "Reckless person set about live adder",
     "enumeration": "9"
    },
-   "solution": "DAREDEVIL"
+   "solution": "DAREDEVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reckless person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "set about",
+       "at": 16,
+       "note": "to set things about is to scatter them around, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "live adder",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolhardy character attacks a living snake.",
+     "walkthrough": "'Set about' reads as 'attacked', and the snake is only there for its letters.",
+     "definitionFit": "Someone reckless who takes wild risks, such as a stunt performer, is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +341,56 @@
     "text": "With vigour, cook endlessly making a roll",
     "enumeration": "7"
    },
-   "solution": "BRIOCHE"
+   "solution": "BRIOCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a roll",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "vigour",
+       "at": 5,
+       "gives": "BRIO",
+       "note": "brio, borrowed from Italian, means vigour or liveliness"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 18,
+         "note": "endlessly means without an end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cook",
+         "at": 13,
+         "gives": "CHEF",
+         "note": "a chef is a professional cook"
+        },
+        {
+         "gives": "F"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An energetic cook never stops baking bread.",
+     "walkthrough": "'Endlessly' seems to say how long the baking lasts, but it trims the word before it.",
+     "definitionFit": "This is a sweet, buttery French bread, often baked as a small bun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
+   }
   },
   {
    "number": 5,
@@ -156,7 +404,47 @@
     "text": "A degree — one way to become an inventor?",
     "enumeration": "5"
    },
-   "solution": "BAIRD"
+   "solution": "BAIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an inventor",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A degree",
+       "at": 0,
+       "gives": "BA",
+       "note": "BA is the abbreviation for Bachelor of Arts, a university degree"
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "I",
+       "note": "one is I as a Roman numeral"
+      },
+      {
+       "words": "way",
+       "at": 15,
+       "gives": "RD",
+       "note": "RD is the abbreviation for road, a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going to university is suggested as a route to a career in inventing.",
+     "walkthrough": "'One way' splits in two: a number, then a street.",
+     "definitionFit": "John Logie, the Scottish engineer of this surname, was a pioneer of television."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 6,
@@ -170,7 +458,45 @@
     "text": "Broke in to find the answer books",
     "enumeration": "9"
    },
-   "solution": "INSOLVENT"
+   "solution": "INSOLVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 6
+      },
+      {
+       "words": "to find the answer",
+       "at": 9,
+       "gives": "SOLVE",
+       "note": "to solve a problem is to find its answer"
+      },
+      {
+       "words": "books",
+       "at": 28,
+       "gives": "NT",
+       "note": "NT is the abbreviation for the New Testament, a set of books of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A burglar forced an entry to get at the books containing the solution.",
+     "walkthrough": "'Broke in' looks like burglary; separate the two words and 'Broke' is about money.",
+     "definitionFit": "Someone who is broke has no money and cannot pay their debts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broke"
+    }
+   }
   },
   {
    "number": 7,
@@ -184,7 +510,30 @@
     "text": "Measure to restrain",
     "enumeration": "5"
    },
-   "solution": "CHAIN"
+   "solution": "CHAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measure",
+      "at": 0,
+      "meaning": "an old unit of length, 22 yards, the distance between the wickets on a cricket pitch"
+     },
+     {
+      "text": "to restrain",
+      "at": 8,
+      "meaning": "to shackle or fetter, as with a guard dog"
+     }
+    ],
+    "explanation": {
+     "surface": "A policy is brought in to hold something back.",
+     "walkthrough": "'Measure' suggests a step taken by a government; it is a unit of length.",
+     "definitionFit": "It is an imperial length of 22 yards, and as a verb it means to tie up with metal links."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Measure"
+    }
+   }
   },
   {
    "number": 8,
@@ -198,7 +547,51 @@
     "text": "Look over the blighted rose: It's a sight",
     "enumeration": "7"
    },
-   "solution": "EYESORE"
+   "solution": "EYESORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sight",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look over",
+       "at": 0,
+       "gives": "EYE",
+       "note": "to eye something is to look it over"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "blighted",
+         "at": 14,
+         "note": "blighted means damaged or spoiled, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rose",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener inspects a diseased flower that looks dreadful.",
+     "walkthrough": "'A sight' is meant in its colloquial, unflattering sense, as in 'you look a sight'.",
+     "definitionFit": "Something called a sight in the uncomplimentary sense is ugly or unpleasant to look at."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sight"
+    }
+   }
   },
   {
    "number": 9,
@@ -212,7 +605,40 @@
     "text": "Uninhibited partygoer in right state",
     "enumeration": "5"
    },
-   "solution": "RAVER"
+   "solution": "RAVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uninhibited partygoer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "right",
+       "at": 25,
+       "gives": "R"
+      },
+      {
+       "words": "state",
+       "at": 31,
+       "gives": "AVER",
+       "note": "to aver is to state firmly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild guest at a party has ended up in a terrible condition.",
+     "walkthrough": "'Right state' reads as a colloquial phrase for a mess; split it, and 'state' is a verb.",
+     "definitionFit": "It names someone who dances the night away at wild parties."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 10,
@@ -226,7 +652,40 @@
     "text": "Control the government put back",
     "enumeration": "9"
    },
-   "solution": "REINSTATE"
+   "solution": "REINSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put back",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Control",
+       "at": 0,
+       "gives": "REIN",
+       "note": "to rein something is to control it, as a rider does a horse"
+      },
+      {
+       "words": "the government",
+       "at": 8,
+       "gives": "STATE",
+       "note": "the state can mean the government of a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Power is restored to a country's rulers.",
+     "definitionFit": "To put someone back in a former job or position is to restore them to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Control"
+    }
+   }
   },
   {
    "number": 11,
@@ -240,7 +699,58 @@
     "text": "Did gardening and possibly hated being kept in? Impetuous",
     "enumeration": "9"
    },
-   "solution": "HOTHEADED"
+   "solution": "HOTHEADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impetuous",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being kept in",
+       "at": 33,
+       "note": "something kept in is held inside, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Did gardening",
+       "at": 0,
+       "gives": "HOED",
+       "note": "hoed means worked the soil with a hoe"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 18,
+         "note": "possibly suggests one of several arrangements the letters might take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hated",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody worked outdoors, perhaps because they loathed staying inside.",
+     "walkthrough": "'Being kept in' suggests a child confined to the house, but it describes where a piece is placed.",
+     "definitionFit": "Impetuous people act rashly, on a sudden surge of temper or feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kept"
+    }
+   }
   },
   {
    "number": 12,
@@ -254,7 +764,51 @@
     "text": "Fast, tho' finally slow",
     "enumeration": "5"
    },
-   "solution": "LENTO"
+   "solution": "LENTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slow",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fast",
+       "at": 0,
+       "gives": "LENT",
+       "note": "Lent is the Christian period of fasting before Easter"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 11,
+         "note": "finally points to what comes at the finish of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tho'",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something quick loses its speed in the end.",
+     "walkthrough": "'Fast' seems the opposite of 'slow', but it is going without food.",
+     "definitionFit": "It is the Italian term telling musicians to play at a slow tempo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fast"
+    }
+   }
   },
   {
    "number": 13,
@@ -268,7 +822,30 @@
     "text": "Drink taken at breakfast?",
     "enumeration": "5"
    },
-   "solution": "TOAST"
+   "solution": "TOAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0,
+      "meaning": "a drink taken in someone's honour, with glasses raised"
+     },
+     {
+      "text": "taken at breakfast?",
+      "at": 6,
+      "meaning": "browned bread, eaten with butter and marmalade in the morning"
+     }
+    ],
+    "explanation": {
+     "surface": "A morning beverage such as tea or coffee is wanted.",
+     "walkthrough": "Read straight through, it asks for tea or coffee; divide it after 'Drink' and the second part is food.",
+     "definitionFit": "Raising a glass to somebody's health, and the browned sliced bread eaten in the morning, share this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drink"
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +859,48 @@
     "text": "Goes on part of roof for automatic entrance",
     "enumeration": "9"
    },
-   "solution": "TURNSTILE"
+   "solution": "TURNSTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "automatic entrance",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "on means sitting above, which in a down entry puts one piece on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Goes",
+       "at": 0,
+       "gives": "TURNS",
+       "note": "goes can be a noun meaning turns, as in a game where players have goes"
+      },
+      {
+       "words": "part of roof",
+       "at": 8,
+       "gives": "TILE",
+       "note": "a tile is one of the pieces covering a roof"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone climbs over the top of a building to reach a self-opening door.",
+     "walkthrough": "'Goes' looks like a verb of movement, but it is a plural noun.",
+     "definitionFit": "This revolving gate lets people in one at a time, often without an attendant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Goes"
+    }
+   }
   },
   {
    "number": 15,
@@ -302,7 +920,40 @@
      }
     ]
    },
-   "solution": "VOLTEFACE"
+   "solution": "VOLTEFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete reversal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bewildered",
+       "at": 30,
+       "note": "bewildered means confused, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "left a cove",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A total setback leaves some fellow baffled.",
+     "walkthrough": "'Cove' is old British slang for a chap, which makes the bewilderment sound natural.",
+     "definitionFit": "This French borrowing means an about-turn in opinion or policy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 16,
@@ -321,6 +972,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LASTDITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Final bit of defence",
+      "at": 0,
+      "meaning": "the trench that defenders fall back to when all else is lost"
+     },
+     {
+      "text": "towards end of course?",
+      "at": 21,
+      "meaning": "on a steeplechase course, the closing water-filled or open trench that horses jump"
+     }
+    ],
+    "explanation": {
+     "surface": "A closing part of military training deals with how to defend.",
+     "walkthrough": "'Course' suggests lessons, but it is a racecourse: steeplechase horses jump fences with trenches beside them, and one of these comes near the finish.",
+     "definitionFit": "It is the trench defenders hold when all others have fallen, or the closing one jumped by steeplechasers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -335,7 +1011,43 @@
     "text": "Superior spirit",
     "enumeration": "9"
    },
-   "solution": "ARCHANGEL"
+   "solution": "ARCHANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superior spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Superior",
+       "at": 0,
+       "gives": "ARCH",
+       "note": "arch means chief or principal, as in arch-rival"
+      },
+      {
+       "words": "spirit",
+       "at": 9,
+       "gives": "ANGEL",
+       "note": "an angel is a heavenly spirit"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A high-quality whisky or brandy is on offer.",
+     "walkthrough": "The two words give the pieces and, read together, also describe the answer. 'Spirit' is not something in a bottle.",
+     "definitionFit": "Gabriel and Michael are examples: heavenly beings of high rank."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 18,
@@ -349,7 +1061,35 @@
     "text": "Disallows regulations for deliveries?",
     "enumeration": "9"
    },
-   "solution": "OVERRULES"
+   "solution": "OVERRULES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disallows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER RULES",
+     "parts": [
+      {
+       "words": "regulations for deliveries",
+       "at": 10,
+       "note": "in cricket a set of six deliveries has its own name, and these are the laws that govern it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bans the official procedures for dropping off parcels.",
+     "definitionFit": "To disallow a decision or objection is to reject it by higher authority."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "deliveries"
+    }
+   }
   },
   {
    "number": 18,
@@ -363,7 +1103,64 @@
     "text": "Lapse of composer (not Bach) at church",
     "enumeration": "7"
    },
-   "solution": "OFFENCE"
+   "solution": "OFFENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lapse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 29,
+       "note": "at means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 19,
+         "note": "not says that something is absent, so those letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "composer",
+         "at": 9,
+         "gives": "OFFENBACH",
+         "note": "Jacques Offenbach composed Orpheus in the Underworld"
+        },
+        {
+         "words": "Bach",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 32,
+       "gives": "CE",
+       "note": "CE is the abbreviation for the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician other than Bach makes a mistake during a service.",
+     "walkthrough": "'Not Bach' seems to rule out one musician, but it tells you which letters to lose from another.",
+     "definitionFit": "A lapse can be a breach of rules or a wrongdoing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
+   }
   },
   {
    "number": 19,
@@ -377,7 +1174,47 @@
     "text": "Inferred army about to object",
     "enumeration": "5"
    },
-   "solution": "TACIT"
+   "solution": "TACIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inferred",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "army",
+       "at": 9,
+       "gives": "TA",
+       "note": "TA is the abbreviation for the Territorial Army, Britain's former volunteer reserve force"
+      },
+      {
+       "words": "about",
+       "at": 14,
+       "gives": "C",
+       "note": "C is the abbreviation for circa, meaning about"
+      },
+      {
+       "words": "object",
+       "at": 23,
+       "gives": "IT",
+       "note": "it is a pronoun used for an object"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone deduced that the troops were on the point of protesting.",
+     "walkthrough": "'About to object' reads as a single phrase; each of its main words does a separate job, and 'object' is a noun.",
+     "definitionFit": "Something understood without being stated, such as unspoken approval, is inferred."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
+   }
   },
   {
    "number": 20,
@@ -397,7 +1234,41 @@
      }
     ]
    },
-   "solution": "TIEBEAM"
+   "solution": "TIEBEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I go between the rafters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "flying",
+       "at": 38,
+       "note": "flying suggests things tossed through the air, so the letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ie me, bat",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bat introduces itself as it flits about in the roof.",
+     "walkthrough": "The bat seems to be the speaker, but the one talking is part of the building.",
+     "definitionFit": "This horizontal timber joins the lower ends of two sloping roof timbers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 21,
@@ -411,7 +1282,41 @@
     "text": "Enjoyment with old money resources",
     "enumeration": "5"
    },
-   "solution": "FUNDS"
+   "solution": "FUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resources",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Enjoyment",
+       "at": 0,
+       "gives": "FUN",
+       "note": "fun means enjoyment"
+      },
+      {
+       "words": "old money",
+       "at": 15,
+       "gives": "DS",
+       "note": "D was the abbreviation for a penny in Britain's pre-1971 currency, so this is more than one of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a good time with inherited wealth.",
+     "walkthrough": "'Old money' suggests inherited wealth; it is Britain's currency before it went decimal in 1971.",
+     "definitionFit": "Financial resources are the sums of cash available to spend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 22,
@@ -425,7 +1330,47 @@
     "text": "Man switched left to right in river",
     "enumeration": "5"
    },
-   "solution": "NIGER"
+   "solution": "NIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "river",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "switched",
+       "at": 4,
+       "note": "switched means exchanged, so one letter is replaced by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Man",
+       "at": 0,
+       "gives": "NIGEL",
+       "note": "Nigel is a man's name"
+      },
+      {
+       "gives": "L"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swimmer changes sides in the water.",
+     "definitionFit": "It is a major waterway of West Africa, reaching the sea in the Gulf of Guinea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 23,
@@ -445,7 +1390,31 @@
      }
     ]
    },
-   "solution": "WIDEAWAKE"
+   "solution": "WIDEAWAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On one's toes",
+      "at": 0,
+      "meaning": "fully alert and ready to act"
+     },
+     {
+      "text": "on one's head perhaps?",
+      "at": 17,
+      "meaning": "a soft felt hat with a low crown and a broad brim"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is balancing upright or upside down.",
+     "walkthrough": "It looks like a choice of gymnastic positions. The first phrase is an idiom about being alert; the second describes something worn.",
+     "definitionFit": "It means fully alert, and it is also the name of a broad-brimmed felt hat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "toes"
+    }
+   }
   },
   {
    "number": 23,
@@ -459,7 +1428,43 @@
     "text": "Sounds like the break to snatch",
     "enumeration": "5"
    },
-   "solution": "WREST"
+   "solution": "WREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to snatch",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WREST",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 0,
+       "note": "sounds like means a word is taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the break",
+       "at": 12,
+       "gives": "REST",
+       "note": "a rest is a break from work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests that this is the opportunity to grab.",
+     "walkthrough": "'Break' suggests a lucky chance, but it is a pause from work.",
+     "definitionFit": "To snatch something is to pull it away forcibly, as in taking control from a rival."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 24,
@@ -473,7 +1478,40 @@
     "text": "Bad behaviour in student rag growing?",
     "enumeration": "5"
    },
-   "solution": "AGGRO"
+   "solution": "AGGRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad behaviour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says that the answer lies within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "student rag growing",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unruly conduct is on the rise during a university charity week.",
+     "walkthrough": "A 'student rag' is a British university's programme of fundraising stunts, which makes the surface plausible.",
+     "definitionFit": "This is British slang for aggressive, violent trouble-making."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rag"
+    }
+   }
   },
   {
    "number": 25,
@@ -487,7 +1525,39 @@
     "text": "Get Len gin after accident. Careless!",
     "enumeration": "9"
    },
-   "solution": "NEGLIGENT"
+   "solution": "NEGLIGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Careless",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "after accident",
+       "at": 12,
+       "note": "after an accident things are left in a mess, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get Len gin",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Len needs a stiff drink following a mishap that proper attention would have prevented.",
+     "definitionFit": "Careless people fail to take proper care, as in a legal claim over an injury."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accident"
+    }
+   }
   },
   {
    "number": 26,
@@ -501,7 +1571,40 @@
     "text": "A dance is in the offing I guess",
     "enumeration": "5"
    },
-   "solution": "GIGUE"
+   "solution": "GIGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says that the answer lies within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the offing I guess",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone supposes that a ball will be held soon.",
+     "walkthrough": "'In the offing' is an idiom for 'likely to happen soon', so its first word does not look like an instruction.",
+     "definitionFit": "This is a lively baroque jig, often the closing movement of a suite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "offing"
+    }
+   }
   },
   {
    "number": 27,
@@ -515,7 +1618,58 @@
     "text": "Serious composer in English — a good man",
     "enumeration": "7"
    },
-   "solution": "EARNEST"
+   "solution": "EARNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in means placed within, so one piece sits inside others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 20,
+         "gives": "E"
+        },
+        {
+         "words": "a good man",
+         "at": 30,
+         "gives": "ST",
+         "note": "ST is the abbreviation for saint, a good man"
+        }
+       ]
+      },
+      {
+       "words": "composer",
+       "at": 8,
+       "gives": "ARNE",
+       "note": "Thomas Arne composed Rule, Britannia!"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solemn writer of music in England is a decent fellow.",
+     "walkthrough": "'Serious composer' reads as one person, but only the second word is the musician.",
+     "definitionFit": "A serious, sincere person shows this quality, as in an honest attempt or plea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Serious"
+    }
+   }
   },
   {
    "number": 28,
@@ -529,7 +1683,42 @@
     "text": "Cover chimney up north? One's outside the law",
     "enumeration": "7"
    },
-   "solution": "HOODLUM"
+   "solution": "HOODLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's outside the law",
+      "at": 24,
+      "note": "the 's is short for is: one who is outside the law"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cover",
+       "at": 0,
+       "gives": "HOOD",
+       "note": "a hood is a cover, as for the head or a pram"
+      },
+      {
+       "words": "chimney up north",
+       "at": 6,
+       "gives": "LUM",
+       "note": "lum is a Scottish word for a chimney"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to block a northern chimney, and somebody is breaking the law.",
+     "walkthrough": "'Up north' marks a Scottish word, familiar from the toast 'lang may yer lum reek' (long may your chimney smoke).",
+     "definitionFit": "A violent criminal or gangster lives beyond legal limits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cover"
+    }
+   }
   }
  ]
 }
