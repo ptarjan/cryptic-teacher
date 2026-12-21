@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 13-down",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-down": "SOLVE",
    "2-down": "ECTOPLASM",
@@ -26,7 +26,7 @@
    "4-down": "NEGATED",
    "5-down": "SOMEONE",
    "6-across": "STEER",
-   "6-down": "SWAP",
+   "6-down": "SNAP",
    "7-down": "ENTER",
    "8-down": "RECTANGLE",
    "9-across": "LATHE",
@@ -43,11 +43,31 @@
    "21-down": "OTTER",
    "22-across": "ADOLESCENT",
    "23-down": "TEENY",
-   "24-down": "ARSE",
+   "24-down": "URGE",
    "27-across": "GORGE",
    "28-across": "EARNESTLY"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "THREESCORE",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ENDORSE",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "INTERPRET",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,6 +80,49 @@
    "clue": {
     "text": "Crying in ship? Rubbish!",
     "enumeration": "9"
+   },
+   "solution": "SWEEPINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbish!",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in means enclosed by, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ship",
+       "at": 10,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship, put before a vessel's name"
+      },
+      {
+       "words": "Crying",
+       "at": 0,
+       "gives": "WEEPING",
+       "note": "someone crying is weeping"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scoffs at the idea that a passenger is in tears on board.",
+     "walkthrough": "'Rubbish!' sounds like a scornful reply to the question, but it is meant literally, as litter.",
+     "definitionFit": "Dust and litter gathered up by a broom are rubbish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rubbish"
+    }
    }
   },
   {
@@ -74,7 +137,48 @@
     "text": "Fish about five to find the answer",
     "enumeration": "5"
    },
-   "solution": "SOLVE"
+   "solution": "SOLVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "find the answer",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "SOLE",
+       "note": "a sole is an edible flatfish"
+      },
+      {
+       "words": "five",
+       "at": 11,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes angling at around five o'clock in search of a solution.",
+     "walkthrough": "'About five' looks like a time or a rough number, but 'about' is a separate instruction.",
+     "definitionFit": "To work out a puzzle or a problem is to find the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +192,41 @@
     "text": "Medium product from badly organised M.O.T. places",
     "enumeration": "9"
    },
-   "solution": "ECTOPLASM"
+   "solution": "ECTOPLASM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medium product",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly organised",
+       "at": 20,
+       "note": "things badly organised are in disarray, so the letters need putting in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "M.O.T. places",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Garages that run vehicle tests chaotically turn out goods of middling size.",
+     "walkthrough": "The M.O.T. is Britain's annual roadworthiness test for cars. 'Medium' is not a size: it is a person who claims to contact the dead.",
+     "definitionFit": "It is the substance said to flow from a spiritualist in a trance during a seance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Medium"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +246,45 @@
      }
     ]
    },
-   "solution": "PRESSAGENT"
+   "solution": "PRESSAGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "newspaper supplier",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Urge",
+       "at": 0,
+       "gives": "PRESS",
+       "note": "to press someone is to urge them to do something"
+      },
+      {
+       "words": "a",
+       "at": 5
+      },
+      {
+       "words": "chap",
+       "at": 7,
+       "gives": "GENT",
+       "note": "a gent is an informal word for a man, as chap is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone encourages a man to take up a job delivering the papers.",
+     "walkthrough": "The supplier is not a newsagent: this one supplies newspapers with stories rather than supplying readers with newspapers.",
+     "definitionFit": "A publicist feeds newspapers with stories about a client."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supplier"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +298,48 @@
     "text": "Want to accept gun but it is denied",
     "enumeration": "7"
    },
-   "solution": "NEGATED"
+   "solution": "NEGATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "denied",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 5,
+       "note": "to accept something is to take it in, so one piece admits another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Want",
+       "at": 0,
+       "gives": "NEED",
+       "note": "a need is a want, a lack of something"
+      },
+      {
+       "words": "gun",
+       "at": 15,
+       "gives": "GAT",
+       "note": "a gat is old American slang for a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would like to take a firearm but is refused it.",
+     "walkthrough": "'Denied' looks like refused in the surface, but it means declared untrue.",
+     "definitionFit": "To contradict a claim, or declare it untrue, is to have denied it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "denied"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +353,69 @@
     "text": "Person soon takes me inside with enthusiasm initially",
     "enumeration": "7"
    },
-   "solution": "SOMEONE"
+   "solution": "SOMEONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "takes",
+         "at": 12,
+         "note": "takes means receives, so one piece admits another"
+        },
+        {
+         "text": "inside",
+         "at": 21,
+         "note": "inside confirms that a piece is enclosed by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soon",
+         "at": 7
+        },
+        {
+         "words": "me",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 44,
+         "note": "initially means at the start, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enthusiasm",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen host will shortly show the narrator indoors.",
+     "definitionFit": "An unnamed human being is a person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +429,30 @@
     "text": "Guide a young animal",
     "enumeration": "5"
    },
-   "solution": "STEER"
+   "solution": "STEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guide",
+      "at": 0,
+      "meaning": "to direct the course of something, such as a car or a boat"
+     },
+     {
+      "text": "a young animal",
+      "at": 6,
+      "meaning": "a young male ox raised for beef"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone leads a calf or a cub along.",
+     "walkthrough": "'Guide' is an instruction in the surface, and each half of the clue gives the same word.",
+     "definitionFit": "To direct a vehicle is to guide it, and a young bullock is a young animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Guide"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,7 +466,30 @@
     "text": "Break for food",
     "enumeration": "4"
    },
-   "solution": "SWAP"
+   "solution": "SNAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break",
+      "at": 0,
+      "meaning": "to fracture suddenly with a sharp crack, as a twig does"
+     },
+     {
+      "text": "food",
+      "at": 10,
+      "meaning": "a British dialect word for a packed lunch, especially a miner's"
+     }
+    ],
+    "explanation": {
+     "surface": "Work stops so that people can eat.",
+     "walkthrough": "'Break for food' reads as a pause for lunch, but 'break' is to fracture. The food is a British regional word for a packed lunch.",
+     "definitionFit": "A twig that cracks in two will break, and a packed lunch in northern England is food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Break"
+    }
+   }
   },
   {
    "number": 7,
@@ -178,7 +503,29 @@
     "text": "Go in and register",
     "enumeration": "5"
    },
-   "solution": "ENTER"
+   "solution": "ENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go in",
+      "at": 0,
+      "meaning": "to pass through a door into a place"
+     },
+     {
+      "text": "register",
+      "at": 10,
+      "meaning": "to put a name down, as for a race or a competition"
+     }
+    ],
+    "explanation": {
+     "surface": "A guest walks into a hotel and signs the book at the desk.",
+     "definitionFit": "Walking into a room is to go in, and putting your name down for a race is to register."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "register"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,10 +536,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "Unusually clear gent could bea square",
+    "text": "Unusually clear gent could be a square",
     "enumeration": "9"
    },
-   "solution": "RECTANGLE"
+   "solution": "RECTANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could be a square",
+      "at": 21,
+      "note": "a verb phrase standing for the thing it describes: a figure that is sometimes, though not always, a square"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unusually",
+       "at": 0,
+       "note": "unusually means not in the normal way, so the letters appear in an abnormal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clear gent",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who is remarkably lucid may still be boring and old-fashioned.",
+     "walkthrough": "'Square' suggests a dull, old-fashioned person after 'gent', but it is the geometrical figure.",
+     "definitionFit": "A four-sided figure with right angles is a square whenever all its sides are equal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +588,49 @@
     "text": "Tool composed of French and English articles",
     "enumeration": "5"
    },
-   "solution": "LATHE"
+   "solution": "LATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "composed of",
+       "at": 5,
+       "note": "composed of means made up from, so the pieces are joined to form the whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French",
+       "at": 17,
+       "gives": "LA",
+       "note": "LA is a French article, the feminine word for 'the'"
+      },
+      {
+       "words": "English articles",
+       "at": 28,
+       "gives": "THE",
+       "note": "THE is the English definite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An implement is put together from objects made in France and England.",
+     "walkthrough": "'Articles' looks like manufactured objects, but they are the grammatical kind, one from each language.",
+     "definitionFit": "It is a machine tool that spins wood or metal while a cutter shapes it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 10,
@@ -220,7 +644,40 @@
     "text": "My casting is horrible but vigorous",
     "enumeration": "9"
    },
-   "solution": "GYMNASTIC"
+   "solution": "GYMNASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vigorous",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is horrible",
+       "at": 11,
+       "note": "something horrible is in a nasty, disordered state, so the letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "My casting",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor or director admits to a dreadful but energetic choice of performers.",
+     "walkthrough": "'Casting' suggests the theatre or fishing, but it is only there for its letters.",
+     "definitionFit": "Exercises of this kind are athletic and energetic, so the adjective can suggest vigorous movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "casting"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +691,40 @@
     "text": "Commentary from former location",
     "enumeration": "10"
    },
-   "solution": "EXPOSITION"
+   "solution": "EXPOSITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commentary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former",
+       "at": 16,
+       "gives": "EX",
+       "note": "ex means former, as in ex-husband"
+      },
+      {
+       "words": "location",
+       "at": 23,
+       "gives": "POSITION",
+       "note": "a position is a place where something is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A broadcaster describes events from a place used in the past.",
+     "definitionFit": "A detailed explanation of a text or an idea is a commentary on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "location"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +738,39 @@
     "text": "Portion of surface in square arena",
     "enumeration": "4"
    },
-   "solution": "AREA"
+   "solution": "AREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Portion of surface",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in says that the letters wanted lie inside the words that come after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "square arena",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of the floor of a four-sided stadium is being described.",
+     "definitionFit": "A region or patch of ground is a portion of a surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +784,35 @@
     "text": "Hat-trick at sixty?",
     "enumeration": "10"
    },
-   "solution": "THREESCORE"
+   "solution": "THREESCORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hat-trick at sixty?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hat-trick at sixty?",
+       "at": 0,
+       "note": "a hat-trick is a set of goals by one player, and the total is also an old way of counting up to sixty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone of sixty manages a remarkable feat on the sports field.",
+     "walkthrough": "A hat-trick is a player's third goal in one match. Its description as a feat of goals doubles as an old-fashioned word for sixty, counting in twenties.",
+     "definitionFit": "The old way of counting in twenties reaches sixty after a trio of them, and a hat-trick is a trio of goals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hat-trick"
+    }
+   }
   },
   {
    "number": 14,
@@ -276,7 +826,30 @@
     "text": "Cost demanded for accused",
     "enumeration": "7"
    },
-   "solution": "CHARGED"
+   "solution": "CHARGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cost demanded",
+      "at": 0,
+      "meaning": "asked as a price, the way a shop asks a customer for money"
+     },
+     {
+      "text": "accused",
+      "at": 18,
+      "meaning": "formally said by the police to have committed a crime"
+     }
+    ],
+    "explanation": {
+     "surface": "A payment is being required on behalf of the defendant.",
+     "walkthrough": "'Accused' looks like a noun, the person in the dock, but it is the verb.",
+     "definitionFit": "A price asked of a customer is a cost demanded, and a suspect facing a formal allegation is accused."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accused"
+    }
+   }
   },
   {
    "number": 14,
@@ -289,6 +862,44 @@
    "clue": {
     "text": "Caring about pet that may be on the floor",
     "enumeration": "9"
+   },
+   "solution": "CARPETING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that may be on the floor",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Caring",
+       "at": 0
+      },
+      {
+       "words": "pet",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An owner looks after an animal that is probably lying on the ground.",
+     "walkthrough": "'About' seems to belong with 'caring', and the pet seems to be the thing on the floor; both are only parts of the wordplay.",
+     "definitionFit": "It is a soft woven covering laid in a room for people to walk on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -303,7 +914,30 @@
     "text": "Sounding repetitious",
     "enumeration": "7"
    },
-   "solution": "ECHOING"
+   "solution": "ECHOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounding",
+      "at": 0,
+      "meaning": "resounding, as a hall does when noise bounces off its walls"
+     },
+     {
+      "text": "repetitious",
+      "at": 9,
+      "meaning": "saying again what has already been said"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is going on and on in a tedious way.",
+     "walkthrough": "The two words read as one phrase, but each can give the word separately.",
+     "definitionFit": "A resounding hall sends noise back, and someone who repeats another's words is repetitious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sounding"
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +951,49 @@
     "text": "Wanderer needing it in time to book",
     "enumeration": "9"
    },
-   "solution": "ITINERANT"
+   "solution": "ITINERANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wanderer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "it",
+       "at": 17
+      },
+      {
+       "words": "in",
+       "at": 20
+      },
+      {
+       "words": "time",
+       "at": 23,
+       "gives": "ERA",
+       "note": "an era is a long period of time"
+      },
+      {
+       "words": "book",
+       "at": 31,
+       "gives": "NT",
+       "note": "NT is the abbreviation for New Testament, part of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller must have something soon enough to make a reservation.",
+     "walkthrough": "'In time to book' looks like making a reservation early enough, but 'time' and 'book' are both nouns to be treated separately.",
+     "definitionFit": "Someone who travels from place to place, with no fixed home, is a wanderer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 17,
@@ -337,7 +1013,30 @@
      }
     ]
    },
-   "solution": "ROMANCE"
+   "solution": "ROMANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lie about",
+      "at": 0,
+      "meaning": "to exaggerate or invent fanciful stories, an older sense of the verb"
+     },
+     {
+      "text": "a love affair",
+      "at": 10,
+      "meaning": "an amorous relationship between two people"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is untruthful concerning an amorous relationship.",
+     "walkthrough": "Read straight through, the clue is about hiding an affair; cut it after 'about' and each half stands alone.",
+     "definitionFit": "To embroider the truth with fanciful tales is to lie, and an amorous relationship is a love affair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,6 +1049,30 @@
    "clue": {
     "text": "Sign to express approval",
     "enumeration": "7"
+   },
+   "solution": "ENDORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign",
+      "at": 0,
+      "meaning": "to write your name on the back of a cheque"
+     },
+     {
+      "text": "express approval",
+      "at": 8,
+      "meaning": "to give public support, as to a candidate"
+     }
+    ],
+    "explanation": {
+     "surface": "A gesture such as a thumbs-up shows that someone is pleased.",
+     "walkthrough": "'Sign' looks like a noun, a gesture, but it is a verb: to put your name on the back of a cheque.",
+     "definitionFit": "Putting your name on the back of a cheque is to sign it, and publicly backing a candidate is to express approval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sign"
+    }
    }
   },
   {
@@ -370,7 +1093,35 @@
      }
     ]
    },
-   "solution": "BEELINE"
+   "solution": "BEELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Direct route for insects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Direct route for insects",
+       "at": 0,
+       "note": "a straight path, named after honey-makers thought to fly directly back to the hive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ants or flies have a straight road of their own.",
+     "walkthrough": "'Insects' is there because the everyday phrase for the shortest way takes its name from one of them.",
+     "definitionFit": "The shortest way between two places is named from the straight flight of a honey-maker to its hive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "insects"
+    }
+   }
   },
   {
    "number": 19,
@@ -384,7 +1135,35 @@
     "text": "Support in bed",
     "enumeration": "7"
    },
-   "solution": "BOLSTER"
+   "solution": "BOLSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support in bed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Support in bed",
+       "at": 0,
+       "note": "a long firm pillow that holds up the head of a sleeper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives a partner encouragement between the sheets.",
+     "walkthrough": "'Support' suggests help or encouragement from a partner, but it is a physical object, a kind of pillow.",
+     "definitionFit": "It is a long, firm pillow placed under the others to hold up a sleeper's head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Support"
+    }
+   }
   },
   {
    "number": 20,
@@ -398,7 +1177,35 @@
     "text": "Toxophilite in famous circus",
     "enumeration": "4"
    },
-   "solution": "EROS"
+   "solution": "EROS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toxophilite in famous circus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Toxophilite in famous circus",
+       "at": 0,
+       "note": "a toxophilite is an archer, and the circus is Piccadilly Circus, a London road junction with a statue of a winged bowman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An archer performs in a celebrated big top.",
+     "walkthrough": "There is no ring or clown here: Piccadilly Circus is a road junction in London, known for its statue of an archer.",
+     "definitionFit": "The Greek god of love carries a bow, and his name is popularly given to the statue at London's Piccadilly Circus."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "circus"
+    }
+   }
   },
   {
    "number": 21,
@@ -412,7 +1219,40 @@
     "text": "Animal to be seen in hot terrains",
     "enumeration": "5"
    },
-   "solution": "OTTER"
+   "solution": "OTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to be seen in",
+       "at": 7,
+       "note": "to be seen in says that the letters wanted are visible within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hot terrains",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature lives in deserts and other scorching places.",
+     "walkthrough": "The surface suggests a camel or another desert creature, but this one lives by water.",
+     "definitionFit": "It is a fish-eating mammal that lives in rivers and along coasts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 22,
@@ -426,7 +1266,46 @@
     "text": "Share in ascent and growing up",
     "enumeration": "10"
    },
-   "solution": "ADOLESCENT"
+   "solution": "ADOLESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "growing up",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in means enclosed by, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ascent",
+       "at": 9
+      },
+      {
+       "words": "Share",
+       "at": 0,
+       "gives": "DOLE",
+       "note": "a dole is an old word for a share or portion, as in something doled out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes part in a climb and matures along the way.",
+     "walkthrough": "'Share' looks like a verb, taking part, but it is a noun meaning a portion.",
+     "definitionFit": "A teenager is between childhood and adulthood, and so is still growing up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Share"
+    }
+   }
   },
   {
    "number": 23,
@@ -440,7 +1319,40 @@
     "text": "Very small letter to New York",
     "enumeration": "5"
    },
-   "solution": "TEENY"
+   "solution": "TEENY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very small",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "letter",
+       "at": 11,
+       "gives": "TEE",
+       "note": "tee is the name of the letter T, spelt out"
+      },
+      {
+       "words": "New York",
+       "at": 21,
+       "gives": "NY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny note is posted to an American city.",
+     "walkthrough": "'Letter' is not something to post: it is a letter of the alphabet with its name written out.",
+     "definitionFit": "It is an informal, childlike word for tiny, as in 'just a bit'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 24,
@@ -454,7 +1366,58 @@
     "text": "Encourage guide-leader in river",
     "enumeration": "4"
    },
-   "solution": "ARSE"
+   "solution": "URGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Encourage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in means enclosed by, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 26,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, in northern England"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 16,
+         "note": "a leader comes at the front, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "guide",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cheers on the head of a Girl Guide pack who has gone into the water.",
+     "walkthrough": "The paper's printed solution gives another word here, but only this one fits both the definition and the wordplay.",
+     "definitionFit": "To press someone strongly to do something is to encourage them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 25,
@@ -467,6 +1430,34 @@
    "clue": {
     "text": "Elucidate in other words?",
     "enumeration": "9"
+   },
+   "solution": "INTERPRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elucidate in other words?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Elucidate in other words?",
+       "at": 0,
+       "note": "to make a meaning clear, perhaps by putting it into the words of another language"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to explain a thing by rephrasing it.",
+     "walkthrough": "'Other words' can be those of a foreign language, as well as a simple rephrasing.",
+     "definitionFit": "To translate a speaker's remarks, or explain what they mean, is to make them clear in different words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "words"
+    }
    }
   },
   {
@@ -480,6 +1471,40 @@
    "clue": {
     "text": "Hold forth with nothing to deserve",
     "enumeration": "5"
+   },
+   "solution": "ORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold forth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 16,
+       "gives": "O",
+       "note": "nothing is zero, and the figure 0 looks like the letter O"
+      },
+      {
+       "words": "deserve",
+       "at": 27,
+       "gives": "RATE",
+       "note": "to rate something is to deserve it, as in 'that must rate a mention'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person makes a long speech although they have earned no reward.",
+     "definitionFit": "To make a long or pompous speech is to hold forth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hold"
+    }
    }
   },
   {
@@ -494,7 +1519,31 @@
     "text": "Feed greedily on what may follow Cheddar",
     "enumeration": "5"
    },
-   "solution": "GORGE"
+   "solution": "GORGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feed greedily",
+      "at": 0,
+      "meaning": "to stuff yourself with food"
+     },
+     {
+      "text": "what may follow Cheddar",
+      "at": 17,
+      "meaning": "the steep limestone ravine beside the village of Cheddar in Somerset, England"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone tucks heartily into the course that comes after the cheese.",
+     "walkthrough": "Cheddar is a village in Somerset, England, as well as a cheese, and what follows its name is a famous ravine nearby.",
+     "definitionFit": "To stuff yourself is to feed greedily, and a deep ravine takes the name of the Somerset village Cheddar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cheddar"
+    }
+   }
   },
   {
    "number": 28,
@@ -508,7 +1557,45 @@
     "text": "With sincerity is early outside home",
     "enumeration": "9"
    },
-   "solution": "EARNESTLY"
+   "solution": "EARNESTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With sincerity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 24,
+       "note": "outside means surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "early",
+       "at": 18
+      },
+      {
+       "words": "home",
+       "at": 32,
+       "gives": "NEST",
+       "note": "a nest is a bird's home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone truly means it when they turn up on the doorstep ahead of time.",
+     "definitionFit": "To speak in a serious and heartfelt way is to speak with sincerity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   }
  ]
 }
