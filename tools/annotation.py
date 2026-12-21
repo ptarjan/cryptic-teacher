@@ -1441,13 +1441,21 @@ def cryptic_wp_for_bare_def(m, clue):
     return out
 
 
-def double_def_for_phrase_recut(m, clue, enumeration):
+#: Words that make a note talk about the wordplay or the reading, or comment on the def, not say what
+#: the words mean: such a note is not reused as the note of a definition.
+_META_NOTE = re.compile(r"\b(?:phrases?|read|reads|reading|cut|cuts|split|divide[sd]?|clues?|says?|said|"
+                        r"wordplay|letters?|described|describes|two (?:short )?words)\b", re.I)
+
+
+def double_def_for_phrase_recut(m, clue, enumeration, answer=None):
     """The model clue `m` with a `phrase` reading that cuts the answer where the enumeration does
     (validate_shape_ops.phrase_recut) written as the double definition the refusal asks for: `def` a
-    list of the one def and the phrase's clue words, in clue order, `wp` dropped, and the notes the
-    submission already gives for those two stretches (nothing written). None unless the shape is
-    unambiguous: the whole `wp` is that one phrase with no indicator, one plain `def`, both stretches
-    found once in the clue and apart, each with its own non-empty note. Else the refusal stands."""
+    list of the one def and the phrase's clue words, in clue order, `wp` dropped, each with a note the
+    submission already gives (nothing written). The phrase words keep their own note; the def, with no
+    note of its own, takes the clue's `definitionFit` (how that def means the answer), which stays where
+    it is. A note that talks about the wordplay or the reading (_META_NOTE) or names the answer is not
+    reused. None unless the shape is unambiguous: the whole `wp` is that one phrase with no indicator,
+    one plain `def`, both stretches found once in the clue and apart. Else the refusal stands."""
     if not isinstance(m, dict) or not isinstance(m.get("wp"), str) or not isinstance(clue, str):
         return None
     if any(m.get(k) for k in ("wordplaySource", "wordplayOnly", "definedByPreamble", "alteration")):
@@ -1471,22 +1479,31 @@ def double_def_for_phrase_recut(m, clue, enumeration):
     low = clue.lower()
     spans = []
     for text in (d, words):
-        i = low.find(text.lower().strip(" ?!.,"))
-        if i < 0 or low.count(text.lower().strip(" ?!.,")) != 1:
+        core = text.lower().strip(" ?!.,")
+        i = low.find(core)
+        if i < 0 or low.count(core) != 1:
             return None
-        spans.append((i, i + len(text.strip(" ?!.,")), text))
+        spans.append((i, i + len(core), text))
     spans.sort()
     if spans[0][1] > spans[1][0]:
         return None
-    kept = {}
-    for _, _, text in spans:
-        found = [v for k, v in notes.items() if _letters(k) == _letters(text) and isinstance(v, str) and v.strip()]
-        if len(found) != 1:
-            return None
-        kept[text] = found[0]
+
+    def usable(note):
+        return (isinstance(note, str) and note.strip() and not _META_NOTE.search(note)
+                and not (answer and re.search(r"\b" + r"\W*".join(map(re.escape, _letters(answer).lower())) + r"\b",
+                                              note.lower())))
+
+    def note_of(text):
+        found = [v for k, v in notes.items() if _letters(k) == _letters(text) and v]
+        return found[0] if len(found) == 1 else None
+
+    gloss = m.get("definitionFit")
+    kept = {words: note_of(words), d: note_of(d) or (gloss if isinstance(gloss, str) else None)}
+    if not all(usable(v) for v in kept.values()):
+        return None
     out = {k: v for k, v in m.items() if k not in ("wp", "andLit")}
     out["def"] = [t for _, _, t in spans]
-    out["notes"] = kept
+    out["notes"] = {t: kept[t] for _, _, t in spans}
     return out
 
 

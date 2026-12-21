@@ -1801,7 +1801,8 @@ def mend_phrase_recut(path, pending):
         if not (annotation.is_model(a) and eid in by_id):
             continue
         clue = by_id[eid].get("clue") or {}
-        mended = annotation.double_def_for_phrase_recut(a, clue.get("text"), clue.get("enumeration"))
+        mended = annotation.double_def_for_phrase_recut(a, clue.get("text"), clue.get("enumeration"),
+                                                           by_id[eid].get("solution"))
         if mended:
             a.clear()
             a.update(mended)
