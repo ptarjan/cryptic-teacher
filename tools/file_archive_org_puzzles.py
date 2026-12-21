@@ -23554,11 +23554,67 @@ def _held_spelling(whole, part):
     return " ".join(words)
 
 
-def _held_conflicts(whole, part):
+def _held_conflicts(whole, part, printed=None):
     """Whether `whole` has a known word where `part` holds another known word a letter off: the readers' word against the filed one, which of
-    them is the print is not told by the cached lines, so the clue is not laid (it stays as held, for a reread)."""
+    them is the print is not told by the cached lines, so the clue is not laid (it stays as held, for a reread). With `printed`
+    (relay_printed: HELD_GONE) only where a reader prints the held word itself: a held word neither reader prints is the damaged copy's."""
     words = whole.split()
-    return any(_known(words[k].lower()) for k, _ in _held_swaps(whole, part))
+    return any(_known(words[k].lower()) and (printed is None or _squeeze(h) in printed) for k, h in _held_swaps(whole, part))
+
+
+#: HELD_GONE (relaid_clues, read-time, any paper; no scan, solution or key reads it). RELAY refused a clue it had laid from two readers' lines
+#: whenever the held copy held a word the laid clue lacks (_holds_words) or a known word a letter off (_held_conflicts), though the held copy
+#: is the damaged one: 107 of 660 cut clues on 336 held pages (12-20, heldcut_NOTES.md), the held words fragments ("ab" for "about it"), a
+#: split word ("be hind"), neighbour words glued in ("artist's model?") or words lost, while the print (small crops of 12) was the relay's.
+#: Rule: a held word the laid clue lacks (the held words laid out as _holds_words does, or the held letters being the laid clue's first
+#: letters) is the damaged copy's when NEITHER of the two readers prints it in any line of the clue's own lines (relay_printed); a reader
+#: printing it keeps the clue as held. The relay's own conditions (two readers' settled lines, a count that fills the light) stand.
+HELD_GONE = True
+
+
+def relay_printed(readers, number, head):
+    """{squeezed words} the readers' lines of clue `number` (first letters `head`) print, in any variant of any line of the clue's chain, both
+    readers' (_relay_chain); None where a reader has no chain."""
+    out = set()
+    for w in readers[:2]:
+        chain = _relay_chain(w, number, head)
+        if chain is None:
+            return None
+        for variants in chain:
+            for v in variants:
+                body = _line_words(v[4])[3] or re.sub(r"^\W*\d{1,2}\W*", "", v[4]).split()
+                out |= {_squeeze(t) for t in body if _squeeze(t)}
+    # every window's line that opens on the clue's number, either reader's, cut at a window's edge or not: a held word any of them prints is
+    # a word the print may hold (sundaytimes-1977 "wanted, or" stood in a window's first line the chain's furthest-right variant had lost)
+    for by in _cut_lines(readers[:2]):
+        for ws, _, _, _, _ in by.get(number, ()):
+            out |= set(ws)
+    return out
+
+
+def _held_gone(whole, part, printed):
+    """Whether every word of the held clue `part` that `whole` (laid from the readers' lines) lacks is one the readers do not print
+    (`printed`, relay_printed's), in `whole`'s order otherwise: the held letters read as one run are the laid clue's first letters (a split
+    or cut word), or each held word is a laid word (_holds_words' matching) or a word no reader prints."""
+    if not HELD_GONE or printed is None:
+        return False
+    laid = [_squeeze(w) for w in whole.split() if _squeeze(w)]
+    held = [_squeeze(w) for w in part.split() if _squeeze(w)]
+    # a word the laid clue has that the held clue lacks is a word of the language: both readers may share a slip ("Cominonwealth"), and
+    # where the held word is the right one nothing cached says so
+    if any(not w.isdigit() and not _known(re.sub(r"'?s?$", "", w)) and not _known(w) for w in laid if w not in held):
+        return False
+    if not held or not laid or "".join(laid).startswith("".join(held)):
+        return bool(held and laid)
+    at = 0
+    for w in held:
+        k = next((k for k in range(at, len(laid)) if w == laid[k] or len(w) > 1 and (
+            laid[k].endswith(w) or len(laid[k]) > 2 and ocr_clues.within_one(w, laid[k]))), None)
+        if k is not None:
+            at = k + 1
+        elif w in printed:
+            return False
+    return True
 
 
 def relaid_clues(d, hit, puzzle, cut):
@@ -23580,10 +23636,12 @@ def relaid_clues(d, hit, puzzle, cut):
         cells = sum((by.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in by) or e.get("length")
         new = relaid_text(readers, e["number"], _squeeze(text)[:8], cells) if text.strip() and cells else None
         conflict = False
+        printed = relay_printed(readers, e["number"], _squeeze(text)[:8]) if new and HELD_GONE else None
         if new:
-            conflict = _held_conflicts(new, text)
+            conflict = _held_conflicts(new, text, printed)
             new = _held_spelling(new, text)
-        if conflict or not new or suspect(new, printed=()) or not _holds_words(new, text) or _relay_doubt(new, text) or _repeats(new, text):
+        if conflict or not new or suspect(new, printed=()) or not (_holds_words(new, text) or _held_gone(new, text, printed)) \
+                or _relay_doubt(new, text) or _repeats(new, text):
             continue
         if new == text:
             done.append(lid)  # the held words are the whole clue: nothing of it is cut
