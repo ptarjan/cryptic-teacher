@@ -1280,6 +1280,191 @@ def skipped_number(ws):
     return [*ws, *add]
 
 
+#: Set by a Jumbo reader once its grid is read ({"11-down": 9, ...}, the lights' lengths): figures() then puts back a clue number
+#: the OCR garbled where the grid says which number it is (mend_grid_numbers). None for every other reader.
+GRID_LENGTHS = None
+#: False while a Jumbo page is read the first time (gale_jumbo_read.read_page_numbered): figures() then leaves the numbers of its readings
+#: as read, and the mend of mend_grid_numbers is kept for the second attempt at the lights the first left blank.
+FIGURES_MEND = True
+#: A clue number read as a letter, or a digit short ("11" read "1", "51" read "5").
+NUMBER_LOOKS = {"I": "1", "l": "1", "|": "1", "i": "1", "S": "5", "s": "5", "O": "0", "B": "8", "Z": "2", "G": "6"}
+HEADING_WORD = re.compile(r"^\W*(across|down)\W*$", re.IGNORECASE)
+
+
+def number_misread(token, n):
+    """Whether `token` is a plausible misreading of clue number `n`: its letters read as the digits they look like
+    (NUMBER_LOOKS) give n, or give n with one digit lost."""
+    t = re.sub(r"^\W+|\W+$", "", token)
+    if not t or len(t) > 2:
+        return False
+    t = "".join(NUMBER_LOOKS.get(c, c) for c in t)
+    s = str(n)
+    return t == s or (len(s) == 2 and t in (s[0], s[1]))
+
+
+def printed_count(texts):
+    """The length a clue's last printed count "(5-4)", "(4,4)" adds up to in `texts`, else None."""
+    found = re.findall(r"\(\s*(\d{1,2}(?:\s*[,.\-\u2013\u2014]\s*\d{1,2})*)\s*\)", " ".join(texts))  # the last: a clue's words may be misordered
+    return sum(int(d) for d in re.findall(r"\d{1,2}", found[-1])) if found else None
+
+
+#: How far, in line heights, a clue number's right edge may stand from its column's (page_lists: the numbers are set to one right edge).
+NUMBER_COLUMN_EDGE = 0.6
+#: A clue number's box is at least this share of a line tall: a box of a pixel or two is a speck's (the OCR's own mistake).
+SPECK_HEIGHT = 0.5
+STRAY_LETTER = re.compile(r"[B-HJ-NP-Zb-hj-np-z]|\W")
+#: A token that may be a clue number read badly: one or two digits or look-alike letters.
+NUMBER_TOKEN = re.compile(r"\W{0,2}[\dIl|iSsOBZG]{1,2}[.,]?")
+
+
+class _Numbers:
+    """The clue numbers of a list of page words `words`, with the grid's `lengths`: what mend_grid_numbers' passes ask."""
+
+    def __init__(self, words, lengths):
+        self.words, self.lengths = words, lengths
+        self.speck = SPECK_HEIGHT * line_height(words)
+        self.keys = {d: sorted(int(k.split("-")[0]) for k in lengths if k.endswith("-" + d)) for d in ("across", "down")}
+        self.exact = sorted((w for w in words if re.fullmatch(r"\d{1,2}[.,]?", w[4]) and self.digit_tall(w)), key=lambda w: w[1])
+
+    def digit_tall(self, w):
+        """Whether `w`'s box is a figure's: the OCR gives some numbers a box a pixel or two across ("4" at (50, 234, 51, 235)),
+        its place no clue number's."""
+        return w[3] - w[1] >= self.speck
+
+    @staticmethod
+    def stop(w):
+        return w[4][-1] if w[4][-1:] in (".", ",") else ""
+
+    def in_column(self, w, h):
+        """The numbers read right whose right edge stands where `w`'s does (page_lists: the numbers are set to one right edge)."""
+        return [o for o in self.exact if o is not w and abs(o[2] - w[2]) <= NUMBER_COLUMN_EDGE * h and abs(o[1] - w[1]) <= 25 * h]
+
+    def opens_line(self, w, h):
+        """No word just to the left of `w` on its line: a clue number starts its line (page_lists)."""
+        return not any(o is not w and -0.2 * h <= w[0] - o[2] < 2 * h and abs((o[1] + o[3]) / 2 - (w[1] + w[3]) / 2) < h / 2 for o in self.words)
+
+    def clue_count(self, w, below_y, h, x_end):
+        """The count printed in the clue that opens right of `w` and runs down to `below_y`."""
+        got = sorted((o for o in self.words if o[0] >= w[2] - 5 and o[0] < x_end and w[1] - h / 2 <= o[1] < below_y - h / 2),
+                     key=lambda o: o[1] + o[3])
+        lines = []
+        for o in got:  # in the order of their heights, each line left to right
+            if lines and (o[1] + o[3]) / 2 - lines[-1][0] < h / 2:
+                lines[-1][1].append(o)
+            else:
+                lines.append(((o[1] + o[3]) / 2, [o]))
+        return printed_count([x[4] for _, line in lines for x in sorted(line)])
+
+    def pick(self, a, b, tok_ok, w, h, x_end):
+        """The one number the grid has between the numbers `a` and `b` (None: the list's end or start) that `tok_ok` takes for
+        `w`'s and whose light's length the clue's count is; None where there are none or two directions give two."""
+        found = {}
+        if a is not None and b is not None and any(HEADING_WORD.match(o[4]) and a[1] < o[1] < b[1] for o in self.words):
+            return None  # two lists stood one over the other (a strip of columns): their numbers are no neighbours
+        for d, ns in self.keys.items():
+            if a is not None and int(re.sub(r"\D", "", a[4])) not in ns:
+                continue
+            lo = int(re.sub(r"\D", "", a[4])) if a else 0
+            hi = int(re.sub(r"\D", "", b[4])) if b else None
+            if hi is not None and hi not in ns:
+                continue
+            between = [n for n in ns if n > lo and (hi is None or n < hi)]
+            if len(between) == 1 and tok_ok(between[0]) and self.clue_count(w, b[1] if b else w[1] + 12 * h, h, x_end) == self.lengths.get(f"{between[0]}-{d}"):
+                found[d] = between[0]
+        return next(iter(found.values())) if len({*found.values()}) == 1 else None
+
+
+def _read_numbers(words, lengths):
+    """`words` with a token that opens a line in a column of clue numbers, a plausible misreading of n (number_misread), n
+    being the one number of its direction the grid has between the column's numbers above and below it and the clue's printed
+    count the length of light n, put right. A number keeps the stop it was read with."""
+    g = _Numbers(words, lengths)
+    out = list(words)
+    for i, w in enumerate(words):
+        h = w[3] - w[1]
+        if not g.digit_tall(w) or not NUMBER_TOKEN.fullmatch(w[4]) or not g.opens_line(w, h):
+            continue
+        col = g.in_column(w, h)
+        above = [o for o in col if o[3] <= w[3] and o[1] < w[1]]
+        below = [o for o in col if o[1] > w[1] and o[3] > w[3]]
+        if not above or not below or len(above) + len(below) < 2:
+            continue
+        n = g.pick(above[-1], below[0], lambda n, t=w[4]: number_misread(t, n), w, h, w[2] + 22 * h)
+        if n is not None and f"{n}{g.stop(w)}" != w[4]:
+            out[i] = (*w[:4], f"{n}{g.stop(w)}")
+    return out
+
+
+def _drop_marks(words, lengths):
+    """`words` without the stray marks a number read right opens its clue on ("15 D b t " vault"): the number is the grid's only
+    one between its neighbours and the count the light's, so the marks go and the line opens on a word (page_lists' start
+    test). Two marks or more, or a mark that is no letter: a lone capital is a word's initial ("18 W Churchill's post-war successor")."""
+    g = _Numbers(words, lengths)
+    drop = set()
+    for i, w in enumerate(words):
+        if not re.fullmatch(r"\d{1,2}[.,]?", w[4]):
+            continue
+        h, n = w[3] - w[1], int(re.sub(r"\D", "", w[4]))
+        if not g.digit_tall(w) or not g.opens_line(w, h):
+            continue
+        line = sorted((o for o in range(len(words)) if o != i and words[o][0] > w[2] - 5 and words[o][0] - w[2] < 3 * h
+                       and abs((words[o][1] + words[o][3]) / 2 - (w[1] + w[3]) / 2) < h / 2), key=lambda o: words[o][0])
+        run = []
+        for o in line:
+            if STRAY_LETTER.fullmatch(words[o][4]) and words[o][4] not in ("A", "I", "O"):
+                run.append(o)
+            else:
+                break
+        if not run or (len(run) == 1 and words[run[0]][4].isalpha()):
+            continue
+        col = g.in_column(w, h)
+        above = [o for o in col if o[1] < w[1]]
+        below = [o for o in col if o[1] > w[1]]
+        if above and below and g.pick(above[-1], below[0], lambda m, n=n: m == n, w, h, w[2] + 22 * h) == n:
+            drop.update(run)
+    return [o for k, o in enumerate(words) if k not in drop]
+
+
+def _first_number(words, lengths):
+    """`words` with the first clue of a list whose number was not read given it: the lines under a DOWN / ACROSS heading, over the
+    column's first number, the grid's first number of that direction with one number between it and the first. The token in the
+    number column there, if one stands (a letter read for a digit), is put right; else the number goes in before the clue's words."""
+    g = _Numbers(words, lengths)
+    out = list(words)
+    for hd in (o for o in words if HEADING_WORD.match(o[4])):
+        h = hd[3] - hd[1]
+        d = "across" if re.sub(r"^\W+", "", hd[4]).lower().startswith("a") else "down"
+        under = [o for o in g.exact if o[1] > hd[3] and o[1] - hd[3] < 12 * h and abs(o[0] - hd[0]) < 12 * h]
+        if not under or not g.keys[d]:
+            continue
+        first = min(under, key=lambda o: o[1])
+        n0 = g.keys[d][0]
+        if [n for n in g.keys[d] if n < int(re.sub(r"\D", "", first[4]))] != [n0] or int(re.sub(r"\D", "", first[4])) not in g.keys[d]:
+            continue
+        lines = [o for o in words if first[2] - 5 <= o[0] and hd[3] < o[1] < first[1] - h / 2 and o[0] - first[2] < 4 * h and o[0] < first[2] + 22 * h]
+        at = [o for o in words if hd[3] < o[1] < first[1] - h / 2 and abs(o[2] - first[2]) <= NUMBER_COLUMN_EDGE * h and o[0] < first[2] - 5]
+        if not lines or len(at) > 1:
+            continue
+        top = min(o[1] for o in lines)
+        if g.clue_count((first[0], top, first[2] - 1, first[3], ""), first[1], h, first[2] + 22 * h) != g.lengths.get(f"{n0}-{d}"):
+            continue
+        if at:
+            if NUMBER_TOKEN.fullmatch(at[0][4]) and number_misread(at[0][4], n0) and at[0] in out:
+                out[out.index(at[0])] = (*at[0][:4], f"{n0}{g.stop(first)}")
+            continue
+        out.insert(min(out.index(o) for o in lines if o in out), (first[0], top, first[2], top + h, f"{n0}{g.stop(first)}"))
+    return out
+
+
+def mend_grid_numbers(words, lengths):
+    """`words` with a clue number the OCR garbled put back in digits where the GRID says what it is (_read_numbers), the stray
+    marks a number opens its clue on dropped (_drop_marks, on the numbers as put right) and a first clue that lost its number
+    given it (_first_number). One reading only: a token or a line where two directions give two answers is left."""
+    for step in (_read_numbers, _drop_marks, _first_number):
+        words = step(words, lengths)
+    return words
+
+
 def headed_columns(words):
     """[across lines, down lines] cut at the gutters, read left to right
     from the column the ACROSS heading is in (its clue numbers' edge, which
@@ -1782,7 +1967,7 @@ def figures(words):
             w = (int(w[2] - NUMBER_WIDTH * len(w[4]) * (w[3] - w[1])), *w[1:])
         w = (*w[:4], GLUED_GROUP.sub(r"\1 ", clue_text.tidy_ocr_clues(w[4], scope="piece")))
         out.append(w)
-    return out
+    return mend_grid_numbers(out, GRID_LENGTHS) if GRID_LENGTHS and FIGURES_MEND else out
 
 
 def bands(box, located):

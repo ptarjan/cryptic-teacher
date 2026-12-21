@@ -214,6 +214,8 @@ def read_done(row):
         return False  # a corrected write read before each clue's line was asked its list (ORIGIN_FIX)
     if page_lists_due(row):
         return False  # read with lights whose list was not found, before the page's own columns told the Concise's lists (PAGE_LISTS)
+    if number_due(row):
+        return False  # read before a garbled clue number was put back where the grid's numbering and the clue's count allow one reading (NUMBER_GRID)
     if pick_due(row):
         return False  # read before the Concise's lists were told from the cryptic's by the page's own facts (PICK_FIX)
     if position_due(row):
@@ -255,6 +257,32 @@ def pick_names():
 def pick_due(row):
     """Whether a ledger row is a read PICK_FIX is due on (see PICK_FIX)."""
     return bool(row and row.get("pickFix", 0) < PICK_FIX and not row.get("failed") and row.get("file") in pick_names())
+
+
+#: NUMBER_GRID 1: the OCR garbles a clue number of a Jumbo's list ("11" read "I" or "1", "51" read "5", "17" read "[7"), and the line
+#: then joins the clue above it or reads as no clue at all. Where the grid's numbering has one number of the direction between the
+#: numbers read above and below, and the clue's printed count is the length of that light, the token is put right
+#: (gale_listener.mend_grid_numbers, run on the page's words and on every enlarged reading of a column or crop). The rows of
+#: NUMBER_FILE (a committed list nothing writes) without numberGrid are due, whatever their other stamps.
+NUMBER_GRID = 1
+NUMBER_FILE = ROOT / "tools" / "data" / "jumbo_number_grid.json"
+_NUMBER_NAMES = None
+
+
+def number_names():
+    """The bare GALE_*.pdf names NUMBER_GRID is due on (NUMBER_FILE; none when it is missing)."""
+    global _NUMBER_NAMES
+    if _NUMBER_NAMES is None:
+        try:
+            _NUMBER_NAMES = frozenset(json.loads(NUMBER_FILE.read_text()))
+        except (OSError, ValueError):
+            _NUMBER_NAMES = frozenset()
+    return _NUMBER_NAMES
+
+
+def number_due(row):
+    """Whether a ledger row is a read NUMBER_GRID is due on (see NUMBER_GRID)."""
+    return bool(row and row.get("numberGrid", 0) < NUMBER_GRID and not row.get("failed") and row.get("file") in number_names())
 
 
 #: MASK_FIX due: the pages of MASK_FILE (tools/data/jumbo_concise_columns.json, the filed puzzles clue_cutoff's concise
@@ -2855,6 +2883,38 @@ def read_page(path, store=STORE, asker=None, supplied=False, masked=False):
         return read_one_page(path, store, asker, supplied, masked)
     finally:
         gl.page_columns = was
+        gl.GRID_LENGTHS = None  # NUMBER_GRID: every other reader of gale_listener reads without a grid's numbering
+
+
+def merge_second_attempt(first, second):
+    """(verdict, puzzle) of NUMBER_GRID's two readings of a page, each a (verdict, puzzle or None): the second reading (every garbled clue number
+    mended) where it leaves fewer lights blank, each light the first reading laid with a clue kept as the first laid it; else the first."""
+    (v1, p1), (v2, p2) = first, second
+    if p1 is None or p2 is None or v2.get("refused") or len(v2.get("blank") or []) >= len(v1.get("blank") or []):
+        return v1, p1
+    placed = {f"{e['number']}-{e['direction']}": e for e in p1.get("entries", []) if (e.get("clue") or {}).get("text")}
+    for e in p2.get("entries", []):
+        was = placed.get(f"{e['number']}-{e['direction']}")
+        if was is not None:
+            e["clue"] = was["clue"]
+    return {**v2, "numberAttempt": sorted(set(v1.get("blank") or []) - set(v2.get("blank") or []))}, p2
+
+
+def read_page_numbered(path, store=STORE, asker=None):
+    """(verdict, puzzle or None) of one saved page read twice where the first reading leaves a light blank (NUMBER_GRID): first as the OCR
+    gave the clue numbers, then with every garbled number put back where the grid says which (gale_listener.mend_grid_numbers on every
+    reading of a column), and the second kept for the lights the first left blank only (merge_second_attempt). The VLM's replies are cached
+    by image, so the second reading asks nothing the first asked."""
+    import gale_listener as gl
+    extra = [] if asker is None else [asker]
+    gl.FIGURES_MEND = False
+    try:
+        first = read_page(path, store, *extra)
+    finally:
+        gl.FIGURES_MEND = True
+    if first[1] is None or not first[0].get("blank"):
+        return first
+    return merge_second_attempt(first, read_page(path, store, *extra))
 
 
 def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
@@ -2866,6 +2926,7 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     import archive_org_jumbo as aj
     import trove_grid
     img, cite = gi.images(path)[0]
+    gl.GRID_LENGTHS = None  # set again once this page's grid is read
     verdict = {"file": path.name}
     cited = cite_of(cite)
     if not cited:
@@ -2907,6 +2968,7 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     verdict["listFix"] = LIST_FIX
     verdict["hangFix"] = HANG_FIX
     verdict["pickFix"] = PICK_FIX
+    verdict["numberGrid"] = NUMBER_GRID
     verdict["positionFix"] = POSITION_FIX
     verdict["headsFix"] = CRYPTIC_HEADS_FIX  # the headings are supplied on every read now (cut_blocks)
     verdict["titleFix"] = TITLE_FIX
@@ -2935,6 +2997,8 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     blocks = cut_blocks(True)
     # The grid's light lengths give the vote a count for a clue whose own the OCR lost.
     lengths = {f"{n}-{d}": len(cells) for (n, d), cells in aj.rg.light_cells(g).items()}
+    gl.GRID_LENGTHS = lengths  # NUMBER_GRID: figures() puts back a clue number the OCR garbled where the grid says which
+    page_ws = gl.mend_grid_numbers(page_ws, lengths)
     headed = bool(blocks)
     if headed:
         read, laid = gl.times_read(blocks, lengths)
@@ -3130,7 +3194,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
     if not path.exists() or read_done(before):
         return "current"
     try:
-        verdict, puzzle = read_page(path, store)
+        verdict, puzzle = read_page_numbered(path, store)
     except Exception as e:  # any raise: the page stays due (read_done) until CRASH_LIMIT attempts
         if scan_queue.vlm_down(e):
             raise  # the VLM is down: a deferral, nothing recorded
