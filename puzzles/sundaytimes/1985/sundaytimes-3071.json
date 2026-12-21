@@ -19,6 +19,9 @@
   "model": "opus",
   "date": "2026-12-05",
   "check": "30 entries, 61 crossings, 0 conflicts",
+  "reopened": {
+   "11-across": "ELSE"
+  },
   "looked": {
    "1-across": {
     "answer": "SWEETTOOTH",
@@ -63,7 +66,8 @@
    "11-across": {
     "answer": "CLUE",
     "sure": 66,
-    "flag": true
+    "flag": true,
+    "now": "CLUE"
    },
    "18-across": {
     "answer": "OPENED",
@@ -536,11 +540,11 @@
     "text": "What more do you want than this?",
     "enumeration": "4"
    },
-   "solution": "ELSE",
+   "solution": "CLUE",
    "annotation": {
     "definitions": [
      {
-      "text": "What more do you want than this",
+      "text": "What more do you want than this?",
       "at": 0
      }
     ],
@@ -550,17 +554,19 @@
       {
        "words": "What more do you want than this",
        "at": 0,
-       "note": "the question asks for anything further, and one short word can stand in for 'more' after 'What'"
+       "note": "'this' points at the very line being read, which is all the help a solver is given towards an answer"
       }
      ]
     },
     "explanation": {
-     "walkthrough": "It sounds like an exasperated remark to someone never satisfied. Take it as a question about language: which word could replace 'more' after 'What'?",
-     "definitionFit": "'What more do you want?' can be asked with this word in place of 'more', meaning in addition."
+     "surface": "Someone who has been generous asks an ungrateful person what else could possibly be expected.",
+     "walkthrough": "It sounds like an exasperated reply to somebody greedy. Ask what 'this' refers to: the sentence is talking about itself and its place in the puzzle.",
+     "definitionFit": "The question refers to itself: a printed hint is all a solver gets, and should need, to find an answer."
     },
     "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "more"
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "this"
     }
    }
   },
