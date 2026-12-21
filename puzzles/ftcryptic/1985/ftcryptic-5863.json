@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 26-across",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "INTERN",
    "1-down": "INDUSTRY",
@@ -46,8 +46,18 @@
    "27-down": "OGRE",
    "30-across": "AFLUTTER",
    "31-across": "STINGY"
+  },
+  "looked": {
+   "28-across": {
+    "answer": "PORRIDGE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,10 +68,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "At hone, get rent revision, states doctor",
+    "text": "At home, get rent revision, states doctor",
     "enumeration": "6"
    },
-   "solution": "INTERN"
+   "solution": "INTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "states doctor",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At home",
+       "at": 0,
+       "gives": "IN",
+       "note": "someone at home is in"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "revision",
+         "at": 18,
+         "note": "a revision is a reworking, so the letters it applies to are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rent",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A householder is told by a doctor to have the rent looked at again.",
+     "walkthrough": "'states' looks like a verb, but it is the States: American hospitals use this title for a newly qualified doctor.",
+     "definitionFit": "American hospitals use the word for a junior medic in the first year of training."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "states"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +129,41 @@
     "text": "Great activity in River Test?",
     "enumeration": "8"
    },
-   "solution": "INDUSTRY"
+   "solution": "INDUSTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great activity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "River",
+       "at": 18,
+       "gives": "INDUS",
+       "note": "the Indus is a long river that flows through Pakistan"
+      },
+      {
+       "words": "Test",
+       "at": 24,
+       "gives": "TRY",
+       "note": "to test something is to try it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a lot going on at a trial held on the water.",
+     "walkthrough": "'River Test' is a real river in Hampshire, England, so it looks like one name; split it into two pieces.",
+     "definitionFit": "The word can mean busy, hard work, as in 'a hive of' it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Test"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +177,58 @@
     "text": "Went quickly over road repair, like a sporting Spaniard",
     "enumeration": "8"
    },
-   "solution": "TOREADOR"
+   "solution": "TOREADOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sporting Spaniard",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 13,
+       "note": "in a down answer, one piece over another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Went quickly",
+       "at": 0,
+       "gives": "TORE",
+       "note": "to tear along is to rush, and its past tense is tore"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "repair",
+         "at": 23,
+         "note": "to repair is to put right, so the letters are put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "road",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver sped across roadworks as a Spanish athlete might.",
+     "walkthrough": "The Spaniard's sport is bullfighting.",
+     "definitionFit": "It is a bullfighter, who performs in a Spanish arena."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +242,53 @@
     "text": "Loot puts Virginia in frenzy",
     "enumeration": "6"
    },
-   "solution": "RAVAGE"
+   "solution": "RAVAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 5,
+       "note": "puts says that one piece is to be placed somewhere"
+      },
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in tells you that one part sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "frenzy",
+       "at": 22,
+       "gives": "RAGE",
+       "note": "a frenzy is a wild fury"
+      },
+      {
+       "words": "Virginia",
+       "at": 10,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for the American state of Virginia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stolen goods drive a woman wild.",
+     "walkthrough": "'Virginia' looks like a woman's name but is the American state.",
+     "definitionFit": "Each means to plunder a place, as an invading army does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Virginia"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +302,40 @@
     "text": "Inclination to write church music",
     "enumeration": "8"
    },
-   "solution": "PENCHANT"
+   "solution": "PENCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inclination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "write",
+       "at": 15,
+       "gives": "PEN",
+       "note": "to pen something is to write it"
+      },
+      {
+       "words": "church music",
+       "at": 21,
+       "gives": "CHANT",
+       "note": "plainsong is the unaccompanied singing of a church service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has an urge to compose for the choir.",
+     "definitionFit": "Both words describe a liking or leaning towards something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inclination"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +349,42 @@
     "text": "Fare from Holland forced upwards",
     "enumeration": "4"
    },
-   "solution": "EDAM"
+   "solution": "EDAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fare from Holland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upwards",
+       "at": 25,
+       "note": "in a down answer, upwards means the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forced",
+       "at": 18,
+       "gives": "MADE",
+       "note": "to be forced to do something is to be made to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The price of a trip from the Netherlands has had to rise.",
+     "walkthrough": "'Fare' looks like the price of a ticket, but it is food.",
+     "definitionFit": "Fare is food, and this is a round Dutch cheese with a red coat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fare"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +398,47 @@
     "text": "Gather to meet prisoner over border",
     "enumeration": "8"
    },
-   "solution": "CONVERGE"
+   "solution": "CONVERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gather to meet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 24,
+       "note": "in a down answer, one piece over another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prisoner",
+       "at": 15,
+       "gives": "CON",
+       "note": "a con is a convict"
+      },
+      {
+       "words": "border",
+       "at": 29,
+       "gives": "VERGE",
+       "note": "a verge is an edge, such as the grass strip beside a road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People assemble to greet a captive who has crossed a frontier.",
+     "definitionFit": "People or lines that do this come together at one point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +452,48 @@
     "text": "An apartment? Ring in, it is on the river!",
     "enumeration": "6"
    },
-   "solution": "AFLOAT"
+   "solution": "AFLOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the river",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in tells you that one part sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An apartment",
+       "at": 0,
+       "gives": "AFLAT",
+       "note": "an apartment is a flat, and 'An' gives its article"
+      },
+      {
+       "words": "Ring",
+       "at": 14,
+       "gives": "O",
+       "note": "a ring is a circle, the shape of the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flat hunter is told to phone about a riverside home.",
+     "walkthrough": "'Ring in' looks like a request to telephone.",
+     "definitionFit": "Something on the surface of a river, such as a boat, is held up by the water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +507,29 @@
     "text": "Unsteady gait of rag and bone man",
     "enumeration": "6"
    },
-   "solution": "TOTTER"
+   "solution": "TOTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unsteady gait",
+      "at": 0,
+      "meaning": "a wobbling way of walking"
+     },
+     {
+      "text": "rag and bone man",
+      "at": 17,
+      "meaning": "a British slang word for a collector of old clothes and scrap"
+     }
+    ],
+    "explanation": {
+     "surface": "A scrap collector sways as he walks.",
+     "walkthrough": "A rag and bone man went round British streets buying or collecting junk.",
+     "definitionFit": "One sense is a wobbling walk, and the other is British slang for a scrap dealer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +543,58 @@
     "text": "Trace source of energy in tee-shot",
     "enumeration": "6"
    },
-   "solution": "DERIVE"
+   "solution": "DERIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in tells you that one part sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tee-shot",
+       "at": 26,
+       "gives": "DRIVE",
+       "note": "in golf, the long first stroke played from the tee is a drive"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "source of",
+         "at": 6,
+         "note": "the source of something is where it starts, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "energy",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golf coach works out where the power in an opening stroke comes from.",
+     "walkthrough": "'Trace' is a verb here, as in tracing a word back to Latin.",
+     "definitionFit": "To trace a word to its origin is to show where it comes from, as etymologists do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "source"
+    }
+   }
   },
   {
    "number": 10,
@@ -201,7 +608,35 @@
     "text": "People run it in the hit-parade",
     "enumeration": "8"
    },
-   "solution": "GAUNTLET"
+   "solution": "GAUNTLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People run it in the hit-parade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People run it in the hit-parade",
+       "at": 0,
+       "note": "the parade is two rows of people who hit whoever has to run between them, an old military punishment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people in charge of the pop charts are at work.",
+     "walkthrough": "The hit-parade is an old name for the pop music charts. Here the hits are blows, and 'run' means going on foot.",
+     "definitionFit": "The old punishment made a victim run between two lines of men who struck at them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hit-parade"
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +650,65 @@
     "text": "This Armstrong rested, with companion, on near side of moon",
     "enumeration": "7"
    },
-   "solution": "SATCHMO"
+   "solution": "SATCHMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Armstrong",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 39,
+       "note": "on says that one piece is set against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rested",
+       "at": 15,
+       "gives": "SAT",
+       "note": "someone who sat took the weight off their feet"
+      },
+      {
+       "words": "companion",
+       "at": 28,
+       "gives": "CH",
+       "note": "CH stands for Companion of Honour, a British award"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "near side of",
+         "at": 42,
+         "note": "the near side of a word is the part you reach first, here its first half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "moon",
+         "at": 55
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The astronaut had a break with a crewmate on the lunar surface.",
+     "walkthrough": "The moon points to Neil, the astronaut; the clue wants Louis, the jazz trumpeter, by his nickname.",
+     "definitionFit": "It is the nickname of Louis, the American jazz trumpeter and singer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Armstrong"
+    }
+   }
   },
   {
    "number": 12,
@@ -229,7 +722,30 @@
     "text": "Press sailors for port",
     "enumeration": "8"
    },
-   "solution": "SHANGHAI"
+   "solution": "SHANGHAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Press sailors",
+      "at": 0,
+      "meaning": "to force men to serve on a ship, as the press gangs did"
+     },
+     {
+      "text": "port",
+      "at": 18,
+      "meaning": "a great harbour city in China"
+     }
+    ],
+    "explanation": {
+     "surface": "Sailors are being urged to hand over the fortified wine.",
+     "walkthrough": "'Press' is the press gang's work, and 'port' is neither the drink nor the left side of a ship.",
+     "definitionFit": "The verb means to kidnap men as crew, and the noun is China's largest seaport."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Press"
+    }
+   }
   },
   {
    "number": 13,
@@ -243,7 +759,53 @@
     "text": "Household to put years on chaps?",
     "enumeration": "6"
    },
-   "solution": "MENAGE"
+   "solution": "MENAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Household",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 13,
+       "note": "put says that one piece is to be placed against the other"
+      },
+      {
+       "text": "on",
+       "at": 23,
+       "note": "in an across answer, a piece put on another is attached at its far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chaps",
+       "at": 26,
+       "gives": "MEN",
+       "note": "chaps are fellows, males"
+      },
+      {
+       "words": "years",
+       "at": 17,
+       "gives": "AGE",
+       "note": "the number of years someone has lived"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Domestic life makes the males in the house look older.",
+     "walkthrough": "'put years on' reads as making someone look older; take 'years' alone as one piece, attached to the other.",
+     "definitionFit": "The French word is used in English for the people who live together in one home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 14,
@@ -254,9 +816,72 @@
    },
    "length": 7,
    "clue": {
-    "text": "A nurse perhaps around"
+    "text": "A nurse perhaps around Minehead — Monica, do you say?"
    },
-   "solution": "SURNAME"
+   "solution": "SURNAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monica, do you say?",
+      "at": 34,
+      "note": "said aloud, Monica is close to 'moniker', slang for what a person is called"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 16,
+       "note": "around says that one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 8,
+         "note": "perhaps suggests other possibilities, so the letters may be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A nurse",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 27,
+         "note": "read as 'mine head', it gives the head, or first letter, of 'mine'"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mine",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether Monica is a carer working near a Somerset seaside town.",
+     "walkthrough": "Minehead is a seaside town in Somerset, England. 'do you say' asks you to hear 'Monica' as 'moniker'.",
+     "definitionFit": "Monica sounds like 'moniker', slang for what someone is called, and a family's shared one fits."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Monica"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +895,41 @@
     "text": "Chamber for Othello's retirement",
     "enumeration": "4"
    },
-   "solution": "ROOM"
+   "solution": "ROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chamber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retirement",
+       "at": 22,
+       "note": "retirement is a withdrawal, a going back, so the word is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Othello's",
+       "at": 12,
+       "gives": "MOOR",
+       "note": "Shakespeare's Othello is called the Moor of Venice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's general has a place set aside for when he stops work.",
+     "definitionFit": "A chamber is an old or formal word for part of a house, such as a bedroom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retirement"
+    }
+   }
   },
   {
    "number": 16,
@@ -284,7 +943,61 @@
     "text": "Whip some Conservative leaders love to encourage",
     "enumeration": "7"
    },
-   "solution": "SCOURGE"
+   "solution": "SCOURGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leaders",
+         "at": 23,
+         "note": "the leaders of words are the letters at the front of them"
+        }
+       ],
+       "parts": [
+        {
+         "words": "some",
+         "at": 5
+        },
+        {
+         "words": "Conservative",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 31,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as a round zero"
+      },
+      {
+       "words": "encourage",
+       "at": 39,
+       "gives": "URGE",
+       "note": "to encourage someone to act is to press or egg them on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain Tory chiefs enjoy cheering on the MP in charge of party discipline.",
+     "walkthrough": "In Parliament a Whip is an MP who keeps party members voting in line, but here the word is the lash.",
+     "definitionFit": "Each is a lash, and as a verb each means to flog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Whip"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,7 +1011,57 @@
     "text": "Eg. Galway or Uist, maybe, flat on the outside",
     "enumeration": "8"
    },
-   "solution": "FLAUTIST"
+   "solution": "FLAUTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eg. Galway",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on the outside",
+       "at": 32,
+       "note": "on the outside says that one word is wrapped round another part"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flat",
+       "at": 27
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 20,
+         "note": "maybe suggests uncertainty, so the letters may fall in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Uist",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flat for sale lies somewhere near an Irish city or on a Scottish island.",
+     "walkthrough": "Galway is a city in Ireland and Uist a pair of Scottish islands, but this Galway is Sir James, a musician from Belfast.",
+     "definitionFit": "Sir James Galway is a famous player of a woodwind instrument."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Galway"
+    }
+   }
   },
   {
    "number": 18,
@@ -312,7 +1075,30 @@
     "text": "Security-guard who was Rembrandt's subject after dark",
     "enumeration": "8"
    },
-   "solution": "WATCHMAN"
+   "solution": "WATCHMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Security-guard",
+      "at": 0,
+      "meaning": "someone paid to keep an eye on a building"
+     },
+     {
+      "text": "who was Rembrandt's subject after dark",
+      "at": 15,
+      "meaning": "Rembrandt's most famous painting, The Night Watch, shows a company of guards"
+     }
+    ],
+    "explanation": {
+     "surface": "An employee sat for a Dutch painter once the sun had gone down.",
+     "walkthrough": "'after dark' stands for the 'Night' in the English title of Rembrandt's group portrait of an Amsterdam militia.",
+     "definitionFit": "One is a person who guards premises; the other is a member of the militia in The Night Watch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "subject"
+    }
+   }
   },
   {
    "number": 19,
@@ -326,7 +1112,40 @@
     "text": "Hardy bit into such a cake",
     "enumeration": "8"
    },
-   "solution": "BIRTHDAY"
+   "solution": "BIRTHDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a cake",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 10,
+       "note": "into can signal a change, as when one thing turns into another, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hardy bit",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The comedian Oliver, or the novelist Thomas, takes a mouthful of something sweet.",
+     "walkthrough": "'bit into' reads as took a mouthful, but only 'bit' supplies letters.",
+     "definitionFit": "It names the kind of cake served with candles once a year."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hardy"
+    }
+   }
   },
   {
    "number": 20,
@@ -339,6 +1158,53 @@
    "clue": {
     "text": "Fellow to mingle freely and create a bond, say",
     "enumeration": "7"
+   },
+   "solution": "FLEMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "create a bond, say",
+      "at": 28,
+      "note": "a verb phrase for a person: it says what this writer did, with the capital letter of Bond left off"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fellow",
+       "at": 0,
+       "gives": "F",
+       "note": "F is the abbreviation for Fellow, as in the letters after a member of a learned society"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "freely",
+         "at": 17,
+         "note": "freely means without restraint, so the letters may move about in any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mingle",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chap is to mix at a party and form a friendship.",
+     "walkthrough": "The capital of Bond is hidden: the thriller writer Ian created James, agent 007. The definition gives what the author did, not a strict synonym.",
+     "definitionFit": "Ian, the novelist who invented agent 007, is the person who did this creating."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bond"
+    }
    }
   },
   {
@@ -350,8 +1216,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Notice in Women's Institute This place is dry for most of year\"",
+    "text": "Notice in Women's Institute —\"This place is dry for most of year\"",
     "enumeration": "4"
+   },
+   "solution": "WADI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This place is dry for most of year",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in tells you that one part sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Women's Institute",
+       "at": 10,
+       "gives": "WI",
+       "note": "WI is the abbreviation for the Women's Institute, a British organisation of local women's clubs"
+      },
+      {
+       "words": "Notice",
+       "at": 0,
+       "gives": "AD",
+       "note": "a notice in a newspaper is an advertisement, shortened to ad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sign at a women's club warns that no alcohol is served for months on end.",
+     "walkthrough": "'dry' suggests a place without alcohol; here it simply means without water.",
+     "definitionFit": "It is a desert watercourse that carries a stream only in the rainy season."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    }
    }
   },
   {
@@ -372,7 +1280,58 @@
      }
     ]
    },
-   "solution": "HOOPLA"
+   "solution": "HOOPLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fair game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 31,
+       "note": "in a down answer, up means the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 16
+        },
+        {
+         "words": "student",
+         "at": 18,
+         "gives": "L",
+         "note": "L stands for a learner, as on a learner driver's plates in Britain"
+        },
+        {
+         "words": "bear",
+         "at": 26,
+         "gives": "POOH",
+         "note": "Winnie-the-Pooh is A A Milne's bear"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being an easy target cheers up a young scholar.",
+     "walkthrough": "'Fair game' usually means a legitimate target; here the fair is the kind with stalls and rides.",
+     "definitionFit": "It is a fairground stall where you throw rings over prizes to win them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fair"
+    }
+   }
   },
   {
    "number": 23,
@@ -386,7 +1345,35 @@
     "text": "Thinner of two cards on film",
     "enumeration": "6"
    },
-   "solution": "LAUREL"
+   "solution": "LAUREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thinner of two cards on film",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thinner of two cards on film",
+       "at": 0,
+       "note": "a card is an old word for a comical person, and the pair are a slim and a stout comedian of the screen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of a pair of playing cards seen in a film is not as thick as the other.",
+     "walkthrough": "Cards are amusing people here. The stout partner of this slim film comedian was Oliver Hardy.",
+     "definitionFit": "Stan, the slim British-born half of the comedy duo, starred in films with the stout Oliver Hardy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cards"
+    }
+   }
   },
   {
    "number": 24,
@@ -400,7 +1387,41 @@
     "text": "Approaching resort of St Malo",
     "enumeration": "6"
    },
-   "solution": "ALMOST"
+   "solution": "ALMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approaching",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resort of",
+       "at": 12,
+       "note": "to re-sort things is to sort them again, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "St Malo",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers are getting close to a seaside town in Brittany.",
+     "walkthrough": "St Malo really is a French seaside resort, but 'resort' is to be read as 're-sort'.",
+     "definitionFit": "In phrases such as 'approaching fifty people', each means nearly but not quite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 25,
@@ -414,7 +1435,41 @@
     "text": "Some drop a question that is enigmatic--",
     "enumeration": "6"
    },
-   "solution": "OPAQUE"
+   "solution": "OPAQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that is enigmatic",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drop a question",
+       "at": 5,
+       "gives": "OPAQUE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people leave out an exam question that is baffling.",
+     "definitionFit": "Enigmatic writing is hard to see through, so its meaning is not clear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 26,
@@ -428,7 +1483,46 @@
     "text": "— one member not forbidden to be unquestioning",
     "enumeration": "8"
    },
-   "solution": "IMPLICIT"
+   "solution": "IMPLICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unquestioning",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 2,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      },
+      {
+       "words": "member",
+       "at": 6,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      },
+      {
+       "words": "not forbidden",
+       "at": 13,
+       "gives": "LICIT",
+       "note": "something not forbidden is allowed by law, or licit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single member of the club is allowed to accept everything without asking.",
+     "definitionFit": "Faith or trust described this way is absolute, held without any doubt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 27,
@@ -442,7 +1536,41 @@
     "text": "Bad-tempered person, therefore, in retirement",
     "enumeration": "4"
    },
-   "solution": "OGRE"
+   "solution": "OGRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad-tempered person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in retirement",
+       "at": 32,
+       "note": "retirement is a withdrawal, a going back, so the word is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "therefore",
+       "at": 21,
+       "gives": "ERGO",
+       "note": "ergo is Latin for therefore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grump has given up work as a result.",
+     "definitionFit": "The man-eating giant of folk tales gives us a word for anyone fierce and frightening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retirement"
+    }
+   }
   },
   {
    "number": 28,
@@ -456,7 +1584,35 @@
     "text": "Food in the can?",
     "enumeration": "8"
    },
-   "solution": "PORRIDGE"
+   "solution": "PORRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food in the can?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Food in the can?",
+       "at": 0,
+       "note": "the can is slang for prison, and the food is also British slang for time spent there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something to eat comes in a tin.",
+     "walkthrough": "In British slang, 'doing' this breakfast dish means serving a prison sentence; the can is a jail, not a tin.",
+     "definitionFit": "It is a breakfast of boiled oats, traditional in British jails, and slang for a prison term."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 29,
@@ -469,6 +1625,58 @@
    "clue": {
     "text": "Shared digs, got me in back door",
     "enumeration": "6"
+   },
+   "solution": "ROOMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shared digs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in tells you that one part sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 23,
+         "note": "back tells you to read a word from its end to its beginning"
+        }
+       ],
+       "parts": [
+        {
+         "words": "door",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 17,
+       "gives": "ME",
+       "note": "the word is used just as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lodger is let into the house by the rear entrance.",
+     "walkthrough": "'back door' looks like one thing, but 'back' is an instruction about the other word. Digs are British slang for lodgings.",
+     "definitionFit": "Digs are lodgings, so people who shared them lived together as lodgers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "digs"
+    }
    }
   },
   {
@@ -483,7 +1691,38 @@
     "text": "Excited, having a small bet",
     "enumeration": "8"
    },
-   "solution": "AFLUTTER"
+   "solution": "AFLUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "small bet",
+       "at": 18,
+       "gives": "FLUTTER",
+       "note": "in British slang a flutter is a modest gamble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is thrilled to have put a little money on a horse.",
+     "definitionFit": "Someone in a state of nervous agitation can be described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Excited"
+    }
+   }
   },
   {
    "number": 31,
@@ -497,7 +1736,58 @@
     "text": "-mean to be smart at opening of York",
     "enumeration": "6"
    },
-   "solution": "STINGY"
+   "solution": "STINGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mean",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 18,
+       "note": "at says that one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "smart",
+       "at": 12,
+       "gives": "STING",
+       "note": "to smart is to feel a sharp pain, as from a nettle"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening of",
+         "at": 21,
+         "note": "the opening of a word is its initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "York",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People intend to dress well for a launch in a Yorkshire city.",
+     "walkthrough": "'mean' looks like a verb, 'intend', and 'smart' like well dressed; one is about money and the other about pain.",
+     "definitionFit": "A mean person hates to spend money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smart"
+    }
+   }
   }
  ]
 }
