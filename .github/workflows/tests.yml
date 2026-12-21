@@ -269,6 +269,19 @@ jobs:
         shell: bash .github/offline.sh {0}
     steps:
       - *late-writes
+      # The checkout is mostly the disk's and git's; pip's download and unpack go beside it (the setup
+      # action waits for this and checks it). With the runner's own Python 3.12, the one setup picks.
+      - &early-pip
+        name: Start installing the packages
+        shell: bash
+        env:
+          PACKAGES: &packages numpy pillow pypdf opencv-python-headless setproctitle pyyaml
+        run: |
+          py=$(ls -d /opt/hostedtoolcache/Python/3.12.*/*64 2>/dev/null | sort -V | tail -n 1)
+          [ -n "$py" ] || exit 0
+          log="$RUNNER_TEMP/early-pip.log"; : > "$log"
+          nohup bash -c '"$0" -m pip install --disable-pip-version-check -q $PACKAGES; touch "$1.done"' \
+            "$py/bin/python3" "$log" > "$log" 2>&1 < /dev/null &
       - *restore-git
       - *checkout
       # The index's two stores, restored beside the steps below as pages.yml does it
@@ -303,7 +316,7 @@ jobs:
         uses: ./.github/actions/setup
         with:
           node-version: "24"
-          pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml
+          pip: *packages
       - &smoke-index
         name: Build the corpus index
         run: |
@@ -374,6 +387,7 @@ jobs:
         shell: bash .github/offline.sh {0}
     steps:
       - *late-writes
+      - *early-pip
       - *restore-git
       - *checkout
       # The deploy's four big stores, as the smoke job restores its two.
@@ -428,7 +442,12 @@ jobs:
 
   test:
     name: ${{ format('tests {0}', matrix.shard) }}
-    runs-on: ubuntu-latest
+    # Arm runners (free for a public repo, as many cores): a core there is a whole one, not half of an
+    # x64 core's two threads. Every script of the `test` job took 1,590 seconds in all, not
+    # 3,500, and the checkout 6 s, not 15 (lab run 50922488435, 21 Dec). They have no Chrome.
+    # Shard 0 has the scripts that drive a real Chrome (tools/ci_shards.js, CHROME), which the Arm
+    # image does not have; the rest run on Arm.
+    runs-on: ${{ matrix.shard == 0 && 'ubuntu-latest' || 'ubuntu-24.04-arm' }}
     strategy:
       fail-fast: false   # a red shard must not hide a second one
       matrix:
@@ -441,6 +460,7 @@ jobs:
         shell: bash .github/offline.sh {0}
     steps:
       - *late-writes
+      - *early-pip
       - *restore-git
       - *checkout
       # The deploy's stores, restored beside the setup as the smoke job does it: the index's two, the

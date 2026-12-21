@@ -29,7 +29,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { parts, lateSet, SLICED, LATE_SHARDS } = require("../tools/ci_shards.js");
+const { parts, lateSet, SLICED, LATE_SHARDS, CHROME } = require("../tools/ci_shards.js");
 const ROOT = path.join(__dirname, "..");
 const WORKFLOWS = path.join(ROOT, ".github/workflows");
 
@@ -186,6 +186,13 @@ if (shardIds.length >= 2) {
     assert(files.includes(f) && own && Number(own[1] || 3) === n,
       `tools/ci_shards.js deals ${f} in ${n} slices, and the script cuts itself in ${own && (own[1] || 3)}`);
   });
+  // What drives a real Chrome is on shard 0, the one shard on a runner that has it.
+  const drives = files.filter((f) => /mobile_browser(?:\.js)?"/.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
+  assert(drives.length > 0 && drives.join() === [...CHROME].sort().join(),
+    `tools/ci_shards.js, CHROME lists ${[...CHROME].join(", ")}; tools/mobile_browser.js is used by ${drives.join(", ")}`);
+  drives.forEach((f) => assert(lateSplit[0].includes(f), `${f} needs Chrome and is not on shard 0`));
+  assert(/runs-on: \$\{\{ matrix\.shard == 0 && 'ubuntu-latest' \|\| 'ubuntu-24\.04-arm' \}\}/.test(testJob),
+    "tests.yml runs shard 0 on an x64 runner, which has Chrome");
   // Only the first LATE_SHARDS shards unpack the shims and build the index, so what reads it is on those.
   lateSplit.forEach((s, i) => assert(i < LATE_SHARDS || !s.length,
     `shard ${i} is dealt ${s.join(", ")}, which read the index, and builds none`));
