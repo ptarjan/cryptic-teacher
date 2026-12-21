@@ -29,7 +29,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { parts, lateSet, SLICED } = require("../tools/ci_shards.js");
+const { parts, lateSet, SLICED, LATE_SHARDS } = require("../tools/ci_shards.js");
 const ROOT = path.join(__dirname, "..");
 const WORKFLOWS = path.join(ROOT, ".github/workflows");
 
@@ -181,10 +181,14 @@ if (shardIds.length >= 2) {
   assert(placed.length === want.length,
     `the shards hold ${placed.length} scripts and slices and the globs matched ${want.length}`);
   Object.entries(SLICED).forEach(([f, n]) => {
-    const own = fs.readFileSync(path.join(ROOT, f), "utf8").match(/_slices\.start\(__file__, globals\(\)(?:, slices=(\d+))?\)/);
+    const own = fs.readFileSync(path.join(ROOT, f), "utf8")
+      .match(f.endsWith(".js") ? /require\("\.\/_slices\.js"\)\.parts\((\d+)\)/ : /_slices\.start\(__file__, globals\(\)(?:, slices=(\d+))?\)/);
     assert(files.includes(f) && own && Number(own[1] || 3) === n,
       `tools/ci_shards.js deals ${f} in ${n} slices, and the script cuts itself in ${own && (own[1] || 3)}`);
   });
+  // Only the first LATE_SHARDS shards unpack the shims and build the index, so what reads it is on those.
+  lateSplit.forEach((s, i) => assert(i < LATE_SHARDS || !s.length,
+    `shard ${i} is dealt ${s.join(", ")}, which read the index, and builds none`));
 }
 
 /* --- one check name carries the verdict --- */

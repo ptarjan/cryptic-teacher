@@ -18,7 +18,8 @@
    (--list prints every failure; --out writes the bad-data clues as re-annotation rows)
 
    CT_FORMULA_PASSES=file (tests.yml): the shims whose every formula added up, by the md5 of
-   their bytes, under a key of the code that says so (the app's source and this file). One in
+   their bytes, under a key of the code that says so (the pieces of the app this file runs, APP_CODE,
+   and this file: keyed on all of the app, each app push checked all ~104,000 again). One in
    it is counted, not read clue by clue again; one with a fault of either kind never is. */
 "use strict";
 const crypto = require("crypto");
@@ -41,14 +42,16 @@ function lineAt(mark) {
   if (from < 0) throw new Error(`app.js no longer holds ${mark}`);
   return SRC.slice(from, SRC.indexOf("\n", from));
 }
-const appFormula = new Function("esc", "escClue", "LIST_SEP", [
+// All of the app this file runs: these pieces, given two identity functions and a separator.
+const APP_CODE = [
   lineAt("const letterCount = "),
   region("function maskAnswer", "\n  // The letters a block may show"),
   region("function wholeWord", "\n  const senseBlocks = "),
   region("const WP_FUNCTION_WORDS", "\n  // \"Entered as SAPIR"),
   region("function formulaOf", "\n  // Build the rungs this particular clue deserves."),
   "return { formulaOf, buildingBlocks, letterCount, builtLetters };",
-].join("\n"))((s) => String(s), (s) => String(s), " · ");
+].join("\n");
+const appFormula = new Function("esc", "escClue", "LIST_SEP", APP_CODE)((s) => String(s), (s) => String(s), " · ");
 
 // The answer a clue's tree builds: the app's own rule (builtLetters in app-teach.js).
 const built = (ann) => appFormula.builtLetters(ann);
@@ -191,7 +194,7 @@ function puzzlesOf(src) {
 // The standing passes: { key, passed: { md5 of a shim: its clues with blocks } }, none when the code moved.
 const PASSES = process.env.CT_FORMULA_PASSES;
 const md5 = (x) => crypto.createHash("md5").update(x).digest("hex");
-const passKey = () => md5(SRC + "\0" + fs.readFileSync(__filename, "utf8"));
+const passKey = () => md5(APP_CODE + "\0" + fs.readFileSync(__filename, "utf8"));
 function readPasses(file, key) {
   try {
     const held = JSON.parse(fs.readFileSync(file, "utf8"));

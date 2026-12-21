@@ -9,6 +9,7 @@
 // drawn in CI, so a PNG is size-checked only when it is on disk.
 const fs = require("fs");
 const path = require("path");
+const { Worker, isMainThread, parentPort, workerData } = require("worker_threads");
 
 const ROOT = path.resolve(__dirname, "..");
 const BASE = "https://cryptic.paultarjan.com/";
@@ -51,10 +52,16 @@ function pngSize(file) {
   return [b.readUInt32BE(16), b.readUInt32BE(20)];
 }
 
+/* The pages are read by as many threads as there are cores, each its own share of the one list
+   (105,000 pages took one thread 30 s); share() counts what it read, and main() holds the shares'
+   sum to the list, so no page can fall between two. */
+const list = () => [path.join(ROOT, "index.html"), ...["puzzles", "learn", "abbreviations", "indicators", "difficulty"]
+  .flatMap((d) => pages(path.join(ROOT, d)))];
+
 let cards = {};
 const spec = path.join(ROOT, "og/page/cards.json");
 if (fs.existsSync(spec)) cards = JSON.parse(fs.readFileSync(spec, "utf8"));
-else fails.push("og/page/cards.json is missing: build_seo_pages.py writes it");
+else if (isMainThread) fails.push("og/page/cards.json is missing: build_seo_pages.py writes it");
 
 // A bounded build (build_seo_pages.py --render-limit, the push's) leaves the pages
 // it did not re-render as the last build wrote them, and lists their ids here:
@@ -62,10 +69,9 @@ else fails.push("og/page/cards.json is missing: build_seo_pages.py writes it");
 // nightly's job, where every page is rendered (nightly-smoke.yml).
 const carriedFile = path.join(ROOT, ".pages-carried.txt");
 const carried = new Set(fs.existsSync(carriedFile) ? fs.readFileSync(carriedFile, "utf8").split("\n").filter(Boolean) : []);
-const files = [path.join(ROOT, "index.html"), ...["puzzles", "learn", "abbreviations", "indicators", "difficulty"]
-  .flatMap((d) => pages(path.join(ROOT, d)))];
-let checked = 0;
-for (const file of files) {
+let checked = 0, seen = 0;
+function share(files) { for (const file of files) {
+  seen++;
   const rel = path.relative(ROOT, file);
   const own_id = /^puzzles\/([^/]+)\/index\.html$/.exec(rel);
   if (own_id && carried.has(own_id[1])) continue;
@@ -106,11 +112,25 @@ for (const file of files) {
     const [w, hgt] = pngSize(png);
     if (w !== 1200 || hgt !== 630) bad(`${img} is ${w}x${hgt}, not 1200x630`);
   }
+} }
+
+async function main() {
+  const files = list(), n = Math.max(1, require("os").cpus().length);
+  const parts = await Promise.all(Array.from({ length: n }, (_, i) => new Promise((resolve, reject) => {
+    const w = new Worker(__filename, { workerData: files.filter((_, k) => k % n === i) });
+    w.once("message", resolve);
+    w.once("error", reject);
+    w.once("exit", (code) => reject(new Error(`a thread ended with ${code} and no answer`)));   // too late to matter after an answer
+  })));
+  for (const p of parts) { fails.push(...p.fails); checked += p.checked; seen += p.seen; }
+  if (seen !== files.length) fails.push(`${seen} pages read of the ${files.length} there are`);
+  if (checked < 100) fails.push(`only ${checked} pages checked: were the pages built?`);
+  if (fails.length) {
+    console.log(`FAIL: ${fails.length} social-card problem(s)`);
+    for (const f of fails.slice(0, 40)) console.log("  " + f);
+    process.exit(1);
+  }
+  console.log(`social cards: ${checked} pages ok` + (carried.size ? ` (${carried.size} carried from the last build, checked by the nightly)` : ""));
 }
-if (checked < 100) fails.push(`only ${checked} pages checked: were the pages built?`);
-if (fails.length) {
-  console.log(`FAIL: ${fails.length} social-card problem(s)`);
-  for (const f of fails.slice(0, 40)) console.log("  " + f);
-  process.exit(1);
-}
-console.log(`social cards: ${checked} pages ok` + (carried.size ? ` (${carried.size} carried from the last build, checked by the nightly)` : ""));
+if (isMainThread) main().catch((err) => { console.log(`FAIL: ${err.stack}`); process.exit(1); });
+else { share(workerData); parentPort.postMessage({ fails, checked, seen }); }

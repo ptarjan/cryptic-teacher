@@ -4,6 +4,9 @@
 # Every other corpus-tier script starts as soon as the checkout is ready, while the
 # index builds beside it (cold, that is ten minutes). One path per line.
 #
+# Only the shards dealt one of these build the index (tools/ci_shards.js, LATE_SHARDS). On the others a
+# script left off this list that needs it fails and says to list it here. On one that builds it:
+#
 # A script left off this list that needs the index fails if it runs before it is there
 # (tools/reindex.js refuses to start a second build), is run again after, and when it
 # passes then, the run says so in a warning annotation ("list it in tests/needs_index.txt"):
@@ -35,7 +38,6 @@ tests/test_phone_scroll.js
 tests/test_pieces_card_formula.js
 tests/test_pieces_economy.js
 tests/test_pieces_walk.js
-tests/test_prereset_pool.sh
 tests/test_progress.py
 tests/test_progressive_list.js
 tests/test_push_hold.js

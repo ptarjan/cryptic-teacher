@@ -14,7 +14,7 @@
 # Temp dirs only; no OCR, no VLM, no network.
 import atexit
 import os
-import _slices; _slices.start(__file__, globals(), slices=5)  # five slices side by side; the fenced "ci-part" clusters run in one each
+import _slices; _slices.start(__file__, globals(), slices=8)  # eight slices side by side; the fenced "ci-part" clusters run in one each
 os.environ.setdefault("CT_VLM_BLIP_SECONDS", "0")  # no link-blip waits on a fake unreachable VLM
 
 # The desktop the code reaches is a fake one: the real addresses live in an untracked local config.
@@ -2120,7 +2120,7 @@ def run_until(done, linger=0.5, limit=120, **kw):
         return eq.dispatch(["times"], cache, seconds=300, **kw)
     finally:
         eq.time = time
-# ci-part: 3
+# ci-part: 7
 _release_timer = threading.Timer(RELEASE_AFTER, slow_released.touch)
 _release_timer.daemon = True
 _release_timer.start()
@@ -2146,7 +2146,7 @@ check("the unit killed at its limit is noted once for the overrun hold, with its
 # and "a TERM ends the running units" got rc 0 from a dispatch with nothing to start).
 eq.overrun_path().unlink(missing_ok=True)
 # ci-part-end
-# ci-part: 4
+# ci-part: 6
 log.unlink(missing_ok=True)
 fake(sleep={"n1": 1.0})
 eq.plan = lambda papers, cache=None, reread=None, out=None: (
@@ -2821,11 +2821,9 @@ slowed = subprocess.run([sys.executable, str(slow)], capture_output=True, text=T
 check("a code change re-execs the queue while its plan is still being made",
       ["p1", "p2"], [l.split()[1] for l in slowed.stderr.splitlines() if l.startswith("parent ")])
 # ci-part-end
-# ci-part: 5
 # Mirror: an image that has not yet made a plan of its own (it runs the kept
 # one) makes it before re-exec'ing on the next change, so changes landing
 # faster than a plan takes still get plans made on new code.
-log.unlink(missing_ok=True)
 busy = T / "busy_driver.py"
 busy_src = (driver.read_text().replace('VERSION = "p2"', 'VERSION = "p1"').replace("eq.plan = lambda papers", """import time
 def plan(*a, **k):
@@ -2837,6 +2835,8 @@ def plan(*a, **k):
     return quick(*a, **k)
 eq.plan = plan
 quick = lambda papers""").replace("replan=0.3, resume=resume", "replan=0.3, resume=resume, seconds=120"))
+# ci-part: 5
+log.unlink(missing_ok=True)
 busy.write_text(busy_src)
 eq.UNIT_SCRIPT.write_text(eq.UNIT_SCRIPT.read_text().replace('VERSION = "v2"', 'VERSION = "v1"'))
 fake(rewrite_on="long", rewrite=str(busy), change=['VERSION = "p1"', 'VERSION = "p2"'], sleep={"long": 3})
@@ -2845,6 +2845,8 @@ said = [l.split()[1] if l.startswith("parent ") else l for l in busied.stderr.sp
         if l.startswith("parent ") or l == "plan made by p2"]
 check("an image re-execs on a change only after making its own first plan",
       ["p1", "p2", "plan made by p2", "p3"], said)
+# ci-part-end
+# ci-part: 6
 # Mirror: every unit ended while that first plan was made (a loaded host),
 # so the run's last plan is next; it is made on the new code, not the old.
 log.unlink(missing_ok=True)
@@ -2856,6 +2858,8 @@ said = [l.split()[1] if l.startswith("parent ") else l for l in busied.stderr.sp
         if l.startswith("parent ") or l == "plan made by p2"]
 check("mirror: with its units all ended during its first plan, an image still re-execs before its last plan",
       ["p1", "p2", "plan made by p2", "p3"], said)
+# ci-part-end
+# ci-part: 7
 # But a slice's first image (started by the shell, running the plan the last
 # slice kept) re-execs on a change to itself mid-plan: its plan can take half
 # an hour on a loaded host, and the dispatcher it runs would be the old all
@@ -3452,7 +3456,7 @@ def yield_run(hosts, game_for=None):
     os.environ.pop("CT_YIELD_GRACE")
     os.environ.pop("CT_YIELD_HOSTS", None)
     return err.getvalue(), out.getvalue(), flag.exists(), took
-# ci-part: 3
+# ci-part: 8
 msg, out, flagged, took = yield_run("tester@192.0.2.198")
 check("a game stops the running units after the grace: TERMed, deferred, not failed, left for the next run",
       (2, False, True, True, True),
@@ -3480,7 +3484,7 @@ eq.desktop_gate_reader = lambda: None
 # ci-part-end
 log.unlink(missing_ok=True)
 fake(outcome={}, default=0.1)
-# ci-part: 3
+# ci-part: 8
 # Paul 10-17: a game (desktop_busy's "game: ...") TERMs the scans beyond CT_GAME_SCAN_WORKERS (their RAM
 # comes back; ended deferred, never failed, run again after it), starts no scan past the cap, and the
 # --beside filers are SIGSTOPped with their clock stopped, SIGCONTed when it ends or on a TERM.

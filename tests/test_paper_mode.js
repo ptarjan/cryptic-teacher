@@ -26,6 +26,7 @@
 const fs = require("fs");
 const path = require("path");
 const { boot } = require("../tools/fake_dom.js");
+const part = require("./_slices.js").parts(3);  // each section below boots the app itself, and runs in one slice
 
 const ID = "cryptic-30066";
 const KEY = "ct:" + ID;
@@ -79,7 +80,7 @@ function pickerSays(t) {
 }
 
 // --- 1, 2: typing one correct answer, with the setting on and off ---
-for (const paperOn of [true, false]) {
+for (const paperOn of [true, false]) if (part()) {
   const tag = paperOn ? "on paper" : "mirror, off paper";
   const t = open({ "ct:paper": JSON.stringify({ on: paperOn, open: {} }) });
   const entry = t.puz.entries.find((e) => e.solution && e.length >= 5);
@@ -134,7 +135,7 @@ for (const paperOn of [true, false]) {
 }
 
 // --- 3, 4: a finished grid, saved on paper and off ---
-{
+if (part()) {
   const puz = open({}).puz;
   const save = JSON.stringify(finishedSave(puz));
   for (const paperOn of [true, false]) {
@@ -164,7 +165,7 @@ for (const paperOn of [true, false]) {
 }
 
 // --- 5: the switch lives in the puzzle, and works there ---
-{
+if (part()) {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const main = html.slice(html.indexOf('<main id="app"'), html.indexOf("</main>"));
   check(html.split('id="paper-toggle"').length === 2, "switchInPuzzle: one paper switch in the page");
@@ -203,7 +204,7 @@ for (const paperOn of [true, false]) {
 }
 
 // --- 6: the menu opens, closes on a choice, outside tap and Escape; Clear and Reset still work ---
-{
+if (part()) {
   const t = open({});
   const closed = () => t.hidden("puzzle-menu");
   check(closed() && t.reg["menu-btn"].getAttribute("aria-expanded") === "false", "menu: ships closed");
@@ -223,7 +224,7 @@ for (const paperOn of [true, false]) {
 }
 
 // --- a finished puzzle leaves the "…" menu empty, so the whole button goes (Paul 12-03) ---
-{
+if (part()) {
   const puz = open({}).puz;
   const t = open({ [KEY]: JSON.stringify(finishedSave(puz)) });
   for (const id of ["clear-entry", "reset-puzzle", "paper-switch", "menu-wrap", "puzzle-menu"]) {
@@ -233,7 +234,7 @@ for (const paperOn of [true, false]) {
 }
 
 // --- verifyOnly: a full grid with one wrong letter says "not right", marks and credits nothing ---
-{
+if (part()) {
   const puz = open({}).puz;
   const sv = finishedSave(puz);
   const k = Object.keys(sv.letters)[0];

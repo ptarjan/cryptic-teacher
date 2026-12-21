@@ -164,6 +164,40 @@ jobs:
         with:
           path: ~/.cache/cryptic-teacher/schema-rows.sqlite*
           key: schema-rows-g-${{ hashFiles('tools/puzzle_schema.py', 'tools/annotation.py', 'tools/data/puzzle.schema.json') }}-${{ steps.hour.outputs.hour }}
+      # The heads of the social cards, for the pages job (tools/card_heads.py says why): made once
+      # for each set of cards the deploy saves. Here because this job is the shortest.
+      - name: Find the newest social cards
+        id: cards
+        uses: actions/cache/restore@v5
+        with:
+          path: og
+          key: og-all-${{ github.sha }}
+          restore-keys: og-all-
+          lookup-only: true
+      - name: Ask whether their heads are kept
+        id: heads
+        if: ${{ steps.cards.outputs.cache-matched-key != '' }}
+        uses: actions/cache/restore@v5
+        with:
+          path: .card-heads.tar
+          key: og-heads-${{ steps.cards.outputs.cache-matched-key }}
+          lookup-only: true
+      - name: Restore the social cards
+        if: ${{ steps.cards.outputs.cache-matched-key != '' && steps.heads.outputs.cache-hit != 'true' }}
+        uses: actions/cache/restore@v5
+        with:
+          path: og
+          key: ${{ steps.cards.outputs.cache-matched-key }}
+      - name: Check the cards' sizes and cut their heads
+        id: cut
+        if: ${{ steps.cards.outputs.cache-matched-key != '' && steps.heads.outputs.cache-hit != 'true' }}
+        run: python3 tools/card_heads.py .card-heads.tar
+      - name: Save the heads
+        if: ${{ steps.cut.outcome == 'success' && github.ref == 'refs/heads/master' }}
+        uses: actions/cache/save@v5
+        with:
+          path: .card-heads.tar
+          key: og-heads-${{ steps.cards.outputs.cache-matched-key }}
 
   # MOVED here from the `generated` job, same command, still blocks (tests-passed
   # needs it): beside the schema check it shared four cores, both reading every
@@ -335,13 +369,18 @@ jobs:
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
           CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
-          # The index waits for those two; the pages and the cards, started with them, took
-          # half the disk and made the shims' unpacking 52 s, not 22.
-          # A page's key says whether its social card is on disk: without the deploy's
-          # cards restored beside the pages, every page misses. Cards are never drawn here.
+          # A page's key says whether its social card is on disk, and test_og_tags reads the card's
+          # size: the first bytes of each, which the `generated` job keeps (tools/card_heads.py). The
+          # 2.2 GB of cards beside the index filled the memory, and the files it was reading fell out
+          # of it: 150 s, not 30. Without the heads (evicted) the cards themselves come.
+          restore heads og-heads .card-heads.tar 1
+          # The index waits for the first two; the pages, started with them, took half the disk and
+          # made the shims' unpacking 52 s, not 22.
           { bash tools/bg_job.sh wait -q restore-shims || true
             restore pages seo-pages .page-cache.tar 1
-            restore cards og-all og; } < /dev/null > /dev/null 2>&1 &
+            bash tools/bg_job.sh wait -q restore-heads || true
+            if compgen -G "og/*.png" > /dev/null; then bash tools/bg_job.sh start restore-cards true
+            else restore cards og-all og; fi; } < /dev/null > /dev/null 2>&1 &
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       - *changed-puzzles
       - *smoke-setup
@@ -353,7 +392,7 @@ jobs:
       # wrote it and the nightly renders it (the og test skips those).
       - name: Build the pages
         run: |
-          bash tools/cache_bg.sh wait restore pages cards
+          bash tools/cache_bg.sh wait restore pages heads cards
           node tools/smoke_run.js plan --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 --first "$RUNNER_TEMP/changed-puzzles" > "$RUNNER_TEMP/first-ids"
           python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$RUNNER_TEMP/first-ids"
       # What of the smoke test reads the pages; the `smoke` job runs all the rest of it.
@@ -376,8 +415,9 @@ jobs:
     strategy:
       fail-fast: false   # a red shard must not hide a second one
       matrix:
-        # With this suite's other jobs, the fast tier's and a deploy's: the 20 GitHub runs at once.
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        # GitHub runs 20 jobs at once: these with this suite's other four, the fast tier's four and a
+        # deploy leave a few for the burn's checks. More shards made the next push's jobs, and the deploy, queue.
+        shard: [0, 1, 2, 3, 4, 5, 6]
     timeout-minutes: 45
     defaults:
       run:
@@ -396,10 +436,14 @@ jobs:
         shell: bash
         env:
           SHA: ${{ github.sha }}
+          SHARD: ${{ matrix.shard }}
         run: |
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
-          CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
+          # Only the shards that build the index unpack the shims (tools/ci_shards.js, LATE_SHARDS).
+          if [ "$SHARD" -lt "$(node -p 'require("./tools/ci_shards.js").LATE_SHARDS')" ]; then
+            CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
+          fi
           restore clue clue-index '~/.cache/cryptic-teacher/clue-keys-*.sqlite*'
           restore answers answer-lists $'.git/ct-corpus-answers.*\n.git/ct-filed-answers.*'
           restore formulas formula-passes '~/.cache/cryptic-teacher/formula-passes.json'
@@ -428,8 +472,15 @@ jobs:
           # as it is built, beside the rest, which start at once.
           printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" early > "$RUNNER_TEMP/early"
           printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" late > "$RUNNER_TEMP/late"
-          python3 tools/run_scripts.py --late "$RUNNER_TEMP/late" \
-            --build "bash -c 'bash tools/cache_bg.sh wait restore shims && bash tools/ci_corpus_index.sh'" < "$RUNNER_TEMP/early"
+          # A shard dealt none of them builds no index.
+          index=()
+          if [ -s "$RUNNER_TEMP/late" ]; then
+            index=(--late "$RUNNER_TEMP/late"
+              --build "bash -c 'bash tools/cache_bg.sh wait restore shims && bash tools/ci_corpus_index.sh'")
+          else
+            export CT_INDEX_BUILDING=1   # tools/reindex.js: one that wants it fails and says so, and never builds its own
+          fi
+          python3 tools/run_scripts.py "${index[@]}" < "$RUNNER_TEMP/early"
       # One save an hour of each (a save whose key is taken is skipped), by a shard that wrote it.
       - name: Say what this shard has to save
         id: made

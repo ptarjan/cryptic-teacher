@@ -136,7 +136,7 @@ function requireCorpus() {
 // and runs again when the index is there.
 function refuseWhileBuilding(why) {
   if (process.env.CT_INDEX_BUILDING)
-    throw new Error(`the index is being built beside this script (${why}): list the script in tests/needs_index.txt`);
+    throw new Error(`the index is being built beside this script, or this runner builds none (${why}): list the script in tests/needs_index.txt`);
 }
 
 function reindex() {

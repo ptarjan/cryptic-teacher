@@ -43,6 +43,13 @@ def fences(lines):
     return out
 
 
+def kept(source, i, n, path="<script>"):
+    """The top-level statements of `source` that slice i of n runs: every unfenced one, and the
+    fenced ones whose part falls to it."""
+    skip = [(a, b) for part, a, b in fences(source.splitlines(True)) if part % n != i]
+    return [s for s in ast.parse(source, path).body if not any(a <= s.lineno <= b for a, b in skip)]
+
+
 def start(path, namespace, slices=SLICES):
     if namespace.get("_CI_SLICED"):
         return  # the script's own copy of the call, run again inside the slice
@@ -77,9 +84,7 @@ def start(path, namespace, slices=SLICES):
         sys.exit(worst)
     i, n = (int(x) for x in spec.split("/"))
     source = open(path, encoding="utf-8").read()
-    skip = [(a, b) for part, a, b in fences(source.splitlines(True)) if part % n != i]
-    tree = ast.parse(source, path)
-    tree.body = [s for s in tree.body if not any(a <= s.lineno <= b for a, b in skip)]
+    tree = ast.Module(kept(source, i, n, path), [])
     namespace["_CI_SLICED"] = True
     exec(compile(tree, path, "exec"), namespace)
     sys.exit(0)
