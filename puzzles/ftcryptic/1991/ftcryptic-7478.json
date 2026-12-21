@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "FOOTPATH",
    "1-down": "FACTOR",
@@ -51,8 +51,18 @@
    "27-across": "FOOTNOTE",
    "28-across": "APATHY",
    "29-across": "DEFORMED"
+  },
+  "looked": {
+   "20-down": {
+    "answer": "ELAN",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +76,35 @@
     "text": "A course for non-drivers",
     "enumeration": "8"
    },
-   "solution": "FOOTPATH"
+   "solution": "FOOTPATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A course for non-drivers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A course for non-drivers",
+       "at": 0,
+       "note": "the course is a route to follow, and the people using it have no car because they are walking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It suggests golf for people without a particular club, or lessons for those who cannot drive.",
+     "walkthrough": "A driver is a golf club as well as a motorist, so 'course' first suggests golf; here it is simply a route, and the non-drivers are pedestrians.",
+     "definitionFit": "This is a way reserved for walkers rather than motorists."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +118,46 @@
     "text": "Play a part inside for an agent",
     "enumeration": "6"
    },
-   "solution": "FACTOR"
+   "solution": "FACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an agent",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 12,
+       "note": "inside says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for",
+       "at": 19
+      },
+      {
+       "words": "Play a part",
+       "at": 0,
+       "gives": "ACT",
+       "note": "to act is to perform a role on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to play a role indoors on behalf of an agent.",
+     "walkthrough": "'Play a part inside' reads as one instruction, and 'for' as 'on behalf of'; here 'for' simply gives its own letters.",
+     "definitionFit": "In commerce, someone who buys and sells on commission for another person has this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +171,41 @@
     "text": "In addition to the principal's expenses",
     "enumeration": "9"
    },
-   "solution": "OVERHEADS"
+   "solution": "OVERHEADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "expenses",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In addition to",
+       "at": 0,
+       "gives": "OVER",
+       "note": "over can mean on top of or beyond, as in 'over and above'"
+      },
+      {
+       "words": "the principal's",
+       "at": 15,
+       "gives": "HEADS",
+       "note": "a principal is the head of a school or college, so the possessive is head's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is being claimed on top of what the head of a college has spent.",
+     "walkthrough": "The surface joins 'principal's' to 'expenses'; the clue divides between them, and the apostrophe is ignored.",
+     "definitionFit": "These are the regular running costs of a business, such as rent and lighting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "principal's"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +219,30 @@
     "text": "State electricity?",
     "enumeration": "5"
    },
-   "solution": "POWER"
+   "solution": "POWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0,
+      "meaning": "a nation with influence in the world, as in 'a nuclear state'"
+     },
+     {
+      "text": "electricity",
+      "at": 6,
+      "meaning": "the supply that comes through the mains, as in a cut during a storm"
+     }
+    ],
+    "explanation": {
+     "surface": "It seems to be about a nationalised electricity supply.",
+     "walkthrough": "'State electricity' reads as one phrase, a government-run supply; each word is a separate definition.",
+     "definitionFit": "A major country is a world power, and the mains current feeding a house goes by the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +256,30 @@
     "text": "Special gifts of money",
     "enumeration": "7"
    },
-   "solution": "TALENTS"
+   "solution": "TALENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Special gifts",
+      "at": 0,
+      "meaning": "natural abilities that a person is born with"
+     },
+     {
+      "text": "money",
+      "at": 17,
+      "meaning": "large units of currency in the ancient world, as in the biblical parable"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is handing out generous presents of cash.",
+     "walkthrough": "The gifts look like presents of cash, but they are natural aptitudes; the money is ancient, a unit used by the Greeks and in the Bible.",
+     "definitionFit": "Natural aptitudes are talents, and so were large sums in ancient Greek and biblical currency."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gifts"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +293,34 @@
     "text": "Keep the pot boiling?",
     "enumeration": "6"
    },
-   "solution": "SIMMER"
+   "solution": "SIMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep the pot boiling?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Keep the pot boiling?",
+       "at": 0,
+       "note": "the idiom means to keep something going, but here it is taken literally, as a cook at the stove would"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to keep an activity going briskly.",
+     "walkthrough": "The phrase is an idiom for keeping things going or earning a living; read it as a real pan on a real stove.",
+     "definitionFit": "A cook does this by leaving a pan on a low heat so that it bubbles gently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pot"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +334,40 @@
     "text": "Separation into a silo for distribution",
     "enumeration": "9"
    },
-   "solution": "ISOLATION"
+   "solution": "ISOLATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Separation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for distribution",
+       "at": 23,
+       "note": "distribution is spreading things out, so the letters are dealt out in new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "into a silo",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grain is being separated into a store before it is sent out.",
+     "walkthrough": "'Into' looks like a joining word but it is part of the letters to be used.",
+     "definitionFit": "Being kept apart from others, as an infectious patient is, amounts to this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distribution"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +381,35 @@
     "text": "The art of spelling",
     "enumeration": "5"
    },
-   "solution": "MAGIC"
+   "solution": "MAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The art of spelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The art of spelling",
+       "at": 0,
+       "note": "the spelling here is the casting of spells, not the ordering of letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher praises the skill of writing words correctly.",
+     "walkthrough": "'Spelling' suggests the classroom, but these are the spells of a witch or wizard.",
+     "definitionFit": "Casting spells is the craft of witches and wizards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spelling"
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +423,64 @@
     "text": "Think again about rough seas when on ship",
     "enumeration": "8"
    },
-   "solution": "REASSESS"
+   "solution": "REASSESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Think again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when on",
+       "at": 29,
+       "note": "being on something means sitting against it, so one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "about",
+       "at": 12,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a business letter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 18,
+         "note": "rough means disordered or turbulent, so the letters are tossed into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seas",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "ship",
+       "at": 37,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger has second thoughts about stormy water once aboard.",
+     "walkthrough": "'Think again about' wants to be the definition, but 'about' is a separate piece and the definition stops at 'again'.",
+     "definitionFit": "To evaluate something afresh is to give it second thoughts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +494,42 @@
     "text": "Precious in Paris; better in Oxford",
     "enumeration": "8"
    },
-   "solution": "CHERWELL"
+   "solution": "CHERWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Oxford",
+      "at": 26,
+      "note": "the clue only gives the place where this river is found"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Precious in Paris",
+       "at": 0,
+       "gives": "CHER",
+       "note": "cher is the French for dear or precious"
+      },
+      {
+       "words": "better",
+       "at": 19,
+       "gives": "WELL",
+       "note": "someone who is better after an illness is well again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is highly valued in the French capital but even finer in the English university city.",
+     "walkthrough": "The two cities seem to be matched, but Paris only signals French, while Oxford locates the answer, a river that joins the Thames there.",
+     "definitionFit": "It is a river that flows through the English university city, popular for punting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "better"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +543,35 @@
     "text": "Italian gallery that is always open",
     "enumeration": "6"
    },
-   "solution": "LOGGIA"
+   "solution": "LOGGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian gallery that is always open",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Italian gallery that is always open",
+       "at": 0,
+       "note": "the gallery is part of a building, and it is open because one side has no wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tourists can visit an art museum in Italy at any hour.",
+     "walkthrough": "'Gallery' suggests a museum such as the Uffizi and 'open' its visiting hours; this is an architectural gallery, open to the air.",
+     "definitionFit": "It is an arcade with one side exposed to the air, common on buildings in Florence and elsewhere in Italy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "open"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +585,45 @@
     "text": "A number, if loud, irritate",
     "enumeration": "4"
    },
-   "solution": "MIFF"
+   "solution": "MIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irritate",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      },
+      {
+       "words": "if",
+       "at": 10
+      },
+      {
+       "words": "loud",
+       "at": 13,
+       "gives": "F",
+       "note": "F is the musical abbreviation for forte, meaning loud"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A song played at high volume can get on people's nerves.",
+     "walkthrough": "'Number' suggests a song because of 'loud', but it is a Roman numeral.",
+     "definitionFit": "To annoy or put someone out slightly; people who are offended are often said to be in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +637,49 @@
     "text": "Different from the inside or outside",
     "enumeration": "5"
    },
-   "solution": "OTHER"
+   "solution": "OTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Different",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 19,
+       "note": "inside tells you that one piece is contained by a second piece"
+      },
+      {
+       "text": "outside",
+       "at": 29,
+       "note": "outside gives the same arrangement from the opposite side, with a piece forming the wrapping"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or",
+       "at": 26
+      },
+      {
+       "words": "the",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something looks unlike itself whichever side you view it from.",
+     "walkthrough": "Break the phrase after 'inside': 'the inside, or outside' describes one arrangement twice, and 'or' is a piece rather than a choice.",
+     "definitionFit": "Something that is not the same one but a further or alternative one, as in 'the opposite side'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +693,40 @@
     "text": "Offensive people in inns cause trouble",
     "enumeration": "9"
    },
-   "solution": "NUISANCES"
+   "solution": "NUISANCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offensive people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble",
+       "at": 31,
+       "note": "to trouble something is to disturb it, so the letters are agitated into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inns cause",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rowdy customers are making a disturbance in pubs.",
+     "walkthrough": "'Cause trouble' reads as one phrase, but 'cause' supplies letters while 'trouble' acts on them.",
+     "definitionFit": "People who annoy or pester everyone around them are described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cause"
+    }
+   }
   },
   {
    "number": 14,
@@ -262,7 +740,40 @@
     "text": "Persistently appears in a kind of sunhat",
     "enumeration": "6"
    },
-   "solution": "HAUNTS"
+   "solution": "HAUNTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Persistently appears in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a kind of",
+       "at": 24,
+       "note": "a kind of something is a version or variety of it, so the letters appear in a varied order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sunhat",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is always seen wearing the same summer headgear.",
+     "walkthrough": "'In' seems to say what the person is wearing, but it belongs to the definition.",
+     "definitionFit": "A ghost does this to a house it keeps returning to, and a regular does it to a bar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 15,
@@ -276,7 +787,35 @@
     "text": "A cleaner at one's fingertips",
     "enumeration": "9"
    },
-   "solution": "NAILBRUSH"
+   "solution": "NAILBRUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cleaner at one's fingertips",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cleaner at one's fingertips",
+       "at": 0,
+       "note": "the idiom means readily available, but here the cleaning is done at the actual tips of the fingers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Domestic help is ready whenever it is needed.",
+     "walkthrough": "'At one's fingertips' usually means close at hand, and 'cleaner' suggests a person; take the fingertips literally and the cleaner is a tool.",
+     "definitionFit": "It is a small bristled tool for scrubbing the ends of the fingers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cleaner"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,7 +829,35 @@
     "text": "Bangs on the head?",
     "enumeration": "7"
    },
-   "solution": "FRINGES"
+   "solution": "FRINGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bangs on the head?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bangs on the head?",
+       "at": 0,
+       "note": "bangs is the American word for hair cut straight across the forehead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has suffered several blows to the skull.",
+     "walkthrough": "'Bangs' looks like blows, but it is a noun from the hairdresser's: what Americans call the hair cut across the forehead.",
+     "definitionFit": "British hairdressers use this word for hair cut across the forehead, which Americans call bangs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bangs"
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +877,35 @@
      }
     ]
    },
-   "solution": "GREENROOM"
+   "solution": "GREENROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place for resting actors?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Place for resting actors?",
+       "at": 0,
+       "note": "resting is theatre slang for being out of work, but here the performers are only relaxing while off stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks where performers who are out of work might be found.",
+     "walkthrough": "'Resting' is an actor's polite word for being unemployed; here it is meant literally, during a show.",
+     "definitionFit": "It is the backstage lounge in a theatre where performers relax when they are not on stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "resting"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +919,30 @@
     "text": "Station transport out of date",
     "enumeration": "8"
    },
-   "solution": "VICTORIA"
+   "solution": "VICTORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Station",
+      "at": 0,
+      "meaning": "a major London railway terminus"
+     },
+     {
+      "text": "transport out of date",
+      "at": 8,
+      "meaning": "a light four-wheeled horse-drawn carriage of the nineteenth century"
+     }
+    ],
+    "explanation": {
+     "surface": "The trains at a railway station are hopelessly old-fashioned.",
+     "walkthrough": "The clue seems to complain about old trains; split it after 'Station', a London terminus, and the old transport is a horse-drawn carriage.",
+     "definitionFit": "It is a London railway terminus, and also a horse-drawn carriage named after the queen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transport"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,7 +956,30 @@
     "text": "Breathe fire",
     "enumeration": "7"
    },
-   "solution": "INSPIRE"
+   "solution": "INSPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breathe",
+      "at": 0,
+      "meaning": "to draw air into the lungs"
+     },
+     {
+      "text": "fire",
+      "at": 8,
+      "meaning": "to fill someone with enthusiasm, as a good speech can"
+     }
+    ],
+    "explanation": {
+     "surface": "It describes what a dragon does.",
+     "walkthrough": "The two words together suggest a dragon; separate them and each is a verb with its own sense.",
+     "definitionFit": "It is a formal word for drawing in air, and it also means to stir someone with enthusiasm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fire"
+    }
+   }
   },
   {
    "number": 20,
@@ -351,6 +992,35 @@
    "clue": {
     "text": "Cross-channel dash",
     "enumeration": "4"
+   },
+   "solution": "ELAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cross-channel dash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cross-channel dash",
+       "at": 0,
+       "note": "the dash is style and vigour, and crossing the English Channel points to a word from French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a quick trip between England and France.",
+     "walkthrough": "'Dash' looks like a hurried ferry trip; it means flair, and the Channel, the sea between England and France, says the word is French.",
+     "definitionFit": "It is a word English took from French for flair and vigour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dash"
+    }
    }
   },
   {
@@ -365,7 +1035,51 @@
     "text": "A miracle colour now being put about",
     "enumeration": "6"
    },
-   "solution": "WONDER"
+   "solution": "WONDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A miracle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "being put about",
+       "at": 21,
+       "note": "to put a boat about is to turn it round, so what it acts on runs the opposite way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "colour",
+         "at": 10,
+         "gives": "RED",
+         "note": "red is a colour"
+        },
+        {
+         "words": "now",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumours are spreading about a marvellous new shade.",
+     "walkthrough": "'Put about' suggests a rumour being spread, but it is the sailor's phrase for turning a boat round.",
+     "definitionFit": "It is a marvel, something that causes amazement, like the seven of the ancient world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,7 +1093,30 @@
     "text": "Pleasing reception",
     "enumeration": "7"
    },
-   "solution": "WELCOME"
+   "solution": "WELCOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pleasing",
+      "at": 0,
+      "meaning": "gladly received, as good news is"
+     },
+     {
+      "text": "reception",
+      "at": 9,
+      "meaning": "the way a guest is greeted on arrival"
+     }
+    ],
+    "explanation": {
+     "surface": "Guests enjoy an agreeable party.",
+     "walkthrough": "The two words look like an adjective and its noun, perhaps a wedding party; each is a separate definition.",
+     "definitionFit": "Good news is gladly received, and a guest's greeting on arrival can be warm or cold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reception"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +1130,37 @@
     "text": "Prove you are the boss — as Henry VIII did",
     "enumeration": "6"
    },
-   "solution": "BEHEAD"
+   "solution": "BEHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as Henry VIII did",
+      "at": 25,
+      "note": "the clue points to an action by naming a king known for it, rather than describing the action"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BE HEAD",
+     "parts": [
+      {
+       "words": "Prove you are the boss",
+       "at": 0,
+       "note": "an instruction to show that you are the one in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to show authority in the manner of a Tudor king.",
+     "walkthrough": "Henry VIII had two of his six wives, Anne Boleyn and Catherine Howard, executed.",
+     "definitionFit": "The Tudor king had two of his wives executed with sword or axe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boss"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1174,31 @@
     "text": "Sort of sketch one doesn't want to go under the hammer",
     "enumeration": "9"
    },
-   "solution": "THUMBNAIL"
+   "solution": "THUMBNAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of sketch",
+      "at": 0,
+      "meaning": "a small, rough drawing or a brief description"
+     },
+     {
+      "text": "one doesn't want to go under the hammer",
+      "at": 15,
+      "meaning": "a part of the hand that is at risk when you are knocking in a tack"
+     }
+    ],
+    "explanation": {
+     "surface": "The owner of a drawing does not wish to see it auctioned.",
+     "walkthrough": "'Under the hammer' means sold at auction, which suits a sketch; here it is a carpenter's hammer that might strike the hand.",
+     "definitionFit": "A very small or brief drawing is described this way, and a careless carpenter may hit this part of the hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hammer"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,7 +1212,40 @@
     "text": "Shadow cast out in Burma",
     "enumeration": "5"
    },
-   "solution": "UMBRA"
+   "solution": "UMBRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shadow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cast out",
+       "at": 7,
+       "note": "to cast something out is to throw it, so the letters are flung into new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Burma",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dark shape falls across a country in South-East Asia.",
+     "walkthrough": "'Shadow cast' reads as one phrase, but the definition stops at the first word.",
+     "definitionFit": "It is the darkest part of the shade thrown by a planet or moon in an eclipse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cast"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1259,41 @@
     "text": "Male quarters in a minister's house",
     "enumeration": "5"
    },
-   "solution": "MANSE"
+   "solution": "MANSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a minister's house",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Male",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a male person is a man"
+      },
+      {
+       "words": "quarters",
+       "at": 5,
+       "gives": "SE",
+       "note": "south and east are two of the four quarters of the compass, abbreviated to S and E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Men have their lodgings at the home of a clergyman.",
+     "walkthrough": "'Quarters' looks like lodgings, but these are points of the compass.",
+     "definitionFit": "It is the home provided for a clergyman, especially in the Church of Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 25,
@@ -449,7 +1307,51 @@
     "text": "Tom's turn to provide a saying",
     "enumeration": "5"
    },
-   "solution": "MOTTO"
+   "solution": "MOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a saying",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 6,
+         "note": "to turn something is to make it face the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tom's",
+         "at": 0,
+         "gives": "TOM",
+         "note": "the name is used as it stands, without its possessive ending"
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is time for Tom to come up with a proverb.",
+     "walkthrough": "'Turn' looks like Tom's go in a game, and 'to' like a joining word, but 'to' gives its own letters.",
+     "definitionFit": "It is a short phrase summing up a principle, such as the Scouts' 'Be prepared'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 26,
@@ -469,7 +1371,40 @@
      }
     ]
    },
-   "solution": "RUBOUT"
+   "solution": "RUBOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "murder",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "recreation",
+       "at": 8,
+       "note": "re-creation is making something anew, so the letters are formed into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "But our",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that their leisure activity is dreadful.",
+     "walkthrough": "'Recreation' looks like leisure; read it as 're-creation'. 'Murder' looks like slang for something unpleasant, but it is meant literally.",
+     "definitionFit": "It is American gangster slang for killing someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recreation"
+    }
+   }
   },
   {
    "number": 27,
@@ -483,7 +1418,31 @@
     "text": "An additional comment provided by the organist",
     "enumeration": "8"
    },
-   "solution": "FOOTNOTE"
+   "solution": "FOOTNOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An additional comment",
+      "at": 0,
+      "meaning": "an extra remark printed at the bottom of a page"
+     },
+     {
+      "text": "provided by the organist",
+      "at": 22,
+      "meaning": "an organist plays on pedals as well as keys, so some of the sounds are made without the hands"
+     }
+    ],
+    "explanation": {
+     "surface": "A church musician has added a further remark.",
+     "walkthrough": "An organ has a keyboard of pedals for the bass, so the player makes some of the music without using the hands.",
+     "definitionFit": "It is a remark at the bottom of a page, and an organist's pedals produce a musical one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "organist"
+    }
+   }
   },
   {
    "number": 28,
@@ -497,7 +1456,35 @@
     "text": "One is not keen to show it",
     "enumeration": "6"
    },
-   "solution": "APATHY"
+   "solution": "APATHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One is not keen to show it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One is not keen to show it",
+       "at": 0,
+       "note": "someone who shows it is, by doing so, not keen on anything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is reluctant to put a thing on display.",
+     "walkthrough": "It reads as reluctance to display something; instead, a person who does display it is a person who is not keen.",
+     "definitionFit": "It is a lack of interest or enthusiasm, so anyone who shows it is not keen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "keen"
+    }
+   }
   },
   {
    "number": 29,
@@ -511,7 +1498,48 @@
     "text": "Blemished document put inside another",
     "enumeration": "8"
    },
-   "solution": "DEFORMED"
+   "solution": "DEFORMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blemished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put inside",
+       "at": 19,
+       "note": "put inside says that one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another",
+       "at": 30,
+       "gives": "DEED",
+       "note": "another document, this time a deed, the legal paper that transfers property"
+      },
+      {
+       "words": "document",
+       "at": 10,
+       "gives": "FORM",
+       "note": "a form is a document with spaces to fill in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged paper has been slipped into a second one.",
+     "walkthrough": "'Blemished' looks as if it describes the document, but it stands alone as the definition.",
+     "definitionFit": "Something spoiled in its shape or appearance is marred or disfigured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blemished"
+    }
+   }
   }
  ]
 }
