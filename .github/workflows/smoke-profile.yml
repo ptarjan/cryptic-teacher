@@ -1,0 +1,59 @@
+# Where the smoke test's time goes, measured on a runner: tests.yml's smoke job with
+# each slice under a CPU profile and a count of the puzzles it opens and rungs it takes
+# (tools/smoke_profile.js). By hand only, and it saves and judges nothing:
+#   gh workflow run smoke-profile.yml
+name: Profile the smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  profile:
+    name: smoke profile
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash .github/offline.sh {0}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+        with:
+          node-version: "20"
+          pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml
+      - uses: ./.github/actions/corpus-index
+      # A page's key says whether its social card is on disk: without the deploy's
+      # cards restored beside the pages, every page misses. Cards are never drawn here.
+      - uses: actions/cache/restore@v5
+        with:
+          path: og
+          key: og-all-${{ github.sha }}
+          restore-keys: og-all-
+      - uses: actions/cache/restore@v5
+        with:
+          path: .page-cache.tar
+          key: seo-pages-${{ github.sha }}
+          restore-keys: seo-pages-
+      # The passes tests.yml would read, so the same puzzles are owed.
+      - uses: actions/cache/restore@v5
+        with:
+          path: ~/smoke-push.json
+          key: smoke-push-${{ github.sha }}
+          restore-keys: smoke-push-
+      - uses: actions/cache/restore@v5
+        with:
+          path: ~/smoke-night.json
+          key: smoke-night-${{ github.sha }}
+          restore-keys: smoke-night-
+      - name: Build the pages
+        run: |
+          bash tools/cache_tar.sh unpack .page-cache.tar
+          node tools/smoke_run.js plan --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 2 --owed 30 > "$RUNNER_TEMP/first-ids"
+          python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$RUNNER_TEMP/first-ids"
+      - name: Run the smoke test under a profile
+        run: |
+          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 2 --owed 30 --profile 1
+          node tools/smoke_profile.js "$RUNNER_TEMP"/smoke/*.cpuprofile

@@ -1,9 +1,10 @@
 /* Run tools/smoke_test.js as slices side by side, and report on them all at once.
 
-     node tools/smoke_run.js run DIR --cache A,B [--procs 4] [--owed 25] [--shard 0/1]
+     node tools/smoke_run.js run DIR --cache A,B [--procs 4] [--owed 25] [--shard 0/1] [--profile 1]
        Starts `procs` slices of this shard's share of the corpus. Each checks the
        sample and up to `owed` puzzles the cache (tools/ci_cache.js) has no
        standing pass for, and leaves its results in DIR. Exits 0: report judges.
+       --profile: each also prints and saves where its time went (tools/smoke_profile.js).
      node tools/smoke_run.js report DIR --slices N --cache A,B --save OUT
        One line per failing assertion, with a count and example puzzles, then
        the new cache in OUT. Exits 1 when anything failed, a slice of the N
@@ -52,7 +53,8 @@ function run(dir, opt) {
     const log = path.join(dir, `slice-${i}.log`);
     const out = path.join(dir, `slice-${i}.json`);
     const fd = fs.openSync(log, "w");
-    const child = spawn(process.execPath, ["--max-old-space-size=3000", path.join(__dirname, "smoke_test.js")], {
+    const profiled = opt.profile ? ["--cpu-prof", "--cpu-prof-interval", "2000", `--cpu-prof-dir=${dir}`, "-r", path.join(__dirname, "smoke_profile.js")] : [];
+    const child = spawn(process.execPath, ["--max-old-space-size=3000", ...profiled, path.join(__dirname, "smoke_test.js")], {
       stdio: ["ignore", fd, fd],
       env: { ...process.env, CI: "1", CI_SLICE: `${i}/${shards * procs}`, CT_CACHE: opt.cache || "",
         CT_OWED: opt.owed || "25", CT_RESULTS_OUT: out },
