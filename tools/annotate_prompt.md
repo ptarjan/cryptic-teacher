@@ -143,6 +143,8 @@ that is your `surface`, your `joke`. A patch (Working here) names its fields.
   `first<heads of>([a], [b], [c])`, not `first([a] + [b] + [c])`. Picks that each have their
   OWN indicator, with other pieces between them, are separate ops joined by `+`:
   `first<first>([Group's]) + [hit]RAP + first<top of>([hip-hop])` for GRAPH.
+  A setter's "middle" that is a letter off centre (RING in MERINGUES) is a run inside the word:
+  `hid<the middle of>([2]MERINGUES)`, never a reason to withhold; say in `walkthrough` that it is loose.
 - `answer` only to correct a `(MODEL)` answer, or to spell one with an apostrophe or
   accent (`"CAT-O'-NINE-TAILS"`).
 
@@ -194,6 +196,8 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
   (a `def`, an &lit, or `withheld`). Where allowed: no defining word at
   all, the wordplay alone giving the answer: no `def`, set `"wordplayOnly": true`. Refused if you
   give a `def` or any clue word is not a leaf or indicator (no link words); else find the `def`.
+  An opening "Give" is no reason to withhold: it hands one piece to the next, so it is an indicator on the
+  join ("Give me a ring to use obscurely" = MERINGUES: `[me] +<Give> [ring] + ana<obscurely>([use])`).
   Without the flag a clue with no `def` fails ("missing annotation field 'definitions'"). Such a clue
   has no `definitionFit` to write (nothing to fit); it still has a `surface` unless it is a bare
   "(anag.)" clue, fodder and label only. A printed "(two words)" is not a clue word: leave it out of `wp`.
