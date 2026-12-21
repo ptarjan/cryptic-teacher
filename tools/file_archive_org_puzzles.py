@@ -11900,17 +11900,73 @@ def cut_band_lines(read, band):
     return printed_lines(words)
 
 
-def cited_cut_stale(row):
-    """Whether Gale ledger `row` holds a scan under a current key that cited_titled looked over (CITED_READ) and titled by a loose heading
-    (CITED_LOOSE_BOX) before cut_band_lines (no CITED_CUT), and no verdict of it is complete: scanned again once. Never a whole page."""
+def cited_cut_headings(lines, number):
+    """[(box, kind, agrees)] the cryptic's own heading in the joined printed `lines` of a cut band (cut_band_lines), topmost first: a word
+    read as ACROSS (kind "across": six capitals ending its row, so a clue's "across" in lower case or before its count is none; "ACROSS" glued to the clue line it stands level with by printed_lines still counts; its
+    figures, when the line before it holds some, as telegraph_loose_heading reads them) or one of cited_headings' title lines, that
+    stands neither on the Quick's caption nor under it (quick_captions, the stacked "QUICK" over "CROSSWORD" too), with a numbered clue
+    line (or one ending on a clue's count) the first line under it in its column (its middle within the line's span), and a DOWN word
+    (not the Quick's) at or under its height, beside it or further on. [] when none: cited_headings' box over the first clue line is then
+    an advert's or news line as often as the block's (12-20: 11 of the 17 pages the cut moved stood on an advert, 3 on the Quick's
+    "CROSSWORD / ACROSS"), and its ACROSS/DOWN pair stands level only where the lists are side by side."""
+    quick = quick_captions(lines)
+    rows = [(box_of(ws), ws) for ws in lines]
+    downs = [w for _, ws in rows for w in ws if TELEGRAPH_DOWN_LINE.match(w[4]) and not on_quick_row_or_under(tuple(w[:4]), quick)]
+    cands = [(box, kind, agrees, "") for box, kind, agrees in cited_headings(lines, number) if kind == "title"]
+    for _, ws in rows:
+        for k, w in enumerate(ws):
+            letters = re.sub(r"\W", "", w[4])
+            if len(letters) == 6 and letters.isupper() and k == len(ws) - 1 and TELEGRAPH_ACROSS_LINE.match(letters):
+                digits = re.sub(r"\D", "", clue_text.number_figures(" ".join(x[4] for x in ws[:k])))
+                own = " ".join(x[4] for x in ws) if len(ws) > 1 else ""
+                cands.append((tuple(w[:4]), "across", len(digits) >= 2 and cited_figures_agree(digits[-4:], number), own))
+    found = []
+    for box, kind, agrees, own in cands:
+        if on_quick_row_or_under(box, quick):
+            continue
+        middle = (box[0] + box[2]) / 2
+        under = sorted((b[1], " ".join(w[4] for w in ws)) for b, ws in rows if b[1] >= box[3] and b[0] <= middle <= b[2])
+        # (the heading glued by printed_lines to the clue line it stands level with: that line opens on the number)
+        numbered = lambda text: CLUE_OPENING.match(text) or CLUE_COUNT_WORD.search(text)
+        if (under and numbered(under[0][1]) or own and CLUE_OPENING.match(own)) \
+                and any(dn[1] >= box[1] - TELEGRAPH_PAIR_Y for dn in downs):
+            found.append((box[1], (box, kind, agrees)))
+    return [c for _, c in sorted(found, key=lambda f: f[0])]
+
+
+def cited_band_headings(read, band, number, early=False):
+    """[(box, kind, agrees, real)] the headings of `band` as read by `read` (cited_box's band_words of one reader): its own printed lines'
+    (cited_headings), or, where the band cuts the clue block (block_cut) and the band over it is joined (cut_band_lines), the cryptic's own
+    heading of the joined lines (cited_cut_headings, `real` True) when there is one, else the band's own lines' still: a title the cut
+    found on no heading is no move. `early` (before the dear reads) never joins."""
+    lines = printed_lines(read(band))
+    if early or not block_cut(list(read(band)), band):
+        return [(*h, False) for h in cited_headings(lines, number)]
+    real = cited_cut_headings(cut_band_lines(read, band), number)
+    return [(*h, True) for h in real] or [(*h, False) for h in cited_headings(lines, number)]
+
+
+def cited_cut_looked(row):
+    """Whether Gale ledger `row` holds a scan under a current key that cited_titled looked over (CITED_READ) and that either titled by a loose
+    heading (CITED_LOOSE_BOX) or was made with cut_band_lines (CITED_CUT, whose title may no longer be loose), and no verdict of it is
+    complete: the page whose read waits on cut_band_lines' heading, scanned again or not yet. Never a whole page."""
     scan = (row or {}).get("scan") or {}
     rel = (row or {}).get("edition") or ""
-    if not scan or not scan.get(CITED_READ) or scan.get(CITED_CUT) or scan.get("failed") or not rel.startswith("Gale") \
-            or not any(p.get("citedBox") == CITED_LOOSE_BOX for p in scan.get("puzzles") or ()) \
+    if not scan or not scan.get(CITED_READ) or scan.get("failed") or not rel.startswith("Gale") \
+            or not (scan.get(CITED_CUT) or any(p.get("citedBox") == CITED_LOOSE_BOX for p in scan.get("puzzles") or ())) \
             or any(v.get("complete") for v in row.get("verdicts") or ()):
         return False
     paper = paper_of(rel)
     return cited_paper(paper) and row.get("scanKey") in current_keys(paper)
+
+
+def cited_cut_stale(row):
+    """Whether cited_cut_looked(`row`) holds for a scan made before cut_band_lines (no CITED_CUT) that titled by a loose heading: scanned again once. A scan with the stamp
+    is no longer stale, but its page is still due a read (cited_cut_looked) until one is made after the reason's cutoff: 12-20, the 22 pages
+    the queue scanned first kept their old, blank verdicts under the new title, because the reason's due() asked this and the stamp ended
+    it with the scan."""
+    scan = (row or {}).get("scan") or {}
+    return not scan.get(CITED_CUT) and any(p.get("citedBox") == CITED_LOOSE_BOX for p in scan.get("puzzles") or ()) and cited_cut_looked(row)
 
 
 #: The stamp of a scan cited_titled made once cited_box also took, on a page with no lattice block, a heading its cited number's figures agree with
@@ -11969,22 +12025,27 @@ def cited_box(d, leaf, number, paper, early=False):
             for words in reads:
                 for box, kind, _ in cited_headings(printed_lines(words), number):
                     if any(box_within(box, band) for band in far):
-                        loose.append((kind != "across", -1, box, kind))
+                        loose.append((True, kind != "across", -1, box, kind))
     for g in blocks:
         for bi, band in enumerate(title_bands(img, g, False, paper.title_heights)
                                   + (title_bands(img, g, True, paper.title_heights)[3:] if not early else ())):
             for which in READERS:
                 def read(b, which=which):
                     return band_words(img, b, which, CROPS / "titles" / f"{key}_{'_'.join(map(str, b))}.{reader_key(which)}.json")
-                # CITED_CUT: a band that cuts the clue block is read with the band over it, so the heading stands over the block's first line
-                for box, kind, agrees in cited_headings(printed_lines(read(band)) if early else cut_band_lines(read, band), number):
+                # CITED_CUT: a band that cuts the clue block is read with the band over it, so the heading stands over the block's first line;
+                # `early` reads no band over (the dear reads are still to come), so a page with a band that cuts the block is titled by none then:
+                # the scan goes on to the full one, which does (12-20: early scans took the clue line the band cut at for the heading, or a
+                # lower heading, and were stamped CITED_CUT)
+                if early and block_cut(list(read(band)), band):
+                    return None, None
+                for box, kind, agrees, real in cited_band_headings(read, band, number, early):
                     if kind == "title" and bi == 0:
                         box = (min(box[0], g[0]), box[1], max(box[2], g[2]), box[3])
                     if agrees:
                         return box, f"the {kind} heading its cited number's figures agree with"
-                    loose.append((kind != "across", bi, box, kind))
+                    loose.append((not real, kind != "across", bi, box, kind))
     if loose:
-        _, _, box, kind = min(loose, key=lambda c: c[:2])
+        _, _, _, box, kind = min(loose, key=lambda c: c[:3])
         return box, CITED_LOOSE_BOX
     if early:
         return None, None
