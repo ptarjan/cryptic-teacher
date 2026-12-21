@@ -213,7 +213,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "You were great company, though I'm EXAM sorry?",
+    "text": "You were great company, though I'm sorry?",
     "enumeration": "4,5",
     "separators": [
      {
@@ -223,10 +223,28 @@
     ]
    },
    "solution": "COMEAGAIN",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'You were great company, though I'm EXAM sorry?': 'EXAM' is OCR garble, the scan is blank and a search found no printed text.",
-    "clue": "You were great company, though I'm EXAM sorry?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You were great company",
+      "at": 0,
+      "meaning": "what a host might say to a welcome guest, inviting another visit"
+     },
+     {
+      "text": "I'm sorry?",
+      "at": 31,
+      "meaning": "what someone says on failing to hear, asking for the words to be repeated"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'I'm sorry?' looks like an apology that spoils the compliment; the question mark shows it is a request to repeat what was said.",
+     "definitionFit": "A host says it to invite a second visit, and a puzzled listener says it to have something repeated."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sorry"
+    }
    }
   },
   {
@@ -850,14 +868,46 @@
    },
    "length": 9,
    "clue": {
-    "text": "Meteorological phenomenon circling Check tod minor star",
+    "text": "Meteorological phenomenon circling minor star",
     "enumeration": "9"
    },
    "solution": "RAINSTORM",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Meteorological phenomenon circling Check tod minor star': 'circling Check tod' is OCR garble with no anagram indicator recoverable, the scan is blank and a search found no printed text.",
-    "clue": "Meteorological phenomenon circling Check tod minor star",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meteorological phenomenon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "circling",
+       "at": 26,
+       "note": "circling means moving round, so the letters are sent round into new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "minor",
+       "at": 35
+      },
+      {
+       "words": "star",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in the sky is seen going round a small sun.",
+     "walkthrough": "'Circling' looks like a sign that one thing surrounds another, but there is nothing to surround: it sets the letters of 'minor star' moving.",
+     "definitionFit": "A heavy downpour with wind is an event studied by weather forecasters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circling"
+    }
    }
   },
   {
