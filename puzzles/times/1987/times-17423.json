@@ -51,10 +51,19 @@
    "28-across": "COHERED",
    "29-across": "DOGSBODY",
    "30-across": "BROLLY"
-  }
+  },
+  "corrected": [
+   {
+    "entry": "23-down",
+    "was": "BIPED",
+    "now": "DOPED",
+    "date": "2026-12-21"
+   }
+  ]
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1165,11 +1174,51 @@
     "text": "It doesn't throw much light on the source of the Dneiper river",
     "enumeration": "4"
    },
-   "solution": "BUSK",
-   "annotationWithheld": {
-    "why": "'It doesn't throw much light on the source of the Dneiper river': the wordplay is D(neiper) + USK = DUSK, but the printed solution is held as BUSK (a misread B for D); the fix also needs 23-down DOPED, and each correction is refused until the other is made",
-    "clue": "It doesn't throw much light on the source of the Dneiper river",
-    "recheck": "the page scan is now shown"
+   "solution": "DUSK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It doesn't throw much light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the source of",
+         "at": 31,
+         "note": "the source is where something starts, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dneiper",
+         "at": 49
+        }
+       ]
+      },
+      {
+       "words": "river",
+       "at": 57,
+       "gives": "USK",
+       "note": "the Usk is a river in South Wales"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unhelpful document tells us little about where a great Ukrainian river rises.",
+     "walkthrough": "'Throw light on' suggests explaining, but the light is literal. The river that supplies letters is the Usk in Wales, not the Dnieper, which the clue spells 'Dneiper'.",
+     "definitionFit": "Twilight is the dim time after sunset, when there is little light."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -1184,7 +1233,7 @@
     "text": "Took drugs to party, leaves upset",
     "enumeration": "5"
    },
-   "solution": "BIPED",
+   "solution": "DOPED",
    "annotationWithheld": {
     "why": "'Took drugs to party, leaves upset': the wordplay is DO + DEP reversed = DOPED, but the held fill is BIPED because crossing 23-across is held as BUSK where its clue gives DUSK",
     "clue": "Took drugs to party, leaves upset"

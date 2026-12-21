@@ -44,7 +44,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -151,7 +152,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Open square white rook starts on without knowing A this is discussed remotely?",
+    "text": "Open square white rook starts on without knowing this is discussed remotely?",
     "enumeration": "4,3,5",
     "separators": [
      {
@@ -165,10 +166,53 @@
     ]
    },
    "solution": "OVERTHEPHONE",
-   "annotationWithheld": {
-    "why": "Held as 'Open square white INSTANCE rook starts on without knowing A this is discussed A N E remotely?': the OCR ran stray grid letters 'INSTANCE', 'A' and 'A N E' into the clue and there is no scan to confirm the printed text.",
-    "clue": "Open square white rook starts on without knowing A this is discussed remotely?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this is discussed remotely?",
+      "at": 49,
+      "note": "says how the talking is done: by people who are not in the same place"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 33,
+       "note": "without in its old sense means outside or beyond, so one piece stands past another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Open",
+       "at": 0,
+       "gives": "OVERT",
+       "note": "overt means open or unconcealed"
+      },
+      {
+       "words": "knowing",
+       "at": 41,
+       "gives": "HEP",
+       "note": "hep is old jazz slang for being in the know"
+      },
+      {
+       "words": "square white rook starts on",
+       "at": 5,
+       "gives": "HONE",
+       "note": "one of White's rooks begins a chess game on h1, with the figure spelt out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess player makes the first move unaware that people elsewhere are talking about it.",
+     "walkthrough": "In chess notation White's king's rook starts on h1; write the number as a word. 'Hep' is an older form of 'hip'.",
+     "definitionFit": "People who talk by calling each other are having a discussion at a distance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Open"
+    }
    }
   },
   {
@@ -298,14 +342,60 @@
    },
    "length": 10,
    "clue": {
-    "text": "Tailor, bassist turned ROWSY D N K lutenist, pinches Ravel CHERYL A composition",
+    "text": "Tailor, bassist turned lutenist, pinches Ravel composition",
     "enumeration": "10"
    },
    "solution": "STARVELING",
-   "annotationWithheld": {
-    "why": "Held as 'Tailor, bassist turned ROWSY D N K lutenist, pinches Ravel CHERYL A composition': advertisement text (ROWSY D N K, CHERYL A) is mixed into the clue and no scan is held; likely 'Tailor, bassist turned lutenist, pinches Ravel composition'",
-    "clue": "Tailor, bassist turned ROWSY D N K lutenist, pinches Ravel CHERYL A composition",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "pinches",
+       "at": 33,
+       "note": "to pinch is to grip between finger and thumb, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bassist turned lutenist",
+       "at": 8,
+       "gives": "STING",
+       "note": "Sting, bass player of The Police, recorded an album of John Dowland's lute songs in 2006"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "composition",
+         "at": 47,
+         "note": "a composition is something put together, so the letters are arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ravel",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clothes-maker who swapped the bass for the lute steals a piece by a French composer.",
+     "walkthrough": "The tailor is one of the workmen who stage the play in Shakespeare's 'A Midsummer Night's Dream'.",
+     "definitionFit": "Robin, one of the amateur actors in 'A Midsummer Night's Dream', follows this trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pinches"
+    }
    }
   },
   {

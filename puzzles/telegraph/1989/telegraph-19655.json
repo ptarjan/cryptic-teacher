@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -52,7 +53,6 @@
      "definitionFit": "Arnold Palmer won many major golf titles; and a card cheat who palms cards is one who conceals them by sleight of hand."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "golfer"
@@ -100,7 +100,6 @@
      "definitionFit": "A grandfather is an older man, a generation above the parents."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -146,7 +145,6 @@
      "definitionFit": "A stateroom is a private cabin on a ship, i.e. sleeping quarters aboard."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -200,7 +198,6 @@
      "definitionFit": "Courteous and respectful behaviour is deferential."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "landed"
     }
@@ -266,7 +263,6 @@
      "definitionFit": "Albeit is a conjunction meaning although."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "without"
     }
@@ -342,7 +338,6 @@
      "definitionFit": "To abnegate is to renounce or refuse, so to deny oneself something."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "misbehaved"
     }
@@ -397,7 +392,6 @@
      "definitionFit": "Blear eyes are bleary, watery and unable to see clearly."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "animal"
     }
@@ -445,7 +439,6 @@
      "definitionFit": "One who intends something has an aim or purpose; the agent noun names a person with intentions."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -507,7 +500,6 @@
      "definitionFit": "Aeration is the process of charging a liquid or soil with air or another gas."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "turned"
     }
@@ -554,7 +546,6 @@
      "definitionFit": "Insects have six legs, so they are six-footed creatures."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Six-footers"
@@ -574,10 +565,50 @@
     "enumeration": "5"
    },
    "solution": "MANET",
-   "annotationWithheld": {
-    "why": "Clue held as 'See many a trap for the artist (5)': MANET is MA + NET (trap), but no parse of 'many a' gives MA; the clue looks misread and no source gives the printed wording.",
-    "clue": "See many a trap for the artist",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the artist",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "See",
+       "at": 0,
+       "note": "see is an instruction to look at the pieces that follow, taken one after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many",
+       "at": 4,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, used for a large number"
+      },
+      {
+       "words": "a",
+       "at": 9
+      },
+      {
+       "words": "trap",
+       "at": 11,
+       "gives": "NET",
+       "note": "a net is used to catch fish, birds or butterflies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody warns a painter that there are plenty of snares about.",
+     "walkthrough": "'Many a' reads as one phrase, but its two words do separate jobs. The artist is the French painter of 'Olympia'.",
+     "definitionFit": "Édouard, the nineteenth-century French painter of 'Le Déjeuner sur l'herbe', is the person meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trap"
+    }
    }
   },
   {
@@ -593,10 +624,40 @@
     "enumeration": "9"
    },
    "solution": "TANGERINE",
-   "annotationWithheld": {
-    "why": "Clue held as 'There are possibly nine great fruit-raisers (9)': the anagram of 'nine great' gives TANGERINE with 'fruit' as definition, but '-raisers' has no job; the clue looks garbled and no source gives the printed wording.",
-    "clue": "There are possibly nine great fruit-raisers",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit-raisers",
+      "at": 30,
+      "note": "trees that bear fruit; the clue speaks of them in the plural, the answer names the kind"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "There are possibly",
+       "at": 0,
+       "note": "possibly means perhaps in another form, so the letters may be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nine great",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Around nine outstanding orchard growers may be out there.",
+     "walkthrough": "'Fruit-raisers' suggests farmers, but the things that raise this fruit are trees. The clue is plural where the answer is singular.",
+     "definitionFit": "This citrus tree bears small, loose-skinned oranges, so it raises fruit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fruit-raisers"
+    }
    }
   },
   {
@@ -640,7 +701,6 @@
      "definitionFit": "Computers perform arithmetic, so summing numbers is something they do."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cleric"
     }
@@ -695,7 +755,6 @@
      "definitionFit": "To have passed on information is to have relayed or told it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Passed"
     }
@@ -731,7 +790,6 @@
      "definitionFit": "To moderate something is to soften or assuage it; a quick, hot disposition is an angry mood."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -777,7 +835,6 @@
      "definitionFit": "Something mistaken or incorrect is wrong."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Uncertain"
     }
@@ -819,7 +876,6 @@
      "definitionFit": "In Ruddigore the hereditary title holders of Ruddigore are cursed to be wicked, hence the line."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -865,7 +921,6 @@
      "definitionFit": "It is a lyric in praise of someone or something, such as Keats wrote to a nightingale."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "all"
     }
@@ -921,7 +976,6 @@
      "definitionFit": "A plan that has been drawn up has been designed, sketched out on paper."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -967,7 +1021,6 @@
      "definitionFit": "The pronoun is used for a woman, so in crosswords it stands for a female person."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1030,7 +1083,6 @@
      "definitionFit": "Madame is the French title for a married woman, used in English for a lady."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Pressed"
     }
@@ -1085,7 +1137,6 @@
      "definitionFit": "Edgar Allan Poe was an American author of stories and poems."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "nothing"
     }
@@ -1145,7 +1196,6 @@
      "definitionFit": "In Britain a mineral is a fizzy non-alcoholic drink, from mineral water."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "backing"
     }
@@ -1199,7 +1249,6 @@
      "definitionFit": "To be opposing is to be resisting or contrary to something."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "work"
     }
@@ -1257,7 +1306,6 @@
      "definitionFit": "To deliver a sermon is to speak with moral earnestness."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1311,7 +1359,6 @@
      "definitionFit": "To infer or understand something is to get the impression of it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "after"
     }
@@ -1358,7 +1405,6 @@
      "definitionFit": "A receptacle that holds things is a repository."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "New"
     }
@@ -1405,7 +1451,6 @@
      "definitionFit": "A tinge is a slight colour or shade."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "colour"
     }
@@ -1471,7 +1516,6 @@
      "definitionFit": "To exert force is to bring it to bear, to employ it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cut"
     }
@@ -1526,7 +1570,6 @@
      "definitionFit": "Leonine means like a lion, hence brave and lion-like."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1579,7 +1622,6 @@
      "definitionFit": "Nice in its old sense means precise or exact."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Nice"
     }
@@ -1627,7 +1669,6 @@
      "definitionFit": "Ostend is a seaside town on the Belgian coast."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "change"
     }

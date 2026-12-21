@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -371,7 +372,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Musical gift 'appreciated by men",
+    "text": "Musical gift appreciated by batsmen",
     "enumeration": "7,5",
     "separators": [
      {
@@ -381,10 +382,28 @@
     ]
    },
    "solution": "PERFECTPITCH",
-   "annotationWithheld": {
-    "why": "'Musical gift 'appreciated by men' as held: the stray quote shows text lost before 'men' (probably a cricketing word such as batsmen), and the second definition does not stand as printed",
-    "clue": "Musical gift 'appreciated by men",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical gift",
+      "at": 0,
+      "meaning": "the ability to name or sing any note without hearing another first"
+     },
+     {
+      "text": "appreciated by batsmen",
+      "at": 13,
+      "meaning": "a flawless strip of turf between the wickets is what cricketers with a bat hope for"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The cricket sense is the strip of ground between the two wickets, which batsmen like true and even.",
+     "definitionFit": "One sense is the rare ear that identifies any note unaided; the other is an ideal cricket surface to bat on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gift"
+    }
    }
   },
   {
@@ -553,10 +572,41 @@
     "enumeration": "7"
    },
    "solution": "FRONTAL",
-   "annotationWithheld": {
-    "why": "'Removing ends from no tall facade' as held: no parse of 'no tall' gives FRONTAL after removing ends; the OCR has garbled the fodder, and neither the scan (which shows no clues) nor a search gives the printed text",
-    "clue": "Removing ends from no tall facade",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "facade",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Removing ends",
+       "at": 0,
+       "note": "taking the ends off means that each word in turn loses its closing letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "from no tall",
+       "at": 14
+      },
+      {
+       "gives": "MOL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Builders strip the extremities from a building front that is not very high.",
+     "walkthrough": "'No tall' reads oddly because it is there for its letters: 'from', 'no' and 'tall' each lose their last one.",
+     "definitionFit": "It is a name for the face of a building, and for the decorated covering at the front of an altar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ends"
+    }
    }
   },
   {
