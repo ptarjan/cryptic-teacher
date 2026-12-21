@@ -24352,6 +24352,12 @@ def furniture_runs(puzzle):
 TITLE_QUARTERS_KINDS = ("titlequarters", "titlequartersheads")
 
 
+def alt_rank(kind):
+    """The order of the alternate windows' kinds in read_page's loop: LATTICE_FIRST (the lattice window, offered only when the located grid
+    read no lattice and another box is the lattice near the title), then the title quarters, the ringed window, the rest."""
+    return -1 if kind == "latticegrid" else 0 if kind in TITLE_QUARTERS_KINDS else 1 if kind == RING_ALT else 2
+
+
 def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     """read_page's windows read and the best chosen: `vlm_for` False asks the VLM nothing; None
     asks it every column; a list of lights, the columns holding them.
@@ -24466,7 +24472,9 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     # hang's and grow's windows were put in front of it, each the same wrong crop moved a little, and the second of them met the spent
     # optional share, which ends the loop: the ringed window behind it was never read (Telegraph 1942-11-02, 1942-07-17: refused
     # "no reading parses" with only "lead" tried; read ringed, 1942-11-02 lays 31 of 36).
-    alts[:] = sorted(alts, key=lambda a: 0 if a[0] in TITLE_QUARTERS_KINDS else 1 if a[0] == RING_ALT else 2)
+    # LATTICE_FIRST: the lattice window leads when the page offered it (the located grid read no lattice, the lattice block near the title is
+    # another box): the other windows are cut from that located box, and VLM_WINDOWS ends the loop before the last of them is reached.
+    alts[:] = sorted(alts, key=lambda a: alt_rank(a[0]))
     # UNDER_LATTICE_LAST: the lattice window is the last resort of its page, read once after the windows the layout and the paper's other
     # fixes offered (read ahead of "headleft" it spent the optional share and the window that lays 23 of 28 was never read, 1936-08-30;
     # read among them it stood behind the grown windows that spent it, 1931-02-01), kept only if it scores better.
