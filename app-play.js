@@ -1418,6 +1418,11 @@
   // How many of those are left. None means Pieces is done and the help button
   // goes on to the Solution.
   const piecesToSell = (e) => blockPieces(e).filter((_, i) => pieceSold(e, i)).length;
+  // Whether Pieces is open with a piece still to give. The ladder has to hold the
+  // step: a clue flagged since the solver opened it (ladderSteps' ann.redo) has
+  // none, and its save still says "blocks" is shown.
+  const piecesOpen = (e) => !groupSolved(e) && isShown(e, "blocks") && piecesToSell(e) > 0
+    && ladderFor(e).some((s) => s.key === "blocks");
   // The first piece Pieces can still hand over, or -1.
   const nextPiece = (e) => blockPieces(e).findIndex((_, i) => pieceSold(e, i));
   // The piece the question is for: the first one on sale that can be asked

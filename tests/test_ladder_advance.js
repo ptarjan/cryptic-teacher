@@ -6,7 +6,9 @@
 "use strict";
 const src = require("../tools/app_src").read(__dirname + "/..");
 const a = src.indexOf("  function nextQuestion"), b = src.indexOf("  // Opens the rung and ends the guess");
-const code = src.slice(a, b);
+// piecesOpen, which it asks first, is the app's own too.
+const p = src.indexOf("  const piecesOpen = ");
+const code = src.slice(p, src.indexOf(";\n", p) + 2) + src.slice(a, b);
 let failures = 0;
 const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
 
@@ -27,6 +29,8 @@ check(next({ ...base, shown: ["definition"] }).rung === "indicators", "after the
 check(next({ ...base, shown: ["definition", "indicators", "type"], locked: [] }).rung === "blocks", "after the type, the blocks question");
 check(next({ ...base, shown: ["definition", "indicators"], typeFree: true }).rung === "blocks", "a Clue type the spotting steps made free is not put in front: its tab asks it");
 check(next({ ...base, shown: ["definition", "indicators", "type", "blocks"], left: 2, piece: 1 }).step === 1, "blocks with pieces left asks the next piece");
+check(next({ ...base, steps: ["definition", "indicators", "type", "walkthrough"], shown: ["blocks"], left: 2, piece: 1 }).rung === "definition",
+  "a clue flagged after its Pieces were opened has no blocks step, so no piece is asked");
 check(next({ ...base, shown: ["definition", "indicators", "type", "blocks"], left: 0 }) === null, "walkthrough has no question, so nothing is bought for you");
 check(next({ ...base, shown: ["definition"], asks: ["definition"] }) === null, "nothing further askable: no question, nothing opened");
 check(next({ ...base, shown: ["definition"], asks: ["blocks"] }).rung === "blocks", "indicators has nothing to ask but blocks does: the blocks question is asked");

@@ -3,7 +3,7 @@
 "use strict";
 const T = require("./harness");
 const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners, entryId, ev, fs,
-  isAsking, kd, panelHTML, path, pickerRowFor, registry, settledWords, shape, storage, stripTags } = T;
+  isAsking, kd, panelHTML, path, pickerRowFor, piecesTold, registry, settledWords, shape, storage, stripTags } = T;
 // --- point at the words before the rung names them ---
 // Three rungs ask first and tell second. Two things have to hold and they pull
 // apart: the rung must still arrive whatever you answer (this is a lesson, not
@@ -501,7 +501,7 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
   for (const id of Object.keys(puzzles).sort()) {
     for (const e of puzzles[id].entries || []) {
       const a = e.annotation;
-      if (!a) continue;
+      if (!a || a.redo) continue;  // a clue flagged for redo has no blocks rung to show
       if ((a.blocks || []).length >= 2 && (a.blocks || []).some((b) => b.gives)) {
         target = { id, e };
         break;
@@ -525,11 +525,13 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
       const html = registry["hint-body"].innerHTML;
       // The question standing on the first piece names its own letters in its
       // prompt ("Which words give the N-letter piece?"): that is the ask, not a piece handed
-      // over. Nothing else on the panel may carry a piece.
-      const rest = html.replace(/(class="hint-step guess"><span class="step-label">[^<]*<\/span>\s*)<p>[\s\S]*?<\/p>/, "$1");
-      assert(!/class="gives"/.test(rest),
-        "a rung shown with no blocksAt count reveals no pieces on reload, not every piece: "
-          + html.slice(0, 300));
+      // over. Nothing else on the panel may carry a piece, bar one the clue has no
+      // words for (a letter supplied or dropped): it is free with the rung
+      // (pieceFree), having nothing to point at, and its line names no words.
+      const wordless = APP_BLOCKS.buildingBlocks(e.annotation).filter((b) => b.gives && !b.clueFragment).length;
+      assert(piecesTold(html).free <= wordless && !piecesTold(html).sold,
+        `${id} ${entryId(e)}: a rung shown with no blocksAt count reveals no pieces on reload, not every piece: `
+          + html.slice(0, 3000));
     }
 
     if (kept === undefined) delete storage[key]; else storage[key] = kept;

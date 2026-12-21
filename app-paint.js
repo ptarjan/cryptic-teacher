@@ -189,16 +189,15 @@
     if (guessing && guessing.key === key && currentAsk() && !staleAsk(e)) {
       return { rung: guessing.rung, step: guessing.step, asked: true };
     }
-    const solved = groupSolved(e);
     const steps = ladderFor(e);
     const has = (r) => steps.some((s) => s.key === r);
-    const piecesOpen = !solved && isShown(e, "blocks") && piecesToSell(e) > 0;
+    const selling = piecesOpen(e);
     if (helpOn && helpOn.key === key && has(helpOn.rung)) {
       const r = helpOn.rung;
-      if (r === "blocks" ? (!isShown(e, r) ? rungAvailable(e, steps, r) : piecesOpen && pieceSold(e, helpOn.step))
+      if (r === "blocks" ? (!isShown(e, r) ? rungAvailable(e, steps, r) : selling && pieceSold(e, helpOn.step))
           : !isShown(e, r) && rungAvailable(e, steps, r)) return { rung: r, step: helpOn.step };
     }
-    if (piecesOpen) return { rung: "blocks", step: leadPiece(e) };
+    if (selling) return { rung: "blocks", step: leadPiece(e) };
     const s = steps.find((x) => !isShown(e, x.key) && !(x.key === "type" && typeOnScreen(e))
       && rungAvailable(e, steps, x.key));
     return s ? { rung: s.key, step: s.key === "blocks" ? Math.max(0, leadPiece(e)) : 0 } : null;

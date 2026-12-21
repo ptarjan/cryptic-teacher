@@ -144,6 +144,16 @@ const dismissNext = () => {
 const settledWords = (html) => [...html.matchAll(/<(span|button)\b[^>]*class="(gw[^"]*)"[^>]*>([\s\S]*?)<\/\1>/g)]
   .map((m, i) => ({ i, known: /\bknown\b/.test(m[2]), text: stripTags(m[3], "") }))
   .filter((w) => w.known).map(({ i, text }) => ({ i, text }));
+// The pieces a hint panel gives the letters of: `free`, the lines that name no
+// words of the clue, and `sold`, whether any other place does. The prompt of the
+// question on the table is the ask, not a piece handed over.
+const piecesTold = (html) => {
+  let free = 0;
+  const rest = html
+    .replace(/(class="hint-step guess"><span class="step-label">[^<]*<\/span>\s*)<p>[\s\S]*?<\/p>/, "$1")
+    .replace(/<li> \u2192 [\s\S]*?<\/li>/g, () => { free++; return ""; });
+  return { free, sold: /class="gives"/.test(rest) };
+};
 // What the page reported since a mark, in order. Sliced rather than read whole:
 // the harness opens a great many puzzles over a run, and the rule under test is
 // "at most once per puzzle per session", not "at most once ever".
@@ -203,5 +213,5 @@ const rowHasNumber = (html, num) => html.includes(`data-number="${num}"`);
 
 Object.assign(T, { CTQuotes, EVENTS, LADDER, ROOT, appSrc, assert, beacons, canonicalLink, clueText,
   cpToIdx, defTexts, dismissNext, docListeners, document, entryId, fs, groupsOf, htmlEsc, numberOf,
-  nuxLine, panelHTML, path, pp, printedClue, readBuilt, registry, reported, rowHasNumber,
+  nuxLine, panelHTML, path, piecesTold, pp, printedClue, readBuilt, registry, reported, rowHasNumber,
   rungTemplateProse, saveFromAnotherTab, settledWords, storage, stripTags });

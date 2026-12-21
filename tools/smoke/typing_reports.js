@@ -3,7 +3,7 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { assert, clueText, confirmArmed, entryId, isAsking, panelHTML, pickerRowFor, registry, settledWords, shape,
+const { assert, clueText, confirmArmed, entryId, isAsking, panelHTML, pickerRowFor, piecesTold, registry, settledWords, shape,
   stripTags } =
   T;
 // --- a numerical puzzle takes digits ---
@@ -128,6 +128,33 @@ const { assert, clueText, confirmArmed, entryId, isAsking, panelHTML, pickerRowF
     const words = settledWords(reg["hint-clue"].innerHTML).map((w) => w.text).join("|");
     assert(words === "Secret|poison|a",
       `${id}: the definition and the free piece are settled, and nothing else: ${words}`);
+  }
+}
+
+// --- a save with Pieces open, on a clue with wordless pieces, then flagged ---
+// Azed 2,033 1 across: three of its six pieces are letters the clue drops, with no
+// words to point at, so they are free with the rung and the other three are not.
+// Then 15 across, opened the same way in the save and flagged for a rewrite since
+// (annotation.redo), which takes the Pieces step off its ladder: the clue still
+// opens, and asks for no piece.
+{
+  const id = "azed-2033";
+  const reg = require("../fake_dom.js").boot({ query: "?p=" + id, storage: {
+    ["ct:" + id]: JSON.stringify({ hintsShown: { "1-across": ["blocks"], "15-across": ["blocks"] }, updated: Date.now() }) } }).registry;
+  const [e, flagged] = ["1-across", "15-across"].map((n) =>
+    (((global.window.CRYPTIC_PUZZLES || {})[id] || {}).entries || []).find((x) => entryId(x) === n));
+  if (assert(e && !e.annotation.redo && e.annotation.blocks.filter((b) => !b.clueFragment).length === 3,
+    `${id} 1-across loads with its three wordless pieces`)) {
+    reg["clue-1-across"].listeners.click[0]();
+    const told = piecesTold(reg["hint-body"].innerHTML);
+    assert(told.free === 3 && !told.sold,
+      `${id}: Pieces open with no count shows the wordless pieces and no other: ` + reg["hint-body"].innerHTML);
+    flagged.annotation.redo = true;
+    let threw = "";
+    try { reg["clue-15-across"].listeners.click[0](); } catch (err) { threw = String(err.stack || err); }
+    assert(!threw, `${id}: a clue flagged after its Pieces were opened still opens: ` + threw);
+    assert(!/Which words give/.test(reg["hint-body"].innerHTML),
+      `${id}: and no piece of it is asked for: ` + reg["hint-body"].innerHTML);
   }
 }
 

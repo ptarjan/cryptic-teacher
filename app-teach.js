@@ -2283,7 +2283,7 @@
     if (!e || groupSolved(e) || guessing) return null;
     const ann = annOf(e);
     if (!ann) return null;
-    if (isShown(e, "blocks") && piecesToSell(e)) {
+    if (piecesOpen(e)) {
       const at = leadPiece(e);
       return guessAsk(e, "blocks", at) ? { rung: "blocks", step: at } : null;
     }
