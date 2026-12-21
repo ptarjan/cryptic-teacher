@@ -51,7 +51,15 @@
    "29-across": "THUNDER",
    "30-across": "HOTSPELL",
    "31-across": "REPEAT"
-  }
+  },
+  "corrected": [
+   {
+    "entry": "27-down",
+    "was": "SENNE",
+    "now": "SINCE",
+    "date": "2026-12-21"
+   }
+  ]
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -314,9 +322,9 @@
    },
    "solution": "ATTENDED",
    "annotationWithheld": {
-    "why": "The clue as held is 'Was there deadlock about the damaged tent?'. 'Was there' defines the answer and the damaged tent gives TTEN, but 'deadlock' does not give the remaining A + DED; the word looks misread and no scan is held.",
+    "why": "The page scan prints the clue exactly as held: 'Was there deadlock about the damaged tent?'. 'Was there' defines ATTENDED and 'damaged tent' gives TTEN, leaving A + DED to go about it. Those letters are DEAD rearranged, but 'deadlock' prints DEAD in order and no word is left to rearrange it, nor does 'lock' have a job if 'damaged' covers both words. A search of the exact clue found no published parse.",
     "clue": "Was there deadlock about the damaged tent?",
-    "recheck": "the page scan is now shown"
+    "answer": "ATTENDED"
    }
   },
   {
@@ -1284,14 +1292,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "European river",
+    "text": "Because of insecurity, starts going to pieces",
     "enumeration": "5"
    },
-   "solution": "SENNE",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'European river' (5), with no wordplay: the line looks cut short, no answer is printed, and the crossings S?N?E allow more than one river.",
-    "clue": "European river",
-    "recheck": "the page scan is now shown"
+   "solution": "SINCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Because",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "going to pieces",
+       "at": 30,
+       "note": "something going to pieces is breaking up, so its letters end up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 23,
+         "note": "starts points to the opening stretch of a word, here more than a single letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "insecurity",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is beginning to fall apart emotionally through a lack of confidence.",
+     "walkthrough": "'Because of' reads as one phrase, but the definition stops before 'of'. Here 'starts' covers the first five letters, not just one.",
+     "definitionFit": "Both words introduce a reason: as, seeing that, given that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
