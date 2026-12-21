@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 25-across",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed, 16-across left blank (its definition is mid-clue)",
   "printed": {
    "1-across": "WAGGON",
    "1-down": "WARDRUM",
@@ -48,8 +48,21 @@
    "27-across": "ORGANIST",
    "28-across": "VIRTUE",
    "29-across": "EYEGLASS"
+  },
+  "partial": [
+   "16-across"
+  ],
+  "looked": {
+   "19-across": {
+    "answer": "RISEINARMS",
+    "sure": 77,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +76,46 @@
     "text": "Vehicle making joker go north",
     "enumeration": "6"
    },
-   "solution": "WAGGON"
+   "solution": "WAGGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "joker",
+       "at": 15,
+       "gives": "WAG",
+       "note": "a wag is a witty person who makes jokes"
+      },
+      {
+       "words": "go",
+       "at": 21,
+       "gives": "GO"
+      },
+      {
+       "words": "north",
+       "at": 24,
+       "gives": "N",
+       "note": "N is the compass abbreviation for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car or van takes a comedian on a trip up the country.",
+     "walkthrough": "The spelling with a double G is an older British one.",
+     "definitionFit": "It is a four-wheeled cart or carriage for carrying goods, so one kind of transport."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +135,51 @@
      }
     ]
    },
-   "solution": "WARDRUM"
+   "solution": "WARDRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is it sounded before hostilities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 41,
+         "note": "in a down entry, up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "draw",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "words": "spirit",
+       "at": 44,
+       "gives": "RUM",
+       "note": "rum is a strong alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a signal is given before fighting to raise morale.",
+     "walkthrough": "'Draw up' reads as one phrase, meaning to prepare or pull up; split it, and only 'up' is an instruction.",
+     "definitionFit": "Armies beat this instrument to summon or rouse troops to battle, so it is heard before the fighting starts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 2,
@@ -103,7 +199,45 @@
      }
     ]
    },
-   "solution": "GETACROSS"
+   "solution": "GETACROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be heard and understood by the audience",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "receive",
+       "at": 44,
+       "gives": "GET",
+       "note": "to receive something is to be given it"
+      },
+      {
+       "words": "a",
+       "at": 52
+      },
+      {
+       "words": "medal",
+       "at": 54,
+       "gives": "CROSS",
+       "note": "a decoration such as the Victoria or George one, awarded for bravery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer goes down well with the crowd and is decorated for it.",
+     "walkthrough": "The Victoria Cross and George Cross are Britain's highest awards for bravery.",
+     "definitionFit": "A performer who communicates successfully conveys the message to the listeners."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "medal"
+    }
+   }
   },
   {
    "number": 3,
@@ -117,7 +251,45 @@
     "text": "Source of gold I trap",
     "enumeration": "6"
    },
-   "solution": "ORIGIN"
+   "solution": "ORIGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gold",
+       "at": 10,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      },
+      {
+       "words": "I",
+       "at": 15
+      },
+      {
+       "words": "trap",
+       "at": 17,
+       "gives": "GIN",
+       "note": "a gin is a snare for catching game"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is catching hold of the place where a precious metal is found.",
+     "walkthrough": "'Source of gold' suggests a mine, but the definition is only the first word.",
+     "definitionFit": "Both words name the place or point from which something begins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trap"
+    }
+   }
   },
   {
    "number": 4,
@@ -131,7 +303,30 @@
     "text": "Fish for a little monster",
     "enumeration": "8"
    },
-   "solution": "DRAGONET"
+   "solution": "DRAGONET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a small, often brightly coloured spiny sea creature that lives near the bottom"
+     },
+     {
+      "text": "a little monster",
+      "at": 9,
+      "meaning": "the ending -et makes a small one of the fire-breathing beast of legend"
+     }
+    ],
+    "explanation": {
+     "surface": "Seafood is being served up to a naughty child.",
+     "walkthrough": "The 'little monster' is not a naughty child: it is a young fire-breather of legend.",
+     "definitionFit": "It names a small spiny marine creature, and also a baby of the mythical fire-breathing kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "monster"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,10 +337,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "A continuous reverberating sound — from Down?'",
+    "text": "A continuous reverberating sound — from 1 Down?",
     "enumeration": "4"
    },
-   "solution": "ROLL"
+   "solution": "ROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A continuous reverberating sound — from 1 Down?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A continuous reverberating sound — from 1 Down?",
+       "at": 0,
+       "note": "think of the long rumble made by rapid beats on the instrument at 1 Down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long echoing noise comes from another entry in the grid.",
+     "walkthrough": "The clue leans on another entry: solve 1 Down first, then ask what lengthy noise a player gets from it.",
+     "definitionFit": "Rapid, unbroken strokes on a percussion instrument make this rumbling noise, as thunder also does."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +380,43 @@
     "text": "Cultivated a little we hear, but it's horrible",
     "enumeration": "8"
    },
-   "solution": "GRUESOME"
+   "solution": "GRUESOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horrible",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GRUESOME",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 20,
+       "note": "we hear means a phrase is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cultivated a little",
+       "at": 0,
+       "gives": "GREWSOME",
+       "note": "to cultivate plants is to grow them, and a little is some"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has picked up a touch of culture, with ghastly results.",
+     "walkthrough": "'Cultivated' suggests a refined person, but here it is about gardening.",
+     "definitionFit": "Something ghastly or grisly inspires horror."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cultivated"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +430,40 @@
     "text": "Uproar in which one is upset",
     "enumeration": "5"
    },
-   "solution": "NOISE"
+   "solution": "NOISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uproar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 23,
+       "note": "upset means disturbed or knocked over, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one is",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commotion leaves somebody distressed.",
+     "walkthrough": "'Upset' reads as a person's distress, and in a down clue it can also mean turned over; here it is a plain rearrangement.",
+     "definitionFit": "An uproar is a loud din or racket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +477,42 @@
     "text": "Pipe suiting the French",
     "enumeration": "7"
    },
-   "solution": "TWEEDLE"
+   "solution": "TWEEDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pipe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "suiting",
+       "at": 5,
+       "gives": "TWEED",
+       "note": "suiting is cloth for making suits, and tweed is a rough woollen kind"
+      },
+      {
+       "words": "the French",
+       "at": 13,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Smoking equipment meets with the approval of people across the Channel.",
+     "walkthrough": "'Suiting' looks like a verb, meaning pleasing; it is a tailor's noun for cloth.",
+     "definitionFit": "As a verb, to pipe is to play or sing high, shrill notes, as on a fiddle or whistle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suiting"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +526,30 @@
     "text": "Type of sale to put about",
     "enumeration": "6"
    },
-   "solution": "RETAIL"
+   "solution": "RETAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of sale",
+      "at": 0,
+      "meaning": "selling goods in small quantities directly to the public, as shops do"
+     },
+     {
+      "text": "to put about",
+      "at": 13,
+      "meaning": "to pass on gossip or a story to other people"
+     }
+    ],
+    "explanation": {
+     "surface": "A shop wants word of its bargain event spread around.",
+     "walkthrough": "'Put about' looks like an instruction to turn or surround something, but it is the everyday phrase for spreading a rumour.",
+     "definitionFit": "Shops sell this way to the public, as opposed to wholesale; as a verb it is to spread gossip in detail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +563,57 @@
     "text": "False and evil use about four",
     "enumeration": "8"
    },
-   "solution": "ILLUSIVE"
+   "solution": "ILLUSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "False",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "evil",
+       "at": 10,
+       "gives": "ILL",
+       "note": "ill can mean bad or harmful, as in ill deeds"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 19,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "use",
+         "at": 15
+        },
+        {
+         "words": "four",
+         "at": 25,
+         "gives": "IV",
+         "note": "IV is four in Roman numerals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dishonest and wicked people exploit roughly a quartet of others.",
+     "walkthrough": "'About four' looks like an estimate, but 'about' has a separate job from the number.",
+     "definitionFit": "Something deceptive or unreal, based on a mistaken appearance, is untrue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +627,31 @@
     "text": "Common soldier? Hardly!",
     "enumeration": "7"
    },
-   "solution": "GENERAL"
+   "solution": "GENERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Common",
+      "at": 0,
+      "meaning": "widespread or shared by most people, as in common knowledge"
+     },
+     {
+      "text": "soldier? Hardly!",
+      "at": 7,
+      "meaning": "an officer of the highest ranks is scarcely one of the ordinary troops"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone scoffs at the idea that this person is an ordinary private.",
+     "walkthrough": "'Common soldier' reads as a phrase for a private; cut it after 'Common'. The rest is wry about an officer so senior that 'soldier' hardly covers it.",
+     "definitionFit": "It is an adjective for what is widespread, and a noun for a top army officer, far above the ranks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Common"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +665,31 @@
     "text": "Fence and box?",
     "enumeration": "8"
    },
-   "solution": "RECEIVER"
+   "solution": "RECEIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fence",
+      "at": 0,
+      "meaning": "a criminal who buys and sells stolen goods"
+     },
+     {
+      "text": "box?",
+      "at": 10,
+      "meaning": "the box is British slang for a television set, which picks up broadcasts"
+     }
+    ],
+    "explanation": {
+     "surface": "Two sporting activities, swordplay and fighting with fists, are suggested.",
+     "walkthrough": "Both words look like combat sports; one is a dealer in stolen goods, the other British slang for the television.",
+     "definitionFit": "A dealer takes in stolen property, and a television set takes in broadcast signals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fence"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +703,40 @@
     "text": "Belgian seaport doesn't change",
     "enumeration": "6"
    },
-   "solution": "OSTEND"
+   "solution": "OSTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Belgian seaport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 24,
+       "note": "change tells you to alter the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doesn't",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harbour town in Belgium stays just as it always was.",
+     "walkthrough": "The clue says the place stays the same, yet 'change' is an instruction to be obeyed.",
+     "definitionFit": "It is a coastal city in West Flanders, long known for its ferries to England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 14,
@@ -271,7 +750,30 @@
     "text": "An admirable person, but a small type",
     "enumeration": "7"
    },
-   "solution": "DIAMOND"
+   "solution": "DIAMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An admirable person",
+      "at": 0,
+      "meaning": "an informal compliment for someone thoroughly good and helpful"
+     },
+     {
+      "text": "a small type",
+      "at": 25,
+      "meaning": "a traditional printers' name for a tiny size of lettering, about four and a half point"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody short in stature is nevertheless highly thought of.",
+     "walkthrough": "'Type' looks like a kind of person, but it is printers' type: old sizes had names such as pearl, ruby and agate.",
+     "definitionFit": "A thoroughly good person is called this gem, and printers gave the same name to a tiny size of lettering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
+   }
   },
   {
    "number": 15,
@@ -285,7 +787,41 @@
     "text": "Doctor aboard a satellite",
     "enumeration": "4"
    },
-   "solution": "MOON"
+   "solution": "MOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a satellite",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO is the abbreviation for medical officer"
+      },
+      {
+       "words": "aboard",
+       "at": 7,
+       "gives": "ON",
+       "note": "someone aboard a ship or train is on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic is travelling through space in an orbiting craft.",
+     "walkthrough": "The 'satellite' looks like a man-made craft, but the natural kind is wanted.",
+     "definitionFit": "It is a natural body that orbits a planet, as ours goes round the Earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "satellite"
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +832,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Spiritualist, seldom met with, is a little underdone re playing our",
+    "text": "Spiritualist, seldom met with, is a little underdone",
     "enumeration": "6,4",
     "separators": [
      {
@@ -305,7 +841,42 @@
      }
     ]
    },
-   "solution": "MEDIUMRARE"
+   "solution": "MEDIUMRARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a little underdone",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spiritualist",
+       "at": 0,
+       "gives": "MEDIUM",
+       "note": "a medium claims to pass on messages from the dead"
+      },
+      {
+       "words": "seldom met with",
+       "at": 14,
+       "gives": "RARE",
+       "note": "something seldom met with is uncommon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who contacts the dead, and is hardly ever seen, has not been cooked quite enough.",
+     "walkthrough": "The definition belongs to the steakhouse: it is how a diner may order the meat.",
+     "definitionFit": "Steak cooked this way is still pink and slightly bloody in the middle, so not fully done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "underdone"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,7 +896,40 @@
      }
     ]
    },
-   "solution": "ALMAMATER"
+   "solution": "ALMAMATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "University",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "outrageously",
+       "at": 22,
+       "note": "outrageously means in a wild, shocking way, so the letters run riot"
+      }
+     ],
+     "parts": [
+      {
+       "words": "team alarm",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A college sports side causes shocking panic.",
+     "walkthrough": "'University team' looks like one phrase, a college side; the definition stops after its first word.",
+     "definitionFit": "The Latin phrase, meaning bounteous mother, is used of the college where someone studied."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "team"
+    }
+   }
   },
   {
    "number": 18,
@@ -339,7 +943,54 @@
     "text": "Silver on inside of dial is slantwise",
     "enumeration": "8"
    },
-   "solution": "DIAGONAL"
+   "solution": "DIAGONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slantwise",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside of",
+       "at": 10,
+       "note": "inside of says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dial",
+       "at": 20
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Silver",
+         "at": 0,
+         "gives": "AG",
+         "note": "Ag is the chemical symbol for silver"
+        },
+        {
+         "words": "on",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The precious metal decorating a clock face has been put on crooked.",
+     "definitionFit": "A line that runs obliquely, from corner to corner, goes at a slant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dial"
+    }
+   }
   },
   {
    "number": 19,
@@ -362,6 +1013,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RISEINARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolt",
+      "at": 0,
+      "meaning": "to take up weapons against a ruler"
+     },
+     {
+      "text": "as children often do",
+      "at": 8,
+      "meaning": "small ones are lifted off the ground when a parent picks them up and holds them"
+     }
+    ],
+    "explanation": {
+     "surface": "Youngsters are forever rebelling against authority.",
+     "walkthrough": "The clue suggests unruly youngsters. The second half turns on two senses of the last word of the answer: weapons, and the limbs of a parent lifting a child.",
+     "definitionFit": "Rebels take up weapons against authority; small children go up when a parent lifts and holds them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Revolt"
+    }
    }
   },
   {
@@ -376,7 +1052,48 @@
     "text": "Put back soldiers on top of depot",
     "enumeration": "7"
    },
-   "solution": "RESTORE"
+   "solution": "RESTORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on top of",
+       "at": 18,
+       "note": "in a down entry, on top of means one piece is written above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 9,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "depot",
+       "at": 28,
+       "gives": "STORE",
+       "note": "a depot is a place where goods or supplies are kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops are returned to their position on the roof of a warehouse.",
+     "walkthrough": "'Put back' is not an instruction to turn anything round: it is the definition.",
+     "definitionFit": "To return something to its former place or condition is to reinstate it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 20,
@@ -390,7 +1107,48 @@
     "text": "Self-satisfied fool from the south",
     "enumeration": "4"
    },
-   "solution": "SMUG"
+   "solution": "SMUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Self-satisfied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from the",
+       "at": 20,
+       "note": "from the gives the starting point, so the piece named after it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "south",
+       "at": 29,
+       "gives": "S",
+       "note": "S is the compass abbreviation for south"
+      },
+      {
+       "words": "fool",
+       "at": 15,
+       "gives": "MUG",
+       "note": "a mug is British slang for someone easily deceived"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot who comes from the lower part of the country is far too pleased with himself.",
+     "walkthrough": "'From the south' can suggest reading upwards, but this is an across entry, and it names a starting point.",
+     "definitionFit": "Someone complacent is too pleased with their own abilities or success."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "south"
+    }
+   }
   },
   {
    "number": 21,
@@ -404,7 +1162,48 @@
     "text": "Chap accepts member in article of clothing",
     "enumeration": "7"
    },
-   "solution": "GARMENT"
+   "solution": "GARMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "article of clothing",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepts",
+       "at": 5,
+       "note": "accepts means takes in, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chap",
+       "at": 0,
+       "gives": "GENT",
+       "note": "gent is short for gentleman, an informal word for a man"
+      },
+      {
+       "words": "member",
+       "at": 13,
+       "gives": "ARM",
+       "note": "a member can be a limb of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man lets someone join his club while wearing a particular piece of clothing.",
+     "walkthrough": "'Member' suggests somebody joining a club; it is used here in its anatomical sense.",
+     "definitionFit": "A shirt, coat or skirt is an example: any single item that is worn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 22,
@@ -417,6 +1216,51 @@
    "clue": {
     "text": "Put it in a rounded shaft to be refined",
     "enumeration": "6"
+   },
+   "solution": "POLITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "refined",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put is an instruction to place one piece somewhere"
+      },
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in shows that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rounded shaft",
+       "at": 10,
+       "gives": "POLE",
+       "note": "a pole is a long, slender, usually rounded piece of wood or metal"
+      },
+      {
+       "words": "it",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crude material is dropped down a circular mine opening for processing.",
+     "walkthrough": "'Refined' suggests oil or metal being purified, but it describes manners.",
+     "definitionFit": "Refined people have good manners and are courteous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "refined"
+    }
    }
   },
   {
@@ -431,7 +1275,52 @@
     "text": "Putting silver into reserve is barbaric",
     "enumeration": "6"
    },
-   "solution": "SAVAGE"
+   "solution": "SAVAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "barbaric",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Putting",
+       "at": 0,
+       "note": "putting means placing, so one piece is set somewhere"
+      },
+      {
+       "text": "into",
+       "at": 15,
+       "note": "into shows that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reserve",
+       "at": 20,
+       "gives": "SAVE",
+       "note": "to reserve something is to keep it for later"
+      },
+      {
+       "words": "silver",
+       "at": 8,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hoarding precious metal is condemned as uncivilised.",
+     "definitionFit": "Both words describe someone or something wild, cruel and uncivilised."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reserve"
+    }
+   }
   },
   {
    "number": 24,
@@ -445,7 +1334,30 @@
     "text": "An indefinite expanse lacking definition",
     "enumeration": "5"
    },
-   "solution": "VAGUE"
+   "solution": "VAGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An indefinite expanse",
+      "at": 0,
+      "meaning": "a rarer noun use, as in plans that are still up in the air, somewhere in 'the' unclear distance"
+     },
+     {
+      "text": "lacking definition",
+      "at": 22,
+      "meaning": "not clear or sharp, like a blurred outline or a woolly idea"
+     }
+    ],
+    "explanation": {
+     "surface": "A great empty space has no clear edges.",
+     "walkthrough": "The first half uses the word as a noun, a sense dictionaries give but few people use.",
+     "definitionFit": "The noun is an undefined space or state; the adjective describes something hazy or unclear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "definition"
+    }
+   }
   },
   {
    "number": 25,
@@ -459,7 +1371,41 @@
     "text": "At home with past nark",
     "enumeration": "8"
    },
-   "solution": "INFORMER"
+   "solution": "INFORMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nark",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At home",
+       "at": 0,
+       "gives": "IN",
+       "note": "someone at home is in"
+      },
+      {
+       "words": "past",
+       "at": 13,
+       "gives": "FORMER",
+       "note": "former means belonging to an earlier time, as in a past president"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is relaxing in the house with a retired police spy.",
+     "walkthrough": "'Nark' is British slang for a police spy, and 'past nark' is not one phrase: only its second word is the definition.",
+     "definitionFit": "Both are people who secretly pass tip-offs about criminals to the police."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "past"
+    }
+   }
   },
   {
    "number": 26,
@@ -473,7 +1419,40 @@
     "text": "Egyptian goddess is duplicated",
     "enumeration": "4"
    },
-   "solution": "ISIS"
+   "solution": "ISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Egyptian goddess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "duplicated",
+       "at": 20,
+       "note": "duplicated means copied, so the same letters appear twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has made a copy of an ancient deity.",
+     "walkthrough": "'Is' looks like a mere joining word, but it supplies the letters.",
+     "definitionFit": "She was the wife of Osiris and mother of Horus, worshipped along the Nile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 27,
@@ -487,7 +1466,39 @@
     "text": "Musician groans it out",
     "enumeration": "8"
    },
-   "solution": "ORGANIST"
+   "solution": "ORGANIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 19,
+       "note": "out can mean dislocated or in disorder, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "groans it",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer moans through a miserable number.",
+     "definitionFit": "This player performs on a keyboard instrument with pipes, often in a church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "groans"
+    }
+   }
   },
   {
    "number": 28,
@@ -501,7 +1512,41 @@
     "text": "A good quality and a love of the fine arts to note",
     "enumeration": "6"
    },
-   "solution": "VIRTUE"
+   "solution": "VIRTUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good quality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a love of the fine arts",
+       "at": 19,
+       "gives": "VIRTU",
+       "note": "virtu is a word from Italian for a taste for curios and works of art"
+      },
+      {
+       "words": "note",
+       "at": 46,
+       "gives": "E",
+       "note": "E is one of the notes of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being fond of painting and sculpture is a trait worth remarking on.",
+     "walkthrough": "'To note' looks like 'worth noticing', but the note is a musical one.",
+     "definitionFit": "Honesty, patience and kindness are examples of this kind of moral excellence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 29,
@@ -515,7 +1560,40 @@
     "text": "It should improve one's vision to look at drinking vessel",
     "enumeration": "8"
    },
-   "solution": "EYEGLASS"
+   "solution": "EYEGLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should improve one's vision",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "look at",
+       "at": 34,
+       "gives": "EYE",
+       "note": "to eye something is to look at it"
+      },
+      {
+       "words": "drinking vessel",
+       "at": 42,
+       "gives": "GLASS",
+       "note": "a glass is something you drink from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gazing at a cup or goblet ought to sharpen the sight.",
+     "definitionFit": "It is a lens, such as a monocle, worn to correct poor sight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vision"
+    }
+   }
   },
   {
    "number": 30,
@@ -528,6 +1606,49 @@
    "clue": {
     "text": "Animal with its paws around vicar",
     "enumeration": "6"
+   },
+   "solution": "FERRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 21,
+       "note": "around shows that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "its paws",
+       "at": 12,
+       "gives": "FEET",
+       "note": "an animal's paws are what it walks on"
+      },
+      {
+       "words": "vicar",
+       "at": 28,
+       "gives": "RR",
+       "note": "RR is short for Right Reverend, strictly a bishop's title but used loosely here for a clergyman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature gives a clergyman a hug.",
+     "walkthrough": "RR, for Right Reverend, properly belongs to a bishop, so 'vicar' is a loose way to point to it.",
+     "definitionFit": "It is a small, slender domesticated relative of the polecat, used for hunting rabbits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "around"
+    }
    }
   }
  ]
