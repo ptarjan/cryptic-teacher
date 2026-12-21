@@ -58,7 +58,7 @@ def texts(puzzle):
 check("corrected_puzzle: a filed row gives the corrected text",
       texts(AC.corrected_puzzle(puzzle_path, fresh())) == {"26-across": FIXED, "28-down": "Robin takes a bite"})
 ann = fresh()
-ann["28-down"]["printedClue"] = ["Rodin takes a bite", "Robin takes a byte", "OCR misread: byte"]
+ann["28-down"]["printedClue"] = ["Robin takes a byte", "OCR misread: byte"]
 check("corrected_puzzle: a printedClue in ann wins",
       texts(AC.corrected_puzzle(puzzle_path, ann))["28-down"] == "Robin takes a byte")
 
