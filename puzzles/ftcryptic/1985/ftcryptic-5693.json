@@ -15,8 +15,55 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "34 entries, 61 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
+  "printed": {
+   "1-across": "PLAICE",
+   "1-down": "PALEFACE",
+   "2-down": "ANTIBODY",
+   "3-down": "CANNABIS",
+   "4-across": "GRIMACED",
+   "5-down": "RANDOM",
+   "6-down": "MOCKUP",
+   "7-down": "CHINTZ",
+   "8-down": "DENIED",
+   "9-across": "LATENT",
+   "11-across": "FABIAN",
+   "12-across": "COQUETTE",
+   "12-down": "CARNAGE",
+   "13-across": "DAM",
+   "14-across": "CADDIE",
+   "15-down": "EAR",
+   "17-across": "SAUNTER",
+   "18-down": "RUTHLESS",
+   "19-down": "STILETTO",
+   "20-down": "INCREASE",
+   "21-across": "EUSTON",
+   "22-down": "SPRING",
+   "23-down": "DETAIL",
+   "24-down": "RELIEF",
+   "25-across": "AGO",
+   "25-down": "ACCESS",
+   "26-across": "PRETENCE",
+   "27-across": "CHOLER",
+   "28-across": "IMAGINED",
+   "29-across": "BERTHA",
+   "30-across": "GOLDFISH",
+   "31-across": "ASHORE"
+  },
+  "looked": {
+   "16-down": {
+    "answer": "BEE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +77,60 @@
     "text": "Mountain retreat needs freezer for fish",
     "enumeration": "6"
    },
-   "solution": "PLAICE"
+   "solution": "PLAICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needs",
+       "at": 17,
+       "note": "to need something is to call for it as well, so another piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retreat",
+         "at": 9,
+         "note": "to retreat is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mountain",
+         "at": 0,
+         "gives": "ALP",
+         "note": "an alp is a high mountain"
+        }
+       ]
+      },
+      {
+       "words": "freezer",
+       "at": 23,
+       "gives": "ICE",
+       "note": "ice is something that freezes or chills what it touches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remote lodge in the hills has to have somewhere cold to store the catch.",
+     "walkthrough": "'Mountain retreat' looks like a single holiday hideaway; split it, and 'retreat' becomes an instruction.",
+     "definitionFit": "It is a flatfish with orange spots, a staple of British fish and chip shops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +144,31 @@
     "text": "Sign of nervousness fought by the brave",
     "enumeration": "8"
    },
-   "solution": "PALEFACE"
+   "solution": "PALEFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign of nervousness",
+      "at": 0,
+      "meaning": "fear drains the blood from the cheeks, leaving them white"
+     },
+     {
+      "text": "fought by the brave",
+      "at": 20,
+      "meaning": "a brave is a Native American warrior, and in old Westerns this was his word for the white settler he fought"
+     }
+    ],
+    "explanation": {
+     "surface": "Courageous people struggle against a visible attack of nerves.",
+     "walkthrough": "'The brave' looks like courageous people; in Westerns a brave is a Native American warrior. The first half needs the answer split into two words.",
+     "definitionFit": "White cheeks show that someone is nervous, and in Westerns the word is what Native American warriors call their white enemies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brave"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +182,36 @@
     "text": "Organic defence for the soul?",
     "enumeration": "8"
    },
-   "solution": "ANTIBODY"
+   "solution": "ANTIBODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Organic defence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ANTI BODY",
+     "parts": [
+      {
+       "words": "for the soul",
+       "at": 16,
+       "note": "a person who is all for the soul could be said to be against the flesh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Healthy natural living will protect a person's spirit.",
+     "walkthrough": "'Organic' suggests farming or food, but it means belonging to a living organism.",
+     "definitionFit": "It is a protein made by the immune system to defend an organism against infection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Organic"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +225,12 @@
     "text": "Drug involves girl in basic changes (S) ably miss",
     "enumeration": "8"
    },
-   "solution": "CANNABIS"
+   "solution": "CANNABIS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Drug involves girl in basic changes (S) ably miss (8)'. The words '(S) ably miss' are stray: '(S)' looks like the misread count (8), and 'ably miss' looks like the tail of 'probably miss' in 5-down. No scan or crop exists to read the printed clue from.",
+    "clue": "Drug involves girl in basic changes (S) ably miss",
+    "answer": "CANNABIS"
+   }
   },
   {
    "number": 4,
@@ -86,7 +244,48 @@
     "text": "Showed annoyance in grating nutmeg?",
     "enumeration": "8"
    },
-   "solution": "GRIMACED"
+   "solution": "GRIMACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showed annoyance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one piece sits within another, which is split to make room"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grating",
+       "at": 20,
+       "gives": "GRID",
+       "note": "a grid is a framework of bars, as over a drain"
+      },
+      {
+       "words": "nutmeg",
+       "at": 28,
+       "gives": "MACE",
+       "note": "mace is the spice made from the covering of the nutmeg seed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook lost patience while rubbing a spice against the grater.",
+     "walkthrough": "'Grating' reads as the kitchen verb, but here it is a noun, the metal bars over a drain.",
+     "definitionFit": "Someone who pulled a twisted face was letting irritation be seen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grating"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +299,34 @@
     "text": "Fire at it and you will probably miss",
     "enumeration": "6"
    },
-   "solution": "RANDOM"
+   "solution": "RANDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fire at it and you will probably miss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fire at it and you will probably miss",
+       "at": 0,
+       "note": "'it' looks like a target, but the clue wants the word that follows 'fire at' when someone shoots without aiming"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'It' is not a target: put the answer after 'fire at' and you get a phrase for shooting without aim.",
+     "definitionFit": "Someone who fires at random does not aim, so is unlikely to hit anything."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +346,34 @@
      }
     ]
    },
-   "solution": "MOCKUP"
+   "solution": "MOCKUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A model — but not a working one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A model — but not a working one",
+       "at": 0,
+       "note": "the model is neither a person posing nor a machine that runs, but a full-size imitation made to show how something will look"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Model' and 'working' together suggest a fashion model out of a job; it is a replica that does not function.",
+     "definitionFit": "It is a full-size replica built for display or testing, with no functioning parts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +387,34 @@
     "text": "Flowery material that is printed",
     "enumeration": "6"
    },
-   "solution": "CHINTZ"
+   "solution": "CHINTZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flowery material that is printed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flowery material that is printed",
+       "at": 0,
+       "note": "'material' and 'printed' suggest ornate writing in a book, but this is cloth with a pattern of flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Flowery material' in print sounds like overblown prose; take 'material' as fabric and 'printed' as patterned.",
+     "definitionFit": "It is a glazed cotton cloth, usually with a floral pattern, used for curtains and chair covers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +428,39 @@
     "text": "Indeed upset when refused",
     "enumeration": "6"
    },
-   "solution": "DENIED"
+   "solution": "DENIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "refused",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 7,
+       "note": "something upset is knocked over and disordered, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Indeed",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was truly hurt at being turned down.",
+     "definitionFit": "A request that was turned down was not granted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +474,41 @@
     "text": "The French wine shows potential",
     "enumeration": "6"
    },
-   "solution": "LATENT"
+   "solution": "LATENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "potential",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LA",
+       "note": "la is a French word for 'the'"
+      },
+      {
+       "words": "wine",
+       "at": 11,
+       "gives": "TENT",
+       "note": "tent is an old name for a deep red Spanish wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bottle from France promises to become very good.",
+     "walkthrough": "'French wine' wants to stay together, but 'French' belongs with 'The', and the wine is a Spanish red.",
+     "definitionFit": "Both describe something that exists but is not yet developed or visible, like a hidden talent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 10,
@@ -175,6 +521,37 @@
    "clue": {
     "text": "Idleness in battle",
     "enumeration": "8"
+   },
+   "solution": "INACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Idleness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 9
+      },
+      {
+       "words": "battle",
+       "at": 12,
+       "gives": "ACTION",
+       "note": "action is fighting, as in 'killed in action'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers are lazing about while the fighting goes on.",
+     "definitionFit": "Being idle means doing nothing at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -189,7 +566,34 @@
     "text": "Left society'",
     "enumeration": "6"
    },
-   "solution": "FABIAN"
+   "solution": "FABIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left society",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Left society",
+       "at": 0,
+       "note": "'Left' is the political Left, and the society is a British socialist one founded in 1884, favouring gradual reform"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Left' looks like a verb, as if someone had dropped out of society; it is the political wing. The society helped to found Britain's Labour Party.",
+     "definitionFit": "The name belongs to a British left-wing society of gradualist socialists, whose early members included George Bernard Shaw."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 12,
@@ -203,7 +607,34 @@
     "text": "She vainly seeks masculine attentions",
     "enumeration": "8"
    },
-   "solution": "COQUETTE"
+   "solution": "COQUETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She vainly seeks masculine attentions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She vainly seeks masculine attentions",
+       "at": 0,
+       "note": "'vainly' suggests failure, but it can also mean out of vanity: a woman who flirts to flatter herself"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Vainly' is first read as 'without success'; the other sense, 'with vanity', is the one that fits.",
+     "definitionFit": "A woman of this kind flirts with men for the sake of being admired."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vainly"
+    }
+   }
   },
   {
    "number": 12,
@@ -214,10 +645,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Ran wild in captivity, eaus ing dreadful loss of life",
+    "text": "Ran wild in captivity, causing dreadful loss of life",
     "enumeration": "7"
    },
-   "solution": "CARNAGE"
+   "solution": "CARNAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dreadful loss of life",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "one piece is held within another, which is split to admit it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "captivity",
+       "at": 12,
+       "gives": "CAGE",
+       "note": "a cage stands for the state of being held captive"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 4,
+         "note": "something wild is out of control, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ran",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A captive beast went berserk and killed a great many people.",
+     "definitionFit": "It means the slaughter of many people, as in a battle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    }
+   }
   },
   {
    "number": 13,
@@ -231,7 +712,31 @@
     "text": "Mother checks the water",
     "enumeration": "3"
    },
-   "solution": "DAM"
+   "solution": "DAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mother",
+      "at": 0,
+      "meaning": "a female parent, used especially of animals such as horses"
+     },
+     {
+      "text": "checks the water",
+      "at": 7,
+      "meaning": "describes a barrier that holds back a river; 'checks' means restrains, and the phrase says what the barrier does"
+     }
+    ],
+    "explanation": {
+     "surface": "A careful parent tests the bath before the baby goes in.",
+     "walkthrough": "'Checks' suggests testing the temperature; here it means holding back.",
+     "definitionFit": "It is a female parent in animal breeding, and also a barrier across a river that restrains the flow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "checks"
+    }
+   }
   },
   {
    "number": 14,
@@ -245,7 +750,34 @@
     "text": "He may follow an ace with clubs, of course",
     "enumeration": "6"
    },
-   "solution": "CADDIE"
+   "solution": "CADDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may follow an ace with clubs, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may follow an ace with clubs, of course",
+       "at": 0,
+       "note": "the ace is a star player, the clubs are for hitting a ball, and 'of course' refers to the ground being played on"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The card table is the false trail: 'ace', 'clubs' and 'follow' all suggest suits, but the scene is golf.",
+     "definitionFit": "He walks behind a top golfer round the course, carrying the bag of clubs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clubs"
+    }
+   }
   },
   {
    "number": 15,
@@ -259,7 +791,34 @@
     "text": "It may be pierced, or just pricked",
     "enumeration": "3"
    },
-   "solution": "EAR"
+   "solution": "EAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be pierced, or just pricked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be pierced, or just pricked",
+       "at": 0,
+       "note": "'pricked' looks like a lesser wound than 'pierced', but one is done for jewellery and the other is what an alert listener does"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Just pricked' seems to mean a smaller hole; in fact, to prick up this part of the body is to listen keenly.",
+     "definitionFit": "People have it pierced for jewellery, and prick it up when they start to listen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pricked"
+    }
+   }
   },
   {
    "number": 16,
@@ -272,6 +831,30 @@
    "clue": {
     "text": "Spelling test buzzer",
     "enumeration": "3"
+   },
+   "solution": "BEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spelling test",
+      "at": 0,
+      "meaning": "a contest in which people take turns to spell words aloud, common in American schools"
+     },
+     {
+      "text": "buzzer",
+      "at": 14,
+      "meaning": "an insect that makes a humming noise as it flies"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Buzzer' suggests the device that sounds when a contestant gets a word wrong; it is the insect that buzzes.",
+     "definitionFit": "It is a contest for spellers, and also a honey-making insect that buzzes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "buzzer"
+    }
    }
   },
   {
@@ -286,7 +869,40 @@
     "text": "Constitutional nature's changed",
     "enumeration": "7"
    },
-   "solution": "SAUNTER"
+   "solution": "SAUNTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Constitutional",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 24,
+       "note": "something changed is altered, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nature's",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The basic character of a political system is no longer the same.",
+     "walkthrough": "'Constitutional' looks like an adjective about government or law; it is a noun, an old-fashioned word for a walk taken for one's health.",
+     "definitionFit": "A constitutional is a walk taken for health, and this is a leisurely stroll."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Constitutional"
+    }
+   }
   },
   {
    "number": 18,
@@ -300,7 +916,41 @@
     "text": "Girl belittled is without mercy",
     "enumeration": "8"
    },
-   "solution": "RUTHLESS"
+   "solution": "RUTHLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without mercy",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "RUTH",
+       "note": "Ruth is a girl's name"
+      },
+      {
+       "words": "belittled",
+       "at": 5,
+       "gives": "LESS",
+       "note": "to be belittled is to be made less"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is run down by people who show no pity.",
+     "walkthrough": "The old noun 'ruth' means pity, which is why the whole word means what it does.",
+     "definitionFit": "Someone who shows no pity or compassion acts without mercy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "belittled"
+    }
+   }
   },
   {
    "number": 19,
@@ -314,7 +964,50 @@
     "text": "Lets it break to a point that could be dangerous",
     "enumeration": "8"
    },
-   "solution": "STILETTO"
+   "solution": "STILETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a point that could be dangerous",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 8,
+         "note": "to break something is to smash it up, so the letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lets it",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone allows a thing to crack until it is no longer safe.",
+     "walkthrough": "'To a point' sounds like 'to a certain extent'; the 'point' here is a sharp tip.",
+     "definitionFit": "It is a slender dagger with a sharp tip, made for stabbing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 20,
@@ -328,7 +1021,36 @@
     "text": "Not liable to be stumped for a pay demand",
     "enumeration": "8"
    },
-   "solution": "INCREASE"
+   "solution": "INCREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pay demand",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN CREASE",
+     "parts": [
+      {
+       "words": "Not liable to be stumped",
+       "at": 0,
+       "note": "in cricket a batter can be stumped, put out by the wicketkeeper, only when standing outside a marked line, so a safe one has stayed behind it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skilled negotiator always has an answer when the workers want more money.",
+     "walkthrough": "'Stumped' suggests being baffled; it is cricket. The crease is the line marking the batter's safe ground.",
+     "definitionFit": "Workers who make a pay demand are asking for a rise in their wages."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stumped"
+    }
+   }
   },
   {
    "number": 21,
@@ -342,7 +1064,57 @@
     "text": "Place of departure when Susan goes back to the north",
     "enumeration": "6"
    },
-   "solution": "EUSTON"
+   "solution": "EUSTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place of departure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "goes back",
+         "at": 30,
+         "note": "going back means moving in the opposite direction, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Susan",
+         "at": 24,
+         "gives": "SUE",
+         "note": "Sue is the short form of Susan"
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 40
+      },
+      {
+       "words": "the north",
+       "at": 43,
+       "gives": "N",
+       "note": "N is the abbreviation for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman sets off home from the station to the upper half of the country.",
+     "walkthrough": "This is a London railway station, the terminus for trains to the north-west of England and Scotland, so the surface describes a real journey.",
+     "definitionFit": "It is a major London railway terminus, from which trains depart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 22,
@@ -356,7 +1128,34 @@
     "text": "The shooting season",
     "enumeration": "6"
    },
-   "solution": "SPRING"
+   "solution": "SPRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The shooting season",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The shooting season",
+       "at": 0,
+       "note": "the phrase suggests guns and game birds, but plants shoot too, when they send up new growth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The guns are a false trail: these shoots are the green ones that plants put out.",
+     "definitionFit": "This is the time of year when plants send up new shoots."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shooting"
+    }
+   }
   },
   {
    "number": 23,
@@ -370,7 +1169,31 @@
     "text": "Relate minutely in dock?",
     "enumeration": "6"
    },
-   "solution": "DETAIL"
+   "solution": "DETAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relate minutely",
+      "at": 0,
+      "meaning": "to list or describe every small particular"
+     },
+     {
+      "text": "dock",
+      "at": 19,
+      "meaning": "to dock an animal is to cut short the part it wags; read the first two letters as a prefix meaning 'remove'"
+     }
+    ],
+    "explanation": {
+     "surface": "A defendant gives the court a very full account.",
+     "walkthrough": "'In dock' suggests a courtroom or a harbour; to dock a dog or horse is to cut off its tail, which the answer says when split after two letters.",
+     "definitionFit": "To relate minutely is to give every particular, and to dock an animal is to remove its tail, to 'de-tail' it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dock"
+    }
+   }
   },
   {
    "number": 24,
@@ -384,7 +1207,34 @@
     "text": "Outstanding decoration",
     "enumeration": "6"
    },
-   "solution": "RELIEF"
+   "solution": "RELIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outstanding decoration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Outstanding decoration",
+       "at": 0,
+       "note": "'outstanding' looks like praise, but take it literally: standing out from a flat surface, as carved work does"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase suggests a splendid medal; 'outstanding' is literal, for carving that projects from its background.",
+     "definitionFit": "It is carved or moulded ornament that stands out from a flat background."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Outstanding"
+    }
+   }
   },
   {
    "number": 25,
@@ -398,7 +1248,40 @@
     "text": "An attempt to indicate time past",
     "enumeration": "3"
    },
-   "solution": "AGO"
+   "solution": "AGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to indicate time past",
+      "at": 11,
+      "note": "describes the job the word does after a period, as in 'two years ...'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "'a' is the other form of the indefinite article 'an'"
+      },
+      {
+       "words": "attempt",
+       "at": 3,
+       "gives": "GO",
+       "note": "a go is a try, as in 'have a go'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to signal that the deadline has gone by.",
+     "definitionFit": "The word is placed after a period, as in 'a week ago', to show how far back something happened."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -412,7 +1295,57 @@
     "text": "Awkward cases caught in a doorway?",
     "enumeration": "6"
    },
-   "solution": "ACCESS"
+   "solution": "ACCESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a doorway?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Awkward",
+         "at": 0,
+         "note": "something awkward is clumsy or badly placed, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cases",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "caught",
+       "at": 14,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bulky luggage is jammed at the entrance.",
+     "definitionFit": "A doorway is a means of entering a place, and the question mark flags it as only one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cases"
+    }
+   }
   },
   {
    "number": 26,
@@ -426,7 +1359,69 @@
     "text": "Claim money round about end of August",
     "enumeration": "8"
    },
-   "solution": "PRETENCE"
+   "solution": "PRETENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 12,
+       "note": "round means surrounding, so one part encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 6,
+       "gives": "PENCE",
+       "note": "pence are British coins, a hundred to the pound"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "about",
+         "at": 18,
+         "gives": "RE",
+         "note": "re means about or concerning, as in a business letter"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 24,
+           "note": "the end of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "August",
+           "at": 31
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone should ask for their cash as the summer finishes.",
+     "walkthrough": "'Round about' reads as one phrase meaning 'approximately'; the two words do separate jobs.",
+     "definitionFit": "It can mean a claim, often a false one, as in 'he made no pretence to learning'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 27,
@@ -440,7 +1435,45 @@
     "text": "Unending disease produces anger",
     "enumeration": "6"
    },
-   "solution": "CHOLER"
+   "solution": "CHOLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "anger",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Unending",
+       "at": 0,
+       "note": "unending means without its end, so the last letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disease",
+       "at": 9,
+       "gives": "CHOLERA",
+       "note": "cholera is a serious infection usually caught from contaminated water"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An illness that never goes away makes the patient furious.",
+     "walkthrough": "In medieval medicine this was yellow bile, one of the four humours, and too much of it was thought to make a person bad-tempered.",
+     "definitionFit": "It is an old literary word for wrath or bad temper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unending"
+    }
+   }
   },
   {
    "number": 28,
@@ -454,7 +1487,33 @@
     "text": "Had something in mind",
     "enumeration": "8"
    },
-   "solution": "IMAGINED"
+   "solution": "IMAGINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had something in mind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Had something in mind",
+       "at": 0,
+       "note": "usually this means intended something; read it literally, as having a picture inside one's head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase normally means 'was planning something'; take it literally, as a picture held in the head.",
+     "definitionFit": "To form a mental picture of something is to have it in one's mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Had"
+    }
+   }
   },
   {
    "number": 29,
@@ -468,7 +1527,40 @@
     "text": "Girl, out of breath",
     "enumeration": "6"
    },
-   "solution": "BERTHA"
+   "solution": "BERTHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 6,
+       "note": "something out of its proper order is disarranged, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "breath",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is panting after a run.",
+     "walkthrough": "'Out of breath' is a stock phrase for panting; here it must be split, with 'breath' giving only its letters.",
+     "definitionFit": "It is a female first name, of Germanic origin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 30,
@@ -482,7 +1574,34 @@
     "text": "One that Midas got off the hook?",
     "enumeration": "8"
    },
-   "solution": "GOLDFISH"
+   "solution": "GOLDFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One that Midas got off the hook?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One that Midas got off the hook",
+       "at": 0,
+       "note": "Midas was the king whose touch turned things to precious metal; the hook is an angler's, so picture what he would hold after unhooking his catch"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Got off the hook' usually means rescued from trouble; here the hook is on a fishing line, and Midas's touch does the rest.",
+     "definitionFit": "Any catch that King Midas unhooked would turn to gold at his touch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hook"
+    }
+   }
   },
   {
    "number": 31,
@@ -496,7 +1615,48 @@
     "text": "A wild horse on land",
     "enumeration": "6"
    },
-   "solution": "ASHORE"
+   "solution": "ASHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on land",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 2,
+         "note": "something wild is disorderly, so the letters run into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "horse",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An untamed animal roams free across the countryside.",
+     "definitionFit": "Someone who has left a ship and is standing on the beach is on land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    }
+   }
   }
  ]
 }
