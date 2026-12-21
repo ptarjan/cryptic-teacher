@@ -761,10 +761,14 @@ import vlm_reader
 ask_log_fold.install(fa)
 # The planner's code identity (plan_saved.reach_identity: what fa.plan reaches and the reasons) and the files' one the first-read
 # tallies are kept under (plan_saved.code_files), as this process loaded them, before a later pull moves the files.
-plan_saved.identity()
-plan_saved.tally_identity()
-plan_verdicts.identity()  # the verdicts' code, as this process loaded it: each paper's plan child inherits the answer
-print(f"plan code identity: {plan_saved.mode() or 'not worked out'}", flush=True)
+# Only the queue process itself (run as a script) takes them here: worked out cold they parse the whole tree's reach and
+# every reason's (146 s on a CI runner), which a test that imports this module for one function paid on every import.
+# Each is once-a-process and worked out on its first ask, so an importer that plans gets them then.
+if __name__ == "__main__":
+    plan_saved.identity()
+    plan_saved.tally_identity()
+    plan_verdicts.identity()  # the verdicts' code, as this process loaded it: each paper's plan child inherits the answer
+    print(f"plan code identity: {plan_saved.mode() or 'not worked out'}", flush=True)
 
 #: Modules the queue process reaches only through lazy imports of the blog filers' paths (clues_only's
 #: _blog_build, ft_puzzles, ...) and never runs: it starts units, it reads no blog post. Loaded, they were in
