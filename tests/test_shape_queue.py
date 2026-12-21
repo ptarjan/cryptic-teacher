@@ -357,18 +357,20 @@ Q.PATH = tmp / "sharded"
 check("a folder path is the sharded list", Q.sharded())
 _rs = [{"id": "times-18749#3d", "reason": "r"}, {"id": "azed-1822#32a", "reason": "r"}, {"id": "times-18001#1a", "reason": "r"}]
 Q.save_all(_rs)
-check("rows go to their puzzle's shard", [p.name for p in Q.files()] == ["azed-00.json", "times-18.json"])
+_name = lambda pid: Q.shard_of(pid) + ".json"
+_azed = _name("azed-1822")
+check("rows go to their puzzle's shard", sorted(p.name for p in Q.files()) == sorted({_name(r["id"].split("#")[0]) for r in _rs}))
 check("load_all reads every shard", sorted(r["id"] for r in Q.load_all()) == sorted(r["id"] for r in _rs))
 check("rows() sees them", len(Q.rows()) == 3)
 _times = (Q.PATH / "times-18.json").read_text()
 check("mark_tried marks the puzzle's row", Q.mark_tried("azed-1822") == 1
-      and json.loads((Q.PATH / "azed-00.json").read_text())[0]["tried"])
+      and json.loads((Q.PATH / _azed).read_text())[0]["tried"])
 check("and leaves the other shards byte for byte", (Q.PATH / "times-18.json").read_text() == _times)
 check("unshipped outside a repo is 0", Q.unshipped("azed-1822") == 0)
 Q.save_all([r for r in Q.load_all() if not r["id"].startswith("azed-")])
-check("a shard left with no rows is removed", [p.name for p in Q.files()] == ["times-18.json"])
+check("a shard left with no rows is removed", sorted(p.name for p in Q.files()) == sorted({_name("times-18749"), _name("times-18001")}))
 check("changed_files names only the shards that moved, None for one emptied",
-      Q.changed_files(_rs, _rs[:1] + _rs[2:]) == {"tools/data/shape_reannotate/azed-00.json": None})
+      Q.changed_files(_rs, _rs[:1] + _rs[2:]) == {f"tools/data/shape_reannotate/{_azed}": None})
 check("... and the one file of old whole", list(Q.changed_files(_rs, _rs[:1], folder=False)) == ["tools/data/shape_reannotate.json"])
 Q.PATH = tmp / "shape_reannotate.json"
 

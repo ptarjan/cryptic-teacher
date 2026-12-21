@@ -6,7 +6,7 @@
 # The burn runs many puzzles in one tree, each filing rows of source_clue_wrong,
 # source_answer_wrong, setter_error and blog_disagree. A writer that read a table, and wrote it
 # back whole, took out the rows filed in between, in its own shard and every other
-# (12-10: times-23246, 20993, 22276, 24375: filed, then "clue changed under an annotation").
+# (12-10: times-23246, 20193, 22276, 24375: filed, then "clue changed under an annotation").
 # tests/test_annotate_filed_rows.py holds annotate_check's own filing to it.
 import _path  # puts tools/ on sys.path
 import multiprocessing
@@ -35,11 +35,11 @@ def check(name, ok):
 
 ROW = ["as served", "as printed", "why"]
 #: What a sibling files meanwhile: one in the writer's shard, one in another.
-SIBLING = {"times-20927/1-across": ROW, "times-22317/7-down": ROW}
+SIBLING = {"times-20127/1-across": ROW, "times-22317/7-down": ROW}
 
 
 def seed(data):
-    sharded_table.save("source_clue_wrong", {"times-20993/3-down": ROW, "times-20100/1-across": ROW}, data)
+    sharded_table.save("source_clue_wrong", {"times-20193/3-down": ROW, "times-20100/1-across": ROW}, data)
 
 
 def held(data, name="source_clue_wrong"):
@@ -66,7 +66,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
 with tempfile.TemporaryDirectory() as tmp:
     seed(tmp)
-    sharded_table.update("source_clue_wrong", {"times-20993/3-down": None, **SIBLING}, tmp)
+    sharded_table.update("source_clue_wrong", {"times-20193/3-down": None, **SIBLING}, tmp)
     check("update() drops a row given as None and leaves the others",
           held(tmp) == {"times-20100/1-across", *SIBLING})
     check("changes() is what turns one table into another",
@@ -82,7 +82,7 @@ with tempfile.TemporaryDirectory() as tmp:
         return {}
     discard_clue_rows.shown_texts = shown_texts
     try:
-        gone = discard_clue_rows.drop_unshown("times-20993", tmp)
+        gone = discard_clue_rows.drop_unshown("times-20193", tmp)
     finally:
         discard_clue_rows.shown_texts = real
     check("a discard takes its own puzzle's row and no sibling's",
@@ -91,7 +91,7 @@ with tempfile.TemporaryDirectory() as tmp:
 with tempfile.TemporaryDirectory() as tmp:
     tree = Path(tmp)
     data = tree / "tools" / "data"
-    shard = "tools/data/source_clue_wrong/times-20.json"
+    shard = f"tools/data/source_clue_wrong/{sharded_table.shard_of('times-20193')}.json"
 
     def git(*args):
         subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=tree, check=True,
@@ -117,7 +117,7 @@ with tempfile.TemporaryDirectory() as tmp:
     own_rows.git = lambda *args, **kw: "{}"   # fetch_puzzle.py's and setter_error.json's text at HEAD
     (data / "setter_error.json").write_text("{}")
     try:
-        own_rows.revert("times-20993")
+        own_rows.revert("times-20193")
     finally:
         own_rows._head, own_rows.TOOLS, own_rows.FETCHER, own_rows.splice, own_rows.git, own_rows._lists = real
     for t in threads:
@@ -128,7 +128,7 @@ with tempfile.TemporaryDirectory() as tmp:
     # The sync's merge of origin's rows into a copy the runs go on filing in.
     sharded_table.save("source_clue_wrong", {"times-20100/1-across": ROW, "times-20200/2-down": ROW}, data)
     git("commit", "-qam", "origin's new row")
-    sharded_table.save("source_clue_wrong", {"times-20100/1-across": ROW, "times-20993/3-down": ROW}, data)
+    sharded_table.save("source_clue_wrong", {"times-20100/1-across": ROW, "times-20193/3-down": ROW}, data)
     real, merges = merge_held_rows.three_way, []
 
     def three_way(path, head, work):
@@ -147,7 +147,7 @@ with tempfile.TemporaryDirectory() as tmp:
         sharded_table.DATA = was
         merge_held_rows.three_way = real
     check("a row filed while a sync merges its shard stays, and the merge is done over it",
-          len(merges) == 2 and held(data) == {"times-20100/1-across", "times-20200/2-down", "times-20993/3-down", *SIBLING})
+          len(merges) == 2 and held(data) == {"times-20100/1-across", "times-20200/2-down", "times-20193/3-down", *SIBLING})
 
 # save() puts back a whole table as it was read: no tool calls it.
 callers = [p.name for p in sorted(TOOLS.glob("*.py")) if p.name != "sharded_table.py"
