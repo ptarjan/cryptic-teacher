@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1512,14 +1513,58 @@
    },
    "length": 9,
    "clue": {
-    "text": "Protestant resisted beginning of himself, new order",
+    "text": "Protestant resisted beginning of new order",
     "enumeration": "9"
    },
    "solution": "DISSENTER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Protestant resisted beginning of himself, new order (9)': ana(RESISTED + N) gives the answer, but 'beginning of himself' gives H, not in the answer; likely an OCR garble of the word whose first letter is N",
-    "clue": "Protestant resisted beginning of himself, new order",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protestant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 37,
+       "note": "order can mean to arrange, so the letters are to be put into a fresh sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "resisted",
+       "at": 11
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning of",
+         "at": 20,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "new",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of a reformed church fought against the arrival of a changed regime.",
+     "walkthrough": "'New order' looks like the usual rearrangement signal, but 'new' gives up a letter first, and only 'order' does the arranging.",
+     "definitionFit": "Historically this was a Nonconformist, someone who refused to accept the established Church of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {

@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -243,14 +244,73 @@
    },
    "length": 9,
    "clue": {
-    "text": "Sign soldier up in part, prolix and now at incoherent",
+    "text": "Sign soldier up in part, prolix and incoherent",
     "enumeration": "9"
    },
    "solution": "RIGMAROLE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Sign soldier up in part, prolix and now at incoherent'. The wordplay is sound (RAM + GI reversed in ROLE) but the definition is garbled by OCR at 'now at' (probably 'somewhat'), over 3 letters changed, with no scan to read.",
-    "clue": "Sign soldier up in part, prolix and now at incoherent",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prolix and incoherent",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part",
+       "at": 19,
+       "gives": "ROLE",
+       "note": "a part in a play is a role"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 13,
+         "note": "in a down answer, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Sign",
+           "at": 0,
+           "gives": "RAM",
+           "note": "the Ram is Aries, a sign of the zodiac"
+          },
+          {
+           "words": "soldier",
+           "at": 5,
+           "gives": "GI",
+           "note": "a GI is an American soldier"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is urged to recruit a soldier who will take on some of the work, though he rambles.",
+     "walkthrough": "'Sign soldier up' looks like an instruction to enlist someone; here 'sign' is a noun, from the zodiac. The answer is usually a noun, but dictionaries also give it as an adjective.",
+     "definitionFit": "As an adjective, this word describes talk or writing that is long-winded and rambling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sign"
+    }
    }
   },
   {
@@ -262,13 +322,56 @@
    },
    "length": 15,
    "clue": {
-    "text": "Mythical figure, prior to specific rating (a) evil;"
+    "text": "Mythical figure, prior to specific rating (a) evil; (b) evil"
    },
    "solution": "SINBADTHESAILOR",
-   "annotationWithheld": {
-    "why": "Clue as held is cut short: 'Mythical figure, prior to specific rating (a) evil;'. A second item, probably '(b) evil', supplying SIN or BAD is missing, and no scan or search gives it.",
-    "clue": "Mythical figure, prior to specific rating (a) evil;",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mythical figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "prior to",
+       "at": 17,
+       "note": "prior to means before, so what is listed later in the clue goes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "(a) evil",
+       "at": 42,
+       "gives": "SIN",
+       "note": "evil as a noun can mean sin"
+      },
+      {
+       "words": "(b) evil",
+       "at": 52,
+       "gives": "BAD",
+       "note": "evil as an adjective means bad"
+      },
+      {
+       "words": "specific rating",
+       "at": 26,
+       "gives": "THESAILOR",
+       "note": "a rating is an ordinary seaman in the Navy, and specific adds the definite article to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legendary character is graded on a form that offers two boxes, both of them marked evil.",
+     "walkthrough": "The (a) and (b) mark two different senses of 'evil', one a noun and one an adjective. 'Rating' is naval: an ordinary seaman, not a score.",
+     "definitionFit": "He is the seafaring hero of seven voyages in the Arabian Nights."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rating"
+    }
    }
   },
   {
