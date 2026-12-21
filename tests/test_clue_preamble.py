@@ -173,5 +173,24 @@ CENTRED8 = [(234, 2866, 960, 2894, 'Each across solution could be preceded by "s
 got8 = cp.preamble(page8([BYLINE8] + CENTRED8), WIN8)
 check("a note with a centred last line is not filed in part", got8 is None, got8)
 
+# PREAMBLE_COLUMN: a note one clue column wide, flush with the clue numbers, over an ACROSS heading centred over the column
+# (FT No 11,303, 20 August 2003, Gale HS2306002100): the next column's clues stand level with it. Words of the cached readings.
+COL = [(1234, 4360, 1485, 4411, "CROSSWORD"),
+       (970, 4437, 1339, 4469, "Across solutions are all of a"), (1366, 4436, 1723, 4471, "2 Donor upset about wrong-"),
+       (968, 4462, 1335, 4495, "kind: most of their clues"), (1396, 4465, 1724, 4497, "doing is making changes"),
+       (968, 4490, 1209, 4518, "have no definition"), (1399, 4493, 1429, 4521, "(8)"),
+       (1369, 4515, 1626, 4547, "3 Strait after bow? (6)"), (1102, 4527, 1207, 4557, "ACROSS"),
+       (968, 4560, 1300, 4586, "1 Fish with oddly named lunch"), (1369, 4550, 1700, 4580, "4 Bird gets a lift (5)"),
+       (968, 4590, 1300, 4616, "5 Shot of tea in bar (4)"), (1369, 4585, 1700, 4611, "6 Cat dismissed gently (4)"),
+       (968, 4620, 1300, 4646, "7 Other fish by the sea (5)")]
+COLHEAD = (4527, 4557, 1102, 1207, "ACROSS")
+got = [t for _, t in cp.stack_over(COL, COLHEAD, (939, 3414))]
+check("a note flush with the clue column, heading centred, is read", got == ["Across solutions are all of a", "kind: most of their clues", "have no definition"], got)
+# the same words with the note moved off the column (a neighbour's text) are none
+NOTE = ("Across solutions are all of a", "kind: most of their clues", "have no definition")
+OFF = [(w[0] + 200, w[1], w[2] + 200, w[3], w[4]) if w[4] in NOTE else w for w in COL]
+got = cp.stack_over(OFF, COLHEAD, (939, 3414))
+check("a note off the clue column is not read", got == [], got)
+
 print("FAILED" if fails else "all passed")
 sys.exit(1 if fails else 0)

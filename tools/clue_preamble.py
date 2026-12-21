@@ -11,6 +11,11 @@ clue (it opens on a number or ends on a count). A neighbouring article or advert
 edge and its size. The text stands only where two readers of different engines agree on it word for word
 (gale_preamble.vote, the Listener's rule) and it passes the Listener's misread guards.
 
+PREAMBLE_COLUMN (the same pages): the stack is flush with the clue column (the leftmost clue openings under the heading, clue_left), not
+with the ACROSS heading, which a paper may centre over its column (FT No 11,303, 20 August 2003: a bold note one column wide, heading
+centred under it); the column ends at the next column's clue numbers (CLUE_ROWS openings at one left edge, column_limit), not a
+third of the window away, and a line may stand a whole line (WIDE_GAP) over the heading, as full_width's may.
+
 FULL_WIDTH (the same rule, a note printed over both clue columns): a note two lines wide under the grid, flush with the clue block's
 left edge (the ACROSS heading may stand centred over its column, not flush) and ending inside the window, is taken by full_width where
 it has more lines than the heading column's stack; the block's left edge is the leftmost clue opening under the heading, so an
@@ -74,12 +79,17 @@ def rows_of(boxes):
     return [(r[0], r[1], r[2], r[3], " ".join(x[4] for x in sorted(r[4], key=lambda x: x[0]))) for r in rows]
 
 
-def column_limit(words, left, right):
-    """The x the heading column's text stops at: the left edge of the nearest clue column right of `left` in the window
-    (boxes opening on a clue number, at least a third of the window's width from `left`), else `right`."""
-    far = left + (right - left) / 3
-    starts = [w[0] for w in words if w[0] >= far and w[0] < right and re.match(r"\W{0,2}\d{1,2}\b", w[4])]
-    return min(starts) - 5 if starts else right
+def column_limit(words, left, right, med=None):
+    """The x the text of the clue column opening at `left` stops at: the left edge of the nearest other clue column right of it in
+    the window, else `right`. A column is CLUE_ROWS boxes opening on a clue number at one left edge (within a line's height `med`),
+    at least three lines right of `left`; without `med` (the old call) the column must stand a third of the window's width away."""
+    if med is None:
+        far = left + (right - left) / 3
+        starts = [w[0] for w in words if w[0] >= far and w[0] < right and re.match(r"\W{0,2}\d{1,2}\b", w[4])]
+        return min(starts) - 5 if starts else right
+    xs = sorted(w[0] for w in words if left + 3 * med <= w[0] < right and re.match(r"\W{0,2}\d{1,2}\b", w[4]))
+    col = next((x for x in xs if sum(1 for y in xs if x <= y <= x + med) >= CLUE_ROWS), None)
+    return col - 5 if col is not None else right
 
 
 def openers(boxes, med):
@@ -202,7 +212,18 @@ def stack_over(words, heading, window):
     printed over both columns (full_width) stands where it has more lines than the heading column's stack."""
     wx0, wx1 = window
     boxes = words
-    wx1 = column_limit(words, heading[2], wx1)
+    # PREAMBLE_COLUMN: the note stands flush with the clue column (its numbers), not with the ACROSS heading, which may be
+    # centred over the column; the column ends at the next column's clue numbers.
+    below_all = [w for w in words if wx0 - 5 <= w[0] < wx1 and w[1] >= heading[1] - 2 and w[3] > w[1]]
+    left = heading[2]
+    if len(below_all) >= 3:
+        med0 = statistics.median(w[3] - w[1] for w in below_all)
+        cl = clue_left(boxes, heading, med0)
+        if cl is not None and cl <= heading[2] + PRE_LEFT * med0:
+            left = cl
+        wx1 = column_limit(words, left, wx1, med0)
+    else:
+        wx1 = column_limit(words, left, wx1)
     top = heading[0]
     words = rows_of([w for w in words if wx0 - 5 <= w[0] < wx1 and w[3] > w[1]])
     below = [w for w in words if wx0 - 5 <= w[0] < wx1 and w[1] >= heading[1] - 2 and w[3] > w[1]]
@@ -217,7 +238,7 @@ def stack_over(words, heading, window):
         if gap < -0.5 * med:
             continue  # a twin box of the line taken (another crop of it)
         text = w[4].strip()
-        if (gap > PRE_GAP * med or abs(w[0] - heading[2]) > PRE_LEFT * med
+        if (gap > WIDE_GAP * med or abs(w[0] - left) > PRE_LEFT * med
                 or not PRE_SIZE[0] * med <= w[3] - w[1] <= PRE_SIZE[1] * med
                 or gp.TITLE.search(text) or gp.NOTICE_START.search(text) or gp.FORM.match(text)
                 or ADDRESS.search(text) or CLUE_LINE.search(text) or not re.search(r"[A-Za-z]{2}", text)):
