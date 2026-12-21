@@ -20,6 +20,14 @@
   "model": "opus",
   "date": "2026-11-14",
   "check": "30 entries, 60 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "17-down",
+    "was": "JEROBOAM",
+    "now": "REHOBOAM",
+    "date": "2026-12-21"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "BOTTLES",
@@ -798,9 +806,9 @@
    },
    "solution": "ZEST",
    "annotationWithheld": {
-    "why": "Piquancy displayed in Henze's raxiteles Tancredi: the stray word 'raxiteles' (the setter's name Praxiteles) breaks the hidden run, which needs Henze's Tancredi side by side; no scan to confirm the printed clue",
+    "why": "Clue held as 'Piquancy displayed in Henze's raxiteles Tancredi': the stray word 'raxiteles' (from the setter's name Praxiteles) breaks the hidden run across Henze's Tancredi, and there is no scan",
     "clue": "Piquancy displayed in Henze's raxiteles Tancredi",
-    "recheck": "the page scan is now shown"
+    "answer": "ZEST"
    }
   },
   {
@@ -947,11 +955,80 @@
     "text": "Israelite hero destroyed by one caught in crowd uprising",
     "enumeration": "8"
    },
-   "solution": "JEROBOAM",
-   "annotationWithheld": {
-    "why": "Israelite hero destroyed by one caught in crowd uprising: BOAM is one (A) in MOB reversed, but 'Israelite hero destroyed' gives no JER, so the parse is incomplete",
-    "clue": "Israelite hero destroyed by one caught in crowd uprising",
-    "recheck": "the page scan is now shown"
+   "solution": "REHOBOAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Israelite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "destroyed",
+         "at": 15,
+         "note": "something destroyed is broken up, so its letters are left in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hero",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "uprising",
+         "at": 48,
+         "note": "in a down clue, rising means moving towards the top, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "caught in",
+           "at": 32,
+           "note": "to be caught in something is to be held within it, so one part goes inside another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "crowd",
+           "at": 42,
+           "gives": "MOB",
+           "note": "a mob is an unruly crowd"
+          },
+          {
+           "words": "one",
+           "at": 28,
+           "gives": "A",
+           "note": "a is the indefinite article, meaning one"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A champion of Israel is killed by a person trapped in a popular revolt.",
+     "walkthrough": "'Israelite hero' looks like the definition, but the hero is broken up by 'destroyed'. A more familiar king, whose name also became a big bottle, shares most of the letters.",
+     "definitionFit": "This son of Solomon was king when the northern tribes broke away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hero"
+    }
    }
   },
   {
