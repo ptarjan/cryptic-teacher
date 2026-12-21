@@ -49,7 +49,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1039,10 +1040,33 @@
     ]
    },
    "solution": "NEEDSMUST",
-   "annotationWithheld": {
-    "why": "The clue is complete as held: 'The fermentation process — absolutely has to!' is a whole-clue pun (fermentation requires must, grape juice), so its honest type is cd. The first check of this run filed a phrase() parse, which the validator refuses because it cuts the answer at its enumeration; the redo gate then refuses the cd as a downgrade of that rejected draft. Nothing is missing from the clue: annotate it as cd once the draft phrase() hint is off the file.",
-    "clue": "The fermentation process — absolutely has to!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fermentation process — absolutely has to!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fermentation process — absolutely has to",
+       "at": 0,
+       "note": "wine-making cannot start without grape juice, and the old phrase for that requirement also says a thing is unavoidable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists that the brewing simply cannot be avoided.",
+     "walkthrough": "The juice of grapes before it turns to wine is called must, so the wine-maker's requirement doubles as an old phrase for having no choice.",
+     "definitionFit": "The old saying expresses unavoidable necessity, and wine-making does require unfermented grape juice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "has"
+    }
    }
   },
   {

@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1370,14 +1371,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Player-manager has no following Hang Ireland",
+    "text": "Player-manager has no following",
     "enumeration": "5"
    },
    "solution": "ACTOR",
-   "annotationWithheld": {
-    "why": "Held as 'Player-manager has no following Hang Ireland': 'Hang Ireland' looks like text run on from elsewhere on the page, and no scan is available here to confirm the printed clue. Without it the clue parses: Player = ACTOR, FACTOR (manager) less F (following).",
-    "clue": "Player-manager has no following Hang Ireland",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Player",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has no",
+       "at": 15,
+       "note": "to have no something is to be without it, so a part is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "manager",
+       "at": 7,
+       "gives": "FACTOR",
+       "note": "a factor is an agent who manages property or business for someone else"
+      },
+      {
+       "words": "following",
+       "at": 22,
+       "gives": "F",
+       "note": "F is the abbreviation for following, as in page references"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A footballer who also runs the team has no supporters.",
+     "walkthrough": "The hyphen joins two separate jobs: 'Player' stands alone, and the manager is one who runs an estate, a sense still used in Scotland.",
+     "definitionFit": "Someone on the stage plays a part, so a player can be a theatre performer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
    }
   },
   {

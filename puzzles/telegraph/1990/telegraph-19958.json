@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -63,7 +64,6 @@
      "definitionFit": "Animals that pass winter dormant are in a resting state, sleeping through the cold months."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "perhaps"
     }
@@ -111,7 +111,6 @@
      "definitionFit": "Someone without a job is inactive, not working, which is the sense of the adjective."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Lied"
     }
@@ -159,7 +158,6 @@
      "definitionFit": "The district of London that a famous TV soap is set in and named after."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Soap-making"
@@ -209,7 +207,6 @@
      "definitionFit": "A biblical peak in Jordan overlooking the Dead Sea, a mountain in that country."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ringed"
     }
@@ -256,7 +253,6 @@
      "definitionFit": "A musical time signature of two crotchet beats per measure, so duple time in each bar."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "bar"
@@ -306,7 +302,6 @@
      "definitionFit": "First name of the English dramatist Coward, author of Private Lives."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Coward"
     }
@@ -347,7 +342,6 @@
      "definitionFit": "Nausea caused by the motion of a ship on heavy waves is the trouble meant."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "rollers"
@@ -396,7 +390,6 @@
      "definitionFit": "A craftsman who forms crystal by blowing air into molten material, as in Waterford's works."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "puffer"
@@ -446,7 +439,6 @@
      "definitionFit": "Skill in commanding armies; hosts is an old word for armies."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "hosts"
     }
@@ -494,7 +486,6 @@
      "definitionFit": "A small Australian marsupial resembling a rodent, related to the larger hoppers whose young are called joeys."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Joey"
@@ -544,7 +535,6 @@
      "definitionFit": "American term for the rounded top of a storm cloud."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "boom"
     }
@@ -592,7 +582,6 @@
      "definitionFit": "A pointed sword used in the sport of fencing."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "point"
     }
@@ -640,7 +629,6 @@
      "definitionFit": "To birch is to beat with a rod, the same as to whip someone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "birch"
     }
@@ -689,7 +677,6 @@
      "definitionFit": "Used as an adjective, it means outwardly so, as things appear."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "office"
     }
@@ -725,7 +712,6 @@
      "definitionFit": "Devout, and by the proverb the virtue that sits next to cleanliness."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -774,7 +760,6 @@
      "definitionFit": "An awkward rustic, a yokel: a clodhopper is a clumsy country person."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "blow"
     }
@@ -810,7 +795,6 @@
      "definitionFit": "To give birth is one sense of the verb; the noun is plural for big mammals like grizzlies."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -856,7 +840,6 @@
      "definitionFit": "A Channel harbour in Kent, the town with its famous white cliffs."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "ended"
     }
@@ -875,10 +858,29 @@
     "enumeration": "4"
    },
    "solution": "CHAP",
-   "annotationWithheld": {
-    "why": "Fisher, we hear, in cove (4) for CHAP: cove is the definition, but no fisher word sounds like CHAP; likely an OCR misread that the scan cannot resolve.",
-    "clue": "Fisher, we hear, in cove",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fisher, we hear",
+      "at": 0,
+      "meaning": "spoken, the first word sounds like 'fissure', a crack such as cold weather makes in the skin"
+     },
+     {
+      "text": "cove",
+      "at": 20,
+      "meaning": "an old British slang word for a fellow"
+     }
+    ],
+    "explanation": {
+     "surface": "An angler can be heard at work in a small bay.",
+     "walkthrough": "Two disguises at once: the fisher is only a sound, 'fissure', and the cove is no bay but dated British slang for a man.",
+     "definitionFit": "A fissure in sore skin or lips goes by this name, and so, informally, does a bloke."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cove"
+    }
    }
   },
   {
@@ -922,7 +924,6 @@
      "definitionFit": "Formerly, on a single past occasion."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "opened"
     }
@@ -958,7 +959,6 @@
      "definitionFit": "Surname of the nineteenth-century rural poet John, and the western county of Ireland."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -999,7 +999,6 @@
      "definitionFit": "To keep going, and, informally, to make a scene or create a commotion."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1051,7 +1050,6 @@
      "definitionFit": "A print taken from an engraved plate is an impression."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "winning"
     }
@@ -1112,7 +1110,6 @@
      "definitionFit": "A small posy, a little bouquet of flowers."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "arranged"
     }
@@ -1160,7 +1157,6 @@
      "definitionFit": "To tolerate or endure, as in being unable to bear something."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Strange"
     }
@@ -1226,7 +1222,6 @@
      "definitionFit": "A big gulp of a drink, a long draught."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "swallow"
     }
@@ -1280,7 +1275,6 @@
      "definitionFit": "An oversupply, a surplus."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1331,7 +1325,6 @@
      "definitionFit": "A Russian waterway rising in the mountains of the same name; red means Soviet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "red"
     }
@@ -1372,7 +1365,6 @@
      "definitionFit": "The ninth character of the Greek alphabet, matching our I."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "letter"
@@ -1415,7 +1407,6 @@
      "definitionFit": "Public houses, which also name the legal societies whose members work in chambers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "chambers"
@@ -1464,7 +1455,6 @@
      "definitionFit": "A mechanical keyboard instrument that plays tunes by itself, housed in a large cabinet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "wound"
@@ -1506,7 +1496,6 @@
      "definitionFit": "A scientist who studies the different peoples and races of humanity."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Medley-races"
