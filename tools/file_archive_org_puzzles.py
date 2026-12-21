@@ -3268,6 +3268,9 @@ SPLIT_SPILL = 0.35
 
 #: A clue number set right after the rule's bar between two columns, no space between them ("theyare|23Perhaps").
 BAR_NEXT = re.compile(r"[|¦!lI](?=\d{1,2}\s?[A-Z\"'‘“])")
+#: UNDER_GLUED: the same number with no bar and no space after the last word of the column before it ("would17.A", "of22.Paddy's":
+#: columns a narrow gutter apart read as one box); the cut falls before the number, nothing dropped.
+NUMBER_GLUED = re.compile(r"(?<=[^\W\d_])(?=\d{1,2}[.,]?\s?[A-Z\"'‘“])")
 
 
 #: The prize notice set right of a DOWN column that stands beside the solution box (1966-04-24: "16 Advocate the
@@ -3275,7 +3278,7 @@ BAR_NEXT = re.compile(r"[|¦!lI](?=\d{1,2}\s?[A-Z\"'‘“])")
 NOTICE_NEXT = re.compile(r"(?:\s[|¦!\[\]}↑1Il]\s?|[|¦!\[\]}↑]\s?|\s)(?=Five\s?b[o0]{2}k)", re.I)
 
 
-def under_unglued(ws, gutters, height=None):
+def under_unglued(ws, gutters, height=None, numbers=False, only=False):
     """`ws` with each word read across a gutter whose text holds the next column's number glued to a bar
     (RapidOCR reads the rows of SUNDAY_UNDER's columns under the grid as one word, "theyare|23Perhapsthe...",
     4068 px wide pages, no space between them: split_across needs one) cut at the bar nearest the gutter by
@@ -3288,8 +3291,12 @@ def under_unglued(ws, gutters, height=None):
             if not (w[0] < x and w[2] > x + gutter):
                 continue
             text, width = w[4], w[2] - w[0]
-            at = [(abs(w[0] + width * m.start() / len(text) - x), m.start(), m.start() + 1, False) for m in BAR_NEXT.finditer(text)]
-            at += [(abs(w[0] + width * m.start() / len(text) - x), m.start(), m.end(), True) for m in NOTICE_NEXT.finditer(text)]
+            at = [] if only else [(abs(w[0] + width * m.start() / len(text) - x), m.start(), m.start() + 1, False)
+                                  for m in BAR_NEXT.finditer(text)]
+            at += [(abs(w[0] + width * m.start() / len(text) - x), m.start(), m.start(), False) for m in NUMBER_GLUED.finditer(text)] \
+                if numbers or only else []
+            at += [] if only else [(abs(w[0] + width * m.start() / len(text) - x), m.start(), m.end(), True)
+                                   for m in NOTICE_NEXT.finditer(text)]
             near = min((a for a in at if a[0] <= slack), default=None)
             if near is None or not text[:near[1]].strip() or not text[near[2]:].strip():
                 continue
@@ -3689,13 +3696,14 @@ def joined_through(box, x, words, measured=False):
     return bool(before) and bool(after) and not measured and min(after) - max(before) <= height
 
 
-def across_notices(readings, gutters, word_level=(), measured=False):
+def across_notices(readings, gutters, word_level=(), measured=False, glued=()):
     """[(x0, y0, x1, y1)] of the boxes of `readings` ({reader: rows of (x0, y0, x1, y1, text)}) printed across one of
     `gutters` (the x's between adjacent clue windows) as a notice, not as two columns' rows read as one box
     (NOTICE_BOXES): the box starts at_line(ACROSS_GUTTER) left of the gutter and ends as far right of it after
     split_across has cut it at any clue number near the gutter, and the words of the `word_level` readers in its row run
     on across the gutter (joined_through). Two columns' continuation lines read as one box have the gutter's white
-    between their words, and are no notice."""
+    between their words, and are no notice. `glued`: the gutters under_unglued cuts a box at before a clue number glued to the last
+    word of the column before it ("would17.A": two columns' lines read as one box, no notice: UNDER_GLUED_NOTICE)."""
     if not gutters:
         return []
     words = [w for name in word_level for ws in readings.get(name, ()) for w in ws]
@@ -3705,7 +3713,7 @@ def across_notices(readings, gutters, word_level=(), measured=False):
         height = heights[len(heights) // 2] if heights else None
         reach = at_line(ACROSS_GUTTER, height)
         for ws in lines:
-            for w in split_across(ws, gutters, height):
+            for w in split_across(under_unglued(ws, glued, height, only=True) if glued else ws, gutters, height):
                 if heading_of(w[4]):
                     continue
                 # NOT_TEXT_BOX: a box whose letters would each stand wider than a line is tall (the tesseract reading of a printed rule
@@ -4312,7 +4320,7 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             ws = band_unglued(ws, [w[1] for w in main[:-1]])
         if left and isinstance(getattr(left, "under", None), list) and not wide_row:
             # The last column's far edge too: the prize notice beside the solution box starts there.
-            ws = under_unglued(ws, [w[1] for w in main[:-1]] + [left.under[-1]], height)
+            ws = under_unglued(ws, [w[1] for w in main[:-1]] + [left.under[-1]], height, numbers=getattr(left.under, "lattice", False))
         if not wide_row:
             ws = split_across(ws, gutters, height)
         if len(main) < len(wins):
@@ -24371,6 +24379,11 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     # optional share, which ends the loop: the ringed window behind it was never read (Telegraph 1942-11-02, 1942-07-17: refused
     # "no reading parses" with only "lead" tried; read ringed, 1942-11-02 lays 31 of 36).
     alts[:] = sorted(alts, key=lambda a: 0 if a[0] in TITLE_QUARTERS_KINDS else 1 if a[0] == RING_ALT else 2)
+    # UNDER_LATTICE_LAST: the lattice window is the last resort of its page, read once after the windows the layout and the paper's other
+    # fixes offered (read ahead of "headleft" it spent the optional share and the window that lays 23 of 28 was never read, 1936-08-30;
+    # read among them it stood behind the grown windows that spent it, 1931-02-01), kept only if it scores better.
+    lattice_alts = [a for a in alts if a[0] == "underlattice"]
+    alts[:] = [a for a in alts if a[0] != "underlattice"]
     for i, alt in alts_reached(alts):
         if alt == first:
             continue
@@ -24439,6 +24452,18 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         if not weak(v, False) and not furniture_runs(p):
             settled = alt
             break
+    for alt in lattice_alts if settled is None and best[2] is None or settled is None and weak(best[1], False) else ():
+        if isinstance(alt[1], LateAlt):
+            edge = alt[1].make()
+            if edge is None:
+                continue
+            alt = (alt[0], edge)
+        if vlm.unanswered() != waiting:
+            break
+        v, p = _read_page(d, found, hit, solutions, vlm_for, alt, None, defer=False)
+        seen.append((v, p))
+        if p is not None and crop_window.score(v, p) > best[0]:
+            best, bestalt = (crop_window.score(v, p), v, p), alt
     # PICKS_OWED (1963-10-01, 12-01 12:45Z: 1 blank light became 3): a window whose picks were put off is scored before them,
     # one read last (nothing after it to defer to) is scored after its own, so the picked one could win a page whose put-off
     # window would have scored higher once picked. When the best read is a picked one and a put-off window could still beat
@@ -25671,7 +25696,7 @@ def left_numbers(boxes, gbox, near=False):
     return bin_ * SUNDAY_LEFT_BIN
 
 
-def sunday_times_column(img, gbox, key, paper):
+def sunday_times_column(img, gbox, key, paper, lattice=False):
     """(x0, None, bottom) of the one clue column left of a Gale Sunday Times 1960-67 grid (left_column's shape: it
     runs from the grid's top to the page's foot), from where the numbers of its clue lines stand (left_numbers), or
     None when fewer than SUNDAY_LEFT_LINES such lines stand at one edge."""
@@ -25688,7 +25713,7 @@ def sunday_times_column(img, gbox, key, paper):
     if c1 is None:
         return None
     out = SolutionLeft((max(0, c1 - SUNDAY_LEFT_PAD), None, img.height))
-    under = sunday_times_under(img, gbox, out[0], c1, key, paper)
+    under = sunday_times_under(img, gbox, out[0], c1, key, paper, lattice)
     if narrow and not under:
         return None
     if under:
@@ -25731,6 +25756,8 @@ class UnderEdges(list):
     """sunday_times_under's edges. `above` = (y, x) when the first column's lines run on past the second column's left
     edge (under_overhang): the rows whose middle stands over y are the first column's alone, to x."""
     above = None
+    #: UNDER_LATTICE: the edges were found by the lattice of the columns' numbers (under_edges(lattice=True)).
+    lattice = False
 
 
 #: A line that opens a clue (a number, not a count in brackets) in a reading of the columns under the grid.
@@ -25755,11 +25782,12 @@ def under_overhang(boxes, gbox, edge, tops):
     return (y, gx0 - 5) if len(over) >= crop_window.CUT else None
 
 
-def under_edges(boxes, gbox, c1, width):
+def under_edges(boxes, gbox, c1, width, lattice=False):
     """The edges (x) of the DOWN columns under the grid `gbox` of a Gale Sunday Times 1960-67 page whose first clue column
     numbers stand at `c1`, from the `boxes` (x0, y0, x1, y1, text) of a reading of the window under it, a page `width`
     wide: UnderEdges [second column's left, third's, last's far edge] (the third only when its numbers stand a column's
-    width on), or None when no column's numbers stand under the grid's foot."""
+    width on), or None when no column's numbers stand under the grid's foot. `lattice`: the 1930s' reading (UNDER_LATTICE,
+    below), a page tried as the window after the layout's."""
     gx0, gy0, gx1, gy1 = gbox
     # UNDER_MIDDLE: a numbered box stands under the grid when its middle does, not its top: a clue box taller than its line
     # (merged with a notice's line beside it) opens a few px over the grid's foot, and its top at 5041 against the foot at 5047
@@ -25770,17 +25798,45 @@ def under_edges(boxes, gbox, c1, width):
     edges = collections.Counter(int(w[0] // SUNDAY_UNDER_BIN) for w in words if lo <= w[0] < hi)
     if not edges:
         return None
+
+    def lines_at(x):
+        return sum(edges[b] for b in range(int(x // SUNDAY_UNDER_BIN) - 1, int(x // SUNDAY_UNDER_BIN) + 2))
+
     bin_, _ = max(edges.items(), key=lambda kv: (edges[kv[0] - 1] + kv[1] + edges[kv[0] + 1], kv[1]))
     if edges[bin_ - 1] + edges[bin_] + edges[bin_ + 1] < SUNDAY_UNDER_LINES:
-        return None
+        if not lattice:
+            return None
+        # UNDER_LATTICE: columns of a few clues each (the 1930s: three numbers a column) never reach SUNDAY_UNDER_LINES at one
+        # edge, but their numbers stand on one lattice of the first column's pitch: the lines of all the columns count.
+        def lattice(b):
+            pitch = b * SUNDAY_UNDER_BIN - c1
+            return sum(lines_at(b * SUNDAY_UNDER_BIN + k * pitch) for k in range(int((hi - b * SUNDAY_UNDER_BIN) // pitch) + 1)) \
+                if pitch > 0 and pitch >= 0.3 * (gx0 - c1) else 0
+        bin_ = max(edges, key=lambda b: (lattice(b), -b))
+        if lattice(bin_) < SUNDAY_UNDER_LINES:
+            return None
     c2 = bin_ * SUNDAY_UNDER_BIN
     pitch = c2 - c1
     if pitch < 0.3 * (gx0 - c1):
         return None
-    third = sum(1 for w in words if abs(w[0] - (c2 + pitch)) <= 0.12 * pitch)
+
+    def stand(k):
+        """The x of the left edge of the numbers standing on the lattice's k-th column, None when none do."""
+        at = [w[0] for w in words if abs(w[0] - (c2 + k * pitch)) <= 0.12 * pitch]
+        return min(at) if at else None
+
     out = UnderEdges([c2 - 8])
-    if third >= 1 and c2 + 2 * pitch < width:
-        out.append(c2 + pitch - 8)
+    out.lattice = lattice
+    if not lattice:
+        third = sum(1 for w in words if abs(w[0] - (c2 + pitch)) <= 0.12 * pitch)
+        if third >= 1 and c2 + 2 * pitch < width:
+            out.append(c2 + pitch - 8)
+    elif stand(1) is not None and c2 + 2 * pitch < width:
+        # UNDER_LATTICE: each column's edge stands where its own numbers do (the pitch drifts a few px a column), and columns go
+        # on while numbers stand on the lattice with the column's left edge inside the grid's width.
+        out.append(min(c2 + pitch, stand(1)) - 8)
+        while c2 + len(out) * pitch < min(gx1, width - pitch) and stand(len(out)) is not None:
+            out.append(stand(len(out)) - 8)
     out.append(int(out[-1] + pitch))
     out.above = under_overhang(boxes, gbox, out[0], [w[1] for w in words if w[0] >= out[0] and UNDER_OPENS.match(w[4])])
     return out
@@ -25806,12 +25862,12 @@ def under_overhang_cached(key):
     return edges.above if edges else None
 
 
-def sunday_times_under(img, gbox, x0, c1, key, paper):
+def sunday_times_under(img, gbox, x0, c1, key, paper, lattice=False):
     """under_edges of the reading of the window under the grid's foot, from the first column's left."""
     gx1 = gbox[2]
     probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.under.json", None, paper.margin, None,
                         (x0, img.height, min(img.width, gx1)), None, None, None)
-    return under_edges([w for ws in probe for w in ws], gbox, c1, img.width)
+    return under_edges([w for ws in probe for w in ws], gbox, c1, img.width, lattice)
 
 
 #: The reason of a Gale Sunday Times 1960-67 page written incomplete with a clue no reading laid, its DOWN list's
@@ -27702,13 +27758,15 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         column = indy_head_left(img, gbox, key, m, wide=kind == "headwide")
     # The Gale Sunday Times column readers, each accepted by the page's own evidence (the numbered lines it finds left of
     # or over the grid); the years only order them, the page's own first and the others after.
+    if kind == "underlattice":
+        column = None  # UNDER_LATTICE: the window is read as the lattice column's, whatever the layout found first
     for late in (False, True):
         def tried(years, also=False, late=late):
             return paper.key == "galesundaytimes" and side == "below" and top is None and column is None \
                 and (also or year_in(years, d.name)) != late
         # A one column left of its grid, ACROSS over DOWN (sunday_times_column; 1960-67).
         if tried(SUNDAY_LEFT_FIRST_YEARS):
-            column = sunday_times_column(img, gbox, key, paper)
+            column = sunday_times_column(img, gbox, key, paper, kind == "underlattice")
         # The ACROSS band over its grid, the third column down beside it (sunday_times_band; 1980-84).
         if tried(SUNDAY_BAND_FIRST_YEARS):
             column = sunday_times_band(img, gbox, hit["box"], key, paper)
@@ -27727,6 +27785,14 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # The three columns under the page's own title (sunday_times_live; 1976-78).
         if tried(SUNDAY_MID_FIRST_YEARS) and mid_column is None:
             column = sunday_times_live(img, gbox, hit["box"], key, paper)
+    # UNDER_LATTICE: a Gale Sunday Times page whose DOWN list stands in columns of two or three clues under the grid never has the
+    # SUNDAY_UNDER_LINES numbers at one edge (under_edges), so the strict read lays no under-grid columns. The window after the layout's:
+    # the same column read with the lattice of the numbers of all the columns (under_edges(lattice=True)), made only when the page needs
+    # another window, kept only if _read_best scores it better than the layout's own read: a page that files is untouched.
+    if alts is not None and kind is None and paper.key == "galesundaytimes" and side == "below" and top is None and gbox is not None \
+            and not getattr(column, "under", None):
+        alts.append(("underlattice", LateAlt(lambda img=img, gbox=gbox, key=key, paper=paper: (
+            lambda c: c[0] if c is not None and c.under else None)(sunday_times_column(img, gbox, key, paper, True)))))
     if mid_column is not None:
         column = mid_column
     if headed is not None:
@@ -28272,7 +28338,9 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             verdict["route"] = route_note(kind, every, over, right, third, split, main_edges)
         measured = bool(getattr(left, "ink_edges", False))
         notices = across_notices({"djvu": lines, **{w: rapid[w] for w in READERS}}, [e[1] for e in main_edges[:-1]],
-                                 [w for w in READERS if w in ocr_clues.TESS_MODELS], measured)
+                                 [w for w in READERS if w in ocr_clues.TESS_MODELS], measured,
+                                 [e[1] for e in main_edges[:-1]] + [left.under[-1]]
+                                 if isinstance(getattr(left, "under", None), list) and getattr(left.under, "lattice", False) else ())
         NOTICE_BOXES.set(frozenset(notices))
         # JOINED_GAPS: the word-level reading's rows with white at a gutter, where a recogniser's box across it is two columns' lines.
         JOINED_GAPS.set(gap_rows([w for name in READERS if name in ocr_clues.TESS_MODELS for ws in rapid[name] for w in ws],
