@@ -526,25 +526,44 @@ def post_ids(posts_dir):
     return set(posts(posts_dir))
 
 
+def _stored(store):
+    """({file: out} of parse_new's JSON-lines file `store`, how many lines did not parse)."""
+    held, bad = {}, 0
+    with open(store, encoding="utf-8", errors="replace") as f:
+        for ln in f:
+            if ln.strip():
+                try:
+                    row = json.loads(ln)
+                    held[row["file"]] = row["out"]
+                except (ValueError, KeyError, TypeError):
+                    bad += 1
+    return held, bad
+
+
 def parse_new(posts_dir, reader, version, parse, store, want=lambda row: True):
     """([parse(post) of every post in `posts_dir` whose manifest row `want`s,
     in file-name order], save). Only the posts past `reader`'s cursor are
     opened; the earlier ones' results come from `store`, a JSON-lines file of
     {"file", "out"}, which save() rewrites before moving the cursor. Call
-    save() once what the results fed is written. All are opened when there
+    save() once what the results fed is written. A store line that does not
+    parse on a second read costs its own post a parse, not the run. All are opened when there
     is no cursor or store, the manifest was rebuilt, or `version` moved."""
     name = posts_name(posts_dir)
     new, whole, mark = unread(name, reader, version)
     held = {}
     if not whole:
         try:
-            with open(store, encoding="utf-8") as f:
-                for ln in f:
-                    if ln.strip():
-                        row = json.loads(ln)
-                        held[row["file"]] = row["out"]
+            held, bad = _stored(store)
+            if bad:     # the disk is a network mount: a read of a sound file can come back torn
+                held, bad = _stored(store)
         except FileNotFoundError:
             whole = True
+        else:
+            if bad:
+                known = {r["id"] for r in new}
+                lost = [r for r in rows(name) if want(r) and r["id"] not in known and f"{r['id']}.json" not in held]
+                print(f"{store}: {bad} unreadable lines; {len(lost)} posts parsed again")
+                new = lost + list(new)
     if whole:
         new = rows(name)
     for r in new:
