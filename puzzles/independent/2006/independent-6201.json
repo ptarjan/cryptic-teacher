@@ -43,7 +43,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -607,14 +608,66 @@
    },
    "length": 5,
    "clue": {
-    "text": "Master of the French navy taking one on Wednesday's so board",
+    "text": "Master of the French navy taking one on board",
     "enumeration": "5"
    },
    "solution": "LEARN",
-   "annotationWithheld": {
-    "why": "Held as 'Master of the French navy taking one on Wednesday's so board': 'Wednesday's so' appears to be bled in from a neighbouring 'Wednesday's solution' heading; the clue is probably 'Master of the French navy taking one on board' (A in LE + RN), but no scan is available to confirm it",
-    "clue": "Master of the French navy taking one on Wednesday's so board",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Master",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 26,
+       "note": "taking means accepting, so one piece receives another"
+      },
+      {
+       "text": "on board",
+       "at": 37,
+       "note": "on board means inside a vessel, so a piece is carried within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the French",
+         "at": 10,
+         "gives": "LE",
+         "note": "le is a French word for the"
+        },
+        {
+         "words": "navy",
+         "at": 21,
+         "gives": "RN",
+         "note": "RN is the abbreviation for the Royal Navy"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 33,
+       "gives": "A",
+       "note": "one can be the indefinite article, a"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French naval captain lets someone join the ship.",
+     "walkthrough": "'Master of the French navy' looks like a captain, but 'Master' is a verb. The navy is Britain's Royal Navy.",
+     "definitionFit": "To gain full command of a skill or subject is to acquire it by study."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Master"
+    }
    }
   },
   {

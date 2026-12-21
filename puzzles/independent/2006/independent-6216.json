@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -218,14 +219,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Drink dear to French tutor tutor",
+    "text": "Drink dear to French tutor",
     "enumeration": "7"
    },
    "solution": "TEACHER",
-   "annotationWithheld": {
-    "why": "Held as 'Drink dear to French tutor wide tutor': TEA + CHER, def tutor; the words 'wide tutor' are OCR strays and no scan or reprint confirms the printed clue",
-    "clue": "Drink dear to French tutor wide tutor",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tutor",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "TEA",
+       "note": "tea is a common drink"
+      },
+      {
+       "words": "dear to French",
+       "at": 6,
+       "gives": "CHER",
+       "note": "cher is the French word for dear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tutor of French is fond of a drink.",
+     "walkthrough": "'Dear to French tutor' reads as one phrase, but the French part stops before 'tutor'.",
+     "definitionFit": "Someone who gives lessons is an instructor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dear"
+    }
    }
   },
   {
@@ -241,10 +271,77 @@
     "enumeration": "7"
    },
    "solution": "DRYNESS",
-   "annotationWithheld": {
-    "why": "Held as 'Line in send-up with lift a hint of Shaw's aridity': RY in rev(SEND) + S; 'lift' is an OCR stray with no job and no scan confirms the printed clue",
-    "clue": "Line in send-up with lift a hint of Shaw's aridity",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aridity",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 5,
+         "note": "in shows that one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 13,
+           "note": "in a down answer, up means the piece is read from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "send",
+           "at": 8
+          }
+         ]
+        },
+        {
+         "words": "Line",
+         "at": 0,
+         "gives": "RY",
+         "note": "ry is the abbreviation for railway, a line"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a hint of",
+         "at": 21,
+         "note": "a hint is a tiny trace, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Shaw's",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spoof contains a remark with some of George Bernard Shaw's dry wit.",
+     "walkthrough": "A send-up is a parody, but here the hyphen has to be ignored: 'up' tells you what to do with 'send'.",
+     "definitionFit": "Aridity is a lack of moisture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "send-up"
+    }
    }
   },
   {
@@ -259,7 +356,59 @@
     "text": "Dream unchanged in following punt",
     "enumeration": "9"
    },
-   "solution": "FANTASISE"
+   "solution": "FANTASISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dream",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "following",
+       "at": 19,
+       "gives": "F",
+       "note": "f is the abbreviation for following, as in page references"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 16,
+         "note": "in shows that one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "punt",
+         "at": 29,
+         "gives": "ANTE",
+         "note": "a punt is a bet, and an ante is a stake put up in poker"
+        },
+        {
+         "words": "unchanged",
+         "at": 6,
+         "gives": "ASIS",
+         "note": "something unchanged is left as is"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The same dream keeps coming back after a trip in a flat-bottomed boat.",
+     "walkthrough": "'Punt' suggests a boat on the river, but it is a bet.",
+     "definitionFit": "To imagine pleasant and unlikely things is to daydream."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "punt"
+    }
+   }
   },
   {
    "number": 7,
@@ -774,10 +923,42 @@
     "enumeration": "9"
    },
    "solution": "POUNDAGES",
-   "annotationWithheld": {
-    "why": "Held as 'Taxes go up - Da university mate on the move': the anagram needs 'go up Danes'; the text is garbled with 2 down and no scan confirms the printed clue",
-    "clue": "Taxes go up — Da university mate on the move",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taxes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "on the move",
+       "at": 20,
+       "note": "on the move means not staying in place, so the letters change their positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "go up",
+       "at": 6
+      },
+      {
+       "words": "Danes",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As rates rise, people leave Denmark.",
+     "walkthrough": "'Go up' reads as what the taxes do, but it is part of the anagram.",
+     "definitionFit": "These are charges levied at so much per pound of money or weight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Danes"
+    }
    }
   },
   {
@@ -831,26 +1012,36 @@
     "definitions": [
      {
       "text": "Buildings",
-      "at": 0
+      "at": 0,
+      "note": "extensions, structures built on to the side of others"
      }
     ],
     "wordplay": {
-     "op": "phrase",
-     "reading": "LEAN TO S",
+     "op": "charade",
      "parts": [
       {
-       "words": "with southerly bias",
-       "at": 10,
-       "note": "a bias is a tilt, and a southerly one is towards the compass point abbreviated to a single letter"
+       "words": "bias",
+       "at": 25,
+       "gives": "LEAN",
+       "note": "to have a bias is to incline one way"
+      },
+      {
+       "words": "southerly",
+       "at": 15,
+       "gives": "TOS",
+       "note": "southerly means in the direction of the south, so to S"
       }
      ]
     },
     "explanation": {
-     "surface": "Constructions that mostly face the sun.",
-     "definitionFit": "These are sheds or small extensions propped against the wall of a larger structure."
+     "surface": "Some houses have been put up tilting towards the south.",
+     "walkthrough": "Read the two pieces together and they say which way the buildings tip.",
+     "definitionFit": "These are sheds or extensions propped against the wall of a larger building."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bias"
     }
    }
   },
@@ -913,10 +1104,46 @@
     "enumeration": "7"
    },
    "solution": "PATELLA",
-   "annotationWithheld": {
-    "why": "Held as 'Bone, steak bone women in Spanish dish toplessness': T in PAELLA; 'women' and 'toplessness' are OCR strays from 3 down and no scan confirms the printed clue",
-    "clue": "Bone, steak bone women in Spanish dish toplessness",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 17,
+       "note": "found in shows that one piece lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spanish dish",
+       "at": 26,
+       "gives": "PAELLA",
+       "note": "paella is a Spanish dish of rice, often with seafood"
+      },
+      {
+       "words": "steak bone",
+       "at": 6,
+       "gives": "T",
+       "note": "a T-bone is a cut of steak named after the shape of its bone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner discovers part of a cow in a Spanish meal.",
+     "walkthrough": "The clue names two bones: the first is the definition, the second only a letter shape.",
+     "definitionFit": "It is the kneecap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dish"
+    }
    }
   },
   {
@@ -1085,7 +1312,47 @@
     "text": "Is trapped in burning lift",
     "enumeration": "5"
    },
-   "solution": "HOIST"
+   "solution": "HOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lift",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "trapped in",
+       "at": 3,
+       "note": "trapped in shows that one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "burning",
+       "at": 14,
+       "gives": "HOT",
+       "note": "something burning is very hot"
+      },
+      {
+       "words": "Is",
+       "at": 0,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is stuck in an elevator that is on fire.",
+     "walkthrough": "'Burning lift' looks like an elevator on fire, but 'lift' stands alone as the definition.",
+     "definitionFit": "Both mean to raise something, often with ropes or a crane."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lift"
+    }
+   }
   },
   {
    "number": 24,
@@ -1100,10 +1367,55 @@
     "enumeration": "5"
    },
    "solution": "HINTS",
-   "annotationWithheld": {
-    "why": "Held as 'Gives clue number in is source of this puzzle': N in anagram of THIS; 'is source of' is an OCR stray from 7 down and no scan confirms the printed clue",
-    "clue": "Gives clue number in is source of this puzzle",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gives clue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in shows that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "puzzle",
+         "at": 26,
+         "note": "to puzzle is to confuse, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "number",
+       "at": 11,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The solver is told which clue of the crossword to look at.",
+     "walkthrough": "'Clue number' reads as a unit, but the definition ends between the two words.",
+     "definitionFit": "To drop a helpful suggestion is to offer someone a clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "puzzle"
+    }
    }
   },
   {

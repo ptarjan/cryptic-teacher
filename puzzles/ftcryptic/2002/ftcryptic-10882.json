@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -179,9 +180,9 @@
    },
    "solution": "WRESTS",
    "annotationWithheld": {
-    "why": "Clue held as 'Obtains with effort yet mostly relaxes': RESTS = relaxes, but 'yet mostly' gives no W and no parse covers it; likely OCR misread not recoverable.",
+    "why": "The scan confirms the clue as held, 'Obtains with effort yet mostly relaxes': the definition is 'Obtains with effort' and most of the answer, RESTS, means relaxes, but no clue word supplies the W ('with' is already part of the definition).",
     "clue": "Obtains with effort yet mostly relaxes",
-    "recheck": "the page scan is now shown"
+    "answer": "WRESTS"
    }
   },
   {
@@ -313,14 +314,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Pole seen with public schoolboy-another E RIAIG European",
+    "text": "Pole seen with public schoolboy — another European",
     "enumeration": "8"
    },
    "solution": "ESTONIAN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Pole seen with public schoolboy-another E RIAIG European': S + ETONIAN fits but 'E RIAIG' is OCR garbage beyond a 3-letter repair and no source gives the printed text.",
-    "clue": "Pole seen with public schoolboy-another E RIAIG European",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another European",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen with",
+       "at": 5,
+       "note": "seen with means found in the company of, so one piece appears among the letters of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "public schoolboy",
+       "at": 15,
+       "gives": "ETONIAN",
+       "note": "Eton is a famous English public school, meaning a private fee-paying one"
+      },
+      {
+       "words": "Pole",
+       "at": 0,
+       "gives": "S",
+       "note": "S stands for south, and the South Pole is one of the two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Poland is out with a posh pupil and one more person from the Continent.",
+     "walkthrough": "'Pole' wants to be a person from Poland, as 'another European' suggests; it is one end of the Earth.",
+     "definitionFit": "Someone from Tallinn, for example, is from a Baltic country in Europe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
    }
   },
   {
@@ -904,14 +941,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "He doesn't believe in cover CREOSOTE STREET ups",
+    "text": "He doesn't believe in cover-ups",
     "enumeration": "8"
    },
    "solution": "NATURIST",
-   "annotationWithheld": {
-    "why": "Clue held as 'He doesn't believe in cover CREOSOTE STREET ups': a cryptic definition of 'cover-ups' with OCR garbage inserted, and no source gives the printed text.",
-    "clue": "He doesn't believe in cover CREOSOTE STREET ups",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't believe in cover-ups",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doesn't believe in cover-ups",
+       "at": 0,
+       "note": "the cover-ups are clothes over the body, not the hiding of a scandal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man of principle objects to scandals being hushed up.",
+     "walkthrough": "'Cover-ups' suggests political secrecy; here it is simply getting dressed.",
+     "definitionFit": "A nudist rejects the idea that the body should be hidden by clothing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cover-ups"
+    }
    }
   },
   {
@@ -1070,14 +1130,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "A final word of comfort to destroyed 10",
+    "text": "A final word of comfort to number 10",
     "enumeration": "7"
    },
    "solution": "CHEERIO",
-   "annotationWithheld": {
-    "why": "Clue held as 'A final word of comfort to destroyed 10': CHEER for comfort fits but 'destroyed 10' does not give IO; likely OCR misread not recoverable.",
-    "clue": "A final word of comfort to destroyed 10",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A final word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "comfort",
+       "at": 16,
+       "gives": "CHEER",
+       "note": "to comfort someone is to raise their spirits, to gladden them"
+      },
+      {
+       "words": "number 10",
+       "at": 27,
+       "gives": "IO",
+       "note": "the figures one and nought look like the letters I and O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offers a last consoling remark to the Prime Minister.",
+     "walkthrough": "'Number 10' suggests Downing Street, the British Prime Minister's home, but only the look of the figures matters.",
+     "definitionFit": "It is an informal British goodbye, the last thing said on parting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -1257,11 +1346,28 @@
     "text": "Excellent penalty",
     "enumeration": "4"
    },
-   "solution": "PINE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Excellent penalty': no parse of these words gives the answer; likely OCR misread not recoverable.",
-    "clue": "Excellent penalty",
-    "recheck": "the page scan is now shown"
+   "solution": "FINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excellent",
+      "at": 0,
+      "meaning": "of very high quality, first-rate"
+     },
+     {
+      "text": "penalty",
+      "at": 10,
+      "meaning": "a sum of money paid as a punishment"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one phrase, perhaps a well-struck football penalty; cut it in two and each word means the answer.",
+     "definitionFit": "Something of high quality can be so described, and so can the money you pay for a parking offence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "penalty"
+    }
    }
   },
   {
