@@ -499,6 +499,26 @@ def tally(blob, tag):
 
 
 print("the numbering is a function: a grid re-derives its own clue list, and a hand-built 5x5 comes back")
+# Every STEP-th puzzle on disk, in file order, which is a fixed and evenly
+# spread draw. CT_FULL=1 (the nightly job) takes all of them: the recount over
+# the whole corpus is most of this script's runtime, and a convention that a
+# fortieth of the corpus satisfies and the rest breaks is found by the night.
+if os.environ.get("CT_FULL"):
+    STEP = 1
+else:
+    STEP = int(os.environ.get("RECONSTRUCT_STEP", "40"))
+# The three groups are separate processes that read nothing of each other's: they run side by side,
+# and each one's output is taken where its checks are.
+import concurrent.futures
+_pool = concurrent.futures.ThreadPoolExecutor(max_workers=3)
+job1 = _pool.submit(run, "1", STEP=str(STEP))
+job2 = _pool.submit(run, "2",
+                    SAMPLE=os.environ.get("SAMPLE", "26"),
+                    NUMBERLESS_SAMPLE=os.environ.get("NUMBERLESS_SAMPLE", "4"),
+                    MAX_NODES=os.environ.get("MAX_NODES", "1000000"),
+                    NUMBERLESS_MAX_NODES=os.environ.get("NUMBERLESS_MAX_NODES", "2000000"),
+                    PARTIAL_SAMPLE=os.environ.get("PARTIAL_SAMPLE", "2"),
+                    PARTIAL_MAX_NODES=os.environ.get("PARTIAL_MAX_NODES", "250000"))
 out0 = run("0")
 same("scanning cryptic-30066 row-major reprints its own clue list", field("NUMBERING_MATCHES", out0), "True")
 same("the 5x5 has exactly one reconstruction", field("TINY_FOUND", out0), "1")
@@ -511,16 +531,8 @@ same("any one length left unknown still recovers the 5x5", field("BLANK_ONE_LENG
 check(out0, "NAMES_ASYMMETRY ['not 180-degree symmetric']", "a miss on an asymmetric grid says so")
 same("and a puzzle whose printed numbering is not its grid's is told apart from it", field("SPOTS_BAD_LIST", out0), "True")
 
-# Every STEP-th puzzle on disk, in file order, which is a fixed and evenly
-# spread draw. CT_FULL=1 (the nightly job) takes all of them: the recount over
-# the whole corpus is most of this script's runtime, and a convention that a
-# fortieth of the corpus satisfies and the rest breaks is found by the night.
-if os.environ.get("CT_FULL"):
-    STEP = 1
-else:
-    STEP = int(os.environ.get("RECONSTRUCT_STEP", "40"))
 print(f"the conventions, re-counted over every {STEP}th puzzle on disk (all of them when CT_FULL is set)")
-out1 = run("1", STEP=str(STEP))
+out1 = job1.result()
 n_total = int(field("TOTAL", out1))
 print(f"  (corpus: {n_total} puzzles)")
 # The strict rules are enforced with no exception at all, so anything short of
@@ -559,13 +571,7 @@ least("some puzzle still has a column with one white cell, so columns may not be
       n_total - int(field("COLS_AT_LEAST_TWO_WHITE", out1)), 1 if STEP == 1 else 0)
 
 print("reconstruction against the corpus, sampled across every series and size")
-out2 = run("2",
-           SAMPLE=os.environ.get("SAMPLE", "26"),
-           NUMBERLESS_SAMPLE=os.environ.get("NUMBERLESS_SAMPLE", "4"),
-           MAX_NODES=os.environ.get("MAX_NODES", "1000000"),
-           NUMBERLESS_MAX_NODES=os.environ.get("NUMBERLESS_MAX_NODES", "2000000"),
-           PARTIAL_SAMPLE=os.environ.get("PARTIAL_SAMPLE", "2"),
-           PARTIAL_MAX_NODES=os.environ.get("PARTIAL_MAX_NODES", "250000"))
+out2 = job2.result()
 for ln in out2.splitlines():
     if ln.startswith(("NUMBERED", "NUMBERLESS", "MISS_", "UNCONVENTIONAL_", "BUDGET_")) or \
             __import__("re").match(r"PARTIAL_[0-9]+ ", ln):

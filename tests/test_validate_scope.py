@@ -122,7 +122,10 @@ try:
                            env={**os.environ, "VALIDATE_JOBS": jobs})
         return r.stdout + r.stderr
 
-    serial, pool = run("1"), run("2")
+    # Side by side: the two runs read nothing of each other's.
+    import concurrent.futures
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as both:
+        serial, pool = [f.result() for f in [both.submit(run, "1"), both.submit(run, "2")]]
     if serial != pool:
         print("test_validate_scope: pool output differs from serial")
         print("\n".join(list(difflib.unified_diff(serial.splitlines(), pool.splitlines(),
