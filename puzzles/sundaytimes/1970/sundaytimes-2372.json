@@ -59,11 +59,17 @@
     "answer": "RIME",
     "sure": 98,
     "flag": false
+   },
+   "8-across": {
+    "answer": "FINE",
+    "sure": 96,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -449,14 +455,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "Delicate means of punish.",
+    "text": "Delicate means of punishment.",
     "enumeration": "4"
    },
    "solution": "FINE",
-   "annotationWithheld": {
-    "why": "Held as \"Delicate means of punish\": the last word is cut short (punishment or punishing) and there is no scan to show which.",
-    "clue": "Delicate means of punish.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delicate",
+      "at": 0,
+      "meaning": "thin or dainty, as of thread or china"
+     },
+     {
+      "text": "means of punishment",
+      "at": 9,
+      "meaning": "a sum of money that an offender is made to pay"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one phrase about gentle discipline; cut it after the first word and each part means the same thing.",
+     "definitionFit": "The word describes something dainty, such as thread, and also a financial penalty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Delicate"
+    }
    }
   },
   {
@@ -542,14 +565,66 @@
    },
    "length": 10,
    "clue": {
-    "text": "Contrary' girl holds sin is ket nothing wrong for an ft advocate of religion.",
+    "text": "Contrary girl holds sin is nothing wrong for an advocate of religion.",
     "enumeration": "10"
    },
    "solution": "MISSIONARY",
-   "annotationWithheld": {
-    "why": "Held as \"Contrary' girl holds sin is ket nothing wrong for an ft advocate of religion\": ket and ft are stray OCR scraps, or stand for lost words, and there is no scan to show the clue.",
-    "clue": "Contrary' girl holds sin is ket nothing wrong for an ft advocate of religion.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "advocate of religion",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 14,
+       "note": "to hold something is to have it within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Contrary girl",
+       "at": 0,
+       "gives": "MARY",
+       "note": "in the nursery rhyme, Mary is 'quite contrary'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 35,
+         "note": "wrong means not in proper order, so the letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sin is",
+         "at": 20
+        },
+        {
+         "words": "nothing",
+         "at": 27,
+         "gives": "O",
+         "note": "O looks like zero, so it stands for nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rebellious young woman believes a preacher may sin freely.",
+     "walkthrough": "The girl comes from the English nursery rhyme 'Mary, Mary, quite contrary, how does your garden grow?'",
+     "definitionFit": "Someone sent out to spread a faith and win converts speaks up for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Contrary"
+    }
    }
   },
   {

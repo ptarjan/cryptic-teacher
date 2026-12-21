@@ -73,7 +73,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -507,14 +508,63 @@
    },
    "length": 7,
    "clue": {
-    "text": "Back on night shift, Thursday's solution love",
+    "text": "Back on night shift, love",
     "enumeration": "7"
    },
    "solution": "NOTHING",
-   "annotationWithheld": {
-    "why": "Held clue is 'Back on night shift, Thursday's solution love': 'Thursday's solution' is a heading from elsewhere on the page that the OCR ran into the clue, and the scan is not available to confirm the printed words",
-    "clue": "Back on night shift, Thursday's solution love",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "love",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Back",
+         "at": 0,
+         "note": "back means going the other way, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "on",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shift",
+         "at": 14,
+         "note": "to shift is to move about, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "night",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker returning to late duties greets a sweetheart.",
+     "walkthrough": "'Night shift' looks like a spell of work, but 'shift' is an instruction. 'Love' is the tennis score.",
+     "definitionFit": "In tennis a player with no points has a score of love."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -1123,9 +1173,9 @@
    },
    "solution": "MAPLES",
    "annotationWithheld": {
-    "why": "Held clue is 'Gentlemen hiding in K E PRIEVE N trees': the OCR has run letters of another day's solution grid into the clue, and the word giving the P inside MALES is lost",
+    "why": "Scan prints 'Gentlemen hiding in trees': 'Gentlemen' can give MALES and 'trees' defines MAPLES, but no word of the printed clue supplies the P that would be hidden",
     "clue": "Gentlemen hiding in K E PRIEVE N trees",
-    "recheck": "the page scan is now shown"
+    "answer": "MAPLES"
    }
   },
   {

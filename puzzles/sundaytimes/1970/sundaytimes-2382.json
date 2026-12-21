@@ -93,7 +93,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1280,14 +1281,59 @@
    },
    "length": 4,
    "clue": {
-    "text": "Chap who gets his, beer before the.",
+    "text": "Chap who gets his beer before the crowd starts.",
     "enumeration": "4"
    },
    "solution": "ALEC",
-   "annotationWithheld": {
-    "why": "Clue held as 'Chap who gets his, beer before the.': the OCR lost the last word, the one that should give the C after ALE.",
-    "clue": "Chap who gets his, beer before the.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 23,
+       "note": "before tells you this piece stands ahead of what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beer",
+       "at": 18,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 40,
+         "note": "starts points to the opening letter of the word beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crowd",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quick drinker is served ahead of the rush at the bar.",
+     "definitionFit": "This is a man's first name, short for Alexander, so it stands for any fellow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
@@ -1344,7 +1390,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Stick to the rules of suitably.",
+    "text": "Stick to the rules of drama suitably.",
     "enumeration": "4,4",
     "separators": [
      {
@@ -1354,10 +1400,39 @@
     ]
    },
    "solution": "PLAYFAIR",
-   "annotationWithheld": {
-    "why": "Clue held as 'Stick to the rules of suitably.': a word after 'of' is missing from the OCR, so the wordplay cannot be read as printed.",
-    "clue": "Stick to the rules of suitably.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stick to the rules",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drama",
+       "at": 22,
+       "gives": "PLAY",
+       "note": "a play is a piece of drama"
+      },
+      {
+       "words": "suitably",
+       "at": 28,
+       "gives": "FAIR",
+       "note": "fair can mean in a proper or fitting manner, as in fighting fair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer is advised to respect theatrical conventions properly.",
+     "walkthrough": "'The rules of drama' reads as one phrase; split it before 'of'.",
+     "definitionFit": "Someone who does not cheat is keeping within the regulations of the game."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drama"
+    }
    }
   },
   {

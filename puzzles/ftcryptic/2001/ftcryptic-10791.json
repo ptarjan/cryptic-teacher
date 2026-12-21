@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -930,14 +931,58 @@
    },
    "length": 8,
    "clue": {
-    "text": "Catholic mark of approval A o REO N a little short of love",
+    "text": "Catholic mark of approval, a little short of love",
     "enumeration": "8"
    },
    "solution": "ROMANTIC",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Catholic mark of approval A o REO N a little short of love': 'A o REO N' is OCR garble, so the definition and how ROMAN + TIC(K) is signalled cannot be read, with no scan.",
-    "clue": "Catholic mark of approval A o REO N a little short of love",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of love",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Catholic",
+       "at": 0,
+       "gives": "ROMAN",
+       "note": "Roman is used for a member of the Roman Catholic Church"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a little short",
+         "at": 27,
+         "note": "a little short means not quite full length, so the end of a word is trimmed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mark of approval",
+         "at": 9,
+         "gives": "TICK",
+         "note": "a tick is the mark put beside correct work, called a check mark in America"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Church's blessing falls slightly below real affection.",
+     "walkthrough": "'Short of love' reads as one phrase; split it after 'short'.",
+     "definitionFit": "Anything concerned with courtship, such as a candlelit dinner, has to do with love."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -1013,14 +1058,54 @@
    },
    "length": 4,
    "clue": {
-    "text": "At end of springboard, I ROSEMARY E SLEEPY E have to do this?",
+    "text": "At end of springboard, I have to do this?",
     "enumeration": "4"
    },
    "solution": "DIVE",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'At end of springboard, I ROSEMARY E SLEEPY E have to do this?': OCR garble from surrounding page text, no scan to restore it.",
-    "clue": "At end of springboard, I ROSEMARY E SLEEPY E have to do this?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to do this?",
+      "at": 30,
+      "note": "this refers to the action that the rest of the sentence describes"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "At end of",
+         "at": 0,
+         "note": "at end of points to the final letter of the word that follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "springboard",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "I have",
+       "at": 23,
+       "gives": "IVE",
+       "note": "I have shortens to I've"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous swimmer reaches the tip of the board above the pool.",
+     "walkthrough": "The definition leans on the whole sentence: 'this' is what a person standing at the tip of a springboard must do next.",
+     "definitionFit": "Plunging head first into the water is what a person on a springboard is there for."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -1287,14 +1372,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Drunk, allowing No play to worry",
+    "text": "Drunk, allowing No play to be heard",
     "enumeration": "5"
    },
    "solution": "TIGHT",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Drunk, allowing No play to worry': 'to worry' fits no sense of TIGHT and 'No' looks misread; garbled OCR, no scan.",
-    "clue": "Drunk, allowing No play to worry",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drunk",
+      "at": 0,
+      "meaning": "an informal word for having had too much alcohol"
+     },
+     {
+      "text": "allowing No play to be heard",
+      "at": 7,
+      "meaning": "No is a form of Japanese drama, but heard rather than read it is just the ordinary word 'no', and a fit that allows no play has no slack"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "No, also spelt Noh, is classical Japanese theatre. The capital letter is a disguise that disappears when the phrase is spoken.",
+     "definitionFit": "The word is slang for intoxicated, and it also describes a fit with no slack or free movement."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
    }
   },
   {
