@@ -18230,12 +18230,29 @@ def strip_asked(img, strip, lid, cells, printed, refused):
     return None
 
 
+#: LATE_KIND (read-time; the blanks garbled_lines is shown, after every gate the read runs): a blank the readers printed a clue's own lines
+#: for but a text gate refused as a whole ("readings differ: Stirk / Stick", "holds a clue number and text: '24 Hours - time f'", "the same clue
+#: as 4-down", "glued: ends on the whole of 17-across's clue", "holds the page's text: ...", "its count (5) does not fill its 6 squares") was
+#: never read from its own band: GARBLED_LINE and GARBLED_KIND took only a flagged word, a lone word, a bracket or an opening lost. Measured
+#: 12-21 on the 1,293 failed pages with one blank light: 712 never reached a close-up, 113 of 118 "clue number and text", 97 of 106 "readings
+#: differ", 51 of 52 "same clue". No test measured these kinds as unfit for it: they were outside the first rule's scope. Such a light takes the
+#: way of a light no reading laid (BAND_ASK): the band the readers' lines give it, read by Tesseract and then the VLM, taken only when the reply
+#: passes garbled_accept's every test AND an OCR reader has its words exactly (`exact`): the reply and that reader are the two readers.
+LATE_WHY = re.compile(r"(?:readings differ: |holds a clue number and text: |holds the page's text: |the same clue as |glued: "
+                      r"|its (?:words end in a )?count \(.*does not fill its \d+ squares)")
+
+
+def late_kind(why):
+    """Whether blank reason `why` is one of LATE_KIND's: a gate that refused the readers' clue as a whole."""
+    return bool(LATE_WHY.match(str(why or "")))
+
+
 def garbled_lines(img, cols, laid, blank, lengths, printed, ask=False, notes=None):
     """(laid, blank, {light}) with each blank light a flagged word blocks (GARBLED_LINE) filled from its own line band's reread.
     A light whose band is not found, or whose reread is not accepted, stays blank as it was; the VLM is asked when `ask`.
     CLOSEUP_WHY (record only): `notes`, when given, is filled {light: why it stayed blank} for each blank light this path handles."""
     todo = sorted(blank)
-    mine = [lid for lid in todo if garbled_blank(blank[lid]) or str(blank[lid]).startswith(LOST_WHY_REASON)]
+    mine = [lid for lid in todo if garbled_blank(blank[lid]) or str(blank[lid]).startswith(LOST_WHY_REASON) or late_kind(blank[lid])]
 
     def note(lid, why):
         if notes is not None and lid in mine:
@@ -18325,6 +18342,24 @@ def closeup_why(why_lost, notes, blank):
         if lid in blank and why:
             out.setdefault(lid, {})["close-up"] = why[:LOST_WHY_CHARS]
     return out
+
+
+#: CLOSEUP_UNASKED: a close-up (garbled_lines) that found the clue's band and could not ask the VLM at that read ("band found, not asked: VLM
+#: off", closeup_why's note) left the page blank for want of an ask, not for the clue's text. 12-21: 81 of the 1,293 failed pages with one blank
+#: light stood so (read 12-16 to 12-21). A row so noted is due the late-close-up reread (tools/reasons/*_late_closeup.py) with no page list: this test.
+UNASKED_NOTE = "band found, not asked: VLM off"
+
+
+def closeup_unasked(row):
+    """Whether ledger `row` has an unfiled verdict (a number, not refused) with a blank light whose close-up note says the band was found
+    and the VLM was not asked (CLOSEUP_UNASKED)."""
+    for v in (row or {}).get("verdicts") or ():
+        if v.get("number") is None or v.get("refused") or not v.get("unfiled"):
+            continue
+        why = v.get("lostWhy") or {}
+        if any(str((why.get(lid) or {}).get("close-up") or "").startswith(UNASKED_NOTE) for lid in v.get("blank") or {}):
+            return True
+    return False
 
 
 #: CUT_CLOSEUP (read-time, any paper whose page has its columns' lines; no scan, solution or key reads it). A filed clue that one cached
