@@ -13,7 +13,7 @@ Replay on cached words: 38 of 39 damaged pages lost the shared-run blank (2 came
 from fix_reasons import Reason
 
 TEXT = "page with two clues blank for sharing a run of words, read again with a cut line's tail laid only in the clue the line is in"
-REREAD = "2026-12-21T13:30:00+00:00"
+REREAD = "2026-12-31T23:59:00+00:00"  # the placeholder the lander stamps with the push time
 
 
 def due(row):
