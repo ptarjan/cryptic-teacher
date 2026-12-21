@@ -88,15 +88,18 @@ def refused(new, held):
 
 
 try:
-    check("write: paper over a book answering alike", refused(puzzle("times-2", full), [puzzle("book-2", full)]), False)
-    check("write: book over a paper answering alike", refused(puzzle("book-3", full), [puzzle("times-3", full)]), False)
-    check("write: paper over a book, one answer differing",
-          refused(puzzle("times-2", {**full, 4: "OTHER"}), [puzzle("book-2", full)]), True)
-    check("write: paper over a book with too few answers",
-          refused(puzzle("times-2", {i: full[i] for i in range(1, 6)}), [puzzle("book-2", full)]), True)
-    check("write: paper over a paper", refused(puzzle("times-2", full), [puzzle("telegraph-2", full)]), True)
-    check("write: book over a book", refused(puzzle("book-3", full), [puzzle("book-2", full)]), True)
-    check("write: paper with no answers over an answered book", refused(puzzle("times-2"), [puzzle("book-2", full)]), True)
+    t2, b2, b3, t3 = puzzle("times-2", full), puzzle("book-2", full), puzzle("book-3", full), puzzle("times-3", full)
+    check("rewrite: held paper beside a book answering alike", refused(t2, [t2, b2]), False)
+    check("rewrite: held book beside a paper answering alike", refused(b3, [b3, t3]), False)
+    check("first write: new paper over a book answering alike", refused(t2, [b2]), True)
+    check("first write: new book over a paper answering alike", refused(b3, [t3]), True)
+    for what, new, other in (
+            ("paper beside a book, one answer differing", puzzle("times-2", {**full, 4: "OTHER"}), b2),
+            ("paper beside a book, too few answers", puzzle("times-2", {i: full[i] for i in range(1, 6)}), b2),
+            ("paper beside a paper", t2, puzzle("telegraph-2", full)),
+            ("book beside a book", b3, b2),
+            ("paper with no answers beside an answered book", puzzle("times-2"), b2)):
+        check("rewrite: held " + what, refused(new, [new, other]), True)
     # The audit's pair filter reads the held files.
     for p in (puzzle("book-4", full), puzzle("times-4", full), puzzle("times-5", full), puzzle("telegraph-5", full)):
         hold(p)

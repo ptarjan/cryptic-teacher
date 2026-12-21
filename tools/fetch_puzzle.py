@@ -4780,9 +4780,10 @@ def check_not_copy(puzzle, record=True):
     hits = clue_index().matches(puzzle["id"], clue_keys(puzzle))
     yields = []
     for other, shared, m, _ in hits:
-        # A book and a newspaper puzzle answering alike throughout are one puzzle
-        # printed twice (reprints.same_print), as a REPRINTS row would say.
-        if reprints.held_same_print(puzzle, other):
+        # A book and a newspaper puzzle already both filed and answering alike are
+        # one puzzle printed twice (reprints.same_print), as a REPRINTS row would
+        # say: correcting its clues is no copy. A new id is still refused below.
+        if puzzle_paths.find(puzzle["id"]) is not None and reprints.held_same_print(puzzle, other):
             continue
         if (path := unsolved_book_yields(puzzle, other)) is not None:
             yields.append((other, path))
