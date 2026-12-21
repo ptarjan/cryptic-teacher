@@ -50,6 +50,11 @@
     "answer": "INHERIT",
     "sure": 98,
     "flag": false
+   },
+   "8-down": {
+    "answer": "PERPENDICULAR",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -444,14 +449,32 @@
    },
    "length": 13,
    "clue": {
-    "text": "Near vertical face of Gothic week",
+    "text": "Near vertical face of Gothic architecture",
     "enumeration": "13"
    },
    "solution": "PERPENDICULAR",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Near vertical face of Gothic week'. The word 'week' has no job and looks like text from a neighbouring column; no scan is held to confirm the printed clue. Without it the parse is: double definition, 'Near vertical face' and 'Gothic'.",
-    "clue": "Near vertical face of Gothic week",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Near vertical",
+      "at": 0,
+      "meaning": "very steep, as of a cliff that goes almost straight up"
+     },
+     {
+      "text": "face of Gothic architecture",
+      "at": 14,
+      "meaning": "the last style of English Gothic building, known for its strong upright lines"
+     }
+    ],
+    "explanation": {
+     "surface": "A medieval church has a wall that rises almost straight up.",
+     "walkthrough": "It reads as one steep church wall; cut it after 'vertical' and the rest names a style of English medieval building.",
+     "definitionFit": "One sense describes a very steep slope, the other the late medieval English church style with upright window tracery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "face"
+    }
    }
   },
   {
@@ -815,7 +838,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Decelerate by school, that's GLOSSA mean",
+    "text": "Decelerate by school, that's mean",
     "enumeration": "4,4",
     "separators": [
      {
@@ -825,10 +848,45 @@
     ]
    },
    "solution": "SLOWDOWN",
-   "annotationWithheld": {
-    "why": "The clue as held is 'Decelerate by school, that's GLOSSA mean'. The word 'GLOSSA' has no job and looks like text from a neighbouring column; no scan is held to confirm the printed clue. Without it the parse is: 'Decelerate' defines S (school) + LOW-DOWN (mean).",
-    "clue": "Decelerate by school, that's GLOSSA mean",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decelerate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 11,
+       "note": "by means beside, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 14,
+       "gives": "S"
+      },
+      {
+       "words": "that's mean",
+       "at": 22,
+       "gives": "LOWDOWN",
+       "note": "low-down behaviour is mean and contemptible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver is told to ease off near a school, and grumbles about it.",
+     "walkthrough": "'That's mean' sounds like a complaint about the speed limit, but it only asks for a word meaning nasty.",
+     "definitionFit": "To decelerate is to reduce speed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
    }
   },
   {
@@ -1114,14 +1172,67 @@
    },
    "length": 5,
    "clue": {
-    "text": "More than one spoke of king with aid distributed Gondolier by Italy",
+    "text": "More than one spoke of king with aid distributed by Italy",
     "enumeration": "5"
    },
    "solution": "RADII",
-   "annotationWithheld": {
-    "why": "The clue as held is 'More than one spoke of king with aid distributed Gondolier by Italy'. The word 'Gondolier' has no job and looks like text from a neighbouring column; no scan is held to confirm the printed clue. Without it the parse is: 'More than one spoke' defines R (king) + anagram of AID + I (Italy).",
-    "clue": "More than one spoke of king with aid distributed Gondolier by Italy",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than one spoke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 49,
+       "note": "by means beside, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "king",
+       "at": 23,
+       "gives": "R",
+       "note": "R is short for Rex, Latin for king"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distributed",
+         "at": 37,
+         "note": "distributed means scattered about, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aid",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "Italy",
+       "at": 52,
+       "gives": "I",
+       "note": "I is the international vehicle registration code for Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people talked about a monarch whose relief supplies Italy handed out.",
+     "walkthrough": "'Spoke' looks like the past tense of 'speak', but it is the bar of a wheel.",
+     "definitionFit": "Each spoke of a wheel runs from the centre to the rim, and the plural covers several."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spoke"
+    }
    }
   },
   {
