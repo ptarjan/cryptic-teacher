@@ -245,6 +245,17 @@ def concise_lights(puzzle):
     return sorted(out)
 
 
+def read_from_page(puzzle):
+    """The lights whose withheld note carries `recheck` (tools/recheck_withheld.py): the run is handed the page and
+    reads the clue off it, so a garble in the held text is why the puzzle runs, not a reason to hold it."""
+    noted = [e for e in puzzle.get("entries", ()) if e.get("annotationWithheld")]
+    if not noted:
+        return set()
+    import fetch_puzzle
+    return {f"{e.get('number')}-{e.get('direction')}" for e in noted
+            if fetch_puzzle.withheld_recorded(e) and e["annotationWithheld"].get(fetch_puzzle.RECHECK)}
+
+
 def raw_suspects(puzzle):
     """{entry id: why} for the lights of `puzzle` whose clue looks cut short,
     exempt lights included: suspects() drops those after, so a change to the
@@ -271,7 +282,8 @@ def raw_suspects(puzzle):
             out.setdefault(eid, f"its clue repeats {', '.join(i for i in ids if i != eid)}'s")
     for eid in concise_lights(puzzle):
         out.setdefault(eid, "it stands in a run of the concise crossword's clues")
-    return out
+    paged = read_from_page(puzzle) if out else ()
+    return {eid: why for eid, why in out.items() if eid not in paged}
 
 
 def suspects(puzzle):
@@ -296,7 +308,8 @@ def spliced_lights(puzzle):
             why = fa.count_spliced(text, clue.get("enumeration"))
             if why:
                 out[f"{e.get('number')}-{e.get('direction')}"] = why
-    return out
+    paged = read_from_page(puzzle) if out else ()
+    return {eid: why for eid, why in out.items() if eid not in paged}
 
 
 def puzzle_row(path):

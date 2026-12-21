@@ -3351,7 +3351,8 @@ def misread_lights(puzzle):
     pid = puzzle["id"]
     shard = sharded_table.folder("source_clue_wrong") / f"{sharded_table.shard_of(pid)}.json"
     rows = json.loads(shard.read_text(encoding="utf-8")) if shard.is_file() else {}
-    return {k.partition("/")[2] for k in rows if k.partition("/")[0] == pid} | set(clue_cutoff.suspects(puzzle))
+    corrected = {k.partition("/")[2] for k in rows if k.partition("/")[0] == pid} - clue_cutoff.read_from_page(puzzle)
+    return corrected | set(clue_cutoff.suspects(puzzle))
 
 
 #: More clues in doubt than this and the puzzle waits whole for its re-read: a page read wrong, not a clue.
