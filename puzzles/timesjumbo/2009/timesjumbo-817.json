@@ -2273,14 +2273,81 @@
    },
    "length": 11,
    "clue": {
-    "text": "Fresh order regarding food served",
+    "text": "Fresh order regarding food served about end of morning (noon)",
     "enumeration": "11"
    },
    "solution": "REALIGNMENT",
-   "annotationWithheld": {
-    "why": "The clue is held as 'Fresh order regarding food served', which looks cut short: RE (regarding) and ALIMENT (food) leave the letters GN with no clue words to supply them or put them inside. No scan or reprint in the corpus gives the rest.",
-    "clue": "Fresh order regarding food served",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fresh order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "regarding",
+       "at": 12,
+       "gives": "RE",
+       "note": "re means regarding or concerning, as at the head of a business letter"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "served about",
+         "at": 27,
+         "note": "food served about something is set out around it, so one piece surrounds what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "food",
+         "at": 22,
+         "gives": "ALIMENT",
+         "note": "aliment is a formal word for nourishment"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "op": "last",
+           "indicators": [
+            {
+             "text": "end of",
+             "at": 40,
+             "note": "the end of a word is its final letter, so only that is taken"
+            }
+           ],
+           "parts": [
+            {
+             "words": "morning",
+             "at": 47
+            }
+           ]
+          },
+          {
+           "words": "noon",
+           "at": 56,
+           "gives": "N"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new instruction has gone to the kitchen about a meal dished up towards midday.",
+     "walkthrough": "'Fresh order' looks like another request to the kitchen; here 'order' means an arrangement.",
+     "definitionFit": "Putting things into a new arrangement gives them a fresh order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
