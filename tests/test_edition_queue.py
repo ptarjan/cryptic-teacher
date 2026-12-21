@@ -2096,7 +2096,21 @@ def units(scans, reads):
         [{"kind": "read", "paper": "times", "rel": r, "rank": 1, "reason": "never read", "needs": n} for r, n in reads])
 eq.plan = units(["s1"], [("r1", ["s1"]), ("slow", []), ("r2", [])])
 import threading
-def run_until(done, linger=0.5, limit=120, **kw):
+def release_when(done, path, limit=60):
+    """Touch `path` once done(), or after `limit` s: a held unit's end is an event of the test's, not a
+    guessed time (on a loaded CI runner a unit's brief and process take seconds)."""
+    def watch():
+        until = time.monotonic() + limit
+        while time.monotonic() < until and not done():
+            time.sleep(0.05)
+        path.touch()
+    threading.Thread(target=watch, daemon=True).start()
+def release_on(marker, path, limit=60):
+    """release_when units.log holds `marker`."""
+    release_when(lambda: log.exists() and marker in log.read_text(), path, limit)
+def starts_logged():
+    return log.read_text().count(" start ") if log.exists() else 0
+def run_until(done, linger=0.5, limit=120, over=None, **kw):
     """eq.dispatch of the "times" papers, ended by an event of the test's, not a guessed `seconds`: it runs on real time
     until `done()` has held for `linger` s (long enough, at the test's tick, for a pass that would repeat itself to do
     so), then the slice's clock jumps past its budget and the dispatcher ends as it does when its seconds run out. `limit`
@@ -2114,7 +2128,10 @@ def run_until(done, linger=0.5, limit=120, **kw):
             now = time.monotonic()
             if not seen and done():
                 seen.append(now)
-            return now + (600 if (seen and now - seen[0] >= linger) or now - t0 >= limit else 0)
+            ended = (seen and now - seen[0] >= linger) or now - t0 >= limit
+            if ended and over:  # what holds the units that must outlast the deadline
+                over.touch()
+            return now + (600 if ended else 0)
     eq.time = Clock()
     try:
         return eq.dispatch(["times"], cache, seconds=300, **kw)
@@ -2166,16 +2183,6 @@ ev = [line.split()[1:] for line in log.read_text().splitlines()]
 check("a scan no read waits on holds while a full read pool of reads is ready", True,
       ev.index(["start", "read", "r2", "v1"]) < ev.index(["start", "scan", "s9", "v1"]))
 log.unlink(missing_ok=True)
-import threading
-def release_on(marker, path, limit=60):
-    """Touch `path` once units.log holds `marker`, or after `limit` s: a held unit's end is an event
-    of the test's, not a guessed time (on a loaded CI runner a unit's brief and process take seconds)."""
-    def watch():
-        until = time.monotonic() + limit
-        while time.monotonic() < until and not (log.exists() and marker in log.read_text()):
-            time.sleep(0.05)
-        path.touch()
-    threading.Thread(target=watch, daemon=True).start()
 # The reads run until the scan has started (or 60 s): a scan held behind them starts only after r1 ends.
 released = T / "release-s9"
 fake(hold={"r1": str(released), "r2": str(released)})
@@ -2188,10 +2195,14 @@ ev = [line.split()[1:] for line in log.read_text().splitlines()]
 check("with fewer ready reads than read slots the scans start at once", True,
       ev.index(["start", "scan", "s9", "v1"]) < ev.index(["end", "read", "r1"]))
 log.unlink(missing_ok=True)
-fake(sleep={"s0": 1.5})
+# s0 runs until the read has started (or 60 s): a read held behind it starts only after it ends.
+released = T / "release-s0"
+fake(hold={"s0": str(released)})
 eq.plan = units(["s0", "s1"], [("r1", ["s1"])])
+release_on("start read r1 ", released)
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=2, scan_workers=1, replan=0.2)
+released.touch()
 ev = [line.split()[1:] for line in log.read_text().splitlines()]
 check("a read whose days-after scan waits behind a full scan pool starts at once", True,
       ev.index(["start", "read", "r1", "v1"]) < ev.index(["end", "scan", "s0"]))
@@ -2350,7 +2361,7 @@ check("the next slice starts at once what the last left unstarted, not what it r
       (left_over, True, 1, True),
       (sorted(r for _, r in starts), len(upkept) == 1 and all(t < upkept[0] for t, _ in starts), len(upkept), "k1" in ran))
 log.unlink(missing_ok=True)
-fake(sleep={"slow": 30})
+fake(hold={"slow": str(T / "never-released")})
 eq.plan = units([], [(f"r{k}", []) for k in range(6)])
 out = io.StringIO()
 # The deadline is reached (the slice's clock jumps past it) the moment the first unit has logged its start: the
@@ -2379,7 +2390,7 @@ else:
     os.kill(pid, signal.SIGKILL)
     status = os.waitpid(pid, 0)[1]
 rc = os.waitstatus_to_exitcode(status)
-# "slow" sleeps 30 s: a dispatcher that waited for it would log its end before it exited
+# "slow" is never released: a dispatcher that waited for it is killed above, and does not end 143
 check("a TERM ends the running units and exits 143, at once", (143, False),
       (rc, "end read slow" in (log.read_text() if log.exists() else "")))
 # ci-part-end
@@ -2411,10 +2422,13 @@ ev = [line.split()[1:] for line in log.read_text().splitlines()]
 check("fetch units run beside the reads, each once, in their own pool", (0, ["r1"], [f"e{k}" for k in range(6)]),
       (rc, [e[2] for e in ev if e[1] == "read"], sorted(e[2] for e in ev if e[1] == "fetch")))
 log.unlink(missing_ok=True)
-fake(default=0.3, ends=False, sleep={"e0": 0.1}, outcome={"e0": "throttled", **{f"e{k}": "outage" for k in range(1, 4)}})
-eq.FETCH_OUTAGES = 3
-eq.FETCHERS["src"]["workers"] = 2
 err = io.StringIO()
+# e1 runs until e0's 429 is dealt with: an outage ending first would not be one of three in a row.
+released = T / "release-e1"
+fake(default=0.1, ends=False, hold={"e1": str(released)}, outcome={"e0": "throttled", **{f"e{k}": "outage" for k in range(1, 4)}})
+release_when(lambda: "at most 1 fetches at once" in err.getvalue(), released)
+eq.FETCH_OUTAGES = 3
+eq.FETCHERS["src"].update(workers=2, seconds=120)
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=1, fetch=["src"], replan=0.2)
 check("a 429 lowers the pool; FETCH_OUTAGES down in a row stop the source for the run", (True, True, False),
@@ -2441,13 +2455,19 @@ eq.plan = units([], [("r1", [])])
 made = {}
 for every in (60, 0):
     log.unlink(missing_ok=True)
-    fake(default=0.3, ends=False, sleep={"r1": 1.0})
+    # r1 runs until the plans have been made again: the reads' four times, or the fetches' three.
+    released = T / f"release-replan-{every}"
+    fake(default=0.3, ends=False, hold={"r1": str(released)})
+    replans = []
+    eq.plan = lambda papers, *a, n=replans, **kw: n.append(1) or units([], [("r1", [])])(papers)
+    release_when(lambda e=every, n=replans: len(n) >= 4 if e else len(made.get(e, [])) > 2, released)
     eq.FETCHERS = {"src": {"plan": lambda e=every: made.setdefault(e, []).append(1) or [],
                            "workers": 1, "seconds": 5}}
     with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
         eq.dispatch(["times"], cache, workers=1, fetch=["src"], replan=0.1, fetch_replan=every)
 check("a fetch plan is made once per fetch_replan, not every replan; mirror: at 0 every replan",
       (1, True), (len(made[60]), len(made[0]) > 2))
+eq.plan = units([], [("r1", [])])
 # ci-part-end
 eq.FETCH_OUTAGES = 3
 
@@ -3350,7 +3370,8 @@ def _running():
 # No desktop, so these reads are local: no idle core, none starts.
 eq.idle_gate_reader = lambda: 0.0
 log.unlink(missing_ok=True)
-fake(sleep={f"i{k}": 1.2 for k in range(3)})
+released = T / "release-i"  # each runs until all three have started
+fake(hold={f"i{k}": str(released) for k in range(3)})
 eq.plan = units([], [(f"i{k}", []) for k in range(3)])
 err, out = io.StringIO(), io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
@@ -3360,6 +3381,7 @@ check("no idle core: no local unit starts, it says so once, and leaves them for 
 # mirror: cores idle, the same pool runs its full width at once
 eq.idle_gate_reader = lambda: 1e6
 log.unlink(missing_ok=True)
+release_when(lambda: starts_logged() >= 3, released)
 with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=3, scan_workers=1, replan=0.5)
 check("mirror: idle cores, the pool runs its full width at once", 3, _concurrency())
@@ -3445,7 +3467,10 @@ def yield_run(hosts, game_for=None):
         stopped = err.getvalue().count("deferred (stopped for a game)") >= 2
         return None if stopped and time.monotonic() - t_game[0] >= game_for else "a game is running"
     eq.desktop_gate_reader = gate
-    fake(sleep={"g0": 8, "g1": 8}, default=0.1)
+    # Both run until they are stopped for the game; started again after it, they end at once.
+    released = T / f"release-g-{time.monotonic_ns()}"
+    fake(hold={"g0": str(released), "g1": str(released)}, default=0.1)
+    release_when(lambda: err.getvalue().count("deferred (stopped for a game)") >= 2, released)
     log.unlink(missing_ok=True)
     eq.plan = units([], [("g0", []), ("g1", [])])
     with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
@@ -3495,12 +3520,14 @@ def game_gate():
     if not log.exists() or log.read_text().count("start scan") < 3 and "on" not in t_game:  # once all three run
         return None
     t_game.setdefault("on", time.monotonic())
-    if time.monotonic() - t_game["on"] < 2.5:
+    if time.monotonic() - t_game["on"] < 2.5 or err.getvalue().count("deferred (stopped for a game)") < 2:
         return "game: playing wow.exe"
     t_game.setdefault("off", time.monotonic())
     return None
 eq.desktop_gate_reader = game_gate
-fake(sleep={"a0": 6.0, "a1": 6.0, "a2": 6.0})
+released = T / "release-a"  # each runs until the game is over
+fake(hold={f"a{k}": str(released) for k in range(3)})
+release_when(lambda: "off" in t_game, released)
 log.unlink(missing_ok=True)
 eq.plan = units(["a0", "a1", "a2"], [])
 err = io.StringIO()
@@ -3589,12 +3616,14 @@ os.environ["OCR_REMOTE"] = "tester@100.64.0.15"
 real_prepare, eq.prepare = eq.prepare, lambda *a: None
 read_at = time.time()
 eq.desktop_mem_reader = lambda: (read_at, eq.DESKTOP_FLOOR_MB + 2 * eq.DESKTOP_SESSION_MB)
-fake(outcome={}, default=1.5)
+released = T / "release-m"  # the units run past the run's deadline: one that ended before it gives its session back
+fake(outcome={}, hold={f"m{k}": str(released) for k in range(4)})
 kept_plan, eq.plan = eq.plan, units([], [(f"m{k}", []) for k in range(4)])
 log.unlink(missing_ok=True)
 err = io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-    eq.dispatch(["times"], cache, workers=4, scan_workers=1, seconds=1.0, replan=0.3)
+    run_until(lambda: "desktop-memory-bound" in err.getvalue() and starts_logged() >= 2, over=released,
+              workers=4, scan_workers=1, replan=0.3)
 check("the desktop's free memory less a session per start since its reading caps the starts, said once",
       (2, 1), (log.read_text().count("start"), err.getvalue().count("desktop-memory-bound")))
 eq.desktop_mem_reader = lambda: (time.time() + 60, eq.DESKTOP_FLOOR_MB + 2 * eq.DESKTOP_SESSION_MB)
@@ -3747,12 +3776,12 @@ os.environ["CT_UNIT_CEILING"] = "2"
 os.environ["CT_UNIT_CEILING_FILE"] = "/nonexistent/unit_ceiling"  # a live override file must not leak in
 os.environ["CT_VLM_SPOOL_MAX_FILE"] = "/nonexistent/vlm_spool_max"  # likewise the live spool-depth file
 eq.plan = units([], [(f"c{k}", []) for k in range(5)])
-# Units outlast the dispatcher's 1 s pass nap (the pass after a start): the ceiling line
-# is logged by a pass that finds the ceiling met with units still running, so units that
-# end inside that nap (0.8 s did, and a fast host never logged it) would never be seen at it.
-fake(default=2.0)
+# The units run until two have started and a pass has found the ceiling met and said so.
+released = T / "release-c"
+fake(hold={f"c{k}": str(released) for k in range(5)})
 log.unlink(missing_ok=True)
 err = io.StringIO()
+release_when(lambda: starts_logged() >= 2 and "unit ceiling" in err.getvalue(), released)
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
     eq.dispatch(["times"], cache, workers=5, scan_workers=1, seconds=3, replan=0.5)
 _ev = [(float(l.split()[0]) if l.split()[0].replace(".", "").isdigit() else 0, l.split()[1]) for l in log.read_text().splitlines()]

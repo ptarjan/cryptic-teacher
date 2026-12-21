@@ -3301,14 +3301,16 @@ def reuse_page(i, apply=True):
         moved = [(rel, url) for rel, url in asked if _asset(rel) != url]
         if not all((pair in annotation.abbreviation_pairs()) == known for pair, known in abbrs):
             why = f"abbr:{series}"
+        elif moved and not apply:
+            # The parent's first pass leaves a moved stamp to a worker, so it
+            # need not read the page: an app.js edit moves every page's, and
+            # their files were hashed here and then again by who took them on.
+            why = f"asset:{series}"
         elif page_cache.file_hash(path) == digest:
             reused, stale, why = True, False, None
             if moved:
                 # Only a stamp moved: the stored page is the render with the
-                # old ?v= values, so the new ones are written into it. The
-                # parent's first pass (apply=False) leaves that to a worker.
-                if not apply:
-                    return None, key, f"asset:{series}"
+                # old ?v= values, so the new ones are written into it.
                 text = restamp(path, moved, check)
                 if text is None:
                     return None, key, f"asset:{series}"
