@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "2-down": "IMPORTANT",
    "3-down": "TENCH",
@@ -46,8 +46,18 @@
    "27-across": "LEVELBEST",
    "28-across": "PLEAT",
    "29-across": "HUNDREDPERCENT"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "LITTLEBYLITTLE",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -70,6 +80,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LITTLEBYLITTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eric's alternative",
+      "at": 0,
+      "meaning": "Dean Farrar's Victorian school novel is called 'Eric, or ...', and this is the other half of its title"
+     },
+     {
+      "text": "piecemeal",
+      "at": 28,
+      "meaning": "done gradually, a bit at a time"
+     }
+    ],
+    "explanation": {
+     "surface": "A man called Eric has a second option that might be done in bits.",
+     "walkthrough": "Eric is a book, not a man: F. W. Farrar's 1858 school story, once a byword for piety, has a title in two halves joined by 'or'.",
+     "definitionFit": "The alternative title of Farrar's novel 'Eric' is also the everyday phrase for doing something gradually, bit after bit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "alternative"
+    }
    }
   },
   {
@@ -81,10 +116,48 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bring into the country a honk that's momentous",
+    "text": "Bring into the country a book that's momentous",
     "enumeration": "9"
    },
-   "solution": "IMPORTANT"
+   "solution": "IMPORTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "momentous",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bring into the country",
+       "at": 0,
+       "gives": "IMPORT",
+       "note": "to import goods is to bring them in from abroad"
+      },
+      {
+       "words": "a",
+       "at": 23
+      },
+      {
+       "words": "book",
+       "at": 25,
+       "gives": "NT",
+       "note": "NT is the New Testament, a collection of biblical books"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is asked to carry a highly significant volume through customs.",
+     "walkthrough": "The 'book' is really a set of them: crosswords treat either Testament, OT or NT, as a book.",
+     "definitionFit": "Something momentous carries great weight or significance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +171,39 @@
     "text": "Fish in rotten channel",
     "enumeration": "5"
    },
-   "solution": "TENCH"
+   "solution": "TENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that what you want lies within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rotten channel",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler tries his luck in a foul, polluted waterway.",
+     "definitionFit": "It is a freshwater swimmer of the carp family, found in ponds and slow rivers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "channel"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,6 +216,41 @@
    "clue": {
     "text": "Narrowly observe brilliant little plant",
     "enumeration": "9"
+   },
+   "solution": "EYEBRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "little plant",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Narrowly observe",
+       "at": 0,
+       "gives": "EYE",
+       "note": "to eye something is to watch it closely"
+      },
+      {
+       "words": "brilliant",
+       "at": 17,
+       "gives": "BRIGHT",
+       "note": "bright and brilliant both describe strong light, or a clever person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone peers closely at a small but dazzling garden specimen.",
+     "walkthrough": "'Narrowly' does not mean 'only just' here; it is the old sense of 'closely, with careful attention'.",
+     "definitionFit": "This is a small wild flower once used in herbal remedies for sore sight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Narrowly"
+    }
    }
   },
   {
@@ -125,7 +265,30 @@
     "text": "Give out and give in",
     "enumeration": "5"
    },
-   "solution": "YIELD"
+   "solution": "YIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give out",
+      "at": 0,
+      "meaning": "to produce or supply, as a field gives a crop"
+     },
+     {
+      "text": "give in",
+      "at": 13,
+      "meaning": "to surrender or submit to pressure"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is urged both to hand things over and to surrender.",
+     "walkthrough": "'Out' and 'in' look like opposites, yet one short verb covers both phrases.",
+     "definitionFit": "Land that produces a crop gives it out, and a fighter who surrenders gives in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +302,40 @@
     "text": "Cut across and bury a class of people",
     "enumeration": "9"
    },
-   "solution": "INTERSECT"
+   "solution": "INTERSECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bury",
+       "at": 15,
+       "gives": "INTER",
+       "note": "to inter a body is to place it in a grave"
+      },
+      {
+       "words": "a class of people",
+       "at": 20,
+       "gives": "SECT",
+       "note": "a sect is a group of people set apart by shared beliefs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a short cut and then puts a whole social group in the ground.",
+     "definitionFit": "Lines that cross each other cut across at a shared point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 7,
@@ -153,7 +349,44 @@
     "text": "Intermediate to ten when we are admitted",
     "enumeration": "5"
    },
-   "solution": "TWEEN"
+   "solution": "TWEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intermediate to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are admitted",
+       "at": 28,
+       "note": "to be admitted is to be let in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ten",
+       "at": 16
+      },
+      {
+       "words": "we",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group is allowed in at some point before ten o'clock.",
+     "walkthrough": "The answer is the shortened, chiefly poetic form usually printed with an apostrophe in front, as in Hamlet's 'the pass and fell incensed points'.",
+     "definitionFit": "It is a clipped poetic form of 'between', placing something in the middle of two others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "admitted"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +406,40 @@
      }
     ]
    },
-   "solution": "EASTEND"
+   "solution": "EASTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of city",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixture",
+       "at": 9,
+       "note": "a mixture has its ingredients stirred together, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Send tea",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for a special blend of tea to be delivered across town.",
+     "walkthrough": "The city is London, and the district is the traditional home of Cockneys and the setting of a long-running BBC soap.",
+     "definitionFit": "It is the district of London lying beyond Aldgate, known for its docks and Cockneys."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixture"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +453,29 @@
     "text": "Play with a small amount",
     "enumeration": "6"
    },
-   "solution": "TRIFLE"
+   "solution": "TRIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play",
+      "at": 0,
+      "meaning": "to toy with something or treat it lightly"
+     },
+     {
+      "text": "a small amount",
+      "at": 10,
+      "meaning": "a little bit, as in feeling slightly annoyed"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone toys with a tiny portion of something.",
+     "definitionFit": "To toy idly with something is to play, and the same word as a noun means a tiny quantity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Play"
+    }
+   }
   },
   {
    "number": 10,
@@ -201,7 +489,41 @@
     "text": "Mature Religious Instruction to write",
     "enumeration": "5"
    },
-   "solution": "RIPEN"
+   "solution": "RIPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Religious Instruction",
+       "at": 7,
+       "gives": "RI",
+       "note": "RI is the abbreviation for Religious Instruction, an old name for the school subject"
+      },
+      {
+       "words": "to write",
+       "at": 29,
+       "gives": "PEN",
+       "note": "to pen a letter is to write it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Adult scripture lessons are to be put down on paper.",
+     "walkthrough": "'Mature' reads as an adjective describing the lessons; it is a verb here.",
+     "definitionFit": "Fruit left to mature becomes ready to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mature"
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +537,48 @@
     "text": "Voter chooses to admit engineers",
     "enumeration": "9"
    },
-   "solution": "ELECTRESS"
+   "solution": "ELECTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Voter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to admit",
+       "at": 14,
+       "note": "to admit is to let in, so one piece takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chooses",
+       "at": 6,
+       "gives": "ELECTS",
+       "note": "to elect someone is to choose them"
+      },
+      {
+       "words": "engineers",
+       "at": 23,
+       "gives": "RES",
+       "note": "an RE is a member of the Royal Engineers, a British Army corps, so REs are several of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at the ballot box decides to let in some technical people.",
+     "walkthrough": "The feminine ending is old-fashioned: the clue's plain 'Voter' gives no warning that this one is a woman.",
+     "definitionFit": "She is a woman entitled to take part in an election."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "admit"
+    }
+   }
   },
   {
    "number": 12,
@@ -229,7 +592,45 @@
     "text": "Pelt the ringleader in addition",
     "enumeration": "7"
    },
-   "solution": "FURTHER"
+   "solution": "FURTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in addition",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pelt",
+       "at": 0,
+       "gives": "FUR",
+       "note": "a pelt is an animal's coat or skin with the hair on"
+      },
+      {
+       "words": "the",
+       "at": 5
+      },
+      {
+       "words": "ringleader",
+       "at": 9,
+       "gives": "R",
+       "note": "read as 'ring leader', it is the leading letter of the word 'ring'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The crowd is urged to throw things at the chief troublemaker as well.",
+     "walkthrough": "'Pelt' looks like a command to throw things, but it is a noun here.",
+     "definitionFit": "Used as an adverb, it means moreover or besides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pelt"
+    }
+   }
   },
   {
    "number": 13,
@@ -243,7 +644,47 @@
     "text": "Called in river to make insane",
     "enumeration": "7"
    },
-   "solution": "DERANGE"
+   "solution": "DERANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make insane",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 10,
+       "gives": "DEE",
+       "note": "the Dee is a river, with namesakes in Wales and Scotland"
+      },
+      {
+       "words": "Called",
+       "at": 0,
+       "gives": "RANG",
+       "note": "to have called someone by telephone is to have rung them: 'I rang you'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is lured into the water by a voice that drives them mad.",
+     "definitionFit": "To unhinge someone is to drive them out of their mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Called"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,7 +698,41 @@
     "text": "Compel payment for former performance",
     "enumeration": "5"
    },
-   "solution": "EXACT"
+   "solution": "EXACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compel payment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former",
+       "at": 19,
+       "gives": "EX",
+       "note": "an ex is a former partner, and ex- means former"
+      },
+      {
+       "words": "performance",
+       "at": 26,
+       "gives": "ACT",
+       "note": "an act is a turn or performance on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists on being paid for a show they gave long ago.",
+     "walkthrough": "The answer looks like the adjective meaning 'precise', but it is the verb.",
+     "definitionFit": "To demand and obtain money by force or authority is what a tax gatherer does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "former"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +752,48 @@
      }
     ]
    },
-   "solution": "TEASELLER"
+   "solution": "TEASELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Purveyor of drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 32,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a problem",
+       "at": 22,
+       "gives": "TEASER",
+       "note": "a teaser is a tricky puzzle or problem"
+      },
+      {
+       "words": "measure",
+       "at": 38,
+       "gives": "ELL",
+       "note": "an ell is an old measure of length, used for cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bar owner has trouble deciding how much to pour.",
+     "walkthrough": "The surface points to a publican and his pub measures, but the drink is not alcoholic.",
+     "definitionFit": "It is a merchant dealing in the leaves that make Britain's favourite hot brew."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +807,48 @@
     "text": "Plant taking most favourable measure",
     "enumeration": "9"
    },
-   "solution": "GOLDENROD"
+   "solution": "GOLDENROD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 6,
+       "note": "taking can mean having alongside, so one piece picks up another next to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "most favourable",
+       "at": 13,
+       "gives": "GOLDEN",
+       "note": "a golden opportunity is a most favourable one"
+      },
+      {
+       "words": "measure",
+       "at": 29,
+       "gives": "ROD",
+       "note": "a rod is an old measure of length, five and a half yards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory is adopting the best policy available.",
+     "walkthrough": "'Plant' suggests a factory and 'measure' a policy; the plant grows in a garden and the measure is a length.",
+     "definitionFit": "It is a tall garden perennial with yellow flower heads in late summer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 17,
@@ -305,7 +862,40 @@
     "text": "Gentler to rearrange glasses with a handle",
     "enumeration": "9"
    },
-   "solution": "LORGNETTE"
+   "solution": "LORGNETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "glasses with a handle",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rearrange",
+       "at": 11,
+       "note": "to rearrange things is to put them in a new order, here the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gentler to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It would be kinder to move the drinking mugs around.",
+     "walkthrough": "The glasses are not for drinking from: they are for the eyes. 'To' is part of the fodder, not a link.",
+     "definitionFit": "These are old-fashioned spectacles held up to the eyes, seen at the opera."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "glasses"
+    }
+   }
   },
   {
    "number": 18,
@@ -316,7 +906,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Crudely sculptured hooligan John with bird round the west Brian",
+    "text": "Crudely sculptured hooligan with bird round the west",
     "enumeration": "5-4",
     "separators": [
      {
@@ -325,7 +915,59 @@
      }
     ]
    },
-   "solution": "ROUGHHEWN"
+   "solution": "ROUGHHEWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crudely sculptured",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hooligan",
+       "at": 19,
+       "gives": "ROUGH",
+       "note": "a rough is an old word for a thug or hooligan"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 38,
+         "note": "round means surrounding, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bird",
+         "at": 33,
+         "gives": "HEN",
+         "note": "a hen is a female bird"
+        },
+        {
+         "words": "the west",
+         "at": 44,
+         "gives": "W",
+         "note": "W is the abbreviation for west"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly carved thug tours the western regions with his girlfriend.",
+     "walkthrough": "'Bird' is old British slang for a girlfriend, which is the picture painted; here it is a plain bird.",
+     "definitionFit": "Stone or timber shaped only coarsely with an axe or chisel is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +981,42 @@
     "text": "Denigrator of French tower",
     "enumeration": "9"
    },
-   "solution": "DETRACTOR"
+   "solution": "DETRACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Denigrator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of French",
+       "at": 11,
+       "gives": "DE",
+       "note": "de is the French word for 'of'"
+      },
+      {
+       "words": "tower",
+       "at": 21,
+       "gives": "TRACTOR",
+       "note": "read as 'tow-er', one that tows, such as a farm vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is running down the Eiffel landmark in Paris.",
+     "walkthrough": "'French tower' wants to be the Eiffel; split it, and the 'tower' rhymes with 'mower': it is a thing that tows.",
+     "definitionFit": "Someone who belittles others and runs them down fits both words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tower"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +1030,40 @@
     "text": "Hal lied about a temptress",
     "enumeration": "7"
    },
-   "solution": "DELILAH"
+   "solution": "DELILAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a temptress",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean all over the place, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hal lied",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prince Hal was untruthful regarding a seductive woman.",
+     "walkthrough": "'About' looks like 'concerning'.",
+     "definitionFit": "In the Bible she charmed Samson into revealing the secret of his strength, then had his hair cut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +1077,29 @@
     "text": "Tie up a bundle",
     "enumeration": "5"
    },
-   "solution": "TRUSS"
+   "solution": "TRUSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tie up",
+      "at": 0,
+      "meaning": "to bind, as a cook does a chicken before roasting"
+     },
+     {
+      "text": "a bundle",
+      "at": 7,
+      "meaning": "a package of hay or straw, once a fixed weight"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to put string round a package.",
+     "definitionFit": "To bind a fowl is to tie it up, and the same word is a noun for a bale of hay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tie"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1113,40 @@
     "text": "Composed but badly seated",
     "enumeration": "6"
    },
-   "solution": "SEDATE"
+   "solution": "SEDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 13,
+       "note": "badly means poorly done, so the letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seated",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody stays calm despite having a dreadful place at the show.",
+     "walkthrough": "'Composed' could itself signal an anagram, but here it is the definition.",
+     "definitionFit": "A person who is calm, dignified and unruffled is composed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Composed"
+    }
+   }
   },
   {
    "number": 22,
@@ -395,7 +1160,42 @@
     "text": "Great ship! \" The Bounty \"?",
     "enumeration": "7"
    },
-   "solution": "LARGESS"
+   "solution": "LARGESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Bounty",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Great",
+       "at": 0,
+       "gives": "LARGE",
+       "note": "large and great both mean big"
+      },
+      {
+       "words": "ship",
+       "at": 6,
+       "gives": "SS",
+       "note": "SS stands for steamship, used before a ship's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admires Captain Bligh's famous vessel, the scene of the mutiny.",
+     "walkthrough": "The ship 'Bounty', whose crew mutinied against Captain Bligh in 1789, is a decoy: drop the capital and it is a common noun.",
+     "definitionFit": "Bounty in its ordinary sense is generosity, or gifts handed out freely."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bounty"
+    }
+   }
   },
   {
    "number": 23,
@@ -409,7 +1209,62 @@
     "text": "Close up about five? You'll get the bird !",
     "enumeration": "5"
    },
-   "solution": "RAVEN"
+   "solution": "RAVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You'll get the bird",
+      "at": 21,
+      "note": "you will arrive at the name of a bird"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "in a down entry, up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Close",
+         "at": 0,
+         "gives": "NEAR",
+         "note": "close, rhyming with 'dose', means near"
+        }
+       ]
+      },
+      {
+       "words": "five",
+       "at": 15,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shut the show at around five o'clock, or the audience will boo you.",
+     "walkthrough": "To 'get the bird' is old theatre slang for being booed off stage; here you really do get one.",
+     "definitionFit": "It is a large black member of the crow family, famously kept at the Tower of London."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,6 +1277,48 @@
    "clue": {
     "text": "Pay out money for odds-on finish",
     "enumeration": "5"
+   },
+   "solution": "SPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pay out money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "in a down entry, one piece sitting on another comes above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "odds",
+       "at": 18,
+       "gives": "SP",
+       "note": "SP is starting price, the final odds on a horse when the race begins"
+      },
+      {
+       "words": "finish",
+       "at": 26,
+       "gives": "END",
+       "note": "an end is a finish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler parts with cash on a short-priced favourite's result.",
+     "walkthrough": "'Odds-on' describes a hot favourite in betting; split at the hyphen, its two halves do separate jobs.",
+     "definitionFit": "To use cash in buying things is to pay it out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odds-on"
+    }
    }
   },
   {
@@ -436,7 +1333,51 @@
     "text": "Nicked, though not by honoured companion and editor",
     "enumeration": "7"
    },
-   "solution": "NOTCHED"
+   "solution": "NOTCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nicked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 19,
+       "note": "by means next to, so pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not",
+       "at": 15
+      },
+      {
+       "words": "honoured companion",
+       "at": 22,
+       "gives": "CH",
+       "note": "a CH is a Companion of Honour, a member of a British order"
+      },
+      {
+       "words": "editor",
+       "at": 45,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was stolen, but the distinguished friend and the newspaper boss are innocent.",
+     "walkthrough": "'Nicked' is British slang for stolen, which is the picture here; the answer uses its literal sense.",
+     "definitionFit": "A small V-shaped cut in an edge is a nick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nicked"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1391,52 @@
     "text": "Subject to pick endlessly",
     "enumeration": "5"
    },
-   "solution": "TOPIC"
+   "solution": "TOPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 8
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 16,
+         "note": "endlessly means without an end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pick",
+         "at": 11
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is exposed to constant selection.",
+     "walkthrough": "'Subject to' reads as one phrase, 'liable to'; split it after the first word.",
+     "definitionFit": "It is a theme or matter for discussion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Subject"
+    }
+   }
   },
   {
    "number": 27,
@@ -461,7 +1447,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Even bels arranged to produce one's utmost",
+    "text": "Even bets arranged to produce one's utmost",
     "enumeration": "5,4",
     "separators": [
      {
@@ -470,7 +1456,51 @@
      }
     ]
    },
-   "solution": "LEVELBEST"
+   "solution": "LEVELBEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one's utmost",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Even",
+       "at": 0,
+       "gives": "LEVEL",
+       "note": "level and even both mean flat, or equal in a score"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 10,
+         "note": "arranged means put in order, so the letters are set out afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bets",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler places evens wagers as cleverly as possible.",
+     "walkthrough": "'Even bets' suggests wagers at evens, where you win as much as you stake; the two words do separate jobs.",
+     "definitionFit": "It is the greatest effort a person can make, as in 'I did my ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Even"
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1514,46 @@
     "text": "Fuel left inside fold",
     "enumeration": "5"
    },
-   "solution": "PLEAT"
+   "solution": "PLEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fold",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 10,
+       "note": "inside places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fuel",
+       "at": 0,
+       "gives": "PEAT",
+       "note": "peat is dug from bogs, dried and burnt as fuel"
+      },
+      {
+       "words": "left",
+       "at": 5,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something combustible has been forgotten in a crease or a sheep pen.",
+     "definitionFit": "It is a crease pressed or stitched into cloth, as on a kilt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 29,
@@ -508,7 +1577,47 @@
      }
     ]
    },
-   "solution": "HUNDREDPERCENT"
+   "solution": "HUNDREDPERCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "three-figure number",
+       "at": 9,
+       "gives": "HUNDRED",
+       "note": "a hundred, 100, is the lowest number with three figures"
+      },
+      {
+       "words": "for each",
+       "at": 29,
+       "gives": "PER",
+       "note": "per means for each, as in miles per hour"
+      },
+      {
+       "words": "coin",
+       "at": 38,
+       "gives": "CENT",
+       "note": "a cent is a small coin in many currencies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must fill in a large number against every piece of change.",
+     "walkthrough": "'Complete' looks like an instruction to fill something in, but it is an adjective.",
+     "definitionFit": "Total agreement or commitment is the whole amount, with nothing missing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Complete"
+    }
+   }
   }
  ]
 }
