@@ -501,58 +501,56 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 19,
+       "note": "something found in a place lies within it, so one piece sits inside another"
+      }
+     ],
      "parts": [
       {
-       "words": "a",
-       "at": 28,
-       "gives": "A"
-      },
-      {
-       "op": "container",
-       "indicators": [
-        {
-         "text": "found",
-         "at": 19,
-         "note": "found here means located inside, so one part lies within another"
-        }
-       ],
+       "op": "charade",
        "parts": [
+        {
+         "words": "a",
+         "at": 28
+        },
         {
          "words": "mountain peak",
          "at": 30,
          "gives": "BEN",
          "note": "ben is the Scottish word for a mountain, as in Ben Nevis"
-        },
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
         {
-         "op": "anagram",
-         "indicators": [
-          {
-           "text": "exceptionally",
-           "at": 5,
-           "note": "exceptionally means in an unusual way, so the letters are rearranged"
-          }
-         ],
-         "parts": [
-          {
-           "words": "Reed",
-           "at": 0,
-           "note": "taken as written"
-          }
-         ]
+         "text": "exceptionally",
+         "at": 5,
+         "note": "exceptionally means in an unusual way, so the letters take an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Reed",
+         "at": 0
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A climber named Reed discovers a summit in the Highlands.",
-     "walkthrough": "'exceptionally' turns REED into ERDE, which 'found' places inside BEN.",
-     "definitionFit": "It is a port city on that country's north-east coast."
+     "surface": "A marsh plant is unexpectedly discovered growing high up a Scottish mountain.",
+     "walkthrough": "'Mountain peak in Scotland' reads as one phrase, but only the peak supplies letters; 'in Scotland' tells you where the place is.",
+     "definitionFit": "This granite city and port lies on the north-east coast of that country."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "found"
+     "misdirectedWord": "Reed"
     }
    }
   },
