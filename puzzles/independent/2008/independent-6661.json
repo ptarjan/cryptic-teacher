@@ -39,7 +39,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -338,14 +339,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Current politician allowed to be Wednesday's so unquestioning",
+    "text": "Current politician allowed to be unquestioning",
     "enumeration": "8"
    },
    "solution": "IMPLICIT",
-   "annotationWithheld": {
-    "why": "Clue held as \"Current politician allowed to be Wednesday's so unquestioning\": \"Wednesday's so\" looks like OCR text from a neighbouring panel (Wednesday solution) and has no job; I + MP + LICIT accounts for the rest. Needs the printed page.",
-    "clue": "Current politician allowed to be Wednesday's so unquestioning",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unquestioning",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Current",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the physics symbol for electric current"
+      },
+      {
+       "words": "politician",
+       "at": 8,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      },
+      {
+       "words": "allowed",
+       "at": 19,
+       "gives": "LICIT",
+       "note": "licit means permitted by law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A serving member of parliament has permission not to ask anything.",
+     "walkthrough": "'Current' looks like an adjective for the politician, but it is the electrical kind.",
+     "definitionFit": "Faith or trust described by either word is absolute, held without any doubt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Current"
+    }
    }
   },
   {
@@ -1038,14 +1074,78 @@
    },
    "length": 7,
    "clue": {
-    "text": "Building worker AUSTEN A beginning to build on Lake Windermere's eastern side",
+    "text": "Building worker beginning to build on Lake Windermere's eastern side",
     "enumeration": "7"
    },
    "solution": "BRICKIE",
-   "annotationWithheld": {
-    "why": "Clue held as \"Building worker AUSTEN A beginning to build on Lake Windermere's eastern side\": \"AUSTEN A\" looks like stray OCR text with no job; B + RICKI (Lake) + E accounts for the rest. Needs the printed page.",
-    "clue": "Building worker AUSTEN A beginning to build on Lake Windermere's eastern side",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Building worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 35,
+       "note": "in a down clue, on means resting on top of what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 16,
+         "note": "the beginning of a word is its opening letter, so only that is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "build",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "Lake",
+       "at": 38,
+       "gives": "RICKI",
+       "note": "Ricki Lake is an American actress and television talk-show host"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "eastern side",
+         "at": 56,
+         "note": "east is on the right of a map, so the letter at the right-hand end is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Windermere's",
+         "at": 43,
+         "gives": "WINDERMERE",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer starts putting up a house by the shore of a lake in northern England.",
+     "walkthrough": "Windermere is England's largest lake, so 'Lake Windermere' looks inseparable. Split it: the first word is a surname, that of the talk-show host.",
+     "definitionFit": "It is an informal British word for the tradesman who lays courses to make walls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lake"
+    }
    }
   },
   {

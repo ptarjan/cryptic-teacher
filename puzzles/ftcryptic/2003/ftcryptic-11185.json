@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -85,14 +86,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Little boy turns up with drink — it could go either girl in part of France",
+    "text": "Little boy turns up with girl in part of France",
     "enumeration": "8"
    },
    "solution": "NORMANDY",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Little boy turns up with drink — it could go either girl in part of France', is garbled (text from 22-down mixed in); the likely parse is rev(RON) + MANDY but 'with drink' and 'it could go either' fit nothing",
-    "clue": "Little boy turns up with drink — it could go either girl in part of France",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of France",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 20,
+       "note": "with means together with, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 11,
+         "note": "in a down clue, something that turns up is read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Little boy",
+         "at": 0,
+         "gives": "RON",
+         "note": "Ron is a boy's name, a short form of Ronald"
+        }
+       ]
+      },
+      {
+       "words": "girl",
+       "at": 25,
+       "gives": "MANDY",
+       "note": "Mandy is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young lad arrives somewhere in France with a female companion.",
+     "walkthrough": "'Little' signals a shortened name rather than a small child.",
+     "definitionFit": "This is a region on the northern coast, where the D-Day landings took place in 1944."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
    }
   },
   {
@@ -151,14 +200,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "Leave out rubbish con",
+    "text": "Leave out rubbish container",
     "enumeration": "4"
    },
    "solution": "SKIP",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Leave out rubbish con', looks cut short (probably 'container'): 'con' gives nothing toward SKIP, and the OCR fix is beyond three letters",
-    "clue": "Leave out rubbish con",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave out",
+      "at": 0,
+      "meaning": "to miss something, as when passing over a chapter in a book"
+     },
+     {
+      "text": "rubbish container",
+      "at": 10,
+      "meaning": "in Britain, the large open metal box that builders hire for their waste; Americans call it a dumpster"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one instruction about putting the bin outside; cut it after the second word.",
+     "definitionFit": "One sense is to omit or pass over; the other is the big metal box for builders' waste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leave"
+    }
    }
   },
   {
@@ -885,14 +951,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "Actress eating lots of eale",
+    "text": "Actress eating lots of calories?",
     "enumeration": "8"
    },
    "solution": "DIETRICH",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Actress eating lots of eale', is garbled: 'eale' is no word and the corrected word (perhaps 'cash' for RICH) cannot be confirmed",
-    "clue": "Actress eating lots of eale",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DIET RICH",
+     "parts": [
+      {
+       "words": "eating lots of calories?",
+       "at": 8,
+       "note": "what somebody eats can be described as plentiful in energy, and the two words for that run together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film star is tucking into very fattening food.",
+     "walkthrough": "Marlene, the German-born star of 'The Blue Angel', is the actress. The question mark warns that her surname has to be cut in two.",
+     "definitionFit": "Marlene, the star of 'The Blue Angel' and 'Shanghai Express', is an example of the profession."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "eating"
+    }
    }
   },
   {
@@ -1267,11 +1357,44 @@
     "text": "Smear with endless advertising text",
     "enumeration": "4"
    },
-   "solution": "SLUR",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Smear with endless advertising text', gives no S: BLURB less its ends gives LUR, and 'with' supplies nothing; likely an OCR misreading that cannot be confirmed",
-    "clue": "Smear with endless advertising text",
-    "recheck": "the page scan is now shown"
+   "solution": "BLUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endless",
+       "at": 11,
+       "note": "endless means lacking an end, so the final letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "advertising text",
+       "at": 19,
+       "gives": "BLURB",
+       "note": "a blurb is the promotional description on a book's cover"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's name is blackened in promotional copy that goes on for ever.",
+     "walkthrough": "'Smear' suggests an attack on someone's name, but here it is a smudge, as of wet ink.",
+     "definitionFit": "Both can mean to smudge something so that its outline is no longer clear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {

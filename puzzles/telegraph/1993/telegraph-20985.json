@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -469,14 +470,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "holds nothing up-it's free",
+    "text": "20 holds nothing up — it's free",
     "enumeration": "8"
    },
    "solution": "UNCOUPLE",
-   "annotationWithheld": {
-    "why": "The clue as held, 'holds nothing up-it's free', has lost its first word: the one giving UNCLE (perhaps 'Relative' or 'Pawnbroker'), which holds O and UP to make UNCOUPLE. No scan or reprint supplies it.",
-    "clue": "holds nothing up-it's free",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "free",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 3,
+       "note": "holds means contains, so one piece has the others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "20",
+       "at": 0,
+       "gives": "UNCLE",
+       "note": "the answer at 20 across is a family member, and an uncle is one example"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 9,
+         "gives": "O",
+         "note": "O looks like zero, which is nothing"
+        },
+        {
+         "words": "up",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Twenty of something supports nothing, and it costs no money.",
+     "walkthrough": "The number sends you to 20 across, whose answer is a general word for a family member; here you need a particular one. 'Free' is a verb, not a price.",
+     "definitionFit": "As verbs, both mean to release something from what it is attached to, like a railway carriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
    }
   },
   {

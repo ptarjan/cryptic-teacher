@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -557,14 +558,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "near hospital department",
+    "text": "Easy to acquire infection near hospital department",
     "enumeration": "6"
    },
    "solution": "FLUENT",
-   "annotationWithheld": {
-    "why": "Held as 'near hospital department': the start of the clue is missing, with the definition and the word for FLU; only ENT (hospital department) can be read.",
-    "clue": "near hospital department",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Easy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to acquire",
+       "at": 5,
+       "note": "to acquire is to gain something extra, so more letters are joined on"
+      },
+      {
+       "text": "near",
+       "at": 26,
+       "note": "near means close by, so one piece stands right beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "infection",
+       "at": 16,
+       "gives": "FLU",
+       "note": "flu, short for influenza, is a viral infection"
+      },
+      {
+       "words": "hospital department",
+       "at": 31,
+       "gives": "ENT",
+       "note": "ENT is the ear, nose and throat department"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People run a high risk of catching a bug around a hospital ward.",
+     "walkthrough": "'Easy to acquire' reads as one phrase about catching a bug. Cut it after the first word, which defines the answer alone.",
+     "definitionFit": "Speech or movement that flows without effort can be described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Easy"
+    }
    }
   },
   {

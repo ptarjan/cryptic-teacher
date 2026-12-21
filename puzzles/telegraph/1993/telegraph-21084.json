@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1400,14 +1401,64 @@
    },
    "length": 10,
    "clue": {
-    "text": "Bill gets medical qualification of college",
+    "text": "Bill gets a medical qualification of college",
     "enumeration": "10"
    },
    "solution": "ACADEMICAL",
-   "annotationWithheld": {
-    "why": "Clue as held 'Bill gets medical qualification of college' (10): AC (bill) plus an anagram of MEDICAL gives one letter short of ACADEMICAL and no anagram indicator; no scan or online source gives the full clue.",
-    "clue": "Bill gets medical qualification of college",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of college",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 5,
+       "note": "gets means acquires, so the next letters are added on to what is already there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "a bill is an account, abbreviated to AC"
+      },
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "qualification",
+         "at": 20,
+         "note": "a qualification can be a modification or change, so the letters are altered in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "medical",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bill passes his exams and leaves college as a doctor.",
+     "walkthrough": "'Medical qualification' sounds like a degree, but a qualification is also a modification, which makes it the anagram signal.",
+     "definitionFit": "Both are adjectives for things belonging to a university or place of learning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "qualification"
+    }
    }
   },
   {

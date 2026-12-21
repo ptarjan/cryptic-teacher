@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -815,14 +816,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "coloured and wouldn't have a drink",
+    "text": "21 coloured and wouldn't have a drink",
     "enumeration": "9"
    },
    "solution": "ABSTAINED",
-   "annotationWithheld": {
-    "why": "The clue as held, 'coloured and wouldn't have a drink', starts in lower case and has lost its opening word: STAINED is 'coloured', but the word giving AB (a sailor of some kind) is missing and cannot be known.",
-    "clue": "coloured and wouldn't have a drink",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wouldn't have a drink",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "21",
+       "at": 0,
+       "gives": "AB",
+       "note": "the answer at 21 across is a sailor, and AB is the abbreviation for able seaman, an experienced sailor"
+      },
+      {
+       "words": "coloured",
+       "at": 3,
+       "gives": "STAINED",
+       "note": "coloured here means dyed or marked with a tint, as wood can be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody blushed and turned down the offer of a drink.",
+     "walkthrough": "The number sends you to 21 across, whose answer is a word for a sailor. That word is not used itself: it stands for a sailor's abbreviation.",
+     "definitionFit": "Someone who refused alcohol chose to go without it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coloured"
+    }
    }
   },
   {
