@@ -766,7 +766,11 @@
     const owed = !offlineFiles ? [] : [...solved].filter((f) => !offlineFiles.has(f))
       .map((f) => ownOf[f]);
     const files = rows.concat(owed);
+    // With the whole list here, the worker is to hold it too: offline, the
+    // older saved puzzles are named nowhere else.
+    const list = listFull();
     if (!files.length && !drop.length) {
+      if (list && navigator.serviceWorker) navigator.serviceWorker.ready.then((reg) => reg.active.postMessage({ type: "save", keep, list })).catch(() => {});
       const n = offlineCount();
       offlineBtn(false);
       offlineNote(more && n >= OFFLINE_CAP ? `${n} puzzles ready offline, the most this device keeps`
@@ -792,7 +796,7 @@
       ch.port1.onmessage = (ev) => {
         const m = ev.data || {};
         if (!m.finished) { offlineNote(`Saving ${m.done + m.failed} of ${m.total}…`); return; }
-        if (!m.failed) {
+        if (!m.failed && m.list !== false) {
           store.set(OFFLINE_KEY, Date.now());
           store.set(OFFLINE_BATCH_KEY, [...want]);
         }
@@ -800,7 +804,7 @@
           : more ? (m.done ? `Saved ${m.done} puzzle${m.done > 1 ? "s" : ""} — ${n} ready offline`
             : `Nothing new to save${n ? " — " + readyText(n) : ""}`) : readyText(n)));
       };
-      reg.active.postMessage({ type: "save", urls: files.map(puzzleUrl), drop, keep }, [ch.port2]);
+      reg.active.postMessage({ type: "save", urls: files.map(puzzleUrl), drop, keep, list }, [ch.port2]);
     }).catch(() => end(() => "Couldn’t save just now. Try again."));
   }
 

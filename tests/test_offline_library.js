@@ -97,6 +97,10 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
       assert(await ev(`document.getElementById('offline-status').textContent.startsWith("Saved")`), "the line stays on the result");
     }
 
+    // The whole list is on the device too, or the older saved puzzles could not be listed.
+    const listHeld = await ev("caches.open('ct-shell-1').then((c) => c.keys()).then((k) => k.filter((r) => /\\/idx\\/bundle\\./.test(r.url)).length)");
+    assert(listHeld === 1, "Save now leaves the full puzzle list on the device: " + listHeld);
+
     // ---- 4. no network
     await network(false);
     await goto("/");

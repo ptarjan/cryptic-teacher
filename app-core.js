@@ -976,7 +976,7 @@
         idxBundleOut = false;
         settle(true);
         idxFinish(true);
-      }).catch(() => { idxBundleOut = false; settle(false); });
+      }).catch(() => { idxBundleOut = false; settle(false); idxFinish(false); });
       return undefined;
     }
     let left = want.length, bad = false;

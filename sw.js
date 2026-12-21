@@ -28,8 +28,11 @@
      One puzzle file holds the grid, the annotations and the hints.
    - puzzles/idx/ (the progressive puzzle list) is kept in the shell cache:
      head-live.json stale-while-revalidate, the content-named head-static, shards and
-     bundle cache-first. When a new head-live arrives, idx files it no longer
-     names are deleted. Offline, the boot reads all of it from there.
+     bundle cache-first. When a new head-live arrives, a held head-static or
+     bundle is replaced by the one it names, and idx files it no longer names
+     are deleted. A "save" sent with `list` ends only once the bundle is held:
+     the page may have read it before this worker had the page.
+     Offline, the boot reads all of it from there.
    - sw.js itself is never cached here, so a new worker is always picked up.
    Old stamped copies of a file are dropped when the page announces its current
    set of assets in a "precache" message (the first visit has no worker yet to
@@ -80,10 +83,34 @@ function idxNamed(live) {
   for (const k of Object.keys(m)) keep.add(k.replace("/", "-") + "." + m[k] + ".json");
   return keep;
 }
+// Fetches one idx file by name unless it is held; whether it is held now.
+async function holdIdx(cache, name) {
+  const url = new URL("puzzles/idx/" + name, SCOPE).href;
+  try {
+    if (!(await cache.match(url))) await cache.add(new Request(url));
+    return true;
+  } catch (e) { return false; }
+}
+// Everything the offline Library reads the whole list from, as the held
+// head-live names it.
+async function holdList() {
+  try {
+    const cache = await caches.open(SHELL);
+    if (!(await holdIdx(cache, "head-live.json"))) return false;
+    const live = await (await cache.match(new URL("puzzles/idx/head-live.json", SCOPE).href)).json();
+    for (const name of [live.static, live.bundle]) if (name && !(await holdIdx(cache, name))) return false;
+    return true;
+  } catch (e) { return false; }
+}
 async function sweepIdx(res) {
   try {
-    const keep = idxNamed(await res.json());
+    const live = await res.json(), keep = idxNamed(live);
     const cache = await caches.open(SHELL);
+    // What was held stays held in its new version, or going offline before the
+    // next launch would leave the list short.
+    const held = (await cache.keys()).map((k) => new URL(k.url)).filter(isIdxFile).map((u) => u.pathname.slice(IDX_PATH.length));
+    if (live.static && held.some((n) => n.startsWith("head-static."))) await holdIdx(cache, live.static);
+    if (live.bundle && held.some((n) => n.startsWith("bundle."))) await holdIdx(cache, live.bundle);
     for (const k of await cache.keys()) {
       const u = new URL(k.url);
       if (isIdxFile(u) && !keep.has(u.pathname.slice(IDX_PATH.length))) await cache.delete(k);
@@ -261,7 +288,7 @@ self.addEventListener("message", (event) => {
   const d = event.data || {};
   const port = event.ports && event.ports[0];
   if (d.type === "precache") event.waitUntil(precache(d.urls || []));
-  if (d.type === "save") event.waitUntil(savePuzzles(d.urls || [], port, d.drop || [], d.keep || []));
+  if (d.type === "save") event.waitUntil(savePuzzles(d.urls || [], port, d.drop || [], d.keep || [], !!d.list));
   if (d.type === "adopt") event.waitUntil(adopt(d.entries || [], port));
 });
 
@@ -271,6 +298,7 @@ self.addEventListener("message", (event) => {
 async function adopt(entries, port) {
   const begun = ++writeSeq;
   const cache = await caches.open(SHELL);
+  let fresh = null;
   for (const e of entries) {
     try {
       const url = new URL(e.url, SCOPE);
@@ -279,10 +307,12 @@ async function adopt(entries, port) {
       if (!live && !isHome(url)) continue;
       const key = new Request(live ? url.origin + url.pathname : SCOPE);
       const res = new Response(e.body, { headers: { "content-type": live ? "application/json" : "text/html" } });
-      if (await putNewest(cache, key, res.clone(), begun) && live) await sweepIdx(res);
+      if (await putNewest(cache, key, res.clone(), begun) && live) fresh = res;
     } catch (err) { /* unreadable: the next refresh brings it */ }
   }
+  // Answered first: the reload waits for this, not for the new list to download.
   if (port) port.postMessage({ adopted: true });
+  if (fresh) await sweepIdx(fresh);
 }
 
 async function precache(urls) {
@@ -320,7 +350,7 @@ async function precache(urls) {
   }
 }
 
-async function savePuzzles(urls, port, drop, keep) {
+async function savePuzzles(urls, port, drop, keep, wantList) {
   const cache = await caches.open(PUZZLES);
   // Recycling: files the page says are solved or out of the batch (any ?v=).
   for (const u of drop) {
@@ -345,7 +375,8 @@ async function savePuzzles(urls, port, drop, keep) {
     await (await caches.open(SHELL)).put(KEEP_KEY, new Response(JSON.stringify(keep), { headers: { "content-type": "application/json" } }));
   } catch (e) { /* the page sends it again with the next save */ }
   await trimPuzzles(cache, keep);
-  if (port) port.postMessage({ done, failed, total: urls.length, finished: true });
+  const list = wantList ? await holdList() : true;
+  if (port) port.postMessage({ done, failed, total: urls.length, list, finished: true });
 }
 
 /* A push MUST result in a visible notification. A browser that sees one pass

@@ -75,9 +75,9 @@ function harness(site) {
     handlers.fetch({ request: req, respondWith: (p) => { out = p; }, waitUntil: (p) => { waits.push(p); } });
     return out;
   }
-  async function message(data) {
+  async function message(data, port) {
     let p;
-    handlers.message({ data, ports: [], waitUntil: (x) => { p = x; } });
+    handlers.message({ data, ports: port ? [port] : [], waitUntil: (x) => { p = x; } });
     await p;
   }
   return { settle: () => Promise.all(waits), request, message, caches, setOnline: (v) => { online = v; }, setSite: (s) => { site = s; } };
@@ -119,6 +119,25 @@ const names = async (h, cacheName) => (await (await h.caches.open(cacheName)).ke
   assert(!after.includes("/puzzles/idx/bundle.g1.json"), "old bundle deleted");
   assert(after.includes("/puzzles/idx/cryptic-2025.c1.json") && after.includes("/puzzles/idx/head-static.s1.js"), "files still named are kept");
   assert(after.includes("/puzzles/idx/times-2026.g2.json"), "the new shard is held");
+  assert(after.includes("/puzzles/idx/bundle.g2.json"), "a held bundle is replaced by the new one, not just deleted: " + after);
+
+  // A save sent with `list` leaves the whole list held, though the page's own
+  // requests for it never came through the worker (12-21: "24+98 vs 200").
+  const h3 = harness({ ...siteOf("g1"), "/puzzles/x/times-1.js.gz": ["p", "application/gzip"] });
+  const said = [];
+  await h3.message({ type: "save", urls: [SCOPE + "puzzles/x/times-1.js.gz?v=aa"], list: true }, { postMessage: (m) => said.push(m) });
+  const heldNow = await names(h3, "ct-shell-1");
+  for (const f of ["head-live.json", "head-static.s1.js", "bundle.g1.json"]) assert(heldNow.includes("/puzzles/idx/" + f), "a save holds " + f + ": " + heldNow);
+  assert(said[said.length - 1].finished && said[said.length - 1].list === true, "...and says so: " + JSON.stringify(said));
+  // One whose list cannot be fetched says that, so the page tries again.
+  const h4 = harness({ "/puzzles/x/times-1.js.gz": ["p", "application/gzip"] }), said4 = [];
+  await h4.message({ type: "save", urls: [SCOPE + "puzzles/x/times-1.js.gz?v=aa"], list: true }, { postMessage: (m) => said4.push(m) });
+  assert(said4[said4.length - 1].list === false, "a list that could not be held is reported: " + JSON.stringify(said4));
+  // An adopted head-live answers the page, then brings its bundle.
+  h3.setSite(siteOf("g2"));
+  await h3.message({ type: "adopt", entries: [{ url: IDX + "head-live.json", body: live("g2") }] });
+  const adopted = await names(h3, "ct-shell-1");
+  assert(adopted.includes("/puzzles/idx/bundle.g2.json") && !adopted.includes("/puzzles/idx/bundle.g1.json"), "an adopted head-live brings its bundle: " + adopted);
 
   // Offline: head-live and the shards come from the cache.
   h.setOnline(false);
