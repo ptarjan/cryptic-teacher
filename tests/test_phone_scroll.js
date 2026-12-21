@@ -15,7 +15,7 @@ const fails = [];
 const assert = (ok, msg) => { if (!ok) fails.push(msg); };
 
 (async () => {
-  const ran = await withPhone(async ({ goto, ev, sleep, swipe, send }) => {
+  const ran = await withPhone(async ({ goto, ev, until, sleep, swipe, send }) => {
     await goto("/");
     const tab = (k) => ev(`document.querySelector('.tabbar a[data-tab=${k}]').click()`).then(() => sleep(800));
     const num = (js) => ev(js);
@@ -23,6 +23,7 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
 
     // ---- 2. touching the list highlights nothing
     await tab("puzzles");
+    assert(await until("document.querySelectorAll('#picker-list button').length > 5"), "the list draws its rows");
     const row = await ev(`(() => {
       const b = document.querySelector('#picker-list button'), c = getComputedStyle(b);
       return { tap: c.webkitTapHighlightColor, us: c.webkitUserSelect || c.userSelect, n: document.querySelectorAll('#picker-list li').length };
@@ -45,7 +46,10 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
     await swipe(200, 700, 100);                  // scroll the list to its end
     assert(await panelTop() > 0, "swiping the list moves the list: " + await panelTop());
     assert(await num("scrollY") === 0, "...and not the page behind it: " + await num("scrollY"));
-    await ev("document.querySelector('#picker-list button').click()"); await sleep(1500);   // open a puzzle
+    await ev("document.querySelector('#picker-list button').click()");
+    // The puzzle is open: the list is gone and the page is longer than the screen.
+    await until("document.getElementById('picker-panel').classList.contains('hidden') && document.documentElement.scrollHeight > innerHeight + 200");
+    await sleep(500);
     await swipe(200, 700, 200);                  // read down it
     const scrolledPuzzle = await num("scrollY");
     assert(scrolledPuzzle > 0, "the puzzle page scrolls: " + scrolledPuzzle);
@@ -93,7 +97,8 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
     await send("Emulation.setDeviceMetricsOverride", { width: 820, height: 1180, deviceScaleFactor: 2, mobile: true });
     await goto("/");
     await ev("document.querySelector('#picker-list button') && document.querySelector('#picker-list button').click()");
-    await sleep(1500);
+    await until("document.getElementById('hint-clue').classList.contains('near-panel')");
+    await sleep(500);
     const tab820 = await ev(`(() => {
       const c = document.getElementById("hint-clue");
       return { before: c.nextElementSibling && c.nextElementSibling.id, near: c.classList.contains("near-panel"),

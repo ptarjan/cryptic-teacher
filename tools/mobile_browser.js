@@ -94,6 +94,14 @@ async function withPhone(body) {
     await send("Emulation.setEmulatedMedia", { features: [{ name: "display-mode", value: "standalone" },
       { name: "pointer", value: "coarse" }, { name: "hover", value: "none" }] });
     await send("Page.addScriptToEvaluateOnNewDocument", { source: "Object.defineProperty(navigator,'standalone',{get:()=>true})" });
+    // Polls a page expression until it is truthy; the value, or null at the deadline. For anything the
+    // page loads: a fixed sleep is a guess a busy machine outlasts.
+    const until = async (js, ms = 60000) => {
+      for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) {
+        try { const v = await ev(js); if (v) return v; } catch (e) { /* mid-navigation */ }
+      }
+      return null;
+    };
     const touch = (type, x, y) => send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
     // A finger dragging from y1 to y2; with `hold`, it stays down (no lift) so
     // a caller can look at the page mid-gesture.
@@ -124,7 +132,11 @@ async function withPhone(body) {
       await send("Network.enable");
       await send("Network.emulateNetworkConditions", { offline: !on, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
     };
-    await body({ goto, ev, swipe, lift, sleep, send, site, network });
+    // CI's tests have loopback and nothing else (.github/offline.sh), which Chromium reports as
+    // navigator.onLine false: the app then lists only saved puzzles. The phone starts on wifi.
+    await network(true);
+    if (!await ev("navigator.onLine")) throw new Error("Chromium still says it is offline with the server up");
+    await body({ goto, ev, until, swipe, lift, sleep, send, site, network });
     ws.close();
     return true;
   } finally {

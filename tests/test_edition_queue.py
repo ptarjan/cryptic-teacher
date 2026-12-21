@@ -14,7 +14,7 @@
 # Temp dirs only; no OCR, no VLM, no network.
 import atexit
 import os
-import _slices; _slices.start(__file__, globals(), slices=4)  # four slices side by side; the fenced "ci-part" clusters run in one each
+import _slices; _slices.start(__file__, globals(), slices=5)  # five slices side by side; the fenced "ci-part" clusters run in one each
 os.environ.setdefault("CT_VLM_BLIP_SECONDS", "0")  # no link-blip waits on a fake unreachable VLM
 
 # The desktop the code reaches is a fake one: the real addresses live in an untracked local config.
@@ -2689,6 +2689,7 @@ with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.St
 ran = [e.split()[3:] for e in log.read_text().splitlines() if " start " in e]
 check("a unit started after a code change runs the new code, none the old",
       [["c0", "v1"], ["c1", "v2"], ["c2", "v2"], ["c3", "v2"]], ran)
+# ci-part-end
 
 # ---- the queue itself follows its code: a change to it hands its running
 # units to its new image (same pid, a child still) and re-execs.
@@ -2721,6 +2722,7 @@ sys.exit(eq.dispatch(["times"], {str(cache)!r}, workers=1, replan=0.3, resume=re
 """)
 eq.UNIT_SCRIPT.write_text(eq.UNIT_SCRIPT.read_text().replace('VERSION = "v2"', 'VERSION = "v1"'))
 import subprocess
+# ci-part: 1
 long_released = T / "release-long"
 long_released.unlink(missing_ok=True)
 
@@ -2810,6 +2812,8 @@ fake(rewrite_on="long", rewrite=str(slow), change=['VERSION = "p1"', 'VERSION = 
 slowed = subprocess.run([sys.executable, str(slow)], capture_output=True, text=True, timeout=300)
 check("a code change re-execs the queue while its plan is still being made",
       ["p1", "p2"], [l.split()[1] for l in slowed.stderr.splitlines() if l.startswith("parent ")])
+# ci-part-end
+# ci-part: 5
 # Mirror: an image that has not yet made a plan of its own (it runs the kept
 # one) makes it before re-exec'ing on the next change, so changes landing
 # faster than a plan takes still get plans made on new code.

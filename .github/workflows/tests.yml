@@ -237,10 +237,13 @@ jobs:
           restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
           restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
           restore shims puzzle-shims .shim-cache.tar 1
-          restore pages seo-pages .page-cache.tar 1
+          # The index waits for those two; the pages and the cards, started with them, took
+          # half the disk and made the shims' unpacking 52 s, not 22.
           # A page's key says whether its social card is on disk: without the deploy's
           # cards restored beside the pages, every page misses. Cards are never drawn here.
-          restore cards og-all og
+          { bash tools/bg_job.sh wait -q restore-shims || true
+            restore pages seo-pages .page-cache.tar 1
+            restore cards og-all og; } < /dev/null > /dev/null 2>&1 &
           echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
       # The smoke test takes these before the backlog. Against the push's parent, or the
       # commit's own (a dispatch, a forced push). `shell: bash`: it needs the network.
