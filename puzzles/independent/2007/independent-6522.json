@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -346,14 +347,49 @@
    },
    "length": 4,
    "clue": {
-    "text": "Established over time, Monday's solution so don't change it!",
+    "text": "Established over time, so don't change it!",
     "enumeration": "4"
    },
    "solution": "STET",
-   "annotationWithheld": {
-    "why": "Held as 'Established over time, Monday's solution so don't change it!': 'Monday's solution' looks like a neighbouring heading run into the clue, and no scan is available to confirm the print",
-    "clue": "Established over time, Monday's solution so don't change it!",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "don't change it",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 12,
+       "note": "over can mean covering, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Established",
+       "at": 0,
+       "gives": "SET",
+       "note": "set can mean established or fixed, as in a set routine"
+      },
+      {
+       "words": "time",
+       "at": 17,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-standing tradition ought to be left as it is.",
+     "walkthrough": "'Over time' reads as 'gradually'; split it, and 'over' does its own work.",
+     "definitionFit": "It is the proofreader's instruction, Latin for 'let it stand', to leave text as it was."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -446,14 +482,60 @@
    },
    "length": 6,
    "clue": {
-    "text": "Minus dress, for a H A O R start, abandoned for this?",
+    "text": "Minus dress, for a start, abandoned for this?",
     "enumeration": "6"
    },
    "solution": "NUDISM",
-   "annotationWithheld": {
-    "why": "Held as 'Minus dress, for a H A O R start, abandoned for this?': the capitals H A O R look like a neighbouring solution grid run into the clue, and no scan is available to confirm the print",
-    "clue": "Minus dress, for a H A O R start, abandoned for this?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minus dress, for a start, abandoned for this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "abandoned",
+       "at": 26,
+       "note": "abandoned can mean wild and unrestrained, so the letters run loose into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Minus",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "for a start",
+         "at": 13,
+         "note": "for a start points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dress",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone sheds a frock as the first step towards a new way of living.",
+     "walkthrough": "The clue does double duty: read straight, it describes what must come off first when taking up this practice.",
+     "definitionFit": "Followers of this practice go without clothes, so a dress would be the first thing discarded."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "abandoned"
+    }
    }
   },
   {

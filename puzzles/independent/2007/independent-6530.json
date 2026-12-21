@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -808,15 +809,84 @@
    },
    "length": 7,
    "clue": {
-    "text": "Weapon training included by sapper",
+    "text": "Weapon training included by sapper finally in type of list",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "TORPEDO",
-   "annotationWithheld": {
-    "why": "Weapon training included by sapper: TORPEDO fits the crossings and 'Weapon', and training is PE, but no reading of 'sapper' gives the TOR...DO around it; possibly an OCR misread",
-    "clue": "Weapon training included by sapper",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included",
+       "at": 16,
+       "note": "included means contained, so something is held within something else"
+      },
+      {
+       "text": "in",
+       "at": 43,
+       "note": "in marks the piece that does the holding"
+      }
+     ],
+     "parts": [
+      {
+       "words": "type of list",
+       "at": 46,
+       "gives": "TODO",
+       "note": "a to-do list sets out jobs waiting to be done"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 25,
+         "note": "by means next to, so the pieces stand side by side"
+        }
+       ],
+       "parts": [
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "finally",
+           "at": 35,
+           "note": "finally points to the closing letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "sapper",
+           "at": 28
+          }
+         ]
+        },
+        {
+         "words": "training",
+         "at": 7,
+         "gives": "PE",
+         "note": "PE is physical education, exercise lessons at school"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army engineer eventually puts weapons practice on some schedule.",
+     "walkthrough": "'Weapon training' looks like one phrase, and a sapper is a British Army engineer, but only the spelling of 'sapper' matters.",
+     "definitionFit": "It is a self-propelled missile fired underwater at ships."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "training"
+    }
    }
   },
   {

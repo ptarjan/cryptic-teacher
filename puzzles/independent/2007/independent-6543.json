@@ -29,7 +29,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1145,7 +1146,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Lecturer appearing in retrogressive fashions?",
+    "text": "Lecturer appearing in retrogressive fashions? Not often",
     "enumeration": "4,2",
     "separators": [
      {
@@ -1155,10 +1156,57 @@
     ]
    },
    "solution": "SELDOM",
-   "annotationWithheld": {
-    "why": "Held as 'Lecturer appearing in retrogressive fashions? (4,2)': L in reversed MODES gives SELDOM, but the count is wrong for it (it looks copied from 22 Across) and no words define it, so the end of the clue seems lost in the OCR.",
-    "clue": "Lecturer appearing in retrogressive fashions?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not often",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appearing in",
+       "at": 9,
+       "note": "appearing in says that one piece shows up within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retrogressive",
+         "at": 22,
+         "note": "retrogressive means moving backwards, so the letters it describes run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fashions",
+         "at": 36,
+         "gives": "MODES",
+         "note": "modes are fashions or prevailing styles"
+        }
+       ]
+      },
+      {
+       "words": "Lecturer",
+       "at": 0,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A university teacher turns up in clothes from a bygone era.",
+     "walkthrough": "'Fashions' looks like clothing, and 'retrogressive' like a comment on taste.",
+     "definitionFit": "Something that happens rarely, on few occasions, does not occur often."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retrogressive"
+    }
    }
   },
   {
