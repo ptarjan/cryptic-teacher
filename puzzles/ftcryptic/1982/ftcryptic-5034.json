@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "CAPRICORN",
    "1-down": "COMIC",
@@ -47,8 +47,28 @@
    "26-across": "ANKLE",
    "27-across": "NANCY",
    "28-across": "INGENERAL"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "IDLETHREAT",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "GASCOOKER",
+    "sure": 88,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "PROMOTIONS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +82,41 @@
     "text": "Tropic island produce",
     "enumeration": "9"
    },
-   "solution": "CAPRICORN"
+   "solution": "CAPRICORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tropic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "island",
+       "at": 7,
+       "gives": "CAPRI",
+       "note": "Capri is an Italian island in the Bay of Naples"
+      },
+      {
+       "words": "produce",
+       "at": 14,
+       "gives": "CORN",
+       "note": "corn is a farm crop, so it is produce"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fruit and vegetables have been grown on a sunny island in the tropics.",
+     "walkthrough": "'Tropic island' reads as one place, but the island is Italian and nowhere near the tropics; 'produce' is the noun, farm goods.",
+     "definitionFit": "It names the line of latitude marking the southern edge of the torrid zone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tropic"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +130,35 @@
     "text": "His accounts are not taken seriously",
     "enumeration": "5"
    },
-   "solution": "COMIC"
+   "solution": "COMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His accounts are not taken seriously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His accounts are not taken seriously",
+       "at": 0,
+       "note": "the accounts are stories told to an audience, not financial records"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookkeeper's figures are not trusted by anyone.",
+     "walkthrough": "'Accounts' suggests ledgers, but an account is also a story, and these ones are told for laughs.",
+     "definitionFit": "A stand-up entertainer tells funny stories that nobody is meant to believe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "accounts"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +178,31 @@
      }
     ]
    },
-   "solution": "PARTYLINE"
+   "solution": "PARTYLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shared telephone",
+      "at": 0,
+      "meaning": "a circuit used by two or more subscribers, once common in homes"
+     },
+     {
+      "text": "a political policy",
+      "at": 20,
+      "meaning": "the official position that members of a political group are expected to follow"
+     }
+    ],
+    "explanation": {
+     "surface": "Politicians propose that people should have one phone between them.",
+     "walkthrough": "Before private connections were usual, neighbours often had one phone circuit between them and could overhear each other.",
+     "definitionFit": "One is a phone circuit used by several households; the other is the official position that politicians are expected to follow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Shared"
+    }
+   }
   },
   {
    "number": 3,
@@ -116,7 +222,31 @@
      }
     ]
    },
-   "solution": "IDLETHREAT"
+   "solution": "IDLETHREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possibility of redundancy",
+      "at": 0,
+      "meaning": "the danger of being out of work, with nothing to do"
+     },
+     {
+      "text": "that won't come to anything",
+      "at": 26,
+      "meaning": "a warning that will never be carried out"
+     }
+    ],
+    "explanation": {
+     "surface": "Workers hear about job losses that will never happen.",
+     "walkthrough": "'Redundancy' is the usual British word for losing a job because it is no longer needed.",
+     "definitionFit": "Read literally, it is a danger of being out of work; as a set phrase, it is a warning nobody will carry out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "redundancy"
+    }
+   }
   },
   {
    "number": 4,
@@ -130,7 +260,40 @@
     "text": "They gave advice so wise and so clear, perhaps",
     "enumeration": "7"
    },
-   "solution": "ORACLES"
+   "solution": "ORACLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They gave advice so wise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 39,
+       "note": "perhaps suggests one possibility among several, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so clear",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people offered guidance that was sensible and easy to follow.",
+     "walkthrough": "'So wise and so clear' sounds like a matching pair, but the first half is definition and the second is letters to work on.",
+     "definitionFit": "The priests and priestesses of ancient Greece, as at Delphi, were consulted for wise guidance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
+   }
   },
   {
    "number": 5,
@@ -144,7 +307,31 @@
     "text": "They pinch children",
     "enumeration": "7"
    },
-   "solution": "NIPPERS"
+   "solution": "NIPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They pinch",
+      "at": 0,
+      "meaning": "tools or claws that squeeze, such as pincers"
+     },
+     {
+      "text": "children",
+      "at": 11,
+      "meaning": "an informal British word for youngsters"
+     }
+    ],
+    "explanation": {
+     "surface": "Some people steal youngsters, or squeeze their skin.",
+     "walkthrough": "The clue reads as a complete sentence; 'nipper' is informal British for a small child.",
+     "definitionFit": "Pincers and crab claws squeeze things; the same word is informal British for youngsters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pinch"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,7 +345,40 @@
     "text": "Operatic heroine many imitate",
     "enumeration": "5"
    },
-   "solution": "MIMIC"
+   "solution": "MIMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imitate",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Operatic heroine",
+       "at": 0,
+       "gives": "MIMI",
+       "note": "Mimi is the seamstress heroine of Puccini's opera La Bohème"
+      },
+      {
+       "words": "many",
+       "at": 17,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous soprano role is copied by lots of singers.",
+     "definitionFit": "To copy someone's voice or manner is to do an impression of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
+   }
   },
   {
    "number": 6,
@@ -172,7 +392,30 @@
     "text": "Chain letters?",
     "enumeration": "4"
    },
-   "solution": "MAIL"
+   "solution": "MAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chain",
+      "at": 0,
+      "meaning": "flexible armour made of linked metal rings"
+     },
+     {
+      "text": "letters",
+      "at": 6,
+      "meaning": "what the postal service delivers"
+     }
+    ],
+    "explanation": {
+     "surface": "These are the messages you must copy and send on to avoid bad luck.",
+     "walkthrough": "'Chain letters' is a familiar phrase, so the two words are hard to separate; the first is about armour.",
+     "definitionFit": "One is armour of linked metal rings, as worn by knights; the other is what the postal service delivers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chain"
+    }
+   }
   },
   {
    "number": 7,
@@ -186,7 +429,40 @@
     "text": "Designed by Manet, perhaps?",
     "enumeration": "5"
    },
-   "solution": "MEANT"
+   "solution": "MEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Designed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 19,
+       "note": "perhaps suggests one possibility among several, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Manet",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Was this the work of a French painter?",
+     "walkthrough": "'Designed' looks like the signal to rearrange, but it is the definition.",
+     "definitionFit": "Something done by design is done on purpose, so both words can say 'intended'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Designed"
+    }
+   }
   },
   {
    "number": 8,
@@ -200,7 +476,35 @@
     "text": "A craft based on fundamental duplicity",
     "enumeration": "9"
    },
-   "solution": "CATAMARAN"
+   "solution": "CATAMARAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A craft based on fundamental duplicity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A craft based on fundamental duplicity",
+       "at": 0,
+       "note": "the craft is a boat, and the duplicity is a doubling at its base"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some trade depends on cheating people.",
+     "walkthrough": "'Craft' and 'duplicity' suggest cunning and deceit; 'duplicity' is taken in its literal sense of being double, and 'fundamental' as at the bottom.",
+     "definitionFit": "It is a sailing vessel that rests on two parallel hulls."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "duplicity"
+    }
+   }
   },
   {
    "number": 9,
@@ -214,7 +518,51 @@
     "text": "Moslem leader said to be virtuous",
     "enumeration": "5"
    },
-   "solution": "MORAL"
+   "solution": "MORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "virtuous",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 7,
+         "note": "a leader is the one at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Moslem",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "said",
+       "at": 14,
+       "gives": "ORAL",
+       "note": "oral means spoken, as in an oral examination"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious figure has a reputation for goodness.",
+     "walkthrough": "'Said' often signals a homophone; here it is a plain synonym.",
+     "definitionFit": "Someone who behaves ethically and does what is right fits both words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 10,
@@ -228,7 +576,35 @@
     "text": "He presumably hopes not to miss the post",
     "enumeration": "9"
    },
-   "solution": "APPLICANT"
+   "solution": "APPLICANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He presumably hopes not to miss the post",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He presumably hopes not to miss the post",
+       "at": 0,
+       "note": "the post is a job that someone is trying to get, not the letters collected from a box"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is hurrying to catch the last mail collection.",
+     "walkthrough": "In Britain 'post' is the everyday word for mail, which is where the surface points; to miss a post can also be to fail to be appointed.",
+     "definitionFit": "A person who has put in for a job hopes to be chosen for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "post"
+    }
+   }
   },
   {
    "number": 11,
@@ -248,7 +624,41 @@
      }
     ]
    },
-   "solution": "CRYSTALSET"
+   "solution": "CRYSTALSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an early source of pleasure",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Clearly",
+       "at": 0,
+       "gives": "CRYSTAL",
+       "note": "crystal can mean perfectly transparent, as in the phrase 'crystal clear'"
+      },
+      {
+       "words": "determined",
+       "at": 8,
+       "gives": "SET",
+       "note": "someone set on doing a thing is determined to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is resolved to give another person enjoyment from the start.",
+     "walkthrough": "The pleasure is early in history, not early in the day or in life: this was home entertainment in the 1920s. 'Clearly' is a loose fit, being an adverb.",
+     "definitionFit": "It was a simple early radio receiver, which brought broadcast entertainment into homes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "early"
+    }
+   }
   },
   {
    "number": 12,
@@ -262,7 +672,30 @@
     "text": "Staunch support",
     "enumeration": "4"
    },
-   "solution": "STEM"
+   "solution": "STEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Staunch",
+      "at": 0,
+      "meaning": "as a verb, to stop a flow, especially of blood"
+     },
+     {
+      "text": "support",
+      "at": 8,
+      "meaning": "the part of a plant or wine glass that holds up the top"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone can be relied on for loyal backing.",
+     "walkthrough": "'Staunch' looks like an adjective meaning loyal, but it is the verb, a variant spelling of 'stanch'.",
+     "definitionFit": "To check a flow of blood is one sense; the stalk holding up a flower or a wine glass bowl is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Staunch"
+    }
+   }
   },
   {
    "number": 13,
@@ -282,7 +715,35 @@
      }
     ]
    },
-   "solution": "MODELTRAIN"
+   "solution": "MODELTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bridal accessory from the fashionable boutique or toy shop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bridal accessory from the fashionable boutique or toy shop",
+       "at": 0,
+       "note": "the accessory trails behind a wedding dress, and the same words name a miniature railway plaything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bride goes shopping for something to wear in some unlikely places.",
+     "walkthrough": "A boutique might display the trailing part of a wedding gown on a mannequin; the toy shop sells something that runs on small rails.",
+     "definitionFit": "The trailing part of a wedding dress shares its name with a railway vehicle, which is sold in miniature as a toy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "accessory"
+    }
+   }
   },
   {
    "number": 14,
@@ -295,6 +756,46 @@
    "clue": {
     "text": "They fled from France, possibly Reims for example",
     "enumeration": "7"
+   },
+   "solution": "EMIGRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They fled from France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 23,
+       "note": "possibly suggests other arrangements could be made, so the letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reims",
+       "at": 32
+      },
+      {
+       "words": "for example",
+       "at": 38,
+       "gives": "EG",
+       "note": "e.g. is short for the Latin exempli gratia, for example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Refugees got out of the country, perhaps leaving a cathedral city.",
+     "walkthrough": "'Reims for example' looks like a sample French city, but 'for example' is there for its abbreviation.",
+     "definitionFit": "The word is used especially of the royalists who left the country to escape the Revolution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "example"
+    }
    }
   },
   {
@@ -309,7 +810,42 @@
     "text": "Always on the go, is Ivy!",
     "enumeration": "9"
    },
-   "solution": "EVERGREEN"
+   "solution": "EVERGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ivy",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "EVER",
+       "note": "ever means at all times, as in 'ever hopeful'"
+      },
+      {
+       "words": "on the go",
+       "at": 7,
+       "gives": "GREEN",
+       "note": "at traffic lights, the colour showing on the signal to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Ivy never stops being busy.",
+     "walkthrough": "'Ivy' looks like an energetic woman, but it is the plant, and 'the go' is a traffic signal.",
+     "definitionFit": "The climbing plant keeps its leaves all year, so it is an example of this type."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ivy"
+    }
+   }
   },
   {
    "number": 15,
@@ -323,7 +859,31 @@
     "text": "Cleaner who expects to get money without working",
     "enumeration": "7"
    },
-   "solution": "SPONGER"
+   "solution": "SPONGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cleaner",
+      "at": 0,
+      "meaning": "a person who wipes things down with a wet, absorbent pad"
+     },
+     {
+      "text": "who expects to get money without working",
+      "at": 8,
+      "meaning": "a scrounger, someone who lives off other people"
+     }
+    ],
+    "explanation": {
+     "surface": "A domestic help wants to be paid for doing nothing.",
+     "walkthrough": "The clue reads as one lazy employee; split it after the first word and each part stands alone.",
+     "definitionFit": "One sense is a person wiping surfaces with a soft wet pad; the other is a scrounger who lives off others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cleaner"
+    }
+   }
   },
   {
    "number": 16,
@@ -342,6 +902,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GASCOOKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oven not currently used",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oven not currently used",
+       "at": 0,
+       "note": "currently is about electric current, so this appliance runs on some other fuel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kitchen appliance is standing idle at the moment.",
+     "walkthrough": "'Currently' looks like 'at present', but it is a play on electric current: this one is not worked by electricity.",
+     "definitionFit": "This kitchen appliance burns fuel from a pipe and does not run on electric current."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "currently"
+    }
    }
   },
   {
@@ -356,7 +945,40 @@
     "text": "Get lean in order to be graceful",
     "enumeration": "7"
    },
-   "solution": "ELEGANT"
+   "solution": "ELEGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "graceful",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in order",
+       "at": 9,
+       "note": "to put things in order is to arrange them, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get lean",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lose weight and you will move beautifully.",
+     "walkthrough": "'In order to' reads as one phrase of purpose, but only its first two words are the signal.",
+     "definitionFit": "Both describe someone stylish and refined in movement or appearance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 18,
@@ -370,7 +992,35 @@
     "text": "Extremely important stations",
     "enumeration": "7"
    },
-   "solution": "TERMINI"
+   "solution": "TERMINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extremely important stations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Extremely important stations",
+       "at": 0,
+       "note": "extremely is taken literally, as at the extremes, so these stations are at the far points of a route"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some railway stops matter a great deal.",
+     "walkthrough": "'Extremely' looks like 'very', but it points to the extremities of a railway line.",
+     "definitionFit": "These are the stops at either end of a railway line, where journeys begin and finish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Extremely"
+    }
+   }
   },
   {
    "number": 19,
@@ -384,7 +1034,39 @@
     "text": "Crime that no tears can undo",
     "enumeration": "7"
    },
-   "solution": "TREASON"
+   "solution": "TREASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can undo",
+       "at": 20,
+       "note": "to undo something is to take it apart, so the letters come loose and are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no tears",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An offence is so terrible that weeping cannot put it right.",
+     "definitionFit": "Betraying one's country is a serious offence in law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "undo"
+    }
+   }
   },
   {
    "number": 19,
@@ -404,7 +1086,39 @@
      }
     ]
    },
-   "solution": "TIMELAG"
+   "solution": "TIMELAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "interval",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sorted",
+       "at": 9,
+       "note": "sorted means put into a particular arrangement, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get mail",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have the post organised during a break.",
+     "definitionFit": "Both mean the gap between one event and another that follows from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "interval"
+    }
+   }
   },
   {
    "number": 20,
@@ -418,7 +1132,30 @@
     "text": "Trendy clothes",
     "enumeration": "4"
    },
-   "solution": "GEAR"
+   "solution": "GEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trendy",
+      "at": 0,
+      "meaning": "in 1960s British slang, a word of approval for anything fashionable or excellent"
+     },
+     {
+      "text": "clothes",
+      "at": 7,
+      "meaning": "an informal word for what someone is wearing, or for an outfit"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is wearing fashionable outfits.",
+     "walkthrough": "The slang adjective belongs to 1960s Britain, when fashionable young people used it to praise things.",
+     "definitionFit": "It was 1960s British slang for fashionable, and is still an informal word for an outfit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trendy"
+    }
+   }
   },
   {
    "number": 21,
@@ -432,7 +1169,39 @@
     "text": "A right to be different from others",
     "enumeration": "5"
    },
-   "solution": "ALIEN"
+   "solution": "ALIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "different from others",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "right",
+       "at": 2,
+       "gives": "LIEN",
+       "note": "a lien is a legal right to keep someone's property until a debt is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone is entitled to be an individual.",
+     "walkthrough": "'Right' so often gives R that the legal term is easy to miss.",
+     "definitionFit": "Something strange or foreign in nature is unlike the things around it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 22,
@@ -445,6 +1214,30 @@
    "clue": {
     "text": "Advertising campaigns that should result in more money",
     "enumeration": "10"
+   },
+   "solution": "PROMOTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advertising campaigns",
+      "at": 0,
+      "meaning": "publicity drives to sell a product"
+     },
+     {
+      "text": "that should result in more money",
+      "at": 22,
+      "meaning": "moves up to a higher rank at work, which normally bring a rise in pay"
+     }
+    ],
+    "explanation": {
+     "surface": "A firm's publicity drives are expected to boost its income.",
+     "walkthrough": "The money looks like the profit from the advertising, but it is the bigger salary of someone moved up at work.",
+     "definitionFit": "Publicity drives are one sense; steps up to a better job, usually with higher pay, are the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "money"
+    }
    }
   },
   {
@@ -459,7 +1252,30 @@
     "text": "Brief period of enchantment",
     "enumeration": "5"
    },
-   "solution": "SPELL"
+   "solution": "SPELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brief period",
+      "at": 0,
+      "meaning": "a short stretch of time, as in a stretch of cold weather"
+     },
+     {
+      "text": "enchantment",
+      "at": 16,
+      "meaning": "magic words, or the effect they have"
+     }
+    ],
+    "explanation": {
+     "surface": "For a short time everything was magical.",
+     "walkthrough": "'Of' links two separate meanings, though the clue reads as one phrase.",
+     "definitionFit": "A short stretch, for example of cold weather, is one sense; a witch's magic formula is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "period"
+    }
+   }
   },
   {
    "number": 24,
@@ -473,7 +1289,49 @@
     "text": "Right-minded man's essay about love",
     "enumeration": "4"
    },
-   "solution": "TORY"
+   "solution": "TORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Right-minded man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "essay",
+       "at": 19,
+       "gives": "TRY",
+       "note": "to essay something is to attempt it"
+      },
+      {
+       "words": "love",
+       "at": 31,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensible fellow has written a piece on romance.",
+     "walkthrough": "'Right-minded' suggests sensible, but it points to right-wing politics: this is a supporter of Britain's Conservative Party. 'Essay' is a verb here, not a piece of writing.",
+     "definitionFit": "A supporter of the British Conservative Party has right-wing opinions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Right-minded"
+    }
+   }
   },
   {
    "number": 25,
@@ -487,7 +1345,35 @@
     "text": "A leader of opinion",
     "enumeration": "9"
    },
-   "solution": "EDITORIAL"
+   "solution": "EDITORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A leader of opinion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A leader of opinion",
+       "at": 0,
+       "note": "a leader is also the article in which a newspaper gives its own views"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody influences what the public thinks.",
+     "walkthrough": "'Leader' is the British newspaper term for the article that gives the paper's own view, so no person is involved.",
+     "definitionFit": "The article in which a newspaper states its own views is known in Britain as a leader."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 26,
@@ -501,7 +1387,35 @@
     "text": "Low joint where members meet",
     "enumeration": "5"
    },
-   "solution": "ANKLE"
+   "solution": "ANKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Low joint where members meet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Low joint where members meet",
+       "at": 0,
+       "note": "the joint is one in the body, low down, and the members are parts of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seedy club is a gathering place for its regulars.",
+     "walkthrough": "'Low joint' suggests a disreputable bar and 'members' its clientele, but each word also has an anatomical sense.",
+     "definitionFit": "It is the hinge near the bottom of the body, where the leg and foot come together."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "joint"
+    }
+   }
   },
   {
    "number": 27,
@@ -515,7 +1429,39 @@
     "text": "Canny sort of girl?",
     "enumeration": "5"
    },
-   "solution": "NANCY"
+   "solution": "NANCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 6,
+       "note": "to sort things is to arrange them, so the letters are put into another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canny",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is she a rather shrewd young woman?",
+     "definitionFit": "It is a female first name, so the definition is a general one covering many possibilities."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 28,
@@ -535,7 +1481,31 @@
      }
     ]
    },
-   "solution": "INGENERAL"
+   "solution": "INGENERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As a rule",
+      "at": 0,
+      "meaning": "usually, or for the most part"
+     },
+     {
+      "text": "where Army authority is vested",
+      "at": 11,
+      "meaning": "command of an army rests with its senior officer, so the authority lies inside that person"
+     }
+    ],
+    "explanation": {
+     "surface": "Military regulations say who holds command.",
+     "walkthrough": "'Rule' and 'authority' seem to share one military subject, but the opening phrase only means 'usually'.",
+     "definitionFit": "The phrase means usually; read literally, it places command within a high-ranking officer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rule"
+    }
+   }
   }
  ]
 }
