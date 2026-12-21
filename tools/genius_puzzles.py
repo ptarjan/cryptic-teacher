@@ -1461,13 +1461,25 @@ def assemble(number, pdf, post, date, url):
             # order (No 274): the clues go on the lights in turn. Lights left
             # over, a count off its light or a clue with none make it a
             # special, filed unsolved for the nightly solve.
+            # A post's answers go in on the grid the preamble's blacking makes
+            # (BLACKED); with none, or none read, it files unsolved as printed.
+            printed = pdf["grid"]
+            if post is not None and number in BLACKED and printed:
+                pdf["grid"] = blacked_grid(printed, BLACKED[number])
+                if pdf["grid"] is None:
+                    return None, ("grid unread", "a square the preamble blacks is a block already")
             why = in_number_order(pdf)
+            if why and pdf["grid"] is not printed:
+                pdf["grid"] = printed
+                why = in_number_order(pdf)
             if why:
                 return None, (HELD_JIGSAW, f"{len(pdf['unplaced'])} clues printed without numbers; "
                                            f"in number order: {why}")
             if pdf["unclued"] or pdf["loose"] or pdf["withheld"]:
                 if not pdf["preamble"]:
                     return None, ("preamble unread", "")
+                if post is not None:
+                    return assemble_placed(number, pdf, post, date, url)
                 return unsolved(number, pdf, date, url, withheld=pdf["withheld"],
                                 unclued=pdf["unclued"], loose=pdf["loose"])
         else:
@@ -2055,8 +2067,158 @@ def assemble_altered(number, pdf, post, date, url):
     return puzzle, None
 
 
+#: Squares ((x, y), 0-based) a Genius's preamble has the solver black out
+#: before the answers go in (No 274: "BLACK THREE SQUARES" spelt by its
+#: lettered answers). They join the extra block of the grid to the rest, so
+#: the answers shorter than their printed light (APE, DAD in a five-square
+#: run) and the extra puzzle's 7-square light for a five-letter answer all
+#: fit the grid as blacked. assemble_placed files that grid and refuses
+#: unless it makes every count exact.
+BLACKED = {274: ((9, 1), (9, 3), (14, 5))}
+#: The answers of lights the setter leaves unclued and the post gives only as
+#: pairs beside the clue answers that stand for them, "SNAKE - COBRA": each
+#: (clue answer, light answer), in the order of the unclued lights (across
+#: by number, then down). The post must print each pair, and the crossings
+#: must agree (No 274: the 5x5 extra puzzle, whose unchecked letters spell
+#: the preamble's LEAKY REASONS).
+ROUND_TWO = {
+    274: (("SNAKE", "COBRA"), ("YESES", "OKAYS"), ("REAPS", "EARNS"),
+          ("OUTBYE", "CLOSE"), ("BLEATER", "BAAER"), ("DONKEYS", "ASSES")),
+}
+POST_ROW = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.S)
+POST_CELL = re.compile(r"<td\b[^>]*>(.*?)</td>", re.S)
+#: The first clue of a split entry and the pointer at it: "(i) & (ii) Cleans
+#: round ... (6, split entry)" and "(ii) See (i) above (3)".
+SPLIT_LEAD = re.compile(r"\(i\)\s*(?:&|and)\s*\(ii\)")
+SPLIT_TAIL = re.compile(r"\(ii\)\s*See\s*\(i\)", re.I)
+#: The count's note, "(6, split entry)": the group of lights says so.
+SPLIT_NOTE = re.compile(r",\s*split entry\)\s*$")
+
+
+def _plain(html_text):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", html_text))).strip()
+
+
+def clue_key(text):
+    """A clue's letters and digits, for matching the paper's words to the post's."""
+    return re.sub(r"[^a-z0-9]", "", html.unescape(text or "").lower())
+
+
+def table_answers(rendered, clues):
+    """{first light: answer} for clues whose lights the post's table does not
+    number (its Clue No column prints "*"): each row's solution is read by
+    its clue's words, brackets taken out ("DAD(OES)" is DADOES)."""
+    rows = {}
+    for tr in POST_ROW.findall(rendered):
+        cells = POST_CELL.findall(tr)
+        if len(cells) != 3:
+            continue
+        letters = re.sub(r"[^A-Z]", "", _plain(cells[1]))
+        key = clue_key(_plain(cells[2].split("</p>")[0]))
+        if letters and key:
+            rows.setdefault(key, letters)
+    out = {}
+    for c in clues:
+        got = c["enumeration"] and rows.get(clue_key(c["clue"]))
+        if got:
+            out[c["lights"][0]] = got
+    return out
+
+
+def link_split_entry(pdf):
+    """Join a split entry's pointer clue ("(ii) See (i) above") to its lead's
+    lights, so the lead's whole answer is shared out by the lights' lengths.
+    None, or why it cannot be done."""
+    leads = [c for c in pdf["clues"] if SPLIT_LEAD.search(c["clue"])]
+    tails = [c for c in pdf["clues"] if SPLIT_TAIL.match(c["clue"])]
+    if len(leads) != len(tails):
+        return f"{len(leads)} split leads for {len(tails)} pointers"
+    lights = rg.light_cells(pdf["grid"])
+    for lead, tail in zip(leads, tails):
+        lead["lights"] = lead["lights"] + tail["lights"]
+        lead["clue"] = SPLIT_NOTE.sub(")", lead["clue"])
+        if clue_text.count_total(lead["enumeration"]) != sum(len(lights[l]) for l in lead["lights"]):
+            return f"{lead['lights'][0][0]} {lead['lights'][0][1]}: its count is not its lights' squares"
+        pdf["clues"] = [c for c in pdf["clues"] if c is not tail]
+        pdf["withheld"] = [c for c in pdf["withheld"] if c is not tail]
+    return None
+
+
+def assemble_placed(number, pdf, post, date, url):
+    """(puzzle, None) or (None, (class, why not)) for a Genius whose clues
+    print with no numbers (in_number_order put them on the lights) and whose
+    post lists the answers in a table with no numbers either: each light's
+    answer is the post's row for its clue. Lights left unclued take their
+    answer from ROUND_TWO; the grid is the one BLACKED makes, filed as that."""
+    fail = "a light's answer not read off the post"
+    if not pdf["preamble"]:
+        return None, ("preamble unread", "")
+    rendered = DASHES.sub("-", post["content"]["rendered"])
+    answers = table_answers(rendered, pdf["clues"])
+    why = link_split_entry(pdf)
+    if why:
+        return None, (fail, why)
+    lights = rg.light_cells(pdf["grid"])
+    unfound = [c["lights"][0] for c in pdf["clues"] if c["enumeration"] and c["lights"][0] not in answers]
+    if unfound:
+        return None, (fail, f"{len(unfound)} clues have no row in the post's table, {unfound[:3]}")
+    if any(c["enumeration"] and clue_text.count_total(c["enumeration"]) != sum(len(lights[l]) for l in c["lights"])
+           for c in pdf["clues"]):
+        return None, (fail, "a clue's count is not its lights' length")
+    unclued = pdf["unclued"]
+    extra = {}
+    if unclued:
+        pairs = ROUND_TWO.get(number)
+        text = DASHES.sub("-", _plain(rendered))
+        if not pairs or len(pairs) != len(unclued):
+            return None, (fail, f"{len(unclued)} unclued lights and no answers for them")
+        for light, (stand, word) in zip(unclued, pairs):
+            if (f"{stand} - {word}" not in text or stand not in answers.values()
+                    or len(word) != len(lights[light])):
+                return None, (fail, f"{stand} - {word} is not the post's pair for {light[0]} {light[1]}")
+            extra[light] = word
+    entries = fpp.entries_of(pdf, answers, pdf["grid"])
+    if entries is None:
+        return None, (fail, "an answer is not its lights' length")
+    entries += [{"number": n, "direction": d, "answer": extra[(n, d)], "clue": "Unclued",
+                 "enumeration": str(len(extra[(n, d)]))} for n, d in unclued]
+    rec = {"post_id": f"fifteensquared-{post['id']}", "link": post.get("link"),
+           "date": post["date"][:10], "series": CATEGORY, "number": number,
+           "setter": pdf["setter"], "entries": entries}
+    row = {"grid": pdf["grid"], "number": number, "how": pdf["origin"]}
+    puzzle, why = file_blog_puzzles.build(rec, row, SERIES, date, pdf["setter"], pairs=True)
+    if why:
+        return None, ("answers cross wrongly (entries altered)" if why == "answers disagree with the grid"
+                      else fail, why)
+    by = {(e["number"], e["direction"]): e for e in puzzle["entries"]}
+    for k in unclued:
+        by[k]["clue"] = {"missing": True}
+    printed_order(puzzle, pdf["clues"])
+    puzzle["preamble"] = pdf["preamble"]
+    puzzle["source"] = {"url": url, "gridOrigin": "published"}
+    blacked = BLACKED.get(number)
+    puzzle["solutions"]["check"] = (
+        f"grid and clues read from {pdf['origin']}; the clues print with no numbers and are put on the "
+        "lights in number order; each answer is the fifteensquared table's row for its clue"
+        + (f", the grid as the preamble's instruction blacks squares {', '.join(f'({x},{y})' for x, y in blacked)} "
+           "(0-based x, y)" if blacked else "")
+        + (", the unclued lights' answers the post's pairs for the clues that stand for them, "
+           "every crossing agreeing" if unclued else ""))
+    return puzzle, None
+
+
+def blacked_grid(grid, cells):
+    """`grid` with the squares (x, y) blocked, or None when one is blocked already."""
+    rows = [list(r) for r in grid]
+    for x, y in cells:
+        if rows[y][x] == "#":
+            return None
+        rows[y][x] = "#"
+    return ["".join(r) for r in rows]
+
+
 #: A preamble saying some lights have no clue.
-UNCLUED_SAID = re.compile(r"(?i)\bunclued|not clued|no clues?\b|without (?:a )?clues?")
+UNCLUED_SAID =re.compile(r"(?i)\bunclued|not clued|no clues?\b|without (?:a )?clues?")
 
 
 def unclued_lights(pdf):

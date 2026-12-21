@@ -726,6 +726,21 @@ check("a one-step change still takes its one step",
 check("steps that could be read two ways are refused",
       G.replacement_steps("AXB", "XAB"), None)
 
+# Genius 274: a post table that numbers no light (its Clue No column prints "*")
+# gives each answer by its clue's words; a split entry's pointer joins its lead;
+# the preamble's blacked squares make the grid the answers fit.
+table = ('<table><tr><th colspan="5">Across</th></tr>'
+         '<tr><td>*</td><td>DAD(OES)</td><td><i>(i) &amp; (ii) Cleans round plug (6, split entry)</i></p>'
+         '<p>D_OES around AD</td></tr>'
+         '<tr><td>*</td><td>AT SEA</td><td><i>Lost flower (2,3)</i></p><p>x</td></tr></table>')
+tclues = [{"lights": [(12, "across")], "clue": "(i) & (ii) Cleans round plug (6, split entry)", "enumeration": "6"},
+          {"lights": [(28, "down")], "clue": "Lost flower (2,3)", "enumeration": "2,3"}]
+check("a table's rows are read by clue words, brackets taken out",
+      G.table_answers(table, tclues), {(12, "across"): "DADOES", (28, "down"): "ATSEA"})
+grid = ["....#", ".....", "....."]
+check("blacking squares blocks them", G.blacked_grid(grid, [(1, 0), (4, 2)]), [".#..#", ".....", "....#"])
+check("a square blocked already is refused", G.blacked_grid(grid, [(4, 0)]), None)
+
 if fails:
     print(f"{fails} failed")
     sys.exit(1)
