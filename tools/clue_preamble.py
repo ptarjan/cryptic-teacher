@@ -209,14 +209,20 @@ def top_over(boxes, heading, window, med):
 def stack_over(words, heading, window):
     """[(y0, text)] the preamble's lines of one reader, top down (possibly none): `words` its (x0, y0, x1, y1, text) boxes,
     `heading` the (y0, y1, x0, x1, text) line of the ACROSS heading, `window` the (x0, x1) of the column it heads. A note
-    printed over both columns (full_width) stands where it has more lines than the heading column's stack."""
+    printed over both columns (full_width) stands where it has more lines than the heading column's stack. The note is
+    flush with the clue column (PREAMBLE_COLUMN) or, where none is, with the heading."""
+    return _stack_over(words, heading, window, True) or _stack_over(words, heading, window, False)
+
+
+def _stack_over(words, heading, window, column):
+    """stack_over's rule with the note's left edge the clue column's (`column`) or the heading's."""
     wx0, wx1 = window
     boxes = words
     # PREAMBLE_COLUMN: the note stands flush with the clue column (its numbers), not with the ACROSS heading, which may be
     # centred over the column; the column ends at the next column's clue numbers.
     below_all = [w for w in words if wx0 - 5 <= w[0] < wx1 and w[1] >= heading[1] - 2 and w[3] > w[1]]
     left = heading[2]
-    if len(below_all) >= 3:
+    if column and len(below_all) >= 3:
         med0 = statistics.median(w[3] - w[1] for w in below_all)
         cl = clue_left(boxes, heading, med0)
         if cl is not None and cl <= heading[2] + PRE_LEFT * med0:
@@ -238,7 +244,7 @@ def stack_over(words, heading, window):
         if gap < -0.5 * med:
             continue  # a twin box of the line taken (another crop of it)
         text = w[4].strip()
-        if (gap > WIDE_GAP * med or abs(w[0] - left) > PRE_LEFT * med
+        if (gap > (WIDE_GAP if column else PRE_GAP) * med or abs(w[0] - left) > PRE_LEFT * med
                 or not PRE_SIZE[0] * med <= w[3] - w[1] <= PRE_SIZE[1] * med
                 or gp.TITLE.search(text) or gp.NOTICE_START.search(text) or gp.FORM.match(text)
                 or ADDRESS.search(text) or CLUE_LINE.search(text) or not re.search(r"[A-Za-z]{2}", text)):
