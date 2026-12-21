@@ -62,7 +62,7 @@ moved("the puzzle page's code", fp(edit("def puzzle_page(puz, meta, prev_p, next
 same("render timing: _lap", fp(edit("    t[0] += now[0] - last[0]", "    t[0] += 0 + now[0] - last[0]")))
 same("render timing: _save_times", fp(edit('    _TIMES["jobs"] += 1', '    _TIMES["jobs"] += 1 + 0')))
 same("puzzle_page_job's reuse step", fp(edit('mark = _lap("reuse-check", mark)', 'mark = _lap("reuse-check", mark) or mark')))
-same("reuse_first", fp(edit("def reuse_first(n):", "def reuse_first(n, unused=None):")))
+same("reuse_first", fp(edit("def reuse_first(n, none_can=False):", "def reuse_first(n, none_can=False, unused=None):")))
 # A real edit to the code that writes a page re-renders every page.
 moved("render_page's code", fp(edit("    text = omit_end_tags(relative_links(page, PUZZLE_ROOT))\n    file_facts", "    text = omit_end_tags(relative_links(page, PUZZLE_ROOT)) + ' '\n    file_facts")))
 moved("a new signature on render_page", fp(edit("def render_page(i, mark):", "def render_page(i, mark, unused=None):")))

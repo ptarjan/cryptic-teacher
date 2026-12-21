@@ -3362,9 +3362,10 @@ def reused_from_store(i, key, again):
             showcase.with_meta(file_facts, meta.get(pid)), (key, hit, True, None))
 
 
-def reuse_first(n):
+def reuse_first(n, none_can=False):
     """[(index, result)] for the pages of 0..n-1 that reuse_page() can reuse,
-    and the indexes it cannot.
+    and the indexes it cannot. `none_can`: the store is another code's
+    (page_cache.by_other_code), so no page is asked.
 
     A warm cache reuses nearly every page, and in puzzle_page_job that costs
     more in the pipe than in the check: each result carries the page's clue
@@ -3379,6 +3380,8 @@ def reuse_first(n):
     checks decide, so the same files come out."""
     if n:
         reuse_verdict(0)  # the lazy tables (assets, abbreviations), once, before the fork
+    if none_can:
+        return {}, list(range(n))
     got, missed = {}, []
     for i, verdict in enumerate(parallel.pmap(reuse_verdict, range(n), chunksize=256)):
         if verdict is None:
@@ -3633,7 +3636,7 @@ def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
     _PAGES = solved, series_neighbours(stubs), meta, check, fp, stored
     keep, reused, why = {}, 0, collections.Counter()
     if first:
-        got, missed = reuse_first(len(solved))
+        got, missed = reuse_first(len(solved), page_cache.by_other_code(fp))
         took("the reuse check", started)
         CARRIED_FILE.unlink(missing_ok=True)
         if limit is not None and not check and fp:

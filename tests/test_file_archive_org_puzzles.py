@@ -3530,6 +3530,9 @@ check("a second edition of the item has a different url",
       True, url != f.PAGE_URL.format(edition="NewsUK1993UKEnglish/Jan%2018%201993%2C%20The%20Times%2C%20%2364545%2C%20UK%20%28en%29", leaf=17))
 (scan_root / "puzzles" / "times" / "1993" / "times-19129.json").write_text(
     json.dumps({"date": "1993-01-16", "source": {"url": url}}))
+# The checkout's own puzzles, parsed by the cases above: the cases here empty the store as a new process would, and
+# each time the ~14k Times files were parsed again by the next case to ask (8 s, twice).
+real_held = dict(f._HELD)
 real_root, f.ROOT = f.ROOT, scan_root
 check("a scan page held under another number that day is refused, naming both",
       True, "19130" in (f.same_scan(19130, url, D("1993-01-16"), "times") or "")
@@ -3581,6 +3584,7 @@ check("outside held_once the new listing stands, and stays one object",
 (scan_root / "puzzles" / "times" / "1993" / "times-19132.json").unlink()
 f._HELD_LISTED.clear()
 f.ROOT = real_root
+f._HELD.update(real_held)
 
 # solution_sources links an edition again only when the filed puzzles in its
 # hosted_window differ: one filed months away reuses the last link, one the
@@ -5030,6 +5034,7 @@ check("an edition removed whole and laid out again without pages.json is gone (i
 hp = Path(os.environ["TMP"]) / "heldroot"
 (hp / "puzzles" / "zz" / "1999").mkdir(parents=True)
 (hp / "puzzles" / "zz" / "1999" / "zz-1.json").write_text('{"date": "1999-01-01"}')
+real_held = dict(f._HELD)  # as above
 real_root, f.ROOT = f.ROOT, hp
 f._HELD_NOW.files = {}
 before = f.held_files("zz")
@@ -5110,6 +5115,7 @@ check("a moved folder is listed again alone, the others' entries kept",
       (base + [4, 5, 6], datetime.date(2000, 1, 6), ["2000"]),
       (sorted(moved), moved[6][0], [n for n in listed if n != "zz"]))  # "zz" is the series folder's own listing
 f.ROOT = real_root
+f._HELD.update(real_held)
 # plan() lists a settled dir once (dir_cache.seen): a replaced file, a new edition or
 # a moved ledger row each make an edition due again; a fresh dir is not kept.
 import scan_queue, time

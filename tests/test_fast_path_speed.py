@@ -60,6 +60,19 @@ assert not skip(5, fp, {}), "a local build always writes"
 assert not skip(5, fp, {**env, "PAGE_STORE_MATCHED": ""}), "no restored store: written"
 assert not skip(5, fp, {**env, "PAGE_STORE_SKIP_UP_TO": ""}), "no bar named: written"
 
+# --- by_other_code(): the restored store can hold no page of this build only when its key names another fingerprint.
+other = page_cache.by_other_code
+assert other("c" * 64, env), "a store of another fingerprint: no key of it is a page's of this build"
+assert not other(fp, env), "the store of this fingerprint is asked page by page"
+assert not other(fp, {}) and not other(None, env), "nothing said of the store, or no fingerprint: asked"
+asked = []
+kept_verdict, b.reuse_verdict = b.reuse_verdict, lambda i: asked.append(i)
+try:
+    assert b.reuse_first(3, none_can=True) == ({}, [0, 1, 2]), "every page is left to carry or render"
+finally:
+    b.reuse_verdict = kept_verdict
+assert asked == [0], "one page is asked, for the tables the workers share, and no other"
+
 # --- gzip_shim(): reads only a shim newer than its .gz.
 with tempfile.TemporaryDirectory() as d:
     src = Path(d)

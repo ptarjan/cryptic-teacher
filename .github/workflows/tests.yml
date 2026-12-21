@@ -429,6 +429,9 @@ jobs:
         run: |
           bash tools/cache_bg.sh wait restore pages heads cards
           node tools/smoke_run.js plan --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 --first "$RUNNER_TEMP/changed-puzzles" > "$RUNNER_TEMP/first-ids"
+          # Names the code the restored pages were made by (page_cache.by_other_code).
+          PAGE_STORE_MATCHED=$(bash tools/cache_bg.sh output pages cache-matched-key)
+          export PAGE_STORE_MATCHED
           python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$RUNNER_TEMP/first-ids"
       # What of the smoke test reads the pages; the `smoke` job runs all the rest of it.
       - name: Run the built-page checks and the social-card test

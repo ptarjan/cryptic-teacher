@@ -247,6 +247,15 @@ def load():
         return {}
 
 
+def by_other_code(fp, env=os.environ):
+    """Whether the restored store was made under another page fingerprint than `fp`: then none of its
+    keys can be a page's of this build (build_seo_pages.page_key hashes the fingerprint first), and
+    asking page by page is ~20 s spent on a known no. PAGE_STORE_MATCHED is the restored cache's key,
+    which names the fingerprint; unset (a local build), the pages are asked."""
+    matched = env.get("PAGE_STORE_MATCHED", "")
+    return bool(matched and fp and fp not in matched)
+
+
 def may_skip_save(rendered, fp, env=os.environ):
     """Whether the store on disk, the one this run restored, may stand in for
     this run's: the deploy's fast path leaves it unwritten (~11s of the page
