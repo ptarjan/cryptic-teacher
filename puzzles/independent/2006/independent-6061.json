@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -593,7 +594,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Diagram shows duck C and okra pulp, oddly, A IVIE IN R in quiche",
+    "text": "Diagram shows duck and okra pulp, oddly, in quiche",
     "enumeration": "5,4",
     "separators": [
      {
@@ -603,10 +604,68 @@
     ]
    },
    "solution": "FLOORPLAN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Diagram shows duck C and okra pulp, oddly, A IVIE IN R in quiche': OCR garble 'C' and 'A IVIE IN R' (wordplay O + OR + PL in FLAN needs 'Diagram shows duck and okra pulp, oddly, in quiche'); no scan, search found nothing",
-    "clue": "Diagram shows duck C and okra pulp, oddly, A IVIE IN R in quiche",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diagram",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 41,
+       "note": "in tells you that something goes inside another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quiche",
+       "at": 44,
+       "gives": "FLAN",
+       "note": "a quiche is a savoury flan"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "duck",
+         "at": 14,
+         "gives": "O",
+         "note": "a duck is a score of nought in cricket, written O"
+        },
+        {
+         "op": "alternate",
+         "indicators": [
+          {
+           "text": "oddly",
+           "at": 34,
+           "note": "oddly points to the odd positions, so take the first, third, fifth letters and so on"
+          }
+         ],
+         "parts": [
+          {
+           "words": "okra pulp",
+           "at": 23
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chart of ingredients reveals a strange filling of poultry and mashed vegetable in a savoury tart.",
+     "walkthrough": "'Oddly' reads as a comment on the peculiar recipe, but it is a precise instruction about which letters to use. The duck is a batsman's nought.",
+     "definitionFit": "An architect's drawing of the layout of rooms is a kind of diagram."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "oddly"
+    }
    }
   },
   {

@@ -49,11 +49,17 @@
     "answer": "MINUSSIGNS",
     "sure": 97,
     "flag": false
+   },
+   "13-down": {
+    "answer": "LIMP",
+    "sure": 98,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -786,17 +792,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Move with difficulty, Tuesday's soluti though not stiff",
-    "enumeration": "4",
-    "asPrinted": [
-     "soluti"
-    ]
+    "text": "Move with difficulty, though not stiff",
+    "enumeration": "4"
    },
    "solution": "LIMP",
-   "annotationWithheld": {
-    "why": "Held as \"Move with difficulty, Tuesday's soluti though not stiff\": a neighbouring heading (Tuesday's solution) ran into the clue; no scan to confirm the printed text",
-    "clue": "Move with difficulty, Tuesday's soluti though not stiff",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move with difficulty",
+      "at": 0,
+      "meaning": "to walk lamely, as with an injured leg"
+     },
+     {
+      "text": "not stiff",
+      "at": 29,
+      "meaning": "floppy or drooping, like a lettuce leaf past its best"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone struggles to get about even though their joints are perfectly supple.",
+     "walkthrough": "'Stiff' suggests aching joints, which would explain the difficulty in moving; the second half is really about something floppy.",
+     "definitionFit": "To hobble is to walk with difficulty, and something floppy has no stiffness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stiff"
+    }
    }
   },
   {
@@ -1167,14 +1188,71 @@
    },
    "length": 7,
    "clue": {
-    "text": "Bridge ace in six diamonds usually cashes STEAL trumps initially",
+    "text": "Bridge ace in six diamonds usually cashes trumps initially",
     "enumeration": "7"
    },
    "solution": "VIADUCT",
-   "annotationWithheld": {
-    "why": "Held as \"Bridge ace in six diamonds usually cashes STEAL trumps initially\": STEAL is from a neighbouring solution grid and breaks the initials; no scan to confirm",
-    "clue": "Bridge ace in six diamonds usually cashes STEAL trumps initially",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bridge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "six",
+       "at": 14,
+       "gives": "VI",
+       "note": "VI is the Roman numeral for six"
+      },
+      {
+       "words": "ace",
+       "at": 7,
+       "gives": "A",
+       "note": "A is the abbreviation for ace on a playing card"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 49,
+         "note": "initially means at the start, so only the opening letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "diamonds",
+         "at": 18
+        },
+        {
+         "words": "usually",
+         "at": 27
+        },
+        {
+         "words": "cashes",
+         "at": 35
+        },
+        {
+         "words": "trumps",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge player holding an ace in a six-diamond contract tends to draw trumps early.",
+     "walkthrough": "Every word belongs to the card table, so 'Bridge' looks like the game; it is the kind that carries a road or railway.",
+     "definitionFit": "A long arched structure carrying a road or railway across a valley is a type of bridge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bridge"
+    }
    }
   },
   {

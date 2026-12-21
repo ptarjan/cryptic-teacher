@@ -78,7 +78,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -90,14 +91,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Bats go mad, using a trick 9 that's difficult to under- 50",
+    "text": "Bats go mad, using a trick that's difficult to understand",
     "enumeration": "8"
    },
    "solution": "ABSTRUSE",
-   "annotationWithheld": {
-    "why": "Held as 'Bats go mad, using a trick 9 that's difficult to under- 50': the OCR cuts the last word of the definition after 'under-' and adds stray numbers; no scan to restore it.",
-    "clue": "Bats go mad, using a trick 9 that's difficult to under- 50",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "difficult to understand",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "using",
+       "at": 13,
+       "note": "using means employing something further, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "go mad",
+         "at": 5,
+         "note": "going mad suggests wild disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bats",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a trick",
+       "at": 19,
+       "gives": "RUSE",
+       "note": "a ruse is a cunning trick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flying creatures are driven crazy by a baffling stunt.",
+     "walkthrough": "'Bats' and 'mad' go together as slang for crazy, but only one of them is an instruction; the other supplies letters.",
+     "definitionFit": "Something obscure or hard to follow, such as a dense argument, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Bats"
+    }
    }
   },
   {
@@ -303,14 +351,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "the abolition of a statute.",
+    "text": "Ring the bell again to mark the abolition of a statute",
     "enumeration": "6"
    },
    "solution": "REPEAL",
-   "annotationWithheld": {
-    "why": "Held as 'the abolition of a statute': the OCR lost the start of the clue, which held the wordplay; only the definition is left and there is no scan.",
-    "clue": "the abolition of a statute.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mark the abolition of a statute",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "again",
+       "at": 14,
+       "gives": "RE",
+       "note": "re- is a prefix meaning again, as in redo"
+      },
+      {
+       "words": "Ring the bell",
+       "at": 0,
+       "gives": "PEAL",
+       "note": "to peal is to ring, as church bells do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bells are rung a second time to celebrate a law being scrapped.",
+     "walkthrough": "The celebration is a disguise: the ringing and the repetition are two pieces, with the prefix for 'again' going first.",
+     "definitionFit": "To revoke a law formally is to declare that it is abolished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
    }
   },
   {
