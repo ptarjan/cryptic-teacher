@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "PROSCRIBES",
    "2-down": "REAL",
@@ -47,8 +47,33 @@
    "27-across": "OVEREATING",
    "28-across": "TEAR",
    "29-across": "EQUESTRIAN"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "BELL",
+    "sure": 93,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "FRONTSEATS",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "PLATEN",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "NOTES",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +87,41 @@
     "text": "Banishes although apparently in sympathy with the writers",
     "enumeration": "10"
    },
-   "solution": "PROSCRIBES"
+   "solution": "PROSCRIBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Banishes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "although apparently in sympathy with",
+       "at": 9,
+       "gives": "PRO",
+       "note": "someone in sympathy with a cause is pro it"
+      },
+      {
+       "words": "the writers",
+       "at": 46,
+       "gives": "SCRIBES",
+       "note": "scribes are people who write, especially copyists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sends people away despite seeming to be on the side of the authors.",
+     "walkthrough": "The sympathy is only apparent: the prefix really has nothing to do with being in favour, since the whole word is hostile.",
+     "definitionFit": "In Roman times this meant publishing someone's name as an outlaw, hence condemning or exiling them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sympathy"
+    }
+   }
   },
   {
    "number": 2,
@@ -76,7 +135,30 @@
     "text": "Genuine one for a numismatist",
     "enumeration": "4"
    },
-   "solution": "REAL"
+   "solution": "REAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Genuine",
+      "at": 0,
+      "meaning": "authentic, not fake"
+     },
+     {
+      "text": "one for a numismatist",
+      "at": 8,
+      "meaning": "a numismatist collects coins, and this is an old Spanish one"
+     }
+    ],
+    "explanation": {
+     "surface": "A coin collector is offered an authentic specimen.",
+     "walkthrough": "It reads as one phrase about an authentic coin. Cut it after 'Genuine' and the second half is a particular coin, once used in Spain.",
+     "definitionFit": "Something authentic is not fake, and a coin collector might own the old Spanish silver coin of the same spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Genuine"
+    }
+   }
   },
   {
    "number": 3,
@@ -90,7 +172,41 @@
     "text": "Soaked bread, giving a mouthful to the favourite",
     "enumeration": "6"
    },
-   "solution": "SIPPET"
+   "solution": "SIPPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soaked bread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a mouthful",
+       "at": 21,
+       "gives": "SIP",
+       "note": "a sip is a small mouthful of drink"
+      },
+      {
+       "words": "the favourite",
+       "at": 35,
+       "gives": "PET",
+       "note": "a pet is a favourite, as in teacher's pet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feeds a morsel of wet bread to the best-loved animal.",
+     "walkthrough": "The mouthful is of drink, though the surface suggests food.",
+     "definitionFit": "It is a small piece of bread or toast dipped in soup, gravy or milk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "favourite"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +226,29 @@
      }
     ]
    },
-   "solution": "RUNDOWN"
+   "solution": "RUNDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speak disparagingly",
+      "at": 0,
+      "meaning": "to criticise or belittle someone or something"
+     },
+     {
+      "text": "out of sorts?",
+      "at": 25,
+      "meaning": "in poor health or low in energy"
+     }
+    ],
+    "explanation": {
+     "surface": "A person who feels off colour makes rude remarks about others.",
+     "walkthrough": "The enumeration suits the verb of the first half; the adjective in the second is usually joined with a hyphen.",
+     "definitionFit": "To belittle someone is to do this to them, and a tired, unwell person is said to be in this state."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -123,6 +261,35 @@
    "clue": {
     "text": "One of many which contribute to the resounding success of 10 across",
     "enumeration": "4"
+   },
+   "solution": "BELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of many which contribute to the resounding success of 10 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of many which contribute to the resounding success of 10 across",
+       "at": 0,
+       "note": "'resounding' is literal, ringing out, and the answer to 10 across is where the sound comes from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of a large team helps to bring about a great triumph.",
+     "walkthrough": "'Resounding success' is a stock phrase for a great triumph, but here something truly resounds. Solve 10 across first.",
+     "definitionFit": "It is a metal instrument that rings out from a tower, usually as one of a set."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "resounding"
+    }
    }
   },
   {
@@ -137,7 +304,33 @@
     "text": "Doubt the innocence of his actions?",
     "enumeration": "7"
    },
-   "solution": "SUSPECT"
+   "solution": "SUSPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doubt the innocence of his actions?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Doubt the innocence of his actions?",
+       "at": 0,
+       "note": "the clue gives the verb, to think someone guilty, and 'his' hints at the man the police have in mind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders whether a man's behaviour was as harmless as it looks.",
+     "walkthrough": "The clue is close to a plain definition of the verb; the noun, a person the police are looking at, lies behind 'his'.",
+     "definitionFit": "To think that someone may be guilty is to question whether their conduct was blameless."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +354,34 @@
      }
     ]
    },
-   "solution": "WENTTOOFAR"
+   "solution": "WENTTOOFAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exceeded the bounds of decorum perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exceeded the bounds of decorum perhaps",
+       "at": 0,
+       "note": "bounds are limits, and passing them is pictured as travelling beyond a proper stopping place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone behaved in a way that polite society would not accept.",
+     "walkthrough": "'Perhaps' is there because the limits overstepped need not be those of good manners.",
+     "definitionFit": "The idiom describes someone who overstepped the limits of acceptable behaviour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bounds"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,6 +400,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FRONTSEATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may at least provide their occupants with a chance to stretch their legs!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may at least provide their occupants with a chance to stretch their legs!",
+       "at": 0,
+       "note": "stretching the legs is literal here, extending them while sitting, not going for a walk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some cramped places let the people in them go out for a stroll.",
+     "walkthrough": "'Stretch their legs' normally means take a walk, but these occupants stay put. With no row ahead of them, there is space for their feet.",
+     "definitionFit": "In a theatre or a car, these places have no row directly ahead, so there is more legroom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stretch"
+    }
    }
   },
   {
@@ -194,7 +443,32 @@
     "text": "Dread",
     "enumeration": "4"
    },
-   "solution": "FEAR"
+   "solution": "FEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dread",
+       "at": 0,
+       "note": "a bare synonym clue: the word can be a noun, terror, or a verb, to be afraid of"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay here, only a one-word synonym, so the crossing letters have to confirm it.",
+     "definitionFit": "Both name the feeling of being frightened, and both also work as verbs meaning to be afraid of."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +482,35 @@
     "text": "They may stand aloof from the churches, yet brazenly convey messages for them",
     "enumeration": "10"
    },
-   "solution": "CAMPANILES"
+   "solution": "CAMPANILES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may stand aloof from the churches, yet brazenly convey messages for them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may stand aloof from the churches, yet brazenly convey messages for them",
+       "at": 0,
+       "note": "'aloof' is physical, standing apart from the building, and 'brazenly' is taken literally as 'by means of brass or bronze'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Haughty people keep away from church but shamelessly pass on its messages.",
+     "walkthrough": "The clue sounds like a description of cheeky outsiders. Read 'aloof' as detached and 'brazenly' as made of metal, and they are structures that call people to worship.",
+     "definitionFit": "These are bell towers, especially Italian ones, usually built separately from the church they serve."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brazenly"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,6 +523,35 @@
    "clue": {
     "text": "It's essential, if a typist is to make a good impression",
     "enumeration": "6"
+   },
+   "solution": "PLATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's essential, if a typist is to make a good impression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's essential, if a typist is to make a good impression",
+       "at": 0,
+       "note": "the impression is the mark struck on paper by a typewriter key, not the effect on an employer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office worker needs a certain quality to impress the boss.",
+     "walkthrough": "It suggests smartness or speed, but what is wanted is a part of the typewriter.",
+     "definitionFit": "This is the roller in a typewriter that backs the paper while the keys strike it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "impression"
+    }
    }
   },
   {
@@ -235,7 +566,30 @@
     "text": "Kind of satellite found in Montgomery?",
     "enumeration": "7"
    },
-   "solution": "NEWTOWN"
+   "solution": "NEWTOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of satellite",
+      "at": 0,
+      "meaning": "a planned settlement built to take the overspill of a big city"
+     },
+     {
+      "text": "found in Montgomery?",
+      "at": 18,
+      "meaning": "a place in the old Welsh county of Montgomeryshire, on the River Severn"
+     }
+    ],
+    "explanation": {
+     "surface": "A spacecraft of some sort turns up in Alabama, or with a field marshal.",
+     "walkthrough": "'Satellite' suggests space, and 'Montgomery' the general or the city in Alabama. Here it is the old county in Wales.",
+     "definitionFit": "Britain's planned post-war settlements were satellites of large cities, and a Welsh market community in Montgomeryshire has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "satellite"
+    }
+   }
   },
   {
    "number": 12,
@@ -249,7 +603,48 @@
     "text": "What made him so prominent? Not skill, seemingly",
     "enumeration": "10"
    },
-   "solution": "NOTABILITY"
+   "solution": "NOTABILITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What made him so prominent?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "seemingly",
+       "at": 39,
+       "note": "seemingly warns that this is only how it looks when the pieces are read one after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not",
+       "at": 28,
+       "gives": "NOT",
+       "note": "the word is used just as it stands"
+      },
+      {
+       "words": "skill",
+       "at": 32,
+       "gives": "ABILITY",
+       "note": "ability is skill or talent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People wonder how a man with no evident talent became so famous.",
+     "walkthrough": "The two pieces seem to deny any talent, though the whole word has no such meaning; that is the point of 'seemingly'.",
+     "definitionFit": "Fame or distinction is what makes a person prominent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -269,7 +664,34 @@
      }
     ]
    },
-   "solution": "WINTERWEAR"
+   "solution": "WINTERWEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But it may appear to be quite fashionable in August!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But it may appear to be quite fashionable in August!",
+       "at": 0,
+       "note": "think of clothes that seem wrong for a British summer month, yet may be in fashion then"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something surprising is all the rage at the height of summer.",
+     "walkthrough": "August is summer in Britain, but the cold season south of the equator, and fashion houses also show their cold-weather collections well ahead.",
+     "definitionFit": "Warm coats and the like seem out of season in August, yet the fashion trade may be showing them then."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "August"
+    }
+   }
   },
   {
    "number": 14,
@@ -283,7 +705,31 @@
     "text": "Keys taken by students",
     "enumeration": "5"
    },
-   "solution": "NOTES"
+   "solution": "NOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keys",
+      "at": 0,
+      "meaning": "the parts of a piano that are pressed, named by the sounds they give"
+     },
+     {
+      "text": "taken by students",
+      "at": 5,
+      "meaning": "things jotted down during a lecture"
+     }
+    ],
+    "explanation": {
+     "surface": "Some undergraduates have walked off with the means of opening the door.",
+     "walkthrough": "'Keys' suggests door keys and 'taken' suggests theft; the keys are on a piano, and the taking is done with a pen.",
+     "definitionFit": "Piano keys are named by the musical sounds they play, and students at a lecture write these down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Keys"
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +743,30 @@
     "text": "Trains to be groups of disciples",
     "enumeration": "7"
    },
-   "solution": "SCHOOLS"
+   "solution": "SCHOOLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trains",
+      "at": 0,
+      "meaning": "a verb here: drills or teaches"
+     },
+     {
+      "text": "groups of disciples",
+      "at": 13,
+      "meaning": "the followers of a particular thinker or artist, taken together"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is preparing people to become bands of followers.",
+     "walkthrough": "'Trains' could be railway stock, but it is the verb.",
+     "definitionFit": "To train someone is to educate them, and the followers of a master, such as a painter or philosopher, are known collectively by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trains"
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +780,40 @@
     "text": "Cut off a bad serve",
     "enumeration": "5"
    },
-   "solution": "SEVER"
+   "solution": "SEVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a bad",
+       "at": 8,
+       "note": "something bad has gone wrong, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "serve",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tennis player's poor delivery is intercepted.",
+     "walkthrough": "The tennis is only on the surface: 'serve' matters for its letters, not its meaning.",
+     "definitionFit": "To cut something off completely, such as a limb or a link, is to separate it from the rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "serve"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +827,34 @@
     "text": "Piece of music ideal for the Muses to play?",
     "enumeration": "5"
    },
-   "solution": "NONET"
+   "solution": "NONET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piece of music ideal for the Muses to play?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Piece of music ideal for the Muses to play?",
+       "at": 0,
+       "note": "what matters is how many Muses there were in Greek myth, since each needs a part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Greek goddesses of the arts look for something suitable to perform.",
+     "walkthrough": "The Muses were nine sister goddesses of the arts, so the piece needs nine players.",
+     "definitionFit": "It is a composition for nine performers, exactly the number of the Muses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "ideal"
+    }
+   }
   },
   {
    "number": 17,
@@ -338,6 +867,41 @@
    "clue": {
     "text": "A Canton guild that is partly a secret society",
     "enumeration": "4"
+   },
+   "solution": "TONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a secret society",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "that is partly",
+       "at": 15,
+       "note": "partly says that only a portion of the words just given is wanted, taken as a continuous run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A Canton guild",
+       "at": 0,
+       "gives": "TONG"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Chinese trade association doubles as an underground organisation.",
+     "walkthrough": "The clue nearly describes the answer as a whole, since these societies are Chinese.",
+     "definitionFit": "It is a Chinese secret association, often linked with organised crime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "partly"
+    }
    }
   },
   {
@@ -352,7 +916,40 @@
     "text": "Possibly the fate of an international trading organisation",
     "enumeration": "4"
    },
-   "solution": "EFTA"
+   "solution": "EFTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an international trading organisation",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 0,
+       "note": "possibly suggests one of several ways things could turn out, so the letters may be set in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fate",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A world trade body may be facing its end.",
+     "walkthrough": "The trading body is the European Free Trade Association, founded in 1960 with Britain as a member, and topical in the 1960s.",
+     "definitionFit": "The initials stand for European Free Trade Association, a group of countries that trade without tariffs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fate"
+    }
+   }
   },
   {
    "number": 19,
@@ -366,7 +963,43 @@
     "text": "Have great fun putting back the entire bar!",
     "enumeration": "5"
    },
-   "solution": "REVEL"
+   "solution": "REVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have great fun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "putting back",
+       "at": 15,
+       "note": "putting something back sends it the other way, so what follows is written from its end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the entire bar",
+       "at": 28,
+       "gives": "LEVER",
+       "note": "a lever is a bar used for prising or lifting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Merrymakers have a wonderful time drinking a pub dry.",
+     "walkthrough": "'Putting back' suggests knocking back drinks and 'bar' a pub's stock, but the bar is a tool for prising.",
+     "definitionFit": "To make merry in a lively, noisy way is to enjoy oneself greatly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 19,
@@ -380,7 +1013,40 @@
     "text": "Again obtain probate, and rebuke",
     "enumeration": "7"
    },
-   "solution": "REPROVE"
+   "solution": "REPROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rebuke",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Again",
+       "at": 0,
+       "gives": "RE",
+       "note": "re- is the prefix meaning again"
+      },
+      {
+       "words": "obtain probate",
+       "at": 6,
+       "gives": "PROVE",
+       "note": "to prove a will is to obtain probate of it, establishing that it is valid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a will validated a second time and gives a telling-off.",
+     "walkthrough": "Probate is the official certificate that a will is valid; lawyers use an everyday verb for obtaining it.",
+     "definitionFit": "To rebuke someone is to scold them or express disapproval of what they did."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -394,7 +1060,35 @@
     "text": "But early ones often fall behind in the long run",
     "enumeration": "7"
    },
-   "solution": "LEADERS"
+   "solution": "LEADERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But early ones often fall behind in the long run",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But early ones often fall behind in the long run",
+       "at": 0,
+       "note": "the long run is literal, a distance race, and not just the idiom for 'eventually'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who start promptly tend to lose out eventually.",
+     "walkthrough": "'In the long run' looks like the idiom for 'eventually', but think of a marathon and those who set off too fast.",
+     "definitionFit": "Runners at the head of the field early in a long race are often overtaken before the finish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 21,
@@ -408,7 +1102,31 @@
     "text": "Means of crushing insects?",
     "enumeration": "7"
    },
-   "solution": "BEETLES"
+   "solution": "BEETLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means of crushing",
+      "at": 0,
+      "meaning": "heavy wooden mallets used for ramming, pounding or crushing"
+     },
+     {
+      "text": "insects?",
+      "at": 18,
+      "meaning": "creatures with hard wing cases, such as ladybirds"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody wants a way to squash bugs.",
+     "walkthrough": "It reads as one phrase about squashing bugs. Cut it before 'insects': the crushing tools are heavy mallets.",
+     "definitionFit": "The same word names heavy pounding mallets and the hard-shelled order of insects that includes ladybirds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crushing"
+    }
+   }
   },
   {
    "number": 22,
@@ -422,7 +1140,30 @@
     "text": "Accounts for last week's bangs perhaps!",
     "enumeration": "7"
    },
-   "solution": "REPORTS"
+   "solution": "REPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accounts",
+      "at": 0,
+      "meaning": "descriptions of events, as given by a journalist or witness"
+     },
+     {
+      "text": "last week's bangs perhaps!",
+      "at": 13,
+      "meaning": "the noises made by explosions, such as fireworks or guns"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone explains the explosions heard a few days ago.",
+     "walkthrough": "'Accounts for' looks like a verb meaning explains; split it, and 'Accounts' is a noun while 'for' is only a joining word.",
+     "definitionFit": "Written or spoken statements of what happened share this name with the loud noises of guns or fireworks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Accounts"
+    }
+   }
   },
   {
    "number": 23,
@@ -436,7 +1177,46 @@
     "text": "He may tend to talk down to his listeners from a platform or a hill",
     "enumeration": "6"
    },
-   "solution": "ORATOR"
+   "solution": "ORATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may tend to talk down to his listeners from a platform",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 58,
+       "gives": "OR",
+       "note": "the word is used just as it stands"
+      },
+      {
+       "words": "a",
+       "at": 61
+      },
+      {
+       "words": "hill",
+       "at": 63,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, a word used especially in Devon and Cornwall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A condescending speaker addresses a crowd from a stage or high ground.",
+     "walkthrough": "The hill seems to be another place to speak from, but it belongs to the wordplay. 'Talk down' is literal: the speaker is standing higher than the audience.",
+     "definitionFit": "A public speaker often stands on a raised stage, and so literally talks down to the audience."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 24,
@@ -450,7 +1230,35 @@
     "text": "In case he may be an Admiralty expert",
     "enumeration": "6"
    },
-   "solution": "LAWYER"
+   "solution": "LAWYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In case he may be an Admiralty expert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In case he may be an Admiralty expert",
+       "at": 0,
+       "note": "the case is one heard in court, and Admiralty is a branch of the courts' work dealing with ships"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes precautions in the event that a man is a naval specialist.",
+     "walkthrough": "'In case' sounds like 'lest', and 'Admiralty' like the navy's headquarters. Admiralty is also the area of law covering shipping disputes.",
+     "definitionFit": "A barrister or solicitor works on court cases and may specialise in maritime law, known as Admiralty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 25,
@@ -464,7 +1272,41 @@
     "text": "Help erudition in a land where …",
     "enumeration": "4"
    },
-   "solution": "PERU"
+   "solution": "PERU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a land where …",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says that what is wanted lies inside the words just given, as a continuous run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Help erudition",
+       "at": 0,
+       "gives": "PERU"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to support learning in a foreign country.",
+     "walkthrough": "The dots lead into the next clue, where the land is the home of the native ruler.",
+     "definitionFit": "It is a country on the Pacific coast of South America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Help"
+    }
+   }
   },
   {
    "number": 26,
@@ -478,7 +1320,33 @@
     "text": "… he was a native ruler",
     "enumeration": "4"
    },
-   "solution": "INCA"
+   "solution": "INCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he was a native ruler",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "he was a native ruler",
+       "at": 2,
+       "note": "the dots carry on from the previous clue, so the ruler belonged to the land clued there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone once governed the people of his own land.",
+     "walkthrough": "The clue is a plain description; the dots matter, since the land of the previous clue tells you which ruler.",
+     "definitionFit": "This was the title of the emperor who governed much of the Andes before the Spanish conquest."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -492,7 +1360,34 @@
     "text": "Taking in too much at a time",
     "enumeration": "10"
    },
-   "solution": "OVEREATING"
+   "solution": "OVEREATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking in too much at a time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taking in too much at a time",
+       "at": 0,
+       "note": "taking in is meant physically, as swallowing, rather than understanding or deceiving"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student tries to absorb more information than the mind can hold.",
+     "walkthrough": "'Taking in' suggests absorbing facts, but it is food that goes in.",
+     "definitionFit": "Someone who consumes more food than is good for them at one sitting is doing this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Taking"
+    }
+   }
   },
   {
    "number": 28,
@@ -506,7 +1401,35 @@
     "text": "It may well and truly show sorrow",
     "enumeration": "4"
    },
-   "solution": "TEAR"
+   "solution": "TEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may well and truly show sorrow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may well and truly show sorrow",
+       "at": 0,
+       "note": "split up the set phrase 'well and truly', and 'well' is a verb: to rise up, as liquid does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is a thoroughly convincing sign of grief.",
+     "walkthrough": "'Well and truly' looks like the idiom for 'completely', but 'may well' means 'may rise to the surface', as in the eyes.",
+     "definitionFit": "A drop of water that wells up in the eye is a true sign of grief."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 29,
@@ -520,7 +1443,33 @@
     "text": "Applicable to pupils of many riding 15 across",
     "enumeration": "10"
    },
-   "solution": "EQUESTRIAN"
+   "solution": "EQUESTRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Applicable to pupils of many riding 15 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Applicable to pupils of many riding 15 across",
+       "at": 0,
+       "note": "put the answer to 15 across after 'riding' to get places where people learn to handle a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something applies to the learners at a large number of establishments.",
+     "walkthrough": "The cross-reference must be solved first; the clue is then a plain description, an adjective for people learning on horseback.",
+     "definitionFit": "It describes anyone or anything connected with horse riding, as learners at such places are."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
