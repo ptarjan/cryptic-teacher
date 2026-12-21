@@ -16,6 +16,9 @@ on:
       jobs:
         description: "How many copies, as a JSON list; each sees its own as LAB_JOB"
         default: "[0]"
+      runner:
+        description: "The runner image: ubuntu-latest, or ubuntu-24.04-arm (four real cores, no Chrome)"
+        default: ubuntu-latest
 
 run-name: "CI lab: ${{ inputs.label }}"
 
@@ -25,7 +28,7 @@ permissions:
 jobs:
   lab:
     name: ${{ format('lab {0}', matrix.job) }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 45
     strategy:
       fail-fast: false

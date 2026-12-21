@@ -2434,10 +2434,15 @@ def clue_links(senses, blocks):
     the nightly rebuild commit churn.
     """
     used, out = {}, {}
+    # Each letters' clues by fragment, so a fragment many clues share is searched once a word.
+    by_frag = {}
+    for key in {letters_of(k) for word in senses for k in senses[word]}:
+        for c in blocks.get(key, ()):
+            by_frag.setdefault(key, {}).setdefault(c[0], []).append(c)
     for word in sorted(senses):
         pat = fragment_re(word)
-        found = [c for k in senses[word] for c in blocks.get(letters_of(k), [])
-                 if pat.search(c[0])]
+        found = [c for k in senses[word] for frag, clues in by_frag.get(letters_of(k), {}).items()
+                 if word in frag and pat.search(frag) for c in clues]
         if not found:
             continue
         _, _, _, pid, eid = min(found, key=lambda c: (used.get(c[3], 0), -c[1], -c[2],
