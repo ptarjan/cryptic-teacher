@@ -1441,6 +1441,55 @@ def cryptic_wp_for_bare_def(m, clue):
     return out
 
 
+def double_def_for_phrase_recut(m, clue, enumeration):
+    """The model clue `m` with a `phrase` reading that cuts the answer where the enumeration does
+    (validate_shape_ops.phrase_recut) written as the double definition the refusal asks for: `def` a
+    list of the one def and the phrase's clue words, in clue order, `wp` dropped, and the notes the
+    submission already gives for those two stretches (nothing written). None unless the shape is
+    unambiguous: the whole `wp` is that one phrase with no indicator, one plain `def`, both stretches
+    found once in the clue and apart, each with its own non-empty note. Else the refusal stands."""
+    if not isinstance(m, dict) or not isinstance(m.get("wp"), str) or not isinstance(clue, str):
+        return None
+    if any(m.get(k) for k in ("wordplaySource", "wordplayOnly", "definedByPreamble", "alteration")):
+        return None
+    try:
+        tree = wordplay.parse(m["wp"], clue)
+    except wordplay.WordplayError:
+        return None
+    counts = [int(n) for n in re.findall(r"\d+", str(enumeration or ""))]
+    if (tree.get("op") != "phrase" or tree.get("unchecked") or tree.get("indicators") or not counts
+            or [len(x) for x in str(tree.get("reading") or "").split()] != counts):
+        return None
+    raw = m.get("def")
+    raw = raw[0] if isinstance(raw, list) and len(raw) == 1 else raw
+    d = raw.get("text") if isinstance(raw, dict) else raw
+    words = (tree.get("parts") or [{}])[0].get("words")
+    notes = m.get("notes")
+    if not (isinstance(d, str) and isinstance(words, str) and isinstance(notes, dict)) \
+            or _letters(d) == _letters(words):
+        return None
+    low = clue.lower()
+    spans = []
+    for text in (d, words):
+        i = low.find(text.lower().strip(" ?!.,"))
+        if i < 0 or low.count(text.lower().strip(" ?!.,")) != 1:
+            return None
+        spans.append((i, i + len(text.strip(" ?!.,")), text))
+    spans.sort()
+    if spans[0][1] > spans[1][0]:
+        return None
+    kept = {}
+    for _, _, text in spans:
+        found = [v for k, v in notes.items() if _letters(k) == _letters(text) and isinstance(v, str) and v.strip()]
+        if len(found) != 1:
+            return None
+        kept[text] = found[0]
+    out = {k: v for k, v in m.items() if k not in ("wp", "andLit")}
+    out["def"] = [t for _, _, t in spans]
+    out["notes"] = kept
+    return out
+
+
 def from_model(m, entry, puzzle=None):
     """The stored annotation for one clue in the model's shape, its
     wordplay evaluated against the answer (the entry's `alteration.from`

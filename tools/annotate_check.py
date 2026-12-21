@@ -1785,6 +1785,32 @@ def mend_and_lit(path, pending):
     return changed
 
 
+def mend_phrase_recut(path, pending):
+    """Write, into each clue written in the model's shape whose `wp` is a `phrase` cut where the
+    enumeration cuts (the refusal of validate_shape_ops.phrase_recut), the double definition that
+    refusal asks for (annotation.double_def_for_phrase_recut); the entry ids changed. Only the
+    unambiguous shape, with the notes the clue already gives."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+        entries = corrected_puzzle(path, ann)["entries"]
+    except (ValueError, OSError, KeyError):
+        return []
+    by_id = {entry_id(e): e for e in entries}
+    changed = []
+    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
+        if not (annotation.is_model(a) and eid in by_id):
+            continue
+        clue = by_id[eid].get("clue") or {}
+        mended = annotation.double_def_for_phrase_recut(a, clue.get("text"), clue.get("enumeration"))
+        if mended:
+            a.clear()
+            a.update(mended)
+            changed.append(eid)
+    if changed:
+        write_pending(pending, ann)
+    return changed
+
+
 def mend_bare_cryptic_definition(path, pending):
     """Write `wp` `cd([the clue])` into each clue written in the model's shape with one `def` that is
     the whole clue and no `wp` (annotation.cryptic_wp_for_bare_def), dropping an `andLit` it carried;
@@ -2452,6 +2478,10 @@ def main(argv):
         if bcd:
             print(f"clues whose one `def` is the whole clue and that had no `wp`, given the "
                   f"cryptic definition `cd([the clue])` in {pending.name}: {', '.join(bcd)}\n")
+        prc = mend_phrase_recut(path, pending)
+        if prc:
+            print(f"a `phrase` reading cut where the enumeration cuts, written as the double definition "
+                  f"it is (two `def`s with the notes given, no `wp`) in {pending.name}: {', '.join(prc)}\n")
         cdm = mend_cryptic_definitions(path, pending)
         if cdm:
             print(f"cryptic definition blocks that gave letters or named the answer, mended "

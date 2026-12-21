@@ -107,7 +107,8 @@ Grammar
                           in capitals; each is a word of the lexicon or one or
                           two letters, one at least a word. Never the cut the
                           enumeration prints, hyphens included: FLY OFF (3,3) as
-                          "FLY OFF" is refused. Clue words that mean the answer
+                          "FLY OFF" is refused (so RED PLUM for a (3,4) answer
+                          is always refused). Clue words that mean the answer
                           as printed are a second definition: two `def`s, each
                           with a note, no `wp` ("Dash!" / "The trout has
                           dislodged the bait"); or a charade, if each piece has
