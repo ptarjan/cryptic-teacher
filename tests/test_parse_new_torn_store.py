@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import media_manifest as mm  # noqa: E402
+import media_manifest as mm
 
 with tempfile.TemporaryDirectory() as d:
     mm.DIR = Path(d) / "manifests"
