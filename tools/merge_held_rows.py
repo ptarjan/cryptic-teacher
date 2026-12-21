@@ -204,11 +204,13 @@ def merge_file(path):
             return False
         with sharded_table.locked():
             if text_of(path) == work:
+                Path(path).parent.mkdir(parents=True, exist_ok=True)
                 json_merge.write_atomic(path, merged)
                 return True
     with sharded_table.locked():
         _, merged = merge_text(path)
         if merged is not None:
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
             json_merge.write_atomic(path, merged)
         return merged is not None
 
@@ -219,15 +221,39 @@ def text_of(path):
 
 def merge_text(path):
     """(`path`'s working copy, that merged with HEAD's); the merge is None when it changes nothing."""
+    import sharded_table
     head, work = git("show", f"HEAD:{path}"), text_of(path)
-    if head is None or work is None:
+    table = sharded_table.sharded(sharded_table.table_of(path))
+    if head is None or (work is None and not table):
         return work, None
-    h, w = parse(head), parse(work)
+    h, w = parse(head), {} if work is None else parse(work)
     if h is None or w is None:
         print(f"merge_held_rows: {path} does not parse; left as it is", file=sys.stderr)
         return work, None
-    merged = None if h == w else three_way(path, head, work)
+    if h == w:
+        return work, None
+    merged = "{}" if work is None else three_way(path, head, work)
+    if merged is not None and table:
+        rows = lost_rows_back(h, parse(merged), being_written(), gone=work is None)
+        merged = json_merge.dump_lines(rows)
     return work, None if merged is None or parse(merged) == w else merged
+
+
+def lost_rows_back(head, merged, busy, gone):
+    """The correction-table rows `merged`, with `head`'s rows of every puzzle no run is writing (not in
+    `busy`) that the tree's copy lacks: only a run drops a row, with its puzzle's file, so any other
+    absent row was lost, not settled. A shard file that is `gone` whole while it held an idle puzzle's
+    rows was lost with all of them, a busy puzzle's too.
+
+    A run on the code from before the tables' layout change deleted 211 of 360 shards (12-21); absent
+    read as settled, so no sync ever brought them back, and each puzzle then written shipped without
+    its rows (tls-923's 18-across)."""
+    if busy is None:
+        return merged
+    idle = {k for k in head if k.partition("/")[0] not in busy}
+    back = head if gone and idle else idle
+    rows = {k: head[k] for k in back if k not in merged}
+    return {**merged, **rows} if rows else merged
 
 
 def three_way(path, head, work):

@@ -19,6 +19,7 @@ import threading
 from pathlib import Path
 
 import discard_clue_rows
+import json_merge
 import merge_held_rows
 import own_rows
 import sharded_table
@@ -148,6 +149,47 @@ with tempfile.TemporaryDirectory() as tmp:
         merge_held_rows.three_way = real
     check("a row filed while a sync merges its shard stays, and the merge is done over it",
           len(merges) == 2 and held(data) == {"times-20100/1-across", "times-20200/2-down", "times-20193/3-down", *SIBLING})
+
+# A shard deleted or cut down in the tree by code that knew another layout comes back at the sync.
+with tempfile.TemporaryDirectory() as d:
+    tree, cwd, was = Path(d), os.getcwd(), sharded_table.DATA
+    data = tree / "tools" / "data"
+    rel = "tools/data/source_answer_wrong/tls-00-2.json"
+    rows = {"tls-639/3-down": ROW, "tls-640/2-down": ROW}
+    (tree / "puzzles").mkdir()
+    for pid in ("tls-639", "tls-640"):
+        (tree / "puzzles" / f"{pid}.json").write_text("{}\n")
+    sharded_table.save("source_answer_wrong", rows, data)
+    os.chdir(tree)
+    sharded_table.DATA = data
+
+    def run(*a):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)
+
+    def merged(left):
+        """The shard after a sync over the tree's copy `left` (None: deleted)."""
+        if left is None:
+            (tree / rel).unlink()
+        else:
+            (tree / rel).write_text(json_merge.dump_lines(left))
+        merge_held_rows.merge_file(rel)
+        return sharded_table.load("source_answer_wrong", data)
+
+    try:
+        run("init", "-q")
+        run("add", "-A")
+        run("commit", "-qm", "base")
+        check("a deleted shard comes back whole", merged(None) == rows)
+        check("so do the rows a shard made anew lacks", merged({"tls-639/3-down": ROW}) == rows)
+        (tree / "puzzles" / "tls-640.json").write_text('{"a": 1}\n')
+        check("a row the run writing its puzzle dropped stays dropped",
+              merged({"tls-639/3-down": ROW}) == {"tls-639/3-down": ROW})
+        check("a deleted shard brings a busy puzzle's row back too", merged(None) == rows)
+        (tree / "puzzles" / "tls-639.json").write_text('{"a": 1}\n')
+        check("a shard whose every puzzle is being written stays deleted", merged(None) == {})
+    finally:
+        os.chdir(cwd)
+        sharded_table.DATA = was
 
 # save() puts back a whole table as it was read: no tool calls it.
 callers = [p.name for p in sorted(TOOLS.glob("*.py")) if p.name != "sharded_table.py"
