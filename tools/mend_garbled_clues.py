@@ -934,11 +934,16 @@ def evidence(names, text):
 
 def file_rows(rows):
     """Put each mend into tools/data/source_clue_wrong as [served text, printed, evidence], the served text of a
-    row already there kept (fix_clue_text's rule), so a re-fetch or reread of the same garble writes the mend."""
+    row already there kept (fix_clue_text's rule), so a re-fetch or reread of the same garble writes the mend.
+    ROW_NEEDS_FILE: a row goes to the table only when its puzzle's file is filed (puzzle_rows.py refuses one without). A mend of an
+    unfiled copy (cut_mended, CUT_UNFILED) is in the copy itself, and stands as a row for this run alone (telegraph-5427)."""
+    import puzzle_paths
     import sharded_table
     held = sharded_table.load("source_clue_wrong")
     changed = {k: [held.get(k, [was])[0], new, evidence(names, new)] for k, was, new, names in rows}
-    sharded_table.update("source_clue_wrong", changed)
+    filed = {pid for pid in {k.partition("/")[0] for k in changed} if puzzle_paths.find(pid) is not None}
+    if filed:
+        sharded_table.update("source_clue_wrong", {k: row for k, row in changed.items() if k.partition("/")[0] in filed})
     # ROW_LIVE: the row is the text's own from this moment. A filer run holds fetch_puzzle.SOURCE_CLUE_WRONG as it loaded it, so
     # without this the same read's mend_held/corrected_clues did not see the light as named and trimmed the mended words
     # (independent-7705 12-across, 12-20: the text lost "no" while the row printed "no time").
