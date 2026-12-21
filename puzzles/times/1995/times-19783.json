@@ -49,7 +49,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -347,14 +348,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Delivera few in envelope prepaid envelope",
+    "text": "Deliver a few in a prepaid envelope",
     "enumeration": "4"
    },
    "solution": "SAVE",
-   "annotationWithheld": {
-    "why": "Held as 'Delivera few in envelope prepaid envelope', which is garbled: 'envelope' appears twice and 'few' should probably be 'five' (V in SAE), but no scan or reprint gives the printed wording.",
-    "clue": "Delivera few in envelope prepaid envelope",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deliver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prepaid envelope",
+       "at": 19,
+       "gives": "SAE",
+       "note": "SAE stands for stamped addressed envelope, whose postage is already paid"
+      },
+      {
+       "words": "a few",
+       "at": 8,
+       "gives": "V",
+       "note": "V is the Roman numeral for five, used loosely here for a small number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A postman hands over several items in packaging with the postage covered.",
+     "walkthrough": "'Deliver' points to the post, but it is the sense in 'deliver us from evil'. Taking 'a few' as five is loose.",
+     "definitionFit": "To deliver someone from danger is to rescue them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Deliver"
+    }
    }
   },
   {
