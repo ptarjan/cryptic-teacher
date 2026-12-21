@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "30 entries, 57 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "FORESTALL",
+   "2-down": "ORATOR",
+   "3-down": "ELDERS",
+   "4-down": "THRACE",
+   "5-down": "LOVEOFADVENTURE",
+   "6-down": "THIRDRATE",
+   "7-down": "INNOCENCE",
+   "9-across": "CHANGE",
+   "10-across": "LANDGRAVE",
+   "11-across": "ARDOUR",
+   "12-across": "CORRECTOR",
+   "13-across": "GREETS",
+   "14-down": "PIPESDOWN",
+   "15-down": "ASPIRATES",
+   "16-down": "DISTRICTS",
+   "17-across": "LAG",
+   "17-down": "LEI",
+   "18-down": "GAY",
+   "19-across": "INSPIREDARTICLE",
+   "20-across": "IVY",
+   "21-across": "EDICTS",
+   "22-down": "SIMPLE",
+   "23-down": "OFFICE",
+   "25-across": "INNISFREE",
+   "26-across": "DRAWIN",
+   "27-across": "CUTPRICES",
+   "28-across": "WREATH",
+   "29-across": "TENEMENTS"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "REDRESSED",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +73,41 @@
     "text": "Anticipate nothing but trees?",
     "enumeration": "9"
    },
-   "solution": "FORESTALL"
+   "solution": "FORESTALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anticipate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "trees",
+       "at": 23,
+       "gives": "FOREST",
+       "note": "a large stretch of trees is a wood"
+      },
+      {
+       "words": "nothing but",
+       "at": 11,
+       "gives": "ALL",
+       "note": "if a thing is nothing but gold, it is entirely gold, gold through and through"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks ahead and expects to see only woodland.",
+     "walkthrough": "The clue gives its two pieces in the opposite order: the trees come first in the grid.",
+     "definitionFit": "To act before someone else does, and so head them off, is to anticipate them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Anticipate"
+    }
+   }
   },
   {
    "number": 2,
@@ -41,10 +118,63 @@
    },
    "length": 6,
    "clue": {
-    "text": "He speaks at the centre with the other ranks on either si del",
+    "text": "He speaks at the centre with the other ranks on either side!",
     "enumeration": "6"
    },
-   "solution": "ORATOR"
+   "solution": "ORATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He speaks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "the centre",
+       "at": 13,
+       "note": "the centre is the middle, so one piece sits in the middle of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "on either side",
+         "at": 45,
+         "note": "something on either side is there twice, once to the left and once to the right"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the other ranks",
+         "at": 29,
+         "gives": "OR",
+         "note": "OR is the army abbreviation for other ranks, soldiers who are not officers"
+        }
+       ]
+      },
+      {
+       "words": "at",
+       "at": 10,
+       "gives": "AT",
+       "note": "used as it stands, the word itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer addresses his men, who are standing on both sides of him.",
+     "walkthrough": "The small word 'at' is easily passed over, but it supplies letters.",
+     "definitionFit": "Someone who makes speeches in public is a speaker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ranks"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +188,30 @@
     "text": "Trees one is expected to treat with respect",
     "enumeration": "6"
    },
-   "solution": "ELDERS"
+   "solution": "ELDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trees",
+      "at": 0,
+      "meaning": "shrubby trees with white flowers and dark berries used for wine"
+     },
+     {
+      "text": "one is expected to treat with respect",
+      "at": 6,
+      "meaning": "people senior in age, to whom the young should be polite"
+     }
+    ],
+    "explanation": {
+     "surface": "People are supposed to be polite to trees.",
+     "walkthrough": "Cut the clue after 'Trees': the rest describes people senior to you.",
+     "definitionFit": "One sense is trees whose berries and flowers make wine and cordial; the other is one's seniors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trees"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +225,52 @@
     "text": "Two thirds of the contest is divided between Greece and Turkey",
     "enumeration": "6"
    },
-   "solution": "THRACE"
+   "solution": "THRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "divided between Greece and Turkey",
+      "at": 29,
+      "note": "describes a region that lies partly in each country"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Two thirds of",
+         "at": 0,
+         "note": "two thirds of a three-letter word is two of its letters, taken from the front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "contest",
+       "at": 18,
+       "gives": "RACE",
+       "note": "a race is a contest of speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greece and Turkey share most of a sporting competition.",
+     "walkthrough": "The fraction applies only to 'the', not to the contest.",
+     "definitionFit": "The ancient region in the south-east Balkans is now split among Greece, Turkey and Bulgaria."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contest"
+    }
+   }
   },
   {
    "number": 5,
@@ -96,7 +294,34 @@
      }
     ]
    },
-   "solution": "LOVEOFADVENTURE"
+   "solution": "LOVEOFADVENTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most youngsters are prepared to take risks for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most youngsters are prepared to take risks for it",
+       "at": 0,
+       "note": "the reason young people do daring things: a taste for excitement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young people will brave danger for something they want.",
+     "walkthrough": "'For it' suggests a prize to be won, but it is the motive, as in doing something for the sheer thrill.",
+     "definitionFit": "A taste for excitement is why the young do daring things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 6,
@@ -116,7 +341,40 @@
      }
     ]
    },
-   "solution": "THIRDRATE"
+   "solution": "THIRDRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inferior",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is made to appear",
+       "at": 11,
+       "note": "the letters are made to appear as something else, so they are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rider that",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horseman is made to look worse than he is.",
+     "walkthrough": "'Made to appear inferior' reads as one phrase; the break comes just before the last word.",
+     "definitionFit": "Goods well below the best quality, worse even than second class, are inferior."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rider"
+    }
+   }
   },
   {
    "number": 7,
@@ -127,10 +385,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Dear lovely bowers of and ease\" (Goldsmith)",
+    "text": "\"Dear lovely bowers of —— and ease\" (Goldsmith)",
     "enumeration": "9"
    },
-   "solution": "INNOCENCE"
+   "solution": "INNOCENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Dear lovely bowers of —— and ease\" (Goldsmith)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Dear lovely bowers of —— and ease\" (Goldsmith)",
+       "at": 0,
+       "note": "a quotation with one word missing, from Goldsmith's poem The Deserted Village"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Goldsmith's verse recalls the sweet shady places of a village.",
+     "walkthrough": "This is a quotation to complete, with no wordplay. The line is from The Deserted Village (1770), about the lost village of Auburn.",
+     "definitionFit": "Goldsmith pairs ease with freedom from guilt in his picture of village youth."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -143,6 +427,31 @@
    "clue": {
     "text": "Put right clothes on again?",
     "enumeration": "9"
+   },
+   "solution": "REDRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put right",
+      "at": 0,
+      "meaning": "remedied, as a wrong or a grievance is"
+     },
+     {
+      "text": "clothes on again",
+      "at": 10,
+      "meaning": "having got back into one's things after taking them off"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to put their clothes back on properly.",
+     "walkthrough": "'Put right clothes on' reads as an instruction about what to wear; the break comes after 'right'.",
+     "definitionFit": "A wrong that is remedied has been put right; someone who has put clothes on again is attired once more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -157,7 +466,31 @@
     "text": "Small coins without which life would be very dull",
     "enumeration": "6"
    },
-   "solution": "CHANGE"
+   "solution": "CHANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small coins",
+      "at": 0,
+      "meaning": "the loose metal money left in a pocket after paying"
+     },
+     {
+      "text": "without which life would be very dull",
+      "at": 12,
+      "meaning": "variety, things not staying the same, keeps life interesting"
+     }
+    ],
+    "explanation": {
+     "surface": "Life would be miserable without a few pennies in your pocket.",
+     "walkthrough": "The sentence reads as praise for pennies; cut it after 'coins' and the rest is a proverb-like remark about variety.",
+     "definitionFit": "Loose pennies are one sense; variety, said to be the spice of life, is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "coins"
+    }
+   }
   },
   {
    "number": 10,
@@ -171,7 +504,42 @@
     "text": "Evidently no watery tomb for an old German aristocrat!",
     "enumeration": "9"
    },
-   "solution": "LANDGRAVE"
+   "solution": "LANDGRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old German aristocrat",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Evidently no watery",
+       "at": 0,
+       "gives": "LAND",
+       "note": "what is not at sea must be on dry ground"
+      },
+      {
+       "words": "tomb",
+       "at": 20,
+       "gives": "GRAVE",
+       "note": "a tomb is a burial place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-dead German nobleman was clearly not buried at sea.",
+     "walkthrough": "A 'watery tomb' is the usual phrase for death by drowning, so the clue asks for its opposite, on dry ground.",
+     "definitionFit": "This was the title of certain counts of the Holy Roman Empire, such as those who ruled Hesse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "watery"
+    }
+   }
   },
   {
    "number": 11,
@@ -185,7 +553,53 @@
     "text": "The gunners come back with obstinate enthusiasm",
     "enumeration": "6"
    },
-   "solution": "ARDOUR"
+   "solution": "ARDOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enthusiasm",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "come back",
+         "at": 12,
+         "note": "coming back is returning the way you went, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The gunners",
+         "at": 0,
+         "gives": "RA",
+         "note": "RA stands for the Royal Artillery, the gunners of the British Army"
+        }
+       ]
+      },
+      {
+       "words": "obstinate",
+       "at": 27,
+       "gives": "DOUR",
+       "note": "dour can mean stubborn as well as gloomy, especially in Scots use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Artillerymen return to the fight with stubborn keenness.",
+     "walkthrough": "Dour now mostly means gloomy; the older, chiefly Scottish sense of stubborn is wanted here.",
+     "definitionFit": "Both words mean fervour, a burning keenness for something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 12,
@@ -199,7 +613,28 @@
     "text": "One who punishes a fault-finder?",
     "enumeration": "9"
    },
-   "solution": "CORRECTOR"
+   "solution": "CORRECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who punishes",
+      "at": 0,
+      "meaning": "a person who chastises offenders, as in an old house of discipline"
+     },
+     {
+      "text": "a fault-finder",
+      "at": 17,
+      "meaning": "a person who spots mistakes and marks them"
+     }
+    ],
+    "explanation": {
+     "surface": "A disciplinarian is suspected of being merely a nit-picker.",
+     "definitionFit": "Chastising wrongdoers is one old sense; marking errors, as a teacher does with homework, is the other."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -213,7 +648,48 @@
     "text": "Gets round the engineers and salutes",
     "enumeration": "6"
    },
-   "solution": "GREETS"
+   "solution": "GREETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "salutes",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 5,
+       "note": "to be round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gets",
+       "at": 0,
+       "gives": "GETS",
+       "note": "used as it stands, with no synonym needed"
+      },
+      {
+       "words": "the engineers",
+       "at": 11,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier manages to outwit some army engineers and then gives them a salute.",
+     "walkthrough": "'Gets round' looks like one phrase meaning dodges; split it, and 'Gets' is just a word to be used.",
+     "definitionFit": "To salute people is to hail or welcome them on meeting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 14,
@@ -233,7 +709,31 @@
      }
     ]
    },
-   "solution": "PIPESDOWN"
+   "solution": "PIPESDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relapses into silence",
+      "at": 0,
+      "meaning": "goes quiet, as a noisy person does when told to"
+     },
+     {
+      "text": "now the conduits are laid",
+      "at": 22,
+      "meaning": "read as a workman's report that the tubes for water or gas are in the ground"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone falls quiet once the plumbing work is finished.",
+     "walkthrough": "The second half is a workman's report, tubing being now in the ground; the first is the everyday phrase for going quiet.",
+     "definitionFit": "To stop talking is the slang sense; the other is literal tubing lying in its trench."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "conduits"
+    }
+   }
   },
   {
    "number": 15,
@@ -247,7 +747,59 @@
     "text": "Letters a bad sailor gets in a ship!",
     "enumeration": "9"
    },
-   "solution": "ASPIRATES"
+   "solution": "ASPIRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 29,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "gets in",
+         "at": 21,
+         "note": "getting in means entering, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ship",
+         "at": 31,
+         "gives": "SS",
+         "note": "SS, for steamship, is put before a ship's name"
+        },
+        {
+         "words": "a bad sailor",
+         "at": 8,
+         "gives": "PIRATE",
+         "note": "a robber of the seas is a sailor who is wicked, not unskilled"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor seaman has his post delivered on board.",
+     "walkthrough": "'Letters' look like post, and a 'bad sailor' like someone seasick; he is a wicked one.",
+     "definitionFit": "Letters such as H, sounded with a breath, are given this name in phonetics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Letters"
+    }
+   }
   },
   {
    "number": 16,
@@ -261,7 +813,48 @@
     "text": "Regions requiring implicit obedience in Pluto",
     "enumeration": "9"
    },
-   "solution": "DISTRICTS"
+   "solution": "DISTRICTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "one piece is found within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pluto",
+       "at": 40,
+       "gives": "DIS",
+       "note": "Dis is another Roman name for Pluto, god of the underworld"
+      },
+      {
+       "words": "requiring implicit obedience",
+       "at": 8,
+       "gives": "STRICT",
+       "note": "a teacher like this insists on every rule being kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parts of the planet Pluto demand that everyone obey without question.",
+     "walkthrough": "'Pluto' suggests the planet, but it is the Roman god of the underworld, who has a shorter name.",
+     "definitionFit": "Areas into which a country or city is divided are regions of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pluto"
+    }
+   }
   },
   {
    "number": 17,
@@ -275,7 +868,31 @@
     "text": "Fall behind a man of conviction",
     "enumeration": "3"
    },
-   "solution": "LAG"
+   "solution": "LAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fall behind",
+      "at": 0,
+      "meaning": "to fail to keep pace with the others"
+     },
+     {
+      "text": "a man of conviction",
+      "at": 12,
+      "meaning": "a person convicted in court: old British slang for a prisoner"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone trails after a leader of firm beliefs.",
+     "walkthrough": "The conviction is one handed down in court, not a firm belief.",
+     "definitionFit": "To trail the pack is one sense; the other is British slang for a convict, as in 'an old' one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conviction"
+    }
+   }
   },
   {
    "number": 17,
@@ -289,7 +906,30 @@
     "text": "Hawaiian 28 across needed by the holiday-maker in Rumania",
     "enumeration": "3"
    },
-   "solution": "LEI"
+   "solution": "LEI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hawaiian 28 across",
+      "at": 0,
+      "meaning": "the garland of flowers hung round a visitor's neck in Hawaii"
+     },
+     {
+      "text": "needed by the holiday-maker in Rumania",
+      "at": 19,
+      "meaning": "the traveller will want local money, and this is the plural of the Romanian unit"
+     }
+    ],
+    "explanation": {
+     "surface": "A tourist in Rumania finds they need a Hawaiian garland.",
+     "walkthrough": "The holiday-maker needs spending money: the Romanian currency unit is the leu, and its plural is wanted.",
+     "definitionFit": "One is a garland of flowers; the other is Romanian money, the plural of leu."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "needed"
+    }
+   }
   },
   {
    "number": 18,
@@ -303,7 +943,29 @@
     "text": "Light-hearted poet",
     "enumeration": "3"
    },
-   "solution": "GAY"
+   "solution": "GAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light-hearted",
+      "at": 0,
+      "meaning": "merry and carefree, in the older everyday sense"
+     },
+     {
+      "text": "poet",
+      "at": 14,
+      "meaning": "John, the eighteenth-century English writer of The Beggar's Opera"
+     }
+    ],
+    "explanation": {
+     "surface": "A cheerful writer of verse.",
+     "walkthrough": "The poet is John, who wrote The Beggar's Opera (1728) and a set of verse Fables.",
+     "definitionFit": "Merry is the older sense; the surname belongs to the author of The Beggar's Opera."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -323,7 +985,34 @@
      }
     ]
    },
-   "solution": "INSPIREDARTICLE"
+   "solution": "INSPIREDARTICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A newspaper feature prompted by superior authority, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A newspaper feature prompted by superior authority, perhaps",
+       "at": 0,
+       "note": "a piece in the press whose writer was given the idea by someone in power, or even from above"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper runs a piece because someone important wanted it to.",
+     "walkthrough": "The first word of the answer has a press sense: secretly suggested by a well-placed official. It also hints at help from heaven.",
+     "definitionFit": "A piece of journalism prompted by an official source is said to be this, just as a writer may be moved by a muse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "superior"
+    }
+   }
   },
   {
    "number": 20,
@@ -337,7 +1026,48 @@
     "text": "Leaves maybe the piano-key or has left",
     "enumeration": "3"
    },
-   "solution": "IVY"
+   "solution": "IVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has left",
+       "at": 30,
+       "note": "something that has left is gone, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the piano-key",
+       "at": 13,
+       "gives": "IVORY",
+       "note": "piano keys were traditionally covered with elephant tusk, and are nicknamed for it"
+      },
+      {
+       "words": "or",
+       "at": 27,
+       "gives": "OR",
+       "note": "used as it stands, the word itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody departs, or perhaps it is the piano key that has gone.",
+     "walkthrough": "'Leaves' looks like a verb meaning departs, matching 'has left', but it is what grows on a plant. The tiny word 'or' matters.",
+     "definitionFit": "The plant is known for its evergreen foliage climbing over walls, so 'leaves' points to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leaves"
+    }
+   }
   },
   {
    "number": 21,
@@ -348,10 +1078,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Gets ready to issue about hundred orders!",
+    "text": "Gets ready to issue about a hundred orders!",
     "enumeration": "6"
    },
-   "solution": "EDICTS"
+   "solution": "EDICTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "orders",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gets ready to issue",
+       "at": 0,
+       "gives": "EDITS",
+       "note": "prepares a book or paper for publication"
+      },
+      {
+       "words": "a hundred",
+       "at": 26,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official prepares to send out roughly a hundred commands.",
+     "walkthrough": "'About a hundred' looks like an estimate; 'about' really belongs to the wordplay, and 'issue' is publishing.",
+     "definitionFit": "Decrees proclaimed by a ruler are orders that must be obeyed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 22,
@@ -365,7 +1136,30 @@
     "text": "A herb presenting no problem",
     "enumeration": "6"
    },
-   "solution": "SIMPLE"
+   "solution": "SIMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A herb",
+      "at": 0,
+      "meaning": "an old word for a plant used as medicine"
+     },
+     {
+      "text": "presenting no problem",
+      "at": 7,
+      "meaning": "easy, not at all difficult"
+     }
+    ],
+    "explanation": {
+     "surface": "A plant turns out to be no trouble at all.",
+     "walkthrough": "The herb sense is old: medicinal plants were called by this name, usually in the plural.",
+     "definitionFit": "A medicinal plant was once called this; a thing presenting no problem is easy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "herb"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,7 +1173,36 @@
     "text": "Place to work in when not skating?",
     "enumeration": "6"
    },
-   "solution": "OFFICE"
+   "solution": "OFFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place to work in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OFF ICE",
+     "parts": [
+      {
+       "words": "when not skating",
+       "at": 17,
+       "note": "a skater who is not skating has left the rink, and two short words say so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Skaters ask where they might train away from the rink.",
+     "walkthrough": "The skating half needs the answer cut in two, for where a skater is between sessions.",
+     "definitionFit": "A room with desks where clerks spend the day is a workplace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "skating"
+    }
+   }
   },
   {
    "number": 24,
@@ -392,6 +1215,40 @@
    "clue": {
     "text": "Order out of Thebes",
     "enumeration": "6"
+   },
+   "solution": "BEHEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 6,
+       "note": "what is made out of something is built from its material, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thebes",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A command is issued from an ancient Greek city.",
+     "walkthrough": "The city is only there for its letters; 'Order' looks like a signal to rearrange, but it is the definition.",
+     "definitionFit": "A command or instruction, as in something done at another person's bidding, is an order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
    }
   },
   {
@@ -403,10 +1260,39 @@
    },
    "length": 9,
    "clue": {
-    "text": "No charge at the tavern nostalgic memory to the Irish poet",
+    "text": "No charge at the tavern of nostalgic memory to the Irish poet",
     "enumeration": "9"
    },
-   "solution": "INNISFREE"
+   "solution": "INNISFREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nostalgic memory to the Irish poet",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "INN IS FREE",
+     "parts": [
+      {
+       "words": "No charge at the tavern",
+       "at": 0,
+       "note": "three short words saying that the pub costs nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irish poet fondly remembers a pub where the drinks cost nothing.",
+     "walkthrough": "The poet is W. B. Yeats, who longed for this lake island in County Sligo while living in London.",
+     "definitionFit": "Yeats wrote of the Lake Isle he remembered from his youth, with its small cabin and bee-loud glade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 26,
@@ -426,7 +1312,48 @@
      }
     ]
    },
-   "solution": "DRAWIN"
+   "solution": "DRAWIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contract, maybe",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clamour",
+       "at": 0,
+       "gives": "DIN",
+       "note": "a din is a loud, continuing noise"
+      },
+      {
+       "words": "unprepared",
+       "at": 14,
+       "gives": "RAW",
+       "note": "raw food has not been cooked or made ready"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is an outcry over a contract that nobody has got ready.",
+     "walkthrough": "'Contract' looks like a legal document, but it is a verb meaning to get smaller.",
+     "definitionFit": "Days that contract, getting shorter as winter comes, are said to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contract"
+    }
+   }
   },
   {
    "number": 27,
@@ -446,7 +1373,35 @@
      }
     ]
    },
-   "solution": "CUTPRICES"
+   "solution": "CUTPRICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drops in the supermarket?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drops in the supermarket?",
+       "at": 0,
+       "note": "the things that drop in the shop are the amounts on the labels, not goods on the floor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lets their shopping fall in the aisles, or pops in to the shop.",
+     "walkthrough": "Nothing is spilt and nobody visits: what falls is what the shopper has to pay.",
+     "definitionFit": "Reductions at the till are drops that a supermarket advertises to bring in shoppers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Drops"
+    }
+   }
   },
   {
    "number": 28,
@@ -460,7 +1415,41 @@
     "text": "Late tribute from the war",
     "enumeration": "6"
    },
-   "solution": "WREATH"
+   "solution": "WREATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Late tribute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 13,
+       "note": "what comes from something is made out of it, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the war",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overdue honour arrives for someone who fought.",
+     "walkthrough": "'Late' is not overdue but dead: the tribute is to the late departed.",
+     "definitionFit": "A ring of flowers laid at a funeral or memorial honours someone who has died."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Late"
+    }
+   }
   },
   {
    "number": 29,
@@ -474,7 +1463,48 @@
     "text": "Men held by dogmas in family apartments",
     "enumeration": "9"
    },
-   "solution": "TENEMENTS"
+   "solution": "TENEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "family apartments",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 4,
+       "note": "what is held by something is inside its grip, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dogmas",
+       "at": 12,
+       "gives": "TENETS",
+       "note": "a tenet is a principle or belief held to be true"
+      },
+      {
+       "words": "Men",
+       "at": 0,
+       "gives": "MEN",
+       "note": "used as it stands, with no synonym needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Husbands and fathers in their flats are in the grip of rigid beliefs.",
+     "walkthrough": "In ordinary English people hold beliefs; here the beliefs do the holding.",
+     "definitionFit": "Large buildings divided into flats, especially in Scottish and American cities, house many families."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
+   }
   }
  ]
 }
