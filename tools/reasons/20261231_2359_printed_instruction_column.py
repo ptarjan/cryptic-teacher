@@ -5,7 +5,7 @@ Due: a row read before the cutoff whose page is in the list (cached clue-window 
 from fix_reasons import Reason
 
 TEXT = "newspaper crossword printing an instruction one clue column wide over its ACROSS heading, read with it since"
-REREAD = "2026-12-21T01:45:00+00:00"
+REREAD = "2026-12-21T01:11:00+00:00"
 
 
 _PAGES = []

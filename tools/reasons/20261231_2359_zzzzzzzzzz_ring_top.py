@@ -13,7 +13,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Ringed Gale Telegraph page whose window top ran through the first lines of its clue columns, read from the white gap over them since"
-REREAD = "2026-12-21T01:45:00+00:00"
+REREAD = "2026-12-21T01:11:00+00:00"
 PAGES = frozenset(json.loads((Path(__file__).resolve().parent.parent / "data" / "ring_top_pages.json").read_text()))
 
 

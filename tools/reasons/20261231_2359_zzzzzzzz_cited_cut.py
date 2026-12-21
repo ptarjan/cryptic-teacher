@@ -20,7 +20,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page whose clue block was cut by the band its heading was looked for in (a clue line taken for the heading), the heading looked for over the cut since"
-REREAD = "2026-12-21T01:45:00+00:00"  # 12-20 19:45 ABT: a row read before it is due again (the reread under the cut title)
+REREAD = "2026-12-21T01:11:00+00:00"  # 12-20 19:45 ABT: a row read before it is due again (the reread under the cut title)
 PAGES = frozenset(json.loads((Path(__file__).resolve().parent.parent / "data" / "cited_cut_pages.json").read_text()))
 
 

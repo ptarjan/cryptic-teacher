@@ -16,7 +16,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Page held for a cut clue the readers' lines lay whole but the damaged held words refused, read again with the held-words rule"
-REREAD = "2026-12-21T01:45:00+00:00"
+REREAD = "2026-12-21T01:11:00+00:00"
 PAGES = frozenset(json.loads((Path(__file__).resolve().parent.parent / "data" / "held_gone_pages.json").read_text()))
 
 
