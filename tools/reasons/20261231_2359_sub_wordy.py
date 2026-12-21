@@ -19,7 +19,7 @@ import json
 from fix_reasons import Reason
 
 TEXT = "page whose clue window was cut at stray figures only the word-level reading found, its lines' last words lost, read since"
-REREAD = "2026-12-21T20:30:00+00:00"
+REREAD = "2026-12-31T23:59:00+00:00"  # the placeholder the lander stamps with the push time
 PAGES_FILE = "sub_wordy_pages.json"
 
 
