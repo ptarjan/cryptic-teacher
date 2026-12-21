@@ -144,10 +144,32 @@ def _columns(lines, most=99):
     return [sorted(c, key=lambda b: b[1] + b[3]) for c in cols]
 
 
+GLUED_FIGURE = re.compile(r"^(.*\S)\s+(\d{1,2})$")
+
+
+def _unglued(lines):
+    """`lines` less a figure that ends a line and is the number of the clue starting beside it: the line's box reaches
+    the next column's number at the same height ("19 Perhaps the fifth musical 3" beside "With the rest man's had,"), where
+    the clue beside starts with no number of its own. Only that figure goes; any other stays."""
+    out = []
+    for l in lines:
+        m = GLUED_FIGURE.match(l[4])
+        if m and any(
+                o is not l and abs(o[1] - l[1]) <= 12 and 0 <= o[0] - l[2] <= 60 and not NUMBERED.match(o[4]) for o in lines):
+            l = (*l[:4], m.group(1))
+        out.append(l)
+    return out
+
+
 def segments(lines, most=99):
     """{"across": [(number or None, text, count)], "down": [...]}: each clue of a reading's lists, in page
     order. A clue runs from its numbered line to the line that ends on its count; a clue whose count (or
     number) the reader lost has `count` None (or number None) and is kept for its place in the list."""
+    # a box over twice a printed line's height is a rule or a blot the reader gave a word ("have" over 140px of a 30px line), no line
+    tall = sorted(l[3] - l[1] for l in lines)
+    if tall:
+        lines = [l for l in lines if l[3] - l[1] <= 2.2 * tall[len(tall) // 2]]
+    lines = _unglued(lines)
     out = {"across": [], "down": []}
     way, last, cur, headed = "across", 0, None, False
 
@@ -194,6 +216,7 @@ def segments(lines, most=99):
 def clue_text(text):
     """A reading's clue as the filed text is written (ocr_clues.clean joins the line ends)."""
     import ocr_clues
+    text = re.sub(r"(?<=\w) [.·] (?=\w)", " ", text)  # a lone stop between words is a speck on the page
     return dashes.normal(ocr_clues.clean(re.sub(r"\s+", " ", text).strip()))
 
 
@@ -442,6 +465,14 @@ def mend_text(text, held, rivals=()):
     if not any(got):
         return None, "the readings hold the filed words"
     agreed = _agreed(got)
+    # CUT_REGAINED: a held clue that opens lower case (its head lost) and the readings print alike, word for word and whole, with
+    # that head: the advert words between its pieces go with the rest of what the readings leave out (independent-7007 19a).
+    whole_pair = len(reads) >= 2 and len({tuple(k for k, _ in r) for r in reads}) == 1 and filed and filed[0][1][:1].islower() \
+        and any(i1 == 0 and not i2 and new for i1, i2, _, new in agreed)
+    # BLED_YIELDS: a held clue ocr_clues.bled faults yields to a whole clue two readings print alike, neither faulted.
+    if not whole_pair and len(reads) >= 2 and len({tuple(k for k, _ in r) for r in reads}) == 1:
+        import ocr_clues
+        whole_pair = bool(ocr_clues.bled(text)) and not any(ocr_clues.bled(h) for h in held)
     if not agreed:
         return None, "the readings differ from the filed words only where they differ from each other"
     last = 0
@@ -462,9 +493,9 @@ def mend_text(text, held, rivals=()):
         last = i2
         if gone and new and not _fragment(gone, new) and not _borrowed(gone, rival_keys):
             return None, f"readings agree on {[w for _, w in new]} for {[w for _, w in gone]}, neither a fragment nor a borrowed run"
-        if gone and not new and (len(gone) < 2 or not _borrowed(gone, rival_keys)):
+        if gone and not new and (len(gone) < 2 or not _borrowed(gone, rival_keys)) and not whole_pair:
             return None, f"readings agree to drop {[w for _, w in gone]}: a lone word both lost, or words no other light holds"
-        if new and not gone and i1 == 0 and filed[0][1][:1].isupper():
+        if new and not gone and i1 == 0 and filed and filed[0][1][:1].isupper():
             return None, f"readings agree on {[w for _, w in new]} before the clue's capital: a line printed above it"
     mended = list(filed)
     for i1, i2, words, new in reversed(agreed):

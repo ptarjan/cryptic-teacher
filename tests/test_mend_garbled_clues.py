@@ -176,4 +176,17 @@ import validate_committed as V
 check("a filed row's evidence opens as a page read, so its multi-word edit is no misread", V.page_read(
     M.evidence("ch, en5", "It takes us ages when working to absorb oxygen in its natural state")))
 
+# A figure that ends a line and is the number of the clue starting beside it is no part of the clue (independent-7007 19a).
+lines = [box(912, 2738, "19 Perhaps the fifth musical 3", 339), box(1273, 2738, "With the rest man's had,"), box(951, 2765, "performers to infiltrate"), box(951, 2792, "group of islands (4-3)"),
+         box(1274, 2765, "eats out (6)")]
+check("a figure glued from the column beside is dropped", M._unglued(lines)[0][4] == "19 Perhaps the fifth musical")
+check("a line-end figure with no clue beside it stays", M._unglued([box(900, 100, "Strike 3")])[0][4] == "Strike 3")
+check("a numbered clue beside keeps the figure", M._unglued([box(900, 100, "Strike 3"), box(1230, 100, "4 Next clue")])[0][4] == "Strike 3")
+HELD = "performers to infiltrate Service supplied by ATS, PO group of islands"
+READ = "Perhaps the fifth musical performers to infiltrate group of islands"
+check("two readings that print the whole clue alike regain its head and lose the words between", M.mend_text(HELD, [READ, READ])[0] == READ)
+check("a third differing reading keeps the deletion refused", M.mend_text(HELD, [READ, READ, "x"])[0] is None)
+tall = [box(900, 100, "5 Prince with worried look"), (579, 4522, 926, 4660, "have"), box(900, 130, "accepting bill for sum of")]
+check("a blot over twice a line's height is no line", all("have" not in c[1] for c in M.segments(tall)["down"] + M.segments(tall)["across"]))
+
 raise SystemExit(1 if fails else 0)
