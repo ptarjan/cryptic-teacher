@@ -1857,7 +1857,7 @@ check("a slow plan names the papers it spent its seconds on",
                   all(p in notes[-1] for p in ("gale", "times"))))
 # ci-part-end
 
-# ci-part: 2
+# ci-part: 8
 # ---- the queue is built once and consumed: a plan whose inputs did not move is the last one's lists
 # themselves, and one after units finish or inputs change equals the whole plan derived afresh
 # (Paul 10-17: "Don't we just have a queue to burn through").
@@ -2219,7 +2219,7 @@ check("a planned scan whose edition was scanned since (a kept plan) is not start
       (False, True, True), (["start", "scan", "done", "v1"] in ev, ["start", "read", "done", "v1"] in ev,
                             ["start", "scan", "s1", "v1"] in ev))
 f.input_hash, f._stand_hash = hashes, stand_hash
-# ci-part: 4
+# ci-part: 6
 log.unlink(missing_ok=True)
 fake()
 calls = []
