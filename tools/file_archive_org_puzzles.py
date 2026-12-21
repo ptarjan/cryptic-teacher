@@ -23083,7 +23083,16 @@ def _edge_words(text):
     return [(w, n) for w, n in ((w, re.sub(r"[\W_]+", "", w).lower()) for w in text.split()) if n]
 
 
-def edge_lines(windows):
+#: CUT_SHORT (every paper, read-time, edge_lines): a window's right edge cuts a line it leaves no box touching. The cut word is not boxed
+#: at all when only a stub of it stood inside the window (telegraph-9372's 21 down "A mischievous child" ends 22 px inside the window's
+#: edge, the wider window's line goes on "reveals one" past it), so "the line runs to the window's edge" missed 61 of the 70 lines held
+#: cut on 54 Telegraph pages. A line of a window that ends short of the edge is one line cut and whole with a longer line of a wider window
+#: (the same rules as for a line that touches the edge) where that longer line runs past this window's right edge: nothing but the window
+#: can have kept the words, as no print ends at one window's edge and reaches past it.
+CUT_SHORT = True
+
+
+def edge_lines(windows, short=False):
     """[(a, b, n, aw, bw)] for each pair of lines of `windows` ([(right edge, [(x0, y0, x1, y1, text)])], each a window's
     reading) that EDGE_EXTENDED says are one line cut (`a`, `aw` its n words) and whole (`b`, `bw`): the line, its words
     and the longer line's, as boxes."""
@@ -23093,7 +23102,7 @@ def edge_lines(windows):
             if wide <= right + 8:
                 continue
             for a in lines:
-                if a[2] < right - crop_window.EDGE or a[0] >= right - crop_window.EDGE:
+                if a[0] >= right - crop_window.EDGE or (a[2] < right - crop_window.EDGE) != short:
                     continue
                 aw = _edge_words(a[4])
                 n = len(aw)
@@ -23102,6 +23111,8 @@ def edge_lines(windows):
                 for b in others:
                     if abs(b[0] - a[0]) > 6 or abs(b[1] - a[1]) > 8 or b[2] <= a[2] + 8 or b[2] >= wide - crop_window.EDGE:
                         continue
+                    if short and not b[2] > right:
+                        continue  # CUT_SHORT: a line ending short of the edge is cut too where the longer line runs past it
                     bw = _edge_words(b[4])
                     if len(bw) < n or [t for _, t in bw[:n - 1]] != [t for _, t in aw[:n - 1]] \
                             or not bw[n - 1][1].startswith(aw[-1][1]) or (len(bw) == n and bw[n - 1][1] == aw[-1][1]):
@@ -23114,11 +23125,33 @@ def edge_lines(windows):
     return out
 
 
-def edge_pairs(windows):
+def edge_pairs(windows, short=False):
     """[(the last words, normalised, of a line a window cut, the words that line goes on with)] for each pair of lines of
     `windows` ([(right edge, [(x0, y0, x1, y1, text)])], each a window's reading) that EDGE_EXTENDED says are one line cut and
-    whole."""
-    return [([t for _, t in aw[-3:]], [w for w, _ in bw[n - 1:]]) for _, _, n, aw, bw in edge_lines(windows)]
+    whole. `short` (CUT_SHORT): the pairs of lines that end short of their window's edge, not those that touch it."""
+    return [([t for _, t in aw[-3:]], [w for w, _ in bw[n - 1:]]) for _, _, n, aw, bw in edge_lines(windows, short)]
+
+
+def edge_short_pairs(windows):
+    """edge_pairs' pairs of lines that end short of their window's edge (CUT_SHORT) whose words are all known words: a window's own misread
+    ("sbout", "thls", "aqueen") is no word, and no pair of it is laid (as CUT_MEND, which lays known words only)."""
+    return [(last, tail) for last, tail in edge_pairs(windows, True) if all(_known(w) for w in tail)]
+
+
+def short_laid(text, laid, lines, number):
+    """`laid` (edge_laid's clue from CUT_SHORT's pairs) where it is a clue the readers' own line of it agrees with, else `text`: the laid clue
+    repeats no two words in a row that `text` did not ("we should get we should along": the tail's words were the clue's already), and no
+    reader that has the clue's line (_cut_seen) shows it still lacking a word of that line (a tail laid in a clue that is not that line's)."""
+    if laid == text:
+        return text
+    def pairs(t):
+        w = _clue_letters(t)
+        return [x for x in zip(w, w[1:])]
+    after = pairs(laid)
+    if any(after.count(x) > max(pairs(text).count(x), 1) for x in after):
+        return text
+    seen = _cut_seen(lines, number, "".join(_clue_letters(laid)))
+    return text if any(s[4] is not None for s in seen) else laid
 
 
 def edge_reach(windows, box, pad=0):
@@ -23127,7 +23160,7 @@ def edge_reach(windows, box, pad=0):
     its longest line anywhere in the page's cached readings, and a crop cut where the narrowest window ended shows the
     VLM (and the pick) the same short lines the readers read. `box` itself when no line of it is read longer."""
     x0, y0, x1, y1 = box
-    far = [b[2] for a, b, _, _, _ in edge_lines(windows) if x0 <= a[0] < x1 and y0 <= a[1] and a[3] <= y1 and a[2] <= x1 + pad]
+    far = [b[2] for a, b, _, _, _ in [*edge_lines(windows), *(edge_lines(windows, True) if CUT_SHORT else ())] if x0 <= a[0] < x1 and y0 <= a[1] and a[3] <= y1 and a[2] <= x1 + pad]
     return (x0, y0, max([x1] + [f + pad for f in far]), y1)
 
 
@@ -23190,7 +23223,7 @@ def _goes_on(held, tail):
     return bool(tail)
 
 
-def edge_laid(text, pairs, others=()):
+def edge_laid(text, pairs, others=(), fragment=True):
     """`text` with the words a cut line's last words stand for (edge_pairs') replaced by the longer line's, or `text`: the
     pair's last words must stand once in the text. EDGE_VARIANTS: the same cut line is whole in several windows and readers
     (a misread "amd" beside "and"), so the clue that goes on with ANY of them was whole already; else the tail that most of
@@ -23213,7 +23246,7 @@ def edge_laid(text, pairs, others=()):
                 continue  # the clue already goes on with the longer line's words (spaced as it may be): the line was whole, not cut
             tail = max(rivals, key=lambda t: sum(_joined(o) == _joined(t) for o in rivals))
             return " ".join(words[:i] + tail + words[i + 1:])
-    for last, tail in pairs:
+    for last, tail in pairs if fragment else ():
         if len(last) < 3 or not _joined(tail[:1]).startswith(last[-1]):
             continue
         head = last[:-1]
@@ -23243,14 +23276,17 @@ def edge_extended(d, hit, puzzle):
     readers = cached_readers(d, hit)
     windows = [w for ws in readers for w in ws]
     pairs = edge_pairs(windows) if len(windows) > 1 else []
+    short = edge_short_pairs(windows) if CUT_SHORT and len(windows) > 1 else []
     lines = _cut_lines(readers)
-    if not pairs and not any(lines):
+    if not pairs and not short and not any(lines):
         return puzzle, 0
     entries, longer = [], 0
     owned = [[re.sub(r"[\W_]+", "", w).lower() for w in str((x.get("clue") or {}).get("text") or "").split()] for x in puzzle.get("entries") or ()]
     for k, e in enumerate(puzzle.get("entries") or ()):
         text = str((e.get("clue") or {}).get("text") or "")
         laid = edge_laid(text, pairs, [o for j, o in enumerate(owned) if j != k]) if text.strip() and pairs else text
+        if laid == text and short and text.strip():
+            laid = short_laid(text, edge_laid(text, short, fragment=False), lines, e.get("number"))  # CUT_SHORT: the whole line's own words only
         if laid.strip() and len(laid.split()) >= 2:
             seen = _cut_seen(lines, e.get("number"), "".join(_clue_letters(laid)))
             laid = cut_laid_settled(laid, seen, lines, readers, e.get("number"))
