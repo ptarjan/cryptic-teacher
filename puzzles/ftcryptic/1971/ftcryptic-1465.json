@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "LICENCE",
+   "1-down": "LOWDOWN",
+   "2-down": "CROTCHETY",
+   "3-down": "NIECE",
+   "4-down": "ENACTMENT",
+   "5-across": "HADDOCK",
+   "5-down": "HALMA",
+   "6-down": "DEHYDRATE",
+   "7-down": "OWNER",
+   "8-down": "KNEADED",
+   "9-across": "WHOSE",
+   "10-across": "ALLCHANGE",
+   "11-across": "ORCHESTRA",
+   "13-across": "NEEDS",
+   "15-across": "ENCHANTED",
+   "16-down": "CURVETTED",
+   "17-down": "TOLERANCE",
+   "18-across": "PAYMASTER",
+   "19-across": "ECLAT",
+   "20-down": "TEMPEST",
+   "21-across": "ORDER",
+   "22-down": "DALES",
+   "23-down": "MOUSY",
+   "24-down": "SIDES",
+   "25-across": "POLEVAULT",
+   "26-across": "DANCE",
+   "28-across": "DISSENT"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +65,30 @@
     "text": "Permit for debauchery",
     "enumeration": "7"
    },
-   "solution": "LICENCE"
+   "solution": "LICENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Permit",
+      "at": 0,
+      "meaning": "as a noun, an official document allowing something"
+     },
+     {
+      "text": "debauchery",
+      "at": 11,
+      "meaning": "excessive freedom in behaviour, disregard of moral restraint"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is officially allowed to live a dissolute life.",
+     "walkthrough": "Both halves are nouns. The second is the older moral sense, where too much freedom becomes loose living.",
+     "definitionFit": "An official authorisation, and also the abuse of freedom shown in dissolute conduct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Permit"
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +108,31 @@
      }
     ]
    },
-   "solution": "LOWDOWN"
+   "solution": "LOWDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Information",
+      "at": 0,
+      "meaning": "a slang word for the inside facts about something"
+     },
+     {
+      "text": "to stoop for",
+      "at": 12,
+      "meaning": "where a person's body must go in order to reach something near the ground"
+     }
+    ],
+    "explanation": {
+     "surface": "These are facts so sordid that one must demean oneself to get them.",
+     "walkthrough": "Read the second half physically: anything in that position has to be bent for.",
+     "definitionFit": "It is slang for the inside facts; split in two, it describes something near the ground that must be bent for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stoop"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +146,31 @@
     "text": "Noted for being bad-tempered",
     "enumeration": "9"
    },
-   "solution": "CROTCHETY"
+   "solution": "CROTCHETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noted",
+      "at": 0,
+      "meaning": "fancifully, supplied with notes, in particular the musical ones that last one beat"
+     },
+     {
+      "text": "being bad-tempered",
+      "at": 10,
+      "meaning": "irritable and easily annoyed"
+     }
+    ],
+    "explanation": {
+     "surface": "This person is famous for losing their temper.",
+     "walkthrough": "'Noted' looks like 'famous', but here it means full of musical notes: the British name for a quarter note is a crotchet.",
+     "definitionFit": "Full of one-beat musical notes, by a fanciful reading; and in the ordinary sense, irritable."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Noted"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +184,51 @@
     "text": "Girl appears English when in the resort",
     "enumeration": "5"
    },
-   "solution": "NIECE"
+   "solution": "NIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appears",
+       "at": 5,
+       "note": "appears means turns up, so one piece shows itself somewhere within another"
+      },
+      {
+       "text": "when in",
+       "at": 21,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the resort",
+       "at": 29,
+       "gives": "NICE",
+       "note": "Nice is a seaside resort on the French Riviera"
+      },
+      {
+       "words": "English",
+       "at": 13,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman on a seaside holiday gives the impression of coming from England.",
+     "definitionFit": "She is a female relative, the daughter of one's brother or sister."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appears"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +242,35 @@
     "text": "Law of the theatre, perhaps",
     "enumeration": "9"
    },
-   "solution": "ENACTMENT"
+   "solution": "ENACTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Law of the theatre, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Law of the theatre, perhaps",
+       "at": 0,
+       "note": "a statute passed by a legislature, and also the performing of a part on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There may be a rule that governs what happens in playhouses.",
+     "walkthrough": "One word covers both worlds: a legislature passes a measure, while a player performs a scene.",
+     "definitionFit": "It is a statute made by a legislature, and also the performance of a scene on stage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "theatre"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +284,41 @@
     "text": "Took cut of the fish",
     "enumeration": "7"
    },
-   "solution": "HADDOCK"
+   "solution": "HADDOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the fish",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Took",
+       "at": 0,
+       "gives": "HAD",
+       "note": "took can mean had, as in 'took a bath'"
+      },
+      {
+       "words": "cut",
+       "at": 5,
+       "gives": "DOCK",
+       "note": "to dock is to cut short, as with a tail or wages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone helped themselves to a slice of the fish course.",
+     "walkthrough": "'Cut' looks like a noun, a share of the fish; in the wordplay it is a verb meaning to shorten.",
+     "definitionFit": "It is a North Atlantic food fish related to the cod."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,7 +332,48 @@
     "text": "Game in which bluff king takes on scholar",
     "enumeration": "5"
    },
-   "solution": "HALMA"
+   "solution": "HALMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes on",
+       "at": 25,
+       "note": "to take on is to acquire, so one piece has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bluff king",
+       "at": 14,
+       "gives": "HAL",
+       "note": "Bluff King Hal is a nickname of Henry VIII"
+      },
+      {
+       "words": "scholar",
+       "at": 34,
+       "gives": "MA",
+       "note": "an MA is a Master of Arts, someone with a higher degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bluffing monarch plays an academic, perhaps at poker.",
+     "walkthrough": "'Bluff' suggests poker, but it means hearty: it is part of a nickname of Henry VIII.",
+     "definitionFit": "It is a board game in which pieces jump over others to reach the opposite corner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bluff"
+    }
+   }
   },
   {
    "number": 6,
@@ -134,7 +387,40 @@
     "text": "Let Teddy hear the way to dry out",
     "enumeration": "9"
    },
-   "solution": "DEHYDRATE"
+   "solution": "DEHYDRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the way to dry out",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Let",
+       "at": 0,
+       "note": "to let is to release, so the letters are freed from their fixed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Teddy hear",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Allow young Edward to learn how to overcome his drinking.",
+     "walkthrough": "'Let' is a weak signal, but the nine letters of the next two words are exactly those needed. The surface uses 'dry out' of an alcoholic.",
+     "definitionFit": "To do this is to remove the water from something, such as food for storage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    }
+   }
   },
   {
    "number": 7,
@@ -148,7 +434,35 @@
     "text": "He admits possession",
     "enumeration": "5"
    },
-   "solution": "OWNER"
+   "solution": "OWNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He admits possession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He admits possession",
+       "at": 0,
+       "note": "read it as a person who says that something belongs to him, not as a suspect confessing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suspect confesses to having something illegal on him.",
+     "walkthrough": "It sounds like a drugs charge. To own is both to admit and to possess, so the word fits a person who does either.",
+     "definitionFit": "To own something is to have it or to confess it, so such a person does both."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "possession"
+    }
+   }
   },
   {
    "number": 8,
@@ -162,7 +476,43 @@
     "text": "Wanted, we hear, to be pressed",
     "enumeration": "7"
    },
-   "solution": "KNEADED"
+   "solution": "KNEADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be pressed",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNEADED",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 8,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wanted",
+       "at": 0,
+       "gives": "NEEDED",
+       "note": "wanted can mean needed or required"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reports say that someone was eager to be urged.",
+     "walkthrough": "The pressing is done with the hands, to dough or to muscles.",
+     "definitionFit": "Dough is worked and squeezed with the hands before baking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pressed"
+    }
+   }
   },
   {
    "number": 9,
@@ -176,7 +526,41 @@
     "text": "Question of possession of pointed stockings",
     "enumeration": "5"
    },
-   "solution": "WHOSE"
+   "solution": "WHOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Question of possession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pointed",
+       "at": 26,
+       "gives": "W",
+       "note": "W is west, one of the points of the compass"
+      },
+      {
+       "words": "stockings",
+       "at": 34,
+       "gives": "HOSE",
+       "note": "hose is a collective word for stockings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is some doubt about who owns a pair of pointed stockings.",
+     "walkthrough": "'Pointed' describes no stocking shape: it stands loosely for a compass point.",
+     "definitionFit": "It is the word that asks to which person something belongs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "pointed"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,7 +580,31 @@
      }
     ]
    },
-   "solution": "ALLCHANGE"
+   "solution": "ALLCHANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No notes",
+      "at": 0,
+      "meaning": "money made up entirely of coins, with no banknotes in it"
+     },
+     {
+      "text": "terminal command?",
+      "at": 12,
+      "meaning": "the call to passengers to leave a train or bus at the end of its route"
+     }
+    ],
+    "explanation": {
+     "surface": "Nobody has written down the final order that was given.",
+     "walkthrough": "'Notes' are banknotes, and the 'terminal' is where a British train or bus finishes its journey.",
+     "definitionFit": "Money with no banknotes is entirely coins; the same words are shouted to passengers when a train terminates."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,7 +618,46 @@
     "text": "Musicians give alternative container to the artist",
     "enumeration": "9"
    },
-   "solution": "ORCHESTRA"
+   "solution": "ORCHESTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musicians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "alternative",
+       "at": 15,
+       "gives": "OR",
+       "note": "or is the word that introduces an alternative"
+      },
+      {
+       "words": "container",
+       "at": 27,
+       "gives": "CHEST",
+       "note": "a chest is a large box for holding things"
+      },
+      {
+       "words": "the artist",
+       "at": 40,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A band of players hands a different box to a painter.",
+     "definitionFit": "It is a large group of instrumentalists playing together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alternative"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,6 +670,53 @@
    "clue": {
     "text": "See father put about concerning what's risked",
     "enumeration": "5"
+   },
+   "solution": "DARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what's risked",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "See",
+       "at": 0,
+       "note": "see is an instruction to the solver to make sure that the arrangement described takes place"
+      },
+      {
+       "text": "put about",
+       "at": 11,
+       "note": "put about means placed around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 4,
+       "gives": "DAD",
+       "note": "dad is a familiar word for father"
+      },
+      {
+       "words": "concerning",
+       "at": 21,
+       "gives": "RE",
+       "note": "re means concerning or on the subject of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Notice how upset a father is over the things at stake.",
+     "walkthrough": "'Put about' suggests that the father is upset, but it describes his position. 'See' merely tells the solver to look at the arrangement.",
+     "definitionFit": "To risk doing something is to be bold enough to attempt it, so what is risked is what is ventured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -237,7 +731,60 @@
     "text": "Spotted coming back about money, of necessity",
     "enumeration": "5"
    },
-   "solution": "NEEDS"
+   "solution": "NEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of necessity",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming back",
+         "at": 8,
+         "note": "coming back means returning, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Spotted",
+         "at": 0,
+         "gives": "SEEN",
+         "note": "spotted means seen or noticed"
+        }
+       ]
+      },
+      {
+       "words": "money",
+       "at": 26,
+       "gives": "D",
+       "note": "D is the abbreviation for an old British penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was noticed returning, forced to do so for the sake of cash.",
+     "walkthrough": "The definition is an adverb, now mostly met in the phrase 'needs must'.",
+     "definitionFit": "As an old adverb it means necessarily, as in 'if one must go, one must'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spotted"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,6 +803,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SEATRAVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cruise",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Accommodate",
+       "at": 0,
+       "gives": "SEAT",
+       "note": "a hall that can seat a hundred accommodates that number"
+      },
+      {
+       "words": "the composer",
+       "at": 12,
+       "gives": "RAVEL",
+       "note": "Maurice Ravel was the French composer of Bolero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician is given a berth on a holiday liner.",
+     "walkthrough": "The pieces divide in a different place from the printed hyphen.",
+     "definitionFit": "A cruise is a journey by ship, a voyage over the ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Accommodate"
+    }
    }
   },
   {
@@ -270,7 +852,33 @@
     "text": "A savage place! as holy and As e'er beneath a waning moon.\" (Coleridge)",
     "enumeration": "9"
    },
-   "solution": "ENCHANTED"
+   "solution": "ENCHANTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A savage place! as holy and As e'er beneath a waning moon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A savage place! as holy and As e'er beneath a waning moon",
+       "at": 0,
+       "note": "a line from Coleridge's poem Kubla Khan with one word left out after 'holy and'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild and sacred spot lies under a fading moon.",
+     "walkthrough": "This is a quotation with a gap, a type of clue common in older crosswords. The line describes the 'deep romantic chasm' in Kubla Khan, and continues 'was haunted'.",
+     "definitionFit": "Coleridge's chasm is as holy and as spellbound as any place haunted beneath a waning moon."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -284,7 +892,41 @@
     "text": "Poor dog when examined leapt in the air",
     "enumeration": "9"
    },
-   "solution": "CURVETTED"
+   "solution": "CURVETTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leapt in the air",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Poor dog",
+       "at": 0,
+       "gives": "CUR",
+       "note": "a cur is a worthless or mongrel dog"
+      },
+      {
+       "words": "when examined",
+       "at": 9,
+       "gives": "VETTED",
+       "note": "vetted means carefully checked or examined"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sick pet jumped when somebody inspected it.",
+     "walkthrough": "The verb comes from horse riding: a curvet is a leap in which all four of the horse's legs leave the ground.",
+     "definitionFit": "Used of a trained horse, it means sprang up with all its legs off the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poor"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,7 +940,41 @@
     "text": "Can range of variation alter cone?",
     "enumeration": "9"
    },
-   "solution": "TOLERANCE"
+   "solution": "TOLERANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can range of variation alter cone?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Can range of variation",
+       "at": 0,
+       "note": "variation means change, so the letters are varied from their printed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alter cone",
+       "at": 23
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An engineer wonders whether small differences will affect a tapered part.",
+     "walkthrough": "The whole clue is the definition too: in engineering this is the permitted range of variation in the size of a part, such as a cone.",
+     "definitionFit": "In engineering it is the allowable departure of a part from its specified size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alter"
+    }
+   }
   },
   {
    "number": 18,
@@ -312,7 +988,36 @@
     "text": "One general in the government would be popular with teachers",
     "enumeration": "9"
    },
-   "solution": "PAYMASTER"
+   "solution": "PAYMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One general in the government",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PAY MASTER",
+     "parts": [
+      {
+       "words": "would be popular with teachers",
+       "at": 30,
+       "note": "teachers would like anyone, or any instruction, that gives a schoolteacher a salary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man in the cabinet would be well liked by school staff.",
+     "walkthrough": "The 'general' is no soldier: the Paymaster General is a British government minister. The rest of the clue plays on giving a schoolteacher his salary.",
+     "definitionFit": "This word goes before 'General' in the title of a ministerial post in the British Treasury."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "general"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,6 +1030,41 @@
    "clue": {
     "text": "Softly felled and fell!",
     "enumeration": "7"
+   },
+   "solution": "PLOPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fell",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Softly",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning softly"
+      },
+      {
+       "words": "felled",
+       "at": 7,
+       "gives": "LOPPED",
+       "note": "lopped means cut down or cut off, as with a tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tree was quietly cut down and came to the ground.",
+     "walkthrough": "'Felled' and 'fell' look like one verb repeated, but the first concerns cutting and the second concerns dropping.",
+     "definitionFit": "It means dropped with a dull sound, as a stone does into water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Softly"
+    }
    }
   },
   {
@@ -339,7 +1079,39 @@
     "text": "The effect of a broken cleat",
     "enumeration": "5"
    },
-   "solution": "ECLAT"
+   "solution": "ECLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The effect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 16,
+       "note": "something broken is in pieces, so the letters no longer keep their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cleat",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wedge or fitting for securing a rope has snapped, with consequences.",
+     "definitionFit": "It is a brilliant or striking impression, a dazzling result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cleat"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +1125,33 @@
     "text": "Me howling winds drive devious, toss'd.\" (Cowper)",
     "enumeration": "7"
    },
-   "solution": "TEMPEST"
+   "solution": "TEMPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Me howling winds drive devious, toss'd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Me howling winds drive devious, toss'd",
+       "at": 0,
+       "note": "a line by the poet Cowper with the word before 'toss'd' left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor is blown off course by roaring gales.",
+     "walkthrough": "This is a quotation with a gap, a type of clue common in older crosswords. The line is from Cowper's poem on receiving his mother's picture, and the missing word is joined to 'toss'd'.",
+     "definitionFit": "Cowper's speaker is tossed by a violent storm that drives him off his course."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +1165,35 @@
     "text": "Paper for the House",
     "enumeration": "5"
    },
-   "solution": "ORDER"
+   "solution": "ORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paper for the House",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Paper for the House",
+       "at": 0,
+       "note": "think of the House of Commons, and of the word printed before 'Paper' in the name of its daily agenda"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is buying wallpaper or a newspaper for their home.",
+     "walkthrough": "The capital H matters: this is the House of Commons, whose daily agenda is a named paper. The Speaker also shouts the word to quieten members.",
+     "definitionFit": "The agenda for a day's business in the British Parliament is known by this word followed by 'Paper'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "House"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1207,41 @@
     "text": "Many drinks for old medical family",
     "enumeration": "5"
    },
-   "solution": "DALES"
+   "solution": "DALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old medical family",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      },
+      {
+       "words": "drinks",
+       "at": 5,
+       "gives": "ALES",
+       "note": "ales are beers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-established clan of doctors is offered plenty of refreshments.",
+     "walkthrough": "Mrs Dale's Diary was a BBC radio serial about a doctor's wife and her household. It ended in 1969, so the family was already 'old' in 1971.",
+     "definitionFit": "They were the doctor's household in a long-running BBC radio serial that ended in 1969."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "medical"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,6 +1254,41 @@
    "clue": {
     "text": "The realm most found in turmoil",
     "enumeration": "9"
+   },
+   "solution": "MAELSTROM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The realm most found in turmoil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "found in turmoil",
+       "at": 15,
+       "note": "something found in turmoil is in a state of confusion, so its letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "realm most",
+       "at": 4
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "One kingdom suffers more upheaval than any other.",
+     "walkthrough": "The whole clue serves as the definition as well as the wordplay: a whirlpool is a region in constant turmoil.",
+     "definitionFit": "A great whirlpool is a region of the sea that is always in violent commotion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "realm"
+    }
    }
   },
   {
@@ -408,7 +1303,35 @@
     "text": "Like a blind pursuer of Mrs. Archer?",
     "enumeration": "5"
    },
-   "solution": "MOUSY"
+   "solution": "MOUSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a blind pursuer of Mrs. Archer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a blind pursuer of Mrs. Archer?",
+       "at": 0,
+       "note": "Mrs Archer is a farmer's wife in a BBC radio serial, so think of the nursery rhyme in which three blind animals run after such a woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sightless admirer is chasing a married woman.",
+     "walkthrough": "The Archers is a British radio serial about a farming family. In the nursery rhyme, three blind creatures 'all ran after the farmer's wife'.",
+     "definitionFit": "It describes someone or something resembling the small rodents that ran after the farmer's wife."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pursuer"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1345,35 @@
     "text": "They were short when back used to be!",
     "enumeration": "5"
    },
-   "solution": "SIDES"
+   "solution": "SIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They were short when back used to be!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They were short when back used to be!",
+       "at": 0,
+       "note": "think of the traditional British haircut, clipped close behind and around the ears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people lacked height or money in the old days.",
+     "walkthrough": "'Short back and ...' is the traditional British man's haircut, which was going out of fashion when this puzzle appeared in 1971.",
+     "definitionFit": "In the traditional British man's haircut, the back and these parts of the head are cropped together."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1393,41 @@
      }
     ]
    },
-   "solution": "POLEVAULT"
+   "solution": "POLEVAULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this event",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "foreigner",
+       "at": 6,
+       "gives": "POLE",
+       "note": "a Pole, a person from Poland, is a foreigner to the British setter"
+      },
+      {
+       "words": "the cellar",
+       "at": 19,
+       "gives": "VAULT",
+       "note": "a vault is an underground room, often used for storing wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from abroad is invited to a party held in the basement.",
+     "walkthrough": "'This event' sounds like a party, but it belongs to an athletics meeting.",
+     "definitionFit": "It is an athletics competition in which a long flexible rod lifts the jumper over a bar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "event"
+    }
+   }
   },
   {
    "number": 26,
@@ -456,7 +1441,50 @@
     "text": "Unlikely way for Mr. Archer to go to church",
     "enumeration": "5"
    },
-   "solution": "DANCE"
+   "solution": "DANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlikely way",
+      "at": 0,
+      "note": "read with the rest of the clue: an improbable way of moving along to a service"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to go to",
+       "at": 28,
+       "note": "going to something means arriving next to it, so one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mr. Archer",
+       "at": 17,
+       "gives": "DAN",
+       "note": "Dan Archer was the farmer at the centre of the BBC radio serial The Archers"
+      },
+      {
+       "words": "church",
+       "at": 37,
+       "gives": "CE",
+       "note": "CE is the abbreviation for the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sober farmer is hardly expected to skip along to Sunday service.",
+     "walkthrough": "The Archers is a long-running British radio serial about farming folk. The definition leans on the whole picture: moving in steps to music is an improbable way to reach a service.",
+     "definitionFit": "To move in rhythmic steps is a most improbable manner of travelling to a church service."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Archer"
+    }
+   }
   },
   {
    "number": 27,
@@ -469,6 +1497,41 @@
    "clue": {
     "text": "See the god make sport of the show",
     "enumeration": "7"
+   },
+   "solution": "DISPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the show",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the god",
+       "at": 4,
+       "gives": "DIS",
+       "note": "Dis is a Roman god of the underworld"
+      },
+      {
+       "words": "make sport",
+       "at": 12,
+       "gives": "PLAY",
+       "note": "to make sport is to play or amuse oneself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch a deity mock a theatrical performance.",
+     "walkthrough": "'Make sport of' looks like one phrase meaning mock, but 'of' only leads on to the definition.",
+     "definitionFit": "An exhibition, such as a fireworks one, is a show put on for people to look at."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sport"
+    }
    }
   },
   {
@@ -483,7 +1546,59 @@
     "text": "A ship within the mark of difference",
     "enumeration": "7"
    },
-   "solution": "DISSENT"
+   "solution": "DISSENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "difference",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 7,
+       "note": "within means inside, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mark",
+       "at": 18,
+       "gives": "DENT",
+       "note": "a dent is a mark left by a blow"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "I",
+         "note": "a means one, written I as a Roman numeral"
+        },
+        {
+         "words": "ship",
+         "at": 2,
+         "gives": "SS",
+         "note": "SS is the abbreviation for steamship"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel keeps inside a line that separates two waters.",
+     "walkthrough": "'A' is not itself here: it stands for one, a Roman numeral.",
+     "definitionFit": "It is disagreement, a difference of opinion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
+   }
   }
  ]
 }
