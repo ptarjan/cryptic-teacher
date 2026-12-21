@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 6-down",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "HUSBAND",
    "1-down": "HARICOT",
@@ -48,8 +48,23 @@
    "19-across": "MANET",
    "26-across": "TOKEN",
    "28-across": "REDHEAD"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "ATHENAEUM",
+    "sure": 93,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SITUATION",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +78,40 @@
     "text": "To economise, had buns cut up",
     "enumeration": "7"
    },
-   "solution": "HUSBAND"
+   "solution": "HUSBAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To economise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cut up",
+       "at": 23,
+       "note": "cutting something up leaves it in pieces, so the letters are chopped apart and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "had buns",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To save money, somebody sliced the buns they had into portions.",
+     "walkthrough": "The definition is a verb here: the answer is far better known as a married man.",
+     "definitionFit": "As a verb it means to manage resources thriftily, as in saving one's strength."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +125,41 @@
     "text": "Chariot accident? Take pulse!",
     "enumeration": "7"
    },
-   "solution": "HARICOT"
+   "solution": "HARICOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pulse",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "accident? Take",
+       "at": 8,
+       "note": "an accident is a smash, and 'take' invites you to take the letters as they lie after it, in a jumble"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chariot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman racing driver has crashed, and someone must check for a heartbeat.",
+     "walkthrough": "'Pulse' looks like a heartbeat, but it is the food: pulses are the edible seeds of pod plants.",
+     "definitionFit": "This bean, used for baked beans, is a pulse, the group of foods that includes lentils and peas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pulse"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,10 +170,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "Mustn't all miserably — try a pick-me-up",
+    "text": "Mustn't ail miserably — try a pick-me-up",
     "enumeration": "9"
    },
-   "solution": "STIMULANT"
+   "solution": "STIMULANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pick-me-up",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "miserably — try",
+       "at": 12,
+       "note": "miserably means in a wretched state, and 'try' invites you to try the letters in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mustn't ail",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice not to be unwell and gloomy, but to have a tonic.",
+     "definitionFit": "It is something such as coffee or a tonic that perks up the body or mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "miserably"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +219,48 @@
     "text": "On one's toes right after drink?",
     "enumeration": "5"
    },
-   "solution": "ALERT"
+   "solution": "ALERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On one's toes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 20,
+       "note": "after says that one piece follows another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 26,
+       "gives": "ALE",
+       "note": "ale is a type of beer"
+      },
+      {
+       "words": "right",
+       "at": 14,
+       "gives": "RT",
+       "note": "RT is an abbreviation for right, as in Rt Hon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is up and dancing as soon as they have had a drink.",
+     "walkthrough": "'Right after' looks like 'immediately after', but the two words do separate jobs.",
+     "definitionFit": "To be on one's toes is to be watchful and ready to act."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +274,35 @@
     "text": "Adviser on courses?",
     "enumeration": "9"
    },
-   "solution": "DIETITIAN"
+   "solution": "DIETITIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adviser on courses?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Adviser on courses?",
+       "at": 0,
+       "note": "courses can be the parts of a meal, so this is someone who gives guidance on what to eat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tutor helps students choose what to study.",
+     "walkthrough": "The courses are starters, mains and puddings, not classes or racecourses.",
+     "definitionFit": "This expert gives professional guidance on food and healthy eating."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "courses"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +316,41 @@
     "text": "Water left in bath, say?",
     "enumeration": "7"
    },
-   "solution": "SEAPORT"
+   "solution": "SEAPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bath, say",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Water",
+       "at": 0,
+       "gives": "SEA",
+       "note": "the sea is a large body of water"
+      },
+      {
+       "words": "left",
+       "at": 6,
+       "gives": "PORT",
+       "note": "port is the nautical word for left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has not emptied the tub after washing.",
+     "walkthrough": "The clue prints a small b, which hides a place name: this is the town of Bath in Maine, not the English spa, which is inland.",
+     "definitionFit": "Bath in Maine is a shipbuilding town on the Kennebec River with access to the Atlantic, so it is an example of a coastal harbour town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bath"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +364,35 @@
     "text": "In which Indian dishes may be wrapped?",
     "enumeration": "5"
    },
-   "solution": "SARIS"
+   "solution": "SARIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which Indian dishes may be wrapped?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which Indian dishes may be wrapped?",
+       "at": 0,
+       "note": "a dish can be slang for an attractive person, so think of clothing rather than cookery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A takeaway packs up its curries for a customer.",
+     "walkthrough": "'Dish' is dated slang for a good-looking person, so the wrapping is a garment and not foil or bread.",
+     "definitionFit": "These are lengths of cloth draped round the body, traditional dress for many women in India."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dishes"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +406,29 @@
     "text": "University library",
     "enumeration": "9"
    },
-   "solution": "ATHENAEUM"
+   "solution": "ATHENAEUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "University",
+      "at": 0,
+      "meaning": "a seat of higher learning, after the one the emperor Hadrian founded in ancient Rome"
+     },
+     {
+      "text": "library",
+      "at": 11,
+      "meaning": "a reading room or literary institution, a name some still carry"
+     }
+    ],
+    "explanation": {
+     "surface": "It is the building where students go to borrow books.",
+     "walkthrough": "The two words read as one phrase, but each defines the answer alone. The name comes from the temple of Athena, goddess of wisdom.",
+     "definitionFit": "Hadrian's school of learning in Rome had this name, and so do reading rooms such as the one in Boston."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +442,34 @@
     "text": "Band tuners",
     "enumeration": "5"
    },
-   "solution": "OBOES"
+   "solution": "OBOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Band tuners",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Band tuners",
+       "at": 0,
+       "note": "these are what the rest of an orchestra listens to when getting in tune before a concert"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are adjusting the instruments of a pop group.",
+     "walkthrough": "An orchestra tunes to the note A given by this woodwind instrument, because its pitch is steady.",
+     "definitionFit": "These woodwind instruments give the A to which the other players in an orchestra adjust their pitch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "tuners"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +483,31 @@
     "text": "Gymnast seen on the bars",
     "enumeration": "7"
    },
-   "solution": "TUMBLER"
+   "solution": "TUMBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gymnast",
+      "at": 0,
+      "meaning": "an acrobat who performs somersaults"
+     },
+     {
+      "text": "seen on the bars",
+      "at": 8,
+      "meaning": "a flat-bottomed drinking glass, found on the counters of pubs"
+     }
+    ],
+    "explanation": {
+     "surface": "An athlete is performing on the parallel bars.",
+     "walkthrough": "The bars are in pubs, not in a gymnasium.",
+     "definitionFit": "An acrobat who does somersaults has this name, and so does a straight-sided drinking glass found in pubs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bars"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +521,30 @@
     "text": "Jack up rear",
     "enumeration": "5"
    },
-   "solution": "RAISE"
+   "solution": "RAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack up",
+      "at": 0,
+      "meaning": "to lift something, as a car is lifted to change a wheel"
+     },
+     {
+      "text": "rear",
+      "at": 8,
+      "meaning": "as a verb, to bring up children or animals"
+     }
+    ],
+    "explanation": {
+     "surface": "The back end of a car is being lifted to change a wheel.",
+     "walkthrough": "'Rear' looks like the back of the car, but it is a verb, as in rearing a family.",
+     "definitionFit": "To jack up a car is to lift it, and to rear children is to bring them up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rear"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +558,35 @@
     "text": "Casting director on the lawn?",
     "enumeration": "9"
    },
-   "solution": "EARTHWORM"
+   "solution": "EARTHWORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Casting director on the lawn?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Casting director on the lawn?",
+       "at": 0,
+       "note": "casts are also the little coils of soil pushed up on to grass, so think of what is in charge of making them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who picks actors for films is out on the grass.",
+     "walkthrough": "'Casting' has nothing to do with actors: worm casts are the small heaps of soil left on a lawn.",
+     "definitionFit": "This burrowing creature leaves coiled heaps of soil, called casts, on the surface of the grass."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Casting"
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +600,40 @@
     "text": "Nice tours planned in these lands",
     "enumeration": "9"
    },
-   "solution": "COUNTRIES"
+   "solution": "COUNTRIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these lands",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "planned",
+       "at": 11,
+       "note": "planning is arranging, so the letters are to be set out in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nice tours",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pleasant holidays have been arranged in various foreign places.",
+     "walkthrough": "'Nice' could also pass for the French city, but either way only its letters count.",
+     "definitionFit": "Lands here are nations, the separate states of the world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "planned"
+    }
+   }
   },
   {
    "number": 12,
@@ -245,7 +647,40 @@
     "text": "Alan's knocked about around the nose",
     "enumeration": "5"
    },
-   "solution": "NASAL"
+   "solution": "NASAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "around the nose",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "knocked about",
+       "at": 7,
+       "note": "something knocked about is battered out of shape, so the letters end up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alan's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alan has taken a beating to the middle of his face.",
+     "walkthrough": "Here the 's of 'Alan's' does supply a letter.",
+     "definitionFit": "The adjective describes what belongs to or lies in the region of the nostrils."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knocked"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,7 +694,41 @@
     "text": "Derelict streetcar needs power",
     "enumeration": "5"
    },
-   "solution": "TRAMP"
+   "solution": "TRAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Derelict",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "streetcar",
+       "at": 9,
+       "gives": "TRAM",
+       "note": "a tram is a passenger vehicle running on rails in the road, called a streetcar in America"
+      },
+      {
+       "words": "power",
+       "at": 25,
+       "gives": "P",
+       "note": "P is the physics symbol for power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An abandoned city rail vehicle has no electricity to run on.",
+     "walkthrough": "'Derelict' looks like an adjective for the streetcar, but it is a noun: a person who is down and out.",
+     "definitionFit": "A derelict, as a noun, is a homeless person living rough, a vagrant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Derelict"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +748,35 @@
      }
     ]
    },
-   "solution": "PACKDRILL"
+   "solution": "PACKDRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nameless punishment on the square?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nameless punishment on the square?",
+       "at": 0,
+       "note": "the square is a barracks parade ground, and 'nameless' recalls a saying about keeping quiet over who did wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unspecified penalty is being carried out in a town square.",
+     "walkthrough": "The British saying 'no names, no pack drill' means that if nobody is identified, nobody gets punished.",
+     "definitionFit": "This was an army penalty: marching up and down the parade ground in full kit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nameless"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +790,34 @@
     "text": "Priestley's officer calling in play",
     "enumeration": "9"
    },
-   "solution": "INSPECTOR"
+   "solution": "INSPECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Priestley's officer calling in play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Priestley's officer calling in play",
+       "at": 0,
+       "note": "J. B. Priestley wrote a famous drama whose title says that a police officer of this rank pays a visit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman known to Priestley is shouting while a game goes on.",
+     "walkthrough": "The 1945 play is An Inspector Calls, a staple of British schools, in which Goole questions the Birling family.",
+     "definitionFit": "It is the police rank held by Goole, the visitor in J. B. Priestley's best-known drama."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "calling"
+    }
+   }
   },
   {
    "number": 16,
@@ -306,6 +830,40 @@
    "clue": {
     "text": "With such a bribe, we see rent revision",
     "enumeration": "9"
+   },
+   "solution": "SWEETENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a bribe",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revision",
+       "at": 31,
+       "note": "a revision is a changed version, so the letters are altered in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "we see rent",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Slip the landlord some money and what you pay will be changed.",
+     "walkthrough": "The definition sits inside the clue's own story, since the bribe is what brings about the change in rent.",
+     "definitionFit": "It is slang for something offered to win a person over, an inducement or backhander."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revision"
+    }
    }
   },
   {
@@ -317,7 +875,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bark extract yields yellowish- __ brown hot water",
+    "text": "Bark extract yields yellowish-brown hot water",
     "enumeration": "3-6",
     "separators": [
      {
@@ -326,7 +884,41 @@
      }
     ]
    },
-   "solution": "TANPICKLE"
+   "solution": "TANPICKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bark extract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "yellowish-brown",
+       "at": 20,
+       "gives": "TAN",
+       "note": "tan is a light brown colour"
+      },
+      {
+       "words": "hot water",
+       "at": 36,
+       "gives": "PICKLE",
+       "note": "both 'in hot water' and 'in a pickle' mean in trouble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boiling a piece of tree gives a murky coloured liquid.",
+     "walkthrough": "The hot water is trouble, not a liquid.",
+     "definitionFit": "It is a liquor made by steeping oak or similar bark, used to turn hides into leather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "water"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +932,40 @@
     "text": "Holding back facts of recent ice movements?",
     "enumeration": "9"
    },
-   "solution": "RETICENCE"
+   "solution": "RETICENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holding back facts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "movements",
+       "at": 33,
+       "note": "movements are changes of position, so the letters shift to new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "recent ice",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scientists are concealing data about how glaciers have been shifting lately.",
+     "walkthrough": "'Facts of recent ice movements' reads as one phrase about glaciers; the clue divides after 'facts'.",
+     "definitionFit": "It is an unwillingness to reveal what one knows, a habit of saying little."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "movements"
+    }
+   }
   },
   {
    "number": 18,
@@ -354,7 +979,44 @@
     "text": "Travel-pass shortened for power-coach",
     "enumeration": "7"
    },
-   "solution": "RAILCAR"
+   "solution": "RAILCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "power-coach",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "shortened",
+       "at": 12,
+       "note": "shortened means made less long, so a letter is lost from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Travel-pass",
+       "at": 0,
+       "gives": "RAILCARD",
+       "note": "a railcard is a British pass that gives cheaper train fares"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's season ticket was cut back so that a motor coach could run.",
+     "definitionFit": "It is a passenger coach on a track with its own engine, so it needs no locomotive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "power-coach"
+    }
+   }
   },
   {
    "number": 19,
@@ -368,7 +1030,30 @@
     "text": "Artist remains on the stage",
     "enumeration": "5"
    },
-   "solution": "MANET"
+   "solution": "MANET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist",
+      "at": 0,
+      "meaning": "a French painter of the nineteenth century, whose works include Olympia"
+     },
+     {
+      "text": "remains on the stage",
+      "at": 7,
+      "meaning": "a Latin stage direction telling one character to stay when others leave"
+     }
+    ],
+    "explanation": {
+     "surface": "A performer stays in front of the audience.",
+     "walkthrough": "The second half is the counterpart of 'exit': Latin for 'he or she stays', printed in old play texts.",
+     "definitionFit": "Édouard is the painter of Olympia, and in a script the Latin word says that a character does not leave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Artist"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,6 +1066,49 @@
    "clue": {
     "text": "Individual in clutch of nurse, fitted for joint",
     "enumeration": "7"
+   },
+   "solution": "TENONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fitted for joint",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in clutch of",
+       "at": 11,
+       "note": "something in the clutch of another is held by it, so one piece is gripped inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nurse",
+       "at": 24,
+       "gives": "TEND",
+       "note": "to nurse a patient is to tend them"
+      },
+      {
+       "words": "Individual",
+       "at": 0,
+       "gives": "ONE",
+       "note": "one means a single person or thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient held by a nurse has been measured for a new hip.",
+     "walkthrough": "'Nurse' is a verb in the wordplay, and the joint is in carpentry, not in a knee or hip.",
+     "definitionFit": "In carpentry, wood shaped with a projecting tongue is ready to slot into a mortise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "joint"
+    }
    }
   },
   {
@@ -395,7 +1123,40 @@
     "text": "Surrounded by climbers, I competed",
     "enumeration": "5"
    },
-   "solution": "IVIED"
+   "solution": "IVIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surrounded by climbers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 24
+      },
+      {
+       "words": "competed",
+       "at": 26,
+       "gives": "VIED",
+       "note": "vied means strove against others for something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountaineer took part in a contest with rivals on every side.",
+     "walkthrough": "The climbers are plants on a wall, not people on a mountain.",
+     "definitionFit": "Walls covered in a creeping evergreen plant are described this way, and creepers are climbers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "climbers"
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1170,41 @@
     "text": "At home, set for computer data",
     "enumeration": "5"
    },
-   "solution": "INPUT"
+   "solution": "INPUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "computer data",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At home",
+       "at": 0,
+       "gives": "IN",
+       "note": "in means at home, as in 'is anybody in?'"
+      },
+      {
+       "words": "set",
+       "at": 9,
+       "gives": "PUT",
+       "note": "to set something down is to put it there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is equipment in the house for handling digital information.",
+     "walkthrough": "'Set' looks like a piece of equipment, but it is a verb.",
+     "definitionFit": "It is the information fed into a machine to be processed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 23,
@@ -422,6 +1217,30 @@
    "clue": {
     "text": "The picture in the office?",
     "enumeration": "9"
+   },
+   "solution": "SITUATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The picture",
+      "at": 0,
+      "meaning": "the state of affairs, as in 'do you get the picture?'"
+     },
+     {
+      "text": "the office",
+      "at": 15,
+      "meaning": "a post or position that someone holds"
+     }
+    ],
+    "explanation": {
+     "surface": "A painting is hanging on the wall at work.",
+     "walkthrough": "Neither half is literal: no painting and no room with desks.",
+     "definitionFit": "The picture is the general state of affairs, and an office is a job or post, as in 'vacant' ones advertised in newspapers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "picture"
+    }
    }
   },
   {
@@ -436,7 +1255,46 @@
     "text": "Betting-ring or track",
     "enumeration": "5"
    },
-   "solution": "SPOOR"
+   "solution": "SPOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "track",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Betting",
+       "at": 0,
+       "gives": "SP",
+       "note": "SP is starting price, the final odds on a horse, used here for betting"
+      },
+      {
+       "words": "ring",
+       "at": 8,
+       "gives": "O",
+       "note": "the letter O is the shape of a ring"
+      },
+      {
+       "words": "or",
+       "at": 13,
+       "gives": "OR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At the races, choose between the bookmakers' area and the course.",
+     "walkthrough": "'Track' looks like a racecourse next to 'Betting-ring', but this is the kind of track a hunter follows.",
+     "definitionFit": "It is the trail of footprints or scent left by a wild animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "track"
+    }
+   }
   },
   {
    "number": 24,
@@ -449,6 +1307,40 @@
    "clue": {
     "text": "Trembling cadet carried out",
     "enumeration": "5"
+   },
+   "solution": "ACTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carried out",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Trembling",
+       "at": 0,
+       "note": "trembling is shaking, so the letters are shaken into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cadet",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shaking young recruit is taken away on a stretcher.",
+     "walkthrough": "'Carried out' suggests a stretcher, but it means performed.",
+     "definitionFit": "To carry out a role or a duty is to perform it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carried"
+    }
    }
   },
   {
@@ -463,7 +1355,41 @@
     "text": "Tropic island grain",
     "enumeration": "9"
    },
-   "solution": "CAPRICORN"
+   "solution": "CAPRICORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tropic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "island",
+       "at": 7,
+       "gives": "CAPRI",
+       "note": "Capri is an Italian island in the Bay of Naples"
+      },
+      {
+       "words": "grain",
+       "at": 14,
+       "gives": "CORN",
+       "note": "corn is a cereal grain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like a cereal crop grown on a hot, sunny isle.",
+     "walkthrough": "'Tropic island' seems to be one phrase, but the island is Mediterranean and 'Tropic' stands alone.",
+     "definitionFit": "It names the line of latitude about 23 degrees south of the equator; its northern partner is Cancer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tropic"
+    }
+   }
   },
   {
    "number": 26,
@@ -474,10 +1400,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Memorial is approved in No.",
+    "text": "Memorial is approved in No.10",
     "enumeration": "5"
    },
-   "solution": "TOKEN"
+   "solution": "TOKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Memorial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No.10",
+       "at": 24,
+       "gives": "TEN",
+       "note": "the number 10 written as a word"
+      },
+      {
+       "words": "approved",
+       "at": 12,
+       "gives": "OK",
+       "note": "OK means approved, as marked on a document"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Prime Minister's office has agreed to a monument.",
+     "walkthrough": "No.10 suggests 10 Downing Street, the British Prime Minister's home and office, but only the plain number is needed.",
+     "definitionFit": "It is something kept or given as a reminder of a person or event, a keepsake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No.10"
+    }
+   }
   },
   {
    "number": 27,
@@ -488,10 +1455,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Excellent specimen of -a snake",
+    "text": "Excellent specimen of a snake",
     "enumeration": "7"
    },
-   "solution": "RATTLER"
+   "solution": "RATTLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excellent specimen",
+      "at": 0,
+      "meaning": "an old-fashioned slang word for a first-rate example of its kind"
+     },
+     {
+      "text": "a snake",
+      "at": 22,
+      "meaning": "a venomous American reptile that shakes the end of its tail as a warning"
+     }
+    ],
+    "explanation": {
+     "surface": "A zoologist admires a particularly fine serpent.",
+     "walkthrough": "The slang sense is dated: a rattling good story might once have been called one.",
+     "definitionFit": "In old slang it is a thing that is first-rate, and it is also a short name for the American viper with a noisy tail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "specimen"
+    }
+   }
   },
   {
    "number": 28,
@@ -505,7 +1495,31 @@
     "text": "Australia's blue ginger?",
     "enumeration": "7"
    },
-   "solution": "REDHEAD"
+   "solution": "REDHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Australia's blue",
+      "at": 0,
+      "meaning": "in Australian slang, 'blue' or 'bluey' is a nickname for a person with hair of a fiery colour"
+     },
+     {
+      "text": "ginger",
+      "at": 17,
+      "meaning": "in Britain, a person with orange-coloured hair"
+     }
+    ],
+    "explanation": {
+     "surface": "Australia seems to have a strangely coloured variety of a spice.",
+     "walkthrough": "It looks like a contradiction of two colours, but both words describe the same person.",
+     "definitionFit": "Australians nickname a person with fiery hair 'Blue', and the British call the same person a ginger."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blue"
+    }
+   }
   }
  ]
 }
