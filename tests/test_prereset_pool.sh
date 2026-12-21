@@ -438,7 +438,7 @@ abandon_replan() {
   local t0=$SECONDS
   queue=(a1 a2 a3) at=0
   echo "start x 0" >"$EVENTS"   # the stub planner hangs once a run has started
-  RELOAD_ASKED=1 PLAN_HANG="2000.$$" POOL_PLAN_SECS=60 POOL_PLAN_POLL=0.1 pool_replan
+  RELOAD_ASKED=1 POOL_PLANNED=0 PLAN_HANG="2000.$$" POOL_PLAN_SECS=60 POOL_PLAN_POLL=0.1 pool_replan
   echo "queue=${queue[*]} busy=${POOL_PLAN_BUSY:-} secs=$(( SECONDS - t0 ))"
 }
 # stderr apart: bash writes a killed job's "Terminated" line in pieces, and one landing inside the
