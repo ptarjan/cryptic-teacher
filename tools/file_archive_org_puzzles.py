@@ -23105,14 +23105,18 @@ def _goes_on(held, tail):
     return bool(tail)
 
 
-def edge_laid(text, pairs):
+def edge_laid(text, pairs, others=()):
     """`text` with the words a cut line's last words stand for (edge_pairs') replaced by the longer line's, or `text`: the
     pair's last words must stand once in the text. EDGE_VARIANTS: the same cut line is whole in several windows and readers
     (a misread "amd" beside "and"), so the clue that goes on with ANY of them was whole already; else the tail that most of
     them print is laid, the first of them when none leads (telegraph-7366's 20 down read "bit of fun and nothing more",
     whole, and the first window's "bit of fun amd" was laid before "of fun and nothing more" again). EDGE_FRAGMENT: a clue
     that dropped the cut line's last word as a stray (a lone "b" of "by", telegraph-7366's 7 down "a joint" + "dressmakers")
-    is laid the longer line's words after the words it kept, where the next word is not that tail's."""
+    is laid the longer line's words after the words it kept, where the next word is not that tail's. EDGE_OWNED: `others` (the
+    word lists of the puzzle's other clues, letters only) name the clue a cut line is in: a clue that holds the line's words but its
+    last (a head of two words, "girl who", "to a") and then a word that starts with the cut word is that line's own clue, so the
+    fragment rule never lays the line's tail in another clue that merely holds the same head ("The girl who went foreign" took
+    "sickened if upset" from the clue above it, "A picture prize ... given to a blemish" took "stop with ease at" from 6 down)."""
     words = text.split()
     norm = [re.sub(r"[\W_]+", "", w).lower() for w in words]
     for last, tail in pairs:
@@ -23131,6 +23135,9 @@ def edge_laid(text, pairs):
         at = [i for i in range(len(words)) if i >= len(head) - 1 and norm[i - len(head) + 1:i + 1] == head]
         if len(at) != 1:
             continue
+        if any(o[j:j + len(head)] == head and o[j + len(head):j + len(head) + 1] and o[j + len(head)].startswith(last[-1])
+               for o in others for j in range(len(o) - len(head))):
+            continue  # EDGE_OWNED: another clue holds the cut line itself; this one only has the same opening words
         i = at[0]
         rivals = [t for l, t in pairs if l == last]
         if any("".join(norm[i + 1:]).startswith(_joined(t)) or "".join(norm[i:]).startswith(_joined(t))
@@ -23155,9 +23162,10 @@ def edge_extended(d, hit, puzzle):
     if not pairs and not any(lines):
         return puzzle, 0
     entries, longer = [], 0
-    for e in puzzle.get("entries") or ():
+    owned = [[re.sub(r"[\W_]+", "", w).lower() for w in str((x.get("clue") or {}).get("text") or "").split()] for x in puzzle.get("entries") or ()]
+    for k, e in enumerate(puzzle.get("entries") or ()):
         text = str((e.get("clue") or {}).get("text") or "")
-        laid = edge_laid(text, pairs) if text.strip() and pairs else text
+        laid = edge_laid(text, pairs, [o for j, o in enumerate(owned) if j != k]) if text.strip() and pairs else text
         if laid.strip() and len(laid.split()) >= 2:
             seen = _cut_seen(lines, e.get("number"), "".join(_clue_letters(laid)))
             laid = cut_laid_settled(laid, seen, lines, readers, e.get("number"))
