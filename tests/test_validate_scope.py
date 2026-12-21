@@ -6,9 +6,11 @@
 # spread across cores prints exactly what the serial one does.
 #
 #     python3 tests/test_validate_scope.py
+import ast
 import difflib
 import glob
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -46,6 +48,28 @@ expect("the annotator's prompts", v.decide([("M", "tools/annotate_prompt.md"),
                                              ("M", "tools/annotate_bag_prompt.md")]), "files")
 expect("a rule table", v.decide([("M", "tools/data/clue_types.json")]), "full", "clue_types.json")
 expect("the backlog", v.decide([("M", "tools/annotation_backlog.json")]), "full", "annotation_backlog.json")
+expect("another workflow", v.decide([("M", ".github/workflows/tests.yml"), ("A", ".github/workflows/x.yaml")]), "files")
+expect("a workflow's name elsewhere", v.decide([("M", "tools/data/tests.yml")]), "full", "tests.yml")
+
+
+def workflow_strings(text):
+    """The strings of a module, docstrings aside, that could name a workflow file."""
+    tree = ast.parse(text)
+    docs = {id(n.body[0].value) for n in ast.walk(tree)
+            if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+            and n.body and isinstance(n.body[0], ast.Expr)}
+    return [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)
+            and id(n) not in docs and re.search(r"\.ya?ml\b|(?<!\w)\.github\b|\bworkflows\b", n.value)]
+
+
+# Another workflow is no input of the check only while nothing the check
+# reaches can open one.
+assert workflow_strings('"""tests.yml"""\nx = 1  # tests.yml\n') == []
+assert workflow_strings('open(ROOT / ".github" / "workflows" / n)') == [".github", "workflows"]
+for mod, text in v.sources({m for m, _ in v.reached()}).items():
+    if workflow_strings(text):
+        sys.exit(f"test_validate_scope: tools/{mod}.py, which the check reaches, names a workflow file: "
+                 f"{workflow_strings(text)}. If it opens one, take that file out of OTHER_WORKFLOW.")
 OLD = '{"_why": "x", "indicators.note": {"times-21965": 3, "times-1": 2}}'
 B = "tools/annotation_backlog.json"
 

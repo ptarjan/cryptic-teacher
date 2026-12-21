@@ -63,6 +63,11 @@ def queue_state(path):
 #: input of any puzzle's check.
 PROMPTS = ("tools/annotate_prompt.md", "tools/annotate_bag_prompt.md")
 WORKFLOW = ".github/workflows/pages.yml"
+#: Every other workflow. Reached modules name some (tests.yml) in comments
+#: only; tests/test_validate_scope.py proves no string of theirs does. The name
+#: match below made each edit of tests.yml a full check, sixteen jobs of the
+#: twenty that may run at once.
+OTHER_WORKFLOW = re.compile(r"\.github/workflows/(?!pages\.yml$)[^/]+\.ya?ml")
 #: The jobs of WORKFLOW that run the check. An edit of any other job (the
 #: build, the deploy) cannot change a puzzle's answer.
 CHECK_JOBS = ("validate", "annotate")
@@ -261,7 +266,7 @@ def decide(changes, base_text=None, head_text=None, resolve=None):
                 return "full", f"{path} changed, a file the check reads"
             twins |= moved
             continue
-        if path.startswith(UNREAD) or queue_state(path) or path in PROMPTS:
+        if path.startswith(UNREAD) or queue_state(path) or path in PROMPTS or OTHER_WORKFLOW.fullmatch(path):
             continue
         if entry_table_change(path, st) and base_text:
             old = "{}" if st == "A" else base_text(path)
