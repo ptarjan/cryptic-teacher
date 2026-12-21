@@ -19,7 +19,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page held over clues cut short at a clue window's right edge, read again with the longer cached reading of each short line (CUT_SHORT)"
-REREAD = "2026-12-31T23:59:00+00:00"  # the placeholder the lander stamps with the push time
+REREAD = "2026-12-21T20:29:00+00:00"  # the placeholder the lander stamps with the push time
 LIST = Path(__file__).resolve().parent.parent / "data" / "cut_short_pages.json"
 
 
