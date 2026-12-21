@@ -892,7 +892,9 @@ def mend_puzzle(puzzle, listings, only=None, times=None):
         if lid not in mends or (only is not None and lid not in only):
             continue
         new, reads = mends[lid]
-        was = e["clue"]["text"]
+        was = (e.get("clue") or {}).get("text")
+        if not was:
+            continue  # a light with no clue text has nothing to mend (independent-1090)
         trial = json.loads(json.dumps(e))
         try:
             definitions.set_clue_text(trial, new, f"{puzzle['id']} {lid}")
