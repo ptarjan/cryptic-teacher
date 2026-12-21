@@ -2933,7 +2933,8 @@ def _row(pid, day, solved=True, annotated=False, **extra):
             "annotated": annotated, "hasSolutions": solved, **extra}
 
 
-_HELD = {"id": "book-6039", "series": "book", "year": 2004,
+# An id no puzzle will have, of a book with a builder: book-6039, once here, was filed, and with the corpus there unsolved() found that one.
+_HELD = {"id": "book-6999", "series": "book", "year": 2004,
          "annotated": False, "hasSolutions": False}
 _SCAN = [_row("times-21042", "1999-03-01", solved=False),       # an OCR scan, no answers
          _row("canberra-500", "2001-01-01", solved=False),      # a whole series filed bare
@@ -2968,8 +2969,8 @@ BACKLOG_CASES = [
     # a clues-only puzzle (clues_only_rows) is queued in its series' lane, here
     # book's ahead of times' (neither is in BY_DEMAND); a failed solve holds it
     # out like any other
-    (_SCAN[2:4] + [_HELD], (), (), (), ["book-6039", "times-29600"]),
-    (_SCAN[2:4] + [_HELD], (), ("book-6039",), (), ["times-29600"]),
+    (_SCAN[2:4] + [_HELD], (), (), (), ["book-6999", "times-29600"]),
+    (_SCAN[2:4] + [_HELD], (), ("book-6999",), (), ["times-29600"]),
 ]
 
 
@@ -3112,7 +3113,7 @@ def clues_only_self_test():
         INDEX = Path(tmp) / "puzzles" / "index.json"
         try:
             (Path(tmp) / "clues_only" / "book").mkdir(parents=True)
-            for pid, year in (("book-6039", 2004), ("book-31039", 2002)):
+            for pid, year in (("book-6999", 2004), ("book-31039", 2002)):
                 (Path(tmp) / "clues_only" / "book" / f"{pid}.json").write_text(json.dumps(
                     {"id": pid, "number": int(pid.split("-")[1]), "series": "book",
                      "year": year, "source": {"acquiredBy": "tools/acquire_book.py"},
@@ -3122,18 +3123,18 @@ def clues_only_self_test():
                       f"the barred book-31039 has no builder and stays out)",
                       file=sys.stderr)
                 bad += 1
-            if clues_only_rows({"book-6039"}):
-                print(f"FAIL clues_only_rows(filed=book-6039) = {clues_only_rows({'book-6039'})}: a "
+            if clues_only_rows({"book-6999"}):
+                print(f"FAIL clues_only_rows(filed=book-6999) = {clues_only_rows({'book-6999'})}: a "
                       "puzzle both filed and held would be queued twice (10-16: 40 nation ids), "
                       "and the burn's re-plan discarded", file=sys.stderr)
                 bad += 1
-            if not unsolved("book-6039"):
+            if not unsolved("book-6999"):
                 print("FAIL unsolved(a clues-only id) is False: the burn would annotate "
                       "a puzzle with no grid", file=sys.stderr)
                 bad += 1
             rows = [_row("book-1001", None, year=1990)] + clues_only_rows()
-            got = newest_first(["book-1001", "book-6039"], rows)
-            if got != ["book-6039", "book-1001"]:
+            got = newest_first(["book-1001", "book-6999"], rows)
+            if got != ["book-6999", "book-1001"]:
                 print(f"FAIL newest_first with a clues-only row = {got}", file=sys.stderr)
                 bad += 1
             # A held puzzle whose clues another puzzle holds is a copy: not queued, file kept.
@@ -3147,7 +3148,7 @@ def clues_only_self_test():
             held = ClueIndex()
             held.add("times-1", {"entries": [{"clue": t} for t in texts]})
             ids = [r["id"] for r in clues_only_rows(index=held)]
-            if ids != ["book-6039"] or len(clues_only_rows()) != 2:
+            if ids != ["book-6999"] or len(clues_only_rows()) != 2:
                 print(f"FAIL clues_only_rows(index) = {ids}: a copy of a held puzzle "
                       "(times-1) is queued, and its solve would be refused at filing",
                       file=sys.stderr)
