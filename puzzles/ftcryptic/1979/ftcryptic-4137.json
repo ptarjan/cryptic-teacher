@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 29-across",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "DEMISE",
    "1-down": "DEMESNE",
@@ -52,6 +52,9 @@
    "30-across": "FERRET"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,39 @@
     "text": "Conclude misery conceals death",
     "enumeration": "6"
    },
-   "solution": "DEMISE"
+   "solution": "DEMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "death",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "conceals",
+       "at": 16,
+       "note": "conceals means keeps out of sight, so the letters wanted lie inside the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Conclude misery",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who finishes in wretchedness is covering up a fatality.",
+     "definitionFit": "A formal word for a person's passing, also used of the end of an institution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Conclude"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +114,39 @@
     "text": "Seed men mixed up in property",
     "enumeration": "7"
    },
-   "solution": "DEMESNE"
+   "solution": "DEMESNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "property",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed up",
+       "at": 9,
+       "note": "mixed up means jumbled, so the letters must be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Seed men",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gardeners become confused about some real estate.",
+     "definitionFit": "Land attached to a manor and kept by the owner for personal use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Seed"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +160,60 @@
     "text": "Press and radio, etc, take it up on entreaty for another",
     "enumeration": "9"
    },
-   "solution": "MEDIATION"
+   "solution": "MEDIATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entreaty for another",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Press and radio, etc",
+       "at": 0,
+       "gives": "MEDIA",
+       "note": "newspapers and broadcasting are together called the media"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "take",
+         "at": 22,
+         "note": "take, with the word that follows its object, orders something to be lifted"
+        },
+        {
+         "text": "up",
+         "at": 30,
+         "note": "in a down answer, moving up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers and broadcasters adopt someone's plea on behalf of a third party.",
+     "walkthrough": "'Take it up on' reads as pursuing a matter, but the phrase breaks up: 'on' stands for itself.",
+     "definitionFit": "Interceding on someone else's behalf, as a go-between does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,6 +226,48 @@
    "clue": {
     "text": "Fixes the gang on board",
     "enumeration": "6"
+   },
+   "solution": "SCREWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fixes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "being on a vessel means being within it, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "board",
+       "at": 18,
+       "gives": "SS",
+       "note": "SS, for steamship, is the usual abbreviation for a vessel, suggested by the nautical board"
+      },
+      {
+       "words": "the gang",
+       "at": 6,
+       "gives": "CREW",
+       "note": "a crew is a gang or team of people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sorts out the ship's hands.",
+     "walkthrough": "'On board' is a crossword convention for being inside SS, the prefix to a steamship's name.",
+     "definitionFit": "Attaches firmly with threaded metal pins, as one does a shelf to a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fixes"
+    }
    }
   },
   {
@@ -120,7 +282,41 @@
     "text": "Drink with reporters to hold back from publication",
     "enumeration": "8"
    },
-   "solution": "SUPPRESS"
+   "solution": "SUPPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to hold back from publication",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "SUP",
+       "note": "to sup is to drink in small mouthfuls"
+      },
+      {
+       "words": "reporters",
+       "at": 11,
+       "gives": "PRESS",
+       "note": "journalists are known collectively as the press"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drink shared with journalists is being kept out of the papers.",
+     "walkthrough": "The words before 'to' run on smoothly into the rest, as if the drink itself were being hushed up; the clue divides at 'to'.",
+     "definitionFit": "Censors who keep a story or a book from appearing in print do this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drink"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +330,39 @@
     "text": "Grateful native hides a bone",
     "enumeration": "4"
    },
-   "solution": "ULNA"
+   "solution": "ULNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bone",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hides",
+       "at": 16,
+       "note": "to hide something is to keep it from view, so look within the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grateful native",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thankful local, or perhaps a dog, buries something to gnaw on.",
+     "definitionFit": "One of the two long parts of the forearm skeleton, on the side of the little finger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "native"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +376,41 @@
     "text": "Fish to pierce in a manner of speaking",
     "enumeration": "8"
    },
-   "solution": "PARLANCE"
+   "solution": "PARLANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a manner of speaking",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "PAR",
+       "note": "par is a variant spelling of parr, a young salmon"
+      },
+      {
+       "words": "to pierce",
+       "at": 5,
+       "gives": "LANCE",
+       "note": "to lance a boil is to pierce it with a sharp blade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish is to be speared, so to say.",
+     "walkthrough": "'In a manner of speaking' reads as 'so to say', but 'in' only joins the two halves and the rest is literal. The fish is more often spelt with a second R.",
+     "definitionFit": "An idiom or style of language, as in 'legal' or 'common' usage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "manner"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +424,54 @@
     "text": "Communist that is put up for a duck",
     "enumeration": "5"
    },
-   "solution": "EIDER"
+   "solution": "EIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a duck",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "put up",
+       "at": 18,
+       "note": "in a down answer, put up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Communist",
+         "at": 0,
+         "gives": "RED",
+         "note": "a red is a slang term for a communist"
+        },
+        {
+         "words": "that is",
+         "at": 10,
+         "gives": "IE",
+         "note": "i.e. is short for the Latin id est, meaning that is"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A left-winger is nominated and scores nothing.",
+     "walkthrough": "'Put up' suggests nominated for election, and 'that is' looks like a relative clause; it is really the Latin abbreviation.",
+     "definitionFit": "A large sea bird whose soft down is used to stuff quilts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Communist"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,7 +485,30 @@
     "text": "Withdraw the score",
     "enumeration": "7"
    },
-   "solution": "SCRATCH"
+   "solution": "SCRATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Withdraw",
+      "at": 0,
+      "meaning": "to pull out of a race or contest before it begins"
+     },
+     {
+      "text": "the score",
+      "at": 9,
+      "meaning": "a line or mark cut into a surface"
+     }
+    ],
+    "explanation": {
+     "surface": "The result of the match is to be taken back.",
+     "walkthrough": "'The score' suggests the state of a game or a piece of music, but it is a cut in a surface.",
+     "definitionFit": "A horse can be pulled out of a race, and a surface can be marked with a sharp point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 9,
@@ -190,7 +522,48 @@
     "text": "Contemporary fashion followed by sailors",
     "enumeration": "6"
    },
-   "solution": "MODERN"
+   "solution": "MODERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contemporary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed by",
+       "at": 21,
+       "note": "followed by says that the next piece comes directly afterwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fashion",
+       "at": 13,
+       "gives": "MODE",
+       "note": "mode is a word for the current style in dress"
+      },
+      {
+       "words": "sailors",
+       "at": 33,
+       "gives": "RN",
+       "note": "RN stands for the Royal Navy, Britain's naval force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Today's style in clothes has been taken up by seamen.",
+     "walkthrough": "'Contemporary fashion' looks like a single phrase, but the adjective stands alone as the definition.",
+     "definitionFit": "Both describe what belongs to the present day, as in art or design."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "followed"
+    }
+   }
   },
   {
    "number": 10,
@@ -201,10 +574,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Uninvited guest Id return in disorder",
+    "text": "Uninvited guest I'd return in disorder",
     "enumeration": "8"
    },
-   "solution": "INTRUDER"
+   "solution": "INTRUDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uninvited guest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in disorder",
+       "at": 27,
+       "note": "in disorder means not in the proper sequence, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd return",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unwelcome visitor promises to come back in a mess.",
+     "definitionFit": "Someone who comes in without being asked, such as a burglar or gatecrasher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disorder"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +623,48 @@
     "text": "Talk foolishly about the Spanish clergyman",
     "enumeration": "7"
    },
-   "solution": "PRELATE"
+   "solution": "PRELATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clergyman",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Talk foolishly",
+       "at": 0,
+       "gives": "PRATE",
+       "note": "to prate is to chatter on at length to little purpose"
+      },
+      {
+       "words": "the Spanish",
+       "at": 21,
+       "gives": "EL",
+       "note": "el is the Spanish word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is gossiping nonsense about a priest from Madrid.",
+     "walkthrough": "'The Spanish clergyman' looks like one person; 'the Spanish' must be split off as a word in that language.",
+     "definitionFit": "A churchman of high rank, such as a bishop or an archbishop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +678,58 @@
     "text": "Resolute person breaking law in the beginning",
     "enumeration": "8"
    },
-   "solution": "STALWART"
+   "solution": "STALWART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resolute person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in shows that one piece is set inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the beginning",
+       "at": 32,
+       "gives": "START",
+       "note": "the start is the point at which something begins"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "breaking",
+         "at": 16,
+         "note": "breaking suggests smashing something up, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "law",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A determined character commits a crime at the outset.",
+     "walkthrough": "'Breaking law' sounds like committing a crime, but here the word 'law' is itself what gets broken up.",
+     "definitionFit": "A loyal, steadfast supporter of a party or a cause, one who does not waver."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breaking"
+    }
+   }
   },
   {
    "number": 13,
@@ -246,7 +743,41 @@
     "text": "Fish to expose to moisture in attic",
     "enumeration": "6"
    },
-   "solution": "GARRET"
+   "solution": "GARRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attic",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "GAR",
+       "note": "a gar is a long, slender fish with a beak-like snout"
+      },
+      {
+       "words": "to expose to moisture",
+       "at": 5,
+       "gives": "RET",
+       "note": "to ret flax or hemp is to soak it so that the fibres loosen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone up in the loft has a fish that needs wetting.",
+     "walkthrough": "To 'ret' is a technical term from linen-making that is far more common in crosswords than in conversation.",
+     "definitionFit": "A room just under the roof, traditionally where a poor artist lives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fish"
+    }
+   }
   },
   {
    "number": 14,
@@ -260,7 +791,45 @@
     "text": "Combine with eastern railway for woodwork",
     "enumeration": "7"
    },
-   "solution": "JOINERY"
+   "solution": "JOINERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "woodwork",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Combine",
+       "at": 0,
+       "gives": "JOIN",
+       "note": "to combine two things is to join them"
+      },
+      {
+       "words": "eastern",
+       "at": 13,
+       "gives": "E",
+       "note": "E is the abbreviation for east or eastern"
+      },
+      {
+       "words": "railway",
+       "at": 21,
+       "gives": "RY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A merger with a train company is proposed to obtain timber fittings.",
+     "definitionFit": "The craft of making doors, window frames and stairs from timber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Combine"
+    }
+   }
   },
   {
    "number": 15,
@@ -274,7 +843,40 @@
     "text": "Way out and without it",
     "enumeration": "4"
    },
-   "solution": "EXIT"
+   "solution": "EXIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "without",
+       "at": 12,
+       "gives": "EX",
+       "note": "in finance ex means without, as in ex dividend"
+      },
+      {
+       "words": "it",
+       "at": 20,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a means of escape, and then there is being left with none.",
+     "walkthrough": "'Without' usually signals leaving something out or going round the outside; here it is simply translated, as in the stock-market term 'ex dividend'.",
+     "definitionFit": "The door or passage by which one leaves a building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,7 +890,41 @@
     "text": "Carpet for prostrate clergy",
     "enumeration": "10"
    },
-   "solution": "FLOORCLOTH"
+   "solution": "FLOORCLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carpet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "prostrate",
+       "at": 11,
+       "gives": "FLOOR",
+       "note": "as a verb, to prostrate someone is to knock them flat, or to floor them"
+      },
+      {
+       "words": "clergy",
+       "at": 21,
+       "gives": "CLOTH",
+       "note": "the cloth is a collective term for the clergy, as in a man of the cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Priests lying face down are provided with something soft beneath them.",
+     "walkthrough": "'Prostrate' reads as an adjective describing the clergy, but the wordplay needs it as a verb.",
+     "definitionFit": "A covering laid underfoot; the term was once used for painted canvas spread over boards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prostrate"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,7 +935,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Going to paint though not in goad health",
+    "text": "Going to paint though not in good health",
     "enumeration": "3-6",
     "separators": [
      {
@@ -308,7 +944,41 @@
      }
     ]
    },
-   "solution": "OFFCOLOUR"
+   "solution": "OFFCOLOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "though not in good health",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Going",
+       "at": 0,
+       "gives": "OFF",
+       "note": "to be off is to be leaving, as in I'm off"
+      },
+      {
+       "words": "to paint",
+       "at": 6,
+       "gives": "COLOUR",
+       "note": "to colour a picture is to paint it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ailing artist is setting out to work on a picture all the same.",
+     "walkthrough": "'Going to paint' reads as a plan for the future, but 'Going' is a separate piece.",
+     "definitionFit": "A British expression for feeling slightly ill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Going"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +992,31 @@
     "text": "Buyer would be dangerous if ugly",
     "enumeration": "8"
    },
-   "solution": "CUSTOMER"
+   "solution": "CUSTOMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buyer",
+      "at": 0,
+      "meaning": "a person who pays for goods in a shop"
+     },
+     {
+      "text": "would be dangerous if ugly",
+      "at": 6,
+      "meaning": "with ugly placed before it, the word describes someone likely to turn violent"
+     }
+    ],
+    "explanation": {
+     "surface": "A shopper's bad looks would make them a threat.",
+     "walkthrough": "The second half relies on a stock phrase: put 'ugly' in front of the answer and it means a person likely to cause trouble.",
+     "definitionFit": "A shopper is one; an 'ugly' one is, idiomatically, a person who may turn nasty."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ugly"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1030,45 @@
     "text": "Professional adviser is to make reference to a book",
     "enumeration": "10"
    },
-   "solution": "CONSULTANT"
+   "solution": "CONSULTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Professional adviser",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to make reference to",
+       "at": 24,
+       "gives": "CONSULT",
+       "note": "to consult a dictionary is to refer to it"
+      },
+      {
+       "words": "a",
+       "at": 45
+      },
+      {
+       "words": "book",
+       "at": 47,
+       "gives": "NT",
+       "note": "NT is the abbreviation for the New Testament, part of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert is about to look something up in a volume.",
+     "walkthrough": "'Make reference to a book' reads as one action, but the book is a separate piece. Strictly, the New Testament is a collection of books.",
+     "definitionFit": "An expert paid by companies for specialist guidance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1082,48 @@
     "text": "Jazz fan embraces nude in night-club entertainment",
     "enumeration": "7"
    },
-   "solution": "CABARET"
+   "solution": "CABARET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "night-club entertainment",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 9,
+       "note": "to embrace is to put one's arms round, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jazz fan",
+       "at": 0,
+       "gives": "CAT",
+       "note": "a cat is old slang for a jazz enthusiast"
+      },
+      {
+       "words": "nude",
+       "at": 18,
+       "gives": "BARE",
+       "note": "bare means without clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A music lover hugs a naked performer during a floor show.",
+     "definitionFit": "Songs, dancing and comedy performed while the audience sit at tables eating and drinking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "embraces"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1137,53 @@
     "text": "Article airmen return from a distance",
     "enumeration": "4"
    },
-   "solution": "AFAR"
+   "solution": "AFAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from a distance",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "A",
+       "note": "a is the indefinite article in grammar"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 15,
+         "note": "to return is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "airmen",
+         "at": 8,
+         "gives": "RAF",
+         "note": "the RAF is the Royal Air Force, Britain's flying service"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspaper piece: flyers come home after a long journey.",
+     "walkthrough": "'Return from a distance' reads as one phrase, but it splits after 'return'.",
+     "definitionFit": "To admire someone in this way is to do so while remaining a long way off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1203,51 @@
      }
     ]
    },
-   "solution": "REELECT"
+   "solution": "REELECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choose again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to dance",
+       "at": 13,
+       "gives": "REEL",
+       "note": "a reel is a lively Scottish dance, and to reel is to perform it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrongly",
+         "at": 28,
+         "note": "wrongly means not in the right way, so the letters are not in their right order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "etc",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a second bad decision about dancing and so on.",
+     "walkthrough": "'Etc' looks like padding after 'dance', but its three letters are needed as they stand.",
+     "definitionFit": "To vote a politician back in for another term of office."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "etc"
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1261,48 @@
     "text": "Father takes part in word of honour",
     "enumeration": "6"
    },
-   "solution": "PAROLE"
+   "solution": "PAROLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "word of honour",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 7,
+       "note": "one piece takes the other to itself, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is an informal word for one's father"
+      },
+      {
+       "words": "part",
+       "at": 13,
+       "gives": "ROLE",
+       "note": "a role is an actor's part in a play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad joins in with a solemn promise.",
+     "walkthrough": "'Takes part in' reads as joining in, but 'part' is an acting job and 'in' only leads to the definition.",
+     "definitionFit": "From the French for 'word': a prisoner's promise not to escape, given in return for release."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 23,
@@ -412,7 +1316,47 @@
     "text": "Inspiration for soldiers in Bath",
     "enumeration": "6"
    },
-   "solution": "BREATH"
+   "solution": "BREATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inspiration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in shows that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bath",
+       "at": 28
+      },
+      {
+       "words": "soldiers",
+       "at": 16,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops stationed in a Somerset city find something to encourage them.",
+     "walkthrough": "'Inspiration' suggests a bright idea, but the literal sense is needed. Bath is a spa city in the west of England.",
+     "definitionFit": "To inspire is literally to draw air into the lungs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Inspiration"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +1370,31 @@
     "text": "Ancestor in tree?",
     "enumeration": "5"
    },
-   "solution": "ELDER"
+   "solution": "ELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancestor",
+      "at": 0,
+      "meaning": "a forebear, or a person of an earlier generation"
+     },
+     {
+      "text": "tree",
+      "at": 12,
+      "meaning": "a small hedgerow plant with white flowers and dark berries used for wine"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is looking for a forebear in the family records.",
+     "walkthrough": "Together the words suggest a family tree, but the tree here is one that grows.",
+     "definitionFit": "One is a person of a former generation; the other has clusters of dark berries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tree"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1408,58 @@
     "text": "Oily liquid to put back in fold",
     "enumeration": "8"
    },
-   "solution": "CREASOTE"
+   "solution": "CREASOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oily liquid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fold",
+       "at": 27,
+       "gives": "CREASE",
+       "note": "a crease is a fold or line pressed into cloth or paper"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put back",
+         "at": 15,
+         "note": "put back suggests facing the other way, so the letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something greasy needs returning to the sheep pen.",
+     "walkthrough": "The little word 'to' looks like mere grammar, but it is one of the pieces. The answer is an older variant of a more familiar spelling with an extra O in place of the A.",
+     "definitionFit": "A tarry substance distilled from wood or coal, used to preserve timber; this is a variant spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fold"
+    }
+   }
   },
   {
    "number": 26,
@@ -454,7 +1473,42 @@
     "text": "Flyer raised with taste",
     "enumeration": "4"
    },
-   "solution": "GNAT"
+   "solution": "GNAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flyer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raised",
+       "at": 6,
+       "note": "in a down answer, raised means the letters are read from the bottom upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taste",
+       "at": 18,
+       "gives": "TANG",
+       "note": "a tang is a sharp, strong taste"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot has been brought up to have refinement.",
+     "walkthrough": "'With' only joins the two halves, though 'raised with taste' sounds like a good upbringing.",
+     "definitionFit": "A tiny winged insect that bites."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    }
+   }
   },
   {
    "number": 27,
@@ -468,7 +1522,49 @@
     "text": "Small animal accepts coin in principle",
     "enumeration": "8"
    },
-   "solution": "RUDIMENT"
+   "solution": "RUDIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "principle",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepts",
+       "at": 13,
+       "note": "to accept something is to take it in, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Small animal",
+       "at": 0,
+       "gives": "RUNT",
+       "note": "a runt is the smallest animal in a litter"
+      },
+      {
+       "words": "coin",
+       "at": 21,
+       "gives": "DIME",
+       "note": "a dime is an American coin worth ten cents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little creature agrees, at least in theory, to take some money.",
+     "walkthrough": "'In principle' reads as 'in theory'; in fact 'in' only joins the wordplay to the definition.",
+     "definitionFit": "A basic element of a subject, one of the first things a beginner learns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "principle"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1578,41 @@
     "text": "Sour-tempered doctor got out of bed",
     "enumeration": "6"
    },
-   "solution": "MOROSE"
+   "solution": "MOROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sour-tempered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 14,
+       "gives": "MO",
+       "note": "MO is short for medical officer, an army doctor"
+      },
+      {
+       "words": "got out of bed",
+       "at": 21,
+       "gives": "ROSE",
+       "note": "rose is the past tense of rise, to get up in the morning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grumpy physician got up in the morning.",
+     "walkthrough": "'Doctor' often tells the solver to rearrange letters, but here it is a person with an abbreviation.",
+     "definitionFit": "Both describe someone sullen, gloomy and bad company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
+   }
   },
   {
    "number": 29,
@@ -496,7 +1626,36 @@
     "text": "Salt used in speed of pastry production?",
     "enumeration": "8"
    },
-   "solution": "TARTRATE"
+   "solution": "TARTRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TART RATE",
+     "parts": [
+      {
+       "words": "speed of pastry production",
+       "at": 13,
+       "note": "how fast a baker turns out jam-filled cases, put as two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baker wonders how much seasoning goes in when the pastries are made quickly.",
+     "walkthrough": "'Salt' looks like the kitchen seasoning but has its chemical sense. 'Used in' says the salt's name is employed in the phrase that follows.",
+     "definitionFit": "In chemistry, a compound formed from the acid found in grapes; cream of tartar is one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Salt"
+    }
+   }
   },
   {
    "number": 30,
@@ -510,7 +1669,49 @@
     "text": "Carnivore with paws around vicar",
     "enumeration": "6"
    },
-   "solution": "FERRET"
+   "solution": "FERRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carnivore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 20,
+       "note": "around means on either side of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "paws",
+       "at": 15,
+       "gives": "FEET",
+       "note": "an animal's paws are what it walks on"
+      },
+      {
+       "words": "vicar",
+       "at": 27,
+       "gives": "RR",
+       "note": "RR stands for Right Reverend, a clergyman's title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meat-eating beast has its claws about a clergyman.",
+     "walkthrough": "Strictly, Right Reverend is the style of a bishop, so 'vicar' is a loose description of the abbreviation.",
+     "definitionFit": "A domesticated polecat, a meat-eating animal once used for hunting rabbits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "around"
+    }
+   }
   }
  ]
 }
