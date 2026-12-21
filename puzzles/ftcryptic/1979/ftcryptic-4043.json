@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 31 answers the paper printed; printed-crossing fills: 17-down",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
   "printed": {
    "1-across": "COMETO",
    "1-down": "COLDSNAP",
@@ -51,8 +51,18 @@
    "26-across": "SKIT",
    "17-down": "BREAKDOWN",
    "19-down": "LEATHERY"
+  },
+  "looked": {
+   "24-across": {
+    "answer": "WALKINGOUT",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -72,7 +82,41 @@
      }
     ]
    },
-   "solution": "COMETO"
+   "solution": "COMETO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reach",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Heavenly body",
+       "at": 0,
+       "gives": "COMET",
+       "note": "a comet is an icy body travelling round the sun"
+      },
+      {
+       "words": "nothing",
+       "at": 18,
+       "gives": "O",
+       "note": "nothing is zero, written as the round figure O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A star or planet has nowhere left to travel to.",
+     "walkthrough": "The dots only run this clue on into the next one; each is solved separately.",
+     "definitionFit": "To arrive at a total or a place is to reach it, as a bill does when it is added up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "body"
+    }
+   }
   },
   {
    "number": 1,
@@ -92,7 +136,40 @@
      }
     ]
    },
-   "solution": "COLDSNAP"
+   "solution": "COLDSNAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wintry spell",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unfriendly",
+       "at": 0,
+       "gives": "COLD",
+       "note": "someone who is unfriendly is cold in manner"
+      },
+      {
+       "words": "card game",
+       "at": 11,
+       "gives": "SNAP",
+       "note": "snap is a children's card game of spotting matching pairs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Players fall out over their cards during a stretch of bad weather.",
+     "definitionFit": "A short run of freezing weather is typical of January."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spell"
+    }
+   }
   },
   {
    "number": 2,
@@ -112,7 +189,46 @@
      }
     ]
    },
-   "solution": "MAINISSUE"
+   "solution": "MAINISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most important thing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mother",
+       "at": 29,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "elected",
+       "at": 36,
+       "gives": "IN",
+       "note": "a politician who has been voted into office is in"
+      },
+      {
+       "words": "children",
+       "at": 52,
+       "gives": "ISSUE",
+       "note": "issue is the legal word for a person's offspring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What matters above all is that a woman chose to start a family.",
+     "definitionFit": "The chief point at stake is the one that matters more than any other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "elected"
+    }
+   }
   },
   {
    "number": 3,
@@ -126,7 +242,52 @@
     "text": "Solicitor in West-end dismissed",
     "enumeration": "4"
    },
-   "solution": "TOUT"
+   "solution": "TOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solicitor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 18,
+         "note": "the end of a word is its final letter, so only that is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "West",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "dismissed",
+       "at": 22,
+       "gives": "OUT",
+       "note": "a batsman who has been dismissed in cricket is out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer in central London has been sacked.",
+     "walkthrough": "The West End is London's theatre and shopping district, but here it is split at the hyphen. 'Solicitor' is not a lawyer.",
+     "definitionFit": "A person who pesters passers-by for custom is soliciting, like a seller of tickets outside a theatre."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Solicitor"
+    }
+   }
   },
   {
    "number": 4,
@@ -140,7 +301,39 @@
     "text": "… candidate who prints AA incorrectly",
     "enumeration": "8"
    },
-   "solution": "ASPIRANT"
+   "solution": "ASPIRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "candidate",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "incorrectly",
+       "at": 26,
+       "note": "done incorrectly means set down in the wrong order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prints AA",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An applicant makes a mess of printing two capital letters.",
+     "definitionFit": "Someone who aspires to a post is a hopeful, just as a person standing for it is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prints"
+    }
+   }
   },
   {
    "number": 5,
@@ -154,7 +347,64 @@
     "text": "Hidden in south-east part of holiday island by dunderhead",
     "enumeration": "8"
    },
-   "solution": "SECRETED"
+   "solution": "SECRETED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hidden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 44,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "south-east part",
+       "at": 10,
+       "gives": "SE",
+       "note": "SE is the abbreviation for south-east"
+      },
+      {
+       "words": "holiday island",
+       "at": 29,
+       "gives": "CRETE",
+       "note": "Crete is a Greek island popular with tourists"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 53,
+         "note": "read as 'dunder head', this is the first letter of dunder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dunder",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool has stashed something away in a corner of a tourist island.",
+     "walkthrough": "'Hidden in' looks like a signal to search inside the words that follow, but 'Hidden' is the definition.",
+     "definitionFit": "Something put away where nobody will find it has been concealed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hidden"
+    }
+   }
   },
   {
    "number": 6,
@@ -178,7 +428,31 @@
      }
     ]
    },
-   "solution": "ILLBEBOUND"
+   "solution": "ILLBEBOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One will be tied up",
+      "at": 0,
+      "meaning": "a speaker predicts their own capture with rope, 'one' being a formal word for oneself"
+     },
+     {
+      "text": "you may be sure",
+      "at": 20,
+      "meaning": "an old-fashioned way of insisting that something is true"
+     }
+    ],
+    "explanation": {
+     "surface": "A single person is going to be kept busy, that is certain.",
+     "walkthrough": "'One' is the speaker, as in royal or very formal English.",
+     "definitionFit": "The first sense is literal, a speaker expecting to be roped; the second is an old idiom meaning 'I am certain'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 7,
@@ -192,7 +466,40 @@
     "text": "Scope of morning piece",
     "enumeration": "5"
    },
-   "solution": "AMBIT"
+   "solution": "AMBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "morning",
+       "at": 9,
+       "gives": "AM",
+       "note": "am marks the hours before noon"
+      },
+      {
+       "words": "piece",
+       "at": 17,
+       "gives": "BIT",
+       "note": "a bit is a small piece of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone considers the range of an article in the early paper.",
+     "definitionFit": "The range or limits of an inquiry are what it covers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 8,
@@ -206,7 +513,48 @@
     "text": "The others put round alternative speculation",
     "enumeration": "6"
    },
-   "solution": "THEORY"
+   "solution": "THEORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "speculation",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put round",
+       "at": 11,
+       "note": "put round means placed on either side, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The others",
+       "at": 0,
+       "gives": "THEY",
+       "note": "they are the other people, as opposed to us"
+      },
+      {
+       "words": "alternative",
+       "at": 21,
+       "gives": "OR",
+       "note": "or is the word that introduces an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Other people spread a different rumour.",
+     "walkthrough": "'Put round' looks like spreading a rumour, but it describes where the letters go.",
+     "definitionFit": "An idea that has not been proved is a conjecture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 9,
@@ -220,7 +568,40 @@
     "text": "Female writing about bird",
     "enumeration": "5"
    },
-   "solution": "HERON"
+   "solution": "HERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Female",
+       "at": 0,
+       "gives": "HER",
+       "note": "her is the pronoun for a female"
+      },
+      {
+       "words": "writing about",
+       "at": 7,
+       "gives": "ON",
+       "note": "an essay on a subject is one written about it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman author has a feathered creature as her subject.",
+     "definitionFit": "It is a long-legged wader that fishes in rivers and ponds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "writing"
+    }
+   }
   },
   {
    "number": 10,
@@ -234,7 +615,41 @@
     "text": "Spare time for garland of course",
     "enumeration": "7"
    },
-   "solution": "LEISURE"
+   "solution": "LEISURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spare time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "garland",
+       "at": 15,
+       "gives": "LEI",
+       "note": "a lei is a Hawaiian wreath of flowers worn round the neck"
+      },
+      {
+       "words": "of course",
+       "at": 23,
+       "gives": "SURE",
+       "note": "sure is a casual way of saying yes, naturally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has free hours to deal with the wreath belonging to a racecourse.",
+     "walkthrough": "'Of course' looks as if it might mean 'belonging to a course', but it is the everyday phrase of agreement.",
+     "definitionFit": "Hours free from work or duties are the ones a person can spend as they like."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 11,
@@ -248,7 +663,54 @@
     "text": "Quality of accountant joining third party member about…",
     "enumeration": "7"
    },
-   "solution": "CALIBRE"
+   "solution": "CALIBRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 22,
+       "note": "joining means linking up with, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "accountant",
+       "at": 11,
+       "gives": "CA",
+       "note": "CA is the abbreviation for chartered accountant"
+      },
+      {
+       "words": "third party member",
+       "at": 30,
+       "gives": "LIB",
+       "note": "Lib is short for Liberal, long the third party in British politics"
+      },
+      {
+       "words": "about",
+       "at": 49,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookkeeper of some standing is signing up with a minor political party.",
+     "walkthrough": "'Third party' suggests insurance, but it is political: when this appeared the Liberals ranked behind the Conservatives and Labour.",
+     "definitionFit": "Both words describe the degree of merit someone has, as in a candidate of high standing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 12,
@@ -262,7 +724,30 @@
     "text": "… to go wrong in cutting",
     "enumeration": "4"
    },
-   "solution": "SLIP"
+   "solution": "SLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to go wrong",
+      "at": 2,
+      "meaning": "to make a small mistake or lapse"
+     },
+     {
+      "text": "cutting",
+      "at": 17,
+      "meaning": "a piece taken from a plant for grafting or growing"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody makes a mistake while snipping something.",
+     "walkthrough": "'Cutting' reads as an action, but it is a noun from the gardener's world.",
+     "definitionFit": "To err is one sense, and a twig snipped from a plant for propagation is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cutting"
+    }
+   }
   },
   {
    "number": 13,
@@ -282,7 +767,31 @@
      }
     ]
    },
-   "solution": "LOVELETTER"
+   "solution": "LOVELETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O",
+      "at": 0,
+      "meaning": "a character of the alphabet that looks like nil, the tennis score"
+     },
+     {
+      "text": "a beloved message",
+      "at": 6,
+      "meaning": "a note sent to a sweetheart"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone sighs with longing for a note from a sweetheart.",
+     "walkthrough": "The opening 'O' looks like a poetic sigh; it is a character of the alphabet that stands for a tennis player's zero.",
+     "definitionFit": "The character O stands for nil in tennis scoring, and a romantic note is what a sweetheart sends."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "O"
+    }
+   }
   },
   {
    "number": 14,
@@ -296,7 +805,44 @@
     "text": "Foreign currency I examine for holy man",
     "enumeration": "10"
    },
-   "solution": "FRANCISCAN"
+   "solution": "FRANCISCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "holy man",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Foreign currency",
+       "at": 0,
+       "gives": "FRANC",
+       "note": "the franc was the money of France and is still that of Switzerland"
+      },
+      {
+       "words": "I",
+       "at": 17
+      },
+      {
+       "words": "examine",
+       "at": 19,
+       "gives": "SCAN",
+       "note": "to scan something is to look it over closely"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone inspects overseas money on behalf of a priest.",
+     "definitionFit": "A friar of the order founded by the saint of Assisi is a man of religion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "currency"
+    }
+   }
   },
   {
    "number": 15,
@@ -310,7 +856,30 @@
     "text": "Promise to get a policy",
     "enumeration": "6"
    },
-   "solution": "ASSURE"
+   "solution": "ASSURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Promise",
+      "at": 0,
+      "meaning": "to give someone your word that a thing is so"
+     },
+     {
+      "text": "get a policy",
+      "at": 11,
+      "meaning": "to take out cover on a life, in the language of the insurance trade"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gives their word that they will take out insurance.",
+     "walkthrough": "The second sense is the insurance trade's: British life cover is traditionally called by the related noun ending in -ance.",
+     "definitionFit": "To give a firm guarantee is one sense, and to cover a life with insurance is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "policy"
+    }
+   }
   },
   {
    "number": 16,
@@ -324,7 +893,40 @@
     "text": "Engineers are not sure of fortification",
     "enumeration": "7"
    },
-   "solution": "REDOUBT"
+   "solution": "REDOUBT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fortification",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Engineers",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "are not sure of",
+       "at": 10,
+       "gives": "DOUBT",
+       "note": "to doubt something is to be uncertain about it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Military builders have misgivings about a defensive work.",
+     "definitionFit": "It is a small defensive stronghold, often an outwork thrown up to protect a larger position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Engineers"
+    }
+   }
   },
   {
    "number": 17,
@@ -338,7 +940,29 @@
     "text": "Analysis of failure",
     "enumeration": "9"
    },
-   "solution": "BREAKDOWN"
+   "solution": "BREAKDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Analysis",
+      "at": 0,
+      "meaning": "a detailed division of figures or facts into parts"
+     },
+     {
+      "text": "failure",
+      "at": 12,
+      "meaning": "a collapse, as when a car stops working"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody studies the reasons why a thing did not succeed.",
+     "definitionFit": "Costs itemised into categories give one sense, and a car or marriage that stops working gives the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Analysis"
+    }
+   }
   },
   {
    "number": 18,
@@ -358,7 +982,51 @@
      }
     ]
    },
-   "solution": "GUNGADIN"
+   "solution": "GUNGADIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "better man for Kipling",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Weapon",
+       "at": 0,
+       "gives": "GUN",
+       "note": "a gun is a weapon that fires bullets"
+      },
+      {
+       "words": "key",
+       "at": 11,
+       "gives": "G",
+       "note": "G is one of the musical keys"
+      },
+      {
+       "words": "a",
+       "at": 18
+      },
+      {
+       "words": "noise",
+       "at": 20,
+       "gives": "DIN",
+       "note": "a din is a loud, continuing noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weapon's key makes a sound, the work of a man Kipling thought superior.",
+     "walkthrough": "Kipling's poem about an Indian water-carrier ends with a British soldier admitting 'You're a better man than I am' to him.",
+     "definitionFit": "He is the water-carrier whom the soldier in the Kipling poem salutes as his superior."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 19,
@@ -372,7 +1040,39 @@
     "text": "Tough somehow lay there",
     "enumeration": "8"
    },
-   "solution": "LEATHERY"
+   "solution": "LEATHERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 6,
+       "note": "somehow means in some way or other, so the letters may take any new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lay there",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hardy person managed to stay lying in that place.",
+     "definitionFit": "Meat that is hard to chew, like tanned hide, is described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lay"
+    }
+   }
   },
   {
    "number": 20,
@@ -386,7 +1086,53 @@
     "text": "Terrible chap at home gets round you and me",
     "enumeration": "7"
    },
-   "solution": "HEINOUS"
+   "solution": "HEINOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terrible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "chap",
+       "at": 9,
+       "gives": "HE",
+       "note": "he is a male person, a chap"
+      },
+      {
+       "words": "at home",
+       "at": 14,
+       "gives": "IN",
+       "note": "someone who is at home is in"
+      },
+      {
+       "words": "round",
+       "at": 27,
+       "gives": "O",
+       "note": "O is a letter shaped like a circle, so it is round"
+      },
+      {
+       "words": "you and me",
+       "at": 33,
+       "gives": "US",
+       "note": "us is the pronoun covering you and me together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An awful man manages to charm the two of us in his house.",
+     "walkthrough": "'Gets round' looks like a phrase for coaxing, or a sign that one piece surrounds another; only 'round' gives a letter, by its shape.",
+     "definitionFit": "An utterly wicked or shocking crime is one that deserves either adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 21,
@@ -400,7 +1146,49 @@
     "text": "Girl on river makes hotel overflow",
     "enumeration": "6"
    },
-   "solution": "ANNEXE"
+   "solution": "ANNEXE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hotel overflow",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "on can mean next to, so one piece is placed beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      },
+      {
+       "words": "river",
+       "at": 8,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman out boating causes a hotel to flood.",
+     "walkthrough": "'Overflow' looks like flooding, helped along by the river, but here it means guests who do not fit in the main building.",
+     "definitionFit": "An extra building takes the guests for whom the main one has no room."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overflow"
+    }
+   }
   },
   {
    "number": 22,
@@ -414,7 +1202,51 @@
     "text": "Thief took self-starter and screen cleaner",
     "enumeration": "6"
    },
-   "solution": "SWIPER"
+   "solution": "SWIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starter",
+         "at": 16,
+         "note": "a starter is what comes at the beginning, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "self",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "screen cleaner",
+       "at": 28,
+       "gives": "WIPER",
+       "note": "a wiper clears rain from a car's windscreen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A robber made off with some car parts.",
+     "walkthrough": "The self-starter is a real car part, an electric motor that starts the engine, but here the word is split at its hyphen.",
+     "definitionFit": "To swipe is slang for to steal, so a person who does it is a robber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "self-starter"
+    }
+   }
   },
   {
    "number": 23,
@@ -428,7 +1260,30 @@
     "text": "Phony bird sound",
     "enumeration": "5"
    },
-   "solution": "QUACK"
+   "solution": "QUACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Phony",
+      "at": 0,
+      "meaning": "a sham, especially a person falsely claiming medical skill"
+     },
+     {
+      "text": "bird sound",
+      "at": 6,
+      "meaning": "the noise a duck makes"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is making a fake bird call.",
+     "walkthrough": "It reads as one thing, a false bird call; cut it after 'Phony' and each half means the same word.",
+     "definitionFit": "A bogus doctor is one sense, and the call of a duck is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Phony"
+    }
+   }
   },
   {
    "number": 24,
@@ -447,6 +1302,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WALKINGOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Courting",
+      "at": 0,
+      "meaning": "an old-fashioned phrase for going steady with a sweetheart"
+     },
+     {
+      "text": "stoppage at work",
+      "at": 9,
+      "meaning": "leaving the job in protest, as strikers do"
+     }
+    ],
+    "explanation": {
+     "surface": "Romance between colleagues brings business to a halt.",
+     "definitionFit": "Older British speech uses it of a couple going steady, and strikers do it when they leave their jobs in protest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Courting"
+    }
    }
   },
   {
@@ -461,7 +1339,59 @@
     "text": "City offer shelter to hundreds going to pole",
     "enumeration": "5"
    },
-   "solution": "LEEDS"
+   "solution": "LEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "offer",
+       "at": 5,
+       "note": "to offer is to hold out one thing to another, so the pieces meet side by side"
+      },
+      {
+       "text": "going to",
+       "at": 31,
+       "note": "going to means moving up to, so the next piece is reached directly afterwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shelter",
+       "at": 11,
+       "gives": "LEE",
+       "note": "the lee is the side sheltered from the wind"
+      },
+      {
+       "words": "hundreds",
+       "at": 22,
+       "gives": "D",
+       "note": "D is the Roman numeral for five hundred"
+      },
+      {
+       "words": "pole",
+       "at": 40,
+       "gives": "S",
+       "note": "S is the abbreviation for south, as in the South Pole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town's authorities put up crowds of people who are off on a polar expedition.",
+     "walkthrough": "'Hundreds' does not say how many: five of them make a single Roman numeral.",
+     "definitionFit": "It is a large place in West Yorkshire, in the north of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pole"
+    }
+   }
   },
   {
    "number": 26,
@@ -472,10 +1402,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "Satire in secund gear",
+    "text": "Satire in second gear",
     "enumeration": "4"
    },
-   "solution": "SKIT"
+   "solution": "SKIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Satire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second",
+       "at": 10,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "gear",
+       "at": 17,
+       "gives": "KIT",
+       "note": "kit is equipment or clothing for an activity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mockery is moving along at a low speed, like a car.",
+     "walkthrough": "'Second gear' looks like part of a car's gearbox; split it, and the first word is a unit of time and the other is equipment.",
+     "definitionFit": "It is a short comic sketch that pokes fun at someone or something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gear"
+    }
+   }
   },
   {
    "number": 27,
@@ -489,7 +1453,41 @@
     "text": "Upset flavour of insect",
     "enumeration": "4"
    },
-   "solution": "GNAT"
+   "solution": "GNAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "insect",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Upset",
+       "at": 0,
+       "note": "upset can mean overturned, so in a down entry the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flavour",
+       "at": 6,
+       "gives": "TANG",
+       "note": "a tang is a sharp taste"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bug has an unsettled taste.",
+     "definitionFit": "It is a tiny two-winged fly that bites, such as a midge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
+   }
   },
   {
    "number": 28,
@@ -503,7 +1501,60 @@
     "text": "Penetrated with the Danish leader's recipe perhaps",
     "enumeration": "7"
    },
-   "solution": "PIERCED"
+   "solution": "PIERCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Penetrated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 43,
+         "note": "perhaps suggests one possibility among several, so the letters can be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "recipe",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader's",
+         "at": 27,
+         "note": "a leader is at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Danish",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was skewered, possibly following the instructions of a cook who rules Denmark.",
+     "definitionFit": "A skin that a needle has gone through has been punctured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader's"
+    }
+   }
   },
   {
    "number": 29,
@@ -517,7 +1568,48 @@
     "text": "Go along with study before getting swindled",
     "enumeration": "7"
    },
-   "solution": "CONDONE"
+   "solution": "CONDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go along with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 20,
+       "note": "before means ahead of, so this piece comes earlier than the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "study",
+       "at": 14,
+       "gives": "CON",
+       "note": "to con is an old word meaning to learn or pore over"
+      },
+      {
+       "words": "getting swindled",
+       "at": 27,
+       "gives": "DONE",
+       "note": "someone who has been cheated has been done, in British slang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps up with their course until they are cheated.",
+     "walkthrough": "'Con' could itself mean a swindle, but here it is the old verb for learning, and the swindle is the other piece.",
+     "definitionFit": "To overlook or accept behaviour that others would object to is to give it tacit approval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 30,
@@ -531,7 +1623,55 @@
     "text": "Ringing about boy joining hill worker",
     "enumeration": "8"
    },
-   "solution": "RESONANT"
+   "solution": "RESONANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ringing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 18,
+       "note": "joining means linking up with, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "about",
+       "at": 8,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "boy",
+       "at": 14,
+       "gives": "SON",
+       "note": "a son is a male child"
+      },
+      {
+       "words": "hill worker",
+       "at": 26,
+       "gives": "ANT",
+       "note": "an ant is a worker insect that lives in an anthill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone telephones about a lad teaming up with a shepherd.",
+     "walkthrough": "'Hill worker' suggests a shepherd, but this one is an insect and the hill is its nest.",
+     "definitionFit": "A deep sound that goes on echoing is one that rings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 31,
@@ -545,7 +1685,58 @@
     "text": "Mean to bite before end of day",
     "enumeration": "6"
    },
-   "solution": "STINGY"
+   "solution": "STINGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 13,
+       "note": "before means ahead of, so this piece comes earlier than the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to bite",
+       "at": 5,
+       "gives": "STING",
+       "note": "to sting is to hurt sharply, as an insect does"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 20,
+         "note": "the end of a word is its final letter, so only that is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "day",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone plans to sink their teeth into something by nightfall.",
+     "walkthrough": "'Mean to' looks like 'intend to', but 'Mean' is an adjective standing on its own.",
+     "definitionFit": "Someone reluctant to spend money, a miser, is described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
+   }
   }
  ]
 }
