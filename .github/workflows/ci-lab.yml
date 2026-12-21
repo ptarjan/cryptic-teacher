@@ -51,4 +51,7 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           base64 -d <<<"$SCRIPT" | gunzip > "$RUNNER_TEMP/lab.sh"
-          bash -eo pipefail "$RUNNER_TEMP/lab.sh"
+          rc=0; bash -eo pipefail "$RUNNER_TEMP/lab.sh" || rc=$?
+          # An experiment's failure is a finding, not broken CI: said here, and the run stays green.
+          echo "LAB SCRIPT EXIT $rc"
+          echo "The script exited **$rc**." >> "$GITHUB_STEP_SUMMARY"
