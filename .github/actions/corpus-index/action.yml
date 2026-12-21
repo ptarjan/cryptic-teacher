@@ -12,9 +12,6 @@ inputs:
   build:
     description: '"0" restores the caches only; the caller then runs tools/ci_corpus_index.sh itself'
     default: "1"
-  shims:
-    description: '"0" restores no shims: the checkout has them (the snapshot of tests.yml)'
-    default: "1"
 runs:
   using: composite
   steps:
@@ -25,8 +22,7 @@ runs:
           ~/.cache/cryptic-teacher/code_reach
         key: row-cache-${{ github.sha }}
         restore-keys: row-cache-
-    - if: ${{ inputs.shims != '0' }}
-      uses: actions/cache/restore@v5
+    - uses: actions/cache/restore@v5
       with:
         path: .shim-cache.tar
         key: puzzle-shims-${{ github.sha }}

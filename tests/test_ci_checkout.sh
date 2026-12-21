@@ -29,12 +29,8 @@ for where, jobs in ((wf, ("annotate",)), (tests, ("generated", "smoke", "test"))
     for job in jobs:
         got = {s.get("name"): s for s in where["jobs"][job]["steps"]}
         for name in ("Restore the git store", "Check out"):
-            # tests.yml's differ only in `shell: bash` (its jobs default to the offline shell), no id, and
-            # that neither runs over a mounted snapshot (the same condition everywhere).
-            norm = lambda s: {k: v for k, v in (s or {}).items() if k not in ("id", "shell", "if")}
-            unless = "steps.snapshot.outputs.open != 'true'" if where is tests else None
-            if (got.get(name) or {}).get("if") != unless:
-                sys.exit(f"test_ci_checkout: {job}'s {name} step runs under a condition of its own")
+            # tests.yml's differ only in `shell: bash` (its jobs default to the offline shell) and no id.
+            norm = lambda s: {k: v for k, v in (s or {}).items() if k not in ("id", "shell")}
             if norm(got.get(name)) != norm(steps[name]):
                 sys.exit(f"test_ci_checkout: {job} does not run the build's {name} step")
 # Deflate was the upload's bottleneck (65s at 6, 40s at 1) on an artifact
