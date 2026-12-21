@@ -44,7 +44,7 @@ same("normalise keeps symbols when waived", apply_solution.normalise("wing,nders
 same("normalise drops them otherwise", apply_solution.normalise("RE#ED"), "REED")
 op = puzzle_integrity.ALTERATION_OPS["symbol"]
 for before, after in (("REHASHED", "RE#ED"), ("SLASHERS", "/ERS"), ("IMPOUNDING", "IM£ING"),
-                      ("WINGCOMMANDERS", "WING,NDERS"), ("MINUSCULE", "-CULE"), ("NEUROTIC", "N€OTIC")):
+                      ("WINGCOMMANDERS", "WING,NDERS"), ("MINUSCULE", "-CULE"), ("NEUROTIC", "N€TIC")):
     same(f"{before} gives {after}", op(before, after), True)
 same("the wrong symbol is refused", op("REHASHED", "RE&ED"), False)
 same("no symbol is no symbol step", op("REED", "REED"), False)

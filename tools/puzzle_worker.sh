@@ -572,6 +572,7 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
   rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json"
   # The refused fill outlives the run beside its ledger record, for a later
   # audit of what the solver answered (.failed_fills/<id>.json, gitignored).
+  rm -f "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.reuse"
   worker_keep_fill "$id" "$fill"
   # A fill the applier refused is its verdict on the puzzle. No fill at all
   # means the CLI stopped, and its last line says whether that was transient.

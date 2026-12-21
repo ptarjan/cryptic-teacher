@@ -209,5 +209,49 @@ echo "a fresh conversation clears a stale marker"
 check "worker_annotate removes it before a new session" \
   "$(awk '/^worker_annotate\(\) \{/,/^\}/' tools/puzzle_worker.sh | grep -c 'rm -f "tools/_withdrawn_\$m.txt"')" 1
 
+echo "the next solve starts from a withdrawn run's kept fill (genius-185, 12-21), and the cold hold lets it"
+export CT_MAIN_CHECKOUT="$d/reuse"
+mkdir -p "$d/reuse" "$d/bin" "$d/runs"
+reset
+fill_text='{"1-across": {"answer": "LAWN"}}'
+echo "$fill_text" >"$d/fill"
+other=zz-unsolved-test
+hold() {   # which of the two the hold keeps waiting, then whether the launch's last look holds the kept one
+  command python3 -c 'import sys; sys.path.insert(0, "tools"); import prereset_plan as p
+rows = [{"id": i, "hasSolutions": False} for i in sys.argv[1:]]
+p.unsolved = lambda pid: True   # no file is filed under either id: both lack answers
+print(" ".join(sorted(p.cold_hold(rows))), p.cold_held_id(sys.argv[1]))' "$id" "$other" 2>/dev/null
+}
+check "before any withdrawal both are held" "$(hold)" "$other $id True"
+worker_withdraw "$id" "the grid cannot be stored" "$d/fill" >/dev/null
+check "the ledger reason names the kept copy" "$(grep -c "record annotate $id .*\.failed_fills/$id\.json" "$calls")" 1
+check "the hold no longer keeps it" "$(hold)" "$other False"
+cat >"$d/bin/claude" <<EOF
+#!/bin/sh
+printf '%s\n' "\$*" >"$d/argv"
+cat "$d/runs/$id.fill" >"$d/seen" 2>/dev/null
+EOF
+chmod +x "$d/bin/claude"
+solve_run() {   # a fresh solving conversation, by the real worker_annotate (the one above is a stub)
+  rm -f "$d/argv" "$d/seen"
+  (
+    PATH="$d/bin:$PATH"
+    . tools/puzzle_worker.sh
+    . tools/claude_session.sh
+    CLAUDE_HEADLESS=()
+    claude_warm() { :; }
+    session_id() { echo sid-1; }
+    worker_annotate "$id" "$d/log" "$d/runs/$id.sid" "Annotate the cryptic crossword $id." "" "$d/runs/$id.fill"
+  )
+}
+solve_run
+check "the run finds the kept fill where it writes its own" "$(cat "$d/seen" 2>/dev/null)" "$fill_text"
+check "and is told not to solve it again" "$(grep -c 'Do not solve it again' "$d/argv")" 1
+rm -f "$d/reuse/.failed_fills/$id.reuse"
+solve_run
+check "a fill kept for audit alone (a refused one) is not reused" \
+  "$(grep -c 'Do not solve it again' "$d/argv") $([ -s "$d/seen" ] && echo seeded || echo blank)" "0 blank"
+unset CT_MAIN_CHECKOUT
+
 [ "$fails" = 0 ] && echo "withdrawn run: all checks passed" || echo "withdrawn run: $fails FAILED"
 exit $((fails > 0))

@@ -962,7 +962,7 @@ pool_launch() {
   # that began with a solve and a finished fill finish. First of the checks, and answered from a window
   # (pool_cold_held): a held id costs no process, and pool_held_tick drops them from the queue at once.
   [ "$WAVE_WHAT" = Annotate ] && [ "$DRY_RUN" != 1 ] && [ ! -s "$RUNS/$id.fill" ] &&
-    [ "$(worker_kind "$RUNS/$id.sid")" != solve ] && ! worker_kept_fill "$id" && pool_cold_held "$id" &&
+    [ "$(worker_kind "$RUNS/$id.sid")" != solve ] && pool_cold_held "$id" &&
     { echo "  [$id] skipped: no answers yet, so its solution is awaited (cold solves are held)"; return 1; }
   # The nightly's own unit for this puzzle is running (its lock is held): it
   # buys the annotation, so the burn does not buy it a second time (12-05

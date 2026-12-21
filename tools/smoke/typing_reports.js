@@ -49,52 +49,55 @@ const { assert, clueText, confirmArmed, entryId, isAsking, panelHTML, pickerRowF
 }
 
 // --- a symbols puzzle takes its symbols ---
-// Genius 185 (`symbols: true`): RE#ED, /ERS. Typed from a keyboard (keydown)
-// and a phone's (#kbd's input event), checked, kept over a reload, revealed.
+// Genius 185 (`symbols: true`): RE#ED, :IST, NON+. Typed from a keyboard
+// (keydown) and a phone's (#kbd's input event), checked as paper mode's verdict
+// checks, kept over a reload, revealed.
 {
   const id = "genius-185";
   const boot = (storage) => require("../fake_dom.js").boot({ query: "?p=" + id, storage });
-  const press = (d) => (k) => d.docListeners["keydown"][0]({ key: k, preventDefault() {}, shiftKey: false, target: d.registry["kbd"] });
   const d = boot();
   const reg = d.registry;
+  const key = (k) => d.docListeners["keydown"][0]({ key: k, preventDefault() {}, shiftKey: false, target: reg["kbd"] });
   const puz = (global.window.CRYPTIC_PUZZLES || {})[id];
   if (assert(puz && puz.symbols === true, `${id} loads as a symbols puzzle`)) {
     const at = (r, e, i) => r["grid"].children[
       (e.direction === "across" ? e.position.y : e.position.y + i) * puz.dimensions.cols
       + (e.direction === "across" ? e.position.x + i : e.position.x)];
     const cellsOf = (r, e) => Array.from({ length: e.length }, (_, i) => at(r, e, i));
+    const shown = (r, e) => cellsOf(r, e).map((c) => c.querySelector(".letter").textContent).join("");
     const byId = (x) => puz.entries.find((e) => entryId(e) === x);
-    const hash = byId("1-down"), slash = byId("10-across"), plus = byId("25-down");
+    // None of the three crosses another, so each is typed into empty squares.
+    const hash = byId("1-down"), colon = byId("19-across"), plus = byId("25-down");
     reg["clue-" + entryId(hash)].listeners.click[0]();
-    hash.solution.split("").forEach(press(d));
+    hash.solution.split("").forEach(key);
     assert(cellsOf(reg, hash).every((c) => c.classList.contains("solved-flash")),
-      `typing ${hash.solution} solves ${entryId(hash)}`);
-    reg["clue-" + entryId(slash)].listeners.click[0]();
+      `typing ${hash.solution} solves ${entryId(hash)}: ${shown(reg, hash)}`);
+    reg["clue-" + entryId(colon)].listeners.click[0]();
     reg["kbd"].value = "";
-    slash.solution.split("").forEach((c) => {
+    colon.solution.split("").forEach((c) => {
       reg["kbd"].value += c;
       reg["kbd"].listeners.input[0]({ target: reg["kbd"], inputType: "insertText", data: c });
     });
-    assert(cellsOf(reg, slash).every((c) => c.classList.contains("solved-flash")),
-      `the soft keyboard's ${slash.solution} solves ${entryId(slash)}`);
-    // A wrong symbol in the last square of NON+, then Check.
+    assert(cellsOf(reg, colon).every((c) => c.classList.contains("solved-flash")),
+      `the soft keyboard's ${colon.solution} solves ${entryId(colon)}: ${shown(reg, colon)}`);
+    // A wrong symbol in the last square of NON+, then the grid is checked.
     reg["clue-" + entryId(plus)].listeners.click[0]();
-    "NON&".split("").forEach(press(d));
-    const check = reg["paper-reveal"];
-    (check.onclick || check.listeners.click[0])();
-    assert(at(reg, plus, 3).classList.contains("wrong"), "check marks a wrong symbol");
+    "NON&".split("").forEach(key);
+    reg["paper-toggle"].checked = true;
+    reg["paper-toggle"].onchange();
+    reg["paper-reveal"].onclick();
+    assert(at(reg, plus, 3).classList.contains("wrong"), "check marks a wrong symbol: " + shown(reg, plus));
+    assert(!at(reg, hash, 2).classList.contains("wrong"), "and passes a right one");
     global.flushTimers(1000);
     const saved = d.storage["ct:" + id] || "";
-    assert(saved.includes('"#"') && saved.includes('"/"'), "the symbols are saved: " + saved.slice(0, 300));
-    const again = boot({ ["ct:" + id]: saved });
-    const after = again.registry;
-    after["clue-" + entryId(hash)].listeners.click[0]();
-    const text = (c) => JSON.stringify([c.textContent, c.children.map((k) => k.textContent)]);
-    assert(text(at(after, hash, 2)).includes("#"), "the # survives a reload: " + text(at(after, hash, 2)));
+    assert(saved.includes('"#"') && saved.includes('":"'), "the symbols are saved: " + saved.slice(0, 300));
+    const after = boot({ ["ct:" + id]: saved }).registry;
+    assert(shown(after, hash) === hash.solution && shown(after, colon) === colon.solution,
+      `the symbols survive a reload: ${shown(after, hash)} ${shown(after, colon)}`);
     // Reveal letter puts the symbol in the one square that is wrong.
     after["clue-" + entryId(plus)].listeners.click[0]();
-    for (let i = 0; i < 3 && !text(at(after, plus, 3)).includes("+"); i++) after["hx-letter"].onclick();
-    assert(text(at(after, plus, 3)).includes("+"), "reveal letter gives the + symbol");
+    for (let i = 0; i < 3 && shown(after, plus) !== plus.solution; i++) after["hx-letter"].onclick();
+    assert(shown(after, plus) === plus.solution, "reveal letter gives the + symbol: " + shown(after, plus));
   }
 }
 
