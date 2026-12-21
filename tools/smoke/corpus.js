@@ -3,7 +3,7 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { ROOT, assert, fs, path, registry } = T;
+const { ROOT, assert, fs, path, registry, saveFromAnotherTab } = T;
 // --- assertions after boot ---
 assert(!registry["app"].classList.contains("hidden"), "app visible after boot");
 
@@ -39,8 +39,8 @@ const openId = bootLoaded[0];
 const FULL = !!process.env.CT_FULL;
 // CI_SLICE="i/n" makes this run one of n slices of the corpus, by puzzle id
 // (tools/ci_cache.js's inSlice, the one slicing rule). The checks that are not
-// sweeps run in every slice (they are seconds), except the shelled-out ones,
-// which slice 0 runs alone. Unset, this run is the only slice.
+// sweeps run in every slice (they are seconds), except one that slice 0 runs
+// alone (chrome.js). Unset, this run is the only slice.
 const SLICE = (() => {
   const m = /^(\d+)\/(\d+)$/.exec(process.env.CI_SLICE || "");
   return m && +m[1] < +m[2] ? { i: +m[1], n: +m[2] } : { i: 0, n: 1 };
@@ -61,6 +61,10 @@ const OWED = CACHED ? ciCache.owed(cache, mine, ciCache.codeKey()) : [];
 // The least recent pass in this slice, 0 when a puzzle has none (tools/smoke_run.js lostShapes).
 const OLDEST = mine.reduce((t, [id, hash]) => Math.min(t, cache.done[id] && cache.done[id][0] === hash ? cache.done[id][2] : 0), Infinity);
 const CHANGED = new Set(OWED.slice(0, process.env.CT_OWED === undefined ? 25 : +process.env.CT_OWED).map(([id]) => id));
+// Those of CHANGED whose content passed before: only the code moved since. They may
+// wait for a later run (shed, below); a new, edited or failing puzzle may not, nor
+// one the sample holds.
+const BACKLOG = new Set(OWED.filter(([id, hash]) => CHANGED.has(id) && (cache.done[id] || [])[0] === hash).map(([id]) => id));
 // A run that dies without a FAIL line (killed for memory, a runner torn down)
 // leaves nothing to read; this says how far it got and how much it held.
 const stage = { at: "booting" };
@@ -101,7 +105,7 @@ const corpus = (() => {
   // the run. Un-annotated takes several because the index flag means "some clue
   // lacks an annotation" and the degradation section wants one where EVERY clue
   // does, which is only knowable once the file is loaded.
-  return [].concat(
+  const sample = [].concat(
     [...bySeries.values()],
     // Twenty rather than five: most new puzzles carry a blog's facts, and both
     // the degraded panel and the blog-hint ladder below each need one.
@@ -120,8 +124,9 @@ const corpus = (() => {
     newest((p) => !p.date && p.annotated).slice(0, 1),
     // Already loaded, but the sections above derive their expectations from
     // whatever booted and the sample must not be read as dropping it.
-    all.filter((p) => p.id === openId),
-    everything.filter((p) => CHANGED.has(p.id)));
+    all.filter((p) => p.id === openId));
+  sample.forEach((p) => BACKLOG.delete(p.id));
+  return sample.concat(everything.filter((p) => CHANGED.has(p.id)));
 })();
 stage.at = `loading ${corpus.length} puzzles`;
 corpus.forEach(load);
@@ -129,7 +134,8 @@ stage.at = "sweeping the corpus";
 assert(Object.keys(global.window.CRYPTIC_PUZZLES).length >= (FULL ? 25 : 5),
   "the corpus is loaded for the checks below");
 if (!FULL || CACHED) console.log(`(sweeping ${corpus.length} puzzles of ${global.CRYPTIC_INDEX.puzzles.length}: `
-  + `the sample and ${CHANGED.size} of the ${OWED.length} slice ${SLICE.i}/${SLICE.n} owes; rss ${mb()} MB)`);
+  + `the sample and ${CHANGED.size} of the ${OWED.length} slice ${SLICE.i}/${SLICE.n} owes, `
+  + `${OWED.filter(([id, hash]) => (cache.done[id] || [])[0] !== hash).length} of those for their content; rss ${mb()} MB)`);
 // A floor under how much a sweep found is a statement about the CORPUS, and a
 // sample cannot make it. What the floor is really guarding against is a sweep
 // that quietly stopped finding anything — a filter that matches nothing passes
@@ -145,10 +151,28 @@ const enough = (n, floor) => n > (FULL ? floor / SLICE.n : 0);
 // on one nothing has shown since every puzzle was last checked. The section
 // itself still runs wherever an example turns up.
 const shapesSeen = {};
+/* CT_DEADLINE is the second at which tools/smoke_run.js kills this slice. late()
+   says that `share` of it has gone, and shed() then gives back the backlog
+   puzzles among `ids`: they leave the corpus and the loaded store, so no later
+   sweep sees them, and stay owed. A puzzle has passed only if every section saw
+   it, so the long sweep (links.js) sheds those it has not reached at 0.6, and a
+   section that starts after 0.8 (tools/smoke_test.js) sheds them all. A run too
+   slow for the sample and the changed puzzles, or stuck, is still killed: red. */
+const DEADLINE = Number(process.env.CT_DEADLINE) || Infinity;
+const late = (share) => process.uptime() > DEADLINE * share;
+const shed = (ids, where) => {
+  const gone = ids.filter((id) => BACKLOG.delete(id));
+  for (const id of gone) {
+    corpus.splice(corpus.findIndex((p) => p.id === id), 1);
+    delete global.window.CRYPTIC_PUZZLES[id];
+    saveFromAnotherTab("ct:" + id, undefined);   // the picker loads every puzzle with a save
+  }
+  if (gone.length) console.log(`(${Math.round(process.uptime())} s: ${gone.length} puzzles left for a later run, ${where})`);
+};
 const shape = (name, found) => {
   shapesSeen[name] = shapesSeen[name] || !!found;
   return !!found;
 };
 
-Object.assign(T, { FULL, OLDEST, OWED, SLICE,ciCache, corpus, enough, inSlice, openId, shape,
-  shapesSeen });
+Object.assign(T, { BACKLOG, FULL, OLDEST, OWED, SLICE, ciCache, corpus, enough, inSlice, late, openId,
+  shape, shapesSeen, shed });

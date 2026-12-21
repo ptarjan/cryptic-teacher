@@ -108,31 +108,28 @@ const openFromPicker = (id) => {
   li.children[0].onclick();
   return li;
 };
-// The corpus sweeps' door, and theirs alone. They walk clue by clue through
-// puzzles that hold dozens of them, and the picker charges a full filter of
-// every row in the index for a row it has already proved findable — transport,
-// not testing. "ct:last" is the app's own record of what is open, so this cannot drift
-// out of step with the page the way a count kept here would.
+// The corpus sweeps' door, and theirs alone. They come back to a puzzle once per
+// clue, about 1,200 times a run, and a picker search costs several passes over
+// every puzzle in the index (145 ms at 111,000 of them): transport, not testing.
+// So the picker finds a puzzle's row once, and later visits press the button of
+// the row it found, which opens the puzzle exactly as the first press did.
 //
-// The repeat visit gets its clean slate from reset-puzzle, which clears MORE
-// than re-opening does: the grid and the save as well as the hint state. That
-// is why anything asserting progress SURVIVES a re-open must keep using
-// openFromPicker — this one throws the progress away.
-//
-// The reset is charged only where a cold ladder is not already guaranteed: on
-// the puzzle's first open, which wipes whatever an earlier section climbed
-// here, and on a SECOND visit to the same clue. A clue this sweep has not
-// opened yet is cold already, because app.js keeps hint state per clue.
-const sweptClues = new Map();  // puzzle id -> clues opened since its last reset
-const reopenForSweep = (id, clueId) => {
-  const fresh = () => { registry["reset-puzzle"].onclick(); sweptClues.set(id, new Set()); };
-  if (storage["ct:last"] !== id) {
-    if (!openFromPicker(id)) return;
-    fresh();
+// Every visit starts from reset-puzzle, which clears MORE than re-opening does:
+// the grid and the save as well as the hint state. That is why anything
+// asserting progress SURVIVES a re-open must keep using openFromPicker.
+const foundRows = new Map();   // puzzle id -> its picker row
+const reopenForSweep = (id) => {
+  const row = foundRows.get(id);
+  if (row) {
+    watchdog.setPuzzle(id);
+    row.children[0].onclick();
+  } else {
+    const li = openFromPicker(id);
+    if (!li) return;
+    foundRows.set(id, li);
   }
-  const seen = sweptClues.get(id);
-  if (clueId === undefined || !seen || seen.has(clueId)) fresh();
-  sweptClues.get(id).add(clueId);
+  assert(storage["ct:last"] === JSON.stringify(id), `the picker's row for ${id} opens it: ${storage["ct:last"]}`);
+  registry["reset-puzzle"].onclick();
 };
 registry["btn-picker"].onclick();
 assert(pickerRows().length >= 5, "picker lists the annotated puzzles: " + pickerRows().length);

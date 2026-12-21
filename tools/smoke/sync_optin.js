@@ -2,7 +2,7 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { OLDEST, OWED, ROOT, assert, ciCache, corpus, fs, openId, path, registry, shapesSeen,
+const { OLDEST, OWED, ROOT, assert, ciCache, corpus, fs, inSlice, openId, path, registry, shapesSeen,
   storage } = T;
 // --- sync is opt-in, and off means off ---
 // Nobody's crossword leaves their browser because they visited the page. The
@@ -225,7 +225,8 @@ global.realSetTimeout(() => {
   // replace window. One a failure is about has not passed.
   if (process.env.CT_RESULTS_OUT) {
     const bad = new Set(T.failed.map((f) => f.id));
-    const passed = (T.crashed ? [] : corpus).filter((p) => !bad.has(p.id)).map((p) => [p.id, ciCache.shimHash(p.file)]);
+    // The sample is in every slice and links.js sweeps each puzzle in one of them.
+    const passed = (T.crashed ? [] : corpus).filter((p) => inSlice(p.id) && !bad.has(p.id)).map((p) => [p.id, ciCache.shimHash(p.file)]);
     const left = OWED.filter(([id]) => !corpus.some((p) => p.id === id)).length;
     fs.writeFileSync(process.env.CT_RESULTS_OUT, JSON.stringify({ code: ciCache.codeKey(), passed, left,
       oldest: OLDEST, failed: T.failed, shapes: shapesSeen }));

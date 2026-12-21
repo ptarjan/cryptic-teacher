@@ -1213,6 +1213,7 @@
   let byId = {};
   let unclued = [];      // per P.unclued light, its cells in reading order
   let leaderOf = {};     // continuation id -> its linked group's leader id (buildLeaderOf)
+  let legs = {};         // entryKey -> the entries of that clue, one or a linked group (buildModel)
   let cur = { x: 0, y: 0, dir: "across" };
   let leadPick = null;   // a virtual lead's id picked off the list (expandEntries)
   // A jigsaw (tools/puzzle_tags.is_jigsaw) withholds where each answer goes, so
@@ -1411,7 +1412,11 @@
   // the note ours write, the run capitalised in its words (carrierNote).
   // A definition's `at` counts code points (a Python str index); a JS string
   // index counts UTF-16 units. This converts one to the other.
-  const cpToIdx = (s, at) => [...s].slice(0, at).join("").length;
+  const cpToIdx = (s, at) => {
+    let i = 0;
+    for (let n = at === undefined ? Infinity : at; n > 0 && i < s.length; n--) i += s.codePointAt(i) > 0xffff ? 2 : 1;
+    return i;
+  };
 
   function blogAnn(e) {
     const b = e.blog;

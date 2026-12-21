@@ -1701,7 +1701,9 @@
   }
   const lettersCharged = (revealed, legacy, legs) =>
     (legacy || 0) + legs.reduce((n, g) => n + squaresOf(g).filter((k) => k in revealed).length, 0);
-  const legsOf = (e) => entries.filter((g) => entryKey(g) === entryKey(e));
+  // Asked for every solved clue several times a redraw, so read off buildModel's
+  // list: a walk of all the entries here made a keystroke cost the square of them.
+  const legsOf = (e) => legs[entryKey(e)] || [];
   const clueLetters = (e) => lettersCharged(lettersRevealed, revealsUsed[entryKey(e)], legsOf(e));
   // ---------- grid letters: which are the solver's to buy ----------
   //

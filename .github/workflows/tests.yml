@@ -240,7 +240,7 @@ jobs:
       - name: Build the pages
         run: |
           bash tools/cache_tar.sh unpack .page-cache.tar
-          node tools/smoke_run.js plan --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 2 --owed 30 > "$RUNNER_TEMP/first-ids"
+          node tools/smoke_run.js plan --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 > "$RUNNER_TEMP/first-ids"
           python3 tools/build_seo_pages.py --reuse-first --render-limit 4000 --first-ids "$RUNNER_TEMP/first-ids"
       # --deadline: the report and the cache save after it always run, so what the
       # slices that finished passed is kept even when one is cut off.
@@ -249,10 +249,10 @@ jobs:
           fails=()
           before=$(git status --porcelain)   # the index build restamped index.html
           node tests/test_og_tags.js > "$RUNNER_TEMP/og.log" 2>&1 & og=$!
-          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 2 --owed 30 --deadline 420
+          node tools/smoke_run.js run "$RUNNER_TEMP/smoke" --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --procs 4 --owed 15 --deadline 420
           wait "$og" || fails+=("tests/test_og_tags.js")
           cat "$RUNNER_TEMP/og.log"
-          node tools/smoke_run.js report "$RUNNER_TEMP/smoke" --slices 2 \
+          node tools/smoke_run.js report "$RUNNER_TEMP/smoke" --slices 4 \
             --cache "$HOME/smoke-push.json,$HOME/smoke-night.json" --save "$HOME/smoke-push.json" || fails+=("tools/smoke_test.js")
           if [ "$(git status --porcelain)" != "$before" ]; then git status --short | head -20; fails+=("a test left the working tree dirty"); fi
           if [ "${#fails[@]}" -gt 0 ]; then

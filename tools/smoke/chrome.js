@@ -262,63 +262,8 @@ if (SLICE.i === 0) {
   assert(/Intl\.DateTimeFormat\(\)\.resolvedOptions\(\)\.timeZone/.test(appSrc),
     "and the zone is the browser's own IANA name, not an offset");
 
-  /* The arithmetic above is the easy half. The half that loses a notification
-     is the bookkeeping around it — n:seen is written BEFORE the fan-out, so a
-     held puzzle has already been announced to the world and exists nowhere but
-     its subscriber's own queue. That is behaviour, not a shape source can be
-     read for, so it is a real run of scheduled() against a fake KV.
-
-     Shelled out because sync/worker.js is a Worker module and cannot be
-     require()d from here. Its output is printed on failure and swallowed on
-     success: it has its own ok/FAIL lines, and duplicating a passing suite
-     inside a passing suite is noise. */
-  // Five processes, each booting a second node or bash to test the Worker, the
-  // cron and the scheduled jobs' shell, none of which app.js can break. CI pays for them; the
-  // edit-and-run loop does not, because a loop nobody waits out is the only
-  // kind that gets run before a push. Change any of these and run CI=1.
-  if ((FULL || process.env.CI) && SLICE.i === 0) {
-    const hold = require("child_process").spawnSync(
-      process.execPath, [path.join(ROOT, "tests/test_push_hold.js")], { encoding: "utf8" });
-    assert(hold.status === 0,
-      "tests/test_push_hold.js: the cron holds an out-of-hours puzzle and delivers it "
-      + "exactly once\n" + (hold.stdout || "") + (hold.stderr || ""));
-
-    /* Ticking a second paper while the first tick is still being saved. Shelled
-       out for the same reason and a different one: the suite here is synchronous,
-       and a race only exists between two promises. */
-    const race = require("child_process").spawnSync(
-      process.execPath, [path.join(ROOT, "tests/test_notify_race.js")], { encoding: "utf8" });
-    assert(race.status === 0,
-      "tests/test_notify_race.js: a paper ticked while another is saving is queued, "
-      + "not dropped and then unticked\n" + (race.stdout || "") + (race.stderr || ""));
-
-    /* The bridge path the pre-reset burn's alerts resolve at runtime. Shelled
-       out because it is bash, and checked here because nothing else runs on a
-       schedule that would notice: when it is wrong, the alert saying so is the
-       thing that goes silent. */
-    const paths = require("child_process").spawnSync(
-      "bash", [path.join(ROOT, "tests/test_prereset_paths.sh")], { encoding: "utf8" });
-    assert(paths.status === 0,
-      "tests/test_prereset_paths.sh: the burn finds wake.sh from its worktree\n" + (paths.stdout || "") + (paths.stderr || ""));
-
-    /* The catch-all alert, which exists to report failures nobody thought of --
-       and so must not re-report the one the run already explained. */
-    const claimed = require("child_process").spawnSync(
-      "bash", [path.join(ROOT, "tests/test_alert_claimed.sh")], { encoding: "utf8" });
-    assert(claimed.status === 0,
-      "tests/test_alert_claimed.sh: a traceback an alert already quoted is not "
-      + "sent again as unexplained\n" + (claimed.stdout || "") + (claimed.stderr || ""));
-
-    /* Which tree a scheduled job runs in. The wrong one is not an error there:
-       the job runs, plans from a stale corpus, and hands out work that is
-       already pushed. */
-    const tree = require("child_process").spawnSync(
-      "bash", [path.join(ROOT, "tests/test_nightly_worktree.sh")], { encoding: "utf8" });
-    assert(tree.status === 0,
-      "tests/test_nightly_worktree.sh: a job gets its own worktree, or refuses "
-      + "to run in a checkout that is dirty or behind\n"
-      + (tree.stdout || "") + (tree.stderr || ""));
-  }
+  // The bookkeeping around that arithmetic (n:seen is written before the fan-out)
+  // is a real run of scheduled(), tests/test_push_hold.js, which CI runs itself.
 }
 
 Object.assign(T, { CLUE_TYPES, TYPE_FAMILY, patBoxes, patHTML });

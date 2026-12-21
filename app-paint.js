@@ -1119,8 +1119,7 @@
     // screen because the solver asked to see whether they were right, not
     // because they needed telling.
     if (!groupSolved(e)) return chargedNow(e);
-    const key = entryKey(e);
-    return frozenCharge(solvedWith, entries.filter((g) => entryKey(g) === key).map(entryId));
+    return frozenCharge(solvedWith, legsOf(e).map(entryId));
   }
   // Paper keeps Clear and Reset and swaps the three checks for "I'm done",
   // which is Check grid and the end of paper mode in one press. The switch

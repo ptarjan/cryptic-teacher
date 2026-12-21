@@ -3,9 +3,9 @@
 "use strict";
 const T = require("./harness");
 const watchdog = require("./watchdog");
-const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, assert, clueText,
-  confirmArmed, cpToIdx, enough, entryId, fs, htmlEsc, isAsking, openFromPicker, path, pickerRowFor, printedClue,
-  registry, reopenForSweep, rungTemplateProse, saveFromAnotherTab, settleOpen, shape, storage, stripTags,
+const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, assert, clueText,
+  confirmArmed, cpToIdx, enough, entryId, fs, htmlEsc, inSlice, isAsking, late, openFromPicker, path, pickerRowFor, printedClue,
+  registry, reopenForSweep, rungTemplateProse, saveFromAnotherTab, settleOpen, shape, shed, storage, stripTags,
   takeRung } = T;
 // --- the picker says which puzzles you have finished ---
 // "Have I done this one?" is the first question the list has to answer. It is derived, not stored — from the saved letters against the
@@ -80,7 +80,7 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
     // Searched for rather than scanned out of the default list: the default list
     // is annotated-only, and a puzzle can carry annotated clues while its index
     // flag says otherwise (mid-annotation, or a partial hand-edit).
-    reopenForSweep(id, entryId(e));
+    reopenForSweep(id);
     const row = registry["clue-" + entryId(e)];
     assert(row && row.listeners.click, `clue list shows ${e.number}${e.direction[0]}: ${clueText(e)}`);
     row.listeners.click[0]();
@@ -345,7 +345,7 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
   {
     const bare = (s) => (s || "").replace(/[^A-Za-z]/g, "").toUpperCase();
     const anas = [];
-    for (const id of Object.keys(puzzles).sort()) {
+    for (const id of Object.keys(puzzles).filter(inSlice).sort()) {   // each slice its share, as below
       for (const e of puzzles[id].entries || []) {
         const a = e.annotation || {};
         const whole = ((a.assembly || {}).anagrams || []).find((x) => bare(x.gives) === bare(a.answer));
@@ -704,13 +704,16 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
       }
     };
     const repeatedDefs = [];
-    const openPuzzle = (id) => reopenForSweep(id);
-    for (const id of Object.keys(puzzles).sort()) {
+    // Every slice holds the sample, so each sweeps its own share of it (sync_optin.js
+    // records a pass only for a slice's own). The backlog last, so that what a slow run sheds is never the sample's.
+    const order = Object.keys(puzzles).filter(inSlice).sort((a, b) => BACKLOG.has(a) - BACKLOG.has(b) || (a < b ? -1 : 1));
+    for (const [n, id] of order.entries()) {
+      if (BACKLOG.has(id) && late(0.6)) { shed(order.slice(n), "in the sweep of every rung"); break; }
       const withAnn = (puzzles[id].entries || []).filter((e) => e.annotation);
       if (!withAnn.length) continue;
       const began = Date.now();
       watchdog.setPuzzle(id);
-      openPuzzle(id);
+      reopenForSweep(id);
       for (const e of withAnn) {
         const row = registry["clue-" + entryId(e)];
         if (!row || !row.listeners.click) continue;

@@ -38,7 +38,8 @@ function plan(opt) {
 
 /* `run` stops its slices after `opt.deadline` seconds (none: when they end), so
    that the report after it always runs and the cache is always saved. A slice
-   cut off leaves no results, which the report counts as a failure. */
+   running late leaves its backlog to a later run (tools/smoke/corpus.js, shed);
+   one cut off even so leaves no results, which the report counts as a failure. */
 function run(dir, opt) {
   fs.mkdirSync(dir, { recursive: true });
   const procs = +opt.procs || 4;
@@ -57,7 +58,7 @@ function run(dir, opt) {
     const child = spawn(process.execPath, ["--max-old-space-size=3000", ...profiled, path.join(__dirname, "smoke_test.js")], {
       stdio: ["ignore", fd, fd],
       env: { ...process.env, CI: "1", CI_SLICE: `${i}/${shards * procs}`, CT_CACHE: opt.cache || "",
-        CT_OWED: opt.owed || "25", CT_RESULTS_OUT: out },
+        CT_OWED: opt.owed || "25", CT_DEADLINE: opt.deadline || "", CT_RESULTS_OUT: out },
     });
     children.push(child);
     child.on("close", (code, signal) => {

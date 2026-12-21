@@ -895,6 +895,8 @@
     byId = {};
     entries.forEach((e) => { byId[entryId(e)] = e; });
     leaderOf = buildLeaderOf(entries);
+    legs = {};
+    entries.forEach((e) => { (legs[entryKey(e)] = legs[entryKey(e)] || []).push(e); });
     entries.forEach((e) => {
       if (e.vid || e.offGrid) return;
       for (let i = 0; i < e.length; i++) {

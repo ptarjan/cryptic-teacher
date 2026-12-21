@@ -16,6 +16,7 @@ const T = require("./smoke/harness");
 const times = [];
 function section(name, load, first) {
   const began = Date.now();
+  if (T.late && T.late(0.8)) T.shed([...T.BACKLOG], `before section ${name}`);
   try {
     load();
   } catch (err) {
@@ -25,6 +26,12 @@ function section(name, load, first) {
     T.fail(name, `section ${name} threw, and its remaining checks did not run: ${err.stack || err}`);
   }
   times.push([name, (Date.now() - began) / 1000]);
+}
+// A slow section that no swept puzzle is part of (it reads the index, or frozen
+// fixtures): one slice runs it, a different slice for each.
+let alone = 0;
+function inOneSlice(name, load) {
+  if (alone++ % T.SLICE.n === T.SLICE.i) section(name, load);
 }
 section("static_checks", () => require("./smoke/static_checks"));
 section("corpus", () => require("./smoke/corpus"), true);
@@ -43,14 +50,15 @@ section("clue_text", () => require("./smoke/clue_text"));
 section("sync_optin", () => require("./smoke/sync_optin"));
 section("finish_events", () => require("./smoke/finish_events"));
 section("blocks_rung", () => require("./smoke/blocks_rung"));
-section("search_menus", () => require("./smoke/search_menus"));
+// The nightly's slices share out its searches among themselves.
+(T.FULL ? section : inOneSlice)("search_menus", () => require("./smoke/search_menus"));
 section("type_rung", () => require("./smoke/type_rung"));
 section("rung_rules", () => require("./smoke/rung_rules"));
 section("typing_reports", () => require("./smoke/typing_reports"));
 section("stats", () => require("./smoke/stats"));
 section("linked_answers", () => require("./smoke/linked_answers"));
-section("puzzle_format", () => require("./smoke/puzzle_format"));
-section("puzzle_switch", () => require("./smoke/puzzle_switch"));
+inOneSlice("puzzle_format", () => require("./smoke/puzzle_format"));
+inOneSlice("puzzle_switch", () => require("./smoke/puzzle_switch"));
 console.log("(smoke seconds by section: " + times.sort((a, b) => b[1] - a[1])
   .map(([name, s]) => `${name} ${s.toFixed(1)}`).join(", ")
   + `; ${process.uptime().toFixed(0)} s since the process started)`);
