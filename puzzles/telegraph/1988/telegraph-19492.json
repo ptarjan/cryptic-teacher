@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1160,14 +1161,60 @@
    },
    "length": 4,
    "clue": {
-    "text": "After another Tuesday in short Ihaveaneedle-case",
+    "text": "After another Tuesday in short I have a needle-case",
     "enumeration": "4"
    },
    "solution": "ETUI",
-   "annotationWithheld": {
-    "why": "Clue as held: 'After another Tuesday in short Ihaveaneedle-case' is OCR-garbled; TU and I are visible but no word gives the opening ET, and no reprint was found.",
-    "clue": "After another Tuesday in short Ihaveaneedle-case",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "needle-case",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says that one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "another",
+         "at": 6,
+         "note": "another can mean a different version, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tuesday in short",
+         "at": 14,
+         "gives": "TUE",
+         "note": "Tue is the short form of Tuesday"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a week or so the speaker will own a holder for sewing things.",
+     "walkthrough": "'In short' belongs to 'Tuesday', asking for the abbreviated day, and not to the statement that follows it.",
+     "definitionFit": "An etui is a small ornamental case for needles, pins and other little articles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "another"
+    }
    }
   },
   {

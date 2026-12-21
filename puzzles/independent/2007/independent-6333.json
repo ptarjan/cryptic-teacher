@@ -38,7 +38,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -711,14 +712,65 @@
    },
    "length": 9,
    "clue": {
-    "text": "Retsina drunk by a down born teetotaller",
+    "text": "Retsina drunk by a born teetotaller",
     "enumeration": "9"
    },
    "solution": "ABSTAINER",
-   "annotationWithheld": {
-    "why": "Held as 'Retsina drunk by a down born teetotaller': 'down' has strayed in from 8-down and has no job in A + B + anagram of RETSINA.",
-    "clue": "Retsina drunk by a down born teetotaller",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "teetotaller",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 14,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "words": "born",
+       "at": 19,
+       "gives": "B",
+       "note": "B is the abbreviation for born, as in family trees"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "drunk",
+         "at": 8,
+         "note": "drunk means unsteady and confused, so letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Retsina",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody who has never touched alcohol has been swigging Greek wine.",
+     "walkthrough": "Retsina is a Greek wine flavoured with resin. 'Born teetotaller' looks like one phrase, but only the second word defines the answer.",
+     "definitionFit": "An abstainer is someone who chooses not to drink alcohol."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "drunk"
+    }
    }
   },
   {
@@ -846,7 +898,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Stars are suffering R consumption aboard Loir rig",
+    "text": "Stars are suffering consumption aboard rig",
     "enumeration": "5,4",
     "separators": [
      {
@@ -856,10 +908,67 @@
     ]
    },
    "solution": "GREATBEAR",
-   "annotationWithheld": {
-    "why": "Held as 'Stars are suffering R consumption aboard Loir rig': 'R' and 'Loir' are strays with no job in GEAR round an anagram of ARE + TB.",
-    "clue": "Stars are suffering R consumption aboard Loir rig",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "aboard",
+       "at": 32,
+       "note": "aboard means on or in a vessel, so some letters go inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rig",
+       "at": 39,
+       "gives": "GEAR",
+       "note": "rig and gear both mean equipment, or an outfit of clothes"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "suffering",
+           "at": 10,
+           "note": "suffering means in a bad state, so letters are upset from their order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "are",
+           "at": 6
+          }
+         ]
+        },
+        {
+         "words": "consumption",
+         "at": 20,
+         "gives": "TB",
+         "note": "consumption is an old name for tuberculosis, TB"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Celebrities have fallen ill with a lung disease on an oil platform.",
+     "walkthrough": "'Stars' looks like famous people, but these are in the night sky. 'Consumption' is the disease, not eating.",
+     "definitionFit": "The Great Bear is a constellation of the northern sky, Ursa Major."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stars"
+    }
    }
   },
   {

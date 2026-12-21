@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1283,15 +1284,75 @@
    },
    "length": 4,
    "clue": {
-    "text": "Grabbing crocodile's",
+    "text": "Grabbing crocodile's tail, Peter turns tide",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "NEAP",
-   "annotationWithheld": {
-    "why": "Held as 'Grabbing crocodile's (4)' for NEAP: the clue is cut short. There is no definition of a tide and no source for the letters beyond a possible E from 'crocodile's', so the rest of the clue is missing.",
-    "clue": "Grabbing crocodile's",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tide",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Grabbing",
+       "at": 0,
+       "note": "grabbing means taking hold of, so one piece holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 33,
+         "note": "turns means goes the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Peter",
+         "at": 27,
+         "gives": "PAN",
+         "note": "Peter Pan is the boy who never grew up, in J. M. Barrie's play"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "tail",
+         "at": 21,
+         "note": "the tail of an animal is its end, so only the end of a word is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crocodile's",
+         "at": 9,
+         "gives": "CROCODILE",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Peter Pan seizes the crocodile by its tail and holds back the sea.",
+     "walkthrough": "The scene is from Peter Pan, where a crocodile pursues Captain Hook, so 'Peter' asks for his surname. 'Turns tide' has to be split between wordplay and definition.",
+     "definitionFit": "A neap tide has the least difference between high and low water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {

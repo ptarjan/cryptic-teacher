@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -154,14 +155,33 @@
    },
    "length": 9,
    "clue": {
-    "text": "Partiality for one novel weak- France Fr ness",
+    "text": "Partiality for one novel weakness",
     "enumeration": "9"
    },
    "solution": "PREJUDICE",
-   "annotationWithheld": {
-    "why": "Held as 'Partiality for one novel weak- France Fr ness': stray print ('France Fr') breaks 'weakness', so the second definition (one weakness in a novel's title, Pride and Prejudice) cannot be quoted as one run",
-    "clue": "Partiality for one novel weak- France Fr ness",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Partiality",
+      "at": 0,
+      "meaning": "a leaning towards one side before the facts are known"
+     },
+     {
+      "text": "one novel weakness",
+      "at": 15,
+      "meaning": "one of the two failings named in the title of a Jane Austen novel"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has a soft spot for an unusual failing.",
+     "walkthrough": "'Novel' is a noun, not 'new': Jane Austen's title pairs two weaknesses, and pride is the other one.",
+     "definitionFit": "Prejudice is bias, and also the failing that Austen's title couples with pride."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -382,14 +402,36 @@
    },
    "length": 7,
    "clue": {
-    "text": ": Half-time break for the linesman Spain Pta",
+    "text": "Half-time break for the linesman",
     "enumeration": "7"
    },
    "solution": "CAESURA",
-   "annotationWithheld": {
-    "why": "Held as ': Half-time break for the linesman Spain Pta': stray print (':' and 'Spain Pta') surrounds the clue, so the cryptic definition cannot be quoted as printed",
-    "clue": ": Half-time break for the linesman Spain Pta",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half-time break for the linesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Half-time break for the linesman",
+       "at": 0,
+       "note": "the linesman is a poet, a man who writes lines, and the break comes about the middle of one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A football linesman, who helps the referee from the edge of the pitch, is the false picture. This one deals in lines of verse.",
+     "definitionFit": "A caesura is a pause near the middle of a line of verse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "linesman"
+    }
    }
   },
   {
@@ -401,14 +443,53 @@
    },
    "length": 7,
    "clue": {
-    "text": "Introductions made by outdated USA S radio characters",
+    "text": "Introductions made by outdated radio characters",
     "enumeration": "7"
    },
    "solution": "EXORDIA",
-   "annotationWithheld": {
-    "why": "Held as 'Introductions made by outdated USA S radio characters': stray print 'USA S' sits inside the wordplay (EX + anagram of RADIO), so the pieces cannot be quoted as one run",
-    "clue": "Introductions made by outdated USA S radio characters",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Introductions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "outdated",
+       "at": 22,
+       "gives": "EX",
+       "note": "ex means former, no longer current"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "characters",
+         "at": 37,
+         "note": "characters are letters, so the letters of a word are used, in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "radio",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from an old wireless serial present one another to the listeners.",
+     "walkthrough": "'Characters' are letters of the alphabet, not people in a play. It is a loose signal, as it does not plainly say that their order changes.",
+     "definitionFit": "Exordia are the opening parts of speeches or treatises."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
    }
   },
   {
