@@ -15,8 +15,50 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "30 entries, 57 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "HEADLIGHT",
+   "3-down": "DESPOT",
+   "4-down": "INDIGO",
+   "5-down": "HORSESHOEMAGNET",
+   "6-down": "SEMICOLON",
+   "7-down": "SETSQUARE",
+   "8-down": "BEDSITTER",
+   "9-across": "DELETE",
+   "10-across": "OUTSIDERS",
+   "11-across": "HISSES",
+   "12-across": "STRONGMEN",
+   "13-across": "ROBUST",
+   "14-down": "SCEPTICAL",
+   "15-down": "SLOWMUSIC",
+   "16-down": "DISOBEYED",
+   "17-across": "THE",
+   "17-down": "TIW",
+   "18-down": "END",
+   "19-across": "COLLISIONCOURSE",
+   "20-across": "WED",
+   "21-across": "POWWOW",
+   "22-down": "MYOPIA",
+   "24-down": "AGREED",
+   "26-across": "INURED",
+   "27-across": "UNSPOTTED",
+   "28-across": "ABIDES",
+   "29-across": "STRAPPADO"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "EQUITY",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +72,36 @@
     "text": "Somewhat delirious device for penetrating the gloom?",
     "enumeration": "9"
    },
-   "solution": "HEADLIGHT"
+   "solution": "HEADLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "device for penetrating the gloom",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HEAD LIGHT",
+     "parts": [
+      {
+       "words": "Somewhat delirious",
+       "at": 0,
+       "note": "someone slightly delirious feels dizzy, as if the skull weighed nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feverish gadget is somehow meant to pierce the darkness.",
+     "walkthrough": "The more usual expression for feeling dizzy puts these two words the other way round and adds -ed.",
+     "definitionFit": "A lamp on the front of a vehicle lets the driver see through darkness or fog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "delirious"
+    }
+   }
   },
   {
    "number": 2,
@@ -43,6 +114,31 @@
    "clue": {
     "text": "Moral justice to which many players subscribe",
     "enumeration": "6"
+   },
+   "solution": "EQUITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moral justice",
+      "at": 0,
+      "meaning": "fairness, as distinct from the strict letter of the law"
+     },
+     {
+      "text": "to which many players subscribe",
+      "at": 14,
+      "meaning": "the players are actors, who pay their dues to the British trade union for the stage"
+     }
+    ],
+    "explanation": {
+     "surface": "Plenty of sportsmen sign up to a code of fair play.",
+     "walkthrough": "The players are on the stage, not the pitch: Britain's actors' trade union has this name.",
+     "definitionFit": "Fairness in law is one sense; the other is the British actors' union, whose members pay subscriptions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "players"
+    }
    }
   },
   {
@@ -57,7 +153,12 @@
     "text": "Bob stored for a tyrant",
     "enumeration": "6"
    },
-   "solution": "DESPOT"
+   "solution": "DESPOT",
+   "annotationWithheld": {
+    "why": "Bob stored for a tyrant (6): the scan confirms the wording. The parse is S (bob, a shilling) inside DEPOT, but 'stored' is the only word for both the container DEPOT and the insertion, so it does two jobs.",
+    "clue": "Bob stored for a tyrant",
+    "answer": "DESPOT"
+   }
   },
   {
    "number": 4,
@@ -71,7 +172,68 @@
     "text": "I'd turn in first, then go for colour",
     "enumeration": "6"
    },
-   "solution": "INDIGO"
+   "solution": "INDIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "colour",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 12,
+       "note": "first says that the piece beside it opens the answer"
+      },
+      {
+       "text": "then",
+       "at": 19,
+       "note": "then means next in sequence, so another piece follows on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 9,
+       "gives": "IN"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 4,
+         "note": "to turn is to go round the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 0,
+         "gives": "ID"
+        }
+       ]
+      },
+      {
+       "words": "go",
+       "at": 24,
+       "gives": "GO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone plans to go to bed before going after a bit of colour.",
+     "walkthrough": "'Turn in' looks like going to bed, but the two words do separate jobs.",
+     "definitionFit": "It is the deep blue-violet shade between blue and violet in the rainbow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 5,
@@ -91,7 +253,35 @@
      }
     ]
    },
-   "solution": "HORSESHOEMAGNET"
+   "solution": "HORSESHOEMAGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lucky drawer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lucky drawer",
+       "at": 0,
+       "note": "a drawer can be a thing that draws, or pulls, other things to it; this one has the shape of a well-known good-luck charm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wins a raffle, or perhaps a chest has one fortunate compartment.",
+     "walkthrough": "The drawer is neither furniture nor an artist nor a raffle winner: it attracts iron, and its curved shape is the charm hung over doors for luck.",
+     "definitionFit": "It draws iron towards it, and is shaped like the shoe that is a traditional token of good luck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawer"
+    }
+   }
   },
   {
    "number": 6,
@@ -105,7 +295,41 @@
     "text": "In this way lions come to indicate a pause in writing",
     "enumeration": "9"
    },
-   "solution": "SEMICOLON"
+   "solution": "SEMICOLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to indicate a pause in writing",
+      "at": 23,
+      "note": "the phrase gives the purpose of the thing, where the answer is its name"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "In this way",
+       "at": 0,
+       "note": "in this way tells you the letters are to be set out in a different manner"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lions come",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Big cats approach in a particular manner to signal a break in the text.",
+     "definitionFit": "This punctuation mark shows a break stronger than a comma but weaker than a full stop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lions"
+    }
+   }
   },
   {
    "number": 7,
@@ -125,7 +349,40 @@
      }
     ]
    },
-   "solution": "SETSQUARE"
+   "solution": "SETSQUARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a draughtsman will use",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to compile",
+       "at": 28,
+       "gives": "SET",
+       "note": "to compile a puzzle is to set it, which is why its author is called a setter"
+      },
+      {
+       "words": "a crossword, maybe",
+       "at": 39,
+       "gives": "SQUARE",
+       "note": "a crossword grid is an example of a square, as 'maybe' signals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A technical artist gets out the tools to construct a puzzle.",
+     "definitionFit": "It is the flat triangular drawing instrument used in technical drawing for right angles and parallel lines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compile"
+    }
+   }
   },
   {
    "number": 8,
@@ -145,7 +402,35 @@
      }
     ]
    },
-   "solution": "BEDSITTER"
+   "solution": "BEDSITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its occupant stays put when retiring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its occupant stays put when retiring",
+       "at": 0,
+       "note": "retiring here is going to sleep for the night, not giving up work, and the occupant need not go to another room to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reaches the end of a career but does not move house.",
+     "walkthrough": "It is British for a rented single room used for both living and sleeping, so going to bed needs no change of room.",
+     "definitionFit": "The tenant lives and sleeps in the same single rented room, so going to bed involves no move."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retiring"
+    }
+   }
   },
   {
    "number": 9,
@@ -159,7 +444,48 @@
     "text": "One way to eliminate a faulty service in a river",
     "enumeration": "6"
    },
-   "solution": "DELETE"
+   "solution": "DELETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One way to eliminate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 38,
+       "note": "in places one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a river",
+       "at": 41,
+       "gives": "DEE",
+       "note": "the Dee is a river, one of that name flowing through Aberdeen and another through Chester"
+      },
+      {
+       "words": "a faulty service",
+       "at": 21,
+       "gives": "LET",
+       "note": "in tennis, a let is a serve that clips the net and has to be replayed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad utility is got rid of by dumping it in the water.",
+     "walkthrough": "The service is on a tennis court. Strictly, a let is replayed rather than counted as a fault.",
+     "definitionFit": "Striking out or erasing something is one method of getting rid of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 10,
@@ -173,7 +499,35 @@
     "text": "They aren't fancied as competitors of course",
     "enumeration": "9"
    },
-   "solution": "OUTSIDERS"
+   "solution": "OUTSIDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They aren't fancied as competitors of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They aren't fancied as competitors of course",
+       "at": 0,
+       "note": "of course can be read as belonging to the racecourse, where being fancied means being backed to win"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Naturally, nobody finds these rivals attractive.",
+     "walkthrough": "'Of course' looks like 'naturally', but the course is a racecourse, and 'fancied' is the punters' word for expected to win.",
+     "definitionFit": "In racing these are the long-odds runners that few punters expect to win."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 11,
@@ -187,7 +541,35 @@
     "text": "What liquid does when on fire, possibly",
     "enumeration": "6"
    },
-   "solution": "HISSES"
+   "solution": "HISSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What liquid does when on fire, possibly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What liquid does when on fire, possibly",
+       "at": 0,
+       "note": "on fire is taken literally: the liquid has been poured on top of the flames"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A liquid has caught light and is burning away.",
+     "walkthrough": "The liquid is not itself burning: it has landed on a fire, and the clue asks for the noise.",
+     "definitionFit": "Water thrown on flames makes a sharp sizzling noise as it turns to steam."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 12,
@@ -207,7 +589,42 @@
      }
     ]
    },
-   "solution": "STRONGMEN"
+   "solution": "STRONGMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who add power to a circus performance",
+      "at": 21,
+      "note": "the clause describes the people whose name is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "13 across",
+       "at": 0,
+       "gives": "STRONG",
+       "note": "the answer at 13 across is a word for sturdy, and a synonym of it is needed here"
+      },
+      {
+       "words": "characters",
+       "at": 10,
+       "gives": "MEN",
+       "note": "characters are people, here male ones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hardy personalities liven up an evening in the big top.",
+     "walkthrough": "Solve 13 across first: the number stands for the meaning of its answer. The whole clue also describes the performers.",
+     "definitionFit": "These circus performers entertain the crowd with feats of muscle such as lifting great weights."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 13,
@@ -221,7 +638,48 @@
     "text": "Sturdy old boy in reddish brown coat",
     "enumeration": "6"
    },
-   "solution": "ROBUST"
+   "solution": "ROBUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sturdy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reddish brown coat",
+       "at": 18,
+       "gives": "RUST",
+       "note": "rust is the reddish-brown coating that forms on iron"
+      },
+      {
+       "words": "old boy",
+       "at": 7,
+       "gives": "OB",
+       "note": "OB is the abbreviation for old boy, a former pupil of a school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hardy elderly fellow is wearing a russet overcoat.",
+     "walkthrough": "The coat is a layer on metal, not a garment.",
+     "definitionFit": "Both words describe someone or something strongly built and hard to damage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coat"
+    }
+   }
   },
   {
    "number": 14,
@@ -235,7 +693,35 @@
     "text": "Reluctant to give credit",
     "enumeration": "9"
    },
-   "solution": "SCEPTICAL"
+   "solution": "SCEPTICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reluctant to give credit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reluctant to give credit",
+       "at": 0,
+       "note": "credit here is belief, not borrowed money or praise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper would rather customers paid cash than bought on account.",
+     "walkthrough": "The clue sounds like a lender's policy; to credit a story is to believe it.",
+     "definitionFit": "To credit something is to believe it, and a doubter is slow to do so."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "credit"
+    }
+   }
   },
   {
    "number": 15,
@@ -255,7 +741,35 @@
      }
     ]
    },
-   "solution": "SLOWMUSIC"
+   "solution": "SLOWMUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notes that must not be gone through quickly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Notes that must not be gone through quickly",
+       "at": 0,
+       "note": "the notes are on a stave, and going through them is playing them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Important written jottings, or perhaps banknotes, need to last a while.",
+     "walkthrough": "The notes are neither jottings nor banknotes: they are played, at the tempo of an adagio or a largo.",
+     "definitionFit": "A piece marked adagio or largo has to be played at a leisurely tempo."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Notes"
+    }
+   }
   },
   {
    "number": 16,
@@ -269,7 +783,40 @@
     "text": "Sort of body I'd see flouted",
     "enumeration": "9"
    },
-   "solution": "DISOBEYED"
+   "solution": "DISOBEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flouted",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sort",
+       "at": 0,
+       "note": "to sort things is to arrange them in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "body I'd see",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A type of figure one might notice being treated with contempt.",
+     "walkthrough": "'Sort of' reads as 'kind of', but 'sort' is an instruction to rearrange, with 'of' leading to what is rearranged.",
+     "definitionFit": "To flout a rule is to break it openly, refusing to do as one is told."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
+   }
   },
   {
    "number": 17,
@@ -283,7 +830,40 @@
     "text": "An article not held centrally",
     "enumeration": "3"
    },
-   "solution": "THE"
+   "solution": "THE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An article",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "middle",
+     "indicators": [
+      {
+       "text": "centrally",
+       "at": 20,
+       "note": "centrally points to the letters in the middle of the phrase"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not held",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some object is not being kept at headquarters.",
+     "walkthrough": "The article is a part of speech, not an object.",
+     "definitionFit": "In grammar this word is the definite article, as 'a' and 'an' are indefinite ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 17,
@@ -297,7 +877,40 @@
     "text": "Old war god with the wit to turn up",
     "enumeration": "3"
    },
-   "solution": "TIN"
+   "solution": "TIW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old war god",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to turn up",
+       "at": 25,
+       "note": "in a down clue, turning something up makes it read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wit",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient deity of battle is clever enough to put in an appearance.",
+     "walkthrough": "The grid printed with the solution has a different last letter here and at 20 across, but both wordplays agree on this one.",
+     "definitionFit": "This was the Anglo-Saxon god of battle, the Norse Tyr, who gave his name to Tuesday."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 18,
@@ -310,7 +923,45 @@
    "clue": {
     "text": "An object from which men derive inspiration"
    },
-   "solution": "END"
+   "solution": "END",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An object",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from which",
+       "at": 10,
+       "note": "from which says the answer is to be taken out of neighbouring words"
+      },
+      {
+       "text": "inspiration",
+       "at": 32,
+       "note": "inspiration is literally breathing in, so the letters have been drawn inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "men derive",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People gaze at some thing and find creative ideas in it.",
+     "walkthrough": "The object is not a thing but a purpose.",
+     "definitionFit": "An object can be an aim or purpose, as in 'a means to an ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +981,35 @@
      }
     ]
    },
-   "solution": "COLLISIONCOURSE"
+   "solution": "COLLISIONCOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its followers are bound to make an unfortunate impact",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its followers are bound to make an unfortunate impact",
+       "at": 0,
+       "note": "to follow can be to travel along a route, and the impact can be a physical crash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Supporters of some cause are certain to give a bad impression.",
+     "walkthrough": "The followers are not disciples but vehicles or ships keeping to a route, and the impact is literal.",
+     "definitionFit": "Ships or vehicles keeping to such a path will crash into each other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "followers"
+    }
+   }
   },
   {
    "number": 20,
@@ -343,7 +1022,42 @@
    "clue": {
     "text": "Not a bachelor knocking back a drop of refreshment!"
    },
-   "solution": "NED"
+   "solution": "WED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a bachelor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "knocking back",
+       "at": 15,
+       "note": "to knock something back is to send it the other way, so it is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a drop of refreshment",
+       "at": 29,
+       "gives": "DEW",
+       "note": "dew is moisture in drops that refreshes the ground, and mountain dew is whisky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A married man is downing a little drink.",
+     "walkthrough": "The grid printed with the solution has different outer letters here, but the wordplay and 17 down's agree on this answer.",
+     "definitionFit": "A man who is no longer a bachelor has married."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knocking"
+    }
+   }
   },
   {
    "number": 21,
@@ -357,7 +1071,35 @@
     "text": "Brave talk?",
     "enumeration": "6"
    },
-   "solution": "POWWOW"
+   "solution": "POWWOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brave talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brave talk",
+       "at": 0,
+       "note": "brave can be a noun, an old word for a Native American warrior"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is speaking with great courage, or with bravado.",
+     "walkthrough": "'Brave' looks like an adjective meaning courageous; it is the dated noun for a Native American warrior.",
+     "definitionFit": "The word comes from Native American gatherings and now means any discussion or conference."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Brave"
+    }
+   }
   },
   {
    "number": 22,
@@ -368,10 +1110,65 @@
    },
    "length": 6,
    "clue": {
-    "text": "After my work I have complaint",
+    "text": "After my work I have a complaint",
     "enumeration": "6"
    },
-   "solution": "MYOPIA"
+   "solution": "MYOPIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "complaint",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after tells you that what comes next in the answer follows these pieces"
+      },
+      {
+       "text": "have",
+       "at": 16,
+       "note": "to have something is to hold it alongside, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "my",
+       "at": 6,
+       "gives": "MY"
+      },
+      {
+       "words": "work",
+       "at": 9,
+       "gives": "OP",
+       "note": "OP is short for opus, a musical work"
+      },
+      {
+       "words": "I",
+       "at": 14,
+       "gives": "I"
+      },
+      {
+       "words": "a",
+       "at": 21,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker goes home at the end of the day with a grievance.",
+     "walkthrough": "The complaint is medical, not a grumble.",
+     "definitionFit": "Short sight is an eye condition, and a complaint can be an ailment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "complaint"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,6 +1187,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HOTTIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on which it might be profitable to speculate",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Burning",
+       "at": 0,
+       "gives": "HOT",
+       "note": "something burning is very hot"
+      },
+      {
+       "words": "rubbish dump",
+       "at": 8,
+       "gives": "TIP",
+       "note": "a tip is the British word for a place where refuse is left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smouldering refuse site could turn out to be a sound property investment.",
+     "walkthrough": "The speculation is at the bookmaker's or on the stock market, not in land.",
+     "definitionFit": "It is a piece of inside advice, on a horse or a share, that may reward a gambler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "dump"
+    }
    }
   },
   {
@@ -404,7 +1237,47 @@
     "text": "Elderly Engineers inwardly of one mind",
     "enumeration": "6"
    },
-   "solution": "AGREED"
+   "solution": "AGREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of one mind",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inwardly",
+       "at": 18,
+       "note": "inwardly means on the inside, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Elderly",
+       "at": 0,
+       "gives": "AGED",
+       "note": "someone elderly is aged"
+      },
+      {
+       "words": "Engineers",
+       "at": 8,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old army technicians privately share the same opinion.",
+     "definitionFit": "People who share the same opinion are of one mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Engineers"
+    }
+   }
   },
   {
    "number": 25,
@@ -423,6 +1296,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LAZYTONGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that are remotely uplifting",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Workshy",
+       "at": 0,
+       "gives": "LAZY",
+       "note": "someone workshy is idle and avoids effort"
+      },
+      {
+       "words": "Chinese secret societies",
+       "at": 8,
+       "gives": "TONGS",
+       "note": "tongs are Chinese secret societies, often linked with organised crime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Idle Chinese gangsters are, just slightly, good for morale.",
+     "walkthrough": "'Remotely' means from a distance and 'uplifting' is meant physically.",
+     "definitionFit": "This extending criss-cross device picks up objects that are out of arm's reach."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "uplifting"
+    }
    }
   },
   {
@@ -437,7 +1346,51 @@
     "text": "One under a new order, though no stranger to it?",
     "enumeration": "6"
    },
-   "solution": "INURED"
+   "solution": "INURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no stranger to it",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a new order",
+         "at": 10,
+         "note": "a new order tells you to put the letters into a different sequence"
+        }
+       ],
+       "parts": [
+        {
+         "words": "under",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone living under a changed regime is already quite familiar with it.",
+     "walkthrough": "The surface runs 'under a new order' together; 'under' is only there for its letters.",
+     "definitionFit": "Someone hardened to a thing by long experience is well accustomed to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 27,
@@ -448,10 +1401,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "Plain vet to be located, apparently",
+    "text": "Plain yet to be located, apparently",
     "enumeration": "9"
    },
-   "solution": "UNSPOTTED"
+   "solution": "UNSPOTTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plain",
+      "at": 0,
+      "meaning": "without any dots or marks in its pattern"
+     },
+     {
+      "text": "yet to be located, apparently",
+      "at": 6,
+      "meaning": "to spot something is to locate it, so this is something nobody has seen so far"
+     }
+    ],
+    "explanation": {
+     "surface": "A stretch of flat country has evidently not been found on the map so far.",
+     "walkthrough": "'Plain' looks like a noun, a flat tract of land, but it describes a surface with no pattern.",
+     "definitionFit": "Something plain has no dots on it, and something not yet located has not been noticed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Plain"
+    }
+   }
   },
   {
    "number": 28,
@@ -462,10 +1439,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Tho 'much is taken, much (Teamy son: Ulysses)",
+    "text": "\"Tho' much is taken, much ----\" (Tennyson: Ulysses)",
     "enumeration": "6"
    },
-   "solution": "ABIDES"
+   "solution": "ABIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tho' much is taken, much ----\" (Tennyson: Ulysses)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tho' much is taken, much ----\" (Tennyson: Ulysses)",
+       "at": 1,
+       "note": "a quotation with one word missing, from the closing lines of Tennyson's poem in which the ageing hero resolves to sail again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ageing Ulysses reflects on what he has lost and what he has left.",
+     "walkthrough": "This is a quotation to complete, not a cryptic clue. The line runs on 'and tho' we are not now that strength'.",
+     "definitionFit": "The missing verb is an old one for 'remains', set against 'is taken'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -479,7 +1482,60 @@
     "text": "Good man to get through the batsman's defence and duck cruel punishment",
     "enumeration": "9"
    },
-   "solution": "STRAPPADO"
+   "solution": "STRAPPADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cruel punishment",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "through",
+       "at": 16,
+       "note": "through carries you on from one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Good man",
+       "at": 0,
+       "gives": "S",
+       "note": "S is an abbreviation for saint, a good man"
+      },
+      {
+       "words": "to get",
+       "at": 9,
+       "gives": "TRAP",
+       "note": "to get someone can be to catch or trap them"
+      },
+      {
+       "words": "the batsman's defence",
+       "at": 24,
+       "gives": "PAD",
+       "note": "a pad protects a cricket batsman's leg from the ball"
+      },
+      {
+       "words": "duck",
+       "at": 50,
+       "gives": "O",
+       "note": "a duck is a cricket score of nought, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fine bowler beats the bat, and being out for nought is a harsh penalty.",
+     "walkthrough": "The cricket scene is a disguise. The punishment hoisted a victim by a rope tied to the wrists and then let them drop.",
+     "definitionFit": "It was a torture in which the victim was hoisted by the bound wrists and dropped with a jerk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   }
  ]
 }
