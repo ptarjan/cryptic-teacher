@@ -22,6 +22,7 @@ crawlable pages at puzzles/<id>/index.html, so no public URL depends on this.
 
   python3 tools/puzzle_paths.py ID...   # print each held puzzle's path
 """
+import contextlib
 import functools
 import os
 import re
@@ -252,6 +253,30 @@ def hold_snapshot():
     by the next plan. Off by default: a listing is a fresh read."""
     global _SNAPSHOT
     _SNAPSHOT = {}
+
+
+@contextlib.contextmanager
+def holding():
+    """hold_snapshot() for the length of a `with`: one pass over the corpus that asks the same
+    listings of several maps (fetch_puzzle.reindex: four `git ls-files` a time, three maps)."""
+    global _SNAPSHOT
+    if _SNAPSHOT is not None:
+        yield
+        return
+    _SNAPSHOT = {}
+    try:
+        yield
+    finally:
+        _SNAPSHOT = None
+
+
+def relatives(paths, root):
+    """{path: relative(path, root)}, each asked of the disk once while a snapshot is held."""
+    held = snapshot(("relatives", os.fspath(root)), dict)
+    for p in paths:
+        if p not in held:
+            held[p] = relative(p, root)
+    return held
 
 
 def snapshot(key, read):

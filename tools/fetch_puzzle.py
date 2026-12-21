@@ -3683,6 +3683,35 @@ def index_row_deps(path, row):
             answer_rows(row["id"]), listed, row_cache.verdict_code() if listed else None)
 
 
+def index_deps_now():
+    """index_row_deps() for a pass over the corpus: the same answers, from the sidecars' folders, the
+    repair queue, the answer table and the shims' record read once (tests/test_row_cache.py)."""
+    import blog_store
+    import row_cache
+    import shape_queue
+    ninas, listed_by = puzzle_tags.blogged_ninas(), shape_queue._listed_by_puzzle()
+    answer_rows("")
+    answers, shim_md5 = _ANSWER_ROWS["by"], shim_record.reader()
+    rels = puzzle_paths.relatives((), puzzle_paths.PUZZLE_DIR.parent)
+    lead = puzzle_paths.PUZZLE_DIR.name + "/"
+    there = set()
+    for folder in {os.path.dirname(f) for f in puzzle_files()}:
+        there.update(e.path for e in os.scandir(folder) if e.name.endswith(blog_store.SUFFIX))
+
+    def deps(path, row):
+        rel, name = rels.get(path), os.fspath(path)
+        if not rel or not rel.startswith(lead) or not name.endswith(".json"):
+            return index_row_deps(path, row)
+        pid, stem = row["id"], rel[rel.rindex("/") + 1:-len(".json")]
+        side = None
+        if name[:-len(".json")] + blog_store.SUFFIX in there:
+            side = _SIDECAR_BLOBS.get(rel[:-len(".json")] + blog_store.SUFFIX) or sidecar_blob(path)
+        listed = tuple(sorted((listed_by.get(pid) or {}).items()))
+        return (side, pid in ninas, shim_md5(f"{stem}.js"), answers.get(pid, []), listed,
+                row_cache.verdict_code() if listed else None)
+    return deps
+
+
 def answer_rows(pid):
     """SOURCE_ANSWER_WRONG's rows of puzzle `pid`, sorted: [(entry id, row)]. The table is grouped by puzzle
     once per size of it, since index_row_deps asks for every puzzle of the corpus."""
@@ -3717,7 +3746,8 @@ def index_rows(paths, **kw):
     try:
         with shape_queue.steady():
             return row_cache.cached_map("fetch_puzzle", index_row, paths,
-                                        roots={"index_row_deps"}, deps=index_row_deps, **kw)
+                                        roots={"index_row_deps"}, deps=index_row_deps,
+                                        deps_now=index_deps_now, **kw)
     finally:
         _SIDECAR_BLOBS.clear()
         shim_record.save()
@@ -3852,6 +3882,12 @@ def plain_reindex_allowed():
 
 
 def reindex():
+    """_reindex(), with the corpus listed once for its three maps."""
+    with puzzle_paths.holding():
+        return _reindex()
+
+
+def _reindex():
     """Rebuild puzzles/index.json and puzzles/idx/ from the puzzle files on disk.
 
     Both are generated and untracked, so this is the one entry point: every

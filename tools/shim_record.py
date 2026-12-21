@@ -86,6 +86,25 @@ def md5(shim):
     return got
 
 
+def reader():
+    """md5() by shim name for a pass over every puzzle: the same answers, the folder and its record
+    looked up once."""
+    folder = puzzle_paths.PUZZLE_DIR
+    held, lead = _record(folder)[0], os.path.join(os.fspath(folder), "")
+
+    def md5_of(name):
+        known = held.get(name)
+        if isinstance(known, list) and len(known) == 3:
+            try:
+                st = os.stat(lead + name)
+            except FileNotFoundError:
+                return None
+            if known[1] == st.st_size and known[2] == st.st_mtime_ns // 10**9:
+                return known[0]
+        return md5(folder / name)
+    return md5_of
+
+
 def save():
     """Write each record this process added to, whole or not at all, by a
     rename (a concurrent writer's entries may be lost: that costs the next

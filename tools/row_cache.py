@@ -29,6 +29,8 @@ empty). Outside a git checkout, or when the store cannot be opened, the map
 runs in full and says why on stderr. Rows unused for PRUNE_DAYS are dropped; under CI
 (KEEP_NEWEST) a map that makes rows under a new code key also deletes the key it made before.
 """
+import contextlib
+import gc
 import hashlib
 import json
 import os
@@ -180,10 +182,8 @@ def _blobs(paths, listed=None):
     root = puzzle_paths.PUZZLE_DIR.parent  # what listing() names files under
     if listed is None:
         listed = puzzle_integrity.listing()
-    out = {}
-    for p in paths:
-        out[p] = listed.get(puzzle_paths.relative(p, root)) or _blob_sha(p)
-    return out
+    rels = puzzle_paths.relatives(paths, root)
+    return {p: listed.get(rels[p]) or _blob_sha(p) for p in paths}
 
 
 #: Seconds a file counts as just written: its row is checked by hash, not stat.
@@ -221,6 +221,14 @@ def _key(code, path, blob):
     keys in a store of gigabytes cost a random page read each, ~10s per 900
     keys on a loaded host: most of a warm puzzle_integrity run (2026-10-15)."""
     return f"{_prefix(code)}:{_legacy_key(code, path, blob)}"
+
+
+def _keys(code, blobs):
+    """{path: _key(code, path, blob)} for {path: blob}: the prefix hashed once, each name asked once."""
+    lead, code = _prefix(code) + ":", code.encode() + b"\0"
+    rels = puzzle_paths.relatives(blobs, puzzle_paths.ROOT)
+    return {p: lead + hashlib.sha1(code + f"{rels[p] or puzzle_paths.real(p)}\0{b}".encode()).hexdigest()
+            for p, b in blobs.items()}
 
 
 #: How many missing keys are looked up under their legacy key before the
@@ -443,6 +451,19 @@ def _times(ns, n, miss, marks):
           " after row_cache loaded)", file=sys.stderr, flush=True)
 
 
+@contextlib.contextmanager
+def _collector_off():
+    """The cycle collector off while a corpus of stored rows is unpickled: none of it is garbage, and
+    each full collection walks every row held so far."""
+    was = gc.isenabled()
+    gc.disable()
+    try:
+        yield
+    finally:
+        if was:
+            gc.enable()
+
+
 class TooManyMisses(Exception):
     """cached_map found more missing rows than its `max_miss` allows."""
 
@@ -452,7 +473,7 @@ class TooManyMisses(Exception):
 
 
 def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, listed=None, stale_ok=False,
-               max_miss=None, lazy=False):
+               max_miss=None, lazy=False, deps_now=None):
     """[fn(p) for p in paths], each row reused when its file, its code and
     deps(p, row) are those it was made from. `name` is fn's module:
     code_reach.key(name, {fn.__name__, *roots}). `listed` is
@@ -472,6 +493,11 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
     `max_miss`: raise TooManyMisses, making nothing, when more rows than this
     are missing.
 
+    `deps_now`: a function giving a deps(path, row) that answers exactly as `deps` does, from what it
+    read once for the whole corpus. The stored rows are checked with it (asked a puzzle at a time,
+    ~250 us each, the check was 28 s of a reindex that made 25 rows); a row made here is stored with
+    `deps` itself. tests/test_row_cache.py holds the two to the same answers.
+
     `lazy` (no `deps`): the rows come back as a generator, a stored row
     unpickled as it is reached and its blob let go, never all ~33k rows held
     at once (blog_facts.puzzle_rows' were ~1.5GB beside the blobs). Read it
@@ -487,9 +513,10 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
             import puzzle_integrity  # read once, for the rows and for the view digests
             listed = puzzle_integrity.listing()
         blobs = _blobs(paths, listed)
-        keys = {p: _key(code, p, b) for p, b in blobs.items()}
+        keys = _keys(code, blobs)
         marks.append(("blobs", time.monotonic()))
-        stored, moved = _lookup(conn, code, keys, vals=not lazy)
+        with _collector_off():
+            stored, moved = _lookup(conn, code, keys, vals=not lazy)
         marks.append(("lookup", time.monotonic()))
     except (OSError, sqlite3.Error) as err:
         print(f"row cache for {name}.{fn.__name__}: {err!r}; computing every row", file=sys.stderr)
@@ -498,23 +525,28 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
         rows = parallel.pmap(fn, paths)
         return iter(rows) if lazy else rows
     deps = deps or (lambda path, row: None)
+    check = deps_now() if deps_now and stored and not lazy else deps
     if is_viewed(name, {fn.__name__, *roots}):
         import view_digest  # lazy: it imports fetch_puzzle, which imports this
         views = view_digest.digests(paths, listed)
 
         def deps(path, row, own=deps):
             return own(path, row), views[path]
+
+        def check(path, row, own=check):
+            return own(path, row), views[path]
     out, miss = {}, []
-    for p in paths:
-        hit = stored.get(keys[p])
-        if hit is not None:
-            if lazy:
-                continue
-            row = pickle.loads(hit[0])
-            if pickle.loads(hit[1]) == deps(p, row):
-                out[p] = row
-                continue
-        miss.append(p)
+    with _collector_off():
+        for p in paths:
+            hit = stored.get(keys[p])
+            if hit is not None:
+                if lazy:
+                    continue
+                row = pickle.loads(hit[0])
+                if pickle.loads(hit[1]) == check(p, row):
+                    out[p] = row
+                    continue
+            miss.append(p)
     marks.append(("deps check", time.monotonic()))
     if max_miss is not None and len(miss) > max_miss:
         # Before anything is made: a cache-key change must not silently turn

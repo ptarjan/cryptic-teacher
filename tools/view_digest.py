@@ -22,6 +22,7 @@ import hashlib
 import json
 
 import fetch_puzzle
+import puzzle_paths
 import row_cache
 import style_profile
 
@@ -45,4 +46,8 @@ def digest_deps(path, row):
 def digests(paths, listed=None):
     """{path: digest of its view}, rows reused for a file and view code unchanged."""
     paths = list(paths)
-    return dict(zip(paths, row_cache.cached_map("view_digest", digest_row, paths, deps=digest_deps, listed=listed)))
+
+    def read():
+        return dict(zip(paths, row_cache.cached_map("view_digest", digest_row, paths, deps=digest_deps, listed=listed)))
+    # Two of a reindex's maps ask for the whole corpus: the second reads the first's answer.
+    return puzzle_paths.snapshot(("view digests", tuple(paths)), read)
