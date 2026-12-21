@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1305,15 +1306,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "Reduce 6D first to extract following to timeless gunge",
+    "text": "Reduce 6D first to extract gunge",
     "enumeration": "5"
    },
    "solution": "SLIME",
-   "annotationWithheld": {
-    "why": "Held as 'Reduce 6D first to extract following to timeless gunge', with 20 Across's words run in. The scan plainly prints 'Reduce 6D first to extract gunge (5)', and it parses: SLIM (reduce 6D) + E (first to extract), definition 'gunge'. The write gate refuses the correct text: interleaved_clues (_EMBEDDED_NUMBER in file_archive_org_puzzles.py) takes the reference '6D' after 'Reduce' for a stray clue number. Once the gate allows it, file the printed text and annotate.",
-    "clue": "Reduce 6D first to extract following to timeless gunge",
-    "answer": "SLIME",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gunge",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Reduce 6D",
+       "at": 0,
+       "gives": "SLIM",
+       "note": "6 Down is a roll of fat round the waist, and to reduce that is to lose weight"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first to",
+         "at": 10,
+         "note": "the first of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "extract",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Before anything else, cut down whatever is at 6 Down so the mess can be got out.",
+     "walkthrough": "6 Down is SPARE TYRE, the British phrase for a roll of fat round the middle.",
+     "definitionFit": "Gunge is an informal British word for a sticky, messy substance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reduce"
+    }
    }
   },
   {

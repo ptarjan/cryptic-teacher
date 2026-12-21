@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,10 +35,62 @@
     "enumeration": "6"
    },
    "solution": "CORSET",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Stays put after short spell in Irish county'. SET (put) after COR (short CORK) gives the answer, but 'spell in' has no job in any parse, so the clue looks misread and no source gives it.",
-    "clue": "Stays put after short spell in Irish county",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 10,
+       "note": "after means one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short spell in",
+         "at": 16,
+         "note": "a short spelling of a name leaves some of it off, here the last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Irish county",
+         "at": 31,
+         "gives": "CORK",
+         "note": "Cork is a county in the south of Ireland"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      },
+      {
+       "words": "put",
+       "at": 6,
+       "gives": "SET",
+       "note": "to set something down is to put it there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remains where they are after a brief visit to part of Ireland.",
+     "walkthrough": "'Stays put' looks like one phrase; split it, and 'stays' is a noun. 'Spell' is about spelling, not time, so a short spell is a word cut short.",
+     "definitionFit": "Stays is an old name for a stiffened, laced undergarment for the waist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Stays"
+    }
    }
   },
   {
@@ -162,7 +215,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Conflict with so-called enemy power in which there's no rotated progress",
+    "text": "Conflict with so-called enemy power in which there's no progress",
     "enumeration": "4,4",
     "separators": [
      {
@@ -172,10 +225,53 @@
     ]
    },
    "solution": "TIMEWARP",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Conflict with so-called enemy power in which there's no rotated progress'. TIME (the old enemy) + WAR + P (power) builds the answer, but 'rotated' makes no sense in the definition and looks misread; no source gives the printed word.",
-    "clue": "Conflict with so-called enemy power in which there's no rotated progress",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in which there's no progress",
+      "at": 36,
+      "note": "this describes a state where everything stands still, so it names the state itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 9,
+       "note": "with sets one piece beside another, whichever comes first in the clue"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so-called enemy",
+       "at": 14,
+       "gives": "TIME",
+       "note": "'the enemy' is an old humorous name for time, as in 'how goes the enemy?'"
+      },
+      {
+       "words": "Conflict",
+       "at": 0,
+       "gives": "WAR",
+       "note": "a war is an armed conflict"
+      },
+      {
+       "words": "power",
+       "at": 30,
+       "gives": "P",
+       "note": "P is the physics abbreviation for power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A war against a supposed foe has reached a stalemate.",
+     "walkthrough": "'The enemy' is a dated British way of speaking of the clock.",
+     "definitionFit": "Someone stuck in one is living in the past, where nothing has moved on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enemy"
+    }
    }
   },
   {

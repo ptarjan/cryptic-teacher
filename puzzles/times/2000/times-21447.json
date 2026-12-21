@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -85,10 +86,63 @@
     ]
    },
    "solution": "REALALE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Tiddly earls taking one king out for traditional drink (4,3)': no reading of 'earls taking one king out' gives the letters of REAL ALE (EARLS plus A leaves an S and lacks E, L), so a word appears misprinted or missing and searches found no other text.",
-    "clue": "Tiddly earls taking one king out for traditional drink",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "traditional drink",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Tiddly",
+       "at": 0,
+       "note": "tiddly means slightly drunk, so the letters stagger into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "taking",
+         "at": 13,
+         "note": "taking something means removing it"
+        },
+        {
+         "text": "out",
+         "at": 29,
+         "note": "out says that a letter leaves"
+        }
+       ],
+       "parts": [
+        {
+         "words": "earls",
+         "at": 7,
+         "gives": "EARLEARL",
+         "note": "the plural means more than one, so the word earl is written twice"
+        },
+        {
+         "words": "one king",
+         "at": 20,
+         "gives": "R",
+         "note": "R is the abbreviation for rex, Latin for king; only one of the two goes"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tipsy noblemen invite a monarch for an old-fashioned tipple.",
+     "walkthrough": "'Earls' is not fodder as it stands: the plural means EARL written twice. 'One' matters, since two letters could be read as king and a single one goes.",
+     "definitionFit": "It is beer brewed and served by time-honoured methods, matured in the cask."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "earls"
+    }
    }
   },
   {

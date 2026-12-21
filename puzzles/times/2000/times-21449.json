@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -609,14 +610,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "It's necessary to describe some thing as cleaner",
+    "text": "It's necessary to describe something as cleaner",
     "enumeration": "5"
    },
    "solution": "BESOM",
-   "annotationWithheld": {
-    "why": "'It's necessary to describe some thing as cleaner': the letters sit in 'describe some', but no word in the clue as held signals a hidden word, so the parse cannot be given honestly; possibly an OCR or setter slip.",
-    "clue": "It's necessary to describe some thing as cleaner",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cleaner",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's necessary to",
+       "at": 0,
+       "note": "what is necessary to a phrase is an essential part of it, so it can be found within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "describe something",
+       "at": 18,
+       "gives": "BESOM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One is obliged to say that a certain object has less dirt on it.",
+     "walkthrough": "'It's necessary to describe' runs on naturally, but the break comes after 'to': 'describe something' is only a stretch of letters. 'Cleaner' is a noun, not a comparison.",
+     "definitionFit": "It is a broom made of twigs tied to a handle, used for sweeping."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cleaner"
+    }
    }
   },
   {

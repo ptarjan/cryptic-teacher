@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1003,14 +1004,69 @@
    },
    "length": 7,
    "clue": {
-    "text": "I am going to pond to catch a set-end duck",
+    "text": "I am going to pond to catch a second duck",
     "enumeration": "7"
    },
    "solution": "IMMERSE",
-   "annotationWithheld": {
-    "why": "Clue as held 'I am going to pond to catch a set-end duck': IM + MER(S)E needs S, but 'set-end' gives T; probably OCR of \"set's end\", which the check will not take as a correction",
-    "clue": "I am going to pond to catch a set-end duck",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "duck",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 5,
+       "note": "going to means heading for, so this piece leads on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I am",
+       "at": 0,
+       "gives": "IM",
+       "note": "I'm is the short form of I am"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to catch",
+         "at": 19,
+         "note": "to catch something is to have it held within"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pond",
+         "at": 14,
+         "gives": "MERE",
+         "note": "a mere is a lake or pond, as in Windermere in the English Lake District"
+        },
+        {
+         "words": "a second",
+         "at": 28,
+         "gives": "S",
+         "note": "S is the abbreviation for second, the unit of time"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who already has one bird is off to the water for another.",
+     "walkthrough": "'Duck' looks like the bird but is a verb.",
+     "definitionFit": "To duck someone is to push them under water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "duck"
+    }
    }
   },
   {
