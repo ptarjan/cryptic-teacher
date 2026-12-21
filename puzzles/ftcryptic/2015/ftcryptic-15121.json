@@ -33,7 +33,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing; preamble read from the FT's PDF http://im.ft-static.com/content/images/9dfa18ca-a246-11e5-bc70-7ff6d4fd203a.pdf"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -96,7 +97,6 @@
      "definitionFit": "To set a thermostat or a clock is to adjust it so that it runs at the right level."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "set"
     }
@@ -121,10 +121,48 @@
     ]
    },
    "solution": "ROCKSOLID",
-   "annotationWithheld": {
-    "why": "The clue is sound but has no defining word: the preamble says its definition (that of 1 across) is omitted. definedByPreamble is refused because style_profile._NO_DEFINITION does not match the wording \"definition in 1 across is the same as that omitted from 12 other clues\". Parse: ana{fresh}(del{not}([Cool drinks], [new]N))",
-    "clue": "Cool drinks — not new, but fresh",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "but fresh",
+       "at": 23,
+       "note": "fresh can mean newly arranged, so the letters are made up again in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 14,
+         "note": "not says that something is absent, so a piece is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cool drinks",
+         "at": 0
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chilled drinks have been standing a while but still taste fine.",
+     "walkthrough": "'Not new, but fresh' reads as one comment on the drinks; it is two separate instructions.",
+     "definitionFit": "The preamble leaves the definition out and shares it with 1 across, here in its sense of firm and immovable, as concrete becomes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fresh"
+    }
    }
   },
   {
@@ -199,7 +237,6 @@
      "definitionFit": "This is a freshwater species from Asia, often kept in home aquariums."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "butter"
@@ -219,10 +256,53 @@
     "enumeration": "6"
    },
    "solution": "LOCATE",
-   "annotationWithheld": {
-    "why": "The clue is sound but has no defining word: the preamble says its definition (that of 1 across) is omitted. definedByPreamble is refused because style_profile._NO_DEFINITION does not match the wording \"definition in 1 across is the same as that omitted from 12 other clues\". Parse: rev{will come up}(ins{opening}([and others]ETAL, [Business]CO))",
-    "clue": "Business opening and others will come up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "will come up",
+       "at": 28,
+       "note": "in a down entry, coming up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 9,
+         "note": "opening can mean parting something, so one piece makes a gap in another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and others",
+         "at": 17,
+         "gives": "ETAL",
+         "note": "et al. is the Latin abbreviation meaning 'and others'"
+        },
+        {
+         "words": "Business",
+         "at": 0,
+         "gives": "CO",
+         "note": "Co. is the abbreviation for company, a business"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new firm is launching, with more launches to follow.",
+     "walkthrough": "'Business opening' looks like a single phrase, a vacancy or a launch; split it, because only the first word supplies letters.",
+     "definitionFit": "The preamble leaves the definition out and shares it with 1 across, here in its sense of placing something in a particular spot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -238,10 +318,60 @@
     "enumeration": "9"
    },
    "solution": "THICKENED",
-   "annotationWithheld": {
-    "why": "The clue is sound but has no defining word: the preamble says its definition (that of 1 across) is omitted. definedByPreamble is refused because style_profile._NO_DEFINITION does not match the wording \"definition in 1 across is the same as that omitted from 12 other clues\". Parse: first{Head for}([the]) + [country]HICK + ana{a sort of}([Eden])",
-    "clue": "Head for the country — a sort of Eden",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Head for",
+         "at": 0,
+         "note": "the head of a word is its front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "country",
+       "at": 13,
+       "gives": "HICK",
+       "note": "as an adjective for unsophisticated and rural, hick means country, chiefly in American use"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a sort of",
+         "at": 23,
+         "note": "to sort is to arrange, so the letters are put into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eden",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "City dwellers are urged to go and find a rural paradise.",
+     "walkthrough": "'Head for the country' sounds like travel advice; 'Head' really points at the front of a word.",
+     "definitionFit": "The preamble leaves the definition out and shares it with 1 across, here in its sense of having gone from runny to firm, like custard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    }
    }
   },
   {
@@ -303,7 +433,6 @@
      "definitionFit": "A soup or sauce with this texture is smooth and fairly dense, not watery."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "thick"
     }
@@ -322,10 +451,54 @@
     "enumeration": "7"
    },
    "solution": "COMPOSE",
-   "annotationWithheld": {
-    "why": "The clue is sound but has no defining word: the preamble says its definition (that of 1 across) is omitted. definedByPreamble is refused because style_profile._NO_DEFINITION does not match the wording \"definition in 1 across is the same as that omitted from 12 other clues\". Parse: ins{wrapping}([Turn up]COME, rev{up}([gift]SOP))",
-    "clue": "Turn up, wrapping gift up",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wrapping",
+       "at": 9,
+       "note": "wrapping something means going round it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Turn up",
+       "at": 0,
+       "gives": "COME",
+       "note": "to turn up is to arrive, or come"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 23,
+         "pick": 2,
+         "note": "in a down entry, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gift",
+         "at": 18,
+         "gives": "SOP",
+         "note": "a sop is something given to pacify or bribe someone"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone arrives at the party still putting paper round the present.",
+     "walkthrough": "'Turn up' looks like a reversal signal, but it is a plain synonym; the reversal comes from the second 'up'.",
+     "definitionFit": "The preamble leaves the definition out and shares it with 1 across, here in its printing sense of arranging type for a page."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -341,10 +514,55 @@
     "enumeration": "9"
    },
    "solution": "ESTABLISH",
-   "annotationWithheld": {
-    "why": "The clue is sound but has no defining word: the preamble says its definition (that of 1 across) is omitted. definedByPreamble is refused because style_profile._NO_DEFINITION does not match the wording \"definition in 1 across is the same as that omitted from 12 other clues\". Parse: ins{found in}([what?]EH, [Try]STAB + [line]L + [is])",
-    "clue": "Try line is found in what?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 12,
+       "note": "being found in something means sitting within it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what?",
+       "at": 21,
+       "gives": "EH",
+       "note": "eh? is a way of asking someone to repeat themselves, like 'what?'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Try",
+         "at": 0,
+         "gives": "STAB",
+         "note": "a stab at something is an attempt"
+        },
+        {
+         "words": "line",
+         "at": 4,
+         "gives": "L"
+        },
+        {
+         "words": "is",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A puzzled spectator asks which sport has a try line.",
+     "walkthrough": "'Try line' suggests rugby, where a try is scored by grounding the ball over a line; here the two words work separately.",
+     "definitionFit": "The preamble leaves the definition out and shares it with 1 across, here in its sense of putting something in place, such as a precedent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Try"
+    }
    }
   },
   {
@@ -410,7 +628,6 @@
      "definitionFit": "This adjective describes anything connected with marriage, such as vows or status."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "end"
     }
@@ -462,7 +679,6 @@
      "definitionFit": "This French term is used of a vineyard or the wine it produces, as on a Burgundy label."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Vintage"
     }
@@ -540,7 +756,6 @@
      "definitionFit": "This instrument measures the angle of a slope, for example when mapping land."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -615,7 +830,6 @@
      "definitionFit": "The German word means 'hooked cross', the emblem adopted by the Nazis."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -679,7 +893,6 @@
      "definitionFit": "A moon does this to its planet, travelling round and round it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "big"
     }
@@ -698,10 +911,35 @@
     "enumeration": "4"
    },
    "solution": "LAID",
-   "annotationWithheld": {
-    "why": "The clue is sound but has no defining word: the preamble says its definition (that of 1 across) is omitted. definedByPreamble is refused because style_profile._NO_DEFINITION does not match the wording \"definition in 1 across is the same as that omitted from 12 other clues\". Parse: rev{the other way}([Face]DIAL)",
-    "clue": "Face the other way",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the other way",
+       "at": 5,
+       "note": "going the other way means travelling in the opposite direction, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Face",
+       "at": 0,
+       "gives": "DIAL",
+       "note": "the dial of a clock is its face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to turn round and look in the opposite direction.",
+     "walkthrough": "'Face' reads as a verb, an order to turn round; it is a noun, the front of a clock.",
+     "definitionFit": "The preamble leaves the definition out and shares it with 1 across, here in its sense of having arranged a table for a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Face"
+    }
    }
   },
   {
@@ -717,10 +955,51 @@
     "enumeration": "9"
    },
    "solution": "DESIGNATE",
-   "annotationWithheld": {
-    "why": "The clue is sound but has no defining word: the preamble says its definition (that of 1 across) is omitted. definedByPreamble is refused because style_profile._NO_DEFINITION does not match the wording \"definition in 1 across is the same as that omitted from 12 other clues\". Parse: ins{full of}([River]DEE, ana{swimming}([giants]))",
-    "clue": "River full of swimming giants",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "full of",
+       "at": 6,
+       "note": "a thing full of something holds it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "DEE",
+       "note": "the Dee is a river name in both Scotland and Wales"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "swimming",
+         "at": 14,
+         "note": "swimming suggests moving about fluidly, so the letters drift into new positions"
+        }
+       ],
+       "parts": [
+        {
+         "words": "giants",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enormous people are bathing in a crowded river.",
+     "definitionFit": "The preamble leaves the definition out and shares it with 1 across, here in its sense of naming or fixing something, such as a date."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "swimming"
+    }
    }
   },
   {
@@ -736,10 +1015,80 @@
     "enumeration": "10"
    },
    "solution": "INFLEXIBLE",
-   "annotationWithheld": {
-    "why": "The clue is sound but has no defining word: the preamble says its definition (that of 1 across) is omitted. definedByPreamble is refused because style_profile._NO_DEFINITION does not match the wording \"definition in 1 across is the same as that omitted from 12 other clues\". Parse: [Home]IN + ins{in}([retreat?]FLEE, [team]XI + alt{oddly}([ball]))",
-    "clue": "Home team given ball, oddly, in retreat?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Home",
+       "at": 0,
+       "gives": "IN",
+       "note": "in means at home"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 29,
+         "note": "in tells you that one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "retreat?",
+         "at": 32,
+         "gives": "FLEE",
+         "note": "to flee is to run away, a hurried kind of retreat"
+        },
+        {
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "given",
+           "at": 10,
+           "note": "a thing given something has it added, so the next piece is joined on"
+          }
+         ],
+         "parts": [
+          {
+           "words": "team",
+           "at": 5,
+           "gives": "XI",
+           "note": "XI is the Roman numeral for eleven, the number of players in a football or cricket side"
+          },
+          {
+           "op": "alternate",
+           "indicators": [
+            {
+             "text": "oddly",
+             "at": 22,
+             "note": "oddly points to the odd-numbered positions, so only the first, third and so on are kept"
+            }
+           ],
+           "parts": [
+            {
+             "words": "ball",
+             "at": 16
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The local side strangely gains possession while falling back.",
+     "walkthrough": "'Home team' is one phrase in the sports report, but the two words give separate pieces.",
+     "definitionFit": "The preamble leaves the definition out and shares it with 1 across, here in its sense of rigid, like someone's fixed opinions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "oddly"
+    }
    }
   },
   {
@@ -795,7 +1144,6 @@
      "definitionFit": "A weather forecast of this kind covers a period well into the future."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Looking"
     }
@@ -843,7 +1191,6 @@
      "definitionFit": "In biology, these are inner layers of cells in plants or embryos."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "tissues"
     }
@@ -910,7 +1257,6 @@
      "definitionFit": "Talking someone out of a plan is an attempt to prevent them from doing it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -978,7 +1324,6 @@
      "definitionFit": "Both adjectives describe something forbidden by law, such as dealing in drugs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Crook"
     }
@@ -997,10 +1342,56 @@
     "enumeration": "7"
    },
    "solution": "APPOINT",
-   "annotationWithheld": {
-    "why": "The clue is sound but has no defining word: the preamble says its definition (that of 1 across) is omitted. definedByPreamble is refused because style_profile._NO_DEFINITION does not match the wording \"definition in 1 across is the same as that omitted from 12 other clues\". Parse: [A] + [quiet]P + ins{swallowed}([drink?]PINT, [Nothing's]O)",
-    "clue": "A quiet drink? Nothing's swallowed",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "quiet",
+       "at": 2,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quiet"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "swallowed",
+         "at": 25,
+         "note": "something swallowed ends up inside whatever took it in, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink?",
+         "at": 8,
+         "gives": "PINT",
+         "note": "a pint is a measure of beer, and so a drink in a British pub"
+        },
+        {
+         "words": "Nothing's",
+         "at": 15,
+         "gives": "O",
+         "note": "O looks like zero, or nothing; the 's is short for is"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests a peaceful trip to the pub, but no alcohol is consumed.",
+     "walkthrough": "'A quiet drink' is a set phrase for a calm evening at the pub; take it one word at a time.",
+     "definitionFit": "The preamble leaves the definition out and shares it with 1 across, here in its sense of deciding on a time or date."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quiet"
+    }
    }
   },
   {
@@ -1016,10 +1407,38 @@
     "enumeration": "4"
    },
    "solution": "HARD",
-   "annotationWithheld": {
-    "why": "The clue is sound but has no defining word: the preamble says its definition (that of 1 across) is omitted. definedByPreamble is refused because style_profile._NO_DEFINITION does not match the wording \"definition in 1 across is the same as that omitted from 12 other clues\". Parse: del{that's not}([Piece of pottery]SHARD, [square]S)",
-    "clue": "Piece of pottery that's not square",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "that's not",
+       "at": 17,
+       "note": "that's not signals something missing, so a piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Piece of pottery",
+       "at": 0,
+       "gives": "SHARD",
+       "note": "a shard is a broken fragment of ceramic"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ceramic item turns out to be some other shape.",
+     "walkthrough": "'Not square' looks like a description of the pot's shape; it is an instruction about a letter.",
+     "definitionFit": "The preamble leaves the definition out and shares it with 1 across, here in its sense of solidified, like cement that is no longer wet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
    }
   },
   {
@@ -1035,10 +1454,48 @@
     "enumeration": "7"
    },
    "solution": "ARRANGE",
-   "annotationWithheld": {
-    "why": "The clue is sound but has no defining word: the preamble says its definition (that of 1 across) is omitted. definedByPreamble is refused because style_profile._NO_DEFINITION does not match the wording \"definition in 1 across is the same as that omitted from 12 other clues\". Parse: [Scottish island]ARRAN + first{starts to}([generate], [electricity])",
-    "clue": "Scottish island starts to generate electricity",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scottish island",
+       "at": 0,
+       "gives": "ARRAN",
+       "note": "Arran is an island in the Firth of Clyde, off the west coast of Scotland"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts to",
+         "at": 16,
+         "note": "the starts of words are their opening letters, so only those are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "generate",
+         "at": 26
+        },
+        {
+         "words": "electricity",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remote community off Scotland begins producing its own power.",
+     "walkthrough": "'Starts to' reads as a verb, telling us what the island is beginning to do; it is a noun, the beginnings of words.",
+     "definitionFit": "The preamble leaves the definition out and shares it with 1 across, here in its sense of putting things in order or fixing a meeting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
@@ -1101,7 +1558,6 @@
      "definitionFit": "This is a signal sent from the ground to a satellite or spacecraft."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "open"
     }
@@ -1162,7 +1618,6 @@
      "definitionFit": "To foul a pipe or drain is to block it with dirt."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "foul"
     }
@@ -1181,10 +1636,52 @@
     "enumeration": "8"
    },
    "solution": "PREPARED",
-   "annotationWithheld": {
-    "why": "The clue is sound but has no defining word: the preamble says its definition (that of 1 across) is omitted. definedByPreamble is refused because style_profile._NO_DEFINITION does not match the wording \"definition in 1 across is the same as that omitted from 12 other clues\". Parse: ins{admitting}([Secretary]PA, [salesman's]REP) + [left]RED",
-    "clue": "Secretary admitting salesman's left",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "admitting",
+         "at": 10,
+         "note": "admitting can mean letting in, so one piece takes another inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Secretary",
+         "at": 0,
+         "gives": "PA",
+         "note": "PA is the abbreviation for personal assistant, a secretary"
+        },
+        {
+         "words": "salesman's",
+         "at": 20,
+         "gives": "REP",
+         "note": "a rep is a sales representative; the 's is not needed for the letters"
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 31,
+       "gives": "RED",
+       "note": "red is the colour of socialism, so it describes someone on the political left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office worker confesses that the sales representative has gone.",
+     "walkthrough": "'Admitting' looks like confessing and 'left' like departed; the second is really about politics.",
+     "definitionFit": "The preamble leaves the definition out and shares it with 1 across, here in its sense of ready to go, as at the start of a race."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -1252,7 +1749,6 @@
      "definitionFit": "This long-nosed relative of the raccoon lives in Central and South America."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "plastered"
     }
@@ -1288,7 +1784,6 @@
      "definitionFit": "It is the clipped form of 'north' in compass terms, and the conjunction that adds another negative."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1357,7 +1852,6 @@
      "definitionFit": "Something in this condition is not moving, like a parked car."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Still"
     }
@@ -1415,7 +1909,6 @@
      "definitionFit": "Both adjectives describe acting without thinking about the danger."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "rash"
     }
