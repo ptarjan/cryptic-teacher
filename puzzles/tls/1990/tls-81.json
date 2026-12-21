@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-05",
   "check": "32 entries, 62 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "5-across",
+    "was": "FEELING",
+    "now": "FLEMING",
+    "date": "2026-12-21"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "ECHOING",
@@ -73,6 +81,11 @@
    "29-across": {
     "answer": "OUTCAST",
     "sure": 92,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "FLEMING",
+    "sure": 93,
     "flag": false
    }
   }
@@ -349,13 +362,30 @@
    },
    "length": 7,
    "clue": {
-    "text": "James 2 ran off before book and so"
+    "text": "Writer of thrillers — Anne of Cleves, for instance."
    },
-   "solution": "FEELING",
-   "annotationWithheld": {
-    "why": "The clue as held, 'James 2 ran off before book and so', is the opening of the 5-down clue copied onto this light; the real 5-across clue is missing and no scan is held.",
-    "clue": "James 2 ran off before book and so",
-    "recheck": "the page scan is now shown"
+   "solution": "FLEMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer of thrillers",
+      "at": 0,
+      "meaning": "Ian, the English novelist who created James Bond"
+     },
+     {
+      "text": "Anne of Cleves, for instance",
+      "at": 22,
+      "meaning": "someone from the Low Countries; Henry VIII's fourth wife was nicknamed the Mare of that region"
+     }
+    ],
+    "explanation": {
+     "surface": "A thriller author seems to have a book called Anne of Cleves.",
+     "walkthrough": "The italics make 'Anne of Cleves' look like a book title. She was Henry VIII's fourth wife, said to have been mocked as the 'Flanders mare'.",
+     "definitionFit": "Ian created James Bond, and the surname also means a native of Flanders, the region in Anne's unkind nickname."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -367,7 +397,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "James 2 ran off before book and so 5 on touched hearts.",
+    "text": "James 2 ran off before book and so on touched hearts.",
     "enumeration": "5,5",
     "separators": [
      {
@@ -377,11 +407,65 @@
     ]
    },
    "solution": "FLEDAVETCH",
-   "annotationWithheld": {
-    "why": "The clue as held, 'James 2 ran off before book and so 5 on touched hearts', has a stray clue number 5 in it. Scan reads: 'James 2 ran off before book and so on touched hearts. (5, 5)', which parses soundly as FLED + AV + ETC + H, defined by 'James 2' (heroine of Henry James's The Spoils of Poynton). The correction is refused only because 5-across still holds this clue's opening words, and this run may not write 5-across. Scan reads for 5-across (misnumbered 2 in the Across list): 'Writer of thrillers - Anne of Cleves, for instance. (7)', which points to FLEMING, not the held FEELING, and fits every crossing. Correct 5-across first, then this clue can be hinted.",
-    "clue": "James 2 ran off before book and so 5 on touched hearts.",
-    "answer": "FLEDAVETCH",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "James 2",
+      "at": 0,
+      "note": "2 down means a leading lady, so this is one created by Henry James"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 16,
+       "note": "before says that the piece already given comes ahead of the next one"
+      },
+      {
+       "text": "touched",
+       "at": 38,
+       "note": "touched means came into contact, so the next piece sits right against the last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ran off",
+       "at": 8,
+       "gives": "FLED",
+       "note": "fled means ran away"
+      },
+      {
+       "words": "book",
+       "at": 23,
+       "gives": "AV",
+       "note": "AV is the Authorised Version, the King James Bible"
+      },
+      {
+       "words": "and so on",
+       "at": 28,
+       "gives": "ETC",
+       "note": "etc is short for et cetera, and so on"
+      },
+      {
+       "words": "hearts",
+       "at": 46,
+       "gives": "H",
+       "note": "H is the abbreviation for the card suit hearts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "King James II flees and wins people's sympathy.",
+     "walkthrough": "'James 2' looks like the king who fled in 1688. The 2 is a clue number: 2 down gives the kind of character, and the James is Henry.",
+     "definitionFit": "She is the leading lady of Henry James's novel The Spoils of Poynton."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "James"
+    }
    }
   },
   {

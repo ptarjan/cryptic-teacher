@@ -54,6 +54,11 @@
     "answer": "EASTER",
     "sure": 98,
     "flag": false
+   },
+   "8-down": {
+    "answer": "LONESOME",
+    "sure": 99,
+    "flag": false
    }
   }
  },
@@ -448,9 +453,9 @@
    },
    "solution": "BLAZONRY",
    "annotationWithheld": {
-    "why": "Held as 'Ostentatious display of the lazy.': the line end is lost. LAZY leaves B, O, N, R unaccounted for, so a word such as 'born' and perhaps an anagram indicator are missing.",
+    "why": "Scan reads: 'Ostentatious display of the born lazy. (8)'. 'Ostentatious display' defines BLAZONRY and BORN LAZY is its anagram, but no word is left over to signal an anagram.",
     "clue": "Ostentatious display of the lazy.",
-    "recheck": "the page scan is now shown"
+    "answer": "BLAZONRY"
    }
   },
   {
@@ -462,17 +467,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "Like one, that on a -road/D walk in fear and dread.(C eridge)",
-    "enumeration": "8",
-    "asPrinted": [
-     "eridge)"
-    ]
+    "text": "\"Like one, that on a — road / Doth walk in fear and dread …\" (Coleridge)",
+    "enumeration": "8"
    },
    "solution": "LONESOME",
-   "annotationWithheld": {
-    "why": "Held as 'Like one, that on a -road/D walk in fear and dread.(C eridge)': line ends are lost ('Doth', 'Coleridge'), five letters, more than a misprint repair allows, and there is no scan to read.",
-    "clue": "Like one, that on a -road/D walk in fear and dread.(C eridge)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Like one, that on a — road / Doth walk in fear and dread …\" (Coleridge)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like one, that on a — road / Doth walk in fear and dread …\" (Coleridge",
+       "at": 1,
+       "note": "a couplet from The Rime of the Ancient Mariner with an adjective missing at the dash: it means solitary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frightened traveller walks a road, afraid of what is behind.",
+     "walkthrough": "This is a quotation to complete, from Part 6 of The Rime of the Ancient Mariner.",
+     "definitionFit": "Coleridge's adjective for the road means solitary and deserted, and it fills the gap in his line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -611,7 +634,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "A Ms Silkweed carves up Violett maid to produce novel.",
+    "text": "A Ms Silkwood carves up Violetta's maid to produce novel.",
     "enumeration": "4,8",
     "separators": [
      {
@@ -621,10 +644,55 @@
     ]
    },
    "solution": "ANNAKARENINA",
-   "annotationWithheld": {
-    "why": "Held as 'A Ms Silkweed carves up Violett maid to produce novel.': the print must read 'Silkwood' and 'Violetta's' (A + KAREN inside ANNINA), four letters, more than a misprint repair allows, and there is no scan to read.",
-    "clue": "A Ms Silkweed carves up Violett maid to produce novel.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "novel",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carves up",
+       "at": 14,
+       "note": "carves up means cuts into, so one piece splits the other in two"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Violetta's maid",
+       "at": 24,
+       "gives": "ANNINA",
+       "note": "Annina is the maid of Violetta in Verdi's opera La traviata"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "Ms Silkwood",
+         "at": 2,
+         "gives": "KAREN",
+         "note": "Karen Silkwood was the American nuclear worker and campaigner played by Meryl Streep in the 1983 film Silkwood"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman murders a servant and turns the crime into a book.",
+     "walkthrough": "Two pieces of knowledge are needed: Verdi's La traviata for the maid, and the 1983 film about a nuclear whistle-blower for Ms Silkwood.",
+     "definitionFit": "Tolstoy's long work of fiction from the 1870s is an example of the form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carves"
+    }
    }
   },
   {
