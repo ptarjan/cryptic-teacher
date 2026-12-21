@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 6-down",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "PASSEDBY",
    "1-down": "PASTRY",
@@ -44,8 +44,33 @@
    "25-across": "MINIMISE",
    "26-across": "STANDS",
    "27-across": "ESTEEMED"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "BUCEPHALUS",
+    "sure": 99,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "UBIQUITY",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "ROOFTOPS",
+    "sure": 95,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "SEMPRONIUS",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +90,32 @@
      }
     ]
    },
-   "solution": "PASSEDBY"
+   "solution": "PASSEDBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The priest and the Levite did, but not the Samaritan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The priest and the Levite did, but not the Samaritan",
+       "at": 0,
+       "note": "in the biblical parable, two men saw the injured traveller and kept walking; only the third stopped to help"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue asks for the action 'did' stands for. In Luke's Gospel, a robbed traveller lies by the road and only the Samaritan stops.",
+     "definitionFit": "The priest and the Levite went past the wounded man on the other side of the road without helping."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +129,42 @@
     "text": "Father's endeavour to cover the filling",
     "enumeration": "6"
    },
-   "solution": "PASTRY"
+   "solution": "PASTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cover the filling",
+      "at": 22,
+      "note": "read as a description of what goes over the contents of a pie"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Father's",
+       "at": 0,
+       "gives": "PAS",
+       "note": "pa is an informal word for father, so father's is pa's"
+      },
+      {
+       "words": "endeavour",
+       "at": 9,
+       "gives": "TRY",
+       "note": "to endeavour is to try, and a try is an attempt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad is attempting to hide a filling.",
+     "walkthrough": "'Filling' may suggest dentistry, but it is what goes in a pie.",
+     "definitionFit": "This baked dough forms the crust that goes over the contents of a pie."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "filling"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +178,42 @@
     "text": "Male or female, fashion rings the bell",
     "enumeration": "6"
    },
-   "solution": "SEXTON"
+   "solution": "SEXTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rings the bell",
+      "at": 24,
+      "note": "read as a description of someone by what they do: the church officer who sounds the bell"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Male or female",
+       "at": 0,
+       "gives": "SEX",
+       "note": "male and female are each a sex"
+      },
+      {
+       "words": "fashion",
+       "at": 16,
+       "gives": "TON",
+       "note": "ton, borrowed from French, is an old word for fashion or fashionable society"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clothes for either gender are a success.",
+     "walkthrough": "'Rings the bell' looks like an idiom for succeeding, but it is meant literally, of a church worker. 'Ton' for fashion is familiar from Regency novels.",
+     "definitionFit": "This church officer looks after the building and graveyard and traditionally tolls for services."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rings"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +227,32 @@
     "text": "Ousts",
     "enumeration": "6"
    },
-   "solution": "EJECTS"
+   "solution": "EJECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ousts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ousts",
+       "at": 0,
+       "note": "a plain one-word definition: forces out, as from a building or a position"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a plain synonym.",
+     "definitionFit": "Both verbs mean throws out or expels someone from a place."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -120,6 +265,32 @@
    "clue": {
     "text": "Alexander's horse",
     "enumeration": "10"
+   },
+   "solution": "BUCEPHALUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alexander's horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alexander's horse",
+       "at": 0,
+       "note": "a plain general-knowledge definition: the famous steed that Alexander the Great tamed as a boy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay. The name comes from Greek for 'ox-head'.",
+     "definitionFit": "Alexander the Great rode this famous charger on his campaigns and named a city after him."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -134,7 +305,34 @@
     "text": "Only the best was used in the Hatter's watch",
     "enumeration": "6"
    },
-   "solution": "BUTTER"
+   "solution": "BUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only the best was used in the Hatter's watch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Only the best was used in the Hatter's watch",
+       "at": 0,
+       "note": "at the tea party in Alice's Adventures in Wonderland, the March Hare defends the unusual grease put in the watch works"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like praise for fine watchmaking. In Lewis Carroll's story the March Hare says of the spread put in the works: 'It was the best'.",
+     "definitionFit": "At the Mad Hatter's tea party this dairy spread, of the best quality, had been put in the watch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "best"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +346,33 @@
     "text": "Omnipresence of the Royal Artillery?",
     "enumeration": "8"
    },
-   "solution": "UBIQUITY"
+   "solution": "UBIQUITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Omnipresence of the Royal Artillery?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Omnipresence of the Royal Artillery?",
+       "at": 0,
+       "note": "the regiment's one-word Latin motto, Ubique, means 'everywhere', and the noun wanted comes from the same Latin word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The gunners of the British Army seem to turn up everywhere.",
+     "walkthrough": "The Royal Artillery is the British Army's gunnery regiment. It wears the motto Ubique, Latin for 'everywhere', instead of listing its battle honours.",
+     "definitionFit": "Being everywhere at once is the sense of the noun, which shares its Latin root with the regiment's motto."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -168,7 +392,41 @@
      }
     ]
    },
-   "solution": "TESTTUBE"
+   "solution": "TESTTUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a glass cylinder",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Try",
+       "at": 0,
+       "gives": "TEST",
+       "note": "to try something out is to test it"
+      },
+      {
+       "words": "underground travel",
+       "at": 4,
+       "gives": "TUBE",
+       "note": "the Tube is the everyday name for the London Underground railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is invited to ride beneath the city inside a transparent capsule.",
+     "walkthrough": "The London Underground railway is known as the Tube, so the glass one belongs in a laboratory.",
+     "definitionFit": "The laboratory vessel is a thin round container of glass, closed at one end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "underground"
+    }
+   }
   },
   {
    "number": 8,
@@ -182,7 +440,40 @@
     "text": "Reds ever may appear aloof",
     "enumeration": "8"
    },
-   "solution": "RESERVED"
+   "solution": "RESERVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aloof",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may appear",
+       "at": 10,
+       "note": "may appear suggests one possible way of showing up, so the letters can turn up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reds ever",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Communists can always seem rather distant.",
+     "walkthrough": "'Reds' suggests Communists, but the word is only there for its letters.",
+     "definitionFit": "Someone aloof is distant in manner and slow to show their feelings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reds"
+    }
+   }
   },
   {
    "number": 9,
@@ -196,7 +487,33 @@
     "text": "Its song was of a royal dish",
     "enumeration": "8"
    },
-   "solution": "SIXPENCE"
+   "solution": "SIXPENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its song was of a royal dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its song was of a royal dish",
+       "at": 0,
+       "note": "a nursery rhyme about blackbirds baked in a pie, 'a dainty dish to set before the king', is a song of this coin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The British nursery rhyme opens by singing a song of this old silver coin, then tells of a pie set before the king.",
+     "definitionFit": "The old British coin is named in the first line of the nursery rhyme about a pie served to the king."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dish"
+    }
+   }
   },
   {
    "number": 10,
@@ -210,7 +527,30 @@
     "text": "Notices the absence of young ladies",
     "enumeration": "6"
    },
-   "solution": "MISSES"
+   "solution": "MISSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notices the absence of",
+      "at": 0,
+      "meaning": "feels that someone or something is no longer there"
+     },
+     {
+      "text": "young ladies",
+      "at": 23,
+      "meaning": "unmarried women or girls, as addressed by a polite title"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody realises that the girls are not there.",
+     "walkthrough": "It reads as one observation about absent girls; cut it after 'of' and each half means the same word.",
+     "definitionFit": "To feel someone's absence is to miss them, and girls are politely addressed by the title Miss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notices"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,6 +569,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ROOFTOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are quite above eavesdropping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are quite above eavesdropping",
+       "at": 0,
+       "note": "'above' is meant physically: look inside the long word for the overhanging edges of a house, and go higher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some high-minded people would never stoop to listening in on others.",
+     "walkthrough": "'Above' suggests moral superiority, but it is a matter of height: eaves are the lower overhanging edges, and these are higher up a building.",
+     "definitionFit": "The highest parts of houses stand over the eaves, so they are literally above them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "above"
+    }
    }
   },
   {
@@ -243,7 +612,30 @@
     "text": "Mumble like Hans' mother",
     "enumeration": "6"
    },
-   "solution": "MUTTER"
+   "solution": "MUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mumble",
+      "at": 0,
+      "meaning": "to speak indistinctly in a low voice"
+     },
+     {
+      "text": "like Hans' mother",
+      "at": 7,
+      "meaning": "Hans is a typical German name, so the word wanted is what he would call his female parent"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone speaks as indistinctly as a German boy's mother.",
+     "walkthrough": "'Hans' is there to signal German, so the second half asks for that language's word for mother.",
+     "definitionFit": "It means to speak under one's breath, and it is also the German word for mother."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,8 +646,34 @@
    },
    "length": 10,
    "clue": {
-    "text": "\"'Tis not in mortals to command success, But we'll do more, we'll deserve it \" (Addison)",
+    "text": "\"'Tis not in mortals to command success, But we'll do more, — we'll deserve it\" (Addison)",
     "enumeration": "10"
+   },
+   "solution": "SEMPRONIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"'Tis not in mortals to command success, But we'll do more, — we'll deserve it\" (Addison)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"'Tis not in mortals to command success, But we'll do more, — we'll deserve it\" (Addison)",
+       "at": 0,
+       "note": "the dash marks a missing name: the Roman senator addressed in this line of Addison's 1713 tragedy Cato"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, not a cryptic clue. The line is spoken by Portius in Joseph Addison's play Cato.",
+     "definitionFit": "The missing word is the name of the senator to whom Portius speaks in Addison's play Cato."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -270,7 +688,54 @@
     "text": "Fifty, so be it, before the Board; pitiful!",
     "enumeration": "10"
    },
-   "solution": "LAMENTABLE"
+   "solution": "LAMENTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pitiful",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 17,
+       "note": "before tells you that what has been built so far stands in front of what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fifty",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      },
+      {
+       "words": "so be it",
+       "at": 7,
+       "gives": "AMEN",
+       "note": "amen, said at the end of a prayer, means so be it"
+      },
+      {
+       "words": "the Board",
+       "at": 24,
+       "gives": "TABLE",
+       "note": "a board is an old word for a table, as in bed and board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fifty people resign themselves to a sorry appearance in front of the directors.",
+     "walkthrough": "The capital in 'Board' suggests company directors, but it is the piece of furniture, as in 'bed and board'.",
+     "definitionFit": "Both words describe something so bad that it deserves sorrow or regret."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Board"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +749,41 @@
     "text": "Ends lies, perhaps ?Nothing doing!",
     "enumeration": "8"
    },
-   "solution": "IDLENESS"
+   "solution": "IDLENESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing doing",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 11,
+       "note": "perhaps suggests another possibility, so the letters may be arranged in a different way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ends lies",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may put a stop to untruths, but the offer is flatly refused.",
+     "walkthrough": "'Nothing doing!' is usually a blunt refusal; here it is taken literally, as a state in which nothing is being done.",
+     "definitionFit": "Taken literally, the phrase describes a state of inactivity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "doing"
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +797,32 @@
     "text": "Where dwell the souls of Norse warriors",
     "enumeration": "8"
    },
-   "solution": "VALHALLA"
+   "solution": "VALHALLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where dwell the souls of Norse warriors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where dwell the souls of Norse warriors",
+       "at": 0,
+       "note": "a plain mythological definition: Odin's hall, where those slain in battle feast"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue simply describes a place in Norse myth.",
+     "definitionFit": "In Norse myth, heroes killed in battle are taken to live in this hall of the god Odin."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +836,44 @@
     "text": "What a fool is Edward having accepted aid",
     "enumeration": "8"
    },
-   "solution": "ASSISTED"
+   "solution": "ASSISTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having accepted aid",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "What a fool",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a fool, and the exclamation says what someone is"
+      },
+      {
+       "words": "is",
+       "at": 12
+      },
+      {
+       "words": "Edward",
+       "at": 15,
+       "gives": "TED",
+       "note": "Ted is a familiar short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edward is thought foolish for taking help.",
+     "walkthrough": "Read straight, it is one insult; the sentence really stops after 'Edward', and the last three words are the definition.",
+     "definitionFit": "Someone who has taken help from others has been helped."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +893,35 @@
      }
     ]
    },
-   "solution": "DRAWSTUMPS"
+   "solution": "DRAWSTUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A job for the dentist at the close of play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A job for the dentist at the close of play",
+       "at": 0,
+       "note": "one phrase does for two jobs: extracting what is left of broken teeth, and what cricket umpires do to end the day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dentist has an appointment once the game is over.",
+     "walkthrough": "In cricket the umpires pull the wooden wicket posts out of the ground when the day's play ends; a dentist might extract the remains of teeth.",
+     "definitionFit": "Cricketers use the phrase for ending the day's game, and a dentist could be said to extract the remnants of broken teeth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dentist"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,10 +932,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Shott advertisement in place of counsel",
+    "text": "Short advertisement in place of counsel",
     "enumeration": "6"
    },
-   "solution": "ADVICE"
+   "solution": "ADVICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "counsel",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Short advertisement",
+       "at": 0,
+       "gives": "AD",
+       "note": "ad is a shortened form of advertisement"
+      },
+      {
+       "words": "in place of",
+       "at": 20,
+       "gives": "VICE",
+       "note": "vice, from Latin, is a preposition meaning instead of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief notice appears where a barrister should have been.",
+     "walkthrough": "'In place of' looks like a sign that one thing replaces another, but it is simply the meaning of the Latin-derived preposition 'vice'.",
+     "definitionFit": "Counsel, as in 'wise counsel', is guidance offered to someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "counsel"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +983,32 @@
     "text": "The discovery of the Curies",
     "enumeration": "6"
    },
-   "solution": "RADIUM"
+   "solution": "RADIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The discovery of the Curies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The discovery of the Curies",
+       "at": 0,
+       "note": "a plain general-knowledge definition: Marie and Pierre Curie found this glowing element in 1898"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay. The Curies also discovered polonium in 1898, but that has the wrong number of letters.",
+     "definitionFit": "Marie and Pierre Curie identified this radioactive element in 1898."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +1022,45 @@
     "text": "Stretch out ten pence",
     "enumeration": "6"
    },
-   "solution": "EXTEND"
+   "solution": "EXTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stretch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "out",
+       "at": 8,
+       "gives": "EX",
+       "note": "ex is Latin for out of"
+      },
+      {
+       "words": "ten",
+       "at": 12
+      },
+      {
+       "words": "pence",
+       "at": 16,
+       "gives": "D",
+       "note": "d, from the Latin denarius, was the abbreviation for pence in Britain's old currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is making a very small sum of money last.",
+     "walkthrough": "'Stretch out' is a natural pair, but 'out' belongs to the wordplay. The puzzle is from 1967, when pence were still written 'd'.",
+     "definitionFit": "To stretch something is to make it longer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 22,
@@ -388,7 +1074,40 @@
     "text": "Itchen perturbed about races",
     "enumeration": "6"
    },
-   "solution": "ETHNIC"
+   "solution": "ETHNIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "about races",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perturbed",
+       "at": 7,
+       "note": "perturbed means disturbed or unsettled, so the letters are thrown out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Itchen",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone by a Hampshire river is worried about race meetings.",
+     "walkthrough": "The Itchen is a river in Hampshire, southern England, here only for its letters. 'Races' are peoples, not contests.",
+     "definitionFit": "The adjective describes matters that relate to peoples and their shared origins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "races"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1121,33 @@
     "text": "Home of many chateaux",
     "enumeration": "8"
    },
-   "solution": "BORDEAUX"
+   "solution": "BORDEAUX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home of many chateaux",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Home of many chateaux",
+       "at": 0,
+       "note": "a chateau can be a wine-growing estate as well as a castle, so think of a French region famed for its vineyards"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Chateaux' suggests the castles of the Loire, but wine estates carry the name too, and they point to south-west France.",
+     "definitionFit": "The wine region of south-west France is full of estates called chateaux, such as Lafite and Margaux."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chateaux"
+    }
+   }
   },
   {
    "number": 24,
@@ -416,7 +1161,32 @@
     "text": "Prehistoric stone implement",
     "enumeration": "6"
    },
-   "solution": "EOLITH"
+   "solution": "EOLITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prehistoric stone implement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prehistoric stone implement",
+       "at": 0,
+       "note": "a plain description: the archaeologist's term for a crude flint once taken for the earliest kind of tool"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is a straight definition, and the word comes from Greek for 'dawn' and 'stone'.",
+     "definitionFit": "Archaeologists gave this name to roughly chipped flints once thought to be the earliest human tools."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -430,7 +1200,43 @@
     "text": "The note is E; make it as light as possible",
     "enumeration": "8"
    },
-   "solution": "MINIMISE"
+   "solution": "MINIMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make it as light as possible",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The note",
+       "at": 0,
+       "gives": "MINIM",
+       "note": "a minim is a musical note, the British name for a half note"
+      },
+      {
+       "words": "is",
+       "at": 9
+      },
+      {
+       "words": "E",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician is told to play an E as softly as they can.",
+     "walkthrough": "'The note is E' looks like a statement of pitch, but 'note' is a length: a minim is what Americans call a half note.",
+     "definitionFit": "To reduce something, such as a burden, to the smallest amount is to lighten it as far as one can."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +1250,35 @@
     "text": "There are some grand ones at the races",
     "enumeration": "6"
    },
-   "solution": "STANDS"
+   "solution": "STANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There are some grand ones at the races",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There are some grand ones at the races",
+       "at": 0,
+       "note": "put 'grand' in front of the word wanted and you have the main seating for spectators at a racecourse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some splendid people or horses can be seen at a race meeting.",
+     "walkthrough": "'Grand' looks like mere praise, but it is the front half of the name for a racecourse's main spectator seating.",
+     "definitionFit": "Racecourses have tiered structures for spectators, and the main one is called grand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grand"
+    }
+   }
   },
   {
    "number": 27,
@@ -455,10 +1289,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "But life itself my wife, and all the world Are not with me -above thy life.\" (M. of V.)",
+    "text": "\"But life itself my wife, and all the world Are not with me — above thy life.\" (M. of V.)",
     "enumeration": "8"
    },
-   "solution": "ESTEEMED"
+   "solution": "ESTEEMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But life itself my wife, and all the world Are not with me — above thy life.\" (M. of V.)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But life itself my wife, and all the world Are not with me — above thy life.\" (M. of V.)",
+       "at": 1,
+       "note": "the dash marks a missing word in Bassanio's speech to Antonio in the trial scene of The Merchant of Venice"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, not a cryptic clue. Shakespeare's Bassanio tells Antonio he values nothing more than his friend's life.",
+     "definitionFit": "The missing word means valued: Bassanio says that nothing is rated higher than Antonio's life."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
