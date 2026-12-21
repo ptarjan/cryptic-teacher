@@ -2,6 +2,7 @@
 """A commit still editing a ledger's file that origin has since cut into others.
 
     python3 tools/legacy_table.py PARENT COMMIT CTREE PATH...
+    python3 tools/legacy_table.py --rehome COMMIT TREE   # a replay that merged clean
     python3 tools/legacy_table.py --fold-stray NAME   # this tree's leftover one file
 
 A burn tree on code from before tools/sharded_table.py sharded a table commits its rows
@@ -12,6 +13,11 @@ are applied to the shards of CTREE (the conflicted tree, which holds origin's sh
 the one file is removed. Prints the new tree. Fails, printing nothing, when a PATH is not
 a sharded table's file. A shard cut finer (sharded_table.PART) and so left without rows is
 deleted the same way, and a commit still editing it is folded the same way.
+
+A shard cut finer that keeps some rows (part 0, "telegraph-02") conflicts with nothing: an old
+commit's rows for the other parts merge into it clean, in the wrong file (12-21: telegraph-13609,
+telegraph-13654). So push_puzzle_commit.sh sends every replayed tree touching these tables through
+--rehome, which prints the tree with those rows in the files their ids pick.
 """
 import json
 import os
@@ -23,6 +29,9 @@ from pathlib import Path
 
 import sharded_table
 from json_merge import dump_lines
+
+
+TABLE_DIRS = [f"tools/data/{n}/" for n in sharded_table.SHARDED]
 
 
 def git(*args, env=None, stdin=None, check=True):
@@ -45,9 +54,6 @@ def resolve(parent, commit, ctree, paths):
     names = [table_of_legacy(p) for p in paths]
     if not paths or None in names:
         return None
-    idx = os.path.join(tempfile.mkdtemp(), "index")
-    env = {"GIT_INDEX_FILE": idx}
-    git("read-tree", ctree, env=env)
     held = {p: {} for p in paths}   # {file: its rows now}: a deleted PATH starts empty, whatever CTREE kept of it
     for path, name in zip(paths, names):
         old, new = rows_of(parent, path), rows_of(commit, path)
@@ -60,6 +66,13 @@ def resolve(parent, commit, ctree, paths):
                 held[rel][k] = changed[k]
             else:
                 held[rel].pop(k, None)
+    return write_rows(ctree, held)
+
+
+def write_rows(tree, held):
+    """TREE with each file of HELD {path: rows} written, or removed when it has no rows."""
+    env = {"GIT_INDEX_FILE": os.path.join(tempfile.mkdtemp(), "index")}
+    git("read-tree", tree, env=env)
     for rel, rows in held.items():
         if rows:
             sha = git("hash-object", "-w", "--stdin", stdin=dump_lines(rows)).strip()
@@ -67,6 +80,36 @@ def resolve(parent, commit, ctree, paths):
         else:
             git("update-index", "--force-remove", "--", rel, env=env)
     return git("write-tree", env=env).strip()
+
+
+def rehome(commit, tree):
+    """TREE, COMMIT's replay, with no row of a table file COMMIT touched outside the shard its id
+    picks: rows COMMIT changed or removed are changed or removed there, and any other misfiled row
+    is an old copy, dropped."""
+    held = {}
+    touched = git("diff-tree", "--no-commit-id", "--name-only", "-r", f"{commit}^", commit, "--", *TABLE_DIRS).split()
+    for path in touched:
+        folder = os.path.dirname(path)
+
+        def rel_of(key):
+            return f"{folder}/{sharded_table.shard_of(key)}.json"
+
+        old, new = rows_of(f"{commit}^", path), rows_of(commit, path)
+        if path not in held:
+            held[path] = rows_of(tree, path)
+        for k in {**old, **new}:
+            rel = rel_of(k)
+            if rel == path or old.get(k) == new.get(k):
+                continue
+            if rel not in held:
+                held[rel] = rows_of(tree, rel)
+            if k in new:
+                held[rel][k] = new[k]
+            else:
+                held[rel].pop(k, None)
+        held[path] = {k: v for k, v in held[path].items() if rel_of(k) == path}
+    changed = {rel: rows for rel, rows in held.items() if rows != rows_of(tree, rel)}
+    return write_rows(tree, changed) if changed else tree
 
 
 def fold_stray(name):
@@ -91,6 +134,9 @@ def fold_stray(name):
 if __name__ == "__main__":
     if sys.argv[1] == "--fold-stray":
         fold_stray(sys.argv[2])
+        raise SystemExit(0)
+    if sys.argv[1] == "--rehome":
+        print(rehome(*sys.argv[2:4]))
         raise SystemExit(0)
     tree = resolve(*sys.argv[1:4], sys.argv[4:])
     if tree is None:

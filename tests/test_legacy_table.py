@@ -64,5 +64,16 @@ same("each row is in the shard its id picks", got,
      {OLD: {NEW2: ["n2"]}, D + "telegraph-02-13.json": {A: ["a2"], NEW1: ["n1"]}, D + "telegraph-02-14.json": {C: ["c"]}})
 same("a file of no sharded table is refused", legacy_table.resolve(parent, mine, ctree, ["tools/data/other/x.json"]), None)
 
+# The same edit where origin's part 0 still has rows, so the replay merged clean into it (12-21, telegraph-13609).
+mine = git("commit-tree", f"{mine}^{{tree}}", "-p", parent, "-m", "x")
+clean = commit({OLD: {**edit, "telegraph-10002/1-down": ["o"]}, D + "telegraph-02-13.json": {A: ["a"], B: ["b"]},
+                D + "telegraph-02-14.json": {C: ["newer"]}})
+tree = legacy_table.rehome(mine, clean)
+got = {p: json.loads(git("show", f"{tree}:{p}")) for p in git("ls-tree", "-r", "--name-only", tree).splitlines()}
+same("a clean replay's rows go to their own shards, an unchanged one dropped", got,
+     {OLD: {"telegraph-10002/1-down": ["o"], NEW2: ["n2"]}, D + "telegraph-02-13.json": {A: ["a2"], NEW1: ["n1"]},
+      D + "telegraph-02-14.json": {C: ["newer"]}})
+same("a tree with nothing misfiled is kept as it is", legacy_table.rehome(mine, tree), git("rev-parse", tree))
+
 print("legacy_table: all checks passed" if not fails else f"legacy_table: {fails} FAILED")
 sys.exit(1 if fails else 0)

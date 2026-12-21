@@ -79,14 +79,19 @@ window_left() {
 
 # make_commit <tree> <parent> <commit>: <commit>'s message and author on <tree>.
 # commit-tree ignores commit.gpgsign, so a republished commit signs only when asked.
+# Rows an old-layout commit merged into a ledger file since cut finer go to their own files first.
 make_commit() {
-  local sign=()
+  local sign=() tree="$1"
+  if ! git diff-tree --quiet "$3^" "$3" -- tools/data/{source_clue_wrong,source_answer_wrong,blog_disagree}/; then
+    tree=$(python3 "$here/legacy_table.py" --rehome "$3" "$1") || {
+      echo "push_puzzle_commit: legacy_table.py --rehome failed for $(git log -1 --format=%s "$3")" >&2; return 1; }
+  fi
   [ "$(git config --bool commit.gpgsign)" = true ] && sign=(-S)
   git log -1 --format=%B "$3" |
     GIT_AUTHOR_NAME=$(git log -1 --format=%an "$3") \
     GIT_AUTHOR_EMAIL=$(git log -1 --format=%ae "$3") \
     GIT_AUTHOR_DATE=$(git log -1 --format=%aD "$3") \
-    git commit-tree "${sign[@]}" "$1" -p "$2"
+    git commit-tree "${sign[@]}" "$tree" -p "$2"
   local rc=$?
   [ "$rc" = 0 ] || echo "push_puzzle_commit: git commit-tree for $(git log -1 --format=%s "$3") $(how_it_ended "$rc")" >&2
   return "$rc"
