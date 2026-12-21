@@ -881,7 +881,7 @@ worker_commit() {   # subject paths...
   local big=0
   python3 tools/check_file_sizes.py --staged --unstage >&2 || big=$?
   [ "$big" != 1 ] ||
-    alert "$WORKER_JOB: a data file is over the size limit, so puzzle commits go out without their rows of it (check_file_sizes in the log names it). Cut its shard finer in tools/sharded_table.py PARTS and commit the rows the job's tree still holds."
+    alert "$WORKER_JOB: a data file is over the size limit, so puzzle commits go out without their rows of it (check_file_sizes in the log names it). For a correction table's shard, lower tools/sharded_table.py PART; commit the rows the job's tree still holds."
   for try in 1 2 3 4 5; do
     out=$(git commit -q -m "$(printf '%s\n\n%s%s' "$subject" "${body:+$body$'\n\n'}" "$(python3 tools/provenance.py trailer)")" 2>&1) && { ok=1; break; }
     rc=$?

@@ -389,9 +389,13 @@ settle_conflict() {
     mapfile -t REST_PATHS < <(printf '%s\n' "${REST_PATHS[@]}" | grep -vxF "$(sed 1d <<<"$settled")")
   fi
   # A commit from before a ledger was sharded (source_answer_wrong, 12-07) editing its one file, which
-  # origin removed: its rows are folded into the shards, none are lost (tools/legacy_table.py).
-  mapfile -t legacy < <(printf '%s\n' "${REST_PATHS[@]}" | grep -E '^tools/data/[a-z_]+\.json$')
-  if [ "${#legacy[@]}" -gt 0 ] && [ -z "$(git ls-tree "$onto" -- "${legacy[@]}")" ] &&
+  # origin removed, or editing a shard since cut finer: its rows are folded into the shards, none are lost
+  # (tools/legacy_table.py).
+  local f
+  while IFS= read -r f; do
+    [ -n "$(git ls-tree "$onto" -- "$f")" ] || legacy+=("$f")
+  done < <(printf '%s\n' "${REST_PATHS[@]}" | grep -E '^tools/data/([a-z_]+|(source_clue_wrong|source_answer_wrong|blog_disagree)/[a-z0-9-]+)\.json$')
+  if [ "${#legacy[@]}" -gt 0 ] &&
      settled=$(python3 "$here/legacy_table.py" "$parent" "$commit" "$REST_CTREE" "${legacy[@]}"); then
     echo "push_puzzle_commit: folded ${legacy[*]} of $(git log -1 --format=%s "$commit") into its shards" >&2
     REST_CTREE=$settled

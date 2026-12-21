@@ -10,10 +10,10 @@ stores a whole new blob per change: the two were the biggest source of repo
 growth. A row lives in the shard its puzzle id picks (shard_of), so a commit
 touching a few puzzles rewrites a few tens of kB.
 
-A shard is "<series>-<bucket>": the id's series and its number divided into
-buckets of BUCKET[series] (BUCKET_DEFAULT where unlisted), zero padded, so
-`times-18749/3-down` is in `times-18.json` and `azed-1822/32-across` in
-`azed-00.json`. The rule depends only on the key, so every writer agrees where a
+A shard is "<series>-<bucket>[-<part>]": the id's series, its number divided into
+buckets of BUCKET[series] (BUCKET_DEFAULT where unlisted), zero padded, and the part of
+the bucket, PART numbers wide, so `times-18749/3-down` is in `times-18-2.json` and
+`azed-82/32-across` in `azed-00.json`. The rule depends only on the key, so every writer agrees where a
 row goes and a merge never sees one row in two files. Every shard is a flat
 object keyed "puzzle id/entry id", one row per line (json_merge.dump_lines), and
 merged per key by .gitattributes' json-keys driver.
@@ -43,12 +43,13 @@ SHARDED = ("source_clue_wrong", "blog_disagree", "source_answer_wrong")
 #: Numbers per shard: times is most of both ledgers.
 BUCKET = {"times": 1000}
 BUCKET_DEFAULT = 5000
-#: Shards near check_file_sizes' 512 KB limit, cut into this many equal parts. Part 0
-#: keeps the shard's name, so a commit made before the cut still merges per key; the
-#: others add "-1", "-2"... Add a shard here (and load+save each table) before it fills.
-PARTS = {"ftcryptic-00": 10, "ftcryptic-01": 5, "ftcryptic-02": 5, "times-07": 2, "times-13": 4, "times-14": 4,
-         "times-15": 4, "times-16": 2, "telegraph-03": 5, "sundaytimes-00": 5, "cryptic-04": 5,
-         "independent-00": 5, "independent-01": 5}
+#: Puzzle numbers per file: each bucket is cut into equal parts this wide. Part 0 keeps the
+#: bucket's name, the others add "-1", "-2"... One width for every series, small enough that no
+#: file nears check_file_sizes' 512 KB: cutting only the shards that had filled let five fill in
+#: turn, and each time the burn's commits went out without their rows. To change it, load() and
+#: save() every table with the old rule's files in place; a commit made before the change is
+#: folded into the new files where it replays (tools/legacy_table.py).
+PART = 250
 _ID = re.compile(r"([a-z][a-z0-9]*)-(\d+)")
 
 
@@ -60,7 +61,7 @@ def shard_of(key):
     series, num = m.group(1), int(m.group(2))
     bucket = BUCKET.get(series, BUCKET_DEFAULT)
     shard = f"{series}-{num // bucket:02d}"
-    part = num % bucket * PARTS.get(shard, 1) // bucket
+    part = num % bucket // PART
     return f"{shard}-{part}" if part else shard
 
 

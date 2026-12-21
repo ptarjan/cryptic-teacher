@@ -282,7 +282,7 @@ with tempfile.TemporaryDirectory() as tmp:
     same("and the table no longer holds it", sharded_table.load("source_clue_wrong", Path(tmp)), {})
 
 # Every committed shard holds only the rows its name picks. A shard cut into more
-# parts (sharded_table.PARTS) without its rows being moved leaves a stale copy
+# parts (sharded_table.PART) without its rows being moved leaves a stale copy
 # that load() lets override the real one and save() deletes, so a worker's
 # discard shows a file gone from the tree.
 misfiled = {}
