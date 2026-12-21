@@ -56,6 +56,9 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
     // ---- 3. step 9: one clue on the phone. The selected clue sits flush on
     // top of the answer boxes (the hint panel) and, once the page scrolls past
     // it, stays at the top of the screen; the plain #clue-strip it replaced is gone.
+    // Flush is where the row sits in the page, so it is measured unscrolled: the swipe above may
+    // already have run past the panel's top, and there the row covers it.
+    await ev("scrollTo(0, 0)"); await sleep(300);
     const flush = await ev(`(() => {
       const c = document.getElementById("hint-clue"), p = document.getElementById("hint-panel");
       return { strip: !!document.getElementById("clue-strip"), inCol: c.parentNode.classList.contains("left-col"),
@@ -68,10 +71,14 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
     assert(flush.next === "hint-panel", "at phone width the clue row sits right on top of the hint panel: " + flush.next);
     assert(flush.sticky === "sticky", "the clue row is sticky: " + flush.sticky);
     assert(!flush.shown || Math.abs(flush.gap) <= 1, "the clue row is flush on the answer boxes: gap " + flush.gap);
-    await ev("scrollTo(0, document.getElementById('hint-panel').getBoundingClientRect().top + scrollY + 60)");
+    // A sticky row stays while its column has room for it under the screen's top: how far past the
+    // panel's top that is depends on the panel's height, so on the puzzle that is open.
+    const room = await ev("document.getElementById('hint-panel').offsetHeight - document.getElementById('hint-clue').offsetHeight");
+    assert(room > 10, "the hint panel is taller than the clue row: by " + room);
+    await ev(`scrollTo(0, document.getElementById('hint-panel').getBoundingClientRect().top + scrollY + ${Math.min(60, room - 5)})`);
     await sleep(300);
     const stuck = await ev(`(() => { const r = document.getElementById("hint-clue").getBoundingClientRect(); return { top: r.top, shown: r.height > 0 }; })()`);
-    assert(!stuck.shown || Math.abs(stuck.top) <= 1, "scrolled past it, the clue row is at the top of the screen: " + stuck.top);
+    assert(!stuck.shown || Math.abs(stuck.top) <= 1, "scrolled past it, the clue row is at the top of the screen: " + stuck.top + ", room " + room);
     await tab("puzzles");
     assert(await panelTop() === 0, "the list opens at its top, not where it was left: " + await panelTop());
     const before = await num("scrollY");

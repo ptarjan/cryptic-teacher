@@ -2,7 +2,7 @@
 // with its service worker:
 //
 //   1. Loaded online, the app saves a batch of puzzles by itself.
-//   2. A completed puzzle is dropped and not counted.
+//   2. A completed puzzle is not counted, and its file is kept for the stats.
 //   3. "Save now" shows progress, then adds puzzles the device does not hold yet, and the count
 //      under it goes up (Paul 10-29: "Save now seems to do nothing").
 //   3. With the server gone (wifi up but dead, so navigator.onLine may still
@@ -37,8 +37,8 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
 
     // ---- 2. completed puzzles are not kept (Paul 10-30: "Completed puzzles
     // don't need to be saved offline"). Finish the open puzzle by writing its
-    // solution into saved progress; Save now must then drop it from the device
-    // and leave it out of the count.
+    // solution into saved progress; Save now must then leave it out of the count,
+    // and keep its file: the stats read every puzzle with a save (11-27).
     const solved = await ev(`(() => {
       const idx = {};
       window.CRYPTIC_INDEX.puzzles.forEach((p) => { idx[p.id] = p; });
@@ -73,7 +73,7 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
       new MutationObserver(() => window.__seen.push({ t: el.textContent, off: btn.disabled, label: btn.textContent })).observe(el, { childList: true, characterData: true, subtree: true });
     })()`);
     await ev("document.getElementById('btn-offline').click()");
-    const more = await until(`/^Saved \\d+ puzzles? — \\d+ puzzles ready offline$/.test(${status}) && ${status}`, 120000);
+    const more = await until(`/^Saved \\d+ puzzles? — \\d+ ready offline$/.test(${status}) && ${status}`, 120000);
     assert(more, "Save now says what it saved: " + await ev(status));
     const seen = await ev("window.__seen");
     const prog = seen.filter((x) => /^Saving \d+ of \d+…$/.test(x.t));
@@ -88,14 +88,41 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
     assert(await ev("!document.getElementById('btn-offline').disabled"), "the button is usable again afterwards");
     const second = await ev(held);
     assert(second > first, `Save now adds puzzles: ${first} -> ${second}`);
-    assert(more && more.endsWith(`— ${second} puzzles ready offline`), `...and the count is the new total: "${more}" vs ${second}`);
+    // The finished puzzle is on the device and is not one of those ready to play.
+    const ready = second - (solved ? 1 : 0);
+    assert(more && more.endsWith(`— ${ready} ready offline`), `...and the count is the new total: "${more}" vs ${ready}`);
     if (solved) {
       const left = (await ev(files)).filter((f) => f.includes("/puzzles/" + solved.file));
-      assert(left.length === 0, "a completed puzzle is dropped from the device: " + left.join(","));
+      assert(left.length === 1, "a completed puzzle's file stays on the device, for the stats: " + left.join(","));
       assert(await ev(`document.getElementById('offline-status').textContent.startsWith("Saved")`), "the line stays on the result");
     }
 
-    // ---- 3b. the worker's cap deletes the oldest files, but never one the page
+    // ---- 4. no network
+    await network(false);
+    await goto("/");
+    await ev("document.querySelector('.tabbar a[data-tab=puzzles]').click()");
+    const note = await until("/offline/.test(document.getElementById('picker-note').textContent) && document.getElementById('picker-note').textContent", 20000);
+    assert(note && note.includes(`${second} puzzles saved on this device`), "offline, the Library says it lists the saved puzzles: " + note);
+    const list = await ev(`(() => {
+      const li = [...document.querySelectorAll('#picker-list li')];
+      const below = Number((document.getElementById('picker-more').textContent.match(/(\\d+) more match/) || [0, 0])[1]);
+      return { drawn: li.length, below, unsaved: li.filter((l) => !/saved offline/.test(l.textContent)).length };
+    })()`);
+    assert(list.drawn > 1, "offline, the Library lists puzzles: " + JSON.stringify(list));
+    assert(list.unsaved === 0, "every puzzle listed offline is a saved one: " + JSON.stringify(list));
+    assert(list.drawn + list.below === ready, `every saved puzzle but the finished one is listed: ${list.drawn}+${list.below} vs ${ready}`);
+
+    // One that is not already open: it opens and is playable.
+    const before = await ev("document.getElementById('puzzle-title').textContent");
+    const tapped = await ev("(() => { const b = document.querySelector('#picker-list li:not(.current) button'); if (b) b.click(); return !!b; })()");
+    assert(tapped, "offline, the Library has a saved puzzle besides the open one");
+    const opened = await until(`document.getElementById('puzzle-title').textContent !== ${JSON.stringify(before)}
+      && document.querySelectorAll('#grid .cell, #grid rect, #grid td').length > 0
+      && document.querySelectorAll('.clue-list li').length > 0
+      && document.getElementById('puzzle-title').textContent`, 20000);
+    assert(opened, "a saved puzzle opens offline with its grid and clues: " + await ev("document.getElementById('puzzle-title').textContent"));
+
+    // ---- 5. (last: its stand-ins push every real puzzle out of the cache) the worker's cap deletes the oldest files, but never one the page
     // marks as having progress (Paul 10-30: "it doesn't seem to delete old
     // puzzles"). Fill the cache past the cap with stand-ins, protect the oldest.
     const capped = await ev(`(async () => {
@@ -115,31 +142,6 @@ const assert = (ok, msg) => { if (!ok) fails.push(msg); };
     assert(capped.kept, "...but keeps a puzzle with progress even when it is the oldest");
     assert(capped.dropped, "...and a dropped file is really deleted: " + JSON.stringify(capped));
     assert(!capped.oldest, "...the oldest unprotected files are the ones retired");
-
-    // ---- 4. no network
-    await network(false);
-    await goto("/");
-    await ev("document.querySelector('.tabbar a[data-tab=puzzles]').click()");
-    const note = await until("/offline/.test(document.getElementById('picker-note').textContent) && document.getElementById('picker-note').textContent", 20000);
-    assert(note && note.includes(`${second} puzzles saved on this device`), "offline, the Library says it lists the saved puzzles: " + note);
-    const list = await ev(`(() => {
-      const li = [...document.querySelectorAll('#picker-list li')];
-      const below = Number((document.getElementById('picker-more').textContent.match(/(\\d+) more match/) || [0, 0])[1]);
-      return { drawn: li.length, below, unsaved: li.filter((l) => !/saved offline/.test(l.textContent)).length };
-    })()`);
-    assert(list.drawn > 1, "offline, the Library lists puzzles: " + JSON.stringify(list));
-    assert(list.unsaved === 0, "every puzzle listed offline is a saved one: " + JSON.stringify(list));
-    assert(list.drawn + list.below === second, `every saved puzzle is listed: ${list.drawn}+${list.below} vs ${second}`);
-
-    // One that is not already open: it opens and is playable.
-    const before = await ev("document.getElementById('puzzle-title').textContent");
-    const tapped = await ev("(() => { const b = document.querySelector('#picker-list li:not(.current) button'); if (b) b.click(); return !!b; })()");
-    assert(tapped, "offline, the Library has a saved puzzle besides the open one");
-    const opened = await until(`document.getElementById('puzzle-title').textContent !== ${JSON.stringify(before)}
-      && document.querySelectorAll('#grid .cell, #grid rect, #grid td').length > 0
-      && document.querySelectorAll('.clue-list li').length > 0
-      && document.getElementById('puzzle-title').textContent`, 20000);
-    assert(opened, "a saved puzzle opens offline with its grid and clues: " + await ev("document.getElementById('puzzle-title').textContent"));
   });
   if (!ran) return;
   if (fails.length) { fails.forEach((f) => console.log("FAIL: " + f)); process.exit(1); }
