@@ -117,7 +117,10 @@ AFTER_COMMIT_ROWS = 2  # re-judge this many rows after an annotate-code commit (
 REGRESS = 0.10
 SMALL_SESSIONS = 0.5  # a window whose sessions hold under this x the usual clues (redo of a few hints a puzzle)
                       # pays the fixed start-up of a session over fewer clues: its s/clue says nothing of the code
-USUAL_ROWS = 20       # the rows whose median clues/session is "usual"
+UNBAGGED_SESSIONS = 20  # a row of at least this many sessions...
+UNBAGGED_CLUES = 5      # ...writing under this many clues each wakes the room (unbagged)
+UNBAGGED_AGAIN_H = 3    # and again after this long if it goes on
+USUAL_ROWS = 20      # the rows whose median clues/session is "usual"
 NOISE_SIGMAS = 2      # the best of a noisy series is biased low: a rise must also clear 2 sigma of the rolling levels
 COOLDOWN_H = 1        # was 4
 # Payback gate: wake when fixing the top cause is expected to save more than the fix costs.
@@ -632,6 +635,24 @@ def work_order(reason, facts, rows, commit):
     return "\n".join(lines)[:2400]
 
 
+def unbagged(rows, state, now):
+    """The wake text when the newest row's sessions wrote a few clues each, else None. A bag holds
+    ~30 clues and a whole puzzle as many, so such a row means tails are running one a session:
+    12-21 that went on for six hours at four times the cost a clue, and should_wake called it
+    "small redo sessions, not comparable". Needs no baseline, so a code commit never resets it."""
+    row = rows[-1] if rows else {}
+    n = row.get("sessions") or 0
+    if n < UNBAGGED_SESSIONS or per_session([row]) >= UNBAGGED_CLUES:
+        return None
+    told = state.get("unbagged")
+    if told and (now - parse(told)).total_seconds() < UNBAGGED_AGAIN_H * 3600:
+        return None
+    return (f"The burn is not bagging: its last {n} sessions wrote {row.get('clues')} clues, "
+            f"{per_session([row]):.1f} each against ~30 in a bag, at ${row.get('cost_per_clue') or 0:.3f}/clue.\n"
+            "Find why the puzzles it is running are not bagged (tools/clue_bag.py --tails and --due on ids "
+            "from .prereset.log, in the burn's own tree) and fix it now; do not wait to be asked.")
+
+
 def decide(dry_run=False, now=None):
     now = now or now_utc()
     rows = read_ledger()
@@ -641,6 +662,19 @@ def decide(dry_run=False, now=None):
         state = json.loads(STATE.read_text())
     except (OSError, ValueError):
         pass
+    text = unbagged(rows, state, now)
+    if text and dry_run:
+        print("annotate ledger: WOULD WAKE (dry run)\n" + text)
+        return 0
+    if text:
+        rc = wake_room.wake(text, WAKE_ROOM, quiet=False)
+        if rc:
+            print(f"annotate ledger: wake.sh exited {rc}; nothing recorded")
+            return rc
+        STATE.parent.mkdir(parents=True, exist_ok=True)
+        STATE.write_text(json.dumps({**state, "unbagged": now.isoformat(timespec="seconds")}, indent=1) + "\n")
+        print("annotate ledger: woke the room (sessions of a few clues each)")
+        return 0
     reason, facts = should_wake(rows, commit[1], state, now, read_no_lever())
     if not reason:
         print(f"annotate ledger: no wake - {facts}")
@@ -661,7 +695,8 @@ def decide(dry_run=False, now=None):
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps({"woken": now.isoformat(timespec="seconds"), "top": top,
                                  "reason": reason, "commit": commit[1],
-                                 "wall": facts["cur_wall"]}, indent=1) + "\n")
+                                 "wall": facts["cur_wall"],
+                                 **({"unbagged": state["unbagged"]} if "unbagged" in state else {})}, indent=1) + "\n")
     print(f"annotate ledger: woke the room ({reason})")
     return 0
 

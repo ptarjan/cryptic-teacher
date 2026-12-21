@@ -61,6 +61,16 @@ redo = dict(bad[-1], sessions=25)
 check(L.should_wake(flat[:5] + [redo], None, quiet, now)[0], None,
       "a run of small redo sessions (4 clues each against 10) is not a slowdown")
 
+# ...but many sessions of a clue or two each are tails running unbagged (12-21), whatever the baseline
+solo = dict(row(6, 0.057), sessions=322, clues=365)
+check("not bagging" in (L.unbagged(flat + [solo], {}, now) or ""), True, "322 sessions, 365 clues: wake")
+check(L.unbagged(flat + [dict(solo, clues=9000)], {}, now), None, "28 clues a session: quiet")
+check(L.unbagged(flat + [dict(solo, sessions=5, clues=6)], {}, now), None, "five small sessions: quiet")
+check(L.unbagged([], {}, now), None, "no rows: quiet")
+hours_ago = lambda h: {"unbagged": (now - datetime.timedelta(hours=h)).isoformat()}
+check((L.unbagged([solo], hours_ago(1), now) is None, L.unbagged([solo], hours_ago(4), now) is None),
+      (True, False), "told an hour ago: quiet; still going four hours on: wake again")
+
 # 33% over best; the 0.010 rise is over 2 sigma (0.0094) of the six rolling levels
 worse = [row(i, 0.030) for i in range(1, 3)] + [row(i, 0.040) for i in range(3, 7)]
 check(L.should_wake(worse, None, quiet, now)[0] is not None, True, "rolling 33% over best: wake")
