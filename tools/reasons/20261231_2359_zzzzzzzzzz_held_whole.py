@@ -12,7 +12,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Page held for a clue its cached readers once showed cut, whole on today's rules, read again to file it"
-REREAD = "2026-12-20T23:59:00+00:00"  # PLACEHOLDER: the coordinator sets the cutoff at landing (UTC)
+REREAD = "2026-12-21T01:45:00+00:00"
 PAGES = frozenset(json.loads((Path(__file__).resolve().parent.parent / "data" / "held_whole_pages.json").read_text()))
 
 
