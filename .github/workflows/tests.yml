@@ -308,7 +308,24 @@ jobs:
         name: Build the corpus index
         run: |
           bash tools/cache_bg.sh wait restore rows shims
-          bash tools/ci_corpus_index.sh
+          bash tools/ci_corpus_index.sh 2>&1 | tee "$RUNNER_TEMP/index.log"
+      # A push that moves the code the index's rows are keyed by leaves every job that builds the index to
+      # make all ~111,000 (7 minutes), and the next push's too, until a deploy saves them, which waits for
+      # its own checks: so this job saves them as soon as it has made them.
+      - name: Ask whether the index's rows were made again
+        id: rows
+        run: |
+          made=$(sed -nE 's/.*row cache for [a-z_.]+: [0-9]+ rows, ([0-9]+) made.*/\1/p' "$RUNNER_TEMP/index.log" | sort -n | tail -n 1)
+          echo "most rows any of its maps made: ${made:-unknown}"
+          if [ "${made:-0}" -gt 5000 ]; then echo "cold=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Save the index's rows
+        if: ${{ steps.rows.outputs.cold == 'true' && github.ref == 'refs/heads/master' }}
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            .git/ct-rows.sqlite*
+            ~/.cache/cryptic-teacher/code_reach
+          key: row-cache-index-${{ github.sha }}
       # The passes of earlier pushes and of the nightly: read together, and only this
       # job's own kind is written, so neither overwrites the other's.
       - &push-passes
