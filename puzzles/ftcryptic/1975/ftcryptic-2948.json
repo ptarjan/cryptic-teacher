@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "EMPIRE",
    "1-down": "ENTRANCE",
@@ -46,8 +46,23 @@
    "28-across": "DALLIANCE",
    "29-across": "HALLOWED",
    "30-across": "CRUSOE"
+  },
+  "looked": {
+   "21-down": {
+    "answer": "SPILLS",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "FRITZ",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +76,47 @@
     "text": "Dominion of a politician In Ireland",
     "enumeration": "6"
    },
-   "solution": "EMPIRE"
+   "solution": "EMPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dominion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 25,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ireland",
+       "at": 28,
+       "gives": "EIRE",
+       "note": "Eire is the Irish-language name for Ireland"
+      },
+      {
+       "words": "a politician",
+       "at": 12,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irish politician holds sway over a territory.",
+     "definitionFit": "Both words can mean supreme rule, or the lands held under one ruler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dominion"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +130,31 @@
     "text": "Charm your way in",
     "enumeration": "8"
    },
-   "solution": "ENTRANCE"
+   "solution": "ENTRANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charm",
+      "at": 0,
+      "meaning": "a verb: to enchant or delight, stressed on the second syllable"
+     },
+     {
+      "text": "your way in",
+      "at": 6,
+      "meaning": "a noun: the door or gate you go through, stressed on the first syllable"
+     }
+    ],
+    "explanation": {
+     "surface": "Advice to get past the door by being delightful.",
+     "walkthrough": "The clue reads as one instruction. Split after the first word, and the two halves are spelt alike but stressed differently.",
+     "definitionFit": "To delight someone is this as a verb; a door or gateway is this as a noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Charm"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +168,45 @@
     "text": "Left a Northern Irish county town",
     "enumeration": "9"
    },
-   "solution": "PORTADOWN"
+   "solution": "PORTADOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "PORT",
+       "note": "port is the left-hand side of a ship"
+      },
+      {
+       "words": "a",
+       "at": 5
+      },
+      {
+       "words": "Northern Irish county",
+       "at": 7,
+       "gives": "DOWN",
+       "note": "Down is one of the six counties of Northern Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody departed from the main town of an Ulster county.",
+     "walkthrough": "'County town' is a set phrase for a county's chief town, but it must be split. The town is actually in County Armagh.",
+     "definitionFit": "It is a town in County Armagh, Northern Ireland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +220,30 @@
     "text": "Defeat for the party",
     "enumeration": "4"
    },
-   "solution": "ROUT"
+   "solution": "ROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defeat",
+      "at": 0,
+      "meaning": "an overwhelming loss, ending in disorderly flight"
+     },
+     {
+      "text": "the party",
+      "at": 11,
+      "meaning": "an old word for a large, fashionable evening gathering"
+     }
+    ],
+    "explanation": {
+     "surface": "A political party does badly at the polls.",
+     "walkthrough": "The party is social, not political: the word was used in the 18th and 19th centuries for a crowded evening reception.",
+     "definitionFit": "It is a crushing loss in battle, and also an old name for a large evening reception."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +257,47 @@
     "text": "Forecasts a long time in Fleet Street",
     "enumeration": "8"
    },
-   "solution": "PRESAGES"
+   "solution": "PRESAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forecasts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fleet Street",
+       "at": 25,
+       "gives": "PRESS",
+       "note": "Fleet Street in London was the home of Britain's national newspapers, so it stands for the press"
+      },
+      {
+       "words": "a long time",
+       "at": 10,
+       "gives": "AGE",
+       "note": "ages is an informal way to say a very long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has spent years predicting things for the newspapers.",
+     "definitionFit": "Each is a verb for foretelling what is to come, as omens do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Forecasts"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +311,48 @@
     "text": "No longer in business the Russian is about to become bored",
     "enumeration": "7"
    },
-   "solution": "RETIRED"
+   "solution": "RETIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No longer in business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 37,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Russian",
+       "at": 22,
+       "gives": "RED",
+       "note": "a red is a communist, so in Cold War usage a Soviet citizen"
+      },
+      {
+       "words": "to become bored",
+       "at": 43,
+       "gives": "TIRE",
+       "note": "to tire of something is to lose interest in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Russian whose firm has closed will soon have nothing to do.",
+     "walkthrough": "'About to' looks like 'on the point of', but 'about' works alone.",
+     "definitionFit": "Someone who has given up work on reaching pension age no longer runs a business."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +372,30 @@
      }
     ]
    },
-   "solution": "STARTPOINT"
+   "solution": "STARTPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Square One",
+      "at": 0,
+      "meaning": "the place you go back to when you must begin again"
+     },
+     {
+      "text": "in Devon",
+      "at": 11,
+      "meaning": "a headland on the south coast of this English county bears the name"
+     }
+    ],
+    "explanation": {
+     "surface": "The first square of a game is somewhere in south-west England.",
+     "walkthrough": "Devon is a county in south-west England. The headland there has a well-known lighthouse.",
+     "definitionFit": "Square one is where you begin; the same words name a headland in south Devon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Square"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +409,42 @@
     "text": "Amazing girl gets the horse to run",
     "enumeration": "5"
    },
-   "solution": "GRACE"
+   "solution": "GRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amazing girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the horse",
+       "at": 18,
+       "gives": "G",
+       "note": "gee is a child's word for a horse, taken here as the letter of that name"
+      },
+      {
+       "words": "to run",
+       "at": 28,
+       "gives": "RACE",
+       "note": "to compete in a contest of speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remarkable young woman makes a horse gallop.",
+     "walkthrough": "'Amazing' points to the title of a well-known hymn, which happens to contain a girl's name.",
+     "definitionFit": "The hymn 'Amazing ...' is completed by this girl's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Amazing"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +458,31 @@
     "text": "The model we should not miss",
     "enumeration": "6"
    },
-   "solution": "SITTER"
+   "solution": "SITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The model",
+      "at": 0,
+      "meaning": "a person who poses for an artist"
+     },
+     {
+      "text": "we should not miss",
+      "at": 10,
+      "meaning": "in sport, a very easy shot or catch"
+     }
+    ],
+    "explanation": {
+     "surface": "A fashion model is someone everyone ought to see.",
+     "walkthrough": "'Miss' suggests failing to see someone. In British sporting slang the word means an easy chance at goal or an easy catch.",
+     "definitionFit": "An artist's model poses in a chair; in sport the word is slang for a chance too easy to fail at."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "miss"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +496,40 @@
     "text": "To catch her is comparatively low",
     "enumeration": "6"
    },
-   "solution": "NETHER"
+   "solution": "NETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comparatively low",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To catch",
+       "at": 0,
+       "gives": "NET",
+       "note": "to net a fish is to catch it"
+      },
+      {
+       "words": "her",
+       "at": 9,
+       "gives": "HER"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trapping a woman is a rather mean thing to do.",
+     "walkthrough": "'Comparatively' signals a comparative form: the word is by origin 'lower', as in the regions of the underworld.",
+     "definitionFit": "It is an old word for 'lower', as in the lower regions or lower garments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "low"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,10 +540,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "\"Sagacious, bold, and of wit \"(Dryden)",
+    "text": "\"Sagacious, bold, and — of wit\" (Dryden)",
     "enumeration": "9"
    },
-   "solution": "TURBULENT"
+   "solution": "TURBULENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Sagacious, bold, and — of wit\" (Dryden)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Sagacious, bold, and — of wit\" (Dryden)",
+       "at": 0,
+       "note": "a line from Dryden's satire Absalom and Achitophel with one word left out: supply the missing adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet sums up a clever, daring character.",
+     "walkthrough": "This is a quotation clue, common in older British puzzles: no wordplay, only a gap to fill. The line describes Achitophel, Dryden's portrait of the Earl of Shaftesbury.",
+     "definitionFit": "It is the word Dryden wrote in the gap, meaning restless and unruly."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -218,10 +580,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "Separately at about face I value",
+    "text": "Separately at about face value",
     "enumeration": "5"
    },
-   "solution": "APART"
+   "solution": "APART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Separately",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at",
+       "at": 11
+      },
+      {
+       "words": "face value",
+       "at": 20,
+       "gives": "PAR",
+       "note": "par is the nominal or face value of a share or bond"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Items are priced one by one at roughly their nominal worth.",
+     "walkthrough": "'At about face value' reads as an approximate price; here 'about' means around.",
+     "definitionFit": "Things kept separately are kept at a distance from one another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +636,31 @@
     "text": "Not at home, but the killer makes it with his victim",
     "enumeration": "4"
    },
-   "solution": "AWAY"
+   "solution": "AWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not at home",
+      "at": 0,
+      "meaning": "out of the house, or playing on an opponent's ground"
+     },
+     {
+      "text": "the killer makes it with his victim",
+      "at": 17,
+      "meaning": "'it' is the word to put between 'makes' and 'with' to give an old phrase for killing someone"
+     }
+    ],
+    "explanation": {
+     "surface": "A murderer is out, having struck up a relationship with the person killed.",
+     "walkthrough": "In the second half 'it' stands for the answer itself: put it between 'makes' and 'with' and you have a phrase for doing someone in.",
+     "definitionFit": "Someone out of the house is this; and to make this with a person is to murder them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "makes"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +680,42 @@
      }
     ]
    },
-   "solution": "THERETHERE"
+   "solution": "THERETHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expresses sympathy",
+      "at": 0,
+      "note": "the clue describes what a speaker does; the entry is the soothing words spoken"
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "more than once",
+       "at": 19,
+       "note": "more than once tells you to write the same thing again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in that place",
+       "at": 34,
+       "gives": "THERE",
+       "note": "there means in that place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind person keeps offering condolences at one particular spot.",
+     "definitionFit": "These are the soothing words you murmur to comfort someone who is upset."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,6 +728,40 @@
    "clue": {
     "text": "A voice to bury in musical entr'acte",
     "enumeration": "10"
+   },
+   "solution": "INTERMEZZO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical entr'acte",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to bury",
+       "at": 8,
+       "gives": "INTER",
+       "note": "to inter is to put a body in a grave"
+      },
+      {
+       "words": "A voice",
+       "at": 0,
+       "gives": "MEZZO",
+       "note": "a mezzo is a female singing voice between soprano and contralto"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer's voice is to be drowned out by the music between acts.",
+     "definitionFit": "It is a short piece of music played between the acts of an opera or play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bury"
+    }
    }
   },
   {
@@ -282,7 +776,35 @@
     "text": "Bingo is just nothing to him",
     "enumeration": "7"
    },
-   "solution": "CROONER"
+   "solution": "CROONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bingo is just nothing to him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bingo is just nothing to him",
+       "at": 0,
+       "note": "take the nought off the end of the game and a famous singer's first name is left, so think of his line of work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has no interest at all in a popular numbers game.",
+     "walkthrough": "The game is a blind: without its 'nothing', the O, it leaves Bing, as in Bing Crosby, the American singer of 'White Christmas'.",
+     "definitionFit": "Bing Crosby was the most famous singer of soft, sentimental ballads into a microphone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bingo"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +824,31 @@
      }
     ]
    },
-   "solution": "DROPIN"
+   "solution": "DROPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To make a casual visit",
+      "at": 0,
+      "meaning": "to call on someone informally, without an appointment"
+     },
+     {
+      "text": "to the ocean is infinitesimal",
+      "at": 23,
+      "meaning": "think of the idiom for a tiny amount compared with the whole, whose last two words are 'the ocean'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone thinks a quick trip to the seaside is a trifling matter.",
+     "walkthrough": "The second half needs the clue's own 'the ocean' to complete the idiom for a negligible contribution.",
+     "definitionFit": "To call round informally is this; and followed by 'the ocean' it is an idiom for a negligible amount."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "infinitesimal"
+    }
+   }
   },
   {
    "number": 17,
@@ -321,6 +867,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "IDLEHANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ripe, we are told, for devilish employment",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on strike",
+       "at": 8,
+       "gives": "IDLE",
+       "note": "workers on strike are doing no work"
+      },
+      {
+       "words": "Workers",
+       "at": 0,
+       "gives": "HANDS",
+       "note": "hands are manual workers, as in factory or farm hands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strikers are said to be ready for some wicked new job.",
+     "walkthrough": "'We are told' points to a proverb, not to a sound: the devil finds work for such people to do.",
+     "definitionFit": "According to the proverb, the devil finds work for these to do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "told"
+    }
    }
   },
   {
@@ -335,7 +917,39 @@
     "text": "The same dept might break up in panic",
     "enumeration": "8"
    },
-   "solution": "STAMPEDE"
+   "solution": "STAMPEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "panic",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might break up",
+       "at": 14,
+       "note": "breaking something up scatters its parts, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "same dept",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office department could fall apart in alarm.",
+     "definitionFit": "It is a sudden frightened rush by a herd or crowd."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 19,
@@ -355,7 +969,31 @@
      }
     ]
    },
-   "solution": "INGEAR"
+   "solution": "INGEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All dressed up",
+      "at": 0,
+      "meaning": "gear is an informal word for clothes, so this is wearing one's outfit"
+     },
+     {
+      "text": "ready to drive off",
+      "at": 19,
+      "meaning": "said of a car with its transmission engaged, about to move"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone in their smartest clothes is about to leave by car.",
+     "walkthrough": "The whole clue runs together as one scene, but each half stands alone: one is about clothes, the other about a car.",
+     "definitionFit": "Gear is slang for clothes, so it can mean wearing them; a car with its transmission engaged can move away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dressed"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,7 +1007,58 @@
     "text": "What is left is due to the rising river",
     "enumeration": "7"
    },
-   "solution": "RESIDUE"
+   "solution": "RESIDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What is left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 20,
+       "note": "to signals that one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 27,
+         "note": "in a down entry, rising means the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 34,
+         "gives": "ISER",
+         "note": "the Iser is a river of Bohemia, and an old spelling of Munich's Isar, as in Campbell's poem 'Hohenlinden'"
+        }
+       ]
+      },
+      {
+       "words": "due",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flood water has left some debris behind.",
+     "walkthrough": "'Due to' looks like 'because of', but 'due' is only four letters' worth of the clue's workings: the river is the hard part.",
+     "definitionFit": "It is the remainder after the rest has been taken away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "due"
+    }
+   }
   },
   {
    "number": 21,
@@ -383,7 +1072,52 @@
     "text": "Undergarment that suits the bachelor to a T",
     "enumeration": "7"
    },
-   "solution": "SINGLET"
+   "solution": "SINGLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undergarment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "that suits",
+       "at": 13,
+       "note": "something that suits another thing goes with it, so the pieces are placed together"
+      },
+      {
+       "text": "to a",
+       "at": 37,
+       "note": "to a signals that something further is attached at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bachelor",
+       "at": 24,
+       "gives": "SINGLE",
+       "note": "a bachelor is unmarried"
+      },
+      {
+       "words": "T",
+       "at": 42
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unmarried man has found underwear that fits him perfectly.",
+     "walkthrough": "'To a T' is an idiom for 'perfectly', but here the T is simply a letter to add.",
+     "definitionFit": "It is a sleeveless vest, worn beneath a shirt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "T"
+    }
+   }
   },
   {
    "number": 21,
@@ -397,7 +1131,30 @@
     "text": "Upsets the lighters",
     "enumeration": "6"
    },
-   "solution": "SPILLS"
+   "solution": "SPILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upsets",
+      "at": 0,
+      "meaning": "a verb: knocks over, as with a glass of milk"
+     },
+     {
+      "text": "the lighters",
+      "at": 7,
+      "meaning": "thin strips of wood or twisted paper used to carry a flame to a candle or pipe"
+     }
+    ],
+    "explanation": {
+     "surface": "Something annoys the people with cigarette lighters.",
+     "walkthrough": "The lighters are neither barges nor pocket gadgets. They are the slips of wood or paper once kept in a jar by the fireplace.",
+     "definitionFit": "To upset a drink is to do this to it; and these are strips of wood or paper for lighting fires and pipes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lighters"
+    }
+   }
   },
   {
    "number": 22,
@@ -410,6 +1167,53 @@
    "clue": {
     "text": "The idiot gets up to surprise the scrubber",
     "enumeration": "6"
+   },
+   "solution": "LOOFAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the scrubber",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "gets up",
+         "at": 10,
+         "note": "in a down entry, getting up means the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The idiot",
+         "at": 0,
+         "gives": "FOOL",
+         "note": "a fool is a stupid person"
+        }
+       ]
+      },
+      {
+       "words": "surprise",
+       "at": 21,
+       "gives": "AH",
+       "note": "ah is an exclamation of surprise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stupid person rises to startle the cleaner.",
+     "walkthrough": "The scrubber looks like a person who cleans; it is a thing for the bath.",
+     "definitionFit": "It is the fibrous dried inside of a gourd, used for scrubbing the skin in the bath."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scrubber"
+    }
    }
   },
   {
@@ -424,7 +1228,65 @@
     "text": "One with dimness in the eye is full of hope",
     "enumeration": "10"
    },
-   "solution": "OPTIMISTIC"
+   "solution": "OPTIMISTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "full of hope",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the eye",
+       "at": 20,
+       "gives": "OPTIC",
+       "note": "optic is an old or humorous noun for the eye"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 4,
+         "note": "with joins one piece to the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "dimness",
+         "at": 9,
+         "gives": "MIST",
+         "note": "a mist blurs the view, making things dim"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person with failing sight stays cheerful about the future.",
+     "definitionFit": "Someone hopeful expects things to turn out well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 24,
@@ -438,7 +1300,30 @@
     "text": "Threefold attempt",
     "enumeration": "5"
    },
-   "solution": "TRIAL"
+   "solution": "TRIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Threefold",
+      "at": 0,
+      "meaning": "a rare adjective, chiefly from grammar, for a form that refers to three"
+     },
+     {
+      "text": "attempt",
+      "at": 10,
+      "meaning": "a try or test of something"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has had three goes at something.",
+     "walkthrough": "The first sense is rare: grammarians use it beside 'singular' and 'dual' for a form meaning three.",
+     "definitionFit": "A rare adjective for things in threes has the same spelling as the noun for a test or try."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Threefold"
+    }
+   }
   },
   {
    "number": 25,
@@ -452,7 +1337,44 @@
     "text": "There can be much difference in a friend",
     "enumeration": "4"
    },
-   "solution": "CHUM"
+   "solution": "CHUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a friend",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "There can be",
+       "at": 0,
+       "note": "there can be says that another version is possible"
+      },
+      {
+       "text": "difference in",
+       "at": 18,
+       "note": "a difference means the letters appear in a changed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "much",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two pals may turn out to be quite unalike.",
+     "definitionFit": "Both are everyday words for a pal or mate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "difference"
+    }
+   }
   },
   {
    "number": 26,
@@ -465,6 +1387,40 @@
    "clue": {
     "text": "A supporter found in happier circumstances",
     "enumeration": "4"
+   },
+   "solution": "PIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A supporter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 12,
+       "note": "found in tells you to look within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "happier circumstances",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan is now enjoying a better life.",
+     "walkthrough": "The supporter is not a fan but a structure.",
+     "definitionFit": "It is a pillar that holds up an arch or a bridge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supporter"
+    }
    }
   },
   {
@@ -478,6 +1434,34 @@
    "clue": {
     "text": "Tommy turns up in Germany",
     "enumeration": "5"
+   },
+   "solution": "FRITZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tommy turns up in Germany",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tommy turns up in Germany",
+       "at": 0,
+       "note": "Tommy is the nickname for a British private soldier, so think what his opposite number across the lines was called"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man or a British soldier called Tommy arrives in Germany.",
+     "walkthrough": "Tommy Atkins was the stock name for a British soldier. The clue asks for his German equivalent, not for a place he might visit.",
+     "definitionFit": "It is the British wartime nickname for a German soldier, the counterpart of Tommy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Tommy"
+    }
    }
   },
   {
@@ -489,10 +1473,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Himself the primrose path of treads\" (Hamlet)",
+    "text": "\"Himself the primrose path of — treads\" (Hamlet)",
     "enumeration": "9"
    },
-   "solution": "DALLIANCE"
+   "solution": "DALLIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Himself the primrose path of — treads\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Himself the primrose path of — treads\" (Hamlet)",
+       "at": 0,
+       "note": "Ophelia's words to her brother Laertes with one noun left out: supply the missing word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man strolls along a flowery path in Shakespeare's play.",
+     "walkthrough": "This is a quotation clue, common in older British puzzles: no wordplay, only a gap to fill. Ophelia is telling Laertes to follow his own strict advice.",
+     "definitionFit": "It is the word Shakespeare wrote in the gap, meaning amorous play or idle flirtation."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -506,7 +1516,41 @@
     "text": "Sacred greeting to the Benedict",
     "enumeration": "8"
    },
-   "solution": "HALLOWED"
+   "solution": "HALLOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sacred",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "greeting",
+       "at": 7,
+       "gives": "HALLO",
+       "note": "hallo is a spelling of hello"
+      },
+      {
+       "words": "the Benedict",
+       "at": 19,
+       "gives": "WED",
+       "note": "a benedict is a newly married man, from Benedick in Much Ado About Nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy salutation is offered to a monk or saint.",
+     "walkthrough": "'Sacred' makes Benedict look like a saint or monk. He is a confirmed bachelor who has finally married, after Shakespeare's Benedick.",
+     "definitionFit": "Both describe something holy or consecrated, like church ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Benedict"
+    }
+   }
   },
   {
    "number": 30,
@@ -520,7 +1564,47 @@
     "text": "There is nothing in the bottle for the castaway",
     "enumeration": "6"
    },
-   "solution": "CRUSOE"
+   "solution": "CRUSOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the castaway",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bottle",
+       "at": 20,
+       "gives": "CRUSE",
+       "note": "a cruse is an old word for a small jar or bottle, as in the Bible's widow's cruse of oil"
+      },
+      {
+       "words": "There is nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like a zero, or nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shipwrecked man finds his bottle empty.",
+     "definitionFit": "Daniel Defoe's Robinson is the best-known shipwrecked sailor in fiction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   }
  ]
 }
