@@ -59,6 +59,16 @@
     "answer": "AIRS",
     "sure": 98,
     "flag": false
+   },
+   "11-across": {
+    "answer": "CLUE",
+    "sure": 66,
+    "flag": true
+   },
+   "18-across": {
+    "answer": "OPENED",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -523,14 +533,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "What more do you want the outside?",
+    "text": "What more do you want than this?",
     "enumeration": "4"
    },
    "solution": "ELSE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'What more do you want the outside?'. The last two words have strayed in from a neighbouring clue, and no copy here shows the true wording.",
-    "clue": "What more do you want the outside?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What more do you want than this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What more do you want than this",
+       "at": 0,
+       "note": "the question asks for anything further, and one short word can stand in for 'more' after 'What'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like an exasperated remark to someone never satisfied. Take it as a question about language: which word could replace 'more' after 'What'?",
+     "definitionFit": "'What more do you want?' can be asked with this word in place of 'more', meaning in addition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
    }
   },
   {
@@ -913,14 +944,31 @@
    },
    "length": 6,
    "clue": {
-    "text": "Took the cork out and useful for the open went in first",
+    "text": "Took the cork out and went in first",
     "enumeration": "6"
    },
    "solution": "OPENED",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Took the cork out and useful for the open went in first'. The words 'useful for the open' have strayed in from 15-down, and no clean copy of this clue is held.",
-    "clue": "Took the cork out and useful for the open went in first",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Took the cork out",
+      "at": 0,
+      "meaning": "uncorked a bottle, ready to pour"
+     },
+     {
+      "text": "went in first",
+      "at": 22,
+      "meaning": "in cricket, was one of the two batsmen who start the innings"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The bottle and the going in look like one story, but the second half is about cricket, where a batsman 'goes in' when his turn comes to bat.",
+     "definitionFit": "Uncorking a bottle makes it ready to pour, and a cricketer who bats at the start of the innings does the same verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "went"
+    }
    }
   },
   {
@@ -1075,14 +1123,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "A North American lifeboats herb wrapped round the outside of a meat concoction",
+    "text": "A North American herb wrapped round the outside of a meat concoction",
     "enumeration": "7"
    },
    "solution": "SAUSAGE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A North American lifeboats herb wrapped round the outside of a meat concoction'. The word 'lifeboats' has strayed in from 19-down and breaks the wordplay; no clean copy is held.",
-    "clue": "A North American lifeboats herb wrapped round the outside of a meat concoction",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a meat concoction",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wrapped round the outside of",
+       "at": 22,
+       "note": "something wrapped round another thing encloses it, so one piece goes on both sides of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "herb",
+       "at": 17,
+       "gives": "SAGE",
+       "note": "sage is a herb used in cooking, often in stuffing"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "North American",
+         "at": 2,
+         "gives": "US",
+         "note": "US is the abbreviation for United States, used as an adjective for things from that country"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cooks a meat dish by coating it in a herb from across the Atlantic.",
+     "walkthrough": "'North American' seems to describe the herb, but the two are separate pieces. The herb is an ordinary kitchen one.",
+     "definitionFit": "It is minced and seasoned pork or beef, mixed together and packed in a skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "American"
+    }
    }
   },
   {
@@ -1174,14 +1267,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "Dress up that's a to an old fashioned handicap",
+    "text": "Dress up — that's a handicap",
     "enumeration": "4"
    },
    "solution": "EBOR",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Dress up that's a to an old fashioned handicap'. It is mixed up with 27-across; the York horse race gives the answer, but the true wording is not held.",
-    "clue": "Dress up that's a to an old fashioned handicap",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "handicap",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 6,
+       "note": "in a down clue the letters run down the grid, so going up means reading them from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dress",
+       "at": 0,
+       "gives": "ROBE",
+       "note": "to robe is to put clothes on, especially formal ones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Putting on smart clothes is a burden.",
+     "walkthrough": "'Dress up' reads as one phrase, but the two words do separate jobs. The handicap is a horse race, in which better horses carry more weight.",
+     "definitionFit": "It is a famous horse race run at York each August, with weights set to even the runners' chances."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "handicap"
+    }
    }
   },
   {
@@ -1279,7 +1402,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Dress up that's offer a greeting to, an old-fashioned handicap person in London",
+    "text": "Thus offer a greeting to an old-fashioned person in London",
     "enumeration": "4,6",
     "separators": [
      {
@@ -1289,10 +1412,45 @@
     ]
    },
    "solution": "SOHOSQUARE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Dress up that's offer a greeting to, an old-fashioned handicap person in London'. It is mixed up with 24-down ('Dress up that's', 'handicap'), and the true wording is not held.",
-    "clue": "Dress up that's offer a greeting to, an old-fashioned handicap person in London",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in London",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thus",
+       "at": 0,
+       "gives": "SO",
+       "note": "so means thus, or in this way"
+      },
+      {
+       "words": "offer a greeting to",
+       "at": 5,
+       "gives": "HO",
+       "note": "ho is a call used to hail someone or attract their attention"
+      },
+      {
+       "words": "an old-fashioned person",
+       "at": 25,
+       "gives": "SQUARE",
+       "note": "a square is slang for someone with conventional, out-of-date tastes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is how to say hello to a fogey in the capital.",
+     "walkthrough": "'In London' seems only to say where the greeting happens, but it is the whole definition: look for a place in the city.",
+     "definitionFit": "It is a garden square in the West End, just off Oxford Street, so it is found in the capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "person"
+    }
    }
   }
  ]
