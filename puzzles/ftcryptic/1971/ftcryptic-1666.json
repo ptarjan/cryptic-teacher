@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 17-down",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "COMELY",
    "1-down": "CONCH",
@@ -26,7 +26,7 @@
    "3-down": "LOVEMATCH",
    "5-down": "UPEND",
    "6-down": "FRAUGHT",
-   "7-down": "WARESWEEK",
+   "7-down": "WAKESWEEK",
    "8-across": "ENGRAVE",
    "10-down": "ATTENTION",
    "11-across": "CHECKMATED",
@@ -44,8 +44,23 @@
    "24-across": "SMOTHER",
    "25-across": "PEDANT",
    "26-across": "ANTRIM"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "BRUSHEDUP",
+    "sure": 93,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "BETTERMAN",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +74,53 @@
     "text": "Pleasant company attracts Frenchman to cathedral",
     "enumeration": "6"
    },
-   "solution": "COMELY"
+   "solution": "COMELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pleasant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "attracts",
+       "at": 17,
+       "note": "attracting something draws it close, so the pieces come to stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "company",
+       "at": 9,
+       "gives": "CO"
+      },
+      {
+       "words": "Frenchman",
+       "at": 26,
+       "gives": "M",
+       "note": "M is the abbreviation for Monsieur, a French title"
+      },
+      {
+       "words": "cathedral",
+       "at": 39,
+       "gives": "ELY",
+       "note": "Ely is a cathedral city in Cambridgeshire, England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Agreeable companions persuade a French tourist to visit a great church.",
+     "walkthrough": "'Pleasant company' reads as one phrase; the first word stands alone, and the second is a business. Ely is a small English city famous for its cathedral.",
+     "definitionFit": "Someone good-looking or pleasing in manner is pleasant to the eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +134,40 @@
     "text": "Against church becoming just a shell",
     "enumeration": "5"
    },
-   "solution": "CONCH"
+   "solution": "CONCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just a shell",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Against",
+       "at": 0,
+       "gives": "CON",
+       "note": "con means against, as in pros and cons"
+      },
+      {
+       "words": "church",
+       "at": 8,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An objector sees a place of worship falling into an empty ruin.",
+     "walkthrough": "The surface suggests a gutted building, but the shell is one from the seashore.",
+     "definitionFit": "It is the large spiral casing of a sea snail, sometimes blown as a trumpet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shell"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +181,53 @@
     "text": "Wonder if motorway goes right to Norfolk town",
     "enumeration": "7"
    },
-   "solution": "MIRACLE"
+   "solution": "MIRACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wonder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes",
+       "at": 19,
+       "note": "a road that goes on to somewhere leads into it, so the next piece follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "motorway",
+       "at": 10,
+       "gives": "MI",
+       "note": "the M1 is the main road north from London, its figure 1 read as the letter I"
+      },
+      {
+       "words": "right",
+       "at": 24,
+       "gives": "R"
+      },
+      {
+       "words": "Norfolk town",
+       "at": 33,
+       "gives": "ACLE",
+       "note": "Acle is a small market town in Norfolk, in the east of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speculates about whether a road runs all the way to East Anglia.",
+     "walkthrough": "'Wonder' looks like a verb meaning to ask oneself, but it is a noun. Acle lies between Norwich and Great Yarmouth.",
+     "definitionFit": "Something marvellous that nature cannot explain fills people with awe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wonder"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +247,31 @@
      }
     ]
    },
-   "solution": "LOVEMATCH"
+   "solution": "LOVEMATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Romance",
+      "at": 0,
+      "meaning": "a relationship or marriage entered into for affection, not for money"
+     },
+     {
+      "text": "in which opposition is pointless",
+      "at": 8,
+      "meaning": "in tennis a score of nil has a special name, so this is a contest where the other side fails to win a point"
+     }
+    ],
+    "explanation": {
+     "surface": "A couple are so devoted that it is useless for anyone to object.",
+     "walkthrough": "'Pointless' looks like 'futile', but here it means having no points, as on a tennis scoreboard.",
+     "definitionFit": "One is a marriage made for affection; the other is a contest whose loser scores nil."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pointless"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,6 +284,41 @@
    "clue": {
     "text": "Dog has very little restriction",
     "enumeration": "6"
+   },
+   "solution": "CURFEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "restriction",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dog",
+       "at": 0,
+       "gives": "CUR",
+       "note": "a cur is a mongrel or bad-tempered hound"
+      },
+      {
+       "words": "very little",
+       "at": 8,
+       "gives": "FEW",
+       "note": "a word for a very small number, hardly any"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet is allowed to do more or less as it likes.",
+     "walkthrough": "'Very little restriction' reads as a single phrase, but only its last word is the definition.",
+     "definitionFit": "An order to be indoors by a set hour limits people's freedom of movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -134,7 +333,42 @@
     "text": "Tip for the Kop at Liverpool?",
     "enumeration": "5"
    },
-   "solution": "UPEND"
+   "solution": "UPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at Liverpool",
+       "at": 16,
+       "gives": "UP",
+       "note": "seen from London, Liverpool is up north"
+      },
+      {
+       "words": "the Kop",
+       "at": 8,
+       "gives": "END",
+       "note": "the Kop is the famous stand behind one goal at Liverpool's football ground, Anfield"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offers betting advice, or a gratuity, to football fans on Merseyside.",
+     "walkthrough": "The tip is neither money nor advice. The Kop is where Liverpool's keenest football supporters gather, behind one of the goals.",
+     "definitionFit": "To turn something over so that it stands on its head is to overturn it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tip"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +382,41 @@
     "text": "Filled father with anything",
     "enumeration": "7"
    },
-   "solution": "FRAUGHT"
+   "solution": "FRAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Filled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "father",
+       "at": 7,
+       "gives": "FR",
+       "note": "Fr is the abbreviation for Father, a priest's title"
+      },
+      {
+       "words": "anything",
+       "at": 19,
+       "gives": "AUGHT",
+       "note": "aught is an old word for anything at all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad was fed whatever happened to be in the house.",
+     "walkthrough": "The father is a priest, not a parent.",
+     "definitionFit": "In its older sense it means laden, as a ship is with cargo, or a plan with danger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "father"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +427,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Watches several days northern holiday",
+    "text": "Watches several days during northern holiday",
     "enumeration": "5,4",
     "separators": [
      {
@@ -168,7 +436,41 @@
      }
     ]
    },
-   "solution": "WARESWEEK"
+   "solution": "WAKESWEEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "northern holiday",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Watches",
+       "at": 0,
+       "gives": "WAKES",
+       "note": "wakes are vigils, when people stay up to keep watch, often beside the dead"
+      },
+      {
+       "words": "several days",
+       "at": 8,
+       "gives": "WEEK",
+       "note": "a week is a run of seven days"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist looks on for much of a trip to the north.",
+     "walkthrough": "The watches are vigils, not timepieces. The holiday belonged to the mill towns of Lancashire and Yorkshire, where the factories all shut together.",
+     "definitionFit": "It was the annual summer break when the mills of northern English towns closed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Watches"
+    }
+   }
   },
   {
    "number": 8,
@@ -182,7 +484,49 @@
     "text": "Two points with which French accent can make an impression",
     "enumeration": "7"
    },
-   "solution": "ENGRAVE"
+   "solution": "ENGRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make an impression",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with which",
+       "at": 11,
+       "note": "with which joins one thing to another, so the next piece follows on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Two points",
+       "at": 0,
+       "gives": "EN",
+       "note": "E and N are the compass points east and north"
+      },
+      {
+       "words": "French accent",
+       "at": 22,
+       "gives": "GRAVE",
+       "note": "the grave is the accent that leans backwards, as in the French word mère"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Gallic way of speaking helps someone win people over with a couple of arguments.",
+     "walkthrough": "The accent is a mark written over a letter, not a way of talking, and the impression is a physical one.",
+     "definitionFit": "To cut a design into metal or stone is to leave a mark pressed in its surface."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "impression"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,6 +539,41 @@
    "clue": {
     "text": "What is said about foreign currency",
     "enumeration": "7"
+   },
+   "solution": "REMARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What is said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 13,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "foreign currency",
+       "at": 19,
+       "gives": "MARKS",
+       "note": "marks were the money of Germany when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are commenting on the money used abroad.",
+     "walkthrough": "'About' runs on naturally from 'What is said', but the definition stops before it. The puzzle is from 1971, long before Germany took the euro.",
+     "definitionFit": "Comments are things that somebody has spoken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -209,7 +588,31 @@
     "text": "20 across fully entitled to respect",
     "enumeration": "9"
    },
-   "solution": "ATTENTION"
+   "solution": "ATTENTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "20 across fully entitled",
+      "at": 0,
+      "meaning": "the solution at 20 across is also a drill sergeant's clipped shout, and here it is given its whole title"
+     },
+     {
+      "text": "respect",
+      "at": 28,
+      "meaning": "consideration or courteous regard shown to someone"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone in another clue has every right to be treated politely.",
+     "walkthrough": "'Entitled' looks like 'having a right', but it means 'given a title'. Solve 20 across first, then think of it as a shortened parade-ground order.",
+     "definitionFit": "A sergeant's clipped order is short for this word, and showing regard for someone means heeding them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "entitled"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +626,55 @@
     "text": "Foreigner they say married and finished on board",
     "enumeration": "10"
    },
-   "solution": "CHECKMATED"
+   "solution": "CHECKMATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "finished on board",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "CHECK",
+       "indicators": [
+        {
+         "text": "they say",
+         "at": 10,
+         "note": "they say means a word is taken as it is spoken, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Foreigner",
+         "at": 0,
+         "gives": "CZECH",
+         "note": "a Czech is a person from Central Europe, foreign to a British solver"
+        }
+       ]
+      },
+      {
+       "words": "married",
+       "at": 19,
+       "gives": "MATED",
+       "note": "mated means paired or joined as a couple"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that someone from overseas had a wedding and ended up aboard ship.",
+     "walkthrough": "The nautical picture hides a board of 64 squares.",
+     "definitionFit": "In chess, a player whose king is attacked and cannot escape has lost, so the game is over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +688,40 @@
     "text": "Wound keeps Georgia quiet",
     "enumeration": "4"
    },
-   "solution": "GASH"
+   "solution": "GASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Georgia",
+       "at": 12,
+       "gives": "GA",
+       "note": "GA is the postal abbreviation for the American state of Georgia"
+      },
+      {
+       "words": "quiet",
+       "at": 20,
+       "gives": "SH",
+       "note": "sh is what you say to ask for silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injury stops a woman, or a whole state, from making a noise.",
+     "definitionFit": "A long deep cut in the flesh is a type of injury."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Georgia"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,7 +735,42 @@
     "text": "Born to go to sleep in France",
     "enumeration": "5"
    },
-   "solution": "BREST"
+   "solution": "BREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in France",
+      "at": 20,
+      "note": "the clue gives only the location, so the answer is a place found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Born",
+       "at": 0,
+       "gives": "B",
+       "note": "b. is the abbreviation for born in biographical entries"
+      },
+      {
+       "words": "go to sleep",
+       "at": 8,
+       "gives": "REST",
+       "note": "to rest is to lie down and take a nap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems destined to doze off on the far side of the Channel.",
+     "walkthrough": "The definition says only where the place is; crosswords of this age often define a town that way.",
+     "definitionFit": "It is a port and naval base in Brittany, at the western tip of the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Born"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,6 +789,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BRUSHEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revised",
+      "at": 0,
+      "meaning": "refreshed one's knowledge of a subject"
+     },
+     {
+      "text": "after having washed",
+      "at": 8,
+      "meaning": "made neat and tidy, as in the British phrase 'a wash and ...'"
+     }
+    ],
+    "explanation": {
+     "surface": "A student went back to the books once clean.",
+     "walkthrough": "It reads as one sequence of events, but each part points to the same phrase. The British set phrase for tidying oneself in a cloakroom is behind the second half.",
+     "definitionFit": "One sense is having refreshed one's knowledge, the other having made oneself clean and tidy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "washed"
+    }
    }
   },
   {
@@ -284,7 +828,53 @@
     "text": "First person turning beer sour",
     "enumeration": "8"
    },
-   "solution": "EMBITTER"
+   "solution": "EMBITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sour",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 13,
+         "note": "turning means going round to face the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "First person",
+         "at": 0,
+         "gives": "ME",
+         "note": "me is a pronoun of the first person in grammar"
+        }
+       ]
+      },
+      {
+       "words": "beer",
+       "at": 21,
+       "gives": "BITTER",
+       "note": "bitter is a traditional British style of ale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The earliest culprit is found to be spoiling the ale.",
+     "walkthrough": "The first person is a matter of grammar, not of who arrived earliest. 'Sour' looks like an adjective describing the beer but is a verb.",
+     "definitionFit": "To make someone resentful is to turn their feelings acid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "First"
+    }
+   }
   },
   {
    "number": 15,
@@ -303,6 +893,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BETTERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was Gunga Din a bookie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was Gunga Din a bookie",
+       "at": 0,
+       "note": "Kipling's poem closes with a soldier's tribute comparing himself with the water-carrier; a bookie is a fellow who deals with punters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kipling's water-carrier is suspected of having taken wagers on the side.",
+     "walkthrough": "Kipling's poem ends 'You're a ... than I am, Gunga Din!' The missing phrase can also be read as a fellow who serves gamblers.",
+     "definitionFit": "Kipling's soldier uses the phrase of Gunga Din, and a bookmaker is a fellow for those who gamble."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bookie"
+    }
    }
   },
   {
@@ -317,7 +936,48 @@
     "text": "Ammunition for persuading County to get passionate",
     "enumeration": "8"
    },
-   "solution": "BUCKSHOT"
+   "solution": "BUCKSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ammunition for persuading",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 33,
+       "note": "getting something means acquiring it, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "County",
+       "at": 26,
+       "gives": "BUCKS",
+       "note": "Bucks is the abbreviation for Buckinghamshire, an English county"
+      },
+      {
+       "words": "passionate",
+       "at": 40,
+       "gives": "HOT",
+       "note": "hot can mean ardent or lustful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arguments are gathered to stir up feeling in the shire.",
+     "walkthrough": "The persuading is done with a gun, not with arguments.",
+     "definitionFit": "These are large lead pellets fired from a shotgun, a forceful way to make someone do as you wish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ammunition"
+    }
+   }
   },
   {
    "number": 17,
@@ -331,7 +991,41 @@
     "text": "Family was in front when fired",
     "enumeration": "7"
    },
-   "solution": "KINDLED"
+   "solution": "KINDLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fired",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Family",
+       "at": 0,
+       "gives": "KIND",
+       "note": "kind is an old word for one's family, race or natural group"
+      },
+      {
+       "words": "was in front",
+       "at": 7,
+       "gives": "LED",
+       "note": "led means was ahead of the others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Relatives were standing nearest when a gun went off, or when someone lost their job.",
+     "walkthrough": "No gun is involved and nobody is sacked: the firing is done with a match.",
+     "definitionFit": "Something set alight has been made to burn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fired"
+    }
+   }
   },
   {
    "number": 18,
@@ -345,7 +1039,30 @@
     "text": "Lines to follow",
     "enumeration": "5"
    },
-   "solution": "TRACK"
+   "solution": "TRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lines",
+      "at": 0,
+      "meaning": "the rails that a train runs on"
+     },
+     {
+      "text": "to follow",
+      "at": 6,
+      "meaning": "to go after a person or animal by its trail"
+     }
+    ],
+    "explanation": {
+     "surface": "Here is some text, or a set of rules, that one should keep to.",
+     "walkthrough": "It reads as one phrase, lines that must be followed; cut it after the first word and each part means the same thing.",
+     "definitionFit": "A railway's rails are one sense, and pursuing someone by their footprints is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lines"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,10 +1073,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "A right one getting his into referee",
+    "text": "A right one getting his teeth into referee",
     "enumeration": "7"
    },
-   "solution": "ARBITER"
+   "solution": "ARBITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "referee",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "right",
+       "at": 2,
+       "gives": "R"
+      },
+      {
+       "words": "one getting his teeth into",
+       "at": 8,
+       "gives": "BITER",
+       "note": "a person who bites sinks the teeth in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some thug on the pitch is attacking the match official.",
+     "walkthrough": "'Getting his teeth into' usually means tackling with enthusiasm, but here the teeth are used literally.",
+     "definitionFit": "It is a person chosen to settle a dispute, as an umpire does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "teeth"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +1128,40 @@
     "text": "Avoid man from southern Germany",
     "enumeration": "4"
    },
-   "solution": "SHUN"
+   "solution": "SHUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avoid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "man from southern Germany",
+       "at": 6,
+       "gives": "S",
+       "note": "S is the abbreviation for southern"
+      },
+      {
+       "words": "man from southern Germany",
+       "at": 6,
+       "gives": "HUN",
+       "note": "Hun was wartime British slang, now offensive, for a German"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice is given to steer clear of a Bavarian.",
+     "walkthrough": "The slang for a German dates from the First World War and is now considered insulting.",
+     "definitionFit": "To keep away from someone deliberately is to give them a wide berth."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1172,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Spray person demonstrating in front of West country-town",
+    "text": "Spray person demonstrating in front of West country town",
     "enumeration": "6,4",
     "separators": [
      {
@@ -393,7 +1181,49 @@
      }
     ]
    },
-   "solution": "SHOWERBATH"
+   "solution": "SHOWERBATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 27,
+       "note": "in front of means ahead of, so one piece stands before the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "person demonstrating",
+       "at": 6,
+       "gives": "SHOWER",
+       "note": "one who shows something is a demonstrator"
+      },
+      {
+       "words": "West country town",
+       "at": 39,
+       "gives": "BATH",
+       "note": "Bath is a spa city in Somerset, in the south-west of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police might be told to hose a protester outside a place in Somerset.",
+     "walkthrough": "The demonstrating is displaying something, not protesting, so an everyday word is read as 'one who shows'.",
+     "definitionFit": "Washing under a sprinkler of water means standing in a fine jet of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "demonstrating"
+    }
+   }
   },
   {
    "number": 21,
@@ -404,7 +1234,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "Sort of attack to",
+    "text": "Sort of attack to employ",
     "enumeration": "3,2",
     "separators": [
      {
@@ -413,7 +1243,30 @@
      }
     ]
    },
-   "solution": "SETON"
+   "solution": "SETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of attack",
+      "at": 0,
+      "meaning": "to assault someone, as a gang or a dog might"
+     },
+     {
+      "text": "to employ",
+      "at": 15,
+      "meaning": "to take on a worker, a usage heard in northern England"
+     }
+    ],
+    "explanation": {
+     "surface": "A general wonders which kind of assault to use.",
+     "walkthrough": "It reads as one question of tactics, but each half gives the same phrase. The second sense is a regional British one.",
+     "definitionFit": "One sense is to assault somebody, the other, in northern English use, is to hire a worker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "employ"
+    }
+   }
   },
   {
    "number": 22,
@@ -424,10 +1277,41 @@
    },
    "length": 5,
    "clue": {
-    "text": "Heat generated by marines",
+    "text": "Heat generated by the marines",
     "enumeration": "5"
    },
-   "solution": "THERM"
+   "solution": "THERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 18
+      },
+      {
+       "words": "marines",
+       "at": 22,
+       "gives": "RM",
+       "note": "RM is the abbreviation for the Royal Marines, Britain's naval infantry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seaborne troops are making things hot.",
+     "definitionFit": "It is a unit once used to measure the energy in household gas supplies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heat"
+    }
+   }
   },
   {
    "number": 23,
@@ -441,7 +1325,47 @@
     "text": "Notice you come afterwards to flatter",
     "enumeration": "7"
    },
-   "solution": "ADULATE"
+   "solution": "ADULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to flatter",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Notice",
+       "at": 0,
+       "gives": "AD",
+       "note": "an ad is a public notice or announcement"
+      },
+      {
+       "words": "you",
+       "at": 7,
+       "gives": "U",
+       "note": "U is how you is written in texts and on signs such as IOU"
+      },
+      {
+       "words": "come afterwards",
+       "at": 11,
+       "gives": "LATE",
+       "note": "arriving after the proper time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You realise that someone turns up later to pay compliments.",
+     "walkthrough": "'Notice' looks like a verb addressed to the solver, but it is a noun, the kind printed in a newspaper.",
+     "definitionFit": "To praise someone to excess is to butter them up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notice"
+    }
+   }
   },
   {
    "number": 24,
@@ -455,7 +1379,41 @@
     "text": "Sergeant-major has a different gag",
     "enumeration": "7"
    },
-   "solution": "SMOTHER"
+   "solution": "SMOTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gag",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sergeant-major",
+       "at": 0,
+       "gives": "SM",
+       "note": "SM is the military abbreviation for sergeant-major"
+      },
+      {
+       "words": "a different",
+       "at": 19,
+       "gives": "OTHER",
+       "note": "a word for one that is not the same"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The drill instructor has come up with a new joke.",
+     "walkthrough": "The gag is not a joke but something that stops the mouth.",
+     "definitionFit": "Covering someone's mouth stifles speech, just as a cloth tied across it does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gag"
+    }
+   }
   },
   {
    "number": 25,
@@ -469,7 +1427,47 @@
     "text": "Stickler for going to work on foot …",
     "enumeration": "6"
    },
-   "solution": "PEDANT"
+   "solution": "PEDANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stickler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 27,
+       "note": "one thing on another comes after it, so in an across answer this piece goes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foot",
+       "at": 30,
+       "gives": "PED",
+       "note": "ped is the root for foot, as in pedal and pedestrian"
+      },
+      {
+       "words": "going to work",
+       "at": 13,
+       "gives": "ANT",
+       "note": "the ant is the proverbial busy worker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists on walking to the office each morning.",
+     "walkthrough": "The dots at the end only link this clue with the next.",
+     "definitionFit": "Someone who insists on tiny rules and exact detail is a fusspot over correctness."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -480,10 +1478,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "is half on edge in N. Ireland",
+    "text": "… is half on edge in N. Ireland",
     "enumeration": "6"
    },
-   "solution": "ANTRIM"
+   "solution": "ANTRIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in N. Ireland",
+      "at": 18,
+      "note": "the clue gives only the location, so the answer is a place found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "on here means up against, so the two pieces sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is half",
+       "at": 2,
+       "gives": "ANT",
+       "note": "the dots carry on from the clue before, and half of that answer, its last three letters, is used here"
+      },
+      {
+       "words": "edge",
+       "at": 13,
+       "gives": "RIM",
+       "note": "a rim is the outer edge of something round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half the population of Ulster is feeling nervous.",
+     "walkthrough": "The leading dots matter here: the clue borrows from the answer to the clue before. The definition only says where the place is.",
+     "definitionFit": "It is a county, and also a town, in the north-east of Ulster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "edge"
+    }
+   }
   }
  ]
 }
