@@ -10317,11 +10317,13 @@ ocr_remote.SSH = ocr_remote.SSH + ["-p", "1"]
 ocr_remote.versions = lambda: {}
 ocr_remote.alert_once = lambda key, text: False  # never a real alert from a test (one reached the room, 2026-10-14)
 err = io.StringIO()
+_random, ocr_remote.random = ocr_remote.random, types.SimpleNamespace(uniform=lambda a, b: 0.01, randrange=ocr_remote.random.randrange)  # no pause between its tries: 16 s
 with contextlib.redirect_stderr(err):
     t = time.monotonic()
     first = ocr_remote.words(page_img, "ch")
     second = ocr_remote.words(page_img, "ch")
     took = time.monotonic() - t
+ocr_remote.random = _random
 check("a desktop that is off: read here, the reason logged, not retried at once, no hang",
       (None, None, True, True), (first, second, "unavailable (nobody@127.0.0.1: " in err.getvalue(), took < 30))
 os.environ.pop("OCR_REMOTE")

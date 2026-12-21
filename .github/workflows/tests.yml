@@ -61,6 +61,15 @@ jobs:
       run:
         shell: bash .github/offline.sh {0}
     steps:
+      # A job writes ~8 GB of small files (the tree, the puzzle shims, the index) and is gone when it
+      # ends: they stay in memory and go to the disk only when it is short, not while the tests read
+      # it. The checkout took 9 s so, not 16; nothing is lost but on a crash, which has no use for them.
+      - &late-writes
+        name: Let the disk writes wait
+        shell: bash
+        run: >-
+          sudo sysctl -q vm.dirty_background_ratio=70 vm.dirty_ratio=90
+          vm.dirty_expire_centisecs=90000 vm.dirty_writeback_centisecs=90000
       # pages.yml saves its object store; a restore fetches only what was pushed since
       # (the same script as its own; tests/test_ci_checkout.sh tests that one). The
       # network is needed here, so `shell: bash`.
@@ -167,6 +176,7 @@ jobs:
       run:
         shell: bash .github/offline.sh {0}
     steps:
+      - *late-writes
       - *restore-git
       - *checkout
       - uses: ./.github/actions/setup
@@ -224,6 +234,7 @@ jobs:
       run:
         shell: bash .github/offline.sh {0}
     steps:
+      - *late-writes
       - *restore-git
       - *checkout
       # The index's two stores, restored beside the steps below as pages.yml does it
@@ -311,6 +322,7 @@ jobs:
       run:
         shell: bash .github/offline.sh {0}
     steps:
+      - *late-writes
       - *restore-git
       - *checkout
       # The deploy's four big stores, as the smoke job restores its two.
@@ -371,29 +383,37 @@ jobs:
       run:
         shell: bash .github/offline.sh {0}
     steps:
+      - *late-writes
       - *restore-git
       - *checkout
-      - uses: ./.github/actions/setup
-        with:
-          node-version: "24"
-          pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml
-      # Only the caches here: the next step builds (cold, ten minutes) beside the scripts that
-      # do not read what it makes.
-      - uses: ./.github/actions/corpus-index
-        with:
-          build: "0"
-      # The deploy's clue index (tools/clue_index.py, by git blob): without it each script that asks
-      # which puzzles share a clue read all ~111k files first (test_scan_reread: 134 s).
-      - uses: actions/cache/restore@v5
-        with:
-          path: ~/.cache/cryptic-teacher/clue-keys-*.sqlite*
-          key: clue-index-${{ github.sha }}
-          restore-keys: clue-index-
+      # The deploy's stores, restored beside the setup as the smoke job does it: the index's two, the
+      # clue index (tools/clue_index.py: without it each script that asks which puzzles share a clue
+      # read all ~111k files first, test_scan_reread 134 s), and two these shards save below, each by
+      # content: the answers every puzzle file holds (trove_solution_ocr.corpus_words, filed_words:
+      # 50 s of test_repair_fetched) and the puzzles whose formulas add up (test_formula_math).
+      - uses: ./.github/actions/cache-env
+      - name: Start the cache restores
+        shell: bash
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          restore() { CB_KEY="$2-$SHA" CB_RESTORE_KEYS="$2-" CB_PATH="$3" CB_UNPACK="${4:-}" bash tools/cache_bg.sh bg restore "$1"; }
+          restore rows row-cache $'.git/ct-rows.sqlite*\n~/.cache/cryptic-teacher/code_reach'
+          CT_SHIMS_JS_ONLY=1 restore shims puzzle-shims .shim-cache.tar 1
+          restore clue clue-index '~/.cache/cryptic-teacher/clue-keys-*.sqlite*'
+          restore answers answer-lists $'.git/ct-corpus-answers.*\n.git/ct-filed-answers.*'
+          restore formulas formula-passes '~/.cache/cryptic-teacher/formula-passes.json'
+          echo "ACTIONS_RUNTIME_TOKEN=" >> "$GITHUB_ENV"
+      - *smoke-setup
       - name: Run this shard of the test scripts
         env:
           SHARD: ${{ matrix.shard }}
           SHARDS: ${{ strategy.job-total }}
         run: |
+          # The shims are the index build's to wait for; the scripts beside it read the others.
+          bash tools/cache_bg.sh wait restore rows clue answers formulas
+          touch "$RUNNER_TEMP/restored"
+          export CT_FORMULA_PASSES="$HOME/.cache/cryptic-teacher/formula-passes.json"
           # What tests/fast_tier.txt lists runs in fast-tests.yml, and the two readers of
           # the built pages in the smoke and pages jobs.
           fast=$(grep -v '^#' tests/fast_tier.txt | grep . || true)
@@ -408,7 +428,31 @@ jobs:
           # as it is built, beside the rest, which start at once.
           printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" early > "$RUNNER_TEMP/early"
           printf '%s\n' "${all[@]}" | node tools/ci_shards.js "$SHARD" "$SHARDS" late > "$RUNNER_TEMP/late"
-          python3 tools/run_scripts.py --late "$RUNNER_TEMP/late" --build "bash tools/ci_corpus_index.sh" < "$RUNNER_TEMP/early"
+          python3 tools/run_scripts.py --late "$RUNNER_TEMP/late" \
+            --build "bash -c 'bash tools/cache_bg.sh wait restore shims && bash tools/ci_corpus_index.sh'" < "$RUNNER_TEMP/early"
+      # One save an hour of each (a save whose key is taken is skipped), by a shard that wrote it.
+      - name: Say what this shard has to save
+        id: made
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        run: |
+          newer() { [ -n "$(find "$@" -newer "$RUNNER_TEMP/restored" 2>/dev/null)" ] && echo true || echo false; }
+          { echo "hour=$(date -u +%Y%m%d%H)"
+            echo "answers=$(newer .git/ct-corpus-answers.pickle .git/ct-filed-answers.pickle)"
+            echo "formulas=$(newer ~/.cache/cryptic-teacher/formula-passes.json)"; } >> "$GITHUB_OUTPUT"
+      - name: Save the answers the puzzle files hold
+        if: ${{ always() && steps.made.outputs.answers == 'true' }}
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            .git/ct-corpus-answers.*
+            .git/ct-filed-answers.*
+          key: answer-lists-${{ steps.made.outputs.hour }}
+      - name: Save the puzzles whose formulas add up
+        if: ${{ always() && steps.made.outputs.formulas == 'true' }}
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.cache/cryptic-teacher/formula-passes.json
+          key: formula-passes-${{ steps.made.outputs.hour }}
 
   # The single check that means the suite is green. It runs even when something it
   # needs failed, because a skipped job has no conclusion and branch protection would

@@ -12,12 +12,16 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import annotation
 import fetch_puzzle as fp
+import shape_queue
 
 STRIDE = 25
 view_puzzle = annotation.view_puzzle
 
 
 def main():
+    # The re-annotation list stands still while this runs: its ~185 files are not statted again for every puzzle (16 s of 25).
+    held = shape_queue.stamp()
+    shape_queue.stamp = lambda: held
     files = sorted(fp.puzzle_files())[::STRIDE]
     bad = []
     seen = {True: 0, False: 0}

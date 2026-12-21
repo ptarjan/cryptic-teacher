@@ -15,8 +15,13 @@
    count (its piece gives nothing) makes the line unknowable, and it is skipped.
 
    Usage: node tests/test_formula_math.js [--list] [--out redo.json]
-   (--list prints every failure; --out writes the bad-data clues as re-annotation rows) */
+   (--list prints every failure; --out writes the bad-data clues as re-annotation rows)
+
+   CT_FORMULA_PASSES=file (tests.yml): the shims whose every formula added up, by the md5 of
+   their bytes, under a key of the code that says so (the app's source and this file). One in
+   it is counted, not read clue by clue again; one with a fault of either kind never is. */
 "use strict";
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
@@ -164,21 +169,35 @@ function mathFault(ann) {
 // Every puzzle the app can open, as the app gets it: the generated shims
 // (puzzles/<id>.js, built by fetch_puzzle.py --reindex) hold each clue's view,
 // blocks included, which the stored puzzle files do not.
-function* puzzles(slice) {
+function* shims(slice) {
   const dir = path.join(ROOT, "puzzles");
   const all = fs.readdirSync(dir).filter((n) => /^[a-z0-9]+-[^/]*\.js$/i.test(n));
   // slice [i, n]: this process takes every n-th shim from i (every shim when absent).
   const names = slice ? all.filter((_, k) => k % slice[1] === slice[0]) : all;
   if (!all.length) throw new Error("no puzzle shims in puzzles/: run python3 tools/fetch_puzzle.py --reindex");
   for (const n of names) {
-    const window = { CRYPTIC_PUZZLES: {} };
-    const src = fs.readFileSync(path.join(dir, n), "utf8");
+    const src = fs.readFileSync(path.join(dir, n));
     // Only an annotated clue (blocks) or a "Put together" line (assembly.pieces) is checked below:
     // a shim holding neither cannot fail, so it is not evaluated.
-    if (!src.includes("blocks") && !src.includes("pieces")) continue;
-    new Function("window", src)(window);
-    yield* Object.values(window.CRYPTIC_PUZZLES);
+    if (src.includes("blocks") || src.includes("pieces")) yield src;
   }
+}
+function puzzlesOf(src) {
+  const window = { CRYPTIC_PUZZLES: {} };
+  new Function("window", src.toString("utf8"))(window);
+  return Object.values(window.CRYPTIC_PUZZLES);
+}
+
+// The standing passes: { key, passed: { md5 of a shim: its clues with blocks } }, none when the code moved.
+const PASSES = process.env.CT_FORMULA_PASSES;
+const md5 = (x) => crypto.createHash("md5").update(x).digest("hex");
+const passKey = () => md5(SRC + "\0" + fs.readFileSync(__filename, "utf8"));
+function readPasses(file, key) {
+  try {
+    const held = JSON.parse(fs.readFileSync(file, "utf8"));
+    if (held.key === key) return new Map(Object.entries(held.passed));
+  } catch (e) { /* none yet, or cut off: every shim is checked */ }
+  return new Map();
 }
 
 // Whether a tree holds a step filed without being checked (`unchecked`): its
@@ -260,12 +279,12 @@ function fixtures() {
   return bad;
 }
 
-// Every clue of one slice of the shims: { clues, failures, badData }.
-function checkSlice(slice) {
+// Every clue of one shim: { clues, failures, badData }.
+function checkShim(src) {
   const failures = [];
   const badData = [];
   let clues = 0;
-  for (const p of puzzles(slice)) {
+  for (const p of puzzlesOf(src)) {
     for (const e of p.entries || []) {
       // The pieces a puzzle page prints as "Put together: A + B + C = ANSWER"
       // (build_seo_pages.clue_html reads assembly.pieces): they spell the answer.
@@ -284,6 +303,26 @@ function checkSlice(slice) {
     }
   }
   return { clues, failures, badData };
+}
+
+// One slice of the shims: { clues, failures, badData, passed: { md5: clues } of the clean ones, fresh: how many were checked }.
+function checkSlice(slice) {
+  const held = PASSES ? readPasses(PASSES, passKey()) : new Map();
+  const all = { clues: 0, failures: [], badData: [], passed: {}, fresh: 0 };
+  for (const src of shims(slice)) {
+    const id = PASSES && md5(src);
+    if (held.has(id)) {
+      all.clues += all.passed[id] = held.get(id);
+      continue;
+    }
+    const got = checkShim(src);
+    all.fresh++;
+    all.clues += got.clues;
+    all.failures.push(...got.failures);
+    all.badData.push(...got.badData);
+    if (PASSES && !got.failures.length && !got.badData.length) all.passed[id] = got.clues;
+  }
+  return all;
 }
 
 // The shims are read in SLICES child processes (one per core, at most 4), each the
@@ -314,13 +353,18 @@ if (require.main === module && sliceArg) {
   runSlices().then((parts) => {
   const failures = fixtures().map((why) => ({ why }));
   const badData = [];
-  let clues = 0;
+  let clues = 0, fresh = 0;
+  if (PASSES) {
+    fs.mkdirSync(path.dirname(PASSES), { recursive: true });
+    fs.writeFileSync(PASSES, JSON.stringify({ key: passKey(), passed: Object.assign({}, ...parts.map((p) => p.passed)) }));
+  }
   for (const part of parts) {
+    fresh += part.fresh;
     clues += part.clues;
     failures.push(...part.failures);
     badData.push(...part.badData);
   }
-  if (!clues) failures.push({ why: "no clue with blocks was found: did the shim skip (puzzles() in this file) or the shim format change?" });
+  if (!clues) failures.push({ why: "no clue with blocks was found: did the shim skip (shims() in this file) or the shim format change?" });
   if (list) for (const f of failures.concat(badData)) console.log(JSON.stringify(f));
   // --out <file>: the bad-data clues as re-annotation rows, the shape of
   // tools/data/shape_reannotate.json ({id: "<puzzle>#<number><a|d>", reason}).
@@ -331,7 +375,7 @@ if (require.main === module && sliceArg) {
       reason: `formulaMath: the tree does not build ${r.built}: ${r.text}` })), null, 0).replace(/\},\{/g, "},\n{") + "\n");
   }
   for (const f of failures.slice(0, 20)) console.error("FAIL: " + JSON.stringify(f));
-  console.error(`${clues} clues with blocks: ${failures.length} formulas that do not add up, ` +
+  console.error(`${clues} clues with blocks (${fresh} puzzles checked, the rest passed before): ${failures.length} formulas that do not add up, ` +
     `${badData.length} more whose trees do not build the answer, ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   process.exit(failures.length ? 1 : 0);
   }).catch((err) => { console.error("FAIL: " + err.message); process.exit(1); });
