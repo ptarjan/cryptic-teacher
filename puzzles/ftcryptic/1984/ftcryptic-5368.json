@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 29-across",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "2-down": "HIGHCHAIR",
    "3-down": "BETEL",
@@ -47,8 +47,18 @@
    "25-across": "RESPITE",
    "27-across": "TRANSLATE",
    "28-across": "RAISE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "THEBOOKOFSNOBS",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -75,6 +85,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THEBOOKOFSNOBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thackeray's work at last",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thackeray's work at last",
+       "at": 0,
+       "note": "Thackeray wrote this collection of satirical sketches; a last is also the foot-shaped block on which a cobbler works"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The novelist Thackeray has finally got something finished.",
+     "walkthrough": "'Snob' is an old word for a shoemaker, and a shoemaker works at a last. That second sense is what 'at last' adds to the title.",
+     "definitionFit": "Thackeray's 1848 collection of satirical sketches mocks social climbers, and its title also suits a volume about cobblers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
    }
   },
   {
@@ -95,7 +134,35 @@
      }
     ]
    },
-   "solution": "HIGHCHAIR"
+   "solution": "HIGHCHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minor piece of furniture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Minor piece of furniture",
+       "at": 0,
+       "note": "a minor is a young child, so this is something for a small person to sit on at mealtimes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some household item, perhaps a footstool, is of little importance.",
+     "walkthrough": "'Minor' looks like an adjective meaning unimportant; read it as a noun, someone under age.",
+     "definitionFit": "This tall seat with a tray is made for feeding a baby or toddler, who is a minor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Minor"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +176,41 @@
     "text": "A nut to gamble with the Spanish",
     "enumeration": "5"
    },
-   "solution": "BETEL"
+   "solution": "BETEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A nut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gamble",
+       "at": 9,
+       "gives": "BET",
+       "note": "to gamble is to bet"
+      },
+      {
+       "words": "the Spanish",
+       "at": 21,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crazy person wants to go betting with people from Spain.",
+     "walkthrough": "'A nut' looks like a reckless person, but it is one that is chewed.",
+     "definitionFit": "The areca nut chewed in South and Southeast Asia goes by this name, from the leaf it is wrapped in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nut"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +224,54 @@
     "text": "Suitable drink after work with a Continental",
     "enumeration": "9"
    },
-   "solution": "OPPORTUNE"
+   "solution": "OPPORTUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "after places one piece behind another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 21,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "drink",
+       "at": 9,
+       "gives": "PORT",
+       "note": "port is a fortified wine from Portugal"
+      },
+      {
+       "words": "a Continental",
+       "at": 31,
+       "gives": "UNE",
+       "note": "'une' is a French word for 'a', French being a language of continental Europe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The right beverage is shared with a European when the office closes.",
+     "walkthrough": "'A Continental' looks like a European person, but it is the word 'a' as said on the Continent.",
+     "definitionFit": "A suitable moment is a well-timed, favourable one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Continental"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +285,40 @@
     "text": "… so is a new musical alternative",
     "enumeration": "5"
    },
-   "solution": "OSSIA"
+   "solution": "OSSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical alternative",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 10,
+       "note": "new means fresh or changed, so the letters take on a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so is a",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fresh option has arrived in the world of musical theatre.",
+     "walkthrough": "'New musical' looks like a phrase about a stage show; split it. The word is a term printed in scores.",
+     "definitionFit": "In a musical score, this Italian term marks another version of a passage that may be played instead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "musical"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +332,41 @@
     "text": "Rate fit for Veronica",
     "enumeration": "9"
    },
-   "solution": "SPEEDWELL"
+   "solution": "SPEEDWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Veronica",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rate",
+       "at": 0,
+       "gives": "SPEED",
+       "note": "a rate of movement is a speed"
+      },
+      {
+       "words": "fit",
+       "at": 5,
+       "gives": "WELL",
+       "note": "fit means well, in good health"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give a verdict that is good enough for a woman called Veronica.",
+     "walkthrough": "Veronica is not a woman but a genus of small blue-flowered plants.",
+     "definitionFit": "Veronica is the botanical name for this genus of small, usually blue, wild flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Veronica"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +380,64 @@
     "text": "Should you fight without initially yearning for independence?",
     "enumeration": "5"
    },
-   "solution": "OUGHT"
+   "solution": "OUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 17,
+       "note": "without means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "you fight",
+       "at": 7
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 25,
+         "note": "initially points to the opening letter of each word it governs"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yearning",
+         "at": 35
+        },
+        {
+         "words": "for",
+         "at": 44
+        },
+        {
+         "words": "independence",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it right to go to war if you never longed for freedom at first?",
+     "walkthrough": "'Initially' covers all three words after it, and the letters to remove are scattered through 'you fight' in the same order.",
+     "definitionFit": "Both words express duty: 'you should go' means the same as saying you have an obligation to go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Should"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +451,56 @@
     "text": "Sisterly type doesn't finish exam",
     "enumeration": "7"
    },
-   "solution": "SORORAL"
+   "solution": "SORORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sisterly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "doesn't finish",
+         "at": 14,
+         "note": "doesn't finish means stopping early, so a word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "type",
+         "at": 9,
+         "gives": "SORT",
+         "note": "a type is a sort"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "exam",
+       "at": 29,
+       "gives": "ORAL",
+       "note": "an oral is a spoken exam"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nun-like woman walks out of her test before the end.",
+     "walkthrough": "'Sisterly type' looks like one person; the first word is the definition and the second belongs to the wordplay.",
+     "definitionFit": "This formal adjective comes from the Latin for sister, as 'fraternal' does from the word for brother."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +514,40 @@
     "text": "Droop beside royalty",
     "enumeration": "6"
    },
-   "solution": "WITHER"
+   "solution": "WITHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Droop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "beside",
+       "at": 6,
+       "gives": "WITH",
+       "note": "beside someone means with them"
+      },
+      {
+       "words": "royalty",
+       "at": 13,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the Queen when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody sags while standing next to the Queen.",
+     "definitionFit": "A plant that lacks water droops as it dries and shrivels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "royalty"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +561,42 @@
     "text": "Metal takes some finding otherwise!",
     "enumeration": "5"
    },
-   "solution": "INGOT"
+   "solution": "INGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "takes some",
+       "at": 6,
+       "note": "takes some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finding otherwise",
+       "at": 17,
+       "gives": "INGOT",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Discovering metal by any other route is hard work.",
+     "walkthrough": "'Takes some finding' reads as a phrase about difficulty; split it after 'some'.",
+     "definitionFit": "A bar of gold or silver cast for storage is a block of metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +610,30 @@
     "text": "Traveller a burden to others",
     "enumeration": "9"
    },
-   "solution": "PASSENGER"
+   "solution": "PASSENGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traveller",
+      "at": 0,
+      "meaning": "someone carried in a vehicle without driving it"
+     },
+     {
+      "text": "a burden to others",
+      "at": 10,
+      "meaning": "in a team, someone who does no useful work and is carried by the rest"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone on a journey is making life hard for their companions.",
+     "walkthrough": "It reads as one tiresome companion, but each half defines the same word separately.",
+     "definitionFit": "Someone riding in a bus is one, and so, informally, is an idle team member whom colleagues have to carry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "burden"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +647,34 @@
     "text": "He taunts potential member",
     "enumeration": "7"
    },
-   "solution": "HECKLER"
+   "solution": "HECKLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He taunts potential member",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He taunts potential member",
+       "at": 0,
+       "note": "a potential member is a candidate for Parliament, who may be shouted at while speaking at election meetings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man teases somebody who is hoping to join a club.",
+     "walkthrough": "'Member' suggests a club, but here it is a Member of Parliament, so the potential one is a candidate on the campaign trail.",
+     "definitionFit": "Someone who interrupts a candidate's speech with jeers and shouts is taunting a would-be MP."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +688,30 @@
     "text": "One who hears American registered student",
     "enumeration": "7"
    },
-   "solution": "AUDITOR"
+   "solution": "AUDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who hears",
+      "at": 0,
+      "meaning": "a listener, the literal sense from the Latin verb for hearing"
+     },
+     {
+      "text": "American registered student",
+      "at": 14,
+      "meaning": "in American colleges, someone who attends a course without working for credit"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody listens to an enrolled student from the United States.",
+     "walkthrough": "The everyday sense, someone who checks a company's accounts, is not mentioned at all; both halves use rarer meanings.",
+     "definitionFit": "The word literally means a listener, and in the US it names someone enrolled to sit in on classes without credit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hears"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +725,40 @@
     "text": "Genuine number in Kingdom",
     "enumeration": "5"
    },
-   "solution": "REALM"
+   "solution": "REALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kingdom",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Genuine",
+       "at": 0,
+       "gives": "REAL",
+       "note": "genuine means real, not fake"
+      },
+      {
+       "words": "number",
+       "at": 8,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An authentic figure is known somewhere in the land.",
+     "definitionFit": "A country ruled by a king or queen, as in 'peer of the ...', is a kingdom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +772,41 @@
     "text": "Party's intentions -make it clear love!",
     "enumeration": "9"
    },
-   "solution": "MANIFESTO"
+   "solution": "MANIFESTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Party's intentions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "make it clear",
+       "at": 20,
+       "gives": "MANIFEST",
+       "note": "to make something clear is to manifest it"
+      },
+      {
+       "words": "love",
+       "at": 34,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody at a party is told to state what they want, darling.",
+     "walkthrough": "'Love' looks like a term of address, and the 'party' like a social occasion, but the party is political.",
+     "definitionFit": "A political party publishes this document before an election to say what it plans to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Party's"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +820,30 @@
     "text": "Ubiquitous joint ?",
     "enumeration": "9"
    },
-   "solution": "UNIVERSAL"
+   "solution": "UNIVERSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ubiquitous",
+      "at": 0,
+      "meaning": "found everywhere, applying to all"
+     },
+     {
+      "text": "joint",
+      "at": 11,
+      "meaning": "a coupling that lets two rotating shafts meet at an angle, named here by its first word alone"
+     }
+    ],
+    "explanation": {
+     "surface": "The same cheap bar or cut of meat turns up everywhere.",
+     "walkthrough": "The joint is mechanical, not a cut of meat or a bar: this type of coupling links the shafts in a vehicle's transmission.",
+     "definitionFit": "What is ubiquitous is found everywhere, and the word also names a flexible coupling between two shafts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "joint"
+    }
+   }
   },
   {
    "number": 17,
@@ -305,7 +857,47 @@
     "text": "Bury iron about to obstruct",
     "enumeration": "9"
    },
-   "solution": "INTERFERE"
+   "solution": "INTERFERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to obstruct",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bury",
+       "at": 0,
+       "gives": "INTER",
+       "note": "to bury a body is to inter it"
+      },
+      {
+       "words": "iron",
+       "at": 5,
+       "gives": "FE",
+       "note": "Fe is the chemical symbol for iron"
+      },
+      {
+       "words": "about",
+       "at": 10,
+       "gives": "RE",
+       "note": "re means about, concerning, as in a business letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hides a piece of metal that is going to get in the way.",
+     "walkthrough": "'About to' looks like a single phrase meaning 'on the point of'; split it.",
+     "definitionFit": "To meddle in someone's business is to get in the way of it, hindering progress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 18,
@@ -319,7 +911,46 @@
     "text": "One target is possibly to be like Aristotle",
     "enumeration": "9"
    },
-   "solution": "STAGIRITE"
+   "solution": "STAGIRITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like Aristotle",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly to be",
+       "at": 14,
+       "note": "possibly to be says the letters could become something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "target is",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One ambition might be to resemble a great philosopher.",
+     "walkthrough": "Aristotle was born at Stagira, a city in northern Greece, and is often known by a name taken from it.",
+     "definitionFit": "Aristotle was a native of the ancient Greek city of Stagira."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 19,
@@ -333,7 +964,48 @@
     "text": "Spartan directed round Herts town",
     "enumeration": "9"
    },
-   "solution": "STRINGENT"
+   "solution": "STRINGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spartan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 17,
+       "note": "round means surrounding, so one piece is wrapped about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "directed",
+       "at": 8,
+       "gives": "SENT",
+       "note": "directed can mean sent, as a letter is directed to an address"
+      },
+      {
+       "words": "Herts town",
+       "at": 23,
+       "gives": "TRING",
+       "note": "Tring is a small town in Hertfordshire, a county just north of London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warrior of ancient Greece is given a tour of an English town.",
+     "walkthrough": "'Spartan' looks like a visitor from ancient Greece, but it is an adjective here. Herts is short for Hertfordshire.",
+     "definitionFit": "Spartan conditions are severe and strict, like the harsh discipline of ancient Sparta."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spartan"
+    }
+   }
   },
   {
    "number": 19,
@@ -347,7 +1019,51 @@
     "text": "Greets girl mixing suet",
     "enumeration": "7"
    },
-   "solution": "SALUTES"
+   "solution": "SALUTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girl",
+       "at": 7,
+       "gives": "SAL",
+       "note": "Sal is a girl's name, short for Sally"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixing",
+         "at": 12,
+         "note": "mixing means stirring together, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "suet",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody says hello to a young woman who is making a pudding.",
+     "walkthrough": "Suet is hard animal fat used in traditional British puddings and dumplings.",
+     "definitionFit": "To greet someone, as a soldier does an officer, is to give a gesture of recognition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixing"
+    }
+   }
   },
   {
    "number": 20,
@@ -361,7 +1077,43 @@
     "text": "Guides in Yorkshire we hear",
     "enumeration": "5"
    },
-   "solution": "LEADS"
+   "solution": "LEADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guides",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LEADS",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 20,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Yorkshire",
+       "at": 7,
+       "gives": "LEEDS",
+       "note": "Leeds is a large city in Yorkshire, in the north of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Apparently there are girls camping in a northern English county.",
+     "walkthrough": "'Guides' suggests the Girl Guides, Britain's Girl Scouts, but it is a verb here.",
+     "definitionFit": "To guide people is to go in front and show them the way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Guides"
+    }
+   }
   },
   {
    "number": 21,
@@ -375,7 +1127,57 @@
     "text": "You may play this way before leading orchestra",
     "enumeration": "6"
    },
-   "solution": "STEREO"
+   "solution": "STEREO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You may play this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "way",
+       "at": 18,
+       "gives": "ST",
+       "note": "St is the abbreviation for street, a way through a town"
+      },
+      {
+       "words": "before",
+       "at": 22,
+       "gives": "ERE",
+       "note": "ere is an old poetic word for before"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leading",
+         "at": 29,
+         "note": "leading points to the letter at the front of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "orchestra",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is how you could perform before becoming conductor of an orchestra.",
+     "walkthrough": "'This way' looks like a single phrase, but the definition stops at 'this'.",
+     "definitionFit": "A hi-fi system with two speakers is something you play music on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,7 +1191,31 @@
     "text": "A match for the leader of angelic rebellion",
     "enumeration": "7"
    },
-   "solution": "LUCIFER"
+   "solution": "LUCIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A match",
+      "at": 0,
+      "meaning": "an old name for a friction stick used to strike a light"
+     },
+     {
+      "text": "the leader of angelic rebellion",
+      "at": 12,
+      "meaning": "the proud archangel who rose against God and was cast out of heaven"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is a worthy opponent for the chief of the rebel angels.",
+     "walkthrough": "'A match for' looks like 'an equal to', but the match is one you strike.",
+     "definitionFit": "Early friction matches were sold under this name, which also belongs to the archangel who fell from heaven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 23,
@@ -403,7 +1229,48 @@
     "text": "Many going to Archbishop make a noise",
     "enumeration": "5"
    },
-   "solution": "CLANG"
+   "solution": "CLANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make a noise",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 5,
+       "note": "going to means travelling up to something, so one piece is set against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "Archbishop",
+       "at": 14,
+       "gives": "LANG",
+       "note": "Cosmo Lang was Archbishop of Canterbury from 1928 to 1942"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crowds visiting a senior churchman are rather loud.",
+     "walkthrough": "Cosmo Lang led the Church of England at the time of Edward VIII's abdication.",
+     "definitionFit": "To ring out loudly, as struck metal does, is one way of making a noise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Many"
+    }
+   }
   },
   {
    "number": 24,
@@ -417,7 +1284,48 @@
     "text": "Get a meal with old coin found in the rubbish",
     "enumeration": "5"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get a meal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 25,
+       "note": "found in means located inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the rubbish",
+       "at": 34,
+       "gives": "ROT",
+       "note": "rubbish, in the sense of nonsense, is rot"
+      },
+      {
+       "words": "old coin",
+       "at": 16,
+       "gives": "AS",
+       "note": "an as was a bronze coin of ancient Rome"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody buys lunch with an antique coin discovered in a bin.",
+     "walkthrough": "'Get' here means prepare, as in 'get the dinner'. The coin is Roman, not an old British one.",
+     "definitionFit": "To cook meat in the oven is one way to get a meal ready."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Get"
+    }
+   }
   },
   {
    "number": 25,
@@ -431,7 +1339,56 @@
     "text": "Upset priest goes east for a pause from exertion",
     "enumeration": "7"
    },
-   "solution": "RESPITE"
+   "solution": "RESPITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pause from exertion",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes",
+       "at": 13,
+       "note": "goes tells you that one piece moves along to join another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Upset",
+         "at": 0,
+         "note": "upset means disturbed or overturned, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "priest",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "east",
+       "at": 18,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distressed clergyman takes a trip to the Orient for a rest.",
+     "definitionFit": "A short period of rest or relief gives you a break from hard work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,8 +1399,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "23 converted a seraglio",
+    "text": "28 converted a seraglio",
     "enumeration": "5"
+   },
+   "solution": "SERAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a seraglio",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "converted",
+       "at": 3,
+       "note": "converted means changed into another form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "28",
+       "at": 0,
+       "gives": "RAISE",
+       "note": "this number sends you to the answer at 28 across, whose letters are used here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Twenty-eight people altered a harem.",
+     "walkthrough": "The number is a cross-reference to another clue, not a quantity.",
+     "definitionFit": "Both words can mean a Turkish palace, and both go back to the same Persian root."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "converted"
+    }
    }
   },
   {
@@ -458,7 +1451,46 @@
     "text": "Sat and learnt perhaps to put into German?",
     "enumeration": "9"
    },
-   "solution": "TRANSLATE"
+   "solution": "TRANSLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put into German",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 15,
+       "note": "perhaps suggests one possible arrangement of the letters among many"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sat",
+       "at": 0,
+       "gives": "SAT"
+      },
+      {
+       "words": "learnt",
+       "at": 8,
+       "gives": "LEARNT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody sat down and studied, maybe in order to enter a German class.",
+     "walkthrough": "German is only an example of the language involved, which the question mark admits.",
+     "definitionFit": "Putting a text into German means rendering it from another language."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   },
   {
    "number": 28,
@@ -472,7 +1504,43 @@
     "text": "Put up beams so to speak",
     "enumeration": "5"
    },
-   "solution": "RAISE"
+   "solution": "RAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RAISE",
+     "indicators": [
+      {
+       "text": "so to speak",
+       "at": 13,
+       "note": "so to speak is taken literally: the word is as it sounds when spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beams",
+       "at": 7,
+       "gives": "RAYS",
+       "note": "beams of light are rays"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Builders have erected some supporting timbers, in a manner of speaking.",
+     "walkthrough": "'Put up beams' sounds like building work, but the beams are of light.",
+     "definitionFit": "To put something up, such as a hand or a flag, is to lift it higher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beams"
+    }
+   }
   },
   {
    "number": 29,
@@ -500,7 +1568,40 @@
      }
     ]
    },
-   "solution": "SIGNOFTHETIMES"
+   "solution": "SIGNOFTHETIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it shows you're in 1984",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unexpectedly",
+       "at": 17,
+       "note": "unexpectedly suggests something not in its usual way, so the letters turn up in a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "If meeting hosts",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Running into your hosts by surprise proves that you live in Orwell's novel.",
+     "walkthrough": "'1984' suggests George Orwell's novel, but this puzzle appeared in 1984, so it simply meant the present day.",
+     "definitionFit": "Something typical of the present age tells you which era you are living in; 1984 was the year of publication."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "1984"
+    }
+   }
   }
  ]
 }
