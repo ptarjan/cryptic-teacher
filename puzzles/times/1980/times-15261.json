@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-18",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 28-across",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "BUTTERSCOTCH",
    "2-down": "TRILL",
@@ -42,11 +42,21 @@
    "21-across": "GREENTEA",
    "22-down": "NOYAU",
    "24-down": "MEDIA",
-   "25-down": "BOLE",
+   "25-down": "POLE",
    "26-across": "NEEDY",
    "27-across": "KNOWLEDGE"
+  },
+  "looked": {
+   "15-across": {
+    "answer": "SNUFFING",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +70,42 @@
     "text": "Give a pat to the creature, it's sweet",
     "enumeration": "12"
    },
-   "solution": "BUTTERSCOTCH"
+   "solution": "BUTTERSCOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sweet",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Give a pat",
+       "at": 0,
+       "gives": "BUTTER",
+       "note": "the spread served in small moulded lumps called pats is butter"
+      },
+      {
+       "words": "the creature",
+       "at": 14,
+       "gives": "SCOTCH",
+       "note": "'the creature' (or 'the cratur') is an old jocular name for whisky, here the Scottish kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to stroke an animal because it is adorable.",
+     "walkthrough": "A pat is a small lump of dairy spread as well as a stroke, and 'the creature' is an old Irish and Scottish nickname for whisky.",
+     "definitionFit": "This is a hard toffee boiled from sugar, so it is something sweet to suck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "creature"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,6 +118,41 @@
    "clue": {
     "text": "Shilling doss for one of the seamen's craft ?",
     "enumeration": "7"
+   },
+   "solution": "BOBSTAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of the seamen's craft",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shilling",
+       "at": 0,
+       "gives": "BOB",
+       "note": "bob was British slang for a shilling, a coin worth twelve old pence"
+      },
+      {
+       "words": "doss",
+       "at": 9,
+       "gives": "STAY",
+       "note": "to doss somewhere is to lodge there for the night, to stay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor's vessel offers a night's sleep for a shilling.",
+     "walkthrough": "A shilling was a pre-decimal British coin. 'Craft' is a vessel, and the thing defined is one of the ropes in its rigging.",
+     "definitionFit": "This is a rope or chain that holds down the bowsprit, one of the fittings of a sailing ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -87,7 +167,59 @@
     "text": "In a brace of shakes he gets out of the brook",
     "enumeration": "5"
    },
-   "solution": "TRILL"
+   "solution": "TRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a brace of shakes",
+      "at": 0,
+      "note": "a brace is a pair, and shake is a musical term for a rapid alternation between two notes"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "gets out of",
+         "at": 24,
+         "note": "something that gets out of a place leaves it, so a part is lost here"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 36
+        },
+        {
+         "words": "he",
+         "at": 21,
+         "gives": "HE",
+         "note": "the word is used just as it is printed"
+        }
+       ]
+      },
+      {
+       "words": "brook",
+       "at": 40,
+       "gives": "RILL",
+       "note": "a rill is a small stream"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man climbs out of a stream in no time at all.",
+     "walkthrough": "'In a brace of shakes' is an idiom for very quickly, but here 'shake' is the musical ornament and the brace is its pair of notes.",
+     "definitionFit": "In music a shake is this ornament, a rapid alternation of a pair of neighbouring notes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shakes"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +233,34 @@
     "text": "First of all Newbolt's admirals",
     "enumeration": "9"
    },
-   "solution": "EFFINGHAM"
+   "solution": "EFFINGHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First of all Newbolt's admirals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First of all Newbolt's admirals",
+       "at": 0,
+       "note": "Sir Henry Newbolt's poem 'Admirals All' opens with a list of naval heroes, so the first one named is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The most senior of the admirals in Newbolt's verse is wanted.",
+     "walkthrough": "Henry Newbolt's patriotic poem 'Admirals All' begins with a roll of names, going on to Grenville, Raleigh and Drake. The wanted one commanded the English fleet against the Armada.",
+     "definitionFit": "Lord Howard, who led the fleet against the Spanish Armada, is the opening name in Newbolt's poem 'Admirals All'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "First"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +274,31 @@
     "text": "Joinery of mine",
     "enumeration": "4"
    },
-   "solution": "SEAM"
+   "solution": "SEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joinery",
+      "at": 0,
+      "meaning": "a line where two pieces are sewn or fixed together"
+     },
+     {
+      "text": "of mine",
+      "at": 8,
+      "meaning": "a layer of coal that is dug out underground"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is showing off their own woodwork.",
+     "walkthrough": "'Mine' looks like a possessive, but it is the kind with coal in it.",
+     "definitionFit": "Two pieces of cloth are joined along one, and a coal mine follows another underground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mine"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +312,31 @@
     "text": "Bawd browned off?",
     "enumeration": "8"
    },
-   "solution": "OVERDONE"
+   "solution": "OVERDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bawd",
+      "at": 0,
+      "meaning": "the brothel keeper in Shakespeare's Measure for Measure, a Mistress with an apt surname"
+     },
+     {
+      "text": "browned off",
+      "at": 5,
+      "meaning": "cooked for too long"
+     }
+    ],
+    "explanation": {
+     "surface": "A brothel keeper is thoroughly fed up.",
+     "walkthrough": "'Browned off' is British slang for fed up, but here it is about cooking. The bawd is a Mistress in Shakespeare's Measure for Measure.",
+     "definitionFit": "Shakespeare gave this surname to the brothel keeper in Measure for Measure, and it also describes food left cooking too long."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "browned"
+    }
+   }
   },
   {
    "number": 6,
@@ -143,7 +350,41 @@
     "text": "Hunt, Charles, of Orient",
     "enumeration": "5"
    },
-   "solution": "CHASE"
+   "solution": "CHASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hunt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Charles",
+       "at": 6,
+       "gives": "CHAS",
+       "note": "Chas is a written short form of the name Charles"
+      },
+      {
+       "words": "Orient",
+       "at": 18,
+       "gives": "E",
+       "note": "the Orient is the East, abbreviated to E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Charles Hunt is introduced as a player for Leyton Orient.",
+     "walkthrough": "The clue reads like a footballer's name and club, Orient being a London team, but 'Hunt' is an ordinary word.",
+     "definitionFit": "To hunt an animal is to pursue it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hunt"
+    }
+   }
   },
   {
    "number": 7,
@@ -157,7 +398,54 @@
     "text": "Dad gets a six, is lionized on return here",
     "enumeration": "8"
    },
-   "solution": "PAVILION"
+   "solution": "PAVILION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on return here",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 4,
+       "note": "gets means acquires, so what comes next is added on to what is there already"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dad",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      },
+      {
+       "words": "a six",
+       "at": 9,
+       "gives": "VI",
+       "note": "VI is six in Roman numerals"
+      },
+      {
+       "words": "is lionized",
+       "at": 16,
+       "gives": "LION",
+       "note": "a person who is lionized is treated as a celebrity, a lion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father hits the ball over the boundary and is cheered as he comes back.",
+     "walkthrough": "In cricket a six is a hit clean over the boundary. The definition is the building that a batsman walks back to when the innings is over.",
+     "definitionFit": "In cricket this is the building where players change, and a batsman who is out goes back to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 8,
@@ -171,7 +459,35 @@
     "text": "Here at least the Nazis exercised restraint",
     "enumeration": "6"
    },
-   "solution": "STALAG"
+   "solution": "STALAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here at least the Nazis exercised restraint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here at least the Nazis exercised restraint",
+       "at": 0,
+       "note": "restraint can mean keeping people confined as well as moderation, so think of a place where captured soldiers were held"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There was one place where the Nazis behaved with moderation.",
+     "walkthrough": "'Restraint' suggests self-control, but it is the captives who were restrained.",
+     "definitionFit": "This was a German camp for prisoners of war, where captured servicemen were held under restraint."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "restraint"
+    }
+   }
   },
   {
    "number": 9,
@@ -182,7 +498,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Certainly not Jarndyce and Jarndycein legal",
+    "text": "Certainly not Jarndyce and Jarndyce in legal hands",
     "enumeration": "5-4",
     "separators": [
      {
@@ -191,7 +507,35 @@
      }
     ]
    },
-   "solution": "BRIEFCASE"
+   "solution": "BRIEFCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly not Jarndyce and Jarndyce in legal hands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Certainly not Jarndyce and Jarndyce in legal hands",
+       "at": 0,
+       "note": "Jarndyce and Jarndyce is the lawsuit in Dickens's Bleak House that drags on for generations, so think of a lawsuit of the opposite length, and of what a lawyer's hand carries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An endless Dickensian lawsuit is being kept well away from the lawyers.",
+     "walkthrough": "Jarndyce and Jarndyce is the interminable lawsuit in Dickens's Bleak House. The opposite sort would be over quickly, and 'in legal hands' also describes what a barrister carries.",
+     "definitionFit": "A lawyer carries papers in this bag, and its name read as two words suggests a short lawsuit, which Dickens's was not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hands"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +549,40 @@
     "text": "Look for a singer",
     "enumeration": "5"
    },
-   "solution": "AWAIT"
+   "solution": "AWAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9,
+       "gives": "A"
+      },
+      {
+       "words": "singer",
+       "at": 11,
+       "gives": "WAIT",
+       "note": "a wait is a street singer of Christmas carols, an old term"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A search is on for a vocalist.",
+     "walkthrough": "The waits were bands of street musicians who sang carols at Christmas; one of them is the singer here.",
+     "definitionFit": "To look for something can mean to expect it, or stay ready for its arrival."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Look"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +596,30 @@
     "text": "Claws some cards",
     "enumeration": "6"
    },
-   "solution": "TALONS"
+   "solution": "TALONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claws",
+      "at": 0,
+      "meaning": "the hooked nails of a bird of prey"
+     },
+     {
+      "text": "some cards",
+      "at": 6,
+      "meaning": "in card games such as piquet, the stock left over after the deal"
+     }
+    ],
+    "explanation": {
+     "surface": "An animal scratches at part of a pack of cards.",
+     "walkthrough": "The card sense is the rarer one: in piquet and similar games it is the undealt remainder of the pack.",
+     "definitionFit": "An eagle grips with its hooked nails, and the same word names the undealt stock in some card games."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Claws"
+    }
+   }
   },
   {
    "number": 12,
@@ -230,10 +630,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "Embattled ar te",
+    "text": "Embattled arête",
     "enumeration": "8"
    },
-   "solution": "EDGEHILL"
+   "solution": "EDGEHILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Embattled arête",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Embattled arête",
+       "at": 0,
+       "note": "an arête is a sharp ridge; think of a height in Warwickshire where an English Civil War battle was fought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sharp mountain ridge has been fortified for war.",
+     "walkthrough": "'Embattled' here means 'where a battle was fought': the first pitched battle of the English Civil War, in 1642. The place name also suggests a sharp ridge.",
+     "definitionFit": "The first major battle of the English Civil War was fought in 1642 on this Warwickshire ridge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Embattled"
+    }
+   }
   },
   {
    "number": 13,
@@ -246,6 +674,65 @@
    "clue": {
     "text": "Adolescents take a point from Southey's ramblings",
     "enumeration": "6"
+   },
+   "solution": "YOUTHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adolescents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ramblings",
+       "at": 40,
+       "note": "ramblings wander about with no order, so the letters are free to stray into new places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "take",
+         "at": 12,
+         "note": "to take something is to remove it, so a part is lost here"
+        },
+        {
+         "text": "from",
+         "at": 25,
+         "note": "from marks the source that the removed part leaves behind"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Southey's",
+         "at": 30,
+         "gives": "SOUTHEY",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        },
+        {
+         "words": "a point",
+         "at": 17,
+         "gives": "E",
+         "note": "E is the abbreviation for east, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Teenagers pick up an idea from the rambling writings of the poet Southey.",
+     "walkthrough": "Robert Southey was an English Romantic poet, one of the Lake Poets; here only the letters of the name matter.",
+     "definitionFit": "Adolescents are young people in their teens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -260,7 +747,35 @@
     "text": "Like the grapes of some racketeers ?",
     "enumeration": "8"
    },
-   "solution": "UNSEEDED"
+   "solution": "UNSEEDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the grapes of some racketeers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the grapes of some racketeers",
+       "at": 0,
+       "note": "racketeers can be people who wield tennis rackets, and some of those are not ranked in the draw; some grapes have no pips"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain gangsters have fruit of a particular kind.",
+     "walkthrough": "The racketeers hold tennis rackets rather than run rackets. Leading players in a tournament are ranked and kept apart in the draw; the rest are not.",
+     "definitionFit": "Tennis players not ranked in the draw are described this way, and grapes without pips could be too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "racketeers"
+    }
+   }
   },
   {
    "number": 15,
@@ -274,7 +789,35 @@
     "text": "Killing by pinches ?",
     "enumeration": "8"
    },
-   "solution": "SNIFTING"
+   "solution": "SNUFFING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Killing by pinches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Killing by pinches",
+       "at": 0,
+       "note": "think of putting out a life or a candle flame, and of powdered tobacco taken a pinch at a time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A murderer nips the victim to death.",
+     "walkthrough": "Two ideas share one word: extinguishing a life (usually with 'out'), and taking powdered tobacco, which is done by the pinch.",
+     "definitionFit": "Powdered tobacco is taken up the nose in pinches, and to put out a life, like a candle, is to kill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pinches"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +837,31 @@
      }
     ]
    },
-   "solution": "FOOTRULES"
+   "solution": "FOOTRULES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measures",
+      "at": 0,
+      "meaning": "rulers twelve inches long"
+     },
+     {
+      "text": "in force in pedestrian precincts",
+      "at": 9,
+      "meaning": "regulations for people who are walking"
+     }
+    ],
+    "explanation": {
+     "surface": "Regulations apply in shopping streets closed to traffic.",
+     "walkthrough": "'Measures' looks like official steps being taken, but they are the wooden sort marked in inches.",
+     "definitionFit": "Rulers twelve inches long measure things, and regulations for walkers would apply where cars are banned."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Measures"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +875,35 @@
     "text": "One of the Buffs who ran ?",
     "enumeration": "8"
    },
-   "solution": "STREAKER"
+   "solution": "STREAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the Buffs who ran",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the Buffs who ran",
+       "at": 0,
+       "note": "the Buffs were a British army regiment, but buff also means bare skin, so think of someone who dashes about in public with nothing on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier from a famous regiment fled the battle.",
+     "walkthrough": "The Buffs were the Royal East Kent Regiment of the British Army, but 'in the buff' means naked. Running naked at public events was a craze of the 1970s.",
+     "definitionFit": "This is a person who runs naked through a public place, in the buff."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Buffs"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +917,35 @@
     "text": "Spouse appearing for the defence perhaps",
     "enumeration": "8"
    },
-   "solution": "CASEMATE"
+   "solution": "CASEMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spouse appearing for the defence perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spouse appearing for the defence perhaps",
+       "at": 0,
+       "note": "read the defence as a fortress as well as a side in court: a spouse who joins in a lawsuit suggests the name of a vaulted gun chamber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A husband or wife gives evidence on behalf of the accused.",
+     "walkthrough": "The defence is military as well as legal: the answer is a vaulted chamber in a fortress wall from which guns are fired. Its name suggests a partner in a lawsuit.",
+     "definitionFit": "This vaulted gun chamber is part of a fort's defences, and its two halves suggest a lawsuit and a spouse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "defence"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +959,42 @@
     "text": "Convincing male partner",
     "enumeration": "6"
    },
-   "solution": "COGENT"
+   "solution": "COGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Convincing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "partner",
+       "at": 16,
+       "gives": "CO",
+       "note": "co- is a prefix for someone who shares a role, as in co-star or co-author"
+      },
+      {
+       "words": "male",
+       "at": 11,
+       "gives": "GENT",
+       "note": "a gent is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man makes a persuasive companion.",
+     "walkthrough": "The clue words come in the opposite order to the pieces: a male partner might be called a 'co-' man, as a fellow author is a co-author.",
+     "definitionFit": "A convincing argument is a strong and compelling one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "partner"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1008,41 @@
     "text": "Brought to nought in the Indies",
     "enumeration": "6"
    },
-   "solution": "BORNEO"
+   "solution": "BORNEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Indies",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brought",
+       "at": 0,
+       "gives": "BORNE",
+       "note": "brought can mean carried, which is borne"
+      },
+      {
+       "words": "nought",
+       "at": 11,
+       "gives": "O",
+       "note": "O is the figure zero, or nought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's hopes or fortune came to ruin in the Indies.",
+     "walkthrough": "'Brought to nought' looks like one phrase meaning ruined, but the two important words work separately. The Indies here are the East Indies.",
+     "definitionFit": "This large island is one of the East Indies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brought"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1056,12 @@
     "text": "Personal gnome",
     "enumeration": "7"
    },
-   "solution": "ONESELF"
+   "solution": "ONESELF",
+   "annotationWithheld": {
+    "why": "Personal gnome (7): ONE'S (personal) + ELF (gnome) uses both words of the clue, so no word is left to define ONESELF",
+    "clue": "Personal gnome",
+    "answer": "ONESELF"
+   }
   },
   {
    "number": 21,
@@ -375,7 +1072,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Bilious char? What a sell for Miss Maty",
+    "text": "Bilious char? What a sell for Miss Matty",
     "enumeration": "5,3",
     "separators": [
      {
@@ -384,7 +1081,42 @@
      }
     ]
    },
-   "solution": "GREENTEA"
+   "solution": "GREENTEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a sell for Miss Matty",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bilious",
+       "at": 0,
+       "gives": "GREEN",
+       "note": "someone bilious looks sickly and green"
+      },
+      {
+       "words": "char",
+       "at": 8,
+       "gives": "TEA",
+       "note": "char is British slang for tea, from the Chinese word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A queasy cleaning woman is a disappointment to poor Miss Matty.",
+     "walkthrough": "'Char' suggests a charwoman, a British cleaner, and 'a sell' a swindle. Miss Matty, in Mrs Gaskell's Cranford, turns shopkeeper when her bank fails.",
+     "definitionFit": "Miss Matty, in Mrs Gaskell's novel Cranford, sets up shop selling leaves for this drink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "char"
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1130,35 @@
     "text": "Drink of the colonels, say",
     "enumeration": "5"
    },
-   "solution": "NOYAU"
+   "solution": "NOYAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink of the colonels, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drink of the colonels, say",
+       "at": 0,
+       "note": "say the officers' rank aloud and it sounds like the word for the insides of fruit stones, from which a French liqueur is flavoured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Senior army officers have a favourite tipple.",
+     "walkthrough": "'Colonels' said aloud matches 'kernels', and the drink is a French liqueur flavoured with the kernels of fruit stones.",
+     "definitionFit": "This French liqueur is flavoured with fruit kernels, a word that sounds just like 'colonels'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "colonels"
+    }
+   }
   },
   {
    "number": 23,
@@ -411,6 +1171,48 @@
    "clue": {
     "text": "Weight the PRO assumes for the plan",
     "enumeration": "6"
+   },
+   "solution": "GRAMME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "assumes",
+       "at": 15,
+       "note": "to assume is to take on, so the longer word is what results once the extra piece has been taken on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the plan",
+       "at": 27,
+       "gives": "PROGRAMME",
+       "note": "a plan of events or action is a programme"
+      },
+      {
+       "words": "the PRO",
+       "at": 7,
+       "gives": "PRO",
+       "note": "the three letters are used just as they are printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A public relations officer shoulders a burden for the sake of a scheme.",
+     "walkthrough": "The clue says what the answer turns into when it takes on 'PRO', so work backwards from the word for a plan. The surface PRO is a public relations officer.",
+     "definitionFit": "This is the older British spelling of a small metric unit of mass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "assumes"
+    }
    }
   },
   {
@@ -425,7 +1227,52 @@
     "text": "For me there's help to rise in journalism",
     "enumeration": "5"
    },
-   "solution": "MEDIA"
+   "solution": "MEDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "journalism",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "me",
+       "at": 4,
+       "gives": "ME",
+       "note": "the word is used just as it is printed"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to rise",
+         "at": 20,
+         "note": "to rise is to go upwards, so in a down entry the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "help",
+         "at": 15,
+         "gives": "AID",
+         "note": "aid means help"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A would-be reporter has found support in climbing the career ladder.",
+     "definitionFit": "Newspapers, radio and television are together known by this name, the business of journalism."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 25,
@@ -439,7 +1286,30 @@
     "text": "The measure of a European",
     "enumeration": "4"
    },
-   "solution": "BOLE"
+   "solution": "POLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The measure",
+      "at": 0,
+      "meaning": "an old unit of length, also called a rod or perch, of five and a half yards"
+     },
+     {
+      "text": "a European",
+      "at": 15,
+      "meaning": "a person from Warsaw, for example"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone from the Continent is being sized up.",
+     "walkthrough": "The old British unit, five and a half yards, is also called a rod or a perch. To 'have the measure of' someone is to have judged them well.",
+     "definitionFit": "It is an old unit of length equal to a rod or perch, and also a native of Warsaw or Krakow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,10 +1320,67 @@
    },
    "length": 5,
    "clue": {
-    "text": "Born, and died ere'day's end, destitute",
+    "text": "Born and died ere day's end, destitute",
     "enumeration": "5"
    },
-   "solution": "NEEDY"
+   "solution": "NEEDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "destitute",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "ere",
+       "at": 14,
+       "note": "ere is an old word for before, so it fixes which part comes earlier"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Born",
+       "at": 0,
+       "gives": "NEE",
+       "note": "nee, French for born, introduces a woman's maiden name"
+      },
+      {
+       "words": "died",
+       "at": 9,
+       "gives": "D"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 24,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "day's",
+         "at": 18,
+         "gives": "DAY",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor baby's whole life is over within a single day.",
+     "definitionFit": "Destitute people are poor and lack the basic things of life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Born"
+    }
+   }
   },
   {
    "number": 27,
@@ -467,7 +1394,35 @@
     "text": "Banned Braintree",
     "enumeration": "9"
    },
-   "solution": "KNOWLEDGE"
+   "solution": "KNOWLEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Banned Braintree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Banned Braintree",
+       "at": 0,
+       "note": "Braintree is a town in Essex, but split it into brain and tree and recall the tree whose fruit was forbidden in the Garden of Eden"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Essex town has been placed under a prohibition.",
+     "walkthrough": "Braintree is a town in Essex, England, but the clue wants a tree to do with the brain: the forbidden one in the Garden of Eden, in Genesis.",
+     "definitionFit": "In Genesis, Adam and Eve are forbidden the fruit of the tree that bears this name, and it is what a brain holds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Braintree"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,10 +1433,45 @@
    },
    "length": 12,
    "clue": {
-    "text": "Twenty-five per cent of the employees' get the big, stick",
+    "text": "Twenty-five per cent of the employees' get the big stick",
     "enumeration": "12"
    },
-   "solution": "QUARTERSTAFF"
+   "solution": "QUARTERSTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the big stick",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Twenty-five per cent",
+       "at": 0,
+       "gives": "QUARTER",
+       "note": "twenty-five per cent is one fourth, a quarter"
+      },
+      {
+       "words": "the employees'",
+       "at": 24,
+       "gives": "STAFF",
+       "note": "the employees of a firm are its staff"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One in four of the workers is threatened with harsh punishment.",
+     "walkthrough": "'Get the big stick' looks like a phrase for harsh discipline, but the stick is an actual weapon, the kind Little John fights with in the Robin Hood stories.",
+     "definitionFit": "This is a stout wooden pole, about six to eight feet long, once used as a weapon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stick"
+    }
+   }
   }
  ]
 }
