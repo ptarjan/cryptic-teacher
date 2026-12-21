@@ -1491,9 +1491,18 @@ pool_plan_mismatch() {
 }
 # Kill a process and everything under it, the parent first so it starts nothing new.
 pool_kill_tree() {
-  local kids p
+  local kids p n
+  # Stopped first, and looked at only once it is: a process still running starts a child between the
+  # list of its children and the TERM, and that child, an orphan after, is never found (a planner
+  # abandoned just as it started its sleep left it for 2000s: run 50857234299). Its TERM waits for the CONT.
+  kill -STOP "$1" 2>/dev/null
+  for n in 1 2 3 4 5 6 7 8 9 10; do
+    case "$(ps -o stat= -p "$1" 2>/dev/null)" in T*|"") break ;; esac
+    sleep 0.05
+  done
   kids=$(ps -o pid= --ppid "$1" 2>/dev/null)
   kill "$1" 2>/dev/null
+  kill -CONT "$1" 2>/dev/null
   for p in $kids; do pool_kill_tree "$p"; done
   # A python under load can sit on the TERM (or a timeout wrapper wait on it):
   # 11-04 re-plans ran 855-1142s on a 600s limit. Whatever is left is killed.

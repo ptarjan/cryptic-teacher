@@ -4109,6 +4109,8 @@ def run_probes(codes):
         err = pr.communicate(timeout=300)[1]
         lines.append(err.strip().splitlines()[-1] if err.strip() else "")
     return lines
+import code_reach, importlib  # (later cases use these: outside the fence)
+# ci-part: 3
 probe_jobs = []  # (what, want, program): every start below is a process of its own, run together after the loops
 for run, want in (("__main__", "True"), ("edition_queue", "False")):
     probe_jobs.append((f"a start as {run} loads the modules it imports lazily: {want}", want, probe.replace("RUN", repr(run))))
@@ -4119,7 +4121,6 @@ for blocked_mod, want in (("requests", "True"),):
                        f"import sys; sys.modules[{blocked_mod!r}] = None\n" + probe.replace("RUN", repr("__main__"))))
 # A fetch unit loads its source's module and MODULES, exactly what its
 # fetch_unit reaches, and none of the queue's filers.
-import code_reach, importlib
 for src, (name, _) in sorted(eq.FETCH_UNITS.items()):
     mod = importlib.import_module(name)
     check(f"{name}.MODULES is what its fetch_unit reaches",
@@ -4154,6 +4155,7 @@ for kind, paper, fn in (("scan", "gale", "scan_unit"),):  # the read unit goes t
                        f"{eq.EXITS['busy']} True []", unit_probe))
 for (what, want, _), got in zip(probe_jobs, run_probes([code for _, _, code in probe_jobs])):
     check(what, want, got.split(":")[0] if "not installed" in what else got)
+# ci-part-end
 # The queue process leaves the blog filers' modules unloaded (their pushes reload nothing) and the static closure free of them.
 _skipped = eq.never_loaded(code_reach.modules("edition_queue"))
 check("the queue does not load the blog filers' modules, so a push to them is no reload",
