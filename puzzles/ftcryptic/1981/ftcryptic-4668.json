@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-21",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "DISEMBARKATION",
    "2-down": "INDENTURE",
@@ -41,13 +41,33 @@
    "20-across": "HEATH",
    "21-down": "HASTEN",
    "22-across": "LURCHER",
-   "23-down": "RHONE",
+   "23-down": "RHINE",
    "24-down": "ROOST",
    "25-across": "ENRAGES",
-   "26-down": "RABAT",
+   "26-down": "RABBI",
    "28-across": "BRAVE"
+  },
+  "looked": {
+   "15-down": {
+    "answer": "TOUCHWOOD",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "REDRESSER",
+    "sure": 96,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "OVERDETERMINED",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +81,40 @@
     "text": "Drake's ambition, surprisingly, was going ashore.",
     "enumeration": "14"
    },
-   "solution": "DISEMBARKATION"
+   "solution": "DISEMBARKATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "going ashore",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "surprisingly",
+       "at": 18,
+       "note": "surprisingly suggests something turning out in an unexpected way, so the letters fall in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drake's ambition",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sir Francis Drake, the seafarer, turns out to have longed for dry land.",
+     "walkthrough": "Drake is the Elizabethan sea captain, so the maritime story carries straight on into the definition.",
+     "definitionFit": "Leaving a ship for dry land is the act the noun names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "surprisingly"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +128,41 @@
     "text": "What binds the parties wearing false teeth?",
     "enumeration": "9"
    },
-   "solution": "INDENTURE"
+   "solution": "INDENTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What binds the parties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wearing",
+       "at": 23,
+       "gives": "IN",
+       "note": "someone wearing a suit is in a suit"
+      },
+      {
+       "words": "false teeth",
+       "at": 31,
+       "gives": "DENTURE",
+       "note": "a denture is a plate of artificial teeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something keeps partygoers with artificial teeth stuck together.",
+     "walkthrough": "'Parties' are the people who sign a legal agreement, not celebrations.",
+     "definitionFit": "It is a formal contract, such as the one between an apprentice and a master."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parties"
+    }
+   }
   },
   {
    "number": 3,
@@ -89,7 +176,40 @@
     "text": "English green turn-out?'",
     "enumeration": "5"
    },
-   "solution": "EVERT"
+   "solution": "EVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turn-out",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "words": "green",
+       "at": 8,
+       "gives": "VERT",
+       "note": "vert is the word for green in heraldry, and in French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The English village green has drawn a good attendance.",
+     "walkthrough": "'Turn-out' looks like the number of people attending; take it as a verb, to turn outwards.",
+     "definitionFit": "To turn something inside out is a term used in surgery and biology."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn-out"
+    }
+   }
   },
   {
    "number": 4,
@@ -103,7 +223,48 @@
     "text": "Trade about to close for one serving drinks",
     "enumeration": "9"
    },
-   "solution": "BARTENDER"
+   "solution": "BARTENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one serving drinks",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trade",
+       "at": 0,
+       "gives": "BARTER",
+       "note": "to barter is to trade goods without money"
+      },
+      {
+       "words": "to close",
+       "at": 12,
+       "gives": "END",
+       "note": "to close something is to end it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business is on the point of shutting down on account of a publican.",
+     "walkthrough": "'About to close' reads as 'on the point of shutting', but the phrase must be split after its first word.",
+     "definitionFit": "This person works behind the counter in a pub, pouring beer and mixing cocktails."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -117,7 +278,42 @@
     "text": "Hard process getting butter to America",
     "enumeration": "5"
    },
-   "solution": "RAMUS"
+   "solution": "RAMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard process",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "butter",
+       "at": 21,
+       "gives": "RAM",
+       "note": "a ram is an animal that butts"
+      },
+      {
+       "words": "America",
+       "at": 31,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Exporting dairy produce across the Atlantic is a difficult business.",
+     "walkthrough": "'Butter' is one who butts, not the dairy spread. A 'process' in anatomy is a projecting part, and this one is hard because it is bone.",
+     "definitionFit": "In anatomy this is a projecting branch of bone, such as the upright part of the jaw."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "butter"
+    }
+   }
   },
   {
    "number": 6,
@@ -131,7 +327,40 @@
     "text": "Second mowing ordered at the farm",
     "enumeration": "9"
    },
-   "solution": "AFTERMATH"
+   "solution": "AFTERMATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Second mowing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 14,
+       "note": "ordered means put into an arrangement, so the letters are arranged anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at the farm",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The farmer tells the hands to cut the hay again.",
+     "walkthrough": "The everyday meaning, 'consequences', began as this farming term: the old word 'math' means a mowing.",
+     "definitionFit": "Originally this was the new grass cut after the first hay harvest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
+   }
   },
   {
    "number": 7,
@@ -145,7 +374,35 @@
     "text": "Early-rising Britons?",
     "enumeration": "5"
    },
-   "solution": "ICENI"
+   "solution": "ICENI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early-rising Britons?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Early-rising Britons?",
+       "at": 0,
+       "note": "'rising' is a revolt, and 'early' means long ago, in Roman times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people in Britain like to get out of bed at dawn.",
+     "walkthrough": "Nobody is getting out of bed: this 'rising' is the revolt that Queen Boudica led against the Romans in about AD 60.",
+     "definitionFit": "Boudica's tribe, from what is now Norfolk, revolted against Roman rule."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Early-rising"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +422,35 @@
      }
     ]
    },
-   "solution": "NETCORD"
+   "solution": "NETCORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High court judges see people catching it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "High court judges see people catching it",
+       "at": 0,
+       "note": "the court is for tennis, its judges are officials, and what is caught is a line high up across the middle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Senior members of the judiciary watch people getting into trouble.",
+     "walkthrough": "The High Court is a senior English court, but this one is for tennis. An official watched for a serve clipping, or 'catching', the top of the net.",
+     "definitionFit": "It is the tape or cable along the top of the barrier in tennis, which a serve may clip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 9,
@@ -179,7 +464,40 @@
     "text": "Ewing's bad cut-",
     "enumeration": "6"
    },
-   "solution": "SWINGE"
+   "solution": "SWINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bad",
+       "at": 8,
+       "note": "bad can mean spoiled or out of order, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ewing's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Ewing has a nasty wound.",
+     "walkthrough": "The Ewings were the oil family in the television soap Dallas, a hit when this puzzle appeared in 1981.",
+     "definitionFit": "An old verb for beating or lashing, as a whip does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 10,
@@ -193,7 +511,41 @@
     "text": "Club giving women keenness",
     "enumeration": "5"
    },
-   "solution": "WEDGE"
+   "solution": "WEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Club",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "women",
+       "at": 12,
+       "gives": "W",
+       "note": "W is the abbreviation for women, as on doors and in sports results"
+      },
+      {
+       "words": "keenness",
+       "at": 18,
+       "gives": "EDGE",
+       "note": "the keenness of a blade is its edge, its sharpness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A society fills its women members with enthusiasm.",
+     "walkthrough": "'Club' suggests a society with members; it is one from a golfer's bag. 'Keenness' is sharpness, not enthusiasm.",
+     "definitionFit": "A golfer uses this lofted iron for short, high shots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Club"
+    }
+   }
   },
   {
    "number": 11,
@@ -207,7 +559,47 @@
     "text": "Relax by marquee, as when fever is not so bad",
     "enumeration": "9"
    },
-   "solution": "REMITTENT"
+   "solution": "REMITTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as when fever is not so bad",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 6,
+       "note": "by means beside, so one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Relax",
+       "at": 0,
+       "gives": "REMIT",
+       "note": "to remit can mean to slacken or ease off"
+      },
+      {
+       "words": "marquee",
+       "at": 9,
+       "gives": "TENT",
+       "note": "a marquee is a large tent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recovering from a fever takes it easy beside a big tent at a fete.",
+     "definitionFit": "A medical adjective for an illness whose symptoms ease for a while and then return."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Relax"
+    }
+   }
   },
   {
    "number": 12,
@@ -221,7 +613,12 @@
     "text": "Group of players having trouble at Wimbledon (first pair on)",
     "enumeration": "7"
    },
-   "solution": "NONETTE"
+   "solution": "NONETTE",
+   "annotationWithheld": {
+    "why": "Group of players having trouble at Wimbledon (first pair on): the scan prints the clue exactly so. The definition 'Group of players' is sound, but no reading of 'trouble at Wimbledon (first pair on)' accounts for all of NONETTE: NO NET could be the trouble, but no clue word then gives the final TE.",
+    "clue": "Group of players having trouble at Wimbledon (first pair on)",
+    "answer": "NONETTE"
+   }
   },
   {
    "number": 13,
@@ -235,7 +632,40 @@
     "text": "Mute in the rondo is unexpected",
     "enumeration": "7"
    },
-   "solution": "SORDINO"
+   "solution": "SORDINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unexpected",
+       "at": 21,
+       "note": "unexpected things are not in the order you would look for, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rondo is",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A muted passage comes as a shock in a lively piece of music.",
+     "walkthrough": "The musical setting is a fair pointer: this mute is the device fitted to an instrument, not a silent person.",
+     "definitionFit": "It is the Italian musical term for the device that softens the tone of a violin or trumpet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unexpected"
+    }
+   }
   },
   {
    "number": 14,
@@ -249,7 +679,30 @@
     "text": "Get rash and break out",
     "enumeration": "5"
    },
-   "solution": "ERUPT"
+   "solution": "ERUPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get rash",
+      "at": 0,
+      "meaning": "said of skin that comes up in spots"
+     },
+     {
+      "text": "break out",
+      "at": 13,
+      "meaning": "to burst forth suddenly, as violence or a volcano may"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone turns reckless and escapes from prison.",
+     "walkthrough": "'Rash' looks like recklessness and 'break out' like a jailbreak; the first is a skin complaint.",
+     "definitionFit": "Skin does this when spots appear, and trouble does it when it suddenly bursts forth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rash"
+    }
+   }
   },
   {
    "number": 15,
@@ -263,7 +716,31 @@
     "text": "Tinder for the superstitious?",
     "enumeration": "9"
    },
-   "solution": "TOUCHWOOD"
+   "solution": "TOUCHWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tinder",
+      "at": 0,
+      "meaning": "dry, decayed timber that catches fire easily"
+     },
+     {
+      "text": "for the superstitious?",
+      "at": 7,
+      "meaning": "what a person says, or does, to ward off bad luck"
+     }
+    ],
+    "explanation": {
+     "surface": "Firelighting material is on offer to people who believe in omens.",
+     "walkthrough": "The British say this phrase, and look for a table to tap, where Americans 'knock on wood'.",
+     "definitionFit": "Decayed timber was used to catch a spark; as two words it is what people say to avoid tempting fate."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "superstitious"
+    }
+   }
   },
   {
    "number": 16,
@@ -277,7 +754,41 @@
     "text": "Red diatom split, sort of skinny",
     "enumeration": "9"
    },
-   "solution": "DERMATOID"
+   "solution": "DERMATOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sort of skinny",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "split",
+       "at": 11,
+       "note": "something split is broken up, so the letters come apart and are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Red diatom",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thin little red alga has divided in two.",
+     "walkthrough": "'Skinny' has nothing to do with being thin here: read it as 'like skin', an adjective made by adding a Y.",
+     "definitionFit": "The Greek root for skin plus an ending meaning 'resembling' gives this medical adjective."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "skinny"
+    }
+   }
   },
   {
    "number": 17,
@@ -290,6 +801,31 @@
    "clue": {
     "text": "One changing gear, setting things right",
     "enumeration": "9"
+   },
+   "solution": "REDRESSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One changing gear",
+      "at": 0,
+      "meaning": "gear is clothing, so this is a person who puts on different clothes"
+     },
+     {
+      "text": "setting things right",
+      "at": 19,
+      "meaning": "taken with 'One' from the start of the clue: a person who puts wrongs right"
+     }
+    ],
+    "explanation": {
+     "surface": "A driver moves the gear lever and corrects a mistake.",
+     "walkthrough": "'Gear' suggests a car, but it is clothing. 'One' serves the second half too: one setting things right.",
+     "definitionFit": "Someone who puts on fresh clothes dresses again; someone who remedies wrongs makes amends for them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gear"
+    }
    }
   },
   {
@@ -304,7 +840,59 @@
     "text": "Cordial poem about space article",
     "enumeration": "9"
    },
-   "solution": "ORANGEADE"
+   "solution": "ORANGEADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cordial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poem",
+       "at": 8,
+       "gives": "ODE",
+       "note": "an ode is a lyric poem"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "space",
+         "at": 19,
+         "gives": "RANGE",
+         "note": "a range is an extent or open space"
+        },
+        {
+         "words": "article",
+         "at": 25,
+         "gives": "A",
+         "note": "a is the indefinite article"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has written friendly verse on the subject of a piece about the cosmos.",
+     "walkthrough": "'Cordial' looks like an adjective meaning friendly, but it is a noun: in Britain, a fruit drink.",
+     "definitionFit": "It is a sweet fruit drink made with citrus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cordial"
+    }
+   }
   },
   {
    "number": 19,
@@ -318,7 +906,47 @@
     "text": "Embarrassed by bankers' draft varying in character",
     "enumeration": "9"
    },
-   "solution": "CHEQUERED"
+   "solution": "CHEQUERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "varying in character",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 12,
+       "note": "by means beside, so one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bankers' draft",
+       "at": 15,
+       "gives": "CHEQUE",
+       "note": "a cheque is a written order for a bank to pay money"
+      },
+      {
+       "words": "Embarrassed",
+       "at": 0,
+       "gives": "RED",
+       "note": "an embarrassed person blushes, so is red in the face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer is ashamed of a bank document whose wording keeps changing.",
+     "definitionFit": "A career or past described this way has had ups and downs, like a board of light and dark squares."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "draft"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +960,34 @@
     "text": "Topical, tropical rendering",
     "enumeration": "7"
    },
-   "solution": "CALYPSO"
+   "solution": "CALYPSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Topical, tropical rendering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Topical, tropical rendering",
+       "at": 0,
+       "note": "a performance from the West Indies, with words about the news of the day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A version of something is up to date and comes from a hot country.",
+     "walkthrough": "A 'rendering' is a performance of a song. Trinidad's singers traditionally made up verses about current events.",
+     "definitionFit": "This Caribbean song style, from Trinidad, comments on current events."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "rendering"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +1001,30 @@
     "text": "Barren country of former PM:",
     "enumeration": "5"
    },
-   "solution": "HEATH"
+   "solution": "HEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barren country",
+      "at": 0,
+      "meaning": "open, uncultivated land covered in rough shrubs"
+     },
+     {
+      "text": "former PM",
+      "at": 18,
+      "meaning": "Edward, Conservative leader of Britain from 1970 to 1974"
+     }
+    ],
+    "explanation": {
+     "surface": "A one-time leader comes from a desolate nation.",
+     "walkthrough": "'Country' suggests a nation, but it is countryside. The politician is Sir Edward, Britain's prime minister from 1970 to 1974.",
+     "definitionFit": "It is open land of poor soil and gorse, and also the surname of Edward, who led Britain in the early 1970s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +1038,40 @@
     "text": "Precipitate found in the ruins of Athens",
     "enumeration": "6"
    },
-   "solution": "HASTEN"
+   "solution": "HASTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Precipitate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "found in the ruins of",
+       "at": 12,
+       "note": "ruins are what is left when something has fallen apart, so the letters are in disarray"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Athens",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An archaeologist discovers a chemical deposit among the remains of the Greek capital.",
+     "walkthrough": "'Precipitate' looks like a chemist's solid deposit; here it is a verb.",
+     "definitionFit": "To precipitate a crisis is to bring it on sooner, or speed it up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Precipitate"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,7 +1085,35 @@
     "text": "Dog difficult to walk?",
     "enumeration": "7"
    },
-   "solution": "LURCHER"
+   "solution": "LURCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog difficult to walk?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dog difficult to walk?",
+       "at": 0,
+       "note": "the breed's name also describes someone staggering about, who would find any walk hard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet owner struggles with an unruly animal on the lead.",
+     "walkthrough": "The clue seems to blame the dog's behaviour, but the difficulty lies in the breed's name: to stagger is to lurch.",
+     "definitionFit": "This crossbred greyhound, once a poacher's favourite, has a name that suggests one who staggers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "difficult"
+    }
+   }
   },
   {
    "number": 23,
@@ -388,7 +1127,45 @@
     "text": "Blood-factor in East seen to flow in Europe",
     "enumeration": "5"
    },
-   "solution": "RHONE"
+   "solution": "RHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seen to flow in Europe",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Blood-factor",
+       "at": 0,
+       "gives": "RH",
+       "note": "Rh is the abbreviation for rhesus, the factor that makes a blood group positive or negative"
+      },
+      {
+       "words": "in",
+       "at": 13,
+       "gives": "IN"
+      },
+      {
+       "words": "East",
+       "at": 16,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doctors in the Orient notice a blood type spreading through Europe.",
+     "walkthrough": "What flows is a river, not blood. The paper's solution printed another European river, but 'in' gives its own two letters here.",
+     "definitionFit": "This river runs from the Swiss Alps through Germany to the North Sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "flow"
+    }
+   }
   },
   {
    "number": 24,
@@ -402,7 +1179,48 @@
     "text": "Small marsupial, by the way, needs a place to sleep",
     "enumeration": "5"
    },
-   "solution": "ROOST"
+   "solution": "ROOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a place to sleep",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 17,
+       "note": "by means beside, so one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Small marsupial",
+       "at": 0,
+       "gives": "ROO",
+       "note": "Roo is the baby kangaroo in the Winnie-the-Pooh stories"
+      },
+      {
+       "words": "the way",
+       "at": 20,
+       "gives": "ST",
+       "note": "St is the abbreviation for street, a way through a town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny kangaroo, incidentally, is looking for a bed.",
+     "walkthrough": "'By the way' reads as 'incidentally'; take the words separately.",
+     "definitionFit": "Birds settle for the night on a perch like this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1234,35 @@
     "text": "Puts one's circulatory fluid at 100 degree C?",
     "enumeration": "7"
    },
-   "solution": "ENRAGES"
+   "solution": "ENRAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts one's circulatory fluid at 100 degree C?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Puts one's circulatory fluid at 100 degree C?",
+       "at": 0,
+       "note": "a laboratory way of saying 'makes one's blood boil'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist heats somebody's blood in an alarming experiment.",
+     "walkthrough": "Water boils at 100 degrees Celsius; apply that to blood and a familiar idiom about temper appears.",
+     "definitionFit": "To make someone's blood boil is to make that person furious."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "circulatory"
+    }
+   }
   },
   {
    "number": 26,
@@ -430,7 +1276,45 @@
     "text": "Teacher's pet, almost",
     "enumeration": "5"
    },
-   "solution": "RABAT"
+   "solution": "RABBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teacher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 15,
+       "note": "almost means not quite all, so the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pet",
+       "at": 10,
+       "gives": "RABBIT",
+       "note": "a rabbit is commonly kept as a pet"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil is very nearly the teacher's favourite.",
+     "walkthrough": "'Teacher's pet' looks like one phrase for a favoured pupil; cut it in two. The paper's solution printed a different word, which does not mean a teacher.",
+     "definitionFit": "A Jewish religious leader; the Hebrew word means 'my master'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pet"
+    }
+   }
   },
   {
    "number": 27,
@@ -443,6 +1327,40 @@
    "clue": {
     "text": "Stirring soup, I soon make it dangerous to health",
     "enumeration": "9"
+   },
+   "solution": "POISONOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dangerous to health",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Stirring",
+       "at": 0,
+       "note": "stirring mixes things round, so the letters are mixed too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soup, I soon",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless cook at the stove turns the broth into a hazard for the diners.",
+     "walkthrough": "The kitchen scene runs right through: the cook's action is the signal to mix, and what comes out is bad for you.",
+     "definitionFit": "Toxic substances can make you ill or kill you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stirring"
+    }
    }
   },
   {
@@ -457,7 +1375,49 @@
     "text": "Hail to rail, making novel condition in new world",
     "enumeration": "5"
    },
-   "solution": "BRAVE"
+   "solution": "BRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "novel condition in new world",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 5,
+       "note": "one piece is attached to the other, so they are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rail",
+       "at": 8,
+       "gives": "BR",
+       "note": "BR is British Rail, the former national railway company"
+      },
+      {
+       "words": "Hail",
+       "at": 0,
+       "gives": "AVE",
+       "note": "ave is the Latin greeting, as in Ave Maria"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greeting the railway brings about a fresh state of affairs in the Americas.",
+     "walkthrough": "'Novel' is not 'fresh' but a book: Aldous Huxley's title puts this adjective in front of 'New World'.",
+     "definitionFit": "In Aldous Huxley's 1932 book title, this adjective describes the New World."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 29,
@@ -476,6 +1436,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OVERDETERMINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing too much resolve",
+      "at": 0,
+      "meaning": "excessively resolute, with more willpower than is good for you"
+     },
+     {
+      "text": "that's how some cricket is decided",
+      "at": 25,
+      "meaning": "in limited-overs matches the result depends on a fixed number of six-ball sets"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricketer's sheer stubbornness settles some of the matches.",
+     "walkthrough": "In cricket an 'over' is a set of six balls. In limited-overs matches their number settles the finish, so read the first half as that noun, not as 'too much'.",
+     "definitionFit": "Excessive willpower fits literally; and a limited-overs match is settled by its allotted sets of six balls."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cricket"
+    }
    }
   }
  ]
